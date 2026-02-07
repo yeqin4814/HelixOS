@@ -51,14 +51,7 @@ const MOCK_RULES = [
 
 export default function QualityPage() {
     return (
-        <div className="flex h-[calc(100vh-4rem)] flex-col gap-6">
-            <div className="flex items-center justify-between border-b pb-4">
-                <div>
-                    <h1 className="text-3xl font-heading font-bold text-foreground">Quality Center</h1>
-                    <p className="text-muted-foreground">Monitor data health, create profiling rules, and track issues.</p>
-                </div>
-            </div>
-
+        <div className="flex flex-col gap-6">
             {/* Overview Cards */}
             <div className="grid gap-4 md:grid-cols-4">
                 <KPICard title="Average Quality Score" value="92.4%" trend="+1.2%" trendUp={true} icon={Activity} />
