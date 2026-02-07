@@ -1,0 +1,146 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img "ZS" [ref=e6]
+        - generic [ref=e8]: Helix OS
+      - navigation [ref=e9]:
+        - link "Marketplace" [ref=e10] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e11]
+          - text: Marketplace
+        - link "AI Registry" [ref=e15] [cursor=pointer]:
+          - /url: /ai-registry
+          - img [ref=e16]
+          - text: AI Registry
+      - button "Settings" [ref=e29]:
+        - img [ref=e30]
+        - text: Settings
+    - generic [ref=e33]:
+      - banner [ref=e34]:
+        - button "Business User user@helix.os" [ref=e37]:
+          - generic [ref=e38]:
+            - generic [ref=e39]: Business User
+            - generic [ref=e40]: user@helix.os
+          - img [ref=e42]
+          - img [ref=e45]
+      - main [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e50]:
+            - navigation [ref=e51]:
+              - link "Home" [ref=e52] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Vendors" [ref=e53] [cursor=pointer]:
+                - /url: /marketplace/vendors
+              - link "Datasets" [ref=e54] [cursor=pointer]:
+                - /url: /marketplace/datasets
+              - link "Products" [ref=e55] [cursor=pointer]:
+                - /url: /marketplace/products
+              - link "Use Cases" [ref=e56] [cursor=pointer]:
+                - /url: /marketplace/use-cases
+              - link "Data Comparison" [ref=e57] [cursor=pointer]:
+                - /url: /marketplace/comparison
+            - button "Cart" [ref=e59]:
+              - img
+              - text: Cart
+          - generic [ref=e61]:
+            - generic [ref=e62]:
+              - link "Back to Datasets" [ref=e63] [cursor=pointer]:
+                - /url: /marketplace/datasets
+                - img [ref=e64]
+                - text: Back to Datasets
+              - generic [ref=e66]:
+                - button [ref=e67]:
+                  - img
+                - button [ref=e68]:
+                  - img
+                - button "Request Access" [ref=e69]
+            - generic [ref=e71]:
+              - generic [ref=e72]:
+                - img [ref=e74]
+                - generic [ref=e78]:
+                  - heading "Global Oncology Clinical Trials (Phase III)" [level=1] [ref=e79]
+                  - paragraph [ref=e80]: Historical patient outcomes from 15 global sites for oncology treatments 2020-2024. Anonymized per HIPAA/GDPR. Includes detailed patient demographics, treatment protocols, and adverse event reporting.
+                  - generic [ref=e81]:
+                    - generic [ref=e82]: Clinical
+                    - generic [ref=e83]: •
+                    - generic [ref=e84]: 2.4 TB
+                    - generic [ref=e85]: •
+                    - generic [ref=e86]: 15M+ Records
+              - generic [ref=e87]:
+                - generic [ref=e88]:
+                  - img
+                  - text: "Trust Score: 98"
+                - generic [ref=e89]:
+                  - img [ref=e90]
+                  - text: "Updated: Daily"
+            - generic [ref=e92]:
+              - generic [ref=e93]:
+                - heading "Data Profile" [level=3] [ref=e94]:
+                  - img [ref=e95]
+                  - text: Data Profile
+                - generic [ref=e98]:
+                  - generic [ref=e99]:
+                    - generic [ref=e100]:
+                      - generic [ref=e101]: Source System
+                      - text: Internal R&D / Clinical Data Warehouse
+                    - generic [ref=e102]:
+                      - generic [ref=e103]: Offering Name
+                      - text: Clinical Trials Data Mart
+                  - generic [ref=e104]:
+                    - generic [ref=e105]: Business Domain
+                    - text: Clinical
+                  - generic [ref=e106]:
+                    - generic [ref=e107]: Data Classification
+                    - generic [ref=e108]: Gold Tier
+              - generic [ref=e109]:
+                - heading "Schema Preview" [level=3] [ref=e110]:
+                  - img [ref=e111]
+                  - text: Schema Preview
+                - generic [ref=e115]:
+                  - generic [ref=e116]:
+                    - generic [ref=e117]:
+                      - generic [ref=e118]: patient_id
+                      - generic [ref=e119]: Anonymized unique identifier
+                    - generic [ref=e120]: string
+                  - generic [ref=e121]:
+                    - generic [ref=e122]:
+                      - generic [ref=e123]: treatment_arm
+                      - generic [ref=e124]: Control vs Experimental
+                    - generic [ref=e125]: categorical
+                  - generic [ref=e126]:
+                    - generic [ref=e127]:
+                      - generic [ref=e128]: outcome_primary
+                      - generic [ref=e129]: Primary endpoint measure 30d
+                    - generic [ref=e130]: float
+                  - generic [ref=e131]:
+                    - generic [ref=e132]:
+                      - generic [ref=e133]: adverse_events
+                      - generic [ref=e134]: List of adverse events recorded
+                    - generic [ref=e135]: json
+              - generic [ref=e136]:
+                - heading "Stakeholders" [level=3] [ref=e137]:
+                  - img [ref=e138]
+                  - text: Stakeholders
+                - generic [ref=e143]:
+                  - generic [ref=e144]:
+                    - generic [ref=e145]: Data Owner
+                    - generic [ref=e146]:
+                      - generic [ref=e147]: RD
+                      - generic [ref=e148]:
+                        - generic [ref=e149]: R&D Data Stewards
+                        - generic [ref=e150]: Accountable
+                  - generic [ref=e151]:
+                    - generic [ref=e152]: Data Steward
+                    - generic [ref=e153]:
+                      - generic [ref=e154]: EC
+                      - generic [ref=e155]:
+                        - generic [ref=e156]: Dr. Emily Chen
+                        - generic [ref=e157]: Responsible
+  - button "Open Next.js Dev Tools" [ref=e163] [cursor=pointer]:
+    - img [ref=e164]
+  - alert [ref=e167]
+```

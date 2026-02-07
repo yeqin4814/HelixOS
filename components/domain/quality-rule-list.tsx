@@ -1,0 +1,78 @@
+"use client"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { PlayCircle, AlertTriangle, CheckCircle2 } from "lucide-react"
+
+interface QualityRule {
+    id: string
+    name: string
+    assetName: string
+    type: "Completeness" | "Validity" | "Accuracy" | "Timeliness"
+    lastRun: string
+    status: "Pass" | "Fail" | "Warning"
+    score: number
+    threshold: number
+}
+
+const getStatusBadge = (status: QualityRule["status"]) => {
+    switch (status) {
+        case "Pass":
+            return <Badge className="bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 border-emerald-200 gap-1"><CheckCircle2 className="h-3 w-3" /> Pass</Badge>
+        case "Fail":
+            return <Badge className="bg-destructive/15 text-destructive hover:bg-destructive/25 border-destructive/20 gap-1"><AlertTriangle className="h-3 w-3" /> Fail</Badge>
+        case "Warning":
+            return <Badge className="bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 border-amber-200 gap-1"><AlertTriangle className="h-3 w-3" /> Warning</Badge>
+        default:
+            return null
+    }
+}
+
+export function QualityRuleList({ rules }: { rules: QualityRule[] }) {
+    return (
+        <div className="rounded-xl border border-border bg-card shadow-sm">
+            <div className="p-6 border-b border-border flex justify-between items-center">
+                <div>
+                    <h3 className="font-heading font-semibold text-lg">Quality Rules</h3>
+                    <p className="text-sm text-muted-foreground">Automated checks configured by the Quality Agent.</p>
+                </div>
+                <div className="flex gap-2">
+                    <Button variant="outline">Schedule Run</Button>
+                    <Button>New Rule</Button>
+                </div>
+            </div>
+            <div className="divide-y divide-border">
+                {rules.map((rule) => (
+                    <div key={rule.id} className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors">
+                        <div className="flex items-center gap-4 flex-1">
+                            <Checkbox />
+                            <div>
+                                <div className="flex items-center gap-2 mb-1">
+                                    <h4 className="font-medium text-foreground">{rule.name}</h4>
+                                    {getStatusBadge(rule.status)}
+                                </div>
+                                <p className="text-sm text-muted-foreground">Asset: <span className="font-medium text-foreground/80">{rule.assetName}</span> • Type: {rule.type}</p>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center gap-6">
+                            <div className="text-right">
+                                <div className="text-sm font-medium">Score: {rule.score}%</div>
+                                <div className="text-xs text-muted-foreground">Threshold: {rule.threshold}%</div>
+                            </div>
+                            <div className="text-right w-24">
+                                <div className="text-xs text-muted-foreground">Last Run</div>
+                                <div className="text-sm font-medium">{rule.lastRun}</div>
+                            </div>
+                            <Button variant="ghost" size="sm" className="h-8 gap-2 text-primary">
+                                <PlayCircle className="h-4 w-4" />
+                                Run
+                            </Button>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}

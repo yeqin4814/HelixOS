@@ -1,0 +1,169 @@
+"use client"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText } from "lucide-react"
+import Link from "next/link"
+
+import { MOCK_DATASETS } from "@/lib/marketplace-data"
+import { notFound, useParams } from "next/navigation"
+
+export default function DatasetDetailPage() {
+    const params = useParams()
+    const id = Array.isArray(params.id) ? params.id[0] : params.id
+    const asset = MOCK_DATASETS.find(a => a.id === id)
+
+    if (!asset) {
+        return (
+            <div className="p-8 max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 text-center">
+                <h1 className="text-2xl font-bold">Dataset Not Found</h1>
+                <p className="text-muted-foreground">The requested dataset ID "{params.id}" does not exist.</p>
+                <Link href="/marketplace/datasets">
+                    <Button>Return to Catalog</Button>
+                </Link>
+            </div>
+        )
+    }
+
+    return (
+        <div className="p-8 max-w-7xl mx-auto space-y-6">
+            {/* Breadcrumbs / Actions */}
+            <div className="flex items-center justify-between">
+                <Link href="/marketplace/datasets" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+                    <ArrowLeft className="h-4 w-4" />
+                    Back to Datasets
+                </Link>
+                <div className="flex gap-2">
+                    <Button variant="ghost" size="icon"><Share2 className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon"><Printer className="h-4 w-4" /></Button>
+                    <Button variant="default" className="bg-primary hover:bg-primary/90">Request Access</Button>
+                </div>
+            </div>
+
+            {/* Title Block */}
+            <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+                <div className="flex justify-between items-start">
+                    <div className="flex gap-4">
+                        <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                            <Database className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <h1 className="text-2xl font-heading font-bold text-foreground">{asset.title}</h1>
+                            <p className="text-muted-foreground mt-1 text-sm max-w-3xl">{asset.description}</p>
+                            <div className="flex items-center gap-3 mt-3">
+                                <Badge variant="secondary" className="font-normal">
+                                    {asset.domain}
+                                </Badge>
+                                <span className="text-xs text-muted-foreground">•</span>
+                                <span className="text-xs text-muted-foreground">{asset.size}</span>
+                                <span className="text-xs text-muted-foreground">•</span>
+                                <span className="text-xs text-muted-foreground">{asset.rows} Records</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex flex-col items-end gap-2">
+                        <Badge variant="outline" className="border-emerald-500 text-emerald-600 bg-emerald-50 gap-1 px-3 py-1">
+                            <ShieldCheck className="h-3.5 w-3.5" />
+                            Trust Score: {asset.trustScore}
+                        </Badge>
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <Calendar className="h-3 w-3" />
+                            Updated: {asset.freshness}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* 3-Column Detail Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                {/* Col 1: General Info */}
+                <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                        <FileText className="h-4 w-4" /> Data Profile
+                    </h3>
+                    <Separator />
+                    <div className="space-y-4 text-sm">
+                        <div className="grid grid-cols-2 gap-2">
+                            <div>
+                                <span className="text-muted-foreground block text-xs">Source System</span>
+                                <span className="font-medium">{asset.source}</span>
+                            </div>
+                            <div>
+                                <span className="text-muted-foreground block text-xs">Offering Name</span>
+                                <span className="font-medium">{asset.offering}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span className="text-muted-foreground block text-xs">Business Domain</span>
+                            <span className="font-medium">{asset.domain}</span>
+                        </div>
+                        <div>
+                            <span className="text-muted-foreground block text-xs">Data Classification</span>
+                            <Badge variant={asset.tier === 'Gold' ? 'default' : 'secondary'} className="mt-1">
+                                {asset.tier} Tier
+                            </Badge>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Col 2: Schema / Technical Info */}
+                <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                        <Database className="h-4 w-4" /> Schema Preview
+                    </h3>
+                    <Separator />
+                    <div className="space-y-3">
+                        {asset.columns?.map((col, i) => (
+                            <div key={i} className="flex justify-between items-start text-sm">
+                                <div>
+                                    <div className="font-mono text-xs font-semibold text-foreground">{col.name}</div>
+                                    <div className="text-[10px] text-muted-foreground">{col.description}</div>
+                                </div>
+                                <Badge variant="outline" className="text-[10px] h-5 mono">
+                                    {col.type}
+                                </Badge>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Col 3: Stakeholders */}
+                <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                        <Users className="h-4 w-4" /> Stakeholders
+                    </h3>
+                    <Separator />
+                    <div className="space-y-4 text-sm">
+                        <div>
+                            <span className="text-muted-foreground block text-xs">Data Owner</span>
+                            <div className="flex items-center gap-2 mt-1">
+                                <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold border border-blue-200">
+                                    RD
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="font-medium">{asset.stakeholders?.owner}</span>
+                                    <span className="text-[10px] text-muted-foreground">Accountable</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <span className="text-muted-foreground block text-xs">Data Steward</span>
+                            <div className="flex items-center gap-2 mt-1">
+                                <div className="h-8 w-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold border border-purple-200">
+                                    EC
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="font-medium">{asset.stakeholders?.steward}</span>
+                                    <span className="text-[10px] text-muted-foreground">Responsible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    )
+}
