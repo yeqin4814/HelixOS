@@ -16,7 +16,6 @@ import {
 
 const navItems = [
     { name: "Overview", href: "/command-center", icon: LayoutDashboard },
-    { name: "Monitoring", href: "/command-center/monitoring", icon: Activity },
     { name: "Quality", href: "/command-center/quality", icon: CheckCircle2 },
     { name: "Requests", href: "/command-center/requests", icon: ClipboardList },
     { name: "Issues", href: "/command-center/issues", icon: AlertTriangle },
