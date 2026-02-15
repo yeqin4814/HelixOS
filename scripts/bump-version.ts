@@ -18,3 +18,4 @@ function bumpVersion() {
 }
 
 bumpVersion();
+// Triggering deployment after linking
