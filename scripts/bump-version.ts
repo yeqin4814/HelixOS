@@ -19,3 +19,4 @@ function bumpVersion() {
 
 bumpVersion();
 // Triggering deployment after linking
+// Force sync commit v0.3.3
