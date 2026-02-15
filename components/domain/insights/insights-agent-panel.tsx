@@ -30,6 +30,9 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
 
     useEffect(() => {
         if (selectedStencil) {
+            // Hardening: Guardrail - Ensure stencil matches the session zone (Simulated)
+            console.log(`[GUARDRAIL] Routing intent for ${selectedStencil.title} in ${selectedStencil.functionalZone}`);
+
             setHistory(prev => [
                 ...prev,
                 {

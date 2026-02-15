@@ -1,19 +1,21 @@
 import type { AssetDetails } from "./domain/asset-types"
 
+export interface ComparisonScore {
+    useCase: string;
+    completeness: number;
+    accuracy: number;
+    coverage: number;
+    overall: number;
+}
+
 export interface DataSourceComparison extends AssetDetails {
-    vendor: string
-    patientsCount: string
-    recordsHistory: string
-    topIndications: string[]
-    projectsUsed: number
-    rank: number
-    scores: {
-        useCase: string
-        completeness: number
-        accuracy: number
-        coverage: number
-        overall: number
-    }[]
+    vendor: string;
+    patientsCount: string;
+    recordsHistory: string;
+    topIndications: string[];
+    projectsUsed: number;
+    rank: number;
+    scores: ComparisonScore[];
 }
 
 export const COMPARISON_SOURCES: DataSourceComparison[] = [

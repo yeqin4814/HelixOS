@@ -1,12 +1,20 @@
 
+export type ResultStatus = 'active' | 'review' | 'completed';
+
+export interface InsightMetric {
+    label: string;
+    value: string;
+    trend?: 'up' | 'down' | 'stable';
+}
+
 export interface InsightResult {
     id: string;
     stencilId: string;
     title: string;
-    status: 'active' | 'review' | 'completed';
+    status: ResultStatus;
     headline: string;
     summary: string;
-    metrics: { label: string; value: string; trend?: 'up' | 'down' | 'stable' }[];
+    metrics: InsightMetric[];
     nextActions: string[];
     updatedAt: string;
 }

@@ -72,7 +72,7 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                 <Card className="bg-primary/5 border-primary/10 shadow-sm transition-all hover:bg-primary/10 group">
                     <CardHeader className="p-4 pb-2">
                         <CardTitle className="text-[10px] uppercase tracking-widest text-muted-foreground flex items-center justify-between">
-                            Platform Trust Score
+                            Model Trust Score
                             <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 transition-transform group-hover:scale-110" />
                         </CardTitle>
                     </CardHeader>

@@ -112,6 +112,8 @@ import { governanceScoringAgent } from './marketplace/scoring-agent';
 
 export const evidenceAgents = {
     'protocol-agent': protocolAgent,
+    'researcherAgent': researcherAgent,
+    'scenarioArchitectAgent': scenarioArchitectAgent,
     'causal-agent': causalInferenceAgent,
     'data-agent': dataAnalyticsAgent,
     'reporting-agent': regulatoryReportingAgent,

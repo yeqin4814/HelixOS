@@ -34,8 +34,39 @@ const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; des
     }
 ];
 
+import { StencilSchema } from "@/lib/validations/insights";
+
 export default function InsightsPage() {
     const [selectedStencil, setSelectedStencil] = useState<Stencil | null>(null);
+    const [validationError, setValidationError] = useState<string | null>(null);
+
+    // Hardening: Validate mock data on mount
+    React.useEffect(() => {
+        try {
+            MOCK_STENCILS.forEach(stencil => StencilSchema.parse(stencil));
+            console.log("[HARDENING] Insights Metadata Validated Successfully");
+        } catch (error) {
+            console.error("[HARDENING] Metadata Validation Failed:", error);
+            setValidationError("One or more analytical stencils failed validation.");
+        }
+    }, []);
+
+    if (validationError) {
+        return (
+            <div className="flex items-center justify-center h-full bg-slate-50">
+                <div className="p-8 bg-white border border-red-200 rounded-lg shadow-sm text-center">
+                    <h2 className="text-xl font-bold text-slate-900 mb-2">Service Temporarily Unavailable</h2>
+                    <p className="text-slate-600 mb-6">{validationError}</p>
+                    <button
+                        onClick={() => window.location.reload()}
+                        className="px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 transition-colors"
+                    >
+                        Retry Load
+                    </button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="flex h-full bg-slate-50/30 overflow-hidden">

@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { ModelCard } from "@/components/domain/model-card"
+import { ModelCard, AIModel } from "@/components/domain/model-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -23,6 +23,7 @@ import {
 
 
 export default function AIRegistryPage() {
+    const { isAdmin } = useAuth()
     const [showObservability, setShowObservability] = React.useState(false)
     const [isVerifying, setIsVerifying] = React.useState(false)
     const [auditResult, setAuditResult] = React.useState<ComplianceAuditResult | null>(null)
@@ -63,14 +64,16 @@ export default function AIRegistryPage() {
                     className="mb-3"
                 >
                     <div className="flex items-center gap-2">
-                        <Button
-                            variant={showObservability ? "default" : "outline"}
-                            onClick={() => setShowObservability(!showObservability)}
-                            className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm"
-                        >
-                            <LayoutDashboard className="h-4 w-4" />
-                            {showObservability ? "Registry View" : "Management View"}
-                        </Button>
+                        {isAdmin && (
+                            <Button
+                                variant={showObservability ? "default" : "outline"}
+                                onClick={() => setShowObservability(!showObservability)}
+                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm"
+                            >
+                                <LayoutDashboard className="h-4 w-4" />
+                                {showObservability ? "Registry View" : "Management View"}
+                            </Button>
+                        )}
                         <Button className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm">
                             <Plus className="h-4 w-4" />
                             Register Model
@@ -80,7 +83,7 @@ export default function AIRegistryPage() {
             </div>
 
             <div className="max-w-7xl mx-auto px-6 py-1">
-                {showObservability ? (
+                {showObservability && isAdmin ? (
                     <ManagementDashboard models={models} />
                 ) : (
                     <div className="flex h-full gap-6">

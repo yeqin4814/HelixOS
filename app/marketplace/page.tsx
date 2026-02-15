@@ -37,15 +37,15 @@ function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: st
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3, delay: index * 0.05 }}
-            className="group relative flex flex-col items-center justify-center gap-4 rounded-2xl glass p-8 transition-all hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer overflow-hidden h-full"
+            className="group relative flex flex-col items-center justify-center gap-3 rounded-2xl glass p-6 transition-all hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer overflow-hidden h-full"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="h-16 w-16 rounded-2xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:scale-110 group-hover:bg-primary group-hover:text-white group-hover:glow-primary transition-all duration-300">
-                <Icon className="h-8 w-8" />
+            <div className="h-12 w-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:scale-110 group-hover:bg-primary group-hover:text-white group-hover:glow-primary transition-all duration-300">
+                <Icon className="h-6 w-6" />
             </div>
             <div className="text-center relative z-10">
-                <h3 className="font-heading font-bold text-xl text-foreground tracking-tight">{title}</h3>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">{count} Resources</p>
+                <h3 className="font-heading font-bold text-lg text-foreground tracking-tight">{title}</h3>
+                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">{count} Resources</p>
             </div>
         </motion.div>
     )
@@ -64,34 +64,34 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="rounded-2xl glass p-6 shadow-sm h-full flex flex-col hover:shadow-xl transition-shadow"
+            className="rounded-2xl glass p-5 shadow-sm h-full flex flex-col hover:shadow-xl transition-shadow"
         >
-            <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary border border-primary/10">
-                    <Icon className="h-5 w-5" />
+            <div className="flex items-center gap-3 mb-4">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/10">
+                    <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="font-heading font-bold text-sm text-foreground uppercase tracking-widest">{title}</h3>
+                <h3 className="font-heading font-bold text-[11px] text-foreground uppercase tracking-widest">{title}</h3>
             </div>
-            <div className="space-y-4 flex-1">
+            <div className="space-y-3 flex-1">
                 {items.map((item, i) => (
                     <motion.div
                         key={i}
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.3, delay: (index * 0.1) + (i * 0.05) }}
-                        className="flex items-start gap-3 group cursor-pointer"
+                        className="flex items-start gap-2.5 group cursor-pointer"
                     >
-                        <div className="h-9 w-9 rounded-xl bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors border border-transparent group-hover:border-primary/20">
-                            <ChevronRight className="h-5 w-5" />
+                        <div className="h-7 w-7 rounded-lg bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors border border-transparent group-hover:border-primary/20">
+                            <ChevronRight className="h-4 w-4" />
                         </div>
                         <div className="pt-0.5">
-                            <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight">{item.label}</p>
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50 mt-1">{item.sub}</p>
+                            <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight">{item.label}</p>
+                            <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/50 mt-1">{item.sub}</p>
                         </div>
                     </motion.div>
                 ))}
             </div>
-            <div className="mt-6 pt-4 border-t border-border/40">
+            <div className="mt-4 pt-4 border-t border-border/40">
                 <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70">
                     Explore Directory →
                 </Button>
@@ -102,7 +102,7 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
 
 export default function MarketplacePage() {
     return (
-        <div className="flex flex-col gap-10 p-8 max-w-7xl mx-auto w-full">
+        <div className="flex flex-col gap-6 p-6 max-w-7xl mx-auto w-full">
 
             {/* Hero Search & Concierge */}
             <div className="relative">
@@ -111,14 +111,14 @@ export default function MarketplacePage() {
                 <div className="flex flex-col gap-6">
                     <div className="flex gap-4 items-stretch">
                         <div className="flex-1 relative">
-                            <div className="flex h-16 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
-                                <Search className="ml-6 h-6 w-6 text-muted-foreground/60" />
+                            <div className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
+                                <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
                                 <input
                                     type="text"
                                     placeholder="Search the Enterprise Data Catalog..."
-                                    className="flex-1 h-full bg-transparent border-0 px-6 text-lg font-medium focus:outline-none placeholder:text-muted-foreground/40"
+                                    className="flex-1 h-full bg-transparent border-0 px-5 text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
                                 />
-                                <div className="hidden md:flex h-full px-6 border-l border-border/50 items-center gap-2">
+                                <div className="hidden md:flex h-full px-5 border-l border-border/50 items-center gap-2">
                                     <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
                                         <span className="text-xs">⌘</span>K
                                     </kbd>
@@ -126,13 +126,13 @@ export default function MarketplacePage() {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-4 px-8 h-16 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
-                                <Zap className="h-5 w-5 fill-white" />
+                        <div className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
+                                <Zap className="h-4 w-4 fill-white" />
                             </div>
                             <div className="flex flex-col items-start leading-tight">
-                                <span className="text-[10px] font-bold uppercase tracking-widest opacity-80">Concierge</span>
-                                <span className="text-sm font-bold tracking-tight">Active Support</span>
+                                <span className="text-[9px] font-bold uppercase tracking-widest opacity-80">Concierge</span>
+                                <span className="text-xs font-bold tracking-tight">Active Support</span>
                             </div>
                         </div>
                     </div>
@@ -144,13 +144,13 @@ export default function MarketplacePage() {
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-3 mb-6"
+                    className="flex items-center gap-3 mb-4"
                 >
-                    <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Library Topics</h2>
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Library Topics</h2>
                     <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
                 </motion.div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                     <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" index={0} />
                     <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" index={1} />
                     <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" index={2} />

@@ -88,7 +88,7 @@ export default function PoliciesPage() {
             </div>
 
             {/* Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 min-h-[400px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 min-h-[400px]">
                 {filteredPolicies.length > 0 ? (
                     filteredPolicies.map((policy, idx) => (
                         <PolicyCard key={policy.id} policy={policy} index={idx} />

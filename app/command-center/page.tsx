@@ -17,9 +17,9 @@ export default function CommandCenterPage() {
     const { issues } = useMarketplace()
 
     return (
-        <div className="space-y-4 w-full animate-in fade-in duration-700">
+        <div className="grid gap-4 w-full animate-in fade-in duration-700 pb-10">
             {/* KPI Row */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                 <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={Activity} />
                 <KPICard index={1} title="Risk Assets" value="12" trend="-3" trendUp={true} icon={AlertTriangle} />
                 <KPICard index={2} title="SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={CheckCircle2} />
@@ -27,21 +27,21 @@ export default function CommandCenterPage() {
             </div>
 
             {/* Main Content Grid */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-7">
                 {/* Risk Heatmap (Left 4 cols) */}
                 <motion.div
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, delay: 0.4 }}
-                    className="col-span-4 h-[450px] rounded-2xl glass border-border/50 p-4 shadow-sm overflow-hidden"
+                    className="col-span-4 h-[400px] rounded-2xl glass border-border/50 p-4 shadow-sm overflow-hidden"
                 >
-                    <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-heading font-bold text-lg tracking-tight uppercase text-muted-foreground/60">Risk Distribution Topology</h3>
-                        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-background/50 border text-[10px] font-bold uppercase tracking-widest text-primary">
+                    <div className="flex items-center justify-between mb-3">
+                        <h3 className="font-heading font-bold text-sm tracking-tight uppercase text-muted-foreground/60 italic">Risk Distribution Topology</h3>
+                        <div className="flex items-center gap-2 px-2 py-0.5 rounded-full bg-background/50 border text-[9px] font-bold uppercase tracking-widest text-primary">
                             Visual Matrix
                         </div>
                     </div>
-                    <div className="h-full pb-10">
+                    <div className="h-full pb-8">
                         <RiskHeatmap />
                     </div>
                 </motion.div>
@@ -51,7 +51,7 @@ export default function CommandCenterPage() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.5 }}
-                    className="col-span-3 h-[450px] rounded-2xl glass border-border/50 p-4 shadow-sm flex flex-col overflow-hidden"
+                    className="col-span-3 h-[400px] rounded-2xl glass border-border/50 p-4 shadow-sm flex flex-col overflow-hidden"
                 >
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-3">

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { ComparisonGrid } from "@/components/domain/marketplace/comparison-grid"
 import { ComparisonHeader } from "@/components/domain/marketplace/comparison-header"
 import { SourceSelector } from "@/components/domain/marketplace/source-selector"
@@ -10,6 +10,7 @@ import { useSourceSelection } from "@/lib/hooks/use-source-selection"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { FileDown, Sparkles } from "lucide-react"
+import { ComparisonSourceSchema } from "@/lib/validations/marketplace"
 
 /**
  * DataComparisonPage (DIP/SRP)
@@ -17,13 +18,43 @@ import { FileDown, Sparkles } from "lucide-react"
  */
 export default function DataComparisonPage() {
     const [selectedUseCase, setSelectedUseCase] = useState("General")
+    const [isDataValid, setIsDataValid] = useState(true)
 
-    // Dependency Injection: Injecting sources into the hook
+    // Hardening: Proactive Validation of Comparison Sources
+    useEffect(() => {
+        try {
+            COMPARISON_SOURCES.forEach(source => ComparisonSourceSchema.parse(source))
+            console.log("[HARDENING] Comparison Sources Validated")
+        } catch (error) {
+            console.error("[HARDENING] Comparison Source Validation Failed:", error)
+            setIsDataValid(false)
+        }
+    }, [])
+
     const {
         selectedSourceIds,
         selectedSources,
         toggleSource
     } = useSourceSelection(COMPARISON_SOURCES)
+
+    if (!isDataValid) {
+        return (
+            <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-8">
+                <div className="max-w-md w-full p-8 bg-background border border-destructive/20 rounded-xl shadow-2xl text-center space-y-4">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-destructive/10 text-destructive mb-2">
+                        <Sparkles className="h-6 w-6" />
+                    </div>
+                    <h2 className="text-xl font-bold tracking-tight">Configuration Error</h2>
+                    <p className="text-muted-foreground text-sm">
+                        The data comparison service is currently unavailable due to a configuration mismatch. Our team has been notified.
+                    </p>
+                    <Button onClick={() => window.location.reload()} variant="outline" className="w-full">
+                        Retry Connection
+                    </Button>
+                </div>
+            </div>
+        )
+    }
 
     return (
         <div className="flex flex-col min-h-[calc(100vh-4rem)] bg-background">

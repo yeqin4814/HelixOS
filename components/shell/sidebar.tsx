@@ -66,7 +66,7 @@ export function Sidebar() {
             </div>
 
             {/* Navigation Section */}
-            <nav className="flex-1 space-y-1 px-3 py-6 overflow-y-auto no-scrollbar">
+            <nav className="flex-1 space-y-0.5 px-3 py-4 overflow-y-auto no-scrollbar">
                 {navItems.map((item) => {
                     const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
                     const Icon = item.icon
@@ -75,7 +75,7 @@ export function Sidebar() {
                             key={item.href}
                             href={item.href}
                             className={cn(
-                                "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
+                                "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200",
                                 isActive
                                     ? "bg-primary text-white shadow-lg shadow-primary/20 glow-primary"
                                     : "hover:bg-white/5 text-muted-foreground hover:text-white"

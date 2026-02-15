@@ -29,14 +29,13 @@ const getOllamaProvider = () => {
     let activeBaseUrl = (process.env.OLLAMA_BASE_URL || 'https://clinivisa.com/v1').trim();
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
-    const ollama = createOpenAI({
+    const clinivisa = createOpenAICompatible({
         name: 'clinivisa',
         baseURL: activeBaseUrl,
-        apiKey: 'ollama',
         headers: { Authorization: 'Bearer ollama' }
     });
     const modelName = (process.env.OLLAMA_MODEL || 'qwen3-coder-next:latest').trim() || 'qwen3-coder-next:latest';
-    return ollama(modelName);
+    return clinivisa(modelName);
 };
 
 // Strategy Map for Models (DIP/OCP)
