@@ -1,4 +1,4 @@
-"use client"
+import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -30,48 +30,70 @@ const getStatusBadge = (status: QualityRule["status"]) => {
 }
 
 export function QualityRuleList({ rules }: { rules: QualityRule[] }) {
+    const [runningRuleId, setRunningRuleId] = useState<string | null>(null)
+
+    const handleRun = (id: string) => {
+        setRunningRuleId(id)
+        setTimeout(() => setRunningRuleId(null), 2000) // Mock run delay
+    }
+
     return (
-        <div className="rounded-xl border border-border bg-card shadow-sm">
-            <div className="p-6 border-b border-border flex justify-between items-center">
-                <div>
-                    <h3 className="font-heading font-semibold text-lg">Quality Rules</h3>
-                    <p className="text-sm text-muted-foreground">Automated checks configured by the Quality Agent.</p>
-                </div>
+        <div className="flex flex-col gap-4">
+            <div className="flex justify-between items-center pb-2">
                 <div className="flex gap-2">
-                    <Button variant="outline">Schedule Run</Button>
-                    <Button>New Rule</Button>
+                    <Button variant="outline" size="sm">Schedule Run</Button>
+                    <Button size="sm">New Rule</Button>
                 </div>
             </div>
-            <div className="divide-y divide-border">
-                {rules.map((rule) => (
-                    <div key={rule.id} className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors">
-                        <div className="flex items-center gap-4 flex-1">
-                            <Checkbox />
-                            <div>
-                                <div className="flex items-center gap-2 mb-1">
-                                    <h4 className="font-medium text-foreground">{rule.name}</h4>
-                                    {getStatusBadge(rule.status)}
-                                </div>
-                                <p className="text-sm text-muted-foreground">Asset: <span className="font-medium text-foreground/80">{rule.assetName}</span> • Type: {rule.type}</p>
-                            </div>
-                        </div>
-
-                        <div className="flex items-center gap-6">
-                            <div className="text-right">
-                                <div className="text-sm font-medium">Score: {rule.score}%</div>
-                                <div className="text-xs text-muted-foreground">Threshold: {rule.threshold}%</div>
-                            </div>
-                            <div className="text-right w-24">
-                                <div className="text-xs text-muted-foreground">Last Run</div>
-                                <div className="text-sm font-medium">{rule.lastRun}</div>
-                            </div>
-                            <Button variant="ghost" size="sm" className="h-8 gap-2 text-primary">
-                                <PlayCircle className="h-4 w-4" />
-                                Run
-                            </Button>
-                        </div>
+            <div className="divide-y divide-border border-t border-border">
+                {rules.length === 0 ? (
+                    <div className="p-8 text-center text-muted-foreground">
+                        <p>No quality rules configured.</p>
+                        <Button variant="link" className="mt-2">Create your first rule</Button>
                     </div>
-                ))}
+                ) : (
+                    rules.map((rule) => (
+                        <div key={rule.id} className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors">
+                            <div className="flex items-center gap-4 flex-1">
+                                <Checkbox />
+                                <div>
+                                    <div className="flex items-center gap-2 mb-1">
+                                        <h4 className="font-medium text-foreground">{rule.name}</h4>
+                                        {getStatusBadge(rule.status)}
+                                    </div>
+                                    <p className="text-sm text-muted-foreground">Asset: <span className="font-medium text-foreground/80">{rule.assetName}</span> • Type: {rule.type}</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-6">
+                                <div className="text-right">
+                                    <div className="text-sm font-medium">Score: {rule.score}%</div>
+                                    <div className="text-xs text-muted-foreground">Threshold: {rule.threshold}%</div>
+                                </div>
+                                <div className="text-right w-24">
+                                    <div className="text-xs text-muted-foreground">Last Run</div>
+                                    <div className="text-sm font-medium">{rule.lastRun}</div>
+                                </div>
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 gap-2 text-primary w-20"
+                                    onClick={() => handleRun(rule.id)}
+                                    disabled={runningRuleId === rule.id}
+                                >
+                                    {runningRuleId === rule.id ? (
+                                        <span className="animate-pulse">...</span>
+                                    ) : (
+                                        <>
+                                            <PlayCircle className="h-4 w-4" />
+                                            Run
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
+                        </div>
+                    ))
+                )}
             </div>
         </div>
     )

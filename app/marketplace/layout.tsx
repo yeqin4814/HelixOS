@@ -1,5 +1,5 @@
-import { MarketplaceNav } from "@/components/domain/marketplace/marketplace-nav"
 
+import { MarketplaceNav } from "@/components/domain/marketplace/marketplace-nav"
 export default function MarketplaceLayout({
     children,
 }: {
@@ -14,3 +14,4 @@ export default function MarketplaceLayout({
         </div>
     )
 }
+

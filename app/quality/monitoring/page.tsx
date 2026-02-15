@@ -1,65 +1,41 @@
 "use client"
 
-import React from "react"
-import { KPICard } from "@/components/domain/kpi-card"
-import { Activity, Clock, Zap, BarChart2, ShieldAlert } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { QualityRuleList } from "@/components/domain/quality-rule-list"
+import { FacetedFilter } from "@/components/domain/faceted-filter"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
 
-export default function MonitoringPage() {
+import { MOCK_RULES } from "@/lib/data/mock-quality-data"
+
+export default function ContinuousMonitoringPage() {
     return (
-        <div className="flex flex-col gap-8">
-            <Alert className="border-blue-500/50 bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                <ShieldAlert className="h-4 w-4" />
-                <AlertTitle>Active Monitoring Enabled</AlertTitle>
-                <AlertDescription>
-                    Continuous observability agents are tracking 1,248 critical data elements.
-                </AlertDescription>
-            </Alert>
-
-            <div className="grid gap-4 md:grid-cols-4">
-                <KPICard
-                    title="Pipeline Freshness"
-                    value="99.2%"
-                    trend="+0.4%"
-                    trendUp={true}
-                    icon={Clock}
-                />
-                <KPICard
-                    title="Ingestion Latency"
-                    value="12m"
-                    trend="-2m"
-                    trendUp={true}
-                    icon={Zap}
-                />
-                <KPICard
-                    title="Data Drift Index"
-                    value="0.12"
-                    trend="-0.02"
-                    trendUp={true}
-                    icon={BarChart2}
-                />
-                <KPICard
-                    title="SLA Compliance"
-                    value="99.8%"
-                    trend="+0.1%"
-                    trendUp={true}
-                    icon={Activity}
-                />
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-                    <h3 className="text-lg font-semibold mb-4">Clinical Trial Data Latency</h3>
-                    <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-border bg-muted/50">
-                        <p className="text-sm text-muted-foreground italic">Real-time latency trend visualization</p>
-                    </div>
+        <div className="flex gap-6 h-[calc(100vh-12rem)] overflow-hidden">
+            <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4 space-y-6">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input placeholder="Search rules..." className="pl-9" />
                 </div>
-                <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-                    <h3 className="text-lg font-semibold mb-4">Patient Enrollment Drift</h3>
-                    <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-border bg-muted/50">
-                        <p className="text-sm text-muted-foreground italic">Statistical distribution shift visualization</p>
-                    </div>
-                </div>
+                <FacetedFilter
+                    title="Status"
+                    options={[
+                        { label: "Pass", value: "pass", count: 120 },
+                        { label: "Warning", value: "warning", count: 15 },
+                        { label: "Fail", value: "fail", count: 7 },
+                    ]}
+                />
+                <FacetedFilter
+                    title="Rule Type"
+                    options={[
+                        { label: "Completeness", value: "completeness", count: 45 },
+                        { label: "Validity", value: "validity", count: 30 },
+                        { label: "Accuracy", value: "accuracy", count: 25 },
+                        { label: "Timeliness", value: "timeliness", count: 42 },
+                    ]}
+                />
+            </aside>
+
+            <div className="flex-1 overflow-y-auto pb-10">
+                <QualityRuleList rules={MOCK_RULES} />
             </div>
         </div>
     )

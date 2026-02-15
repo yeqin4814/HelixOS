@@ -8,7 +8,7 @@ export function AgentControlTab() {
     return (
         <div className="flex flex-col h-[calc(100vh-12rem)] rounded-xl border border-border bg-background overflow-hidden shadow-sm">
             <StatusHeader />
-            <div className="flex flex-1 overflow-hidden">
+            <div className="flex flex-1 overflow-hidden min-w-0">
                 <AgentSidebar />
                 <MissionQueue />
             </div>

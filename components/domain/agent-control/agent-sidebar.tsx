@@ -19,9 +19,9 @@ export function AgentSidebar() {
                     <span className="text-primary">›</span> CDO AGENTS <span className="ml-auto bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground">5</span>
                 </h2>
                 <div className="flex gap-1">
-                    <Button size="sm" variant="secondary" className="h-7 text-[10px] flex-1">ALL</Button>
-                    <Button size="sm" variant="ghost" className="h-7 text-[10px] flex-1">WORKING</Button>
-                    <Button size="sm" variant="ghost" className="h-7 text-[10px] flex-1">STANDBY</Button>
+                    <Button size="sm" variant="secondary" className="h-7 text-[10px] flex-1 focus-visible:ring-offset-1">ALL</Button>
+                    <Button size="sm" variant="ghost" className="h-7 text-[10px] flex-1 focus-visible:ring-offset-1">WORKING</Button>
+                    <Button size="sm" variant="ghost" className="h-7 text-[10px] flex-1 focus-visible:ring-offset-1">STANDBY</Button>
                 </div>
             </div>
 
@@ -30,7 +30,7 @@ export function AgentSidebar() {
                     <div key={agent.id} className="group flex items-center gap-3 p-3 rounded-md hover:bg-muted/50 cursor-pointer transition-colors border border-transparent hover:border-border">
                         <div className="relative">
                             <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
-                                <agent.icon className={`h-4 w-4 ${agent.color}`} />
+                                <agent.icon aria-hidden="true" className={`h-4 w-4 ${agent.color}`} />
                             </div>
                             <div className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card ${agent.status === "WORKING" ? "bg-emerald-500" : "bg-muted-foreground"}`} />
                         </div>
@@ -49,7 +49,7 @@ export function AgentSidebar() {
 
                 <div className="p-2 mt-2">
                     <Button variant="outline" className="w-full justify-start gap-2 h-9 text-xs">
-                        <Zap className="h-3 w-3" />
+                        <Zap aria-hidden="true" className="h-3 w-3" />
                         Connect to Agent Network
                     </Button>
                 </div>

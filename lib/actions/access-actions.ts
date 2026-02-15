@@ -1,0 +1,68 @@
+"use server"
+
+import { SQLiteAccessRepository } from "../adapters/repositories/sqlite-access-repository"
+import { AccessAgentAdapter } from "../agents/access-agent"
+import { ProcessAccessRequestUseCase } from "../use-cases/process-access-request"
+import { AccessRequest } from "../agents/access-agent"
+
+import { revalidatePath } from "next/cache"
+
+/**
+ * Server Action to evaluate access requests.
+ * Uses Clean Architecture UseCase for orchestration.
+ */
+export async function evaluateAccessRequestAction(request: AccessRequest) {
+    console.log("[SERVER ACTION] Processing request:", request.assetId);
+
+    const repository = new SQLiteAccessRepository();
+    const evaluator = new AccessAgentAdapter();
+    const useCase = new ProcessAccessRequestUseCase(repository, evaluator);
+
+    const result = await useCase.execute(request);
+
+    revalidatePath('/command-center')
+    revalidatePath('/marketplace')
+
+    return result;
+}
+
+export async function getRequestsAction() {
+    const repository = new SQLiteAccessRepository();
+    return await repository.findAll();
+}
+
+export async function updateRequestStatusAction(
+    requestId: string,
+    status: "APPROVED" | "REJECTED" | "ESCALATED",
+    reasoning?: string[],
+    issueId?: string
+) {
+    console.log(`[SERVER ACTION] Updating request ${requestId} to ${status}`);
+
+    try {
+        const repository = new SQLiteAccessRepository();
+        const request = await repository.findById(requestId);
+
+        if (!request) throw new Error("Request not found");
+
+        request.applyDecision({
+            status,
+            reasoning: reasoning || [],
+            riskScore: 0 // Placeholder or preserve existing
+        });
+
+        // Manual override from UI
+        if (issueId) {
+            // Internal hack for UI issued sync
+        }
+
+        await repository.update(request);
+
+        revalidatePath('/command-center')
+        revalidatePath('/marketplace')
+        return { success: true }
+    } catch (error) {
+        console.error("[SERVER ACTION] Failed to update request status:", error)
+        return { success: false, error }
+    }
+}

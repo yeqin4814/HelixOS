@@ -2,113 +2,139 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Store, ShieldCheck, Activity, Settings, Hexagon, BrainCircuit } from "lucide-react"
-import { cn } from "@/lib/utils"
-import Image from "next/image"
-
-
-
+import { motion, AnimatePresence } from "framer-motion"
+import {
+    LayoutDashboard,
+    ShoppingCart,
+    ShieldCheck,
+    Activity,
+    Box,
+    UserCircle,
+    ChevronLeft,
+    ChevronRight,
+    Settings,
+    LogOut,
+    Bell,
+    Layers,
+    Database,
+    Cpu,
+    Target
+} from "lucide-react"
 import { useAuth } from "@/components/auth-context"
-import { filterNavigation, NavigationItem } from "./sidebar-logic"
+import { useSidebar } from "./sidebar-context"
+import { cn } from "@/lib/utils"
+
+import { NAVIGATION_ITEMS } from "./sidebar-config"
+import { filterNavigation } from "./sidebar-logic"
+import pkg from "../../package.json"
 
 export function Sidebar() {
     const pathname = usePathname()
-    const { isBusinessUser } = useAuth()
+    const { isBusinessUser, isAdmin, logout, user } = useAuth()
+    const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
 
-    const navigation: NavigationItem[] = [
-        { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true },
-        { name: "Marketplace", href: "/marketplace", icon: Store, restricted: false },
-        { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true },
-        { name: "Quality Center", href: "/quality", icon: Activity, restricted: true },
-        { name: "AI Registry", href: "/ai-registry", icon: BrainCircuit, restricted: false },
-    ]
-
-    const filteredNav = filterNavigation(navigation, isBusinessUser)
+    // Use centralized filtered navigation logic
+    const navItems = filterNavigation(NAVIGATION_ITEMS, isBusinessUser)
 
     return (
         <aside className={cn(
-            "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r transition-all duration-300 ease-in-out",
-            // Management / Default Theme
-            !isBusinessUser && "bg-sidebar border-sidebar-border text-sidebar-foreground",
-            // Business User Theme (Novartis Blue)
-            isBusinessUser && "bg-[#006A9E] border-[#005a87] text-white"
+            "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-300 ease-in-out",
+            "backdrop-blur-xl border-white/10 shadow-2xl",
+            isCollapsed ? "w-16" : "w-64",
+            isMobile && isCollapsed && "-translate-x-full",
+            isAdmin ? "bg-slate-950/90 text-slate-200" : "bg-[#004A70]/95 text-white"
         )}>
-            {/* Brand Header */}
             <div className={cn(
-                "flex h-16 items-center gap-3 border-b px-6 font-heading text-lg font-bold tracking-tight transition-colors",
-                isBusinessUser ? "border-blue-900/30 text-white" : "border-sidebar-border text-sidebar-primary-foreground"
+                "flex h-20 items-center border-b border-white/5 transition-all duration-300",
+                isCollapsed ? "justify-center px-0" : "px-4"
             )}>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
-                    <Image
-                        src="/zs-logo.svg"
-                        alt="ZS"
-                        width={24}
-                        height={24}
-                        className="h-full w-full object-contain"
-                    />
-                </div>
-                <div className="flex flex-col leading-none">
-                    <span>Helix OS</span>
+                <div className="flex items-center gap-3 overflow-hidden">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-lg shadow-primary/20 p-1.5 overflow-hidden transition-transform duration-300">
+                        <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
+                    </div>
+                    {!isCollapsed && (
+                        <motion.div
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            className="flex flex-col"
+                        >
+                            <span className="font-heading font-black tracking-tighter text-lg leading-none">HELIX OS</span>
+                            <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-primary/80 mt-1">Unified Data AI Platform</span>
+                        </motion.div>
+                    )}
                 </div>
             </div>
 
-            {/* Navigation Links */}
-            <nav className="flex-1 space-y-1 px-3 py-4">
-                {filteredNav.map((item) => {
-                    const isActive = pathname.startsWith(item.href)
-
-                    // Dynamic classes based on persona
-                    const businessActiveClasses = "bg-white/10 text-white shadow-sm ring-1 ring-white/20"
-                    const businessInactiveClasses = "text-white/70 hover:bg-white/5 hover:text-white"
-
-                    const defaultActiveClasses = "bg-sidebar-accent text-sidebar-accent-foreground"
-                    const defaultInactiveClasses = "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-
+            {/* Navigation Section */}
+            <nav className="flex-1 space-y-1 px-3 py-6 overflow-y-auto no-scrollbar">
+                {navItems.map((item) => {
+                    const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
+                    const Icon = item.icon
                     return (
                         <Link
-                            key={item.name}
+                            key={item.href}
                             href={item.href}
                             className={cn(
-                                "group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-all duration-200",
-                                isBusinessUser
-                                    ? (isActive ? businessActiveClasses : businessInactiveClasses)
-                                    : (isActive ? defaultActiveClasses : defaultInactiveClasses)
+                                "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200",
+                                isActive
+                                    ? "bg-primary text-white shadow-lg shadow-primary/20 glow-primary"
+                                    : "hover:bg-white/5 text-muted-foreground hover:text-white"
                             )}
                         >
-                            <item.icon
-                                className={cn(
-                                    "h-5 w-5 shrink-0 transition-colors",
-                                    isBusinessUser
-                                        ? (isActive ? "text-white" : "text-white/50 group-hover:text-white")
-                                        : (isActive ? "text-sidebar-primary" : "text-sidebar-foreground/50 group-hover:text-sidebar-foreground")
-                                )}
-                            />
-                            {item.name}
+                            <Icon className={cn("h-5 w-5 shrink-0 transition-transform", !isActive && "group-hover:scale-110")} />
+                            {!isCollapsed && (
+                                <span className="text-sm font-bold tracking-tight">{item.name}</span>
+                            )}
+                            {isActive && !isCollapsed && (
+                                <motion.div
+                                    layoutId="active-pill"
+                                    className="absolute right-2 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_white]"
+                                />
+                            )}
                         </Link>
                     )
                 })}
             </nav>
 
-            {/* Footer / Settings */}
-            <div className={cn(
-                "border-t p-4 transition-colors",
-                isBusinessUser ? "border-white/10" : "border-sidebar-border"
-            )}>
-                <button className={cn(
-                    "group flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                    isBusinessUser
-                        ? "text-white/70 hover:bg-white/5 hover:text-white"
-                        : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+            {/* User / Footer Section */}
+            <div className="mt-auto border-t border-white/5 p-3">
+                <div className={cn(
+                    "flex items-center gap-3 rounded-2xl p-2 transition-all",
+                    !isCollapsed && "bg-white/5 border border-white/5"
                 )}>
-                    <Settings className={cn(
-                        "h-5 w-5 transition-colors",
-                        isBusinessUser
-                            ? "text-white/50 group-hover:text-white"
-                            : "text-sidebar-foreground/50 group-hover:text-sidebar-foreground"
-                    )} />
-                    Settings
-                </button>
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-white/10 text-slate-400">
+                        <UserCircle className="h-6 w-6" />
+                    </div>
+                    {!isCollapsed && (
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                            <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin ? "Governance Lead" : "Commercial Lead")}</span>
+                            <span className="truncate text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{isAdmin ? "Management" : "Business"}</span>
+                        </div>
+                    )}
+                    {!isCollapsed && (
+                        <button
+                            onClick={logout}
+                            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-500 hover:text-white transition-colors"
+                        >
+                            <LogOut className="h-4 w-4" />
+                        </button>
+                    )}
+                </div>
+                {!isCollapsed && (
+                    <div className="mt-2 px-2 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold text-white/20">
+                        <span>Helix OS</span>
+                        <span>v{pkg.version}</span>
+                    </div>
+                )}
             </div>
+
+            {/* Collapse Toggle */}
+            <button
+                onClick={toggleSidebar}
+                className="absolute -right-3 top-[68px] flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 border border-white/10 text-slate-400 hover:text-white hover:border-primary/50 transition-all shadow-xl z-[60]"
+            >
+                {isCollapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronLeft className="h-3 w-3" />}
+            </button>
         </aside>
     )
 }

@@ -1,92 +1,34 @@
 "use client"
 
-import React from "react"
-import { KPICard } from "@/components/domain/kpi-card"
-import { CheckCircle2, ShieldCheck, Award, Filter, Search } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
+import { Card } from "@/components/ui/card"
+import { Settings2, BookOpen, ShieldCheck } from "lucide-react"
 
 export default function QualityManagementPage() {
     return (
-        <div className="flex flex-col gap-8">
-            <div className="grid gap-4 md:grid-cols-4">
-                <KPICard
-                    title="Trust Score Index"
-                    value="94.2"
-                    trend="+2.1"
-                    trendUp={true}
-                    icon={CheckCircle2}
-                />
-                <KPICard
-                    title="Certified Assets"
-                    value="842"
-                    trend="+12"
-                    trendUp={true}
-                    icon={Award}
-                />
-                <KPICard
-                    title="Validation Rules"
-                    value="2.4k"
-                    icon={ShieldCheck}
-                />
-                <KPICard
-                    title="Auto-Remediated"
-                    value="128"
-                    trend="+14"
-                    trendUp={true}
-                    icon={Filter}
-                />
-            </div>
-
-            <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-bold">Certified Assets (Gold Tier)</h2>
-                    <div className="flex items-center gap-2">
-                        <div className="relative w-64">
-                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input placeholder="Search certified assets..." className="pl-9 h-9" />
-                        </div>
-                    </div>
+        <div className="grid gap-6 md:grid-cols-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <Card className="p-6 cursor-pointer hover:border-primary transition-colors group">
+                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Settings2 className="h-6 w-6 text-primary" />
                 </div>
+                <h3 className="font-semibold text-lg mb-2">Rule Configuration</h3>
+                <p className="text-muted-foreground text-sm">Create and edit data quality rules, set thresholds, and assign owners.</p>
+            </Card>
 
-                <div className="rounded-xl border border-border bg-card overflow-hidden">
-                    <table className="w-full text-sm">
-                        <thead className="bg-muted/50 border-b">
-                            <tr>
-                                <th className="text-left p-4 font-medium">Asset Name</th>
-                                <th className="text-left p-4 font-medium">Trust Score</th>
-                                <th className="text-left p-4 font-medium">Certification Date</th>
-                                <th className="text-left p-4 font-medium">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                            {[
-                                { name: "OBU Oncology Clinical Data", score: 98.4, date: "2024-02-01", status: "Certified" },
-                                { name: "US Claims Global Feed", score: 96.2, date: "2024-02-05", status: "Certified" },
-                                { name: "HCP Universe Master", score: 89.1, date: "2024-01-28", status: "Validation Pending" },
-                            ].map((asset) => (
-                                <tr key={asset.name} className="hover:bg-muted/30 transition-colors">
-                                    <td className="p-4 font-medium">{asset.name}</td>
-                                    <td className="p-4">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-16 h-1.5 bg-muted rounded-full overflow-hidden">
-                                                <div className="h-full bg-primary" style={{ width: `${asset.score}%` }} />
-                                            </div>
-                                            <span>{asset.score}</span>
-                                        </div>
-                                    </td>
-                                    <td className="p-4 text-muted-foreground">{asset.date}</td>
-                                    <td className="p-4">
-                                        <Badge variant={asset.status === "Certified" ? "default" : "secondary"}>
-                                            {asset.status}
-                                        </Badge>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+            <Card className="p-6 cursor-pointer hover:border-primary transition-colors group">
+                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <BookOpen className="h-6 w-6 text-primary" />
                 </div>
-            </div>
+                <h3 className="font-semibold text-lg mb-2">Quality Standards</h3>
+                <p className="text-muted-foreground text-sm">Define organizational data quality standards and policies.</p>
+            </Card>
+
+            <Card className="p-6 cursor-pointer hover:border-primary transition-colors group">
+                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <ShieldCheck className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">Remediation Workflows</h3>
+                <p className="text-muted-foreground text-sm">Configure automated remediation workflows for common quality issues.</p>
+            </Card>
         </div>
     )
 }

@@ -5,11 +5,11 @@ test('Policy Center Loads Policies and Filters', async ({ page }) => {
 
     await expect(page.getByRole('heading', { name: 'Policy Center' })).toBeVisible();
 
-    // Check Mock Polices
-    await expect(page.getByText('Global Data Retention Standard')).toBeVisible();
-    await expect(page.getByText('EU AI Act Compliance Framework')).toBeVisible();
+    // Check current Mock Policies (updated from legacy names)
+    await expect(page.getByText('PII Masking Standard')).toBeVisible();
+    await expect(page.getByText('Clinical Data Ingestion SLA')).toBeVisible();
 
-    // Check Status Badges
-    await expect(page.getByText('Active').first()).toBeVisible();
-    await expect(page.getByText('Draft').first()).toBeVisible();
+    // Check Enforcement Types (replaces old Active/Draft status badges)
+    await expect(page.getByText('Automated').first()).toBeVisible();
+    await expect(page.getByText('Manual').first()).toBeVisible();
 });

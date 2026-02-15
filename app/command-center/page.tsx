@@ -1,93 +1,129 @@
+"use client"
+
+import { motion } from "framer-motion"
 import { KPICard } from "@/components/domain/kpi-card"
 import { RiskHeatmap } from "@/components/domain/risk-heatmap"
 import { AgentControlTab } from "@/components/domain/agent-control/agent-control-tab"
 import { RequestsTab } from "@/components/domain/command-center/requests-tab"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Activity, AlertTriangle, CheckCircle2, DollarSign } from "lucide-react"
+import { Activity, AlertTriangle, CheckCircle2, DollarSign, Bell, LayoutDashboard, ChevronRight } from "lucide-react"
 import { PolicyScoreCard } from "@/components/domain/command-center/policy-score-card"
 import { BusinessValueCard } from "@/components/domain/command-center/business-value-card"
+import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { cn } from "@/lib/utils"
+import { PageHeader } from "@/components/ui/page-header"
 
 export default function CommandCenterPage() {
-    return (
-        <div className="space-y-6 animate-in fade-in duration-500">
-            <div className="flex items-center justify-end">
-                <div className="flex gap-2">
-                    <select className="h-9 rounded-md border border-input bg-background px-3 text-sm shadow-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                        <option>Last 30 Days</option>
-                        <option>Last Quarter</option>
-                        <option>Year to Date</option>
-                    </select>
-                    <button className="h-9 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90">
-                        Export Report
-                    </button>
-                </div>
-            </div>
+    const { issues } = useMarketplace()
 
+    return (
+        <div className="space-y-4 w-full animate-in fade-in duration-700">
             {/* KPI Row */}
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: "0ms" }}>
-                    <KPICard title="Overall Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={Activity} />
-                </div>
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: "100ms" }}>
-                    <KPICard title="Critical Risk Assets" value="12" trend="-3" trendUp={true} icon={AlertTriangle} />
-                </div>
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: "200ms" }}>
-                    <KPICard title="Access SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={CheckCircle2} />
-                </div>
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both" style={{ animationDelay: "300ms" }}>
-                    <KPICard title="Est. Value Realized" value="$4.2M" trend="+12%" trendUp={true} icon={DollarSign} />
-                </div>
+                <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={Activity} />
+                <KPICard index={1} title="Risk Assets" value="12" trend="-3" trendUp={true} icon={AlertTriangle} />
+                <KPICard index={2} title="SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={CheckCircle2} />
+                <KPICard index={3} title="Value Built" value="$4.2M" trend="+12%" trendUp={true} icon={DollarSign} />
             </div>
 
             {/* Main Content Grid */}
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
                 {/* Risk Heatmap (Left 4 cols) */}
-                <div className="col-span-4 h-[400px] animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both" style={{ animationDelay: "400ms" }}>
-                    <RiskHeatmap />
-                </div>
-
-                {/* Action/Feed (Right 3 cols) */}
-                <div className="col-span-3 h-[400px] rounded-xl border border-border bg-card p-6 shadow-sm overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both" style={{ animationDelay: "500ms" }}>
-                    <h3 className="font-heading font-semibold text-card-foreground mb-4 flex items-center gap-2">
-                        Urgent Actions
-                        <span className="flex h-2 w-2 rounded-full bg-destructive animate-pulse" />
-                    </h3>
-                    <div className="space-y-3">
-                        <div className="group flex items-start gap-3 p-3 rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 transition-all hover:shadow-sm hover:translate-x-1 cursor-pointer">
-                            <AlertTriangle className="h-5 w-5 text-destructive mt-0.5 group-hover:scale-110 transition-transform" />
-                            <div>
-                                <h4 className="text-sm font-medium text-destructive group-hover:underline decoration-destructive/30 underline-offset-4">Policy Breach Detected</h4>
-                                <p className="text-xs text-muted-foreground mt-0.5">Europe Commercial dataset contains unmasked PHI.</p>
-                            </div>
-                        </div>
-
-                        <div className="group flex items-start gap-3 p-3 rounded-lg bg-background border border-border hover:bg-muted/50 transition-all hover:shadow-sm hover:translate-x-1 cursor-pointer">
-                            <Activity className="h-5 w-5 text-primary mt-0.5 group-hover:scale-110 transition-transform" />
-                            <div>
-                                <h4 className="text-sm font-medium text-foreground">Quality Drop: Claims Data</h4>
-                                <p className="text-xs text-muted-foreground mt-0.5">Null values in 'patient_id' exceeded 5% threshold.</p>
-                            </div>
-                        </div>
-
-                        <div className="group flex items-start gap-3 p-3 rounded-lg bg-background border border-border hover:bg-muted/50 transition-all hover:shadow-sm hover:translate-x-1 cursor-pointer">
-                            <CheckCircle2 className="h-5 w-5 text-emerald-500 mt-0.5 group-hover:scale-110 transition-transform" />
-                            <div>
-                                <h4 className="text-sm font-medium text-foreground">Access Approved: R&D Team</h4>
-                                <p className="text-xs text-muted-foreground mt-0.5">Oncology Trials Data access granted by Data Steward.</p>
-                            </div>
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.4 }}
+                    className="col-span-4 h-[450px] rounded-2xl glass border-border/50 p-4 shadow-sm overflow-hidden"
+                >
+                    <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-heading font-bold text-lg tracking-tight uppercase text-muted-foreground/60">Risk Distribution Topology</h3>
+                        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-background/50 border text-[10px] font-bold uppercase tracking-widest text-primary">
+                            Visual Matrix
                         </div>
                     </div>
-                </div>
+                    <div className="h-full pb-10">
+                        <RiskHeatmap />
+                    </div>
+                </motion.div>
+
+                {/* Urgent Actions (Right 3 cols) */}
+                <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                    className="col-span-3 h-[450px] rounded-2xl glass border-border/50 p-4 shadow-sm flex flex-col overflow-hidden"
+                >
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 rounded-lg bg-destructive/10 text-destructive">
+                                <Bell className="h-5 w-5" />
+                            </div>
+                            <h3 className="font-heading font-bold text-lg tracking-tight uppercase text-destructive/80">
+                                Global Pulse Alerts
+                            </h3>
+                        </div>
+                        <div className="flex h-6 w-12 items-center justify-center rounded-full bg-destructive/10 border border-destructive/20 text-[10px] font-bold text-destructive">
+                            LIVE
+                        </div>
+                    </div>
+
+                    <div className="space-y-3 overflow-y-auto no-scrollbar flex-1 pr-1">
+                        {issues.length === 0 && (
+                            <div className="flex flex-col items-center justify-center h-40 text-muted-foreground space-y-4">
+                                <CheckCircle2 className="h-12 w-12 opacity-20" />
+                                <p className="text-sm font-medium">All systems nominal.</p>
+                            </div>
+                        )}
+                        {issues.map((issue, i) => (
+                            <motion.div
+                                key={issue.id}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.6 + (i * 0.05) }}
+                                className="group flex items-start gap-4 p-4 rounded-xl bg-background/40 border border-border/40 hover:bg-muted/40 transition-all hover:scale-[1.02] cursor-pointer"
+                            >
+                                <div className={cn(
+                                    "mt-1 rotate-45 h-2 w-2 rounded-[2px]",
+                                    issue.sev === "Sev1" ? "bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]" :
+                                        issue.sev === "Sev2" ? "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]" : "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"
+                                )} />
+                                <div className="flex-1">
+                                    <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
+                                        {issue.title}
+                                    </h4>
+                                    <div className="flex items-center gap-3 mt-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+                                        <span className="text-primary/70">{issue.id}</span>
+                                        <span className="h-1 w-1 rounded-full bg-border" />
+                                        <span>{issue.domain}</span>
+                                        <span className="h-1 w-1 rounded-full bg-border" />
+                                        <span>{issue.time}</span>
+                                    </div>
+                                </div>
+                                <ChevronRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-primary transition-colors self-center" />
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
             </div>
 
             {/* Secondary Metrics Grid */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7 pb-8">
-                <div className="col-span-3 animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both" style={{ animationDelay: "600ms" }}>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7 pb-12">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.7 }}
+                    className="col-span-3"
+                >
                     <PolicyScoreCard />
-                </div>
-                <div className="col-span-4 animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both" style={{ animationDelay: "700ms" }}>
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    className="col-span-4"
+                >
                     <BusinessValueCard />
-                </div>
+                </motion.div>
             </div>
         </div>
     )

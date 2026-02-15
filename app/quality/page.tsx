@@ -1,96 +1,59 @@
 "use client"
 
-import { QualityRuleList } from "@/components/domain/quality-rule-list"
+import { useState } from "react"
+import { CriticalIssuesModal } from "@/components/domain/quality/critical-issues-modal"
 import { KPICard } from "@/components/domain/kpi-card"
-import { FacetedFilter } from "@/components/domain/faceted-filter"
-import { Input } from "@/components/ui/input"
-import { Search, Activity, AlertTriangle, CheckCircle2 } from "lucide-react"
+import { QualityAgentChat } from "@/components/domain/quality/quality-agent-chat"
+import { RecentIncidents } from "@/components/domain/quality/recent-incidents"
+import { Activity, AlertTriangle, CheckCircle2 } from "lucide-react"
+import { PageHeader } from "@/components/ui/page-header"
 
-const MOCK_RULES = [
-    {
-        id: "QR-001",
-        name: "Patient ID Completeness",
-        assetName: "Global Oncology Trials",
-        type: "Completeness" as const,
-        lastRun: "10 mins ago",
-        status: "Pass" as const,
-        score: 99.8,
-        threshold: 98
-    },
-    {
-        id: "QR-002",
-        name: "Duplicate Claim Check",
-        assetName: "North America Payer Claims",
-        type: "Accuracy" as const,
-        lastRun: "1 hour ago",
-        status: "Warning" as const,
-        score: 94.2,
-        threshold: 95
-    },
-    {
-        id: "QR-003",
-        name: "Schema Validation (FHIR)",
-        assetName: "EHR Integration Stream",
-        type: "Validity" as const,
-        lastRun: "Real-time",
-        status: "Pass" as const,
-        score: 100,
-        threshold: 100
-    },
-    {
-        id: "QR-004",
-        name: "PII Masking Verification",
-        assetName: "EU Commercial Sales",
-        type: "Validity" as const,
-        lastRun: "3 hours ago",
-        status: "Fail" as const,
-        score: 85,
-        threshold: 100
-    }
-]
+import { MOCK_CRITICAL_ISSUES } from "@/lib/data/mock-quality-data"
+
 
 export default function QualityPage() {
+    const [isCriticalIssuesOpen, setIsCriticalIssuesOpen] = useState(false)
+
     return (
-        <div className="flex flex-col gap-6">
+        <div className="space-y-4 w-full">
             {/* Overview Cards */}
-            <div className="grid gap-4 md:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-4 flex-shrink-0">
                 <KPICard title="Average Quality Score" value="92.4%" trend="+1.2%" trendUp={true} icon={Activity} />
-                <KPICard title="Critical Issues" value="3" trend="+1" trendUp={false} icon={AlertTriangle} />
+                <div onClick={() => setIsCriticalIssuesOpen(true)} className="cursor-pointer transition-transform hover:scale-[1.02]">
+                    <KPICard
+                        title="Critical Issues"
+                        value={MOCK_CRITICAL_ISSUES.length.toString()}
+                        trend="+1"
+                        trendUp={false}
+                        icon={AlertTriangle}
+                        className="border-destructive/50 bg-destructive/5"
+                    />
+                </div>
                 <KPICard title="Rules Monitored" value="142" icon={CheckCircle2} />
                 <KPICard title="Assets Covered" value="89%" icon={CheckCircle2} />
             </div>
 
-            <div className="flex flex-1 gap-6 overflow-hidden mt-2">
-                <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4">
-                    <div className="space-y-6">
-                        <div className="relative">
-                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input placeholder="Search rules..." className="pl-9" />
-                        </div>
-                        <FacetedFilter
-                            title="Status"
-                            options={[
-                                { label: "Pass", value: "pass", count: 120 },
-                                { label: "Warning", value: "warning", count: 15 },
-                                { label: "Fail", value: "fail", count: 7 },
-                            ]}
-                        />
-                        <FacetedFilter
-                            title="Rule Type"
-                            options={[
-                                { label: "Completeness", value: "completeness", count: 45 },
-                                { label: "Validity", value: "validity", count: 30 },
-                                { label: "Accuracy", value: "accuracy", count: 25 },
-                                { label: "Timeliness", value: "timeliness", count: 42 },
-                            ]}
-                        />
-                    </div>
-                </aside>
+            {/* Split View: Agent & Recent Activity (Placeholder for Overview) */}
+            <div className="flex gap-4 overflow-hidden min-h-0">
+                {/* Left Col: Agent Interface (Primary) */}
+                <div className="w-[450px] flex-shrink-0 flex flex-col gap-4">
+                    <QualityAgentChat />
+                </div>
 
-                <div className="flex-1 overflow-y-auto pb-10">
-                    <QualityRuleList rules={MOCK_RULES} />
+                {/* Right Col: Recent Activity / High Level Summary (Placeholder) */}
+                <div className="flex-1 flex flex-col gap-4">
+                    {/* We can add a "Recent Activity" or "Quality Trend" chart here later.
+                         For now, let's just show a simple placeholder or info card to fill space interactively. */}
+                    {/* Recent Data Incidents Feed (Monte Carlo Style) */}
+                    <RecentIncidents />
                 </div>
             </div>
+
+            <CriticalIssuesModal
+                isOpen={isCriticalIssuesOpen}
+                onClose={() => setIsCriticalIssuesOpen(false)}
+                issues={MOCK_CRITICAL_ISSUES}
+            />
         </div>
     )
 }

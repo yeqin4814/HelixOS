@@ -1,0 +1,45 @@
+"use client"
+
+import { createContext, useContext, useEffect, useState, ReactNode } from "react"
+import type { UserRole } from "@/components/auth-context"
+
+interface DemoRoleContextType {
+    demoRole: UserRole | null
+    updateDemoRole: (role: UserRole | null) => void
+}
+
+const DemoRoleContext = createContext<DemoRoleContextType | undefined>(undefined)
+
+export function DemoRoleProvider({ children }: { children: ReactNode }) {
+    const [demoRole, setDemoRole] = useState<UserRole | null>(null)
+
+    useEffect(() => {
+        const savedRole = localStorage.getItem("helix_demo_role") as UserRole | null
+        if (savedRole) {
+            setDemoRole(savedRole)
+        }
+    }, [])
+
+    const updateDemoRole = (role: UserRole | null) => {
+        setDemoRole(role)
+        if (role) {
+            localStorage.setItem("helix_demo_role", role)
+        } else {
+            localStorage.removeItem("helix_demo_role")
+        }
+    }
+
+    return (
+        <DemoRoleContext.Provider value={{ demoRole, updateDemoRole }}>
+            {children}
+        </DemoRoleContext.Provider>
+    )
+}
+
+export function useDemoRole() {
+    const context = useContext(DemoRoleContext)
+    if (context === undefined) {
+        throw new Error("useDemoRole must be used within a DemoRoleProvider")
+    }
+    return context
+}

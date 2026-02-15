@@ -3,6 +3,7 @@ import { Inter, Outfit } from "next/font/google";
 import { Sidebar } from "@/components/shell/sidebar";
 import { Header } from "@/components/shell/header";
 import { AuthProvider } from "@/components/auth-context";
+import { MarketplaceProvider } from "@/components/domain/marketplace/marketplace-context";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,6 +21,9 @@ export const metadata: Metadata = {
   description: "Enterprise Data & AI Operating System",
 };
 
+import { SidebarProvider } from "@/components/shell/sidebar-context";
+import { SidebarShell } from "@/components/shell/sidebar-shell";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,18 +35,13 @@ export default function RootLayout({
         className={`${inter.variable} ${outfit.variable} antialiased bg-background text-foreground`}
       >
         <AuthProvider>
-          <div className="flex min-h-screen">
-            {/* Sidebar Shell */}
-            <Sidebar />
-
-            {/* Main Content Area */}
-            <div className="flex-1 ml-64 flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-1 mt-16 p-6">
+          <MarketplaceProvider>
+            <SidebarProvider>
+              <SidebarShell>
                 {children}
-              </main>
-            </div>
-          </div>
+              </SidebarShell>
+            </SidebarProvider>
+          </MarketplaceProvider>
         </AuthProvider>
       </body>
     </html>

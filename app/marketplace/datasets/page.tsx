@@ -1,18 +1,27 @@
 "use client"
 
+import { useState } from "react"
 import { AssetCard } from "@/components/domain/asset-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import { Search, ShoppingCart, Filter } from "lucide-react"
+import { Search, ShoppingCart, Filter, ShieldCheck, Lock } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
+import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 
 
 export default function DatasetsPage() {
     const router = useRouter()
+    const { isAssetApproved, userRole } = useMarketplace()
+    const [showMyAccessOnly, setShowMyAccessOnly] = useState(false)
+
+    const filteredDatasets = MOCK_DATASETS.filter(d =>
+        !showMyAccessOnly || isAssetApproved(d.id)
+    )
+
     return (
         <div className="flex h-[calc(100vh-8rem)] flex-col gap-6 p-6">
             {/* Header */}
@@ -20,6 +29,29 @@ export default function DatasetsPage() {
                 <div>
                     <h1 className="text-2xl font-heading font-bold text-foreground">Datasets Catalog</h1>
                     <p className="text-muted-foreground">Browse and filter available data assets.</p>
+                </div>
+                <div className="flex items-center gap-4">
+                    {userRole !== "Management" && (
+                        <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border border-border">
+                            <Button
+                                variant={!showMyAccessOnly ? "secondary" : "ghost"}
+                                size="sm"
+                                onClick={() => setShowMyAccessOnly(false)}
+                                className="text-xs"
+                            >
+                                All Datasets
+                            </Button>
+                            <Button
+                                variant={showMyAccessOnly ? "secondary" : "ghost"}
+                                size="sm"
+                                onClick={() => setShowMyAccessOnly(true)}
+                                className="text-xs gap-2"
+                            >
+                                <ShieldCheck className="h-3 w-3" />
+                                My Access
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -70,7 +102,7 @@ export default function DatasetsPage() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-                        {MOCK_DATASETS.map((asset) => (
+                        {filteredDatasets.map((asset) => (
                             <div
                                 key={asset.id}
                                 onClick={() => router.push(`/marketplace/datasets/${asset.id}`)}
@@ -82,6 +114,12 @@ export default function DatasetsPage() {
                             </div>
                         ))}
                     </div>
+                    {filteredDatasets.length === 0 && (
+                        <div className="flex flex-col items-center justify-center p-12 text-muted-foreground">
+                            <Lock className="h-10 w-10 mb-4 opacity-20" />
+                            <p>No datasets found matching your filters.</p>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

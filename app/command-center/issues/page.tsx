@@ -7,19 +7,20 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 
-const MOCK_ISSUES = [
-    { id: "INC-901", title: "PHI Leak in Commercial Dataset", sev: "Sev1", status: "Active", time: "12m ago", domain: "Commercial", impact: "High" },
-    { id: "INC-242", title: "Null Patient ID in Clinical Feed", sev: "Sev2", status: "Investigating", time: "45m ago", domain: "Clinical", impact: "Medium" },
-    { id: "INC-118", title: "Schema Mismatch: R&D Lab 4", sev: "Sev3", status: "Open", time: "2h ago", domain: "R&D", impact: "Low" },
-]
+import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 
 export default function IssuesPage() {
+    const { issues } = useMarketplace()
+
+    // Calculate KPIs dynamically
+    const openIssues = issues.filter(i => i.status !== "Resolved").length
+    const criticalIssues = issues.filter(i => i.sev === "Sev1").length
     return (
         <div className="flex flex-col gap-8">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <KPICard
                     title="Sev1 Incidents"
-                    value="1"
+                    value={criticalIssues.toString()}
                     trend="-1"
                     trendUp={true}
                     icon={AlertCircle}
@@ -27,7 +28,7 @@ export default function IssuesPage() {
                 />
                 <KPICard
                     title="Open Issues"
-                    value="24"
+                    value={openIssues.toString()}
                     trend="+3"
                     trendUp={false}
                     icon={AlertTriangle}
@@ -68,7 +69,7 @@ export default function IssuesPage() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
-                            {MOCK_ISSUES.map((issue) => (
+                            {issues.map((issue) => (
                                 <tr key={issue.id} className="hover:bg-muted/30 transition-colors group">
                                     <td className="p-4">
                                         <div className="flex flex-col">

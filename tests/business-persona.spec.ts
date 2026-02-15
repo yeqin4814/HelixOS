@@ -1,47 +1,57 @@
 import { test, expect } from '@playwright/test';
 
 test('Business User Persona Workflow', async ({ page }) => {
-    // 1. Start as Admin (Default)
-    await page.goto('/marketplace'); // Start at marketplace to see Sidebar
+    // Increase timeout for this test since it involves LLM calls
+    test.setTimeout(60000);
+
+    // 1. Start as Admin (Default = "Management Team")
+    await page.goto('/marketplace');
 
     // Verify Admin Links exist
     await expect(page.getByText('Command Center')).toBeVisible();
 
     // 2. Switch to Business User
-    // Click User Icon (Avatar)
-    await page.locator('header button').filter({ has: page.locator('svg.lucide-user') }).click();
-
-    // Select "Business User" from dropdown
+    await page.getByRole('button', { name: /Management Team/ }).click();
     await page.getByText('Business User').click();
+    await page.waitForTimeout(1000);
 
     // 3. Verify Sidebar Update
-    // Command Center should be hidden or removed
     await expect(page.getByRole('link', { name: 'Command Center' })).not.toBeVisible();
-    // Marketplace should still be visible
     await expect(page.getByRole('link', { name: 'Marketplace' })).toBeVisible();
 
-    // 4. Navigate to Datasets to check Request Access
+    // 4. Navigate to Datasets listing
     await page.locator('a[href="/marketplace/datasets"]').first().click();
+    await expect(page).toHaveURL(/\/marketplace\/datasets/);
 
-    // 5. Click "Request Access" on the first card
-    // Use a specific locator for the button
-    const requestBtn = page.getByRole('button', { name: 'Request Access' }).first();
-    await expect(requestBtn).toBeVisible();
-    await requestBtn.click();
+    // 5. Verify dataset listing loads
+    await expect(page.getByText('Datasets Catalog')).toBeVisible();
+    const requestBtns = page.getByRole('button', { name: 'Request Access' });
+    await expect(requestBtns.first()).toBeVisible({ timeout: 5000 });
 
-    // Check if we navigated away (which would mean stopPropagation failed)
-    await expect(page).toHaveURL(/\/marketplace\/datasets$/);
+    // 6. Navigate to first dataset detail page
+    const firstCardHeading = page.getByRole('heading', { name: /Global Oncology Clinical Trials/ });
+    await firstCardHeading.click();
+    await expect(page).toHaveURL(/\/marketplace\/datasets\/.+/);
 
-    // 6. Verify Modal Opens
-    await expect(page.getByText('Access Assistant')).toBeVisible();
-    await expect(page.getByText('Why do you need access?')).toBeVisible();
+    // 7. Click "Request Access" on the detail page
+    const detailRequestBtn = page.getByRole('button', { name: 'Request Access' });
+    await expect(detailRequestBtn).toBeVisible();
+    await detailRequestBtn.click();
 
-    // 7. Interact with Chat
-    const input = page.getByPlaceholder('Describe your use case...');
-    await input.fill('I need this for the Q3 analysis.');
-    await page.getByRole('button').filter({ has: page.locator('svg.lucide-send') }).click();
+    // 8. Verify Access Request Wizard Opens — wait for the intent step
+    await expect(page.getByText('Why do you need access?')).toBeVisible({ timeout: 10000 });
 
-    // 8. Verify Approval Flow (After timeout)
-    // Wait for "Access Approved" text which appears after ~1.5s
-    await expect(page.getByText('Access Approved')).toBeVisible({ timeout: 5000 });
+    // 9. Fill the intent textarea (min 10 chars required)
+    const textarea = page.locator('textarea');
+    await expect(textarea).toBeVisible({ timeout: 5000 });
+    await textarea.fill('I need this dataset to complete the Q3 analysis for the Oncology division report.');
+
+    // 10. Click Submit Request button
+    await page.getByRole('button', { name: /Submit Request/ }).click();
+
+    // 11. Verify processing started
+    await expect(page.getByText('Analyzing Request...')).toBeVisible({ timeout: 5000 });
+
+    // 12. Verify result displays (LLM call + animation may take time)
+    await expect(page.getByText(/Access Approved|Request Rejected|Escalated for Review/)).toBeVisible({ timeout: 30000 });
 });

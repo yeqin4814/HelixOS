@@ -1,0 +1,62 @@
+{
+    "project": "Helix OS",
+    "branchName": "ralph/evidence-center-hardening",
+    "description": "Hardening the Evidence Center 'New Study' module with type safety, robust error handling, and validated TTE workflows.",
+    "userStories": [
+        {
+            "id": "US-001",
+            "title": "Type Hardening: Evidence Center Domain Types",
+            "description": "As a developer, I want strictly defined types for studies, layers, and agent responses to ensure system stability.",
+            "acceptanceCriteria": [
+                "Consolidate study and wizard types into a dedicated `lib/evidence-center/types.ts` file",
+                "Ensure all wizard step components use these centralized types",
+                "Typecheck passes"
+            ],
+            "priority": 1,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-002",
+            "title": "Form Validation: Study Identity",
+            "description": "As a user, I want the system to validate my study name and description so that I don't create empty or malformed studies.",
+            "acceptanceCriteria": [
+                "Prevent the 'Next Phase' transition in Step 1 if Study Name is empty",
+                "Show a subtle error indicator when name is missing",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 2,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-003",
+            "title": "Robust Agent Integration & Loading States",
+            "description": "As a user, I want clear visual feedback when an AI agent is generating a proposal so that I know the system is working.",
+            "acceptanceCriteria": [
+                "Implement a skeleton or spinner state for the Protocol Agent generation",
+                "Ensure error handling gracefully falls back to mock data or shows a user-friendly error message",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 3,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-004",
+            "title": "Wizard Flow & Navigation State Hardening",
+            "description": "As a researcher, I want my study configuration to persist safely across wizard steps.",
+            "acceptanceCriteria": [
+                "Verify that going 'Back' and then 'Next' preserves entered name and description",
+                "Ensure step transitions are smooth and maintain selection state (e.g., protocol variant selection)",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 4,
+            "passes": false,
+            "notes": ""
+        }
+    ]
+}

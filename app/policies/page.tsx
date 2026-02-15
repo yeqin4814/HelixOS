@@ -1,89 +1,132 @@
 "use client"
 
-import { PolicyList } from "@/components/domain/policy-list"
-import { FacetedFilter } from "@/components/domain/faceted-filter"
-import { Input } from "@/components/ui/input"
-import { Search } from "lucide-react"
+import React, { useMemo } from "react"
+import { useSearchParams, useRouter } from "next/navigation"
+import { PolicyCard } from "@/components/domain/policies/policy-card"
+import { MOCK_POLICIES } from "@/lib/domain/policies/mock"
+import { ShieldCheck, Filter, Download, X } from "lucide-react"
 
-const MOCK_POLICIES = [
-    {
-        id: "POL-001",
-        name: "Global Data Retention Standard",
-        description: "Requires all PII to be deleted after 7 years of inactivity across all regions.",
-        status: "Active" as const,
-        riskLevel: "High" as const,
-        lastUpdated: "2 days ago",
-        author: "Global Governance Office"
-    },
-    {
-        id: "POL-002",
-        name: "EU AI Act Compliance Framework",
-        description: "Mandatory risk assessment for all ML models affecting patient safety or critical infrastructure.",
-        status: "Draft" as const,
-        riskLevel: "High" as const,
-        lastUpdated: "1 week ago",
-        author: "Legal & Regulatory"
-    },
-    {
-        id: "POL-003",
-        name: "Commercial Data Anonymization",
-        description: "Standard operating procedure for masking HCP identifiers in commercial datasets.",
-        status: "Active" as const,
-        riskLevel: "Medium" as const,
-        lastUpdated: "1 month ago",
-        author: "Commercial Operations"
-    },
-    {
-        id: "POL-004",
-        name: "Legacy Access Control Policy (v1)",
-        description: "Deprecated policy for on-premise data warehouses.",
-        status: "Archived" as const,
-        riskLevel: "Low" as const,
-        lastUpdated: "1 year ago",
-        author: "IT Security"
+export default function PoliciesPage() {
+    const searchParams = useSearchParams()
+    const router = useRouter()
+
+    // Get filter values from URL
+    const activeCategory = searchParams.get("category")
+    const activeStatus = searchParams.get("status")
+    const searchQuery = searchParams.get("q")?.toLowerCase() || ""
+
+    // Filter Logic
+    const filteredPolicies = useMemo(() => {
+        return MOCK_POLICIES.filter(policy => {
+            const matchesCategory = !activeCategory || policy.category === activeCategory
+            const matchesStatus = !activeStatus || policy.status === activeStatus
+            const matchesSearch = !searchQuery ||
+                policy.title.toLowerCase().includes(searchQuery) ||
+                policy.description.toLowerCase().includes(searchQuery)
+
+            return matchesCategory && matchesStatus && matchesSearch
+        })
+    }, [activeCategory, activeStatus, searchQuery])
+
+    const clearFilters = () => {
+        router.push("/policies")
     }
-]
 
-export default function PolicyPage() {
     return (
-        <div className="flex h-[calc(100vh-4rem)] flex-col gap-6">
-            <div className="flex items-center justify-between border-b pb-4">
-                <div>
-                    <h1 className="text-3xl font-heading font-bold text-foreground">Policy Center</h1>
-                    <p className="text-muted-foreground">Define, simulate, and enforce governance rules.</p>
+        <div className="p-6 space-y-6 animate-in fade-in duration-700">
+            {/* Control Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-border/50 shrink-0">
+                <div className="flex items-center gap-3">
+                    <ShieldCheck className="h-5 w-5 text-primary" />
+                    <div>
+                        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Policy Repository</h2>
+                        <p className="text-[10px] text-muted-foreground font-mono">
+                            {filteredPolicies.length} / {MOCK_POLICIES.length} active requirements
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                    {(activeCategory || activeStatus || searchQuery) && (
+                        <button
+                            onClick={clearFilters}
+                            className="h-9 px-4 rounded-md border border-destructive/20 bg-destructive/5 text-destructive text-xs font-semibold flex items-center gap-2 hover:bg-destructive/10 transition-all"
+                        >
+                            <X className="h-3.5 w-3.5" />
+                            Clear Filters
+                        </button>
+                    )}
+                    <button className="h-9 px-4 rounded-md border border-border bg-card text-xs font-semibold flex items-center gap-2 hover:bg-accent transition-all active:scale-95">
+                        <Filter className="h-3.5 w-3.5" />
+                        Sort: Newest
+                    </button>
+                    <button className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-primary/90 transition-all active:scale-95">
+                        <Download className="h-3.5 w-3.5" />
+                        Export Audit Log
+                    </button>
                 </div>
             </div>
 
-            <div className="flex flex-1 gap-6 overflow-hidden">
-                <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4">
-                    <div className="space-y-6">
-                        <div className="relative">
-                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input placeholder="Search policies..." className="pl-9" />
-                        </div>
-                        <FacetedFilter
-                            title="Status"
-                            options={[
-                                { label: "Active", value: "active", count: 15 },
-                                { label: "Draft", value: "draft", count: 4 },
-                                { label: "Archived", value: "archived", count: 32 },
-                            ]}
-                        />
-                        <FacetedFilter
-                            title="Risk Level"
-                            options={[
-                                { label: "High", value: "high", count: 8 },
-                                { label: "Medium", value: "medium", count: 12 },
-                                { label: "Low", value: "low", count: 20 },
-                            ]}
-                        />
-                    </div>
-                </aside>
-
-                <div className="flex-1 overflow-y-auto pb-10">
-                    <PolicyList policies={MOCK_POLICIES} />
+            {/* Statistics Bar */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-xl bg-primary/[0.03] border border-primary/10 transition-all duration-500 hover:bg-primary/[0.05]">
+                <div className="space-y-1">
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Active Enforcement</p>
+                    <p className="text-xl font-heading font-bold text-foreground">87%</p>
                 </div>
+                <div className="space-y-1 border-l border-primary/10 pl-4">
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Automated Rules</p>
+                    <p className="text-xl font-heading font-bold text-emerald-500">22</p>
+                </div>
+                <div className="space-y-1 border-l border-primary/10 pl-4">
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Pending Review</p>
+                    <p className="text-xl font-heading font-bold text-yellow-500">04</p>
+                </div>
+                <div className="space-y-1 border-l border-primary/10 pl-4">
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Policy Drift</p>
+                    <p className="text-xl font-heading font-bold text-foreground">Minimal</p>
+                </div>
+            </div>
+
+            {/* Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 min-h-[400px]">
+                {filteredPolicies.length > 0 ? (
+                    filteredPolicies.map((policy, idx) => (
+                        <PolicyCard key={policy.id} policy={policy} index={idx} />
+                    ))
+                ) : (
+                    <div className="col-span-full flex flex-col items-center justify-center p-20 border-2 border-dashed border-border rounded-2xl bg-muted/30">
+                        <ShieldCheck className="h-12 w-12 text-muted-foreground/30 mb-4" />
+                        <h3 className="text-lg font-bold text-muted-foreground">No policies found</h3>
+                        <p className="text-sm text-muted-foreground/60 mb-6">Adjust your filters or search query to find what you&apos;re looking for.</p>
+                        <button
+                            onClick={clearFilters}
+                            className="px-6 py-2 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all"
+                        >
+                            Reset Explorer
+                        </button>
+                    </div>
+                )}
+
+                {/* Add New Placeholder only when not filtered */}
+                {!activeCategory && !activeStatus && !searchQuery && (
+                    <button className="flex flex-col items-center justify-center p-8 rounded-xl border-2 border-dashed border-border bg-card/30 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all group min-h-[180px]">
+                        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">
+                            <Plus className="h-5 w-5" />
+                        </div>
+                        <span className="text-xs font-bold uppercase tracking-widest leading-none">Propose New Policy</span>
+                    </button>
+                )}
             </div>
         </div>
     )
 }
+
+function Plus({ className }: { className?: string }) {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+            <path d="M5 12h14" /><path d="M12 5v14" />
+        </svg>
+    )
+}
+
+

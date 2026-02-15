@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils"
 import { LucideIcon } from "lucide-react"
+import { motion } from "framer-motion"
 
 interface KPICardProps {
     title: string
@@ -8,36 +9,61 @@ interface KPICardProps {
     trendUp?: boolean
     icon: LucideIcon
     className?: string
+    index?: number
 }
 
-export function KPICard({ title, value, trend, trendUp, icon: Icon, className }: KPICardProps) {
+export function KPICard({ title, value, trend, trendUp, icon: Icon, className, index = 0 }: KPICardProps) {
     return (
-        <div className={cn(
-            "group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:border-primary/20 overflow-hidden",
-            "before:absolute before:inset-0 before:bg-gradient-to-br before:from-transparent before:to-muted/30 before:opacity-0 hover:before:opacity-100 before:transition-opacity",
-            className
-        )}>
-            <div className="relative flex items-center justify-between pb-3">
-                <h3 className="text-sm font-medium text-muted-foreground group-hover:text-primary/80 transition-colors">{title}</h3>
-                <div className="p-2 rounded-lg bg-primary/5 text-primary/70 ring-1 ring-primary/10 group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/20 transition-all">
+        <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+            className={cn(
+                "group relative rounded-2xl glass p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden",
+                className
+            )}
+        >
+            {/* Ambient Background Glow */}
+            <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-primary/5 blur-3xl group-hover:bg-primary/10 transition-colors" />
+
+            <div className="relative flex items-center justify-between pb-4">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 group-hover:text-primary transition-colors">
+                    {title}
+                </h3>
+                <div className="p-2.5 rounded-xl bg-primary/5 text-primary ring-1 ring-primary/10 transition-all group-hover:bg-primary group-hover:text-white group-hover:glow-primary">
                     <Icon className="h-4 w-4" />
                 </div>
             </div>
-            <div className="relative flex items-end justify-between">
-                <div className="text-2xl font-bold font-heading text-card-foreground tracking-tight">{value}</div>
+
+            <div className="relative flex items-end justify-between gap-4">
+                <div className="text-3xl font-bold font-heading text-foreground tracking-tight items-baseline flex gap-1">
+                    {value}
+                    {typeof value === 'number' && <span className="text-sm font-medium opacity-40">units</span>}
+                </div>
+
                 {trend && (
                     <div
                         className={cn(
-                            "flex items-center text-xs font-semibold px-2 py-0.5 rounded-full bg-background/50 border",
+                            "flex items-center text-[10px] font-bold px-2 py-1 rounded-lg border backdrop-blur-md",
                             trendUp
-                                ? "text-emerald-600 border-emerald-200/50 bg-emerald-50/50 dark:bg-emerald-900/20 dark:border-emerald-800/30"
+                                ? "text-emerald-500 border-emerald-500/20 bg-emerald-500/5"
                                 : "text-destructive border-destructive/20 bg-destructive/5"
                         )}
                     >
-                        {trend}
+                        {trendUp ? "↑" : "↓"} {trend}
                     </div>
                 )}
             </div>
-        </div>
+
+            {/* Micro-Interaction progress bar at bottom */}
+            <div className="absolute bottom-0 left-0 h-[2px] w-full bg-primary/5 overflow-hidden">
+                <motion.div
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "0%" }}
+                    transition={{ duration: 0.8, delay: index * 0.1 + 0.3 }}
+                    className="h-full w-full bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+                />
+            </div>
+        </motion.div>
     )
 }

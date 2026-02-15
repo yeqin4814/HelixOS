@@ -5,8 +5,8 @@ test.describe('Command Center - Issues Page', () => {
         // Navigate to issues page
         await page.goto('/command-center/issues');
 
-        // Verify header/layout
-        await expect(page.locator('h1')).toContainText('Executive Command Center');
+        // Verify header/layout (updated from 'Executive Command Center')
+        await expect(page.getByRole('heading', { name: 'Governance Command Center' })).toBeVisible();
 
         // Check for severity cards
         await expect(page.locator('text=Sev1 Incidents')).toBeVisible();

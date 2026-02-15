@@ -132,7 +132,7 @@ export default function VendorsPage() {
                     <Building2 className="h-6 w-6 text-muted-foreground" />
                 </div>
                 <div>
-                    <h3 className="font-semibold text-foreground">Don't see a vendor?</h3>
+                    <h3 className="font-semibold text-foreground">Don&apos;t see a vendor?</h3>
                     <p className="text-sm text-muted-foreground mt-1 text-balance max-w-md mx-auto">
                         Request a new vendor onboarding or data source evaluation through the Data Concierge.
                     </p>

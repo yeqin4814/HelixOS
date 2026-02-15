@@ -32,20 +32,25 @@ const TASKS = [
         column: "progress", priority: "low", time: "4 hours ago",
         role: "KPI Agent", roleColor: "text-purple-600"
     },
+    {
+        id: 5, title: "Access Request: Commercial Intent",
+        column: "inbox", priority: "high", time: "Just now",
+        role: "Access Agent", roleColor: "text-blue-600"
+    },
 ]
 
 export function MissionQueue() {
     return (
-        <div className="flex-1 flex flex-col bg-background text-foreground min-h-0">
-            <div className="h-10 border-b border-border flex items-center px-4 bg-muted/20">
+        <div className="flex-1 flex flex-col bg-background text-foreground min-h-0 min-w-0 overflow-hidden">
+            <div className="h-10 border-b border-border flex items-center px-4 bg-muted/20 shrink-0">
                 <h2 className="text-xs font-bold tracking-wider text-muted-foreground flex items-center gap-2">
                     <span className="text-primary">›</span> MISSION QUEUE
                 </h2>
             </div>
 
-            <div className="flex-1 flex gap-4 p-4 overflow-x-auto min-h-0 bg-muted/10">
+            <div className="flex-1 flex gap-3 p-4 overflow-x-auto min-h-0 bg-muted/10">
                 {COLUMNS.map((col) => (
-                    <div key={col.id} className="flex-1 min-w-[280px] flex flex-col h-full bg-card rounded-lg border border-border">
+                    <div key={col.id} className="flex-shrink-0 w-[220px] lg:w-[240px] xl:flex-1 xl:min-w-[200px] xl:max-w-[280px] flex flex-col h-full bg-card rounded-lg border border-border">
                         <div className={`flex items-center justify-between p-3 border-t-[3px] rounded-t-lg bg-muted/30 ${col.color}`}>
                             <span className="text-[10px] font-bold tracking-wider text-muted-foreground">{col.title}</span>
                             <Badge variant="secondary" className="h-5 min-w-[20px] justify-center px-1 text-[9px]">
@@ -57,8 +62,10 @@ export function MissionQueue() {
                             {TASKS.filter(t => t.column === col.id).map(task => (
                                 <div key={task.id} className="bg-background p-3 rounded border border-border hover:border-primary/50 group cursor-grab active:cursor-grabbing shadow-sm transition-all hover:shadow-md">
                                     <div className="flex justify-between items-start mb-2">
-                                        <GripVertical className="h-3 w-3 text-muted-foreground/30 opacity-0 group-hover:opacity-100" />
-                                        <MoreHorizontal className="h-3 w-3 text-muted-foreground hover:text-foreground cursor-pointer" />
+                                        <GripVertical aria-hidden="true" className="h-3 w-3 text-muted-foreground/30 opacity-0 group-hover:opacity-100" />
+                                        <button aria-label="Task options" className="p-0.5 rounded hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                            <MoreHorizontal aria-hidden="true" className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+                                        </button>
                                     </div>
                                     <h3 className="text-sm font-medium text-foreground mb-3 leading-snug">{task.title}</h3>
 

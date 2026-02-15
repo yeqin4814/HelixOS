@@ -1,96 +1,64 @@
 "use client"
 
+import { useState } from "react"
 import { ProductCard } from "@/components/domain/product-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import { Search, Filter, Sparkles } from "lucide-react"
+import { Search, Filter, Sparkles, Lock, ShieldCheck } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
-// Mock Data for Data Products
-const MOCK_PRODUCTS = [
-    {
-        id: "1",
-        title: "Trial Design Cohort",
-        domain: "R&D",
-        description: "Optimized patient cohort definitions for oncology site selection, aggregating clinical trials and real-world data.",
-        tier: "Gold" as const,
-        useCases: ["Site Selection", "Feasibility", "Protocol Design"],
-        sourceCount: 5,
-        certified: true
-    },
-    {
-        id: "2",
-        title: "Sales Planning Analytics",
-        domain: "Commercial",
-        description: "Comprehensive HCP targeting inputs combining script volumes, referral patterns, and affiliation networks.",
-        tier: "Silver" as const,
-        useCases: ["Territory Planning", "Targeting", "Incentive Comp"],
-        sourceCount: 3,
-        certified: true
-    },
-    {
-        id: "3",
-        title: "Care Gaps Engine",
-        domain: "Medical",
-        description: "Identifies non-adherence patterns and care gaps in chronic disease populations using claims and EHR feeds.",
-        tier: "Gold" as const,
-        useCases: ["Adherence", "Patient Support", "Outcomes Research"],
-        sourceCount: 8,
-        certified: true
-    },
-    {
-        id: "4",
-        title: "Precision Treatment Response",
-        domain: "R&D",
-        description: "Linked genomic and clinical response data for biomarker discovery and patient stratification.",
-        tier: "Gold" as const,
-        useCases: ["Biomarker Discovery", "Stratification", "Safety"],
-        sourceCount: 4,
-        certified: false
-    },
-    {
-        id: "5",
-        title: "RWE Safety Signal Detection",
-        domain: "Safety",
-        description: "Post-market surveillance signals derived from social listening, spontaneous reporting, and EHR data.",
-        tier: "Gold" as const,
-        useCases: ["Pharmacovigilance", "Signal Detection", "Risk Mgmt"],
-        sourceCount: 12,
-        certified: true
-    },
-    {
-        id: "6",
-        title: "Omnichannel Marketing 360",
-        domain: "Commercial",
-        description: "Unified HCP engagement scoring traversing digital, personal, and congress channels.",
-        tier: "Platinum" as const,
-        useCases: ["Next Best Action", "Marketing Mix", "Engagement"],
-        sourceCount: 15,
-        certified: true
-    },
-    {
-        id: "7",
-        title: "KOL Influence Map",
-        domain: "Medical",
-        description: "Network analysis of Key Opinion Leaders based on publications, trials, and speaking engagements.",
-        tier: "Silver" as const,
-        useCases: ["KOL Identification", "Scientific Exchange", "MSL Planning"],
-        sourceCount: 6,
-        certified: true
-    },
-    {
-        id: "8",
-        title: "Supply Chain Risk Monitor",
-        domain: "Operations",
-        description: "Predictive API shortage modeling using internal inventory and external geopolitical risk data.",
-        tier: "Gold" as const,
-        useCases: ["Risk Mitigation", "Inventory Planning", "Sourcing"],
-        sourceCount: 9,
-        certified: false
-    }
-]
+import { MOCK_PRODUCTS } from "@/lib/data/mock-marketplace-data"
+import { DataProduct } from "@/lib/types/marketplace"
+import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { AccessRequestWizard } from "@/components/domain/access-request/access-request-wizard"
+import { RequestDetailsModal } from "@/components/domain/request-details-modal"
+import { AccessRequest } from "@/components/domain/marketplace/marketplace-context"
 
 export default function ProductsPage() {
+    const { userRole, setUserRole, requests, isAssetApproved } = useMarketplace()
+    // We use the mock data as base, but override access status from context
+    const [baseProducts] = useState(MOCK_PRODUCTS)
+    const [showMyAccessOnly, setShowMyAccessOnly] = useState(false)
+    const [selectedProduct, setSelectedProduct] = useState<DataProduct | null>(null)
+    const [isRequestWizardOpen, setIsRequestWizardOpen] = useState(false)
+
+    // Merge Context State with Mock Data
+    const products = baseProducts.map((p): DataProduct => {
+        // 1. Check if approved
+        if (isAssetApproved(p.id)) {
+            return { ...p, accessStatus: "Granted" }
+        }
+        // 2. Check if pending request exists
+        const pendingReq = requests.find(r => r.assetId === p.id && r.status !== "REJECTED")
+        if (pendingReq) {
+            return { ...p, accessStatus: "Requested" }
+        }
+        return p
+    })
+
+    const [selectedRequest, setSelectedRequest] = useState<AccessRequest | null>(null)
+
+    // Filter products based on access status if toggle is on
+    const filteredProducts = products.filter(p =>
+        !showMyAccessOnly || p.accessStatus === "Granted"
+    )
+
+    const handleRequestAccess = (product: DataProduct) => {
+        setSelectedProduct(product)
+
+        // Check if there is already a pending or approved request
+        const existingRequest = requests.find(r => r.assetId === product.id && r.status !== "REJECTED")
+
+        if (existingRequest) {
+            setSelectedRequest(existingRequest)
+        } else {
+            setIsRequestWizardOpen(true)
+        }
+    }
+
+
+
     return (
         <div className="flex h-[calc(100vh-8rem)] flex-col gap-6 p-6">
             {/* Header */}
@@ -101,6 +69,29 @@ export default function ProductsPage() {
                         <h1 className="text-2xl font-heading font-bold text-foreground">Data Products Library</h1>
                     </div>
                     <p className="text-muted-foreground">High-value, curated data products combining multiple assets for specific business outcomes.</p>
+                </div>
+                <div className="flex items-center gap-4">
+                    {userRole !== "Management" && (
+                        <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border border-border">
+                            <Button
+                                variant={!showMyAccessOnly ? "secondary" : "ghost"}
+                                size="sm"
+                                onClick={() => setShowMyAccessOnly(false)}
+                                className="text-xs"
+                            >
+                                All Products
+                            </Button>
+                            <Button
+                                variant={showMyAccessOnly ? "secondary" : "ghost"}
+                                size="sm"
+                                onClick={() => setShowMyAccessOnly(true)}
+                                className="text-xs gap-2"
+                            >
+                                <ShieldCheck className="h-3 w-3" />
+                                My Access
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -152,12 +143,45 @@ export default function ProductsPage() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-                        {MOCK_PRODUCTS.map((product) => (
-                            <ProductCard key={product.id} product={product} />
+                        {filteredProducts.map((product) => (
+                            <ProductCard
+                                key={product.id}
+                                product={product}
+                                onRequestAccess={handleRequestAccess}
+                                showAccessActions={userRole === "Business User"}
+                            />
                         ))}
                     </div>
+                    {filteredProducts.length === 0 && (
+                        <div className="flex flex-col items-center justify-center p-12 text-muted-foreground">
+                            <Lock className="h-10 w-10 mb-4 opacity-20" />
+                            <p>No products found matching your filters.</p>
+                        </div>
+                    )}
                 </div>
             </div>
+
+            {isRequestWizardOpen && selectedProduct && (
+                <AccessRequestWizard
+                    isOpen={isRequestWizardOpen}
+                    onClose={() => setIsRequestWizardOpen(false)}
+                    assetTitle={selectedProduct.title}
+                    assetId={selectedProduct.id}
+                />
+            )}
+
+            {selectedRequest && selectedProduct && (
+                <RequestDetailsModal
+                    isOpen={!!selectedRequest}
+                    onClose={() => setSelectedRequest(null)}
+                    assetTitle={selectedProduct.title}
+                    status={selectedRequest.status}
+                    reasoning={selectedRequest.reasoning}
+                    justification={selectedRequest.justification}
+                    timestamp={selectedRequest.timestamp}
+                    approvedDuration={selectedRequest.approvedDuration}
+                />
+            )}
         </div>
     )
 }

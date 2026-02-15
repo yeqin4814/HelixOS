@@ -62,7 +62,7 @@ export const AssetCard = memo(function AssetCard({ asset }: { asset: AssetCardPr
                     </div>
 
                     {/* Extracted to AssetActions for OCP/SRP */}
-                    <AssetActions assetTitle={asset.title} />
+                    <AssetActions assetId={asset.id} assetTitle={asset.title} />
                 </div>
             </div>
         </>

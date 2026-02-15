@@ -1,24 +1,53 @@
 "use client"
 
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Search, Building2, Database, FileText, Layers, Users, ChevronRight, Star, Clock, Zap } from "lucide-react"
-
+import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import {
+    Search,
+    Filter,
+    ArrowUpDown,
+    ShieldCheck,
+    Activity,
+    Box,
+    LayoutGrid,
+    Database,
+    Layers,
+    Target,
+    Cpu,
+    ArrowRight,
+    Zap,
+    History,
+    FileText,
+    Settings,
+    ShieldAlert,
+    ExternalLink,
+    ChevronRight,
+    Building2,
+    Users,
+    Star,
+    Clock
+} from "lucide-react"
 
 // Category Card Component
-function CategoryCard({ title, icon: Icon, count, href }: { title: string, icon: any, count: string, href?: string }) {
+function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: string, icon: React.ElementType, count: string, href?: string, index?: number }) {
     const Content = (
-        <div className="group relative flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-lg hover:border-primary/50 cursor-pointer overflow-hidden h-full">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                <Icon className="h-6 w-6" />
+        <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3, delay: index * 0.05 }}
+            className="group relative flex flex-col items-center justify-center gap-4 rounded-2xl glass p-8 transition-all hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer overflow-hidden h-full"
+        >
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="h-16 w-16 rounded-2xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:scale-110 group-hover:bg-primary group-hover:text-white group-hover:glow-primary transition-all duration-300">
+                <Icon className="h-8 w-8" />
             </div>
             <div className="text-center relative z-10">
-                <h3 className="font-heading font-semibold text-lg text-foreground">{title}</h3>
-                <p className="text-xs text-muted-foreground mt-1">{count} Items</p>
+                <h3 className="font-heading font-bold text-xl text-foreground tracking-tight">{title}</h3>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">{count} Resources</p>
             </div>
-        </div>
+        </motion.div>
     )
 
     if (href) {
@@ -28,138 +57,152 @@ function CategoryCard({ title, icon: Icon, count, href }: { title: string, icon:
     return Content
 }
 
-// ... (WidgetList remains unchanged) ...
-
-// Inside MarketplacePage component ...
-// ...
-{/* Browse By Topic */ }
-<div>
-    <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">Browse the Library by Topic</h2>
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" />
-        <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" />
-        <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" />
-        <CategoryCard title="Use Cases" icon={Users} count="89" />
-        <CategoryCard title="Data Comparison" icon={Layers} count="12" />
-    </div>
-</div>
-
 // Widget List Component
-function WidgetList({ title, items, icon: Icon }: { title: string, items: any[], icon: any }) {
+function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, items: { href?: string; label: string; sub?: string }[], icon: React.ElementType, index?: number }) {
     return (
-        <div className="rounded-xl border border-border bg-card p-5 shadow-sm h-full">
-            <div className="flex items-center gap-2 mb-4">
-                <Icon className="h-4 w-4 text-muted-foreground" />
-                <h3 className="font-heading font-semibold text-sm text-foreground uppercase tracking-wider">{title}</h3>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="rounded-2xl glass p-6 shadow-sm h-full flex flex-col hover:shadow-xl transition-shadow"
+        >
+            <div className="flex items-center gap-3 mb-6">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary border border-primary/10">
+                    <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-heading font-bold text-sm text-foreground uppercase tracking-widest">{title}</h3>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-4 flex-1">
                 {items.map((item, i) => (
-                    <div key={i} className="flex items-start gap-3 group cursor-pointer">
-                        <div className="h-8 w-8 rounded bg-muted flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors">
-                            <ChevronRight className="h-4 w-4" />
+                    <motion.div
+                        key={i}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: (index * 0.1) + (i * 0.05) }}
+                        className="flex items-start gap-3 group cursor-pointer"
+                    >
+                        <div className="h-9 w-9 rounded-xl bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors border border-transparent group-hover:border-primary/20">
+                            <ChevronRight className="h-5 w-5" />
                         </div>
-                        <div>
-                            <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2">{item.label}</p>
-                            <p className="text-xs text-muted-foreground mt-0.5">{item.sub}</p>
+                        <div className="pt-0.5">
+                            <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight">{item.label}</p>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/50 mt-1">{item.sub}</p>
                         </div>
-                    </div>
+                    </motion.div>
                 ))}
             </div>
-            <Button variant="link" className="mt-4 h-auto p-0 text-xs text-primary">View All</Button>
-        </div>
+            <div className="mt-6 pt-4 border-t border-border/40">
+                <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70">
+                    Explore Directory →
+                </Button>
+            </div>
+        </motion.div>
     )
 }
 
 export default function MarketplacePage() {
     return (
-        <div className="flex flex-col gap-8 p-8 max-w-7xl mx-auto w-full">
+        <div className="flex flex-col gap-10 p-8 max-w-7xl mx-auto w-full">
 
             {/* Hero Search & Concierge */}
-            <div className="space-y-6">
-                <div className="flex flex-col gap-4">
-                    {/* Header removed */}
-                </div>
+            <div className="relative">
+                <div className="absolute inset-0 bg-primary/5 blur-[120px] rounded-full -z-10 animate-pulse" />
 
-                <div className="flex gap-4 items-stretch">
-                    <div className="flex-1 relative">
-                        <div className="flex h-14 items-center rounded-lg border border-input bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring">
-                            <button className="h-full px-4 border-r border-border text-sm font-medium text-muted-foreground hover:text-foreground">
-                                Assets, Vdr...
-                            </button>
-                            <Search className="ml-4 h-5 w-5 text-muted-foreground" />
-                            <input
-                                type="text"
-                                placeholder="Search Data Library..."
-                                className="flex-1 h-full bg-transparent border-0 px-4 text-base focus:outline-none placeholder:text-muted-foreground/50"
-                            />
+                <div className="flex flex-col gap-6">
+                    <div className="flex gap-4 items-stretch">
+                        <div className="flex-1 relative">
+                            <div className="flex h-16 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
+                                <Search className="ml-6 h-6 w-6 text-muted-foreground/60" />
+                                <input
+                                    type="text"
+                                    placeholder="Search the Enterprise Data Catalog..."
+                                    className="flex-1 h-full bg-transparent border-0 px-6 text-lg font-medium focus:outline-none placeholder:text-muted-foreground/40"
+                                />
+                                <div className="hidden md:flex h-full px-6 border-l border-border/50 items-center gap-2">
+                                    <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+                                        <span className="text-xs">⌘</span>K
+                                    </kbd>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                    <Button variant="secondary" className="h-14 px-6 text-sm font-medium shadow-sm bg-muted hover:bg-muted/80 text-foreground border border-border">
-                        My Saved Searches
-                    </Button>
-
-                    <div className="flex items-center gap-3 px-6 h-14 bg-amber-600 text-white rounded-lg shadow-md cursor-pointer hover:bg-amber-700 transition-colors">
-                        <div className="flex flex-col items-start leading-tight">
-                            <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">Have Questions?</span>
-                            <span className="text-sm font-bold">Contact Data Concierge</span>
+                        <div className="flex items-center gap-4 px-8 h-16 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
+                                <Zap className="h-5 w-5 fill-white" />
+                            </div>
+                            <div className="flex flex-col items-start leading-tight">
+                                <span className="text-[10px] font-bold uppercase tracking-widest opacity-80">Concierge</span>
+                                <span className="text-sm font-bold tracking-tight">Active Support</span>
+                            </div>
                         </div>
-                        <ChevronRight className="h-5 w-5 opacity-80" />
                     </div>
                 </div>
             </div>
 
             {/* Browse By Topic */}
             <div>
-                <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-4">Browse the Library by Topic</h2>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                    <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" />
-                    <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" />
-                    <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" />
-                    <CategoryCard title="Use Cases" icon={Users} count="89" />
-                    <CategoryCard title="Data Comparison" icon={Layers} count="12" />
+                <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-3 mb-6"
+                >
+                    <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Library Topics</h2>
+                    <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
+                </motion.div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
+                    <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" index={0} />
+                    <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" index={1} />
+                    <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" index={2} />
+                    <CategoryCard title="Use Cases" icon={Users} count="89" index={3} />
+                    <CategoryCard title="Compare" icon={Layers} count="12" href="/marketplace/compare" index={4} />
                 </div>
             </div>
 
             {/* Widget Area */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <WidgetList
-                    title="Recommended for you"
+                    index={0}
+                    title="Recommended"
                     icon={Star}
                     items={[
                         { label: "American Hospital Association (AHA)", sub: "Vendor" },
-                        { label: "Amplify Health (formerly RealHealthData)", sub: "Vendor" },
+                        { label: "Amplify Health", sub: "Vendor" },
                         { label: "AHA Annual Survey Database", sub: "Offering" },
                         { label: "AMA Physician Masterfile", sub: "Asset" }
                     ]}
                 />
                 <WidgetList
-                    title="Popular Data Offerings"
+                    index={1}
+                    title="Popular"
                     icon={Zap}
                     items={[
                         { label: "AHA Annual Survey Database", sub: "Offering" },
-                        { label: "DDD", sub: "Offering" },
-                        { label: "IDV", sub: "Offering" },
+                        { label: "DDD Commercial Insights", sub: "Offering" },
+                        { label: "IDV Claims Data", sub: "Offering" },
                         { label: "AMA Physician Masterfile", sub: "Offering" }
                     ]}
                 />
                 <WidgetList
-                    title="Recently Added Assets"
+                    index={2}
+                    title="Recent"
                     icon={Clock}
                     items={[
-                        { label: "DDD Weekly", sub: "Dataset" },
+                        { label: "DDD Weekly Feed", sub: "Dataset" },
                         { label: "Symphony APLD", sub: "Dataset" },
                         { label: "AHA IT Healthcare Database", sub: "Dataset" },
                         { label: "AMA Physician Masterfile", sub: "Dataset" }
                     ]}
                 />
                 <WidgetList
-                    title="Favorite Use Cases"
+                    index={3}
+                    title="Favorites"
                     icon={Users}
                     items={[
                         { label: "Patient segmentation for Brand X", sub: "Marketing" },
-                        { label: "Oncology Clinical Trial Site Selection", sub: "R&D" },
+                        { label: "Oncology Site Selection", sub: "R&D" },
                         { label: "HCP Targeting Analysis", sub: "Commercial" },
+                        { label: "Territory Alignment", sub: "Sales" }
                     ]}
                 />
             </div>

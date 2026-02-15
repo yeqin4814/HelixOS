@@ -12,7 +12,7 @@ const links = [
     { name: "Datasets", href: "/marketplace/datasets" },
     { name: "Products", href: "/marketplace/products" },
     { name: "Use Cases", href: "/marketplace/use-cases" },
-    { name: "Data Comparison", href: "/marketplace/comparison" },
+    { name: "Data Comparison", href: "/marketplace/compare" },
 ]
 
 export function MarketplaceNav() {

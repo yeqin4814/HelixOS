@@ -1,0 +1,8 @@
+# Marketplace Comparison Hardening Progress Tracker
+Started: 2026-02-08
+Feature: ralph/marketplace-comparison-hardening
+
+US-001: Type Safety & Data Model Hardening [DONE]
+US-002: UX Refinement: Unified Navigation [DONE]
+US-003: Interactivity & Animation Hardening [DONE]
+US-004: Selection Logic & Edge Case Handling [DONE]

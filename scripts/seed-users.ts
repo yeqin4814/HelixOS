@@ -23,8 +23,9 @@ async function main() {
             db.prepare("UPDATE user SET role = ? WHERE email = ?").run("admin", "admin@helix.os");
             console.log("Admin role assigned.");
         }
-    } catch (e: any) {
-        console.log("Admin user creation failed/exists:", e.message);
+    } catch (e: unknown) {
+        const errorMessage = e instanceof Error ? e.message : "Unknown error";
+        console.log("Admin user creation failed/exists:", errorMessage);
         // Force update role anyway in case it exists but has wrong role
         db.prepare("UPDATE user SET role = ? WHERE email = ?").run("admin", "admin@helix.os");
         console.log("Ensured admin role.");
@@ -45,8 +46,9 @@ async function main() {
             db.prepare("UPDATE user SET role = ? WHERE email = ?").run("user", "user@helix.os");
             console.log("Business user role assigned (user).");
         }
-    } catch (e: any) {
-        console.log("Business user creation failed/exists:", e.message);
+    } catch (e: unknown) {
+        const errorMessage = e instanceof Error ? e.message : "Unknown error";
+        console.log("Business user creation failed/exists:", errorMessage);
         db.prepare("UPDATE user SET role = ? WHERE email = ?").run("user", "user@helix.os");
         console.log("Ensured business user role.");
     }

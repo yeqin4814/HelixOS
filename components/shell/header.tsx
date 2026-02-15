@@ -1,99 +1,130 @@
 "use client"
 
 import { useState, useCallback } from "react"
-import { Search, Bell, PanelRightClose, User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2 } from "lucide-react"
+import { Search, Bell, PanelRightClose, User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2, Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-context"
+import { useSidebar } from "./sidebar-context"
 
 export function Header() {
     const { isAdmin, setRole, user, logout, isLoading } = useAuth()
+    const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [searchQuery, setSearchQuery] = useState("")
 
-    const toggleRole = useCallback(async (role: "admin" | "business_user") => {
+    const toggleRole = useCallback((role: "admin" | "business_user") => {
         setIsMenuOpen(false)
-        await setRole(role)
-    }, [setRole])
+        const currentRole = isAdmin ? "admin" : "business_user"
+        if (currentRole === role) return
+        setRole(role)
+    }, [isAdmin, setRole])
+
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault()
+        console.log("Global search:", searchQuery)
+    }
 
     return (
-        <header className="fixed top-0 right-0 left-64 z-40 flex h-16 items-center border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-6 gap-4">
-            {/* ... (Search code unchanged) ... */}
-            <div className="flex flex-1 items-center gap-4">
-                {/* Search block skipped in replacement context if strict matching, but let's be safe and target the top of component */}
-            </div>
+        <header className={cn(
+            "fixed top-0 right-0 z-40 flex h-16 items-center border-b border-border bg-background/80 backdrop-blur-xl transition-all duration-300 ease-in-out px-4 gap-4",
+            isMobile ? "left-0" : (isCollapsed ? "left-16" : "left-64")
+        )}>
+            {/* Mobile Menu Toggle */}
+            {isMobile && (
+                <button
+                    onClick={toggleSidebar}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-accent transition-colors"
+                >
+                    {isCollapsed ? <Menu className="h-5 w-5" /> : <X className="h-5 w-5" />}
+                </button>
+            )}
+
+            {/* Global Search Bar */}
+            <form onSubmit={handleSearch} className="relative group flex-1 md:flex-none">
+                <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search..."
+                    className="h-10 w-full md:w-72 pl-9 pr-4 rounded-xl border border-border bg-muted/40 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-background transition-all"
+                />
+            </form>
+
+            {/* Spacer */}
+            <div className="flex-1 hidden md:block" />
 
             {/* Actions */}
-            <div className="flex items-center gap-4">
-                {/* ... (Overlay/Bell skipped) ... */}
+            <div className="flex items-center gap-2 md:gap-4">
+                <button className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl hover:bg-accent text-muted-foreground transition-colors relative">
+                    <Bell className="h-5 w-5" />
+                    <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-primary border-2 border-background" />
+                </button>
 
                 {/* User Profile & Role Switcher */}
                 <div className="relative">
                     <button
+                        data-testid="role-switcher-trigger"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         disabled={isLoading}
-                        className="flex items-center gap-3 pl-3 pr-2 py-1.5 rounded-full border border-border hover:bg-accent transition-colors outline-none group disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-border hover:bg-accent transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 group disabled:opacity-50"
                     >
-                        <div className="flex flex-col items-end leading-none">
-                            <span className="text-xs font-semibold text-foreground">
-                                {isLoading ? "Switching..." : (isAdmin ? "Management Team" : "Business User")}
+                        <div className="hidden sm:flex flex-col items-end leading-none">
+                            <span className="text-xs font-bold text-foreground">
+                                {isLoading ? "..." : (isAdmin ? "Management" : "Business")}
                             </span>
-                            <span className="text-[10px] text-muted-foreground">
-                                {user?.email || "Guest"}
+                            <span className="text-[10px] text-muted-foreground opacity-70">
+                                {user?.email?.split('@')[0] || "Guest"}
                             </span>
                         </div>
                         <div className={cn(
-                            "flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-background transition-colors",
-                            isAdmin ? "bg-primary/10 text-primary" : "bg-emerald-500/10 text-emerald-600"
+                            "flex h-8 w-8 items-center justify-center rounded-lg ring-2 ring-background transition-all shadow-sm",
+                            isAdmin ? "bg-primary text-primary-foreground" : "bg-emerald-500 text-white"
                         )}>
                             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <User className="h-4 w-4" />}
                         </div>
-                        <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                        <ChevronDown className="h-3 w-3 text-muted-foreground transition-transform group-aria-expanded:rotate-180" />
                     </button>
 
                     {/* Custom Dropdown */}
                     {isMenuOpen && (
                         <>
-                            <div
-                                className="fixed inset-0 z-40"
-                                onClick={() => setIsMenuOpen(false)}
-                            />
-                            <div className="absolute right-0 top-full mt-2 w-56 rounded-md border border-border bg-popover p-1 shadow-md z-50 animate-in fade-in zoom-in-95 duration-200">
-                                <div className="px-2 py-1.5 text-sm font-semibold text-foreground">
+                            <div className="fixed inset-0 z-40" onClick={() => setIsMenuOpen(false)} />
+                            <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover/90 backdrop-blur-xl p-1.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-200">
+                                <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
                                     Switch Persona
                                 </div>
-                                <div className="h-px bg-border my-1" />
 
                                 <button
+                                    data-testid="role-option-admin"
                                     onClick={() => toggleRole("admin")}
-                                    className="relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground justify-between"
+                                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
                                 >
-                                    <div className="flex items-center gap-2">
-                                        <Shield className="h-4 w-4 text-muted-foreground" />
-                                        <span>Management Team</span>
-                                    </div>
+                                    <Shield className="h-4 w-4 text-primary" />
+                                    <span className="flex-1 text-left font-medium">Management Team</span>
                                     {isAdmin && <Check className="h-4 w-4 text-primary" />}
                                 </button>
 
                                 <button
+                                    data-testid="role-option-business"
                                     onClick={() => toggleRole("business_user")}
-                                    className="relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground justify-between"
+                                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
                                 >
-                                    <div className="flex items-center gap-2">
-                                        <Briefcase className="h-4 w-4 text-muted-foreground" />
-                                        <span>Business User</span>
-                                    </div>
-                                    {!isAdmin && <Check className="h-4 w-4 text-emerald-600" />}
+                                    <Briefcase className="h-4 w-4 text-emerald-500" />
+                                    <span className="flex-1 text-left font-medium">Business User</span>
+                                    {!isAdmin && <Check className="h-4 w-4 text-emerald-500" />}
                                 </button>
 
-                                <div className="h-px bg-border my-1" />
+                                <div className="h-px bg-border my-1.5 mx-1" />
                                 <button
                                     onClick={() => {
                                         logout()
                                         setIsMenuOpen(false)
                                     }}
-                                    className="relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-destructive/10 hover:text-destructive text-muted-foreground gap-2"
+                                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-destructive transition-colors hover:bg-destructive/10"
                                 >
                                     <LogOut className="h-4 w-4" />
-                                    <span>Sign Out</span>
+                                    <span className="font-medium">Sign Out</span>
                                 </button>
                             </div>
                         </>

@@ -1,0 +1,226 @@
+"use client"
+
+import { useState } from "react"
+import {
+    FolderKanban,
+    Plus,
+    Search,
+    Filter,
+    MoreHorizontal,
+    Clock,
+    Activity,
+    CheckCircle2,
+    AlertCircle,
+    Users,
+    Calendar,
+    ArrowUpDown
+} from "lucide-react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+interface Study {
+    id: string
+    title: string
+    status: "draft" | "active" | "review" | "completed"
+    phase: string
+    owner: string
+    population: string
+    updated: string
+    created: string
+}
+
+const mockStudies: Study[] = [
+    {
+        id: "STU-001",
+        title: "GLP-1 Comparative Effectiveness in T2D",
+        status: "active",
+        phase: "Cohort Definition",
+        owner: "Dr. Sarah Chen",
+        population: "T2D, BMI ≥ 30",
+        updated: "2 hours ago",
+        created: "Jan 15, 2026"
+    },
+    {
+        id: "STU-002",
+        title: "SGLT2i Cardiovascular Outcomes",
+        status: "review",
+        phase: "Pending Approval",
+        owner: "Dr. Michael Park",
+        population: "T2D with CVD history",
+        updated: "1 day ago",
+        created: "Jan 10, 2026"
+    },
+    {
+        id: "STU-003",
+        title: "Biologic Switch Patterns in RA",
+        status: "draft",
+        phase: "Protocol Design",
+        owner: "Dr. Emily Wong",
+        population: "RA, prior biologic failure",
+        updated: "3 days ago",
+        created: "Jan 8, 2026"
+    },
+    {
+        id: "STU-004",
+        title: "Oncology LoT Progression Analysis",
+        status: "active",
+        phase: "Analysis Running",
+        owner: "Dr. James Liu",
+        population: "NSCLC Stage IIIB-IV",
+        updated: "5 hours ago",
+        created: "Dec 28, 2025"
+    },
+    {
+        id: "STU-005",
+        title: "JAK Inhibitor Safety Surveillance",
+        status: "completed",
+        phase: "Report Generated",
+        owner: "Dr. Anna Schmidt",
+        population: "RA, prior TNFi failure",
+        updated: "1 week ago",
+        created: "Dec 1, 2025"
+    },
+]
+
+const statusConfig = {
+    draft: { icon: Clock, color: "text-muted-foreground", bg: "bg-muted", label: "Draft" },
+    active: { icon: Activity, color: "text-blue-600", bg: "bg-blue-500/10", label: "Active" },
+    review: { icon: AlertCircle, color: "text-amber-600", bg: "bg-amber-500/10", label: "Under Review" },
+    completed: { icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-500/10", label: "Completed" },
+}
+
+function StudyRow({ study }: { study: Study }) {
+    const { icon: StatusIcon, color, bg, label } = statusConfig[study.status]
+
+    return (
+        <div className="grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group">
+            {/* Status */}
+            <div className="col-span-1">
+                <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", bg)}>
+                    <StatusIcon className={cn("h-4 w-4", color)} />
+                </div>
+            </div>
+
+            {/* Title & ID */}
+            <div className="col-span-4">
+                <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">{study.title}</h4>
+                <p className="text-xs text-muted-foreground">{study.id} • {study.phase}</p>
+            </div>
+
+            {/* Population */}
+            <div className="col-span-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Users className="h-4 w-4" />
+                    <span className="truncate">{study.population}</span>
+                </div>
+            </div>
+
+            {/* Owner */}
+            <div className="col-span-2 text-sm text-muted-foreground truncate">
+                {study.owner}
+            </div>
+
+            {/* Updated */}
+            <div className="col-span-2 text-sm text-muted-foreground">
+                Updated {study.updated}
+            </div>
+
+            {/* Actions */}
+            <div className="col-span-1 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <MoreHorizontal className="h-4 w-4" />
+                </Button>
+            </div>
+        </div>
+    )
+}
+
+export default function StudiesPage() {
+    const [searchQuery, setSearchQuery] = useState("")
+    const [statusFilter, setStatusFilter] = useState<string>("all")
+
+    const filteredStudies = mockStudies.filter(study => {
+        const matchesSearch = study.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            study.id.toLowerCase().includes(searchQuery.toLowerCase())
+        const matchesStatus = statusFilter === "all" || study.status === statusFilter
+        return matchesSearch && matchesStatus
+    })
+
+    return (
+        <div className="p-8">
+            <div className="max-w-6xl mx-auto space-y-6">
+                {/* Header */}
+                <div className="flex items-center justify-between">
+                    <div>
+                        <h1 className="text-2xl font-bold text-foreground">Studies</h1>
+                        <p className="text-sm text-muted-foreground">Manage your RWE study protocols and analyses</p>
+                    </div>
+                    <Link href="/evidence-center/studies/new">
+                        <Button className="gap-2">
+                            <Plus className="h-4 w-4" />
+                            New Study
+                        </Button>
+                    </Link>
+                </div>
+
+                {/* Filters */}
+                <div className="flex items-center gap-4">
+                    <div className="relative flex-1 max-w-sm">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <input
+                            type="text"
+                            placeholder="Search studies..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full h-10 pl-10 pr-4 rounded-lg border border-input bg-background text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                        />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                        {Object.entries(statusConfig).map(([key, config]) => (
+                            <Button
+                                key={key}
+                                variant={statusFilter === key ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => setStatusFilter(statusFilter === key ? "all" : key)}
+                                className="gap-2"
+                            >
+                                <config.icon className="h-3 w-3" />
+                                {config.label}
+                            </Button>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Table */}
+                <div className="rounded-xl border border-border bg-card overflow-hidden">
+                    {/* Table Header */}
+                    <div className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-b border-border bg-muted/50 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                        <div className="col-span-1">Status</div>
+                        <div className="col-span-4 flex items-center gap-1 cursor-pointer hover:text-foreground">
+                            Title <ArrowUpDown className="h-3 w-3" />
+                        </div>
+                        <div className="col-span-2">Population</div>
+                        <div className="col-span-2">Owner</div>
+                        <div className="col-span-2 flex items-center gap-1 cursor-pointer hover:text-foreground">
+                            Updated <ArrowUpDown className="h-3 w-3" />
+                        </div>
+                        <div className="col-span-1"></div>
+                    </div>
+
+                    {/* Table Body */}
+                    {filteredStudies.map(study => (
+                        <StudyRow key={study.id} study={study} />
+                    ))}
+
+                    {filteredStudies.length === 0 && (
+                        <div className="p-12 text-center text-muted-foreground">
+                            No studies found matching your criteria.
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    )
+}

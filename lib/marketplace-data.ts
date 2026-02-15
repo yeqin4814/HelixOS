@@ -1,37 +1,19 @@
-export interface MarketplaceAsset {
-    id: string
-    title: string
-    domain: string
-    type: string
-    description: string
-    trustScore: number
-    freshness: string
-    owner: string
-    tier: "Gold" | "Silver" | "Bronze"
-    // Details Fields
-    status?: string
-    source?: string
-    offering?: string
-    size?: string
-    rows?: string
-    contract?: {
-        id: string
-        type: string
-        renewal: string
-    }
-    stakeholders?: {
-        owner: string
-        steward: string
-        tech: string
-    }
-    columns?: Array<{
-        name: string
-        type: string
-        description: string
-    }>
-}
+// Re-export types from domain module for backward compatibility
+export {
+    type BaseAsset,
+    type AssetDetails,
+    type AssetContract,
+    type AssetStakeholders,
+    type ColumnSchema,
+    type MarketplaceAsset,
+    type DataTier,
+    hasDetails,
+    isDataset,
+} from "./domain/asset-types"
 
-export const MOCK_DATASETS: MarketplaceAsset[] = [
+import type { AssetDetails } from "./domain/asset-types"
+
+export const MOCK_DATASETS: AssetDetails[] = [
     {
         id: "1",
         title: "Global Oncology Clinical Trials (Phase III)",

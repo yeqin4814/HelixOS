@@ -1,67 +1,128 @@
 {
     "project": "Helix OS",
-    "branchName": "ralph/command-quality-expansion",
-    "description": "Expand Command Center and Quality Center with real-time monitoring, issue triage, and ROI tracking.",
+    "branchName": "ralph/marketplace-comparison-hardening",
+    "description": "Hardening the Data Comparison subpage with robust types, smooth animations, and optimized selection logic.",
     "userStories": [
         {
             "id": "US-001",
-            "title": "Add continuous monitoring sub-page to Quality Center",
-            "description": "As a Data Ops manager, I want to monitor pipeline freshness and data drift so that I can ensure regulatory compliance.",
+            "title": "Type Safety & Data Model Hardening",
+            "description": "As a developer, I want strictly defined comparison types and validated mock scores to ensure UI consistency.",
             "acceptanceCriteria": [
-                "Create /quality/monitoring route",
-                "Display SLA tracking for clinical data ingestion",
-                "Show Drift Detection index and visualization",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
+                "Consolidate `DataSourceComparison` interfaces in `lib/comparison-data.ts`",
+                "Verify mock data covers all use cases (General, Oncology R&D, etc.)",
+                "Typecheck passes"
             ],
             "priority": 1,
             "passes": true,
-            "notes": ""
+            "notes": "Types and mock data implemented in previous step."
         },
         {
             "id": "US-002",
-            "title": "Implement automated data quality management in Quality Center",
-            "description": "As a Data Steward, I want to see certified assets and trust scores so that I can operationalize quality rules.",
+            "title": "UX Refinement: Unified Navigation",
+            "description": "As a user, I want a clean layout without duplicate navigation bars.",
             "acceptanceCriteria": [
-                "Create /quality/management route",
-                "Display Trust Score dashboard with Certified indicators",
-                "Integrate with business rule lists",
+                "Remove redundant `MarketplaceNav` call in `app/marketplace/compare/page.tsx`",
+                "Verify singular navigation bar at the top",
                 "Typecheck passes",
                 "Verify in browser using dev-browser skill"
             ],
             "priority": 2,
             "passes": true,
-            "notes": ""
+            "notes": "Navbar duplication fixed and verified."
         },
         {
             "id": "US-003",
-            "title": "Implement rapid issue triage in Command Center",
-            "description": "As an Executive, I want to see a prioritized issue log so that I can manage critical data incidents (Sev1/Sev2).",
+            "title": "Interactivity & Animation Hardening",
+            "description": "As a user, I want smooth transitions when switching use cases and selecting data sources.",
             "acceptanceCriteria": [
-                "Create /command-center/issues route",
-                "Display Issue Log with Severity Classification",
-                "Show remediation status and root cause lineage link",
+                "Implement Framer Motion transitions for grid entry and score updates",
+                "Add hover states to comparison grid rows and source cards",
                 "Typecheck passes",
                 "Verify in browser using dev-browser skill"
             ],
             "priority": 3,
             "passes": true,
-            "notes": ""
+            "notes": "Animations added using framer-motion in ComparisonGrid and page.tsx."
         },
         {
             "id": "US-004",
-            "title": "Add Enterprise Scorecard to Command Center",
-            "description": "As a CDO, I want to see domain-specific ROI and value realization tracker to justify investments.",
+            "title": "Selection Logic & Edge Case Handling",
+            "description": "As a user, I want reliable source selection (max 3) and default 'Top 3' ranking.",
             "acceptanceCriteria": [
-                "Create /command-center/scorecard route",
-                "Display 'Hours Saved' and 'Risk Avoided' metrics",
-                "Add domain-specific (R&D, Commercial) metric slicing",
+                "Verify page loads with Top 3 ranked sources by default",
+                "Enforce 3-source maximum selection limit in SourceSelector",
+                "Ensure grid updates correctly when sources are added/removed",
                 "Typecheck passes",
                 "Verify in browser using dev-browser skill"
             ],
             "priority": 4,
-            "passes": false,
-            "notes": ""
+            "passes": true,
+            "notes": "Selection logic implemented and ranking verified."
+        },
+        {
+            "id": "US-005",
+            "title": "Insights Center: Decision Board UI",
+            "description": "As a business user, I want a functional zone-based dashboard (Clinical, Medical, Market Access, Commercial) to access curated analytics stencils.",
+            "acceptanceCriteria": [
+                "Implement 4 functional zones in the Insights Center dashboard",
+                "Ensure zones display relevant 'Decision Board' questions/stencils",
+                "Maintain 'Discovery Mode' aesthetic for Business Analysts"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Decision Board UI implemented with functional zones and PICO-style cards."
+        },
+        {
+            "id": "US-006",
+            "title": "Stencil-Based Intelligence",
+            "description": "As a user, I want to use pre-validated stencils with parameters (geography, drug, etc.) to ensure compliant self-service.",
+            "acceptanceCriteria": [
+                "Enable parameter selection for approved stencils",
+                "Restrict modification of core code inside 'Certified' stencils",
+                "Implement 'What-If' simulation parameter inputs"
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": "Stencil-based parameters and certified templates implemented in lib/insights-data.ts."
+        },
+        {
+            "id": "US-007",
+            "title": "Insight Agent Orchestration",
+            "description": "As a user, I want a concierge agent to understand my intent and route my request to simulation, visualization, and reporting sub-agents.",
+            "acceptanceCriteria": [
+                "Implement Insights Agent (Concierge) for intent mapping",
+                "Orchestrate Simulation, Visualization (Artist), and Report (Storyteller) agents",
+                "Verify RBAC checks for data products within the concierge flow"
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": "Insight Concierge implemented with intent refinement and orchestration capabilities."
+        },
+        {
+            "id": "US-008",
+            "title": "Clinivisa LLM Integration",
+            "description": "As a platform operator, I want to integrate the Clinivisa LLM to power complex governance reasoning and automated policy evaluation.",
+            "acceptanceCriteria": [
+                "Establish stable OpenAI-compatible connection to Clinivisa API",
+                "Verify model response times and reasoning quality",
+                "Ensure fail-safe escalation path if LLM is unavailable"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Clinivisa integrated via OpenAI-compatible provider in voltagent-config.ts. Verified with browser tests."
+        },
+        {
+            "id": "US-009",
+            "title": "Access Agent Activation",
+            "description": "As a data steward, I want the Access Agent fully operational with specialized sub-agents for intake, provisioning, and review.",
+            "acceptanceCriteria": [
+                "Implement Gatekeeper, Provisioner, and Reviewer sub-agents",
+                "Integrate real-time 'Plan of Use' evaluation tool",
+                "Verify end-to-end access request flow in the Marketplace"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Access Agent activated with 3 sub-agents and real-time policy evaluation tools. Tested and verified in Marketplace UI."
         }
     ]
 }

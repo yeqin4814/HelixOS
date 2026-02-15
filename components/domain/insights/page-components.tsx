@@ -1,0 +1,124 @@
+
+import React from 'react';
+import { Sparkles, LayoutGrid, Plus } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { FunctionalZone, Stencil } from "@/lib/insights-data";
+import { InsightResult } from "@/lib/insights-results";
+import { ZoneCard } from "./zone-card";
+import { StencilCard } from "./stencil-card";
+import { InsightCard } from "./insight-card";
+
+export function InsightsHero() {
+    return (
+        <div className="text-center space-y-4 mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold mb-4">
+                <Sparkles className="h-3.5 w-3.5" />
+                Insights Decision Board
+            </div>
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight lg:text-4xl">
+                Democratize RWD Intelligence
+            </h1>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Generate actionable business logic through pre-validated templates.
+                Bridging the gap between raw data and commercial decisions.
+            </p>
+        </div>
+    );
+}
+
+interface ZoneCanvasProps {
+    zones: { name: FunctionalZone; icon: any; color: string; description: string }[];
+}
+
+export function ZoneCanvas({ zones }: ZoneCanvasProps) {
+    return (
+        <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <div className="space-y-1">
+                    <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                        Functional Decision Zones
+                    </h2>
+                    <p className="text-xs text-slate-500">Select a zone to explore specialized analytical stencils</p>
+                </div>
+                <Button variant="outline" size="sm" className="h-8 border-slate-200 text-xs font-bold text-slate-600 gap-1.5 shadow-sm">
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    View All Stencils
+                </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {zones.map((zone) => (
+                    <ZoneCard
+                        key={zone.name}
+                        icon={zone.icon}
+                        title={zone.name}
+                        description={zone.description}
+                        color={zone.color}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+interface StencilExplorerProps {
+    stencils: Stencil[];
+    selectedStencilId?: string;
+    onSelect: (stencil: Stencil) => void;
+}
+
+export function StencilExplorer({ stencils, selectedStencilId, onSelect }: StencilExplorerProps) {
+    return (
+        <div className="space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                    Featured Stencils
+                </h2>
+                <Badge variant="secondary" className="bg-slate-100 text-slate-500 border-none font-bold">
+                    {stencils.length} Available
+                </Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {stencils.slice(0, 3).map((stencil) => (
+                    <StencilCard
+                        key={stencil.id}
+                        stencil={stencil}
+                        isSelected={selectedStencilId === stencil.id}
+                        onClick={() => onSelect(stencil)}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+interface RecentDecisionsProps {
+    results: InsightResult[];
+}
+
+export function RecentDecisions({ results }: RecentDecisionsProps) {
+    return (
+        <div className="space-y-6 pb-8">
+            <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                    Recent Decisions
+                </h2>
+                <Button variant="link" className="text-emerald-600 font-bold text-xs p-0 h-auto">
+                    View Decision Log →
+                </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {results.map((insight) => (
+                    <InsightCard key={insight.id} insight={insight} />
+                ))}
+                <div className="rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center p-6 text-slate-400 hover:border-emerald-300 hover:bg-emerald-50/30 hover:text-emerald-600 transition-all cursor-pointer">
+                    <Plus className="h-6 w-6 mb-2" />
+                    <span className="text-xs font-bold">Create New Insight</span>
+                </div>
+            </div>
+        </div>
+    );
+}

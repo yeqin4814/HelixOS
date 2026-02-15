@@ -3,28 +3,41 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText } from "lucide-react"
+import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText, CheckCircle2 } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
+import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import dynamic from "next/dynamic"
 
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { notFound, useParams } from "next/navigation"
 
+const AccessRequestWizard = dynamic(() => import("@/components/domain/access-request/access-request-wizard").then(mod => mod.AccessRequestWizard), {
+    ssr: false,
+    loading: () => null
+})
+
 export default function DatasetDetailPage() {
     const params = useParams()
-    const id = Array.isArray(params.id) ? params.id[0] : params.id
+    const rawId = params.id
+    const id = (Array.isArray(rawId) ? rawId[0] : rawId) || ""
     const asset = MOCK_DATASETS.find(a => a.id === id)
+    const { isAssetApproved } = useMarketplace()
+    const [isRequestOpen, setIsRequestOpen] = useState(false)
 
     if (!asset) {
         return (
             <div className="p-8 max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 text-center">
                 <h1 className="text-2xl font-bold">Dataset Not Found</h1>
-                <p className="text-muted-foreground">The requested dataset ID "{params.id}" does not exist.</p>
+                <p className="text-muted-foreground">The requested dataset ID &ldquo;{params.id}&rdquo; does not exist.</p>
                 <Link href="/marketplace/datasets">
                     <Button>Return to Catalog</Button>
                 </Link>
             </div>
         )
     }
+
+    const isApproved = isAssetApproved(id)
 
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-6">
@@ -37,9 +50,30 @@ export default function DatasetDetailPage() {
                 <div className="flex gap-2">
                     <Button variant="ghost" size="icon"><Share2 className="h-4 w-4" /></Button>
                     <Button variant="ghost" size="icon"><Printer className="h-4 w-4" /></Button>
-                    <Button variant="default" className="bg-primary hover:bg-primary/90">Request Access</Button>
+
+                    {isApproved ? (
+                        <Button variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 cursor-default">
+                            <CheckCircle2 className="h-4 w-4 mr-2" />
+                            Access Granted
+                        </Button>
+                    ) : (
+                        <Button
+                            variant="default"
+                            className="bg-primary hover:bg-primary/90"
+                            onClick={() => setIsRequestOpen(true)}
+                        >
+                            Request Access
+                        </Button>
+                    )}
                 </div>
             </div>
+
+            <AccessRequestWizard
+                isOpen={isRequestOpen}
+                onClose={() => setIsRequestOpen(false)}
+                assetTitle={asset.title}
+                assetId={asset.id}
+            />
 
             {/* Title Block */}
             <div className="bg-card border border-border rounded-xl p-6 shadow-sm">

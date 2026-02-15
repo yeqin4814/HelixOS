@@ -1,0 +1,143 @@
+{
+    "project": "Helix OS",
+    "branchName": "ralph/policy-center-hub",
+    "description": "Expand Policy Center into a Centralized Policy Repository with Lifecycle Management and Policy-as-Code capabilities.",
+    "userStories": [
+        {
+            "id": "US-001",
+            "title": "Policy Engine Domain Model & Types",
+            "description": "As a developer, I want a robust, typed domain model for policies so that I can implement SOLID-compliant logic.",
+            "acceptanceCriteria": [
+                "Create value objects for PolicyID, Version, and AutomationStatus (🟢/🟡/⚪)",
+                "Define Policy interface with status (Draft, Review, Active, Retired)",
+                "Define Requirements interface (Regulatory, Contractual, Standard)",
+                "Typecheck passes"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-002",
+            "title": "Policy Center Layout & Shell",
+            "description": "As a user, I want a dedicated Policy Center interface with shared navigation so that I can manage governance artifacts.",
+            "acceptanceCriteria": [
+                "Create app/policies/layout.tsx with PersonaGuard protection",
+                "Implement sidebar with filtering categories (Type, Compliance, Status)",
+                "Header title: 'Policy Center | The Governance Library'",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-003",
+            "title": "Policy Repository Explorer",
+            "description": "As a Data Steward, I want to browse all data policies in a high-density grid so that I can assess the security landscape.",
+            "acceptanceCriteria": [
+                "Create app/policies/page.tsx",
+                "Display high-density grid of Policy Cards",
+                "Show automation status and classification tags on cards",
+                "Implement 'Staggered reveal' entrance animation",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 3,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-004",
+            "title": "Policy Faceted Search & Filtering",
+            "description": "As a Legal officer, I want to filter policies by status and enforcement type so that I can identify manual gaps.",
+            "acceptanceCriteria": [
+                "Sidebar filters are functional (update URL search params)",
+                "Grid updates dynamically based on active filters",
+                "Include search bar for policy titles and keywords",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 4,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-005",
+            "title": "Policy Detail View & Timeline",
+            "description": "As a Data Council member, I want to see the lifecycle history of a policy so that I can audit its evolution.",
+            "acceptanceCriteria": [
+                "Create app/policies/[id]/page.tsx",
+                "Display visual 'Timeline' of state transitions (v1.0 -> v1.1)",
+                "Show specific policy content and metadata",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 5,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-006",
+            "title": "'Policy as Code' Integration",
+            "description": "As a technical steward, I want to see the codified logic linked to a policy so that I can verify its enforcement.",
+            "acceptanceCriteria": [
+                "Logic preview component showing 'Codified Rule' (e.g., SQL/Regex)",
+                "Show platform target (Snowflake/Databricks)",
+                "Display 'Code Status' indicator (Active/Synced)",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 6,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-007",
+            "title": "Policy Approval Workflow",
+            "description": "As an approver, I want to transition a policy from Draft to Active so that it can be enforced.",
+            "acceptanceCriteria": [
+                "Implement state-change buttons for authorized users",
+                "Use Optimistic UI updates for status changes",
+                "Audit log records the transition with timestamp",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 7,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-008",
+            "title": "Compliance Traceability & Alerts",
+            "description": "As a CDO, I want to link policy breaches to the original mandate so that I can manage risk.",
+            "acceptanceCriteria": [
+                "Link 'Active' policies to DQ health signals",
+                "Display breach indicators on the policy detail page",
+                "Drill-down from Breach Alert to specific Policy ID",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 8,
+            "passes": true,
+            "notes": ""
+        },
+        {
+            "id": "US-009",
+            "title": "Policy as Code (PaCE) Workspace",
+            "description": "As a Governance Engineer, I want a technical workspace to map text policies to code so that I can automate compliance enforcement.",
+            "acceptanceCriteria": [
+                "Create app/policies/codified/page.tsx",
+                "Implement Side-by-Side Mapping (Mandate vs Code)",
+                "Show 'Data Collectors' (Source Data Schemas)",
+                "Display 'Decision Relay' results (Compliant/Non-Compliant)",
+                "Typecheck passes",
+                "Visual verification via browser subagent"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": ""
+        }
+    ]
+}

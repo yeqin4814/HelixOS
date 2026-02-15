@@ -17,68 +17,85 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+import { DemoRoleProvider, useDemoRole } from "./auth/demo-role-context"
+import { SessionLockProvider, useSessionLock } from "./auth/session-lock-context"
+
+/**
+ * Pure function to resolve the current user role based on session and demo overrides (OCP)
+ */
+export function resolveUserRole(
+    session: typeof authClient.$Infer.Session | null | undefined,
+    demoRole: UserRole | null,
+    isError: boolean = false
+): UserRole {
+    if (demoRole) return demoRole
+
+    const userRole = session?.user?.role
+    if (userRole === "admin") return "admin"
+    if (userRole === "business_user") return "business_user"
+
+    // Fallback logic for demo/errors
+    // Default to 'business_user' for guests and established sessions that aren't admin.
+    if (isError) return "admin"
+    return "business_user"
+}
+
+function AuthFacade({ children }: { children: React.ReactNode }) {
     const { data: session, isPending, error } = authClient.useSession()
+    const { demoRole, updateDemoRole } = useDemoRole()
+    const { isLocked, unlock } = useSessionLock()
 
-    // Demo Role Override for Vercel (DB-less environments)
-    const [demoRole, setDemoRole] = useState<UserRole | null>(null)
-
-    useEffect(() => {
-        const saved = localStorage.getItem("helix_demo_role") as UserRole
-        if (saved) setDemoRole(saved)
-    }, [])
-
-    // Derived state
-    // If error occurs (e.g. Vercel SQLite fail), fail open to Admin for Demo purposes
     const isError = !!error
     const effectiveUser = session?.user || (isError ? { role: "admin", email: "demo@helix.os" } : null)
 
-    // Role logic - prioritize demoRole for local testing/vercel demo
-    const currentRole = demoRole || (effectiveUser?.role === "admin" ? "admin" : (effectiveUser ? "business_user" : "admin"))
-
+    const currentRole = resolveUserRole(session, demoRole, isError)
     const isAdmin = currentRole === "admin"
     const isBusinessUser = !isAdmin
 
-    const setRole = async (targetRole: "admin" | "business_user") => {
-        // Optimistically set demo role for Vercel demo
-        setDemoRole(targetRole)
-        localStorage.setItem("helix_demo_role", targetRole)
-
+    const setRole = async (targetRole: UserRole) => {
+        updateDemoRole(targetRole)
         try {
-            if (targetRole === "admin") {
-                await authClient.signIn.email({
-                    email: "admin@helix.os",
-                    password: "password123",
-                })
-            } else {
-                await authClient.signIn.email({
-                    email: "user@helix.os",
-                    password: "password123",
-                })
-            }
+            await authClient.signIn.email({
+                email: targetRole === "admin" ? "admin@helix.os" : "user@helix.os",
+                password: "HelixOS2026",
+            })
         } catch (err) {
             console.warn("Server-side role switch failed (Expected on Vercel), using local override:", err)
         }
     }
 
     const logout = async () => {
-        setDemoRole(null)
-        localStorage.removeItem("helix_demo_role")
+        updateDemoRole(null)
+        localStorage.removeItem("helix_session_unlocked")
+        // Logic to trigger re-lock can be handled here or via a global state change
+        window.location.reload() // Simplest way to re-lock for demo
         await authClient.signOut()
     }
 
     return (
         <AuthContext.Provider value={{
-            role: currentRole,
+            role: currentRole as any,
             isAdmin,
             isBusinessUser,
             setRole,
-            isLoading: isPending && !isError, // Stop loading if error
-            user: (effectiveUser || { role: currentRole }) as any,
+            isLoading: isPending && !isError,
+            user: effectiveUser as AuthContextType["user"],
             logout
         }}>
             {children}
         </AuthContext.Provider>
+    )
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+    return (
+        <DemoRoleProvider>
+            <SessionLockProvider>
+                <AuthFacade>
+                    {children}
+                </AuthFacade>
+            </SessionLockProvider>
+        </DemoRoleProvider>
     )
 }
 

@@ -10,5 +10,13 @@ export default defineConfig({
         alias: {
             '@': path.resolve(__dirname, './'),
         },
+        // Exclude Playwright e2e tests - they use a different runner
+        exclude: [
+            '**/node_modules/**',
+            '**/tests/**',  // Playwright tests are in /tests/
+            '**/e2e/**',
+        ],
+        // Only include unit tests in components, lib, etc.
+        include: ['**/*.test.{ts,tsx}'],
     },
 })
