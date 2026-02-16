@@ -105,14 +105,7 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
 export default function MarketplacePage() {
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
-            {/* Header Alignment */}
-            <div className="w-full">
-                <PageHeader
-                    title="Data Marketplace"
-                    description="Browse and acquire trusted data assets, AI models, and analytical products."
-                    icon={ShoppingCart}
-                />
-            </div>
+            {/* Header Alignment - Removed as requested */}
 
             {/* Hero Search & Concierge */}
             <div className="relative">

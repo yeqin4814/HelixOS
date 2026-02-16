@@ -30,7 +30,7 @@ export default function UseCasesPage() {
     }, [])
 
     return (
-        <div className="flex h-[calc(100vh-8rem)] flex-col gap-6 p-6">
+        <div className="flex flex-col gap-6 pt-4 w-full">
             {/* Header section with Stats */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-white p-8 rounded-3xl border border-border shadow-sm">
                 <div className="space-y-1">

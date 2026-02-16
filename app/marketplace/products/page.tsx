@@ -14,6 +14,7 @@ import { useMarketplace } from "@/components/domain/marketplace/marketplace-cont
 import { AccessRequestWizard } from "@/components/domain/access-request/access-request-wizard"
 import { RequestDetailsModal } from "@/components/domain/request-details-modal"
 import { AccessRequest } from "@/components/domain/marketplace/marketplace-context"
+import { PageHeader } from "@/components/ui/page-header"
 
 export default function ProductsPage() {
     const { userRole, setUserRole, requests, isAssetApproved } = useMarketplace()
@@ -60,16 +61,13 @@ export default function ProductsPage() {
 
 
     return (
-        <div className="flex h-[calc(100vh-8rem)] flex-col gap-6 p-6">
+        <div className="flex flex-col gap-6 pt-4 w-full">
             {/* Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <div className="flex items-center gap-2 mb-1">
-                        <Sparkles className="h-5 w-5 text-amber-500" />
-                        <h1 className="text-2xl font-heading font-bold text-foreground">Data Products Library</h1>
-                    </div>
-                    <p className="text-muted-foreground">High-value, curated data products combining multiple assets for specific business outcomes.</p>
-                </div>
+            <PageHeader
+                title="Data Products Library"
+                description="High-value, curated data products combining multiple assets for specific business outcomes."
+                icon={Sparkles}
+            >
                 <div className="flex items-center gap-4">
                     {userRole !== "Management" && (
                         <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border border-border">
@@ -93,9 +91,9 @@ export default function ProductsPage() {
                         </div>
                     )}
                 </div>
-            </div>
+            </PageHeader>
 
-            <div className="flex flex-1 gap-6 overflow-hidden">
+            <div className="flex gap-6 overflow-hidden">
                 {/* Filters Rail */}
                 <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4 border-r border-border hidden md:block">
                     <div className="space-y-6">

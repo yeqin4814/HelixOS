@@ -4,6 +4,7 @@ import { VendorCard } from "@/components/domain/marketplace/vendor-card"
 import { Input } from "@/components/ui/input"
 import { Search, Filter, Building2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/ui/page-header"
 
 const MOCK_VENDORS = [
     {
@@ -100,24 +101,20 @@ const MOCK_VENDORS = [
 
 export default function VendorsPage() {
     return (
-        <div className="flex flex-col gap-6 px-6 w-full">
+        <div className="flex flex-col gap-6 pt-4 w-full">
             {/* Header */}
-            <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                    <h1 className="text-2xl font-heading font-bold text-foreground">Data Vendors & Sources</h1>
-                    <p className="text-muted-foreground">Manage relationships, contracts, and active licenses with data providers.</p>
-                </div>
+            <PageHeader
+                title="Data Vendors & Sources"
+                description="Manage relationships, contracts, and active licenses with data providers."
+                icon={Building2}
+            >
                 <div className="flex items-center gap-3">
                     <div className="relative w-64">
-                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder="Search vendors..." className="pl-9 h-10 bg-card" />
+                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground transition-all group-focus-within:text-primary" />
+                        <Input placeholder="Search vendors..." className="pl-9 h-10 bg-muted/40" />
                     </div>
-                    <Button variant="outline" className="gap-2 h-10">
-                        <Filter className="h-4 w-4" />
-                        Filters
-                    </Button>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Vendor Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

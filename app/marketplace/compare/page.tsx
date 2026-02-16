@@ -57,8 +57,8 @@ export default function DataComparisonPage() {
     }
 
     return (
-        <div className="flex flex-col min-h-[calc(100vh-4rem)] bg-background">
-            <main className="flex-1 p-6 md:p-8 max-w-[1800px] mx-auto w-full space-y-8">
+        <div className="flex flex-col pt-4 w-full bg-background">
+            <main className="flex-1 w-full space-y-8">
 
                 <ComparisonHeader
                     selectedUseCase={selectedUseCase}

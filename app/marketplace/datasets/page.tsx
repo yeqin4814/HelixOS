@@ -11,6 +11,8 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { PageHeader } from "@/components/ui/page-header"
+import { Database } from "lucide-react"
 
 
 export default function DatasetsPage() {
@@ -23,13 +25,13 @@ export default function DatasetsPage() {
     )
 
     return (
-        <div className="flex h-[calc(100vh-8rem)] flex-col gap-6 p-6">
+        <div className="flex flex-col gap-6 pt-4 w-full">
             {/* Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-heading font-bold text-foreground">Datasets Catalog</h1>
-                    <p className="text-muted-foreground">Browse and filter available data assets.</p>
-                </div>
+            <PageHeader
+                title="Datasets Catalog"
+                description="Browse and filter available data assets."
+                icon={Database}
+            >
                 <div className="flex items-center gap-4">
                     {userRole !== "Management" && (
                         <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border border-border">
@@ -53,9 +55,9 @@ export default function DatasetsPage() {
                         </div>
                     )}
                 </div>
-            </div>
+            </PageHeader>
 
-            <div className="flex flex-1 gap-6 overflow-hidden">
+            <div className="flex gap-6 overflow-hidden">
                 {/* Filters Rail */}
                 <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4 border-r border-border hidden md:block">
                     <div className="space-y-6">
