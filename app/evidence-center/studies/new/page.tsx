@@ -27,7 +27,7 @@ import { triggerEvidenceAgentAction } from "@/lib/actions/evidence-actions"
 
 // Wizard Steps Mapping
 const STEPS: WizardStep[] = [
-    { id: "design", label: "Study Design", icon: FileText, sub: "TTE & Protocol" },
+    { id: "design", label: "Study Design", icon: FileText, sub: "RWE & Protocol" },
     { id: "analytics", label: "Analytics", icon: LayoutDashboard, sub: "Causal Methods" },
     { id: "data", label: "Data Layer", icon: Database, sub: "Synthetic Twins" },
     { id: "governance", label: "Governance", icon: ShieldCheck, sub: "Clean Room" },
@@ -272,10 +272,10 @@ function StudyDesignContent({
             <section className="space-y-4">
                 <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#8B5CF6]" />
-                    <h2 className="text-2xl font-bold text-[#1E293B]">Phase 1: Target Trial Emulation</h2>
+                    <h2 className="text-2xl font-bold text-[#1E293B]">Phase 1: Study Objective and Hypothesis</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed max-w-2xl text-[15px]">
-                    Define the hypothetical randomized trial you are emulating to ensure causal rigor and avoid common pitfalls like immortal time bias.
+                    Define the research objective and scientific hypothesis to ensure causal rigor and avoid common pitfalls like immortal time bias.
                 </p>
             </section>
 
@@ -320,7 +320,7 @@ function StudyDesignContent({
                         <span className="text-[10px] font-bold bg-[#F5F3FF] text-[#8B5CF6] px-2 py-1 rounded-full uppercase tracking-tighter">Regulatory Grade</span>
                     </div>
                     <h3 className="text-lg font-bold mb-1 text-[#1E293B]">Causal Estimand Framework</h3>
-                    <p className="text-sm text-muted-foreground">Specify Eligibility, Treatment Assignment, and Outcomes using the TTE framework.</p>
+                    <p className="text-sm text-muted-foreground">Specify Eligibility, Treatment Assignment, and Outcomes using the RWE framework.</p>
                 </div>
 
                 <div className="p-6 rounded-2xl border border-[#E2E8F0] bg-white space-y-4 shadow-sm">
@@ -684,7 +684,7 @@ function GovernanceLayerContent() {
                         <div className="space-y-2">
                             <h3 className="text-2xl font-black uppercase tracking-tighter">Activate Clean Room Lockdown</h3>
                             <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
-                                Once activated, the SAP and TTE Protocol will be **Immutable**. Any outcome data access will be logged to an encrypted audit trail.
+                                Once activated, the SAP and RWE Protocol will be **Immutable**. Any outcome data access will be logged to an encrypted audit trail.
                             </p>
                         </div>
                         <Button className="mt-4 bg-[#A78BFA] hover:bg-[#8B5CF6] text-slate-900 font-black h-14 px-12 rounded-2xl text-lg uppercase tracking-widest shadow-xl">

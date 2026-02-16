@@ -91,7 +91,7 @@ export default function EvidenceCenterPage() {
                             <div className="space-y-8 animate-in fade-in duration-500">
                                 <div className="space-y-2">
                                     <h1 className="text-3xl font-bold tracking-tight">Research Design Canvas</h1>
-                                    <p className="text-muted-foreground">Model your Target Trial Emulation (TTE) using structured PICO building blocks.</p>
+                                    <p className="text-muted-foreground">Model your Real World Evidence (RWE) study using structured PICO building blocks.</p>
                                 </div>
 
                                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

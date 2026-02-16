@@ -19,7 +19,11 @@ export default function QualityPage() {
             {/* Overview Cards */}
             <div className="grid gap-4 md:grid-cols-4 flex-shrink-0">
                 <KPICard title="Average Quality Score" value="92.4%" trend="+1.2%" trendUp={true} icon={Activity} />
-                <div onClick={() => setIsCriticalIssuesOpen(true)} className="cursor-pointer transition-transform hover:scale-[1.02]">
+                <button
+                    onClick={() => setIsCriticalIssuesOpen(true)}
+                    className="w-full text-left transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 rounded-xl"
+                    aria-label="View critical quality issues"
+                >
                     <KPICard
                         title="Critical Issues"
                         value={MOCK_CRITICAL_ISSUES.length.toString()}
@@ -28,7 +32,7 @@ export default function QualityPage() {
                         icon={AlertTriangle}
                         className="border-destructive/50 bg-destructive/5"
                     />
-                </div>
+                </button>
                 <KPICard title="Rules Monitored" value="142" icon={CheckCircle2} />
                 <KPICard title="Assets Covered" value="89%" icon={CheckCircle2} />
             </div>

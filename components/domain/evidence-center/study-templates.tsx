@@ -18,7 +18,7 @@ export const SAP_TEMPLATES = [
     },
     {
         id: "target-trial",
-        title: "Target Trial Emulation",
+        title: "Real World Evidence (RWE) study",
         description: "Protocol focused on causal inference and estimands for RWD studies.",
         icon: GraduationCap,
         color: "purple-500",

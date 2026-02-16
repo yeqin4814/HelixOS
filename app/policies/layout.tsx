@@ -181,7 +181,7 @@ export default function PolicyLayout({
     return (
         <Suspense fallback={
             <div className="flex h-full items-center justify-center">
-                <div className="animate-pulse text-muted-foreground">Loading…</div>
+                <div className="animate-pulse text-muted-foreground">Loading...</div>
             </div>
         }>
             <PolicyLayoutContent>{children}</PolicyLayoutContent>

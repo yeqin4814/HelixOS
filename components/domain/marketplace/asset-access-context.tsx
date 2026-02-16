@@ -22,6 +22,12 @@ export function AssetAccessProvider({ children }: { children: ReactNode }) {
     }, [requests])
 
     const approveAsset = async (assetId: string) => {
+        // LSP Fix: Providing feedback if the action cannot be performed
+        const requestExists = requests.some((r: any) => r.assetId === assetId)
+        if (!requestExists) {
+            console.warn(`[AssetAccess] Attempted to approve asset ${assetId} but no request found. This implementation requires an existing request.`)
+            return
+        }
         await approveRequestByAssetId(assetId)
     }
 

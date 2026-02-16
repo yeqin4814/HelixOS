@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 import { useAuth } from "@/components/auth-context"
 import { useLocalStorageSync } from "@/lib/hooks/use-local-storage-sync"
 import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/access-actions"
+import { createIssueFromRequest } from "./issue-factory"
 
 export type RequestStatus = "PENDING" | "APPROVED" | "REJECTED" | "ESCALATED"
 
@@ -75,17 +76,8 @@ function MarketplaceFacade({ children }: { children: ReactNode }) {
     // Derive issues
     const derivedIssues: Issue[] = [
         ...requests
-            .filter(r => r.issueId)
-            .map(r => ({
-                id: r.issueId!,
-                title: r.status === "ESCALATED" ? `Escalated Access: ${r.assetName}` : `Rejected Access: ${r.assetName}`,
-                sev: (r.status === "ESCALATED" ? "Sev2" : "Sev3") as "Sev2" | "Sev3",
-                status: "Open" as "Active" | "Investigating" | "Open" | "Resolved",
-                time: "Just now",
-                domain: "Data Access",
-                impact: (r.status === "ESCALATED" ? "Medium" : "Low") as "High" | "Medium" | "Low",
-                sourceRequestId: r.id
-            })),
+            .map(createIssueFromRequest)
+            .filter((i): i is Issue => i !== null),
         ...DEFAULT_ISSUES
     ]
 

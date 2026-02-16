@@ -10,7 +10,7 @@ interface PicoCardProps {
 
 /**
  * PICO Element Card Component
- * Used in Evidence Center for Target Trial Emulation canvas.
+ * Used in Evidence Center for Real World Evidence (RWE) canvas.
  * Represents Population, Intervention, Comparator, or Outcome elements.
  */
 export function PicoCard({

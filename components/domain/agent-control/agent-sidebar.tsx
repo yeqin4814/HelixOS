@@ -27,7 +27,11 @@ export function AgentSidebar() {
 
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
                 {AGENTS.map((agent) => (
-                    <div key={agent.id} className="group flex items-center gap-3 p-3 rounded-md hover:bg-muted/50 cursor-pointer transition-colors border border-transparent hover:border-border">
+                    <button
+                        key={agent.id}
+                        onClick={() => console.log("Select agent:", agent.name)}
+                        className="group w-full flex items-center gap-3 p-3 rounded-md hover:bg-muted/50 transition-colors border border-transparent hover:border-border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary"
+                    >
                         <div className="relative">
                             <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
                                 <agent.icon aria-hidden="true" className={`h-4 w-4 ${agent.color}`} />
@@ -44,7 +48,7 @@ export function AgentSidebar() {
                         <span className={`text-[9px] font-mono ${agent.status === "WORKING" ? "text-emerald-600" : "text-muted-foreground"}`}>
                             {agent.status}
                         </span>
-                    </div>
+                    </button>
                 ))}
 
                 <div className="p-2 mt-2">

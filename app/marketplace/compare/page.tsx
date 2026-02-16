@@ -2,15 +2,22 @@
 
 import { useState, useEffect } from "react"
 import { ComparisonGrid } from "@/components/domain/marketplace/comparison-grid"
-import { ComparisonHeader } from "@/components/domain/marketplace/comparison-header"
 import { SourceSelector } from "@/components/domain/marketplace/source-selector"
-import { COMPARISON_SOURCES } from "@/lib/comparison-data"
+import { COMPARISON_SOURCES, COMPARISON_USE_CASES } from "@/lib/comparison-data"
 import { MARKETPLACE_COMPARISON_CONFIG } from "@/lib/marketplace/comparison-config"
 import { useSourceSelection } from "@/lib/hooks/use-source-selection"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
-import { FileDown, Sparkles } from "lucide-react"
+import { FileDown, Sparkles, Layers } from "lucide-react"
 import { ComparisonSourceSchema } from "@/lib/validations/marketplace"
+import { PageHeader } from "@/components/ui/page-header"
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue
+} from "@/components/ui/select"
 
 /**
  * DataComparisonPage (DIP/SRP)
@@ -60,10 +67,26 @@ export default function DataComparisonPage() {
         <div className="flex flex-col pt-4 w-full bg-background">
             <main className="flex-1 w-full space-y-8">
 
-                <ComparisonHeader
-                    selectedUseCase={selectedUseCase}
-                    onUseCaseChange={setSelectedUseCase}
-                />
+                <PageHeader
+                    title="Data Source Comparison"
+                    description="Evaluate and compare top data sources to find the perfect fit for your specific research use case."
+                    icon={Layers}
+                >
+                    <div className="flex flex-col gap-1.5 min-w-[240px]">
+                        <Select value={selectedUseCase} onValueChange={setSelectedUseCase}>
+                            <SelectTrigger className="h-10 bg-muted/40 border-border/50">
+                                <SelectValue placeholder="Select use case" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {COMPARISON_USE_CASES.map(uc => (
+                                    <SelectItem key={uc} value={uc} className="cursor-pointer text-xs">
+                                        {uc}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </PageHeader>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 

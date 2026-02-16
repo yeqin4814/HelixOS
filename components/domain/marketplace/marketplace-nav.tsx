@@ -20,7 +20,7 @@ export function MarketplaceNav() {
 
     return (
         <div className="border-b border-border bg-card">
-            <div className="flex h-12 items-center justify-between px-6">
+            <div className="flex h-12 items-center justify-between px-0">
                 <nav className="flex items-center gap-1">
                     {links.map((link) => {
                         const isActive = pathname === link.href

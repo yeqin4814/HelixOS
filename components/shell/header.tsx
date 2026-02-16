@@ -46,8 +46,8 @@ export function Header() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search..."
-                    className="h-10 w-full md:w-72 pl-9 pr-4 rounded-xl border border-border bg-muted/40 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-background transition-all"
+                    placeholder="Search…"
+                    className="h-10 w-full md:w-72 pl-9 pr-4 rounded-xl border border-border bg-muted/40 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background transition-all"
                 />
             </form>
 
@@ -67,11 +67,13 @@ export function Header() {
                         data-testid="role-switcher-trigger"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         disabled={isLoading}
-                        className="flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-border bg-muted/30 hover:bg-accent transition-all outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
+                        className="flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-border bg-muted/30 hover:bg-accent transition-all focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
+                        aria-expanded={isMenuOpen}
+                        aria-haspopup="true"
                     >
                         <div className="hidden sm:flex flex-col items-end leading-none">
                             <span className="text-xs font-bold text-foreground">
-                                {isLoading ? "..." : (isAdmin ? "Management" : "Business")}
+                                {isLoading ? "…" : (isAdmin ? "Management" : "Business")}
                             </span>
                             <span className="text-[10px] text-muted-foreground opacity-70">
                                 {user?.email?.split('@')[0] || "Guest"}

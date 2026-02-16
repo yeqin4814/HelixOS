@@ -79,6 +79,11 @@ describe('MarketplaceContext', () => {
         it('adds asset to approved list', () => {
             const { result } = renderHook(() => useMarketplace(), { wrapper: makeWrapper() })
 
+            // SEED: Create a request first because approval logic depends on existing requests
+            act(() => {
+                result.current.addRequest(createTestRequest({ assetId: 'asset-1', status: 'PENDING' }))
+            })
+
             act(() => {
                 result.current.approveAsset('asset-1')
             })
@@ -89,6 +94,11 @@ describe('MarketplaceContext', () => {
 
         it('does not duplicate approvals', () => {
             const { result } = renderHook(() => useMarketplace(), { wrapper: makeWrapper() })
+
+            // SEED: Create a request first
+            act(() => {
+                result.current.addRequest(createTestRequest({ assetId: 'asset-1', status: 'PENDING' }))
+            })
 
             act(() => {
                 result.current.approveAsset('asset-1')
