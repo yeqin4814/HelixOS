@@ -6,7 +6,7 @@ export default function MarketplaceLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="flex flex-col min-h-full">
+        <div className="flex flex-col min-h-full pt-4">
             <MarketplaceNav />
             <div className="flex-1 bg-background">
                 {children}

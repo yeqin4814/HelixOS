@@ -27,8 +27,10 @@ import {
     Building2,
     Users,
     Star,
-    Clock
+    Clock,
+    ShoppingCart
 } from "lucide-react"
+import { PageHeader } from "@/components/ui/page-header"
 
 // Category Card Component
 function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: string, icon: React.ElementType, count: string, href?: string, index?: number }) {
@@ -36,11 +38,11 @@ function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: st
         <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, delay: index * 0.05 }}
-            className="group relative flex flex-col items-center justify-center gap-3 rounded-2xl glass p-6 transition-all hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1 cursor-pointer overflow-hidden h-full"
+            transition={{ duration: 0.4, delay: index * 0.03 }}
+            className="group relative flex flex-col items-center justify-center gap-3 rounded-2xl glass p-6 transition-all hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5 cursor-pointer overflow-hidden h-full"
         >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="h-12 w-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:scale-110 group-hover:bg-primary group-hover:text-white group-hover:glow-primary transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="h-12 w-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                 <Icon className="h-6 w-6" />
             </div>
             <div className="text-center relative z-10">
@@ -102,11 +104,19 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
 
 export default function MarketplacePage() {
     return (
-        <div className="flex flex-col gap-6 p-6 max-w-7xl mx-auto w-full">
+        <div className="flex flex-col gap-6 pt-4 w-full">
+            {/* Header Alignment */}
+            <div className="w-full">
+                <PageHeader
+                    title="Data Marketplace"
+                    description="Browse and acquire trusted data assets, AI models, and analytical products."
+                    icon={ShoppingCart}
+                />
+            </div>
 
             {/* Hero Search & Concierge */}
             <div className="relative">
-                <div className="absolute inset-0 bg-primary/5 blur-[120px] rounded-full -z-10 animate-pulse" />
+                <div className="absolute inset-0 bg-primary/5 blur-[80px] rounded-full -z-10" />
 
                 <div className="flex flex-col gap-6">
                     <div className="flex gap-4 items-stretch">
@@ -160,7 +170,7 @@ export default function MarketplacePage() {
             </div>
 
             {/* Widget Area */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pb-10">
                 <WidgetList
                     index={0}
                     title="Recommended"

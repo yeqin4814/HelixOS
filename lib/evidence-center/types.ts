@@ -54,3 +54,35 @@ export interface AgentGenerationResponse {
     conversationId: string;
     timestamp: string;
 }
+
+/**
+ * Synthetic Data Types
+ */
+
+export interface Patient {
+    id: string;
+    gender: "male" | "female" | "other";
+    birthDate: string;
+    deceased: boolean;
+    race: string;
+    ethnicity: string;
+    conditions: string[];
+    medications: string[];
+}
+
+export interface SyntheticDataset {
+    name: string;
+    description: string;
+    patientCount: number;
+    lastGenerated: string;
+    category: "Oncology" | "Cardiovascular" | "General" | "Rare Disease";
+}
+
+export interface StatisticalResult {
+    testName: string;
+    pValue: number;
+    statistic: number;
+    df?: number;
+    interpretation: string;
+    significance: "significant" | "not-significant";
+}

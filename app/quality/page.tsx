@@ -15,7 +15,7 @@ export default function QualityPage() {
     const [isCriticalIssuesOpen, setIsCriticalIssuesOpen] = useState(false)
 
     return (
-        <div className="p-6 space-y-4 w-full">
+        <div className="space-y-4 w-full">
             {/* Overview Cards */}
             <div className="grid gap-4 md:grid-cols-4 flex-shrink-0">
                 <KPICard title="Average Quality Score" value="92.4%" trend="+1.2%" trendUp={true} icon={Activity} />

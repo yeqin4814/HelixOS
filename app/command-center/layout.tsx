@@ -49,8 +49,8 @@ export default function CommandCenterLayout({
 
     return (
         <PersonaGuard>
-            <div className="flex flex-col h-full bg-background dark:bg-slate-950 overflow-y-auto no-scrollbar">
-                <div className="max-w-7xl mx-auto px-6 pt-4 w-full">
+            <div className="flex flex-col w-full">
+                <div className="px-6 pt-4 w-full">
                     <PageHeader
                         title="Governance Command Center"
                         description="Executive overview of data governance, risk, and value."
@@ -93,7 +93,7 @@ export default function CommandCenterLayout({
                     </div>
                 </div>
 
-                <div className="max-w-7xl mx-auto px-6 py-1 w-full animate-in fade-in duration-500">
+                <div className="px-6 py-1 w-full animate-in fade-in duration-500 pb-20">
                     {children}
                 </div>
             </div>

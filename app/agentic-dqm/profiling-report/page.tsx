@@ -36,7 +36,7 @@ const MOCK_PROFILE = {
 
 export default function ProfilingReportPage() {
     return (
-        <div className="h-full w-full bg-slate-50 dark:bg-slate-950 overflow-y-auto flex flex-col">
+        <div className="w-full pb-20 px-6 bg-slate-50 dark:bg-slate-950 overflow-y-auto flex flex-col">
             {/* Header */}
             <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center shadow-sm z-10">
                 <div className="flex items-center gap-4">

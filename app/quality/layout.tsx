@@ -10,8 +10,8 @@ export default function QualityLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="flex flex-col h-full bg-background dark:bg-slate-950 overflow-y-auto no-scrollbar">
-            <div className="max-w-7xl mx-auto px-6 pt-4 w-full">
+        <div className="flex flex-col w-full">
+            <div className="px-6 pt-4 w-full">
                 <PageHeader
                     title="Quality Center"
                     description="Monitor data quality, enforce rules, and orchestrate quality agents."
@@ -22,7 +22,7 @@ export default function QualityLayout({
                 <QualityNav />
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 py-1 w-full">
+            <div className="px-6 py-1 w-full pb-20">
                 {children}
             </div>
         </div>

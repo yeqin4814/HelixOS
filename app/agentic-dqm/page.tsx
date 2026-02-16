@@ -113,7 +113,7 @@ export default function AgenticDQMPage() {
             </div>
 
             {/* Main Content Grid */}
-            <div className="max-w-7xl mx-auto px-8 py-2 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="py-1 grid grid-cols-1 lg:grid-cols-12 gap-4 pb-20 px-6 w-full">
 
                 {/* Left Column: Context & Chat (4 cols) */}
                 <div className="lg:col-span-4 space-y-6">

@@ -58,8 +58,8 @@ export default function AgenticQualityPage() {
     };
 
     return (
-        <div className="h-full w-full bg-background dark:bg-slate-950 overflow-y-auto pb-10 no-scrollbar">
-            <div className="max-w-7xl mx-auto px-6 pt-4">
+        <div className="w-full space-y-6 pt-4">
+            <div className="w-full">
                 <PageHeader
                     title="Agentic Data Quality"
                     description="Advanced governance powered by semantic reasoning. Evaluate data by business intent."
@@ -108,7 +108,7 @@ export default function AgenticQualityPage() {
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 py-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 pb-20 w-full">
                 <div className="lg:col-span-4 space-y-4">
                     <div className="bg-card rounded-xl border border-border p-4 shadow-sm">
                         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Sentinel Status</h3>

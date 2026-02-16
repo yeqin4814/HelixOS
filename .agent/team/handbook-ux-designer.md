@@ -18,3 +18,11 @@
 1. **Density is a Feature**: Maximize information without sacrificing legibility.
 2. **Premium Polish**: Avoid generic AI aesthetics; use curated colors, glassmorphism, and bold typography.
 3. **Direct Action**: Interface elements should prioritize decision-making over mere browsing.
+
+## UX Guardrails (Anti-Regression)
+To prevent horizontal overflow and misalignment as the platform grows:
+- **Layout Ownership**: Individual module pages MUST NOT define root-level padding. Padding is owned by the `SidebarShell`.
+- **The 48px Gutter**: All main content baselines MUST align exactly 48px (`px-12`) from the edge of the sidebar.
+- **Header Alignment**: Header internal content (`px-12`) MUST sync with the page baseline for a uniform vertical rhythm.
+- **Component Baselines**: Use the `PageHeader` component for all module titles to ensure consistent rhythm.
+- **Visual Audits**: Always run `verify_final_horizontal_layout` browser tests before submitting PRs.

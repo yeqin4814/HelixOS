@@ -26,7 +26,7 @@ export function Header() {
 
     return (
         <header className={cn(
-            "fixed top-0 right-0 z-40 flex h-16 items-center border-b border-border bg-background/80 backdrop-blur-xl transition-all duration-300 ease-in-out px-4 gap-4",
+            "fixed top-0 right-0 z-50 flex h-16 items-center border-b border-border bg-background/80 backdrop-blur-xl transition-all duration-300 ease-in-out px-12 gap-4",
             isMobile ? "left-0" : (isCollapsed ? "left-16" : "left-64")
         )}>
             {/* Mobile Menu Toggle */}
@@ -67,7 +67,7 @@ export function Header() {
                         data-testid="role-switcher-trigger"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         disabled={isLoading}
-                        className="flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-border hover:bg-accent transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 group disabled:opacity-50"
+                        className="flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-border bg-muted/30 hover:bg-accent transition-all outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
                     >
                         <div className="hidden sm:flex flex-col items-end leading-none">
                             <span className="text-xs font-bold text-foreground">

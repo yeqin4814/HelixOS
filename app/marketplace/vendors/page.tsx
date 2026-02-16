@@ -100,7 +100,7 @@ const MOCK_VENDORS = [
 
 export default function VendorsPage() {
     return (
-        <div className="flex flex-col gap-8 p-8 max-w-7xl mx-auto w-full">
+        <div className="flex flex-col gap-6 px-6 w-full">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div className="space-y-1">
@@ -127,7 +127,7 @@ export default function VendorsPage() {
             </div>
 
             {/* Empty State / CTA */}
-            <div className="rounded-xl border border-dashed border-border bg-muted/30 p-8 flex flex-col items-center justify-center text-center gap-4">
+            <div className="rounded-xl border border-dashed border-border bg-muted/30 p-8 flex flex-col items-center justify-center text-center gap-4 mb-20">
                 <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center">
                     <Building2 className="h-6 w-6 text-muted-foreground" />
                 </div>

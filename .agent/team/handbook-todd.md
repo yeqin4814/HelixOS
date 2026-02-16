@@ -17,3 +17,11 @@
 1. **Red-Green-Refactor**: No code without a failing test. No mess without a refactor.
 2. **Minimal & Clean**: If a component is >200 lines, it likely needs splitting.
 3. **Verify Everything**: If it wasn't tested in a browser or unit test, it doesn't work.
+
+## UX Verification Guardrails
+To prevent layout regressions and overflow:
+- **Baseline Gutter Audit**: Verify that the main content padding matches exactly 48px (`px-12`) in all new module tests.
+- **Inheritance Check**: Ensure module pages DO NOT override shell-level padding.
+- **Overflow Testing**: Programmatically check for horizontal scrollbars (`scrollWidth > clientWidth`) in automated browser runs.
+- **Vertical Baseline Check**: Ensure the primary page action (e.g., "Add New") aligns vertically with the global header's focal point.
+- **Browser Audit**: Periodically run `verify_final_horizontal_layout` to ensure platform-wide consistency.

@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 
 import { SidebarProvider } from "@/components/shell/sidebar-context";
 import { SidebarShell } from "@/components/shell/sidebar-shell";
+import { ToastProvider } from "@/components/ui/toast";
 
 export default function RootLayout({
   children,
@@ -37,9 +38,11 @@ export default function RootLayout({
         <AuthProvider>
           <MarketplaceProvider>
             <SidebarProvider>
-              <SidebarShell>
-                {children}
-              </SidebarShell>
+              <ToastProvider>
+                <SidebarShell>
+                  {children}
+                </SidebarShell>
+              </ToastProvider>
             </SidebarProvider>
           </MarketplaceProvider>
         </AuthProvider>

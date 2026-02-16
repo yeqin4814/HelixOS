@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Hexagon, ShieldAlert, ShieldCheck, GitBranch, Activity, Zap, Cpu } from "lucide-react"
+import { Hexagon, ShieldAlert, ShieldCheck, GitBranch, Activity, Zap, Cpu, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface AssetUsage {
@@ -31,6 +31,7 @@ interface ModelCardProps {
     model: AIModel
     showObservability?: boolean
     onVerifyCompliance?: (model: AIModel) => void
+    isVerifying?: boolean
 }
 
 const getRiskColor = (level: AIModel["riskLevel"]) => {
@@ -42,7 +43,7 @@ const getRiskColor = (level: AIModel["riskLevel"]) => {
     }
 }
 
-export function ModelCard({ model, showObservability = false, onVerifyCompliance, index = 0 }: ModelCardProps & { index?: number }) {
+export function ModelCard({ model, showObservability = false, onVerifyCompliance, isVerifying = false, index = 0 }: ModelCardProps & { index?: number }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -138,12 +139,17 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                     <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 text-[10px] font-bold uppercase tracking-widest px-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 text-primary"
+                        className="h-7 text-[10px] font-bold uppercase tracking-widest px-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 text-primary disabled:opacity-50"
                         onClick={() => onVerifyCompliance?.(model)}
+                        disabled={isVerifying}
                     >
-                        Review
+                        {isVerifying ? (
+                            <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                            "Review"
+                        )}
                     </Button>
-                    <Button variant="outline" size="sm" className="h-7 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest shadow-sm">Matrix</Button>
+                    <Button variant="outline" size="sm" className="h-7 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest shadow-sm" disabled={isVerifying}>Matrix</Button>
                 </div>
             </div>
         </motion.div>
