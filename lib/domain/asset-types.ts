@@ -80,24 +80,7 @@ export interface AssetDetails extends BaseAsset {
     columns: ColumnSchema[]
 }
 
-// ============================================
-// Legacy Compatibility (deprecated, use above)
-// ============================================
 
-/**
- * @deprecated Use BaseAsset for list views, AssetDetails for detail pages
- * Maintained for backward compatibility during migration
- */
-export interface MarketplaceAsset extends BaseAsset {
-    status?: string
-    source?: string
-    offering?: string
-    size?: string
-    rows?: string
-    contract?: AssetContract
-    stakeholders?: AssetStakeholders
-    columns?: ColumnSchema[]
-}
 
 // ============================================
 // Type Guards

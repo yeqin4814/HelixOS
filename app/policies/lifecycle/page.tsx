@@ -35,7 +35,7 @@ const MOCK_POLICIES = [
 
 export default function LifecyclePage() {
     return (
-        <div className="p-4 space-y-4 h-full flex flex-col animate-in fade-in duration-700 overflow-hidden">
+        <div className="px-8 py-4 space-y-4 h-full flex flex-col animate-in fade-in duration-700 overflow-hidden">
             {/* Control Bar (Standardized) */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-border/50 shrink-0">
                 <div className="flex items-center gap-3">

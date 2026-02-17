@@ -49,6 +49,10 @@ export function Sidebar() {
                 isCollapsed ? "justify-center px-0" : "px-4"
             )}>
                 <div className="flex items-center gap-3 overflow-hidden">
+
+
+
+
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-lg shadow-primary/20 p-1.5 overflow-hidden transition-transform duration-300">
                         <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
                     </div>

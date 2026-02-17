@@ -81,8 +81,9 @@ test.describe('Ralph Loop End-to-End', () => {
 
         // Get the parent card to extract the title using Playwright filter
         const productCard = page.locator('div[data-testid^="product-card-"]').filter({ has: requestBtn }).first();
-        const productTitle = (await productCard.locator('h3').textContent()) || "Unknown Product";
-        console.log(`[TEST] Successfully targeted product: ${productTitle}`);
+        const productTitleRaw = (await productCard.locator('h3').textContent()) || "Unknown Product";
+        const productTitle = productTitleRaw.trim();
+        console.log(`[TEST] Successfully targeted product: "${productTitle}"`);
 
         await requestBtn.click();
 
@@ -137,12 +138,16 @@ test.describe('Ralph Loop End-to-End', () => {
                 // Wait for the requests to load from the DB
                 await expect(page.getByText('Data Access Requests', { exact: true })).toBeVisible({ timeout: 15000 });
 
-                // Try to find the product title
-                await expect(page.getByText(productTitle.trim(), { exact: false })).toBeVisible({ timeout: 10000 });
+                // Try to find the product title in any request item
+                const requestRow = page.locator('[data-testid^="request-item-"]').filter({ hasText: new RegExp(productTitle, 'i') });
+                await expect(requestRow.first()).toBeVisible({ timeout: 10000 });
                 found = true;
                 break;
             } catch (e) {
-                console.warn(`[TEST] Verification attempt ${i + 1} failed. Reloading...`);
+                if (i === 4) {
+                    await page.screenshot({ path: `tests/failure-cc-requests-${Date.now()}.png` });
+                }
+                console.warn(`[TEST] Verification attempt ${i + 1} failed for ${productTitle}. Reloading...`);
                 await page.reload();
                 await page.waitForLoadState('networkidle');
                 await page.waitForTimeout(5000);

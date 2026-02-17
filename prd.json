@@ -112,17 +112,46 @@
             "notes": "Clinivisa integrated via OpenAI-compatible provider in voltagent-config.ts. Verified with browser tests."
         },
         {
-            "id": "US-009",
-            "title": "Access Agent Activation",
-            "description": "As a data steward, I want the Access Agent fully operational with specialized sub-agents for intake, provisioning, and review.",
+            "id": "US-010",
+            "title": "Fit Assessment Orchestration: SOLID Hardening",
+            "description": "As a platform engineer, I want a decoupled, class-based agentic architecture to ensure that quality assessment logic can be tested and extended without side effects.",
             "acceptanceCriteria": [
-                "Implement Gatekeeper, Provisioner, and Reviewer sub-agents",
-                "Integrate real-time 'Plan of Use' evaluation tool",
-                "Verify end-to-end access request flow in the Marketplace"
+                "Refactor `SentinelAgent` into a class with `ScreeningStrategy` injection",
+                "Implement `toScore` and `toDatasetId` branded type converters",
+                "Ensure `agentic-dqm-agent.ts` handles the `FIT_CHECK` payload with the new union types",
+                "Verify that logic passes unit tests for mock bypass strategy"
             ],
             "priority": 1,
             "passes": true,
-            "notes": "Access Agent activated with 3 sub-agents and real-time policy evaluation tools. Tested and verified in Marketplace UI."
+            "notes": "Backend refactoring and type hardening complete."
+        },
+        {
+            "id": "US-011",
+            "title": "Fit Assessment UI: Scorecard Decomposition",
+            "description": "As a data consumer, I want a modular and responsive Confidence Scorecard to clearly understand the trust level of a dataset.",
+            "acceptanceCriteria": [
+                "Decompose `ConfidenceScorecard` into `ScoreCircle`, `DimensionMetrics`, and `InsightsPanel`",
+                "Ensure `ScoreCircle` animate from 0 to target fitScore on mount",
+                "Verify responsive grid (1 col mobile, 4 col desktop) in browser",
+                "Pass typed `AssessmentResult` props to all sub-components"
+            ],
+            "priority": 2,
+            "passes": false,
+            "notes": "Frontend decomposition pending."
+        },
+        {
+            "id": "US-012",
+            "title": "Agentic Interaction: Selection Assistant Refinement",
+            "description": "As a user, I want a reliable Chat Interface that accurately reflects agent responses and provides relevant suggested actions.",
+            "acceptanceCriteria": [
+                "Refactor `SelectionAssistant.tsx` to handle typed `AgenticDQMResponse`",
+                "Implement suggested actions (Scenario A/B/C) based on agent intent",
+                "Ensure input prompt remains sticky below the header",
+                "Verify chat history persistence during the session"
+            ],
+            "priority": 2,
+            "passes": false,
+            "notes": "Chat interface hardening pending."
         }
     ]
 }

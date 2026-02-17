@@ -1,2 +1,0 @@
-Vercel CLI 50.15.1
-yeqin4814-6717

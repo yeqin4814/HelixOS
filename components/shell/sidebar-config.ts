@@ -15,7 +15,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true },
     { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true },
     { name: "Quality Center", href: "/quality", icon: Activity, restricted: true },
-    { name: "Agentic Quality", href: "/agentic-quality", icon: ShieldCheck, restricted: true },
     { name: "AI Model Registry", href: "/ai-model-registry", icon: BrainCircuit, restricted: false, businessOrder: 4 },
     { name: "Marketplace", href: "/marketplace", icon: Store, restricted: false, businessOrder: 1 },
     { name: "Evidence Center", href: "/evidence-center", icon: FlaskConical, restricted: false, businessOnly: true, businessOrder: 2 },

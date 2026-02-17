@@ -100,7 +100,7 @@ const MOCK_METRICS: PerformanceMetric[] = [
 
 export default function PolicyAgentsPage() {
     return (
-        <div className="p-6 space-y-6 animate-in fade-in duration-700">
+        <div className="px-8 py-6 space-y-6 animate-in fade-in duration-700">
             {/* Back Navigation */}
             <Link
                 href="/policies"

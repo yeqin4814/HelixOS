@@ -54,9 +54,9 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
             // We'll store this to show in the next step
             setResult(finalResult)
 
-            // Update Context State
+            // Update Context State with the REAL ID from the server
             addRequest({
-                id: `REQ-${Date.now()}`,
+                id: decision.id, // Use the server-generated ID
                 assetId,
                 assetName: assetTitle,
                 requester: user?.name || user?.email || "Current User",

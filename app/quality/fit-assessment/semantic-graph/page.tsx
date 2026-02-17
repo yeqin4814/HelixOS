@@ -11,7 +11,7 @@ export default function SemanticGraphPage() {
             {/* Header */}
             <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center shadow-sm z-10">
                 <div className="flex items-center gap-4">
-                    <Link href="/agentic-quality">
+                    <Link href="/quality/fit-assessment">
                         <Button variant="ghost" size="icon" className="text-slate-500 hover:text-slate-800 dark:hover:text-white">
                             <ChevronLeft className="h-5 w-5" />
                         </Button>

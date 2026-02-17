@@ -26,7 +26,7 @@ export function RequestsTab() {
                         </div>
                     )}
                     {requests.map((req) => (
-                        <div key={req.id} className="flex items-center justify-between p-4 border rounded-lg animate-in slide-in-from-left-2 duration-300">
+                        <div key={req.id} data-testid={`request-item-${req.id}`} className="flex items-center justify-between p-4 border rounded-lg animate-in slide-in-from-left-2 duration-300">
                             <div className="space-y-1">
                                 <div className="flex items-center gap-2">
                                     <span className="font-semibold text-sm">{req.assetName}</span>

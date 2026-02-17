@@ -1,22 +1,22 @@
-import { runSentinelCheck, SentinelResult } from "./sentinel-agent";
-import { runSemanticMapping, SemanticMapping } from "./semantic-architect-agent";
-import { runFitForPurposeCheck, FitForPurposeResult } from "./use-case-auditor-agent";
-import { runBrokerChat, BrokerResponse } from "./insight-broker-agent";
-import { AgenticDQMRequest, AgenticDQMResponse } from "./types";
+import { SentinelAgent } from "./sentinel-agent";
+import { runSemanticMapping } from "./semantic-architect-agent";
+import { runFitForPurposeCheck } from "./use-case-auditor-agent";
+import { runBrokerChat } from "./insight-broker-agent";
+import { AgenticDQMRequest, AgenticDQMResponse, toScore, toDatasetId } from "./types";
 import { MOCK_CLAIMS_ASSET_PROFILE } from "./data/mocks";
 
 /**
- * Agentic DQM Orchestrator
+ * Agentic DQM Orchestrator (SOLID Version)
  * Routes requests to the specialized sub-agents.
  */
 export async function runAgenticDQM(request: AgenticDQMRequest): Promise<AgenticDQMResponse> {
     const timestamp = new Date().toISOString();
+    const sentinelAgent = new SentinelAgent();
 
     switch (request.type) {
-
         case 'INGESTION':
-            // 1. Run Sentinel (Hygiene)
-            const sentinelResult = await runSentinelCheck(request.payload.metadata);
+            // 1. Run Sentinel (Hygiene) - Using Class-based Agent
+            const sentinelResult = await sentinelAgent.runCheck(request.payload.metadata);
 
             // 2. If Clean/Warning, Run Semantic Architect (Context)
             let semanticResult = null;
@@ -28,7 +28,7 @@ export async function runAgenticDQM(request: AgenticDQMRequest): Promise<Agentic
             }
 
             return {
-                agent: 'Sentinel', // Primary agent for ingestion
+                agent: 'Sentinel',
                 result: {
                     sentinel: sentinelResult,
                     semantic: semanticResult
@@ -37,13 +37,21 @@ export async function runAgenticDQM(request: AgenticDQMRequest): Promise<Agentic
             };
 
         case 'FIT_CHECK':
-            const fitResult = await runFitForPurposeCheck(
-                request.payload.intent,
-                request.payload.assetProfile
+            // Resolve Asset Profile (Mocked for Demo - Should be fetched in real scenario)
+            const assetProfile = MOCK_CLAIMS_ASSET_PROFILE;
+
+            const fitOutcome = await runFitForPurposeCheck(
+                request.payload.stage, // Using stage as a proxy for intent in this demo
+                assetProfile
             );
+
             return {
                 agent: 'Auditor',
-                result: fitResult,
+                result: {
+                    ...fitOutcome,
+                    fitScore: toScore(fitOutcome.score),
+                    datasetId: request.payload.datasetId
+                },
                 timestamp
             };
 
@@ -55,19 +63,20 @@ export async function runAgenticDQM(request: AgenticDQMRequest): Promise<Agentic
 
             // Intercept: If Broker detects a "Fit Check" intent, run the Auditor automatically
             if (chatResult.intent === 'ASSESS_QUALITY' && chatResult.user_intent) {
-                // Mock Asset Profile for Demo (In real app, fetch from Metadata Store)
-                // Mock Asset Profile for Demo (In real app, fetch from Metadata Store)
                 const mockAssetProfile = MOCK_CLAIMS_ASSET_PROFILE;
 
-                const fitResult = await runFitForPurposeCheck(
+                const autoFitResult = await runFitForPurposeCheck(
                     chatResult.user_intent,
                     mockAssetProfile
                 );
 
-                // Attach to response for UI update
                 chatResult.visualization = {
                     type: 'scorecard',
-                    data: fitResult // Logic to map FitResult to AssessmentResult happens here or in UI
+                    data: {
+                        ...autoFitResult,
+                        fitScore: toScore(autoFitResult.score),
+                        datasetId: toDatasetId("ds-claims-2024")
+                    }
                 };
             }
 
@@ -78,6 +87,7 @@ export async function runAgenticDQM(request: AgenticDQMRequest): Promise<Agentic
             };
 
         default:
+            // @ts-expect-error - exhaustive check
             throw new Error(`Unknown Request Type: ${request.type}`);
     }
 }

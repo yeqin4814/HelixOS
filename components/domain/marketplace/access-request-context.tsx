@@ -41,7 +41,18 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
                 }
             }
         }
-        fetchRequests()
+        const refreshIfEmpty = async () => {
+            const currentRequests = await getRequestsAction();
+            if (currentRequests.length === 0 && isMounted) {
+                console.log("[AccessRequestProvider] Initial fetch empty, retrying in 2s...");
+                setTimeout(async () => {
+                    const retryRequests = await getRequestsAction();
+                    if (isMounted) setRequests(retryRequests);
+                }, 2000);
+            }
+        };
+
+        fetchRequests().then(() => refreshIfEmpty());
         return () => { isMounted = false }
     }, [])
 

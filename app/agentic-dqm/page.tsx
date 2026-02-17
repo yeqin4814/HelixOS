@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import { SelectionAssistant } from "@/components/domain/agentic-dqm/selection-assistant";
 import { ConfidenceScorecard } from "@/components/domain/agentic-dqm/confidence-scorecard";
-import { AssessmentResult } from "@/lib/agents/agentic-dqm/types";
+import { AssessmentResult, toDatasetId, toScore } from "@/lib/agents/agentic-dqm/types";
 import { runAgenticDQMAction } from "@/lib/agents/agentic-dqm/actions";
 import { Button } from "@/components/ui/button";
 import { ShieldAlert, Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import Link from "next/link";
 
 import { useSentinel } from "@/hooks/use-sentinel";
-import { DatasetSelector } from "@/components/domain/agentic-dqm/dataset-selector";
+import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
 import { GovernanceTodoList } from "@/components/domain/agentic-dqm/governance-todo-list";
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 
@@ -25,15 +25,15 @@ export default function AgenticDQMPage() {
 
     // ... assessment state ...
     const [assessment, setAssessment] = useState<AssessmentResult>({
-        datasetId: activeDataset.id,
+        datasetId: toDatasetId(activeDataset.id),
         datasetName: activeDataset.name,
-        fitScore: 65,
+        fitScore: toScore(65),
         verdict: 'CONDITIONAL',
         dimensionScores: {
-            timeliness: 85,
-            completeness: 60,
-            bias: 45,
-            granularity: 100
+            timeliness: toScore(85),
+            completeness: toScore(60),
+            bias: toScore(45),
+            granularity: toScore(100)
         },
         reasoning: [
             "Data freshness is acceptable based on recent ingestion.",
@@ -50,9 +50,9 @@ export default function AgenticDQMPage() {
     useEffect(() => {
         setAssessment(prev => ({
             ...prev,
-            datasetId: activeDataset.id,
+            datasetId: toDatasetId(activeDataset.id),
             datasetName: activeDataset.name,
-            fitScore: activeDataset.riskLevel === 'High' ? 45 : (activeDataset.riskLevel === 'Medium' ? 75 : 92),
+            fitScore: toScore(activeDataset.riskLevel === 'High' ? 45 : (activeDataset.riskLevel === 'Medium' ? 75 : 92)),
             verdict: activeDataset.riskLevel === 'High' ? 'UNFIT' : (activeDataset.riskLevel === 'Medium' ? 'CONDITIONAL' : 'FIT')
         }));
     }, [activeDataset]);
@@ -70,7 +70,12 @@ export default function AgenticDQMPage() {
                     icon={Sparkles}
                 >
                     <div className="flex items-center gap-4">
-                        <DatasetSelector activeDatasetId={activeDatasetId} onSelect={setActiveDatasetId} />
+                        <DatasetAssetSelector
+                            activeDatasetId={activeDatasetId}
+                            onSelectDataset={setActiveDatasetId}
+                            selectedStage="ingestion"
+                            datasets={MOCK_DATASETS}
+                        />
                         <div className="h-8 w-px bg-slate-200 dark:bg-slate-700 mx-2" />
                         <Button
                             onClick={runSentinel}

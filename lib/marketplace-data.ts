@@ -5,7 +5,7 @@ export {
     type AssetContract,
     type AssetStakeholders,
     type ColumnSchema,
-    type MarketplaceAsset,
+
     type DataTier,
     hasDetails,
     isDataset,

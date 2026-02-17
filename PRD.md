@@ -225,7 +225,7 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
   - Drift Detection for sudden data pattern shifts.
 - **Automated Data Quality Management** (Sub-page):
   - Validation & Standardization Engine.
-  - "Trust Score" Dashboard with "Certified" asset indicators.
+  - **"Fit Library"**: A use-case driven repository of datasets ranked by their fitness for specific business intents. Features a two-column interactive layout for searching use cases and viewing dynamically ranked data trust scores.
 
 #### Quality Agent & Sub-Agents
 The Quality Agent orchestrates 5 specialized sub-agents for automated, intelligent data quality assurance.

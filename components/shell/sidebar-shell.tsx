@@ -4,9 +4,11 @@ import { useSidebar } from "./sidebar-context"
 import { Sidebar } from "./sidebar"
 import { Header } from "./header"
 import { cn } from "@/lib/utils"
+import { usePathname } from "next/navigation"
 
 export function SidebarShell({ children }: { children: React.ReactNode }) {
     const { isCollapsed, isMobile } = useSidebar()
+    const pathname = usePathname()
 
     return (
         <div className="min-h-screen bg-background relative">
@@ -17,7 +19,11 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
                 isMobile ? "pl-0" : (isCollapsed ? "pl-16" : "pl-64")
             )}>
                 <Header />
-                <main className="flex-1 mt-16 px-12 py-6 overflow-y-auto overflow-x-hidden relative">
+                <main className={cn(
+                    "flex-1 mt-16 overflow-y-auto overflow-x-hidden relative",
+                    // Policy Center handles its own padding for full-width internal layouts
+                    pathname.startsWith("/policies") ? "p-0" : "px-12 py-6"
+                )}>
                     {children}
                 </main>
             </div>
