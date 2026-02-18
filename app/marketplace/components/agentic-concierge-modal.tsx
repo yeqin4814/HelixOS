@@ -1,0 +1,580 @@
+"use client"
+
+import { useState, useCallback, useMemo, useEffect, useRef, memo } from "react"
+import dynamic from "next/dynamic"
+import { motion, AnimatePresence } from "framer-motion"
+import {
+    X,
+    Sparkles,
+    Send,
+    Target,
+    Zap,
+    ArrowRight,
+    ShieldCheck,
+    Activity,
+    Lock,
+    Search,
+    Filter,
+    ClipboardCheck,
+    ChevronDown,
+    Plus,
+    ExternalLink,
+    Key,
+    Bot
+} from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { IntentCanvas } from "@/app/agentic-marketplace/components/intent-canvas"
+
+// Performance: Dynamic Imports for heavy sub-components
+const PreviewPlayground = dynamic(() => import("@/app/agentic-marketplace/components/preview-playground").then(mod => mod.PreviewPlayground), {
+    ssr: false,
+    loading: () => <div className="fixed inset-y-0 right-0 w-full max-w-2xl bg-background/50 backdrop-blur-xl border-l border-border animate-pulse z-[110]" />
+})
+
+const NegotiationWorkspace = dynamic(() => import("@/app/agentic-marketplace/components/negotiation-sidebar").then(mod => mod.NegotiationSidebar), {
+    ssr: false,
+    loading: () => <div className="fixed inset-y-0 right-0 w-full max-w-md bg-background/50 backdrop-blur-xl border-l border-border animate-pulse z-[110]" />
+})
+
+interface AgenticConciergeModalProps {
+    isOpen: boolean
+    onClose: () => void
+}
+
+type AgentState = "IDLE" | "ANALYZING_INTENT" | "MATCHING_ASSETS" | "REFINING" | "VALIDATING_ANALYST" | "VALIDATING_BROKER"
+
+interface Asset {
+    id: string
+    name: string
+    type: string
+    description: string
+    tags: string[]
+    region: string
+    fit: number
+    quality: string
+    policyStatus: "Open Access" | "Conditional" | "Restricted"
+    hasAccess?: boolean
+}
+
+const MOCK_ASSETS: Asset[] = [
+    {
+        id: "1",
+        name: "Oncology EHR Gold v3",
+        type: "Certified Data Product",
+        description: "High-fidelity longitudinal records for oncology patients with mutation data.",
+        tags: ["oncology", "ehr", "patient", "mutation", "clinical"],
+        region: "Global",
+        fit: 98,
+        quality: "98.2% Trust",
+        policyStatus: "Conditional",
+        hasAccess: true
+    },
+    {
+        id: "2",
+        name: "Claims Analysis - Global",
+        type: "Certified Data Product",
+        description: "Anonymized global claims data mapped to standard ontologies.",
+        tags: ["claims", "commercial", "finance", "global", "pricing"],
+        region: "Global",
+        fit: 94,
+        quality: "95.5% Trust",
+        policyStatus: "Open Access",
+        hasAccess: true
+    },
+    {
+        id: "3",
+        name: "Clinical Trial Recruitment Master",
+        type: "Certified Data Product",
+        description: "Recruitment benchmarks and site performance metrics for phase III trials.",
+        tags: ["clinical", "trial", "recruitment", "site", "r&d"],
+        region: "US/EU",
+        fit: 91,
+        quality: "92.1% Trust",
+        policyStatus: "Restricted",
+        hasAccess: false
+    },
+    {
+        id: "4",
+        name: "Symphony APLD - Specialty Pharma",
+        type: "Market Asset",
+        description: "Anonymized patient-level data for specialty therapeutics across US markets.",
+        tags: ["specialty", "pharma", "apld", "us", "claims"],
+        region: "US",
+        fit: 85,
+        quality: "96.8% Trust",
+        policyStatus: "Restricted",
+        hasAccess: false
+    },
+    {
+        id: "5",
+        name: "European Cardiology Registry",
+        type: "Regional Dataset",
+        description: "Curated cardiology patient records from leading EU institutes.",
+        tags: ["cardiology", "europe", "registry", "patient"],
+        region: "Europe",
+        fit: 82,
+        quality: "94.0% Trust",
+        policyStatus: "Conditional",
+        hasAccess: false
+    },
+    {
+        id: "6",
+        name: "APAC Commercial Insights Feed",
+        type: "Real-time Stream",
+        description: "Daily commercial performance metrics for pharmaceutical products in APAC.",
+        tags: ["apac", "commercial", "sales", "real-time"],
+        region: "APAC",
+        fit: 88,
+        quality: "91.5% Trust",
+        policyStatus: "Open Access",
+        hasAccess: true
+    }
+]
+
+// Performance: Memoized Status Component
+const MemoizedAgentStatus = memo(({ name, status, active = false }: { name: string, status: string, active?: boolean }) => (
+    <div className="flex items-center gap-2" aria-live="polite">
+        <div className={cn(
+            "h-1.5 w-1.5 rounded-full",
+            active ? "bg-primary animate-pulse" : "bg-muted-foreground/30"
+        )} />
+        <div className="flex flex-col leading-none">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">{name}</span>
+            <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", active ? "text-primary" : "text-muted-foreground/40")}>{status}</span>
+        </div>
+    </div>
+))
+MemoizedAgentStatus.displayName = "AgentStatus"
+
+export function AgenticConciergeModal({ isOpen, onClose }: AgenticConciergeModalProps) {
+    const [step, setStep] = useState<"intent" | "selection">("intent")
+    const [view, setView] = useState<"results" | "preview" | "negotiate">("results")
+    const [agentState, setAgentState] = useState<AgentState>("IDLE")
+    const [intent, setIntent] = useState("")
+    const [requirements, setRequirements] = useState<string[]>([])
+    const [newRequirement, setNewRequirement] = useState("")
+    const [selectedAsset, setSelectedAsset] = useState<string | null>(null)
+    const [mappedResults, setMappedResults] = useState<Asset[]>([])
+
+    const modalRef = useRef<HTMLDivElement>(null)
+
+    // Accessibility: Focus Trapping
+    useEffect(() => {
+        if (!isOpen) return
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") onClose()
+        }
+        window.addEventListener("keydown", handleKeyDown)
+        return () => window.removeEventListener("keydown", handleKeyDown)
+    }, [isOpen, onClose])
+
+    // Performance: Memoized Matching Logic
+    const performMatching = useCallback((currentIntent: string, currentReqs: string[]) => {
+        if (!currentIntent) return
+
+        setAgentState("MATCHING_ASSETS")
+
+        const keywords = [
+            ...currentIntent.toLowerCase().split(/\W+/),
+            ...currentReqs.flatMap(r => r.toLowerCase().split(/\W+/))
+        ].filter(k => k.length > 2)
+
+        const scored = MOCK_ASSETS.map(asset => {
+            let score = 0
+            const assetContent = `${asset.name} ${asset.description} ${asset.tags.join(" ")} ${asset.region}`.toLowerCase()
+
+            keywords.forEach(keyword => {
+                if (assetContent.includes(keyword)) score += 10
+            })
+
+            const finalFit = Math.min(99, 70 + (score / (keywords.length || 1) * 20))
+            return { ...asset, fit: Math.round(finalFit) }
+        }).sort((a, b) => b.fit - a.fit)
+
+        const timer = setTimeout(() => {
+            setMappedResults(scored.slice(0, 4))
+            setAgentState("REFINING")
+        }, 800)
+
+        return () => clearTimeout(timer)
+    }, [])
+
+    const handleIntentDeclared = useCallback((val: string) => {
+        if (!val.trim()) return
+
+        setIntent(val)
+        setAgentState("ANALYZING_INTENT")
+
+        const timer = setTimeout(() => {
+            setStep("selection")
+            setView("results")
+            performMatching(val, requirements)
+        }, 1200)
+
+        return () => clearTimeout(timer)
+    }, [requirements, performMatching])
+
+    const addRequirement = useCallback(() => {
+        const trimmed = newRequirement.trim()
+        if (!trimmed) return
+
+        const newReqs = [...requirements, trimmed]
+        setRequirements(newReqs)
+        setNewRequirement("")
+        performMatching(intent, newReqs)
+    }, [newRequirement, requirements, intent, performMatching])
+
+    const removeRequirement = useCallback((index: number) => {
+        const newReqs = requirements.filter((_, idx) => idx !== index)
+        setRequirements(newReqs)
+        performMatching(intent, newReqs)
+    }, [requirements, intent, performMatching])
+
+    const handleAnalystHandoff = useCallback((asset: string) => {
+        setSelectedAsset(asset)
+        setAgentState("VALIDATING_ANALYST")
+        setTimeout(() => {
+            setView("preview")
+            setAgentState("REFINING")
+        }, 1000)
+    }, [])
+
+    const handleBrokerHandoff = useCallback((asset: string) => {
+        setSelectedAsset(asset)
+        setAgentState("VALIDATING_BROKER")
+        setTimeout(() => {
+            setView("negotiate")
+            setAgentState("REFINING")
+        }, 1000)
+    }, [])
+
+    return (
+        <AnimatePresence>
+            {isOpen && (
+                <div
+                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="concierge-title"
+                >
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={onClose}
+                        className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+                    />
+
+                    <motion.div
+                        ref={modalRef}
+                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        className="relative w-full max-w-5xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+                    >
+
+                        {/* Header */}
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/20 z-10">
+                            <div className="flex items-center gap-3">
+                                <div className="h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 flex">
+                                    <Zap className="h-4 w-4 fill-white" />
+                                </div>
+                                <div className="flex flex-col items-start leading-tight">
+                                    <span className="text-[9px] font-bold uppercase tracking-widest opacity-80 text-muted-foreground">Concierge</span>
+                                    <h2 id="concierge-title" className="text-xs font-bold tracking-tight text-foreground">Active Support</h2>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-xs text-muted-foreground">
+                                            {agentState === "ANALYZING_INTENT" && "Synthesizing Requirements…"}
+                                            {agentState === "MATCHING_ASSETS" && "Evaluating Catalog Fit…"}
+                                            {agentState === "REFINING" && "Refined Results Available"}
+                                            {agentState === "VALIDATING_ANALYST" && "Analyst: Quality Check…"}
+                                            {agentState === "VALIDATING_BROKER" && "Broker: Policy Scan…"}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                onClick={onClose}
+                                aria-label="Close modal"
+                                className="rounded-full p-2 hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
+                        </div>
+
+                        {/* Content */}
+                        <div className="flex-1 overflow-y-auto no-scrollbar relative z-10">
+                            <div className="p-6">
+                                <AnimatePresence mode="wait">
+                                    {step === "intent" ? (
+                                        <motion.div
+                                            key="intent-step"
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, scale: 0.98 }}
+                                            className="w-full flex flex-col items-center justify-center min-h-0 pt-2"
+                                        >
+                                            <IntentCanvas onIntentDeclared={handleIntentDeclared} />
+                                        </motion.div>
+                                    ) : (
+                                        <motion.div
+                                            key="selection-step"
+                                            initial={{ opacity: 0, x: 20 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            className="flex flex-col gap-10 w-full"
+                                        >
+                                            <div className="flex flex-col md:flex-row gap-12">
+                                                {/* Left: Refinement Panel (Editorial Spacing) */}
+                                                <div className="w-full md:w-80 flex flex-col gap-10">
+                                                    <div className="p-6 rounded-2xl bg-muted/30 border border-border flex flex-col gap-5">
+                                                        <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Synthesized Intent</h3>
+                                                        <p className="text-[14px] font-semibold text-foreground leading-relaxed">
+                                                            "{intent}"
+                                                        </p>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => { setStep("intent"); setAgentState("IDLE"); }}
+                                                            className="text-[10px] font-bold uppercase tracking-widest text-primary p-0 hover:bg-transparent h-auto justify-start"
+                                                        >
+                                                            ← Refine Original Statement
+                                                        </Button>
+                                                    </div>
+
+                                                    <div className="flex flex-col gap-6">
+                                                        <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Defined Requirements</h3>
+                                                        <div className="flex flex-col gap-3">
+                                                            {requirements.length === 0 && (
+                                                                <p className="text-[11px] text-muted-foreground/50 px-2">Specify constraints to refine fit.</p>
+                                                            )}
+                                                            <div className="flex flex-wrap gap-2">
+                                                                {requirements.map((req, i) => (
+                                                                    <motion.div
+                                                                        key={i}
+                                                                        initial={{ opacity: 0, scale: 0.9 }}
+                                                                        animate={{ opacity: 1, scale: 1 }}
+                                                                        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-[11px] font-bold text-foreground transition-colors hover:border-primary/30"
+                                                                    >
+                                                                        {req}
+                                                                        <button
+                                                                            onClick={() => removeRequirement(i)}
+                                                                            aria-label={`Remove requirement ${req}`}
+                                                                        >
+                                                                            <X className="h-3 w-3 text-muted-foreground hover:text-red-500 transition-colors" />
+                                                                        </button>
+                                                                    </motion.div>
+                                                                ))}
+                                                            </div>
+                                                            <div className="flex items-center gap-2 mt-4">
+                                                                <input
+                                                                    value={newRequirement}
+                                                                    onChange={(e) => setNewRequirement(e.target.value)}
+                                                                    onKeyDown={(e) => e.key === "Enter" && addRequirement()}
+                                                                    placeholder="Add requirement…"
+                                                                    className="flex-1 bg-muted/40 border border-border rounded-2xl px-4 py-2.5 text-[11px] font-medium focus:outline-none focus:border-primary/50 transition-[border-color,background-color] placeholder:text-muted-foreground/30"
+                                                                />
+                                                                <button
+                                                                    disabled={!newRequirement.trim() || agentState === "MATCHING_ASSETS"}
+                                                                    onClick={addRequirement}
+                                                                    aria-label="Add constraint"
+                                                                    className="h-10 w-10 bg-primary text-white rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
+                                                                >
+                                                                    <Plus className="h-4 w-4" />
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                {/* Right: Results Panel */}
+                                                <div className="flex-1 flex flex-col gap-8">
+                                                    <AnimatePresence mode="wait">
+                                                        {view === "results" && (
+                                                            <motion.div
+                                                                key="results-view"
+                                                                initial={{ opacity: 0, y: 10 }}
+                                                                animate={{ opacity: 1, y: 0 }}
+                                                                exit={{ opacity: 0, y: -10 }}
+                                                                className="flex flex-col gap-8"
+                                                            >
+                                                                <div className="flex items-center justify-between">
+                                                                    <div className="flex items-center gap-4">
+                                                                        <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                                            <span>Matches</span>
+                                                                            <ArrowRight className="h-3 w-3" />
+                                                                        </div>
+                                                                        {agentState === "MATCHING_ASSETS" && (
+                                                                            <motion.div
+                                                                                animate={{ opacity: [0.3, 1, 0.3] }}
+                                                                                transition={{ repeat: Infinity, duration: 1 }}
+                                                                                className="text-[10px] font-black text-primary uppercase tracking-widest"
+                                                                            >
+                                                                                Calibrating fit…
+                                                                            </motion.div>
+                                                                        )}
+                                                                    </div>
+                                                                    <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black text-emerald-600 tracking-widest">
+                                                                        <Activity className="h-3.5 w-3.5" />
+                                                                        REAL-TIME FEED ACTIVE
+                                                                    </div>
+                                                                </div>
+
+                                                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                                                    {mappedResults.map((asset, i) => (
+                                                                        <motion.div
+                                                                            key={asset.id}
+                                                                            initial={{ opacity: 0, y: 20 }}
+                                                                            animate={{ opacity: 1, y: 0 }}
+                                                                            transition={{ delay: i * 0.1 }}
+                                                                            className="group relative flex flex-col rounded-2xl p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
+                                                                        >
+                                                                            {/* Asset Background Detail */}
+                                                                            <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
+                                                                                <Target className="h-24 w-24" />
+                                                                            </div>
+
+                                                                            <div className="flex items-start justify-between mb-6 relative z-10">
+                                                                                <div className="flex items-center gap-4">
+                                                                                    <div className="h-10 w-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
+                                                                                        <Search className="h-5 w-5" aria-hidden="true" />
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <h4 className="text-sm font-bold text-foreground tracking-tight">{asset.name}</h4>
+                                                                                        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{asset.type} • {asset.region}</p>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 border border-emerald-500/20 font-black text-xs tabular-nums">
+                                                                                    {asset.fit}%
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <p className="text-[13px] text-muted-foreground/80 leading-relaxed mb-6 font-medium line-clamp-2 relative z-10">
+                                                                                {asset.description}
+                                                                            </p>
+
+                                                                            <div className="flex items-center gap-2 pt-4 border-t border-border mt-auto relative z-10 w-full">
+                                                                                <button
+                                                                                    onClick={() => handleAnalystHandoff(asset.name)}
+                                                                                    disabled={agentState !== "REFINING"}
+                                                                                    className="flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-[transform,background-color,color] duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95"
+                                                                                >
+                                                                                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                                                                                    {agentState === "VALIDATING_ANALYST" && selectedAsset === asset.name ? "Validating…" : "Ask Agent"}
+                                                                                </button>
+                                                                                <button
+                                                                                    onClick={() => handleBrokerHandoff(asset.name)}
+                                                                                    disabled={agentState !== "REFINING"}
+                                                                                    className={cn(
+                                                                                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 transition-all",
+                                                                                        asset.hasAccess
+                                                                                            ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200"
+                                                                                            : "bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20"
+                                                                                    )}
+                                                                                >
+                                                                                    {agentState === "VALIDATING_BROKER" && selectedAsset === asset.name
+                                                                                        ? "Scanning..."
+                                                                                        : asset.hasAccess ? (
+                                                                                            <>
+                                                                                                <ExternalLink className="h-3.5 w-3.5" />
+                                                                                                Open Asset
+                                                                                            </>
+                                                                                        ) : (
+                                                                                            <>
+                                                                                                <Key className="h-3.5 w-3.5" />
+                                                                                                Request Access
+                                                                                            </>
+                                                                                        )}
+                                                                                </button>
+                                                                            </div>
+                                                                        </motion.div>
+                                                                    ))}
+                                                                </div>
+                                                            </motion.div>
+                                                        )}
+
+                                                        {view === "preview" && (
+                                                            <motion.div
+                                                                key="preview-view"
+                                                                initial={{ opacity: 0, x: 20 }}
+                                                                animate={{ opacity: 1, x: 0 }}
+                                                                exit={{ opacity: 0, x: -20 }}
+                                                                className="h-full flex flex-col min-h-0"
+                                                            >
+                                                                <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
+                                                                    <span className="cursor-pointer hover:text-primary transition-colors" onClick={() => setView("results")}>Matches</span>
+                                                                    <ArrowRight className="h-3 w-3" />
+                                                                    <span className="text-foreground">Analyst Sandbox</span>
+                                                                </div>
+                                                                <PreviewPlayground
+                                                                    assetName={selectedAsset || ""}
+                                                                    onBack={() => setView("results")}
+                                                                    onStartNegotiation={() => handleBrokerHandoff(selectedAsset || "")}
+                                                                />
+                                                            </motion.div>
+                                                        )}
+
+                                                        {view === "negotiate" && (
+                                                            <motion.div
+                                                                key="negotiate-view"
+                                                                initial={{ opacity: 0, x: 20 }}
+                                                                animate={{ opacity: 1, x: 0 }}
+                                                                exit={{ opacity: 0, x: -20 }}
+                                                                className="h-full flex flex-col min-h-0"
+                                                            >
+                                                                <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
+                                                                    <span className="cursor-pointer hover:text-primary transition-colors" onClick={() => setView("results")}>Matches</span>
+                                                                    <ArrowRight className="h-3 w-3" />
+                                                                    <span className="cursor-pointer hover:text-primary transition-colors" onClick={() => setView("preview")}>Sandbox</span>
+                                                                    <ArrowRight className="h-3 w-3" />
+                                                                    <span className="text-foreground">Policy Analysis</span>
+                                                                </div>
+                                                                <NegotiationWorkspace
+                                                                    assetName={selectedAsset || ""}
+                                                                    onBack={() => setView("preview")}
+                                                                />
+                                                            </motion.div>
+                                                        )}
+                                                    </AnimatePresence>
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        </div>
+
+                        {/* Footer Status */}
+                        <div className="px-6 py-3 border-t border-border bg-muted/20 flex items-center gap-10 z-10">
+                            <MemoizedAgentStatus
+                                name="Shopper"
+                                status={agentState === "ANALYZING_INTENT" ? "Thinking" : "Id. Catalog"}
+                                active={agentState === "ANALYZING_INTENT" || agentState === "IDLE"}
+                            />
+                            <div className="h-4 w-[1px] bg-border/40" />
+                            <MemoizedAgentStatus
+                                name="Analyst"
+                                status={agentState === "VALIDATING_ANALYST" ? "Validating" : "Wait"}
+                                active={agentState === "VALIDATING_ANALYST" || view === "preview"}
+                            />
+                            <div className="h-4 w-[1px] bg-border/40" />
+                            <MemoizedAgentStatus
+                                name="Broker"
+                                status={agentState === "VALIDATING_BROKER" ? "Scanning" : view === "negotiate" ? "Negot." : "Standby"}
+                                active={agentState === "VALIDATING_BROKER" || view === "negotiate"}
+                            />
+                            <div className="h-4 w-[1px] bg-border/40 ml-auto" />
+                            <div className="flex items-center gap-3 bg-emerald-500/5 px-4 py-1.5 rounded-xl border border-emerald-500/10">
+                                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                                <div className="flex flex-col leading-none">
+                                    <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest leading-none">Guardian</span>
+                                    <span className="text-[8px] font-semibold uppercase tracking-tight text-emerald-500/40">Shielded Session</span>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            )}
+        </AnimatePresence>
+    )
+}

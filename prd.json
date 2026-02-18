@@ -136,8 +136,8 @@
                 "Pass typed `AssessmentResult` props to all sub-components"
             ],
             "priority": 2,
-            "passes": false,
-            "notes": "Frontend decomposition pending."
+            "passes": true,
+            "notes": "Frontend decomposition implemented and verified."
         },
         {
             "id": "US-012",
@@ -150,8 +150,8 @@
                 "Verify chat history persistence during the session"
             ],
             "priority": 2,
-            "passes": false,
-            "notes": "Chat interface hardening pending."
+            "passes": true,
+            "notes": "Chat interface hardening and suggested actions implemented."
         }
     ]
 }

@@ -8,7 +8,7 @@ A holistic, persona-based "Operating System" for CDO teams in pharmaceutical com
   - Goal: Program health and risk oversight.
   - UI: High-contrast "Modern Data Command" aesthetic with staggered cascades and glowing indicators.
 - **Business User (Discovery Mode)**: 
-  - Goal: Discover and request access to data assets.
+  - Goal: Discover and request access to data assets using the standard marketplace or the advanced Brokerage Ecosystem.
   - UI: **Novartis Blue (#006A9E)** branded sidebar for a distinct "Product Lab" feel.
 - **Business Analyst (Insights Mode)**:
   - Goal: Self-service analytics via parameterized stencils.
@@ -47,16 +47,16 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 │                        HELIX OS AGENT ARCHITECTURE                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
-│  │   POLICY    │ │   QUALITY   │ │   ACCESS    │ │    KPI      │ │   SEARCH    │  │
+│  │   POLICY    │ │   QUALITY   │ │   ACCESS    │ │    KPI      │ │  BROKERAGE  │  │
 │  │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │  │
 │  └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘  │
 │        │               │               │               │               │          │
 │  ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐    │
-│  │ Sentinel  │   │ Watchman  │   │ Gatekeeper│   │ Analyst   │   │ Indexer   │    │
-│  │ Codifier  │   │ Auditor   │   │ Provisioner│  │ Forecaster│   │ Ranker    │    │
-│  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Recommender│   │
-│  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Curator   │    │
-│  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Federator │    │
+│  │ Sentinel  │   │ Watchman  │   │ Gatekeeper│   │ Analyst   │   │ Shopper   │    │
+│  │ Codifier  │   │ Auditor   │   │ Provisioner│  │ Forecaster│   │ Broker    │    │
+│  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Analyst   │    │
+│  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Guardian  │    │
+│  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Curator   │    │
 │  └───────────┘   └───────────┘   └───────────┘   └───────────┘   └───────────┘    │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -69,7 +69,7 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 | **Quality Agent** | Data Quality | Watchman, Auditor, Investigator, Diagnostician, Governor | Data observability, validation, anomaly detection, and remediation |
 | **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer, Auditor, Revoker | Identity management, access requests, and permission lifecycle |
 | **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
-| **Search Agent** | Discovery | Indexer, Ranker, Recommender, Curator, Federator | Asset indexing, semantic search, and cross-catalog federation |
+| **Brokerage Agent**| Discovery & Fulfillment | Shopper, Broker, Analyst, Guardian, Curator | Asset recommendation, automated negotiation, in-situ value gen, and protective oversight |
 | **Insights Agent**| Self-Service | Concierge, Simulator, Artist, Storyteller | Business intent mapping, scenario simulation, viz, and reporting |
 
 ---
@@ -183,38 +183,38 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
 
 ---
 
-#### Search Agent & Sub-Agents
-*Domain: Asset discovery, semantic search, and knowledge federation.*
+#### Brokerage Agent & Sub-Agents
+*Domain: Asset brokerage, proactive discovery, and automated fulfillment.*
 
-##### Sub-Agent 1: The Indexer (Content Processing)
-- **FR 1.1 Metadata Extraction**: Extract and index technical metadata from connected data sources.
-- **FR 1.2 Semantic Enrichment**: Generate embeddings for semantic search using LLM-based encoders.
-- **FR 1.3 Lineage Indexing**: Index data lineage relationships for impact-aware search.
-- **FR 1.4 Incremental Updates**: Maintain index freshness with change-data-capture from source catalogs.
+##### Sub-Agent 1: The Personal Shopper (Proactive Discovery)
+- **FR 1.1 Intent Synthesis**: Map natural language business goals to specific data products and analytical stencils.
+- **FR 1.2 Proactive Recommendation**: Push relevant assets to users based on project lifecycle stage and peer activity.
+- **FR 1.3 Contextual Search**: Rank discovery results based on user domain (e.g., Clinical vs. Commercial) and historical successful access paths.
+- **FR 1.4 Gap Identification**: Alert data stewards when user intent exists but no matching high-quality asset is available.
 
-##### Sub-Agent 2: The Ranker (Search Relevance)
-- **FR 2.1 Hybrid Search**: Combine keyword, semantic, and metadata-based ranking signals.
-- **FR 2.2 Personalization**: Boost results based on user's domain, role, and search history.
-- **FR 2.3 Freshness Weighting**: Prioritize recently updated or frequently accessed assets.
-- **FR 2.4 Quality Signals**: Incorporate data quality scores and certification status into ranking.
+##### Sub-Agent 2: The Autonomous Broker (Negotiation & Fulfillment)
+- **FR 2.1 Automated Negotiation**: Facilitate "Request vs. Policy" negotiation, suggesting alternative access windows or masking levels.
+- **FR 2.2 Just-in-Time Provisioning**: Automate technical access granting upon policy alignment and DUA signature.
+- **FR 2.3 Terms Enforcement**: Ensure users agree to specific contractual obligations (e.g., No re-identification) before fulfillment.
+- **FR 2.4 Ephemeral Access Lifecycle**: Manage the automatic sunsetting of temporary investigative permissions.
 
-##### Sub-Agent 3: The Recommender (Proactive Discovery)
-- **FR 3.1 Related Assets**: Suggest related datasets, reports, or models based on current selection.
-- **FR 3.2 Usage Patterns**: Recommend assets commonly used together by similar personas.
-- **FR 3.3 New Asset Alerts**: Notify users when relevant new assets are published in their domain.
-- **FR 3.4 Alternative Suggestions**: Propose higher-quality or more recent alternatives to selected assets.
+##### Sub-Agent 3: The In-Situ Analyst (Value Generation)
+- **FR 3.1 Live Data Scratchpad**: Provide temporary compute environment for users to preview data utility.
+- **FR 3.2 SQL/NL Generation**: Convert business questions into executable queries against catalog samples.
+- **FR 3.3 Dynamic Visualization**: Render decision-grade charts directly on asset details page to prove "fitness-for-purpose".
+- **FR 3.4 Metric Validation**: Allow users to calculate core KPIs (e.g., Patient Count) before requesting full dataset access.
 
-##### Sub-Agent 4: The Curator (Knowledge Organization)
-- **FR 4.1 Auto-Tagging**: Automatically apply business glossary terms and classifications to assets.
-- **FR 4.2 Collection Building**: Group related assets into curated collections for specific use cases.
-- **FR 4.3 Documentation Generation**: Draft README descriptions for undocumented assets using LLM.
-- **FR 4.4 Duplicate Detection**: Identify and flag potentially duplicate or redundant assets.
+##### Sub-Agent 4: The Guardian (Protective Oversight)
+- **FR 4.1 Real-time Masking**: Apply dynamic column/row-level security on all asset previews.
+- **FR 4.2 Differential Privacy**: Inject noise or aggregate results to prevent individual re-identification during "try-before-you-buy" sessions.
+- **FR 4.3 Output Sanitization**: Filter agent-generated summaries or visualizations to ensure no PHI/PII leak.
+- **FR 4.4 Audit Provenance**: Link every agent-assisted discovery action back to a specific policy and persona identity.
 
-##### Sub-Agent 5: The Federator (Cross-Catalog Search)
-- **FR 5.1 Multi-Catalog Querying**: Execute searches across multiple connected catalogs (Alation, Collibra, Unity Catalog).
-- **FR 5.2 Schema Mapping**: Normalize metadata schemas across heterogeneous catalog sources.
-- **FR 5.3 Unified Results**: Present federated results in a consistent, unified format.
-- **FR 5.4 Source Attribution**: Maintain clear provenance linking results to their source catalog.
+##### Sub-Agent 5: The Curator (Knowledge & Federation)
+- **FR 5.1 Asset Lifecycle Management**: Automatically track and update asset status (Certified, Deprecated, Experimental).
+- **FR 5.2 Cross-Catalog Federation**: Search and aggregate metadata from external sources (Alation, Collibra) into the unified Helix OS view.
+- **FR 5.3 Automated Tagging**: Apply business glossary terms to new assets via semantic analysis.
+- **FR 5.4 Duplicate Discovery**: Identify and flag redundant datasets to streamline the brokerage experience.
 
 ### D. Quality Center
 *Operated by the **Quality Agent** and its 5 sub-agents.*
@@ -389,6 +389,54 @@ Operated by the **Insights Agent** (Orchestrator) and specialized sub-agents:
     - **Certified**: Created by Data Science, locked for editing.
     - **Ad-Hoc**: Draft sandbox analyses for rapid prototyping.
 - **RBAC & Security**: Automatic filtering by AD role; implicit Row-Level Security (e.g., regional leads restricted to their geography).
+
+### G. Agentic Marketplace (Brokerage Ecosystem)
+The Agentic Marketplace is an advanced, autonomous environment designed for high-velocity data acquisition. It leverages the 4-Agent Framework to minimize friction in discovery and fulfillment.
+
+#### 1. The 4-Agent Brokerage Framework
+- **The Personal Shopper (Discovery Agent)**: Proactive recommendation and intent mapping.
+- **The Autonomous Broker (Fulfillment Agent)**: Automated policy-driven negotiation and provisioning.
+- **The In-Situ Analyst (Value Generation Agent)**: "Try-before-you-buy" interactive analytics and SQL generation.
+- **The Guardian (Governance Agent)**: Real-time privacy shielding and differential privacy enforcement.
+
+#### 2. User Flow: Agentic Brokerage
+1. **Intent Declaration**: User describes their business problem in natural language.
+2. **Shopper Alignment**: Agent identifies matching assets and gaps.
+3. **Analyst Validation**: User interacts with a "Safe Preview" of the data to verify utility.
+4. **Broker Negotiation**: Agent automatically clears the request against governance policies and provisions access.
+
+#### 3. Screen Requirements & Component Design
+
+##### A. The Intent Canvas (The Shopper Interface)
+*Goal: Capture business objective and map to data products.*
+- **Persona Context Component**: Small interactive chip showing user's current project/role context (e.g., "Project: Site Rescue | Role: Study Lead").
+- **Intent Entry**: A large, centered natural language input area with AI-powered auto-suggestions based on organizational success patterns (e.g., "Find sites with high screen failures like Project Alpha").
+- **Asset Match Cards**: Dynamic result cards featuring:
+    - **Relevance Score**: Highlighting *why* the Shopper recommended it.
+    - **Contextual Summary**: AI-generated summary focused on the user's specific intent.
+    - **Agent Quick-Action**: "Ask Analyst" or "Negotiate Access" buttons.
+
+##### B. The Safe Preview Playground (The Analyst Interface)
+*Goal: Validate data utility without moving data.*
+- **In-Situ Analytical SQL/NL Chat**: A side-panel interface where users can ask questions directly about the dataset (e.g., "What is the average age of patients in the Spanish sites?").
+- **Live Viz Sandbox**: A flexible area using Plotly/D3 to render instant charts based on Analyst Agent outputs.
+- **Metric Verification Board**: A grid of core KPIs automatically calculated by the agent from data samples (e.g., Patient Count, Missing Value %, Date Range).
+- **Guardian Badge**: A status indicator showing the current level of "Privacy Shielding" (e.g., "Dynamic Masking Active", "Noisy Aggregation Enabled").
+
+##### C. The Negotiation Sidebar (The Broker Interface)
+*Goal: Fast-track access through automated policy alignment.*
+- **Policy Comparison View**: A split-screen or overlay showing "Your Profile" vs. "Asset Requirements" (e.g., "Required: GXP Training | Your Status: ✅ Completed").
+- **Broker Negotiation Chat**: Interactive interface where the agent explains roadblocks and suggests alternatives (e.g., "I can't grant full access today, but I can grant 'Anonymized Preview' for 48 hours immediately").
+- **DUA Generator**: Real-time generation of a machine-readable Data Use Agreement for one-click signing.
+- **Access SLA Countdown**: Real-time ticker showing expected time-to-full-provisioning based on current Broker throughput.
+
+##### D. The Oversight Shield (The Guardian Interface)
+*Goal: Ensure safety and compliance during discovery.*
+- **Sensitivity Heatmap**: Visual indicators on specific columns/fields showing sensitivity levels (PII, IP, PHI).
+- **Leakage Prevention Pulse**: Subtle animation or status bar indicating active monitoring of the Analyst's output.
+- **Privacy Legend**: Clear definitions of the masking/obfuscation techniques currently applied (e.g., "K-Anonymity (k=5) applied").
+
+---
 
 ## 4. Operational Effectiveness & Automation
 - **Automated Data Cleansing**: Rule-based correction of common errors (e.g., address standardization).

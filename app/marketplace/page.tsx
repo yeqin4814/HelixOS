@@ -1,9 +1,11 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { AgenticConciergeModal } from "./components/agentic-concierge-modal"
 import {
     Search,
     Filter,
@@ -43,7 +45,7 @@ function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: st
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="h-12 w-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                <Icon className="h-6 w-6" />
+                <Icon className="h-6 w-6" aria-hidden="true" />
             </div>
             <div className="text-center relative z-10">
                 <h3 className="font-heading font-bold text-lg text-foreground tracking-tight">{title}</h3>
@@ -70,7 +72,7 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
         >
             <div className="flex items-center gap-3 mb-4">
                 <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/10">
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h3 className="font-heading font-bold text-[11px] text-foreground uppercase tracking-widest">{title}</h3>
             </div>
@@ -103,9 +105,15 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
 }
 
 export default function MarketplacePage() {
+    const [isConciergeOpen, setIsConciergeOpen] = useState(false)
+
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
-            {/* Header Alignment - Removed as requested */}
+            {/* Agentic Concierge Modal */}
+            <AgenticConciergeModal
+                isOpen={isConciergeOpen}
+                onClose={() => setIsConciergeOpen(false)}
+            />
 
             {/* Hero Search & Concierge */}
             <div className="relative">
@@ -118,7 +126,7 @@ export default function MarketplacePage() {
                                 <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
                                 <input
                                     type="text"
-                                    placeholder="Search the Enterprise Data Catalog..."
+                                    placeholder="Search the Enterprise Data Catalog…"
                                     className="flex-1 h-full bg-transparent border-0 px-5 text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
                                 />
                                 <div className="hidden md:flex h-full px-5 border-l border-border/50 items-center gap-2">
@@ -129,7 +137,10 @@ export default function MarketplacePage() {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all">
+                        <div
+                            onClick={() => setIsConciergeOpen(true)}
+                            className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all"
+                        >
                             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
                                 <Zap className="h-4 w-4 fill-white" />
                             </div>
@@ -149,7 +160,7 @@ export default function MarketplacePage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex items-center gap-3 mb-4"
                 >
-                    <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Library Topics</h2>
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 text-wrap-balance">Library Topics</h2>
                     <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
                 </motion.div>
 

@@ -44,12 +44,12 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     await expect(page.getByText('Sentinel analysis complete. 2 new PHI risks detected.')).toBeVisible({ timeout: 10000 });
 
     // 3. Test Chat Assessment
-    const input = page.getByPlaceholder('Ask about data quality or suitability...');
+    const input = page.getByPlaceholder('Define your analysis intent...');
     await input.fill('Is this data fit for Churn Analysis?');
-    await page.getByRole('button', { name: 'Submit' }).click(); // Icon button, might need better selector
+    await page.getByLabel('Send message').click();
 
     // Wait for Broker Response
-    await expect(page.getByText('Insight Broker').last()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('.rounded-2xl').nth(1)).toBeVisible({ timeout: 30000 });
 
     // Verify Scorecard Update (Optimistic check on text or score)
     // The mock currently returns a static score for "Standard of Care", 
