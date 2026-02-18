@@ -82,11 +82,7 @@ function FitAssessmentContent() {
 
         // Feedback on asset change - Deduplicated
         if (lastToastedId.current !== activeDataset.id) {
-            showToast({
-                title: "Context Updated",
-                description: `Now analyzing ${activeDataset.name} (${selectedStage.toUpperCase()})`,
-                type: "info"
-            });
+            // Context window removed as per user request
             lastToastedId.current = activeDataset.id;
         }
     }, [activeDataset, selectedStage, showToast]);
