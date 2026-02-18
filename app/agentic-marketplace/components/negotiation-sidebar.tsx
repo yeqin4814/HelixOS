@@ -6,12 +6,13 @@ import { X, ShieldCheck, FileText, CheckCircle2, AlertCircle, Clock, Zap, Gavel,
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-interface NegotiationWorkspaceProps {
+interface NegotiationSidebarProps {
     assetName: string
     onBack: () => void
+    className?: string
 }
 
-export function NegotiationSidebar({ assetName, onBack }: NegotiationWorkspaceProps) {
+export function NegotiationSidebar({ assetName, onBack, className }: NegotiationSidebarProps) {
     const [step, setStep] = useState(1) // 1: Analysis, 2: Terms, 3: Fulfillment
 
     const requirements = [
@@ -22,7 +23,7 @@ export function NegotiationSidebar({ assetName, onBack }: NegotiationWorkspacePr
     ]
 
     return (
-        <div className="flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden font-medium">
+        <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden font-medium", className)}>
             {/* Header */}
             <div className="p-4 border-b border-border bg-background/50">
                 <div className="flex items-center justify-between mb-2">
@@ -31,7 +32,7 @@ export function NegotiationSidebar({ assetName, onBack }: NegotiationWorkspacePr
                         <h2 className="text-sm font-black text-foreground tracking-tight uppercase italic font-heading">Autonomous Broker</h2>
                     </div>
                     <Button variant="ghost" size="sm" onClick={onBack} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground p-0 hover:bg-transparent h-auto">
-                        ← Back to Matches
+                        ← Back
                     </Button>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 w-fit">

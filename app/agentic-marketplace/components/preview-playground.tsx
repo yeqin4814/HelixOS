@@ -9,10 +9,11 @@ import { cn } from "@/lib/utils"
 interface PreviewPlaygroundProps {
     assetName: string
     onBack: () => void
-    onStartNegotiation: () => void
+    onStartNegotiation?: () => void
+    className?: string
 }
 
-export function PreviewPlayground({ assetName, onBack, onStartNegotiation }: PreviewPlaygroundProps) {
+export function PreviewPlayground({ assetName, onBack, onStartNegotiation, className }: PreviewPlaygroundProps) {
     const [messages, setMessages] = useState([
         { role: "analyst", content: `Hello! I'm the **In-Situ Analyst**. I've spun up a temporary sandbox for **${assetName}**. What would you like to know about this data?` }
     ])
@@ -34,7 +35,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation }: Pre
     }
 
     return (
-        <div className="flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden">
+        <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden", className)}>
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border bg-background/50 backdrop-blur-xl">
                 <div className="flex flex-col">
@@ -45,7 +46,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation }: Pre
                     <p className="text-[10px] text-muted-foreground font-bold tracking-widest uppercase opacity-60">{assetName}</p>
                 </div>
                 <Button variant="ghost" size="sm" onClick={onBack} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground p-0 hover:bg-transparent h-auto">
-                    ← Back to Matches
+                    ← Back
                 </Button>
             </div>
             <div className="flex-1 flex flex-col overflow-hidden">

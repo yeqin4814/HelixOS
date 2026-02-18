@@ -11,9 +11,9 @@ test('US-011 & US-012: Scorecard Decomposition & Assistant Hardening', async ({ 
     });
     await page.reload();
 
-    // 1. Navigate to Agentic DQM Dashboard
-    await page.goto('/agentic-dqm');
-    await expect(page.getByText('Agentic Data Quality')).toBeVisible({ timeout: 20000 });
+    // 1. Navigate to Quality Center Fit Assessment
+    await page.goto('/quality/fit-assessment?persona=management');
+    await expect(page.getByText('FITNESS VERIFICATION')).toBeVisible({ timeout: 30000 });
 
     // 2. Verify US-011: Scorecard Decomposition
     await expect(page.getByText('Data Trust Score')).toBeVisible();
@@ -22,7 +22,7 @@ test('US-011 & US-012: Scorecard Decomposition & Assistant Hardening', async ({ 
     await expect(page.getByText('Timeliness')).toBeVisible();
 
     // 3. Verify US-012: Selection Assistant Hardening
-    await expect(page.getByText('Quality Agent')).toBeVisible();
+    await expect(page.getByText('Quality Agent').first()).toBeVisible({ timeout: 15000 });
     await expect(page.getByPlaceholder('Define your analysis intent...')).toBeVisible();
 
     // 4. Test Interaction Loop

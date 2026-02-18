@@ -163,19 +163,41 @@ export default function AgenticMarketplacePage() {
                 )}
             </AnimatePresence>
 
-            {/* Analyst Preview Drawer */}
-            <PreviewPlayground
-                isOpen={isPreviewOpen}
-                onClose={() => setIsPreviewOpen(false)}
-                assetName={selectedAsset || ""}
-            />
+            {/* Analyst Preview Modal Overlay */}
+            <AnimatePresence>
+                {isPreviewOpen && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-background/80 backdrop-blur-sm">
+                        <div className="w-full max-w-4xl h-[80vh] flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-300">
+                            <PreviewPlayground
+                                assetName={selectedAsset || ""}
+                                onBack={() => setIsPreviewOpen(false)}
+                                className="bg-background rounded-[32px] border-border border-2 flex-grow"
+                            />
+                        </div>
+                    </div>
+                )}
+            </AnimatePresence>
 
-            {/* Broker Negotiation Sidebar */}
-            <NegotiationSidebar
-                isOpen={isNegotiationOpen}
-                onClose={() => setIsNegotiationOpen(false)}
-                assetName={selectedAsset || ""}
-            />
+            {/* Broker Negotiation Drawer Overlay */}
+            <AnimatePresence>
+                {isNegotiationOpen && (
+                    <div className="fixed inset-0 z-[100] flex justify-end bg-background/40 backdrop-blur-[2px]">
+                        <motion.div
+                            initial={{ x: "100%" }}
+                            animate={{ x: 0 }}
+                            exit={{ x: "100%" }}
+                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            className="w-[450px] h-full shadow-2xl relative"
+                        >
+                            <NegotiationSidebar
+                                assetName={selectedAsset || ""}
+                                onBack={() => setIsNegotiationOpen(false)}
+                                className="bg-background border-l border-border h-full rounded-none"
+                            />
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </div>
     )
 }

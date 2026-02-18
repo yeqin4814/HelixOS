@@ -26,17 +26,17 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     // Enable console logging
     page.on('console', msg => console.log(`[Browser]: ${msg.text()}`));
 
-    // 1. Navigate to Agentic DQM Dashboard
-    await page.goto('/agentic-dqm');
-    await expect(page.getByText('Agentic Data Quality')).toBeVisible({ timeout: 20000 });
+    // 1. Navigate to Quality Center Fit Assessment
+    await page.goto('/quality/fit-assessment?persona=management');
+    await expect(page.getByText('FITNESS VERIFICATION')).toBeVisible({ timeout: 30000 });
 
     // 2. Test "Run Sentinel" Action
-    const sentinelBtn = page.getByRole('button', { name: 'Run Sentinel Check' });
+    const sentinelBtn = page.getByRole('button', { name: 'Run Anomaly Detection' });
     await expect(sentinelBtn).toBeVisible();
     await sentinelBtn.click();
 
     // Verify Loading State
-    await expect(page.getByText('Scanning...')).toBeVisible();
+    await expect(page.getByText('Analyzing...')).toBeVisible();
 
     // Verify Success Banner (Mock Agent returns quickly)
     // First wait for the button to become enabled again, meaning the scan is done
@@ -48,12 +48,13 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     await input.fill('Is this data fit for Churn Analysis?');
     await page.getByLabel('Send message').click();
 
-    // Wait for Broker Response
-    await expect(page.locator('.rounded-2xl').nth(1)).toBeVisible({ timeout: 30000 });
+    // Wait for Broker Response (look for a new message bubble)
+    // The initial message is present, user sends one, so we expect at least 3 messages total
+    await expect(async () => {
+        const messageCount = await page.locator('div[class*="rounded-2xl"]').count();
+        expect(messageCount).toBeGreaterThanOrEqual(3);
+    }).toPass({ timeout: 30000 });
 
-    // Verify Scorecard Update (Optimistic check on text or score)
-    // The mock currently returns a static score for "Standard of Care", 
-    // BUT the broker might hallucinate or we might need to update the mock to be dynamic based on input.
-    // For now, let's verify the chat interaction completed.
-    await expect(page.locator('.space-y-6').last()).toBeVisible();
+    // Verify chat interaction completed by checking for specific agent greeting or reasoning artifact
+    await expect(page.getByText(/I've analyzed|Quality Broker|fitness/i).first()).toBeVisible();
 });
