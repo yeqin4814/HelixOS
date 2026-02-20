@@ -11,7 +11,8 @@ import {
     AlertTriangle,
     BarChart3,
     ClipboardList,
-    Bot
+    Bot,
+    GitBranch
 } from "lucide-react"
 
 import { PersonaGuard } from "@/components/shell/persona-guard"
@@ -33,6 +34,7 @@ export default function CommandCenterLayout({
     const navItems = [
         { name: "Overview", href: "/command-center", icon: LayoutDashboard },
         { name: "Quality", href: "/command-center/quality", icon: CheckCircle2, badge: 3, status: "warning" as const },
+        { name: "Lineage", href: "/command-center/lineage", icon: GitBranch },
         {
             name: "Requests",
             href: "/command-center/requests",

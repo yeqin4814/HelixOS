@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Shield, Key, Activity, BarChart3, Zap, Search } from "lucide-react"
+import { Shield, Key, Activity, BarChart3, Zap, Search, GitBranch } from "lucide-react"
 
 const AGENTS = [
     { id: 1, name: "Policy Agent", role: "Governance & Compliance", status: "WORKING", icon: Shield, color: "text-amber-600", star: true },
@@ -9,6 +9,7 @@ const AGENTS = [
     { id: 3, name: "Quality Agent", role: "Data Integrity & Profiling", status: "WORKING", icon: Activity, color: "text-emerald-600", star: false },
     { id: 4, name: "KPI Agent", role: "Metrics & Reporting", status: "STANDBY", icon: BarChart3, color: "text-purple-600", star: false },
     { id: 5, name: "Search Agent", role: "Discovery & Metadata", status: "STANDBY", icon: Search, color: "text-muted-foreground", star: false },
+    { id: 6, name: "Lineage Agent", role: "Traceability & Impact", status: "WORKING", icon: GitBranch, color: "text-cyan-600", star: false },
 ]
 
 export function AgentSidebar() {
@@ -16,7 +17,7 @@ export function AgentSidebar() {
         <aside className="w-64 flex flex-col border-r border-border bg-card text-card-foreground">
             <div className="p-4 border-b border-border">
                 <h2 className="text-xs font-bold tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
-                    <span className="text-primary">›</span> CDO AGENTS <span className="ml-auto bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground">5</span>
+                    <span className="text-primary">›</span> CDO AGENTS <span className="ml-auto bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground">6</span>
                 </h2>
                 <div className="flex gap-1">
                     <Button size="sm" variant="secondary" className="h-7 text-[10px] flex-1 focus-visible:ring-offset-1">ALL</Button>

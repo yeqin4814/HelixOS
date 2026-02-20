@@ -13,8 +13,8 @@ test('Quality Center Displays Overview', async ({ page }) => {
 });
 
 test('AI Registry Displays Models', async ({ page }) => {
-    await page.goto('/ai-registry');
-    await expect(page.getByRole('heading', { name: 'AI Governance Registry' })).toBeVisible();
-    await expect(page.getByText('Clinical Trial Recruit Predictor')).toBeVisible();
-    await expect(page.getByText('High Risk').first()).toBeVisible();
+    await page.goto('/ai-model-registry');
+    await expect(page.getByRole('heading', { name: 'AI Model Registry' })).toBeVisible();
+    await expect(page.getByPlaceholder('Search models...')).toBeVisible();
+    await expect(page.getByText('Risk Level')).toBeVisible();
 });

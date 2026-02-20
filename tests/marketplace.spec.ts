@@ -3,10 +3,8 @@ import { test, expect } from '@playwright/test';
 test('Marketplace Home Loads ZS Library Elements', async ({ page }) => {
     await page.goto('/marketplace');
 
-    await page.goto('/marketplace');
-
     // Check Hero Search
-    await expect(page.getByPlaceholder('Search the Enterprise Data Catalog...')).toBeVisible();
+    await expect(page.getByPlaceholder(/Search the Enterprise Data Catalog/)).toBeVisible();
 
     // Check Categories (Browse by Topic)
     await expect(page.getByText('Library Topics')).toBeVisible();

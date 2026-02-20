@@ -9,6 +9,17 @@ vi.mock('@/components/auth-context', () => ({
     useAuth: vi.fn()
 }))
 
+// Mock SidebarProvider context
+vi.mock('@/components/shell/sidebar-context', () => ({
+    useSidebar: vi.fn(() => ({
+        isCollapsed: false,
+        setIsCollapsed: vi.fn(),
+        toggleSidebar: vi.fn(),
+        isMobile: false,
+    })),
+    SidebarProvider: ({ children }: any) => children
+}))
+
 // Mock Utils
 vi.mock('@/lib/utils', () => ({
     cn: (...inputs: any[]) => inputs.join(' ')

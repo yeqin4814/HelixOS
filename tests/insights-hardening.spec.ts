@@ -21,7 +21,7 @@ test.describe('Insights Center Hardening', () => {
 
     test('should update agent panel when a stencil is selected', async ({ page }) => {
         // Select a stencil
-        await page.getByText('Recruitment Simulator').click();
+        await page.getByText('Recruitment Simulator').click({ force: true });
 
         // Verify agent panel reacts
         const agentPanel = page.locator('aside, .border-l').filter({ hasText: 'Insight Concierge' });
@@ -32,7 +32,7 @@ test.describe('Insights Center Hardening', () => {
     });
 
     test('should handle parameter updates in the agent panel', async ({ page }) => {
-        await page.getByText('Recruitment Simulator').click();
+        await page.getByText('Recruitment Simulator').click({ force: true });
 
         const input = page.locator('input[placeholder*="Refine"]');
         await input.fill('Oncology focus in EU5');

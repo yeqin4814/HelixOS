@@ -210,12 +210,12 @@ function FitAssessmentContent() {
                                 <p className="text-[11px] text-slate-400 uppercase font-black tracking-widest">
                                     Targeting business intent: <span className="text-blue-600">Standard of Care Analysis</span>
                                     <span className="mx-2 text-slate-300">|</span>
-                                    Context: <span className="text-violet-600">{selectedStage.toUpperCase()}</span>
+                                    Stage: <span className="text-violet-600">{selectedStage.toUpperCase()}</span>
                                 </p>
                             </div>
 
                             <div className="flex flex-col items-end gap-2">
-                                <div className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em]">Contextual Asset</div>
+                                <div className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em]">Selected Asset</div>
                                 <div className="flex items-center gap-2 bg-muted/30 px-3 py-1.5 rounded-lg border border-border">
                                     <Database className="h-3.5 w-3.5 text-blue-600" />
                                     <span className="text-[11px] font-bold text-foreground/80 truncate max-w-[150px]">{activeDataset.name}</span>

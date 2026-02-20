@@ -1,0 +1,31 @@
+{
+    "cookies": [],
+    "origins": [
+        {
+            "origin": "http://localhost:3000",
+            "localStorage": [
+                {
+                    "name": "helix_session_unlocked",
+                    "value": "true"
+                },
+                {
+                    "name": "helix_demo_role",
+                    "value": "admin"
+                }
+            ]
+        },
+        {
+            "origin": "http://localhost:3001",
+            "localStorage": [
+                {
+                    "name": "helix_session_unlocked",
+                    "value": "true"
+                },
+                {
+                    "name": "helix_demo_role",
+                    "value": "admin"
+                }
+            ]
+        }
+    ]
+}

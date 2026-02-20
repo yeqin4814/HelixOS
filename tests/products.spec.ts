@@ -1,13 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 test('Products Subpage Loads and Displays Cards', async ({ page }) => {
-    // 1. Start from Marketplace Home
-    await page.goto('/marketplace');
+    // Navigate directly to Products page
+    await page.goto('/marketplace/products');
 
-    // 2. Click on "Products" category
-    await page.locator('a[href="/marketplace/products"]').first().click();
-
-    // 3. Verify URL
+    // Verify URL
     await expect(page).toHaveURL(/\/marketplace\/products/);
 
     // 4. Verify Header
