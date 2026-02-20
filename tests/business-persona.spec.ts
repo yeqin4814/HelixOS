@@ -11,8 +11,8 @@ test('Business User Persona Workflow', async ({ page }) => {
     await expect(page.getByText('Command Center')).toBeVisible();
 
     // 2. Switch to Business User
-    await page.getByRole('button', { name: /Management Team/ }).click();
-    await page.getByText('Business User').click();
+    await page.getByTestId('role-switcher-trigger').click();
+    await page.getByTestId('role-option-business').click();
     await page.waitForTimeout(1000);
 
     // 3. Verify Sidebar Update
@@ -28,13 +28,12 @@ test('Business User Persona Workflow', async ({ page }) => {
     const requestBtns = page.getByRole('button', { name: 'Request Access' });
     await expect(requestBtns.first()).toBeVisible({ timeout: 5000 });
 
-    // 6. Navigate to first dataset detail page
-    const firstCardHeading = page.getByRole('heading', { name: /Global Oncology Clinical Trials/ });
-    await firstCardHeading.click();
+    // 6. Navigate directly to a specific dataset detail page (Consumer Script Volume) to avoid collisions with other tests
+    await page.goto('/marketplace/datasets/3');
     await expect(page).toHaveURL(/\/marketplace\/datasets\/.+/);
 
     // 7. Click "Request Access" on the detail page
-    const detailRequestBtn = page.getByRole('button', { name: 'Request Access' });
+    const detailRequestBtn = page.getByRole('button', { name: 'Request Access' }).first();
     await expect(detailRequestBtn).toBeVisible();
     await detailRequestBtn.click();
 
@@ -53,5 +52,5 @@ test('Business User Persona Workflow', async ({ page }) => {
     await expect(page.getByText('Analyzing Request...')).toBeVisible({ timeout: 5000 });
 
     // 12. Verify result displays (LLM call + animation may take time)
-    await expect(page.getByText(/Access Approved|Request Rejected|Escalated for Review/)).toBeVisible({ timeout: 30000 });
+    await expect(page.getByRole('heading', { name: /Access (Approved|Granted)|Request Rejected|Escalated for Review/ })).toBeVisible({ timeout: 30000 });
 });

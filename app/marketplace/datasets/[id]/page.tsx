@@ -3,12 +3,14 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText, CheckCircle2 } from "lucide-react"
+import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText, CheckCircle2, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import dynamic from "next/dynamic"
 
+import { SyntheticTwinPlayground } from "@/components/domain/marketplace/synthetic-twin-playground"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { notFound, useParams } from "next/navigation"
 
@@ -109,95 +111,112 @@ export default function DatasetDetailPage() {
                 </div>
             </div>
 
-            {/* 3-Column Detail Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="mb-6 h-12 w-full justify-start bg-transparent border-b border-border rounded-none p-0">
+                    <TabsTrigger value="overview" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full px-6 text-sm font-semibold">
+                        Overview & Metadata
+                    </TabsTrigger>
+                    <TabsTrigger value="synthetic" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full px-6 text-sm font-semibold text-blue-600 data-[state=inactive]:text-blue-600/70 border-b-2 border-transparent">
+                        <Sparkles className="h-4 w-4 mr-2" />
+                        Safe Preview Playground
+                    </TabsTrigger>
+                </TabsList>
 
-                {/* Col 1: General Info */}
-                <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                        <FileText className="h-4 w-4" /> Data Profile
-                    </h3>
-                    <Separator />
-                    <div className="space-y-4 text-sm">
-                        <div className="grid grid-cols-2 gap-2">
-                            <div>
-                                <span className="text-muted-foreground block text-xs">Source System</span>
-                                <span className="font-medium">{asset.source}</span>
-                            </div>
-                            <div>
-                                <span className="text-muted-foreground block text-xs">Offering Name</span>
-                                <span className="font-medium">{asset.offering}</span>
-                            </div>
-                        </div>
-                        <div>
-                            <span className="text-muted-foreground block text-xs">Business Domain</span>
-                            <span className="font-medium">{asset.domain}</span>
-                        </div>
-                        <div>
-                            <span className="text-muted-foreground block text-xs">Data Classification</span>
-                            <Badge variant={asset.tier === 'Gold' ? 'default' : 'secondary'} className="mt-1">
-                                {asset.tier} Tier
-                            </Badge>
-                        </div>
-                    </div>
-                </div>
+                <TabsContent value="overview" className="mt-0">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-                {/* Col 2: Schema / Technical Info */}
-                <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                        <Database className="h-4 w-4" /> Schema Preview
-                    </h3>
-                    <Separator />
-                    <div className="space-y-3">
-                        {asset.columns?.map((col, i) => (
-                            <div key={i} className="flex justify-between items-start text-sm">
+                        {/* Col 1: General Info */}
+                        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                <FileText className="h-4 w-4" /> Data Profile
+                            </h3>
+                            <Separator />
+                            <div className="space-y-4 text-sm">
+                                <div className="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <span className="text-muted-foreground block text-xs">Source System</span>
+                                        <span className="font-medium">{asset.source}</span>
+                                    </div>
+                                    <div>
+                                        <span className="text-muted-foreground block text-xs">Offering Name</span>
+                                        <span className="font-medium">{asset.offering}</span>
+                                    </div>
+                                </div>
                                 <div>
-                                    <div className="font-mono text-xs font-semibold text-foreground">{col.name}</div>
-                                    <div className="text-[10px] text-muted-foreground">{col.description}</div>
+                                    <span className="text-muted-foreground block text-xs">Business Domain</span>
+                                    <span className="font-medium">{asset.domain}</span>
                                 </div>
-                                <Badge variant="outline" className="text-[10px] h-5 mono">
-                                    {col.type}
-                                </Badge>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Col 3: Stakeholders */}
-                <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
-                    <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                        <Users className="h-4 w-4" /> Stakeholders
-                    </h3>
-                    <Separator />
-                    <div className="space-y-4 text-sm">
-                        <div>
-                            <span className="text-muted-foreground block text-xs">Data Owner</span>
-                            <div className="flex items-center gap-2 mt-1">
-                                <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold border border-blue-200">
-                                    RD
-                                </div>
-                                <div className="flex flex-col">
-                                    <span className="font-medium">{asset.stakeholders?.owner}</span>
-                                    <span className="text-[10px] text-muted-foreground">Accountable</span>
+                                <div>
+                                    <span className="text-muted-foreground block text-xs">Data Classification</span>
+                                    <Badge variant={asset.tier === 'Gold' ? 'default' : 'secondary'} className="mt-1">
+                                        {asset.tier} Tier
+                                    </Badge>
                                 </div>
                             </div>
                         </div>
-                        <div>
-                            <span className="text-muted-foreground block text-xs">Data Steward</span>
-                            <div className="flex items-center gap-2 mt-1">
-                                <div className="h-8 w-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold border border-purple-200">
-                                    EC
+
+                        {/* Col 2: Schema / Technical Info */}
+                        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                <Database className="h-4 w-4" /> Schema Preview
+                            </h3>
+                            <Separator />
+                            <div className="space-y-3">
+                                {asset.columns?.map((col, i) => (
+                                    <div key={i} className="flex justify-between items-start text-sm">
+                                        <div>
+                                            <div className="font-mono text-xs font-semibold text-foreground">{col.name}</div>
+                                            <div className="text-[10px] text-muted-foreground">{col.description}</div>
+                                        </div>
+                                        <Badge variant="outline" className="text-[10px] h-5 mono">
+                                            {col.type}
+                                        </Badge>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Col 3: Stakeholders */}
+                        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                <Users className="h-4 w-4" /> Stakeholders
+                            </h3>
+                            <Separator />
+                            <div className="space-y-4 text-sm">
+                                <div>
+                                    <span className="text-muted-foreground block text-xs">Data Owner</span>
+                                    <div className="flex items-center gap-2 mt-1">
+                                        <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold border border-blue-200">
+                                            RD
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <span className="font-medium">{asset.stakeholders?.owner}</span>
+                                            <span className="text-[10px] text-muted-foreground">Accountable</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div className="flex flex-col">
-                                    <span className="font-medium">{asset.stakeholders?.steward}</span>
-                                    <span className="text-[10px] text-muted-foreground">Responsible</span>
+                                <div>
+                                    <span className="text-muted-foreground block text-xs">Data Steward</span>
+                                    <div className="flex items-center gap-2 mt-1">
+                                        <div className="h-8 w-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold border border-purple-200">
+                                            EC
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <span className="font-medium">{asset.stakeholders?.steward}</span>
+                                            <span className="text-[10px] text-muted-foreground">Responsible</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-            </div>
+                    </div>
+                </TabsContent>
+
+                <TabsContent value="synthetic" className="mt-0">
+                    <SyntheticTwinPlayground datasetId={asset.id} isApproved={isApproved} />
+                </TabsContent>
+            </Tabs>
         </div>
     )
 }

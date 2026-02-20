@@ -130,3 +130,51 @@ export const CROSS_MODULE_LINKS = [
     { label: "2 policies affected by schema drift", module: "Policy", color: "text-amber-600" },
     { label: "4 AI models pending retraining", module: "Registry", color: "text-blue-600" },
 ]
+
+export interface BlastRadiusScenario {
+    sourceNodeId: string
+    affectedNodes: string[]
+    impactMetrics: {
+        financialRisk: string
+        modelsOffline: number
+        policiesViolated: number
+        downtimeEst: string
+    }
+    summary: string
+}
+
+export const BLAST_RADIUS_SCENARIOS: Record<string, BlastRadiusScenario> = {
+    "src-1": { // Epic EHR
+        sourceNodeId: "src-1",
+        affectedNodes: ["src-1", "tfm-1", "out-1", "mod-1"],
+        impactMetrics: {
+            financialRisk: "$1.2M",
+            modelsOffline: 1,
+            policiesViolated: 3,
+            downtimeEst: "4-6 Hours"
+        },
+        summary: "An upstream schema change in Epic EHR will break the Clinical ETL pipeline, halting data flow to the Oncology Gold asset and taking the AI-001 Recruit model offline."
+    },
+    "src-2": { // IQVIA Claims
+        sourceNodeId: "src-2",
+        affectedNodes: ["src-2", "tfm-2", "out-2", "mod-2"],
+        impactMetrics: {
+            financialRisk: "$850K",
+            modelsOffline: 1,
+            policiesViolated: 1,
+            downtimeEst: "12-24 Hours"
+        },
+        summary: "Vendor schema drift from IQVIA Claims will corrupt the Claims Normalizer. Out-of-bounds values will propagate to the Claims Global dataset, skewing the AI-007 DMPK predictions."
+    },
+    "src-3": { // Veeva CRM
+        sourceNodeId: "src-3",
+        affectedNodes: ["src-3", "tfm-3", "out-3"],
+        impactMetrics: {
+            financialRisk: "$400K",
+            modelsOffline: 0,
+            policiesViolated: 2,
+            downtimeEst: "2 Hours"
+        },
+        summary: "A column deprecation in the Veeva CRM feed will sever the HCP Enrichment process. The HCP Universe downstream asset will become stale, violating data freshness policies."
+    }
+}

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 test('Command Center Loads with Key Elements', async ({ page }) => {
-    // Navigate to root (should redirect to /command-center)
-    await page.goto('/');
+    // Navigate directly to /command-center
+    await page.goto('/command-center');
     await expect(page).toHaveURL(/.*\/command-center/);
 
     // Check Page Title

@@ -5,6 +5,8 @@ import { KPICard } from "@/components/domain/kpi-card"
 import { BarChart3, TrendingUp, HandCoins, ShieldAlert } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { AgentImpactGrid } from "@/components/domain/roi/agent-impact-grid"
+import { BusinessInitiativesTable } from "@/components/domain/roi/business-initiatives-table"
 
 const ROI_DATA = [
     { label: "R&D", value: "$1.4M", efficiency: "640h", automation: "72%", health: 94 },
@@ -52,11 +54,12 @@ export default function ScorecardPage() {
                     <div className="flex items-center justify-between">
                         <div>
                             <h2 className="text-xl font-bold">Value Realization Tracker</h2>
-                            <p className="text-sm text-muted-foreground">Justifying governance investment through automated ROI signals and domain-specific impact.</p>
+                            <p className="text-sm text-muted-foreground">Automated ROI signals and domain-specific impact.</p>
                         </div>
                         <TabsList>
                             <TabsTrigger value="all">Enterprise View</TabsTrigger>
                             <TabsTrigger value="domains">By Domain</TabsTrigger>
+                            <TabsTrigger value="initiatives">Initiatives Map</TabsTrigger>
                         </TabsList>
                     </div>
 
@@ -87,6 +90,16 @@ export default function ScorecardPage() {
                                         6.1% vs Last Quarter
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+                    </TabsContent>
+
+                    <TabsContent value="initiatives" className="mt-0 space-y-6">
+                        <div className="grid gap-6">
+                            <BusinessInitiativesTable />
+                            <div className="pt-2">
+                                <h3 className="text-lg font-semibold mb-4">Agent Direct Impact</h3>
+                                <AgentImpactGrid />
                             </div>
                         </div>
                     </TabsContent>
