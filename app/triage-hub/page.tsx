@@ -1,0 +1,131 @@
+"use client"
+
+import { useState } from "react"
+import { ShieldAlert, Inbox, CheckCircle2, Clock, AlertTriangle, PlayCircle, FileWarning } from "lucide-react"
+import { TriageGrid } from "@/components/domain/operations/triage-grid"
+import { IncidentPanel } from "@/components/domain/operations/incident-panel"
+import { AutomatedPlaybooks } from "@/components/domain/operations/automated-playbooks"
+import { ExceptionConsole } from "@/components/domain/operations/exception-console"
+import { TriageIncident } from "@/lib/triage-data"
+import { AnimatePresence } from "framer-motion"
+import { cn } from "@/lib/utils"
+
+export default function TriageHubPage() {
+    const [selectedIncident, setSelectedIncident] = useState<TriageIncident | null>(null)
+    const [activeTab, setActiveTab] = useState<"incidents" | "exceptions" | "playbooks">("incidents")
+
+    return (
+        <div className="flex flex-col h-[calc(100vh-4rem)] p-8">
+            {/* Header */}
+            <div className="flex items-center justify-between mb-8">
+                <div>
+                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900">
+                        <Inbox className="h-8 w-8 text-amber-500" />
+                        SWAT Triage & Issue Remediation Hub
+                    </h1>
+                    <p className="text-slate-500 mt-2 font-medium">Severity-based ticketing, automated playbooks, and exception handling.</p>
+                </div>
+
+                {/* Rollup Metrics */}
+                <div className="flex gap-4">
+                    <div className="bg-rose-50 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600">
+                            <ShieldAlert className="h-5 w-5" />
+                        </div>
+                        <div>
+                            <div className="text-2xl font-black text-rose-950 font-mono leading-none">2</div>
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600/80 mt-1">Sev1 Open</div>
+                        </div>
+                    </div>
+                    <div className="bg-amber-50 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-amber-100 rounded-lg text-amber-600">
+                            <Clock className="h-5 w-5" />
+                        </div>
+                        <div>
+                            <div className="text-2xl font-black text-amber-950 font-mono leading-none">5</div>
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600/80 mt-1">SLA At Risk</div>
+                        </div>
+                    </div>
+                    <div className="bg-emerald-50 border border-emerald-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                            <CheckCircle2 className="h-5 w-5" />
+                        </div>
+                        <div>
+                            <div className="text-2xl font-black text-emerald-950 font-mono leading-none">12</div>
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/80 mt-1">Resolved (24h)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Tab Navigation */}
+            <div className="flex items-center gap-2 mb-4 border-b border-border pb-px" role="tablist">
+                <button
+                    role="tab"
+                    aria-label="Active Incidents (Sev1/Sev2/Sev3)"
+                    aria-selected={activeTab === "incidents"}
+                    onClick={() => setActiveTab("incidents")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "incidents" ? "border-amber-500 text-amber-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                >
+                    <AlertTriangle className="h-4 w-4" />
+                    <h2 className="text-sm">Active Incidents (Sev1/Sev2/Sev3)</h2>
+                </button>
+                <button
+                    role="tab"
+                    aria-label="Exception Console"
+                    aria-selected={activeTab === "exceptions"}
+                    onClick={() => setActiveTab("exceptions")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "exceptions" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                >
+                    <FileWarning className="h-4 w-4" />
+                    Exception Console
+                </button>
+                <button
+                    role="tab"
+                    aria-label="Automated Playbooks"
+                    aria-selected={activeTab === "playbooks"}
+                    onClick={() => setActiveTab("playbooks")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "playbooks" ? "border-emerald-500 text-emerald-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                >
+                    <PlayCircle className="h-4 w-4" />
+                    Automated Playbooks
+                </button>
+            </div>
+
+            {/* Main Workspace (Grid + Split Pane) */}
+            <div className="flex-1 bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden flex relative">
+                {activeTab === "incidents" && (
+                    <>
+                        <div className="flex-1 overflow-hidden p-6 relative">
+                            <TriageGrid
+                                onSelectIncident={setSelectedIncident}
+                                selectedId={selectedIncident?.id}
+                            />
+                        </div>
+
+                        <AnimatePresence>
+                            {selectedIncident && (
+                                <IncidentPanel
+                                    incident={selectedIncident}
+                                    onClose={() => setSelectedIncident(null)}
+                                />
+                            )}
+                        </AnimatePresence>
+                    </>
+                )}
+
+                {activeTab === "exceptions" && (
+                    <div className="flex-1 overflow-hidden p-4">
+                        <ExceptionConsole />
+                    </div>
+                )}
+
+                {activeTab === "playbooks" && (
+                    <div className="flex-1 overflow-hidden p-4">
+                        <AutomatedPlaybooks />
+                    </div>
+                )}
+            </div>
+        </div>
+    )
+}

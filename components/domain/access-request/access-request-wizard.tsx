@@ -131,7 +131,7 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
                         <div className="h-[400px] flex flex-col items-center justify-center">
                             {/* We pass a callback that triggers when the visual progress bar fills */}
                             <RequestProcessingStep
-                                intent="Processing..." // actual intent not needed for display
+                                intent="Processing…" // actual intent not needed for display
                                 onComplete={handleAnimationComplete}
                             />
                         </div>

@@ -108,7 +108,7 @@ export default function AIRegistryPage() {
                             <div className="relative group">
                                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                 <Input
-                                    placeholder="Search models..."
+                                    placeholder="Search models…"
                                     className="pl-9 h-10 rounded-xl border-border/50 focus:border-primary/50"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}

@@ -50,7 +50,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                 <Input
                                     type="password"
-                                    placeholder="Enter system access code..."
+                                    placeholder="Enter system access code…"
                                     value={password}
                                     onChange={(e) => {
                                         setPassword(e.target.value)
@@ -75,7 +75,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                             className="w-full h-11 font-medium transition-all hover:scale-[1.02]"
                             disabled={isLoading || !password}
                         >
-                            {isLoading ? "Authenticating..." : (
+                            {isLoading ? "Authenticating…" : (
                                 <span className="flex items-center gap-2">
                                     Unlock System <ArrowRight className="h-4 w-4" />
                                 </span>

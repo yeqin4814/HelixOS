@@ -1,0 +1,461 @@
+# PRD: Helix OS - Unified CDO Operating System
+
+## 1. Vision & Strategy
+A holistic, persona-based "Operating System" for CDO teams in pharmaceutical companies to manage the lifecycle, quality, and governance of critical data assets (EHR, Claims, Clinical Trials, CRM). Helix OS follows a **"Signal" Architecture**—prioritizing high-density executive signals and automated verification loops.
+
+## 2. Personas & Experience
+- **Management Team (Ops Mode)**: 
+  - Goal: Program health and risk oversight.
+  - UI: High-contrast "Modern Data Command" aesthetic with staggered cascades and glowing indicators.
+- **Business User (Discovery Mode)**: 
+  - Goal: Discover and request access to data assets using the standard marketplace or the advanced Brokerage Ecosystem.
+  - UI: **Novartis Blue (#006A9E)** branded sidebar for a distinct "Product Lab" feel.
+- **Business Analyst (Insights Mode)**:
+  - Goal: Self-service analytics via parameterized stencils.
+  - UI: **Emerald / Slate** palette for a "Decision Board" workspace.
+
+## 3. Core Functional Modules
+
+### A. Executive Command Center
+- **KPI Overview**: High-level signals for Quality, Risk, SLA, and Value.
+- **Risk Heatmap**: Global view of data risk by domain (Clinical, Commercial, R&D).
+- **Policy Score Card**: Tracks compliance coverage, access control automation, and codified policy adoption.
+- **Business Value Realization**: Quantifies commercial impact (e.g., HCP segmentation accuracy, escalation reduction).
+- **Rapid Issue Triage & Remediation** (Sub-page): 
+  - Centralized Issue Log with Severity Classification (Sev1/Sev2).
+  - Automated Alerting (SMS/Slack) for threshold breaches.
+  - Root Cause Analysis via Lineage integration.
+- **Operational Reporting (The Scorecard)** (Sub-page):
+  - Domain-Specific Views (R&D, Commercial, Supply Chain).
+  - Value Realization Tracker (Hours Saved, Risk Avoided).
+
+### B. Data Marketplace
+- **Asset Discovery**: Faceted search across Datasets, Products, and AI Models.
+- **Dynamic Asset View**: Multi-layered details page (Overview, Schema, Usage, Governance) driven by dynamic path Parameters.
+- **Commercial Alignment**: Assets categorized by lifecycle stage and business priority.
+
+### C. AI Agent Panel (Mission Control)
+- **Agent Oversight**: Real-time status and cost monitoring for all platform agents and their sub-agents.
+- **Mission Queue**: Transparent visibility into automated background governance tasks.
+- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing.
+
+#### Hierarchical Multi-Agent Architecture
+Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        HELIX OS AGENT ARCHITECTURE                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
+│  │   POLICY    │ │   QUALITY   │ │   ACCESS    │ │    KPI      │ │  BROKERAGE  │  │
+│  │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │  │
+│  └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘  │
+│        │               │               │               │               │          │
+│  ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐    │
+│  │ Sentinel  │   │ Watchman  │   │ Gatekeeper│   │ Analyst   │   │ Shopper   │    │
+│  │ Codifier  │   │ Auditor   │   │ Provisioner│  │ Forecaster│   │ Broker    │    │
+│  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Analyst   │    │
+│  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Guardian  │    │
+│  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Curator   │    │
+│  └───────────┘   └───────────┘   └───────────┘   └───────────┘   └───────────┘    │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##### Platform-Level Agent Overview
+
+| Agent | Domain | Sub-Agents | Primary Responsibility |
+|-------|--------|------------|------------------------|
+| **Policy Agent** | Governance | Sentinel, Codifier, Enforcer, Arbiter, Steward | Policy lifecycle, compliance, and enforcement automation |
+| **Quality Agent** | Data Quality | Watchman, Auditor, Investigator, Diagnostician, Governor | Data observability, validation, anomaly detection, and remediation |
+| **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer, Auditor, Revoker | Identity management, access requests, and permission lifecycle |
+| **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
+| **Brokerage Agent**| Discovery & Fulfillment | Shopper, Broker, Analyst, Guardian, Curator | Asset recommendation, automated negotiation, in-situ value gen, and protective oversight |
+| **Insights Agent**| Self-Service | Concierge, Simulator, Artist, Storyteller | Business intent mapping, scenario simulation, viz, and reporting |
+
+---
+
+#### Sub-Agent Panel (Module-Level Control Interface)
+Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel** providing unified oversight, orchestration, guardrails, and performance monitoring for its sub-agents.
+
+##### Panel UI Components
+
+| Component | Purpose | Display Elements |
+|-----------|---------|------------------|
+| **Agent Status Grid** | Real-time health overview | Agent cards with status indicators (🟢 Active, 🟡 Degraded, 🔴 Error, ⚪ Idle) |
+| **Orchestration Timeline** | Visualize agent task execution | Gantt-style timeline showing sub-agent activities and dependencies |
+| **Guardrails Dashboard** | Business rules enforcement | Active rules, override requests, violation counts |
+| **Performance Metrics** | Operational KPIs | Latency, throughput, error rate, cost per execution |
+
+##### FR: Sub-Agent Oversight
+- **SP 1.1 Health Monitoring**: Display real-time status of each sub-agent with heartbeat checks and error counts.
+- **SP 1.2 Task Queue Visibility**: Show pending, in-progress, and completed tasks for each sub-agent.
+- **SP 1.3 Cost Tracking**: Track and display LLM token usage and compute costs per sub-agent.
+- **SP 1.4 Version Control**: Display currently deployed agent version with rollback capability.
+
+##### FR: Task Orchestration
+- **SP 2.1 Manual Trigger**: Allow users to manually invoke specific sub-agents for ad-hoc tasks.
+- **SP 2.2 Priority Override**: Enable task priority adjustment for urgent governance needs.
+- **SP 2.3 Dependency Visualization**: Show sub-agent dependencies (e.g., Watchman gates Investigator).
+- **SP 2.4 Batch Scheduling**: Configure scheduled batch runs with cron-like expressions.
+
+##### FR: Business Rules & Guardrails
+- **SP 3.1 Rule Configuration**: Define domain-specific rules that constrain agent behavior (e.g., max auto-approval threshold).
+- **SP 3.2 Human-in-Loop Triggers**: Configure conditions requiring human approval before agent action.
+- **SP 3.3 Scope Boundaries**: Limit agent scope to specific data domains, tables, or policies.
+- **SP 3.4 Rate Limiting**: Set execution frequency limits to prevent runaway automation.
+- **SP 3.5 Audit Logging**: Immutable log of all guardrail evaluations and overrides.
+
+##### FR: Performance Monitoring
+- **SP 4.1 Latency Tracking**: Measure and alert on sub-agent response times vs. SLA.
+- **SP 4.2 Accuracy Metrics**: Track precision/recall for detection agents (Watchman, Investigator, Sentinel).
+- **SP 4.3 Throughput Dashboard**: Visualize tasks processed per hour/day with trend analysis.
+- **SP 4.4 Error Analysis**: Categorize and display failure reasons with drill-down capability.
+- **SP 4.5 Comparison Mode**: Compare performance across time periods or between sub-agent versions.
+
+
+#### Access Agent & Sub-Agents
+*Domain: Identity and Access Management across data assets.*
+
+##### Sub-Agent 1: The Gatekeeper (Request Intake)
+- **FR 1.1 Request Validation**: Validate access requests against data classification and user role.
+- **FR 1.2 Risk Scoring**: Calculate risk score for each request based on data sensitivity, user history, and access pattern.
+- **FR 1.3 Auto-Approval**: Automatically approve low-risk requests matching pre-approved patterns.
+- **FR 1.4 MFA Enforcement**: Trigger step-up authentication for high-sensitivity data access.
+
+##### Sub-Agent 2: The Provisioner (Access Granting)
+- **FR 2.1 Just-in-Time Access**: Grant temporary, time-bound access with automatic expiration.
+- **FR 2.2 Platform Sync**: Push permissions to downstream systems (Snowflake, Databricks, S3, Azure AD).
+- **FR 2.3 Role Mapping**: Map business roles to technical permissions across platforms.
+- **FR 2.4 Bulk Provisioning**: Support batch access grants for team onboarding or project kickoffs.
+
+##### Sub-Agent 3: The Reviewer (Periodic Review)
+- **FR 3.1 Access Certification**: Generate periodic access review campaigns (quarterly, annually).
+- **FR 3.2 Usage Analytics**: Present access usage data to managers during reviews (last access, frequency).
+- **FR 3.3 Stale Access Detection**: Flag dormant permissions not used in 90+ days for revocation.
+- **FR 3.4 Manager Delegation**: Route reviews to appropriate data owners or managers.
+
+##### Sub-Agent 4: The Auditor (Compliance)
+- **FR 4.1 Access Logging**: Maintain immutable audit logs of all access grants, denials, and revocations.
+- **FR 4.2 Separation of Duties**: Detect and alert on SoD violations (e.g., same user with approve + execute).
+- **FR 4.3 Privileged Access Monitoring**: Enhanced monitoring for admin/superuser access patterns.
+- **FR 4.4 Regulatory Reporting**: Generate access reports for SOX, HIPAA, GDPR compliance audits.
+
+##### Sub-Agent 5: The Revoker (Access Termination)
+- **FR 5.1 Offboarding Automation**: Revoke all access upon employee termination signal from HR systems.
+- **FR 5.2 Policy-Triggered Revocation**: Automatically revoke access when policy violations are detected.
+- **FR 5.3 Expiration Enforcement**: Terminate time-bound access at scheduled expiration.
+- **FR 5.4 Emergency Revocation**: Support immediate access termination for security incidents.
+
+---
+
+#### KPI Agent & Sub-Agents
+*Domain: Business intelligence, metrics tracking, and executive reporting.*
+
+##### Sub-Agent 1: The Analyst (Metrics Computation)
+- **FR 1.1 KPI Calculation**: Compute governance KPIs (DQ Score, Policy Coverage, Access Compliance) on schedule.
+- **FR 1.2 Dimensional Analysis**: Break down metrics by domain, team, data product, or time period.
+- **FR 1.3 Benchmark Comparison**: Compare current performance against historical baselines and industry benchmarks.
+- **FR 1.4 Trend Detection**: Identify improving or degrading metric trends over configurable windows.
+
+##### Sub-Agent 2: The Forecaster (Predictive Analytics)
+- **FR 2.1 Metric Forecasting**: Project future KPI values using time series models (ARIMA, Prophet).
+- **FR 2.2 Capacity Planning**: Predict when storage, compute, or licensing thresholds will be exceeded.
+- **FR 2.3 Risk Prediction**: Forecast probability of SLA breaches or quality degradation.
+- **FR 2.4 What-If Simulation**: Model impact of proposed changes on projected metrics.
+
+##### Sub-Agent 3: The Alerter (Threshold Management)
+- **FR 3.1 Dynamic Thresholds**: Set adaptive alert thresholds based on historical variance.
+- **FR 3.2 Alert Routing**: Route alerts to appropriate stakeholders based on metric domain and severity.
+- **FR 3.3 Alert Fatigue Prevention**: Suppress repeated alerts for known issues; require acknowledgment for escalation.
+- **FR 3.4 Incident Correlation**: Link metric anomalies to upstream issues (pipeline failures, policy changes).
+
+##### Sub-Agent 4: The Narrator (Report Generation)
+- **FR 4.1 Executive Summaries**: Generate natural language summaries of governance health for leadership.
+- **FR 4.2 Scheduled Reports**: Produce daily/weekly/monthly reports with configurable content.
+- **FR 4.3 Custom Dashboards**: Generate persona-specific views (CDO, Data Steward, Compliance Officer).
+- **FR 4.4 Audit Packages**: Compile regulatory-ready documentation with supporting evidence.
+
+##### Sub-Agent 5: The Optimizer (Recommendation Engine)
+- **FR 5.1 Improvement Suggestions**: Recommend actions to improve underperforming metrics.
+- **FR 5.2 Resource Optimization**: Suggest cost-saving opportunities (unused access, redundant pipelines).
+- **FR 5.3 Priority Ranking**: Rank remediation actions by impact and effort for resource allocation.
+- **FR 5.4 ROI Tracking**: Measure and report value delivered by governance investments.
+
+---
+
+#### Brokerage Agent & Sub-Agents
+*Domain: Asset brokerage, proactive discovery, and automated fulfillment.*
+
+##### Sub-Agent 1: The Personal Shopper (Proactive Discovery)
+- **FR 1.1 Intent Synthesis**: Map natural language business goals to specific data products and analytical stencils.
+- **FR 1.2 Proactive Recommendation**: Push relevant assets to users based on project lifecycle stage and peer activity.
+- **FR 1.3 Contextual Search**: Rank discovery results based on user domain (e.g., Clinical vs. Commercial) and historical successful access paths.
+- **FR 1.4 Gap Identification**: Alert data stewards when user intent exists but no matching high-quality asset is available.
+
+##### Sub-Agent 2: The Autonomous Broker (Negotiation & Fulfillment)
+- **FR 2.1 Automated Negotiation**: Facilitate "Request vs. Policy" negotiation, suggesting alternative access windows or masking levels.
+- **FR 2.2 Just-in-Time Provisioning**: Automate technical access granting upon policy alignment and DUA signature.
+- **FR 2.3 Terms Enforcement**: Ensure users agree to specific contractual obligations (e.g., No re-identification) before fulfillment.
+- **FR 2.4 Ephemeral Access Lifecycle**: Manage the automatic sunsetting of temporary investigative permissions.
+
+##### Sub-Agent 3: The In-Situ Analyst (Value Generation)
+- **FR 3.1 Live Data Scratchpad**: Provide temporary compute environment for users to preview data utility.
+- **FR 3.2 SQL/NL Generation**: Convert business questions into executable queries against catalog samples.
+- **FR 3.3 Dynamic Visualization**: Render decision-grade charts directly on asset details page to prove "fitness-for-purpose".
+- **FR 3.4 Metric Validation**: Allow users to calculate core KPIs (e.g., Patient Count) before requesting full dataset access.
+
+##### Sub-Agent 4: The Guardian (Protective Oversight)
+- **FR 4.1 Real-time Masking**: Apply dynamic column/row-level security on all asset previews.
+- **FR 4.2 Differential Privacy**: Inject noise or aggregate results to prevent individual re-identification during "try-before-you-buy" sessions.
+- **FR 4.3 Output Sanitization**: Filter agent-generated summaries or visualizations to ensure no PHI/PII leak.
+- **FR 4.4 Audit Provenance**: Link every agent-assisted discovery action back to a specific policy and persona identity.
+
+##### Sub-Agent 5: The Curator (Knowledge & Federation)
+- **FR 5.1 Asset Lifecycle Management**: Automatically track and update asset status (Certified, Deprecated, Experimental).
+- **FR 5.2 Cross-Catalog Federation**: Search and aggregate metadata from external sources (Alation, Collibra) into the unified Helix OS view.
+- **FR 5.3 Automated Tagging**: Apply business glossary terms to new assets via semantic analysis.
+- **FR 5.4 Duplicate Discovery**: Identify and flag redundant datasets to streamline the brokerage experience.
+
+### D. Quality Center
+*Operated by the **Quality Agent** and its 5 sub-agents.*
+
+- **Continuous Monitoring & Observability** (Sub-page): 
+  - Automated monitoring of pipelines and CDEs.
+  - Real-time SLA Tracking (e.g., Clinical trial ingestion lag).
+  - Drift Detection for sudden data pattern shifts.
+- **Automated Data Quality Management** (Sub-page):
+  - Validation & Standardization Engine.
+  - **"Fit Library"**: A use-case driven repository of datasets ranked by their fitness for specific business intents. Features a two-column interactive layout for searching use cases and viewing dynamically ranked data trust scores.
+
+#### Quality Agent & Sub-Agents
+The Quality Agent orchestrates 5 specialized sub-agents for automated, intelligent data quality assurance.
+
+##### SubAgent 1: The Watchman (Data Observability)
+*Role: Lightweight surveillance of table metadata to ensure basic pipeline health.*
+- **FR 1.1 Freshness Monitoring**: Continuously scan metadata to verify data arrives on time based on learned arrival patterns.
+- **FR 1.2 Volume Anomaly Detection**: Use time series models to predict expected row counts and alert on significant deviations (zero rows or massive spikes).
+- **FR 1.3 Schema Change Detection**: Snapshot table schemas daily and alert immediately on dropped columns or type changes that could break downstream dependencies.
+- **FR 1.4 Gating Mechanism**: Serve as a dependency for other agents; if freshness/volume checks fail, deep ML checks are paused to prevent false positives.
+
+##### Sub-Agent 2: The Auditor (Rules & Metrics)
+*Role: Enforcement of business-specific constraints and KPI tracking.*
+- **FR 2.1 Validation Rules Engine**: SQL-based rules for deterministic checks (e.g., `WHERE price < 0`).
+- **FR 2.2 Key Metric Tracking**: Compute and log custom metrics (% of NULLs, mean values) over time.
+- **FR 2.3 Dynamic Thresholding**: Utilize time series models (ARIMA, Prophet) to automatically set confidence intervals for metrics, alerting only when values fall outside predicted range.
+- **FR 2.4 Priority Configuration**: Allow users to set check priority (High, Normal, Low) to control alerting behavior (e.g., "High" alerts every failure; "Normal" alerts only after 3 consecutive failures).
+
+##### Sub-Agent 3: The Investigator (ML & Anomaly Detection)
+*Role: Deep, unsupervised analysis to find unknown data quality issues.*
+- **FR 3.1 Automated Sampling**: Efficiently query random samples (e.g., 10,000 rows) from DW daily, utilizing partition filtering to minimize compute costs.
+- **FR 3.2 Feature Engineering**: Automatically encode data into ML features (numeric, frequency, null-indicators, one-hot encoding for categorical strings).
+- **FR 3.3 Anomaly Detection Model**: Train Gradient Boosted Decision Tree (XGBoost) daily to distinguish "today's data" from "historical data".
+- **FR 3.4 Continuous Retraining**: Retrain models daily to accept the previous day's anomalies as the "new normal" if they persist, preventing repeated alerts for known issues.
+- **FR 3.5 Chaos Engineering Integration**: Support a "Chaos Library" (ColumnNull, ColumnGrow) to inject synthetic errors into benchmarks for model testing and calibration.
+
+##### SubAgent 4: The Diagnostician (Root Cause Analysis)
+*Role: Contextualizing issues to speed up resolution.*
+- **FR 4.1 Explainability (SHAP)**: Calculate SHAP values to assign anomaly scores to specific columns and rows, determining why the model flagged a dataset.
+- **FR 4.2 Segment Analysis**: Automatically identify and visualize which data segments (e.g., `State = 'NY'`) contain a disproportionate amount of "bad" rows.
+- **FR 4.3 Alert Clustering**: Group related anomalies (freshness failure causing downstream nulls, multiple columns failing simultaneously) into a single incident to reduce noise.
+- **FR 4.4 Sample Generation**: Provide downloadable samples of "good" vs. "bad" rows to aid manual investigation.
+
+##### SubAgent 5: The Governor (Reporting & Orchestration)
+*Role: Managing the interface between the system and humans/tools.*
+- **FR 5.1 Smart Routing**: Route notifications to specific Slack channels or emails based on table ownership or domain (Finance vs. Marketing).
+- **FR 5.2 Triage Workflow**: UI for users to mark alerts as "Acknowledged," "Fixed," "Expected," or "False Positive".
+- **FR 5.3 Catalog Sync**: Push data health scores (Certified, Warning, Deprecated) to data catalogs (Alation, Atlan) so consumers know data trust levels.
+- **FR 5.4 Executive Scorecards**: Generate high-level dashboards showing coverage %, time-to-resolution, and most problematic tables.
+
+#### Quality Center NFRs
+- **Scalability**: Support monitoring warehouses with 10,000+ tables using metadata checks for the majority and deep ML checks for the top 5-10% of critical tables.
+- **Security**: Fully in-VPC deployment to ensure data never leaves the customer's environment. Read-only access credentials required.
+- **Performance**: Unsupervised ML checks must complete within <1 hour for daily batches.
+
+#### Quality Center Integrations
+- **Data Warehouses**: Native connectors for Snowflake, BigQuery, Databricks, and Redshift.
+- **Orchestration**: Airflow operators to trigger checks and block downstream jobs ("Circuit Breakers") if critical quality checks fail.
+- **Notification Channels**: Webhooks, Slack, Microsoft Teams, PagerDuty, and Jira.
+
+#### Quality Center Success Metrics
+- **Time to Detection (TTD)**: Reduction in time between issue occurrence and discovery.
+- **Time to Resolution (TTR)**: Speed at which teams triage and fix issues.
+- **Precision/Recall**: High percentage of alerts that are actionable (Precision) vs. total real issues caught (Recall), validated via chaos testing.
+- **Coverage**: Percentage of "Key" and "Critical" tables monitored by at least one agent.
+
+### E. Policy Center (The Governance Library)
+*Operated by the **Policy Agent** and its 5 sub-agents.*
+
+- **Objective**: Centralize creation, management, and automated enforcement of data policies, ensuring rules are version-controlled and executable code.
+- **Core Functional Capabilities**:
+    - **Centralized Policy Repository**: Digital library for Data Policies (PII, Encryption), Standards (ISO 8601), Contractual Terms, and Regulatory Requirements (GDPR/CCPA).
+        - *Search & Discovery*: "Shopping-like" experience via metadata tags (Type, Keyboards, Status, Enforcement Type).
+    - **Full Lifecycle Management**: Collaborative drafting (Data Stewards/Legal), Automated Approval workflows (Enterprise Data Council), Version Control (v1.0/v1.1) with audit logs, and formal retirement process.
+    - **"Policy as Code" Engine**: Translates text-based requirements into technical rules (e.g., Email validation -> DQ Rule).
+        - *Automated Deployment*: Push rules to platforms (Snowflake/Databricks) as DQ validations or IAM access controls.
+        - *Automation Status Icons*: 🟢 Automated, 🟡 Hybrid, ⚪ Manual.
+    - **Compliance & Enforcement Dashboard**: Integrated with Command Center monitoring.
+        - *Health Checks*: Pass/Fail rates for automated policies.
+        - *Breach Alerts*: Sev1 notifications for critical violations (e.g., Unencrypted PII).
+        - *Traceability*: Lineage linking code back to the original policy and approver.
+
+#### Policy Agent Sub-Agents
+The Policy Agent orchestrates 5 specialized sub-agents for automated, intelligent policy management and enforcement.
+
+##### Agent 1: The Sentinel (Compliance Monitoring)
+*Role: Continuous surveillance of policy compliance across data assets and systems.*
+- **FR 1.1 Policy Coverage Scanning**: Continuously audit all data assets to identify gaps where policies should apply but are not enforced.
+- **FR 1.2 Drift Detection**: Monitor deployed policy rules against their source definitions; alert when technical implementations diverge from approved policy text.
+- **FR 1.3 Regulatory Change Tracking**: Subscribe to regulatory feeds (FDA, EMA, GDPR updates) and flag policies that may require revision.
+- **FR 1.4 Expiration Alerts**: Proactively notify stakeholders 30/60/90 days before policy review deadlines or contractual term expirations.
+- **FR 1.5 Cross-Reference Validation**: Detect conflicting policies (e.g., retention policy conflicts with legal hold requirements) and escalate for human review.
+
+##### Agent 2: The Codifier (Policy-to-Code Translation)
+*Role: Intelligent translation of natural language policies into executable technical rules.*
+- **FR 2.1 NLP Policy Parsing**: Use LLM to extract enforceable clauses from policy documents (PDFs, Word, Confluence).
+- **FR 2.2 Rule Generation**: Auto-generate SQL validation rules, IAM policies, or DQ checks from parsed requirements.
+- **FR 2.3 Multi-Platform Targeting**: Generate platform-specific code (Snowflake Masking Policies, Databricks Unity Catalog rules, BigQuery Column-Level Security).
+- **FR 2.4 Confidence Scoring**: Assign confidence levels to generated rules; require human approval for low-confidence translations.
+- **FR 2.5 Test Case Generation**: Automatically create positive/negative test cases to validate rule correctness before deployment.
+
+##### Agent 3: The Enforcer (Automated Enforcement)
+*Role: Real-time policy enforcement and violation response.*
+- **FR 3.1 Preventive Controls**: Block non-compliant data writes at ingestion (e.g., reject records with unmasked SSN).
+- **FR 3.2 Detective Controls**: Scan existing data for retroactive violations (e.g., PII in legacy tables without encryption).
+- **FR 3.3 Auto-Remediation**: Execute predefined remediation actions (mask, encrypt, quarantine) when violations are detected.
+- **FR 3.4 Escalation Workflow**: Route violations to appropriate owners based on severity (Sev1 → Security Team, Sev2 → Data Steward).
+- **FR 3.5 Circuit Breaker Integration**: Block downstream pipeline execution when critical policy violations are detected, preventing data propagation.
+
+##### Agent 4: The Arbiter (Impact Analysis)
+*Role: Analyzing policy changes and their downstream effects.*
+- **FR 4.1 Impact Simulation**: Before policy deployment, simulate effects on existing data assets and report potential violations.
+- **FR 4.2 Lineage-Aware Analysis**: Use data lineage to identify all downstream consumers affected by a policy change.
+- **FR 4.3 Cost Estimation**: Estimate compute/storage costs of enforcement (e.g., full-table encryption vs. column-level masking).
+- **FR 4.4 Stakeholder Mapping**: Automatically identify and notify all stakeholders (data owners, consumers, compliance officers) affected by policy changes.
+- **FR 4.5 Rollback Planning**: Generate rollback procedures for every policy deployment, enabling safe recovery from unintended consequences.
+
+##### Agent 5: The Steward (Lifecycle Orchestration)
+*Role: Managing policy lifecycle from drafting to retirement.*
+- **FR 5.1 Intelligent Drafting**: Suggest policy templates based on asset type, data classification, and regulatory domain.
+- **FR 5.2 Approval Workflow Automation**: Route policies through configurable approval chains (Legal → Compliance → Data Council) with SLA tracking.
+- **FR 5.3 Version Diffing**: Provide side-by-side comparison of policy versions with highlighted changes for reviewers.
+- **FR 5.4 Sunset Management**: Automatically archive deprecated policies, migrate dependent assets, and notify affected users.
+- **FR 5.5 Compliance Reporting**: Generate audit-ready reports showing policy lineage, approval history, and enforcement status for regulators.
+
+#### Policy Center NFRs
+- **Scalability**: Support 1,000+ active policies with real-time enforcement across 10,000+ data assets.
+- **Security**: All policy documents encrypted at rest; RBAC for policy creation/approval based on data domain.
+- **Auditability**: Complete audit trail for every policy action (create, approve, deploy, modify, retire) with tamper-evident logging.
+- **Multi-Jurisdiction**: Support for region-specific policy variants (GDPR EU vs. CCPA California vs. LGPD Brazil).
+
+#### Policy Center Integrations
+- **Data Catalogs**: Bidirectional sync with Alation, Collibra, Atlan for policy-asset linking.
+- **IAM Systems**: Push access policies to Okta, Azure AD, AWS IAM for automated access control.
+- **Data Platforms**: Native enforcement on Snowflake, Databricks, BigQuery, Redshift.
+- **CI/CD Pipelines**: Policy-as-Code deployment via GitHub Actions, GitLab CI, or Terraform.
+- **GRC Systems**: Integration with ServiceNow GRC, Archer for enterprise risk management.
+
+#### Policy Center Success Metrics
+- **Policy Coverage**: Percentage of critical data assets with at least one enforced policy.
+- **Time to Enforce (TTE)**: Time from policy approval to active enforcement in production.
+- **Violation Detection Rate**: Percentage of policy violations detected before data consumption.
+- **False Positive Rate**: Percentage of flagged violations that are actually compliant (target <5%).
+- **Regulatory Audit Time**: Reduction in time required to respond to regulatory inquiries.
+
+### F. Insights Center (Business Self-Service)
+*The democratization of RWD through interactive business logic.*
+
+#### 1. Vision & Philosophy
+The Insights Center enables business users to generate dynamic insights via **"Stencil-Based" Intelligence**. It provides a governed, self-service environment where users generate decisions, not just data.
+- **Stencils**: Pre-validated, parameterized analytical templates (e.g., "Time-to-Discontinuation").
+- **Guardrails**: Commercial users cannot redefine core metrics; they can only adjust approved parameters (drug, time horizon, segment).
+
+#### 2. User Experience: The Decision Board
+A curated marketplace of questions organized into **Four Functional Zones**:
+1. **Clinical Development Zone**: Recruitment Simulator (Heatmaps of eligible patients vs. competing trials).
+2. **Medical Affairs Zone**: Patient Journey Mapper (Sankey diagrams of therapy lines and drop-offs).
+3. **Market Access / Payer Zone**: Value Dossier Generator (ICER proxies and resource utilization).
+4. **Commercial Insights Zone**: Switch-Source Analyzer (Inflow/outflow of patients from competitors).
+
+#### 3. Agentic Architecture (The Insights Team)
+Operated by the **Insights Agent** (Orchestrator) and specialized sub-agents:
+- **Sub-Agent 1: The Concierge** (Insight Agent): Front-end concierge that maps business intent to stencils and verifies data permissions.
+- **Sub-Agent 2: The Simulator** (Simulation Agent): Runs "What-If" scenarios and Monte Carlo simulations on top of data products.
+- **Sub-Agent 3: The Artist** (Visualization Agent): Renders decision-grade interactive Plotly/D3 charts with "Smart Tooltips".
+- **Sub-Agent 4: The Storyteller** (Report Agent): Auto-generates slide decks (PPT/PDF) with headlines and data citations.
+
+#### 4. Data & Library Integration
+- **Data Selector**: Direct integration with Marketplace "Data Products" (e.g., Oncology EMR - Gold Standard).
+- **Stencil Library**: 
+    - **Certified**: Created by Data Science, locked for editing.
+    - **Ad-Hoc**: Draft sandbox analyses for rapid prototyping.
+- **RBAC & Security**: Automatic filtering by AD role; implicit Row-Level Security (e.g., regional leads restricted to their geography).
+
+### G. Agentic Marketplace (Brokerage Ecosystem)
+The Agentic Marketplace is an advanced, autonomous environment designed for high-velocity data acquisition. It leverages the 4-Agent Framework to minimize friction in discovery and fulfillment.
+
+#### 1. The 4-Agent Brokerage Framework
+- **The Personal Shopper (Discovery Agent)**: Proactive recommendation and intent mapping.
+- **The Autonomous Broker (Fulfillment Agent)**: Automated policy-driven negotiation and provisioning.
+- **The In-Situ Analyst (Value Generation Agent)**: "Try-before-you-buy" interactive analytics and SQL generation.
+- **The Guardian (Governance Agent)**: Real-time privacy shielding and differential privacy enforcement.
+
+#### 2. User Flow: Agentic Brokerage
+1. **Intent Declaration**: User describes their business problem in natural language.
+2. **Shopper Alignment**: Agent identifies matching assets and gaps.
+3. **Analyst Validation**: User interacts with a "Safe Preview" of the data to verify utility.
+4. **Broker Negotiation**: Agent automatically clears the request against governance policies and provisions access.
+
+#### 3. Screen Requirements & Component Design
+
+##### A. The Intent Canvas (The Shopper Interface)
+*Goal: Capture business objective and map to data products.*
+- **Persona Context Component**: Small interactive chip showing user's current project/role context (e.g., "Project: Site Rescue | Role: Study Lead").
+- **Intent Entry**: A large, centered natural language input area with AI-powered auto-suggestions based on organizational success patterns (e.g., "Find sites with high screen failures like Project Alpha").
+- **Asset Match Cards**: Dynamic result cards featuring:
+    - **Relevance Score**: Highlighting *why* the Shopper recommended it.
+    - **Contextual Summary**: AI-generated summary focused on the user's specific intent.
+    - **Agent Quick-Action**: "Ask Analyst" or "Negotiate Access" buttons.
+
+##### B. The Safe Preview Playground (The Analyst Interface)
+*Goal: Validate data utility without moving data.*
+- **In-Situ Analytical SQL/NL Chat**: A side-panel interface where users can ask questions directly about the dataset (e.g., "What is the average age of patients in the Spanish sites?").
+- **Live Viz Sandbox**: A flexible area using Plotly/D3 to render instant charts based on Analyst Agent outputs.
+- **Metric Verification Board**: A grid of core KPIs automatically calculated by the agent from data samples (e.g., Patient Count, Missing Value %, Date Range).
+- **Guardian Badge**: A status indicator showing the current level of "Privacy Shielding" (e.g., "Dynamic Masking Active", "Noisy Aggregation Enabled").
+
+##### C. The Negotiation Sidebar (The Broker Interface)
+*Goal: Fast-track access through automated policy alignment.*
+- **Policy Comparison View**: A split-screen or overlay showing "Your Profile" vs. "Asset Requirements" (e.g., "Required: GXP Training | Your Status: ✅ Completed").
+- **Broker Negotiation Chat**: Interactive interface where the agent explains roadblocks and suggests alternatives (e.g., "I can't grant full access today, but I can grant 'Anonymized Preview' for 48 hours immediately").
+- **DUA Generator**: Real-time generation of a machine-readable Data Use Agreement for one-click signing.
+- **Access SLA Countdown**: Real-time ticker showing expected time-to-full-provisioning based on current Broker throughput.
+
+##### D. The Oversight Shield (The Guardian Interface)
+*Goal: Ensure safety and compliance during discovery.*
+- **Sensitivity Heatmap**: Visual indicators on specific columns/fields showing sensitivity levels (PII, IP, PHI).
+- **Leakage Prevention Pulse**: Subtle animation or status bar indicating active monitoring of the Analyst's output.
+- **Privacy Legend**: Clear definitions of the masking/obfuscation techniques currently applied (e.g., "K-Anonymity (k=5) applied").
+
+---
+
+## 4. Operational Effectiveness & Automation
+- **Automated Data Cleansing**: Rule-based correction of common errors (e.g., address standardization).
+- **Self-Healing Pipelines**: Automated scripts to restart failed jobs or reprocessing queues.
+
+## 5. Non-Functional Requirements (Life Sciences Specific)
+- **Compliance & Auditability**: Full audit log for FDA 21 CFR Part 11 and GDPR support.
+- **Security**: IAM integration for PHI access control during remediation.
+- **Scalability**: Support for doubling data volumes, genomic data, and real-time IoT streams.
+
+## 6. Success Metrics (KPIs)
+1. **Time to Detect (TTD)**: Target <15 mins for Sev1.
+2. **Time to Resolve (TTR)**: Target 50% reduction in manual effort.
+3. **Data Quality Score**: % improvement in accuracy for "Certified" datasets.
+4. **Operational Savings**: Hours saved via automation.
+
+## 7. Technical Requirements & Deployment
+- **Framework**: Next.js 14+ (App Router), Tailwind CSS v4, Lucide React.
+- **Design System**: "Modern Data Command" — featuring staggered animations, semi-transparent overlays, and brand-specific persona palettes.
+- **Authentication**: Better-Auth integrated with persona roles.
+- **Demo Resilience**: "Demo Mode" using `localStorage` persistence to ensure role-switching functionality on DB-less serverless deployments (Vercel).
+- **Deployment**: Automated Vercel production deployment pipeline.

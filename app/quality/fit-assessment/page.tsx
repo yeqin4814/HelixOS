@@ -153,7 +153,7 @@ function FitAssessmentContent() {
                             {isSentinelRunning ? (
                                 <>
                                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
-                                    Analyzing...
+                                    Analyzing…
                                 </>
                             ) : (
                                 <>
@@ -268,7 +268,7 @@ export default function FitAssessmentPage() {
             <div className="w-full h-[calc(100vh-120px)] flex items-center justify-center bg-slate-50/50 p-6 rounded-3xl">
                 <div className="flex flex-col items-center gap-4">
                     <Loader2 className="h-12 w-12 text-blue-500 animate-spin opacity-20" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Loading Assessment Context...</span>
+                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Loading Assessment Context…</span>
                 </div>
             </div>
         }>

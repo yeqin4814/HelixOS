@@ -13,7 +13,7 @@ export default function ContinuousMonitoringPage() {
             <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4 space-y-6">
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder="Search rules..." className="pl-9" />
+                    <Input placeholder="Search rules…" className="pl-9" />
                 </div>
                 <FacetedFilter
                     title="Status"

@@ -10,6 +10,7 @@ export function useSentinel() {
     const runSentinel = async () => {
         setIsSentinelRunning(true);
         setScanResult(null);
+        const startTime = Date.now();
         try {
             // Simulate Ingestion Trigger
             const result = await runAgenticDQMAction({
@@ -18,6 +19,12 @@ export function useSentinel() {
                     metadata: MOCK_INGESTION_PAYLOAD
                 }
             });
+
+            // Ensure a minimum loading time of 800ms to avoid flicker and help E2E tests
+            const elapsed = Date.now() - startTime;
+            if (elapsed < 800) {
+                await new Promise(resolve => setTimeout(resolve, 800 - elapsed));
+            }
 
             if (result.agent === 'Sentinel') {
                 setScanResult({

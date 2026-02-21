@@ -14,12 +14,18 @@ interface PageHeaderProps {
 export function PageHeader({
     title,
     description,
+    icon: Icon,
     children,
     className
 }: PageHeaderProps) {
     return (
         <div className={cn("flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 mb-4", className)}>
             <div className="flex items-center gap-4">
+                {Icon && (
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/10 shrink-0">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                )}
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight text-foreground">
                         {title}

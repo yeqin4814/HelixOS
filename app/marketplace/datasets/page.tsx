@@ -100,7 +100,7 @@ export default function DatasetsPage() {
                 <div className="flex-1 overflow-y-auto">
                     <div className="mb-6 relative">
                         <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder="Search within datasets..." className="pl-10 h-10" />
+                        <Input placeholder="Search within datasets…" className="pl-10 h-10" />
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">

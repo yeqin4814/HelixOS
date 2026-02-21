@@ -7,6 +7,9 @@ A holistic, persona-based "Operating System" for CDO teams in pharmaceutical com
 - **Management Team (Ops Mode)**: 
   - Goal: Program health and risk oversight.
   - UI: High-contrast "Modern Data Command" aesthetic with staggered cascades and glowing indicators.
+- **Operations Lead (Triage Mode)**:
+  - Goal: Daily execution of DQM, SLA monitoring, and incident triage via Lineage RCA.
+  - UI: Action-oriented, high-density grids with split-pane investigation panels and severity badging.
 - **Business User (Discovery Mode)**: 
   - Goal: Discover and request access to data assets using the standard marketplace or the advanced Brokerage Ecosystem.
   - UI: **Novartis Blue (#006A9E)** branded sidebar for a distinct "Product Lab" feel.

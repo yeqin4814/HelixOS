@@ -45,7 +45,12 @@ export default function QualitySubPage() {
                     <div className="flex items-center gap-2">
                         <div className="relative w-64">
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input placeholder="Search certified assets..." className="pl-9 h-9" />
+                            <Input
+                                name="quality-search"
+                                aria-label="Search certified assets"
+                                placeholder="Search certified assets…"
+                                className="pl-9 h-9"
+                            />
                         </div>
                     </div>
                 </div>

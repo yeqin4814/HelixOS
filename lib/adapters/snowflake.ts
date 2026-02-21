@@ -15,7 +15,7 @@ export const snowflakeAdapter = {
                 connection.connect((err) => {
                     if (err) resolve({ success: false, message: err.message });
                     else {
-                        connection.destroy();
+                        connection.destroy((err) => { if (err) console.error(err); });
                         resolve({ success: true, message: "Connected successfully to Snowflake" });
                     }
                 });

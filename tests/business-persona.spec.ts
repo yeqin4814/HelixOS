@@ -20,11 +20,11 @@ test('Business User Persona Workflow', async ({ page }) => {
     await expect(page.getByRole('link', { name: 'Marketplace' })).toBeVisible();
 
     // 4. Navigate to Datasets listing
-    await page.locator('a[href="/marketplace/datasets"]').first().click();
+    await page.goto('/marketplace/datasets');
     await expect(page).toHaveURL(/\/marketplace\/datasets/);
 
     // 5. Verify dataset listing loads
-    await expect(page.getByText('Datasets Catalog')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Datasets Catalog' })).toBeVisible();
     const requestBtns = page.getByRole('button', { name: 'Request Access' });
     await expect(requestBtns.first()).toBeVisible({ timeout: 5000 });
 

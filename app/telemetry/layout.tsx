@@ -1,0 +1,14 @@
+import { PersonaGuard } from "@/components/shell/persona-guard"
+
+export default function TelemetryLayout({
+    children,
+}: {
+    children: React.ReactNode
+}) {
+    // Only Operations Lead (and Admins) can access the Telemetry Hub
+    return (
+        <PersonaGuard requiredRole="operations_lead">
+            {children}
+        </PersonaGuard>
+    )
+}

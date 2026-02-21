@@ -96,7 +96,7 @@ export function PasswordChallengeModal({
                                 <Input
                                     id="password"
                                     type="password"
-                                    placeholder="Enter access code..."
+                                    placeholder="Enter access code…"
                                     className="pl-9"
                                     value={password}
                                     onChange={e => {

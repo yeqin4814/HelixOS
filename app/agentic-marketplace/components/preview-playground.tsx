@@ -110,7 +110,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation, class
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-                                placeholder="Ask the Analyst about this data..."
+                                placeholder="Ask the Analyst about this data…"
                                 className="flex-1 bg-transparent border-0 py-2 focus:outline-none placeholder:text-muted-foreground/20 text-sm font-medium text-foreground"
                             />
                             <button

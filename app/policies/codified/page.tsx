@@ -68,7 +68,7 @@ export default function CodifiedPolicyPage() {
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                             <input
                                 type="text"
-                                placeholder="Filter technical rules..."
+                                placeholder="Filter technical rules…"
                                 className="w-full bg-slate-950 border border-border rounded-lg py-2 pl-9 pr-4 text-xs font-medium focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-[10px] placeholder:uppercase placeholder:tracking-widest"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}

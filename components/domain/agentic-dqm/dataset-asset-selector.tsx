@@ -70,7 +70,7 @@ export function DatasetAssetSelector({ onSelectDataset, activeDatasetId, selecte
                         ) : (
                             <>
                                 <Database className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                                <span>Select Asset...</span>
+                                <span>Select Asset…</span>
                             </>
                         )}
                     </div>
@@ -81,7 +81,7 @@ export function DatasetAssetSelector({ onSelectDataset, activeDatasetId, selecte
                 <Command className="bg-transparent" shouldFilter={false}>
                     <div className="flex items-center border-b border-slate-100 px-3">
                         <Search className="h-4 w-4 shrink-0 opacity-50 text-slate-500" />
-                        <CommandInput placeholder="Search assets..." className="border-none focus:ring-0 text-[11px] font-bold h-11" />
+                        <CommandInput placeholder="Search assets…" className="border-none focus:ring-0 text-[11px] font-bold h-11" />
                     </div>
                     <CommandList className="no-scrollbar max-h-[300px]">
                         <CommandEmpty>No asset found in this stage.</CommandEmpty>

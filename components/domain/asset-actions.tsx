@@ -17,7 +17,7 @@ const AccessRequestWizard = dynamic(() => import("@/components/domain/access-req
 
 export function AssetActions({ assetId, assetTitle }: { assetId: string, assetTitle: string }) {
     const { isBusinessUser } = useAuth()
-    const { isAssetApproved, approveAsset } = useMarketplace()
+    const { isAssetApproved, approveAsset, requests } = useMarketplace()
     const [isRequestOpen, setIsRequestOpen] = useState(false)
     const router = useRouter()
 
@@ -25,7 +25,6 @@ export function AssetActions({ assetId, assetTitle }: { assetId: string, assetTi
 
     const isApproved = isAssetApproved(assetId)
     // Check for pending request
-    const { requests } = useMarketplace()
     const isPending = (requests || []).some(r => r.assetId === assetId && r.status !== "REJECTED" && r.status !== "APPROVED")
 
     return (

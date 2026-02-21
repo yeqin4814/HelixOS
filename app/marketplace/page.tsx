@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { AgenticConciergeModal } from "./components/agentic-concierge-modal"
+import { useToast } from "@/components/ui/toast"
 import {
     Search,
     Filter,
@@ -106,6 +107,7 @@ function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, it
 
 export default function MarketplacePage() {
     const [isConciergeOpen, setIsConciergeOpen] = useState(false)
+    const { showToast } = useToast()
 
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
@@ -113,6 +115,12 @@ export default function MarketplacePage() {
             <AgenticConciergeModal
                 isOpen={isConciergeOpen}
                 onClose={() => setIsConciergeOpen(false)}
+            />
+
+            <PageHeader
+                title="Data Marketplace"
+                description="Discover, analyze, and provision elite data assets across the enterprise."
+                icon={ShoppingCart}
             />
 
             {/* Hero Search & Concierge */}
@@ -126,6 +134,8 @@ export default function MarketplacePage() {
                                 <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
                                 <input
                                     type="text"
+                                    name="marketplace-search"
+                                    aria-label="Search the Enterprise Data Catalog"
                                     placeholder="Search the Enterprise Data Catalog…"
                                     className="flex-1 h-full bg-transparent border-0 px-5 text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
                                 />
@@ -168,7 +178,7 @@ export default function MarketplacePage() {
                     <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" index={0} />
                     <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" index={1} />
                     <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" index={2} />
-                    <CategoryCard title="Use Cases" icon={Users} count="89" index={3} />
+                    <CategoryCard title="Use Cases" icon={Users} count="89" href="/marketplace/use-cases" index={3} />
                     <CategoryCard title="Compare" icon={Layers} count="12" href="/marketplace/compare" index={4} />
                 </div>
             </div>
@@ -243,7 +253,11 @@ export default function MarketplacePage() {
                         </p>
                     </div>
                     <Button
-                        onClick={() => alert("Snowflake Connection Wizard (Coming Soon in v0.6.1)")}
+                        onClick={() => showToast({
+                            title: "Snowflake Connector",
+                            description: "The Snowflake Connection Wizard will be available in v0.6.1 (Q2 2026).",
+                            type: "info"
+                        })}
                         className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
                     >
                         <Zap className="h-4 w-4 mr-2" />

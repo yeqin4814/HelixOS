@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Zap } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -12,11 +12,16 @@ import type { NavigationItem } from "./sidebar-logic"
  * Adding a new nav item only requires modifying this file (OCP).
  */
 export const NAVIGATION_ITEMS: NavigationItem[] = [
-    { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true },
-    { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true },
-    { name: "Quality Center", href: "/quality", icon: Activity, restricted: true },
-    { name: "Marketplace", href: "/marketplace", icon: Store, restricted: false, businessOrder: 1 },
+    { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true, adminOnly: true },
+    { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true, adminOnly: true },
+    { name: "Quality Center", href: "/quality", icon: Activity, restricted: true, hideFromOps: true },
+    { name: "Triage Hub", href: "/triage-hub", icon: Inbox, restricted: false, operationsOnly: true, operationsOrder: 1 },
+    { name: "Data Contracts", href: "/contracts", icon: LinkIcon, restricted: false, operationsOnly: true, operationsOrder: 2 },
+    { name: "Data Lineage", href: "/lineage", icon: Network, restricted: false, operationsOnly: true, operationsOrder: 3 },
+    { name: "Observability", href: "/observability", icon: ActivitySquare, restricted: false, operationsOnly: true, operationsOrder: 4 },
+    { name: "Agent Telemetry", href: "/telemetry", icon: Cpu, restricted: false, operationsOnly: true, operationsOrder: 5 },
+    { name: "Marketplace", href: "/marketplace", icon: Store, restricted: false, businessOrder: 1, hideFromOps: true },
     { name: "Evidence Center", href: "/evidence-center", icon: FlaskConical, restricted: false, businessOnly: true, businessOrder: 2 },
     { name: "Insights Center", href: "/insights", icon: Sparkles, restricted: false, businessOnly: true, businessOrder: 3 },
-    { name: "AI Model Registry", href: "/ai-model-registry", icon: BrainCircuit, restricted: false, businessOrder: 4 },
+    { name: "AI Model Registry", href: "/ai-model-registry", icon: BrainCircuit, restricted: false, businessOrder: 4, hideFromOps: true },
 ]

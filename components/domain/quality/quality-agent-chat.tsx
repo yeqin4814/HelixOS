@@ -214,7 +214,7 @@ export function QualityAgentChat() {
                                 <AvatarFallback><Bot className="h-4 w-4" /></AvatarFallback>
                             </Avatar>
                             <div className="bg-muted/50 border border-border rounded-lg p-3 text-sm flex items-center gap-2">
-                                <span className="animate-pulse">Thinking...</span>
+                                <span className="animate-pulse">Thinking…</span>
                             </div>
                         </div>
                     )}
@@ -227,7 +227,7 @@ export function QualityAgentChat() {
                     <Input
                         value={input}
                         onChange={e => setInput(e.target.value)}
-                        placeholder="Ask about data quality issues, rules, or KPIs..."
+                        placeholder="Ask about data quality issues, rules, or KPIs…"
                         className="flex-1"
                         disabled={isLoading}
                     />

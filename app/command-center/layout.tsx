@@ -50,7 +50,7 @@ export default function CommandCenterLayout({
     ]
 
     return (
-        <PersonaGuard>
+        <PersonaGuard requiredRole="admin">
             <div className="flex flex-col w-full">
                 <div className="px-6 pt-4 w-full">
                     <PageHeader

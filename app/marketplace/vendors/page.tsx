@@ -111,7 +111,7 @@ export default function VendorsPage() {
                 <div className="flex items-center gap-3">
                     <div className="relative w-64">
                         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground transition-all group-focus-within:text-primary" />
-                        <Input placeholder="Search vendors..." className="pl-9 h-10 bg-muted/40" />
+                        <Input placeholder="Search vendors…" className="pl-9 h-10 bg-muted/40" />
                     </div>
                 </div>
             </PageHeader>

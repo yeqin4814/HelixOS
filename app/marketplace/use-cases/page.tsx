@@ -147,7 +147,7 @@ export default function UseCasesPage() {
                         <div className="relative flex-1">
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <Input
-                                placeholder="Search use cases, methodologies, or outcomes..."
+                                placeholder="Search use cases, methodologies, or outcomes…"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="pl-12 h-12 rounded-2xl border-border bg-white shadow-sm focus-visible:ring-primary/20"

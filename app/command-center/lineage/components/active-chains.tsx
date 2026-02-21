@@ -28,7 +28,7 @@ export function ActiveChains({ chains, selectedChainId, onSelectChain }: ActiveC
             <div className="p-3">
                 <div className="relative mb-3">
                     <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
-                    <Input placeholder="Search chains..." className="pl-8 h-8 text-xs" />
+                    <Input placeholder="Search chains…" className="pl-8 h-8 text-xs" />
                 </div>
                 <div className="space-y-2">
                     {chains.map((chain) => (

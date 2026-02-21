@@ -7,14 +7,14 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadata } from '@/lib/agents/platform-agents';
-import { evidenceAgents } from '@/lib/agents/evidence-agents';
+import { evidencePlatformOrchestrator } from '@/lib/agents/evidence-orchestrator';
 import { AgentStatusLevel } from '@/lib/agents/types';
 import { Agent } from '@voltagent/core';
 
 // Merge all available agents for the unified registry
-const allAgents: Record<string, Agent> = {
+const allAgents: Record<string, any> = {
     ...platformAgents,
-    ...evidenceAgents,
+    'evidence-agent': evidencePlatformOrchestrator,
 };
 
 function getMetadata(agentId: string) {

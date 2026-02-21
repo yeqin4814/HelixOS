@@ -304,7 +304,7 @@ function StudyDesignContent({
                         <textarea
                             value={studyDescription}
                             onChange={(e) => setStudyDescription(e.target.value)}
-                            placeholder="Describe the research objective and scientific rationale..."
+                            placeholder="Describe the research objective and scientific rationale…"
                             className="w-full min-h-[100px] p-4 rounded-xl text-sm bg-slate-50/50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-[#8B5CF6]/20 focus:border-[#8B5CF6] transition-all outline-none"
                         />
                     </div>

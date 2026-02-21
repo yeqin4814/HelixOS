@@ -3,10 +3,12 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, Share2, Printer, Flag, ShieldCheck } from "lucide-react"
+import { ArrowLeft, Share2, Printer, Flag, ShieldCheck, ExternalLink } from "lucide-react"
 import Link from "next/link"
+import { useToast } from "@/components/ui/toast"
 
 export default function AssetDetailPage({ params }: { params: { id: string } }) {
+    const { showToast } = useToast()
     // Mock Data for "AHA Annual Survey Database"
     const asset = {
         id: params.id,
@@ -73,7 +75,13 @@ export default function AssetDetailPage({ params }: { params: { id: string } }) 
                     <div className="space-y-3 text-sm">
                         <div>
                             <span className="text-muted-foreground block text-xs">Source / Vendor</span>
-                            <Link href="#" className="font-medium text-primary hover:underline">{asset.source}</Link>
+                            <button
+                                onClick={() => showToast({ title: "Vendor Profile", description: `Navigating to ${asset.source} profile...`, type: "info" })}
+                                className="font-medium text-primary hover:underline flex items-center gap-1.5"
+                            >
+                                {asset.source}
+                                <ExternalLink className="h-3 w-3" />
+                            </button>
                         </div>
                         <div>
                             <span className="text-muted-foreground block text-xs">Offering</span>

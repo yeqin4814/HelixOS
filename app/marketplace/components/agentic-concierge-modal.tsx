@@ -473,7 +473,7 @@ export function AgenticConciergeModal({ isOpen, onClose }: AgenticConciergeModal
                                                                                     )}
                                                                                 >
                                                                                     {agentState === "VALIDATING_BROKER" && selectedAsset === asset.name
-                                                                                        ? "Scanning..."
+                                                                                        ? "Scanning…"
                                                                                         : asset.hasAccess ? (
                                                                                             <>
                                                                                                 <ExternalLink className="h-3.5 w-3.5" />

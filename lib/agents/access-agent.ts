@@ -19,6 +19,8 @@ export interface AccessDecision {
     approvedDuration?: string;
 }
 
+import { accessPlatformOrchestrator } from "./access/access-orchestrator";
+
 /**
  * AccessAgentAdapter
  * 
@@ -27,86 +29,31 @@ export interface AccessDecision {
  */
 export class AccessAgentAdapter implements IEvaluatorService {
     async evaluate(request: AccessRequestEntity): Promise<EvaluationResult> {
-        const { provider } = require('./voltagent-config');
         const props = request.toJSON();
 
-        // --- PRODUCTION SIMULATION MODE ---
-        if (provider === 'mock') {
-            console.log("[ACCESS AGENT] Running in SIMULATION MODE (No LLM Keys found).");
-
-            const intent = props.planOfUse.toLowerCase();
-            const isCommercial = intent.includes('commercial') || intent.includes('marketing');
-
-            if (isCommercial) {
-                return {
-                    status: "ESCALATED",
-                    reasoning: [
-                        "Simulation: Commercial intent detected in plan of use.",
-                        "Policy requires manual review for commercial/marketing use cases."
-                    ],
-                    riskScore: 75,
-                    approvedDuration: "0 days"
-                };
-            }
-
-            return {
-                status: "APPROVED",
-                reasoning: [
-                    "Simulation: Research/Standard intent detected.",
-                    "Automated approval granted for non-commercial use."
-                ],
-                riskScore: 10,
-                approvedDuration: "6 months"
-            };
-        }
-
-        const prompt = `
-            Evaluate the following data access request for Helix OS:
-            
-            USER CONTEXT:
-            - User Role: ${props.userRole}
-            - Asset ID: ${props.assetId}
-            
-            PROPOSED PLAN OF USE:
-            "${props.planOfUse}"
-            
-            POLICY GUIDELINES:
-            1. "Research" intent is generally approved for Data Scientists.
-            2. "Commercial" intent (marketing, sales, launch) on research datasets REQUIRES escalation.
-            3. ALLOW short justifications (e.g. "testing", "analysis", "review"). Do NOT reject based on length.
-            4. High-risk requests (e.g., admin access) should be ESCALATED.
-            5. DEFAULT ACCESS DURATION is "6 months".
-            6. DEFAULT to APPROVED for standard business tasks unless clearly malicious.
-            
-            RESPONSE FORMAT (JSON):
-            {
-                "status": "APPROVED" | "REJECTED" | "ESCALATED",
-                "reasoning": ["point 1", "point 2"],
-                "riskScore": 0-100,
-                "approvedDuration": "6 months"
-            }
-        `;
-
         try {
-            const { text } = await generateText({
-                model: defaultModel,
-                messages: [{ role: 'user', content: prompt }],
-                temperature: 0.2,
-            });
+            // Use the new Framework-based Orchestrator
+            const message = `Evaluate access request from ${props.requesterName} (Role: ${props.userRole}) for asset ${props.assetName} (${props.assetId}). Intent: ${props.planOfUse}`;
+            const result = await accessPlatformOrchestrator.generateText(message);
 
-            const jsonMatch = text.match(/\{[\s\S]*\}/);
-            const jsonStr = jsonMatch ? jsonMatch[0] : text;
-            const decision = JSON.parse(jsonStr) as EvaluationResult;
+            // Map the framework state back to the legacy EvaluationResult structure
+            const state = result.state;
+            const status = state.results.gatekeeper?.status || (state.finalResponse?.includes('APPROVED') ? 'APPROVED' : 'ESCALATED');
 
             return {
-                status: (decision.status?.toUpperCase() as any) || "ESCALATED",
-                reasoning: decision.reasoning || ["Access Agent failed to provide clear reasoning."],
-                riskScore: decision.riskScore ?? 50,
-                approvedDuration: decision.approvedDuration || "6 months"
+                status: status as any,
+                reasoning: state.results.gatekeeper?.reasoning || [state.finalResponse || "Access evaluation complete."],
+                riskScore: state.results.gatekeeper?.riskScore || 50,
+                approvedDuration: state.results.gatekeeper?.approvedDuration || "6 months"
             };
         } catch (error: any) {
-            console.error("Access Evaluation Failed:", error);
-            throw error; // Let UseCase handle escalation fallback
+            console.error("Access Evaluation via Orchestrator Failed:", error);
+            // Fallback to minimal safe evaluation
+            return {
+                status: "ESCALATED",
+                reasoning: ["System error during orchestration. Escalating for manual review."],
+                riskScore: 100
+            };
         }
     }
 }

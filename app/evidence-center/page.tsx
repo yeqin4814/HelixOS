@@ -229,7 +229,7 @@ export default function EvidenceCenterPage() {
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                            placeholder="Ask Research Co-Pilot..."
+                            placeholder="Ask Research Co-Pilot…"
                             className="w-full h-11 pl-4 pr-12 rounded-xl border border-input bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 backdrop-blur-sm"
                         />
                         <Button

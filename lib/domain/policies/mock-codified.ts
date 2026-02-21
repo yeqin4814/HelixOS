@@ -24,7 +24,7 @@ export const MOCK_CODIFIED_RULES: TechnicalRule[] = [
         description: "Implements dynamic masking for SSN and Patient Names in Snowflake.",
         platform: "Snowflake",
         language: "sql",
-        mandateSnippet: "All Personally Identifiable Information (PII) must be masked at rest... specifically SSN and Patient Names.",
+        mandateSnippet: "All Personally Identifiable Information (PII) must be masked at rest… specifically SSN and Patient Names.",
         code: `CREATE OR REPLACE MASKING POLICY ssn_mask AS (val string) 
   RETURNS string ->
     CASE

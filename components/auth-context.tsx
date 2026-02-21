@@ -3,13 +3,14 @@
 import React, { createContext, useContext, useEffect, useState } from "react"
 import { authClient } from "@/lib/auth-client"
 
-export type UserRole = "admin" | "business_user"
+export type UserRole = "admin" | "business_user" | "operations_lead"
 
 interface AuthContextType {
-    role: "admin" | "business_user"
+    role: "admin" | "business_user" | "operations_lead"
     isAdmin: boolean
     isBusinessUser: boolean
-    setRole: (role: "admin" | "business_user") => Promise<void>
+    isOperationsLead: boolean
+    setRole: (role: "admin" | "business_user" | "operations_lead") => Promise<void>
     isLoading: boolean
     user: typeof authClient.$Infer.Session.user | null
     logout: () => Promise<void>
@@ -32,6 +33,7 @@ export function resolveUserRole(
 
     const userRole = session?.user?.role
     if (userRole === "admin") return "admin"
+    if (userRole === "operations_lead") return "operations_lead"
     if (userRole === "business_user") return "business_user"
 
     // Fallback logic for demo/errors
@@ -50,13 +52,14 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
 
     const currentRole = resolveUserRole(session, demoRole, isError)
     const isAdmin = currentRole === "admin"
-    const isBusinessUser = !isAdmin
+    const isOperationsLead = currentRole === "operations_lead"
+    const isBusinessUser = !isAdmin && !isOperationsLead
 
     const setRole = async (targetRole: UserRole) => {
         updateDemoRole(targetRole)
         try {
             await authClient.signIn.email({
-                email: targetRole === "admin" ? "admin@helix.os" : "user@helix.os",
+                email: targetRole === "admin" ? "admin@helix.os" : targetRole === "operations_lead" ? "ops@helix.os" : "user@helix.os",
                 password: "HelixOS2026",
             })
         } catch (err) {
@@ -77,6 +80,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             role: currentRole as any,
             isAdmin,
             isBusinessUser,
+            isOperationsLead,
             setRole,
             isLoading: isPending && !isError,
             user: effectiveUser as AuthContextType["user"],

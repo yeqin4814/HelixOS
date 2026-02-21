@@ -8,22 +8,22 @@ test.describe('Command Center — Lineage Tab', () => {
 
     test('should display Lineage page with KPI cards', async ({ page }) => {
         // Verify the Lineage tab is active
-        await expect(page.getByRole('link', { name: 'Lineage' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Lineage', exact: true })).toBeVisible();
 
         // Verify KPI cards
-        await expect(page.getByText('Tracked Assets')).toBeVisible();
-        await expect(page.getByText('Active Lineage Chains')).toBeVisible();
-        await expect(page.getByText('Drift Alerts')).toBeVisible();
-        await expect(page.getByText('Avg Impact Radius')).toBeVisible();
+        await expect(page.getByText('Enterprise Risk Score')).toBeVisible();
+        await expect(page.getByText('Data Capital at Risk')).toBeVisible();
+        await expect(page.getByText('Global Automation Rate')).toBeVisible();
+        await expect(page.getByText('Cross-Domain Impact Events')).toBeVisible();
     });
 
     test('should display Impact Radar with events', async ({ page }) => {
-        await expect(page.getByText('Impact Radar')).toBeVisible();
+        await expect(page.getByText('Cross-Domain Blast Radius')).toBeVisible();
 
-        // Verify impact event entries
-        await expect(page.getByText('Schema change detected in EMR Patient Feed')).toBeVisible();
-        await expect(page.getByText('Vendor feed interruption')).toBeVisible();
-        await expect(page.getByText('Column deprecation in CRM Export')).toBeVisible();
+        // Verify impact event entries (from BLAST_RADIUS_SCENARIOS)
+        await expect(page.getByText('An upstream schema change in Epic EHR will break the Clinical ETL pipeline')).toBeVisible();
+        await expect(page.getByText('Vendor schema drift from IQVIA Claims will corrupt the Claims Normalizer')).toBeVisible();
+        await expect(page.getByText('A column deprecation in the Veeva CRM feed will sever the HCP Enrichment process')).toBeVisible();
     });
 
     test('should display Lineage DAG visualization', async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe('Command Center — Lineage Tab', () => {
 
     test('should display Active Chains panel', async ({ page }) => {
         await expect(page.getByText('Active Chains')).toBeVisible();
-        await expect(page.getByPlaceholder('Search chains...')).toBeVisible();
+        await expect(page.getByPlaceholder('Search chains…')).toBeVisible();
 
         // Verify chain entries
         await expect(page.getByText('LIN-001')).toBeVisible();

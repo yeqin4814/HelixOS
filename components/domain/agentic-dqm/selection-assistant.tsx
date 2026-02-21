@@ -172,7 +172,7 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
                                 <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                                 <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                                 <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
-                                <span className="text-[10px] font-black uppercase tracking-tighter text-muted-foreground ml-2">Reasoning...</span>
+                                <span className="text-[10px] font-black uppercase tracking-tighter text-muted-foreground ml-2">Reasoning…</span>
                             </div>
                         </div>
                     )}
@@ -185,7 +185,7 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
                     <Input
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        placeholder="Define your analysis intent..."
+                        placeholder="Define your analysis intent…"
                         className="bg-background/80 border-border text-foreground placeholder:text-muted-foreground/50 text-[11px] h-10 focus-visible:ring-blue-600 rounded-xl"
                         aria-label="Chat input"
                     />

@@ -3,20 +3,26 @@
 This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.
 
 ## 1. Core Architecture Strategy
-Helix OS employs a **Hierarchical Multi-Agent Architecture** where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** to execute domain-specific operations. This structure ensures separation of concerns, scalability, and specialized intelligence.
+Helix OS leverages the **Microsoft Agent Framework (RC)** for **Graph-based Orchestration**. The system is built on a "Supervisor/Router" pattern where **Platform-Level Agents** act as intelligent orchestrators, managing domain-specific sub-agents through deterministic execution graphs and shared state. This approach ensures high reliability, traceability, and enterprise-grade scalability.
+
+### Orchestration Principles
+- **State-Centric**: Every execution maintains a unified `AgentState` for full traceability.
+- **Intent-Driven**: Requests are classified by a Reasoning Node before task delegation.
+- **Deterministic Edges**: Handoffs between agents are controlled by explicit logic, not zero-shot guessing.
+- **Telemetry-Native**: Built-in tracking for token usage, latency, and agent health.
 
 ### High-Level Diagram
 ```mermaid
 graph TD
-    User[User / Command Center] --> Orchestrator[Agent Orchestrator]
+    User[User / Mission Control] -- Intent --> Router[Platform Router]
     
-    Orchestrator --> Policy[Policy Agent]
-    Orchestrator --> Quality[Quality Agent]
-    Orchestrator --> Access[Access Agent]
-    Orchestrator --> KPI[KPI Agent]
-    Orchestrator --> Search[Search Agent]
-    Orchestrator --> Insights[Insights Agent]
-    Orchestrator --> Evidence[Evidence Agent]
+    Router -- Dispatch --> Policy[Policy Orchestrator]
+    Router -- Dispatch --> Quality[Quality Orchestrator]
+    Router -- Dispatch --> Access[Access Orchestrator]
+    Router -- Dispatch --> KPI[KPI Orchestrator]
+    Router -- Dispatch --> Search[Search Orchestrator]
+    Router -- Dispatch --> Insights[Insights Orchestrator]
+    Router -- Dispatch --> Evidence[Evidence Orchestrator]
 
     subgraph "Governance Domain"
         Policy --> Sentinel
@@ -60,15 +66,15 @@ graph TD
 
 ## 2. Platform-Level Agents
 
-| Agent | Domain | Type | Responsibilities |
+| Agent | Domain | Orchestration Role | Responsibilities |
 |-------|--------|------|------------------|
-| **Policy Agent** | Governance | *Enforcement* | Lifecycle management of data policies, compliance rules, and automated enforcement. |
-| **Quality Agent** | Data Quality | *Observability* | Real-time monitoring, anomaly detection, root cause analysis, and remediation. |
-| **Access Agent** | Identity | *Security* | Access request validation, provisioning, certification, and revocation. |
-| **KPI Agent** | BI/Metrics | *Analytics* | Computing governance metrics, forecasting trends, and generating executive reports. |
-| **Search Agent** | Discovery | *Information* | Indexing assets, semantic search, and cross-catalog federation. |
-| **Insights Agent**| Analytics | *Experience* | Self-service business intelligence, scenario simulation, and visualization. |
-| **Evidence Agent**| Research | *Clinical* | Orchestration of RWE studies, causal inference, and regulatory reporting. |
+| **Policy Agent** | Governance | *Supervisor* | Lifecycle management of data policies, compliance rules, and automated enforcement. |
+| **Quality Agent** | Data Quality | *Supervisor* | Real-time monitoring, anomaly detection, root cause analysis, and remediation. |
+| **Access Agent** | Identity | *Supervisor* | Access request validation, provisioning, certification, and revocation. |
+| **KPI Agent** | BI/Metrics | *Supervisor* | Computing governance metrics, forecasting trends, and generating executive reports. |
+| **Search Agent** | Discovery | *Supervisor* | Indexing assets, semantic search, and cross-catalog federation. |
+| **Insights Agent**| Analytics | *Supervisor* | Self-service business intelligence, scenario simulation, and visualization. |
+| **Evidence Agent**| Research | *Supervisor* | Orchestration of RWE studies, causal inference, and regulatory reporting. |
 
 ---
 

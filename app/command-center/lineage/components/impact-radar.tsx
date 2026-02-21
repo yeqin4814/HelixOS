@@ -1,15 +1,15 @@
 "use client"
 
 import { Badge } from "@/components/ui/badge"
-import { Radar, Clock } from "lucide-react"
+import { Radar, AlertTriangle } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { type ImpactEvent } from "../lineage-data"
+import { type BlastRadiusScenario } from "../lineage-data"
 
 interface ImpactRadarProps {
-    events: ImpactEvent[]
+    scenarios: BlastRadiusScenario[]
 }
 
-export function ImpactRadar({ events }: ImpactRadarProps) {
+export function ImpactRadar({ scenarios }: ImpactRadarProps) {
     return (
         <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
             <div className="flex items-center justify-between p-4 border-b border-border">
@@ -18,39 +18,37 @@ export function ImpactRadar({ events }: ImpactRadarProps) {
                         <Radar className="h-4 w-4 text-red-600" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold font-heading">Impact Radar</h3>
-                        <p className="text-[10px] text-muted-foreground">Upstream change events → downstream blast radius</p>
+                        <h3 className="text-sm font-bold font-heading">Cross-Domain Blast Radius</h3>
+                        <p className="text-[10px] text-muted-foreground">Executive view: Impact across domains & ROI</p>
                     </div>
                 </div>
                 <Badge variant="outline" className="text-[10px] border-red-500/20 text-red-600 bg-red-500/5">
-                    {events.length} Active
+                    {scenarios.length} Critical Impacts
                 </Badge>
             </div>
             <div className="divide-y divide-border">
-                {events.map((event) => (
-                    <div key={event.id} className="p-4 hover:bg-muted/30 transition-colors group cursor-pointer">
+                {scenarios.map((scenario) => (
+                    <div key={scenario.sourceNodeId} className="p-4 hover:bg-muted/30 transition-colors group cursor-pointer flex flex-col gap-3">
                         <div className="flex items-start justify-between gap-4">
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-[10px] font-mono text-muted-foreground">{event.id}</span>
-                                    <SeverityBadge severity={event.severity} />
-                                    <StatusBadge status={event.status} />
+                                    <span className="text-[10px] font-mono font-bold text-red-600 bg-red-50 px-1.5 py-0.5 rounded border border-red-100 uppercase">SYSTEMIC RISK</span>
                                 </div>
-                                <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                                    {event.event}
-                                </p>
-                                <p className="text-[11px] text-muted-foreground mt-0.5">
-                                    Source: {event.source}
+                                <p className="text-sm text-foreground mt-2 leading-relaxed">
+                                    {scenario.summary}
                                 </p>
                             </div>
-                            <div className="flex items-center gap-4 shrink-0">
-                                <MetricCell value={event.affectedAssets} label="Assets" />
-                                <MetricCell value={event.affectedModels} label="Models" />
-                                <div className="flex items-center gap-1 text-muted-foreground">
-                                    <Clock className="h-3 w-3" />
-                                    <span className="text-[10px]">{event.timestamp}</span>
-                                </div>
+                            <div className="flex items-center gap-6 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <MetricCell value={scenario.impactMetrics.financialRisk} label="Capital at Risk" highlight={true} />
+                                <MetricCell value={scenario.impactMetrics.modelsOffline.toString()} label="Models Offline" />
+                                <MetricCell value={scenario.impactMetrics.policiesViolated.toString()} label="Policies Violated" />
                             </div>
+                        </div>
+                        <div className="flex justify-start">
+                            <button className="text-[10px] font-bold uppercase tracking-wider text-amber-600 flex items-center gap-1.5 hover:text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 transition-colors">
+                                <AlertTriangle className="h-3 w-3" />
+                                Escalate to Operations
+                            </button>
                         </div>
                     </div>
                 ))}
@@ -61,43 +59,11 @@ export function ImpactRadar({ events }: ImpactRadarProps) {
 
 /* ─── Small, focused sub-components ─── */
 
-function SeverityBadge({ severity }: { severity: ImpactEvent["severity"] }) {
-    return (
-        <Badge
-            variant="outline"
-            className={cn(
-                "text-[9px] uppercase tracking-wider",
-                severity === "critical" && "border-red-500/30 text-red-600 bg-red-500/5",
-                severity === "high" && "border-amber-500/30 text-amber-600 bg-amber-500/5",
-                severity === "medium" && "border-blue-500/30 text-blue-600 bg-blue-500/5",
-            )}
-        >
-            {severity}
-        </Badge>
-    )
-}
-
-function StatusBadge({ status }: { status: ImpactEvent["status"] }) {
-    return (
-        <Badge
-            variant="outline"
-            className={cn(
-                "text-[9px] uppercase tracking-wider",
-                status === "action-required" && "border-red-500/30 text-red-600 bg-red-500/5 animate-pulse",
-                status === "investigating" && "border-amber-500/30 text-amber-600 bg-amber-500/5",
-                status === "mitigated" && "border-emerald-500/30 text-emerald-600 bg-emerald-500/5",
-            )}
-        >
-            {status}
-        </Badge>
-    )
-}
-
-function MetricCell({ value, label }: { value: number; label: string }) {
+function MetricCell({ value, label, highlight = false }: { value: string; label: string; highlight?: boolean }) {
     return (
         <div className="text-center">
-            <p className="text-lg font-black font-heading text-foreground">{value}</p>
-            <p className="text-[9px] text-muted-foreground uppercase tracking-wider">{label}</p>
+            <p className={cn("text-lg font-black font-heading", highlight ? "text-red-600" : "text-slate-700")}>{value}</p>
+            <p className="text-[9px] text-muted-foreground uppercase tracking-wider px-2">{label}</p>
         </div>
     )
 }

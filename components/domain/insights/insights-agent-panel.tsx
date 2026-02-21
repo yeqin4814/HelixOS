@@ -100,7 +100,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                        placeholder="Refine your question or parameters..."
+                        placeholder="Refine your question or parameters…"
                         className="w-full h-10 pl-4 pr-12 rounded-full border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-sm"
                     />
                     <Button

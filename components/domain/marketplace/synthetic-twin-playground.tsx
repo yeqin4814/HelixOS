@@ -109,7 +109,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
         return (
             <div className="flex flex-col items-center justify-center p-20 text-center bg-card border border-border rounded-xl shadow-sm">
                 <Loader2 className="h-12 w-12 text-primary animate-spin mb-6" />
-                <h3 className="text-xl font-bold font-heading mb-2">Synthesizing Dataset...</h3>
+                <h3 className="text-xl font-bold font-heading mb-2">Synthesizing Dataset…</h3>
                 <p className="text-sm text-muted-foreground max-w-sm mb-6 h-5">{statusText}</p>
                 <div className="w-full max-w-md">
                     <Progress value={progress} className="h-2" />

@@ -4,11 +4,13 @@ import React, { useMemo } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { PolicyCard } from "@/components/domain/policies/policy-card"
 import { MOCK_POLICIES } from "@/lib/domain/policies/mock"
-import { ShieldCheck, Filter, Download, X } from "lucide-react"
+import { ShieldCheck, Filter, Download, X, Plus } from "lucide-react"
+import { useToast } from "@/components/ui/toast"
 
 export default function PoliciesPage() {
     const searchParams = useSearchParams()
     const router = useRouter()
+    const { showToast } = useToast()
 
     // Get filter values from URL
     const activeCategory = searchParams.get("category")
@@ -56,11 +58,25 @@ export default function PoliciesPage() {
                             Clear Filters
                         </button>
                     )}
-                    <button className="h-9 px-4 rounded-md border border-border bg-card text-xs font-semibold flex items-center gap-2 hover:bg-accent transition-all active:scale-95">
+                    <button
+                        onClick={() => showToast({
+                            title: "Organization Sort",
+                            description: "Policy sorting updated to 'Newest First'.",
+                            type: "info"
+                        })}
+                        className="h-9 px-4 rounded-md border border-border bg-card text-xs font-semibold flex items-center gap-2 hover:bg-accent transition-all active:scale-95"
+                    >
                         <Filter className="h-3.5 w-3.5" />
                         Sort: Newest
                     </button>
-                    <button className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-primary/90 transition-all active:scale-95">
+                    <button
+                        onClick={() => showToast({
+                            title: "Audit Export",
+                            description: "Generating Immutable Policy Audit Log (PDF). Your download will start shortly.",
+                            type: "success"
+                        })}
+                        className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-primary/90 transition-all active:scale-95"
+                    >
                         <Download className="h-3.5 w-3.5" />
                         Export Audit Log
                     </button>
@@ -109,7 +125,14 @@ export default function PoliciesPage() {
 
                 {/* Add New Placeholder only when not filtered */}
                 {!activeCategory && !activeStatus && !searchQuery && (
-                    <button className="flex flex-col items-center justify-center p-8 rounded-xl border-2 border-dashed border-border bg-card/30 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all group min-h-[180px]">
+                    <button
+                        onClick={() => showToast({
+                            title: "Policy Workbench",
+                            description: "Opening Policy Proposal wizard...",
+                            type: "info"
+                        })}
+                        className="flex flex-col items-center justify-center p-8 rounded-xl border-2 border-dashed border-border bg-card/30 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all group min-h-[180px]"
+                    >
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">
                             <Plus className="h-5 w-5" />
                         </div>
@@ -118,14 +141,6 @@ export default function PoliciesPage() {
                 )}
             </div>
         </div>
-    )
-}
-
-function Plus({ className }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-            <path d="M5 12h14" /><path d="M12 5v14" />
-        </svg>
     )
 }
 

@@ -17,6 +17,7 @@ import {
     schemaCheckTool,
     validationRuleTool,
 } from './tools';
+import { watchmanOrchestrator } from './watchman-orchestrator';
 
 export const watchmanAgent = new Agent({
     name: 'The Watchman',
@@ -31,6 +32,12 @@ Report any issues clearly with severity levels.`,
     model: fastModel,
     tools: [freshnessCheckTool, volumeCheckTool, schemaCheckTool],
 });
+
+/**
+ * Microsoft Agent Framework (RC) Refactored Watchman
+ * Transition Version: v0.6.0
+ */
+export const watchmanFrameworkAgent = watchmanOrchestrator;
 
 export const auditorAgent = new Agent({
     name: 'The Auditor',

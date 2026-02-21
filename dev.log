@@ -1,0 +1,594 @@
+
+> unified-cdo-os@0.5.5 dev
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.86.24:3000
+- Environments: .env.local
+
+✓ Starting...
+✓ Ready in 2.7s
+ GET /future 200 in 3.4s (compile: 3.0s, render: 364ms)
+ GET /mission-control 200 in 2.5s (compile: 2.0s, render: 516ms)
+ GET /triage-hub 200 in 2.6s (compile: 2.2s, render: 447ms)
+ GET /future 200 in 103ms (compile: 6ms, render: 97ms)
+ GET /marketplace/datasets 200 in 364ms (compile: 273ms, render: 91ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ HEAD / 200 in 540ms (compile: 269ms, render: 271ms)
+ POST /future 200 in 6.9s (compile: 123ms, render: 6.8s)
+ POST /future 200 in 1991ms (compile: 106ms, render: 1885ms)
+ POST /future 200 in 1237ms (compile: 85ms, render: 1152ms)
+ POST /future 200 in 434ms (compile: 60ms, render: 374ms)
+ POST /future 200 in 501ms (compile: 229ms, render: 272ms)
+ POST /future 200 in 124ms (compile: 30ms, render: 94ms)
+ POST /future 200 in 130ms (compile: 55ms, render: 75ms)
+ POST /future 200 in 126ms (compile: 12ms, render: 115ms)
+ POST /triage-hub 200 in 152ms (compile: 26ms, render: 126ms)
+ POST /triage-hub 200 in 73ms (compile: 14ms, render: 60ms)
+ POST /triage-hub 200 in 130ms (compile: 6ms, render: 124ms)
+ POST /mission-control 200 in 136ms (compile: 48ms, render: 87ms)
+ POST /triage-hub 200 in 67ms (compile: 9ms, render: 58ms)
+ POST /mission-control 200 in 57ms (compile: 4ms, render: 53ms)
+ POST /mission-control 200 in 69ms (compile: 13ms, render: 56ms)
+ POST /mission-control 200 in 74ms (compile: 9ms, render: 64ms)
+ GET /api/auth/get-session 200 in 12.8s (compile: 12.5s, render: 323ms)
+ GET /api/auth/get-session 200 in 71ms (compile: 19ms, render: 52ms)
+ GET /api/auth/get-session 200 in 47ms (compile: 10ms, render: 37ms)
+ GET /api/auth/get-session 200 in 27ms (compile: 18ms, render: 9ms)
+ GET /api/auth/get-session 200 in 246ms (compile: 125ms, render: 121ms)
+ POST /marketplace/datasets 200 in 302ms (compile: 38ms, render: 264ms)
+ POST /marketplace/datasets 200 in 135ms (compile: 33ms, render: 101ms)
+ POST /marketplace/datasets 200 in 134ms (compile: 26ms, render: 109ms)
+ POST /marketplace/datasets 200 in 102ms (compile: 34ms, render: 67ms)
+ GET / 200 in 116ms (compile: 51ms, render: 65ms)
+ GET / 200 in 39ms (compile: 9ms, render: 31ms)
+ GET / 200 in 129ms (compile: 16ms, render: 113ms)
+ GET /api/auth/get-session 200 in 311ms (compile: 294ms, render: 16ms)
+ POST / 200 in 724ms (compile: 47ms, render: 677ms)
+ GET /marketplace 200 in 1333ms (compile: 763ms, render: 570ms)
+[2m2026-02-21T17:53:32.376Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 224ms (compile: 10ms, render: 215ms)
+ POST / 200 in 436ms (compile: 27ms, render: 409ms)
+ GET /triage-hub 200 in 418ms (compile: 10ms, render: 408ms)
+ GET /command-center 200 in 752ms (compile: 379ms, render: 373ms)
+ POST / 200 in 141ms (compile: 31ms, render: 110ms)
+ GET /api/auth/get-session 200 in 50ms (compile: 7ms, render: 43ms)
+ POST /triage-hub 200 in 339ms (compile: 28ms, render: 311ms)
+ POST /marketplace 200 in 143ms (compile: 17ms, render: 126ms)
+ POST /marketplace 200 in 361ms (compile: 18ms, render: 343ms)
+ POST /marketplace 200 in 308ms (compile: 52ms, render: 255ms)
+[2m2026-02-21T17:53:34.294Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 586ms (compile: 6ms, render: 580ms)
+ POST /marketplace 200 in 741ms (compile: 594ms, render: 147ms)
+ GET /lineage 200 in 1963ms (compile: 1460ms, render: 503ms)
+ GET /marketplace/datasets 200 in 227ms (compile: 72ms, render: 154ms)
+ GET /api/auth/get-session 200 in 84ms (compile: 54ms, render: 30ms)
+ POST /lineage 200 in 841ms (compile: 267ms, render: 574ms)
+ POST /marketplace/datasets 200 in 854ms (compile: 317ms, render: 537ms)
+ GET /api/auth/get-session 200 in 360ms (compile: 170ms, render: 190ms)
+ POST /lineage 200 in 384ms (compile: 28ms, render: 357ms)
+ POST /marketplace/datasets 200 in 630ms (compile: 275ms, render: 355ms)
+ POST /lineage 200 in 247ms (compile: 21ms, render: 227ms)
+ POST /lineage 200 in 270ms (compile: 19ms, render: 251ms)
+ POST /marketplace/datasets 200 in 388ms (compile: 216ms, render: 172ms)
+ POST /marketplace/datasets 200 in 173ms (compile: 53ms, render: 120ms)
+ GET /marketplace/datasets/3 200 in 1605ms (compile: 1294ms, render: 311ms)
+ GET /api/auth/get-session 200 in 24ms (compile: 11ms, render: 13ms)
+ POST /marketplace/datasets/3 200 in 101ms (compile: 14ms, render: 86ms)
+ POST /marketplace/datasets/3 200 in 151ms (compile: 7ms, render: 144ms)
+ POST /marketplace/datasets/3 200 in 1623ms (compile: 157ms, render: 1467ms)
+ POST /marketplace/datasets/3 200 in 379ms (compile: 123ms, render: 256ms)
+[SERVER ACTION] Processing request: 3
+ GET / 200 in 202ms (compile: 30ms, render: 172ms)
+ GET /api/auth/get-session 200 in 323ms (compile: 311ms, render: 12ms)
+ POST / 200 in 495ms (compile: 90ms, render: 404ms)
+ GET /command-center 200 in 280ms (compile: 27ms, render: 253ms)
+ POST / 200 in 226ms (compile: 11ms, render: 215ms)
+[2m2026-02-21T17:53:44.806Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 275ms (compile: 4ms, render: 271ms)
+ POST /command-center 200 in 657ms (compile: 44ms, render: 613ms)
+ GET /triage-hub 200 in 638ms (compile: 51ms, render: 587ms)
+ POST / 200 in 849ms (compile: 74ms, render: 774ms)
+ GET /observability 200 in 1183ms (compile: 367ms, render: 816ms)
+ GET /api/auth/get-session 200 in 40ms (compile: 12ms, render: 28ms)
+ POST /observability 200 in 172ms (compile: 46ms, render: 126ms)
+ POST /observability 200 in 482ms (compile: 80ms, render: 402ms)
+ POST /marketplace/datasets/3 200 in 5.3s (compile: 21ms, render: 5.3s)
+ POST /observability 200 in 333ms (compile: 104ms, render: 228ms)
+ POST /observability 200 in 82ms (compile: 4ms, render: 78ms)
+ GET /command-center/lineage 200 in 1236ms (compile: 622ms, render: 614ms)
+ GET /api/auth/get-session 200 in 84ms (compile: 37ms, render: 48ms)
+ POST /command-center/lineage 200 in 322ms (compile: 34ms, render: 288ms)
+ POST /command-center/lineage 200 in 522ms (compile: 34ms, render: 488ms)
+ POST /command-center/lineage 200 in 359ms (compile: 235ms, render: 124ms)
+ POST /command-center/lineage 200 in 63ms (compile: 5ms, render: 57ms)
+ GET /command-center/lineage 200 in 253ms (compile: 6ms, render: 248ms)
+ GET /command-center/lineage 200 in 257ms (compile: 145ms, render: 112ms)
+ GET /api/auth/get-session 200 in 35ms (compile: 15ms, render: 21ms)
+ GET /api/auth/get-session 200 in 30ms (compile: 22ms, render: 9ms)
+ POST /command-center/lineage 200 in 260ms (compile: 36ms, render: 224ms)
+ POST /command-center/lineage 200 in 133ms (compile: 6ms, render: 127ms)
+ POST /command-center/lineage 200 in 447ms (compile: 15ms, render: 432ms)
+ POST /command-center/lineage 200 in 197ms (compile: 47ms, render: 149ms)
+ POST /command-center/lineage 200 in 153ms (compile: 29ms, render: 124ms)
+ POST /command-center/lineage 200 in 151ms (compile: 19ms, render: 132ms)
+ POST /command-center/lineage 200 in 77ms (compile: 12ms, render: 64ms)
+ POST /command-center/lineage 200 in 87ms (compile: 10ms, render: 78ms)
+ GET /command-center/lineage 200 in 331ms (compile: 68ms, render: 264ms)
+ GET / 200 in 123ms (compile: 16ms, render: 108ms)
+ GET /api/auth/get-session 200 in 97ms (compile: 71ms, render: 26ms)
+ GET /api/auth/get-session 200 in 17ms (compile: 11ms, render: 6ms)
+ POST /command-center/lineage 200 in 514ms (compile: 17ms, render: 497ms)
+ POST / 200 in 515ms (compile: 102ms, render: 413ms)
+[2m2026-02-21T17:53:58.176Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 542ms (compile: 190ms, render: 352ms)
+ GET /command-center 200 in 1383ms (compile: 133ms, render: 1251ms)
+ POST / 200 in 2.5s (compile: 136ms, render: 2.3s)
+ POST /command-center/lineage 200 in 2.5s (compile: 90ms, render: 2.4s)
+ GET /triage-hub 200 in 3.5s (compile: 32ms, render: 3.5s)
+ POST / 200 in 109ms (compile: 38ms, render: 71ms)
+ POST / 200 in 2.6s (compile: 255ms, render: 2.4s)
+ POST /command-center/lineage 200 in 1175ms (compile: 520ms, render: 656ms)
+ GET /triage-hub 200 in 1619ms (compile: 301ms, render: 1317ms)
+ POST /command-center/lineage 200 in 299ms (compile: 39ms, render: 259ms)
+ GET /api/auth/get-session 200 in 125ms (compile: 14ms, render: 111ms)
+ POST /triage-hub 200 in 232ms (compile: 31ms, render: 201ms)
+ POST /triage-hub 200 in 136ms (compile: 8ms, render: 129ms)
+ POST /triage-hub 200 in 157ms (compile: 14ms, render: 144ms)
+ POST /triage-hub 200 in 120ms (compile: 18ms, render: 101ms)
+ GET /command-center 200 in 212ms (compile: 107ms, render: 105ms)
+ GET /command-center 200 in 218ms (compile: 41ms, render: 177ms)
+ GET /api/auth/get-session 200 in 79ms (compile: 20ms, render: 60ms)
+ POST /command-center 200 in 478ms (compile: 4ms, render: 473ms)
+ POST /command-center 200 in 101ms (compile: 13ms, render: 88ms)
+ POST /command-center 200 in 62ms (compile: 7ms, render: 55ms)
+ POST /command-center 200 in 59ms (compile: 4ms, render: 55ms)
+ GET /telemetry 200 in 1092ms (compile: 932ms, render: 160ms)
+✓ Compiled in 4.1s
+✓ Compiled in 618ms
+✓ Compiled in 687ms
+ GET /api/auth/get-session 200 in 1111ms (compile: 698ms, render: 413ms)
+ GET /triage-hub 200 in 1589ms (compile: 1158ms, render: 431ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 168ms (compile: 14ms, render: 154ms)
+ POST /triage-hub 200 in 605ms (compile: 44ms, render: 561ms)
+ POST /triage-hub 200 in 95ms (compile: 9ms, render: 86ms)
+ POST /triage-hub 200 in 58ms (compile: 4ms, render: 54ms)
+ POST /triage-hub 200 in 63ms (compile: 5ms, render: 57ms)
+ GET /command-center 200 in 200ms (compile: 176ms, render: 24ms)
+○ Compiling /policies ...
+⨯ ./app/policies/page.tsx:147:10
+Ecmascript file had an error
+[0m [90m 145 |[39m }
+ [90m 146 |[39m
+[31m[1m>[22m[39m[90m 147 |[39m [36mfunction[39m [33mPlus[39m({ className }[33m:[39m { className[33m?[39m[33m:[39m string }) {
+ [90m     |[39m          [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 148 |[39m     [36mreturn[39m (
+ [90m 149 |[39m         [33m<[39m[33msvg[39m xmlns[33m=[39m[32m"http://www.w3.org/2000/svg"[39m width[33m=[39m[32m"24"[39m height[33m=[39m[32m"24"[39m viewBox[33m=[39m[32m"0 0 24 24"[39m fill[33m=[39m[32m"none"[39m stroke[33m=[39m[32m"currentColor"[39m strokeWidth[33m=[39m[32m"2"[39m strokeLinecap[33m=[39m[32m"round"[39m strokeLinejoin[33m=[39m[32m"round"[39m className[33m=[39m{className}[33m>[39m
+ [90m 150 |[39m             [33m<[39m[33mpath[39m d[33m=[39m[32m"M5 12h14"[39m [35m/><path d="M12 5v14" /[39m[33m>[39m[0m
+
+the name `Plus` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/policies/page.tsx [Client Component Browser]
+    ./app/policies/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/policies/page.tsx [Client Component SSR]
+    ./app/policies/page.tsx [Server Component]
+
+
+ GET /policies 500 in 5.5s (compile: 5.3s, render: 243ms)
+⨯ ./app/policies/page.tsx:147:10
+Ecmascript file had an error
+[0m [90m 145 |[39m }
+ [90m 146 |[39m
+[31m[1m>[22m[39m[90m 147 |[39m [36mfunction[39m [33mPlus[39m({ className }[33m:[39m { className[33m?[39m[33m:[39m string }) {
+ [90m     |[39m          [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 148 |[39m     [36mreturn[39m (
+ [90m 149 |[39m         [33m<[39m[33msvg[39m xmlns[33m=[39m[32m"http://www.w3.org/2000/svg"[39m width[33m=[39m[32m"24"[39m height[33m=[39m[32m"24"[39m viewBox[33m=[39m[32m"0 0 24 24"[39m fill[33m=[39m[32m"none"[39m stroke[33m=[39m[32m"currentColor"[39m strokeWidth[33m=[39m[32m"2"[39m strokeLinecap[33m=[39m[32m"round"[39m strokeLinejoin[33m=[39m[32m"round"[39m className[33m=[39m{className}[33m>[39m
+ [90m 150 |[39m             [33m<[39m[33mpath[39m d[33m=[39m[32m"M5 12h14"[39m [35m/><path d="M12 5v14" /[39m[33m>[39m[0m
+
+the name `Plus` is defined multiple times
+
+Import traces:
+  Client Component Browser:
+    ./app/policies/page.tsx [Client Component Browser]
+    ./app/policies/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/policies/page.tsx [Client Component SSR]
+    ./app/policies/page.tsx [Server Component]
+
+
+ GET /policies 500 in 63ms (compile: 47ms, render: 16ms)
+✓ Compiled in 1420ms
+ GET /marketplace/datasets 200 in 6.1s (compile: 1602ms, render: 4.5s)
+ GET /telemetry 200 in 4.1s (compile: 1681ms, render: 2.4s)
+ GET /future 200 in 3.0s (compile: 1180ms, render: 1851ms)
+ GET /mission-control 200 in 2.2s (compile: 1674ms, render: 504ms)
+ GET /policies 200 in 6.1s (compile: 2.4s, render: 3.7s)
+ GET /api/auth/get-session 200 in 613ms (compile: 141ms, render: 472ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /policies 200 in 2.2s (compile: 41ms, render: 2.1s)
+ POST /policies 200 in 372ms (compile: 95ms, render: 277ms)
+ POST /policies 200 in 178ms (compile: 35ms, render: 143ms)
+ POST /policies 200 in 203ms (compile: 52ms, render: 151ms)
+ GET / 200 in 3.4s (compile: 2.7s, render: 688ms)
+ GET / 200 in 48ms (compile: 11ms, render: 37ms)
+ GET /marketplace/products 200 in 1345ms (compile: 1134ms, render: 211ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /marketplace/products 200 in 401ms (compile: 32ms, render: 369ms)
+ GET /marketplace/products 200 in 743ms (compile: 7ms, render: 735ms)
+ GET /api/auth/get-session 200 in 63ms (compile: 46ms, render: 17ms)
+ POST /marketplace/products 200 in 114ms (compile: 18ms, render: 96ms)
+ POST /marketplace/products 200 in 127ms (compile: 14ms, render: 113ms)
+ POST /marketplace/products 200 in 110ms (compile: 19ms, render: 91ms)
+ POST /marketplace/products 200 in 79ms (compile: 16ms, render: 63ms)
+ POST /marketplace/products 200 in 105ms (compile: 4ms, render: 100ms)
+[SERVER ACTION] Processing request: 1
+ POST /marketplace/products 200 in 5.1s (compile: 18ms, render: 5.0s)
+✓ Compiled in 1443ms
+✓ Compiled in 8.8s
+ GET /mission-control 200 in 7.5s (compile: 3.8s, render: 3.7s)
+ GET /future 200 in 7.5s (compile: 5.8s, render: 1733ms)
+ GET /policies 200 in 7.6s (compile: 6.3s, render: 1275ms)
+ GET /telemetry 200 in 7.9s (compile: 5.3s, render: 2.6s)
+ GET /marketplace/datasets 200 in 8.1s (compile: 6.8s, render: 1230ms)
+ GET /mission-control 200 in 1614ms (compile: 273ms, render: 1341ms)
+ GET /telemetry 200 in 1633ms (compile: 100ms, render: 1533ms)
+ GET /marketplace/datasets 200 in 1676ms (compile: 279ms, render: 1397ms)
+ GET /policies 200 in 1237ms (compile: 160ms, render: 1078ms)
+ GET /future 200 in 1250ms (compile: 107ms, render: 1143ms)
+ GET /mission-control 200 in 1434ms (compile: 170ms, render: 1265ms)
+ GET /telemetry 200 in 2.1s (compile: 252ms, render: 1879ms)
+ GET /marketplace/datasets 200 in 2.2s (compile: 246ms, render: 1952ms)
+ GET /marketplace/datasets 200 in 1968ms (compile: 254ms, render: 1714ms)
+ GET /marketplace/datasets 200 in 1940ms (compile: 229ms, render: 1711ms)
+ GET /future 200 in 1477ms (compile: 331ms, render: 1146ms)
+ GET /policies 200 in 1482ms (compile: 149ms, render: 1333ms)
+ GET /mission-control 200 in 1436ms (compile: 215ms, render: 1221ms)
+ GET /telemetry 200 in 1825ms (compile: 182ms, render: 1643ms)
+ GET /marketplace/datasets 200 in 1924ms (compile: 514ms, render: 1410ms)
+ GET /policies 200 in 2.6s (compile: 430ms, render: 2.2s)
+ GET /marketplace/datasets 200 in 2.6s (compile: 151ms, render: 2.5s)
+ GET /telemetry 200 in 2.6s (compile: 322ms, render: 2.3s)
+ GET / 200 in 4.6s (compile: 3.2s, render: 1458ms)
+ GET /marketplace/datasets 200 in 6.4s (compile: 162ms, render: 6.2s)
+ GET /mission-control 200 in 5.8s (compile: 150ms, render: 5.7s)
+ GET /future 200 in 5.9s (compile: 318ms, render: 5.5s)
+ GET /telemetry 200 in 5.8s (compile: 485ms, render: 5.3s)
+ GET /policies 200 in 5.0s (compile: 77ms, render: 5.0s)
+ GET /marketplace/datasets 200 in 5.8s (compile: 686ms, render: 5.2s)
+ GET /marketplace/datasets 200 in 4.8s (compile: 132ms, render: 4.7s)
+ GET /marketplace/datasets 200 in 4.5s (compile: 70ms, render: 4.5s)
+ GET / 200 in 1674ms (compile: 977ms, render: 697ms)
+ GET /mission-control 200 in 3.0s (compile: 1025ms, render: 1929ms)
+ GET /future 200 in 2.9s (compile: 1527ms, render: 1396ms)
+ GET /marketplace/datasets 200 in 3.0s (compile: 1340ms, render: 1620ms)
+ GET /policies 200 in 2.8s (compile: 1067ms, render: 1759ms)
+ GET /telemetry 200 in 2.9s (compile: 1126ms, render: 1803ms)
+ GET /mission-control 200 in 1454ms (compile: 55ms, render: 1399ms)
+ GET /policies 200 in 1447ms (compile: 234ms, render: 1212ms)
+ GET /marketplace/datasets 200 in 1457ms (compile: 348ms, render: 1109ms)
+ GET /future 200 in 2.2s (compile: 854ms, render: 1324ms)
+ GET /mission-control 200 in 2.3s (compile: 555ms, render: 1700ms)
+ GET /policies 200 in 2.3s (compile: 1374ms, render: 897ms)
+ GET /telemetry 200 in 2.4s (compile: 1001ms, render: 1389ms)
+ GET /marketplace/datasets 200 in 2.7s (compile: 1414ms, render: 1309ms)
+ GET /future 200 in 1077ms (compile: 243ms, render: 834ms)
+ GET /mission-control 200 in 1131ms (compile: 85ms, render: 1046ms)
+ GET /telemetry 200 in 389ms (compile: 140ms, render: 249ms)
+ GET /mission-control 200 in 1453ms (compile: 479ms, render: 974ms)
+ GET /future 200 in 1509ms (compile: 583ms, render: 926ms)
+ GET /policies 200 in 1527ms (compile: 74ms, render: 1452ms)
+ GET /telemetry 200 in 1513ms (compile: 149ms, render: 1363ms)
+ GET /policies 200 in 2.6s (compile: 363ms, render: 2.3s)
+ GET /telemetry 200 in 2.7s (compile: 43ms, render: 2.6s)
+ GET /mission-control 200 in 2.1s (compile: 48ms, render: 2.0s)
+ GET /future 200 in 888ms (compile: 94ms, render: 793ms)
+ GET /telemetry 200 in 1252ms (compile: 276ms, render: 976ms)
+ GET /policies 200 in 1221ms (compile: 416ms, render: 805ms)
+ GET /mission-control 200 in 913ms (compile: 91ms, render: 821ms)
+ GET /future 200 in 886ms (compile: 408ms, render: 478ms)
+ GET /telemetry 200 in 885ms (compile: 186ms, render: 699ms)
+✓ Finished writing to filesystem cache in 30.3s
+ GET /mission-control 200 in 463ms (compile: 122ms, render: 341ms)
+ GET /policies 200 in 603ms (compile: 23ms, render: 580ms)
+ GET /telemetry 200 in 605ms (compile: 182ms, render: 423ms)
+ GET /future 200 in 655ms (compile: 57ms, render: 597ms)
+ GET /policies 200 in 635ms (compile: 189ms, render: 446ms)
+ GET /mission-control 200 in 376ms (compile: 29ms, render: 346ms)
+ GET /future 200 in 446ms (compile: 71ms, render: 375ms)
+ GET /policies 200 in 341ms (compile: 34ms, render: 308ms)
+ GET /future 200 in 225ms (compile: 27ms, render: 198ms)
+ GET /future 200 in 122ms (compile: 26ms, render: 95ms)
+ GET /marketplace/products 200 in 13.9s (compile: 11.6s, render: 2.3s)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 623ms (compile: 116ms, render: 507ms)
+ POST /marketplace/products 200 in 4.1s (compile: 295ms, render: 3.8s)
+ GET /marketplace/products 200 in 4.0s (compile: 2.6s, render: 1358ms)
+ GET /api/auth/get-session 200 in 219ms (compile: 154ms, render: 65ms)
+ POST /marketplace/products 200 in 804ms (compile: 531ms, render: 272ms)
+ POST /marketplace/products 200 in 157ms (compile: 50ms, render: 107ms)
+ POST /marketplace/products 200 in 730ms (compile: 88ms, render: 642ms)
+ POST /marketplace/products 200 in 243ms (compile: 128ms, render: 115ms)
+ POST /marketplace/products 200 in 355ms (compile: 56ms, render: 299ms)
+[SERVER ACTION] Processing request: 1
+ POST /marketplace/products 200 in 1813ms (compile: 143ms, render: 1669ms)
+ GET /marketplace/products 200 in 511ms (compile: 148ms, render: 363ms)
+ GET /api/auth/get-session 200 in 575ms (compile: 264ms, render: 310ms)
+ POST /marketplace/products 200 in 1892ms (compile: 119ms, render: 1773ms)
+ POST /marketplace/products 200 in 975ms (compile: 229ms, render: 746ms)
+ GET /marketplace/products 200 in 784ms (compile: 63ms, render: 722ms)
+ GET /api/auth/get-session 200 in 385ms (compile: 167ms, render: 219ms)
+ POST /marketplace/products 200 in 1102ms (compile: 628ms, render: 474ms)
+ POST /marketplace/products 200 in 493ms (compile: 193ms, render: 300ms)
+ POST /marketplace/products 200 in 412ms (compile: 109ms, render: 303ms)
+ POST /marketplace/products 200 in 263ms (compile: 131ms, render: 132ms)
+○ Compiling /command-center/requests ...
+ GET /command-center/requests 200 in 16.3s (compile: 10.8s, render: 5.5s)
+ GET /api/auth/get-session 200 in 401ms (compile: 178ms, render: 223ms)
+ POST /command-center/requests 200 in 1808ms (compile: 230ms, render: 1578ms)
+ POST /command-center/requests 200 in 684ms (compile: 170ms, render: 514ms)
+ POST /command-center/requests 200 in 12.9s (compile: 251ms, render: 12.6s)
+ POST /command-center/requests 200 in 584ms (compile: 230ms, render: 354ms)
+✓ Finished filesystem cache database compaction in 93s
+✓ Finished writing to filesystem cache in 97s
+✓ Finished writing to filesystem cache in 14.0s
+ GET /policies 200 in 1494ms (compile: 517ms, render: 978ms)
+ GET /api/auth/get-session 200 in 417ms (compile: 72ms, render: 345ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /policies 200 in 1464ms (compile: 462ms, render: 1002ms)
+ POST /policies 200 in 207ms (compile: 22ms, render: 185ms)
+ POST /policies 200 in 105ms (compile: 15ms, render: 90ms)
+ POST /policies 200 in 88ms (compile: 15ms, render: 74ms)
+ GET /command-center 200 in 2.1s (compile: 2.1s, render: 91ms)
+[2m2026-02-21T19:08:21.351Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 178ms (compile: 14ms, render: 164ms)
+ GET /triage-hub 200 in 1686ms (compile: 1570ms, render: 116ms)
+ GET /contracts 200 in 3.0s (compile: 2.9s, render: 182ms)
+ GET /lineage 200 in 1371ms (compile: 1206ms, render: 165ms)
+ GET /observability 200 in 1402ms (compile: 1281ms, render: 121ms)
+ GET /telemetry 200 in 197ms (compile: 92ms, render: 105ms)
+✓ Finished filesystem cache database compaction in 10.4s
+ GET /quality 200 in 1051ms (compile: 862ms, render: 189ms)
+ GET /bot-avatar.png 404 in 2.7s (compile: 1313ms, render: 1412ms)
+ GET /marketplace 200 in 2.6s (compile: 1732ms, render: 904ms)
+ GET /ai-model-registry 200 in 2.5s (compile: 2.2s, render: 252ms)
+✓ Finished filesystem cache database compaction in 14.4s
+ GET /quality 200 in 139ms (compile: 71ms, render: 67ms)
+ GET /bot-avatar.png 404 in 138ms (compile: 28ms, render: 109ms)
+ GET /triage-hub 200 in 139ms (compile: 61ms, render: 78ms)
+ GET /contracts 200 in 109ms (compile: 60ms, render: 49ms)
+ GET /lineage 200 in 56ms (compile: 19ms, render: 37ms)
+ GET /observability 200 in 62ms (compile: 13ms, render: 49ms)
+ GET /quality 200 in 58ms (compile: 13ms, render: 45ms)
+ GET /bot-avatar.png 404 in 169ms (compile: 26ms, render: 143ms)
+ GET /marketplace 200 in 94ms (compile: 56ms, render: 39ms)
+ GET /ai-model-registry 200 in 53ms (compile: 17ms, render: 36ms)
+✓ Compiled in 1006ms
+✓ Compiled in 386ms
+ GET / 200 in 6.5s (compile: 4.4s, render: 2.1s)
+ GET / 200 in 239ms (compile: 80ms, render: 159ms)
+ GET / 200 in 1786ms (compile: 318ms, render: 1467ms)
+ GET / 200 in 1779ms (compile: 943ms, render: 837ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 5.2s (compile: 5.0s, render: 208ms)
+ GET /api/auth/get-session 200 in 410ms (compile: 381ms, render: 29ms)
+ POST / 200 in 10.3s (compile: 23ms, render: 10.3s)
+ GET /command-center 200 in 4.9s (compile: 4.2s, render: 742ms)
+ POST / 200 in 10.4s (compile: 4.2s, render: 6.2s)
+ GET /command-center 200 in 5.0s (compile: 4.7s, render: 230ms)
+[2m2026-02-21T19:14:10.230Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 542ms (compile: 37ms, render: 505ms)
+ GET /triage-hub 200 in 4.6s (compile: 2.1s, render: 2.5s)
+⨯ Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET',
+  digest: '1074079976'
+}
+⨯ Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET',
+  digest: '1074079976'
+}
+ GET /triage-hub 200 in 5.5s (compile: 1699ms, render: 3.8s)
+ GET /api/auth/get-session 200 in 246ms (compile: 169ms, render: 77ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /triage-hub 200 in 2.5s (compile: 68ms, render: 2.4s)
+✓ Finished filesystem cache database compaction in 29.1s
+✓ Finished writing to filesystem cache in 27.1s
+ GET / 200 in 1483ms (compile: 493ms, render: 990ms)
+ GET / 200 in 5.5s (compile: 5.1s, render: 434ms)
+ GET /marketplace 200 in 5.7s (compile: 4.0s, render: 1687ms)
+ GET /api/auth/get-session 200 in 35ms (compile: 19ms, render: 17ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+[2m2026-02-21T19:15:07.880Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 1109ms (compile: 49ms, render: 1060ms)
+ POST /marketplace 200 in 2.6s (compile: 11ms, render: 2.6s)
+⨯ Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET',
+  digest: '1074079976'
+}
+ GET /marketplace/datasets 200 in 1888ms (compile: 717ms, render: 1170ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /marketplace/datasets 200 in 1158ms (compile: 120ms, render: 1038ms)
+ GET /api/auth/get-session 200 in 80ms (compile: 52ms, render: 28ms)
+ POST /marketplace/datasets 200 in 96ms (compile: 24ms, render: 72ms)
+ POST /marketplace/datasets 200 in 124ms (compile: 32ms, render: 92ms)
+ POST /marketplace/datasets 200 in 285ms (compile: 35ms, render: 250ms)
+ GET /marketplace/datasets/3 200 in 8.2s (compile: 6.0s, render: 2.2s)
+ GET /api/auth/get-session 200 in 222ms (compile: 104ms, render: 117ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /marketplace/datasets/3 200 in 1259ms (compile: 224ms, render: 1034ms)
+ POST /marketplace/datasets/3 200 in 119ms (compile: 35ms, render: 84ms)
+ POST /marketplace/datasets/3 200 in 181ms (compile: 59ms, render: 122ms)
+ POST /marketplace/datasets/3 200 in 225ms (compile: 15ms, render: 210ms)
+[SERVER ACTION] Processing request: 3
+ POST /marketplace/datasets/3 200 in 429ms (compile: 67ms, render: 363ms)
+✓ Finished filesystem cache database compaction in 19.5s
+✓ Finished writing to filesystem cache in 10.1s
+ GET /ai-model-registry 200 in 5.6s (compile: 3.7s, render: 1906ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 148ms (compile: 63ms, render: 85ms)
+ POST /ai-model-registry 200 in 3.1s (compile: 96ms, render: 3.0s)
+ POST /ai-model-registry 200 in 115ms (compile: 33ms, render: 82ms)
+ POST /ai-model-registry 200 in 83ms (compile: 18ms, render: 65ms)
+ POST /ai-model-registry 200 in 63ms (compile: 11ms, render: 52ms)
+ GET /future 200 in 1211ms (compile: 854ms, render: 357ms)
+ GET /api/auth/get-session 200 in 189ms (compile: 88ms, render: 101ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ POST /future 200 in 669ms (compile: 162ms, render: 507ms)
+ POST /future 200 in 111ms (compile: 52ms, render: 59ms)
+ POST /future 200 in 73ms (compile: 13ms, render: 60ms)
+ POST /future 200 in 69ms (compile: 11ms, render: 57ms)
+ GET /api/auth/get-session 200 in 742ms (compile: 446ms, render: 296ms)
+ POST /api/auth/sign-in/email 200 in 783ms (compile: 43ms, render: 740ms)
+ GET /api/auth/get-session 200 in 49ms (compile: 18ms, render: 31ms)
+[2m2026-02-21T19:18:12.028Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 679ms (compile: 34ms, render: 645ms)
+[2m2026-02-21T19:18:14.609Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 317ms (compile: 86ms, render: 231ms)
+[2m2026-02-21T19:18:17.503Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 194ms (compile: 21ms, render: 173ms)
+✓ Compiled in 26.8s
+[2m2026-02-21T19:20:27.357Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 1410ms (compile: 432ms, render: 978ms)
+ GET /marketplace/datasets 200 in 16.4s (compile: 9.1s, render: 7.3s)
+ GET /ai-model-registry 200 in 16.8s (compile: 12.4s, render: 4.5s)
+✓ Finished writing to filesystem cache in 25.9s
+✓ Finished filesystem cache database compaction in 28.7s
+✓ Finished writing to filesystem cache in 27.9s
+ GET /api/auth/get-session 200 in 1836ms (compile: 735ms, render: 1101ms)
+[2m2026-02-21T19:21:46.056Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 407ms (compile: 100ms, render: 306ms)
+[2m2026-02-21T19:21:49.099Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 1290ms (compile: 91ms, render: 1198ms)
+✓ Compiled in 3.5s
+✓ Compiled in 513ms
+✓ Finished writing to filesystem cache in 13.0s
+ GET /ai-model-registry 200 in 16.0s (compile: 10.4s, render: 5.6s)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 9.2s (compile: 8.9s, render: 219ms)
+ POST /ai-model-registry 200 in 9.8s (compile: 1611ms, render: 8.2s)
+ POST /ai-model-registry 200 in 199ms (compile: 78ms, render: 121ms)
+ POST /ai-model-registry 200 in 123ms (compile: 46ms, render: 78ms)
+ POST /ai-model-registry 200 in 76ms (compile: 14ms, render: 62ms)
+ POST /api/auth/sign-in/email 200 in 395ms (compile: 130ms, render: 265ms)
+ GET /api/auth/get-session 200 in 36ms (compile: 20ms, render: 16ms)
+✓ Finished filesystem cache database compaction in 32.1s
+✓ Finished writing to filesystem cache in 30.2s
+[2m2026-02-21T19:23:57.393Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 2.1s (compile: 115ms, render: 1969ms)
+[2m2026-02-21T19:24:00.818Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 411ms (compile: 132ms, render: 279ms)
+✓ Compiled in 1244ms
+ GET /ai-model-registry 200 in 13.1s (compile: 8.2s, render: 4.9s)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 253ms (compile: 129ms, render: 124ms)
+ POST /ai-model-registry 200 in 1543ms (compile: 52ms, render: 1491ms)
+ POST /ai-model-registry 200 in 119ms (compile: 36ms, render: 83ms)
+ POST /ai-model-registry 200 in 129ms (compile: 20ms, render: 109ms)
+ POST /ai-model-registry 200 in 73ms (compile: 13ms, render: 60ms)
+ GET /triage-hub 200 in 89ms (compile: 47ms, render: 43ms)
+ GET /contracts 200 in 816ms (compile: 616ms, render: 201ms)
+ GET /lineage 200 in 1273ms (compile: 1072ms, render: 201ms)
+ GET /observability 200 in 850ms (compile: 622ms, render: 228ms)
+ GET /telemetry 200 in 672ms (compile: 568ms, render: 104ms)
+ GET /triage-hub 200 in 176ms (compile: 107ms, render: 68ms)
+ POST /api/auth/sign-in/email 200 in 347ms (compile: 94ms, render: 253ms)
+ GET /api/auth/get-session 200 in 20ms (compile: 13ms, render: 7ms)
+[2m2026-02-21T19:26:39.852Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 1278ms (compile: 67ms, render: 1211ms)
+[2m2026-02-21T19:26:42.349Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 369ms (compile: 99ms, render: 270ms)
+ GET /marketplace 200 in 1586ms (compile: 1387ms, render: 199ms)
+○ Compiling /evidence-center ...
+ GET /evidence-center 200 in 5.0s (compile: 4.7s, render: 218ms)
+ GET /insights 200 in 1707ms (compile: 1330ms, render: 377ms)
+✓ Finished filesystem cache database compaction in 14.1s
+✓ Compiled in 10ms
+ POST /api/auth/sign-in/email 200 in 1934ms (compile: 210ms, render: 1724ms)
+[2m2026-02-21T19:28:29.798Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 1472ms (compile: 460ms, render: 1012ms)
+ GET /api/auth/get-session 200 in 3.1s (compile: 2.7s, render: 365ms)
+✓ Finished filesystem cache database compaction in 22.5s
+✓ Compiled in 16ms
+ POST /api/auth/sign-in/email 200 in 3.2s (compile: 1551ms, render: 1680ms)
+ GET /api/auth/get-session 200 in 1238ms (compile: 64ms, render: 1174ms)
+[2m2026-02-21T19:30:18.854Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 3.4s (compile: 90ms, render: 3.3s)
+ GET /triage-hub 200 in 6.3s (compile: 6.1s, render: 212ms)
+[2m2026-02-21T19:30:31.537Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 396ms (compile: 175ms, render: 221ms)
+ GET /marketplace 200 in 3.4s (compile: 3.3s, render: 132ms)
+ POST /api/auth/sign-in/email 200 in 241ms (compile: 38ms, render: 203ms)
+ GET /api/auth/get-session 200 in 29ms (compile: 8ms, render: 21ms)
+ GET /command-center 200 in 1730ms (compile: 1594ms, render: 135ms)
+ GET /policies 200 in 1091ms (compile: 386ms, render: 704ms)
+ GET /quality 200 in 669ms (compile: 455ms, render: 213ms)
+ GET /bot-avatar.png 404 in 2.1s (compile: 605ms, render: 1501ms)
+ GET /marketplace 200 in 179ms (compile: 79ms, render: 100ms)
+ GET /command-center 200 in 115ms (compile: 41ms, render: 74ms)
+[2m2026-02-21T19:31:55.274Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 296ms (compile: 97ms, render: 199ms)
+ GET /triage-hub 200 in 143ms (compile: 94ms, render: 49ms)
+ GET /triage-hub 200 in 1642ms (compile: 288ms, render: 1354ms)
+[DB] Connecting to remote database: libsql://helixdbdev-yeqin4814.aws-us-east-1.turso.io
+ GET /api/auth/get-session 200 in 1626ms (compile: 1567ms, render: 60ms)
+ POST /triage-hub 200 in 1859ms (compile: 27ms, render: 1832ms)
+ POST /triage-hub 200 in 140ms (compile: 51ms, render: 89ms)
+ POST /triage-hub 200 in 90ms (compile: 16ms, render: 74ms)
+ POST /triage-hub 200 in 616ms (compile: 75ms, render: 541ms)
+ POST /api/auth/sign-in/email 200 in 233ms (compile: 39ms, render: 194ms)
+ GET /api/auth/get-session 200 in 15ms (compile: 3ms, render: 12ms)
+ GET /command-center 200 in 280ms (compile: 202ms, render: 78ms)
+[2m2026-02-21T19:49:20.899Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 947ms (compile: 39ms, render: 907ms)
+ GET /marketplace 200 in 63ms (compile: 33ms, render: 29ms)
+ GET /evidence-center 200 in 2.5s (compile: 2.3s, render: 171ms)
+ GET /insights 200 in 387ms (compile: 357ms, render: 30ms)
+ GET /ai-model-registry 200 in 318ms (compile: 294ms, render: 25ms)
+ GET /marketplace 200 in 143ms (compile: 93ms, render: 51ms)
+ GET /evidence-center 200 in 43ms (compile: 20ms, render: 23ms)
+ GET /insights 200 in 45ms (compile: 14ms, render: 31ms)
+ GET /ai-model-registry 200 in 61ms (compile: 25ms, render: 36ms)
+ GET /marketplace 200 in 93ms (compile: 58ms, render: 35ms)
+ GET /evidence-center 200 in 58ms (compile: 23ms, render: 35ms)
+ GET /marketplace 200 in 127ms (compile: 104ms, render: 22ms)
+ GET /evidence-center 200 in 85ms (compile: 56ms, render: 29ms)
+○ Compiling /evidence-center/studies ...
+ GET /evidence-center/studies 200 in 6.0s (compile: 5.6s, render: 342ms)
+ GET /marketplace 200 in 716ms (compile: 400ms, render: 316ms)
+ POST /api/auth/sign-in/email 200 in 1775ms (compile: 100ms, render: 1676ms)
+ GET /api/auth/get-session 200 in 232ms (compile: 80ms, render: 152ms)
+[2m2026-02-21T20:00:39.218Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 962ms (compile: 284ms, render: 678ms)
+ GET /triage-hub 200 in 362ms (compile: 171ms, render: 190ms)
+ GET /api/auth/get-session 200 in 175ms (compile: 41ms, render: 134ms)
+ POST /api/auth/sign-in/email 200 in 958ms (compile: 22ms, render: 936ms)
+ GET /api/auth/get-session 200 in 410ms (compile: 102ms, render: 308ms)
+ GET /command-center 200 in 182ms (compile: 106ms, render: 76ms)
+[2m2026-02-21T20:01:24.568Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'ops@helix.os' }
+ POST /api/auth/sign-in/email 401 in 212ms (compile: 23ms, render: 189ms)
+ GET /triage-hub 200 in 57ms (compile: 22ms, render: 36ms)
+ POST /api/auth/sign-in/email 200 in 654ms (compile: 31ms, render: 623ms)
+ GET /api/auth/get-session 200 in 165ms (compile: 91ms, render: 74ms)
+[2m2026-02-21T20:01:40.951Z[0m [31mERROR[0m [1m[Better Auth]:[0m User not found { email: 'user@helix.os' }
+ POST /api/auth/sign-in/email 401 in 282ms (compile: 82ms, render: 201ms)
+ GET /marketplace 200 in 90ms (compile: 45ms, render: 45ms)
+ GET /marketplace/datasets 200 in 3.0s (compile: 2.9s, render: 132ms)
+ GET /marketplace/products 200 in 1082ms (compile: 985ms, render: 97ms)
+ GET /marketplace/use-cases 200 in 2.9s (compile: 2.7s, render: 227ms)
+ GET /marketplace 200 in 95ms (compile: 45ms, render: 50ms)
+ GET /evidence-center 200 in 191ms (compile: 81ms, render: 109ms)
+ GET /marketplace 200 in 51ms (compile: 18ms, render: 33ms)
+ GET /insights 200 in 129ms (compile: 45ms, render: 84ms)
+ GET /marketplace 200 in 520ms (compile: 22ms, render: 498ms)
+ GET /marketplace/use-cases 200 in 105ms (compile: 38ms, render: 67ms)
+ GET /marketplace/products 200 in 38ms (compile: 19ms, render: 20ms)
+ GET /marketplace 200 in 63ms (compile: 27ms, render: 35ms)

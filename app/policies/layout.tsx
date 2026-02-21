@@ -70,7 +70,7 @@ function PolicyLayoutContent({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <PersonaGuard>
+        <PersonaGuard requiredRole="admin">
             <div className="flex h-full">
                 {/* Faceted Sidebar - Hidden on Codified and Lifecycle views to maximize workspace */}
                 {!hidesSidebar && (
@@ -157,7 +157,7 @@ function PolicyLayoutContent({ children }: { children: React.ReactNode }) {
                                     type="text"
                                     autoComplete="off"
                                     defaultValue={searchParams.get("q") || ""}
-                                    placeholder="Search library..."
+                                    placeholder="Search library…"
                                     className="h-9 w-64 pl-9 pr-4 rounded-full border border-border bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-inner"
                                 />
                             </form>
@@ -181,7 +181,7 @@ export default function PolicyLayout({
     return (
         <Suspense fallback={
             <div className="flex h-full items-center justify-center">
-                <div className="animate-pulse text-muted-foreground">Loading...</div>
+                <div className="animate-pulse text-muted-foreground">Loading…</div>
             </div>
         }>
             <PolicyLayoutContent>{children}</PolicyLayoutContent>

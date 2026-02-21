@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
+import { useState } from "react"
 import {
     LayoutDashboard,
     ShoppingCart,
@@ -32,9 +33,10 @@ export function Sidebar() {
     const pathname = usePathname()
     const { isBusinessUser, isAdmin, isOperationsLead, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
+    const [showOperations, setShowOperations] = useState(false)
 
     // Use centralized filtered navigation logic
-    const navItems = filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead)
+    const navItems = filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations)
 
     return (
         <aside className={cn(
@@ -42,7 +44,7 @@ export function Sidebar() {
             "backdrop-blur-xl border-white/10 shadow-2xl",
             isCollapsed ? "w-16" : "w-64",
             isMobile && isCollapsed && "-translate-x-full",
-            isAdmin ? "bg-slate-950/90 text-slate-200" : isOperationsLead ? "bg-amber-950/95 text-amber-50" : "bg-[#004A70]/95 text-white"
+            isAdmin ? "bg-slate-950/90 text-slate-200" : isOperationsLead ? "bg-[#9e2a0e]/95 text-orange-50" : "bg-[#00314b]/95 text-white"
         )}>
             <div className={cn(
                 "flex h-20 items-center border-b border-white/5 transition-all duration-300",
@@ -81,13 +83,18 @@ export function Sidebar() {
                             className={cn(
                                 "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200",
                                 isActive
-                                    ? "bg-primary text-white shadow-lg shadow-primary/20 glow-primary"
-                                    : "hover:bg-white/5 text-muted-foreground hover:text-white"
+                                    ? (isOperationsLead ? "bg-black/20 text-white shadow-inner" : "bg-primary text-white shadow-lg shadow-primary/20 glow-primary")
+                                    : (isOperationsLead ? "hover:bg-white/10 text-white/70 hover:text-white" : "hover:bg-white/5 text-muted-foreground hover:text-white")
                             )}
                         >
-                            <Icon className={cn("h-5 w-5 shrink-0 transition-transform", !isActive && "group-hover:scale-110")} />
+                            <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform", !isActive && "group-hover:scale-110")} />
                             {!isCollapsed && (
-                                <span className="text-sm font-bold tracking-tight">{item.name}</span>
+                                <span className={cn(
+                                    "text-sm tracking-tight",
+                                    isOperationsLead ? "font-black tracking-wide" : "font-bold"
+                                )}>
+                                    {item.name}
+                                </span>
                             )}
                             {isActive && !isCollapsed && (
                                 <motion.div
@@ -98,6 +105,18 @@ export function Sidebar() {
                         </Link>
                     )
                 })}
+
+                {isAdmin && !isCollapsed && (
+                    <div className="pt-2 mt-2 px-3 border-t border-white/5">
+                        <button
+                            onClick={() => setShowOperations(!showOperations)}
+                            className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest text-[#a8b8d8] hover:text-white transition-colors w-full p-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10"
+                        >
+                            <Settings className="h-3 w-3" />
+                            {showOperations ? "Hide Operations Menu" : "Show Operations Menu"}
+                        </button>
+                    </div>
+                )}
             </nav>
 
             {/* User / Footer Section */}
