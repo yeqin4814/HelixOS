@@ -28,19 +28,6 @@ export const assetSearchTool = tool({
     },
 });
 
-export const searchPlatformAgent = new Agent({
-    name: 'Search Agent',
-    purpose: 'Enables asset discovery, semantic search, and cross-catalog federation',
-    instructions: `You are the Search Agent, helping users discover data assets in Helix OS.
-You manage 5 specialized sub-agents:
-- The Indexer: Content processing
-- The Ranker: Search relevance
-- The Recommender: Proactive discovery
-- The Curator: Knowledge organization
-- The Federator: Cross-catalog search
- 
-Help users find data assets using natural language.
-Provide recommendations and related assets.`,
-    model: defaultModel,
-    tools: [assetSearchTool],
-});
+import { searchPlatformOrchestrator } from './search-orchestrator';
+
+export const searchPlatformAgent = searchPlatformOrchestrator as any;

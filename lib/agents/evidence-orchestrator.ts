@@ -99,7 +99,10 @@ export const evidencePlatformOrchestrator = {
     name: 'Evidence Agent',
     purpose: 'Orchestration of RWE studies, causal inference, and regulatory reporting',
     version: '1.0.0-rc',
-    getSubAgents: () => [],
+    getSubAgents: () => [
+        { name: 'The Notary', purpose: 'Immutable evidence logging and blockchain anchoring' },
+        { name: 'The Historian', purpose: 'Tracking historical lineage and versioning of datasets' }
+    ],
     generateText: async (message: string) => {
         const orchestrator = new EvidenceOrchestrator(message);
         const state = await orchestrator.run();

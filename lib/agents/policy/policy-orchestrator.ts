@@ -4,12 +4,13 @@
 
 import { z } from 'zod';
 import { defaultModel, logger, reasoningModel } from '../voltagent-config';
-import { policySearchTool, policyComplianceTool } from './tools';
+import { sentinelAgent, enforcerAgent, codifierAgent } from './sub-agents';
+import { policySearchTool } from './tools';
 
 export const PolicyPlatformStateSchema = z.object({
     requestId: z.string(),
     request: z.string(),
-    intent: z.enum(['search', 'compliance', 'lifecycle', 'unknown']),
+    intent: z.enum(['search', 'compliance', 'lifecycle', 'enforcement', 'codify', 'unknown']),
     results: z.record(z.string(), z.any()).default({}),
     finalResponse: z.string().optional(),
     telemetry: z.object({
@@ -40,6 +41,8 @@ class PolicyOrchestrator {
             Classify the intent:
             - search: Finding policy documents or definitions
             - compliance: Checking assets against policies or remediation
+            - enforcement: Triggering automated remediation or blocks
+            - codify: Translating natural language policies to rules
             - lifecycle: Policy drafting, approvals, or versions
             
             REQUEST: "${this.state.request}"
@@ -49,7 +52,7 @@ class PolicyOrchestrator {
         try {
             const response = await (reasoningModel as any).call({ prompt });
             const rawIntent = typeof response === 'string' ? response.toLowerCase().trim() : response?.text?.toLowerCase()?.trim();
-            this.state.intent = ['search', 'compliance', 'lifecycle'].includes(rawIntent) ? rawIntent as any : 'unknown';
+            this.state.intent = ['search', 'compliance', 'enforcement', 'codify', 'lifecycle'].includes(rawIntent) ? rawIntent as any : 'unknown';
         } catch (e) {
             this.state.intent = 'unknown';
         }
@@ -62,7 +65,16 @@ class PolicyOrchestrator {
                     this.state.results.search = await (policySearchTool as any).execute({ query: this.state.request });
                     break;
                 case 'compliance':
-                    this.state.results.compliance = await (policyComplianceTool as any).execute({ assetId: "default" });
+                    const sentinelResult = await sentinelAgent.generateText(this.state.request);
+                    this.state.results.sentinel = sentinelResult.state;
+                    break;
+                case 'enforcement':
+                    const enforcerResult = await enforcerAgent.generateText(this.state.request);
+                    this.state.results.enforcer = enforcerResult.state;
+                    break;
+                case 'codify':
+                    const codifierResult = await codifierAgent.generateText(this.state.request);
+                    this.state.results.codifier = codifierResult.state;
                     break;
                 default:
                     this.state.results.general = "Policy handling initiated.";
@@ -77,6 +89,8 @@ class PolicyOrchestrator {
             You are the Policy Agent for Helix OS.
             Synthesize a response for: "${this.state.request}"
             Results: ${JSON.stringify(this.state.results)}
+            
+            Ensure you mention specifically which sub-agent ('The Sentinel', 'The Enforcer', or 'The Codifier') handled the request if applicable.
         `;
         try {
             const response = await (defaultModel as any).call({ prompt });
@@ -99,7 +113,7 @@ export const policyPlatformOrchestrator = {
     name: 'Policy Agent',
     purpose: 'Manages policy lifecycle, compliance monitoring, and automated enforcement',
     version: '1.0.0-rc',
-    getSubAgents: () => [],
+    getSubAgents: () => [sentinelAgent, enforcerAgent, codifierAgent],
     generateText: async (message: string) => {
         const orchestrator = new PolicyOrchestrator(message);
         const state = await orchestrator.run();

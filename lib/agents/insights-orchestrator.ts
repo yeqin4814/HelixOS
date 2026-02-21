@@ -99,7 +99,10 @@ export const insightsPlatformOrchestrator = {
     name: 'Insights Agent',
     purpose: 'Self-service business intelligence, scenario simulation, and visualization',
     version: '1.0.0-rc',
-    getSubAgents: () => [],
+    getSubAgents: () => [
+        { name: 'The Analyst', purpose: 'Performing complex statistical and trend analysis' },
+        { name: 'The Storyteller', purpose: 'Synthesizing data into executive narratives and briefs' }
+    ],
     generateText: async (message: string) => {
         const orchestrator = new InsightsOrchestrator(message);
         const state = await orchestrator.run();

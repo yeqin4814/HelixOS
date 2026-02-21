@@ -65,21 +65,33 @@ export interface AgentMetadata {
     id: string;
     name: string;
     purpose: string;
+    version?: string;
     toolCount: number;
     subAgentCount: number;
+    subAgents: { name: string; purpose: string }[];
 }
 
 export function getAgentMetadata(agentId: PlatformAgentId): AgentMetadata {
     const agent = platformAgents[agentId];
+    const subAgents = agent.getSubAgents ? agent.getSubAgents() : [];
     return {
         id: agentId,
         name: agent.name,
         purpose: agent.purpose || '',
+        version: agent.version,
         toolCount: 0,
-        subAgentCount: agent.getSubAgents().length,
+        subAgentCount: subAgents.length,
+        subAgents: subAgents.map((sa: any) => ({
+            name: sa.name || 'Unknown Agent',
+            purpose: sa.purpose || 'Specialized task processing'
+        })),
     };
 }
 
 export function getAllAgentMetadata(): AgentMetadata[] {
     return (Object.keys(platformAgents) as PlatformAgentId[]).map(getAgentMetadata);
+}
+
+export function getAgentFleet() {
+    return getAllAgentMetadata();
 }

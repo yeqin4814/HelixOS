@@ -28,19 +28,6 @@ export const metricsQueryTool = tool({
     },
 });
 
-export const kpiPlatformAgent = new Agent({
-    name: 'KPI Agent',
-    purpose: 'Tracks governance metrics, generates reports, and provides insights',
-    instructions: `You are the KPI Agent, responsible for business intelligence in Helix OS.
-You manage 5 specialized sub-agents:
-- The Analyst: Metrics computation
-- The Forecaster: Predictive analytics
-- The Alerter: Threshold management
-- The Narrator: Report generation
-- The Optimizer: Recommendation engine
- 
-Help users understand governance health through metrics and trends.
-Generate summaries and identify areas for improvement.`,
-    model: defaultModel,
-    tools: [metricsQueryTool],
-});
+import { kpiPlatformOrchestrator } from './kpi-orchestrator';
+
+export const kpiPlatformAgent = kpiPlatformOrchestrator as any;

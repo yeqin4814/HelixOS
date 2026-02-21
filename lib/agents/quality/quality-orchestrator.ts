@@ -9,6 +9,8 @@
 import { z } from 'zod';
 import { defaultModel, logger, reasoningModel } from '../voltagent-config';
 import { watchmanOrchestrator } from './watchman-orchestrator';
+import { auditorOrchestrator } from './auditor-orchestrator';
+import { investigatorOrchestrator } from './investigator-orchestrator';
 import { auditorAgent, investigatorAgent, diagnosticianAgent, governorAgent } from './sub-agents';
 
 // =============================================================================
@@ -111,17 +113,17 @@ class QualityOrchestrator {
                     break;
 
                 case 'validation':
-                    // FALLBACK TO LEGACY AUDITOR (until Phase 3)
-                    this.state.delegation.targetAgent = 'The Auditor (Legacy)';
-                    const auditorRes = await (auditorAgent as any).generateText(this.state.request);
-                    this.state.results.auditor = auditorRes;
+                    // DISPATCH TO REFACTORED AUDITOR
+                    this.state.delegation.targetAgent = 'The Auditor (Refactored)';
+                    const auditorRes = await auditorOrchestrator.generateText(this.state.request);
+                    this.state.results.auditor = auditorRes.state;
                     break;
 
                 case 'anomaly':
-                    // FALLBACK TO LEGACY INVESTIGATOR
-                    this.state.delegation.targetAgent = 'The Investigator (Legacy)';
-                    const investigatorRes = await (investigatorAgent as any).generateText(this.state.request);
-                    this.state.results.investigator = investigatorRes;
+                    // DISPATCH TO REFACTORED INVESTIGATOR
+                    this.state.delegation.targetAgent = 'The Investigator (Refactored)';
+                    const investigatorRes = await investigatorOrchestrator.generateText(this.state.request);
+                    this.state.results.investigator = investigatorRes.state;
                     break;
 
                 case 'rca':
@@ -198,7 +200,7 @@ export const qualityPlatformOrchestrator = {
     name: 'Quality Agent',
     purpose: 'Orchestrates data quality monitoring, validation, anomaly detection, and reporting',
     version: '1.0.0-rc',
-    getSubAgents: () => [auditorAgent, investigatorAgent, diagnosticianAgent, governorAgent],
+    getSubAgents: () => [watchmanOrchestrator, auditorOrchestrator, investigatorOrchestrator, diagnosticianAgent, governorAgent],
     generateText: async (message: string) => {
         const orchestrator = new QualityOrchestrator(message);
         const state = await orchestrator.run();

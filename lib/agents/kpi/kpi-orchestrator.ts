@@ -21,6 +21,8 @@ export const KPIPlatformStateSchema = z.object({
 
 export type KPIPlatformState = z.infer<typeof KPIPlatformStateSchema>;
 
+import { calculatorAgent, forecasterAgent, alerterAgent } from './sub-agents';
+
 class KPIOrchestrator {
     private state: KPIPlatformState;
 
@@ -59,7 +61,16 @@ class KPIOrchestrator {
         try {
             switch (this.state.intent) {
                 case 'query':
-                    this.state.results.metrics = await (metricsQueryTool as any).execute({ metricType: 'quality' });
+                    const calcResult = await calculatorAgent.generateText(this.state.request);
+                    this.state.results.calculator = calcResult.state;
+                    break;
+                case 'forecast':
+                    const forecastResult = await forecasterAgent.generateText(this.state.request);
+                    this.state.results.forecaster = forecastResult.state;
+                    break;
+                case 'alert':
+                    const alerterResult = await alerterAgent.generateText(this.state.request);
+                    this.state.results.alerter = alerterResult.state;
                     break;
                 default:
                     this.state.results.general = "KPI computation initiated.";
@@ -74,6 +85,8 @@ class KPIOrchestrator {
             You are the KPI Agent for Helix OS.
             Synthesize a response for: "${this.state.request}"
             Results: ${JSON.stringify(this.state.results)}
+            
+            Mention if 'The Calculator', 'The Forecaster', or 'The Alerter' was used.
         `;
         try {
             const response = await (defaultModel as any).call({ prompt });
@@ -96,7 +109,7 @@ export const kpiPlatformOrchestrator = {
     name: 'KPI Agent',
     purpose: 'Tracks governance metrics, generates reports, and provides insights',
     version: '1.0.0-rc',
-    getSubAgents: () => [],
+    getSubAgents: () => [calculatorAgent, forecasterAgent, alerterAgent],
     generateText: async (message: string) => {
         const orchestrator = new KPIOrchestrator(message);
         const state = await orchestrator.run();

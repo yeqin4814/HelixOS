@@ -57,17 +57,14 @@ export interface AgentTriggerResponse {
 
 /**
  * GET /api/agents
- * Returns list of all platform agents with their current status
+ * Returns list of all platform agents with their current status and sub-agents
  */
-export async function GET(): Promise<NextResponse<AgentListResponse>> {
+export async function GET(): Promise<NextResponse<any>> {
     const agents = Object.keys(allAgents).map((id) => {
         const metadata = getMetadata(id);
         return {
-            id,
-            name: metadata.name,
-            purpose: metadata.purpose,
+            ...metadata,
             status: 'active' as AgentStatusLevel,
-            subAgentCount: metadata.subAgentCount,
         };
     });
 
