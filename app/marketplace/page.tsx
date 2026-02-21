@@ -220,6 +220,37 @@ export default function MarketplacePage() {
                     ]}
                 />
             </div>
+
+            {/* Snowflake Connector Section */}
+            <div className="mb-10">
+                <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-3 mb-4"
+                >
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Data Connectivity</h2>
+                    <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
+                </motion.div>
+
+                <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col md:flex-row items-center gap-8">
+                    <div className="h-20 w-20 flex-shrink-0 bg-white rounded-2xl shadow-xl flex items-center justify-center p-4 border border-slate-100">
+                        <img src="https://www.snowflake.com/wp-content/uploads/2023/06/Snowflake_Logo.png" alt="Snowflake" className="w-full grayscale opacity-70" />
+                    </div>
+                    <div className="flex-1 text-center md:text-left">
+                        <h3 className="text-xl font-heading font-bold text-slate-900 mb-1">Snowflake Data Connector</h3>
+                        <p className="text-sm text-slate-500 max-w-xl">
+                            Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
+                        </p>
+                    </div>
+                    <Button
+                        onClick={() => alert("Snowflake Connection Wizard (Coming Soon in v0.6.1)")}
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
+                    >
+                        <Zap className="h-4 w-4 mr-2" />
+                        Connect Snowflake
+                    </Button>
+                </div>
+            </div>
         </div>
     )
 }
