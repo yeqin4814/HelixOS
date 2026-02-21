@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button"
 import { Shield, Key, Activity, BarChart3, Zap, Search, GitBranch } from "lucide-react"
 
 const AGENTS = [
-    { id: 1, name: "Policy Agent", role: "Governance & Compliance", status: "WORKING", icon: Shield, color: "text-amber-600", star: true },
-    { id: 2, name: "Access Agent", role: "Security & Permissions", status: "STANDBY", icon: Key, color: "text-blue-600", star: false },
-    { id: 3, name: "Quality Agent", role: "Data Integrity & Profiling", status: "WORKING", icon: Activity, color: "text-emerald-600", star: false },
-    { id: 4, name: "KPI Agent", role: "Metrics & Reporting", status: "STANDBY", icon: BarChart3, color: "text-purple-600", star: false },
-    { id: 5, name: "Search Agent", role: "Discovery & Metadata", status: "STANDBY", icon: Search, color: "text-muted-foreground", star: false },
-    { id: 6, name: "Lineage Agent", role: "Traceability & Impact", status: "WORKING", icon: GitBranch, color: "text-cyan-600", star: false },
+    { id: 1, name: "Codifier Agent", role: "Policy Engine", status: "WORKING", icon: Shield, color: "text-amber-600", star: true },
+    { id: 2, name: "Gatekeeper Agent", role: "Access Control", status: "WORKING", icon: Key, color: "text-blue-600", star: false },
+    { id: 3, name: "Sentinel Agent", role: "Quality Center", status: "WORKING", icon: Activity, color: "text-emerald-600", star: false },
+    { id: 4, name: "Watchman Agent", role: "Observability", status: "WORKING", icon: BarChart3, color: "text-purple-600", star: false },
+    { id: 5, name: "Search Agent", role: "Discovery", status: "STANDBY", icon: Search, color: "text-muted-foreground", star: false },
+    { id: 6, name: "Lineage Agent", role: "Traceability", status: "WORKING", icon: GitBranch, color: "text-cyan-600", star: false },
 ]
 
 export function AgentSidebar() {
