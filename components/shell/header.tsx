@@ -7,17 +7,17 @@ import { useAuth } from "@/components/auth-context"
 import { useSidebar } from "./sidebar-context"
 
 export function Header() {
-    const { isAdmin, setRole, user, logout, isLoading } = useAuth()
+    const { isAdmin, isOperationsLead, setRole, user, logout, isLoading } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [searchQuery, setSearchQuery] = useState("")
 
-    const toggleRole = useCallback((role: "admin" | "business_user") => {
+    const toggleRole = useCallback((role: "admin" | "business_user" | "operations_lead") => {
         setIsMenuOpen(false)
-        const currentRole = isAdmin ? "admin" : "business_user"
+        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : "business_user"
         if (currentRole === role) return
         setRole(role)
-    }, [isAdmin, setRole])
+    }, [isAdmin, isOperationsLead, setRole])
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault()
@@ -33,9 +33,10 @@ export function Header() {
             {isMobile && (
                 <button
                     onClick={toggleSidebar}
+                    aria-label={isCollapsed ? "Open navigation menu" : "Close navigation menu"}
                     className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-accent transition-colors"
                 >
-                    {isCollapsed ? <Menu className="h-5 w-5" /> : <X className="h-5 w-5" />}
+                    {isCollapsed ? <Menu className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
                 </button>
             )}
 
@@ -56,8 +57,11 @@ export function Header() {
 
             {/* Actions */}
             <div className="flex items-center gap-2 md:gap-4">
-                <button className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl hover:bg-accent text-muted-foreground transition-colors relative">
-                    <Bell className="h-5 w-5" />
+                <button
+                    aria-label="View notifications"
+                    className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl hover:bg-accent text-muted-foreground transition-colors relative"
+                >
+                    <Bell className="h-5 w-5" aria-hidden="true" />
                     <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-primary border-2 border-background" />
                 </button>
 
@@ -73,7 +77,7 @@ export function Header() {
                     >
                         <div className="hidden sm:flex flex-col items-end leading-none">
                             <span className="text-xs font-bold text-foreground">
-                                {isLoading ? "…" : (isAdmin ? "Management" : "Business")}
+                                {isLoading ? "…" : (isAdmin ? "Management" : isOperationsLead ? "Operations" : "Business")}
                             </span>
                             <span className="text-[10px] text-muted-foreground opacity-70">
                                 {user?.email?.split('@')[0] || "Guest"}
@@ -81,7 +85,7 @@ export function Header() {
                         </div>
                         <div className={cn(
                             "flex h-8 w-8 items-center justify-center rounded-lg ring-2 ring-background transition-all shadow-sm",
-                            isAdmin ? "bg-primary text-primary-foreground" : "bg-emerald-500 text-white"
+                            isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-amber-500 text-white" : "bg-emerald-500 text-white"
                         )}>
                             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <User className="h-4 w-4" />}
                         </div>
@@ -108,13 +112,23 @@ export function Header() {
                                 </button>
 
                                 <button
+                                    data-testid="role-option-operations"
+                                    onClick={() => toggleRole("operations_lead")}
+                                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
+                                >
+                                    <Briefcase className="h-4 w-4 text-amber-500" />
+                                    <span className="flex-1 text-left font-medium">Operations Lead</span>
+                                    {isOperationsLead && <Check className="h-4 w-4 text-amber-500" />}
+                                </button>
+
+                                <button
                                     data-testid="role-option-business"
                                     onClick={() => toggleRole("business_user")}
                                     className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
                                 >
                                     <Briefcase className="h-4 w-4 text-emerald-500" />
                                     <span className="flex-1 text-left font-medium">Business User</span>
-                                    {!isAdmin && <Check className="h-4 w-4 text-emerald-500" />}
+                                    {!isAdmin && !isOperationsLead && <Check className="h-4 w-4 text-emerald-500" />}
                                 </button>
 
                                 <div className="h-px bg-border my-1.5 mx-1" />

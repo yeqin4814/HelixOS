@@ -30,11 +30,11 @@ import pkg from "../../package.json"
 
 export function Sidebar() {
     const pathname = usePathname()
-    const { isBusinessUser, isAdmin, logout, user } = useAuth()
+    const { isBusinessUser, isAdmin, isOperationsLead, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
 
     // Use centralized filtered navigation logic
-    const navItems = filterNavigation(NAVIGATION_ITEMS, isBusinessUser)
+    const navItems = filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead)
 
     return (
         <aside className={cn(
@@ -42,7 +42,7 @@ export function Sidebar() {
             "backdrop-blur-xl border-white/10 shadow-2xl",
             isCollapsed ? "w-16" : "w-64",
             isMobile && isCollapsed && "-translate-x-full",
-            isAdmin ? "bg-slate-950/90 text-slate-200" : "bg-[#004A70]/95 text-white"
+            isAdmin ? "bg-slate-950/90 text-slate-200" : isOperationsLead ? "bg-amber-950/95 text-amber-50" : "bg-[#004A70]/95 text-white"
         )}>
             <div className={cn(
                 "flex h-20 items-center border-b border-white/5 transition-all duration-300",
@@ -111,8 +111,8 @@ export function Sidebar() {
                     </div>
                     {!isCollapsed && (
                         <div className="flex flex-1 flex-col overflow-hidden">
-                            <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin ? "Governance Lead" : "Commercial Lead")}</span>
-                            <span className="truncate text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{isAdmin ? "Management" : "Business"}</span>
+                            <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin ? "Governance Lead" : isOperationsLead ? "Operations Lead" : "Commercial Lead")}</span>
+                            <span className="truncate text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{isAdmin ? "Management" : isOperationsLead ? "Operations" : "Business"}</span>
                         </div>
                     )}
                     {!isCollapsed && (
@@ -135,9 +135,10 @@ export function Sidebar() {
             {/* Collapse Toggle */}
             <button
                 onClick={toggleSidebar}
+                aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
                 className="absolute -right-3 top-[68px] flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 border border-white/10 text-slate-400 hover:text-white hover:border-primary/50 transition-all shadow-xl z-[60]"
             >
-                {isCollapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronLeft className="h-3 w-3" />}
+                {isCollapsed ? <ChevronRight className="h-3 w-3" aria-hidden="true" /> : <ChevronLeft className="h-3 w-3" aria-hidden="true" />}
             </button>
         </aside>
     )
