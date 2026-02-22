@@ -26,7 +26,7 @@ export function Header() {
 
     return (
         <header className={cn(
-            "fixed top-0 right-0 z-50 flex h-16 items-center border-b border-border bg-background/80 backdrop-blur-xl transition-all duration-300 ease-in-out px-12 gap-4",
+            "fixed top-0 right-0 z-[100] flex h-16 items-center border-b border-border bg-background/80 backdrop-blur-xl transition-all duration-300 ease-in-out px-12 gap-4",
             isMobile ? "left-0" : (isCollapsed ? "left-16" : "left-64")
         )}>
             {/* Mobile Menu Toggle */}
@@ -98,7 +98,7 @@ export function Header() {
                     {isMenuOpen && (
                         <>
                             <div className="fixed inset-0 z-40" onClick={() => setIsMenuOpen(false)} />
-                            <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover/90 backdrop-blur-xl p-1.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-200">
+                            <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover/90 backdrop-blur-xl p-1.5 shadow-2xl z-[110] animate-in fade-in zoom-in-95 duration-200">
                                 <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
                                     Switch Persona
                                 </div>
