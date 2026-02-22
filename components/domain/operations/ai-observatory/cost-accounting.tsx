@@ -74,7 +74,16 @@ export function CostAccounting() {
     )
 }
 
-function ModelRow({ name, provider, useCase, tokens, cost, percentage }: any) {
+interface ModelRowProps {
+    name: string;
+    provider: string;
+    useCase: string;
+    tokens: string;
+    cost: string;
+    percentage: number;
+}
+
+function ModelRow({ name, provider, useCase, tokens, cost, percentage }: ModelRowProps) {
     return (
         <div className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-slate-50 transition-colors">
             <div className="col-span-4">

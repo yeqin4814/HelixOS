@@ -47,7 +47,15 @@ export function SystemGuardrails() {
     )
 }
 
-function GuardrailCard({ name, description, status, blockedCount, risk }: any) {
+interface GuardrailProps {
+    name: string;
+    description: string;
+    status: "Active" | "Warning" | "Inactive";
+    blockedCount: number;
+    risk: "Critical" | "High" | "Medium" | "Low";
+}
+
+function GuardrailCard({ name, description, status, blockedCount, risk }: GuardrailProps) {
     const isWarning = status === "Warning"
 
     return (

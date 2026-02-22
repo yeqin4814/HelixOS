@@ -55,7 +55,17 @@ export function AgentFleetMap() {
     )
 }
 
-function FleetAgentCard({ name, role, status, uptime, tasks, cpu, color }: any) {
+interface FleetAgentProps {
+    name: string;
+    role: string;
+    status: "Online" | "Paused" | "Offline";
+    uptime: string;
+    tasks: number;
+    cpu: number;
+    color: string;
+}
+
+function FleetAgentCard({ name, role, status, uptime, tasks, cpu, color }: FleetAgentProps) {
     const isOnline = status === "Online"
 
     return (

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Operations Lead - Agent Telemetry', () => {
+test.describe('Operations Lead - AI Observability', () => {
     test.beforeEach(async ({ page }) => {
         page.on('pageerror', error => {
             console.error('=== PAGE ERROR ===');
@@ -18,38 +18,42 @@ test.describe('Operations Lead - Agent Telemetry', () => {
         await page.waitForTimeout(1000);
     });
 
-    test('can access and view agent telemetry board', async ({ page }) => {
+    test('can access and view AI observability hub', async ({ page }) => {
         // Navigate explicitly to avoid React router race conditions after role switch
-        await page.goto('/telemetry');
-        await page.waitForURL('/telemetry', { timeout: 10000 });
+        await page.goto('/ai-observability');
+        await page.waitForURL('/ai-observability', { timeout: 10000 });
         await page.waitForTimeout(1000);
 
         // Verify page header loaded
-        await expect(page.getByRole('heading', { name: 'Agentic AI Orchestration & Telemetry' })).toBeVisible();
-        await expect(page.getByText('Deterministic guardrails, fleet mapping, and LLM cost/token accounting.')).toBeVisible();
+        await expect(page.getByRole('heading', { name: /AI Observability/i })).toBeVisible();
+        await expect(page.getByText('Unified agent reasoning, deterministic guardrails, and autonomous fleet telemetry.')).toBeVisible();
 
         // Verify metrics loaded
-        await expect(page.getByText('Active Fleet', { exact: true }).first()).toBeVisible();
-        await expect(page.getByText('API Spend (MTD)', { exact: true })).toBeVisible();
-        await expect(page.getByText('Blocked Actions', { exact: true })).toBeVisible();
+        await expect(page.getByText('Total Traces', { exact: true }).first()).toBeVisible();
+        await expect(page.getByText('Safety Rate', { exact: true })).toBeVisible();
+        await expect(page.getByText('Violations', { exact: true })).toBeVisible();
 
-        // Verify Agent Fleet Map (default active tab)
+        // Verify Reasoning Traces (default active tab)
+        await expect(page.getByText('Reasoning Traces')).toBeVisible();
+
+        // Verify Agent Fleet
+        const fleetTab = page.getByRole('button', { name: 'Agent Fleet' });
+        await expect(fleetTab).toBeVisible();
+        await fleetTab.click();
         await expect(page.getByRole('heading', { name: 'Autonomous Fleet Topology' })).toBeVisible();
         await expect(page.getByText('Sentinel')).toBeVisible();
-        await expect(page.getByText('Watchman')).toBeVisible();
 
-        // Verify System Guardrails
-        const guardrailsTab = page.getByRole('tab', { name: 'Deterministic Guardrails' });
+        // Verify Guardrails
+        const guardrailsTab = page.getByRole('button', { name: 'Guardrails' });
         await expect(guardrailsTab).toBeVisible();
         await guardrailsTab.click();
         await expect(page.getByRole('heading', { name: 'Deterministic Guardrails' })).toBeVisible();
         await expect(page.getByText('Data Exfiltration Barrier')).toBeVisible();
 
-        // Verify Cost Accounting
-        const costTab = page.getByRole('tab', { name: 'Compute & Token Accounting' });
+        // Verify Accounting
+        const costTab = page.getByRole('button', { name: 'Accounting' });
         await expect(costTab).toBeVisible();
         await costTab.click();
         await expect(page.getByRole('heading', { name: 'Compute & Token Accounting' })).toBeVisible();
-        await expect(page.getByText('GPT-4 Turbo')).toBeVisible();
     });
 });

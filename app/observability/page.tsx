@@ -13,7 +13,7 @@ export default function ObservabilityPage() {
                 <div>
                     <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900">
                         <ActivitySquare className="h-8 w-8 text-indigo-500" />
-                        Observability Engine
+                        Data Observability Engine
                     </h1>
                     <p className="text-slate-500 mt-2 font-medium">Continuous data health monitoring, alert thresholds, and automated cleansing queues.</p>
                 </div>

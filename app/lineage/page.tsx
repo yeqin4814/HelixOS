@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Network, Activity, Zap, ShieldCheck, Search, Info, AlertTriangle, PlayCircle, Eye, History } from "lucide-react"
+import { Network, Activity, Zap, ShieldCheck, Search, Info, AlertTriangle, PlayCircle, Eye, History, X, ChevronRight } from "lucide-react"
 import { LineageDAG } from "@/components/domain/operations/lineage-dag"
+import { LifecycleSourceSelector } from "@/components/domain/operations/lifecycle-source-selector"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -15,6 +16,8 @@ type LineageMode = "MONITOR" | "RCA" | "PREDICTIVE" | "VERIFY"
 
 export default function LineagePage() {
     const [mode, setMode] = useState<LineageMode>("MONITOR")
+    const [focusedAssetId, setFocusedAssetId] = useState<string | null>(null)
+    const [isPanelVisible, setIsPanelVisible] = useState(true)
     const router = useRouter()
     const { showToast } = useToast()
 
@@ -37,7 +40,7 @@ export default function LineagePage() {
     const handleExport = () => {
         showToast({
             title: "Exporting DAG",
-            description: "Lineage architecture is being prepared for bundle export...",
+            description: "Lineage architecture is being prepared for bundle export…",
             type: "success"
         })
     }
@@ -60,9 +63,12 @@ export default function LineagePage() {
                     {modes.map((m) => (
                         <button
                             key={m.id}
-                            onClick={() => setMode(m.id as LineageMode)}
+                            onClick={() => {
+                                setMode(m.id as LineageMode)
+                                setIsPanelVisible(true)
+                            }}
                             className={cn(
-                                "w-full text-left p-4 rounded-2xl transition-all border group relative",
+                                "w-full text-left p-4 rounded-2xl transition-[background-color,border-color,color,box-shadow,transform] duration-200 border group relative",
                                 mode === m.id
                                     ? "bg-indigo-600 border-indigo-600 text-white shadow-xl shadow-indigo-600/20 scale-[1.02] z-10"
                                     : "bg-white border-transparent hover:border-slate-200 text-slate-600 hover:bg-slate-50"
@@ -87,32 +93,68 @@ export default function LineagePage() {
                     ))}
 
                     <div className="pt-6 mt-6 border-t border-slate-100">
-                        <h2 className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4 px-2">Active Incidents</h2>
-                        <div className="space-y-3 px-2">
-                            <div className="flex flex-col gap-1">
-                                <div className="flex items-center gap-2">
-                                    <div className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
-                                    <span className="text-xs font-bold text-slate-900">Patient_EMR Drift</span>
+                        <LifecycleSourceSelector
+                            activeId={focusedAssetId}
+                            onSelectSource={(id) => {
+                                setFocusedAssetId(id)
+                            }}
+                        />
+                        <div className="mt-4 px-2 space-y-3">
+                            <div className="flex items-center justify-between px-2.5 py-2 bg-slate-50 rounded-xl border border-slate-100">
+                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Context</span>
+                                <span data-testid="focused-id-display" className="text-[10px] font-black text-indigo-600 px-2 py-0.5 bg-indigo-50/50 rounded-md border border-indigo-100 tabular-nums">
+                                    {focusedAssetId || 'Global View'}
+                                </span>
+                            </div>
+
+                            <button
+                                type="button"
+                                data-testid="clear-focus-btn"
+                                disabled={!focusedAssetId}
+                                className={cn(
+                                    "w-full text-[9px] font-black uppercase tracking-widest h-8 flex items-center justify-center rounded-xl transition-all gap-2 focus-visible:ring-2 focus-visible:ring-indigo-500 outline-none shadow-sm",
+                                    focusedAssetId
+                                        ? "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300"
+                                        : "bg-slate-50 text-slate-300 border-transparent cursor-not-allowed opacity-50"
+                                )}
+                                onClick={() => setFocusedAssetId(null)}
+                            >
+                                <X className="h-3 w-3" />
+                                Clear Focus
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="pt-6 mt-6 border-t border-slate-100">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 px-2">Active Incidents</h2>
+                        <div className="space-y-2 px-1">
+                            <button
+                                type="button"
+                                className="w-full flex flex-col gap-1.5 p-3 rounded-2xl bg-white border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/10 transition-all text-left group"
+                                onClick={() => handleIncidentClick("1")}
+                            >
+                                <div className="flex items-center justify-between w-full">
+                                    <div className="flex items-center gap-2">
+                                        <div className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
+                                        <span className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Patient_EMR Drift</span>
+                                    </div>
+                                    <ChevronRight className="h-3 w-3 text-slate-300 group-hover:text-indigo-400 transition-all group-hover:translate-x-0.5" />
                                 </div>
                                 <p className="text-[10px] text-slate-500 leading-relaxed font-medium">Schema divergence detected in 3 upstream nodes.</p>
-                                <Button
-                                    variant="link"
-                                    className="p-0 h-auto text-[10px] font-bold text-indigo-600 justify-start"
-                                    onClick={() => handleIncidentClick("1")}
-                                >
-                                    Investigate RCA →
-                                </Button>
-                            </div>
-                            <div className="flex flex-col gap-1 mt-4">
-                                <div className="flex items-center gap-2">
-                                    <div className="h-2 w-2 rounded-full bg-amber-500" />
-                                    <span className="text-xs font-bold text-slate-900">Delayed Feed: Claims</span>
+                            </button>
+
+                            <Link href="/lineage/impact-report/4" className="block">
+                                <div className="w-full flex flex-col gap-1.5 p-3 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 hover:bg-amber-50/10 transition-all text-left group">
+                                    <div className="flex items-center justify-between w-full">
+                                        <div className="flex items-center gap-2">
+                                            <div className="h-2 w-2 rounded-full bg-amber-500" />
+                                            <span className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors">Delayed Feed: Claims</span>
+                                        </div>
+                                        <ChevronRight className="h-3 w-3 text-slate-300 group-hover:text-amber-400 transition-all group-hover:translate-x-0.5" />
+                                    </div>
+                                    <p className="text-[10px] text-slate-500 leading-relaxed font-medium">Claims_Aggregator is 34 mins late. 12 products impacted.</p>
                                 </div>
-                                <p className="text-[10px] text-slate-500 leading-relaxed font-medium">Claims_Aggregator is 34 minutes late. 12 downstream products impacted.</p>
-                                <Link href="/lineage/impact-report/4">
-                                    <Button variant="link" className="p-0 h-auto text-[10px] font-bold text-indigo-600 justify-start">Simulate Mitigation →</Button>
-                                </Link>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -150,18 +192,35 @@ export default function LineagePage() {
                             Current Mode: {mode}
                         </Badge>
                         <Separator orientation="vertical" className="h-4" />
-                        <div className="flex items-center gap-6">
-                            <div className="flex flex-col">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Active Agents</span>
-                                <span className="text-xs font-black text-slate-900">12</span>
+                        <div className="flex items-center gap-8 px-4">
+                            <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-slate-50 transition-colors">
+                                <div className="p-1.5 bg-indigo-50 rounded-md">
+                                    <Activity className="h-3 w-3 text-indigo-500" />
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter leading-none mb-1">Active Agents</span>
+                                    <span className="text-xs font-black text-slate-900 tabular-nums leading-none">12</span>
+                                </div>
                             </div>
-                            <div className="flex flex-col">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Auto-Resolved RCA</span>
-                                <span className="text-xs font-black text-slate-900">84%</span>
+
+                            <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-slate-50 transition-colors">
+                                <div className="p-1.5 bg-emerald-50 rounded-md">
+                                    <ShieldCheck className="h-3 w-3 text-emerald-500" />
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter leading-none mb-1">Auto-Resolved</span>
+                                    <span className="text-xs font-black text-slate-900 tabular-nums leading-none">84%</span>
+                                </div>
                             </div>
-                            <div className="flex flex-col">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Anomalies Blocked</span>
-                                <span className="text-xs font-black text-rose-600">3</span>
+
+                            <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-slate-50 transition-colors">
+                                <div className="p-1.5 bg-rose-50 rounded-md">
+                                    <AlertTriangle className="h-3 w-3 text-rose-500" />
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter leading-none mb-1">Anomalies</span>
+                                    <span className="text-xs font-black text-rose-600 tabular-nums leading-none">3</span>
+                                </div>
                             </div>
                         </div>
                         <Separator orientation="vertical" className="h-4" />
@@ -184,26 +243,46 @@ export default function LineagePage() {
                                 Run Global Audit
                             </Button>
                         </Link>
+                        {!isPanelVisible && mode !== "MONITOR" && (
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                className="h-9 px-4 rounded-xl text-xs font-bold border-indigo-200 text-indigo-600 hover:bg-indigo-50 animate-in fade-in zoom-in duration-300"
+                                onClick={() => setIsPanelVisible(true)}
+                            >
+                                <Eye className="h-3.5 w-3.5 mr-2" />
+                                Show {mode} Panel
+                            </Button>
+                        )}
                     </div>
                 </div>
 
                 {/* The Graph */}
                 <div className="flex-1 z-10">
-                    <LineageDAG mode={mode} />
+                    <LineageDAG mode={mode} focusedAssetId={focusedAssetId} />
                 </div>
 
                 {/* Mode-Specific Context Panels (Floating) */}
                 <div className="absolute bottom-8 right-8 z-30 w-96">
-                    {mode === "RCA" && (
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300">
+                    {isPanelVisible && mode === "RCA" && (
+                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300 relative group">
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Close panel"
+                                className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                                onClick={() => setIsPanelVisible(false)}
+                            >
+                                <X className="h-3.5 w-3.5 text-slate-400" />
+                            </Button>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-2">
                                     <div className="p-1.5 bg-rose-100 rounded-lg text-rose-600">
                                         <AlertTriangle className="h-4 w-4" />
                                     </div>
-                                    <h3 className="font-bold text-slate-900">RCA Analysis</h3>
+                                    <h3 className="font-bold text-slate-900 text-balance">RCA Analysis</h3>
                                 </div>
-                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg"><Eye className="h-4 w-4" /></Button>
                             </div>
                             <p className="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
                                 Automated agent has traced the failure to <span className="text-slate-900 font-bold">Patient_EMR_Source</span>. Drift began 4:12 PM.
@@ -227,14 +306,24 @@ export default function LineagePage() {
                         </div>
                     )}
 
-                    {mode === "PREDICTIVE" && (
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-indigo-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300">
+                    {isPanelVisible && mode === "PREDICTIVE" && (
+                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-indigo-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300 relative group">
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Close panel"
+                                className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                                onClick={() => setIsPanelVisible(false)}
+                            >
+                                <X className="h-3.5 w-3.5 text-slate-400" />
+                            </Button>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-2">
                                     <div className="p-1.5 bg-amber-100 rounded-lg text-amber-600">
                                         <Zap className="h-4 w-4" />
                                     </div>
-                                    <h3 className="font-bold text-slate-900">Impact Simulation</h3>
+                                    <h3 className="font-bold text-slate-900 text-balance">Impact Simulation</h3>
                                 </div>
                                 <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 border-none">Active SIM</Badge>
                             </div>
@@ -257,14 +346,24 @@ export default function LineagePage() {
                         </div>
                     )}
 
-                    {mode === "VERIFY" && (
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-emerald-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300">
+                    {isPanelVisible && mode === "VERIFY" && (
+                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-emerald-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300 relative group">
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Close panel"
+                                className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                                onClick={() => setIsPanelVisible(false)}
+                            >
+                                <X className="h-3.5 w-3.5 text-slate-400" />
+                            </Button>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-2">
                                     <div className="p-1.5 bg-emerald-100 rounded-lg text-emerald-600">
                                         <ShieldCheck className="h-4 w-4" />
                                     </div>
-                                    <h3 className="font-bold text-slate-900">Human Verification</h3>
+                                    <h3 className="font-bold text-slate-900 text-balance">Human Verification</h3>
                                 </div>
                                 <span className="text-[10px] font-bold text-emerald-600">Pending Approval</span>
                             </div>
