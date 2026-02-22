@@ -26,10 +26,16 @@ export async function evaluateAccessRequestAction(request: AccessRequest) {
     return result;
 }
 
-export async function getRequestsAction() {
-    const repository = new SQLiteAccessRepository();
-    return await repository.findAll();
-}
+import { unstable_cache } from "next/cache"
+
+export const getRequestsAction = unstable_cache(
+    async () => {
+        const repository = new SQLiteAccessRepository();
+        return await repository.findAll();
+    },
+    ['access-requests'],
+    { revalidate: 60, tags: ['access-requests'] }
+);
 
 export async function updateRequestStatusAction(
     requestId: string,
