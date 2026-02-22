@@ -3,12 +3,13 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { LayoutDashboard, Bot, Activity, Settings2, Target, Layers } from "lucide-react"
+import { LayoutDashboard, Bot, Activity, Settings2, Target, Layers, GitBranch } from "lucide-react"
 
 const qualityNavItems = [
     { name: "Overview", href: "/quality", icon: LayoutDashboard },
     { name: "Fit Assessment", href: "/quality/fit-assessment", icon: Target },
     { name: "Fit Library", href: "/quality/fit-library", icon: Layers },
+    { name: "Lineage", href: "/quality/lineage", icon: GitBranch },
     { name: "Quality Rules", href: "/quality/monitoring", icon: Activity },
     { name: "Configuration & Workflows", href: "/quality/management", icon: Settings2 },
     { name: "Agent Panel", href: "/quality/agents", icon: Bot, badge: 3 },

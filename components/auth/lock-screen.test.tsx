@@ -48,7 +48,7 @@ describe('Global Lock Screen Protection', () => {
             </AuthProvider>
         )
 
-        const input = screen.getByPlaceholderText('Enter system access code...')
+        const input = screen.getByPlaceholderText('Enter system access code…')
         fireEvent.change(input, { target: { value: 'HelixOS2026' } })
 
         fireEvent.click(screen.getByText('Unlock System'))
@@ -66,7 +66,7 @@ describe('Global Lock Screen Protection', () => {
             </AuthProvider>
         )
 
-        const input = screen.getByPlaceholderText('Enter system access code...')
+        const input = screen.getByPlaceholderText('Enter system access code…')
         fireEvent.change(input, { target: { value: 'wrongpass' } })
 
         fireEvent.click(screen.getByText('Unlock System'))
@@ -90,6 +90,6 @@ describe('Global Lock Screen Protection', () => {
 
         // Should go straight to content
         expect(screen.getByTestId('protected-content')).toBeDefined()
-        expect(screen.queryByPlaceholderText('Enter system access code...')).toBeNull()
+        expect(screen.queryByPlaceholderText('Enter system access code…')).toBeNull()
     })
 })

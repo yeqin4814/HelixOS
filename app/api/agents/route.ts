@@ -22,13 +22,18 @@ function getMetadata(agentId: string) {
         return getPlatformMetadata(agentId as PlatformAgentId);
     }
     const agent = allAgents[agentId];
+    const subAgents = agent.getSubAgents ? agent.getSubAgents() : [];
     return {
         id: agentId,
         name: agent.name,
         purpose: agent.purpose || '',
         toolCount: 0,
         status: 'active' as AgentStatusLevel,
-        subAgentCount: agent.getSubAgents().length,
+        subAgentCount: subAgents.length,
+        subAgents: subAgents.map((sa: any) => ({
+            name: sa.name || 'Unknown Agent',
+            purpose: sa.purpose || 'Specialized task processing'
+        })),
     };
 }
 

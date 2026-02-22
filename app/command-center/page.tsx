@@ -13,11 +13,12 @@ import { useMarketplace } from "@/components/domain/marketplace/marketplace-cont
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/ui/page-header"
 
+
 export default function CommandCenterPage() {
     const { issues } = useMarketplace()
-
     return (
         <div className="grid gap-4 w-full animate-in fade-in duration-700 pb-10">
+
             {/* KPI Row */}
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                 <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={Activity} />

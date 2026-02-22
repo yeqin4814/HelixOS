@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Command Center — Lineage Tab', () => {
+test.describe('Quality Center — Lineage Tab', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/command-center/lineage');
+        await page.goto('/quality/lineage');
         await page.waitForLoadState('networkidle');
     });
 

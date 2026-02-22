@@ -13,7 +13,7 @@ test('Command Center Loads with Key Elements', async ({ page }) => {
     await expect(page.getByText('Risk Assets')).toBeVisible();
 
     // Check Risk Heatmap
-    await expect(page.getByText('Global Risk Heatmap')).toBeVisible();
+    await expect(page.getByText('Risk Distribution Topology')).toBeVisible();
     await expect(page.getByText('North America')).toBeVisible();
 
     // Check Layout Shell — sidebar uses uppercase

@@ -1,12 +1,18 @@
 "use client"
 
-import { Cpu, HardDrive, Activity, Sun, Settings } from "lucide-react"
+import { Cpu, HardDrive, Activity, Sun, Settings, ListTodo, LayoutGrid } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 
-export function StatusHeader() {
+interface StatusHeaderProps {
+    activeView: 'queue' | 'fleet';
+    setActiveView: (view: 'queue' | 'fleet') => void;
+}
+
+export function StatusHeader({ activeView, setActiveView }: StatusHeaderProps) {
     return (
         <header className="flex h-14 items-center justify-between border-b border-border bg-card px-4 text-card-foreground">
-            <div className="flex items-center gap-6 text-xs font-mono text-muted-foreground">
+            <div className="flex items-center gap-6 text-xs font-mono text-muted-foreground flex-1 basis-1/3">
                 <div className="flex flex-col items-center">
                     <span className="text-emerald-600 font-bold text-lg leading-none">2</span>
                     <span className="text-[10px] tracking-wider">AGENTS ACTIVE</span>
@@ -17,7 +23,32 @@ export function StatusHeader() {
                 </div>
             </div>
 
-            <div className="flex items-center gap-6 text-xs font-mono">
+            <div className="flex items-center justify-center shrink-0 -translate-x-5">
+                <div className="flex bg-muted/50 border border-border p-1 rounded-lg gap-1">
+                    <button
+                        onClick={() => setActiveView('queue')}
+                        className={cn(
+                            "flex items-center gap-2 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-widest transition-all",
+                            activeView === 'queue' ? "bg-primary text-white shadow-lg" : "text-muted-foreground hover:bg-muted"
+                        )}
+                    >
+                        <ListTodo className="h-3.5 w-3.5" />
+                        Mission Queue
+                    </button>
+                    <button
+                        onClick={() => setActiveView('fleet')}
+                        className={cn(
+                            "flex items-center gap-2 px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-widest transition-all",
+                            activeView === 'fleet' ? "bg-primary text-white shadow-lg" : "text-muted-foreground hover:bg-muted"
+                        )}
+                    >
+                        <LayoutGrid className="h-3.5 w-3.5" />
+                        Fleet Overwatch
+                    </button>
+                </div>
+            </div>
+
+            <div className="flex items-center gap-6 text-xs font-mono flex-1 basis-1/3 justify-end">
                 <div className="flex items-center gap-4 text-muted-foreground">
                     <div className="flex items-center gap-1.5">
                         <Activity aria-hidden="true" className="h-3.5 w-3.5 text-blue-600" />
