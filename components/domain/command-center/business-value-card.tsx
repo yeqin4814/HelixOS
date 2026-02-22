@@ -1,3 +1,5 @@
+"use client"
+
 import { motion } from "framer-motion"
 import { TrendingUp, TrendingDown, Ship, Target, Star, Briefcase, BarChart3 } from "lucide-react"
 import { cn } from "@/lib/utils"
