@@ -5,7 +5,7 @@ import { AccessAgentAdapter } from "../agents/access-agent"
 import { ProcessAccessRequestUseCase } from "../use-cases/process-access-request"
 import { AccessRequest } from "../agents/access-agent"
 
-import { revalidatePath } from "next/cache"
+import { revalidatePath, revalidateTag } from "next/cache"
 
 /**
  * Server Action to evaluate access requests.
@@ -22,6 +22,7 @@ export async function evaluateAccessRequestAction(request: AccessRequest) {
 
     revalidatePath('/command-center')
     revalidatePath('/marketplace')
+    revalidateTag('access-requests')
 
     return result;
 }
@@ -66,6 +67,7 @@ export async function updateRequestStatusAction(
 
         revalidatePath('/command-center')
         revalidatePath('/marketplace')
+        revalidateTag('access-requests')
         return { success: true }
     } catch (error) {
         console.error("[SERVER ACTION] Failed to update request status:", error)
