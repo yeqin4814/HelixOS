@@ -12,10 +12,10 @@ export default function CommandCenterPage() {
 
             {/* KPI Row */}
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={Activity} />
-                <KPICard index={1} title="Risk Assets" value="12" trend="-3" trendUp={true} icon={AlertTriangle} />
-                <KPICard index={2} title="SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={CheckCircle2} />
-                <KPICard index={3} title="Value Built" value="$4.2M" trend="+12%" trendUp={true} icon={DollarSign} />
+                <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={<Activity className="h-4 w-4" />} />
+                <KPICard index={1} title="Risk Assets" value="12" trend="-3" trendUp={true} icon={<AlertTriangle className="h-4 w-4" />} />
+                <KPICard index={2} title="SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={<CheckCircle2 className="h-4 w-4" />} />
+                <KPICard index={3} title="Value Built" value="$4.2M" trend="+12%" trendUp={true} icon={<DollarSign className="h-4 w-4" />} />
             </div>
 
             {/* Main Content Grid */}

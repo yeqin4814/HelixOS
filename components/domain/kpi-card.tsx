@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { LucideIcon } from "lucide-react"
+import { ReactNode } from "react"
 import { motion } from "framer-motion"
 
 interface KPICardProps {
@@ -9,12 +9,12 @@ interface KPICardProps {
     value: string | number
     trend?: string
     trendUp?: boolean
-    icon: LucideIcon
+    icon: ReactNode
     className?: string
     index?: number
 }
 
-export function KPICard({ title, value, trend, trendUp, icon: Icon, className, index = 0 }: KPICardProps) {
+export function KPICard({ title, value, trend, trendUp, icon, className, index = 0 }: KPICardProps) {
     return (
         <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -33,7 +33,7 @@ export function KPICard({ title, value, trend, trendUp, icon: Icon, className, i
                     {title}
                 </h3>
                 <div className="p-2.5 rounded-xl bg-primary/5 text-primary ring-1 ring-primary/10 transition-all group-hover:bg-primary group-hover:text-white group-hover:glow-primary">
-                    <Icon className="h-4 w-4" />
+                    {icon}
                 </div>
             </div>
 
