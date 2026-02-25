@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     Code2,
@@ -15,20 +15,29 @@ import {
     Terminal,
     Fingerprint,
     Play,
-    History
+    History,
+    RefreshCw,
+    Loader2
 } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { MOCK_CODIFIED_RULES, TechnicalRule } from "@/lib/domain/policies/mock-codified"
+import { TechnicalRule } from "@/lib/domain/policies/mock-codified"
+import { useCodifiedPolicy } from "@/lib/hooks/use-codified-policy"
+import { useToast } from "@/components/ui/toast"
 
 export default function CodifiedPolicyPage() {
-    const [selectedRule, setSelectedRule] = useState<TechnicalRule>(MOCK_CODIFIED_RULES[0])
-    const [searchQuery, setSearchQuery] = useState("")
-
-    const filteredRules = MOCK_CODIFIED_RULES.filter(rule =>
-        rule.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        rule.policyId.toLowerCase().includes(searchQuery.toLowerCase())
-    )
+    const {
+        selectedRule,
+        filteredRules,
+        setSelectedRuleId,
+        searchQuery,
+        setSearchQuery,
+        isValidating,
+        isExecutingAll,
+        handleRevalidate,
+        handleExecuteAll,
+        showAuditTrail
+    } = useCodifiedPolicy()
 
     return (
         <div className="px-8 py-4 space-y-4 h-full flex flex-col animate-in fade-in duration-700 overflow-hidden">
@@ -41,7 +50,7 @@ export default function CodifiedPolicyPage() {
                     <div className="h-8 w-px bg-border/50 mx-1" />
                     <Code2 className="h-5 w-5 text-primary" />
                     <div>
-                        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Policy as Code (PaCE)</h2>
+                        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Policy as Code (PaC)</h2>
                         <p className="text-[10px] text-muted-foreground font-mono">
                             Technical mapping console for Life Sciences enforcement.
                         </p>
@@ -49,12 +58,19 @@ export default function CodifiedPolicyPage() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <button className="h-9 px-4 rounded-md border border-border bg-card text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-accent transition-all active:scale-95 shadow-sm">
+                    <button
+                        onClick={showAuditTrail}
+                        className="h-9 px-4 rounded-md border border-border bg-card text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-accent transition-all active:scale-95 shadow-sm"
+                    >
                         <History className="h-3.5 w-3.5" />
                         Audit Trail
                     </button>
-                    <button className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 shadow-sm hover:bg-primary/90 transition-all active:scale-95">
-                        <Play className="h-3.5 w-3.5" />
+                    <button
+                        onClick={handleExecuteAll}
+                        disabled={isExecutingAll}
+                        className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 shadow-sm hover:bg-primary/90 transition-all active:scale-95 disabled:opacity-50"
+                    >
+                        {isExecutingAll ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
                         Execute All Rules
                     </button>
                 </div>
@@ -75,15 +91,15 @@ export default function CodifiedPolicyPage() {
                             />
                         </div>
                     </div>
-                    <div className="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
-                        {filteredRules.map(rule => (
+                    <div className="flex-1 overflow-y-auto no-scrollbar p-2 space-y-1">
+                        {filteredRules.map((rule: TechnicalRule) => (
                             <button
                                 key={rule.id}
-                                onClick={() => setSelectedRule(rule)}
+                                onClick={() => setSelectedRuleId(rule.id)}
                                 className={cn(
                                     "w-full flex flex-col items-start gap-1 p-3 rounded-xl transition-all border text-left",
                                     selectedRule.id === rule.id
-                                        ? "bg-primary/10 border-primary/30 ring-1 ring-primary/20"
+                                        ? "bg-primary/10 border-primary/30 ring-1 ring-primary/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]"
                                         : "hover:bg-accent/50 border-transparent text-muted-foreground hover:text-foreground"
                                 )}
                             >
@@ -111,12 +127,19 @@ export default function CodifiedPolicyPage() {
                                 <span className="text-[10px] font-bold uppercase tracking-widest text-foreground">{selectedRule.id} Mapping</span>
                             </div>
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 hidden md:flex">
-                                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
-                                <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">Live Sync</span>
+                                <div className={cn("h-1.5 w-1.5 rounded-full bg-emerald-500", !isValidating && "shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse")} />
+                                <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">
+                                    {isValidating ? "Validating..." : "Live Sync"}
+                                </span>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
-                            <button className="h-8 px-4 rounded-lg bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all active:scale-95 shadow-md">
+                            <button
+                                onClick={handleRevalidate}
+                                disabled={isValidating}
+                                className="h-8 px-4 rounded-lg bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all active:scale-95 shadow-md flex items-center gap-2 disabled:opacity-50"
+                            >
+                                {isValidating ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
                                 Re-Validate Rule
                             </button>
                         </div>
@@ -124,7 +147,7 @@ export default function CodifiedPolicyPage() {
 
                     <div className="flex-1 flex overflow-hidden">
                         {/* Technical Context Pane */}
-                        <div className="w-64 border-r border-border/50 flex flex-col overflow-y-auto custom-scrollbar p-6 space-y-8 bg-slate-950/20 shrink-0 hidden xl:flex">
+                        <div className="w-64 border-r border-border/50 flex flex-col overflow-y-auto no-scrollbar p-6 space-y-8 bg-slate-950/20 shrink-0 hidden xl:flex">
                             {/* Mandate Snippet */}
                             <section className="space-y-3">
                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Business Mandate</h3>
@@ -139,7 +162,7 @@ export default function CodifiedPolicyPage() {
                             <section className="space-y-3">
                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Technical Data Sources</h3>
                                 <div className="space-y-2">
-                                    {selectedRule.dataSources.map((source, idx) => (
+                                    {selectedRule.dataSources.map((source: any, idx: number) => (
                                         <div key={idx} className="flex flex-col gap-1 p-3 rounded-xl border border-border bg-card/50 hover:bg-primary/5 hover:border-primary/20 transition-all cursor-default group">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-[11px] font-bold text-foreground group-hover:text-primary transition-colors">{source.name}</span>
@@ -169,8 +192,8 @@ export default function CodifiedPolicyPage() {
 
                         {/* Codified Logic Pane (Mission Control Editor) */}
                         <div className="flex-1 flex flex-col bg-slate-950 overflow-hidden relative">
-                            <div className="flex-1 overflow-auto custom-scrollbar p-8 font-mono text-sm">
-                                <pre className="text-emerald-400/90 selection:bg-emerald-500/20 leading-relaxed whitespace-pre-wrap break-all">
+                            <div className="flex-1 overflow-auto no-scrollbar p-8 font-mono text-sm">
+                                <pre className="text-emerald-400/90 selection:bg-emerald-500/20 leading-relaxed whitespace-pre-wrap break-all pl-12">
                                     <code>{selectedRule.code}</code>
                                 </pre>
 
@@ -189,22 +212,48 @@ export default function CodifiedPolicyPage() {
                                         <Terminal className="h-4 w-4 text-primary" />
                                         <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Enforcement Decision Relay</h3>
                                     </div>
-                                    <span className="text-[9px] font-mono text-muted-foreground">LAST RUN: {new Date(selectedRule.lastRun).toLocaleTimeString()}</span>
+                                    <span className="text-[9px] font-mono text-muted-foreground uppercase tracking-widest">
+                                        LAST RUN: {new Date(selectedRule.lastRun).toLocaleString()}
+                                    </span>
                                 </div>
-                                <div className="flex-1 rounded-xl border border-border/50 bg-slate-950 p-4 font-mono text-xs flex items-center justify-center relative overflow-hidden ring-1 ring-inset ring-white/5">
-                                    {selectedRule.status === "Compliant" ? (
-                                        <div className="flex flex-col items-center gap-2 text-emerald-500">
-                                            <CheckCircle2 className="h-6 w-6" />
-                                            <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Decision: Compliant</span>
-                                        </div>
-                                    ) : (
-                                        <div className="flex flex-col items-center gap-2 text-yellow-500">
-                                            <AlertCircle className="h-6 w-6" />
-                                            <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Decision: Policy Drift Detected</span>
-                                        </div>
-                                    )}
+                                <div className="flex-1 rounded-xl border border-border/50 bg-slate-950 p-4 font-mono text-xs flex items-center justify-center relative overflow-hidden ring-1 ring-inset ring-white/5 shadow-inner">
+                                    <AnimatePresence mode="wait">
+                                        {isValidating ? (
+                                            <motion.div
+                                                key="validating"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                exit={{ opacity: 0 }}
+                                                className="flex flex-col items-center gap-2 text-primary"
+                                            >
+                                                <Loader2 className="h-6 w-6 animate-spin" />
+                                                <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Running Technical Validation...</span>
+                                            </motion.div>
+                                        ) : selectedRule.status === "Compliant" ? (
+                                            <motion.div
+                                                key="compliant"
+                                                initial={{ opacity: 0, scale: 0.95 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                className="flex flex-col items-center gap-2 text-emerald-500"
+                                            >
+                                                <CheckCircle2 className="h-6 w-6" />
+                                                <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Decision: Compliant</span>
+                                            </motion.div>
+                                        ) : (
+                                            <motion.div
+                                                key="drift"
+                                                initial={{ opacity: 0, scale: 0.95 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                className="flex flex-col items-center gap-2 text-yellow-500"
+                                            >
+                                                <AlertCircle className="h-6 w-6" />
+                                                <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Decision: Policy Drift Detected</span>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+
                                     {/* Scanline effect */}
-                                    <div className="absolute inset-x-0 h-px bg-primary/20 top-0 animate-[scan_3s_linear_infinite]" />
+                                    <div className="absolute inset-x-0 h-px bg-primary/20 top-0 animate-beam opacity-50" />
                                 </div>
                             </div>
                         </div>

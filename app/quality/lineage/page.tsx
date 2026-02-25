@@ -16,10 +16,10 @@ export default function LineagePage() {
         <div className="flex flex-col gap-6">
             {/* KPI Row (Executive View) */}
             <div className="grid gap-4 md:grid-cols-4">
-                <KPICard title="Enterprise Risk Score" value="A-" trend="+0.2" trendUp={true} icon={ShieldCheck} />
-                <KPICard title="Data Capital at Risk" value="$2.45M" trend="-$100K" trendUp={true} icon={Activity} />
-                <KPICard title="Global Automation Rate" value="94.2%" trend="+2.1%" trendUp={true} icon={Bot} />
-                <KPICard title="Cross-Domain Impact Events" value="3" trend="-2" trendUp={true} icon={Radar} />
+                <KPICard title="Enterprise Risk Score" value="A-" trend="+0.2" trendUp={true} icon={<ShieldCheck className="h-4 w-4" />} />
+                <KPICard title="Data Capital at Risk" value="$2.45M" trend="-$100K" trendUp={true} icon={<Activity className="h-4 w-4" />} />
+                <KPICard title="Global Automation Rate" value="94.2%" trend="+2.1%" trendUp={true} icon={<Bot className="h-4 w-4" />} />
+                <KPICard title="Cross-Domain Impact Events" value="3" trend="-2" trendUp={true} icon={<Radar className="h-4 w-4" />} />
             </div>
 
             {/* Main Content: 2-column layout */}

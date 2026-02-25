@@ -23,7 +23,7 @@ export default function IssuesPage() {
                     value={criticalIssues.toString()}
                     trend="-1"
                     trendUp={true}
-                    icon={AlertCircle}
+                    icon={<AlertCircle className="h-4 w-4" />}
                     className="border-destructive/20 bg-destructive/5 text-destructive"
                 />
                 <KPICard
@@ -31,21 +31,21 @@ export default function IssuesPage() {
                     value={openIssues.toString()}
                     trend="+3"
                     trendUp={false}
-                    icon={AlertTriangle}
+                    icon={<AlertTriangle className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Avg TTR"
                     value="1.4h"
                     trend="-0.5h"
                     trendUp={true}
-                    icon={CornerUpRight}
+                    icon={<CornerUpRight className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Remediation Rate"
                     value="98%"
                     trend="+2%"
                     trendUp={true}
-                    icon={MessageSquare}
+                    icon={<MessageSquare className="h-4 w-4" />}
                 />
             </div>
 

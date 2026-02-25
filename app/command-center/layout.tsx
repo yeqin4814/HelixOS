@@ -70,7 +70,7 @@ export default function CommandCenterLayout({
     return (
         <PersonaGuard requiredRole="admin">
             <div className="flex flex-col w-full">
-                <div className="px-6 pt-4 w-full relative z-0">
+                <div className="px-6 pt-4 w-full relative z-20">
                     <PageHeader
                         title="Governance Command Center"
                         description="Executive overview of data governance, risk, and value."
@@ -86,6 +86,7 @@ export default function CommandCenterLayout({
                                     <Link
                                         key={item.href}
                                         href={item.href}
+                                        target="_self"
                                         className={cn(
                                             "relative flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all hover:text-primary",
                                             isActive

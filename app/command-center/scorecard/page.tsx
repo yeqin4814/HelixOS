@@ -23,7 +23,7 @@ export default function ScorecardPage() {
                     value="$2.4M"
                     trend="+$400K"
                     trendUp={true}
-                    icon={ShieldAlert}
+                    icon={<ShieldAlert className="h-4 w-4" />}
                     className="bg-emerald-500/5 border-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                 />
                 <KPICard
@@ -31,21 +31,21 @@ export default function ScorecardPage() {
                     value="1,240h"
                     trend="+120h"
                     trendUp={true}
-                    icon={TrendingUp}
+                    icon={<TrendingUp className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Operational ROI"
                     value="4.2x"
                     trend="+0.3x"
                     trendUp={true}
-                    icon={HandCoins}
+                    icon={<HandCoins className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Data Valuation"
                     value="$12.8M"
                     trend="+$1.2M"
                     trendUp={true}
-                    icon={BarChart3}
+                    icon={<BarChart3 className="h-4 w-4" />}
                 />
             </div>
 

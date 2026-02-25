@@ -83,6 +83,7 @@ function PolicyLayoutContent({ children }: { children: React.ReactNode }) {
                                         <Link
                                             key={item.href}
                                             href={item.href}
+                                            target="_self"
                                             className={cn(
                                                 "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-all hover:bg-accent",
                                                 isActive

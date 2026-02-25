@@ -150,7 +150,7 @@ function FleetAgentCard({ agent }: { agent: AgentFleetMetadata }) {
     return (
         <div className={cn(
             "bg-card border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/30 group flex flex-col h-full",
-            agent.status === 'warning' && "border-amber-500/30"
+            agent.status === 'warning' && "border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/20 animate-pulse-subtle"
         )}>
             {/* Card Header */}
             <div className="p-5 border-b border-border bg-muted/10 relative overflow-hidden">

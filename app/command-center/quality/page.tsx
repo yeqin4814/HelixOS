@@ -16,26 +16,26 @@ export default function QualitySubPage() {
                     value="94.2"
                     trend="+2.1"
                     trendUp={true}
-                    icon={CheckCircle2}
+                    icon={<CheckCircle2 className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Certified Assets"
                     value="842"
                     trend="+12"
                     trendUp={true}
-                    icon={Award}
+                    icon={<Award className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Validation Rules"
                     value="2.4k"
-                    icon={ShieldCheck}
+                    icon={<ShieldCheck className="h-4 w-4" />}
                 />
                 <KPICard
                     title="Auto-Remediated"
                     value="128"
                     trend="+14"
                     trendUp={true}
-                    icon={Filter}
+                    icon={<Filter className="h-4 w-4" />}
                 />
             </div>
 

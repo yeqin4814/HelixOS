@@ -46,32 +46,34 @@ export function RiskHeatmap() {
                 </select>
             </div>
 
-            <div className="grid grid-cols-4 gap-x-4 gap-y-3 text-sm flex-grow content-start">
-                {/* Headers */}
-                <div className="font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">Region</div>
-                <div className="text-center font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">Clinical</div>
-                <div className="text-center font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">Commercial</div>
-                <div className="text-center font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">R&D</div>
+            <div className="overflow-x-auto no-scrollbar -mx-2 px-2">
+                <div className="grid grid-cols-4 gap-x-4 gap-y-3 text-sm flex-grow content-start min-w-[500px]">
+                    {/* Headers */}
+                    <div className="font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">Region</div>
+                    <div className="text-center font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">Clinical</div>
+                    <div className="text-center font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">Commercial</div>
+                    <div className="text-center font-medium text-muted-foreground text-xs uppercase tracking-wider self-end pb-2">R&D</div>
 
-                {/* Rows */}
-                {['North America', 'Europe', 'APAC'].map((region) => (
-                    <React.Fragment key={region}>
-                        <div className="font-medium text-foreground py-2 flex items-center">{region}</div>
-                        {['Clinical', 'Commercial', 'R&D'].map((domain) => {
-                            const item = riskData.find(d => d.region === region && d.domain === domain)
-                            return (
-                                <div key={`${region}-${domain}`} className="flex items-center justify-center">
-                                    <div className={cn(
-                                        "flex w-full items-center justify-center rounded-md border py-2 text-xs font-semibold transition-all hover:scale-105 cursor-default shadow-sm",
-                                        getRiskColor(item?.risk || "Low")
-                                    )}>
-                                        {item?.risk}
+                    {/* Rows */}
+                    {['North America', 'Europe', 'APAC'].map((region) => (
+                        <React.Fragment key={region}>
+                            <div className="font-medium text-foreground py-2 flex items-center">{region}</div>
+                            {['Clinical', 'Commercial', 'R&D'].map((domain) => {
+                                const item = riskData.find(d => d.region === region && d.domain === domain)
+                                return (
+                                    <div key={`${region}-${domain}`} className="flex items-center justify-center">
+                                        <div className={cn(
+                                            "flex w-full items-center justify-center rounded-md border py-2 text-xs font-semibold transition-all hover:scale-105 cursor-default shadow-sm",
+                                            getRiskColor(item?.risk || "Low")
+                                        )}>
+                                            {item?.risk}
+                                        </div>
                                     </div>
-                                </div>
-                            )
-                        })}
-                    </React.Fragment>
-                ))}
+                                )
+                            })}
+                        </React.Fragment>
+                    ))}
+                </div>
             </div>
         </div>
     )

@@ -17,8 +17,8 @@ export default function QualityPage() {
     return (
         <div className="space-y-4 w-full">
             {/* Overview Cards */}
-            <div className="grid gap-4 md:grid-cols-4 flex-shrink-0">
-                <KPICard title="Average Quality Score" value="92.4%" trend="+1.2%" trendUp={true} icon={Activity} />
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 flex-shrink-0">
+                <KPICard title="Average Quality Score" value="92.4%" trend="+1.2%" trendUp={true} icon={<Activity className="h-4 w-4" />} />
                 <button
                     onClick={() => setIsCriticalIssuesOpen(true)}
                     className="w-full text-left transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 rounded-xl"
@@ -29,26 +29,23 @@ export default function QualityPage() {
                         value={MOCK_CRITICAL_ISSUES.length.toString()}
                         trend="+1"
                         trendUp={false}
-                        icon={AlertTriangle}
+                        icon={<AlertTriangle className="h-4 w-4" />}
                         className="border-destructive/50 bg-destructive/5"
                     />
                 </button>
-                <KPICard title="Rules Monitored" value="142" icon={CheckCircle2} />
-                <KPICard title="Assets Covered" value="89%" icon={CheckCircle2} />
+                <KPICard title="Rules Monitored" value="142" icon={<CheckCircle2 className="h-4 w-4" />} />
+                <KPICard title="Assets Covered" value="89%" icon={<CheckCircle2 className="h-4 w-4" />} />
             </div>
 
-            {/* Split View: Agent & Recent Activity (Placeholder for Overview) */}
-            <div className="flex gap-4 overflow-hidden min-h-0">
+            {/* Split View: Agent & Recent Activity */}
+            <div className="flex flex-col xl:flex-row gap-4 overflow-hidden min-h-0">
                 {/* Left Col: Agent Interface (Primary) */}
-                <div className="w-[450px] flex-shrink-0 flex flex-col gap-4">
+                <div className="w-full xl:w-[450px] flex-shrink-0 flex flex-col gap-4">
                     <QualityAgentChat />
                 </div>
 
-                {/* Right Col: Recent Activity / High Level Summary (Placeholder) */}
+                {/* Right Col: Recent Activity */}
                 <div className="flex-1 flex flex-col gap-4">
-                    {/* We can add a "Recent Activity" or "Quality Trend" chart here later.
-                         For now, let's just show a simple placeholder or info card to fill space interactively. */}
-                    {/* Recent Data Incidents Feed (Monte Carlo Style) */}
                     <RecentIncidents />
                 </div>
             </div>

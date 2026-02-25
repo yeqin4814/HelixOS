@@ -20,9 +20,9 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
             )}>
                 <Header />
                 <main className={cn(
-                    "flex-1 mt-16 overflow-y-auto overflow-x-hidden relative",
+                    "flex-1 mt-16 overflow-y-auto overflow-x-hidden relative transition-all duration-300",
                     // Policy Center handles its own padding for full-width internal layouts
-                    pathname.startsWith("/policies") ? "p-0" : "px-12 py-6"
+                    pathname.startsWith("/policies") ? "p-0" : "px-4 sm:px-8 lg:px-12 py-6"
                 )}>
                     {children}
                 </main>

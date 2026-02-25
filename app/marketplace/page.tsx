@@ -56,7 +56,7 @@ function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: st
     )
 
     if (href) {
-        return <Link href={href} className="block h-full">{Content}</Link>
+        return <Link href={href} target="_self" className="block h-full">{Content}</Link>
     }
 
     return Content
@@ -128,7 +128,7 @@ export default function MarketplacePage() {
                 <div className="absolute inset-0 bg-primary/5 blur-[80px] rounded-full -z-10" />
 
                 <div className="flex flex-col gap-6">
-                    <div className="flex gap-4 items-stretch">
+                    <div className="flex flex-col xl:flex-row gap-4 items-stretch">
                         <div className="flex-1 relative">
                             <div className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
                                 <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
@@ -137,7 +137,7 @@ export default function MarketplacePage() {
                                     name="marketplace-search"
                                     aria-label="Search the Enterprise Data Catalog"
                                     placeholder="Search the Enterprise Data Catalog…"
-                                    className="flex-1 h-full bg-transparent border-0 px-5 text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
+                                    className="flex-1 h-full bg-transparent border-0 px-5 text-sm md:text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
                                 />
                                 <div className="hidden md:flex h-full px-5 border-l border-border/50 items-center gap-2">
                                     <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
@@ -174,7 +174,7 @@ export default function MarketplacePage() {
                     <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
                 </motion.div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                     <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" index={0} />
                     <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" index={1} />
                     <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" index={2} />
@@ -184,7 +184,7 @@ export default function MarketplacePage() {
             </div>
 
             {/* Widget Area */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pb-10">
                 <WidgetList
                     index={0}
                     title="Recommended"
@@ -242,13 +242,13 @@ export default function MarketplacePage() {
                     <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
                 </motion.div>
 
-                <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col md:flex-row items-center gap-8">
+                <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8">
                     <div className="h-20 w-20 flex-shrink-0 bg-white rounded-2xl shadow-xl flex items-center justify-center p-4 border border-slate-100">
                         <img src="https://www.snowflake.com/wp-content/uploads/2023/06/Snowflake_Logo.png" alt="Snowflake" className="w-full grayscale opacity-70" />
                     </div>
-                    <div className="flex-1 text-center md:text-left">
+                    <div className="flex-1 text-center xl:text-left">
                         <h3 className="text-xl font-heading font-bold text-slate-900 mb-1">Snowflake Data Connector</h3>
-                        <p className="text-sm text-slate-500 max-w-xl">
+                        <p className="text-sm text-slate-500 max-w-xl mx-auto xl:mx-0">
                             Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
                         </p>
                     </div>

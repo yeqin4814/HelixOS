@@ -22,7 +22,7 @@ export async function evaluateAccessRequestAction(request: AccessRequest) {
 
     revalidatePath('/command-center')
     revalidatePath('/marketplace')
-    revalidateTag('access-requests')
+    revalidateTag('access-requests', 'max')
 
     return result;
 }
@@ -67,7 +67,7 @@ export async function updateRequestStatusAction(
 
         revalidatePath('/command-center')
         revalidatePath('/marketplace')
-        revalidateTag('access-requests')
+        revalidateTag('access-requests', 'max')
         return { success: true }
     } catch (error) {
         console.error("[SERVER ACTION] Failed to update request status:", error)

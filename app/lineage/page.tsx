@@ -12,6 +12,8 @@ import { useRouter } from "next/navigation"
 import { useToast } from "@/components/ui/toast"
 import Link from "next/link"
 
+import { LineageContextPanel } from "@/components/domain/operations/lineage-context-panel"
+
 type LineageMode = "MONITOR" | "RCA" | "PREDICTIVE" | "VERIFY"
 
 export default function LineagePage() {
@@ -60,39 +62,7 @@ export default function LineagePage() {
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-2">
-                    {modes.map((m) => (
-                        <button
-                            key={m.id}
-                            onClick={() => {
-                                setMode(m.id as LineageMode)
-                                setIsPanelVisible(true)
-                            }}
-                            className={cn(
-                                "w-full text-left p-4 rounded-2xl transition-[background-color,border-color,color,box-shadow,transform] duration-200 border group relative",
-                                mode === m.id
-                                    ? "bg-indigo-600 border-indigo-600 text-white shadow-xl shadow-indigo-600/20 scale-[1.02] z-10"
-                                    : "bg-white border-transparent hover:border-slate-200 text-slate-600 hover:bg-slate-50"
-                            )}
-                        >
-                            <div className="flex items-center justify-between mb-1">
-                                <m.icon className={cn("h-5 w-5", mode === m.id ? "text-white" : "text-indigo-500")} />
-                                {m.badge && (
-                                    <Badge variant="destructive" className="h-5 min-w-[20px] px-1 font-bold text-[10px]">
-                                        {m.badge}
-                                    </Badge>
-                                )}
-                            </div>
-                            <div className="font-bold text-sm leading-tight">{m.label}</div>
-                            <div className={cn("text-[10px] opacity-70 leading-tight mt-1", mode === m.id ? "text-indigo-100" : "text-slate-400")}>
-                                {m.desc}
-                            </div>
-                            {mode === m.id && (
-                                <div className="absolute top-1/2 -right-1 h-3 w-3 bg-indigo-600 rotate-45 transform -translate-y-1/2 rounded-sm" />
-                            )}
-                        </button>
-                    ))}
-
-                    <div className="pt-6 mt-6 border-t border-slate-100">
+                    <div className="pb-4 mb-2">
                         <LifecycleSourceSelector
                             activeId={focusedAssetId}
                             onSelectSource={(id) => {
@@ -123,6 +93,44 @@ export default function LineagePage() {
                                 Clear Focus
                             </button>
                         </div>
+                    </div>
+
+                    <div className="pt-4 mt-2 border-t border-slate-100 space-y-1">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 px-2 flex items-center gap-2">
+                            <Network className="h-3 w-3" />
+                            Graph Navigator
+                        </h2>
+                        {modes.map((m) => (
+                            <button
+                                key={m.id}
+                                onClick={() => {
+                                    setMode(m.id as LineageMode)
+                                    setIsPanelVisible(true)
+                                }}
+                                className={cn(
+                                    "w-full text-left p-4 rounded-2xl transition-[background-color,border-color,color,box-shadow,transform] duration-200 border group relative",
+                                    mode === m.id
+                                        ? "bg-indigo-600 border-indigo-600 text-white shadow-xl shadow-indigo-600/20 scale-[1.02] z-10"
+                                        : "bg-white border-transparent hover:border-slate-200 text-slate-600 hover:bg-slate-50"
+                                )}
+                            >
+                                <div className="flex items-center justify-between mb-1">
+                                    <m.icon className={cn("h-5 w-5", mode === m.id ? "text-white" : "text-indigo-500")} />
+                                    {m.badge && (
+                                        <Badge variant="destructive" className="h-5 min-w-[20px] px-1 font-bold text-[10px]">
+                                            {m.badge}
+                                        </Badge>
+                                    )}
+                                </div>
+                                <div className="font-bold text-sm leading-tight">{m.label}</div>
+                                <div className={cn("text-[10px] opacity-70 leading-tight mt-1", mode === m.id ? "text-indigo-100" : "text-slate-400")}>
+                                    {m.desc}
+                                </div>
+                                {mode === m.id && (
+                                    <div className="absolute top-1/2 -right-1 h-3 w-3 bg-indigo-600 rotate-45 transform -translate-y-1/2 rounded-sm" />
+                                )}
+                            </button>
+                        ))}
                     </div>
 
                     <div className="pt-6 mt-6 border-t border-slate-100">
@@ -264,132 +272,94 @@ export default function LineagePage() {
 
                 {/* Mode-Specific Context Panels (Floating) */}
                 <div className="absolute bottom-8 right-8 z-30 w-96">
-                    {isPanelVisible && mode === "RCA" && (
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300 relative group">
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Close panel"
-                                className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                                onClick={() => setIsPanelVisible(false)}
-                            >
-                                <X className="h-3.5 w-3.5 text-slate-400" />
-                            </Button>
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center gap-2">
-                                    <div className="p-1.5 bg-rose-100 rounded-lg text-rose-600">
-                                        <AlertTriangle className="h-4 w-4" />
-                                    </div>
-                                    <h3 className="font-bold text-slate-900 text-balance">RCA Analysis</h3>
-                                </div>
+                    <LineageContextPanel
+                        isVisible={isPanelVisible && mode === "RCA"}
+                        onClose={() => setIsPanelVisible(false)}
+                        title="RCA Analysis"
+                        icon={<AlertTriangle className="h-4 w-4" />}
+                        iconContainerClassName="bg-rose-100 text-rose-600"
+                    >
+                        <p className="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
+                            Automated agent has traced the failure to <span className="text-slate-900 font-bold">Patient_EMR_Source</span>. Drift began 4:12 PM.
+                        </p>
+                        <div className="space-y-2 mb-5">
+                            <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
+                                <span className="text-[11px] font-bold text-slate-600">Confidence Score</span>
+                                <span className="text-xs font-black text-indigo-600">92%</span>
                             </div>
-                            <p className="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
-                                Automated agent has traced the failure to <span className="text-slate-900 font-bold">Patient_EMR_Source</span>. Drift began 4:12 PM.
-                            </p>
-                            <div className="space-y-2 mb-5">
-                                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
-                                    <span className="text-[11px] font-bold text-slate-600">Confidence Score</span>
-                                    <span className="text-xs font-black text-indigo-600">92%</span>
-                                </div>
-                                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
-                                    <span className="text-[11px] font-bold text-slate-600">Affected Downstream</span>
-                                    <span className="text-xs font-black text-rose-600">4 Assets</span>
-                                </div>
+                            <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
+                                <span className="text-[11px] font-bold text-slate-600">Affected Downstream</span>
+                                <span className="text-xs font-black text-rose-600">4 Assets</span>
                             </div>
-                            <Button
-                                className="w-full bg-indigo-600 hover:bg-indigo-700 h-10 rounded-xl font-bold text-sm"
-                                onClick={() => showToast({ title: "Fix Initiated", description: "Transformation v2.1 deployment sequence started.", type: "success" })}
-                            >
-                                Initiate Automated Fix
-                            </Button>
                         </div>
-                    )}
+                        <Button
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 h-10 rounded-xl font-bold text-sm"
+                            onClick={() => showToast({ title: "Fix Initiated", description: "Transformation v2.1 deployment sequence started.", type: "success" })}
+                        >
+                            Initiate Automated Fix
+                        </Button>
+                    </LineageContextPanel>
 
-                    {isPanelVisible && mode === "PREDICTIVE" && (
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-indigo-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300 relative group">
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Close panel"
-                                className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                                onClick={() => setIsPanelVisible(false)}
-                            >
-                                <X className="h-3.5 w-3.5 text-slate-400" />
-                            </Button>
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center gap-2">
-                                    <div className="p-1.5 bg-amber-100 rounded-lg text-amber-600">
-                                        <Zap className="h-4 w-4" />
-                                    </div>
-                                    <h3 className="font-bold text-slate-900 text-balance">Impact Simulation</h3>
-                                </div>
-                                <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 border-none">Active SIM</Badge>
-                            </div>
-                            <p className="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
-                                Simulating migration of <span className="text-slate-900 font-bold">Oncology_Gold_Standard</span> to v3.0.0.
-                            </p>
-                            <div className="grid grid-cols-2 gap-3 mb-5">
-                                <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col">
-                                    <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tighter">Broken Links</span>
-                                    <span className="text-lg font-black text-amber-900">14</span>
-                                </div>
-                                <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col">
-                                    <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tighter">Risky Nodes</span>
-                                    <span className="text-lg font-black text-amber-900">8</span>
-                                </div>
-                            </div>
-                            <Link href="/lineage/impact-report/2">
-                                <Button className="w-full bg-amber-600 hover:bg-amber-700 h-10 rounded-xl font-bold text-sm">Download Impact Report</Button>
-                            </Link>
+                    <LineageContextPanel
+                        isVisible={isPanelVisible && mode === "PREDICTIVE"}
+                        onClose={() => setIsPanelVisible(false)}
+                        title="Impact Simulation"
+                        icon={<Zap className="h-4 w-4" />}
+                        iconContainerClassName="bg-amber-100 text-amber-600"
+                    >
+                        <div className="absolute top-6 right-12">
+                            <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 border-none">Active SIM</Badge>
                         </div>
-                    )}
+                        <p className="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
+                            Simulating migration of <span className="text-slate-900 font-bold">Oncology_Gold_Standard</span> to v3.0.0.
+                        </p>
+                        <div className="grid grid-cols-2 gap-3 mb-5">
+                            <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col">
+                                <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tighter">Broken Links</span>
+                                <span className="text-lg font-black text-amber-900">14</span>
+                            </div>
+                            <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col">
+                                <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tighter">Risky Nodes</span>
+                                <span className="text-lg font-black text-amber-900">8</span>
+                            </div>
+                        </div>
+                        <Link href="/lineage/impact-report/2">
+                            <Button className="w-full bg-amber-600 hover:bg-amber-700 h-10 rounded-xl font-bold text-sm">Download Impact Report</Button>
+                        </Link>
+                    </LineageContextPanel>
 
-                    {isPanelVisible && mode === "VERIFY" && (
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-emerald-200 shadow-2xl p-6 animate-in slide-in-from-bottom-5 duration-300 relative group">
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Close panel"
-                                className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                                onClick={() => setIsPanelVisible(false)}
-                            >
-                                <X className="h-3.5 w-3.5 text-slate-400" />
-                            </Button>
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center gap-2">
-                                    <div className="p-1.5 bg-emerald-100 rounded-lg text-emerald-600">
-                                        <ShieldCheck className="h-4 w-4" />
-                                    </div>
-                                    <h3 className="font-bold text-slate-900 text-balance">Human Verification</h3>
-                                </div>
-                                <span className="text-[10px] font-bold text-emerald-600">Pending Approval</span>
-                            </div>
-                            <div className="space-y-3 mb-5">
-                                <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
-                                    <div className="text-[10px] font-bold text-emerald-700 uppercase mb-1">Proposed Change</div>
-                                    <div className="text-xs font-medium text-slate-700">Merge inferred link between <span className="font-bold">Claims</span> & <span className="font-bold">Sales_Master</span>?</div>
-                                </div>
-                            </div>
-                            <div className="flex gap-2">
-                                <Button
-                                    variant="outline"
-                                    className="flex-1 border-emerald-200 text-emerald-700 hover:bg-emerald-50 h-10 rounded-xl font-bold"
-                                    onClick={() => showToast({ title: "Check Rejected", description: "AI inference marked as inaccurate. Retraining...", type: "info" })}
-                                >
-                                    Reject
-                                </Button>
-                                <Button
-                                    className="flex-1 bg-emerald-600 hover:bg-emerald-700 h-10 rounded-xl font-bold"
-                                    onClick={() => showToast({ title: "Link Verified", description: "Metadata relationship committed to 21 CFR Store.", type: "success" })}
-                                >
-                                    Verify Link
-                                </Button>
+                    <LineageContextPanel
+                        isVisible={isPanelVisible && mode === "VERIFY"}
+                        onClose={() => setIsPanelVisible(false)}
+                        title="Human Verification"
+                        icon={<ShieldCheck className="h-4 w-4" />}
+                        iconContainerClassName="bg-emerald-100 text-emerald-600"
+                    >
+                        <div className="absolute top-6 right-12">
+                            <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Pending</span>
+                        </div>
+                        <div className="space-y-3 mb-5">
+                            <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                                <div className="text-[10px] font-bold text-emerald-700 uppercase mb-1">Proposed Change</div>
+                                <div className="text-xs font-medium text-slate-700">Merge inferred link between <span className="font-bold">Claims</span> & <span className="font-bold">Sales_Master</span>?</div>
                             </div>
                         </div>
-                    )}
+                        <div className="flex gap-2">
+                            <Button
+                                variant="outline"
+                                className="flex-1 border-emerald-200 text-emerald-700 hover:bg-emerald-50 h-10 rounded-xl font-bold"
+                                onClick={() => showToast({ title: "Check Rejected", description: "AI inference marked as inaccurate. Retraining...", type: "info" })}
+                            >
+                                Reject
+                            </Button>
+                            <Button
+                                className="flex-1 bg-emerald-600 hover:bg-emerald-700 h-10 rounded-xl font-bold"
+                                onClick={() => showToast({ title: "Link Verified", description: "Metadata relationship committed to 21 CFR Store.", type: "success" })}
+                            >
+                                Verify Link
+                            </Button>
+                        </div>
+                    </LineageContextPanel>
                 </div>
             </div>
         </div>

@@ -16,14 +16,28 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
     const [isMobile, setIsMobile] = useState(false)
 
     useEffect(() => {
-        const checkMobile = () => {
-            const mobile = window.innerWidth < 1024
+        const checkDevice = () => {
+            const width = window.innerWidth
+            const mobile = width < 768
+            const tablet = width >= 768 && width < 1280
+
             setIsMobile(mobile)
-            if (mobile) setIsCollapsed(true)
+
+            // Auto-collapse on smaller screens (Mobile & Tablet)
+            // Use a small delay to ensure hydration is complete if needed, 
+            // but here we just want to enforce the state.
+            if (mobile || tablet) {
+                setIsCollapsed(true)
+            } else if (width >= 1280) {
+                setIsCollapsed(false)
+            }
         }
-        checkMobile()
-        window.addEventListener("resize", checkMobile)
-        return () => window.removeEventListener("resize", checkMobile)
+
+        // Run immediately on mount
+        checkDevice()
+
+        window.addEventListener("resize", checkDevice)
+        return () => window.removeEventListener("resize", checkDevice)
     }, [])
 
     const toggleSidebar = () => setIsCollapsed(prev => !prev)
