@@ -12,14 +12,8 @@ import {
     Sparkles,
     Lock,
     CheckCircle2,
-    BarChart3,
-    Code2,
-    Dna,
-    Info,
-    Library as LibIcon
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { WizardStep } from "@/lib/evidence-center/types"
 import { DoubleProgrammingDiff } from "@/components/domain/evidence-center"

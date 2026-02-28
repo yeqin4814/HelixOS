@@ -2,10 +2,12 @@
 
 import { evidenceAgents } from "@/lib/agents/evidence-agents";
 
-export async function triggerEvidenceAgentAction(agentId: string, message: string) {
+export type EvidenceAgentId = keyof typeof evidenceAgents;
+
+export async function triggerEvidenceAgentAction(agentId: EvidenceAgentId, message: string) {
     console.log(`[EVIDENCE ACTION] Triggering ${agentId} with message: ${message}`);
 
-    const agent = (evidenceAgents as any)[agentId];
+    const agent = evidenceAgents[agentId];
     if (!agent) {
         throw new Error(`Agent not found: ${agentId}`);
     }
