@@ -12,8 +12,8 @@ export async function runAgenticDQMAction(request: AgenticDQMRequest): Promise<A
         console.log("[Server Action] Running Agentic DQM with request:", request.type);
         const result = await internalRunAgenticDQM(request);
         return result;
-    } catch (error: any) {
+    } catch (error) {
         console.error("[Server Action] Error running Agentic DQM:", error);
-        throw new Error(error.message || "Failed to execute Agentic DQM action.");
+        throw new Error(error instanceof Error ? error.message : "Failed to execute Agentic DQM action.");
     }
 }

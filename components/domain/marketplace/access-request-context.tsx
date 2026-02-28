@@ -69,7 +69,7 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
     }
 
     const addRequest = (request: AccessRequest) => {
-        let finalRequest = { ...request }
+        const finalRequest = { ...request }
         const statusUpper = request.status?.toUpperCase()
 
         if (statusUpper === "ESCALATED" || statusUpper === "REJECTED") {

@@ -203,7 +203,7 @@ export async function POST(
             console.warn(`[API] Agent ${agentId} failed with error: ${(error as any).message}. Activating mock fallback.`);
 
             // Mock fallback responses based on agent ID
-            let fallbackResponse = "I apologize, but I'm currently experiencing high traffic. Please try again later.";
+            const fallbackResponse = "I apologize, but I'm currently experiencing high traffic. Please try again later.";
             if (agentId === 'protocol-agent') {
                 return NextResponse.json({
                     response: JSON.stringify({

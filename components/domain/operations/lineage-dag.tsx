@@ -117,7 +117,7 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
     useEffect(() => {
         // Build nodes from active graph + mode logic
         const updatedNodes = activeGraph.nodes.map(node => {
-            let style: any = {
+            const style: any = {
                 background: '#fff',
                 border: '1px solid #e2e8f0',
                 borderRadius: '12px',
@@ -167,7 +167,7 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
         });
 
         // Build edges
-        let updatedEdges = activeGraph.edges.map(edge => {
+        const updatedEdges = activeGraph.edges.map(edge => {
             let animated = edge.animated;
             let stroke = (edge.style as any)?.stroke || '#94a3b8';
 
