@@ -25,6 +25,7 @@ import { accessPlatformOrchestrator } from './access/access-orchestrator';
 import { kpiPlatformOrchestrator } from './kpi/kpi-orchestrator';
 import { searchPlatformOrchestrator } from './search/search-orchestrator';
 import { insightsPlatformOrchestrator } from './insights-orchestrator';
+import { semanticPlatformOrchestrator } from './semantic/semantic-orchestrator';
 
 // Backward-compatible named exports
 export const qualityAgent = qualityPlatformOrchestrator;
@@ -33,6 +34,7 @@ export const accessAgent = accessPlatformOrchestrator;
 export const kpiAgent = kpiPlatformOrchestrator;
 export const searchAgent = searchPlatformOrchestrator;
 export const insightsAgent = insightsPlatformOrchestrator;
+export const semanticAgent = semanticPlatformOrchestrator;
 
 // =============================================================================
 // Agent Registry
@@ -45,6 +47,7 @@ export const platformAgents: Record<string, any> = {
     'kpi-agent': kpiAgent,
     'search-agent': searchAgent,
     'insights-agent': insightsAgent,
+    'semantic-agent': semanticAgent,
 };
 
 export type PlatformAgentId = keyof typeof platformAgents;

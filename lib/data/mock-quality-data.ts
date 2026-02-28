@@ -3,7 +3,7 @@ import { CriticalIssue, Incident, QualityRule } from "@/lib/types/quality"
 export const MOCK_CRITICAL_ISSUES: CriticalIssue[] = [
     {
         id: "CI-001",
-        description: "Missing Data dimension during data ingestion",
+        description: "Pharma Integrity (Volume) failure during data ingestion",
         criticality: "Critical",
         addressedBy: "Oct 25, 2024",
         owner: "Vendor (Acme Corp)",

@@ -13,6 +13,9 @@ import {
     BarChart3,
     FileText as FileTextIcon,
     Search,
+    ShieldCheck,
+    Loader2,
+    AlertCircle
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -21,11 +24,19 @@ import { PicoCard, StudyCard } from "@/components/domain/evidence-center"
 import { TemplateGallery } from "@/components/domain/evidence-center/study-templates"
 import { SYNTHETIC_DATASETS } from "@/lib/evidence-center/synthetic-data"
 import { calculateTTest } from "@/lib/evidence-center/stats-library"
+import { useRouter } from "next/navigation"
+import { cn } from "@/lib/utils"
 
 type TabId = "canvas" | "sandbox" | "templates"
 
 export default function EvidenceCenterPage() {
+    const router = useRouter()
     const [activeTab, setActiveTab] = useState<TabId>("canvas")
+    const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
+    const [isExecuting, setIsExecuting] = useState(false)
+    const [queryResult, setQueryResult] = useState<any>(null)
+    const [queryError, setQueryError] = useState<string | null>(null)
+
     const { history, input, setInput, send } = useChat([
         {
             role: "assistant",
@@ -37,6 +48,35 @@ export default function EvidenceCenterPage() {
 
     // Mock statistical analysis for sandbox
     const statsResult = calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21])
+
+    const runSyntheaQuery = async () => {
+        setIsExecuting(true)
+        setQueryResult(null)
+        setQueryError(null)
+        try {
+            // This SQL matches the 'Certified' model we added to EASL
+            const sql = 'SELECT patient_id, COUNT(*) as cond_count FROM synthea_conditions WHERE display = "Prediabetes" GROUP BY patient_id';
+            const res = await fetch('/api/rwe/query', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sql })
+            });
+            const data = await res.json();
+            if (data.results) {
+                setQueryResult({
+                    count: data.results.length,
+                    avg: data.results.reduce((acc: number, curr: any) => acc + curr.cond_count, 0) / data.results.length
+                })
+            } else if (data.error) {
+                setQueryError(data.error)
+            }
+        } catch (e: any) {
+            setQueryError(e.message || "Failed to execute clinical logic")
+            console.error("Query failed", e)
+        } finally {
+            setIsExecuting(false)
+        }
+    }
 
     return (
         <div className="flex h-full bg-background overflow-hidden">
@@ -105,6 +145,7 @@ export default function EvidenceCenterPage() {
                                     <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Recent Evidence Generation</h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <StudyCard title="GLP-1 Comparative Effectiveness" status="active" phase="Analysis" updated="2h ago" />
+                                        <StudyCard title="Synthea: Prediabetes Comorbidity RWE" status="active" phase="EASL Logic Applied" updated="Just now" />
                                         <StudyCard title="Multiple Myeloma LoT Analysis" status="review" phase="Peer Review" updated="1d ago" />
                                     </div>
                                 </div>
@@ -127,11 +168,34 @@ export default function EvidenceCenterPage() {
                                         </h3>
                                         <div className="grid grid-cols-1 gap-3">
                                             {SYNTHETIC_DATASETS.map((ds, i) => (
-                                                <div key={i} className="p-4 rounded-xl border border-border bg-card hover:border-primary transition-colors cursor-pointer group">
+                                                <div
+                                                    key={i}
+                                                    onClick={() => setSelectedDataset(ds.name)}
+                                                    className={cn(
+                                                        "p-4 rounded-xl border transition-all cursor-pointer group",
+                                                        selectedDataset === ds.name ? "border-primary bg-primary/5 shadow-sm" : "border-border bg-card hover:border-primary"
+                                                    )}
+                                                >
                                                     <div className="flex justify-between items-start">
                                                         <div>
                                                             <div className="text-sm font-bold group-hover:text-primary transition-colors">{ds.name}</div>
                                                             <p className="text-xs text-muted-foreground mt-1">{ds.description}</p>
+                                                            {ds.name.includes("Synthea") && (
+                                                                <div className="flex items-center gap-2 mt-2">
+                                                                    <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 text-[8px] font-black uppercase tracking-tighter">
+                                                                        EASL Certified
+                                                                    </span>
+                                                                    <span
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation();
+                                                                            router.push('/mission-control?tab=governance');
+                                                                        }}
+                                                                        className="text-[8px] font-bold text-slate-400 font-mono hover:text-indigo-500"
+                                                                    >
+                                                                        model-synthea-prediabetes
+                                                                    </span>
+                                                                </div>
+                                                            )}
                                                         </div>
                                                         <div className="text-[10px] font-mono bg-muted px-2 py-1 rounded">
                                                             N={ds.patientCount.toLocaleString()}
@@ -148,25 +212,87 @@ export default function EvidenceCenterPage() {
                                             <BarChart3 className="h-4 w-4 text-emerald-500" />
                                             Sandbox Inference
                                         </h3>
-                                        <div className="p-5 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-4">
-                                            <div className="space-y-1">
-                                                <div className="text-[10px] font-bold uppercase text-emerald-600/60 tracking-wider font-mono">
-                                                    {statsResult.testName}
+                                        {selectedDataset?.includes("Synthea") ? (
+                                            <div className="p-6 rounded-2xl bg-indigo-500/5 border border-indigo-500/20 space-y-4">
+                                                <div className="space-y-1">
+                                                    <div className="text-[10px] font-bold uppercase text-indigo-600/60 tracking-wider font-mono">
+                                                        Synthea Certified Logic Execution
+                                                    </div>
+                                                    <div className="text-lg font-black text-indigo-900 leading-tight">
+                                                        Prediabetes Screening Study
+                                                    </div>
                                                 </div>
-                                                <div className="text-2xl font-bold text-emerald-700">
-                                                    P={statsResult.pValue.toFixed(4)}
+
+                                                {queryResult ? (
+                                                    <div className="p-4 bg-white/50 rounded-xl border border-indigo-100 space-y-3">
+                                                        <div className="flex justify-between items-center">
+                                                            <span className="text-[10px] font-bold text-slate-400 uppercase">Target Cohort</span>
+                                                            <span className="text-sm font-black text-indigo-600">{queryResult.count} Patients</span>
+                                                        </div>
+                                                        <div className="flex justify-between items-center">
+                                                            <span className="text-[10px] font-bold text-slate-400 uppercase">Avg Condition Density</span>
+                                                            <span className="text-sm font-black text-indigo-600">{queryResult.avg.toFixed(1)} / Pat</span>
+                                                        </div>
+                                                        <div className="pt-2 border-t border-indigo-100 flex items-center gap-2">
+                                                            <ShieldCheck className="h-3 w-3 text-emerald-500" />
+                                                            <span className="text-[9px] font-bold text-emerald-600 uppercase">Logic Verified via EASL</span>
+                                                        </div>
+                                                    </div>
+                                                ) : queryError ? (
+                                                    <div className="p-4 bg-red-500/5 rounded-xl border border-red-500/20 space-y-2">
+                                                        <div className="flex items-center gap-2">
+                                                            <AlertCircle className="h-3 w-3 text-red-500" />
+                                                            <span className="text-[10px] font-bold text-red-600 uppercase">EASL Error</span>
+                                                        </div>
+                                                        <p className="text-[11px] font-medium text-red-900 leading-tight">{queryError}</p>
+                                                        <Button
+                                                            onClick={runSyntheaQuery}
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            className="h-8 text-[10px] font-bold uppercase tracking-tight text-red-600 hover:bg-red-500/10 px-0"
+                                                        >
+                                                            Retry Execution
+                                                        </Button>
+                                                    </div>
+                                                ) : (
+                                                    <Button
+                                                        onClick={runSyntheaQuery}
+                                                        disabled={isExecuting}
+                                                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[11px] uppercase tracking-wider py-6"
+                                                    >
+                                                        {isExecuting ? (
+                                                            <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Executing EASL Model...</>
+                                                        ) : (
+                                                            "Run Certified Query"
+                                                        )}
+                                                    </Button>
+                                                )}
+
+                                                <p className="text-[10px] text-slate-500 leading-relaxed italic">
+                                                    Execution utilizes the <span className="font-mono bg-indigo-100 text-indigo-700 px-1 rounded">model-synthea-prediabetes</span> logic codified in the Governance layer.
+                                                </p>
+                                            </div>
+                                        ) : (
+                                            <div className="p-5 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-4 text-foreground">
+                                                <div className="space-y-1">
+                                                    <div className="text-[10px] font-bold uppercase text-emerald-600/60 tracking-wider font-mono">
+                                                        {statsResult.testName}
+                                                    </div>
+                                                    <div className="text-2xl font-bold text-emerald-700">
+                                                        P={statsResult.pValue.toFixed(4)}
+                                                    </div>
+                                                </div>
+                                                <p className="text-xs leading-relaxed text-emerald-800/80 italic">
+                                                    "{statsResult.interpretation}"
+                                                </p>
+                                                <div className="pt-2 border-t border-emerald-500/10">
+                                                    <div className="flex justify-between text-[10px] font-mono text-emerald-600">
+                                                        <span>STAT: {statsResult.statistic.toFixed(2)}</span>
+                                                        <span>DF: {statsResult.df}</span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <p className="text-xs leading-relaxed text-emerald-800/80 italic">
-                                                "{statsResult.interpretation}"
-                                            </p>
-                                            <div className="pt-2 border-t border-emerald-500/10">
-                                                <div className="flex justify-between text-[10px] font-mono text-emerald-600">
-                                                    <span>STAT: {statsResult.statistic.toFixed(2)}</span>
-                                                    <span>DF: {statsResult.df}</span>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>

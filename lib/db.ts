@@ -13,6 +13,7 @@ const isProd = process.env.NODE_ENV === "production" || process.env.TURSO_DATABA
 interface IDatabase {
     execute(sql: string, args?: any[]): Promise<any>
     query(sql: string, args?: any[]): Promise<any[]>
+    batch(records: { sql: string, args?: any[] }[]): Promise<any>
 }
 
 class LocalDB implements IDatabase {
@@ -40,6 +41,14 @@ class LocalDB implements IDatabase {
         const stmt = this.db.prepare(sql)
         return stmt.all(...args)
     }
+
+    async batch(records: { sql: string, args?: any[] }[]): Promise<any> {
+        const results = []
+        for (const record of records) {
+            results.push(await this.execute(record.sql, record.args))
+        }
+        return results
+    }
 }
 
 class RemoteDB implements IDatabase {
@@ -61,6 +70,10 @@ class RemoteDB implements IDatabase {
         const result = await this.client.execute({ sql, args })
         return result.rows
     }
+
+    async batch(records: { sql: string, args?: any[] }[]): Promise<any> {
+        return this.client.batch(records as any)
+    }
 }
 
 class MockDB implements IDatabase {
@@ -70,6 +83,10 @@ class MockDB implements IDatabase {
     }
     async query(sql: string, args: any[] = []): Promise<any[]> {
         console.warn("MOCK DB QUERY: Database not configured.")
+        return []
+    }
+    async batch(records: { sql: string, args?: any[] }[]): Promise<any> {
+        console.warn("MOCK DB BATCH: Database not configured.")
         return []
     }
 }

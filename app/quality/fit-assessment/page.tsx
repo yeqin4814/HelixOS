@@ -15,7 +15,7 @@ const ConfidenceScorecard = dynamic(() => import('@/components/domain/agentic-dq
 
 import { AssessmentResult, toScore, toDatasetId } from "@/lib/agents/agentic-dqm/types";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle, ShieldAlert, LayoutDashboard, Target, Database, Network } from "lucide-react";
+import { Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle, ShieldAlert, LayoutDashboard, Target, Database } from "lucide-react";
 import Link from "next/link";
 
 import { useSentinel } from "@/hooks/use-sentinel";
@@ -227,21 +227,7 @@ function FitAssessmentContent() {
                     </div>
 
                     {/* Secondary Intelligence Row */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6">
-                        <Link href={`/quality/fit-assessment/semantic-graph?stage=${selectedStage}&asset=${activeDatasetId}`} className="group block">
-                            <Card className="border-border bg-muted/20 transition-all relative overflow-hidden group-hover:border-blue-400/50 h-[180px] shadow-none">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-colors" />
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardTitle className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Semantic Knowledge Graph</CardTitle>
-                                    <Network className="h-5 w-5 text-blue-600" />
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed font-bold">Map relationships and entities across the selected domain context.</p>
-                                    <Badge className="bg-blue-500/10 text-blue-600 border-blue-500/20 text-[9px] font-black px-2 mt-4 shadow-none">LIVE ACCESS</Badge>
-                                </CardContent>
-                            </Card>
-                        </Link>
-
+                    <div className="grid grid-cols-1 gap-6 pb-6">
                         <Link href={`/quality/fit-assessment/profiling-report?stage=${selectedStage}&asset=${activeDatasetId}`} className="group block">
                             <Card className="border-border bg-muted/20 transition-all relative overflow-hidden group-hover:border-blue-400/50 h-[180px] shadow-none">
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-colors" />

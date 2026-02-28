@@ -4,7 +4,7 @@ async function testClinivisa() {
     console.log('Testing Clinivisa Integration (OpenAI Compatible Endpoint)...');
     const url = 'https://clinivisa.com/v1/chat/completions';
     const payload = {
-        model: 'qwen3-coder-next:latest',
+        model: 'qwen3.5:35b',
         messages: [{ role: 'user', content: 'Write a simple python hello world script.' }],
         stream: false
     };
@@ -34,7 +34,9 @@ async function testClinivisa() {
         const data: any = await response.json();
         console.log('Success! Response from Clinivisa:');
         console.log('---------------------------------------------------');
-        console.log(data.response);
+        console.log('Full Output:', JSON.stringify(data, null, 2));
+        const content = data.choices?.[0]?.message?.content || data.response || 'No content found';
+        console.log('Message Content:', content);
         console.log('---------------------------------------------------');
     } catch (error: unknown) {
         console.error('Failed to connect to Clinivisa:', error);

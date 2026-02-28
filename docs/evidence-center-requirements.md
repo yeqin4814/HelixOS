@@ -53,12 +53,10 @@ Automation of complex statistical workflows:
 - **New Twin Generation**: Newly simulated counterfactual scenarios for specific studies must be vetted and committed back to the library for future reuse.
 - **Counterfactuals**: Simulating individual-level outcomes under alternative therapy scenarios to supplement external control arms.
 
-### 3.3 Data Quality (NESTcc Framework)
-- **Quality Scoring**: Automatic indexing of data sources against NESTcc dimensions:
-    - **Volume**: Sample size and depth.
-    - **Reliability**: Lineage and collection consistency.
-    - **Usability**: Suitability for regulatory endpoints.
-    - **Compliance**: Adherence to data privacy and sovereignty laws.
+### 3.3. Quality & Evidence Guard
+- **Automated Scorecarding**: Every asset automatically displays its quality score across four dimensions (Volume, Reliability, Usability, Compliance) using the **Pharma Quality Framework (GxP)**.
+- **Evidence Gap Identification**: Agent identifies if a study protocol has sufficient power based on historical attrition rates.
+- **Regulatory Readiness**: Automated checks for HIPAA/GDPR/Sovereignty compliance.
 
 ## 4. Governance Layer (The Clean Room Supervisor)
 

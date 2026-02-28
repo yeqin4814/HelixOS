@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Database, FileText, Shield, Layers, ArrowRight, Tag } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 // Types
 interface Node {
@@ -51,23 +52,77 @@ const INITIAL_EDGES: Edge[] = [
 ];
 
 export function SemanticGraph() {
-    const [nodes, setNodes] = useState(INITIAL_NODES);
-    const [edges, setEdges] = useState(INITIAL_EDGES);
+    const [nodes, setNodes] = useState<Node[]>([]);
+    const [edges, setEdges] = useState<Edge[]>([]);
+    const [loading, setLoading] = useState(true);
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // Update lines when nodes drag (simple state update, could be optimized)
-    const handleDrag = (id: string, info: any) => {
-        // Framer motion drag doesn't auto-update react state for X/Y unless onDragEnd
-        // For smooth lines, we might need a tick listener or keep edges loosely connected visually
-        // For this MVP, lines update on release or we use motion values. 
-        // Simplest: Links follow properly if we map simple SVG lines to the node coordinates.
-        // NOTE: Framer Motion 'drag' changes the transform, not the underlying x/y prop.
-        // We'll rely on the visual node moving, but the lines might lag unless we use motion values.
-        // To keep it simple and robust: We will redraw lines only on dragEnd for this "Management" view (cleaner than jittery lines).
-    };
+    useEffect(() => {
+        async function loadGraphData() {
+            try {
+                const [contextRes, modelsRes] = await Promise.all([
+                    fetch('/api/agents/semantic/context'),
+                    fetch('/api/agents/semantic/models')
+                ]);
 
-    // Better: Update state on drag
+                const contextData = await contextRes.json();
+                const modelsData = await modelsRes.json();
+
+                const newNodes: Node[] = [];
+                const newEdges: Edge[] = [];
+
+                // 1. Map Context Nodes
+                contextData.nodes.forEach((node: any, index: number) => {
+                    newNodes.push({
+                        id: node.id,
+                        type: node.type === 'Collection' ? 'ASSET' : 'TAG',
+                        label: node.name,
+                        x: 100 + (index * 200) % 600,
+                        y: node.type === 'Collection' ? 500 : 300,
+                        description: node.description
+                    });
+                });
+
+                // 2. Map Semantic Models
+                modelsData.models.forEach((model: any, index: number) => {
+                    const modelId = model.id;
+                    newNodes.push({
+                        id: modelId,
+                        type: 'CONCEPT',
+                        label: model.name,
+                        x: 200 + (index * 250) % 500,
+                        y: 100,
+                        description: `Ontology: ${model.ontologyStandard} | Logic: ${model.definition}`
+                    });
+
+                    // Infer edges based on HDO_CURIE or tags (mocking logic)
+                    if (model.hdo_curie) {
+                        // Link models to relevant collections if we have a match (simplified)
+                        const relatedCollection = contextData.nodes.find((n: any) => n.id.includes('oncology') && model.id.includes('oncology'));
+                        if (relatedCollection) {
+                            newEdges.push({
+                                source: modelId,
+                                target: relatedCollection.id,
+                                type: 'SEMANTIC',
+                                label: 'Refines'
+                            });
+                        }
+                    }
+                });
+
+                setNodes(newNodes);
+                setEdges(newEdges);
+            } catch (error) {
+                console.error("Failed to load graph data:", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadGraphData();
+    }, []);
+
     const onNodeDrag = (id: string, newX: number, newY: number) => {
         setNodes(prev => prev.map(n => n.id === id ? { ...n, x: newX, y: newY } : n));
     }
@@ -92,24 +147,34 @@ export function SemanticGraph() {
         }
     };
 
+    if (loading) {
+        return (
+            <div className="w-full h-[700px] flex items-center justify-center bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-300 dark:border-slate-800">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                    <p className="text-slate-500 font-medium">Synchronizing Semantic Substrate...</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div ref={containerRef} className="relative w-full h-[700px] bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-300 dark:border-slate-800 overflow-hidden shadow-inner">
             <div className="absolute top-4 left-4 z-10 bg-white/90 dark:bg-slate-900/90 p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
-                <h3 className="text-sm font-semibold mb-2">Graph Legend</h3>
+                <h3 className="text-sm font-semibold mb-2">EASL Graph Legend</h3>
                 <div className="space-y-1 text-xs">
-                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-500"></span> Business Concept</div>
-                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-blue-500"></span> Technical Asset</div>
-                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-emerald-500"></span> Policy</div>
+                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-500"></span> Semantic Model</div>
+                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-blue-500"></span> Data Collection</div>
+                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-amber-500"></span> Workspace/Team</div>
                     <div className="flex items-center gap-2"><div className="w-8 h-px bg-slate-400 border-t border-slate-400"></div> Semantic Link</div>
-                    <div className="flex items-center gap-2"><div className="w-8 h-px bg-slate-800 border-t-2 border-slate-800"></div> Data Lineage</div>
                 </div>
             </div>
 
             {/* SVG Layer for Edges */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none">
+            <svg className="absolute inset-0 w-full h-full pointer-events-none text-slate-400">
                 <defs>
                     <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="28" refY="3.5" orient="auto">
-                        <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
+                        <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" />
                     </marker>
                 </defs>
                 {edges.map((edge, i) => {
@@ -117,27 +182,24 @@ export function SemanticGraph() {
                     const target = nodes.find(n => n.id === edge.target);
                     if (!source || !target) return null;
 
-                    const isLineage = edge.type === 'LINEAGE';
-
                     return (
                         <g key={i}>
                             <line
-                                x1={source.x + 80} y1={source.y + 25} // Offset for node center (approx)
+                                x1={source.x + 80} y1={source.y + 25}
                                 x2={target.x + 80} y2={target.y + 25}
-                                stroke={isLineage ? "#475569" : "#94a3b8"}
-                                strokeWidth={isLineage ? 2 : 1}
-                                strokeDasharray={edge.type === 'SEMANTIC' ? "5,5" : "0"}
+                                stroke="currentColor"
+                                strokeWidth={1}
+                                strokeDasharray="5,5"
                                 markerEnd="url(#arrowhead)"
                             />
                             {edge.label && (
                                 <text
                                     x={(source.x + target.x) / 2 + 80}
                                     y={(source.y + target.y) / 2 + 25}
-                                    fill="#64748b"
+                                    fill="currentColor"
                                     fontSize="10"
                                     textAnchor="middle"
                                     dy="-5"
-                                    className="bg-white"
                                 >
                                     {edge.label}
                                 </text>
@@ -154,13 +216,6 @@ export function SemanticGraph() {
                     drag
                     dragMomentum={false}
                     onDragEnd={(e, info) => {
-                        // Update position logic would go here for persistent state
-                        // For this demo, we just rely on visual drag
-                        // To allow lines to update, we'd need to use useMotionValue or update state on drag
-                        // Updating React state on every drag frame is expensive. 
-                        // We will allow visual drag, but lines might snap back until we implement full d3-drag integration.
-                        // For MVP: Simple visual drag, lines stay static (Limitation of simple SVG+HTML mix without d3)
-                        // Actually, let's update state onDragEnd at least so lines snap to new position.
                         const rect = (e.target as Element).getBoundingClientRect();
                         const containerRect = containerRef.current?.getBoundingClientRect();
                         if (containerRect) {
@@ -168,13 +223,10 @@ export function SemanticGraph() {
                         }
                     }}
                     initial={{ x: node.x, y: node.y }}
-                    // Note: 'animate' prop would fight with 'drag'. We use 'style' or initial x/y.
-                    // Ideally we sync state back to x/y. 
-                    // Let's rely on simple absolute positioning for the 'initial' layout.
                     style={{ position: 'absolute', top: 0, left: 0, x: node.x, y: node.y }}
                     onClick={() => setSelectedNode(node)}
                     className={`
-                        w-40 p-3 rounded-lg border shadow-md cursor-grab active:cursor-grabbing hover:shadow-lg transition-shadow
+                        w-44 p-3 rounded-lg border shadow-md cursor-grab active:cursor-grabbing hover:shadow-lg transition-shadow
                         flex items-center gap-3 select-none
                         ${getNodeColor(node.type)}
                     `}
@@ -194,30 +246,43 @@ export function SemanticGraph() {
                 <motion.div
                     initial={{ x: 300, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    className="absolute top-4 right-4 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl rounded-xl p-4 z-20"
+                    className="absolute top-4 right-4 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl rounded-xl p-4 z-20"
                 >
                     <div className="flex justify-between items-start mb-2">
                         <div className={`text-xs font-bold px-2 py-0.5 rounded ${getNodeColor(selectedNode.type)}`}>
                             {selectedNode.type}
                         </div>
-                        <button onClick={() => setSelectedNode(null)} className="text-slate-400 hover:text-slate-600">×</button>
+                        <button onClick={() => setSelectedNode(null)} className="text-slate-400 hover:text-slate-600 p-1">×</button>
                     </div>
-                    <h3 className="font-bold text-lg text-slate-800 dark:text-white mb-1">{selectedNode.label}</h3>
+                    <h3 className="font-bold text-lg text-slate-800 dark:text-white mb-1 line-clamp-2">{selectedNode.label}</h3>
                     <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">{selectedNode.description}</p>
 
-                    <div className="space-y-2">
-                        <div className="text-xs font-semibold text-slate-500 uppercase">Connected To</div>
-                        {edges.filter(e => e.source === selectedNode.id || e.target === selectedNode.id).map((e, i) => {
-                            const otherId = e.source === selectedNode.id ? e.target : e.source;
-                            const otherNode = nodes.find(n => n.id === otherId);
-                            return (
-                                <div key={i} className="text-xs flex items-center gap-2 p-1.5 bg-slate-50 dark:bg-slate-800 rounded">
-                                    <ArrowRight className="w-3 h-3 text-slate-400" />
-                                    <span className="font-medium text-slate-700 dark:text-slate-300">{e.label}</span>
-                                    <span className="text-slate-500">{otherNode?.label}</span>
-                                </div>
-                            )
-                        })}
+                    <div className="space-y-3">
+                        <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Semantic Connections</div>
+                        <div className="space-y-2">
+                            {edges.filter(e => e.source === selectedNode.id || e.target === selectedNode.id).map((e, i) => {
+                                const otherId = e.source === selectedNode.id ? e.target : e.source;
+                                const otherNode = nodes.find(n => n.id === otherId);
+                                return (
+                                    <div key={i} className="text-xs flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-800/50 rounded border border-slate-100 dark:border-slate-800">
+                                        <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                                            <ArrowRight className="w-3 h-3" />
+                                            <span>{e.label}</span>
+                                        </div>
+                                        <span className="font-medium text-slate-900 dark:text-slate-200 truncate ml-2 max-w-[120px]">{otherNode?.label}</span>
+                                    </div>
+                                )
+                            })}
+                            {edges.filter(e => e.source === selectedNode.id || e.target === selectedNode.id).length === 0 && (
+                                <p className="text-[10px] text-slate-400 italic">No explicit semantic links detected.</p>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <Button className="w-full text-xs h-8 bg-blue-600 hover:bg-blue-700 text-white">
+                            View Lineage Detail
+                        </Button>
                     </div>
                 </motion.div>
             )}

@@ -1,0 +1,125 @@
+/**
+ * Enterprise Agentic Semantic Layer (EASL) — Domain Types
+ * 
+ * Defines the core structures for cognitive context, multi-level memory,
+ * and unified retrieval patterns in the Helix OS ecosystem.
+ */
+
+// --- 1. Context Engineering Tier ---
+
+export type EndorsementStatus = 'Certified' | 'Blessed' | 'Experimental' | 'Deprecated';
+
+export interface ContextNode {
+    id: string;
+    type: 'Collection' | 'Team' | 'Theme';
+    name: string;
+    description: string;
+    status: EndorsementStatus;
+    metadata: Record<string, any>;
+}
+
+export interface WorkspaceGuide {
+    id: string;
+    topic: string; // e.g. "HCP Segmentation"
+    content: string; // Markdown/Natural Language instructions
+    author: string;
+    lastUpdated: Date;
+}
+
+export type OntologyStandard = 'HDO' | 'SNOMED' | 'ICD10' | 'CDISC' | 'MeSH' | 'IMO' | 'CUSTOM';
+
+export interface SemanticModel {
+    id: string;
+    name: string;
+    definition: string; // SQL or JSON logic
+    ontologyStandard: OntologyStandard;
+    ontologyPath?: string[]; // e.g. ["DOID:001", "DOID:005"] for HDO
+    HDO_CURIE?: string; // e.g. "DOID:123"
+    status?: 'Certified' | 'Blessed' | 'Experimental' | 'Draft' | 'Deprecated' | 'Verified' | 'Under Review';
+    relationships?: Array<{
+        target: string;
+        type: 'ONE_TO_MANY' | 'MANY_TO_ONE' | 'MANY_TO_MANY';
+    }>;
+}
+
+// --- 2. Agentic Memory Infrastructure ---
+
+export type MemoryTier = 'ShortTerm' | 'Episodic' | 'LongTerm' | 'Shared';
+
+export interface MemoryFragment {
+    id: string;
+    tier: MemoryTier;
+    sessionId?: string;
+    agentId: string;
+    content: string;
+    embedding?: number[]; // Vector representation
+    score: number; // Relevance/decay score
+    factCheckStatus: 'Verified' | 'Unverified' | 'Hallucination';
+    timestamp: Date;
+}
+
+export interface AgentCommitment {
+    id: string;
+    sourceAgentId: string;
+    targetAgentId: string;
+    commitment: string;
+    status: 'Pending' | 'Fulfilled' | 'Failed';
+    dueDate?: Date;
+}
+
+// --- 3. Retrieval Patterns ---
+
+export interface RetrievalResult {
+    content: string;
+    source: 'SQL' | 'Vector' | 'Hybrid';
+    confidence: number;
+    provenance: string; // Lineage to table/document
+}
+
+export interface TemporalQuery {
+    query: string;
+    asOf: Date;
+}
+
+// --- 4. Operational Guardrails ---
+
+export interface OperationalAuditLog {
+    id: string;
+    requestorId: string; // Agent or User
+    action: string;
+    decisions: string[];
+    timing: number; // ms
+    auditTrail: string; // Immutable log hash/ID
+}
+// --- 5. Metadata Blueprint (Agentic Data Objects) ---
+
+export interface EntityDefinition {
+    id: string; // Internal UUID
+    name: string; // Human-friendly Label (e.g., "Clinical Trial")
+    apiName: string; // Machine-friendly Name (e.g., "Trial__c")
+    description: string;
+    sourceTable: string; // The underlying physical table in SQL
+    primaryKey: string;
+    status: EndorsementStatus;
+    metadata: Record<string, any>; // JSON for extensibility
+}
+
+export interface FieldDefinition {
+    id: string;
+    entityId: string; // Reference to EntityDefinition
+    name: string; // Human-friendly Label (e.g., "Enrollment Date")
+    apiName: string; // Machine-friendly Name (e.g., "enroll_dt")
+    dataType: 'STRING' | 'NUMBER' | 'DATE' | 'BOOLEAN' | 'JSON' | 'CURRENCY';
+    isPii: boolean;
+    semanticTag?: string; // e.g., "CDISC.SDTM.DM.RFSTDTC"
+    description: string;
+}
+
+export interface EntityRelationship {
+    id: string;
+    sourceEntityId: string;
+    targetEntityId: string;
+    type: 'ONE_TO_MANY' | 'MANY_TO_ONE' | 'MANY_TO_MANY';
+    joinKey: string; // e.g., "trial_id"
+    description: string;
+}

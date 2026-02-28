@@ -54,6 +54,12 @@ export function IntentCanvas({ onIntentDeclared }: IntentCanvasProps) {
                                 onChange={(e) => setIntent(e.target.value)}
                                 onFocus={() => setIsFocused(true)}
                                 onBlur={() => setIsFocused(false)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' && !e.shiftKey && intent) {
+                                        e.preventDefault();
+                                        onIntentDeclared(intent);
+                                    }
+                                }}
                                 placeholder="I'm looking for patient segments in Europe to optimize site selection for trial B…"
                                 className="flex-1 bg-transparent border-0 text-base font-medium resize-none focus:outline-none placeholder:text-muted-foreground/30 min-h-[48px] py-1 text-foreground"
                             />

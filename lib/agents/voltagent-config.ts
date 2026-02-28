@@ -34,7 +34,7 @@ const getOllamaProvider = () => {
         baseURL: activeBaseUrl,
         headers: { Authorization: 'Bearer ollama' }
     });
-    const modelName = (process.env.OLLAMA_MODEL || 'qwen3-coder-next:latest').trim() || 'qwen3-coder-next:latest';
+    const modelName = (process.env.OLLAMA_MODEL || 'qwen3.5:35b').trim() || 'qwen3.5:35b';
     return clinivisa(modelName);
 };
 
@@ -128,7 +128,7 @@ export const agentDefaults = {
 
 export const providerInfo = {
     name: (provider === 'ollama' || provider === 'moonshot') ? `OpenAI Compatible (${provider})` : (provider === 'mock' ? 'Simulation Mode' : 'Gemini Antigravity Auth'),
-    model: (provider === 'ollama' || provider === 'moonshot') ? (process.env.OLLAMA_MODEL || 'qwen3-coder-next:latest') : (provider === 'mock' ? 'Rule-Based Engine' : 'Gemini 1.5 Flash'),
+    model: (provider === 'ollama' || provider === 'moonshot') ? (process.env.OLLAMA_MODEL || 'qwen3.5:35b') : (provider === 'mock' ? 'Rule-Based Engine' : 'Gemini 1.5 Flash'),
     documentation: provider === 'moonshot' ? 'https://platform.moonshot.cn' : (provider === 'ollama' ? 'https://ollama.com' : 'https://antigravity.google/docs'),
     isConfigured: true,
     endpoint: (provider === 'ollama') ? (process.env.OLLAMA_BASE_URL || 'Local') : 'Cloud',

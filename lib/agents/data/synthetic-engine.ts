@@ -55,7 +55,7 @@ export const dataAnalyticsAgent = new Agent({
 Your role is to solve data scarcity and privacy issues in RWE.
 1. Generate synthetic patient cohorts for protocol validation.
 2. Deploy Digital Twins as external control arms to provide counterfactual evidence.
-3. Validate data quality using the NESTcc framework (Volume, Reliability, Usability).
+3. Validate data quality using the Pharma Quality Framework (Volume, Reliability, Usability).
 4. Ensure all synthetic data preserves statistical properties while maintaining zero-PHI leakage.`,
     model: reasoningModel,
     tools: [syntheticDataTool, digitalTwinTool],

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -12,9 +12,11 @@ import type { NavigationItem } from "./sidebar-logic"
  * Adding a new nav item only requires modifying this file (OCP).
  */
 export const NAVIGATION_ITEMS: NavigationItem[] = [
+    { name: "Home", href: "/home", icon: Home, restricted: false, businessOnly: true, businessOrder: 0 },
     { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true, adminOnly: true },
     { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true, adminOnly: true },
     { name: "Quality Center", href: "/quality", icon: Activity, restricted: true, hideFromOps: true },
+    { name: "EASL Center", href: "/easl-center", icon: Layers, restricted: true, adminOnly: true },
     { name: "Triage Hub", href: "/triage-hub", icon: Inbox, restricted: false, operationsOnly: true, operationsOrder: 1 },
     { name: "Data Contracts", href: "/contracts", icon: LinkIcon, restricted: false, operationsOnly: true, operationsOrder: 2 },
     { name: "Data Lineage", href: "/lineage", icon: Network, restricted: false, operationsOnly: true, operationsOrder: 3 },

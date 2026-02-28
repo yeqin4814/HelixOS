@@ -6,13 +6,15 @@ import { useAuth } from "@/components/auth-context"
 
 export default function RootPage() {
   const router = useRouter()
-  const { isOperationsLead, isLoading } = useAuth()
+  const { isOperationsLead, isBusinessUser, isLoading } = useAuth()
 
   useEffect(() => {
     if (isLoading) return
 
     if (isOperationsLead) {
       router.push("/triage-hub")
+    } else if (isBusinessUser) {
+      router.push("/home")
     } else {
       router.push("/command-center")
     }

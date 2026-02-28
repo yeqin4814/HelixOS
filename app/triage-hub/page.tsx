@@ -6,13 +6,17 @@ import { TriageGrid } from "@/components/domain/operations/triage-grid"
 import { IncidentPanel } from "@/components/domain/operations/incident-panel"
 import { AutomatedPlaybooks } from "@/components/domain/operations/automated-playbooks"
 import { ExceptionConsole } from "@/components/domain/operations/exception-console"
+import { ContextTriage } from "@/components/domain/semantic/context-triage"
+import { ModelGovernance } from "@/components/domain/semantic/model-governance"
+import { MemoryTrace } from "@/components/domain/semantic/memory-trace"
 import { TriageIncident } from "@/lib/triage-data"
 import { AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { Layers, Database, History } from "lucide-react"
 
 export default function TriageHubPage() {
     const [selectedIncident, setSelectedIncident] = useState<TriageIncident | null>(null)
-    const [activeTab, setActiveTab] = useState<"incidents" | "exceptions" | "playbooks">("incidents")
+    const [activeTab, setActiveTab] = useState<"incidents" | "exceptions" | "playbooks" | "semantic-context" | "semantic-models" | "semantic-memory">("incidents")
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] p-8">
@@ -90,6 +94,39 @@ export default function TriageHubPage() {
                     <PlayCircle className="h-4 w-4" />
                     Automated Playbooks
                 </button>
+
+                <div className="h-4 w-px bg-slate-200 mx-2" />
+
+                <button
+                    role="tab"
+                    aria-label="Context Engineering"
+                    aria-selected={activeTab === "semantic-context"}
+                    onClick={() => setActiveTab("semantic-context")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-context" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                >
+                    <Layers className="h-4 w-4" />
+                    Context Hub
+                </button>
+                <button
+                    role="tab"
+                    aria-label="Model Governance"
+                    aria-selected={activeTab === "semantic-models"}
+                    onClick={() => setActiveTab("semantic-models")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-models" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                >
+                    <Database className="h-4 w-4" />
+                    Model Governance
+                </button>
+                <button
+                    role="tab"
+                    aria-label="Memory Trace"
+                    aria-selected={activeTab === "semantic-memory"}
+                    onClick={() => setActiveTab("semantic-memory")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-memory" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                >
+                    <History className="h-4 w-4" />
+                    Memory Trace
+                </button>
             </div>
 
             {/* Main Workspace (Grid + Split Pane) */}
@@ -123,6 +160,24 @@ export default function TriageHubPage() {
                 {activeTab === "playbooks" && (
                     <div className="flex-1 overflow-hidden p-4">
                         <AutomatedPlaybooks />
+                    </div>
+                )}
+
+                {activeTab === "semantic-context" && (
+                    <div className="flex-1 overflow-hidden">
+                        <ContextTriage />
+                    </div>
+                )}
+
+                {activeTab === "semantic-models" && (
+                    <div className="flex-1 overflow-hidden">
+                        <ModelGovernance />
+                    </div>
+                )}
+
+                {activeTab === "semantic-memory" && (
+                    <div className="flex-1 overflow-hidden">
+                        <MemoryTrace />
                     </div>
                 )}
             </div>

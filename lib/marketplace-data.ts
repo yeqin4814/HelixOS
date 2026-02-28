@@ -173,5 +173,40 @@ export const MOCK_DATASETS: AssetDetails[] = [
             { name: "phenotype_score", type: "float", description: "Disease severity score" },
             { name: "genotype_variant", type: "string", description: "Confirmed variant" },
         ]
+    },
+    {
+        id: "synthea-rwe-001",
+        title: "Synthea Real-World Evidence (RWE) Dataset",
+        domain: "Clinical",
+        type: "Dataset",
+        description: "Comprehensive synthetic patient dataset based on FHIR standards. Includes demographics, encounters, and conditions for 100+ patient lives. Ideal for RWE study simulations and logic mapping.",
+        trustScore: 100,
+        freshness: "Static / Test Data",
+        owner: "DataOps Team",
+        tier: "Gold",
+        status: "Active",
+        source: "MITRE Synthea (Synthetic Health Data)",
+        offering: "RWE Simulation Sandbox",
+        size: "2 MB (Ingested)",
+        rows: "100 Patients",
+        contract: {
+            id: "SYN-RWE-2026",
+            type: "Open Source / Synthetic",
+            renewal: "N/A"
+        },
+        stakeholders: {
+            owner: "Helix DataOps",
+            steward: "System Architect",
+            tech: "Core Infrastructure"
+        },
+        columns: [
+            { name: "id", type: "string", description: "Patient UUID" },
+            { name: "given", type: "string", description: "Given name(s)" },
+            { name: "family", type: "string", description: "Family name" },
+            { name: "gender", type: "string", description: "Biological sex" },
+            { name: "birth_date", type: "date", description: "Date of birth" },
+            { name: "city", type: "string", description: "Resident city" },
+            { name: "state", type: "string", description: "Resident state" },
+        ]
     }
 ]

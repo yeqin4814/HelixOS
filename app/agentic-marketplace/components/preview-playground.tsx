@@ -29,7 +29,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation, class
         setTimeout(() => {
             setMessages(prev => [...prev, {
                 role: "analyst",
-                content: "I've analyzed the sample. Based on your intent, I've generated a visualization of therapeutic efficacy across the 'Gold' cohorts. I've also verified that the 'Site_ID' column matches your project scope."
+                content: `I've analyzed the sample for **${assetName}**. Based on your intent, I've verified the data against the **Pharma Quality Framework (GxP)**. Volume looks sufficient for statistical significance, and I've confirmed high Reliability via the upstream lineage. I've also generated a visualization of therapeutic efficacy across the cohort.`
             }])
         }, 1000)
     }

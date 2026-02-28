@@ -60,8 +60,15 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 │  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Analyst   │    │
 │  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Guardian  │    │
 │  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Curator   │    │
-│  └───────────┘   └───────────┘   └───────────┘   └───────────┘   └───────────┘    │
-└─────────────────────────────────────────────────────────────────────────────┘
+│  └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘    │
+│        │               │               │               │               │          │
+├────────┴───────────────┴───────────────┴───────────────┴───────────────┴──────────┤
+│                ENTERPRISE AGENTIC SEMANTIC LAYER (EASL)                           │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
+│  │  Modeling   │ │   Context   │ │   Memory    │ │  Retrieval  │ │ Compliance  │  │
+│  │   Agent     │ │    Agent    │ │    Agent    │ │    Agent    │ │   Agent     │  │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘  │
+└───────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ##### Platform-Level Agent Overview
@@ -74,6 +81,7 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 | **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
 | **Brokerage Agent**| Discovery & Fulfillment | Shopper, Broker, Analyst, Guardian, Curator | Asset recommendation, automated negotiation, in-situ value gen, and protective oversight |
 | **Insights Agent**| Self-Service | Concierge, Simulator, Artist, Storyteller | Business intent mapping, scenario simulation, viz, and reporting |
+| **Semantic Agent (EASL)**| Infrastructure | Modeling, Context, Memory, Retrieval, Compliance | Cognitive substrate, knowledge engineering, and regulatory memory |
 
 ---
 
@@ -438,6 +446,55 @@ The Agentic Marketplace is an advanced, autonomous environment designed for high
 - **Sensitivity Heatmap**: Visual indicators on specific columns/fields showing sensitivity levels (PII, IP, PHI).
 - **Leakage Prevention Pulse**: Subtle animation or status bar indicating active monitoring of the Analyst's output.
 - **Privacy Legend**: Clear definitions of the masking/obfuscation techniques currently applied (e.g., "K-Anonymity (k=5) applied").
+
+---
+
+### H. Enterprise Agentic Semantic Layer (EASL)
+*The unified cognitive and memory substrate for autonomous life sciences agents.*
+
+- **Target Users**: Autonomous AI Agents, Data Operations (DataOps) Teams, and Business/Technical Data Stewards.
+- **Objective**: To build a unified data, context, and memory infrastructure utilizing Distributed SQL and Agentic Process Orchestration. Provides AI agents with the exact rules, definitions, patient ontologies, historical context, and deterministic guardrails required to perceive, reason, act, and learn autonomously across the life sciences data ecosystem without hallucinations.
+
+#### 1. Context Engineering Tier
+To prevent agents from hallucinating, context must be engineered as a core infrastructure asset. This tier transforms raw data into machine-readable instructions, utilizing a "Collections, Teams, and Themes" scaffolding.
+- **FR 1.1 Endorsed Statuses**: Visual and programmatic tags (e.g., "Certified", "Blessed") that dictate which projects, components, and data connections are trusted. Agents prioritize these endorsed schemas over ungoverned data.
+- **FR 1.2 Warehouse Descriptions**: Foundational context ensuring tables and columns have clear descriptions, enabling an agent to understand data semantically.
+- **FR 1.3 Workspace Guides**: Tribal knowledge layer that teaches business terminology, metric selection criteria, and workflow preferences that do not live in the database.
+- **FR 1.4 Semantic Models & Ontologies**: Rigid rules for high-stakes metrics (like revenue or clinical trial enrollment). Enforces exact table relationships, calculations, and dimensions.
+    - **Standard Adoption**: **Human Disease Ontology (HDO/DO)** for etiology-based disease hierarchies; **IMO Health** for interface-centric clinical normalization; **SNOMED CT** for clinical findings; **CDISC** for trial-to-submission mapping.
+    - **Normalization Pipeline**: **IMO Health** (Future Phase) for extracting clinical intent from unstructured physician notes and cross-mapping entries to SNOMED/ICD-10/HDO.
+    - **Bridging RWD & Genomics**: Uses HDO cross-mappings (ICD/MeSH/OMIM) to unify Real-World Data (RWD) with molecular research.
+
+#### 2. Agentic Memory Infrastructure (Distributed SQL Foundation)
+Agents require continuity across tasks and systems. Built on a Distributed SQL architecture (combining relational reliability with cloud elasticity), the EASL utilizes four memory mechanisms:
+- **FR 2.1 Short-Term (Working) Memory**: Holds information within the scope of a single task or dialogue turn, preventing the agent on resetting context at every interaction.
+- **FR 2.2 Episodic Memory (Session-Bound)**: Captures the sequence of events, actions, and outcomes tied to a specific session. Allows the agent to reflect and avoid repeating errors.
+- **FR 2.3 Long-Term Memory (LTM)**: Persists meaningful information across user sessions using heuristics, scoring, and forgetting rules.
+- **FR 2.4 Multiagent Shared Memory**: A coordinated memory layer where distributed SQL tables hold structured facts, semantic embeddings, and inter-agent commitments.
+
+#### 3. Unified Retrieval Patterns
+Fusing structured facts (SQL) with unstructured context (Vectors) using advanced retrieval strategies:
+- **FR 3.1 Semantic-Transactional Joins**: Combines vector similarity search with relational filters (e.g., retrieving semantically similar adverse events WHERE status='active').
+- **FR 3.2 Contextual Fact Augmentation**: Enriches unstructured embeddings (like trial protocols) with structured data attributes (e.g., trial phase, renewal dates) to reduce hallucinations.
+- **FR 3.3 Probabilistic Joins**: Expands traditional SQL joins with fuzzy matching for tasks like entity resolution, using graded confidence scores.
+- **FR 3.4 Temporal Consistency Retrieval**: Utilizes temporal tables for reasoning AS OF TIMESTAMP, ensuring historically faithful reasoning during audits.
+
+#### 4. Agentic Process Orchestration & Guardrails
+Ensuring agents do not act unpredictably by blending deterministic and dynamic execution.
+- **FR 4.1 Deterministic + Dynamic Blending**: Models parts of a process requiring high predictability (BPMN) while leveraging agents for proactive decision-making.
+- **FR 4.2 Collaboration Points**: Tracks process steps to ensure agents know when to invoke other technologies and when to flag a human for help.
+
+#### 5. Operationalizing the Data Substrate
+Operationalizing the retrieval layer to handle volatile agentic workloads.
+- **FR 5.1 Mixed Workloads (HTAP)**: Blends OLTP and OLAP processing with Microbatch Refresh to process data increments frequently.
+- **FR 5.2 Incremental Fact Synchronization**: Uses Change Data Capture (CDC) to incrementally update embeddings as transactional data changes.
+- **FR 5.3 Embedded Governance**: Enforces Layer-Level RBAC and generates immutable audit logs detailing data requests, access decisions, and timing.
+- **FR 5.4 Living Indexing**: System-level feedback loops capturing user corrections to continuously adjust ranking weights and retrieval accuracy.
+
+#### 6. Life Sciences Compliance & Regulatory Guardrails
+- **FR 6.1 HIPAA & Privacy Enforcement**: Enforced access controls at the retrieval boundary with dynamic tokenization for PHI.
+- **FR 6.2 FDA 21 CFR Part 11 & GxP**: Immutable audit logs and Temporal Consistency Retrieval guarantee reproducibility of clinical insights for audits.
+- **FR 6.3 CDISC Standards Integration**: Maps raw clinical data to standard CDISC formats (SDTM/ADaM), forcing the Modeling Agent to reason over strictly approved terminology.
 
 ---
 

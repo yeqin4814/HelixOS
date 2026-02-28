@@ -20,7 +20,8 @@ const MOCK_VENDORS = [
             uptime: "Daily Updates",
             delivery: "Snowflake Share",
             support: "SFTP / S3"
-        }
+        },
+        pharmaScore: 98
     },
     {
         id: "v2",
@@ -35,7 +36,8 @@ const MOCK_VENDORS = [
             uptime: "Weekly Updates",
             delivery: "AWS Data Exchange",
             support: "API / Batch"
-        }
+        },
+        pharmaScore: 94
     },
     {
         id: "v3",
@@ -50,7 +52,8 @@ const MOCK_VENDORS = [
             uptime: "Monthly Updates",
             delivery: "Direct Feed",
             support: "Secure Portal"
-        }
+        },
+        pharmaScore: 91
     },
     {
         id: "v4",
@@ -65,7 +68,8 @@ const MOCK_VENDORS = [
             uptime: "Real-time",
             delivery: "Platform Access",
             support: "Query Builder"
-        }
+        },
+        pharmaScore: 96
     },
     {
         id: "v5",
@@ -80,7 +84,8 @@ const MOCK_VENDORS = [
             uptime: "Daily Updates",
             delivery: "Sentinel App",
             support: "Snowflake"
-        }
+        },
+        pharmaScore: 95
     },
     {
         id: "v6",
@@ -95,7 +100,8 @@ const MOCK_VENDORS = [
             uptime: "Quarterly",
             delivery: "PDF / Excel",
             support: "Email"
-        }
+        },
+        pharmaScore: 82
     }
 ]
 

@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
@@ -34,80 +35,95 @@ import {
     ShoppingCart
 } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
-
-// Category Card Component
-function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: string, icon: React.ElementType, count: string, href?: string, index?: number }) {
-    const Content = (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: index * 0.03 }}
-            className="group relative flex flex-col items-center justify-center gap-3 rounded-2xl glass p-6 transition-all hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5 cursor-pointer overflow-hidden h-full"
-        >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="h-12 w-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div className="text-center relative z-10">
-                <h3 className="font-heading font-bold text-lg text-foreground tracking-tight">{title}</h3>
-                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">{count} Resources</p>
-            </div>
-        </motion.div>
-    )
-
-    if (href) {
-        return <Link href={href} target="_self" className="block h-full">{Content}</Link>
-    }
-
-    return Content
-}
-
-// Widget List Component
-function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, items: { href?: string; label: string; sub?: string }[], icon: React.ElementType, index?: number }) {
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="rounded-2xl glass p-5 shadow-sm h-full flex flex-col hover:shadow-xl transition-shadow"
-        >
-            <div className="flex items-center gap-3 mb-4">
-                <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/10">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <h3 className="font-heading font-bold text-[11px] text-foreground uppercase tracking-widest">{title}</h3>
-            </div>
-            <div className="space-y-3 flex-1">
-                {items.map((item, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.3, delay: (index * 0.1) + (i * 0.05) }}
-                        className="flex items-start gap-2.5 group cursor-pointer"
-                    >
-                        <div className="h-7 w-7 rounded-lg bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors border border-transparent group-hover:border-primary/20">
-                            <ChevronRight className="h-4 w-4" />
-                        </div>
-                        <div className="pt-0.5">
-                            <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight">{item.label}</p>
-                            <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/50 mt-1">{item.sub}</p>
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
-            <div className="mt-4 pt-4 border-t border-border/40">
-                <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70">
-                    Explore Directory →
-                </Button>
-            </div>
-        </motion.div>
-    )
-}
+import { MOCK_DATASETS } from "@/lib/marketplace-data"
 
 export default function MarketplacePage() {
+    const searchParams = useSearchParams()
+    const assetId = searchParams.get("asset")
+
     const [isConciergeOpen, setIsConciergeOpen] = useState(false)
+    const [selectedAssetForConcierge, setSelectedAssetForConcierge] = useState<any>(null)
     const { showToast } = useToast()
+
+    useEffect(() => {
+        if (assetId) {
+            const asset = MOCK_DATASETS.find(a => a.id === assetId)
+            if (asset) {
+                setSelectedAssetForConcierge(asset)
+                setIsConciergeOpen(true)
+            }
+        }
+    }, [assetId])
+
+    // Category Card Component
+    function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: string, icon: React.ElementType, count: string, href?: string, index?: number }) {
+        const Content = (
+            <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: index * 0.03 }}
+                className="group relative flex flex-col items-center justify-center gap-3 rounded-2xl glass p-6 transition-all hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5 cursor-pointer overflow-hidden h-full"
+            >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="h-12 w-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <div className="text-center relative z-10">
+                    <h3 className="font-heading font-bold text-lg text-foreground tracking-tight">{title}</h3>
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">{count} Resources</p>
+                </div>
+            </motion.div>
+        )
+
+        if (href) {
+            return <Link href={href} target="_self" className="block h-full">{Content}</Link>
+        }
+
+        return Content
+    }
+
+    // Widget List Component
+    function WidgetList({ title, items, icon: Icon, index = 0 }: { title: string, items: { href?: string; label: string; sub?: string }[], icon: React.ElementType, index?: number }) {
+        return (
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="rounded-2xl glass p-5 shadow-sm h-full flex flex-col hover:shadow-xl transition-shadow"
+            >
+                <div className="flex items-center gap-3 mb-4">
+                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/10">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-heading font-bold text-[11px] text-foreground uppercase tracking-widest">{title}</h3>
+                </div>
+                <div className="space-y-3 flex-1">
+                    {items.map((item, i) => (
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.3, delay: (index * 0.1) + (i * 0.05) }}
+                            className="flex items-start gap-2.5 group cursor-pointer"
+                        >
+                            <div className="h-7 w-7 rounded-lg bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors border border-transparent group-hover:border-primary/20">
+                                <ChevronRight className="h-4 w-4" />
+                            </div>
+                            <div className="pt-0.5">
+                                <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight">{item.label}</p>
+                                <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/50 mt-1">{item.sub}</p>
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
+                <div className="mt-4 pt-4 border-t border-border/40">
+                    <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70">
+                        Explore Directory →
+                    </Button>
+                </div>
+            </motion.div>
+        )
+    }
 
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
@@ -115,6 +131,7 @@ export default function MarketplacePage() {
             <AgenticConciergeModal
                 isOpen={isConciergeOpen}
                 onClose={() => setIsConciergeOpen(false)}
+                asset={selectedAssetForConcierge}
             />
 
             <PageHeader

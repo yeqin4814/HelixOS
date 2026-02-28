@@ -93,5 +93,12 @@ export const SYNTHETIC_DATASETS: SyntheticDataset[] = [
         patientCount: 500,
         lastGenerated: "2026-02-10",
         category: "Rare Disease"
+    },
+    {
+        name: "MITRE Synthea RWE Bundle",
+        description: "Real-world synthetic patient data from the MITRE Box repository. Fully relational with FHIR mapping.",
+        patientCount: 100,
+        lastGenerated: "2026-02-27",
+        category: "Clinical/RWE"
     }
 ];

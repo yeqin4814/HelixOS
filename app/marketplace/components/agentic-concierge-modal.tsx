@@ -40,6 +40,7 @@ const NegotiationWorkspace = dynamic(() => import("@/app/agentic-marketplace/com
 interface AgenticConciergeModalProps {
     isOpen: boolean
     onClose: () => void
+    asset?: any
 }
 
 type AgentState = "IDLE" | "ANALYZING_INTENT" | "MATCHING_ASSETS" | "REFINING" | "VALIDATING_ANALYST" | "VALIDATING_BROKER"
@@ -55,6 +56,12 @@ interface Asset {
     quality: string
     policyStatus: "Open Access" | "Conditional" | "Restricted"
     hasAccess?: boolean
+    pharmaQuality?: {
+        volume: number;
+        reliability: number;
+        usability: number;
+        compliance: number;
+    }
 }
 
 const MOCK_ASSETS: Asset[] = [
@@ -68,7 +75,13 @@ const MOCK_ASSETS: Asset[] = [
         fit: 98,
         quality: "98.2% Trust",
         policyStatus: "Conditional",
-        hasAccess: true
+        hasAccess: true,
+        pharmaQuality: {
+            volume: 95,
+            reliability: 99,
+            usability: 98,
+            compliance: 100
+        }
     },
     {
         id: "2",
@@ -80,7 +93,13 @@ const MOCK_ASSETS: Asset[] = [
         fit: 94,
         quality: "95.5% Trust",
         policyStatus: "Open Access",
-        hasAccess: true
+        hasAccess: true,
+        pharmaQuality: {
+            volume: 92,
+            reliability: 94,
+            usability: 96,
+            compliance: 98
+        }
     },
     {
         id: "3",
@@ -92,7 +111,13 @@ const MOCK_ASSETS: Asset[] = [
         fit: 91,
         quality: "92.1% Trust",
         policyStatus: "Restricted",
-        hasAccess: false
+        hasAccess: false,
+        pharmaQuality: {
+            volume: 88,
+            reliability: 91,
+            usability: 93,
+            compliance: 100
+        }
     },
     {
         id: "4",
@@ -104,7 +129,13 @@ const MOCK_ASSETS: Asset[] = [
         fit: 85,
         quality: "96.8% Trust",
         policyStatus: "Restricted",
-        hasAccess: false
+        hasAccess: false,
+        pharmaQuality: {
+            volume: 97,
+            reliability: 96,
+            usability: 95,
+            compliance: 98
+        }
     },
     {
         id: "5",
@@ -116,7 +147,13 @@ const MOCK_ASSETS: Asset[] = [
         fit: 82,
         quality: "94.0% Trust",
         policyStatus: "Conditional",
-        hasAccess: false
+        hasAccess: false,
+        pharmaQuality: {
+            volume: 85,
+            reliability: 92,
+            usability: 94,
+            compliance: 99
+        }
     },
     {
         id: "6",
@@ -128,9 +165,53 @@ const MOCK_ASSETS: Asset[] = [
         fit: 88,
         quality: "91.5% Trust",
         policyStatus: "Open Access",
-        hasAccess: true
+        hasAccess: true,
+        pharmaQuality: {
+            volume: 90,
+            reliability: 91,
+            usability: 88,
+            compliance: 95
+        }
     }
 ]
+
+// Pharma Quality Excellence Dimension Component
+const QualityDimension = ({ label, score }: { label: string, score: number }) => (
+    <div className="flex flex-col gap-1 flex-1">
+        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-muted-foreground/60">
+            <span>{label}</span>
+            <span className="text-foreground">{score}%</span>
+        </div>
+        <div className="h-1 w-full bg-muted rounded-full overflow-hidden">
+            <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${score}%` }}
+                className={cn(
+                    "h-full rounded-full",
+                    score > 90 ? "bg-emerald-500" : score > 75 ? "bg-amber-500" : "bg-red-500"
+                )}
+            />
+        </div>
+    </div>
+)
+
+const PharmaScorecard = ({ quality }: { quality: Asset['pharmaQuality'] }) => {
+    if (!quality) return null
+    return (
+        <div className="mt-4 p-3 rounded-xl bg-muted/20 border border-border/50 flex flex-col gap-3">
+            <div className="flex items-center gap-2 mb-1">
+                <ShieldCheck className="h-3 w-3 text-primary" />
+                <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Pharma Quality Excellence (GxP)</span>
+            </div>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+                <QualityDimension label="Volume" score={quality.volume} />
+                <QualityDimension label="Reliability" score={quality.reliability} />
+                <QualityDimension label="Usability" score={quality.usability} />
+                <QualityDimension label="Compliance" score={quality.compliance} />
+            </div>
+        </div>
+    )
+}
 
 // Performance: Memoized Status Component
 const MemoizedAgentStatus = memo(({ name, status, active = false }: { name: string, status: string, active?: boolean }) => (
@@ -147,7 +228,7 @@ const MemoizedAgentStatus = memo(({ name, status, active = false }: { name: stri
 ))
 MemoizedAgentStatus.displayName = "AgentStatus"
 
-export function AgenticConciergeModal({ isOpen, onClose }: AgenticConciergeModalProps) {
+export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConciergeModalProps) {
     const [step, setStep] = useState<"intent" | "selection">("intent")
     const [view, setView] = useState<"results" | "preview" | "negotiate">("results")
     const [agentState, setAgentState] = useState<AgentState>("IDLE")
@@ -158,6 +239,36 @@ export function AgenticConciergeModal({ isOpen, onClose }: AgenticConciergeModal
     const [mappedResults, setMappedResults] = useState<Asset[]>([])
 
     const modalRef = useRef<HTMLDivElement>(null)
+
+    // Handle external asset triggering (Deep Linking)
+    useEffect(() => {
+        if (isOpen && asset) {
+            setIntent(`Contextual Handoff: ${asset.title}`)
+            setStep("selection")
+            setView("results")
+            // Map the external asset to the internal Asset interface
+            const resolvedAsset: Asset = {
+                id: asset.id,
+                name: asset.title,
+                type: "Certified Data Product",
+                description: asset.description,
+                tags: [asset.domain, asset.tier],
+                region: "Global",
+                fit: 100,
+                quality: `${asset.trustScore}% Trust`,
+                policyStatus: "Conditional",
+                hasAccess: asset.status === "Active"
+            }
+            setMappedResults([resolvedAsset])
+            setAgentState("REFINING")
+        } else if (isOpen && !asset) {
+            // Reset for fresh intent
+            setStep("intent")
+            setIntent("")
+            setMappedResults([])
+            setAgentState("IDLE")
+        }
+    }, [isOpen, asset])
 
     // Accessibility: Focus Trapping
     useEffect(() => {
@@ -452,6 +563,8 @@ export function AgenticConciergeModal({ isOpen, onClose }: AgenticConciergeModal
                                                                             <p className="text-[13px] text-muted-foreground/80 leading-relaxed mb-6 font-medium line-clamp-2 relative z-10">
                                                                                 {asset.description}
                                                                             </p>
+
+                                                                            <PharmaScorecard quality={asset.pharmaQuality} />
 
                                                                             <div className="flex items-center gap-2 pt-4 border-t border-border mt-auto relative z-10 w-full">
                                                                                 <button

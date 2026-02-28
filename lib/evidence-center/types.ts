@@ -75,7 +75,7 @@ export interface SyntheticDataset {
     description: string;
     patientCount: number;
     lastGenerated: string;
-    category: "Oncology" | "Cardiovascular" | "General" | "Rare Disease";
+    category: "Oncology" | "Cardiovascular" | "General" | "Rare Disease" | "Clinical/RWE";
 }
 
 export interface StatisticalResult {

@@ -20,6 +20,7 @@ interface VendorProps {
     }
     contractId: string
     status: "Active" | "Under Review" | "Negotiating"
+    pharmaScore?: number
 }
 
 export function VendorCard({ vendor }: { vendor: VendorProps }) {
@@ -41,8 +42,14 @@ export function VendorCard({ vendor }: { vendor: VendorProps }) {
                             </Badge>
                             <div className="flex items-center text-xs text-amber-500 font-medium">
                                 <Star className="h-3 w-3 fill-amber-500 mr-1" />
-                                {vendor.reviewScore.toFixed(1)} / 5.0
+                                {vendor.reviewScore.toFixed(1)}
                             </div>
+                            {vendor.pharmaScore && (
+                                <div className="flex items-center text-[10px] text-primary font-bold bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
+                                    <ShieldCheck className="h-2.5 w-2.5 mr-1" />
+                                    {vendor.pharmaScore}% PEF
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

@@ -66,6 +66,16 @@ export interface ColumnSchema {
 }
 
 /**
+ * Pharma Quality Excellence Framework dimensions
+ */
+export interface PharmaQuality {
+    volume: number;      // 0-100
+    reliability: number; // 0-100
+    usability: number;   // 0-100
+    compliance: number;  // 0-100
+}
+
+/**
  * AssetDetails - Extended information for detail pages
  * Extends BaseAsset with governance & operational metadata
  */
@@ -78,6 +88,7 @@ export interface AssetDetails extends BaseAsset {
     contract: AssetContract
     stakeholders: AssetStakeholders
     columns: ColumnSchema[]
+    pharmaQuality?: PharmaQuality
 }
 
 
