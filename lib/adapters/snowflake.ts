@@ -21,7 +21,7 @@ export const snowflakeAdapter = {
                 });
             });
         } catch (e) {
-            return { success: false, message: e.message };
+            return { success: false, message: e instanceof Error ? e.message : "Snowflake connection failed" };
         }
     }
 };

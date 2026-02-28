@@ -44,7 +44,7 @@ export async function GET() {
         }
     } catch (e) {
         diagnostics.db.status = "error";
-        diagnostics.db.error = e.message;
+        diagnostics.db.error = e instanceof Error ? e.message : "Unknown database error";
     }
 
     // 2. Check LLM Connectivity (Ping only)
@@ -65,7 +65,7 @@ export async function GET() {
         }
     } catch (e) {
         diagnostics.llm.status = "unreachable";
-        diagnostics.llm.error = e.message;
+        diagnostics.llm.error = e instanceof Error ? e.message : "Unknown LLM error";
     }
 
     return NextResponse.json(diagnostics);

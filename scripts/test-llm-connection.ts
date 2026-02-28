@@ -45,8 +45,8 @@ async function testConnection() {
         console.log("Response:", result.text);
     } catch (error) {
         console.error("Connection Failed:");
-        console.error(error.message);
-        if (error.cause) console.error("Cause:", error.cause);
+        console.error(error instanceof Error ? error.message : error);
+        if (error instanceof Error && error.cause) console.error("Cause:", error.cause);
     }
 }
 

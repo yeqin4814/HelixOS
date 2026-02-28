@@ -15,6 +15,6 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ results });
     } catch (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        return NextResponse.json({ error: error instanceof Error ? error.message : "Query execution failed" }, { status: 500 });
     }
 }

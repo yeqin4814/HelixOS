@@ -18,27 +18,14 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
+import { generateImpactReport, getDownstreamBreaches, type ImpactRisk } from "@/lib/domain/lineage/impact-service"
 
 import * as React from "react"
 
 export default function LineageImpactReportPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = React.use(params)
-    const reportData = {
-        targetAsset: "Oncology_Gold_Standard",
-        proposedChange: "Migration to clinical_schema v3.2.0 (Drop column 'patient_id_obs')",
-        blastRadius: 14,
-        criticalImpacts: 3,
-        downstreamApps: 5,
-        affectedMarkets: ["US", "EU", "APAC"],
-        riskLevel: "High"
-    }
-
-    const impactItems = [
-        { id: "IMP-1", asset: "Claims_Aggregator", type: "Transformation", impact: "Breaking: Reference column missing", risk: "Critical" },
-        { id: "IMP-2", asset: "Clinics_Master_Index", type: "Primary Key", impact: "Potential join failure", risk: "High" },
-        { id: "IMP-3", asset: "Sales_Discovery_Dashboard", type: "BI Dashboard", impact: "Visual breakage (3 charts)", risk: "Medium" },
-        { id: "IMP-4", asset: "Patient_Retention_Model", type: "ML Feature", impact: "Model drift: missing feature input", risk: "Critical" },
-    ]
+    const reportData = generateImpactReport(id)
+    const impactItems = getDownstreamBreaches(id)
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] p-8 overflow-y-auto w-full max-w-7xl mx-auto pb-20">

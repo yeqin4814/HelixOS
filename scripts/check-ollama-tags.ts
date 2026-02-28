@@ -17,7 +17,7 @@ async function checkTags() {
             console.log("No models field in response:", data);
         }
     } catch (error) {
-        console.error("Error checking tags:", error.message);
+        console.error("Error checking tags:", error instanceof Error ? error.message : error);
     }
 }
 

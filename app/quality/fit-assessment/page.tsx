@@ -14,6 +14,7 @@ const ConfidenceScorecard = dynamic(() => import('@/components/domain/agentic-dq
 })
 
 import { AssessmentResult, toScore, toDatasetId } from "@/lib/agents/agentic-dqm/types";
+import { calculateFitScore, type RiskLevel } from "@/lib/domain/quality/fit-score-service";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle, ShieldAlert, LayoutDashboard, Target, Database } from "lucide-react";
 import Link from "next/link";
@@ -70,12 +71,13 @@ function FitAssessmentContent() {
     const lastToastedId = useRef<string | null>(null);
 
     useEffect(() => {
+        const { score, verdict } = calculateFitScore(activeDataset.riskLevel as RiskLevel);
         setAssessment(prev => ({
             ...prev,
             datasetId: toDatasetId(activeDataset.id),
             datasetName: activeDataset.name,
-            fitScore: toScore(activeDataset.riskLevel === 'High' ? 45 : (activeDataset.riskLevel === 'Medium' ? 75 : 92)),
-            verdict: activeDataset.riskLevel === 'High' ? 'UNFIT' : (activeDataset.riskLevel === 'Medium' ? 'CONDITIONAL' : 'FIT'),
+            fitScore: toScore(score),
+            verdict,
             reasoning: activeDataset.reasoning || [],
             risks: activeDataset.risks || []
         }));

@@ -25,8 +25,8 @@ async function testClinivisaConnection() {
         }
     } catch (error) {
         console.error("\n❌ FAILED: Could not connect to Clinivisa.");
-        console.error(`Error: ${error.message}`);
-        if (error.cause) {
+        console.error(`Error: ${error instanceof Error ? error.message : error}`);
+        if (error instanceof Error && error.cause) {
             console.error(`Cause: ${JSON.stringify(error.cause)}`);
         }
     }

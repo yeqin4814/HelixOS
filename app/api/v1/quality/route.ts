@@ -1,13 +1,6 @@
-import { db } from "@/lib/db"
+import { getQualityScores } from "@/lib/domain/quality/quality-score-service"
 
 export async function GET() {
-    // Mock data for quality scores
-    const qualityScores = [
-        { assetId: "1", score: 98, status: "healthy" },
-        { assetId: "2", score: 85, status: "warning" },
-        { assetId: "3", score: 92, status: "healthy" },
-        { assetId: "4", score: 78, status: "warning" },
-        { assetId: "5", score: 95, status: "healthy" },
-    ]
+    const qualityScores = getQualityScores()
     return Response.json(qualityScores)
 }

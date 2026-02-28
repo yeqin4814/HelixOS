@@ -35,13 +35,13 @@ export class ProcessAccessRequestUseCase {
                 // 4. Update Entity with Decision
                 request.applyDecision(decision);
 
-            } catch (evalError: any) {
+            } catch (evalError) {
                 console.error("[USE CASE] Evaluation failed, escalating:", evalError);
                 request.applyDecision({
                     status: "ESCALATED",
                     reasoning: [
                         "Manual Review Required: Policy evaluation engine encountered an error.",
-                        `Technical Details: ${evalError.message || "Unknown error"}`
+                        `Technical Details: ${evalError instanceof Error ? evalError.message : "Unknown error"}`
                     ],
                     riskScore: 99,
                     approvedDuration: "0 days"
@@ -60,7 +60,7 @@ export class ProcessAccessRequestUseCase {
                 status: "ESCALATED",
                 reasoning: [
                     "Automatic Escalation: A critical system error occurred.",
-                    `Details: ${error.message || "Unknown error"}`
+                    `Details: ${error instanceof Error ? error.message : "Unknown error"}`
                 ],
                 riskScore: 99
             });
