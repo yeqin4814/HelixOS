@@ -78,6 +78,10 @@ CREATE TABLE IF NOT EXISTS entity_definitions (
     source_table TEXT NOT NULL,
     primary_key TEXT NOT NULL,
     status TEXT CHECK(status IN ('Certified', 'Blessed', 'Experimental', 'Deprecated')),
+    owner TEXT,
+    domain TEXT,
+    quality_score REAL,
+    tags TEXT, -- JSON array of tag IDs
     metadata TEXT, -- JSON
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -90,6 +94,10 @@ CREATE TABLE IF NOT EXISTS field_definitions (
     api_name TEXT NOT NULL,
     data_type TEXT NOT NULL CHECK(data_type IN ('STRING', 'NUMBER', 'DATE', 'BOOLEAN', 'JSON', 'CURRENCY')),
     is_pii BOOLEAN DEFAULT 0,
+    nullable BOOLEAN DEFAULT 1,
+    default_value TEXT,
+    validation_rule TEXT,
+    glossary_term_id TEXT, -- Link to business_glossary.id
     semantic_tag TEXT,
     description TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -105,3 +113,56 @@ CREATE TABLE IF NOT EXISTS entity_relationships (
     description TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 5. Metadata Store (Versioning, Glossary, Quality, Classification)
+
+CREATE TABLE IF NOT EXISTS metadata_versions (
+    id TEXT PRIMARY KEY,
+    target_id TEXT NOT NULL,
+    target_type TEXT NOT NULL CHECK(target_type IN ('ENTITY', 'FIELD', 'RELATIONSHIP', 'MODEL')),
+    change_type TEXT NOT NULL CHECK(change_type IN ('CREATED', 'UPDATED', 'DEPRECATED', 'DELETED')),
+    changed_by TEXT NOT NULL,
+    change_summary TEXT NOT NULL,
+    previous_value TEXT, -- JSON snapshot
+    new_value TEXT, -- JSON snapshot
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS business_glossary (
+    id TEXT PRIMARY KEY,
+    term TEXT NOT NULL,
+    abbreviation TEXT,
+    definition TEXT NOT NULL,
+    domain TEXT CHECK(domain IN ('Clinical', 'Commercial', 'Regulatory', 'RWE', 'Safety', 'Manufacturing', 'General')),
+    steward TEXT NOT NULL,
+    synonyms TEXT, -- JSON array
+    related_terms TEXT, -- JSON array of glossary IDs
+    status TEXT CHECK(status IN ('Certified', 'Blessed', 'Experimental', 'Deprecated')),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS data_quality_rules (
+    id TEXT PRIMARY KEY,
+    entity_id TEXT NOT NULL REFERENCES entity_definitions(id),
+    field_id TEXT REFERENCES field_definitions(id),
+    dimension TEXT NOT NULL CHECK(dimension IN ('COMPLETENESS', 'FRESHNESS', 'VALIDITY', 'UNIQUENESS', 'CONSISTENCY', 'ACCURACY')),
+    rule_name TEXT NOT NULL,
+    rule_expression TEXT NOT NULL,
+    threshold REAL NOT NULL DEFAULT 90.0,
+    current_score REAL,
+    last_evaluated DATETIME,
+    status TEXT CHECK(status IN ('ACTIVE', 'DISABLED', 'FAILING')) DEFAULT 'ACTIVE',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS classification_tags (
+    id TEXT PRIMARY KEY,
+    category TEXT NOT NULL CHECK(category IN ('SENSITIVITY', 'DOMAIN', 'REGULATORY', 'LIFECYCLE', 'CUSTOM')),
+    label TEXT NOT NULL,
+    color TEXT, -- Hex color
+    description TEXT,
+    parent_id TEXT REFERENCES classification_tags(id),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+

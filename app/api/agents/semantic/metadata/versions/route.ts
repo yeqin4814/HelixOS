@@ -1,0 +1,18 @@
+import { NextResponse } from 'next/server';
+import { fetchMetadataVersions } from '@/lib/agents/semantic/data';
+
+export async function GET(request: Request) {
+    const { searchParams } = new URL(request.url);
+    const targetId = searchParams.get('targetId');
+
+    if (!targetId) {
+        return NextResponse.json({ error: "Missing targetId" }, { status: 400 });
+    }
+
+    try {
+        const versions = await fetchMetadataVersions(targetId);
+        return NextResponse.json({ versions });
+    } catch (error) {
+        return NextResponse.json({ error: "Failed to fetch metadata versions" }, { status: 500 });
+    }
+}

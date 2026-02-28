@@ -145,8 +145,70 @@ export const getFieldCatalog = tool({
             label: f.name,
             dataType: f.dataType,
             isPii: f.isPii,
+            nullable: f.nullable,
+            validationRule: f.validationRule,
             semanticTag: f.semanticTag,
             description: f.description
         }));
     }
 });
+
+// --- 6. Metadata Store Tools ---
+
+export const getBusinessGlossary = tool({
+    name: 'getBusinessGlossary',
+    description: 'Retrieve business glossary terms by domain (Clinical, Commercial, Regulatory, RWE, Safety, Manufacturing).',
+    parameters: z.object({ domain: z.string().optional() }),
+    execute: async ({ domain }: { domain?: string }) => {
+        const terms = await data.fetchGlossaryTerms(domain);
+        return terms.map(t => ({
+            term: t.term,
+            abbreviation: t.abbreviation,
+            definition: t.definition,
+            domain: t.domain,
+            steward: t.steward,
+            status: t.status
+        }));
+    }
+});
+
+export const getDataQualityReport = tool({
+    name: 'getDataQualityReport',
+    description: 'Retrieve data quality rules and scores for a specific entity, including compliance status and freshness.',
+    parameters: z.object({ entityApiName: z.string() }),
+    execute: async ({ entityApiName }: { entityApiName: string }) => {
+        const entities = await data.fetchEntityDefinitions();
+        const entity = entities.find(e => e.apiName === entityApiName);
+        if (!entity) return `Entity '${entityApiName}' not found.`;
+
+        const rules = await data.fetchDataQualityRules(entity.id);
+        return {
+            entity: entity.name,
+            qualityScore: entity.qualityScore,
+            rules: rules.map(r => ({
+                dimension: r.dimension,
+                ruleName: r.ruleName,
+                threshold: r.threshold,
+                currentScore: r.currentScore,
+                status: r.status,
+                lastEvaluated: r.lastEvaluated
+            }))
+        };
+    }
+});
+
+export const getMetadataChangeHistory = tool({
+    name: 'getMetadataChangeHistory',
+    description: 'Retrieve the version history / change log for a specific metadata entity or field.',
+    parameters: z.object({ targetId: z.string() }),
+    execute: async ({ targetId }: { targetId: string }) => {
+        const versions = await data.fetchMetadataVersions(targetId);
+        return versions.map(v => ({
+            changeType: v.changeType,
+            changedBy: v.changedBy,
+            summary: v.changeSummary,
+            timestamp: v.timestamp
+        }));
+    }
+});
+

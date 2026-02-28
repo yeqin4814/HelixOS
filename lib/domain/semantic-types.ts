@@ -101,6 +101,10 @@ export interface EntityDefinition {
     sourceTable: string; // The underlying physical table in SQL
     primaryKey: string;
     status: EndorsementStatus;
+    owner?: string; // Data steward / owner name
+    domain?: string; // Business domain (e.g., "Clinical", "Commercial")
+    qualityScore?: number; // 0–100 composite quality score
+    tags?: string[]; // Classification tag IDs
     metadata: Record<string, any>; // JSON for extensibility
 }
 
@@ -111,6 +115,10 @@ export interface FieldDefinition {
     apiName: string; // Machine-friendly Name (e.g., "enroll_dt")
     dataType: 'STRING' | 'NUMBER' | 'DATE' | 'BOOLEAN' | 'JSON' | 'CURRENCY';
     isPii: boolean;
+    nullable?: boolean;
+    defaultValue?: string;
+    validationRule?: string; // e.g., "NOT NULL AND LENGTH > 0"
+    glossaryTermId?: string; // Link to BusinessGlossaryTerm
     semanticTag?: string; // e.g., "CDISC.SDTM.DM.RFSTDTC"
     description: string;
 }
@@ -122,4 +130,58 @@ export interface EntityRelationship {
     type: 'ONE_TO_MANY' | 'MANY_TO_ONE' | 'MANY_TO_MANY';
     joinKey: string; // e.g., "trial_id"
     description: string;
+}
+
+// --- 6. Metadata Store (Versioning, Glossary, Quality, Classification) ---
+
+export interface MetadataVersion {
+    id: string;
+    targetId: string; // Entity or Field ID
+    targetType: 'ENTITY' | 'FIELD' | 'RELATIONSHIP' | 'MODEL';
+    changeType: 'CREATED' | 'UPDATED' | 'DEPRECATED' | 'DELETED';
+    changedBy: string; // Agent or User ID
+    changeSummary: string; // Human-readable diff summary
+    previousValue?: string; // JSON snapshot of previous state
+    newValue?: string; // JSON snapshot of new state
+    timestamp: Date;
+}
+
+export type GlossaryDomain = 'Clinical' | 'Commercial' | 'Regulatory' | 'RWE' | 'Safety' | 'Manufacturing' | 'General';
+
+export interface BusinessGlossaryTerm {
+    id: string;
+    term: string; // Canonical name (e.g., "Serious Adverse Event")
+    abbreviation?: string; // e.g., "SAE"
+    definition: string; // Formal business definition
+    domain: GlossaryDomain;
+    steward: string; // Accountable person or team
+    synonyms?: string[]; // Alternate names
+    relatedTerms?: string[]; // IDs of related glossary terms
+    status: EndorsementStatus;
+}
+
+export type QualityDimension = 'COMPLETENESS' | 'FRESHNESS' | 'VALIDITY' | 'UNIQUENESS' | 'CONSISTENCY' | 'ACCURACY';
+
+export interface DataQualityRule {
+    id: string;
+    entityId: string; // Target entity
+    fieldId?: string; // Optional: target specific field
+    dimension: QualityDimension;
+    ruleName: string; // e.g., "Enrollment Date Not Null"
+    ruleExpression: string; // SQL or pseudo-code
+    threshold: number; // 0–100: minimum acceptable score
+    currentScore?: number; // Latest measured score
+    lastEvaluated?: Date;
+    status: 'ACTIVE' | 'DISABLED' | 'FAILING';
+}
+
+export type TagCategory = 'SENSITIVITY' | 'DOMAIN' | 'REGULATORY' | 'LIFECYCLE' | 'CUSTOM';
+
+export interface ClassificationTag {
+    id: string;
+    category: TagCategory;
+    label: string; // e.g., "PHI", "HIPAA", "Oncology"
+    color?: string; // Hex color for UI rendering
+    description?: string;
+    parentId?: string; // For hierarchical tags
 }

@@ -14,7 +14,14 @@ async function sync() {
         "workspace_guides",
         "agent_commitments",
         "memory_fragments",
-        "semantic_models"
+        "semantic_models",
+        "entity_definitions",
+        "field_definitions",
+        "entity_relationships",
+        "business_glossary",
+        "data_quality_rules",
+        "classification_tags",
+        "metadata_versions"
     ];
 
     for (const table of tables) {

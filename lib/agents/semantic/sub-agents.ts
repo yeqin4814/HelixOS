@@ -58,10 +58,21 @@ export const complianceAgent = new Agent({
     tools: [tools.auditAgentAction, tools.fetchEndorsedSchemas]
 });
 
+// --- 6. Metadata Agent (Discovery & Governance) ---
+
+export const metadataAgent = new Agent({
+    name: 'The Metadata Agent',
+    purpose: 'Navigates the metadata store, answering questions about entity definitions, business glossary terms, data quality, and change history.',
+    model: defaultModel,
+    instructions: `You are the metadata librarian for Helix OS. You help users discover what data assets exist, understand business term definitions, review data quality scores, and trace the history of metadata changes. Always cite the entity API name for traceability.`,
+    tools: [tools.getEntityBlueprint, tools.getFieldCatalog, tools.getBusinessGlossary, tools.getDataQualityReport, tools.getMetadataChangeHistory]
+});
+
 export const semanticSubAgents = [
     modelingAgent,
     contextAgent,
     memoryAgent,
     retrievalAgent,
-    complianceAgent
+    complianceAgent,
+    metadataAgent
 ];
