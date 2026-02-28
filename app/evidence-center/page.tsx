@@ -34,7 +34,7 @@ export default function EvidenceCenterPage() {
     const [activeTab, setActiveTab] = useState<TabId>("canvas")
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
     const [isExecuting, setIsExecuting] = useState(false)
-    const [queryResult, setQueryResult] = useState<any>(null)
+    const [queryResult, setQueryResult] = useState<{ count: number; avg: number } | null>(null)
     const [queryError, setQueryError] = useState<string | null>(null)
 
     const { history, input, setInput, send } = useChat([
@@ -65,13 +65,13 @@ export default function EvidenceCenterPage() {
             if (data.results) {
                 setQueryResult({
                     count: data.results.length,
-                    avg: data.results.reduce((acc: number, curr: any) => acc + curr.cond_count, 0) / data.results.length
+                    avg: data.results.reduce((acc: number, curr: { cond_count: number }) => acc + curr.cond_count, 0) / data.results.length
                 })
             } else if (data.error) {
                 setQueryError(data.error)
             }
-        } catch (e: any) {
-            setQueryError(e.message || "Failed to execute clinical logic")
+        } catch (e) {
+            setQueryError(e instanceof Error ? e.message : "Failed to execute clinical logic")
             console.error("Query failed", e)
         } finally {
             setIsExecuting(false)
