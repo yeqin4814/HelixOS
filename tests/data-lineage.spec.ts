@@ -31,7 +31,7 @@ test.describe('Operations Lead - Data Lineage', () => {
         // Verify Graph Navigator mode buttons
         await expect(page.getByText('Monitoring')).toBeVisible();
         await expect(page.getByText('Root Cause')).toBeVisible();
-        await expect(page.getByText('Predictive')).toBeVisible();
+        await expect(page.getByText('Predictive').first()).toBeVisible();
 
         // Click RCA mode to show analysis panel
         await page.getByText('Root Cause').click();

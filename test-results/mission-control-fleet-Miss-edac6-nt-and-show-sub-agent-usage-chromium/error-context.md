@@ -37,7 +37,7 @@
           - generic [ref=e50]:
             - paragraph [ref=e52]:
               - text: Call Stack
-              - generic [ref=e53]: "18"
+              - generic [ref=e53]: "19"
             - generic [ref=e54]:
               - generic [ref=e55]:
                 - text: <unknown>
@@ -146,18 +146,24 @@
                 - button "Sourcemapping failed. Click to log cause of error." [ref=e141] [cursor=pointer]:
                   - img [ref=e142]
               - text: file:///Users/qin/Projects/DSDG%20OS/unified-cdo-os/.next/dev/static/chunks/node_modules_next_dist_compiled_a0e4c7b4._.js (2647:64)
-        - generic [ref=e144]: "1"
-        - generic [ref=e145]: "2"
-    - generic [ref=e150] [cursor=pointer]:
-      - button "Open Next.js Dev Tools" [ref=e151]:
-        - img [ref=e152]
-      - generic [ref=e155]:
-        - button "Open issues overlay" [ref=e156]:
-          - generic [ref=e157]:
-            - generic [ref=e158]: "0"
-            - generic [ref=e159]: "1"
-          - generic [ref=e160]: Issue
-        - button "Collapse issues badge" [ref=e161]:
-          - img [ref=e162]
-  - 'heading "Application error: a client-side exception has occurred while loading localhost (see the browser console for more information)." [level=2] [ref=e166]'
+            - generic [ref=e144]:
+              - generic [ref=e145]:
+                - text: ClientPageRoot
+                - button "Sourcemapping failed. Click to log cause of error." [ref=e146] [cursor=pointer]:
+                  - img [ref=e147]
+              - text: file:///Users/qin/Projects/DSDG%20OS/unified-cdo-os/.next/dev/static/chunks/node_modules_next_dist_be32b49c._.js (2403:50)
+        - generic [ref=e149]: "1"
+        - generic [ref=e150]: "2"
+    - generic [ref=e155] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e156]:
+        - img [ref=e157]
+      - generic [ref=e160]:
+        - button "Open issues overlay" [ref=e161]:
+          - generic [ref=e162]:
+            - generic [ref=e163]: "0"
+            - generic [ref=e164]: "1"
+          - generic [ref=e165]: Issue
+        - button "Collapse issues badge" [ref=e166]:
+          - img [ref=e167]
+  - 'heading "Application error: a client-side exception has occurred while loading localhost (see the browser console for more information)." [level=2] [ref=e171]'
 ```

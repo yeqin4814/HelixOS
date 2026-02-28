@@ -19,16 +19,16 @@ test.describe('Mission Control - Agent Fleet', () => {
         // Switch to Fleet tab
         await page.getByRole('button', { name: /FLEET/i }).click();
 
-        // Verify primary agents are visible
-        await expect(page.getByText('QUALITY AGENT')).toBeVisible();
-        await expect(page.getByText('POLICY AGENT')).toBeVisible();
-        await expect(page.getByText('ACCESS AGENT')).toBeVisible();
-        await expect(page.getByText('KPI AGENT')).toBeVisible();
-        await expect(page.getByText('SEARCH AGENT')).toBeVisible();
+        // Verify primary agents are visible (DOM text is title case, CSS makes it uppercase visually)
+        await expect(page.getByRole('heading', { name: 'Quality Agent' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Policy Agent' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Access Agent' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'KPI Agent' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Search Agent' })).toBeVisible();
 
-        // Verify sub-agent counts (at least one should be present for each)
-        const agentCards = page.locator('div.grid > div');
-        await expect(agentCards).toHaveCount(6); // 5 Platform + 1 Evidence
+        // Verify fleet includes newer agents
+        await expect(page.getByRole('heading', { name: 'Evidence Agent' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: /Semantic Agent/i })).toBeVisible();
     });
 
     test('should execute Quality Agent intent and show sub-agent usage', async ({ page }) => {

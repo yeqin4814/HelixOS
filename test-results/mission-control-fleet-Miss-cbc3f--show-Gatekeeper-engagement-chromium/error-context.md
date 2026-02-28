@@ -133,7 +133,7 @@
                 - text: performWorkOnRoot
                 - button "Sourcemapping failed. Click to log cause of error." [ref=e131] [cursor=pointer]:
                   - img [ref=e132]
-              - text: file:///Users/qin/Projects/DSDG%20OS/unified-cdo-os/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_1e674e59._.js (9105:47)
+              - text: file:///Users/qin/Projects/DSDG%20OS/unified-cdo-os/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_1e674e59._.js (9068:186)
             - generic [ref=e134]:
               - generic [ref=e135]:
                 - text: performWorkOnRootViaSchedulerTask
