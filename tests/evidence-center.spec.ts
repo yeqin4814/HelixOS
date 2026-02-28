@@ -40,7 +40,7 @@ test.describe('Evidence Center', () => {
 
     test('should display AI Research Co-Pilot sidebar', async ({ page }) => {
         await expect(page.getByText('Helix Research Co-Pilot')).toBeVisible({ timeout: 15000 });
-        await expect(page.getByPlaceholder('Ask Research Co-Pilot...')).toBeVisible();
+        await expect(page.getByPlaceholder('Ask Research Co-Pilot…')).toBeVisible();
     });
 
     test('should switch to Data Sandbox tab', async ({ page }) => {
