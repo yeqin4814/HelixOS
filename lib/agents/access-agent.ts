@@ -46,7 +46,7 @@ export class AccessAgentAdapter implements IEvaluatorService {
                 riskScore: state.results.gatekeeper?.riskScore || 50,
                 approvedDuration: state.results.gatekeeper?.approvedDuration || "6 months"
             };
-        } catch (error: any) {
+        } catch (error) {
             console.error("Access Evaluation via Orchestrator Failed:", error);
             // Fallback to minimal safe evaluation
             return {

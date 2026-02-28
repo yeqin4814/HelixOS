@@ -23,7 +23,7 @@ async function testClinivisaConnection() {
         } else {
             console.log("\n⚠️ WARNING: Received empty or unexpected response.");
         }
-    } catch (error: any) {
+    } catch (error) {
         console.error("\n❌ FAILED: Could not connect to Clinivisa.");
         console.error(`Error: ${error.message}`);
         if (error.cause) {

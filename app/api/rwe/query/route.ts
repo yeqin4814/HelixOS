@@ -14,7 +14,7 @@ export async function POST(req: Request) {
         const results = await db.query(sql);
 
         return NextResponse.json({ results });
-    } catch (error: any) {
+    } catch (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }

@@ -20,7 +20,7 @@ export const snowflakeAdapter = {
                     }
                 });
             });
-        } catch (e: any) {
+        } catch (e) {
             return { success: false, message: e.message };
         }
     }

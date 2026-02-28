@@ -43,7 +43,7 @@ async function testConnection() {
         });
         console.log("Success!");
         console.log("Response:", result.text);
-    } catch (error: any) {
+    } catch (error) {
         console.error("Connection Failed:");
         console.error(error.message);
         if (error.cause) console.error("Cause:", error.cause);

@@ -42,7 +42,7 @@ export async function GET() {
         } else {
             diagnostics.db.status = "write_failed_silent";
         }
-    } catch (e: any) {
+    } catch (e) {
         diagnostics.db.status = "error";
         diagnostics.db.error = e.message;
     }
@@ -63,7 +63,7 @@ export async function GET() {
         } else {
             diagnostics.llm.status = "skipped_no_url";
         }
-    } catch (e: any) {
+    } catch (e) {
         diagnostics.llm.status = "unreachable";
         diagnostics.llm.error = e.message;
     }

@@ -53,7 +53,7 @@ export class ProcessAccessRequestUseCase {
 
             return request.toJSON();
 
-        } catch (error: any) {
+        } catch (error) {
             console.error("[USE CASE] Critical failure:", error);
             // Fallback for when even the initial save or final update fails
             request.applyDecision({
