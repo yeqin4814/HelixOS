@@ -14,7 +14,7 @@ test('Fit Library Interactive Ranking', async ({ page }) => {
     await expect(page.getByText('Optimized for: Patient Identification for Trials')).toBeVisible();
 
     // Search for a specific use case
-    const searchInput = page.getByPlaceholder('Type use case on your mind...');
+    const searchInput = page.getByPlaceholder('Type use case on your mind…');
     await searchInput.fill('Commercial');
 
     // Select 'Patient Journey Analysis'

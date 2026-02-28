@@ -25,23 +25,20 @@ test.describe('Operations Lead - Data Lineage', () => {
 
         // Verify metrics loaded
         await expect(page.getByText('Active Agents', { exact: true })).toBeVisible();
-        await expect(page.getByText('Auto-Resolved RCA', { exact: true })).toBeVisible();
-        await expect(page.getByText('Anomalies Blocked', { exact: true })).toBeVisible();
+        await expect(page.getByText('Auto-Resolved', { exact: true })).toBeVisible();
+        await expect(page.getByText('Anomalies', { exact: true })).toBeVisible();
 
-        // Verify DAG nodes are present
-        await expect(page.getByText('Patient_EMR_Source')).toBeVisible();
-        await expect(page.getByText('Oncology_Gold_Standard')).toBeVisible();
+        // Verify Graph Navigator mode buttons
+        await expect(page.getByText('Monitoring')).toBeVisible();
+        await expect(page.getByText('Root Cause')).toBeVisible();
+        await expect(page.getByText('Predictive')).toBeVisible();
 
-        // Click a node to open metadata modal
-        await page.getByText('Patient_EMR_Source').click();
+        // Click RCA mode to show analysis panel
+        await page.getByText('Root Cause').click();
+        await expect(page.getByText('RCA Analysis')).toBeVisible();
 
-        // Verify metadata modal shows up
-        await expect(page.getByText('Operational Insight')).toBeVisible();
-        await expect(page.getByText('clinical_core')).toBeVisible();
-        await expect(page.getByText('Dr. Sarah Chen')).toBeVisible();
-
-        // Close modal
-        await page.getByRole('button', { name: 'Close' }).click({ force: true });
-        await expect(page.getByText('Asset Metadata')).not.toBeVisible();
+        // Verify Active Incidents section
+        await expect(page.getByText('Active Incidents')).toBeVisible();
+        await expect(page.getByText('Patient_EMR Drift')).toBeVisible();
     });
 });

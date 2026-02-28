@@ -23,7 +23,7 @@ test.describe('AI Model Registry', () => {
 
     test('should display filter sidebar with risk and lifecycle filters', async ({ page }) => {
         await expect(page.getByRole('heading', { name: 'AI Model Registry' })).toBeVisible({ timeout: 15000 });
-        await expect(page.getByPlaceholder('Search models...')).toBeVisible();
+        await expect(page.getByPlaceholder('Search models…')).toBeVisible();
         await expect(page.getByText('Risk Level')).toBeVisible();
         await expect(page.getByText('Lifecycle')).toBeVisible();
 
@@ -46,7 +46,7 @@ test.describe('AI Model Registry', () => {
     test('should show search functionality', async ({ page }) => {
         await expect(page.getByRole('heading', { name: 'AI Model Registry' })).toBeVisible({ timeout: 15000 });
 
-        const searchInput = page.getByPlaceholder('Search models...');
+        const searchInput = page.getByPlaceholder('Search models…');
         await expect(searchInput).toBeVisible();
 
         // Type a search query

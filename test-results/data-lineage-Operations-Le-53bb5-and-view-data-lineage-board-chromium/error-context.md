@@ -1,0 +1,253 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - img [ref=e8]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e15]:
+        - img "ZS" [ref=e17]
+        - generic [ref=e18]:
+          - generic [ref=e19]: HELIX OS
+          - generic [ref=e20]: Unified Data AI Platform
+      - navigation [ref=e21]:
+        - link "Triage Hub" [ref=e22] [cursor=pointer]:
+          - /url: /triage-hub
+          - img [ref=e23]
+          - generic [ref=e26]: Triage Hub
+        - link "Data Contracts" [ref=e27] [cursor=pointer]:
+          - /url: /contracts
+          - img [ref=e28]
+          - generic [ref=e31]: Data Contracts
+        - link "Data Lineage" [ref=e32] [cursor=pointer]:
+          - /url: /lineage
+          - img [ref=e33]
+          - generic [ref=e38]: Data Lineage
+        - link "Data Observability" [ref=e40] [cursor=pointer]:
+          - /url: /observability
+          - img [ref=e41]
+          - generic [ref=e44]: Data Observability
+        - link "AI Observability" [ref=e45] [cursor=pointer]:
+          - /url: /ai-observability
+          - img [ref=e46]
+          - generic [ref=e58]: AI Observability
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - img [ref=e62]
+          - generic [ref=e66]:
+            - generic [ref=e67]: Operations Lead
+            - generic [ref=e68]: Operations
+          - button [ref=e69]:
+            - img [ref=e70]
+        - generic [ref=e73]:
+          - generic [ref=e74]: Helix OS
+          - generic [ref=e75]: v0.9.3
+      - button "Collapse sidebar" [ref=e76]:
+        - img [ref=e77]
+    - generic [ref=e79]:
+      - banner [ref=e80]:
+        - generic [ref=e81]:
+          - img [ref=e82]
+          - textbox "Global Search" [ref=e85]:
+            - /placeholder: Search…
+        - generic [ref=e86]:
+          - button "View notifications" [ref=e87]:
+            - img [ref=e88]
+          - button "Operations Guest" [ref=e93]:
+            - generic [ref=e94]:
+              - generic [ref=e95]: Operations
+              - generic [ref=e96]: Guest
+            - img [ref=e98]
+            - img [ref=e101]
+      - main [ref=e103]:
+        - generic [ref=e104]:
+          - complementary [ref=e105]:
+            - generic [ref=e106]:
+              - img [ref=e108]
+              - generic [ref=e113]:
+                - heading "Lineage Engine" [level=1] [ref=e114]
+                - paragraph [ref=e115]: Operations Control
+            - generic [ref=e116]:
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - heading "Lifecycle Inventory" [level=3] [ref=e119]:
+                    - img [ref=e120]
+                    - text: Lifecycle Inventory
+                  - generic [ref=e124]:
+                    - generic [ref=e125]:
+                      - button "Raw Ingestion 2 Issues" [ref=e126]:
+                        - generic [ref=e127]:
+                          - img [ref=e128]
+                          - generic [ref=e130]: Raw Ingestion
+                        - generic [ref=e131]: 2 Issues
+                      - generic [ref=e132]:
+                        - button "SAP_Commercial_Raw 98%" [ref=e133]:
+                          - generic [ref=e134]:
+                            - img [ref=e135]
+                            - generic [ref=e138]: SAP_Commercial_Raw
+                          - generic [ref=e140]:
+                            - img [ref=e141]
+                            - text: 98%
+                        - button "Patient_App_Events 12%" [ref=e143]:
+                          - generic [ref=e144]:
+                            - img [ref=e145]
+                            - generic [ref=e149]: Patient_App_Events
+                          - generic [ref=e151]:
+                            - img [ref=e152]
+                            - text: 12%
+                        - button "LabCorp_API_Stream 65%" [ref=e154]:
+                          - generic [ref=e155]:
+                            - img [ref=e156]
+                            - generic [ref=e158]: LabCorp_API_Stream
+                          - generic [ref=e160]:
+                            - img [ref=e161]
+                            - text: 65%
+                    - button "Harmonized (Silver) 1 Issues" [ref=e164]:
+                      - generic [ref=e165]:
+                        - img [ref=e166]
+                        - generic [ref=e168]: Harmonized (Silver)
+                      - generic [ref=e169]: 1 Issues
+                    - button "Analytical (Gold)" [ref=e171]:
+                      - generic [ref=e172]:
+                        - img [ref=e173]
+                        - generic [ref=e175]: Analytical (Gold)
+                    - generic [ref=e176]:
+                      - button "Data Product" [ref=e177]:
+                        - generic [ref=e178]:
+                          - img [ref=e179]
+                          - generic [ref=e181]: Data Product
+                      - generic [ref=e182]:
+                        - button "Commercial_Optim_v1 99%" [ref=e183]:
+                          - generic [ref=e184]:
+                            - img [ref=e185]
+                            - generic [ref=e188]: Commercial_Optim_v1
+                          - generic [ref=e190]:
+                            - img [ref=e191]
+                            - text: 99%
+                        - button "Outcomes_Explorer 96%" [ref=e193]:
+                          - generic [ref=e194]:
+                            - img [ref=e195]
+                            - generic [ref=e198]: Outcomes_Explorer
+                          - generic [ref=e200]:
+                            - img [ref=e201]
+                            - text: 96%
+                - generic [ref=e203]:
+                  - generic [ref=e204]:
+                    - generic [ref=e205]: Context
+                    - generic [ref=e206]: Global View
+                  - button "Clear Focus" [disabled] [ref=e207]:
+                    - img [ref=e208]
+                    - text: Clear Focus
+              - generic [ref=e211]:
+                - heading "Graph Navigator" [level=2] [ref=e212]:
+                  - img [ref=e213]
+                  - text: Graph Navigator
+                - button "Monitoring Real-time health & flow" [ref=e218]:
+                  - img [ref=e220]
+                  - generic [ref=e222]: Monitoring
+                  - generic [ref=e223]: Real-time health & flow
+                - button "Root Cause Identify failure origin" [ref=e225]:
+                  - img [ref=e227]
+                  - generic [ref=e230]: Root Cause
+                  - generic [ref=e231]: Identify failure origin
+                - button "Predictive Impact analysis simulation" [ref=e232]:
+                  - img [ref=e234]
+                  - generic [ref=e236]: Predictive
+                  - generic [ref=e237]: Impact analysis simulation
+                - button "3 Verification Human-in-the-loop audit" [ref=e238]:
+                  - generic [ref=e239]:
+                    - img [ref=e240]
+                    - generic [ref=e243]: "3"
+                  - generic [ref=e244]: Verification
+                  - generic [ref=e245]: Human-in-the-loop audit
+              - generic [ref=e246]:
+                - heading "Active Incidents" [level=2] [ref=e247]
+                - generic [ref=e248]:
+                  - button "Patient_EMR Drift Schema divergence detected in 3 upstream nodes." [ref=e249]:
+                    - generic [ref=e250]:
+                      - generic [ref=e253]: Patient_EMR Drift
+                      - img [ref=e254]
+                    - paragraph [ref=e256]: Schema divergence detected in 3 upstream nodes.
+                  - 'link "Delayed Feed: Claims Claims_Aggregator is 34 mins late. 12 products impacted." [ref=e257] [cursor=pointer]':
+                    - /url: /lineage/impact-report/4
+                    - generic [ref=e258]:
+                      - generic [ref=e259]:
+                        - generic [ref=e262]: "Delayed Feed: Claims"
+                        - img [ref=e263]
+                      - paragraph [ref=e265]: Claims_Aggregator is 34 mins late. 12 products impacted.
+            - generic [ref=e267]:
+              - generic [ref=e268]:
+                - img [ref=e269]
+                - generic [ref=e271]: Node Status
+              - generic [ref=e272]:
+                - generic [ref=e273]: Healthy
+                - generic [ref=e275]: Failed
+                - generic [ref=e277]: Latency
+                - generic [ref=e279]: Predictive
+          - generic [ref=e281]:
+            - generic [ref=e282]:
+              - generic [ref=e283]:
+                - generic [ref=e284]: "Current Mode: MONITOR"
+                - generic [ref=e285]:
+                  - generic [ref=e286]:
+                    - img [ref=e288]
+                    - generic [ref=e290]:
+                      - generic [ref=e291]: Active Agents
+                      - generic [ref=e292]: "12"
+                  - generic [ref=e293]:
+                    - img [ref=e295]
+                    - generic [ref=e298]:
+                      - generic [ref=e299]: Auto-Resolved
+                      - generic [ref=e300]: 84%
+                  - generic [ref=e301]:
+                    - img [ref=e303]
+                    - generic [ref=e305]:
+                      - generic [ref=e306]: Anomalies
+                      - generic [ref=e307]: "3"
+                - generic [ref=e308]:
+                  - img [ref=e309]
+                  - text: Showing Real-time Flow
+              - generic [ref=e313]:
+                - button "Export DAG" [ref=e314]
+                - link "Run Global Audit" [ref=e315] [cursor=pointer]:
+                  - /url: /lineage/audit
+                  - button "Run Global Audit" [ref=e316]
+            - generic [ref=e318]:
+              - generic [ref=e319]:
+                - generic [ref=e320]:
+                  - text: "Graph:"
+                  - generic [ref=e322]: global
+                - generic [ref=e323]:
+                  - img [ref=e324]
+                  - generic [ref=e326]: Double-click nodes for metadata details
+              - generic [ref=e328]:
+                - generic [ref=e330]:
+                  - generic:
+                    - img:
+                      - generic:
+                        - button "Edge from 1 to 2"
+                        - button "Edge from 2 to 3" [ref=e331] [cursor=pointer]
+                        - button "Edge from 2 to 4" [ref=e334] [cursor=pointer]
+                        - button "Edge from 4 to 5" [ref=e337] [cursor=pointer]
+                    - generic:
+                      - button "Patient_EMR_Source" [ref=e340]: Patient_EMR_Source
+                      - button "Oncology_Gold_Standard" [ref=e342]: Oncology_Gold_Standard
+                      - button "Clinics_Master_Index" [ref=e345]: Clinics_Master_Index
+                      - button "Claims_Aggregator" [ref=e348]: Claims_Aggregator
+                      - button "Sales_Master_Ref" [ref=e351]: Sales_Master_Ref
+                - img [ref=e354]
+                - generic [ref=e356]:
+                  - button "zoom in" [ref=e357] [cursor=pointer]:
+                    - img [ref=e358]
+                  - button "zoom out" [ref=e360] [cursor=pointer]:
+                    - img [ref=e361]
+                  - button "fit view" [ref=e363] [cursor=pointer]:
+                    - img [ref=e364]
+                  - button "toggle interactivity" [ref=e366] [cursor=pointer]:
+                    - img [ref=e367]
+                - link "React Flow attribution" [ref=e370] [cursor=pointer]:
+                  - /url: https://reactflow.dev
+                  - text: React Flow
+```

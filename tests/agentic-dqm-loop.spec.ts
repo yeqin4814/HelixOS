@@ -18,7 +18,7 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     await page.evaluate(() => {
         localStorage.clear();
         sessionStorage.clear();
-        localStorage.setItem('helix_demo_role', 'management');
+        localStorage.setItem('helix_demo_role', 'operations_lead');
         localStorage.setItem('helix_session_unlocked', 'true');
     });
     await page.reload();
@@ -28,7 +28,7 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
 
     // 1. Navigate to Quality Center Fit Assessment
     await page.goto('/quality/fit-assessment?persona=management');
-    await expect(page.getByText('FITNESS VERIFICATION')).toBeVisible({ timeout: 30000 });
+    await expect(page.getByText('Fitness Verification')).toBeVisible({ timeout: 30000 });
 
     // 2. Test "Run Sentinel" Action
     const sentinelBtn = page.getByRole('button', { name: 'Run Anomaly Detection' });
@@ -36,7 +36,7 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     await sentinelBtn.click();
 
     // Verify Loading State
-    await expect(page.getByText('Analyzing...')).toBeVisible();
+    await expect(page.getByText('Analyzing…')).toBeVisible();
 
     // Verify Success Banner (Mock Agent returns quickly)
     // First wait for the button to become enabled again, meaning the scan is done
@@ -44,7 +44,7 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     await expect(page.getByText('Sentinel analysis complete. 2 new PHI risks detected.')).toBeVisible({ timeout: 10000 });
 
     // 3. Test Chat Assessment
-    const input = page.getByPlaceholder('Define your analysis intent...');
+    const input = page.getByPlaceholder('Define your analysis intent…');
     await input.fill('Is this data fit for Churn Analysis?');
     await page.getByLabel('Send message').click();
 

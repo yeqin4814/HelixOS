@@ -6,14 +6,14 @@ test('US-011 & US-012: Scorecard Decomposition & Assistant Hardening', async ({ 
     await page.evaluate(() => {
         localStorage.clear();
         sessionStorage.clear();
-        localStorage.setItem('helix_demo_role', 'management');
+        localStorage.setItem('helix_demo_role', 'operations_lead');
         localStorage.setItem('helix_session_unlocked', 'true');
     });
     await page.reload();
 
     // 1. Navigate to Quality Center Fit Assessment
     await page.goto('/quality/fit-assessment?persona=management');
-    await expect(page.getByText('FITNESS VERIFICATION')).toBeVisible({ timeout: 30000 });
+    await expect(page.getByText('Fitness Verification')).toBeVisible({ timeout: 30000 });
 
     // 2. Verify US-011: Scorecard Decomposition
     await expect(page.getByText('Data Trust Score')).toBeVisible();
@@ -23,7 +23,7 @@ test('US-011 & US-012: Scorecard Decomposition & Assistant Hardening', async ({ 
 
     // 3. Verify US-012: Selection Assistant Hardening
     await expect(page.getByText('Quality Agent').first()).toBeVisible({ timeout: 15000 });
-    await expect(page.getByPlaceholder('Define your analysis intent...')).toBeVisible();
+    await expect(page.getByPlaceholder('Define your analysis intent…')).toBeVisible();
 
     // 4. Test Interaction Loop
     const suggestedAction = page.getByText('Assess Standard of Care Fit');
