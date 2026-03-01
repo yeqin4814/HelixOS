@@ -8,6 +8,7 @@
 
 import { z } from 'zod';
 import { defaultModel, logger, reasoningModel } from '../voltagent-config';
+import { invokeModelPrompt } from '../model-invoke';
 import { watchmanOrchestrator } from './watchman-orchestrator';
 import { auditorOrchestrator } from './auditor-orchestrator';
 import { investigatorOrchestrator } from './investigator-orchestrator';
@@ -79,8 +80,8 @@ class QualityOrchestrator {
         `;
 
         try {
-            const response = await (reasoningModel as any).call({ prompt });
-            const rawIntent = typeof response === 'string' ? response.toLowerCase().trim() : response?.text?.toLowerCase()?.trim();
+            const response = await invokeModelPrompt(reasoningModel, prompt);
+            const rawIntent = response.toLowerCase().trim();
 
             if (['observability', 'validation', 'anomaly', 'rca', 'governance'].includes(rawIntent)) {
                 this.state.intent = rawIntent as any;
@@ -171,8 +172,8 @@ class QualityOrchestrator {
         `;
 
         try {
-            const response = await (defaultModel as any).call({ prompt });
-            this.state.finalResponse = typeof response === 'string' ? response : response?.text || "Execution complete.";
+            const response = await invokeModelPrompt(defaultModel, prompt);
+            this.state.finalResponse = response || "Execution complete.";
         } catch (e) {
             this.state.finalResponse = "I have completed the requested data quality operations. Please check the 'Tasks' tab for detailed execution metrics.";
         }

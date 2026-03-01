@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import { fastModel, logger } from '../voltagent-config';
+import { invokeModelPrompt } from '../model-invoke';
 import { validationRuleTool } from './tools';
 
 export const AuditorStateSchema = z.object({
@@ -51,8 +52,8 @@ class AuditorOrchestrator {
             Synthesize a professional audit statement.
         `;
         try {
-            const response = await (fastModel as any).call({ prompt });
-            this.state.summary = typeof response === 'string' ? response : response?.text || "Audit complete.";
+            const response = await invokeModelPrompt(fastModel, prompt);
+            this.state.summary = response || "Audit complete.";
         } catch (e) {
             this.state.summary = "Data audit finished with score " + this.state.score + "%.";
         }

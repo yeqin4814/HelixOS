@@ -19,16 +19,17 @@ test('Command Center Loads with Key Elements', async ({ page }) => {
     // Check Layout Shell — sidebar uses uppercase
     await expect(page.getByText('HELIX OS', { exact: true })).toBeVisible();
 
-    // Verify Agent Panel link is visible in the tab navigation
-    const agentPanelLink = page.getByRole('link', { name: /Agent Panel/ });
-    await expect(agentPanelLink).toBeVisible();
+    // Verify mission-control link is visible in the tab navigation
+    const missionControlLink = page.getByRole('link', { name: /Mission Control/ });
+    await expect(missionControlLink).toBeVisible();
 });
 
-test('Agent Panel is accessible via navigation', async ({ page }) => {
-    // Navigate directly to agent-control page
-    await page.goto('/command-center/agent-control');
-    await expect(page).toHaveURL(/.*\/command-center\/agent-control/);
+test('Mission Control is accessible via navigation', async ({ page }) => {
+    // Navigate directly to mission-control page
+    await page.goto('/command-center/mission-control');
+    await expect(page).toHaveURL(/.*\/command-center\/mission-control/);
 
-    // Verify agent panel content loads
-    await expect(page.getByText('AGENTS ACTIVE')).toBeVisible();
+    // Verify mission control content loads
+    await expect(page.getByRole('button', { name: /Execute Intent/i })).toBeVisible();
+    await expect(page.getByText('Swarm Narrative Feed')).toBeVisible();
 });

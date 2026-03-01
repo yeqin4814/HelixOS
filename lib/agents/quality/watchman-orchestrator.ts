@@ -7,6 +7,7 @@
 
 import { z } from 'zod';
 import { fastModel, logger } from '../voltagent-config';
+import { invokeModelPrompt } from '../model-invoke';
 import {
     executeFreshnessCheck,
     executeVolumeCheck,
@@ -123,8 +124,8 @@ class WatchmanOrchestrator {
         try {
             // Using the fastModel which is already configured for Clinivisa
             // This ensures NO REGRESSION on connectivity.
-            const response = await (fastModel as any).call({ prompt });
-            this.state.summary = typeof response === 'string' ? response : response?.text || "Summary generated.";
+            const response = await invokeModelPrompt(fastModel, prompt);
+            this.state.summary = response || "Summary generated.";
         } catch (e) {
             this.state.summary = "Governance check complete. Detailed metrics available in state.";
             this.state.errors.push(`Summary generation failed: ${e instanceof Error ? e.message : String(e)}`);

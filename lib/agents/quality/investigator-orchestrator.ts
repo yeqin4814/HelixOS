@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import { defaultModel, logger } from '../voltagent-config';
+import { invokeModelPrompt } from '../model-invoke';
 
 export const InvestigatorStateSchema = z.object({
     subject: z.string(),
@@ -48,8 +49,7 @@ class InvestigatorOrchestrator {
         `;
 
         try {
-            const response = await (defaultModel as any).call({ prompt });
-            const text = typeof response === 'string' ? response : response?.text || "{}";
+            const text = await invokeModelPrompt(defaultModel, prompt) || "{}";
             const jsonPart = text.match(/\{[\s\S]*\}/)?.[0] || "{}";
             const data = JSON.parse(jsonPart);
 

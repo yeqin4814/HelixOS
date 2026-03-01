@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import { defaultModel, logger, reasoningModel } from './voltagent-config';
+import { invokeModelPrompt } from './model-invoke';
 
 export const InsightsPlatformStateSchema = z.object({
     requestId: z.string(),
@@ -47,8 +48,8 @@ class InsightsOrchestrator {
         `;
 
         try {
-            const response = await (reasoningModel as any).call({ prompt });
-            const rawIntent = typeof response === 'string' ? response.toLowerCase().trim() : response?.text?.toLowerCase()?.trim();
+            const response = await invokeModelPrompt(reasoningModel, prompt);
+            const rawIntent = response.toLowerCase().trim();
             this.state.intent = ['concierge', 'simulator', 'artist', 'storyteller'].includes(rawIntent) ? rawIntent as any : 'unknown';
         } catch (e) {
             this.state.intent = 'unknown';
@@ -79,8 +80,8 @@ class InsightsOrchestrator {
             Results: ${JSON.stringify(this.state.results)}
         `;
         try {
-            const response = await (defaultModel as any).call({ prompt });
-            this.state.finalResponse = typeof response === 'string' ? response : response?.text || "Insights generation complete.";
+            const response = await invokeModelPrompt(defaultModel, prompt);
+            this.state.finalResponse = response || "Insights generation complete.";
         } catch (e) {
             this.state.finalResponse = "Insight assessment complete.";
         }

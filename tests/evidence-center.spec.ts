@@ -228,4 +228,69 @@ test.describe('Evidence Center', () => {
         await expect(page.getByTestId('new-study-pico-population')).toHaveClass(/bg-indigo-100/, { timeout: 20000 });
         await expect(page.getByPlaceholder('e.g., GLP-1 vs SGLT2i Cardiovascular Risk Study')).toHaveValue(objective, { timeout: 20000 });
     });
+
+    test('keyboard-only flow should complete modal to save and resume', async ({ page }) => {
+        const objective = `Keyboard workflow objective ${Date.now()}`;
+
+        await page.getByTestId('switch-focus-button').focus();
+        await page.keyboard.press('Enter');
+        await expect(page.getByRole('button', { name: /HCP Focus/i })).toBeVisible({ timeout: 20000 });
+
+        await page.getByRole('button', { name: /HCP Focus/i }).focus();
+        await page.keyboard.press('Enter');
+
+        await page.getByTestId('pico-population-card').focus();
+        await page.keyboard.press('Enter');
+        await expect(page.getByTestId('population-workflow-title')).toBeVisible({ timeout: 20000 });
+
+        await page.getByTestId('population-template-population-discovery').focus();
+        await page.keyboard.press('Enter');
+        await page.getByTestId('population-workflow-next').focus();
+        await page.keyboard.press('Enter');
+
+        await page.getByTestId('population-objective-input').focus();
+        await page.keyboard.type(objective);
+        await page.getByRole('button', { name: 'Save and close' }).focus();
+        await page.keyboard.press('Enter');
+
+        await expect(page).toHaveURL(/\/evidence-center\/studies\?highlight=/, { timeout: 20000 });
+        await page.getByPlaceholder('Search studies…').focus();
+        await page.keyboard.type(objective);
+
+        const savedTitleButton = page.locator('[data-testid^="study-title-WF-POPULATION"]').filter({ hasText: objective }).first();
+        await expect(savedTitleButton).toBeVisible({ timeout: 20000 });
+        await savedTitleButton.focus();
+        await page.keyboard.press('Enter');
+
+        await expect(page).toHaveURL(/\/evidence-center\/studies\/new\?studyId=.*source=workflow/, { timeout: 20000 });
+        await expect(page.getByTestId('loaded-study-banner')).toBeVisible({ timeout: 20000 });
+    });
+
+    test('studies semantic table controls should be keyboard operable', async ({ page }) => {
+        await page.getByRole('link', { name: 'Studies' }).click();
+        await expect(page.getByRole('heading', { name: 'Studies' })).toBeVisible({ timeout: 20000 });
+
+        const titleColumnHeader = page.getByRole('columnheader', { name: /Title/i }).first();
+        const updatedColumnHeader = page.getByRole('columnheader', { name: /Updated/i }).first();
+        await expect(titleColumnHeader).toHaveAttribute('aria-sort', 'none');
+        await expect(updatedColumnHeader).toHaveAttribute('aria-sort', 'descending');
+
+        const titleSortButton = page.getByRole('button', { name: /Title/i }).first();
+        await titleSortButton.focus();
+        await page.keyboard.press('Enter');
+        await expect(titleColumnHeader).toHaveAttribute('aria-sort', 'ascending');
+        await expect(updatedColumnHeader).toHaveAttribute('aria-sort', 'none');
+        await page.keyboard.press('Enter');
+        await expect(titleColumnHeader).toHaveAttribute('aria-sort', 'descending');
+
+        const updatedSortButton = page.getByRole('button', { name: /Updated/i }).first();
+        await updatedSortButton.focus();
+        await page.keyboard.press('Enter');
+        await expect(titleColumnHeader).toHaveAttribute('aria-sort', 'none');
+        await expect(updatedColumnHeader).toHaveAttribute('aria-sort', 'descending');
+
+        await expect(page.getByRole('columnheader', { name: 'Status' })).toBeVisible({ timeout: 20000 });
+        await expect(page.locator('table thead')).toBeVisible({ timeout: 20000 });
+        await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 20000 });
+    });
 });

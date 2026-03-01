@@ -9,6 +9,13 @@ vi.mock('@/components/auth-context', () => ({
     useAuth: vi.fn()
 }))
 
+// Mock Next.js router
+vi.mock('next/navigation', () => ({
+    useRouter: vi.fn(() => ({
+        push: vi.fn(),
+    })),
+}))
+
 // Mock SidebarProvider context
 vi.mock('@/components/shell/sidebar-context', () => ({
     useSidebar: vi.fn(() => ({

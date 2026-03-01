@@ -2,17 +2,14 @@
 
 import { useEffect, useState } from "react"
 import {
-    FolderKanban,
     Plus,
     Search,
-    Filter,
     MoreHorizontal,
     Clock,
     Activity,
     CheckCircle2,
     AlertCircle,
     Users,
-    Calendar,
     ArrowUpDown
 } from "lucide-react"
 import Link from "next/link"
@@ -21,6 +18,14 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useToast } from "@/components/ui/toast"
 import { getSavedWorkflowStudies, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table"
 
 interface Study {
     id: string
@@ -38,6 +43,7 @@ interface Study {
 
 type SortField = "title" | "updated"
 type SortDirection = "asc" | "desc"
+type AriaSortValue = "none" | "ascending" | "descending"
 
 const mockStudies: Study[] = [
     {
@@ -113,75 +119,86 @@ function StudyRow({
     highlighted?: boolean
     onOpen?: (study: Study) => void
 }) {
-    const { icon: StatusIcon, color, bg, label } = statusConfig[study.status]
+    const { icon: StatusIcon, color, bg } = statusConfig[study.status]
     const { showToast } = useToast()
+    const canOpen = study.source === "workflow" && Boolean(onOpen)
     const openStudy = () => onOpen?.(study)
 
     return (
-        <div
+        <TableRow
             data-testid={`study-row-${study.id}`}
-            onClick={openStudy}
-            onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault()
-                    openStudy()
-                }
+            onClick={() => {
+                if (canOpen) openStudy()
             }}
-            tabIndex={0}
-            role={onOpen ? "button" : undefined}
             className={cn(
-                "grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                "group",
+                canOpen && "hover:bg-muted/30 cursor-pointer",
                 highlighted && "bg-indigo-50/70 ring-1 ring-indigo-200"
             )}
         >
-            {/* Status */}
-            <div className="col-span-1">
+            <TableCell className="w-[86px]">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", bg)}>
                     <StatusIcon className={cn("h-4 w-4", color)} />
                 </div>
-            </div>
+            </TableCell>
 
-            {/* Title & ID */}
-            <div className="col-span-3">
-                <h4 data-testid={`study-title-${study.id}`} className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">{study.title}</h4>
+            <TableCell className="max-w-[360px]">
+                <button
+                    type="button"
+                    data-testid={`study-title-${study.id}`}
+                    onClick={(event) => {
+                        event.stopPropagation()
+                        openStudy()
+                    }}
+                    disabled={!canOpen}
+                    className={cn(
+                        "text-sm font-semibold text-left text-foreground truncate max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm",
+                        canOpen ? "group-hover:text-primary transition-colors cursor-pointer" : "cursor-default"
+                    )}
+                >
+                    {study.title}
+                </button>
                 <p className="text-xs text-muted-foreground">{study.id} • {study.phase}</p>
                 {study.objective && (
                     <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{study.objective}</p>
                 )}
-            </div>
+            </TableCell>
 
-            {/* Type */}
-            <div className="col-span-1">
+            <TableCell className="w-[120px]">
                 <span data-testid={`study-type-${study.id}`} className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
                     {study.studyType}
                 </span>
-            </div>
+            </TableCell>
 
-            {/* Population */}
-            <div className="col-span-2">
+            <TableCell className="max-w-[220px]">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Users className="h-4 w-4" />
                     <span className="truncate">{study.population}</span>
                 </div>
-            </div>
+            </TableCell>
 
-            {/* Owner */}
-            <div className="col-span-2 text-sm text-muted-foreground truncate">
+            <TableCell className="max-w-[220px] text-sm text-muted-foreground truncate">
                 {study.owner}
-            </div>
+            </TableCell>
 
-            {/* Updated */}
-            <div className="col-span-2 text-sm text-muted-foreground">
+            <TableCell className="w-[160px] text-sm text-muted-foreground">
                 Updated {study.updated}
-            </div>
+            </TableCell>
 
-            {/* Actions */}
-            <div className="col-span-1 flex justify-end opacity-100 sm:opacity-70 sm:group-hover:opacity-100 transition-opacity">
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); showToast({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" }) }}>
+            <TableCell className="w-[72px] text-right">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 opacity-100 sm:opacity-70 sm:group-hover:opacity-100 transition-opacity"
+                    onClick={(event) => {
+                        event.stopPropagation()
+                        showToast({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" })
+                    }}
+                >
                     <MoreHorizontal className="h-4 w-4" />
                 </Button>
-            </div>
-        </div>
+            </TableCell>
+        </TableRow>
     )
 }
 
@@ -293,6 +310,22 @@ export default function StudiesPage() {
         setSortDirection(field === "title" ? "asc" : "desc")
     }
 
+    const getAriaSort = (field: SortField): AriaSortValue => {
+        if (sortField !== field) return "none"
+        return sortDirection === "asc" ? "ascending" : "descending"
+    }
+
+    const getSortAnnouncement = (field: SortField): string => {
+        const current = getAriaSort(field)
+        if (current === "none") {
+            return "Not currently sorted. Activate to sort ascending."
+        }
+        if (current === "ascending") {
+            return "Sorted ascending. Activate to sort descending."
+        }
+        return "Sorted descending. Activate to sort ascending."
+    }
+
     return (
         <div className="p-8">
             <div className="max-w-6xl mx-auto space-y-6">
@@ -341,42 +374,57 @@ export default function StudiesPage() {
 
                 {/* Table */}
                 <div className="rounded-xl border border-border bg-card overflow-hidden">
-                    {/* Table Header */}
-                    <div className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-b border-border bg-muted/50 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                        <div className="col-span-1">Status</div>
-                        <button
-                            type="button"
-                            onClick={() => toggleSort("title")}
-                            className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-foreground text-left"
-                        >
-                            Title <ArrowUpDown className="h-3 w-3" />
-                        </button>
-                        <div className="col-span-1">Type</div>
-                        <div className="col-span-2">Population</div>
-                        <div className="col-span-2">Owner</div>
-                        <button
-                            type="button"
-                            onClick={() => toggleSort("updated")}
-                            className="col-span-2 flex items-center gap-1 cursor-pointer hover:text-foreground text-left"
-                        >
-                            Updated <ArrowUpDown className="h-3 w-3" />
-                        </button>
-                        <div className="col-span-1"></div>
-                    </div>
-
-                    {/* Table Body */}
-                    {filteredStudies.map(study => (
-                        <StudyRow
-                            key={study.id}
-                            study={study}
-                            highlighted={highlightedStudyId === study.id}
-                            onOpen={(selectedStudy) => {
-                                if (selectedStudy.source === "workflow") {
-                                    router.push(`/evidence-center/studies/new?studyId=${encodeURIComponent(selectedStudy.id)}&source=workflow`)
-                                }
-                            }}
-                        />
-                    ))}
+                    <Table>
+                        <TableHeader className="bg-muted/50">
+                            <TableRow>
+                                <TableHead className="w-[86px] text-xs uppercase tracking-wider text-muted-foreground">Status</TableHead>
+                                <TableHead
+                                    aria-sort={getAriaSort("title")}
+                                    className="text-xs uppercase tracking-wider text-muted-foreground"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleSort("title")}
+                                        className="flex items-center gap-1 hover:text-foreground text-left"
+                                    >
+                                        Title <ArrowUpDown className="h-3 w-3" />
+                                        <span className="sr-only">{getSortAnnouncement("title")}</span>
+                                    </button>
+                                </TableHead>
+                                <TableHead className="w-[120px] text-xs uppercase tracking-wider text-muted-foreground">Type</TableHead>
+                                <TableHead className="text-xs uppercase tracking-wider text-muted-foreground">Population</TableHead>
+                                <TableHead className="text-xs uppercase tracking-wider text-muted-foreground">Owner</TableHead>
+                                <TableHead
+                                    aria-sort={getAriaSort("updated")}
+                                    className="w-[160px] text-xs uppercase tracking-wider text-muted-foreground"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleSort("updated")}
+                                        className="flex items-center gap-1 hover:text-foreground text-left"
+                                    >
+                                        Updated <ArrowUpDown className="h-3 w-3" />
+                                        <span className="sr-only">{getSortAnnouncement("updated")}</span>
+                                    </button>
+                                </TableHead>
+                                <TableHead className="w-[72px] text-xs uppercase tracking-wider text-muted-foreground" />
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {filteredStudies.map(study => (
+                                <StudyRow
+                                    key={study.id}
+                                    study={study}
+                                    highlighted={highlightedStudyId === study.id}
+                                    onOpen={(selectedStudy) => {
+                                        if (selectedStudy.source === "workflow") {
+                                            router.push(`/evidence-center/studies/new?studyId=${encodeURIComponent(selectedStudy.id)}&source=workflow`)
+                                        }
+                                    }}
+                                />
+                            ))}
+                        </TableBody>
+                    </Table>
 
                     {filteredStudies.length === 0 && (
                         <div className="p-12 text-center text-muted-foreground">

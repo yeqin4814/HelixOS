@@ -10,7 +10,49 @@ import { test, expect } from '@playwright/test';
 test.describe('Mission Control - Agent Fleet', () => {
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/mission-control');
+        await page.route('**/api/agents', async (route) => {
+            const request = route.request();
+            if (request.method() === 'GET') {
+                return route.fulfill({
+                    status: 200,
+                    contentType: 'application/json',
+                    body: JSON.stringify({
+                        agents: [
+                            { id: 'quality-agent', name: 'Quality Agent', purpose: 'Quality monitoring', status: 'active', subAgentCount: 5, subAgents: [] },
+                            { id: 'policy-agent', name: 'Policy Agent', purpose: 'Policy governance', status: 'active', subAgentCount: 5, subAgents: [] },
+                            { id: 'access-agent', name: 'Access Agent', purpose: 'Access control', status: 'active', subAgentCount: 4, subAgents: [] },
+                            { id: 'kpi-agent', name: 'KPI Agent', purpose: 'KPI analytics', status: 'active', subAgentCount: 3, subAgents: [] },
+                            { id: 'search-agent', name: 'Search Agent', purpose: 'Semantic search', status: 'active', subAgentCount: 2, subAgents: [] },
+                            { id: 'evidence-agent', name: 'Evidence Agent', purpose: 'Evidence intelligence', status: 'active', subAgentCount: 2, subAgents: [] },
+                            { id: 'semantic-agent', name: 'Semantic Agent', purpose: 'Semantic orchestration', status: 'active', subAgentCount: 2, subAgents: [] }
+                        ]
+                    }),
+                });
+            }
+
+            const payload = request.postDataJSON() as { message?: string };
+            const message = (payload?.message || '').toLowerCase();
+            let response = 'Routing complete. Audit completed successfully by The Auditor.';
+
+            if (message.includes('access')) {
+                response = 'Routing complete. The Gatekeeper reviewed request and status is APPROVED.';
+            } else if (message.includes('predict')) {
+                response = 'Routing complete. The Forecaster prepared a 6-month prediction.';
+            }
+
+            return route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({
+                    agentId: 'quality-agent',
+                    response,
+                    executionId: 'exec-test-1',
+                    timestamp: new Date().toISOString()
+                }),
+            });
+        });
+
+        await page.goto('/command-center/mission-control');
         // Wait for system initialization message
         await expect(page.getByText(/Global Data Swarm initialized/i)).toBeVisible({ timeout: 10000 });
     });

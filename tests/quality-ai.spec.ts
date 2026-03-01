@@ -4,12 +4,13 @@ test('Quality Center Displays Overview', async ({ page }) => {
     await page.goto('/quality');
     await expect(page.getByRole('heading', { name: 'Quality Center' })).toBeVisible();
 
-    // Check KPI cards (current design uses aggregate metrics, not individual rules)
-    await expect(page.getByText('Average Quality Score')).toBeVisible();
-    await expect(page.getByText('Critical Issues')).toBeVisible();
+    // Check KPI cards and current quality sections
+    await expect(page.getByText('Trust Score Index')).toBeVisible();
+    await expect(page.getByText('Certified Assets')).toBeVisible();
+    await expect(page.getByText('Model Trust & Safety')).toBeVisible();
 
-    // Check Data Incidents section
-    await expect(page.getByText('Recent Data Incidents')).toBeVisible();
+    // Check remediation/feed section
+    await expect(page.getByText('Remediation Workspace')).toBeVisible();
 });
 
 test('AI Registry Displays Models', async ({ page }) => {
