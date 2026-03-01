@@ -22,23 +22,26 @@ test.describe('Evidence Center - Stakeholder Portal (TDD)', () => {
         await page.waitForLoadState('networkidle');
     });
 
-    test('RED: Selector Portal when no mode is selected', async ({ page }) => {
-        await expect(page.getByText(/Select Research Objective/i)).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText(/Regulator Focus/i)).toBeVisible();
+    test('defaults to General focus when no objective has been selected', async ({ page }) => {
+        await expect(page.getByRole('heading', { name: /General Focus/i })).toBeVisible({ timeout: 15000 });
+        await expect(page.getByTestId('switch-focus-button')).toBeVisible();
     });
 
-    test('RED: selecting Regulator Mode should transition to the TTE-specialized workspace', async ({ page }) => {
-        await page.getByText(/Regulator Focus/i).first().click();
-        await expect(page.getByText('Regulatory-Grade Design')).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText('Active Strategic Objective')).toBeVisible();
+    test('opens focus modal with four focus options', async ({ page }) => {
+        await page.getByTestId('switch-focus-button').click();
+        const dialog = page.getByRole('dialog');
+        await expect(dialog.getByRole('heading', { name: /Select Research Objective/i }).last()).toBeVisible({ timeout: 15000 });
+        await expect(dialog.getByRole('heading', { name: /General Focus/i })).toBeVisible();
+        await expect(dialog.getByRole('heading', { name: /Regulator Focus/i })).toBeVisible();
+        await expect(dialog.getByRole('heading', { name: /Payer Focus/i })).toBeVisible();
+        await expect(dialog.getByRole('heading', { name: /HCP Focus/i })).toBeVisible();
     });
 
-    test('RED: Regulator Mode should show TTE-specific agent roles', async ({ page }) => {
-        await page.getByText(/Regulator Focus/i).first().click();
-        // Wait for workspace to settle
+    test('selecting Regulator focus updates the active objective in workbench', async ({ page }) => {
+        await page.getByTestId('switch-focus-button').click();
+        await page.getByRole('dialog').getByRole('heading', { name: /Regulator Focus/i }).click();
         await expect(page.getByText('Regulatory-Grade Design')).toBeVisible({ timeout: 15000 });
-        // Check for agent names in the sidebar
-        await expect(page.getByText('Scribe').first()).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText('Analyst').first()).toBeVisible();
+        await expect(page.getByRole('heading', { name: /Regulator Focus/i })).toBeVisible({ timeout: 15000 });
+        await expect(page.getByText('Active Strategic Objective')).toBeVisible({ timeout: 15000 });
     });
 });

@@ -51,17 +51,15 @@ export async function updateRequestStatusAction(
         const request = await repository.findById(requestId);
 
         if (!request) throw new Error("Request not found");
+        const existingRequest = request.toJSON()
 
         request.applyDecision({
             status,
-            reasoning: reasoning || [],
-            riskScore: 0 // Placeholder or preserve existing
+            reasoning: reasoning || existingRequest.reasoning,
+            riskScore: existingRequest.riskScore,
+            approvedDuration: existingRequest.approvedDuration || undefined,
+            issueId
         });
-
-        // Manual override from UI
-        if (issueId) {
-            // Internal hack for UI issued sync
-        }
 
         await repository.update(request);
 

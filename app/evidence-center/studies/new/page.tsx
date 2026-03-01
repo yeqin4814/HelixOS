@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useEffect, useMemo, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 import {
     ChevronRight,
     ChevronLeft,
@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils"
 import { WizardStep } from "@/lib/evidence-center/types"
 import { DoubleProgrammingDiff } from "@/components/domain/evidence-center"
 import { triggerEvidenceAgentAction, generateEvidenceAnalyticsObject } from "@/lib/actions/evidence-actions"
+import { getSavedWorkflowStudyById, WorkflowElement } from "@/lib/evidence-center/workflow-studies"
 
 // Wizard Steps Mapping
 const STEPS: WizardStep[] = [
@@ -32,12 +33,16 @@ type AnalyticsData = Omit<React.ComponentProps<typeof DoubleProgrammingDiff>, 'o
 
 export default function NewStudyPage() {
     const router = useRouter()
+    const searchParams = useSearchParams()
     const [currentStep, setCurrentStep] = useState(0)
     const [showScenario, setShowScenario] = useState(false)
     const [studyName, setStudyName] = useState("")
     const [studyDescription, setStudyDescription] = useState("")
     const [nameError, setNameError] = useState(false)
     const [isGenerating, setIsGenerating] = useState(false)
+    const [selectedPicoType, setSelectedPicoType] = useState<WorkflowElement>("population")
+    const [loadedStudyId, setLoadedStudyId] = useState<string | null>(null)
+    const [loadedTemplateName, setLoadedTemplateName] = useState<string>("")
 
     // Analytics State
     const [selectedMethod, setSelectedMethod] = useState<"iptw" | "msm" | "gformula">("iptw")
@@ -95,6 +100,27 @@ export default function NewStudyPage() {
             setShowScenario(false)
         }
     }
+
+    useEffect(() => {
+        const source = searchParams.get("source")
+        const studyId = searchParams.get("studyId")
+        if (source !== "workflow" || !studyId) return
+        const saved = getSavedWorkflowStudyById(studyId)
+        if (!saved) return
+
+        setStudyName(saved.title)
+        setStudyDescription(saved.studyObjective)
+        setSelectedPicoType(saved.element)
+        setLoadedStudyId(saved.id)
+        setLoadedTemplateName(saved.templateName)
+    }, [searchParams])
+
+    const picoTypeOptions: Array<{ id: WorkflowElement, label: string }> = useMemo(() => ([
+        { id: "population", label: "Population" },
+        { id: "intervention", label: "Intervention" },
+        { id: "comparator", label: "Comparator" },
+        { id: "outcome", label: "Outcome" },
+    ]), [])
 
     return (
         <div className="min-h-full bg-[#F8FAFC] flex flex-col">
@@ -181,20 +207,56 @@ export default function NewStudyPage() {
                 <main className="flex-1 overflow-y-auto bg-slate-50/30">
                     <div className="max-w-5xl mx-auto p-12">
                         {currentStep === 0 && (
-                            showScenario ?
-                                <ScenarioContent onBack={() => setShowScenario(false)} /> :
-                                <StudyDesignContent
-                                    onGenerate={handleGenerateScenario}
-                                    studyName={studyName}
-                                    setStudyName={(val) => {
-                                        setStudyName(val)
-                                        if (val.trim()) setNameError(false)
-                                    }}
-                                    studyDescription={studyDescription}
-                                    setStudyDescription={setStudyDescription}
-                                    nameError={nameError}
-                                    isGenerating={isGenerating}
-                                />
+                            showScenario ? (
+                                <ScenarioContent onBack={() => setShowScenario(false)} />
+                            ) : (
+                                <div className="space-y-6">
+                                    <section className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5">
+                                        <div className="flex items-start justify-between gap-4">
+                                            <div>
+                                                <h2 className="text-sm font-black uppercase tracking-wider text-indigo-700">Study Design Focus</h2>
+                                                <p className="text-xs text-slate-600 mt-1">Select PICO type to anchor this study design step.</p>
+                                                {loadedStudyId && (
+                                                    <p data-testid="loaded-study-banner" className="mt-2 text-[11px] font-semibold text-indigo-700">
+                                                        Loaded from saved draft: {loadedStudyId} {loadedTemplateName ? `• Template: ${loadedTemplateName}` : ""}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {picoTypeOptions.map((option) => (
+                                                <button
+                                                    key={option.id}
+                                                    type="button"
+                                                    data-testid={`new-study-pico-${option.id}`}
+                                                    onClick={() => setSelectedPicoType(option.id)}
+                                                    className={cn(
+                                                        "rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                                                        selectedPicoType === option.id
+                                                            ? "border-indigo-400 bg-indigo-100 text-indigo-700"
+                                                            : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
+                                                    )}
+                                                >
+                                                    {option.label}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </section>
+
+                                    <StudyDesignContent
+                                        onGenerate={handleGenerateScenario}
+                                        studyName={studyName}
+                                        setStudyName={(val) => {
+                                            setStudyName(val)
+                                            if (val.trim()) setNameError(false)
+                                        }}
+                                        studyDescription={studyDescription}
+                                        setStudyDescription={setStudyDescription}
+                                        nameError={nameError}
+                                        isGenerating={isGenerating}
+                                    />
+                                </div>
+                            )
                         )}
                         {currentStep === 1 && (
                             <AnalyticsExecutionLayer

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
     FolderKanban,
     Plus,
@@ -16,19 +16,24 @@ import {
     ArrowUpDown
 } from "lucide-react"
 import Link from "next/link"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useToast } from "@/components/ui/toast"
+import { getSavedWorkflowStudies, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
 
 interface Study {
     id: string
     title: string
     status: "draft" | "active" | "review" | "completed"
+    studyType: "Regulatory" | "Payer" | "Medical" | "General"
     phase: string
     owner: string
     population: string
     updated: string
     created: string
+    objective?: string
+    source?: "mock" | "workflow"
 }
 
 const mockStudies: Study[] = [
@@ -36,6 +41,7 @@ const mockStudies: Study[] = [
         id: "STU-001",
         title: "GLP-1 Comparative Effectiveness in T2D",
         status: "active",
+        studyType: "Payer",
         phase: "Cohort Definition",
         owner: "Dr. Sarah Chen",
         population: "T2D, BMI ≥ 30",
@@ -46,6 +52,7 @@ const mockStudies: Study[] = [
         id: "STU-002",
         title: "SGLT2i Cardiovascular Outcomes",
         status: "review",
+        studyType: "Regulatory",
         phase: "Pending Approval",
         owner: "Dr. Michael Park",
         population: "T2D with CVD history",
@@ -56,6 +63,7 @@ const mockStudies: Study[] = [
         id: "STU-003",
         title: "Biologic Switch Patterns in RA",
         status: "draft",
+        studyType: "Medical",
         phase: "Protocol Design",
         owner: "Dr. Emily Wong",
         population: "RA, prior biologic failure",
@@ -66,6 +74,7 @@ const mockStudies: Study[] = [
         id: "STU-004",
         title: "Oncology LoT Progression Analysis",
         status: "active",
+        studyType: "Regulatory",
         phase: "Analysis Running",
         owner: "Dr. James Liu",
         population: "NSCLC Stage IIIB-IV",
@@ -76,6 +85,7 @@ const mockStudies: Study[] = [
         id: "STU-005",
         title: "JAK Inhibitor Safety Surveillance",
         status: "completed",
+        studyType: "General",
         phase: "Report Generated",
         owner: "Dr. Anna Schmidt",
         population: "RA, prior TNFi failure",
@@ -91,12 +101,27 @@ const statusConfig = {
     completed: { icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-500/10", label: "Completed" },
 }
 
-function StudyRow({ study }: { study: Study }) {
+function StudyRow({
+    study,
+    highlighted,
+    onOpen
+}: {
+    study: Study
+    highlighted?: boolean
+    onOpen?: (study: Study) => void
+}) {
     const { icon: StatusIcon, color, bg, label } = statusConfig[study.status]
     const { showToast } = useToast()
 
     return (
-        <div className="grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group">
+        <div
+            data-testid={`study-row-${study.id}`}
+            onClick={() => onOpen?.(study)}
+            className={cn(
+                "grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group",
+                highlighted && "bg-indigo-50/70 ring-1 ring-indigo-200"
+            )}
+        >
             {/* Status */}
             <div className="col-span-1">
                 <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", bg)}>
@@ -105,9 +130,19 @@ function StudyRow({ study }: { study: Study }) {
             </div>
 
             {/* Title & ID */}
-            <div className="col-span-4">
-                <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">{study.title}</h4>
+            <div className="col-span-3">
+                <h4 data-testid={`study-title-${study.id}`} className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">{study.title}</h4>
                 <p className="text-xs text-muted-foreground">{study.id} • {study.phase}</p>
+                {study.objective && (
+                    <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{study.objective}</p>
+                )}
+            </div>
+
+            {/* Type */}
+            <div className="col-span-1">
+                <span data-testid={`study-type-${study.id}`} className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                    {study.studyType}
+                </span>
             </div>
 
             {/* Population */}
@@ -138,13 +173,65 @@ function StudyRow({ study }: { study: Study }) {
     )
 }
 
+function formatRelativeDate(isoString: string): string {
+    const timestamp = Date.parse(isoString)
+    if (Number.isNaN(timestamp)) return "just now"
+    const diffMs = Date.now() - timestamp
+    const diffMinutes = Math.floor(diffMs / (1000 * 60))
+    if (diffMinutes < 1) return "just now"
+    if (diffMinutes < 60) return `${diffMinutes} minute${diffMinutes === 1 ? "" : "s"} ago`
+    const diffHours = Math.floor(diffMinutes / 60)
+    if (diffHours < 24) return `${diffHours} hour${diffHours === 1 ? "" : "s"} ago`
+    const diffDays = Math.floor(diffHours / 24)
+    return `${diffDays} day${diffDays === 1 ? "" : "s"} ago`
+}
+
+function mapSavedWorkflowStudy(study: SavedWorkflowStudy): Study {
+    const studyTypeMap: Record<SavedWorkflowStudy["stakeholderMode"], Study["studyType"]> = {
+        regulator: "Regulatory",
+        payer: "Payer",
+        hcp: "Medical",
+        general: "General",
+    }
+
+    return {
+        id: study.id,
+        title: study.title,
+        status: "draft",
+        studyType: studyTypeMap[study.stakeholderMode],
+        phase: study.phase,
+        owner: study.owner,
+        population: study.population,
+        updated: formatRelativeDate(study.updatedAt),
+        created: new Date(study.createdAt).toLocaleDateString(),
+        objective: study.studyObjective,
+        source: "workflow",
+    }
+}
+
 export default function StudiesPage() {
+    const router = useRouter()
+    const searchParams = useSearchParams()
     const [searchQuery, setSearchQuery] = useState("")
     const [statusFilter, setStatusFilter] = useState<string>("all")
+    const [workflowStudies, setWorkflowStudies] = useState<Study[]>([])
+    const [highlightedStudyId, setHighlightedStudyId] = useState<string | null>(null)
 
-    const filteredStudies = mockStudies.filter(study => {
+    useEffect(() => {
+        setWorkflowStudies(getSavedWorkflowStudies().map(mapSavedWorkflowStudy))
+    }, [])
+
+    useEffect(() => {
+        const highlighted = searchParams.get("highlight")
+        setHighlightedStudyId(highlighted)
+    }, [searchParams])
+
+    const allStudies = [...workflowStudies, ...mockStudies]
+
+    const filteredStudies = allStudies.filter(study => {
         const matchesSearch = study.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            study.id.toLowerCase().includes(searchQuery.toLowerCase())
+            study.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            (study.objective || "").toLowerCase().includes(searchQuery.toLowerCase())
         const matchesStatus = statusFilter === "all" || study.status === statusFilter
         return matchesSearch && matchesStatus
     })
@@ -200,9 +287,10 @@ export default function StudiesPage() {
                     {/* Table Header */}
                     <div className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-b border-border bg-muted/50 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                         <div className="col-span-1">Status</div>
-                        <div className="col-span-4 flex items-center gap-1 cursor-pointer hover:text-foreground">
+                        <div className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-foreground">
                             Title <ArrowUpDown className="h-3 w-3" />
                         </div>
+                        <div className="col-span-1">Type</div>
                         <div className="col-span-2">Population</div>
                         <div className="col-span-2">Owner</div>
                         <div className="col-span-2 flex items-center gap-1 cursor-pointer hover:text-foreground">
@@ -213,7 +301,16 @@ export default function StudiesPage() {
 
                     {/* Table Body */}
                     {filteredStudies.map(study => (
-                        <StudyRow key={study.id} study={study} />
+                        <StudyRow
+                            key={study.id}
+                            study={study}
+                            highlighted={highlightedStudyId === study.id}
+                            onOpen={(selectedStudy) => {
+                                if (selectedStudy.source === "workflow") {
+                                    router.push(`/evidence-center/studies/new?studyId=${encodeURIComponent(selectedStudy.id)}&source=workflow`)
+                                }
+                            }}
+                        />
                     ))}
 
                     {filteredStudies.length === 0 && (

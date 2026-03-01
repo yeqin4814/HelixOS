@@ -16,6 +16,25 @@ interface ModelConfig {
     reasoning: any;
 }
 
+const DEFAULT_OLLAMA_BASE_URL = 'https://clinivisa.com/v1';
+const DEFAULT_OLLAMA_MODEL = 'qwen3.5:35b';
+
+const toProviderId = (value?: string): ProviderId | undefined => {
+    const normalized = (value || '').trim().toLowerCase();
+    if (normalized === 'google' || normalized === 'openai' || normalized === 'moonshot' || normalized === 'ollama' || normalized === 'mock') {
+        return normalized;
+    }
+    return undefined;
+};
+
+const isProviderConfigured = (id: ProviderId): boolean => {
+    if (id === 'google') return !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+    if (id === 'openai') return !!process.env.OPENAI_API_KEY;
+    if (id === 'moonshot') return !!process.env.MOONSHOT_API_KEY;
+    if (id === 'ollama') return true; // Clinivisa endpoint has sensible defaults
+    return true; // mock
+};
+
 // Low-level provider definitions
 const googleProvider = google('gemini-1.5-flash');
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -26,7 +45,7 @@ const moonshot = createOpenAICompatible({
 });
 
 const getOllamaProvider = () => {
-    let activeBaseUrl = (process.env.OLLAMA_BASE_URL || 'https://clinivisa.com/v1').trim();
+    let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
     const clinivisa = createOpenAICompatible({
@@ -34,7 +53,7 @@ const getOllamaProvider = () => {
         baseURL: activeBaseUrl,
         headers: { Authorization: 'Bearer ollama' }
     });
-    const modelName = (process.env.OLLAMA_MODEL || 'qwen3.5:35b').trim() || 'qwen3.5:35b';
+    const modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim() || DEFAULT_OLLAMA_MODEL;
     return clinivisa(modelName);
 };
 
@@ -50,16 +69,30 @@ const PROVIDER_STRATEGIES: Record<ProviderId, (tier: 'fast' | 'reasoning' | 'def
 /**
  * Determine best available provider
  */
+const resolveFallbackProviderId = (): ProviderId => {
+    const requestedFallback = toProviderId(process.env.LLM_FALLBACK_PROVIDER);
+    return requestedFallback || 'ollama';
+};
+
 const resolveProviderId = (): ProviderId => {
-    if (process.env.LLM_PROVIDER) return process.env.LLM_PROVIDER as ProviderId;
+    const requestedProvider = toProviderId(process.env.LLM_PROVIDER);
+    const fallback = resolveFallbackProviderId();
+
+    if (requestedProvider) {
+        if (isProviderConfigured(requestedProvider)) return requestedProvider;
+        console.warn(`[AGENT WARN] LLM_PROVIDER="${requestedProvider}" is not fully configured. Falling back to "${fallback}".`);
+        return fallback;
+    }
+
     if (process.env.NODE_ENV === 'production') return 'ollama';
     if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) return 'google';
     if (process.env.OPENAI_API_KEY) return 'openai';
     if (process.env.MOONSHOT_API_KEY) return 'moonshot';
-    return 'ollama';
+    return fallback;
 };
 
 export const provider = resolveProviderId();
+export const fallbackProvider = resolveFallbackProviderId();
 
 /**
  * Initialize the selected provider with tier support
@@ -128,8 +161,9 @@ export const agentDefaults = {
 
 export const providerInfo = {
     name: (provider === 'ollama' || provider === 'moonshot') ? `OpenAI Compatible (${provider})` : (provider === 'mock' ? 'Simulation Mode' : 'Gemini Antigravity Auth'),
-    model: (provider === 'ollama' || provider === 'moonshot') ? (process.env.OLLAMA_MODEL || 'qwen3.5:35b') : (provider === 'mock' ? 'Rule-Based Engine' : 'Gemini 1.5 Flash'),
+    model: (provider === 'ollama' || provider === 'moonshot') ? (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL) : (provider === 'mock' ? 'Rule-Based Engine' : 'Gemini 1.5 Flash'),
     documentation: provider === 'moonshot' ? 'https://platform.moonshot.cn' : (provider === 'ollama' ? 'https://ollama.com' : 'https://antigravity.google/docs'),
     isConfigured: true,
-    endpoint: (provider === 'ollama') ? (process.env.OLLAMA_BASE_URL || 'Local') : 'Cloud',
+    endpoint: (provider === 'ollama') ? (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL) : 'Cloud',
+    fallbackProvider,
 };

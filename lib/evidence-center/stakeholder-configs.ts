@@ -1,6 +1,21 @@
 import { StakeholderType, IStakeholderConfig } from "./types";
 
 export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = {
+    general: {
+        type: 'general',
+        label: 'General',
+        objectiveTitle: 'General Research Workbench',
+        objectiveSubtitle: 'Balanced evidence exploration across regulatory, payer, and clinical priorities.',
+        primaryGoal: 'Broad Evidence Discovery & Study Framing',
+        capabilityHighlights: [
+            'Cross-functional objective framing',
+            'Balanced endpoint and feasibility planning',
+            'Rapid hypothesis generation for next-step focus'
+        ],
+        primaryAgents: ['Scribe', 'Analyst'],
+        complianceLevel: 'Standard',
+        color: 'slate-600'
+    },
     regulator: {
         type: 'regulator',
         label: 'Regulator',

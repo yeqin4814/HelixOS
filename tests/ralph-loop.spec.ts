@@ -55,8 +55,10 @@ test.describe('Ralph Loop End-to-End', () => {
         const cardCount = await page.locator('[data-testid^="product-card-"]').count();
         console.log(`[TEST] ${cardCount} product cards detected`);
 
-        // Wait for data settlement (context fetch & retry logic)
-        await page.waitForTimeout(6000);
+        // Wait for request actions to be interactable after initial data hydration
+        await expect.poll(async () => await page.getByRole('button', { name: 'Request Access' }).count(), {
+            timeout: 15000
+        }).toBeGreaterThan(0);
 
         // 2. DYNAMICALLY find the FIRST product card with "Request Access" button
         const requestButtons = page.getByRole('button', { name: 'Request Access' });
@@ -107,9 +109,6 @@ test.describe('Ralph Loop End-to-End', () => {
         const resultText = await page.textContent('h2');
         console.log(`[TEST] Agent Decision: ${resultText}`);
 
-        // Wait for animations to settle
-        await page.waitForTimeout(2000);
-
         // 6. Close the wizard (Reload page to clear modal and ensure fresh state)
         await page.reload();
         await expect(page.getByRole('heading', { name: 'Data Products Library' })).toBeVisible({ timeout: 10000 });
@@ -150,7 +149,7 @@ test.describe('Ralph Loop End-to-End', () => {
                 console.warn(`[TEST] Verification attempt ${i + 1} failed for ${productTitle}. Reloading...`);
                 await page.reload();
                 await page.waitForLoadState('networkidle');
-                await page.waitForTimeout(5000);
+                await expect(page.getByText('Data Access Requests', { exact: true })).toBeVisible({ timeout: 15000 });
             }
         }
 

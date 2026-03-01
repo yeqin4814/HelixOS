@@ -53,6 +53,7 @@ export class AccessRequestEntity {
         reasoning: string[];
         riskScore: number;
         approvedDuration?: string;
+        issueId?: string;
     }) {
         this.props.status = decision.status;
         this.props.reasoning = decision.reasoning;
@@ -60,7 +61,9 @@ export class AccessRequestEntity {
         this.props.approvedDuration = decision.approvedDuration || null;
 
         if (decision.status === "REJECTED" || decision.status === "ESCALATED") {
-            this.props.issueId = `INC-${Math.floor(Math.random() * 10000)}`;
+            this.props.issueId = decision.issueId || this.props.issueId || `INC-${Math.floor(Math.random() * 10000)}`;
+        } else {
+            this.props.issueId = null;
         }
     }
 

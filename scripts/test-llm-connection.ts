@@ -20,7 +20,7 @@ async function testConnection() {
         }
     });
 
-    const modelId = process.env.OLLAMA_MODEL || 'qwen2.5-coder:latest';
+    const modelId = process.env.OLLAMA_MODEL || 'qwen3.5:35b';
     console.log(`Model: ${modelId}`);
 
     try {

@@ -1,21 +1,25 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { requireRole } from "@/lib/api/route-security";
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
+    const authResult = await requireRole(request, ["admin"]);
+    if ("response" in authResult) return authResult.response;
+
     const diagnostics = {
         env: {
             NODE_ENV: process.env.NODE_ENV,
             HAS_TURSO_URL: !!process.env.TURSO_DATABASE_URL,
             HAS_TURSO_TOKEN: !!process.env.TURSO_AUTH_TOKEN,
             HAS_OLLAMA_URL: !!process.env.OLLAMA_BASE_URL,
-            OLLAMA_URL_VALUE: process.env.OLLAMA_BASE_URL, // Safe to show partial if needed, but showing full for now to debug typo
+            OLLAMA_URL_VALUE: process.env.OLLAMA_BASE_URL ? "[configured]" : "[missing]",
         },
         db: {
             status: "unknown",
             error: null as string | null,
-            can_write: false
+            can_query: false
         },
         llm: {
             status: "unknown",
@@ -23,25 +27,11 @@ export async function GET() {
         }
     };
 
-    // 1. Check DB Connection
+    // 1. Check DB connectivity (read-only)
     try {
-        const testId = `diag-${Date.now()}`;
-        // Try write
-        await db.execute("INSERT INTO access_requests (id, asset_id, asset_name, requester, status, reasoning, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            [testId, "diag-asset", "Diagnostic Test", "System", "DIAGNOSTIC", "[]", new Date().toISOString()]
-        );
-        // Try read
-        const rows = await db.query("SELECT * FROM access_requests WHERE id = ?", [testId]);
-
-        if (rows.length > 0) {
-            diagnostics.db.status = "connected";
-            diagnostics.db.can_write = true;
-
-            // Clean up
-            await db.execute("DELETE FROM access_requests WHERE id = ?", [testId]);
-        } else {
-            diagnostics.db.status = "write_failed_silent";
-        }
+        const rows = await db.query("SELECT 1 as health");
+        diagnostics.db.status = rows.length > 0 ? "connected" : "no_rows";
+        diagnostics.db.can_query = rows.length > 0;
     } catch (e) {
         diagnostics.db.status = "error";
         diagnostics.db.error = e instanceof Error ? e.message : "Unknown database error";
@@ -52,10 +42,13 @@ export async function GET() {
         if (process.env.OLLAMA_BASE_URL) {
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 5000); // 5s timeout
+            const ollamaUrl = process.env.OLLAMA_BASE_URL.endsWith("/v1")
+                ? process.env.OLLAMA_BASE_URL
+                : `${process.env.OLLAMA_BASE_URL}/v1`;
 
-            // Just check if we can reach the URL (even 404 is better than connection refused)
-            const res = await fetch(process.env.OLLAMA_BASE_URL, {
+            const res = await fetch(`${ollamaUrl}/models`, {
                 method: 'GET',
+                headers: { Authorization: "Bearer ollama" },
                 signal: controller.signal
             });
             clearTimeout(timeout);

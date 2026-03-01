@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server';
 import { fetchContextNodes, saveContextNode } from '@/lib/agents/semantic/data';
 import { ContextNode } from '@/lib/domain/semantic-types';
+import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 /**
  * GET /api/agents/semantic/context
  * Retrieves the high-stakes cognitive substrate (Collections, Teams, Themes)
  */
 export async function GET(request: Request) {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const { searchParams } = new URL(request.url);
         const type = searchParams.get('type') as any;
@@ -25,6 +29,9 @@ export async function GET(request: Request) {
  * Engineer or update a context node in the substrate
  */
 export async function POST(request: Request) {
+    const authResult = await requireRole(request, ["admin", "operations_lead"]);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const body = await request.json();
         const node: ContextNode = {

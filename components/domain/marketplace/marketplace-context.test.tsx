@@ -33,6 +33,7 @@ vi.mock("@/components/ui/toast", () => ({
 }))
 
 import { MarketplaceProvider, useMarketplace, type AccessRequest } from './marketplace-context'
+import { updateRequestStatusAction } from '@/lib/actions/access-actions'
 
 // Mock localStorage
 const localStorageMock = (() => {
@@ -124,6 +125,23 @@ describe('MarketplaceContext', () => {
 
             const updated = result.current.requests.find(r => r.id === request.id)
             expect(updated?.status).toBe('APPROVED')
+        })
+
+        it('persists approval for each pending request of the same asset', async () => {
+            const { result } = renderHook(() => useMarketplace(), { wrapper: makeWrapper() })
+            await act(async () => { await new Promise(r => setTimeout(r, 50)) })
+
+            act(() => {
+                result.current.addRequest(createTestRequest({ id: 'REQ-A', assetId: 'asset-bulk', status: 'PENDING' }))
+                result.current.addRequest(createTestRequest({ id: 'REQ-B', assetId: 'asset-bulk', status: 'ESCALATED' }))
+            })
+
+            await act(async () => {
+                await result.current.approveAsset('asset-bulk')
+            })
+
+            expect(updateRequestStatusAction).toHaveBeenCalledWith('REQ-A', 'APPROVED')
+            expect(updateRequestStatusAction).toHaveBeenCalledWith('REQ-B', 'APPROVED')
         })
     })
 

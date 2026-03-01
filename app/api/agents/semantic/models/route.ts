@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server';
 import { fetchSemanticModels, saveSemanticModel } from '@/lib/agents/semantic/data';
 import { SemanticModel } from '@/lib/domain/semantic-types';
+import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 /**
  * GET /api/agents/semantic/models
  * Retrieves the codified business rules and ontology mappings (HDO/IMO)
  */
 export async function GET(request: Request) {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const { searchParams } = new URL(request.url);
         const ontologyStandard = searchParams.get('ontologyStandard') || undefined;
@@ -25,6 +29,9 @@ export async function GET(request: Request) {
  * Certify or update a codified logic definition
  */
 export async function POST(request: Request) {
+    const authResult = await requireRole(request, ["admin", "operations_lead"]);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const body = await request.json();
         const model: SemanticModel = {

@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { fetchMetadataVersions } from '@/lib/agents/semantic/data';
+import { requireAuthenticated } from '@/lib/api/route-security';
 
 export async function GET(request: Request) {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     const { searchParams } = new URL(request.url);
     const targetId = searchParams.get('targetId');
 

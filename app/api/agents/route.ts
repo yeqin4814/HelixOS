@@ -10,6 +10,8 @@ import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadat
 import { evidencePlatformOrchestrator } from '@/lib/agents/evidence-orchestrator';
 import { AgentStatusLevel } from '@/lib/agents/types';
 import { Agent } from '@voltagent/core';
+import { z } from "zod";
+import { requireAuthenticated, validateJson } from "@/lib/api/route-security";
 
 // Merge all available agents for the unified registry
 const allAgents: Record<string, any> = {
@@ -60,11 +62,21 @@ export interface AgentTriggerResponse {
     timestamp: string;
 }
 
+const triggerSchema = z.object({
+    agentId: z.string().min(1),
+    message: z.string().min(1),
+    context: z.record(z.string(), z.unknown()).optional(),
+});
+
 /**
  * GET /api/agents
  * Returns list of all platform agents with their current status and sub-agents
  */
-export async function GET(): Promise<NextResponse<any>> {
+export async function GET(request: NextRequest): Promise<NextResponse<any>> {
+    // Agent registry is operational metadata; require auth outside dev bypass.
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     const agents = Object.keys(allAgents).map((id) => {
         const metadata = getMetadata(id);
         return {
@@ -80,17 +92,15 @@ export async function GET(): Promise<NextResponse<any>> {
  * POST /api/agents
  * Trigger an agent with a message
  */
-export async function POST(request: NextRequest): Promise<NextResponse<AgentTriggerResponse | { error: string }>> {
-    try {
-        const body = await request.json() as AgentTriggerRequest;
-        const { agentId, message } = body;
+export async function POST(request: NextRequest): Promise<NextResponse<any>> {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
 
-        if (!agentId || !message) {
-            return NextResponse.json(
-                { error: 'agentId and message are required' },
-                { status: 400 }
-            );
-        }
+    try {
+        const body = await request.json();
+        const validation = validateJson(triggerSchema, body);
+        if ("response" in validation) return validation.response;
+        const { agentId, message } = validation.data;
 
         const agent = allAgents[agentId];
         if (!agent) {
@@ -101,7 +111,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<AgentTrig
         }
 
         // Execute the agent
-        const executionId = `exec-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        const executionId = `exec-${crypto.randomUUID()}`;
 
         // Use VoltAgent's generateText method
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

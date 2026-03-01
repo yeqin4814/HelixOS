@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from "zod";
+import { requireRole, validateJson } from "@/lib/api/route-security";
 
 /**
  * Clean Room Governance API
@@ -9,36 +11,38 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
     const { pathname } = new URL(request.url);
-    const body = await request.json();
-    const { studyId, userId } = body;
+    const requiredRoles = pathname.endsWith('/lock')
+        ? (["business_user"] as const)
+        : (["admin", "operations_lead"] as const);
+    const authResult = await requireRole(request, [...requiredRoles]);
+    if ("response" in authResult) return authResult.response;
 
-    if (!studyId) {
-        return NextResponse.json({ error: 'studyId is required' }, { status: 400 });
-    }
+    const schema = z.object({
+        studyId: z.string().min(1),
+        userId: z.string().optional(),
+    });
+
+    const body = await request.json();
+    const validation = validateJson(schema, body);
+    if ("response" in validation) return validation.response;
+    const { studyId, userId } = validation.data;
+    const actingUser = authResult.user.id || authResult.user.email || userId || "unknown-user";
 
     if (pathname.endsWith('/lock')) {
-        // Hardening: Validate user has permission (simulation)
-        if (!userId || userId.startsWith('mgmt_')) {
-            return NextResponse.json({
-                error: 'Permission Denied',
-                message: 'Only business officers can lock study protocols.'
-            }, { status: 403 });
-        }
-
-        console.info(`[Clean Room] LOCK EVENT: Study ${studyId} locked by ${userId}`);
+        console.info(`[Clean Room] LOCK EVENT: Study ${studyId} locked by ${actingUser}`);
         return NextResponse.json({
             status: 'locked',
             lockTimestamp: new Date().toISOString(),
-            auditId: `audit-L-${Math.random().toString(36).substring(7).toUpperCase()}`,
+            auditId: `audit-L-${crypto.randomUUID()}`,
             message: "Study design is now immutable. Prespecification firewall active. Outcome data access is enabled."
         });
     }
 
     if (pathname.endsWith('/amend')) {
-        console.info(`Clean Room: Amendment requested for Study ${studyId} by user ${userId}`);
+        console.info(`Clean Room: Amendment requested for Study ${studyId} by user ${actingUser}`);
         return NextResponse.json({
             status: 'amendment_pending',
-            requestId: `req-${Math.random().toString(36).substring(7)}`,
+            requestId: `req-${crypto.randomUUID()}`,
             message: "Amendment request submitted to Clean Room Supervisor."
         });
     }

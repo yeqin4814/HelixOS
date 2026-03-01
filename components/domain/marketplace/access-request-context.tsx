@@ -16,6 +16,8 @@ interface AccessRequestContextType {
 }
 
 const AccessRequestContext = createContext<AccessRequestContextType | undefined>(undefined)
+const EMPTY_RETRY_DELAY_MS = 2000
+const ERROR_RETRY_DELAYS_MS = [1000, 2000, 4000]
 
 export function AccessRequestProvider({ children }: { children: ReactNode }) {
     const [requests, setRequests] = useState<AccessRequest[]>([])
@@ -23,37 +25,52 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         let isMounted = true
-        const fetchRequests = async (retryCount = 0) => {
+        let retryTimer: ReturnType<typeof setTimeout> | null = null
+
+        const scheduleRetry = (delayMs: number, run: () => Promise<void>) => {
+            retryTimer = setTimeout(() => {
+                void run()
+            }, delayMs)
+        }
+
+        const fetchRequests = async (errorRetryCount = 0) => {
+            if (!isMounted) return
             try {
                 const dbRequests = await getRequestsAction()
-                if (isMounted) {
-                    setRequests(dbRequests)
-                    setIsLoading(false)
+                if (!isMounted) return
+
+                setRequests(dbRequests)
+                setIsLoading(false)
+
+                if (dbRequests.length === 0) {
+                    console.log("[AccessRequestProvider] Initial fetch empty, retrying in 2s...")
+                    scheduleRetry(EMPTY_RETRY_DELAY_MS, async () => {
+                        if (!isMounted) return
+                        try {
+                            const retryRequests = await getRequestsAction()
+                            if (isMounted) setRequests(retryRequests)
+                        } catch (emptyRetryError) {
+                            console.warn("[AccessRequestProvider] Empty-state retry failed:", emptyRetryError)
+                        }
+                    })
                 }
             } catch (err) {
-                console.warn(`[AccessRequestProvider] Fetch attempt ${retryCount + 1} failed:`, err)
-                if (retryCount < 3 && isMounted) {
-                    const delay = Math.pow(2, retryCount) * 1000
-                    setTimeout(() => fetchRequests(retryCount + 1), delay)
+                console.warn(`[AccessRequestProvider] Fetch attempt ${errorRetryCount + 1} failed:`, err)
+                if (errorRetryCount < ERROR_RETRY_DELAYS_MS.length && isMounted) {
+                    const delay = ERROR_RETRY_DELAYS_MS[errorRetryCount]
+                    scheduleRetry(delay, () => fetchRequests(errorRetryCount + 1))
                 } else if (isMounted) {
                     console.error("Failed to load requests from DB after retries:", err)
                     setIsLoading(false)
                 }
             }
         }
-        const refreshIfEmpty = async () => {
-            const currentRequests = await getRequestsAction();
-            if (currentRequests.length === 0 && isMounted) {
-                console.log("[AccessRequestProvider] Initial fetch empty, retrying in 2s...");
-                setTimeout(async () => {
-                    const retryRequests = await getRequestsAction();
-                    if (isMounted) setRequests(retryRequests);
-                }, 2000);
-            }
-        };
 
-        fetchRequests().then(() => refreshIfEmpty());
-        return () => { isMounted = false }
+        void fetchRequests()
+        return () => {
+            isMounted = false
+            if (retryTimer) clearTimeout(retryTimer)
+        }
     }, [])
 
     const refreshRequests = async () => {
@@ -81,15 +98,22 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
     }
 
     const approveRequestByAssetId = async (assetId: string) => {
+        const requestIdsToApprove = requests
+            .filter(r => r.assetId === assetId && r.status !== "APPROVED")
+            .map(r => r.id)
+
         setRequests(prev => prev.map(req =>
             req.assetId === assetId && req.status !== "APPROVED"
                 ? { ...req, status: "APPROVED" as RequestStatus }
                 : req
         ))
 
-        const request = requests.find(r => r.assetId === assetId && r.status !== "APPROVED")
-        if (request) {
-            await updateRequestStatusAction(request.id, "APPROVED")
+        if (requestIdsToApprove.length > 0) {
+            await Promise.all(
+                requestIdsToApprove.map((requestId) =>
+                    updateRequestStatusAction(requestId, "APPROVED")
+                )
+            )
         }
     }
 

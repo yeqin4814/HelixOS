@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server';
 import { getMemories, commitMemoryFragment } from '@/lib/agents/semantic/data';
 import { MemoryFragment } from '@/lib/domain/semantic-types';
+import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 /**
  * GET /api/agents/semantic/memory
  * Retrieves the full agentic memory stack from LibSQL (Shared, Episodic, LTM)
  */
 export async function GET(request: Request) {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const { searchParams } = new URL(request.url);
         const tier = searchParams.get('tier') as any;
@@ -27,6 +31,9 @@ export async function GET(request: Request) {
  * Commits a new memory fragment to the permanent substrate
  */
 export async function POST(request: Request) {
+    const authResult = await requireRole(request, ["admin", "operations_lead"]);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const body = await request.json();
         const fragment: MemoryFragment = {

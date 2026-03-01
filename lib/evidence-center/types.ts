@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type StakeholderType = 'regulator' | 'payer' | 'hcp';
+export type StakeholderType = 'regulator' | 'payer' | 'hcp' | 'general';
 
 export interface IStakeholderConfig {
     type: StakeholderType;

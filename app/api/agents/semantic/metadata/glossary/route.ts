@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { fetchGlossaryTerms, saveGlossaryTerm } from '@/lib/agents/semantic/data';
+import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 export async function GET(request: Request) {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     const { searchParams } = new URL(request.url);
     const domain = searchParams.get('domain') || undefined;
 
@@ -14,6 +18,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+    const authResult = await requireRole(request, ["admin", "operations_lead"]);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const body = await request.json();
         await saveGlossaryTerm(body);

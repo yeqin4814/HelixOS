@@ -11,6 +11,7 @@ import { evaluateAccessRequestAction } from "@/lib/actions/access-actions"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { useAuth } from "@/components/auth-context"
 import { useRouter } from "next/navigation"
+import { mapAuthRoleToAccessRole } from "@/lib/domain/access/user-role"
 
 interface AccessRequestWizardProps {
     isOpen: boolean
@@ -22,7 +23,7 @@ interface AccessRequestWizardProps {
 export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: AccessRequestWizardProps) {
     const [step, setStep] = useState<"INTENT" | "PROCESSING" | "RESULT">("INTENT")
     const [result, setResult] = useState<{ status: "APPROVED" | "REJECTED" | "ESCALATED"; reasoning: string[] } | null>(null)
-    const { user, isBusinessUser } = useAuth()
+    const { user, role } = useAuth()
     const { addRequest, approveAsset } = useMarketplace()
     const router = useRouter()
     const mounted = typeof window !== "undefined"
@@ -38,7 +39,7 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
                 assetName: assetTitle, // Pass the actual asset name
                 requesterName: user?.name || user?.email || "Unknown User",
                 planOfUse: intent,
-                userRole: isBusinessUser ? "Business User" : "Admin"
+                userRole: mapAuthRoleToAccessRole(role)
             })
 
             // Simulate a slight delay for the "Processing" animation to finish if it's too fast

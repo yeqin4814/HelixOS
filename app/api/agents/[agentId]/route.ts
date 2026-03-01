@@ -10,6 +10,8 @@ import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadat
 import { evidenceAgents } from '@/lib/agents/evidence-agents';
 import { SubAgent } from '@/lib/agents/types';
 import { Agent } from '@voltagent/core';
+import { z } from "zod";
+import { requireAuthenticated, validateJson } from "@/lib/api/route-security";
 
 // Merge all available agents
 const allAgents: Record<string, Agent> = {
@@ -49,6 +51,12 @@ export interface ChatResponse {
     conversationId: string;
     timestamp: string;
 }
+
+const chatRequestSchema = z.object({
+    message: z.string().min(1),
+    conversationId: z.string().optional(),
+});
+const ENABLE_AGENT_MOCK_FALLBACK = process.env.ENABLE_AGENT_MOCK_FALLBACK === "true";
 
 /**
  * Extract name from SubAgentConfig (handles both Agent and config objects)
@@ -111,7 +119,10 @@ function extractSubAgentInfo(subAgentConfig: unknown, index: number, parentId: s
 export async function GET(
     request: NextRequest,
     context: { params: Promise<{ agentId: string }> }
-): Promise<NextResponse<AgentDetailResponse | { error: string }>> {
+): Promise<NextResponse<any>> {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     const { agentId } = await context.params;
 
     const agent = allAgents[agentId];
@@ -147,18 +158,16 @@ export async function GET(
 export async function POST(
     request: NextRequest,
     context: { params: Promise<{ agentId: string }> }
-): Promise<NextResponse<ChatResponse | { error: string }>> {
+): Promise<NextResponse<any>> {
+    const authResult = await requireAuthenticated(request);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const { agentId } = await context.params;
-        const body = await request.json() as ChatRequest;
-        const { message, conversationId } = body;
-
-        if (!message) {
-            return NextResponse.json(
-                { error: 'message is required' },
-                { status: 400 }
-            );
-        }
+        const body = await request.json();
+        const validation = validateJson(chatRequestSchema, body);
+        if ("response" in validation) return validation.response;
+        const { message, conversationId } = validation.data;
 
         const agent = allAgents[agentId];
         if (!agent) {
@@ -168,42 +177,28 @@ export async function POST(
             );
         }
 
-        // Execute agent with message using generateText
-        if (message) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const response = await (agent as any).generateText(message, {
-                sessionId: conversationId || `conv-${Date.now()}`,
-                userId: 'user-id', // TODO: Get from auth context
-            });
+        const resolvedConversationId = conversationId || `conv-${crypto.randomUUID()}`;
+        const response = await (agent as any).generateText(message, {
+            sessionId: resolvedConversationId,
+            userId: authResult.user.id || authResult.user.email || "unknown-user",
+        });
 
-            return NextResponse.json({
-                response: response.text,
-                conversationId: conversationId || `conv-${Date.now()}`,
-                timestamp: new Date().toISOString(),
-            });
-        }
-
-        // Fallback if message is somehow empty after the check (shouldn't happen)
-        return NextResponse.json(
-            { error: 'message is required' },
-            { status: 400 }
-        );
+        return NextResponse.json({
+            response: response.text,
+            conversationId: resolvedConversationId,
+            timestamp: new Date().toISOString(),
+        });
 
     } catch (error: unknown) {
         console.error('Agent chat error:', error);
 
-        // Fallback Mock Responses for Demo/Testing without API Key or on Error
-        // This ensures Vercel deployments work even without active LLM connection
-        const errorMessage = error instanceof Error ? error.message : String(error);
-
-        if (errorMessage.includes('API key') || process.env.NODE_ENV !== 'production' || true) {
+        if (ENABLE_AGENT_MOCK_FALLBACK) {
             // Initialize fallback agent if primary fails
             const { agentId } = await context.params;
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             console.warn(`[API] Agent ${agentId} failed with error: ${(error as any).message}. Activating mock fallback.`);
 
             // Mock fallback responses based on agent ID
-            const fallbackResponse = "I apologize, but I'm currently experiencing high traffic. Please try again later.";
             if (agentId === 'protocol-agent') {
                 return NextResponse.json({
                     response: JSON.stringify({
@@ -233,6 +228,11 @@ export async function POST(
                 });
             }
 
+            return NextResponse.json({
+                response: "I apologize, but I'm currently experiencing high traffic. Please try again later.",
+                conversationId: `mock-${crypto.randomUUID()}`,
+                timestamp: new Date().toISOString(),
+            });
         }
 
         return NextResponse.json(

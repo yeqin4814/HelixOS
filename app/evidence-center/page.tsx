@@ -16,7 +16,8 @@ import {
     ShieldCheck,
     Loader2,
     AlertCircle,
-    Rocket
+    Rocket,
+    Repeat
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -29,8 +30,11 @@ import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { StakeholderType } from "@/lib/evidence-center/types"
 import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
+import { PopulationStudyWorkflow } from "@/components/domain/evidence-center/population-study-workflow"
 
 type TabId = "canvas" | "sandbox" | "templates"
+type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
 export default function EvidenceCenterPage() {
     const router = useRouter()
@@ -39,21 +43,27 @@ export default function EvidenceCenterPage() {
     const [isExecuting, setIsExecuting] = useState(false)
     const [queryResult, setQueryResult] = useState<{ count: number; avg: number } | null>(null)
     const [queryError, setQueryError] = useState<string | null>(null)
+    const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
 
     // Stakeholder Mode State
-    const [stakeholderMode, setStakeholderMode] = useState<StakeholderType | null>(() => {
+    const [isFocusModalOpen, setIsFocusModalOpen] = useState(false)
+    const [stakeholderMode, setStakeholderMode] = useState<StakeholderType>(() => {
         if (typeof window !== 'undefined') {
-            return localStorage.getItem('helix_evidence_mode') as StakeholderType | null;
+            const stored = localStorage.getItem('helix_evidence_mode') as StakeholderType | null;
+            if (stored && Object.prototype.hasOwnProperty.call(STAKEHOLDER_CONFIGS, stored)) {
+                return stored
+            }
         }
-        return null;
-    });
+        return 'general'
+    })
 
-    const config = stakeholderMode ? STAKEHOLDER_CONFIGS[stakeholderMode] : null;
+    const config = STAKEHOLDER_CONFIGS[stakeholderMode]
 
     const handleStakeholderSelect = (type: StakeholderType) => {
-        setStakeholderMode(type);
-        localStorage.setItem('helix_evidence_mode', type);
-    };
+        setStakeholderMode(type)
+        localStorage.setItem('helix_evidence_mode', type)
+        setIsFocusModalOpen(false)
+    }
 
     const initialGreeting = stakeholderMode === 'regulator'
         ? "Calibrated for Regulatory Evidence Mode. How can I help with your study today?"
@@ -61,7 +71,7 @@ export default function EvidenceCenterPage() {
             ? "Calibrated for Payer Evidence Mode. How can I help with your study today?"
             : stakeholderMode === 'hcp'
                 ? "Calibrated for Medical Evidence Mode. How can I help with your study today?"
-                : "Welcome to the Evidence Center! I've loaded the latest synthetic patient datasets (10k+ records) and SAP templates. How can I help you design your study today?";
+                : "General focus is active. I can help you frame study options across regulatory, payer, and HCP perspectives. Where do you want to start?";
 
     const { history, setHistory, input, setInput, send } = useChat([
         { role: "assistant", content: initialGreeting }
@@ -74,7 +84,7 @@ export default function EvidenceCenterPage() {
                 ? "Calibrated for Payer Evidence Mode. How can I help with your study today?"
                 : stakeholderMode === 'hcp'
                     ? "Calibrated for Medical Evidence Mode. How can I help with your study today?"
-                    : "Welcome to the Evidence Center! I've loaded the latest synthetic patient datasets (10k+ records) and SAP templates. How can I help you design your study today?";
+                    : "General focus is active. I can help you frame study options across regulatory, payer, and HCP perspectives. Where do you want to start?";
 
         setHistory([{ role: "assistant", content: greeting }]);
     }, [stakeholderMode, setHistory]);
@@ -89,12 +99,10 @@ export default function EvidenceCenterPage() {
         setQueryResult(null)
         setQueryError(null)
         try {
-            // This SQL matches the 'Certified' model we added to EASL
-            const sql = 'SELECT patient_id, COUNT(*) as cond_count FROM synthea_conditions WHERE display = "Prediabetes" GROUP BY patient_id';
             const res = await fetch('/api/rwe/query', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sql })
+                body: JSON.stringify({ queryId: "prediabetes_patient_condition_counts" })
             });
             const data = await res.json();
             if (data.results) {
@@ -113,16 +121,43 @@ export default function EvidenceCenterPage() {
         }
     }
 
-    if (!stakeholderMode) {
-        return (
-            <div id="mission-portal">
-                <StakeholderPortal onSelect={handleStakeholderSelect} />
-            </div>
-        )
-    }
-
     return (
         <div className="flex h-full bg-slate-50 overflow-hidden text-slate-900 font-sans">
+            <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
+                <DialogContent className="w-[92vw] max-w-5xl border-slate-200 bg-slate-50 p-6 sm:p-8">
+                    <DialogTitle className="sr-only">Select Research Objective</DialogTitle>
+                    <DialogDescription className="sr-only">
+                        Choose a focus for the Evidence Center workbench: General, Regulator, Payer, or HCP.
+                    </DialogDescription>
+                    <StakeholderPortal onSelect={handleStakeholderSelect} />
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={activeWorkflowElement !== null} onOpenChange={(open) => {
+                if (!open) setActiveWorkflowElement(null)
+            }}>
+                <DialogContent className="w-[94vw] max-w-4xl border-slate-200 bg-slate-50 p-6 sm:p-8">
+                    <DialogTitle className="sr-only">
+                        {activeWorkflowElement ? `${activeWorkflowElement} Study Design Workflow` : "Study Design Workflow"}
+                    </DialogTitle>
+                    <DialogDescription className="sr-only">
+                        Multi-step PICO study design with template selection and objective drafting.
+                    </DialogDescription>
+                    {activeWorkflowElement && (
+                        <PopulationStudyWorkflow
+                            stakeholderMode={stakeholderMode}
+                            element={activeWorkflowElement}
+                            onClose={(savedStudyId) => {
+                                setActiveWorkflowElement(null)
+                                if (savedStudyId) {
+                                    router.push(`/evidence-center/studies?highlight=${encodeURIComponent(savedStudyId)}`)
+                                }
+                            }}
+                        />
+                    )}
+                </DialogContent>
+            </Dialog>
+
             {/* Left Sidebar - Navigation / Context */}
             <div className="w-64 border-r border-slate-200 bg-white flex flex-col shadow-sm">
                 <div className="p-6 space-y-8">
@@ -130,8 +165,20 @@ export default function EvidenceCenterPage() {
                         <div className="flex items-center gap-2">
                             <Rocket className="h-3.5 w-3.5 text-indigo-600" />
                             <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
-                                {config?.label} Focus
+                                {config.label} Focus
                             </h2>
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                data-testid="switch-focus-button"
+                                onClick={() => setIsFocusModalOpen(true)}
+                                className="h-5 w-5 text-slate-400 hover:text-indigo-600"
+                                title="Switch focus"
+                            >
+                                <Repeat className="h-3.5 w-3.5" />
+                                <span className="sr-only">Switch focus</span>
+                            </Button>
                         </div>
                         <p className="text-xs font-bold text-slate-900 tracking-tight">Active Strategic Objective</p>
                     </div>
@@ -199,18 +246,7 @@ export default function EvidenceCenterPage() {
                     </div>
                 </div>
 
-                <div className="mt-auto p-4 border-t border-slate-100 bg-slate-50/50">
-                    <Button
-                        variant="ghost"
-                        className="w-full justify-start text-xs font-bold text-slate-500 hover:text-red-600 hover:bg-red-50 text-[9px] uppercase tracking-widest"
-                        onClick={() => {
-                            localStorage.removeItem('helix_evidence_mode');
-                            setStakeholderMode(null);
-                        }}
-                    >
-                        Reset Objective
-                    </Button>
-                </div>
+                <div className="mt-auto p-4 border-t border-slate-100 bg-slate-50/50" />
             </div>
 
             {/* Main Area */}
@@ -224,9 +260,11 @@ export default function EvidenceCenterPage() {
                                         <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
                                             stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
                                                 stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
-                                                    "bg-violet-100 text-violet-700 border border-violet-200"
+                                                    stakeholderMode === 'hcp'
+                                                        ? "bg-violet-100 text-violet-700 border border-violet-200"
+                                                        : "bg-slate-100 text-slate-700 border border-slate-200"
                                         )}>
-                                            {config?.objectiveTitle}
+                                            {config.objectiveTitle}
                                         </div>
                                     </div>
                                     <h1 className="text-4xl font-black text-slate-900 tracking-tighter">
@@ -237,7 +275,9 @@ export default function EvidenceCenterPage() {
                                             ? "Target Trial Emulation (TTE) workflow enabled. Mapping real-world data to a hypothetical trial protocol for causal inference."
                                             : stakeholderMode === 'payer'
                                                 ? "Value-based assessment active. Benchmarking evidence against clinical endpoints and cost-effectiveness thresholds."
-                                                : "High-integrity clinical research portal. Coordinating evidence generation for peer-reviewed medical communications."}
+                                                : stakeholderMode === 'hcp'
+                                                    ? "High-integrity clinical research portal. Coordinating evidence generation for peer-reviewed medical communications."
+                                                    : "General evidence workbench mode. Explore balanced hypotheses before specializing toward regulator, payer, or HCP priorities."}
                                     </p>
                                 </div>
 
@@ -270,18 +310,50 @@ export default function EvidenceCenterPage() {
                                     <PicoCard
                                         icon={Users}
                                         title="Population"
-                                        description={stakeholderMode === 'regulator' ? "Oncology MM Cohort" : stakeholderMode === 'payer' ? "High-Risk Cost Cohort" : "Multi-morbid Elderly"}
+                                        description={stakeholderMode === 'regulator'
+                                            ? "Oncology MM Cohort"
+                                            : stakeholderMode === 'payer'
+                                                ? "High-Risk Cost Cohort"
+                                                : stakeholderMode === 'hcp'
+                                                    ? "Multi-morbid Elderly"
+                                                    : "Cross-stakeholder Discovery Cohort"}
                                         color="indigo-600"
                                         standards={["OMOP", "RxNorm"]}
+                                        onClick={() => setActiveWorkflowElement("population")}
+                                        testId="pico-population-card"
                                     />
-                                    <PicoCard icon={Pill} title="Intervention" description="Daratumumab + SoC" color="emerald-600" standards={["RxNorm", "NDC"]} />
-                                    <PicoCard icon={Target} title="Comparator" description="Standard of Care" color="amber-600" standards={["RxNorm"]} />
+                                    <PicoCard
+                                        icon={Pill}
+                                        title="Intervention"
+                                        description="Daratumumab + SoC"
+                                        color="emerald-600"
+                                        standards={["RxNorm", "NDC"]}
+                                        onClick={() => setActiveWorkflowElement("intervention")}
+                                        testId="pico-intervention-card"
+                                    />
+                                    <PicoCard
+                                        icon={Target}
+                                        title="Comparator"
+                                        description="Standard of Care"
+                                        color="amber-600"
+                                        standards={["RxNorm"]}
+                                        onClick={() => setActiveWorkflowElement("comparator")}
+                                        testId="pico-comparator-card"
+                                    />
                                     <PicoCard
                                         icon={Activity}
                                         title="Outcome"
-                                        description={stakeholderMode === 'regulator' ? "PFS / OS" : stakeholderMode === 'payer' ? "HCRU / Cost-Effectiveness" : "PROs / QoL"}
+                                        description={stakeholderMode === 'regulator'
+                                            ? "PFS / OS"
+                                            : stakeholderMode === 'payer'
+                                                ? "HCRU / Cost-Effectiveness"
+                                                : stakeholderMode === 'hcp'
+                                                    ? "PROs / QoL"
+                                                    : "Clinical + Economic + Operational Endpoints"}
                                         color="violet-600"
                                         standards={stakeholderMode === 'regulator' ? ["SDTM", "ADaM"] : ["OMOP"]}
+                                        onClick={() => setActiveWorkflowElement("outcome")}
+                                        testId="pico-outcome-card"
                                     />
                                 </div>
 

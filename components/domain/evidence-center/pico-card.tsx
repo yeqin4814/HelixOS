@@ -8,6 +8,8 @@ interface PicoCardProps {
     description: string
     color: 'indigo-600' | 'emerald-600' | 'amber-600' | 'violet-600'
     standards?: string[]
+    onClick?: () => void
+    testId?: string
 }
 
 const colorMaps = {
@@ -71,16 +73,23 @@ export function PicoCard({
     title,
     description,
     color,
-    standards
+    standards,
+    onClick,
+    testId
 }: PicoCardProps) {
     const styles = colorMaps[color];
 
     return (
-        <div className={cn(
+        <button
+            type="button"
+            onClick={onClick}
+            data-testid={testId}
+            className={cn(
             "group relative rounded-2xl border-2 border-dashed border-slate-200 bg-white p-6 cursor-pointer shadow-sm hover:shadow-md",
             styles.hoverBorder,
             styles.hoverBg
-        )}>
+            )}
+        >
             <div className={cn("absolute -top-10 -right-10 w-32 h-32 rounded-full blur-[60px]", styles.iconBg)} />
 
             <div className="flex justify-between items-start mb-2 relative z-10">
@@ -110,6 +119,6 @@ export function PicoCard({
                     <Plus className="h-3 w-3" /> Map Element
                 </span>
             </div>
-        </div>
+        </button>
     )
 }
