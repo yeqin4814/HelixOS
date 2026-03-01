@@ -1,0 +1,240 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - generic [ref=e10]:
+      - text: Rendering
+      - generic [ref=e11]:
+        - generic [ref=e12]: .
+        - generic [ref=e13]: .
+        - generic [ref=e14]: .
+  - alert [ref=e15]
+  - generic [ref=e16]:
+    - complementary [ref=e17]:
+      - generic [ref=e19]:
+        - img "ZS" [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]: HELIX OS
+          - generic [ref=e24]: Unified Data AI Platform
+      - navigation [ref=e25]:
+        - link "Home" [ref=e26] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e27]
+          - generic [ref=e30]: Home
+        - link "Marketplace" [ref=e31] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e32]
+          - generic [ref=e36]: Marketplace
+        - link "Evidence Center" [ref=e37] [cursor=pointer]:
+          - /url: /evidence-center
+          - img [ref=e38]
+          - generic [ref=e40]: Evidence Center
+        - link "Insights Center" [ref=e42] [cursor=pointer]:
+          - /url: /insights
+          - img [ref=e43]
+          - generic [ref=e46]: Insights Center
+        - link "AI Model Registry" [ref=e47] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e48]
+          - generic [ref=e60]: AI Model Registry
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - img [ref=e64]
+          - generic [ref=e68]:
+            - generic [ref=e69]: Commercial Lead
+            - generic [ref=e70]: Business
+          - button [ref=e71]:
+            - img [ref=e72]
+        - generic [ref=e75]:
+          - generic [ref=e76]: Helix OS
+          - generic [ref=e77]: v0.9.4
+      - button "Collapse sidebar" [ref=e78]:
+        - img [ref=e79]
+    - generic [ref=e81]:
+      - banner [ref=e82]:
+        - generic [ref=e83]:
+          - img [ref=e84]
+          - textbox "Global Search" [ref=e87]:
+            - /placeholder: Search…
+        - generic [ref=e88]:
+          - button "View notifications" [ref=e89]:
+            - img [ref=e90]
+          - button "Business Guest" [ref=e95]:
+            - generic [ref=e96]:
+              - generic [ref=e97]: Business
+              - generic [ref=e98]: Guest
+            - img [ref=e100]
+            - img [ref=e103]
+      - main [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]:
+                - img [ref=e112]
+                - generic [ref=e114]:
+                  - heading "Evidence Center" [level=1] [ref=e115]
+                  - paragraph [ref=e116]: Scientific Workbench for RWE Studies
+              - generic [ref=e117]:
+                - img [ref=e118]
+                - text: Agent-Assisted
+            - navigation [ref=e121]:
+              - link "Workbench" [ref=e122] [cursor=pointer]:
+                - /url: /evidence-center
+                - img [ref=e123]
+                - text: Workbench
+              - link "Studies 3" [ref=e125] [cursor=pointer]:
+                - /url: /evidence-center/studies
+                - img [ref=e126]
+                - text: Studies
+                - generic [ref=e128]: "3"
+              - link "Cohort Library" [ref=e129] [cursor=pointer]:
+                - /url: /evidence-center/cohorts
+                - img [ref=e130]
+                - text: Cohort Library
+              - link "Variable Library" [ref=e132] [cursor=pointer]:
+                - /url: /evidence-center/variables
+                - img [ref=e133]
+                - text: Variable Library
+          - generic [ref=e136]:
+            - generic [ref=e137]:
+              - generic [ref=e138]:
+                - generic [ref=e139]:
+                  - generic [ref=e140]:
+                    - img [ref=e141]
+                    - heading "HCP Focus" [level=2] [ref=e146]
+                  - paragraph [ref=e147]: Active Strategic Objective
+                - navigation [ref=e148]:
+                  - button "Study Canvas" [ref=e149]:
+                    - img [ref=e150]
+                    - text: Study Canvas
+                  - button "Data Sandbox" [ref=e154]:
+                    - img [ref=e155]
+                    - text: Data Sandbox
+                  - button "Protocol Library" [ref=e159]:
+                    - img [ref=e160]
+                    - text: Protocol Library
+                - generic [ref=e163]:
+                  - heading "Collaborating Agents" [level=3] [ref=e164]
+                  - generic [ref=e165]:
+                    - generic [ref=e166]:
+                      - generic [ref=e167]: S
+                      - generic [ref=e168]:
+                        - paragraph [ref=e169]: Scribe
+                        - generic [ref=e172]: Ready
+                    - generic [ref=e173]:
+                      - generic [ref=e174]: A
+                      - generic [ref=e175]:
+                        - paragraph [ref=e176]: Analyst
+                        - generic [ref=e179]: Ready
+                - generic [ref=e180]:
+                  - heading "Live Pool" [level=3] [ref=e181]
+                  - generic [ref=e182]:
+                    - generic [ref=e183]: Total N-Count
+                    - generic [ref=e184]: 35,502
+                    - generic [ref=e185]:
+                      - img [ref=e186]
+                      - generic [ref=e188]: Streaming Certified
+              - button "Reset Objective" [ref=e190]
+            - main [ref=e192]:
+              - generic [ref=e194]:
+                - generic [ref=e195]:
+                  - generic [ref=e197]: Clinical Insight & Utility
+                  - heading "Research Design Canvas" [level=1] [ref=e198]
+                  - paragraph [ref=e199]: High-integrity clinical research portal. Coordinating evidence generation for peer-reviewed medical communications.
+                - generic [ref=e200]:
+                  - heading "E2E Lifecycle Tracking" [level=2] [ref=e201]
+                  - generic [ref=e202]:
+                    - generic [ref=e203]:
+                      - generic [ref=e204]: Phase 1
+                      - generic [ref=e205]: Protocol Design
+                    - img [ref=e207]
+                    - generic [ref=e211]:
+                      - generic [ref=e212]: Phase 2
+                      - generic [ref=e213]: Data Feasibility
+                    - img [ref=e215]
+                    - generic [ref=e219]:
+                      - generic [ref=e220]: Phase 3
+                      - generic [ref=e221]: Analytics
+                    - img [ref=e223]
+                    - generic [ref=e227]:
+                      - generic [ref=e228]: Phase 4
+                      - generic [ref=e229]: Communication
+                - generic [ref=e230]:
+                  - generic [ref=e231] [cursor=pointer]:
+                    - generic [ref=e233]:
+                      - img [ref=e235]
+                      - generic [ref=e240]:
+                        - generic [ref=e241]: OMOP
+                        - generic [ref=e242]: RxNorm
+                    - generic [ref=e243]:
+                      - heading "Population" [level=3] [ref=e244]
+                      - paragraph [ref=e245]: Multi-morbid Elderly
+                    - generic [ref=e247]:
+                      - img [ref=e248]
+                      - text: Map Element
+                  - generic [ref=e249] [cursor=pointer]:
+                    - generic [ref=e251]:
+                      - img [ref=e253]
+                      - generic [ref=e256]:
+                        - generic [ref=e257]: RxNorm
+                        - generic [ref=e258]: NDC
+                    - generic [ref=e259]:
+                      - heading "Intervention" [level=3] [ref=e260]
+                      - paragraph [ref=e261]: Daratumumab + SoC
+                    - generic [ref=e263]:
+                      - img [ref=e264]
+                      - text: Map Element
+                  - generic [ref=e265] [cursor=pointer]:
+                    - generic [ref=e267]:
+                      - img [ref=e269]
+                      - generic [ref=e274]: RxNorm
+                    - generic [ref=e275]:
+                      - heading "Comparator" [level=3] [ref=e276]
+                      - paragraph [ref=e277]: Standard of Care
+                    - generic [ref=e279]:
+                      - img [ref=e280]
+                      - text: Map Element
+                  - generic [ref=e281] [cursor=pointer]:
+                    - generic [ref=e283]:
+                      - img [ref=e285]
+                      - generic [ref=e288]: OMOP
+                    - generic [ref=e289]:
+                      - heading "Outcome" [level=3] [ref=e290]
+                      - paragraph [ref=e291]: PROs / QoL
+                    - generic [ref=e293]:
+                      - img [ref=e294]
+                      - text: Map Element
+                - generic [ref=e295]:
+                  - heading "Recent Evidence Generation" [level=2] [ref=e296]
+                  - generic [ref=e297]:
+                    - generic [ref=e298] [cursor=pointer]:
+                      - img [ref=e300]
+                      - generic [ref=e302]:
+                        - generic [ref=e303]:
+                          - heading "GLP-1 Comparative Effectiveness" [level=4] [ref=e304]
+                          - generic [ref=e306]: OMOP
+                        - paragraph [ref=e307]: Analysis • Updated 2h ago
+                      - img [ref=e308]
+                    - generic [ref=e310] [cursor=pointer]:
+                      - img [ref=e312]
+                      - generic [ref=e314]:
+                        - generic [ref=e315]:
+                          - 'heading "Synthea: Prediabetes Comorbidity RWE" [level=4] [ref=e316]'
+                          - generic [ref=e317]:
+                            - generic [ref=e318]: OMOP
+                            - generic [ref=e319]: FHIR
+                        - paragraph [ref=e320]: EASL Logic Applied • Updated Just now
+                      - img [ref=e321]
+            - generic [ref=e323]:
+              - generic [ref=e325]:
+                - img [ref=e327]
+                - generic [ref=e330]:
+                  - heading "Strategic Agent" [level=3] [ref=e331]
+                  - paragraph [ref=e332]: Helix Co-Pilot
+              - paragraph [ref=e336]: Calibrated for Medical Evidence Mode. How can I help with your study today?
+              - generic [ref=e338]:
+                - textbox "Ask Research Co-Pilot…" [ref=e339]
+                - button [disabled]:
+                  - img
+```

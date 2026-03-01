@@ -1,5 +1,24 @@
 import type { ComponentType } from "react";
 
+export type StakeholderType = 'regulator' | 'payer' | 'hcp';
+
+export interface IStakeholderConfig {
+    type: StakeholderType;
+    label: string;
+    objectiveTitle: string;
+    objectiveSubtitle: string;
+    primaryGoal: string;
+    capabilityHighlights: string[];
+    primaryAgents: string[];
+    complianceLevel: 'Strict' | 'Standard' | 'Clinical';
+    color: string;
+}
+
+export interface EvidenceModeState {
+    mode: StakeholderType | null;
+    lastUpdated: string;
+}
+
 /**
  * Evidence Center Domain Types
  */

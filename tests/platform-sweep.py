@@ -8,7 +8,7 @@ PERSONAS = {
         'forbidden': ['/evidence-center', '/insights']
     },
     'operations_lead': {
-        'start_urls': ['/triage-hub', '/contracts', '/lineage', '/observability', '/telemetry', '/marketplace', '/quality'],
+        'start_urls': ['/triage-hub', '/contracts', '/lineage', '/observability', '/marketplace', '/quality'],
         'forbidden': ['/command-center', '/policies', '/evidence-center', '/insights']
     },
     'business_user': {

@@ -13,7 +13,7 @@ export const SAP_TEMPLATES = [
         title: "ICH E9 Compliant SAP",
         description: "Full regulatory-grade Statistical Analysis Plan following ICH E9 guidelines.",
         icon: Scale,
-        color: "blue-500",
+        color: "indigo-600" as const,
         tags: ["Regulatory", "Standard"]
     },
     {
@@ -21,7 +21,7 @@ export const SAP_TEMPLATES = [
         title: "Real World Evidence (RWE) study",
         description: "Protocol focused on causal inference and estimands for RWD studies.",
         icon: GraduationCap,
-        color: "purple-500",
+        color: "violet-600" as const,
         tags: ["Causal", "RWE"]
     }
 ];
@@ -32,7 +32,7 @@ export const PUBLICATION_TEMPLATES = [
         title: "Nature Medicine Format",
         description: "Optimized for high-impact clinical discoveries and deep learning studies.",
         icon: BookOpen,
-        color: "emerald-500",
+        color: "emerald-600" as const,
         tags: ["High Impact", "Clinical"]
     },
     {
@@ -40,10 +40,27 @@ export const PUBLICATION_TEMPLATES = [
         title: "NEJM Brief Report",
         description: "Structured for concise, impactful real-world evidence summaries.",
         icon: FileText,
-        color: "amber-500",
+        color: "amber-600" as const,
         tags: ["Medical", "Brief"]
+    },
+    {
+        id: "amcp-dossier",
+        title: "AMCP Format Dossier",
+        description: "Standardized evidence formatting geared towards payer formulary and P&T committees.",
+        icon: Scale,
+        color: "indigo-600" as const,
+        tags: ["Payer", "Value", "HEOR"]
+    },
+    {
+        id: "clinical-case-series",
+        title: "Pragmatic Real-World Report",
+        description: "Highlights practical utility, symptom alleviation, and treatment sequencing for HCPs.",
+        icon: GraduationCap,
+        color: "violet-600" as const,
+        tags: ["HCP", "Outcomes"]
     }
 ];
+
 
 interface TemplateGalleryProps {
     type: "sap" | "publication";

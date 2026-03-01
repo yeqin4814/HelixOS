@@ -41,6 +41,7 @@ export function useChat(initialMessages: Message[]) {
 
     return {
         history,
+        setHistory,
         input,
         setInput,
         send

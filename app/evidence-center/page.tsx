@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
     Sparkles,
     Users,
@@ -15,17 +15,20 @@ import {
     Search,
     ShieldCheck,
     Loader2,
-    AlertCircle
+    AlertCircle,
+    Rocket
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useChat } from "@/lib/hooks/use-chat"
-import { PicoCard, StudyCard } from "@/components/domain/evidence-center"
+import { StakeholderPortal, PicoCard, StudyCard } from "@/components/domain/evidence-center"
 import { TemplateGallery } from "@/components/domain/evidence-center/study-templates"
 import { SYNTHETIC_DATASETS } from "@/lib/evidence-center/synthetic-data"
 import { calculateTTest } from "@/lib/evidence-center/stats-library"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { StakeholderType } from "@/lib/evidence-center/types"
+import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
 
 type TabId = "canvas" | "sandbox" | "templates"
 
@@ -37,12 +40,44 @@ export default function EvidenceCenterPage() {
     const [queryResult, setQueryResult] = useState<{ count: number; avg: number } | null>(null)
     const [queryError, setQueryError] = useState<string | null>(null)
 
-    const { history, input, setInput, send } = useChat([
-        {
-            role: "assistant",
-            content: "Welcome to the Evidence Center! I've loaded the latest synthetic patient datasets (10k+ records) and SAP templates. How can I help you design your study today?"
+    // Stakeholder Mode State
+    const [stakeholderMode, setStakeholderMode] = useState<StakeholderType | null>(() => {
+        if (typeof window !== 'undefined') {
+            return localStorage.getItem('helix_evidence_mode') as StakeholderType | null;
         }
-    ])
+        return null;
+    });
+
+    const config = stakeholderMode ? STAKEHOLDER_CONFIGS[stakeholderMode] : null;
+
+    const handleStakeholderSelect = (type: StakeholderType) => {
+        setStakeholderMode(type);
+        localStorage.setItem('helix_evidence_mode', type);
+    };
+
+    const initialGreeting = stakeholderMode === 'regulator'
+        ? "Calibrated for Regulatory Evidence Mode. How can I help with your study today?"
+        : stakeholderMode === 'payer'
+            ? "Calibrated for Payer Evidence Mode. How can I help with your study today?"
+            : stakeholderMode === 'hcp'
+                ? "Calibrated for Medical Evidence Mode. How can I help with your study today?"
+                : "Welcome to the Evidence Center! I've loaded the latest synthetic patient datasets (10k+ records) and SAP templates. How can I help you design your study today?";
+
+    const { history, setHistory, input, setInput, send } = useChat([
+        { role: "assistant", content: initialGreeting }
+    ]);
+
+    useEffect(() => {
+        const greeting = stakeholderMode === 'regulator'
+            ? "Calibrated for Regulatory Evidence Mode. How can I help with your study today?"
+            : stakeholderMode === 'payer'
+                ? "Calibrated for Payer Evidence Mode. How can I help with your study today?"
+                : stakeholderMode === 'hcp'
+                    ? "Calibrated for Medical Evidence Mode. How can I help with your study today?"
+                    : "Welcome to the Evidence Center! I've loaded the latest synthetic patient datasets (10k+ records) and SAP templates. How can I help you design your study today?";
+
+        setHistory([{ role: "assistant", content: greeting }]);
+    }, [stakeholderMode, setHistory]);
 
     const handleSend = () => send(input)
 
@@ -78,84 +113,192 @@ export default function EvidenceCenterPage() {
         }
     }
 
+    if (!stakeholderMode) {
+        return (
+            <div id="mission-portal">
+                <StakeholderPortal onSelect={handleStakeholderSelect} />
+            </div>
+        )
+    }
+
     return (
-        <div className="flex h-full bg-background overflow-hidden">
+        <div className="flex h-full bg-slate-50 overflow-hidden text-slate-900 font-sans">
             {/* Left Sidebar - Navigation / Context */}
-            <div className="w-64 border-r border-border bg-muted/20 flex flex-col">
-                <div className="p-4 space-y-4">
-                    <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground px-2">
-                        Research Hub
-                    </h2>
+            <div className="w-64 border-r border-slate-200 bg-white flex flex-col shadow-sm">
+                <div className="p-6 space-y-8">
+                    <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                            <Rocket className="h-3.5 w-3.5 text-indigo-600" />
+                            <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                                {config?.label} Focus
+                            </h2>
+                        </div>
+                        <p className="text-xs font-bold text-slate-900 tracking-tight">Active Strategic Objective</p>
+                    </div>
+
                     <nav className="space-y-1">
                         <button
+                            data-testid="tab-canvas"
                             onClick={() => setActiveTab("canvas")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeTab === "canvas" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "canvas" ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" : "text-slate-500 hover:text-indigo-600 hover:bg-slate-50"}`}
                         >
                             <Target className="h-4 w-4" />
                             Study Canvas
                         </button>
                         <button
+                            data-testid="tab-sandbox"
                             onClick={() => setActiveTab("sandbox")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeTab === "sandbox" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "sandbox" ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" : "text-slate-500 hover:text-indigo-600 hover:bg-slate-50"}`}
                         >
                             <Database className="h-4 w-4" />
                             Data Sandbox
                         </button>
                         <button
+                            data-testid="tab-templates"
                             onClick={() => setActiveTab("templates")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeTab === "templates" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "templates" ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" : "text-slate-500 hover:text-indigo-600 hover:bg-slate-50"}`}
                         >
                             <FileTextIcon className="h-4 w-4" />
                             Protocol Library
                         </button>
                     </nav>
+
+                    <div className="space-y-4 pt-4 border-t border-slate-100">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Collaborating Agents</h3>
+                        <div className="space-y-2">
+                            {(config?.type === 'regulator'
+                                ? [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Biostatistics" }]
+                                : [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Research" }]
+                            ).map((agent) => (
+                                <div key={agent.name} className="flex items-center gap-3 group">
+                                    <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500 group-hover:border-indigo-300 transition-colors font-mono">
+                                        {agent.name[0]}
+                                    </div>
+                                    <div>
+                                        <p className="text-[10px] font-bold text-slate-700">{agent.name}</p>
+                                        <div className="flex items-center gap-1">
+                                            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                            <span className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Ready</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="space-y-4 pt-4 border-t border-slate-100">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Live Pool</h3>
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                            <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Total N-Count</div>
+                            <div className="text-lg font-black text-slate-900 tracking-tighter">35,502</div>
+                            <div className="flex items-center gap-1">
+                                <Activity className="h-2 w-2 text-emerald-500" />
+                                <span className="text-[7px] font-bold text-emerald-600 uppercase">Streaming Certified</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div className="mt-auto p-4 border-t border-border">
-                    <div className="rounded-lg bg-card border border-border p-3 space-y-2">
-                        <div className="flex items-center gap-2">
-                            <Activity className="h-3 w-3 text-emerald-500" />
-                            <span className="text-[10px] font-bold uppercase text-muted-foreground">Live Data Link</span>
-                        </div>
-                        <p className="text-xs font-medium">Synthetic Patient Pool</p>
-                        <div className="text-xl font-bold text-primary">35,500</div>
-                    </div>
+                <div className="mt-auto p-4 border-t border-slate-100 bg-slate-50/50">
+                    <Button
+                        variant="ghost"
+                        className="w-full justify-start text-xs font-bold text-slate-500 hover:text-red-600 hover:bg-red-50 text-[9px] uppercase tracking-widest"
+                        onClick={() => {
+                            localStorage.removeItem('helix_evidence_mode');
+                            setStakeholderMode(null);
+                        }}
+                    >
+                        Reset Objective
+                    </Button>
                 </div>
             </div>
 
-            {/* Main Canvas Area */}
-            <div className="flex-1 overflow-auto">
-                <div className="h-full p-8">
-                    <div className="max-w-5xl mx-auto space-y-8">
+            {/* Main Area */}
+            <div className="flex-1 flex flex-col relative bg-white">
+                <main className="flex-1 overflow-auto p-8 lg:p-12">
+                    <div className="max-w-6xl mx-auto h-full">
                         {activeTab === "canvas" && (
-                            <div className="space-y-8 animate-in fade-in duration-500">
-                                <div className="space-y-2">
-                                    <h1 className="text-3xl font-bold tracking-tight">Research Design Canvas</h1>
-                                    <p className="text-muted-foreground">Model your Real World Evidence (RWE) study using structured PICO building blocks.</p>
+                            <div className="space-y-8">
+                                <div className="space-y-4">
+                                    <div className="flex items-center gap-2">
+                                        <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
+                                            stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
+                                                stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
+                                                    "bg-violet-100 text-violet-700 border border-violet-200"
+                                        )}>
+                                            {config?.objectiveTitle}
+                                        </div>
+                                    </div>
+                                    <h1 className="text-4xl font-black text-slate-900 tracking-tighter">
+                                        Research Design <span className="text-slate-300">Canvas</span>
+                                    </h1>
+                                    <p className="text-slate-500 text-sm max-w-2xl leading-relaxed">
+                                        {stakeholderMode === 'regulator'
+                                            ? "Target Trial Emulation (TTE) workflow enabled. Mapping real-world data to a hypothetical trial protocol for causal inference."
+                                            : stakeholderMode === 'payer'
+                                                ? "Value-based assessment active. Benchmarking evidence against clinical endpoints and cost-effectiveness thresholds."
+                                                : "High-integrity clinical research portal. Coordinating evidence generation for peer-reviewed medical communications."}
+                                    </p>
                                 </div>
 
-                                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                                    <PicoCard icon={Users} title="Population" description="Oncology MM Cohort" color="blue-500" standards={["OMOP", "RxNorm"]} />
-                                    <PicoCard icon={Pill} title="Intervention" description="Daratumumab + SoC" color="emerald-500" standards={["RxNorm", "NDC"]} />
-                                    <PicoCard icon={Target} title="Comparator" description="Standard of Care" color="amber-500" standards={["RxNorm"]} />
-                                    <PicoCard icon={Activity} title="Outcome" description="PFS / OS" color="purple-500" standards={["SDTM", "ADaM"]} />
+                                <div className="pt-2 pb-6">
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">E2E Lifecycle Tracking</h2>
+                                    <div className="flex gap-2">
+                                        <div className="flex-1 rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-center">
+                                            <div className="text-[8px] font-black uppercase text-indigo-500 mb-1">Phase 1</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-indigo-700">Protocol Design</div>
+                                        </div>
+                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-slate-300" /></div>
+                                        <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center opacity-50">
+                                            <div className="text-[8px] font-black uppercase text-slate-500 mb-1">Phase 2</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-slate-700">Data Feasibility</div>
+                                        </div>
+                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-slate-300" /></div>
+                                        <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center opacity-50">
+                                            <div className="text-[8px] font-black uppercase text-slate-500 mb-1">Phase 3</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-slate-700">Analytics</div>
+                                        </div>
+                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-slate-300" /></div>
+                                        <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center opacity-50">
+                                            <div className="text-[8px] font-black uppercase text-slate-500 mb-1">Phase 4</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-slate-700">Communication</div>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div className="pt-8 space-y-4">
-                                    <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Recent Evidence Generation</h2>
+                                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <PicoCard
+                                        icon={Users}
+                                        title="Population"
+                                        description={stakeholderMode === 'regulator' ? "Oncology MM Cohort" : stakeholderMode === 'payer' ? "High-Risk Cost Cohort" : "Multi-morbid Elderly"}
+                                        color="indigo-600"
+                                        standards={["OMOP", "RxNorm"]}
+                                    />
+                                    <PicoCard icon={Pill} title="Intervention" description="Daratumumab + SoC" color="emerald-600" standards={["RxNorm", "NDC"]} />
+                                    <PicoCard icon={Target} title="Comparator" description="Standard of Care" color="amber-600" standards={["RxNorm"]} />
+                                    <PicoCard
+                                        icon={Activity}
+                                        title="Outcome"
+                                        description={stakeholderMode === 'regulator' ? "PFS / OS" : stakeholderMode === 'payer' ? "HCRU / Cost-Effectiveness" : "PROs / QoL"}
+                                        color="violet-600"
+                                        standards={stakeholderMode === 'regulator' ? ["SDTM", "ADaM"] : ["OMOP"]}
+                                    />
+                                </div>
+
+                                <div className="pt-12 space-y-4">
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Recent Evidence Generation</h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <StudyCard title="GLP-1 Comparative Effectiveness" status="active" phase="Analysis" updated="2h ago" standards={["OMOP"]} />
                                         <StudyCard title="Synthea: Prediabetes Comorbidity RWE" status="active" phase="EASL Logic Applied" updated="Just now" standards={["OMOP", "FHIR"]} />
-                                        <StudyCard title="Multiple Myeloma LoT Analysis" status="review" phase="Peer Review" updated="1d ago" standards={["CDISC", "SDTM"]} />
                                     </div>
                                 </div>
                             </div>
                         )}
 
                         {activeTab === "sandbox" && (
-                            <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+                            <div className="space-y-8">
                                 <div className="space-y-2">
-                                    <h1 className="text-3xl font-bold tracking-tight">Analytical Sandbox</h1>
+                                    <h1 data-testid="analytics-title" className="text-3xl font-bold tracking-tight">Analytical Sandbox</h1>
                                     <p className="text-muted-foreground">Perform real-time statistical tests on live synthetic patient data.</p>
                                 </div>
 
@@ -316,9 +459,9 @@ export default function EvidenceCenterPage() {
                         )}
 
                         {activeTab === "templates" && (
-                            <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+                            <div className="space-y-8">
                                 <div className="space-y-2">
-                                    <h1 className="text-3xl font-bold tracking-tight">Protocol & Template Library</h1>
+                                    <h1 data-testid="library-title" className="text-3xl font-bold tracking-tight">Protocol & Template Library</h1>
                                     <p className="text-muted-foreground">Accelerate study design with regulatory-grade SAP and Publication templates.</p>
                                 </div>
 
@@ -335,19 +478,19 @@ export default function EvidenceCenterPage() {
                             </div>
                         )}
                     </div>
-                </div>
+                </main>
             </div>
 
             {/* AI Chat Sidebar */}
-            <div className="w-80 border-l border-border bg-muted/30 flex flex-col">
-                <div className="p-4 border-b border-border bg-card">
+            <div className="w-80 border-l border-slate-200 bg-slate-50 flex flex-col shadow-sm">
+                <div className="p-4 border-b border-slate-200 bg-white">
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+                        <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center">
                             <Sparkles className="h-5 w-5 text-white" />
                         </div>
                         <div>
-                            <h3 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Orchestrator Agent</h3>
-                            <p className="text-sm font-bold text-foreground">Helix Research Co-Pilot</p>
+                            <h3 className="font-bold text-[10px] uppercase tracking-wider text-slate-400">Strategic Agent</h3>
+                            <p className="text-sm font-black text-slate-900 tracking-tight">Helix Co-Pilot</p>
                         </div>
                     </div>
                 </div>
@@ -356,16 +499,16 @@ export default function EvidenceCenterPage() {
                     {history.map((msg, i) => (
                         <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                             <div className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm shadow-sm ${msg.role === "user"
-                                ? "bg-primary text-primary-foreground rounded-tr-sm"
-                                : "bg-card border border-border rounded-tl-sm text-muted-foreground"
+                                ? "bg-indigo-600 text-white rounded-tr-sm"
+                                : "bg-white border border-slate-200 rounded-tl-sm text-slate-600"
                                 }`}>
-                                <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
+                                <p data-testid="ai-message" className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
                             </div>
                         </div>
                     ))}
                 </div>
 
-                <div className="p-4 border-t border-border bg-card/50">
+                <div className="p-4 border-t border-slate-200 bg-white">
                     <div className="relative">
                         <input
                             type="text"
@@ -373,14 +516,14 @@ export default function EvidenceCenterPage() {
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSend()}
                             placeholder="Ask Research Co-Pilot…"
-                            className="w-full h-11 pl-4 pr-12 rounded-xl border border-input bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 backdrop-blur-sm"
+                            className="w-full h-11 pl-4 pr-12 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                         />
                         <Button
                             size="icon"
                             variant="ghost"
                             onClick={handleSend}
                             disabled={!input.trim()}
-                            className="absolute right-1 top-1 h-9 w-9 rounded-lg hover:bg-primary/10 hover:text-primary transition-all"
+                            className="absolute right-1 top-1 h-9 w-9 rounded-lg hover:bg-indigo-50 text-indigo-600"
                         >
                             <Send className="h-4 w-4" />
                         </Button>

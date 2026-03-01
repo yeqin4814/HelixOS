@@ -125,10 +125,13 @@ A dedicated registry for governing AI models and their lifecycle.
 - **Lifecycle Management**: Full version control, approval workflows, and automated enforcement.
 
 #### F. Evidence Center
-- **Study Design Layer**: Cognitive anchoring for GMP-compliant protocols and Target Trial Emulation (TTE).
-- **Analytics Execution**: Automated causal methods (IPTW/PSM) and double programming reconciliation.
-- **Regulatory Stress-Testing**: Simulation modules for proactively identifying evidence gaps and sample attrition before submission.
-- **Clean Room Governance**: Prespecification firewalls and immutable audit trails for regulatory readiness.
+- **Agentic RWE Lifecycle**: Streamlined, end-to-end orchestration from study design to scientific communication using specialized sub-agents.
+- **Study Design Layer**: Cognitive anchoring for GMP-compliant protocols and **Target Trial Emulation (TTE)** blueprints (Designer Agent).
+- **Data Feasibility Assessment**: Systematic "Fit-for-Purpose" (FfP) data source evaluation via SPIFD framework integration.
+- **Analytics Execution**: Automated causal methods (IPTW/PSM) and **Automated Double Programming** reconciliation (Analyst & Supervisor Agents).
+- **Regulatory Stress-Testing**: Simulation modules for proactively identifying evidence gaps, sensitivity analysis, and sample attrition (Simulator Agent).
+- **Scientific Communication**: Automated generation of Clinical Study Reports (CSR) and draft publications from verified results (Scribe Agent).
+- **Clean Room Governance**: Prespecification firewalls and immutable audit trails to ensure regulatory readiness and prevent "p-hacking".
 
 ## Business Value
 - **Accelerated Insights**: Reduce time-to-data from weeks to minutes with automated access and discovery.
