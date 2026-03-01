@@ -54,7 +54,7 @@ export default function NewStudyPage() {
 
         try {
             const response = await generateEvidenceAnalyticsObject('researcherAgent',
-                `Generate a double-programming comparison for a ${selectedMethod.toUpperCase()} study named "${studyName}". 
+                `Generate a double-programming comparison for a ${selectedMethod.toUpperCase()} study named "${studyName}" focused on ${selectedPicoType}. 
                  The description is: ${studyDescription}. 
                  Provide a primary R script and a validation Python script.`
             )
@@ -75,7 +75,7 @@ export default function NewStudyPage() {
         setIsGenerating(true)
         try {
             await triggerEvidenceAgentAction('scenarioArchitectAgent',
-                `Propose 5 protocol scenarios for a study named "${studyName}" with objective: ${studyDescription}.`
+                `Propose 5 protocol scenarios for a ${selectedPicoType} study named "${studyName}" with objective: ${studyDescription}.`
             )
             // For now, we still show the static scenarios but ensure the agent was called
             setShowScenario(true)
@@ -254,6 +254,7 @@ export default function NewStudyPage() {
                                         setStudyDescription={setStudyDescription}
                                         nameError={nameError}
                                         isGenerating={isGenerating}
+                                        selectedPicoType={selectedPicoType}
                                     />
                                 </div>
                             )

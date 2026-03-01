@@ -3,6 +3,7 @@ import { StakeholderType } from "./types"
 export type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
 export interface WorkflowStudyDraftInput {
+    studyId?: string
     element: WorkflowElement
     stakeholderMode: StakeholderType
     templateId: string
@@ -91,11 +92,13 @@ export function upsertWorkflowStudy(input: WorkflowStudyDraftInput): SavedWorkfl
 
     const now = new Date().toISOString()
     const studies = getSavedWorkflowStudies()
-    const existingIndex = studies.findIndex((study) => study.element === input.element)
+    const existingIndex = input.studyId
+        ? studies.findIndex((study) => study.id === input.studyId)
+        : -1
     const existing = existingIndex >= 0 ? studies[existingIndex] : null
 
     const savedStudy: SavedWorkflowStudy = {
-        id: existing?.id || `WF-${input.element.toUpperCase()}-${Date.now()}`,
+        id: existing?.id || input.studyId || `WF-${input.element.toUpperCase()}-${Date.now()}`,
         title: objectiveToTitle(input.element, input.studyObjective),
         status: "draft",
         phase: `Protocol Design - ${humanizeElement(input.element)}`,

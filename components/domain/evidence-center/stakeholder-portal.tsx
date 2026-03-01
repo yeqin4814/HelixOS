@@ -71,13 +71,14 @@ const StakeholderCard = ({
                 : Compass
 
     return (
-        <motion.div
+        <motion.button
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 + index * 0.1 }}
             whileHover={{ y: -5 }}
             onClick={onSelect}
-            className="group relative cursor-pointer"
+            type="button"
+            className="group relative w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-3xl"
         >
             <div className={cn(
                 "absolute inset-0 rounded-3xl blur-xl transition-all duration-500 opacity-0 group-hover:opacity-10",
@@ -150,6 +151,6 @@ const StakeholderCard = ({
                     </motion.div>
                 </div>
             </div>
-        </motion.div>
+        </motion.button>
     )
 }

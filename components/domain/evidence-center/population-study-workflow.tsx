@@ -30,6 +30,8 @@ interface AgentSuggestion {
     suggestedText: string
 }
 
+type ApplyMode = "replace" | "append" | "bulleted"
+
 const defaultDraft: StudyDraft = {
     templateId: "",
     studyObjective: "",
@@ -114,6 +116,10 @@ const elementConfig: Record<PicoElement, {
 
 function storageKeyFor(element: PicoElement) {
     return `helix_${element}_study_draft`
+}
+
+function studyMetaKeyFor(element: PicoElement) {
+    return `helix_${element}_study_meta`
 }
 
 function buildAgenticSuggestions(
@@ -207,12 +213,16 @@ export function PopulationStudyWorkflow({
 }) {
     const config = elementConfig[element]
     const storageKey = storageKeyFor(element)
+    const studyMetaKey = studyMetaKeyFor(element)
 
     const [activeStep, setActiveStep] = useState<StepId>("template")
     const [draft, setDraft] = useState<StudyDraft>(defaultDraft)
     const [isDraftHydrated, setIsDraftHydrated] = useState(false)
+    const [currentStudyId, setCurrentStudyId] = useState<string | null>(null)
     const [isAgentLoopRunning, setIsAgentLoopRunning] = useState(false)
     const [agentSuggestions, setAgentSuggestions] = useState<AgentSuggestion[]>([])
+    const [applyMode, setApplyMode] = useState<ApplyMode>("append")
+    const [lastDraftSnapshot, setLastDraftSnapshot] = useState<StudyDraft | null>(null)
     const activeIndex = STEP_ORDER.indexOf(activeStep)
     const templates = useMemo(() => config.templates, [config.templates])
 
@@ -240,8 +250,19 @@ export function PopulationStudyWorkflow({
                 // Ignore malformed draft.
             }
         }
+        const savedMetaRaw = localStorage.getItem(studyMetaKey)
+        if (savedMetaRaw) {
+            try {
+                const parsed = JSON.parse(savedMetaRaw) as { studyId?: string }
+                if (parsed?.studyId) {
+                    setCurrentStudyId(parsed.studyId)
+                }
+            } catch {
+                // Ignore malformed metadata.
+            }
+        }
         setIsDraftHydrated(true)
-    }, [storageKey])
+    }, [storageKey, studyMetaKey])
 
     useEffect(() => {
         if (!isDraftHydrated) return
@@ -267,6 +288,7 @@ export function PopulationStudyWorkflow({
         persistDraft(draft)
         const selectedTemplate = templates.find((template) => template.id === draft.templateId)
         const savedStudy = upsertWorkflowStudy({
+            studyId: currentStudyId || undefined,
             element,
             stakeholderMode,
             templateId: draft.templateId,
@@ -277,6 +299,10 @@ export function PopulationStudyWorkflow({
             detailA: draft.detailA,
             detailB: draft.detailB,
         })
+        setCurrentStudyId(savedStudy.id)
+        if (typeof window !== "undefined") {
+            localStorage.setItem(studyMetaKey, JSON.stringify({ studyId: savedStudy.id }))
+        }
         onClose(savedStudy.id)
     }
 
@@ -289,10 +315,32 @@ export function PopulationStudyWorkflow({
     }
 
     const applySuggestion = (suggestion: AgentSuggestion) => {
+        setLastDraftSnapshot(draft)
         updateDraft((previous) => ({
             ...previous,
-            [suggestion.targetField]: suggestion.suggestedText,
+            [suggestion.targetField]: mergeSuggestion(previous[suggestion.targetField], suggestion.suggestedText, applyMode),
         }))
+    }
+
+    const undoSuggestion = () => {
+        if (!lastDraftSnapshot) return
+        setDraft(lastDraftSnapshot)
+        persistDraft(lastDraftSnapshot)
+        setLastDraftSnapshot(null)
+    }
+
+    const mergeSuggestion = (current: string, suggested: string, mode: ApplyMode): string => {
+        if (mode === "replace") return suggested
+        if (mode === "append") {
+            return current.trim().length === 0 ? suggested : `${current.trim()}\n${suggested}`
+        }
+        const bullets = suggested
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .map((line) => (line.startsWith("- ") ? line : `- ${line}`))
+            .join("\n")
+        return current.trim().length === 0 ? bullets : `${current.trim()}\n${bullets}`
     }
 
     return (
@@ -356,8 +404,9 @@ export function PopulationStudyWorkflow({
                 <section className="space-y-4" data-testid={`${element}-objective-step`}>
                     <h3 className="text-sm font-black uppercase tracking-wider text-slate-600">Study Objectives</h3>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Study Objective</label>
+                        <label htmlFor={`${element}-objective`} className="text-xs font-bold uppercase tracking-wider text-slate-500">Study Objective</label>
                         <textarea
+                            id={`${element}-objective`}
                             data-testid={`${element}-objective-input`}
                             value={draft.studyObjective}
                             onChange={(event) => updateDraft(prev => ({ ...prev, studyObjective: event.target.value }))}
@@ -366,8 +415,9 @@ export function PopulationStudyWorkflow({
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Research Question</label>
+                        <label htmlFor={`${element}-research-question`} className="text-xs font-bold uppercase tracking-wider text-slate-500">Research Question</label>
                         <Input
+                            id={`${element}-research-question`}
                             data-testid={`${element}-research-question-input`}
                             value={draft.researchQuestion}
                             onChange={(event) => updateDraft(prev => ({ ...prev, researchQuestion: event.target.value }))}
@@ -375,8 +425,9 @@ export function PopulationStudyWorkflow({
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Hypothesis (Optional)</label>
+                        <label htmlFor={`${element}-hypothesis`} className="text-xs font-bold uppercase tracking-wider text-slate-500">Hypothesis (Optional)</label>
                         <textarea
+                            id={`${element}-hypothesis`}
                             data-testid={`${element}-hypothesis-input`}
                             value={draft.hypothesis}
                             onChange={(event) => updateDraft(prev => ({ ...prev, hypothesis: event.target.value }))}
@@ -392,8 +443,9 @@ export function PopulationStudyWorkflow({
                     <h3 className="text-sm font-black uppercase tracking-wider text-slate-600">Design Specifications</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                            <label className="text-xs font-bold uppercase tracking-wider text-slate-500">{config.detailALabel}</label>
+                            <label htmlFor={`${element}-detail-a`} className="text-xs font-bold uppercase tracking-wider text-slate-500">{config.detailALabel}</label>
                             <textarea
+                                id={`${element}-detail-a`}
                                 data-testid={`${element}-detail-a-input`}
                                 value={draft.detailA}
                                 onChange={(event) => updateDraft(prev => ({ ...prev, detailA: event.target.value }))}
@@ -402,8 +454,9 @@ export function PopulationStudyWorkflow({
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-xs font-bold uppercase tracking-wider text-slate-500">{config.detailBLabel}</label>
+                            <label htmlFor={`${element}-detail-b`} className="text-xs font-bold uppercase tracking-wider text-slate-500">{config.detailBLabel}</label>
                             <textarea
+                                id={`${element}-detail-b`}
                                 data-testid={`${element}-detail-b-input`}
                                 value={draft.detailB}
                                 onChange={(event) => updateDraft(prev => ({ ...prev, detailB: event.target.value }))}
@@ -445,6 +498,38 @@ export function PopulationStudyWorkflow({
                                 Run Agent Loop
                             </>
                         )}
+                    </Button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700">Apply Mode</span>
+                    {([
+                        { id: "append", label: "Append" },
+                        { id: "replace", label: "Replace" },
+                        { id: "bulleted", label: "Bulleted" },
+                    ] as const).map((mode) => (
+                        <button
+                            key={mode.id}
+                            type="button"
+                            onClick={() => setApplyMode(mode.id)}
+                            className={cn(
+                                "rounded-md border px-2 py-1 text-[11px] font-bold uppercase tracking-wide transition-colors",
+                                applyMode === mode.id
+                                    ? "border-indigo-300 bg-indigo-100 text-indigo-700"
+                                    : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200"
+                            )}
+                        >
+                            {mode.label}
+                        </button>
+                    ))}
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={undoSuggestion}
+                        disabled={!lastDraftSnapshot}
+                        className="ml-auto"
+                    >
+                        Undo last apply
                     </Button>
                 </div>
 

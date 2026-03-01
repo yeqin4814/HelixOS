@@ -36,6 +36,9 @@ interface Study {
     source?: "mock" | "workflow"
 }
 
+type SortField = "title" | "updated"
+type SortDirection = "asc" | "desc"
+
 const mockStudies: Study[] = [
     {
         id: "STU-001",
@@ -112,13 +115,22 @@ function StudyRow({
 }) {
     const { icon: StatusIcon, color, bg, label } = statusConfig[study.status]
     const { showToast } = useToast()
+    const openStudy = () => onOpen?.(study)
 
     return (
         <div
             data-testid={`study-row-${study.id}`}
-            onClick={() => onOpen?.(study)}
+            onClick={openStudy}
+            onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    openStudy()
+                }
+            }}
+            tabIndex={0}
+            role={onOpen ? "button" : undefined}
             className={cn(
-                "grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group",
+                "grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
                 highlighted && "bg-indigo-50/70 ring-1 ring-indigo-200"
             )}
         >
@@ -164,7 +176,7 @@ function StudyRow({
             </div>
 
             {/* Actions */}
-            <div className="col-span-1 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="col-span-1 flex justify-end opacity-100 sm:opacity-70 sm:group-hover:opacity-100 transition-opacity">
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); showToast({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" }) }}>
                     <MoreHorizontal className="h-4 w-4" />
                 </Button>
@@ -209,6 +221,19 @@ function mapSavedWorkflowStudy(study: SavedWorkflowStudy): Study {
     }
 }
 
+function relativeLabelToMinutes(value: string): number | null {
+    const lower = value.toLowerCase().trim()
+    if (lower === "just now") return 0
+    const match = lower.match(/^(\d+)\s+(minute|minutes|hour|hours|day|days|week|weeks)\s+ago$/)
+    if (!match) return null
+    const amount = Number(match[1])
+    const unit = match[2]
+    if (unit.startsWith("minute")) return amount
+    if (unit.startsWith("hour")) return amount * 60
+    if (unit.startsWith("day")) return amount * 60 * 24
+    return amount * 60 * 24 * 7
+}
+
 export default function StudiesPage() {
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -216,6 +241,8 @@ export default function StudiesPage() {
     const [statusFilter, setStatusFilter] = useState<string>("all")
     const [workflowStudies, setWorkflowStudies] = useState<Study[]>([])
     const [highlightedStudyId, setHighlightedStudyId] = useState<string | null>(null)
+    const [sortField, setSortField] = useState<SortField>("updated")
+    const [sortDirection, setSortDirection] = useState<SortDirection>("desc")
 
     useEffect(() => {
         setWorkflowStudies(getSavedWorkflowStudies().map(mapSavedWorkflowStudy))
@@ -223,7 +250,9 @@ export default function StudiesPage() {
 
     useEffect(() => {
         const highlighted = searchParams.get("highlight")
-        setHighlightedStudyId(highlighted)
+        if (highlighted) {
+            setHighlightedStudyId(highlighted)
+        }
     }, [searchParams])
 
     const allStudies = [...workflowStudies, ...mockStudies]
@@ -234,7 +263,35 @@ export default function StudiesPage() {
             (study.objective || "").toLowerCase().includes(searchQuery.toLowerCase())
         const matchesStatus = statusFilter === "all" || study.status === statusFilter
         return matchesSearch && matchesStatus
+    }).sort((a, b) => {
+        if (sortField === "title") {
+            const comparison = a.title.localeCompare(b.title)
+            return sortDirection === "asc" ? comparison : -comparison
+        }
+        const timeA = Date.parse(a.updated)
+        const timeB = Date.parse(b.updated)
+        if (!Number.isNaN(timeA) && !Number.isNaN(timeB)) {
+            const comparison = timeA - timeB
+            return sortDirection === "asc" ? comparison : -comparison
+        }
+        const relativeA = relativeLabelToMinutes(a.updated)
+        const relativeB = relativeLabelToMinutes(b.updated)
+        if (relativeA !== null && relativeB !== null) {
+            const comparison = relativeA - relativeB
+            return sortDirection === "asc" ? comparison : -comparison
+        }
+        const comparison = a.updated.toLowerCase().localeCompare(b.updated.toLowerCase())
+        return sortDirection === "asc" ? comparison : -comparison
     })
+
+    const toggleSort = (field: SortField) => {
+        if (sortField === field) {
+            setSortDirection((previous) => (previous === "asc" ? "desc" : "asc"))
+            return
+        }
+        setSortField(field)
+        setSortDirection(field === "title" ? "asc" : "desc")
+    }
 
     return (
         <div className="p-8">
@@ -287,15 +344,23 @@ export default function StudiesPage() {
                     {/* Table Header */}
                     <div className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-b border-border bg-muted/50 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                         <div className="col-span-1">Status</div>
-                        <div className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-foreground">
+                        <button
+                            type="button"
+                            onClick={() => toggleSort("title")}
+                            className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-foreground text-left"
+                        >
                             Title <ArrowUpDown className="h-3 w-3" />
-                        </div>
+                        </button>
                         <div className="col-span-1">Type</div>
                         <div className="col-span-2">Population</div>
                         <div className="col-span-2">Owner</div>
-                        <div className="col-span-2 flex items-center gap-1 cursor-pointer hover:text-foreground">
+                        <button
+                            type="button"
+                            onClick={() => toggleSort("updated")}
+                            className="col-span-2 flex items-center gap-1 cursor-pointer hover:text-foreground text-left"
+                        >
                             Updated <ArrowUpDown className="h-3 w-3" />
-                        </div>
+                        </button>
                         <div className="col-span-1"></div>
                     </div>
 

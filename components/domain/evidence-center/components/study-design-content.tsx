@@ -2,6 +2,39 @@ import { cn } from "@/lib/utils"
 import { LayoutDashboard, CheckCircle2, Sparkles, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import type { WorkflowElement } from "@/lib/evidence-center/workflow-studies"
+
+const PICO_DESIGN_HINTS: Record<WorkflowElement, {
+    title: string
+    description: string
+    eligibility: string[]
+    exclusions: string[]
+}> = {
+    population: {
+        title: "Population design emphasis",
+        description: "Define who enters the cohort and why they map to decision intent.",
+        eligibility: ["Age >= 18 years", "Confirmed target diagnosis", "Continuous enrollment window"],
+        exclusions: ["Contraindication profile", "Insufficient baseline history", "Competing enrollment bias"],
+    },
+    intervention: {
+        title: "Intervention design emphasis",
+        description: "Specify exposure episodes, treatment windows, and continuation rules.",
+        eligibility: ["Index exposure identified", "Valid administration route", "Measurable persistence window"],
+        exclusions: ["Ambiguous combination therapy", "Insufficient dosing metadata", "Prior conflicting index exposure"],
+    },
+    comparator: {
+        title: "Comparator design emphasis",
+        description: "Choose clinically meaningful comparators aligned to treatment context.",
+        eligibility: ["Active comparator availability", "Aligned index timing", "Baseline overlap for matching"],
+        exclusions: ["Non-overlapping care pathways", "Sparse comparator sample", "Confounded treatment switching"],
+    },
+    outcome: {
+        title: "Outcome design emphasis",
+        description: "Pre-specify endpoint hierarchy, follow-up windows, and censoring rules.",
+        eligibility: ["Endpoint code-set completeness", "Follow-up window availability", "Event timing consistency"],
+        exclusions: ["Non-reproducible endpoint logic", "Excessive censoring risk", "Outcome ascertainment gaps"],
+    },
+}
 
 export function StudyDesignContent({
     onGenerate,
@@ -10,7 +43,8 @@ export function StudyDesignContent({
     studyDescription,
     setStudyDescription,
     nameError,
-    isGenerating
+    isGenerating,
+    selectedPicoType
 }: {
     onGenerate: () => void,
     studyName: string,
@@ -18,8 +52,11 @@ export function StudyDesignContent({
     studyDescription: string,
     setStudyDescription: (val: string) => void,
     nameError?: boolean,
-    isGenerating?: boolean
+    isGenerating?: boolean,
+    selectedPicoType: WorkflowElement
 }) {
+    const hints = PICO_DESIGN_HINTS[selectedPicoType]
+
     return (
         <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <section className="space-y-4">
@@ -30,19 +67,25 @@ export function StudyDesignContent({
                 <p className="text-muted-foreground leading-relaxed max-w-2xl text-[15px]">
                     Define the research objective and scientific hypothesis to ensure causal rigor and avoid common pitfalls like immortal time bias.
                 </p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+                    {hints.title}: {hints.description}
+                </p>
             </section>
 
-            {/* Study Identity Section */}
             <div className="p-8 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm space-y-6">
                 <div className="grid grid-cols-1 gap-6">
                     <div className="space-y-2">
-                        <label className={cn(
-                            "text-xs font-bold uppercase tracking-widest transition-colors",
-                            nameError ? "text-red-500" : "text-[#64748B]"
-                        )}>
+                        <label
+                            htmlFor="study-name"
+                            className={cn(
+                                "text-xs font-bold uppercase tracking-widest transition-colors",
+                                nameError ? "text-red-500" : "text-[#64748B]"
+                            )}
+                        >
                             Study Name {nameError && <span className="lowercase font-medium ml-2 text-red-400 opacity-80">(Required to proceed)</span>}
                         </label>
                         <Input
+                            id="study-name"
                             value={studyName}
                             onChange={(e) => setStudyName(e.target.value)}
                             placeholder="e.g., GLP-1 vs SGLT2i Cardiovascular Risk Study"
@@ -53,11 +96,12 @@ export function StudyDesignContent({
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-widest text-[#64748B]">Description</label>
+                        <label htmlFor="study-description" className="text-xs font-bold uppercase tracking-widest text-[#64748B]">Description</label>
                         <textarea
+                            id="study-description"
                             value={studyDescription}
                             onChange={(e) => setStudyDescription(e.target.value)}
-                            placeholder="Describe the research objective and scientific rationale…"
+                            placeholder="Describe the research objective and scientific rationale..."
                             className="w-full min-h-[100px] p-4 rounded-xl text-sm bg-slate-50/50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-[#8B5CF6]/20 focus:border-[#8B5CF6] transition-all outline-none"
                         />
                     </div>
@@ -82,7 +126,7 @@ export function StudyDesignContent({
                         <span className="h-5 w-5 rounded-full bg-[#EFF6FF] flex items-center justify-center text-[10px] font-bold text-[#3B82F6]">3</span>
                     </div>
                     <div className="space-y-3">
-                        {["Age ≥ 18 years", "Confirmed T2D Diagnosis", "6+ mo continuous enrollment"].map((rule, idx) => (
+                        {hints.eligibility.map((rule, idx) => (
                             <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-[#F8FAFC] border border-[#EFF6FF] text-sm font-medium text-[#475569]">
                                 <CheckCircle2 className="h-4 w-4 text-[#3B82F6]" />
                                 {rule}
@@ -98,7 +142,7 @@ export function StudyDesignContent({
                         <span className="h-5 w-5 rounded-full bg-[#FEF2F2] flex items-center justify-center text-[10px] font-bold text-[#EF4444]">3</span>
                     </div>
                     <div className="space-y-3">
-                        {["Pregnancy", "End-stage renal disease", "Active participation in RCT"].map((rule, idx) => (
+                        {hints.exclusions.map((rule, idx) => (
                             <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-[#FDF2F2] border border-[#FEE2E2] text-sm font-medium text-[#991B1B]">
                                 <div className="h-2 w-2 rounded-full bg-[#EF4444]" />
                                 {rule}
@@ -122,7 +166,7 @@ export function StudyDesignContent({
                                 <Info className="h-4 w-4 text-blue-600" />
                             </div>
                             <p className="text-sm text-[#64748B]">
-                                I suggest a **Multi-Path Scenario** for the SAP. Based on ICH E6(R2), anchoring to Section 5.1.1 would strengthen the design. I have drafted 5 protocol scenarios for your review.
+                                I suggest a multi-path scenario tuned for your selected PICO focus. The proposal can anchor endpoint definitions, bias controls, and feasibility thresholds for this design.
                             </p>
                         </div>
                         <Button
