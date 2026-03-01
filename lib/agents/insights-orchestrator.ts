@@ -21,6 +21,36 @@ export const InsightsPlatformStateSchema = z.object({
 
 export type InsightsPlatformState = z.infer<typeof InsightsPlatformStateSchema>;
 
+interface IntentStrategy {
+    execute(state: InsightsPlatformState): Promise<void>;
+}
+
+const conciergeStrategy: IntentStrategy = {
+    execute: async (state) => {
+        state.results.concierge = { status: "Searching for best-fit analytical stencils." };
+    }
+};
+
+const simulatorStrategy: IntentStrategy = {
+    execute: async (state) => {
+        state.results.simulator = { status: "Scenario simulation engine initialized." };
+    }
+};
+
+const generalStrategy: IntentStrategy = {
+    execute: async (state) => {
+        state.results.general = "Insights analysis initiated.";
+    }
+};
+
+const intentStrategies: Record<string, IntentStrategy> = {
+    'concierge': conciergeStrategy,
+    'simulator': simulatorStrategy,
+    'artist': generalStrategy,
+    'storyteller': generalStrategy,
+    'unknown': generalStrategy
+};
+
 class InsightsOrchestrator {
     private state: InsightsPlatformState;
 
@@ -58,16 +88,8 @@ class InsightsOrchestrator {
 
     private async dispatch() {
         try {
-            switch (this.state.intent) {
-                case 'concierge':
-                    this.state.results.concierge = { status: "Searching for best-fit analytical stencils." };
-                    break;
-                case 'simulator':
-                    this.state.results.simulator = { status: "Scenario simulation engine initialized." };
-                    break;
-                default:
-                    this.state.results.general = "Insights analysis initiated.";
-            }
+            const strategy = intentStrategies[this.state.intent] || generalStrategy;
+            await strategy.execute(this.state);
         } catch (e) {
             logger.error(`Insights dispatch failed: ${e}`);
         }
