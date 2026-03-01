@@ -42,6 +42,8 @@ export default function AIRegistryPage() {
         setRiskFilter,
         statusFilter,
         setStatusFilter,
+        standardsFilter,
+        setStandardsFilter,
         totalCount,
         isLoading
     } = useAIModels()
@@ -114,6 +116,16 @@ export default function AIRegistryPage() {
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                 />
                             </div>
+                            <FacetedFilter
+                                title="Data Standards"
+                                options={[
+                                    { label: "CDISC (SDTM/ADaM)", value: "cdisc" },
+                                    { label: "OMOP (RWE/FHIR)", value: "omop" },
+                                    { label: "FHIR", value: "fhir" },
+                                ]}
+                                activeValue={standardsFilter}
+                                onFilterChange={(val: string | null) => setStandardsFilter(val)}
+                            />
                             <FacetedFilter
                                 title="Risk Level"
                                 options={[

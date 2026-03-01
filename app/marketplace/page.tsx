@@ -36,10 +36,12 @@ import {
 } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
+import { useRouter } from "next/navigation"
 
 export default function MarketplacePage() {
     const searchParams = useSearchParams()
     const assetId = searchParams.get("asset")
+    const router = useRouter()
 
     const [isConciergeOpen, setIsConciergeOpen] = useState(false)
     const [selectedAssetForConcierge, setSelectedAssetForConcierge] = useState<any>(null)
@@ -117,7 +119,7 @@ export default function MarketplacePage() {
                     ))}
                 </div>
                 <div className="mt-4 pt-4 border-t border-border/40">
-                    <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70">
+                    <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70" onClick={() => router.push('/marketplace/datasets')}>
                         Explore Directory →
                     </Button>
                 </div>

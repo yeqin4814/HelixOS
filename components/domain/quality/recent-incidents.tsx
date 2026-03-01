@@ -5,14 +5,16 @@ import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { AlertCircle, Clock, Database, FileWarning, ArrowRight, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useToast } from "@/components/ui/toast"
 
 import { MOCK_INCIDENTS } from "@/lib/data/mock-quality-data"
 import { Incident } from "@/lib/types/quality"
 
 export function RecentIncidents() {
+    const { showToast } = useToast()
     const handleInvestigate = (id: string) => {
         console.log(`Investigating incident ${id}`)
-        // valid place for a toast or navigation
+        showToast({ title: "Incident Investigation", description: `Opening incident timeline and details for ${id}.`, type: "info" })
     }
 
     return (
@@ -28,7 +30,7 @@ export function RecentIncidents() {
                             Real-time alerts from data observability monitors
                         </p>
                     </div>
-                    <Button variant="ghost" size="sm" className="text-xs h-8">
+                    <Button variant="ghost" size="sm" className="text-xs h-8" onClick={() => showToast({ title: "View All Incidents", description: "Navigating to incident log...", type: "info" })}>
                         View All
                     </Button>
                 </div>

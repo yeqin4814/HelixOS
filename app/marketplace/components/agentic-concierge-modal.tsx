@@ -62,6 +62,7 @@ interface Asset {
         usability: number;
         compliance: number;
     }
+    standards?: string[]
 }
 
 const MOCK_ASSETS: Asset[] = [
@@ -81,7 +82,8 @@ const MOCK_ASSETS: Asset[] = [
             reliability: 99,
             usability: 98,
             compliance: 100
-        }
+        },
+        standards: ["CDISC", "SDTM"]
     },
     {
         id: "2",
@@ -99,7 +101,8 @@ const MOCK_ASSETS: Asset[] = [
             reliability: 94,
             usability: 96,
             compliance: 98
-        }
+        },
+        standards: ["OMOP"]
     },
     {
         id: "3",
@@ -117,7 +120,8 @@ const MOCK_ASSETS: Asset[] = [
             reliability: 91,
             usability: 93,
             compliance: 100
-        }
+        },
+        standards: ["CDISC", "ADaM"]
     },
     {
         id: "4",
@@ -153,7 +157,8 @@ const MOCK_ASSETS: Asset[] = [
             reliability: 92,
             usability: 94,
             compliance: 99
-        }
+        },
+        standards: ["OMOP"]
     },
     {
         id: "6",
@@ -291,12 +296,19 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
             ...currentReqs.flatMap(r => r.toLowerCase().split(/\W+/))
         ].filter(k => k.length > 2)
 
-        const scored = MOCK_ASSETS.map(asset => {
+        const scored = (MOCK_ASSETS as any[]).map(asset => {
             let score = 0
-            const assetContent = `${asset.name} ${asset.description} ${asset.tags.join(" ")} ${asset.region}`.toLowerCase()
+            const assetContent = `${asset.name} ${asset.description} ${asset.tags.join(" ")} ${asset.region} ${asset.standards?.join(" ") || ""}`.toLowerCase()
 
             keywords.forEach(keyword => {
-                if (assetContent.includes(keyword)) score += 10
+                if (assetContent.includes(keyword)) {
+                    // Standards matches get higher weight
+                    if (asset.standards?.some((s: string) => s.toLowerCase() === keyword)) {
+                        score += 30
+                    } else {
+                        score += 10
+                    }
+                }
             })
 
             const finalFit = Math.min(99, 70 + (score / (keywords.length || 1) * 20))

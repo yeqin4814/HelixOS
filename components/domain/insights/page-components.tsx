@@ -3,6 +3,7 @@ import React from 'react';
 import { Sparkles, LayoutGrid, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 import { FunctionalZone, Stencil } from "@/lib/insights-data";
 import { InsightResult } from "@/lib/insights-results";
 import { ZoneCard } from "./zone-card";
@@ -32,6 +33,7 @@ interface ZoneCanvasProps {
 }
 
 export function ZoneCanvas({ zones }: ZoneCanvasProps) {
+    const { showToast } = useToast()
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -41,7 +43,7 @@ export function ZoneCanvas({ zones }: ZoneCanvasProps) {
                     </h2>
                     <p className="text-xs text-slate-500">Select a zone to explore specialized analytical stencils</p>
                 </div>
-                <Button variant="outline" size="sm" className="h-8 border-slate-200 text-xs font-bold text-slate-600 gap-1.5 shadow-sm">
+                <Button variant="outline" size="sm" className="h-8 border-slate-200 text-xs font-bold text-slate-600 gap-1.5 shadow-sm" onClick={() => showToast({ title: "View All Stencils", description: "Opening full stencil directory...", type: "info" })}>
                     <LayoutGrid className="h-3.5 w-3.5" />
                     View All Stencils
                 </Button>
@@ -99,13 +101,14 @@ interface RecentDecisionsProps {
 }
 
 export function RecentDecisions({ results }: RecentDecisionsProps) {
+    const { showToast } = useToast()
     return (
         <div className="space-y-6 pb-8">
             <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
                     Recent Decisions
                 </h2>
-                <Button variant="link" className="text-emerald-600 font-bold text-xs p-0 h-auto">
+                <Button variant="link" className="text-emerald-600 font-bold text-xs p-0 h-auto" onClick={() => showToast({ title: "Decision Log", description: "Navigating to historical decisions...", type: "info" })}>
                     View Decision Log →
                 </Button>
             </div>
@@ -114,7 +117,7 @@ export function RecentDecisions({ results }: RecentDecisionsProps) {
                 {results.map((insight) => (
                     <InsightCard key={insight.id} insight={insight} />
                 ))}
-                <div className="rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center p-6 text-slate-400 hover:border-emerald-300 hover:bg-emerald-50/30 hover:text-emerald-600 transition-all cursor-pointer">
+                <div className="rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center p-6 text-slate-400 hover:border-emerald-300 hover:bg-emerald-50/30 hover:text-emerald-600 transition-all cursor-pointer" onClick={() => showToast({ title: "New Insight", description: "Select a stencil above to start.", type: "info" })}>
                     <Plus className="h-6 w-6 mb-2" />
                     <span className="text-xs font-bold">Create New Insight</span>
                 </div>

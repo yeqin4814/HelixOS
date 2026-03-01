@@ -1,3 +1,6 @@
+"use client"
+
+import React from "react"
 import { KPICard } from "@/components/domain/kpi-card"
 import { RiskHeatmap } from "@/components/domain/risk-heatmap"
 import { Activity, AlertTriangle, CheckCircle2, DollarSign } from "lucide-react"
@@ -8,10 +11,9 @@ import { UrgentActionsList } from "@/components/domain/command-center/urgent-act
 
 export default function CommandCenterPage() {
     return (
-        <div className="grid gap-4 w-full animate-in fade-in duration-700 pb-10">
-
+        <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700">
             {/* KPI Row */}
-            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
                 <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={<Activity className="h-4 w-4" />} />
                 <KPICard index={1} title="Risk Assets" value="12" trend="-3" trendUp={true} icon={<AlertTriangle className="h-4 w-4" />} />
                 <KPICard index={2} title="SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={<CheckCircle2 className="h-4 w-4" />} />
@@ -19,38 +21,38 @@ export default function CommandCenterPage() {
             </div>
 
             {/* Main Content Grid */}
-            <div className="grid gap-3 grid-cols-1 xl:grid-cols-7">
+            <div className="grid gap-6 grid-cols-1 xl:grid-cols-7 text-slate-700">
                 {/* Risk Heatmap (Left 4 cols) */}
                 <AnimatedSection
-                    delay={0.4}
+                    delay={0.1}
                     animation="fade-up"
-                    className="xl:col-span-4 h-[400px] rounded-2xl glass border-border/50 p-4 shadow-sm overflow-hidden"
+                    className="xl:col-span-4 h-[440px] rounded-3xl bg-white border border-slate-200 p-6 shadow-sm overflow-hidden"
                 >
-                    <div className="flex items-center justify-between mb-3">
-                        <h3 className="font-heading font-bold text-sm tracking-tight uppercase text-muted-foreground/60 italic">Risk Distribution Topology</h3>
-                        <div className="flex items-center gap-2 px-2 py-0.5 rounded-full bg-background/50 border text-[9px] font-bold uppercase tracking-widest text-primary">
+                    <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-heading font-black text-xs tracking-[0.2em] uppercase text-slate-400 italic">Risk Distribution Topology</h3>
+                        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[9px] font-black uppercase tracking-widest text-slate-600">
                             Visual Matrix
                         </div>
                     </div>
-                    <div className="h-full pb-8">
+                    <div className="h-full pb-10">
                         <RiskHeatmap />
                     </div>
                 </AnimatedSection>
 
                 {/* Urgent Actions (Right 3 cols) */}
                 <AnimatedSection
-                    delay={0.5}
+                    delay={0.2}
                     animation="fade-left"
-                    className="xl:col-span-3 h-[400px] rounded-2xl glass border-border/50 p-4 shadow-sm flex flex-col overflow-hidden"
+                    className="xl:col-span-3 h-[440px] rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col overflow-hidden"
                 >
                     <UrgentActionsList />
                 </AnimatedSection>
             </div>
 
             {/* Secondary Metrics Grid */}
-            <div className="grid gap-4 grid-cols-1 xl:grid-cols-7 pb-12">
+            <div className="grid gap-6 grid-cols-1 xl:grid-cols-7">
                 <AnimatedSection
-                    delay={0.7}
+                    delay={0.3}
                     animation="fade-up"
                     className="xl:col-span-3"
                 >
@@ -58,7 +60,7 @@ export default function CommandCenterPage() {
                 </AnimatedSection>
 
                 <AnimatedSection
-                    delay={0.8}
+                    delay={0.4}
                     animation="fade-up"
                     className="xl:col-span-4"
                 >
@@ -68,4 +70,3 @@ export default function CommandCenterPage() {
         </div>
     )
 }
-

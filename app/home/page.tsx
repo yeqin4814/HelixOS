@@ -186,7 +186,7 @@ export default function BusinessHomePage() {
                             <Button
                                 variant="link"
                                 size="sm"
-                                onClick={() => router.push('/mission-control')}
+                                onClick={() => router.push('/command-center?tab=mission-control')}
                                 className="text-indigo-600 p-0 h-auto font-bold text-[8px] uppercase tracking-wider hover:no-underline"
                             >
                                 Audit Full Trace →
@@ -205,7 +205,7 @@ export default function BusinessHomePage() {
                             ) : certifiedModels.map((model, i) => (
                                 <div
                                     key={i}
-                                    onClick={() => router.push('/mission-control?tab=governance')}
+                                    onClick={() => router.push('/command-center?tab=mission-control')}
                                     className="flex items-center gap-4 p-4 rounded-xl glass border border-border/50 hover:bg-slate-50 transition-colors group cursor-pointer"
                                 >
                                     <div className={cn("p-2 rounded-lg", i === 0 ? "text-indigo-600 bg-indigo-50" : "text-emerald-600 bg-emerald-50")}>

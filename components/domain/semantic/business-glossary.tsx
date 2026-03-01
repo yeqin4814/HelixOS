@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Search, Tag, User, ChevronRight, LinkIcon, Shield } from "lucide-react";
+import { BookOpen, Search, Tag, User, ChevronRight, LinkIcon, Shield, Sparkles } from "lucide-react";
 
 interface GlossaryTerm {
     id: string;
@@ -99,8 +99,8 @@ export function BusinessGlossary() {
                         <button
                             onClick={() => setDomainFilter(null)}
                             className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${!domainFilter
-                                    ? "bg-foreground text-background shadow-md"
-                                    : "text-muted-foreground hover:bg-muted/50"
+                                ? "bg-foreground text-background shadow-md"
+                                : "text-muted-foreground hover:bg-muted/50"
                                 }`}
                         >
                             All
@@ -110,8 +110,8 @@ export function BusinessGlossary() {
                                 key={d}
                                 onClick={() => setDomainFilter(domainFilter === d ? null : d)}
                                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all border ${domainFilter === d
-                                        ? DOMAIN_COLORS[d]
-                                        : "text-muted-foreground hover:bg-muted/50 border-transparent"
+                                    ? DOMAIN_COLORS[d]
+                                    : "text-muted-foreground hover:bg-muted/50 border-transparent"
                                     }`}
                             >
                                 {d}
@@ -163,6 +163,11 @@ export function BusinessGlossary() {
                                         <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${STATUS_BADGE[term.status] || ''}`}>
                                             {term.status}
                                         </span>
+                                        {(term.domain === 'Clinical' || term.domain === 'RWE') && (
+                                            <div className="bg-blue-600 text-white px-1.5 py-0.5 rounded text-[7px] font-black uppercase tracking-widest flex items-center gap-1 shadow-sm">
+                                                <Sparkles className="w-2 h-2" /> OMOP
+                                            </div>
+                                        )}
                                         <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                                     </div>
                                 </div>
@@ -209,6 +214,11 @@ export function BusinessGlossary() {
                                 <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${DOMAIN_COLORS[selectedTerm.domain] || ''}`}>
                                     {selectedTerm.domain}
                                 </span>
+                                {(selectedTerm.domain === 'Clinical' || selectedTerm.domain === 'RWE') && (
+                                    <div className="bg-blue-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest flex items-center gap-1 shadow-sm">
+                                        <Sparkles className="w-2 h-2" /> OMOP Endorsed
+                                    </div>
+                                )}
                                 <button
                                     onClick={() => setSelectedTerm(null)}
                                     className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-muted/50 transition-colors"

@@ -9,8 +9,10 @@ import { Separator } from "@/components/ui/separator"
 import { Search, Filter, Library, Trophy, BarChart3, TrendingUp } from "lucide-react"
 import { MOCK_USE_CASES, CATEGORY_METADATA } from "@/lib/marketplace/use-case-data"
 import { cn } from "@/lib/utils"
+import { useToast } from "@/components/ui/toast"
 
 export default function UseCasesPage() {
+    const { showToast } = useToast()
     const [searchQuery, setSearchQuery] = useState("")
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 
@@ -133,7 +135,7 @@ export default function UseCasesPage() {
                             <p className="text-[11px] text-slate-500 leading-relaxed italic">
                                 "Suggest or request a new analytics use case pattern extracted from your recent access requests."
                             </p>
-                            <Button size="sm" variant="outline" className="w-full text-[10px] font-bold h-8 border-slate-300">
+                            <Button size="sm" variant="outline" className="w-full text-[10px] font-bold h-8 border-slate-300" onClick={() => showToast({ title: "Propose Use Case", description: "Opening the use case pattern submission form...", type: "info" })}>
                                 Propose Use Case
                             </Button>
                         </div>
@@ -153,7 +155,7 @@ export default function UseCasesPage() {
                                 className="pl-12 h-12 rounded-2xl border-border bg-white shadow-sm focus-visible:ring-primary/20"
                             />
                         </div>
-                        <Button variant="outline" className="h-12 rounded-2xl px-6 gap-2 border-border bg-white shadow-sm hover:bg-slate-50">
+                        <Button variant="outline" className="h-12 rounded-2xl px-6 gap-2 border-border bg-white shadow-sm hover:bg-slate-50" onClick={() => showToast({ title: "Sorted", description: "Use cases sorted by aggregate volume impact.", type: "success" })}>
                             <BarChart3 className="h-4 w-4" />
                             Sort By Impact
                         </Button>

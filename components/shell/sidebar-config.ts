@@ -15,7 +15,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     { name: "Home", href: "/home", icon: Home, restricted: false, businessOnly: true, businessOrder: 0 },
     { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true, adminOnly: true },
     { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true, adminOnly: true },
-    { name: "Quality Center", href: "/quality", icon: Activity, restricted: true, hideFromOps: true },
+    { name: "Quality Hub", href: "/quality", icon: Activity, restricted: true, operationsOrder: 0 },
     { name: "EASL Center", href: "/easl-center", icon: Layers, restricted: true, adminOnly: true },
     { name: "Triage Hub", href: "/triage-hub", icon: Inbox, restricted: false, operationsOnly: true, operationsOrder: 1 },
     { name: "Data Contracts", href: "/contracts", icon: LinkIcon, restricted: false, operationsOnly: true, operationsOrder: 2 },

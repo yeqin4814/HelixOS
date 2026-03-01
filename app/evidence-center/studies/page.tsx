@@ -18,6 +18,7 @@ import {
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useToast } from "@/components/ui/toast"
 
 interface Study {
     id: string
@@ -92,6 +93,7 @@ const statusConfig = {
 
 function StudyRow({ study }: { study: Study }) {
     const { icon: StatusIcon, color, bg, label } = statusConfig[study.status]
+    const { showToast } = useToast()
 
     return (
         <div className="grid grid-cols-12 gap-4 items-center p-4 border-b border-border hover:bg-muted/30 transition-colors cursor-pointer group">
@@ -128,7 +130,7 @@ function StudyRow({ study }: { study: Study }) {
 
             {/* Actions */}
             <div className="col-span-1 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); showToast({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" }) }}>
                     <MoreHorizontal className="h-4 w-4" />
                 </Button>
             </div>

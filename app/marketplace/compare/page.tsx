@@ -11,6 +11,7 @@ import { motion } from "framer-motion"
 import { FileDown, Sparkles, Layers } from "lucide-react"
 import { ComparisonSourceSchema } from "@/lib/validations/marketplace"
 import { PageHeader } from "@/components/ui/page-header"
+import { useToast } from "@/components/ui/toast"
 import {
     Select,
     SelectContent,
@@ -24,6 +25,7 @@ import {
  * Orchestrates components by injecting dependencies (config, sources).
  */
 export default function DataComparisonPage() {
+    const { showToast } = useToast()
     const [selectedUseCase, setSelectedUseCase] = useState("General")
     const [isDataValid, setIsDataValid] = useState(true)
 
@@ -123,11 +125,11 @@ export default function DataComparisonPage() {
                                     &quot;Fit-for-Purpose&quot; scores are dynamically calculated by the Governance AI Agent based on metadata completeness, historical validation samples, and coverage analysis.
                                 </p>
                                 <div className="flex gap-4">
-                                    <Button variant="outline" className="shadow-sm gap-2">
+                                    <Button variant="outline" className="shadow-sm gap-2" onClick={() => showToast({ title: "Export Started", description: "Generating comparison PDF...", type: "info" })}>
                                         <FileDown className="h-4 w-4" />
                                         Export Comparison PDF
                                     </Button>
-                                    <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2">
+                                    <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2" onClick={() => showToast({ title: "Access Requested", description: "Your request for the selected sources has been submitted.", type: "success" })}>
                                         <Sparkles className="h-4 w-4" />
                                         Request Access for Selection
                                     </Button>

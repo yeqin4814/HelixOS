@@ -152,6 +152,45 @@
             "priority": 2,
             "passes": true,
             "notes": "Chat interface hardening and suggested actions implemented."
+        },
+        {
+            "id": "US-013",
+            "title": "Unified Command Center Navigation",
+            "description": "As a Management User, I want a single entry point for all governance and operational tasks, organized by functional tabs.",
+            "acceptanceCriteria": [
+                "layout.tsx includes tabs: Overview, Mission Control, Quality, Requests, Issues, Scorecard.",
+                "Active state correctly reflects the current route.",
+                "Navigation is responsive and uses premium icons (BrainCircuit, LayoutDashboard, etc.)."
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Command Center layout updated with new tab structure. Verified with browser subagent."
+        },
+        {
+            "id": "US-014",
+            "title": "Mission Control & Fleet Overwatch Merger",
+            "description": "As an Operations Lead, I want a consolidated 'Mission Control' view that combines orchestration with granular fleet monitoring.",
+            "acceptanceCriteria": [
+                "MissionControlPanel displays the Intent Bar and Digital Twin in the 'Control' view.",
+                "FLEET sub-tab displays high-density agent cards with latency/throughput metrics.",
+                "Real-time 'Neural Log Ingest' feed is visible at the bottom of the Fleet view."
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Integrated Fleet Overwatch into Mission Control panel. Hardened with SOLID SRP decomposition into sub-components."
+        },
+        {
+            "id": "US-015",
+            "title": "Route Decoupling & Cleanup",
+            "description": "As a developer, I want a clean route structure without legacy or redundant pages.",
+            "acceptanceCriteria": [
+                "Legacy /command-center/agent-control and /mission-control directories are removed.",
+                "Redundant tab switchers inside page.tsx are gone.",
+                "Deep links from other modules correctly route to /command-center/mission-control."
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": "Route structured cleaned, legacy pages removed, and verified via browser navigation."
         }
     ]
 }

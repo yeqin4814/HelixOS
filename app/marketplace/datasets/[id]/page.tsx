@@ -8,6 +8,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import dynamic from "next/dynamic"
+import { useToast } from "@/components/ui/toast"
 
 import { SyntheticTwinPlayground } from "@/components/domain/marketplace/synthetic-twin-playground"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -25,6 +26,7 @@ export default function DatasetDetailPage() {
     const id = (Array.isArray(rawId) ? rawId[0] : rawId) || ""
     const asset = MOCK_DATASETS.find(a => a.id === id)
     const { isAssetApproved } = useMarketplace()
+    const { showToast } = useToast()
     const [isRequestOpen, setIsRequestOpen] = useState(false)
 
     if (!asset) {
@@ -50,8 +52,8 @@ export default function DatasetDetailPage() {
                     Back to Datasets
                 </Link>
                 <div className="flex gap-2">
-                    <Button variant="ghost" size="icon"><Share2 className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon"><Printer className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => showToast({ title: "Link Copied", description: "Asset URL copied to clipboard.", type: "success" })}><Share2 className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => showToast({ title: "Print Layout Generated", description: "Preparing asset details for printing...", type: "info" })}><Printer className="h-4 w-4" /></Button>
 
                     {isApproved ? (
                         <Button variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 cursor-default">

@@ -135,18 +135,18 @@ export default function EvidenceCenterPage() {
                                 </div>
 
                                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                                    <PicoCard icon={Users} title="Population" description="Oncology MM Cohort" color="blue-500" />
-                                    <PicoCard icon={Pill} title="Intervention" description="Daratumumab + SoC" color="emerald-500" />
-                                    <PicoCard icon={Target} title="Comparator" description="Standard of Care" color="amber-500" />
-                                    <PicoCard icon={Activity} title="Outcome" description="PFS / OS" color="purple-500" />
+                                    <PicoCard icon={Users} title="Population" description="Oncology MM Cohort" color="blue-500" standards={["OMOP", "RxNorm"]} />
+                                    <PicoCard icon={Pill} title="Intervention" description="Daratumumab + SoC" color="emerald-500" standards={["RxNorm", "NDC"]} />
+                                    <PicoCard icon={Target} title="Comparator" description="Standard of Care" color="amber-500" standards={["RxNorm"]} />
+                                    <PicoCard icon={Activity} title="Outcome" description="PFS / OS" color="purple-500" standards={["SDTM", "ADaM"]} />
                                 </div>
 
                                 <div className="pt-8 space-y-4">
                                     <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Recent Evidence Generation</h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        <StudyCard title="GLP-1 Comparative Effectiveness" status="active" phase="Analysis" updated="2h ago" />
-                                        <StudyCard title="Synthea: Prediabetes Comorbidity RWE" status="active" phase="EASL Logic Applied" updated="Just now" />
-                                        <StudyCard title="Multiple Myeloma LoT Analysis" status="review" phase="Peer Review" updated="1d ago" />
+                                        <StudyCard title="GLP-1 Comparative Effectiveness" status="active" phase="Analysis" updated="2h ago" standards={["OMOP"]} />
+                                        <StudyCard title="Synthea: Prediabetes Comorbidity RWE" status="active" phase="EASL Logic Applied" updated="Just now" standards={["OMOP", "FHIR"]} />
+                                        <StudyCard title="Multiple Myeloma LoT Analysis" status="review" phase="Peer Review" updated="1d ago" standards={["CDISC", "SDTM"]} />
                                     </div>
                                 </div>
                             </div>
@@ -178,7 +178,24 @@ export default function EvidenceCenterPage() {
                                                 >
                                                     <div className="flex justify-between items-start">
                                                         <div>
-                                                            <div className="text-sm font-bold group-hover:text-primary transition-colors">{ds.name}</div>
+                                                            <div className="flex items-center gap-2">
+                                                                <div className="text-sm font-bold group-hover:text-primary transition-colors">{ds.name}</div>
+                                                                {ds.standards && ds.standards.length > 0 && (
+                                                                    <div className="flex gap-1">
+                                                                        {ds.standards.map((s, idx) => (
+                                                                            <span key={idx} className={cn(
+                                                                                "flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-tighter",
+                                                                                ["CDISC", "SDTM", "ADaM"].includes(s)
+                                                                                    ? "bg-amber-500/10 text-amber-600 border border-amber-500/20"
+                                                                                    : "bg-indigo-500/10 text-indigo-600 border border-indigo-500/20"
+                                                                            )}>
+                                                                                {["CDISC", "SDTM", "ADaM"].includes(s) && <Sparkles className="h-2 w-2" />}
+                                                                                {s}
+                                                                            </span>
+                                                                        ))}
+                                                                    </div>
+                                                                )}
+                                                            </div>
                                                             <p className="text-xs text-muted-foreground mt-1">{ds.description}</p>
                                                             {ds.name.includes("Synthea") && (
                                                                 <div className="flex items-center gap-2 mt-2">
@@ -188,7 +205,7 @@ export default function EvidenceCenterPage() {
                                                                     <span
                                                                         onClick={(e) => {
                                                                             e.stopPropagation();
-                                                                            router.push('/mission-control?tab=governance');
+                                                                            router.push('/command-center?tab=mission-control');
                                                                         }}
                                                                         className="text-[8px] font-bold text-slate-400 font-mono hover:text-indigo-500"
                                                                     >

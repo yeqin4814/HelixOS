@@ -1,7 +1,8 @@
 import { memo } from "react"
 import { Badge } from "@/components/ui/badge"
-import { ShieldCheck, Clock, Database } from "lucide-react"
+import { ShieldCheck, Clock, Database, Sparkles } from "lucide-react"
 import { AssetActions } from "@/components/domain/asset-actions"
+import { cn } from "@/lib/utils"
 
 interface AssetCardProps {
     id: string
@@ -13,6 +14,7 @@ interface AssetCardProps {
     freshness: string
     owner: string
     tier: "Gold" | "Silver" | "Bronze"
+    standards?: string[]
 }
 
 export const AssetCard = memo(function AssetCard({ asset }: { asset: AssetCardProps }) {
@@ -22,34 +24,54 @@ export const AssetCard = memo(function AssetCard({ asset }: { asset: AssetCardPr
         return "destructive"
     }
 
+    const isRegulatoryStandard = (standard: string) =>
+        ['CDISC', 'SDTM', 'ADaM', 'OMOP'].includes(standard.toUpperCase())
+
     return (
         <>
-            <div className="group relative rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:shadow-md hover:border-primary/50 flex flex-col h-full">
-                <div className="flex items-start justify-between">
+            <div className="group relative rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:shadow-md hover:border-primary/50 flex flex-col h-full overflow-hidden">
+                <div className="flex items-start justify-between relative z-10">
                     <div className="flex items-center gap-2">
                         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                             <Database className="h-4 w-4" />
                         </span>
                         <div>
-                            <h3 className="font-semibold text-card-foreground group-hover:text-primary transition-colors">{asset.title}</h3>
+                            <h3 className="font-semibold text-card-foreground group-hover:text-primary transition-colors line-clamp-1">{asset.title}</h3>
                             <p className="text-xs text-muted-foreground">{asset.domain} • {asset.owner}</p>
                         </div>
                     </div>
                     <div className="flex flex-col items-end gap-1">
-                        <Badge variant={getBadgeVariant(asset.trustScore)} className="rounded-full">
+                        <Badge variant={getBadgeVariant(asset.trustScore)} className="rounded-full text-[10px] h-5 px-2">
                             DTI: {asset.trustScore}
                         </Badge>
-                        <span className="text-[10px] text-muted-foreground border border-border rounded-md px-1.5 py-0.5 bg-background">
+                        <span className="text-[9px] font-bold uppercase tracking-tighter text-muted-foreground border border-border rounded-md px-1.5 py-0.5 bg-background shadow-sm">
                             {asset.tier}
                         </span>
                     </div>
                 </div>
 
-                <p className="mt-3 text-sm text-muted-foreground line-clamp-2 flex-grow">
+                <div className="mt-4 flex flex-wrap gap-1.5 relative z-10">
+                    {asset.standards?.map((std, i) => (
+                        <div
+                            key={i}
+                            className={cn(
+                                "flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-widest shadow-sm",
+                                isRegulatoryStandard(std)
+                                    ? "bg-slate-900 text-white border border-slate-700"
+                                    : "bg-blue-50 text-blue-700 border border-blue-100"
+                            )}
+                        >
+                            {isRegulatoryStandard(std) && <Sparkles className="h-2 w-2 text-blue-400" />}
+                            {std}
+                        </div>
+                    ))}
+                </div>
+
+                <p className="mt-4 text-xs text-muted-foreground line-clamp-2 flex-grow leading-relaxed relative z-10">
                     {asset.description}
                 </p>
 
-                <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between gap-2 text-xs text-muted-foreground whitespace-nowrap">
+                <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between gap-2 text-[10px] text-muted-foreground whitespace-nowrap relative z-10">
                     <div className="flex items-center gap-3 overflow-hidden">
                         <div className="flex items-center gap-1" title="Security Policy Check">
                             <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />

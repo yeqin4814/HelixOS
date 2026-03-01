@@ -6,6 +6,7 @@ export function useAIModels() {
     const [searchQuery, setSearchQuery] = useState("")
     const [riskFilter, setRiskFilter] = useState<string | null>(null)
     const [statusFilter, setStatusFilter] = useState<string | null>(null)
+    const [standardsFilter, setStandardsFilter] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState<Error | null>(null)
 
@@ -22,14 +23,16 @@ export function useAIModels() {
         return MOCK_MODELS.filter((model) => {
             const matchesSearch = model.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 model.purpose.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                model.id.toLowerCase().includes(searchQuery.toLowerCase())
+                model.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (model.standards && model.standards.some((s: string) => s.toLowerCase().includes(searchQuery.toLowerCase())))
 
             const matchesRisk = !riskFilter || model.riskLevel.toLowerCase() === riskFilter.toLowerCase()
             const matchesStatus = !statusFilter || model.status.toLowerCase() === statusFilter.toLowerCase()
+            const matchesStandards = !standardsFilter || (model.standards && model.standards.some((s: string) => s.toLowerCase() === standardsFilter.toLowerCase()))
 
-            return matchesSearch && matchesRisk && matchesStatus
+            return matchesSearch && matchesRisk && matchesStatus && matchesStandards
         })
-    }, [searchQuery, riskFilter, statusFilter, isLoading])
+    }, [searchQuery, riskFilter, statusFilter, standardsFilter, isLoading])
 
     return {
         models: filteredModels,
@@ -39,6 +42,8 @@ export function useAIModels() {
         setRiskFilter,
         statusFilter,
         setStatusFilter,
+        standardsFilter,
+        setStandardsFilter,
         totalCount: MOCK_MODELS.length,
         isLoading,
         error

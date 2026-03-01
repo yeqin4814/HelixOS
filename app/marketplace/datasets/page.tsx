@@ -19,10 +19,23 @@ export default function DatasetsPage() {
     const router = useRouter()
     const { isAssetApproved, userRole } = useMarketplace()
     const [showMyAccessOnly, setShowMyAccessOnly] = useState(false)
+    const [domainFilter, setDomainFilter] = useState<string | null>(null)
+    const [tierFilter, setTierFilter] = useState<string | null>(null)
+    const [standardsFilter, setStandardsFilter] = useState<string | null>(null)
+    const [searchQuery, setSearchQuery] = useState("")
 
-    const filteredDatasets = MOCK_DATASETS.filter(d =>
-        !showMyAccessOnly || isAssetApproved(d.id)
-    )
+    const filteredDatasets = MOCK_DATASETS.filter(d => {
+        const matchesAccess = !showMyAccessOnly || isAssetApproved(d.id)
+        const matchesDomain = !domainFilter || d.domain.toLowerCase() === domainFilter.toLowerCase()
+        const matchesTier = !tierFilter || d.tier.toLowerCase() === tierFilter.toLowerCase()
+        const matchesStandards = !standardsFilter || d.standards?.some(s => s.toLowerCase() === standardsFilter.toLowerCase())
+        const matchesSearch = !searchQuery ||
+            d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            d.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            d.standards?.some(s => s.toLowerCase().includes(searchQuery.toLowerCase()))
+
+        return matchesAccess && matchesDomain && matchesTier && matchesStandards && matchesSearch
+    })
 
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
@@ -68,6 +81,8 @@ export default function DatasetsPage() {
                         <Separator />
                         <FacetedFilter
                             title="Domain"
+                            activeValue={domainFilter}
+                            onFilterChange={setDomainFilter}
                             options={[
                                 { label: "Clinical", value: "clinical", count: 12 },
                                 { label: "Commercial", value: "commercial", count: 8 },
@@ -77,20 +92,24 @@ export default function DatasetsPage() {
                         />
                         <Separator />
                         <FacetedFilter
-                            title="Tier"
+                            title="Standards"
+                            activeValue={standardsFilter}
+                            onFilterChange={setStandardsFilter}
                             options={[
-                                { label: "Gold", value: "gold", count: 12 },
-                                { label: "Silver", value: "silver", count: 14 },
-                                { label: "Bronze", value: "bronze", count: 8 },
+                                { label: "CDISC (SDTM/ADaM)", value: "cdisc", count: 5 },
+                                { label: "OMOP (RWE)", value: "omop", count: 3 },
+                                { label: "Controlled Terminology", value: "controlled terminology", count: 2 },
                             ]}
                         />
                         <Separator />
                         <FacetedFilter
-                            title="Freshness"
+                            title="Tier"
+                            activeValue={tierFilter}
+                            onFilterChange={setTierFilter}
                             options={[
-                                { label: "Real-time", value: "realtime", count: 3 },
-                                { label: "Daily", value: "daily", count: 45 },
-                                { label: "Weekly", value: "weekly", count: 12 },
+                                { label: "Gold", value: "gold", count: 12 },
+                                { label: "Silver", value: "silver", count: 14 },
+                                { label: "Bronze", value: "bronze", count: 8 },
                             ]}
                         />
                     </div>
@@ -100,7 +119,12 @@ export default function DatasetsPage() {
                 <div className="flex-1 overflow-y-auto">
                     <div className="mb-6 relative">
                         <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder="Search within datasets…" className="pl-10 h-10" />
+                        <Input
+                            placeholder="Search within datasets (e.g. CDISC, OMOP)..."
+                            className="pl-10 h-10"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">

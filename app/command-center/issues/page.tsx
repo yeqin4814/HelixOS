@@ -1,34 +1,57 @@
 "use client"
 
-import React from "react"
+import React, { useState, useEffect } from "react"
+import Link from "next/link"
 import { KPICard } from "@/components/domain/kpi-card"
-import { AlertCircle, AlertTriangle, MessageSquare, CornerUpRight } from "lucide-react"
+import { AlertCircle, AlertTriangle, MessageSquare, CornerUpRight, Bell } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
+import { Button } from "@/components/ui/button"
+import { useToast } from "@/components/ui/toast"
 
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { MOCK_INCIDENTS } from "@/lib/data/mock-incidents"
+import { Incident } from "@/lib/types/incident"
 
 export default function IssuesPage() {
-    const { issues } = useMarketplace()
+    const { showToast } = useToast()
+    const [incidents, setIncidents] = useState<Incident[]>(MOCK_INCIDENTS)
+    const [isDispatching, setIsDispatching] = useState(false)
 
-    // Calculate KPIs dynamically
-    const openIssues = issues.filter(i => i.status !== "Resolved").length
-    const criticalIssues = issues.filter(i => i.sev === "Sev1").length
+    // Calculate Dynamic KPIs
+    const openTotal = incidents.filter(i => i.status !== "Resolved").length
+    const sev1Count = incidents.filter(i => i.severity === "Sev1").length
+    const avgProgress = Math.round(incidents.reduce((sum, i) => sum + i.remediationProgress, 0) / incidents.length)
+
+    // Most recent Sev1 for the SWAT banner
+    const activeSev1 = incidents.find(i => i.severity === "Sev1" && i.status !== "Resolved")
+
+    const handleDispatchAlerts = () => {
+        setIsDispatching(true)
+        setTimeout(() => {
+            setIsDispatching(false)
+            showToast({
+                title: "Alerts Dispatched",
+                description: `SMS and Slack notifications sent to ${activeSev1?.domain} compliance stewards.`,
+                type: "success"
+            })
+        }, 1500)
+    }
+
     return (
         <div className="flex flex-col gap-8">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <KPICard
                     title="Sev1 Incidents"
-                    value={criticalIssues.toString()}
+                    value={sev1Count.toString()}
                     trend="-1"
                     trendUp={true}
                     icon={<AlertCircle className="h-4 w-4" />}
-                    className="border-destructive/20 bg-destructive/5 text-destructive"
+                    className="border-destructive/20 bg-destructive/5 text-destructive font-bold"
                 />
                 <KPICard
                     title="Open Issues"
-                    value={openIssues.toString()}
+                    value={openTotal.toString()}
                     trend="+3"
                     trendUp={false}
                     icon={<AlertTriangle className="h-4 w-4" />}
@@ -42,7 +65,7 @@ export default function IssuesPage() {
                 />
                 <KPICard
                     title="Remediation Rate"
-                    value="98%"
+                    value={`${avgProgress}%`}
                     trend="+2%"
                     trendUp={true}
                     icon={<MessageSquare className="h-4 w-4" />}
@@ -58,7 +81,7 @@ export default function IssuesPage() {
                 </div>
 
                 <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
-                    <table className="w-full text-sm">
+                    <table className="w-full text-sm text-slate-300">
                         <thead className="bg-muted/50 border-b">
                             <tr>
                                 <th className="text-left p-4 font-medium">Incident</th>
@@ -69,28 +92,36 @@ export default function IssuesPage() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
-                            {issues.map((issue) => (
-                                <tr key={issue.id} className="hover:bg-muted/30 transition-colors group">
+                            {incidents.map((incident) => (
+                                <tr key={incident.id} className="hover:bg-muted/10 transition-colors group">
                                     <td className="p-4">
                                         <div className="flex flex-col">
-                                            <span className="font-medium group-hover:text-primary transition-colors">{issue.title}</span>
-                                            <span className="text-xs text-muted-foreground">{issue.id} • {issue.time}</span>
+                                            <span className="font-semibold text-slate-200 group-hover:text-primary transition-colors">{incident.title}</span>
+                                            <span className="text-[10px] text-muted-foreground font-mono">{incident.id} • {new Date(incident.detectedAt).toLocaleTimeString()}</span>
                                         </div>
                                     </td>
                                     <td className="p-4">
-                                        <Badge variant={issue.sev === "Sev1" ? "destructive" : issue.sev === "Sev2" ? "default" : "secondary"}>
-                                            {issue.sev}
+                                        <Badge variant={incident.severity === "Sev1" ? "destructive" : incident.severity === "Sev2" ? "default" : "secondary"} className="text-[10px] font-bold">
+                                            {incident.severity}
                                         </Badge>
                                     </td>
-                                    <td className="p-4">{issue.domain}</td>
+                                    <td className="p-4 text-xs">{incident.domain}</td>
                                     <td className="p-4">
-                                        <div className="flex items-center gap-2">
-                                            <div className={cn("h-1.5 w-1.5 rounded-full", issue.status === "Active" ? "bg-red-500 animate-pulse" : "bg-orange-500")} />
-                                            {issue.status}
+                                        <div className="flex items-center gap-2 text-xs">
+                                            <div className={cn("h-1.5 w-1.5 rounded-full",
+                                                incident.status === "Active" ? "bg-red-500 animate-pulse" :
+                                                    incident.status === "Investigating" ? "bg-orange-500" : "bg-emerald-500")} />
+                                            {incident.status}
                                         </div>
                                     </td>
                                     <td className="p-4">
-                                        <button className="text-xs text-primary underline-offset-4 hover:underline">View Lineage</button>
+                                        <Link
+                                            href={`/command-center/lineage?incidentId=${incident.id}`}
+                                            className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
+                                        >
+                                            View Lineage
+                                            <CornerUpRight className="h-3 w-3" />
+                                        </Link>
                                     </td>
                                 </tr>
                             ))}
@@ -98,21 +129,41 @@ export default function IssuesPage() {
                     </table>
                 </div>
 
-                <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-6 shadow-sm animate-in fade-in slide-in-from-right-4 duration-700">
-                    <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive text-destructive-foreground">
-                            <AlertCircle className="h-6 w-6" />
-                        </div>
-                        <div className="flex-1">
-                            <h3 className="font-bold text-destructive">SWAT Incident: INC-901</h3>
-                            <p className="text-sm text-destructive/80">Automated SMS alerts dispatched to PHI compliance stewards.</p>
-                            <div className="mt-3 flex items-center gap-4">
-                                <Progress value={35} className="h-2 flex-1" />
-                                <span className="text-xs font-medium text-destructive">Resolution: 35%</span>
+                {activeSev1 && (
+                    <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-6 shadow-lg shadow-destructive/5 animate-in fade-in slide-in-from-right-4 duration-700">
+                        <div className="flex items-start gap-4">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg shadow-destructive/20 shrink-0">
+                                <AlertCircle className="h-6 w-6" />
+                            </div>
+                            <div className="flex-1">
+                                <div className="flex items-center justify-between mb-2">
+                                    <div>
+                                        <h3 className="font-bold text-destructive flex items-center gap-2 lowercase tracking-tight">
+                                            <span className="uppercase">SWAT Incident:</span> {activeSev1.id}
+                                        </h3>
+                                        <p className="text-xs text-destructive/80 font-medium">{activeSev1.title}</p>
+                                    </div>
+                                    <Button
+                                        size="sm"
+                                        className="h-8 bg-destructive hover:bg-destructive/90 text-destructive-foreground text-[10px] font-extrabold uppercase gap-1.5"
+                                        onClick={handleDispatchAlerts}
+                                        disabled={isDispatching}
+                                    >
+                                        <Bell className={cn("h-3 w-3", isDispatching && "animate-bounce")} />
+                                        {isDispatching ? "Dispatching..." : "Dispatch Alerts"}
+                                    </Button>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <div className="flex items-center justify-between text-[10px] font-bold uppercase text-destructive/60">
+                                        <span>Remediation Lifecycle</span>
+                                        <span>{activeSev1.remediationProgress}% Complete</span>
+                                    </div>
+                                    <Progress value={activeSev1.remediationProgress} className="h-1.5 bg-destructive/10" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                )}
             </div>
         </div>
     )

@@ -4,6 +4,7 @@ import { VendorCard } from "@/components/domain/marketplace/vendor-card"
 import { Input } from "@/components/ui/input"
 import { Search, Filter, Building2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useToast } from "@/components/ui/toast"
 import { PageHeader } from "@/components/ui/page-header"
 
 const MOCK_VENDORS = [
@@ -106,6 +107,7 @@ const MOCK_VENDORS = [
 ]
 
 export default function VendorsPage() {
+    const { showToast } = useToast()
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
             {/* Header */}
@@ -140,7 +142,7 @@ export default function VendorsPage() {
                         Request a new vendor onboarding or data source evaluation through the Data Concierge.
                     </p>
                 </div>
-                <Button variant="secondary">Request New Vendor</Button>
+                <Button variant="secondary" onClick={() => showToast({ title: "Vendor Onboarding", description: "Navigating to Legal/Procurement concierge...", type: "info" })}>Request New Vendor</Button>
             </div>
         </div>
     )

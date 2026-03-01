@@ -14,7 +14,8 @@ export const MOCK_MODELS: AIModel[] = [
         liveAssets: [
             { id: "ast-001", name: "Oncology EHR Stream", type: "Source", status: "Active", lastAccessed: "2m ago" },
             { id: "ast-002", name: "Patient Matching API", type: "Output", status: "Active", lastAccessed: "1m ago" }
-        ]
+        ],
+        standards: ["CDISC", "SDTM"]
     },
     {
         id: "AI-002",
@@ -28,7 +29,8 @@ export const MOCK_MODELS: AIModel[] = [
         trainingData: "FDA FAERS, Social Media Feed",
         liveAssets: [
             { id: "ast-003", name: "Safety Signal Buffer", type: "Source", status: "Active", lastAccessed: "5m ago" }
-        ]
+        ],
+        standards: ["OMOP", "FHIR"]
     },
     {
         id: "AI-003",
@@ -39,7 +41,8 @@ export const MOCK_MODELS: AIModel[] = [
         status: "Development",
         driftScore: 3.2,
         complianceStatus: "Review Needed",
-        trainingData: "ChEMBL v33, PDB structures"
+        trainingData: "ChEMBL v33, PDB structures",
+        standards: ["CDISC"]
     },
     {
         id: "AI-004",
@@ -75,7 +78,8 @@ export const MOCK_MODELS: AIModel[] = [
         status: "Production",
         driftScore: 0.2,
         complianceStatus: "Compliant",
-        trainingData: "Internal Knowledge Base"
+        trainingData: "Internal Knowledge Base",
+        standards: ["FHIR"]
     },
     {
         id: "AI-007",

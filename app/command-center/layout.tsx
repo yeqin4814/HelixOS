@@ -13,7 +13,8 @@ import {
     ClipboardList,
     Bot,
     GitBranch,
-    Info
+    Info,
+    BrainCircuit
 } from "lucide-react"
 
 import { PersonaGuard } from "@/components/shell/persona-guard"
@@ -52,7 +53,7 @@ export default function CommandCenterLayout({
 
     const navItems = [
         { name: "Overview", href: "/command-center", icon: LayoutDashboard },
-        { name: "Quality", href: "/command-center/quality", icon: CheckCircle2, badge: 3, status: "warning" as const },
+        { name: "Mission Control", href: "/command-center/mission-control", icon: BrainCircuit, badge: 4, status: "warning" as const },
         {
             name: "Requests",
             href: "/command-center/requests",
@@ -64,7 +65,6 @@ export default function CommandCenterLayout({
         },
         { name: "Issues", href: "/command-center/issues", icon: AlertTriangle, badge: openIssues, status: criticalIssuesCount > 0 ? ("critical" as const) : undefined },
         { name: "Scorecard", href: "/command-center/scorecard", icon: BarChart3 },
-        { name: "Agent Panel", href: "/command-center/agent-control", icon: Bot, badge: 4, status: "warning" as const },
     ]
 
     return (

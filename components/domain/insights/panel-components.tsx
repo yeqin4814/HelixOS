@@ -2,6 +2,7 @@
 import React from 'react';
 import { Send, ListFilter, CheckCircle2, FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -78,6 +79,7 @@ interface ConciergeFooterProps {
 }
 
 export function ConciergeFooter({ isDone, isProcessing, onRun, onReset }: ConciergeFooterProps) {
+    const { showToast } = useToast()
     return (
         <div className="p-4 border-t border-slate-100 bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
             {isDone ? (
@@ -87,7 +89,7 @@ export function ConciergeFooter({ isDone, isProcessing, onRun, onReset }: Concie
                         Actionable Insights Ready
                     </div>
                     <div className="grid grid-cols-2 gap-2">
-                        <Button variant="outline" size="sm" className="h-9 border-slate-200 text-xs font-bold text-slate-700">
+                        <Button variant="outline" size="sm" className="h-9 border-slate-200 text-xs font-bold text-slate-700" onClick={() => showToast({ title: "Briefing Generated", description: "Downloading executive summary PDF...", type: "info" })}>
                             <FileDown className="h-3.5 w-3.5 mr-1.5" />
                             Briefing
                         </Button>

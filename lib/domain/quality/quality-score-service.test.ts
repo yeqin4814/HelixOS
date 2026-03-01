@@ -4,22 +4,23 @@ import {
     getQualityScores,
     calculateAggregateScore,
 } from "./quality-score-service";
+import { QualityScoreValue } from "../shared/value-objects";
 
 describe("Quality Score Domain Service", () => {
     describe("classifyQualityStatus", () => {
         it("classifies scores >= 90 as healthy", () => {
-            expect(classifyQualityStatus(90)).toBe("healthy");
-            expect(classifyQualityStatus(100)).toBe("healthy");
+            expect(classifyQualityStatus(QualityScoreValue.from(90))).toBe("healthy");
+            expect(classifyQualityStatus(QualityScoreValue.from(100))).toBe("healthy");
         });
 
         it("classifies scores 70-89 as warning", () => {
-            expect(classifyQualityStatus(70)).toBe("warning");
-            expect(classifyQualityStatus(89)).toBe("warning");
+            expect(classifyQualityStatus(QualityScoreValue.from(70))).toBe("warning");
+            expect(classifyQualityStatus(QualityScoreValue.from(89))).toBe("warning");
         });
 
         it("classifies scores < 70 as critical", () => {
-            expect(classifyQualityStatus(69)).toBe("critical");
-            expect(classifyQualityStatus(0)).toBe("critical");
+            expect(classifyQualityStatus(QualityScoreValue.from(69))).toBe("critical");
+            expect(classifyQualityStatus(QualityScoreValue.from(0))).toBe("critical");
         });
     });
 
@@ -29,7 +30,7 @@ describe("Quality Score Domain Service", () => {
             expect(scores.length).toBeGreaterThan(0);
             scores.forEach(s => {
                 expect(s).toHaveProperty("assetId");
-                expect(s).toHaveProperty("score");
+                expect(s).toHaveProperty("scoreValue");
                 expect(s).toHaveProperty("status");
             });
         });
@@ -37,7 +38,7 @@ describe("Quality Score Domain Service", () => {
         it("generates consistent statuses from scores", () => {
             const scores = getQualityScores();
             scores.forEach(s => {
-                expect(s.status).toBe(classifyQualityStatus(s.score));
+                expect(s.status).toBe(classifyQualityStatus(s.scoreValue));
             });
         });
     });

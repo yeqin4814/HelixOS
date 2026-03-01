@@ -101,11 +101,13 @@ A high-contrast "Ops Mode" dashboard for leadership.
 - **Risk Heatmap**: Global view of data risk across Clinical, Commercial, and R&D domains.
 - **Policy Score Card**: Real-time tracking of compliance coverage and adoption.
 - **Value Realization**: Quantified commercial impact of data initiatives.
+- **Agent Fleet Overview**: Real-time telemetry, mission queuing, and performance metrics for the orchestrated multi-agent network.
 
 #### B. Data Marketplace
 A consumer-grade shopping experience for data assets.
 - **Faceted Search**: Discovery across Datasets, Products, and AI Models.
-- **Dynamic Asset Views**: Rich, metadata-driven pages with automated lineage and quality scores.
+- **Dynamic Asset Views**: Rich, metadata-driven pages with automated lineage (Lifecycle Inventory & Graph Navigator) and quality scores.
+- **AI Concierge Support**: Intelligent, contextual assistance for data discovery and access mirroring enterprise workflows.
 
 #### C. AI Registry
 A dedicated registry for governing AI models and their lifecycle.
@@ -116,6 +118,7 @@ A dedicated registry for governing AI models and their lifecycle.
 #### D. Quality Center
 - **Automated Observability**: Continuous monitoring of pipelines and CDEs.
 - **Trust Scores**: "Certified" asset indicators based on real-time validation rules.
+- **Agentic DQM**: Advanced Data Quality Management driven by semantic triggers and autonomous issue diagnosis.
 
 #### E. Policy Center ("The Governance Library")
 - **Policy-as-Code**: Translates natural language policies into executable technical rules.
@@ -124,6 +127,7 @@ A dedicated registry for governing AI models and their lifecycle.
 #### F. Evidence Center
 - **Study Design Layer**: Cognitive anchoring for GMP-compliant protocols and Target Trial Emulation (TTE).
 - **Analytics Execution**: Automated causal methods (IPTW/PSM) and double programming reconciliation.
+- **Regulatory Stress-Testing**: Simulation modules for proactively identifying evidence gaps and sample attrition before submission.
 - **Clean Room Governance**: Prespecification firewalls and immutable audit trails for regulatory readiness.
 
 ## Business Value

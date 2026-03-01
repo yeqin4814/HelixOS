@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/components/ui/toast";
 import { SemanticGraph } from "@/components/domain/agentic-dqm/semantic-graph";
 import { MetadataCatalog } from "@/components/domain/agentic-dqm/metadata-catalog";
 import { BusinessGlossary } from "@/components/domain/semantic/business-glossary";
 import { DataQualityDashboard } from "@/components/domain/semantic/data-quality-dashboard";
+import { StandardsHealthSidebar } from "@/components/domain/semantic/standards-health-sidebar";
 import { Button } from "@/components/ui/button";
 import { Share2, Layers, Database, BookOpen, ShieldCheck } from "lucide-react";
 import { AnimatedSection } from "@/components/ui/animated-section";
 
 type ViewMode = 'GRAPH' | 'METADATA' | 'GLOSSARY' | 'QUALITY';
 
-const TABS: { id: ViewMode; label: string; icon: typeof Layers }[] = [
+const TABS: { id: ViewMode; label: string; icon: any }[] = [
     { id: 'GRAPH', label: 'Knowledge Graph', icon: Layers },
     { id: 'METADATA', label: 'Metadata Blueprint', icon: Database },
     { id: 'GLOSSARY', label: 'Business Glossary', icon: BookOpen },
@@ -20,55 +22,62 @@ const TABS: { id: ViewMode; label: string; icon: typeof Layers }[] = [
 
 export default function EASLCenterPage() {
     const [view, setView] = useState<ViewMode>('GRAPH');
+    const { showToast } = useToast();
 
     return (
-        <div className="flex flex-col h-[calc(100vh-180px)] w-full">
-            {/* Control Bar */}
-            <div className="flex justify-between items-center mb-6">
-                <div className="flex bg-muted/50 p-1 rounded-xl border border-border/50 shadow-sm backdrop-blur-md">
-                    {TABS.map(tab => {
-                        const Icon = tab.icon;
-                        return (
-                            <button
-                                key={tab.id}
-                                onClick={() => setView(tab.id)}
-                                className={`flex items-center gap-2 px-5 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition-all ${view === tab.id
-                                    ? "bg-background text-primary shadow-md scale-105 border border-border"
-                                    : "text-muted-foreground hover:text-foreground"
-                                    }`}
-                            >
-                                <Icon className="h-4 w-4" />
-                                {tab.label}
-                            </button>
-                        );
-                    })}
+        <div className="flex gap-8 h-[calc(100vh-180px)] w-full overflow-hidden">
+            {/* Main Area */}
+            <div className="flex-1 flex flex-col min-w-0">
+                {/* Control Bar */}
+                <div className="flex justify-between items-center mb-6 px-1">
+                    <div className="flex bg-muted/50 p-1 rounded-xl border border-border/50 shadow-sm backdrop-blur-md">
+                        {TABS.map(tab => {
+                            const Icon = tab.icon;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    onClick={() => setView(tab.id)}
+                                    className={`flex items-center gap-2 px-5 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition-all ${view === tab.id
+                                        ? "bg-background text-primary shadow-md scale-105 border border-border"
+                                        : "text-muted-foreground hover:text-foreground"
+                                        }`}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    {tab.label}
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <div className="flex gap-2">
+                        <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-[10px] font-bold uppercase tracking-widest h-9 px-4 rounded-xl border-border/50 glass hover:bg-muted/30" onClick={() => showToast({ title: "Blueprint Exported", description: "Downloading standard CDISC transformation map...", type: "success" })}>
+                            <Share2 className="h-3.5 w-3.5" />
+                            Export Blueprint
+                        </Button>
+                    </div>
                 </div>
 
-                <div className="flex gap-2">
-                    <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-[10px] font-bold uppercase tracking-widest h-9 px-4 rounded-xl border-border/50 glass hover:bg-muted/30">
-                        <Share2 className="h-3.5 w-3.5" />
-                        Export Blueprint
-                    </Button>
-                </div>
+                {/* Content Container */}
+                <AnimatedSection
+                    delay={0.2}
+                    animation="fade-up"
+                    className="flex-1 min-h-0 bg-background/50 backdrop-blur-md rounded-2xl border border-border/50 shadow-xl overflow-hidden relative"
+                >
+                    {view === 'GRAPH' && (
+                        <div className="h-full relative">
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(var(--primary-rgb),0.03),transparent)] pointer-events-none"></div>
+                            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+                            <SemanticGraph />
+                        </div>
+                    )}
+                    {view === 'METADATA' && <MetadataCatalog />}
+                    {view === 'GLOSSARY' && <BusinessGlossary />}
+                    {view === 'QUALITY' && <DataQualityDashboard />}
+                </AnimatedSection>
             </div>
 
-            {/* Main Content Area */}
-            <AnimatedSection
-                delay={0.2}
-                animation="fade-up"
-                className="flex-1 min-h-0 bg-background/50 backdrop-blur-md rounded-2xl border border-border/50 shadow-xl overflow-hidden relative"
-            >
-                {view === 'GRAPH' && (
-                    <div className="h-full relative">
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(var(--primary-rgb),0.03),transparent)] pointer-events-none"></div>
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
-                        <SemanticGraph />
-                    </div>
-                )}
-                {view === 'METADATA' && <MetadataCatalog />}
-                {view === 'GLOSSARY' && <BusinessGlossary />}
-                {view === 'QUALITY' && <DataQualityDashboard />}
-            </AnimatedSection>
+            {/* Standards Side Panel */}
+            <StandardsHealthSidebar />
         </div>
     );
 }

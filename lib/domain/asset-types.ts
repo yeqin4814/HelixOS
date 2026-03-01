@@ -36,6 +36,7 @@ export interface BaseAsset {
     freshness: string
     owner: string
     tier: DataTier
+    standards?: string[]
 }
 
 /**

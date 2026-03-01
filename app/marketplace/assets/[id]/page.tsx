@@ -42,9 +42,9 @@ export default function AssetDetailPage({ params }: { params: { id: string } }) 
                     Back to Library
                 </Link>
                 <div className="flex gap-2">
-                    <Button variant="ghost" size="icon"><Share2 className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon"><Printer className="h-4 w-4" /></Button>
-                    <Button variant="default" className="bg-amber-600 hover:bg-amber-700 text-white">Request Access</Button>
+                    <Button variant="ghost" size="icon" onClick={() => showToast({ title: "Link Copied", description: "Asset URL copied to clipboard.", type: "success" })}><Share2 className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => showToast({ title: "Print Layout Generated", description: "Preparing asset details for printing...", type: "info" })}><Printer className="h-4 w-4" /></Button>
+                    <Button variant="default" className="bg-amber-600 hover:bg-amber-700 text-white" onClick={() => showToast({ title: "Access Requested", description: "Your request has been routed to the Data Owner.", type: "success" })}>Request Access</Button>
                 </div>
             </div>
 

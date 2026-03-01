@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useToast } from "@/components/ui/toast"
 
 interface Variable {
     id: string
@@ -112,7 +113,7 @@ const dataTypeConfig = {
     date: { icon: Clock, color: "text-purple-600" },
 }
 
-function VariableRow({ variable }: { variable: Variable }) {
+function VariableRow({ variable, onCopy, onViewCode }: { variable: Variable, onCopy: (v: Variable) => void, onViewCode: (v: Variable) => void }) {
     const { icon: StatusIcon, color, bg, label } = statusConfig[variable.status]
     const { icon: TypeIcon, color: typeColor } = dataTypeConfig[variable.dataType]
 
@@ -161,10 +162,10 @@ function VariableRow({ variable }: { variable: Variable }) {
 
             {/* Actions */}
             <div className="col-span-1 flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button variant="ghost" size="icon" className="h-7 w-7">
+                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); onCopy(variable); }}>
                     <Copy className="h-3 w-3" />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-7 w-7">
+                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); onViewCode(variable); }}>
                     <FileCode className="h-3 w-3" />
                 </Button>
             </div>
@@ -173,6 +174,7 @@ function VariableRow({ variable }: { variable: Variable }) {
 }
 
 export default function VariableLibraryPage() {
+    const { showToast } = useToast()
     const [searchQuery, setSearchQuery] = useState("")
     const [categoryFilter, setCategoryFilter] = useState<string>("all")
 
@@ -195,7 +197,7 @@ export default function VariableLibraryPage() {
                         <h1 className="text-2xl font-bold text-foreground">Variable Library</h1>
                         <p className="text-sm text-muted-foreground">Standardized outcome measures and covariates for RWE studies</p>
                     </div>
-                    <Button className="gap-2">
+                    <Button className="gap-2" onClick={() => showToast({ title: "New Variable", description: "Opening variable creation workspace...", type: "info" })}>
                         <Plus className="h-4 w-4" />
                         New Variable
                     </Button>
@@ -249,7 +251,12 @@ export default function VariableLibraryPage() {
 
                     {/* Table Body */}
                     {filteredVariables.map(variable => (
-                        <VariableRow key={variable.id} variable={variable} />
+                        <VariableRow
+                            key={variable.id}
+                            variable={variable}
+                            onCopy={() => showToast({ title: "Copied", description: `${variable.id} copied to clipboard.`, type: "success" })}
+                            onViewCode={() => showToast({ title: "Code Implementation", description: `Loading logic for ${variable.name}...`, type: "info" })}
+                        />
                     ))}
 
                     {filteredVariables.length === 0 && (

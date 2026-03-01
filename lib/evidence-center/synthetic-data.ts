@@ -78,27 +78,31 @@ export const SYNTHETIC_DATASETS: SyntheticDataset[] = [
         description: "Focuses on Multiple Myeloma and NSCLC patients with genomic biomarkers.",
         patientCount: 10000,
         lastGenerated: "2026-02-15",
-        category: "Oncology"
+        category: "Oncology",
+        standards: ["CDISC", "SDTM"]
     },
     {
         name: "Cardiometabolic Cohort (Synthea)",
         description: "General population dataset with T2D, Hypertension, and CKD comorbidities.",
         patientCount: 25000,
         lastGenerated: "2026-02-14",
-        category: "Cardiovascular"
+        category: "Cardiovascular",
+        standards: ["OMOP"]
     },
     {
         name: "Rare Disease Registry Mock",
         description: "Sparse dataset for orphan drug simulation (Acromegaly, GPP).",
         patientCount: 500,
         lastGenerated: "2026-02-10",
-        category: "Rare Disease"
+        category: "Rare Disease",
+        standards: ["CDISC", "ADaM"]
     },
     {
         name: "MITRE Synthea RWE Bundle",
         description: "Real-world synthetic patient data from the MITRE Box repository. Fully relational with FHIR mapping.",
         patientCount: 100,
         lastGenerated: "2026-02-27",
-        category: "Clinical/RWE"
+        category: "Clinical/RWE",
+        standards: ["OMOP", "FHIR"]
     }
 ];

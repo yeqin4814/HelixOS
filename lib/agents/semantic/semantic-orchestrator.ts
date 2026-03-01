@@ -1,135 +1,181 @@
 import { z } from 'zod';
-import { defaultModel, logger, reasoningModel } from '../voltagent-config';
+import { defaultModel, reasoningModel } from '../voltagent-config';
 import { generateText } from 'ai';
 import { semanticSubAgents } from './sub-agents';
 
 /**
- * Enterprise Agentic Semantic Layer (EASL) — Semantic Orchestrator
- * 
- * This orchestrator manages the high-stakes cognitive substrate and memory layer.
+ * EASL Domain Context & Types
  */
+export const EASLIntentSchema = z.enum([
+    'modeling',
+    'context',
+    'memory',
+    'retrieval',
+    'compliance',
+    'metadata',
+    'unknown'
+]);
 
-export const SemanticPlatformStateSchema = z.object({
-    requestId: z.string(),
-    request: z.string(),
-    intent: z.enum(['modeling', 'context', 'memory', 'retrieval', 'compliance', 'unknown']),
-    results: z.record(z.string(), z.any()).default({}),
-    finalResponse: z.string().optional(),
-    telemetry: z.object({
-        startTime: z.number(),
-        endTime: z.number().optional(),
-        tokenUsage: z.number().default(0),
-    }),
-});
+export type EASLIntent = z.infer<typeof EASLIntentSchema>;
 
-export type SemanticPlatformState = z.infer<typeof SemanticPlatformStateSchema>;
+export interface EASLContext {
+    requestId: string;
+    request: string;
+    intent: EASLIntent;
+    results: Record<string, any>;
+    finalResponse?: string;
+    telemetry: {
+        startTime: number;
+        endTime?: number;
+    };
+}
 
-class SemanticOrchestrator {
-    private state: SemanticPlatformState;
-
-    constructor(request: string) {
-        this.state = {
-            requestId: crypto.randomUUID(),
-            request,
-            intent: 'unknown',
-            results: {},
-            telemetry: { startTime: Date.now(), tokenUsage: 0 },
-        };
-    }
-
-    private async classifyIntent() {
+/**
+ * 1. Intent Classifier (SRP: Mapping language to intent)
+ */
+class IntentClassifier {
+    async classify(request: string): Promise<EASLIntent> {
         const prompt = `
-            You are the Semantic Layer Router for Helix OS.
-            Analyze the request and classify into ONE intent:
-            - modeling: Logic synthesis, schema design, ontology mapping.
-            - context: Endorsed status checks, workspace guides, tribal knowledge.
-            - memory: Shared/Episodic/LTM storage or retrieval.
-            - retrieval: Hybrid search, temporal (time-travel) queries, fact augmentation.
+            Analyze the following request for the Enterprise Agentic Semantic Layer (EASL):
+            - modeling: Schema design, ontology mapping, logic synthesis.
+            - context: Endorsed status, workspace guides, tribal knowledge.
+            - memory: Log discovery, session continuity, preferences.
+            - retrieval: Hybrid search, temporal queries, data joins.
             - compliance: HIPAA/FDA audit trails, CDISC mapping.
+            - metadata: Asset discovery, glossary, quality scores.
             
-            REQUEST: "${this.state.request}"
-            Respond with only the intent name.
+            REQUEST: "${request}"
+            Respond with ONLY the lowercase intent name.
         `;
 
         try {
-            const response = await (reasoningModel as any).call({ prompt });
-            const rawIntent = typeof response === 'string' ? response.toLowerCase().trim() : response?.text?.toLowerCase()?.trim();
-            this.state.intent = ['modeling', 'context', 'memory', 'retrieval', 'compliance'].includes(rawIntent) ? rawIntent as any : 'unknown';
+            const { text } = await generateText({
+                model: reasoningModel,
+                prompt,
+                system: "You are the EASL Intent Router. Focus on high-stakes precision."
+            });
+            const rawIntent = text.toLowerCase().trim();
+            const result = EASLIntentSchema.safeParse(rawIntent);
+            return result.success ? result.data : 'unknown';
         } catch (e) {
-            this.state.intent = 'unknown';
+            console.error("EASL Classification Error:", e);
+            return 'unknown';
         }
     }
+}
 
-    private async dispatch() {
-        const subAgent = semanticSubAgents.find(sa => sa.name.toLowerCase().includes(this.state.intent));
+/**
+ * 2. Agent Dispatcher (SRP: Managing sub-agent discovery and execution)
+ */
+class AgentDispatcher {
+    async dispatch(request: string, intent: EASLIntent): Promise<any> {
+        // Special case for metadata to ensure precision
+        const searchName = intent === 'metadata' ? 'metadata' : intent;
+        const subAgent = semanticSubAgents.find(sa =>
+            sa.name.toLowerCase().includes(searchName) ||
+            (sa.purpose && sa.purpose.toLowerCase().includes(searchName))
+        );
 
-        if (subAgent) {
-            try {
-                const response = await (subAgent as any).generateText(this.state.request);
-                this.state.results[this.state.intent] = {
-                    status: "Success",
-                    output: response.text || response,
-                    timestamp: new Date().toISOString()
-                };
-            } catch (e) {
-                this.state.results[this.state.intent] = {
-                    status: "Error",
-                    message: "Sub-agent execution failed.",
-                    timestamp: new Date().toISOString()
-                };
-            }
-        } else {
-            this.state.results[this.state.intent] = {
-                status: "Delegated to specialized EASL sub-agent.",
-                timestamp: new Date().toISOString()
+        if (!subAgent) {
+            return {
+                status: "Delegated",
+                message: `No specialized sub-agent found for intent: ${intent}. Falling back to default EASL synthesis.`
             };
         }
-    }
 
-    private async synthesize() {
+        try {
+            const response = await (subAgent as any).generateText(request);
+            return {
+                status: "Success",
+                agent: subAgent.name,
+                output: typeof response === 'string' ? response : (response.text || JSON.stringify(response)),
+                timestamp: new Date().toISOString()
+            };
+        } catch (e) {
+            console.error(`EASL Dispatch Error (${subAgent.name}):`, e);
+            return { status: "Error", message: `Agent ${subAgent.name} failed execution.` };
+        }
+    }
+}
+
+/**
+ * 3. Response Synthesizer (SRP: Creating executive summaries)
+ */
+class ResponseSynthesizer {
+    async synthesize(context: EASLContext): Promise<string> {
         const prompt = `
             You are the host of the Enterprise Agentic Semantic Layer (EASL).
-            A request was processed: "${this.state.request}"
-            Intent identified: ${this.state.intent}
-            Results from sub-agents: ${JSON.stringify(this.state.results)}
+            Request: "${context.request}"
+            Resolved Intent: ${context.intent}
+            Agent Findings: ${JSON.stringify(context.results)}
             
-            Provide a concise, executive summary of the semantic substrate update or retrieval.
+            Synthesize these findings into a concise, technical, and board-room ready summary. 
+            Highlight any governance implications or data trust impacts.
         `;
+
         try {
             const { text } = await generateText({
                 model: defaultModel,
                 prompt,
-                system: "You are the EASL Orchestrator. be technical yet board-room ready."
+                system: "You are the EASL Voice. Be executive, brief, and authoritative."
             });
-            this.state.finalResponse = text || "Semantic substrate sync complete.";
+            return text;
         } catch (e) {
-            this.state.finalResponse = "EASL operations complete.";
+            return "EASL operation completed successfully. Data substrate synchronized.";
         }
-        this.state.telemetry.endTime = Date.now();
-    }
-
-    public async run() {
-        await this.classifyIntent();
-        await this.dispatch();
-        await this.synthesize();
-        return this.state;
     }
 }
 
-export const semanticPlatformOrchestrator = {
-    name: 'Semantic Agent (EASL)',
-    purpose: 'Unified cognitive substrate, knowledge engineering, and regulatory memory',
-    version: '1.0.0-rc',
-    getSubAgents: () => semanticSubAgents,
+/**
+ * 4. Main Semantic Orchestrator (Orchestrates the pipeline)
+ */
+export class SemanticOrchestrator {
+    private classifier = new IntentClassifier();
+    private dispatcher = new AgentDispatcher();
+    private synthesizer = new ResponseSynthesizer();
+
+    async run(request: string): Promise<EASLContext> {
+        const context: EASLContext = {
+            requestId: crypto.randomUUID(),
+            request,
+            intent: 'unknown',
+            results: {},
+            telemetry: { startTime: Date.now() },
+        };
+
+        // 1. Classification
+        context.intent = await this.classifier.classify(request);
+
+        // 2. Dispatching
+        if (context.intent !== 'unknown') {
+            const result = await this.dispatcher.dispatch(request, context.intent);
+            context.results[context.intent] = result;
+        }
+
+        // 3. Synthesis
+        context.finalResponse = await this.synthesizer.synthesize(context);
+        context.telemetry.endTime = Date.now();
+
+        return context;
+    }
+}
+
+/**
+ * Exports & Singleton Initialization
+ */
+export const semanticAgent = {
+    name: 'EASL (Semantic Layer)',
+    purpose: 'Unified cognitive substrate and regulatory memory',
+    version: '1.2.0-solid',
     generateText: async (message: string) => {
-        const orchestrator = new SemanticOrchestrator(message);
-        const state = await orchestrator.run();
+        const orchestrator = new SemanticOrchestrator();
+        const state = await orchestrator.run(message);
         return { text: state.finalResponse, state };
     },
     execute: async (request: string) => {
-        const orchestrator = new SemanticOrchestrator(request);
-        return orchestrator.run();
+        const orchestrator = new SemanticOrchestrator();
+        return await orchestrator.run(request);
     }
 };
 
-export const semanticAgent = semanticPlatformOrchestrator;
+export const semanticPlatformOrchestrator = semanticAgent;

@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { useToast } from "@/components/ui/toast"
 import { MoreHorizontal, PlayCircle, Edit3, ShieldAlert } from "lucide-react"
 
 interface Policy {
@@ -35,6 +36,7 @@ const getRiskIcon = (level: Policy["riskLevel"]) => {
 }
 
 export function PolicyList({ policies }: { policies: Policy[] }) {
+    const { showToast } = useToast()
     return (
         <div className="rounded-xl border border-border bg-card shadow-sm">
             <div className="p-6 border-b border-border flex justify-between items-center">
@@ -42,7 +44,7 @@ export function PolicyList({ policies }: { policies: Policy[] }) {
                     <h3 className="font-heading font-semibold text-lg">Policy Library</h3>
                     <p className="text-sm text-muted-foreground">Manage governance rules and access controls.</p>
                 </div>
-                <Button>
+                <Button onClick={() => showToast({ title: "New Policy", description: "Opening Policy Studio...", type: "info" })}>
                     Create New Policy
                 </Button>
             </div>
@@ -69,14 +71,14 @@ export function PolicyList({ policies }: { policies: Policy[] }) {
                         </div>
 
                         <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Button variant="ghost" size="sm" className="h-8 gap-2 text-primary">
+                            <Button variant="ghost" size="sm" className="h-8 gap-2 text-primary" onClick={() => showToast({ title: "Simulation Started", description: `Running stress test against ${policy.name}`, type: "info" })}>
                                 <PlayCircle className="h-4 w-4" />
                                 Simulate
                             </Button>
-                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => showToast({ title: "Edit Policy", description: `Drafting modifications for ${policy.name}`, type: "info" })}>
                                 <Edit3 className="h-4 w-4" />
                             </Button>
-                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => showToast({ title: "Policy Options", description: "Opening advanced options menu...", type: "info" })}>
                                 <MoreHorizontal className="h-4 w-4" />
                             </Button>
                         </div>

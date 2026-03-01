@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Separator } from "@/components/ui/separator"
+import { useToast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 
 interface TrustedAIDashboardProps {
@@ -29,6 +30,8 @@ interface TrustedAIDashboardProps {
 }
 
 export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
+    const { showToast } = useToast()
+
     const [report, setReport] = useState<TrustReport | null>(null)
     const [loading, setLoading] = useState(true)
 
@@ -188,7 +191,7 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                             </div>
                         </div>
 
-                        <Button className="w-full h-10 bg-primary text-xs font-bold uppercase tracking-widest gap-2 shadow-lg shadow-primary/20 hover:translate-y-[-2px] hover:shadow-primary/30 active:scale-[0.98] transition-all">
+                        <Button className="w-full h-10 bg-primary text-xs font-bold uppercase tracking-widest gap-2 shadow-lg shadow-primary/20 hover:translate-y-[-2px] hover:shadow-primary/30 active:scale-[0.98] transition-all" onClick={() => showToast({ title: "Remediation Initiated", description: "Triggering global agent swarm to resolve high-risk issues...", type: "success" })}>
                             Initiate Global Remediation
                             <ChevronRight className="h-3.5 w-3.5" />
                         </Button>
@@ -235,7 +238,7 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                         </div>
                     </CardContent>
                     <div className="p-2 border-t bg-muted/20">
-                        <Button variant="ghost" className="w-full text-[10px] font-bold uppercase text-muted-foreground hover:text-primary transition-colors h-8">
+                        <Button variant="ghost" className="w-full text-[10px] font-bold uppercase text-muted-foreground hover:text-primary transition-colors h-8" onClick={() => showToast({ title: "Deep Audit Log", description: "Loading comprehensive compliance trail...", type: "info" })}>
                             View Deep Audit Log
                         </Button>
                     </div>

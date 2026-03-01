@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Hexagon, ShieldAlert, ShieldCheck, GitBranch, Activity, Zap, Cpu, Loader2 } from "lucide-react"
+import { Hexagon, ShieldAlert, ShieldCheck, GitBranch, Activity, Zap, Cpu, Loader2, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface AssetUsage {
@@ -25,6 +25,7 @@ export interface AIModel {
     complianceStatus: "Compliant" | "Review Needed" | "Non-Compliant"
     trainingData: string
     liveAssets?: AssetUsage[]
+    standards?: string[]
 }
 
 interface ModelCardProps {
@@ -66,6 +67,21 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                             <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">
                                 {model.id} • v{model.version}
                             </span>
+                            {model.standards && model.standards.length > 0 && (
+                                <div className="flex gap-1 ml-1">
+                                    {model.standards.map((s, idx) => (
+                                        <span key={idx} className={cn(
+                                            "flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-tighter",
+                                            ["CDISC", "SDTM", "ADaM"].includes(s)
+                                                ? "bg-amber-500/10 text-amber-600 border border-amber-500/20"
+                                                : "bg-indigo-500/10 text-indigo-600 border border-indigo-500/20"
+                                        )}>
+                                            {["CDISC", "SDTM", "ADaM"].includes(s) && <Sparkles className="h-2 w-2" />}
+                                            {s}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

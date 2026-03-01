@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Table, Database, Tag, Shield, Info, ArrowRight } from "lucide-react";
+import { Table, Database, Tag, Shield, Info, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface Entity {
@@ -76,8 +76,8 @@ export function MetadataCatalog() {
                             key={entity.id}
                             onClick={() => setSelectedEntity(entity)}
                             className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors flex items-center gap-3 ${selectedEntity?.id === entity.id
-                                    ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border border-blue-100 dark:border-blue-800"
-                                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border border-blue-100 dark:border-blue-800"
+                                : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                                 }`}
                         >
                             <Database className="w-4 h-4" />
@@ -97,9 +97,12 @@ export function MetadataCatalog() {
                                 <span className="text-xs bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded font-mono text-slate-600 dark:text-slate-400">
                                     {selectedEntity.apiName}
                                 </span>
-                                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 font-bold">
+                                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 font-black uppercase tracking-widest">
                                     {selectedEntity.status}
                                 </span>
+                                <div className="flex items-center gap-1 bg-blue-500 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest shadow-sm">
+                                    <Sparkles className="w-2 h-2" /> CDISC Standardized
+                                </div>
                             </div>
                             <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{selectedEntity.description}</p>
                             <div className="flex items-center gap-6 py-3 border-y border-slate-200 dark:border-slate-800">
@@ -138,8 +141,13 @@ export function MetadataCatalog() {
                                                         </div>
                                                     )}
                                                     {field.semanticTag && (
-                                                        <div className="bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1">
+                                                        <div className="bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 shadow-sm">
                                                             <Tag className="w-2 h-2" /> {field.semanticTag}
+                                                        </div>
+                                                    )}
+                                                    {field.semanticTag?.includes('CDISC') && (
+                                                        <div className="bg-slate-900 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-tighter shadow-sm flex items-center gap-1">
+                                                            <ShieldCheck className="w-2 h-2 text-blue-400" /> Standardized
                                                         </div>
                                                     )}
                                                 </div>

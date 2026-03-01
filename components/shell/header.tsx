@@ -5,10 +5,12 @@ import { Search, Bell, PanelRightClose, User, Check, Shield, Briefcase, LogOut, 
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-context"
 import { useSidebar } from "./sidebar-context"
+import { useRouter } from "next/navigation"
 
 export function Header() {
     const { isAdmin, isOperationsLead, setRole, user, logout, isLoading } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
+    const router = useRouter()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [searchQuery, setSearchQuery] = useState("")
 
@@ -17,7 +19,16 @@ export function Header() {
         const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : "business_user"
         if (currentRole === role) return
         setRole(role)
-    }, [isAdmin, isOperationsLead, setRole])
+
+        // Navigate to default page for the selected persona
+        if (role === "admin") {
+            router.push("/command-center")
+        } else if (role === "operations_lead") {
+            router.push("/quality")
+        } else {
+            router.push("/home")
+        }
+    }, [isAdmin, isOperationsLead, setRole, router])
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault()

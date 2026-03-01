@@ -7,6 +7,7 @@ interface StudyCardProps {
     status: StudyStatus
     phase: string
     updated: string
+    standards?: string[]
 }
 
 const statusConfig = {
@@ -24,7 +25,8 @@ export function StudyCard({
     title,
     status,
     phase,
-    updated
+    updated,
+    standards
 }: StudyCardProps) {
     const { icon: StatusIcon, color, bg } = statusConfig[status]
 
@@ -34,8 +36,19 @@ export function StudyCard({
                 <StatusIcon className={`h-5 w-5 ${color}`} />
             </div>
             <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">{title}</h4>
-                <p className="text-xs text-muted-foreground">{phase} • Updated {updated}</p>
+                <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">{title}</h4>
+                    {standards && standards.length > 0 && (
+                        <div className="flex gap-1 flex-shrink-0">
+                            {standards.map((s, idx) => (
+                                <span key={idx} className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 border border-indigo-500/20 text-[8px] font-black uppercase tracking-tighter">
+                                    {s}
+                                </span>
+                            ))}
+                        </div>
+                    )}
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">{phase} • Updated {updated}</p>
             </div>
             <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
