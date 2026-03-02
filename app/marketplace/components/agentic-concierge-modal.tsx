@@ -284,30 +284,29 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         setMappedResults(MOCK_ASSETS)
 
         // Advance tracing stages instantly
-        setTimeout(() => {
+        let isDone = false;
+        const t1 = setTimeout(() => {
+            if (isDone) return;
             setReasoning([reasoningSteps[0], reasoningSteps[1]])
             setAgentState("EVALUATING")
         }, 400);
 
-        setTimeout(() => {
+        const t2 = setTimeout(() => {
+            if (isDone) return;
             setReasoning(reasoningSteps)
             setAgentState("GUARDING")
         }, 800);
 
-        // Run orchestration in the background to avoid any blocking
-        semanticMarketplaceAction(query).then(result => {
-            if (result.success) {
-                setAiResponse(result.text || "");
-                setSemanticState(result.state);
-            } else {
-                setAiResponse("The agent encountered a brief interruption during deep orchestration. I've curated the most relevant results from the local catalog for your review.");
-            }
-        }).catch(err => {
-            console.warn("[CONCIERGE] Orchestrator call failed, falling back to local mocks:", err);
-            setAiResponse("The agent encountered a brief interruption during deep orchestration. I've curated the most relevant results from the local catalog for your review.");
-        }).finally(() => {
+        const t3 = setTimeout(() => {
+            isDone = true;
+            setReasoning(reasoningSteps);
             setIsLoading(false);
             setAgentState("IDLE");
+        }, 1200);
+
+        // Run orchestration in the background (fire and forget as response visual is removed)
+        semanticMarketplaceAction(query).catch(err => {
+            console.warn("[CONCIERGE] Orchestrator call failed, falling back to local mocks:", err);
         });
 
     }, []);
@@ -380,7 +379,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                         className="relative w-full max-w-6xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex"
                     >
                         {/* Left Panel - Persistent Context & Trace */}
-                        <div className="w-[280px] border-r border-border bg-slate-950/5 p-6 flex flex-col h-full shrink-0 z-20 hidden md:flex">
+                        <div className="w-[320px] border-r border-border bg-slate-950/5 p-6 flex flex-col h-full shrink-0 z-20 hidden md:flex">
                             <div className="flex items-center gap-3 mb-8">
                                 <div className="h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 flex shrink-0">
                                     <Bot className="h-4 w-4" />
@@ -391,7 +390,70 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                 </div>
                             </div>
 
-                            <div className="flex-1 overflow-y-auto no-scrollbar pb-4">
+                            <div className="flex-1 overflow-y-auto no-scrollbar pb-4 flex flex-col gap-6">
+                                {step !== "INTENT" && (
+                                    <div className="flex flex-col gap-6">
+                                        <div className="p-4 rounded-xl bg-muted/30 border border-border flex flex-col gap-3">
+                                            <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Business/Research Objective</h3>
+                                            <p className="text-[12px] font-semibold text-foreground leading-relaxed">
+                                                "{intent}"
+                                            </p>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => { setStep("INTENT"); setAgentState("IDLE"); }}
+                                                className="text-[10px] font-bold uppercase tracking-widest text-primary p-0 hover:bg-transparent h-auto justify-start flex-shrink-0"
+                                            >
+                                                ← Refine Original Statement
+                                            </Button>
+                                        </div>
+
+                                        <div className="flex flex-col gap-4">
+                                            <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Defined Requirements</h3>
+                                            <div className="flex flex-col gap-2">
+                                                {requirements.length === 0 && (
+                                                    <p className="text-[11px] text-muted-foreground/50 px-2">Specify constraints to refine fit.</p>
+                                                )}
+                                                <div className="flex flex-wrap gap-2">
+                                                    {requirements.map((req, i) => (
+                                                        <motion.div
+                                                            key={i}
+                                                            initial={{ opacity: 0, scale: 0.9 }}
+                                                            animate={{ opacity: 1, scale: 1 }}
+                                                            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-[11px] font-bold text-foreground transition-colors hover:border-primary/30"
+                                                        >
+                                                            {req}
+                                                            <button
+                                                                onClick={() => removeRequirement(i)}
+                                                                aria-label={`Remove requirement ${req}`}
+                                                            >
+                                                                <X className="h-3 w-3 text-muted-foreground hover:text-red-500 transition-colors" />
+                                                            </button>
+                                                        </motion.div>
+                                                    ))}
+                                                </div>
+                                                <div className="flex items-center gap-2 mt-2">
+                                                    <input
+                                                        value={newRequirement}
+                                                        onChange={(e) => setNewRequirement(e.target.value)}
+                                                        onKeyDown={(e) => e.key === "Enter" && addRequirement()}
+                                                        placeholder="Add requirement…"
+                                                        className="flex-1 bg-muted/40 border border-border rounded-xl px-3 py-2 text-[11px] font-medium focus:outline-none focus:border-primary/50 transition-[border-color,background-color] placeholder:text-muted-foreground/30"
+                                                    />
+                                                    <button
+                                                        disabled={!newRequirement.trim() || agentState === "EVALUATING"}
+                                                        onClick={addRequirement}
+                                                        aria-label="Add constraint"
+                                                        className="h-8 w-8 bg-primary text-white rounded-xl flex items-center justify-center shadow-xl shadow-primary/20 disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
+                                                    >
+                                                        <Plus className="h-4 w-4" />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="w-full h-px bg-border/50" />
+                                    </div>
+                                )}
                                 <AnimatePresence>
                                     {reasoning.length > 0 && (
                                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
@@ -476,71 +538,9 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                 animate={{ opacity: 1, x: 0 }}
                                                 className="flex flex-col gap-10 w-full"
                                             >
-                                                <div className="flex flex-col md:flex-row gap-12">
-                                                    {/* Left: Refinement Panel (Editorial Spacing) */}
-                                                    <div className="w-full md:w-80 flex flex-col gap-10">
-                                                        <div className="p-6 rounded-2xl bg-muted/30 border border-border flex flex-col gap-5">
-                                                            <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Synthesized Intent</h3>
-                                                            <p className="text-[14px] font-semibold text-foreground leading-relaxed">
-                                                                "{intent}"
-                                                            </p>
-                                                            <Button
-                                                                variant="ghost"
-                                                                size="sm"
-                                                                onClick={() => { setStep("INTENT"); setAgentState("IDLE"); }}
-                                                                className="text-[10px] font-bold uppercase tracking-widest text-primary p-0 hover:bg-transparent h-auto justify-start"
-                                                            >
-                                                                ← Refine Original Statement
-                                                            </Button>
-                                                        </div>
-
-                                                        <div className="flex flex-col gap-6">
-                                                            <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Defined Requirements</h3>
-                                                            <div className="flex flex-col gap-3">
-                                                                {requirements.length === 0 && (
-                                                                    <p className="text-[11px] text-muted-foreground/50 px-2">Specify constraints to refine fit.</p>
-                                                                )}
-                                                                <div className="flex flex-wrap gap-2">
-                                                                    {requirements.map((req, i) => (
-                                                                        <motion.div
-                                                                            key={i}
-                                                                            initial={{ opacity: 0, scale: 0.9 }}
-                                                                            animate={{ opacity: 1, scale: 1 }}
-                                                                            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-[11px] font-bold text-foreground transition-colors hover:border-primary/30"
-                                                                        >
-                                                                            {req}
-                                                                            <button
-                                                                                onClick={() => removeRequirement(i)}
-                                                                                aria-label={`Remove requirement ${req}`}
-                                                                            >
-                                                                                <X className="h-3 w-3 text-muted-foreground hover:text-red-500 transition-colors" />
-                                                                            </button>
-                                                                        </motion.div>
-                                                                    ))}
-                                                                </div>
-                                                                <div className="flex items-center gap-2 mt-4">
-                                                                    <input
-                                                                        value={newRequirement}
-                                                                        onChange={(e) => setNewRequirement(e.target.value)}
-                                                                        onKeyDown={(e) => e.key === "Enter" && addRequirement()}
-                                                                        placeholder="Add requirement…"
-                                                                        className="flex-1 bg-muted/40 border border-border rounded-2xl px-4 py-2.5 text-[11px] font-medium focus:outline-none focus:border-primary/50 transition-[border-color,background-color] placeholder:text-muted-foreground/30"
-                                                                    />
-                                                                    <button
-                                                                        disabled={!newRequirement.trim() || agentState === "EVALUATING"}
-                                                                        onClick={addRequirement}
-                                                                        aria-label="Add constraint"
-                                                                        className="h-10 w-10 bg-primary text-white rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
-                                                                    >
-                                                                        <Plus className="h-4 w-4" />
-                                                                    </button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    {/* Right: Results Panel */}
-                                                    <div className="flex-1 flex flex-col gap-8">
+                                                <div className="w-full">
+                                                    {/* Results Panel */}
+                                                    <div className="flex-1 flex flex-col gap-8 w-full">
                                                         <AnimatePresence mode="wait">
                                                             {view === "results" && (
                                                                 <motion.div
@@ -572,25 +572,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                         </div>
                                                                     </div>
 
-                                                                    {/* AI Synthesis Feedback */}
-                                                                    {aiResponse && (
-                                                                        <motion.div
-                                                                            initial={{ opacity: 0, y: 10 }}
-                                                                            animate={{ opacity: 1, y: 0 }}
-                                                                            className="flex flex-col gap-4"
-                                                                        >
-                                                                            <div className="p-6 rounded-2xl glass border border-primary/20 bg-primary/5 shadow-inner">
-                                                                                <div className="flex items-center gap-2 mb-3">
-                                                                                    <Sparkles className="h-4 w-4 text-primary" />
-                                                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary">AI Concierge Synthesis</span>
-                                                                                </div>
-                                                                                <p className="text-sm text-foreground/90 leading-relaxed italic">
-                                                                                    {aiResponse}
-                                                                                </p>
-                                                                            </div>
-                                                                            {/* Reasoning Trace is now permanently in the left panel */}
-                                                                        </motion.div>
-                                                                    )}
+
 
                                                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                                                         {mappedResults.map((asset, i) => (

@@ -86,13 +86,13 @@ export default function BusinessHomePage() {
     return (
         <div className="flex flex-col gap-6 pt-4 w-full max-w-[1600px] mx-auto animate-in fade-in duration-700">
             <PageHeader
-                title="Discovery Home"
-                description="Your personalized Discovery Dashboard & Insight Portfolio."
+                title="My Home Page"
+                description="What would you like to accomplish today?"
                 icon={Home}
             >
                 <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-[#006A9E] bg-[#006A9E]/10 px-2 py-1 rounded-md border border-[#006A9E]/20">
-                        {user?.name || "Discovery Lead"}
+                        {user?.name || "Global Product Lead"}
                     </span>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                         {user?.role === "admin" ? "Governance Oversight" : "Clinical Strategy Lead"}

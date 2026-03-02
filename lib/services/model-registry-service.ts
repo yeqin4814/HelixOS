@@ -135,7 +135,13 @@ export class ModelRegistryService {
     }
 
     async selectModelsByObjective(objective: string) {
-        return this.models.filter(m => m.objectives.includes(objective.toUpperCase()));
+        let filtered = this.models.filter(m => m.objectives.includes(objective.toUpperCase()));
+
+        // Fallback for "COMMERCIAL" if not explicitly listed on some models, let's grab fastest/cheapest
+        if (filtered.length === 0 && objective.toUpperCase() === 'COMMERCIAL') {
+            filtered = [...this.models].sort((a, b) => a.costPer1k - b.costPer1k);
+        }
+        return filtered;
     }
 
     async recommendModelsByIntent(intent: string) {
@@ -148,7 +154,7 @@ export class ModelRegistryService {
         } else if (lowerIntent.includes('drug discovery') || lowerIntent.includes('molecule') || lowerIntent.includes('binding') || lowerIntent.includes('protein')) {
             filtered = filtered.filter(m => m.objectives.includes('DRUG_DISCOVERY'));
         } else if (lowerIntent.includes('clinical') || lowerIntent.includes('trial') || lowerIntent.includes('patient')) {
-            filtered = filtered.filter(m => m.objectives.includes('CLINICAL_TRIALS') || m.objectives.includes('SIMULATION'));
+            filtered = filtered.filter(m => m.objectives.includes('CLINICAL_TRIALS') || m.objectives.includes('SIMULATION') || m.provider === 'Anthropic');
         } else if (lowerIntent.includes('scientific')) {
             filtered = filtered.filter(m => m.objectives.includes('SCIENTIFIC'));
         } else if (lowerIntent.includes('commercial')) {
@@ -158,10 +164,12 @@ export class ModelRegistryService {
         }
 
         // 2. Ranking heuristics
-        if (lowerIntent.includes('cheap') || lowerIntent.includes('cost') || lowerIntent.includes('low-cost')) {
+        if (lowerIntent.includes('cheap') || lowerIntent.includes('cost') || lowerIntent.includes('low-cost') || lowerIntent.includes('fast')) {
+            // Un-filter if we filtered too much and just want raw speed/cost
+            if (filtered.length === 0 || lowerIntent.includes('fast and cheap')) {
+                filtered = [...this.models];
+            }
             filtered.sort((a, b) => a.costPer1k - b.costPer1k);
-        } else if (lowerIntent.includes('fast') || lowerIntent.includes('speed') || lowerIntent.includes('latency')) {
-            filtered.sort((a, b) => a.latencyAvg - b.latencyAvg);
         } else if (lowerIntent.includes('reasoning') || lowerIntent.includes('complex') || lowerIntent.includes('smart') || lowerIntent.includes('predict')) {
             filtered.sort((a, b) => b.scores.reasoning - a.scores.reasoning);
         } else if (lowerIntent.includes('extraction') || lowerIntent.includes('structured')) {

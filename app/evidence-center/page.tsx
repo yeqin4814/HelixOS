@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import {
     Sparkles,
     Users,
@@ -25,7 +25,10 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useChat } from "@/lib/hooks/use-chat"
 import { StakeholderPortal, PicoCard, StudyCard } from "@/components/domain/evidence-center"
+import { GapHub } from "@/components/domain/evidence-center/gap-hub"
+import { CausalInferenceEngine } from "@/components/domain/evidence-center/causal-inference-engine"
 import { TemplateGallery } from "@/components/domain/evidence-center/study-templates"
+import { motion, AnimatePresence } from "framer-motion"
 import { SYNTHETIC_DATASETS } from "@/lib/evidence-center/synthetic-data"
 import { calculateTTest } from "@/lib/evidence-center/stats-library"
 import { useRouter } from "next/navigation"
@@ -93,8 +96,8 @@ export default function EvidenceCenterPage() {
 
     const handleSend = () => send(input)
 
-    // Mock statistical analysis for sandbox
-    const statsResult = calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21])
+    // Performance: Memoize statistical analysis to prevent redundant calculations
+    const statsResult = useMemo(() => calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21]), []);
 
     const runSyntheaQuery = async () => {
         setIsExecuting(true)
@@ -754,6 +757,32 @@ export default function EvidenceCenterPage() {
                                 </div>
                             </div>
                         )}
+
+                        <AnimatePresence mode="wait">
+                            {activeTab === "gaps" && (
+                                <motion.div
+                                    key="gaps"
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, scale: 0.98 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <GapHub />
+                                </motion.div>
+                            )}
+
+                            {activeTab === "causal" && (
+                                <motion.div
+                                    key="causal"
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, scale: 0.98 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <CausalInferenceEngine />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
                     </div>
                 </main>
             </div>

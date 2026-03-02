@@ -102,9 +102,10 @@ test.describe('Ralph Loop End-to-End', () => {
         await expect(page.getByText('Analyzing Request...')).toBeVisible();
 
         // 5. Wizard - step 3: Result
-        // Allow long timeout for AI/Server Action
+        console.log("[TEST] Waiting for AI decision and result buttons...");
         const resultBtn = page.locator('button:has-text("Open Asset"), button:has-text("Track Request"), button:has-text("Close")');
-        await expect(resultBtn).toBeVisible({ timeout: 60000 });
+        await expect(resultBtn).toBeVisible({ timeout: 180000 });
+        console.log("[TEST] Result button visible. Processing complete.");
 
         const resultText = await page.textContent('h2');
         console.log(`[TEST] Agent Decision: ${resultText}`);

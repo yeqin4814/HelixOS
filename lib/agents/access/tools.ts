@@ -26,7 +26,7 @@ export const accessRequestTool = tool({
 });
 
 export const evaluateAccessIntentTool = tool({
-    description: 'Evaluate a user\'s plan of use against data access policy using Clinivisa LLM',
+    description: 'Evaluate a user\'s plan of use against data access policy for a specific asset.',
     parameters: z.object({
         userId: z.string().describe('User requesting access'),
         assetId: z.string().describe('Asset ID'),
@@ -34,11 +34,33 @@ export const evaluateAccessIntentTool = tool({
         userRole: z.string().describe('Role of the user'),
     }),
     execute: async (args: any) => {
-        const { evaluateAccessRequest } = await import('../access-agent');
-        return evaluateAccessRequest({
-            ...args,
-            assetName: "Unknown Asset (Tool Call)",
-            requesterName: "Unknown User (Tool Call)"
-        });
+        const { generateText } = await import('ai');
+        const { reasoningModel } = await import('../voltagent-config');
+
+        const prompt = `
+            Evaluate the following data access request for policy compliance:
+            User Role: ${args.userRole}
+            Asset: ${args.assetId}
+            Plan of Use: ${args.planOfUse}
+            
+            # Policy Rules:
+            1. R&D roles can read most assets.
+            2. Commercial roles require escalation for clinical datasets.
+            3. Any mention of "Verification" or "Testing" for production assets should be ESCLATED.
+            
+            # Output Format (JSON):
+            { "status": "APPROVED" | "REJECTED" | "ESCALATED", "reasoning": ["point A", "point B"], "riskScore": 0-100 }
+        `;
+
+        try {
+            const { text } = await generateText({
+                model: reasoningModel,
+                prompt,
+                system: "You are the Helix OS Policy Auditor."
+            });
+            return JSON.parse(text);
+        } catch (e) {
+            return { status: "ESCALATED", reasoning: ["Policy engine fallback due to execution failure."], riskScore: 100 };
+        }
     },
 });

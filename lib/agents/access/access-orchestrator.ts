@@ -43,20 +43,27 @@ class AccessOrchestrator {
 
         const prompt = `
             You are the Access Platform Router for Helix OS.
-            Classify the intent:
+            Classify the intent of the following request into one of these categories:
             - request: New access request or validation. Uses ${availableActionNames}
             - provision: Granting or syncing permissions. Uses ${availableActionNames}
             - review: Access certification and audits. Uses ${availableActionNames}
+            - unknown: If the intent does not match the above.
             
             REQUEST: "${this.state.request}"
-            Respond with only the intent name.
+            Respond with ONLY the intent name in lowercase.
         `;
 
         try {
-            const response = await (reasoningModel as any).call({ prompt });
-            const rawIntent = typeof response === 'string' ? response.toLowerCase().trim() : response?.text?.toLowerCase()?.trim();
+            const { text } = await generateText({
+                model: reasoningModel,
+                prompt,
+                system: "You are the Helix OS Access Router."
+            });
+
+            const rawIntent = text.toLowerCase().trim();
             this.state.intent = ['request', 'provision', 'review'].includes(rawIntent) ? rawIntent as any : 'unknown';
         } catch (e) {
+            logger.warn(`Intent classification failed: ${e}`);
             this.state.intent = 'unknown';
         }
     }
