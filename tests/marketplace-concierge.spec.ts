@@ -11,7 +11,7 @@ test('Marketplace Concierge Opens and Displays Results', async ({ page }) => {
     await conciergeButton.click();
 
     // Verify Modal Header
-    await expect(page.getByText('Active Support', { exact: true }).nth(1)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Concierge' })).toBeVisible();
 
     // Verify Intent Canvas is visible (default step)
     await expect(page.getByText("What's the business or research objective you have in mind?")).toBeVisible();

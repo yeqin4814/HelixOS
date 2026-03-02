@@ -14,7 +14,7 @@ import { z } from "zod";
 import { requireAuthenticated, validateJson } from "@/lib/api/route-security";
 
 // Merge all available agents
-const allAgents: Record<string, Agent> = {
+const allAgents: Record<string, any> = {
     ...platformAgents,
     ...evidenceAgents,
 };
