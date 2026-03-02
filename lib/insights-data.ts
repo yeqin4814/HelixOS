@@ -20,120 +20,145 @@ export interface Stencil {
 }
 
 export const MOCK_STENCILS: Stencil[] = [
+    // Clinical Development
     {
-        id: 'recruitment-simulator',
-        title: 'Recruitment Simulator',
-        description: 'Predict patient enrollment rates based on inclusion/exclusion criteria and geography.',
+        id: 'synthetic-control-arm',
+        title: 'Synthetic Control Arm Estimator',
+        description: 'Creates an external comparator group using historical RWD to augment or replace a placebo arm.',
         functionalZone: 'Clinical Development',
         isCertified: true,
         icon: 'Users',
         parameters: [
-            {
-                id: 'geography',
-                label: 'Geography',
-                type: 'select',
-                options: [
-                    { label: 'Global', value: 'global' },
-                    { label: 'North America', value: 'na' },
-                    { label: 'EU5', value: 'eu5' },
-                    { label: 'APAC', value: 'apac' }
-                ],
-                defaultValue: 'global'
-            },
-            {
-                id: 'therapeutic-area',
-                label: 'Therapeutic Area',
-                type: 'select',
-                options: [
-                    { label: 'Oncology', value: 'oncology' },
-                    { label: 'Cardiovascular', value: 'cv' },
-                    { label: 'Rare Disease', value: 'rare' }
-                ],
-                defaultValue: 'oncology'
-            }
+            { id: 'disease-model', label: 'Disease Model', type: 'select', options: [{ label: 'Oncology', value: 'oncology' }, { label: 'Rare Disease', value: 'rare' }], defaultValue: 'rare' },
+            { id: 'matching-algorithm', label: 'Matching Logic', type: 'select', options: [{ label: 'Propensity Score', value: 'psm' }, { label: 'Exact Scan', value: 'exact' }], defaultValue: 'psm' }
         ]
     },
     {
-        id: 'patient-journey-mapper',
-        title: 'Patient Journey Mapper',
-        description: 'Visualize Line of Therapy (LoT) transitions and drop-off reasons.',
-        functionalZone: 'Medical Affairs',
+        id: 'cohort-feasibility',
+        title: 'Cohort Feasibility & Recruitment Heatmap',
+        description: 'Identifies optimal trial sites by mapping geographic clusters of eligible patients.',
+        functionalZone: 'Clinical Development',
         isCertified: true,
         icon: 'Map',
         parameters: [
-            {
-                id: 'indication',
-                label: 'Indication',
-                type: 'select',
-                options: [
-                    { label: '1L NSCLC', value: 'nsclc' },
-                    { label: '2L Multiple Myeloma', value: 'mm' }
-                ],
-                defaultValue: 'nsclc'
-            },
-            {
-                id: 'time-horizon',
-                label: 'Time Horizon',
-                type: 'select',
-                options: [
-                    { label: '12 Months', value: '12m' },
-                    { label: '24 Months', value: '24m' },
-                    { label: '5 Years', value: '5y' }
-                ],
-                defaultValue: '24m'
-            }
+            { id: 'geography', label: 'Geography', type: 'select', options: [{ label: 'Global', value: 'global' }, { label: 'North America', value: 'na' }, { label: 'EU5', value: 'eu5' }], defaultValue: 'global' },
+            { id: 'icd10', label: 'ICD-10 Target', type: 'text', defaultValue: 'C34.90' }
         ]
     },
     {
-        id: 'value-dossier-gen',
-        title: 'Value Dossier Generator',
-        description: 'Calculate ICER proxies and cost-effectiveness based on RWE resource utilization.',
+        id: 'disease-progression',
+        title: 'Disease Progression Trajectory',
+        description: 'Models the natural history of a condition, predicting time-to-next-event.',
+        functionalZone: 'Clinical Development',
+        isCertified: false,
+        icon: 'TrendingUp',
+        parameters: [
+            { id: 'time-horizon', label: 'Prediction Horizon', type: 'range', defaultValue: 5 }
+        ]
+    },
+
+    // Medical Affairs
+    {
+        id: 'unmet-need-analyzer',
+        title: 'Unmet Need / Treatment Gap Analyzer',
+        description: 'Identifies subgroups of patients failing standard-of-care in the real world.',
+        functionalZone: 'Medical Affairs',
+        isCertified: true,
+        icon: 'Activity',
+        parameters: [
+            { id: 'indication', label: 'Indication', type: 'select', options: [{ label: '1L NSCLC', value: 'nsclc' }, { label: '2L MM', value: 'mm' }], defaultValue: 'nsclc' }
+        ]
+    },
+    {
+        id: 'longitudinal-safety',
+        title: 'Longitudinal Safety Signal Detector',
+        description: 'Continuously monitors post-launch RWD for rare adverse events.',
+        functionalZone: 'Medical Affairs',
+        isCertified: true,
+        icon: 'ShieldAlert',
+        parameters: [
+            { id: 'sensitivity', label: 'Signal Sensitivity', type: 'range', defaultValue: 80 }
+        ]
+    },
+    {
+        id: 'kol-pathway-mapper',
+        title: 'KOL / HCP Treatment Pathway Mapping',
+        description: 'Analyzes how different Key Opinion Leaders diverge in their treatment pathways.',
+        functionalZone: 'Medical Affairs',
+        isCertified: false,
+        icon: 'Network',
+        parameters: [
+            { id: 'hcp-tier', label: 'HCP Tier', type: 'select', options: [{ label: 'Tier 1 (National)', value: 't1' }, { label: 'Tier 2 (Regional)', value: 't2' }], defaultValue: 't1' }
+        ]
+    },
+
+    // Market Access
+    {
+        id: 'comparative-effectiveness',
+        title: 'Comparative Effectiveness Analyzer',
+        description: 'Evaluates the real-world performance of a new drug against existing standards to justify pricing.',
         functionalZone: 'Market Access',
         isCertified: true,
-        icon: 'FileText',
+        icon: 'Scale',
         parameters: [
-            {
-                id: 'comparator',
-                label: 'Comparator Drug',
-                type: 'select',
-                options: [
-                    { label: 'Standard of Care', value: 'soc' },
-                    { label: 'Competitor A', value: 'comp-a' },
-                    { label: 'Competitor B', value: 'comp-b' }
-                ],
-                defaultValue: 'soc'
-            }
+            { id: 'comparator', label: 'Comparator Drug', type: 'select', options: [{ label: 'Standard of Care', value: 'soc' }, { label: 'Competitor A', value: 'comp-a' }], defaultValue: 'soc' }
         ]
     },
     {
-        id: 'switch-source-analyzer',
-        title: 'Switch-Source Analyzer',
-        description: 'Analyze patient inflow/outflow from competitor brands.',
+        id: 'budget-impact',
+        title: 'Budget Impact Simulator',
+        description: 'Forecasts the financial impact on a payer adopting a new therapy based on RWD.',
+        functionalZone: 'Market Access',
+        isCertified: true,
+        icon: 'Calculator',
+        parameters: [
+            { id: 'market-share', label: 'Target Market Share (%)', type: 'range', defaultValue: 15 }
+        ]
+    },
+    {
+        id: 'vbc-tracker',
+        title: 'Value-Based Contracting Tracker',
+        description: 'Monitors clinical outcomes defined in outcome-based pricing agreements.',
+        functionalZone: 'Market Access',
+        isCertified: false,
+        icon: 'FileText',
+        parameters: [
+            { id: 'contract-type', label: 'Contract Type', type: 'select', options: [{ label: 'Risk-Share', value: 'risk' }, { label: 'Subscription', value: 'sub' }], defaultValue: 'risk' }
+        ]
+    },
+
+    // Commercial Insights
+    {
+        id: 'patient-journey-dropoff',
+        title: 'Patient Journey Drop-off Analyzer',
+        description: 'Maps the patient flow from symptom to diagnosis to Rx, identifying abandonment rates.',
         functionalZone: 'Commercial Insights',
         isCertified: true,
-        icon: 'ArrowLeftRight',
+        icon: 'Filter',
         parameters: [
-            {
-                id: 'brand',
-                label: 'Target Brand',
-                type: 'select',
-                options: [
-                    { label: 'Brand X (Helix)', value: 'brand-x' },
-                    { label: 'Brand Y', value: 'brand-y' }
-                ],
-                defaultValue: 'brand-x'
-            },
-            {
-                id: 'lookback',
-                label: 'Lookback Period',
-                type: 'select',
-                options: [
-                    { label: '3 Months', value: '3m' },
-                    { label: '6 Months', value: '6m' },
-                    { label: '12 Months', value: '12m' }
-                ],
-                defaultValue: '6m'
-            }
+            { id: 'funnel-stage', label: 'Focus Stage', type: 'select', options: [{ label: 'Diagnosis to Rx', value: 'dx-rx' }, { label: 'Rx to Fill', value: 'rx-fill' }], defaultValue: 'dx-rx' }
+        ]
+    },
+    {
+        id: 'hcp-trigger-profiler',
+        title: 'HCP Trigger Event Profiler',
+        description: 'Identifies physicians currently treating newly diagnosed patients for targeted sales outreach.',
+        functionalZone: 'Commercial Insights',
+        isCertified: true,
+        icon: 'Target',
+        parameters: [
+            { id: 'trigger-definition', label: 'Trigger Event', type: 'select', options: [{ label: 'New Diagnosis', value: 'new-dx' }, { label: 'Therapy Failure', value: 'fail' }], defaultValue: 'new-dx' }
+        ]
+    },
+    {
+        id: 'share-and-source',
+        title: 'Market Share & Source of Business',
+        description: 'Deconstructs whether brand growth comes from new patients or competitor switches.',
+        functionalZone: 'Commercial Insights',
+        isCertified: true,
+        icon: 'PieChart',
+        parameters: [
+            { id: 'lookback', label: 'Lookback Period', type: 'select', options: [{ label: '3 Months', value: '3m' }, { label: '6 Months', value: '6m' }, { label: '12 Months', value: '12m' }], defaultValue: '6m' }
         ]
     }
 ];

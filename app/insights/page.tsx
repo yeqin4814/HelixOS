@@ -37,6 +37,7 @@ const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; des
 import { StencilSchema } from "@/lib/validations/insights";
 
 export default function InsightsPage() {
+    const [activeZone, setActiveZone] = useState<FunctionalZone>('Clinical Development');
     const [selectedStencil, setSelectedStencil] = useState<Stencil | null>(null);
     const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -74,9 +75,17 @@ export default function InsightsPage() {
             <div className="flex-1 overflow-auto">
                 <div className="max-w-6xl mx-auto p-8 space-y-12">
                     <InsightsHero />
-                    <ZoneCanvas zones={ZONES} />
+                    <ZoneCanvas
+                        zones={ZONES}
+                        activeZone={activeZone}
+                        onSelectZone={(zone) => {
+                            setActiveZone(zone);
+                            setSelectedStencil(null); // Reset selection when jumping zones
+                        }}
+                    />
                     <StencilExplorer
                         stencils={MOCK_STENCILS}
+                        activeZone={activeZone}
                         selectedStencilId={selectedStencil?.id}
                         onSelect={setSelectedStencil}
                     />

@@ -27,7 +27,7 @@ export async function triggerEvidenceAgentAction(agentId: EvidenceAgentId, messa
     }
 }
 
-export const AnalyticsObjectSchema = z.object({
+const AnalyticsObjectSchema = z.object({
     methodName: z.string(),
     primaryScript: z.object({
         language: z.literal("R"),

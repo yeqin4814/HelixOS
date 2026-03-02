@@ -30,9 +30,11 @@ export function InsightsHero() {
 
 interface ZoneCanvasProps {
     zones: { name: FunctionalZone; icon: any; color: string; description: string }[];
+    activeZone: FunctionalZone;
+    onSelectZone: (zone: FunctionalZone) => void;
 }
 
-export function ZoneCanvas({ zones }: ZoneCanvasProps) {
+export function ZoneCanvas({ zones, activeZone, onSelectZone }: ZoneCanvasProps) {
     const { showToast } = useToast()
     return (
         <div className="space-y-6">
@@ -51,13 +53,18 @@ export function ZoneCanvas({ zones }: ZoneCanvasProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {zones.map((zone) => (
-                    <ZoneCard
+                    <div
                         key={zone.name}
-                        icon={zone.icon}
-                        title={zone.name}
-                        description={zone.description}
-                        color={zone.color}
-                    />
+                        onClick={() => onSelectZone(zone.name)}
+                        className={`transition-all rounded-xl ${activeZone === zone.name ? 'ring-2 ring-emerald-500 shadow-md transform scale-105' : 'opacity-70 hover:opacity-100'}`}
+                    >
+                        <ZoneCard
+                            icon={zone.icon}
+                            title={zone.name}
+                            description={zone.description}
+                            color={zone.color}
+                        />
+                    </div>
                 ))}
             </div>
         </div>
@@ -66,24 +73,27 @@ export function ZoneCanvas({ zones }: ZoneCanvasProps) {
 
 interface StencilExplorerProps {
     stencils: Stencil[];
+    activeZone: FunctionalZone;
     selectedStencilId?: string;
     onSelect: (stencil: Stencil) => void;
 }
 
-export function StencilExplorer({ stencils, selectedStencilId, onSelect }: StencilExplorerProps) {
+export function StencilExplorer({ stencils, activeZone, selectedStencilId, onSelect }: StencilExplorerProps) {
+    const filteredStencils = stencils.filter(s => s.functionalZone === activeZone);
+
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
-                    Featured Stencils
+                    Featured Stencils: {activeZone}
                 </h2>
                 <Badge variant="secondary" className="bg-slate-100 text-slate-500 border-none font-bold">
-                    {stencils.length} Available
+                    {filteredStencils.length} Available
                 </Badge>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {stencils.slice(0, 3).map((stencil) => (
+                {filteredStencils.map((stencil) => (
                     <StencilCard
                         key={stencil.id}
                         stencil={stencil}
