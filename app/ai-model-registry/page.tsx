@@ -15,6 +15,7 @@ import { useAuth } from "@/components/auth-context"
 import { useAIModels } from "@/hooks/use-ai-models"
 import { useToast } from "@/components/ui/toast"
 import { Skeleton } from "@/components/ui/skeleton"
+import { ModelConcierge } from "@/components/domain/ai/model-concierge"
 import {
     Dialog,
     DialogContent,
@@ -33,6 +34,8 @@ export default function AIRegistryPage() {
     const [auditResult, setAuditResult] = React.useState<ComplianceAuditResult | null>(null)
     const [isAuditOpen, setIsAuditOpen] = React.useState(false)
     const [selectedModel, setSelectedModel] = React.useState<AIModel | null>(null)
+    const [isConciergeOpen, setIsConciergeOpen] = React.useState(false)
+    const [highlightedModelIds, setHighlightedModelIds] = React.useState<string[]>([])
 
     const {
         models,
@@ -85,12 +88,24 @@ export default function AIRegistryPage() {
                     <div className="flex items-center gap-2">
                         {isAdmin && (
                             <Button
+                                data-testid="view-toggle"
                                 variant={showObservability ? "default" : "outline"}
                                 onClick={() => setShowObservability(!showObservability)}
                                 className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm"
                             >
                                 <LayoutDashboard className="h-4 w-4" />
                                 {showObservability ? "Registry View" : "Management View"}
+                            </Button>
+                        )}
+                        {!isAdmin && (
+                            <Button
+                                data-testid="concierge-trigger"
+                                variant="outline"
+                                onClick={() => setIsConciergeOpen(true)}
+                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm border-primary/20 hover:border-primary/50 transition-all group"
+                            >
+                                <Sparkles className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
+                                Concierge Support
                             </Button>
                         )}
                         <Button className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm">
@@ -160,49 +175,47 @@ export default function AIRegistryPage() {
                             </div>
                         </aside>
 
-                        <main className="flex-1 pb-20">
+                        <main className="flex-1 space-y-8">
+                            <div className="flex items-center justify-between">
+                                <div className="space-y-1">
+                                    <h2 className="text-xl font-heading font-black tracking-tight text-foreground">
+                                        Model Catalog
+                                        <span className="ml-3 text-xs font-bold text-muted-foreground/40 bg-muted/50 px-2 py-1 rounded-lg border border-border/40">
+                                            {totalCount} TOTAL
+                                        </span>
+                                    </h2>
+                                    <p className="text-xs text-muted-foreground/60">Verified registry of enterprise validated agents and models.</p>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent/30 border border-border/40">
+                                        <Filter className="h-3.5 w-3.5 text-muted-foreground" />
+                                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">Active Filters: {[riskFilter, statusFilter, standardsFilter].filter(Boolean).length}</span>
+                                    </div>
+                                </div>
+                            </div>
+
                             {isLoading ? (
                                 <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
                                     {[...Array(6)].map((_, i) => (
-                                        <div key={i} className="rounded-xl glass p-5 animate-pulse">
-                                            <div className="flex justify-between items-start mb-4">
-                                                <div className="flex items-center gap-3">
-                                                    <Skeleton className="h-10 w-10 rounded-lg" />
-                                                    <div className="space-y-2">
-                                                        <Skeleton className="h-4 w-32" />
-                                                        <Skeleton className="h-2 w-20" />
-                                                    </div>
-                                                </div>
-                                                <Skeleton className="h-5 w-16" />
-                                            </div>
-                                            <Skeleton className="h-10 w-full mb-4" />
-                                            <div className="grid grid-cols-2 gap-2 mb-4">
-                                                <Skeleton className="h-12 w-full" />
-                                                <Skeleton className="h-12 w-full" />
-                                            </div>
-                                            <div className="flex justify-between items-center pt-3 border-t">
-                                                <Skeleton className="h-5 w-24" />
-                                                <Skeleton className="h-7 w-20" />
-                                            </div>
+                                        <Skeleton key={i} className="h-64 w-full rounded-2xl" />
+                                    ))}
+                                </div>
+                            ) : models.length > 0 ? (
+                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
+                                    {models.map((model: AIModel, idx: number) => (
+                                        <div key={model.id} className={highlightedModelIds.includes(model.id) ? "ring-2 ring-primary ring-offset-2 rounded-xl" : ""}>
+                                            <ModelCard
+                                                model={model}
+                                                index={idx}
+                                                showObservability={showObservability}
+                                                onVerifyCompliance={() => handleVerifyCompliance(model)}
+                                                isVerifying={verifyingId === model.id}
+                                            />
                                         </div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-                                    {models.map((model: AIModel, idx: number) => (
-                                        <ModelCard
-                                            key={model.id}
-                                            model={model}
-                                            index={idx}
-                                            showObservability={showObservability}
-                                            onVerifyCompliance={() => handleVerifyCompliance(model)}
-                                            isVerifying={verifyingId === model.id}
-                                        />
-                                    ))}
-                                </div>
-                            )}
-                            {!isLoading && models.length === 0 && (
-                                <div className="flex flex-col items-center justify-center p-20 border-2 border-dashed border-border/50 rounded-2xl bg-muted/5">
+                                <div className="h-96 w-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-border/60 bg-muted/20">
                                     <Activity className="h-10 w-10 text-muted-foreground/20 mb-4" />
                                     <h3 className="text-sm font-bold text-muted-foreground">No models found</h3>
                                     <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters or search query.</p>
@@ -229,6 +242,19 @@ export default function AIRegistryPage() {
                     )}
                 </DialogContent>
             </Dialog>
+            <ModelConcierge
+                isOpen={isConciergeOpen}
+                onClose={() => setIsConciergeOpen(false)}
+                onModelsFound={(foundModels) => {
+                    setHighlightedModelIds(foundModels.map(m => m.id))
+                    // setIsConciergeOpen(false) // Removed to allow users to see RESULTS in modal
+                    showToast({
+                        type: "success",
+                        title: "Concierge Strategy Applied",
+                        description: `Found ${foundModels.length} models matching your R&D objective.`
+                    })
+                }}
+            />
         </div>
     )
 }

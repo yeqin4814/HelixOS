@@ -1,0 +1,303 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - generic [ref=e10]:
+      - text: Rendering
+      - generic [ref=e11]:
+        - generic [ref=e12]: .
+        - generic [ref=e13]: .
+        - generic [ref=e14]: .
+  - alert [ref=e15]
+  - generic [ref=e16]:
+    - complementary [ref=e17]:
+      - generic [ref=e19]:
+        - img "ZS" [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]: HELIX OS
+          - generic [ref=e24]: Unified Data AI Platform
+      - navigation [ref=e25]:
+        - link "Command Center" [ref=e26] [cursor=pointer]:
+          - /url: /command-center
+          - img [ref=e27]
+          - generic [ref=e32]: Command Center
+        - link "Policy Center" [ref=e33] [cursor=pointer]:
+          - /url: /policies
+          - img [ref=e34]
+          - generic [ref=e37]: Policy Center
+        - link "Quality Hub" [ref=e38] [cursor=pointer]:
+          - /url: /quality
+          - img [ref=e39]
+          - generic [ref=e41]: Quality Hub
+        - link "EASL Center" [ref=e42] [cursor=pointer]:
+          - /url: /easl-center
+          - img [ref=e43]
+          - generic [ref=e47]: EASL Center
+        - link "Marketplace" [ref=e48] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e49]
+          - generic [ref=e53]: Marketplace
+        - link "Partnership Hub" [ref=e55] [cursor=pointer]:
+          - /url: /management/partnerships
+          - img [ref=e56]
+          - generic [ref=e61]: Partnership Hub
+        - link "AI Model Registry" [ref=e62] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e63]
+          - generic [ref=e75]: AI Model Registry
+        - button "Show Operations Menu" [ref=e77]:
+          - img [ref=e78]
+          - text: Show Operations Menu
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - img [ref=e84]
+          - generic [ref=e88]:
+            - generic [ref=e89]: Governance Lead
+            - generic [ref=e90]: Management
+          - button [ref=e91]:
+            - img [ref=e92]
+        - generic [ref=e95]:
+          - generic [ref=e96]: Helix OS
+          - generic [ref=e97]: v0.9.4
+      - button "Collapse sidebar" [ref=e98]:
+        - img [ref=e99]
+    - generic [ref=e101]:
+      - banner [ref=e102]:
+        - generic [ref=e103]:
+          - img [ref=e104]
+          - textbox "Global Search" [ref=e107]:
+            - /placeholder: Search…
+        - generic [ref=e108]:
+          - button "View notifications" [ref=e109]:
+            - img [ref=e110]
+          - button "Management Guest" [ref=e115]:
+            - generic [ref=e116]:
+              - generic [ref=e117]: Management
+              - generic [ref=e118]: Guest
+            - img [ref=e120]
+            - img [ref=e123]
+      - main [ref=e125]:
+        - generic [ref=e126]:
+          - generic [ref=e128]:
+            - navigation [ref=e129]:
+              - link "Home" [ref=e130] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Vendors" [ref=e131] [cursor=pointer]:
+                - /url: /marketplace/vendors
+              - link "Datasets" [ref=e132] [cursor=pointer]:
+                - /url: /marketplace/datasets
+              - link "Products" [ref=e133] [cursor=pointer]:
+                - /url: /marketplace/products
+              - link "Use Cases" [ref=e134] [cursor=pointer]:
+                - /url: /marketplace/use-cases
+              - link "Data Comparison" [ref=e135] [cursor=pointer]:
+                - /url: /marketplace/compare
+            - button "Cart" [ref=e137]:
+              - img
+              - text: Cart
+          - generic [ref=e139]:
+            - dialog "Active Support" [ref=e140]:
+              - generic [ref=e142]:
+                - generic [ref=e143]:
+                  - generic [ref=e144]:
+                    - img [ref=e146]
+                    - generic [ref=e148]:
+                      - generic [ref=e149]: Concierge
+                      - heading "Active Support" [level=2] [ref=e150]
+                      - generic [ref=e152]: Evaluating Catalog Fit…
+                  - button "Close modal" [ref=e153]:
+                    - img [ref=e154]
+                - generic [ref=e160]:
+                  - img [ref=e162]
+                  - generic [ref=e165]:
+                    - heading "Agentic Orchestration" [level=3] [ref=e166]
+                    - paragraph [ref=e167]: Cross-referencing Marketplace Catalog with Global Helix Benchmarks
+                - generic [ref=e168]:
+                  - generic [ref=e171]:
+                    - generic [ref=e172]: Shopper
+                    - generic [ref=e173]: Id. Catalog
+                  - generic [ref=e177]:
+                    - generic [ref=e178]: Analyst
+                    - generic [ref=e179]: Wait
+                  - generic [ref=e183]:
+                    - generic [ref=e184]: Broker
+                    - generic [ref=e185]: Standby
+                  - generic [ref=e187]:
+                    - img [ref=e188]
+                    - generic [ref=e191]:
+                      - generic [ref=e192]: Guardian
+                      - generic [ref=e193]: Shielded Session
+            - generic [ref=e195]:
+              - img [ref=e197]
+              - generic [ref=e201]:
+                - heading "Data Marketplace" [level=1] [ref=e202]
+                - paragraph [ref=e203]: Discover, analyze, and provision elite data assets across the enterprise.
+            - generic [ref=e207]:
+              - generic [ref=e209]:
+                - img [ref=e210]
+                - textbox "Search the Enterprise Data Catalog" [ref=e213]:
+                  - /placeholder: Search the Enterprise Data Catalog…
+                - generic [ref=e214]:
+                  - generic:
+                    - generic: ⌘
+                    - text: K
+              - generic [ref=e215] [cursor=pointer]:
+                - img [ref=e217]
+                - generic [ref=e219]:
+                  - generic [ref=e220]: Concierge
+                  - generic [ref=e221]: Active Support
+            - generic [ref=e222]:
+              - heading "Library Topics" [level=2] [ref=e224]
+              - generic [ref=e226]:
+                - link "Vendors 42 Resources" [ref=e227] [cursor=pointer]:
+                  - /url: /marketplace/vendors
+                  - generic [ref=e228]:
+                    - img [ref=e231]
+                    - generic [ref=e235]:
+                      - heading "Vendors" [level=3] [ref=e236]
+                      - paragraph [ref=e237]: 42 Resources
+                - link "Datasets 156 Resources" [ref=e238] [cursor=pointer]:
+                  - /url: /marketplace/datasets
+                  - generic [ref=e239]:
+                    - img [ref=e242]
+                    - generic [ref=e245]:
+                      - heading "Datasets" [level=3] [ref=e246]
+                      - paragraph [ref=e247]: 156 Resources
+                - link "Products 24 Resources" [ref=e248] [cursor=pointer]:
+                  - /url: /marketplace/products
+                  - generic [ref=e249]:
+                    - img [ref=e252]
+                    - generic [ref=e254]:
+                      - heading "Products" [level=3] [ref=e255]
+                      - paragraph [ref=e256]: 24 Resources
+                - link "Use Cases 89 Resources" [ref=e257] [cursor=pointer]:
+                  - /url: /marketplace/use-cases
+                  - generic [ref=e258]:
+                    - img [ref=e261]
+                    - generic [ref=e266]:
+                      - heading "Use Cases" [level=3] [ref=e267]
+                      - paragraph [ref=e268]: 89 Resources
+                - link "Compare 12 Resources" [ref=e269] [cursor=pointer]:
+                  - /url: /marketplace/compare
+                  - generic [ref=e270]:
+                    - img [ref=e273]
+                    - generic [ref=e277]:
+                      - heading "Compare" [level=3] [ref=e278]
+                      - paragraph [ref=e279]: 12 Resources
+            - generic [ref=e280]:
+              - generic [ref=e281]:
+                - generic [ref=e282]:
+                  - img [ref=e284]
+                  - heading "Recommended" [level=3] [ref=e286]
+                - generic [ref=e287]:
+                  - generic [ref=e288] [cursor=pointer]:
+                    - img [ref=e290]
+                    - generic [ref=e292]:
+                      - paragraph [ref=e293]: American Hospital Association (AHA)
+                      - paragraph [ref=e294]: Vendor
+                  - generic [ref=e295] [cursor=pointer]:
+                    - img [ref=e297]
+                    - generic [ref=e299]:
+                      - paragraph [ref=e300]: Amplify Health
+                      - paragraph [ref=e301]: Vendor
+                  - generic [ref=e302] [cursor=pointer]:
+                    - img [ref=e304]
+                    - generic [ref=e306]:
+                      - paragraph [ref=e307]: AHA Annual Survey Database
+                      - paragraph [ref=e308]: Offering
+                  - generic [ref=e309] [cursor=pointer]:
+                    - img [ref=e311]
+                    - generic [ref=e313]:
+                      - paragraph [ref=e314]: AMA Physician Masterfile
+                      - paragraph [ref=e315]: Asset
+                - button "Explore Directory →" [ref=e317]
+              - generic [ref=e318]:
+                - generic [ref=e319]:
+                  - img [ref=e321]
+                  - heading "Popular" [level=3] [ref=e323]
+                - generic [ref=e324]:
+                  - generic [ref=e325] [cursor=pointer]:
+                    - img [ref=e327]
+                    - generic [ref=e329]:
+                      - paragraph [ref=e330]: AHA Annual Survey Database
+                      - paragraph [ref=e331]: Offering
+                  - generic [ref=e332] [cursor=pointer]:
+                    - img [ref=e334]
+                    - generic [ref=e336]:
+                      - paragraph [ref=e337]: DDD Commercial Insights
+                      - paragraph [ref=e338]: Offering
+                  - generic [ref=e339] [cursor=pointer]:
+                    - img [ref=e341]
+                    - generic [ref=e343]:
+                      - paragraph [ref=e344]: IDV Claims Data
+                      - paragraph [ref=e345]: Offering
+                  - generic [ref=e346] [cursor=pointer]:
+                    - img [ref=e348]
+                    - generic [ref=e350]:
+                      - paragraph [ref=e351]: AMA Physician Masterfile
+                      - paragraph [ref=e352]: Offering
+                - button "Explore Directory →" [ref=e354]
+              - generic [ref=e355]:
+                - generic [ref=e356]:
+                  - img [ref=e358]
+                  - heading "Recent" [level=3] [ref=e361]
+                - generic [ref=e362]:
+                  - generic [ref=e363] [cursor=pointer]:
+                    - img [ref=e365]
+                    - generic [ref=e367]:
+                      - paragraph [ref=e368]: DDD Weekly Feed
+                      - paragraph [ref=e369]: Dataset
+                  - generic [ref=e370] [cursor=pointer]:
+                    - img [ref=e372]
+                    - generic [ref=e374]:
+                      - paragraph [ref=e375]: Symphony APLD
+                      - paragraph [ref=e376]: Dataset
+                  - generic [ref=e377] [cursor=pointer]:
+                    - img [ref=e379]
+                    - generic [ref=e381]:
+                      - paragraph [ref=e382]: AHA IT Healthcare Database
+                      - paragraph [ref=e383]: Dataset
+                  - generic [ref=e384] [cursor=pointer]:
+                    - img [ref=e386]
+                    - generic [ref=e388]:
+                      - paragraph [ref=e389]: AMA Physician Masterfile
+                      - paragraph [ref=e390]: Dataset
+                - button "Explore Directory →" [ref=e392]
+              - generic [ref=e393]:
+                - generic [ref=e394]:
+                  - img [ref=e396]
+                  - heading "Favorites" [level=3] [ref=e401]
+                - generic [ref=e402]:
+                  - generic [ref=e403] [cursor=pointer]:
+                    - img [ref=e405]
+                    - generic [ref=e407]:
+                      - paragraph [ref=e408]: Patient segmentation for Brand X
+                      - paragraph [ref=e409]: Marketing
+                  - generic [ref=e410] [cursor=pointer]:
+                    - img [ref=e412]
+                    - generic [ref=e414]:
+                      - paragraph [ref=e415]: Oncology Site Selection
+                      - paragraph [ref=e416]: R&D
+                  - generic [ref=e417] [cursor=pointer]:
+                    - img [ref=e419]
+                    - generic [ref=e421]:
+                      - paragraph [ref=e422]: HCP Targeting Analysis
+                      - paragraph [ref=e423]: Commercial
+                  - generic [ref=e424] [cursor=pointer]:
+                    - img [ref=e426]
+                    - generic [ref=e428]:
+                      - paragraph [ref=e429]: Territory Alignment
+                      - paragraph [ref=e430]: Sales
+                - button "Explore Directory →" [ref=e432]
+            - generic [ref=e433]:
+              - heading "Data Connectivity" [level=2] [ref=e435]
+              - generic [ref=e437]:
+                - img "Snowflake" [ref=e439]
+                - generic [ref=e440]:
+                  - heading "Snowflake Data Connector" [level=3] [ref=e441]
+                  - paragraph [ref=e442]: Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
+                - button "Connect Snowflake" [ref=e443]:
+                  - img
+                  - text: Connect Snowflake
+```

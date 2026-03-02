@@ -134,7 +134,8 @@ export type OntologyActionType =
     | 'SynchronizePartnershipIntelligence'
     | 'RecommendModelByObjective'
     | 'QueryModelGuardrails'
-    | 'GetModelLeaderboard';
+    | 'GetModelLeaderboard'
+    | 'CompareModelsByPerformance';
 
 export interface OntologyAction {
     id: string;
@@ -615,6 +616,13 @@ export const SEMANTIC_ACTIONS: OntologyAction[] = [
         type: 'GetModelLeaderboard',
         description: 'Fetches the current leaderboard of all registered AI models.',
         boundObjectType: 'AgenticLeaderboard',
+        requiredPermissions: ['read:ai_benchmarks']
+    },
+    {
+        id: 'action-compare-models',
+        type: 'CompareModelsByPerformance',
+        description: 'Generates a side-by-side performance matrix for a set of AI models.',
+        boundObjectType: 'ModelBenchmark',
         requiredPermissions: ['read:ai_benchmarks']
     }
 ];

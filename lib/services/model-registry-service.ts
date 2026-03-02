@@ -47,7 +47,7 @@ export class ModelRegistryService {
             }
         },
         {
-            id: 'gpt-4o-mini',
+            id: 'AI-005',
             name: 'GPT-4o Mini',
             provider: 'OpenAI',
             type: 'LLM',
@@ -64,7 +64,7 @@ export class ModelRegistryService {
             }
         },
         {
-            id: 'llama-3-70b',
+            id: 'AI-006',
             name: 'Llama 3 70B',
             provider: 'Meta',
             type: 'LLM',
@@ -79,6 +79,54 @@ export class ModelRegistryService {
                 biasMitigation: 78,
                 compliance: ['GDPR']
             }
+        },
+        {
+            id: 'AI-010',
+            name: 'Evo 2',
+            provider: 'Arc Institute',
+            type: 'LLM',
+            contextWindow: 1000000,
+            costPer1k: 0.005,
+            latencyAvg: 800,
+            scores: { reasoning: 95, extraction: 98, speed: 40 },
+            objectives: ['GENOMICS', 'R&D', 'SCIENTIFIC'],
+            guardrails: { privacy: 'Shielded', clinicalSafety: 99, biasMitigation: 95, compliance: ['HIPAA'] }
+        },
+        {
+            id: 'AI-011',
+            name: 'AlphaFold 3',
+            provider: 'Google DeepMind',
+            type: 'SLM',
+            contextWindow: 0,
+            costPer1k: 0.01,
+            latencyAvg: 5000,
+            scores: { reasoning: 99, extraction: 90, speed: 10 },
+            objectives: ['DRUG_DISCOVERY', 'SCIENTIFIC', 'R&D'],
+            guardrails: { privacy: 'Shielded', clinicalSafety: 100, biasMitigation: 100, compliance: ['GLP'] }
+        },
+        {
+            id: 'AI-014',
+            name: 'Unlearn (TwinGen)',
+            provider: 'Unlearn.AI',
+            type: 'SLM',
+            contextWindow: 0,
+            costPer1k: 0.05,
+            latencyAvg: 1200,
+            scores: { reasoning: 92, extraction: 85, speed: 60 },
+            objectives: ['CLINICAL_TRIALS', 'SIMULATION', 'R&D'],
+            guardrails: { privacy: 'Shielded', clinicalSafety: 98, biasMitigation: 92, compliance: ['CDISC', 'HIPAA'] }
+        },
+        {
+            id: 'AI-015',
+            name: 'Molformer',
+            provider: 'IBM Research',
+            type: 'SLM',
+            contextWindow: 512,
+            costPer1k: 0.002,
+            latencyAvg: 150,
+            scores: { reasoning: 70, extraction: 92, speed: 90 },
+            objectives: ['DRUG_DISCOVERY', 'R&D'],
+            guardrails: { privacy: 'Private', clinicalSafety: 85, biasMitigation: 80, compliance: ['SOC2'] }
         }
     ];
 
@@ -88,6 +136,42 @@ export class ModelRegistryService {
 
     async selectModelsByObjective(objective: string) {
         return this.models.filter(m => m.objectives.includes(objective.toUpperCase()));
+    }
+
+    async recommendModelsByIntent(intent: string) {
+        const lowerIntent = intent.toLowerCase();
+        let filtered = [...this.models];
+
+        // 1. Domain-based objective filtering (Enhanced for Life Sciences)
+        if (lowerIntent.includes('genomics') || lowerIntent.includes('sequencing') || lowerIntent.includes('dna')) {
+            filtered = filtered.filter(m => m.objectives.includes('GENOMICS'));
+        } else if (lowerIntent.includes('drug discovery') || lowerIntent.includes('molecule') || lowerIntent.includes('binding') || lowerIntent.includes('protein')) {
+            filtered = filtered.filter(m => m.objectives.includes('DRUG_DISCOVERY'));
+        } else if (lowerIntent.includes('clinical') || lowerIntent.includes('trial') || lowerIntent.includes('patient')) {
+            filtered = filtered.filter(m => m.objectives.includes('CLINICAL_TRIALS') || m.objectives.includes('SIMULATION'));
+        } else if (lowerIntent.includes('scientific')) {
+            filtered = filtered.filter(m => m.objectives.includes('SCIENTIFIC'));
+        } else if (lowerIntent.includes('commercial')) {
+            filtered = filtered.filter(m => m.objectives.includes('COMMERCIAL'));
+        } else if (lowerIntent.includes('r&d')) {
+            filtered = filtered.filter(m => m.objectives.includes('R&D'));
+        }
+
+        // 2. Ranking heuristics
+        if (lowerIntent.includes('cheap') || lowerIntent.includes('cost') || lowerIntent.includes('low-cost')) {
+            filtered.sort((a, b) => a.costPer1k - b.costPer1k);
+        } else if (lowerIntent.includes('fast') || lowerIntent.includes('speed') || lowerIntent.includes('latency')) {
+            filtered.sort((a, b) => a.latencyAvg - b.latencyAvg);
+        } else if (lowerIntent.includes('reasoning') || lowerIntent.includes('complex') || lowerIntent.includes('smart') || lowerIntent.includes('predict')) {
+            filtered.sort((a, b) => b.scores.reasoning - a.scores.reasoning);
+        } else if (lowerIntent.includes('extraction') || lowerIntent.includes('structured')) {
+            filtered.sort((a, b) => b.scores.extraction - a.scores.extraction);
+        } else {
+            // Default: Balance of reasoning and extraction
+            filtered.sort((a, b) => (b.scores.reasoning + b.scores.extraction) - (a.scores.reasoning + a.scores.extraction));
+        }
+
+        return filtered;
     }
 
     async selectOptimalModel(taskType: 'REASONING' | 'EXTRACTION' | 'SPEED') {
@@ -110,6 +194,20 @@ export class ModelRegistryService {
             helixScore: Math.floor(Math.random() * 20) + 80,
             status: "CERTIFIED"
         };
+    }
+
+    async getComparisonMatrix(modelIds: string[]) {
+        const selectedModels = this.models.filter(m => modelIds.includes(m.id));
+        return selectedModels.map(m => ({
+            id: m.id,
+            name: m.name,
+            provider: m.provider,
+            reasoning: m.scores.reasoning,
+            extraction: m.scores.extraction,
+            speed: m.scores.speed,
+            cost: m.costPer1k,
+            safety: m.guardrails.clinicalSafety
+        }));
     }
 }
 

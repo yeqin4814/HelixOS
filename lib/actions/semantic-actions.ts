@@ -483,8 +483,15 @@ const actionHandlers: Partial<Record<OntologyActionType, ActionHandler>> = {
         return modelRegistryService.selectOptimalModel(taskType);
     },
     'RecommendModelByObjective': async (payload) => {
-        const { objective } = z.object({ objective: z.string() }).parse(payload);
-        return modelRegistryService.selectModelsByObjective(objective);
+        const { objective, intent } = z.object({
+            objective: z.string().optional(),
+            intent: z.string().optional()
+        }).parse(payload);
+
+        if (intent) {
+            return modelRegistryService.recommendModelsByIntent(intent);
+        }
+        return modelRegistryService.selectModelsByObjective(objective || 'SCIENTIFIC');
     },
     'QueryModelGuardrails': async (payload) => {
         const { modelId } = z.object({ modelId: z.string() }).parse(payload);
@@ -494,6 +501,10 @@ const actionHandlers: Partial<Record<OntologyActionType, ActionHandler>> = {
     },
     'GetModelLeaderboard': async () => {
         return modelRegistryService.getModelLeaderboard();
+    },
+    'CompareModelsByPerformance': async (payload) => {
+        const { modelIds } = z.object({ modelIds: z.array(z.string()) }).parse(payload);
+        return modelRegistryService.getComparisonMatrix(modelIds);
     },
 };
 

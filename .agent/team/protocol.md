@@ -54,3 +54,19 @@ To ensure version control and project transparency, all work is tracked via the 
 - **Explicit Role-Play**: If you want a design review, address **Uno** specifically.
 - **Reference Architecture**: Use keywords like "Signal Architecture" or "Mission Control Theme" to trigger established design tokens.
 - **Artifact First**: Always request a `walkthrough.md` in the PR description to ensure full auditability.
+
+---
+
+## 6. Engineering Standards (Helix OS Architecture)
+
+To maintain a premium, coherent interface across the platform, the team adheres to these core technical standards:
+
+### A. Avoid Dark Mode (Theme Hardcoding)
+- **Standard**: Do NOT use hardcoded dark-mode utility classes (e.g., `bg-slate-950`, `border-slate-800`).
+- **Implementation**: Always use Helix OS theme-aware classes (`bg-background`, `bg-muted`, `border-border`, `text-muted-foreground`).
+- **Goal**: Ensure every component seamlessly supports **Light**, **Dark**, and **High-Contrast** modes without manual style overrides.
+
+### B. Reusable Component (Modularity First)
+- **Standard**: Prioritize modularity and reusability over one-off implementations.
+- **Implementation**: Design components to be Layout-Agnostic. Externalize layout concerns (margins, shell positioning) to parent containers.
+- **Goal**: Build a library of "Pluggable" UI elements that can be reused across different domain hubs (Research, Marketplace, Quality) with zero side effects.

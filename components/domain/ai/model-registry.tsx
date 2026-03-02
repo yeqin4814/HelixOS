@@ -16,11 +16,14 @@ import {
     Settings2,
     ShieldCheck,
     Lock,
-    Target
+    Target,
+    Plus,
+    Sparkles
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BenchmarkViz } from '@/components/domain/ai/benchmark-viz';
 import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
+import { ModelConcierge } from './model-concierge';
 
 // --- Types ---
 interface Model {
@@ -53,6 +56,8 @@ export function ModelRegistry() {
     const [role, setRole] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
+    const [isConciergeOpen, setIsConciergeOpen] = useState(false);
+
     useEffect(() => {
         // Helix Persona Synchronization
         const savedRole = localStorage.getItem('helix_demo_role');
@@ -69,7 +74,7 @@ export function ModelRegistry() {
                     data = await dispatchSemanticAction('GetModelLeaderboard', {});
                 }
                 setModelsList(data);
-                if (data.length > 0 && (!selectedModel || !data.find(m => m.id === selectedModel.id))) {
+                if (data.length > 0 && (!selectedModel || !data.find((m: Model) => m.id === selectedModel.id))) {
                     setSelectedModel(data[0]);
                 }
             } catch (error) {
@@ -116,14 +121,31 @@ export function ModelRegistry() {
                     />
                 </div>
                 <div className="flex items-center gap-3">
-                    <button className="h-10 px-4 rounded-xl border border-border bg-card text-[10px] font-bold uppercase tracking-widest hover:bg-muted transition-all flex items-center gap-2">
-                        <Settings2 className="h-4 w-4" /> Global Settings
+                    {isBusinessUser && (
+                        <button
+                            onClick={() => setIsConciergeOpen(true)}
+                            className="h-10 px-4 rounded-xl border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest hover:bg-primary/10 transition-all flex items-center gap-2"
+                        >
+                            <Sparkles className="h-4 w-4" /> Concierge Support
+                        </button>
+                    )}
+                    <button className="h-10 px-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-500/10 transition-all flex items-center gap-2 font-black">
+                        <Plus className="h-4 w-4" /> Register Model
                     </button>
                     <button className="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2">
                         <Activity className="h-4 w-4" /> Run Benchmark
                     </button>
                 </div>
             </div>
+
+            <ModelConcierge
+                isOpen={isConciergeOpen}
+                onClose={() => setIsConciergeOpen(false)}
+                onModelsFound={(results: Model[]) => {
+                    setModelsList(results);
+                    if (results.length > 0) setSelectedModel(results[0]);
+                }}
+            />
 
             <div className="grid grid-cols-12 gap-8">
                 {/* Left: Model List / Leaderboard */}
@@ -162,41 +184,6 @@ export function ModelRegistry() {
                             </motion.div>
                         ))}
                     </div>
-
-                    {/* Agentic Selector Panel (New) - Restricted to Business User Persona */}
-                    {isBusinessUser && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="p-6 rounded-3xl border border-border bg-slate-900 text-slate-100 shadow-xl overflow-hidden relative"
-                        >
-                            <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
-                                <Target className="h-16 w-16" />
-                            </div>
-                            <div className="relative z-10">
-                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">Agentic Objective Selector</h4>
-                                <div className="flex flex-wrap gap-2">
-                                    {['SCIENTIFIC', 'COMMERCIAL', 'R&D'].map(objective => (
-                                        <button
-                                            key={objective}
-                                            onClick={() => setSelectedObjective(selectedObjective === objective ? null : objective)}
-                                            className={`px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest transition-all border ${selectedObjective === objective
-                                                ? 'bg-primary border-primary text-primary-foreground shadow-lg shadow-primary/20'
-                                                : 'bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700'
-                                                }`}
-                                        >
-                                            {objective}
-                                        </button>
-                                    ))}
-                                </div>
-                                {selectedObjective && (
-                                    <p className="text-[10px] text-slate-500 mt-4 italic">
-                                        "Filtering registry for {selectedObjective} optimized performance profiles."
-                                    </p>
-                                )}
-                            </div>
-                        </motion.div>
-                    )}
 
                     {/* Quick Stats Panel */}
                     <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-6">

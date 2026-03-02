@@ -113,5 +113,97 @@ export const MOCK_MODELS: AIModel[] = [
         driftScore: 0.4,
         complianceStatus: "Compliant",
         trainingData: "Regional Sales, Stock History"
+    },
+    {
+        id: "AI-010",
+        name: "Evo 2",
+        version: "1.0.0",
+        purpose: "Genomics foundation model trained on 1M+ genomes for sequence design and variant prediction.",
+        riskLevel: "High",
+        status: "Production",
+        driftScore: 0.1,
+        complianceStatus: "Compliant",
+        trainingData: "100k+ bacterial and viral genomes",
+        standards: ["FASTQ", "BAM"]
+    },
+    {
+        id: "AI-011",
+        name: "AlphaFold 3",
+        version: "3.0.0",
+        purpose: "Predicting structure and interactions of all life's molecules (proteins, DNA, RNA, ligands).",
+        riskLevel: "Medium",
+        status: "Production",
+        driftScore: 0.05,
+        complianceStatus: "Compliant",
+        trainingData: "PDB, UniProt",
+        standards: ["PDB", "mmCIF"]
+    },
+    {
+        id: "AI-012",
+        name: "DNABERT-2",
+        version: "2.1.0",
+        purpose: "Transformer-based nucleotide representation for promoter and splice site identification.",
+        riskLevel: "Low",
+        status: "Staging",
+        driftScore: 1.5,
+        complianceStatus: "Compliant",
+        trainingData: "Multispecies Reference Genomes"
+    },
+    {
+        id: "AI-013",
+        name: "DeepVariant",
+        version: "1.6.0",
+        purpose: "CNN-based variant caller for high-performance germline and somatic mutation discovery.",
+        riskLevel: "High",
+        status: "Production",
+        driftScore: 0.3,
+        complianceStatus: "Compliant",
+        trainingData: "Genome in a Bottle (GIAB)"
+    },
+    {
+        id: "AI-014",
+        name: "Unlearn (TwinGen)",
+        version: "4.2.0",
+        purpose: "Generates prognostic digital twins for clinical trials to reduce required control arm size.",
+        riskLevel: "High",
+        status: "Production",
+        driftScore: 0.8,
+        complianceStatus: "Compliant",
+        trainingData: "De-identified Clinical Trial Data (CDISC)",
+        standards: ["CDISC", "SDTM"]
+    },
+    {
+        id: "AI-015",
+        name: "Molformer",
+        version: "2.5.1",
+        purpose: "Large-scale molecular transformer for ADMET property prediction and lead optimization.",
+        riskLevel: "Medium",
+        status: "Development",
+        driftScore: 4.2,
+        complianceStatus: "Review Needed",
+        trainingData: "ZINC, ChEMBL"
+    },
+    {
+        id: "AI-016",
+        name: "Lunit INSIGHT",
+        version: "5.0.0",
+        purpose: "DL-based chest X-ray and mammography triage for early cancer detection.",
+        riskLevel: "High",
+        status: "Staging",
+        driftScore: 1.1,
+        complianceStatus: "Compliant",
+        trainingData: "Curated Medical Imaging Repositories",
+        standards: ["DICOM"]
+    },
+    {
+        id: "AI-017",
+        name: "Enformer",
+        version: "1.1.0",
+        purpose: "Predicting gene expression and chromatin states from primary DNA sequence.",
+        riskLevel: "Medium",
+        status: "Production",
+        driftScore: 0.9,
+        complianceStatus: "Compliant",
+        trainingData: "ENCODE, Roadmap Epigenomics"
     }
 ]

@@ -136,8 +136,15 @@ class AgentDispatcher {
                     ROUTING_METADATA: { "model": "${optimalModel.id}", "strategy": "AUTONOMOUS_${taskType}" }
                 `;
 
+                // Add timeout to prevent infinite hangs (DB locks, etc.)
+                const agentPromise = (subAgent as any).generateText(augmentedRequest);
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error(`Agent ${subAgent.name} timed out after 10s`)), 10000)
+                );
+
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const response = await (subAgent as any).generateText(augmentedRequest);
+                const response = await Promise.race([agentPromise, timeoutPromise]) as any;
+
                 context.results[task.id] = {
                     agent: subAgent.name,
                     output: response.text,
@@ -146,6 +153,7 @@ class AgentDispatcher {
                 task.status = 'completed';
             } catch (e) {
                 logger.error(`Task failure (${subAgent.name}): ${e}`);
+                context.results[task.id] = { error: String(e), status: 'FAILED' };
                 task.status = 'failed';
             }
         }

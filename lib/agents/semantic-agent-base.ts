@@ -63,12 +63,11 @@ export class SemanticSubAgent {
     /**
      * OCP: Can be extended or modified via config without changing this class logic.
      * DIP: High-level generateText depends on abstractions/config.
-     * ADVANCED: Enabled autonomous tool execution loop with self-correction.
+     * ADVANCED: Uses AI SDK's autonomous tool execution loop with self-correction.
      */
     async generateText(request: string): Promise<AgentResponse> {
         logger.info(`[Semantic Sub-Agent] Dispatching ${this.config.name} for task: ${request.substring(0, 50)}...`);
 
-        // DIP: Ontology retrieval is a boundary concern
         const ontology = getOntologyContextByDomain('Global');
         const prompt = SemanticPromptBuilder.build(this.config, request, ontology);
 
@@ -86,45 +85,58 @@ export class SemanticSubAgent {
                     model: this.config.model,
                     prompt: currentPrompt,
                     tools: this.config.tools,
-                    system: `You are an EASL Specialized Agent. You must complete the request precisely using your tools.`
+                    system: `You are an EASL Specialized Agent: ${this.config.name}. 
+                    You must complete the request precisely using your tools. 
+                    Iteration: ${iteration}/${maxIterations}`
                 });
 
-                const { text, toolCalls, toolResults } = result;
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const { text, toolCalls, toolResults } = result as any;
 
-                // If no tools were called, we are done
+                // Trace reasoning
+                if (text) logger.debug(`[REASONING] ${text.substring(0, 100)}...`);
+
+                // If no tools were called, we have completed the synthesis or reached a milestone
                 if (!toolCalls || toolCalls.length === 0) {
                     return {
-                        text,
+                        text: text || "Task completed with no further reasoning required.",
                         state: { iterations: iteration, actions: actionsTaken }
                     };
                 }
 
-                // If tools were called, log them and update prompt with observations
+                // Log and collect actions
                 for (const tc of toolCalls) {
+                    logger.info(`[ACTION] Agent ${this.config.name} calling tool: ${tc.toolName}`);
                     actionsTaken.push(tc.toolName);
                 }
 
-                // Transform tool results into a "observation" prompt for next iteration
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                // Map tool results into the next prompt context
                 const observations = toolResults?.map((tr: any) =>
-                    `Observation from ${tr.toolName}: ${JSON.stringify(tr.result)}`
-                ).join('\n') || 'Tools executed successfully.';
+                    `[Observation from ${tr.toolName}]: ${JSON.stringify(tr.result)}`
+                ).join('\n') || 'Tools executed but returned no specific data.';
 
+                // Update prompt for the next iterative turn
                 currentPrompt = `
-                    ${currentPrompt}
+                    # Task Context
+                    ${prompt}
                     
-                    # Iteration ${iteration} Results
+                    # Previous Iterations
+                    - Steps completed: ${iteration}
+                    - Actions taken: ${actionsTaken.join(', ')}
+                    
+                    # Latest Observations (Crucial)
                     ${observations}
                     
-                    ${text ? `# Previous Reasoning\n${text}` : ''}
+                    # Previous Agent Reasoning
+                    ${text || "Checking substrate..."}
                     
-                    Continue fulfilling the user request based on these observations.
+                    Identify the next logical step based on these observations, or provide your final response if the task is complete.
                 `;
             }
 
             return {
-                text: "Task completed after maximum autonomous iterations.",
-                state: { iterations: iteration, actions: actionsTaken }
+                text: "Agent reached maximum coordination depth (5 steps). Final state synthesized.",
+                state: { iterations: iteration, actions: actionsTaken, terminated: "MAX_DEPTH" }
             };
         } catch (error) {
             logger.error(`[Semantic Sub-Agent] Critical Failure in ${this.config.name}: ${error}`);
