@@ -81,11 +81,11 @@ export const generateOutreachTemplateTool = tool({
     // @ts-expect-error - AI SDK Tool Execution Signature
     execute: async (args: any) => {
         const { generateText } = await import('ai');
-        const { defaultModel } = await import('../voltagent-config');
+        const { fastModel } = await import('../voltagent-config');
 
         try {
             const result = await generateText({
-                model: defaultModel,
+                model: fastModel,
                 prompt: `Draft a professional, partnership-oriented email to ${args.vendorName}.
                 
                 The goal is to address the following capability gaps or performance issues:

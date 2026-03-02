@@ -6,7 +6,7 @@ import { capabilityEvaluatorAgent, partnershipScorerAgent, partnershipOrchestrat
 export const PartnershipStateSchema = z.object({
     reviewId: z.string(),
     vendorId: z.string(),
-    intent: z.enum(['score_capabilities', 'score_partnership', 'remediate_relationship', 'unknown']),
+    intent: z.enum(['score_capabilities', 'score_partnership', 'remediate_relationship', 'sentiment_scan', 'outreach', 'unknown']),
     request: z.string(),
     results: z.record(z.string(), z.any()).default({}),
     finalResponse: z.string().optional(),
@@ -17,24 +17,28 @@ export type PartnershipState = z.infer<typeof PartnershipStateSchema>;
 class PartnershipOrchestrator {
     private state: PartnershipState;
 
-    constructor(request: string, vendorId: string) {
+    constructor(request: string, vendorId: string, parsedIntent?: string) {
         this.state = {
             reviewId: crypto.randomUUID(),
             vendorId,
             request,
-            intent: 'unknown',
+            intent: (parsedIntent as any) || 'unknown',
             results: {},
         };
     }
 
     private async classifyIntent() {
+        if (this.state.intent !== 'unknown') {
+            return; // Already known from direct server action payload
+        }
+
         const prompt = `
             You are the Strategic Partnership Router.
             Classify the intent of the following request into one of these categories:
-            - score_capabilities: Deep evaluation of technical and operational readiness, compliance, and SMEs.
-            - score_partnership: Evaluation of strategic alignment, willingness to invest, and C-suite relations.
-            - remediate_relationship: Action planning, scheduling workshops, and drafting outreach following SLA breaches.
-            - unknown: General inquiry.
+            - score_capabilities
+            - score_partnership
+            - remediate_relationship
+            - unknown
             
             REQUEST: "${this.state.request}"
             Respond with ONLY the intent name in lowercase.
@@ -62,9 +66,11 @@ class PartnershipOrchestrator {
                     this.state.results.capabilities = await capabilityEvaluatorAgent.generateText(this.state.request);
                     break;
                 case 'score_partnership':
+                case 'sentiment_scan':
                     this.state.results.partnership = await partnershipScorerAgent.generateText(this.state.request);
                     break;
                 case 'remediate_relationship':
+                case 'outreach':
                     this.state.results.remediation = await partnershipOrchestratorAgent.generateText(this.state.request);
                     break;
                 default:
@@ -76,6 +82,17 @@ class PartnershipOrchestrator {
     }
 
     private async synthesis() {
+        // FAST-PATH: If the sub-agent executed successfully and returned text, use it directly. 
+        // This skips an entirely redundant 10-20 second LLM evaluation.
+        const delegateText = this.state.results.capabilities?.text ||
+            this.state.results.partnership?.text ||
+            this.state.results.remediation?.text;
+
+        if (delegateText) {
+            this.state.finalResponse = delegateText;
+            return;
+        }
+
         const prompt = `
             You are the Strategic Partnership Manager.
             Synthesize a response for: "${this.state.request}"
@@ -104,8 +121,8 @@ class PartnershipOrchestrator {
 export const vendorPartnershipOrchestrator = {
     name: 'Strategic Partnership Flow',
     purpose: 'Coordinates multi-dimensional evaluation and remediation of data providers.',
-    generateText: async (message: string, vendorId: string = 'v-000') => {
-        const orchestrator = new PartnershipOrchestrator(message, vendorId);
+    generateText: async (message: string, vendorId: string = 'v-000', parsedIntent?: string) => {
+        const orchestrator = new PartnershipOrchestrator(message, vendorId, parsedIntent);
         const state = await orchestrator.run();
         return { text: state.finalResponse, state };
     }

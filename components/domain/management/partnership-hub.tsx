@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PartnershipRadar } from './partnership-radar';
+import { initiatePartnershipAction } from '@/lib/actions/partnership-actions';
 
 const vendors = [
     {
@@ -87,7 +88,6 @@ export function PartnershipHub() {
         setIsActing(true);
         setActionType(label);
         try {
-            const { initiatePartnershipAction } = await import('@/lib/actions/partnership-actions');
             const res = await initiatePartnershipAction(selectedVendor.id, selectedVendor.name, type);
             setActionResult(res);
         } catch (e) {
