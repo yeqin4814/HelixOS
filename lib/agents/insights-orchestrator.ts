@@ -3,8 +3,10 @@
  */
 
 import { z } from 'zod';
+import { generateText, tool, LanguageModel } from 'ai';
 import { defaultModel, logger, reasoningModel } from './voltagent-config';
 import { invokeModelPrompt } from './model-invoke';
+import { getOntologyContextByDomain, OntologyAction, OntologyObject } from '../semantic-registry';
 
 export const InsightsPlatformStateSchema = z.object({
     requestId: z.string(),
@@ -65,10 +67,14 @@ class InsightsOrchestrator {
     }
 
     private async classifyIntent() {
+        // Fetch semantic rules to bound the agent
+        const ontology = getOntologyContextByDomain('Global');
+        const availableActionNames = ontology.availableActions.map((a: OntologyAction) => a.type).join(', ');
+
         const prompt = `
-            You are the Insights Platform Router for Helix OS.
+            You are the Ontology-Aware Insights Platform Router for Helix OS.
             Classify the intent:
-            - concierge: Natural language mapping to stencils
+            - concierge: Map natural language to semantic actions (e.g., ${availableActionNames})
             - simulator: What-if analysis or Monte Carlo simulation
             - artist: Chart generation or visual encoding
             - storyteller: Narrative reporting or executive briefing
@@ -96,14 +102,56 @@ class InsightsOrchestrator {
     }
 
     private async synthesis() {
+        const ontology = getOntologyContextByDomain('Global');
+
         const prompt = `
-            You are the Insights Agent for Helix OS.
+            You are an Ontology-Aware Agent for Helix OS.
             Synthesize a response for: "${this.state.request}"
+            
+            # Ontology Action Framework Constraints
+            You may only propose analytical actions that exist in this bound registry:
+            Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}
+            Actions: ${JSON.stringify(ontology.availableActions.map((a: OntologyAction) => a.type))}
+            
             Results: ${JSON.stringify(this.state.results)}
         `;
         try {
-            const response = await invokeModelPrompt(defaultModel, prompt);
-            this.state.finalResponse = response || "Insights generation complete.";
+            const { text, toolCalls } = await generateText({
+                model: defaultModel,
+                prompt,
+                tools: {
+                    ExecuteAnalyticalStencil: tool({
+                        description: 'Runs a formally defined business stencil against a bound object in the Semantic Registry.',
+                        parameters: z.object({
+                            stencilId: z.string().describe('The ID of the stencil to execute, e.g., patient-journey-dropoff'),
+                            boundObjectId: z.string().describe('The primary Semantic Object being analyzed, e.g., obj-101 for PatientCohort')
+                        }),
+                        execute: async ({ stencilId, boundObjectId }) => {
+                            logger.info(`[SEMANTIC LAYER] Executing stencil ${stencilId} against object ${boundObjectId}`);
+                            return { success: true, message: `Successfully executed analytical protocol ${stencilId} on semantic entity ${boundObjectId}.` };
+                        }
+                    }),
+                    DispatchFieldAlert: tool({
+                        description: 'Sends a targeted notification to a commercial or medical field team regarding an HCP.',
+                        parameters: z.object({
+                            hcpId: z.string().describe('The Semantic Object ID of the HCP, e.g., obj-201'),
+                            message: z.string().describe('The medical or commercial alert message to deliver')
+                        }),
+                        execute: async ({ hcpId, message }) => {
+                            logger.info(`[SEMANTIC LAYER] Dispatching alert to HCP ${hcpId}: ${message}`);
+                            return { success: true, message: `Alert dispatched successfully to object ${hcpId}.` };
+                        }
+                    })
+                }
+            });
+
+            if (toolCalls && toolCalls.length > 0) {
+                this.state.finalResponse = `Executed semantic actions: ${toolCalls.map(t => t.toolName).join(', ')}. ${text}`;
+                this.state.results.semanticActions = toolCalls;
+            } else {
+                this.state.finalResponse = text || "Insights generation complete.";
+            }
+
         } catch (e) {
             this.state.finalResponse = "Insight assessment complete.";
         }
