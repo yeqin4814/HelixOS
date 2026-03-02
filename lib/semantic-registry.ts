@@ -22,7 +22,21 @@ export type OntologyObjectType =
     | 'SearchIndex'
     | 'CatalogAsset'
     | 'OntologyGraph'
-    | 'AgentMemory';
+    | 'AgentMemory'
+    | 'ClinicalStudy'
+    | 'ClinicalTrialPhase'
+    | 'ClinicalEndpoint'
+    | 'Biomarker'
+    | 'AdverseEvent'
+    | 'TTEBlueprint'
+    | 'FfPAssessment'
+    | 'ExclusionCriteria'
+    | 'PayerEvidence'
+    | 'ValueProposition'
+    | 'FormularyImpact'
+    | 'HCPInsight'
+    | 'PrescriberBehavior'
+    | 'MedicalStrategy';
 
 export interface OntologyObject {
     id: string;
@@ -53,7 +67,19 @@ export type OntologyActionType =
     | 'FederateExternalCatalog'
     | 'QueryAgentMemory'
     | 'MapOntologySchema'
-    | 'ExecuteHybridRetrieval';
+    | 'ExecuteHybridRetrieval'
+    | 'NormalizeClinicalTerminology'
+    | 'EvaluateFfP'
+    | 'EmulateTargetTrial'
+    | 'ExecuteCausalInference'
+    | 'GenClinicalNarrative'
+    | 'AuditTrialIntegrity'
+    | 'IdentifyEvidenceGap'
+    | 'DerivePayerValueProp'
+    | 'AssessFormularyImpact'
+    | 'ClusterHCPBehavior'
+    | 'SyncMedicalStrategy'
+    | 'GeneratePayerNarrative';
 
 export interface OntologyAction {
     id: string;
@@ -83,7 +109,13 @@ export const SEMANTIC_OBJECTS: OntologyObject[] = [
     { id: 'obj-1501', type: 'SearchIndex', name: 'Enterprise Search Index', schemaRefs: ['sys_search'] },
     { id: 'obj-1601', type: 'CatalogAsset', name: 'Federated Catalog Asset', schemaRefs: ['sys_catalog'] },
     { id: 'obj-1701', type: 'OntologyGraph', name: 'Semantic Knowledge Graph', schemaRefs: ['sys_ontology'] },
-    { id: 'obj-1801', type: 'AgentMemory', name: 'Agent Interaction Memory', schemaRefs: ['sys_memory'] }
+    { id: 'obj-1801', type: 'AgentMemory', name: 'Agent Interaction Memory', schemaRefs: ['sys_memory'] },
+    { id: 'obj-1901', type: 'ClinicalStudy', name: 'RWE Study Protocol', schemaRefs: ['clinical_trials', 'protocols'] },
+    { id: 'obj-2001', type: 'TTEBlueprint', name: 'Target Trial Emulation Blueprint', schemaRefs: ['tte_configs'] },
+    { id: 'obj-2101', type: 'Biomarker', name: 'Precision Medicine Biomarker', schemaRefs: ['genomics', 'proteomics'] },
+    { id: 'obj-2201', type: 'PayerEvidence', name: 'Payer Value Dossier', schemaRefs: ['health_economics', 'outcomes'] },
+    { id: 'obj-2301', type: 'ValueProposition', name: 'Health Economic Value Prop', schemaRefs: ['economic_models'] },
+    { id: 'obj-2401', type: 'HCPInsight', name: 'Medical Insight Dashboard', schemaRefs: ['field_insights', 'medical_affairs'] }
 ];
 
 export const SEMANTIC_ACTIONS: OntologyAction[] = [
@@ -233,6 +265,48 @@ export const SEMANTIC_ACTIONS: OntologyAction[] = [
         description: 'Conducts a hybrid lexical and semantic search across the ontology framework.',
         boundObjectType: 'OntologyGraph',
         requiredPermissions: ['read:ontology']
+    },
+    {
+        id: 'action-eval-ffp',
+        type: 'EvaluateFfP',
+        description: 'Evaluates a data source for Fit-for-Purpose (FfP) status using SPIFD framework.',
+        boundObjectType: 'FfPAssessment',
+        requiredPermissions: ['read:clinical']
+    },
+    {
+        id: 'action-emulate-tte',
+        type: 'EmulateTargetTrial',
+        description: 'Maps raw RWD to a Target Trial Emulation (TTE) blueprint.',
+        boundObjectType: 'TTEBlueprint',
+        requiredPermissions: ['execute:analytics']
+    },
+    {
+        id: 'action-causal-inference',
+        type: 'ExecuteCausalInference',
+        description: 'Executes causal inference methods (IPTW/PSM) on unified cohorts.',
+        boundObjectType: 'ClinicalStudy',
+        requiredPermissions: ['execute:analytics']
+    },
+    {
+        id: 'action-clinical-narrative',
+        type: 'GenClinicalNarrative',
+        description: 'Generates CSR or publication-ready narratives from study results.',
+        boundObjectType: 'ClinicalStudy',
+        requiredPermissions: ['read:clinical']
+    },
+    {
+        id: 'action-payer-value',
+        type: 'DerivePayerValueProp',
+        description: 'Synthesizes RWE results into a Payer-specific Value Proposition.',
+        boundObjectType: 'ValueProposition',
+        requiredPermissions: ['read:market_access']
+    },
+    {
+        id: 'action-hcp-behavior',
+        type: 'ClusterHCPBehavior',
+        description: 'Clusters HCP behaviors based on evidence reaction and prescribing patterns.',
+        boundObjectType: 'PrescriberBehavior',
+        requiredPermissions: ['read:medical_affairs']
     }
 ];
 

@@ -17,7 +17,9 @@ import {
     Loader2,
     AlertCircle,
     Rocket,
-    Repeat
+    Repeat,
+    Layers,
+    Binary
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -33,7 +35,7 @@ import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { PopulationStudyWorkflow } from "@/components/domain/evidence-center/population-study-workflow"
 
-type TabId = "canvas" | "sandbox" | "templates"
+type TabId = "canvas" | "sandbox" | "templates" | "gaps" | "causal"
 type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
 export default function EvidenceCenterPage() {
@@ -207,6 +209,22 @@ export default function EvidenceCenterPage() {
                         >
                             <FileTextIcon className="h-4 w-4" />
                             Protocol Library
+                        </button>
+                        <button
+                            data-testid="tab-gaps"
+                            onClick={() => setActiveTab("gaps")}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "gaps" ? "bg-amber-50 text-amber-700 shadow-sm border border-amber-100" : "text-slate-500 hover:text-amber-600 hover:bg-slate-50"}`}
+                        >
+                            <Layers className="h-4 w-4" />
+                            Evidence Gap Hub
+                        </button>
+                        <button
+                            data-testid="tab-causal"
+                            onClick={() => setActiveTab("causal")}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "causal" ? "bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-100" : "text-slate-500 hover:text-emerald-600 hover:bg-slate-50"}`}
+                        >
+                            <Binary className="h-4 w-4" />
+                            Causal Inference
                         </button>
                     </nav>
 
@@ -546,6 +564,193 @@ export default function EvidenceCenterPage() {
                                         <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Publication Output Templates</h2>
                                         <TemplateGallery type="publication" onSelect={(id) => console.log("Selected Pub:", id)} />
                                     </section>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === "gaps" && (
+                            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                                <div className="space-y-2">
+                                    <h1 className="text-3xl font-black tracking-tight text-slate-900">Evidence <span className="text-amber-500">Gap Hub</span></h1>
+                                    <p className="text-slate-500 text-sm italic">Autonomous identification of data scarcity and population under-representation across prioritized RWE objectives.</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div className="md:col-span-2 space-y-6">
+                                        <div className="p-1 rounded-2xl bg-slate-100/50 flex gap-1">
+                                            <button className="flex-1 py-1.5 px-3 rounded-xl bg-white text-[10px] font-black uppercase tracking-widest text-slate-900 shadow-sm border border-slate-200">Systemic Gaps</button>
+                                            <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-700">Population Bias</button>
+                                            <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-700">Missing Biomarkers</button>
+                                        </div>
+
+                                        <div className="space-y-3">
+                                            {[
+                                                { title: "Missing PD-L1 Status", severity: "High", domain: "Oncology", impact: "Causal confounding in NSCLC population." },
+                                                { title: "Sample Attrition: Taiwan Regional", severity: "Med", domain: "Demographics", impact: "Reduced power for sub-national analysis." },
+                                                { title: "Missing Comorbidity Baseline", severity: "High", domain: "Clinical", impact: "Prevents PSM balance on cardiovascular risk." }
+                                            ].map((gap, i) => (
+                                                <div key={i} className="p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-300 transition-colors cursor-pointer group shadow-sm">
+                                                    <div className="flex justify-between items-start mb-2">
+                                                        <div className="flex items-center gap-2">
+                                                            <div className={cn("px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-tighter",
+                                                                gap.severity === "High" ? "bg-red-50 text-red-600 border border-red-100" : "bg-amber-50 text-amber-600 border border-amber-100")}>
+                                                                {gap.severity} Severity
+                                                            </div>
+                                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{gap.domain}</span>
+                                                        </div>
+                                                        <span className="text-[10px] font-mono text-slate-300">#GAP-{(102 + i).toString()}</span>
+                                                    </div>
+                                                    <h3 className="font-black text-slate-900 mb-1 group-hover:text-amber-600 transition-colors uppercase tracking-tight">{gap.title}</h3>
+                                                    <p className="text-xs text-slate-500 italic leading-relaxed">{gap.impact}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-6">
+                                        <div className="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-4">
+                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-amber-600">Gap Intensity Map</h3>
+                                            <div className="h-40 bg-white/50 rounded-xl border border-amber-100 flex flex-col items-center justify-center gap-2 p-4">
+                                                <div className="w-full flex justify-between items-center text-[10px] font-bold text-amber-800 uppercase">
+                                                    <span>Data Reliability</span>
+                                                    <span>82%</span>
+                                                </div>
+                                                <div className="w-full h-2 bg-amber-200 rounded-full overflow-hidden">
+                                                    <div className="h-full bg-amber-500 w-[82%]" />
+                                                </div>
+                                                <div className="w-full flex justify-between items-center text-[10px] font-bold text-amber-800 uppercase mt-2">
+                                                    <span>Pop representation</span>
+                                                    <span>68%</span>
+                                                </div>
+                                                <div className="w-full h-2 bg-amber-200 rounded-full overflow-hidden">
+                                                    <div className="h-full bg-amber-500 w-[68%]" />
+                                                </div>
+                                            </div>
+                                            <p className="text-[10px] text-amber-700/70 italic leading-relaxed">
+                                                EASL identifies a 15% increase in population representation gap for the Taiwan cohort since last refresh.
+                                            </p>
+                                        </div>
+
+                                        <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-4 shadow-xl">
+                                            <div className="flex items-center gap-2">
+                                                <ShieldCheck className="h-4 w-4 text-indigo-400" />
+                                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 italic">Policy-Anchored remediation</span>
+                                            </div>
+                                            <h4 className="text-sm font-black tracking-tight leading-tight">Apply Part 11 remediation to missing Taiwan demographics?</h4>
+                                            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-widest py-6 h-auto">
+                                                Invoke Remediation Loop
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === "causal" && (
+                            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                                <div className="space-y-2">
+                                    <h1 className="text-3xl font-black tracking-tight text-slate-900">Causal Inference <span className="text-emerald-500">Engine</span></h1>
+                                    <p className="text-slate-500 text-sm italic">Target Trial Emulation (TTE) results utilizing Doubly Robust Estimators for Real-World Evidence (RWE).</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                    <div className="lg:col-span-2 space-y-6">
+                                        {/* Hazard Ratio Plot UI */}
+                                        <div className="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm relative overflow-hidden group">
+                                            <div className="flex justify-between items-center mb-8">
+                                                <h3 className="text-[12px] font-black uppercase tracking-widest text-slate-400">Treatment Effect: Hazard Ratio (OS)</h3>
+                                                <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 rounded-full border border-emerald-100">
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                                    <span className="text-[10px] font-black text-emerald-700 uppercase tracking-widest">Doubly Robust</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="relative h-48 flex items-center justify-center">
+                                                <div className="absolute inset-0 flex items-center">
+                                                    <div className="w-full h-px border-t border-dashed border-slate-200" />
+                                                </div>
+                                                <div className="absolute left-[33.33%] h-full w-px border-l border-slate-100" />
+                                                <div className="absolute left-[50%] h-full w-[2px] bg-slate-400 opacity-20" /> {/* Line of Null Effect: 1.0 */}
+
+                                                {/* The Forest Plot Representation */}
+                                                <div className="relative flex items-center">
+                                                    <div className="w-48 h-[2px] bg-emerald-500" />
+                                                    <div className="absolute left-1/2 -ml-3 w-6 h-6 rounded-lg bg-emerald-600 shadow-lg border-4 border-white transform hover:scale-125 transition-transform cursor-crosshair" />
+                                                </div>
+
+                                                <div className="absolute bottom-0 w-full flex justify-between text-[10px] font-black font-mono text-slate-400 pt-4">
+                                                    <span>0.25</span>
+                                                    <span>0.50</span>
+                                                    <span>0.72 (HR)</span>
+                                                    <span>1.0</span>
+                                                    <span>1.50</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-8 flex justify-around border-t border-slate-50 pt-6">
+                                                <div className="text-center">
+                                                    <div className="text-xs font-black text-slate-900">0.72</div>
+                                                    <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Hazard Ratio</div>
+                                                </div>
+                                                <div className="text-center">
+                                                    <div className="text-xs font-black text-slate-900">[0.65, 0.81]</div>
+                                                    <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">95% Confidence Interval</div>
+                                                </div>
+                                                <div className="text-center">
+                                                    <div className="text-xs font-black text-slate-900">&lt; 0.001</div>
+                                                    <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">P-Value</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div className="p-6 rounded-2xl bg-emerald-900 text-white shadow-xl">
+                                                <div className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-2">Cohort Balance Score</div>
+                                                <div className="text-3xl font-black tracking-tighter">0.984</div>
+                                                <p className="text-[10px] text-emerald-300 italic mt-2">Post-PSM/IPTW weights indicate excellent covariate overlap across groups.</p>
+                                            </div>
+                                            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                                                <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Attrition Summary</div>
+                                                <div className="flex items-end gap-2">
+                                                    <span className="text-3xl font-black text-slate-900 tracking-tighter">2,402</span>
+                                                    <span className="text-xs font-bold text-red-500 mb-1">-12%</span>
+                                                </div>
+                                                <p className="text-[10px] text-slate-500 italic mt-2">Excluded due to lack of overlap or missing baseline covariates.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-6">
+                                        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-4 group">
+                                            <div className="flex items-center gap-2">
+                                                <Activity className="h-4 w-4 text-amber-500" />
+                                                <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Balance Matrix (SMD)</h3>
+                                            </div>
+                                            <div className="space-y-3">
+                                                {['Age', 'Packs/Year', 'Baseline BMI', 'Comorbidity Score'].map((feature, i) => (
+                                                    <div key={i} className="space-y-1">
+                                                        <div className="flex justify-between items-center text-[10px] font-bold">
+                                                            <span className="text-slate-700">{feature}</span>
+                                                            <span className="text-emerald-600">SMD &lt; 0.1</span>
+                                                        </div>
+                                                        <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+                                                            <div className="h-full bg-emerald-500" style={{ width: `${90 + (i * 2)}%` }} />
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div className="p-1 rounded-2xl bg-indigo-50/50 border border-indigo-100 p-6 space-y-4">
+                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-indigo-400 italic">EASL Interpretation</h3>
+                                            <p className="text-xs text-indigo-900/80 leading-relaxed font-bold">
+                                                Clinical effect remains robust after adjusting for socio-economic variables. Propose generating Regulatory Narrative for submission?
+                                            </p>
+                                            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-widest py-3">
+                                                Draft Submission Report
+                                            </Button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         )}

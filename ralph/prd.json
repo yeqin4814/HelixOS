@@ -1,64 +1,64 @@
 {
     "project": "Helix OS",
-    "branchName": "ralph/issue-triage-hardening",
-    "description": "Rapid Issue Triage & Remediation - Harden the issue log with real navigation, dynamic states, and automated alerting simulators.",
+    "branchName": "ralph/easl-clinical-scaling",
+    "description": "EASL: Clinical & Stakeholder Scaling - Expand the Enterprise Agentic Semantic Layer with autonomous loops, clinical knowledge graph, and Payer/HCP evidence domains.",
     "userStories": [
         {
             "id": "US-001",
-            "title": "Define Incident Domain Types and Mock Data",
-            "description": "As a developer, I need well-defined types and a mock data source for baseline incidents to ensure consistency across the dashboard.",
+            "title": "Autonomous Agentic Reasoning Loop",
+            "description": "As a system architect, I want semantic agents to perform autonomous multi-step reasoning so they can self-correct and discover state independently.",
             "acceptanceCriteria": [
-                "Create 'lib/types/incident.ts' with ID, Title, Severity (Sev1/Sev2), Domain, Status, and RootCause fields.",
-                "Create 'lib/data/mock-incidents.ts' with at least 5 varied incidents.",
+                "Implement manual iteration loop in `SemanticSubAgent.generateText` (max 5 iterations)",
+                "Capture tool results as prompt observations for subsequent turns",
+                "Ensure state tracking (iterations, actionsTaken) is returned in AgentResponse",
                 "Typecheck passes"
             ],
             "priority": 1,
-            "passes": false,
-            "notes": ""
+            "passes": true,
+            "notes": "Implemented in lib/agents/semantic-agent-base.ts"
         },
         {
             "id": "US-002",
-            "title": "Implement Dynamic KPI Calculations for Issue Page",
-            "description": "As a CDO Manager, I want to see real-time KPIs based on the incident log so I can track system health accurately.",
-            "count": 0,
+            "title": "Strategic Multi-Stage Orchestration",
+            "description": "As an operator, I want the semantic orchestrator to plan, dispatch, and synthesize agent outcomes in a structured pipeline.",
             "acceptanceCriteria": [
-                "Update 'app/command-center/issues/page.tsx' to use the new mock incident data.",
-                "Calculate 'Sev1 Incidents', 'Open Issues', 'Avg TTR', and 'Remediation Rate' dynamically from the data source.",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
+                "Implement `SemanticPlanner` to decompose requests into tasks",
+                "Implement `AgentDispatcher` to manage sequential task execution with context accumulation",
+                "Implement `ResponseSynthesizer` to consolidate multi-agent traces into a final report",
+                "Typecheck passes"
             ],
             "priority": 2,
-            "passes": false,
-            "notes": ""
+            "passes": true,
+            "notes": "Implemented in lib/agents/semantic/semantic-orchestrator.ts"
         },
         {
             "id": "US-003",
-            "title": "Wire 'View Lineage' to Impact Analysis Navigation",
-            "description": "As a Triage Agent, I want to jump directly to the root cause lineage from the incident log so I can resolve issues faster.",
+            "title": "Clinical Knowledge Graph Expansion",
+            "description": "As a medical researcher, I want the semantic layer to understand clinical concepts like TTE, FfP, and Causal Inference.",
             "acceptanceCriteria": [
-                "Update the 'View Lineage' button in the issue table to use Next.js 'Link' or 'router.push'.",
-                "Navigate to '/command-center/lineage' or similar impact report page, passing the incident context.",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
+                "Add `ClinicalStudy`, `TTEBlueprint`, and `Biomarker` to the ontology registry",
+                "Implement domain-specific CKG abstractions and access service",
+                "Register Evidence Agent in the sub-agent fleet",
+                "Typecheck passes"
             ],
             "priority": 3,
-            "passes": false,
-            "notes": ""
+            "passes": true,
+            "notes": "Implemented in lib/domain/clinical-kg.ts and semantic-registry.ts"
         },
         {
             "id": "US-004",
-            "title": "Enhance SWAT Incident Banner with Active Remediation Simulation",
-            "description": "As an Executive, I want to see the progress of active high-priority remediation missions.",
+            "title": "Stakeholder Evidence Domain Integration",
+            "description": "As a product lead, I want the system to support Payer and HCP-specific evidence requirements.",
             "acceptanceCriteria": [
-                "The SWAT banner should dynamically reflect the top Sev1 incident.",
-                "Include a 'Dispatch Alerts' button that triggers a success toast simulating SMS/Slack notifications.",
-                "The progress bar should animate or update based on a mock remediation lifecycle.",
+                "Expand ontology with `PayerEvidence` and `HCPInsight` objects",
+                "Implement tools for `derivePayerValueProp` and `clusterHCPBehavior`",
+                "Wire server-side handlers for economic and behavioral simulations",
                 "Typecheck passes",
                 "Verify in browser using dev-browser skill"
             ],
             "priority": 4,
             "passes": false,
-            "notes": ""
+            "notes": "Initial filesystem implementation complete. Need UI verification."
         }
     ]
 }

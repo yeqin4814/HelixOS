@@ -45,6 +45,22 @@ test.describe('Evidence Center', () => {
         await expect(page.getByTestId('library-title')).toBeVisible({ timeout: 20000 });
     });
 
+    test('should switch to Evidence Gap Hub and display identified gaps', async ({ page }) => {
+        await page.getByTestId('tab-gaps').click();
+        await expect(page.getByText('Evidence Gap Hub', { exact: false })).toBeVisible({ timeout: 20000 });
+        await expect(page.getByText('Missing PD-L1 Status')).toBeVisible({ timeout: 20000 });
+        await expect(page.getByRole('button', { name: /Invoke Remediation Loop/i })).toBeVisible();
+    });
+
+    test('should switch to Causal Inference Engine and display HR plot', async ({ page }) => {
+        await page.getByTestId('tab-causal').click();
+        await expect(page.getByText('Causal Inference Engine', { exact: false })).toBeVisible({ timeout: 20000 });
+        await expect(page.getByText('Hazard Ratio (OS)')).toBeVisible({ timeout: 20000 });
+        await expect(page.getByText('Balance Matrix (SMD)')).toBeVisible({ timeout: 20000 });
+        // Check for specific stats
+        await expect(page.getByText('0.72', { exact: true })).toBeVisible();
+    });
+
     test('should show live data link in sidebar', async ({ page }) => {
         await expect(page.getByText('35,502')).toBeVisible({ timeout: 20000 });
     });

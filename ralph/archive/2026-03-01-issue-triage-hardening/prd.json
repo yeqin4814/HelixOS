@@ -1,0 +1,64 @@
+{
+    "project": "Helix OS",
+    "branchName": "ralph/issue-triage-hardening",
+    "description": "Rapid Issue Triage & Remediation - Harden the issue log with real navigation, dynamic states, and automated alerting simulators.",
+    "userStories": [
+        {
+            "id": "US-001",
+            "title": "Define Incident Domain Types and Mock Data",
+            "description": "As a developer, I need well-defined types and a mock data source for baseline incidents to ensure consistency across the dashboard.",
+            "acceptanceCriteria": [
+                "Create 'lib/types/incident.ts' with ID, Title, Severity (Sev1/Sev2), Domain, Status, and RootCause fields.",
+                "Create 'lib/data/mock-incidents.ts' with at least 5 varied incidents.",
+                "Typecheck passes"
+            ],
+            "priority": 1,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-002",
+            "title": "Implement Dynamic KPI Calculations for Issue Page",
+            "description": "As a CDO Manager, I want to see real-time KPIs based on the incident log so I can track system health accurately.",
+            "count": 0,
+            "acceptanceCriteria": [
+                "Update 'app/command-center/issues/page.tsx' to use the new mock incident data.",
+                "Calculate 'Sev1 Incidents', 'Open Issues', 'Avg TTR', and 'Remediation Rate' dynamically from the data source.",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 2,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-003",
+            "title": "Wire 'View Lineage' to Impact Analysis Navigation",
+            "description": "As a Triage Agent, I want to jump directly to the root cause lineage from the incident log so I can resolve issues faster.",
+            "acceptanceCriteria": [
+                "Update the 'View Lineage' button in the issue table to use Next.js 'Link' or 'router.push'.",
+                "Navigate to '/command-center/lineage' or similar impact report page, passing the incident context.",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 3,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-004",
+            "title": "Enhance SWAT Incident Banner with Active Remediation Simulation",
+            "description": "As an Executive, I want to see the progress of active high-priority remediation missions.",
+            "acceptanceCriteria": [
+                "The SWAT banner should dynamically reflect the top Sev1 incident.",
+                "Include a 'Dispatch Alerts' button that triggers a success toast simulating SMS/Slack notifications.",
+                "The progress bar should animate or update based on a mock remediation lifecycle.",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 4,
+            "passes": false,
+            "notes": ""
+        }
+    ]
+}

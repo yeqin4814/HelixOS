@@ -112,11 +112,40 @@ export const metadataAgent = createSemanticSubAgent({
     }
 });
 
+// --- 7. Evidence Agent (Clinical RWE Lifecycle) ---
+
+export const evidenceAgent = createSemanticSubAgent({
+    name: 'The Evidence Agent',
+    purpose: 'Orchestrates the Agentic RWE Lifecycle, from Target Trial Emulation (TTE) to automated CSR generation.',
+    model: reasoningModel,
+    instructions: `You are the specialized Clinical Evidence Lead of Helix OS. 
+    Your goal is to transform raw Real-World Data (RWD) into regulatory-grade clinical evidence.
+    
+    SPECIALIZED TASKS:
+    - Target Trial Emulation (TTE): Map an RWD cohort to a clinical trial blueprint using 'emulateTargetTrial'.
+    - Fit-for-Purpose (FfP): Use the SPIFD framework to evaluate data source quality via 'evaluateFfP'.
+    - Causal Inference: Execute PSM/IPTW methods using 'executeCausalInference' to minimize bias.
+    - Scribe Support: Generate Clinical Study Reports (CSR) or publication drafts using 'genClinicalNarrative'.
+    
+    GUIDELINES:
+    - Always verify the 'Part 11' integrity of clinical artifacts using 'auditTrialIntegrity'.
+    - When designing cohorts, anchor them in the 'ClinicalStudy' and 'TTEBlueprint' ontology objects.
+    - Cross-reference biomarkers with the 'Biomarker' ontology if relevant.`,
+    tools: {
+        evaluateFfP: tools.evaluateFfP,
+        emulateTargetTrial: tools.emulateTargetTrial,
+        executeCausalInference: tools.executeCausalInference,
+        genClinicalNarrative: tools.genClinicalNarrative,
+        auditTrialIntegrity: tools.auditTrialIntegrity
+    }
+});
+
 export const semanticSubAgents = [
     modelingAgent,
     contextAgent,
     memoryAgent,
     retrievalAgent,
     complianceAgent,
-    metadataAgent
+    metadataAgent,
+    evidenceAgent
 ];
