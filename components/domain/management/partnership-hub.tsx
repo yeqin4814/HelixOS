@@ -265,28 +265,36 @@ export function PartnershipHub() {
                             <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Outreach & Engagement</h4>
                             <Sparkles className="h-3 w-3 text-primary" />
                         </div>
-                        <div className="grid grid-cols-1 gap-2">
-                            <button
-                                onClick={() => alert("Agent Generating Outreach Email for " + selectedVendor.name + "...")}
-                                className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
-                            >
-                                <div className="space-y-0.5">
-                                    <p className="text-[11px] font-bold">Consolidate Outreach</p>
-                                    <p className="text-[9px] text-muted-foreground">Draft email based on gaps</p>
-                                </div>
-                                <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                            </button>
-                            <button
-                                onClick={() => alert("Drafting Workshop Agenda for " + selectedVendor.name + "...")}
-                                className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
-                            >
-                                <div className="space-y-0.5">
-                                    <p className="text-[11px] font-bold">Workshop Agenda</p>
-                                    <p className="text-[9px] text-muted-foreground">Remediation tracks</p>
-                                </div>
-                                <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                            </button>
-                        </div>
+                        <button
+                            onClick={async () => {
+                                alert(`Agentizing Outreach for ${selectedVendor.name}. Check console for execution.`);
+                                const { initiatePartnershipAction } = await import('@/lib/actions/partnership-actions');
+                                const res = await initiatePartnershipAction(selectedVendor.id, selectedVendor.name, "OUTREACH");
+                                console.log("OUTREACH Result:", res);
+                            }}
+                            className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
+                        >
+                            <div className="space-y-0.5">
+                                <p className="text-[11px] font-bold">Consolidate Outreach</p>
+                                <p className="text-[9px] text-muted-foreground">Draft email based on gaps</p>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                        </button>
+                        <button
+                            onClick={async () => {
+                                alert(`Drafting Workshop Agenda for ${selectedVendor.name}. Check console for execution.`);
+                                const { initiatePartnershipAction } = await import('@/lib/actions/partnership-actions');
+                                const res = await initiatePartnershipAction(selectedVendor.id, selectedVendor.name, "REMEDIATE");
+                                console.log("REMEDIATE Result:", res);
+                            }}
+                            className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
+                        >
+                            <div className="space-y-0.5">
+                                <p className="text-[11px] font-bold">Workshop Agenda</p>
+                                <p className="text-[9px] text-muted-foreground">Remediation tracks</p>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                        </button>
                     </div>
                 </div>
             </div>
