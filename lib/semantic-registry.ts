@@ -7,7 +7,8 @@ export type OntologyObjectType =
     | 'PatientCohort'
     | 'HCP'
     | 'TherapeuticAsset'
-    | 'BusinessMetric';
+    | 'BusinessMetric'
+    | 'AccessRequest';
 
 export interface OntologyObject {
     id: string;
@@ -19,7 +20,8 @@ export interface OntologyObject {
 export type OntologyActionType =
     | 'ExecuteAnalyticalStencil'
     | 'CreateCohortDefinition'
-    | 'DispatchFieldAlert';
+    | 'DispatchFieldAlert'
+    | 'EscalateAccessRequest';
 
 export interface OntologyAction {
     id: string;
@@ -34,7 +36,8 @@ export interface OntologyAction {
 export const SEMANTIC_OBJECTS: OntologyObject[] = [
     { id: 'obj-101', type: 'PatientCohort', name: 'Real-World Patient Population', schemaRefs: ['fact_claims', 'dim_patient'] },
     { id: 'obj-201', type: 'HCP', name: 'Prescribing Physician', schemaRefs: ['dim_provider', 'fact_rx'] },
-    { id: 'obj-301', type: 'TherapeuticAsset', name: 'Marketed Drug', schemaRefs: ['dim_product'] }
+    { id: 'obj-301', type: 'TherapeuticAsset', name: 'Marketed Drug', schemaRefs: ['dim_product'] },
+    { id: 'obj-401', type: 'AccessRequest', name: 'Marketplace Access Request', schemaRefs: ['access_requests'] }
 ];
 
 export const SEMANTIC_ACTIONS: OntologyAction[] = [
@@ -51,6 +54,13 @@ export const SEMANTIC_ACTIONS: OntologyAction[] = [
         description: 'Sends a targeted notification to a commercial or medical field team regarding an HCP.',
         boundObjectType: 'HCP',
         requiredPermissions: ['write:alerts']
+    },
+    {
+        id: 'action-escalate-request',
+        type: 'EscalateAccessRequest',
+        description: 'Escalates an access request requiring manual intervention or review.',
+        boundObjectType: 'AccessRequest',
+        requiredPermissions: ['write:requests']
     }
 ];
 

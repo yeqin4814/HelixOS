@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react"
 import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/access-actions"
+import { dispatchSemanticAction } from "@/lib/actions/semantic-actions"
 import type { AccessRequest, RequestStatus } from "./marketplace-context"
 
 interface AccessRequestContextType {
@@ -134,7 +135,8 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
                 ? { ...req, status: "ESCALATED" as RequestStatus, issueId }
                 : req
         ))
-        await updateRequestStatusAction(requestId, "ESCALATED", undefined, issueId)
+        // Phase 3: Route via the Semantic Action Framework instead of raw DB calls
+        await dispatchSemanticAction('EscalateAccessRequest', { requestId, reason, issueId });
     }
 
     const isRequestPending = (assetId: string) => {
