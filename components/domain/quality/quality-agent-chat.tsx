@@ -10,6 +10,7 @@ import { chatWithQualityAgent } from "@/lib/actions/quality-actions"
 import { ModelMessage as CoreMessage } from "ai"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { ReasoningTrace } from "../semantic/ReasoningTrace"
 
 // --- Helper Components for Tool Outputs ---
 
@@ -100,7 +101,7 @@ export function QualityAgentChat() {
         setIsLoading(true)
 
         try {
-            const response = await chatWithQualityAgent([...messages, userMsg])
+            const response = await chatWithQualityAgent([...messages, userMsg]) as any;
 
             // Handle Tool Calls visualization (simplified)
             // In a streaming setup, we'd render partials. Here we just show the final result.
@@ -122,7 +123,11 @@ export function QualityAgentChat() {
                 // HOWEVER, user asked for "show top Quality issues...". Agent should output text.
             }
 
-            setMessages(prev => [...prev, { role: "assistant", content: response.text }])
+            setMessages(prev => [...prev, {
+                role: "assistant",
+                content: response.text,
+                state: response.state // Contains toolCalls from SemanticSubAgent
+            } as any])
 
             // If tools returned data, we could append a separate "data" message for rendering cards.
             // Let's hack it for MVP: check tool calls and append a "data visualization" message.
@@ -194,6 +199,11 @@ export function QualityAgentChat() {
                                     ? null // Don't show text for data vis messages
                                     : <div className="whitespace-pre-wrap">{m.content as string}</div>
                                 }
+
+                                {/* Reasoning Trace */}
+                                {m.role === 'assistant' && (m as any).state?.toolCalls && (
+                                    <ReasoningTrace toolCalls={(m as any).state.toolCalls} />
+                                )}
 
                                 {/* Handle Data Visualizations */}
                                 {m.content === "DATA_VIS:KPI" && <KPIView data={(m as any).data} />}

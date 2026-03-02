@@ -32,7 +32,13 @@ export function Header() {
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault()
-        console.log("Global search:", searchQuery)
+        // Trigger Cmd+K event to open ResearchCommandPalette
+        const event = new KeyboardEvent('keydown', {
+            key: 'k',
+            metaKey: true,
+            bubbles: true
+        });
+        document.dispatchEvent(event);
     }
 
     return (

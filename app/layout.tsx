@@ -3,6 +3,7 @@ import { Inter, Outfit } from "next/font/google";
 import { Sidebar } from "@/components/shell/sidebar";
 import { Header } from "@/components/shell/header";
 import { AuthProvider } from "@/components/auth-context";
+import { ResearchCommandPalette } from "@/components/domain/evidence-center/research-command-palette";
 import { MarketplaceProvider } from "@/components/domain/marketplace/marketplace-context";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({
               <ToastProvider>
                 <SidebarShell>
                   {children}
+                  <ResearchCommandPalette />
                 </SidebarShell>
               </ToastProvider>
             </SidebarProvider>
