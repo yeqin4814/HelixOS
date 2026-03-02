@@ -13,10 +13,14 @@ import {
     Trophy,
     ArrowUpRight,
     TrendingUp,
-    Settings2
+    Settings2,
+    ShieldCheck,
+    Lock,
+    Target
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BenchmarkViz } from '@/components/domain/ai/benchmark-viz';
+import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
 
 // --- Types ---
 interface Model {
@@ -32,49 +36,71 @@ interface Model {
         extraction: number;
         speed: number;
     };
+    objectives: string[];
+    guardrails: {
+        privacy: string;
+        clinicalSafety: number;
+        biasMitigation: number;
+        compliance: string[];
+    };
 }
 
-const models: Model[] = [
-    {
-        id: 'claude-3-7-sonnet',
-        name: 'Claude 3.7 Sonnet',
-        provider: 'Anthropic',
-        type: 'LLM',
-        contextWindow: 200000,
-        costPer1k: 0.003,
-        latencyAvg: 450,
-        scores: { reasoning: 98, extraction: 95, speed: 85 }
-    },
-    {
-        id: 'gpt-4o-mini',
-        name: 'GPT-4o Mini',
-        provider: 'OpenAI',
-        type: 'LLM',
-        contextWindow: 128000,
-        costPer1k: 0.00015,
-        latencyAvg: 120,
-        scores: { reasoning: 75, extraction: 82, speed: 98 }
-    },
-    {
-        id: 'llama-3-70b',
-        name: 'Llama 3 70B',
-        provider: 'Meta',
-        type: 'LLM',
-        contextWindow: 8192,
-        costPer1k: 0.0008,
-        latencyAvg: 300,
-        scores: { reasoning: 85, extraction: 80, speed: 70 }
-    }
-];
-
 export function ModelRegistry() {
-    const [selectedModel, setSelectedModel] = useState(models[0]);
+    const [modelsList, setModelsList] = useState<Model[]>([]);
+    const [selectedModel, setSelectedModel] = useState<Model | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
+    const [selectedObjective, setSelectedObjective] = useState<string | null>(null);
+    const [role, setRole] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
-    const filteredModels = models.filter(m =>
+    useEffect(() => {
+        // Helix Persona Synchronization
+        const savedRole = localStorage.getItem('helix_demo_role');
+        setRole(savedRole);
+
+        // Fetch models via Semantic Layer
+        const loadModels = async () => {
+            setIsLoading(true);
+            try {
+                let data;
+                if (selectedObjective) {
+                    data = await dispatchSemanticAction('RecommendModelByObjective', { objective: selectedObjective });
+                } else {
+                    data = await dispatchSemanticAction('GetModelLeaderboard', {});
+                }
+                setModelsList(data);
+                if (data.length > 0 && (!selectedModel || !data.find(m => m.id === selectedModel.id))) {
+                    setSelectedModel(data[0]);
+                }
+            } catch (error) {
+                console.error("Failed to fetch models from semantic layer:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        loadModels();
+    }, [selectedObjective]);
+
+    const filteredModels = modelsList.filter((m: Model) =>
         m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         m.provider.toLowerCase().includes(searchQuery.toLowerCase())
     );
+
+    const isBusinessUser = role === 'business_user';
+
+    if (isLoading) {
+        return (
+            <div className="flex items-center justify-center min-h-[400px]">
+                <div className="flex flex-col items-center gap-4">
+                    <Activity className="h-8 w-8 text-primary animate-pulse" />
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Initializing Helix Semantic Registry...</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (!selectedModel) return null;
 
     return (
         <div className="space-y-8 pb-12">
@@ -136,6 +162,41 @@ export function ModelRegistry() {
                             </motion.div>
                         ))}
                     </div>
+
+                    {/* Agentic Selector Panel (New) - Restricted to Business User Persona */}
+                    {isBusinessUser && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="p-6 rounded-3xl border border-border bg-slate-900 text-slate-100 shadow-xl overflow-hidden relative"
+                        >
+                            <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
+                                <Target className="h-16 w-16" />
+                            </div>
+                            <div className="relative z-10">
+                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">Agentic Objective Selector</h4>
+                                <div className="flex flex-wrap gap-2">
+                                    {['SCIENTIFIC', 'COMMERCIAL', 'R&D'].map(objective => (
+                                        <button
+                                            key={objective}
+                                            onClick={() => setSelectedObjective(selectedObjective === objective ? null : objective)}
+                                            className={`px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest transition-all border ${selectedObjective === objective
+                                                ? 'bg-primary border-primary text-primary-foreground shadow-lg shadow-primary/20'
+                                                : 'bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700'
+                                                }`}
+                                        >
+                                            {objective}
+                                        </button>
+                                    ))}
+                                </div>
+                                {selectedObjective && (
+                                    <p className="text-[10px] text-slate-500 mt-4 italic">
+                                        "Filtering registry for {selectedObjective} optimized performance profiles."
+                                    </p>
+                                )}
+                            </div>
+                        </motion.div>
+                    )}
 
                     {/* Quick Stats Panel */}
                     <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-6">
@@ -229,6 +290,50 @@ export function ModelRegistry() {
                             <div className="flex gap-2">
                                 <span className="px-2 py-1 rounded-md bg-slate-800 text-[8px] font-mono text-slate-400 border border-slate-700">PATTERNS: JSON_EXTRACT</span>
                                 <span className="px-2 py-1 rounded-md bg-slate-800 text-[8px] font-mono text-slate-400 border border-slate-700">MODE: QUALITY_FIRST</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Guardrails & Compliance Section (New) */}
+                    <div className="grid grid-cols-2 gap-6">
+                        <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+                            <div className="flex items-center justify-between">
+                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
+                                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                            </div>
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[10px] text-muted-foreground font-medium">Clinical Safety</span>
+                                    <span className="text-[11px] font-bold text-emerald-500">{selectedModel.guardrails.clinicalSafety}%</span>
+                                </div>
+                                <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${selectedModel.guardrails.clinicalSafety}%` }} />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[10px] text-muted-foreground font-medium">Bias Mitigation</span>
+                                    <span className="text-[11px] font-bold text-primary">{selectedModel.guardrails.biasMitigation}%</span>
+                                </div>
+                                <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                                    <div className="h-full bg-primary rounded-full" style={{ width: `${selectedModel.guardrails.biasMitigation}%` }} />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+                            <div className="flex items-center justify-between">
+                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Compliance Stack</h4>
+                                <Lock className="h-4 w-4 text-primary" />
+                            </div>
+                            <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                    <span className="text-[10px] text-muted-foreground font-medium">Privacy:</span>
+                                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 text-[9px] font-bold uppercase border border-emerald-500/20">{selectedModel.guardrails.privacy}</span>
+                                </div>
+                                <div className="flex flex-wrap gap-1.5 pt-1">
+                                    {selectedModel.guardrails.compliance.map(cert => (
+                                        <span key={cert} className="px-2 py-1 rounded bg-muted border border-border text-[9px] font-bold text-muted-foreground">{cert}</span>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>

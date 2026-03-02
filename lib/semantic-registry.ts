@@ -131,7 +131,10 @@ export type OntologyActionType =
     | 'SelectOptimalAgent'
     | 'GenerateOutreachTemplate'
     | 'SuggestWorkshopAgenda'
-    | 'SynchronizePartnershipIntelligence';
+    | 'SynchronizePartnershipIntelligence'
+    | 'RecommendModelByObjective'
+    | 'QueryModelGuardrails'
+    | 'GetModelLeaderboard';
 
 export interface OntologyAction {
     id: string;
@@ -592,6 +595,27 @@ export const SEMANTIC_ACTIONS: OntologyAction[] = [
         description: 'Aggregates readiness scores, TA needs, and sentiment into a unified executive memorandum.',
         boundObjectType: 'PartnershipHub',
         requiredPermissions: ['read:management']
+    },
+    {
+        id: 'action-recommend-model-objective',
+        type: 'RecommendModelByObjective',
+        description: 'Recommends technical models based on specific R&D or Commercial objectives.',
+        boundObjectType: 'AgenticLeaderboard',
+        requiredPermissions: ['read:ai_benchmarks']
+    },
+    {
+        id: 'action-query-model-guardrails',
+        type: 'QueryModelGuardrails',
+        description: 'Queries the clinical safety and privacy guardrails for a specific model.',
+        boundObjectType: 'ModelBenchmark',
+        requiredPermissions: ['read:ai_benchmarks']
+    },
+    {
+        id: 'action-get-model-leaderboard',
+        type: 'GetModelLeaderboard',
+        description: 'Fetches the current leaderboard of all registered AI models.',
+        boundObjectType: 'AgenticLeaderboard',
+        requiredPermissions: ['read:ai_benchmarks']
     }
 ];
 

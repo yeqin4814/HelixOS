@@ -18,6 +18,13 @@ export interface ModelMetadata {
         extraction: number;
         speed: number;
     };
+    objectives: string[]; // e.g., ['SCIENTIFIC', 'COMMERCIAL', 'R&D']
+    guardrails: {
+        privacy: 'Shielded' | 'Private' | 'Public';
+        clinicalSafety: number; // 0-100
+        biasMitigation: number; // 0-100
+        compliance: string[]; // ['HIPAA', 'GDPR']
+    };
 }
 
 export class ModelRegistryService {
@@ -30,7 +37,14 @@ export class ModelRegistryService {
             contextWindow: 200000,
             costPer1k: 0.003,
             latencyAvg: 450,
-            scores: { reasoning: 98, extraction: 95, speed: 85 }
+            scores: { reasoning: 98, extraction: 95, speed: 85 },
+            objectives: ['SCIENTIFIC', 'R&D'],
+            guardrails: {
+                privacy: 'Shielded',
+                clinicalSafety: 96,
+                biasMitigation: 92,
+                compliance: ['HIPAA', 'GDPR']
+            }
         },
         {
             id: 'gpt-4o-mini',
@@ -40,7 +54,14 @@ export class ModelRegistryService {
             contextWindow: 128000,
             costPer1k: 0.00015,
             latencyAvg: 120,
-            scores: { reasoning: 75, extraction: 82, speed: 98 }
+            scores: { reasoning: 75, extraction: 82, speed: 98 },
+            objectives: ['COMMERCIAL', 'SPEED'],
+            guardrails: {
+                privacy: 'Private',
+                clinicalSafety: 70,
+                biasMitigation: 85,
+                compliance: ['SOC2']
+            }
         },
         {
             id: 'llama-3-70b',
@@ -50,12 +71,23 @@ export class ModelRegistryService {
             contextWindow: 8192,
             costPer1k: 0.0008,
             latencyAvg: 300,
-            scores: { reasoning: 85, extraction: 80, speed: 70 }
+            scores: { reasoning: 85, extraction: 80, speed: 70 },
+            objectives: ['R&D', 'SELF_HOSTED'],
+            guardrails: {
+                privacy: 'Private',
+                clinicalSafety: 82,
+                biasMitigation: 78,
+                compliance: ['GDPR']
+            }
         }
     ];
 
     async getModelLeaderboard() {
         return this.models.sort((a, b) => b.scores.reasoning - a.scores.reasoning);
+    }
+
+    async selectModelsByObjective(objective: string) {
+        return this.models.filter(m => m.objectives.includes(objective.toUpperCase()));
     }
 
     async selectOptimalModel(taskType: 'REASONING' | 'EXTRACTION' | 'SPEED') {

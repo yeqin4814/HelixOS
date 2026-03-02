@@ -482,6 +482,19 @@ const actionHandlers: Partial<Record<OntologyActionType, ActionHandler>> = {
         const { taskType } = z.object({ taskType: z.enum(['REASONING', 'EXTRACTION', 'SPEED']) }).parse(payload);
         return modelRegistryService.selectOptimalModel(taskType);
     },
+    'RecommendModelByObjective': async (payload) => {
+        const { objective } = z.object({ objective: z.string() }).parse(payload);
+        return modelRegistryService.selectModelsByObjective(objective);
+    },
+    'QueryModelGuardrails': async (payload) => {
+        const { modelId } = z.object({ modelId: z.string() }).parse(payload);
+        const models = await modelRegistryService.getModelLeaderboard();
+        const model = models.find(m => m.id === modelId);
+        return model?.guardrails || null;
+    },
+    'GetModelLeaderboard': async () => {
+        return modelRegistryService.getModelLeaderboard();
+    },
 };
 
 
