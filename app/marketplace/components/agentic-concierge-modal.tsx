@@ -25,6 +25,9 @@ import {
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { IntentCanvas } from "@/app/agentic-marketplace/components/intent-canvas"
+import { semanticMarketplaceAction } from "@/lib/actions/semantic-market-actions"
+import { ReasoningTrace } from "@/components/domain/semantic/ReasoningTrace"
+
 
 // Performance: Dynamic Imports for heavy sub-components
 const PreviewPlayground = dynamic(() => import("@/app/agentic-marketplace/components/preview-playground").then(mod => mod.PreviewPlayground), {
@@ -242,6 +245,10 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     const [newRequirement, setNewRequirement] = useState("")
     const [selectedAsset, setSelectedAsset] = useState<string | null>(null)
     const [mappedResults, setMappedResults] = useState<Asset[]>([])
+    const [aiResponse, setAiResponse] = useState<string>("")
+    const [semanticState, setSemanticState] = useState<any>(null)
+    const [isThinking, setIsThinking] = useState(false)
+
 
     const modalRef = useRef<HTMLDivElement>(null)
 
@@ -286,41 +293,35 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     }, [isOpen, onClose])
 
     // Performance: Memoized Matching Logic
-    const performMatching = useCallback((currentIntent: string, currentReqs: string[]) => {
+    const performMatching = useCallback(async (currentIntent: string, currentReqs: string[]) => {
         if (!currentIntent) return
 
         setAgentState("MATCHING_ASSETS")
+        setIsThinking(true)
 
-        const keywords = [
-            ...currentIntent.toLowerCase().split(/\W+/),
-            ...currentReqs.flatMap(r => r.toLowerCase().split(/\W+/))
-        ].filter(k => k.length > 2)
+        try {
+            const query = `${currentIntent}. Additional constraints: ${currentReqs.join(", ")}`
+            const result = await semanticMarketplaceAction(query)
 
-        const scored = (MOCK_ASSETS as any[]).map(asset => {
-            let score = 0
-            const assetContent = `${asset.name} ${asset.description} ${asset.tags.join(" ")} ${asset.region} ${asset.standards?.join(" ") || ""}`.toLowerCase()
+            if (result.success) {
+                setAiResponse(result.text || "")
+                setSemanticState(result.state)
 
-            keywords.forEach(keyword => {
-                if (assetContent.includes(keyword)) {
-                    // Standards matches get higher weight
-                    if (asset.standards?.some((s: string) => s.toLowerCase() === keyword)) {
-                        score += 30
-                    } else {
-                        score += 10
-                    }
-                }
-            })
+                // Simple heuristic to map AI entities to UI assets for this demo
+                // In production, the orchestrator would return specific database IDs
+                const scored = (MOCK_ASSETS as any[]).map(asset => {
+                    const fitMatch = result.text?.toLowerCase().includes(asset.name.toLowerCase())
+                    return { ...asset, fit: fitMatch ? 99 : 75 + Math.floor(Math.random() * 15) }
+                }).sort((a, b) => b.fit - a.fit)
 
-            const finalFit = Math.min(99, 70 + (score / (keywords.length || 1) * 20))
-            return { ...asset, fit: Math.round(finalFit) }
-        }).sort((a, b) => b.fit - a.fit)
-
-        const timer = setTimeout(() => {
-            setMappedResults(scored.slice(0, 4))
+                setMappedResults(scored.slice(0, 4))
+            }
+        } catch (error) {
+            console.error("Semantic search failed:", error)
+        } finally {
+            setIsThinking(false)
             setAgentState("REFINING")
-        }, 800)
-
-        return () => clearTimeout(timer)
+        }
     }, [])
 
     const handleIntentDeclared = useCallback((val: string) => {
@@ -542,6 +543,26 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                         REAL-TIME FEED ACTIVE
                                                                     </div>
                                                                 </div>
+
+                                                                {/* AI Synthesis Reasoning Trace */}
+                                                                {semanticState && (
+                                                                    <motion.div
+                                                                        initial={{ opacity: 0, y: 10 }}
+                                                                        animate={{ opacity: 1, y: 0 }}
+                                                                        className="flex flex-col gap-4"
+                                                                    >
+                                                                        <div className="p-6 rounded-2xl glass border border-primary/20 bg-primary/5 shadow-inner">
+                                                                            <div className="flex items-center gap-2 mb-3">
+                                                                                <Sparkles className="h-4 w-4 text-primary" />
+                                                                                <span className="text-[10px] font-bold uppercase tracking-widest text-primary">AI Concierge Synthesis</span>
+                                                                            </div>
+                                                                            <p className="text-sm text-foreground/90 leading-relaxed italic">
+                                                                                {aiResponse}
+                                                                            </p>
+                                                                        </div>
+                                                                        <ReasoningTrace agentResults={semanticState.results} />
+                                                                    </motion.div>
+                                                                )}
 
                                                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                                                     {mappedResults.map((asset, i) => (

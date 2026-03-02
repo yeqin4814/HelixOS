@@ -122,11 +122,18 @@ class AgentDispatcher {
             }
 
             try {
+                // Phase 13: Autonomous Model Selection
+                const taskType = task.agentIntent === 'modeling' || task.agentIntent === 'compliance' ? 'REASONING' : 'EXTRACTION';
+                const optimalModel = await (await import('../../services/model-registry-service')).modelRegistryService.selectOptimalModel(taskType);
+
+                logger.info(`[EASL Dispatcher] Routing ${task.agentIntent} to ${optimalModel.name} based on ${taskType} requirement.`);
+
                 // Pass consolidated findings from previous tasks into the next sub-agent as augmented context
                 const augmentedRequest = `
                     TASK OBJECTIVE: ${task.objective}
                     PAST_FINDINGS: ${JSON.stringify(context.results)}
                     ORIGINAL_USER_REQUEST: ${context.request}
+                    ROUTING_METADATA: { "model": "${optimalModel.id}", "strategy": "AUTONOMOUS_${taskType}" }
                 `;
 
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -160,6 +167,9 @@ class ResponseSynthesizer {
             
             Synthesize a finalized, boardroom-ready report based on the collaborative agent outcomes.
             Highlight cross-agent insights. 
+            
+            # AI Transparency (Phase 13)
+            Route and Benchmarks: The system autonomously selected the optimal models based on the Helix Clinical Benchmark v1 to maximize quality while minimizing latency.
             
             # Ontology Action Proposals
             Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}

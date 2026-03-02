@@ -7,15 +7,21 @@ import { Activity, Database, Search, ShieldCheck } from "lucide-react";
 
 interface ToolCall {
     toolName: string;
-    args: any;
+    args?: any;
 }
 
 interface ReasoningTraceProps {
-    toolCalls: ToolCall[];
+    toolCalls?: ToolCall[];
+    agentResults?: Record<string, { agent: string; output: string; state?: any }>;
 }
 
-export const ReasoningTrace: React.FC<ReasoningTraceProps> = ({ toolCalls }) => {
-    if (!toolCalls || toolCalls.length === 0) return null;
+export const ReasoningTrace: React.FC<ReasoningTraceProps> = ({ toolCalls, agentResults }) => {
+    if ((!toolCalls || toolCalls.length === 0) && (!agentResults || Object.keys(agentResults).length === 0)) return null;
+
+    const items = toolCalls || Object.entries(agentResults || {}).map(([id, result]) => ({
+        toolName: result.agent,
+        args: { task: result.output.slice(0, 100) + '...' }
+    }));
 
     const getIcon = (name: string) => {
         if (name.includes('Query')) return <Database className="w-4 h-4 text-blue-400" />;
@@ -30,7 +36,7 @@ export const ReasoningTrace: React.FC<ReasoningTraceProps> = ({ toolCalls }) => 
                 Semantic Reasoning Trace
             </p>
             <div className="flex flex-wrap gap-2">
-                {toolCalls.map((call, idx) => (
+                {items.map((call, idx) => (
                     <Card key={idx} className="bg-muted/30 border-dashed border-muted-foreground/30 px-3 py-1.5 flex items-center gap-2 hover:bg-muted/50 transition-colors">
                         {getIcon(call.toolName)}
                         <div className="flex flex-col">

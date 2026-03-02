@@ -1,0 +1,77 @@
+{
+    "project": "HelixOS",
+    "branchName": "ralph/data-partnership-hub",
+    "description": "Data Partnership Hub - Strategic Management Command Center for Vendor Health and Partnership Readiness",
+    "userStories": [
+        {
+            "id": "US-001",
+            "title": "Partnership Summary Dashboard",
+            "description": "As a Management user, I want a high-level summary of all active data partnerships so that I can identify at-risk vendors quickly.",
+            "acceptanceCriteria": [
+                "Dashboard displays list of active vendors (minimum 3)",
+                "Aggregate Integrity Score per vendor is visible",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Implemented in PartnershipHub.tsx"
+        },
+        {
+            "id": "US-002",
+            "title": "Partnership Readiness Radar",
+            "description": "As a Management user, I want a radar chart visualizing partnership readiness across four pillars so that I can understand the nature of partnership friction.",
+            "acceptanceCriteria": [
+                "Radar chart visualizes Leadership, Business Match, Investment, and Openness",
+                "Chart is responsive and updates on vendor selection",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": "Implemented in PartnershipRadar.tsx"
+        },
+        {
+            "id": "US-003",
+            "title": "TA Data Needs & Capability Analysis",
+            "description": "As a Management user, I want to see a cross-mapping of TA data needs against current vendor capabilities so I can identify procurement gaps.",
+            "acceptanceCriteria": [
+                "View TA Data Wishlist for at least 2 TAs (e.g. Oncology, Immunology)",
+                "Identify capability needs (NLP, Multimodal, Tokenization)",
+                "Capability badges visible on vendor cards",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 3,
+            "passes": true,
+            "notes": "Added to PartnershipHub.tsx"
+        },
+        {
+            "id": "US-004",
+            "title": "Vendor Ecosystem Tracking",
+            "description": "As a Management user, I want to understand a vendor's partnership ecosystem to manage third-party risk.",
+            "acceptanceCriteria": [
+                "Ecosystem map or list of strategic partners visible per vendor",
+                "Ecosystem Reach/Synergy score displayed",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 4,
+            "passes": true,
+            "notes": "Implemented Ecosystem Insight panel"
+        },
+        {
+            "id": "US-005",
+            "title": "Agentic Advisory & Reviews",
+            "description": "As a Management user, I want agents to advise on partnership risks and trigger reviews.",
+            "acceptanceCriteria": [
+                "Advisory panel displays AI-driven recommendations",
+                "ScanLeadershipSentiment action integrated into registry",
+                "Typecheck passes"
+            ],
+            "priority": 5,
+            "passes": true,
+            "notes": "Implemented in semantic-actions.ts handlers"
+        }
+    ]
+}

@@ -23,6 +23,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     { name: "Data Observability", href: "/observability", icon: ActivitySquare, restricted: false, operationsOnly: true, operationsOrder: 4 },
     { name: "AI Observability", href: "/ai-observability", icon: BrainCircuit, restricted: false, operationsOnly: true, operationsOrder: 5 },
     { name: "Marketplace", href: "/marketplace", icon: Store, restricted: false, businessOrder: 1, hideFromOps: true },
+    { name: "Partnership Hub", href: "/management/partnerships", icon: Network, restricted: true, adminOnly: true },
     { name: "Evidence Center", href: "/evidence-center", icon: FlaskConical, restricted: false, businessOnly: true, businessOrder: 2 },
     { name: "Insights Center", href: "/insights", icon: Sparkles, restricted: false, businessOnly: true, businessOrder: 3 },
     { name: "AI Model Registry", href: "/ai-model-registry", icon: BrainCircuit, restricted: false, businessOrder: 4, hideFromOps: true },
