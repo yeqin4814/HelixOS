@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('Business User Persona Workflow', async ({ page }) => {
     // Increase timeout for this test since it involves LLM calls
-    test.setTimeout(60000);
+    test.setTimeout(120000);
 
     // 1. Start as Admin (Default = "Management Team")
     await page.goto('/marketplace');
@@ -52,5 +52,5 @@ test('Business User Persona Workflow', async ({ page }) => {
     await expect(page.getByText('Analyzing Request...')).toBeVisible({ timeout: 5000 });
 
     // 12. Verify result displays (LLM call + animation may take time)
-    await expect(page.getByRole('heading', { name: /Access (Approved|Granted)|Request Rejected|Escalated for Review/ })).toBeVisible({ timeout: 30000 });
+    await expect(page.getByRole('heading', { name: /Access (Approved|Granted)|Request Rejected|Escalated for Review/ })).toBeVisible({ timeout: 60000 });
 });

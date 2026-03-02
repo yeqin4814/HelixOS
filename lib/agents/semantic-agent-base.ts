@@ -73,7 +73,7 @@ export class SemanticSubAgent {
 
         let currentPrompt = prompt;
         let iteration = 0;
-        const maxIterations = 5;
+        const maxIterations = 2;
         const actionsTaken: string[] = [];
 
         try {
@@ -91,7 +91,7 @@ export class SemanticSubAgent {
                 });
 
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const { text, toolCalls, toolResults } = result as any;
+                const { text, toolCalls } = result as any;
 
                 // Trace reasoning
                 if (text) logger.debug(`[REASONING] ${text.substring(0, 100)}...`);
@@ -104,16 +104,26 @@ export class SemanticSubAgent {
                     };
                 }
 
-                // Log and collect actions
+                // Log, collect, and execute actions
+                let executedObservations = "";
                 for (const tc of toolCalls) {
                     logger.info(`[ACTION] Agent ${this.config.name} calling tool: ${tc.toolName}`);
                     actionsTaken.push(tc.toolName);
+
+                    const toolDef = this.config.tools?.[tc.toolName] as any;
+                    if (toolDef && toolDef.execute) {
+                        try {
+                            const tr = await toolDef.execute(tc.args, {});
+                            executedObservations += `[Observation from ${tc.toolName}]: ${JSON.stringify(tr)}\n`;
+                        } catch (e: any) {
+                            executedObservations += `[Observation from ${tc.toolName}]: Execution failed - ${e.message}\n`;
+                        }
+                    } else {
+                        executedObservations += `[Observation from ${tc.toolName}]: Tool not found or un-executable\n`;
+                    }
                 }
 
-                // Map tool results into the next prompt context
-                const observations = toolResults?.map((tr: any) =>
-                    `[Observation from ${tr.toolName}]: ${JSON.stringify(tr.result)}`
-                ).join('\n') || 'Tools executed but returned no specific data.';
+                const observations = executedObservations || 'No tools were executed.';
 
                 // Update prompt for the next iterative turn
                 currentPrompt = `
