@@ -3,8 +3,12 @@
  */
 
 import { z } from 'zod';
+import { generateText, tool } from 'ai';
 import { defaultModel, logger, reasoningModel } from '../voltagent-config';
 import { metricsQueryTool } from './kpi-platform-agent';
+import { calculatorAgent, forecasterAgent, alerterAgent } from './sub-agents';
+import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../../semantic-registry';
+import { dispatchSemanticAction } from '../../actions/semantic-actions';
 
 export const KPIPlatformStateSchema = z.object({
     requestId: z.string(),
@@ -21,7 +25,6 @@ export const KPIPlatformStateSchema = z.object({
 
 export type KPIPlatformState = z.infer<typeof KPIPlatformStateSchema>;
 
-import { calculatorAgent, forecasterAgent, alerterAgent } from './sub-agents';
 
 class KPIOrchestrator {
     private state: KPIPlatformState;
@@ -37,12 +40,15 @@ class KPIOrchestrator {
     }
 
     private async classifyIntent() {
+        const ontology = getOntologyContextByDomain('Global');
+        const availableActionNames = ontology.availableActions.map((a: OntologyAction) => a.type).join(', ');
+
         const prompt = `
             You are the KPI Platform Router for Helix OS.
             Classify the intent:
-            - query: Fetching historical metrics or status
-            - forecast: Predicting future trends
-            - alert: Managing thresholds or anomalies
+            - query: Fetching historical metrics or status. Uses ${availableActionNames}
+            - forecast: Predicting future trends. Uses ${availableActionNames}
+            - alert: Managing thresholds or anomalies. Uses ${availableActionNames}
             
             REQUEST: "${this.state.request}"
             Respond with only the intent name.
@@ -81,16 +87,66 @@ class KPIOrchestrator {
     }
 
     private async synthesis() {
+        const ontology = getOntologyContextByDomain('Global');
+
         const prompt = `
-            You are the KPI Agent for Helix OS.
+            You are an Ontology-Aware KPI Agent for Helix OS.
             Synthesize a response for: "${this.state.request}"
             Results: ${JSON.stringify(this.state.results)}
             
             Mention if 'The Calculator', 'The Forecaster', or 'The Alerter' was used.
+
+            # Ontology Action Framework Constraints
+            You may optionally propose or automate analytical actions that exist in this bound registry if needed:
+            Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}
+            Actions: ${JSON.stringify(ontology.availableActions.map((a: OntologyAction) => a.type))}
         `;
         try {
-            const response = await (defaultModel as any).call({ prompt });
-            this.state.finalResponse = typeof response === 'string' ? response : response?.text || "KPI analysis complete.";
+            const { text, toolCalls } = await generateText({
+                model: defaultModel,
+                prompt,
+                tools: {
+                    QueryGovernanceMetric: tool({
+                        description: 'Fetches historical or current status for a governance metric.',
+                        parameters: z.object({
+                            metricId: z.string().describe('The Semantic Object ID of the governance metric')
+                        }),
+                        execute: async (args: { metricId: string }) => {
+                            logger.info(`[SEMANTIC LAYER] Querying governance metric ${args.metricId}`);
+                            return (await dispatchSemanticAction('QueryGovernanceMetric', args)) as any;
+                        }
+                    }),
+                    ForecastMetricTrend: tool({
+                        description: 'Predicts future trends for a governance metric based on historical vectors.',
+                        parameters: z.object({
+                            metricId: z.string().describe('The Semantic Object ID of the governance metric')
+                        }),
+                        execute: async (args: { metricId: string }) => {
+                            logger.info(`[SEMANTIC LAYER] Forecasting metric trend for ${args.metricId}`);
+                            return (await dispatchSemanticAction('ForecastMetricTrend', args)) as any;
+                        }
+                    }),
+                    ConfigureMetricAlert: tool({
+                        description: 'Configures anomalies and threshold bounds for a governance metric.',
+                        parameters: z.object({
+                            metricId: z.string().describe('The Semantic Object ID of the governance metric'),
+                            threshold: z.number().describe('The threshold value for the alert')
+                        }),
+                        execute: async (args: { metricId: string; threshold: number }) => {
+                            logger.info(`[SEMANTIC LAYER] Configuring alert for metric ${args.metricId} at threshold ${args.threshold}`);
+                            return (await dispatchSemanticAction('ConfigureMetricAlert', args)) as any;
+                        }
+                    })
+                }
+            });
+
+            if (toolCalls && toolCalls.length > 0) {
+                this.state.finalResponse = `Executed semantic actions: ${toolCalls.map(t => t.toolName).join(', ')}. ${text}`;
+                this.state.results.semanticActions = toolCalls;
+            } else {
+                this.state.finalResponse = text || "KPI analysis complete.";
+            }
+
         } catch (e) {
             this.state.finalResponse = "Metrics assessment complete.";
         }

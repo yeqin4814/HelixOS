@@ -2,18 +2,17 @@
  * Policy Agent — Tools
  */
 
-import { tool } from '@voltagent/core';
+import { tool } from 'ai';
 import { z } from 'zod';
 
 export const policySearchTool = tool({
-    name: 'search_policies',
     description: 'Search the policy repository by keywords, type, or status',
     parameters: z.object({
         query: z.string().describe('Search query'),
         type: z.enum(['data', 'access', 'retention', 'security']).optional(),
         status: z.enum(['draft', 'active', 'deprecated']).optional(),
     }),
-    execute: async () => {
+    execute: async (args: any) => {
         return {
             results: [
                 { id: 'POL-001', name: 'PII Data Classification', type: 'data', status: 'active' },
@@ -25,13 +24,12 @@ export const policySearchTool = tool({
 });
 
 export const policyComplianceTool = tool({
-    name: 'check_policy_compliance',
     description: 'Check compliance status for a policy across data assets',
     parameters: z.object({
         policyId: z.string().describe('Policy ID to check'),
         assetFilter: z.string().optional().describe('Filter assets by name pattern'),
     }),
-    execute: async (args) => {
+    execute: async (args: any) => {
         return {
             policyId: args.policyId,
             compliantAssets: 45,

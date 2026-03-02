@@ -1,4 +1,4 @@
-import { tool } from '@voltagent/core';
+import { tool } from 'ai';
 import { z } from 'zod';
 import * as data from './data';
 import { ContextNode, WorkspaceGuide, MemoryFragment, OperationalAuditLog } from '../../domain/semantic-types';
@@ -20,7 +20,6 @@ const AuditActionSchema = z.object({ agentId: z.string(), action: z.string(), ev
 // --- 1. Context Tools ---
 
 export const fetchEndorsedSchemas = tool({
-    name: 'fetchEndorsedSchemas',
     description: 'Retrieve a list of certified, blessed, and endorsed schemas for high-stakes reasoning.',
     parameters: z.object({}),
     execute: async () => {
@@ -30,10 +29,9 @@ export const fetchEndorsedSchemas = tool({
 });
 
 export const getWorkspaceGuide = tool({
-    name: 'getWorkspaceGuide',
     description: 'Retrieve tribal knowledge and business terminology for a specific workspace.',
     parameters: WorkspaceIdSchema,
-    execute: async ({ workspaceId }: { workspaceId: string }) => {
+    execute: async ({ workspaceId }: any) => {
         const guides = await data.fetchWorkspaceGuides(workspaceId);
         if (guides.length > 0) return guides[0].content;
         return `No workspace guide found for ID: ${workspaceId}.`;
@@ -43,10 +41,9 @@ export const getWorkspaceGuide = tool({
 // --- 2. Memory Tools ---
 
 export const commitSharedFact = tool({
-    name: 'commitSharedFact',
     description: 'Commit a structured fact or business commitment to the multiagent shared memory (Distributed SQL).',
     parameters: CommitFactSchema,
-    execute: async ({ fact, confidence }: { fact: string; confidence: number }) => {
+    execute: async ({ fact, confidence }: any) => {
         const id = crypto.randomUUID();
         await data.commitMemoryFragment({
             id,
@@ -62,10 +59,9 @@ export const commitSharedFact = tool({
 });
 
 export const retrieveEpisodicContext = tool({
-    name: 'retrieveEpisodicContext',
     description: 'Retrieve the sequence of events and outcomes from the current session memory.',
     parameters: SessionIdSchema,
-    execute: async ({ sessionId }: { sessionId: string }) => {
+    execute: async ({ sessionId }: any) => {
         const memories = await data.getMemories('Episodic');
         return memories.filter(m => m.sessionId === sessionId);
     }
@@ -74,10 +70,9 @@ export const retrieveEpisodicContext = tool({
 // --- 3. Retrieval Tools ---
 
 export const hybridRetrieval = tool({
-    name: 'hybridRetrieval',
     description: 'Fuses vector similarity search with relational SQL filters (HTAP/Semantic-Transactional Join).',
     parameters: HybridRetrievalSchema,
-    execute: async ({ query, filters }: { query: string; filters?: any }) => {
+    execute: async ({ query, filters }: any) => {
         // Implementation would execute a vector similarity search joined with a SQL predicate
         return [
             { id: ' doc-128 ', snippet: ' ...adverse events detected in Phase III trials... ', source: ' Clinical Protocol #A9 ', confidence: 0.94 }
@@ -86,10 +81,9 @@ export const hybridRetrieval = tool({
 });
 
 export const getTimeTravelState = tool({
-    name: 'getTimeTravelState',
     description: 'Retrieve the state of specific facts as they existed at a previous point in time (Temporal Table query).',
     parameters: TimeTravelSchema,
-    execute: async ({ factId, timestamp }: { factId: string; timestamp: Date }) => {
+    execute: async ({ factId, timestamp }: any) => {
         return { factId, state: ' Active ', value: 120, asOf: timestamp };
     }
 });
@@ -97,10 +91,9 @@ export const getTimeTravelState = tool({
 // --- 4. Compliance Tools ---
 
 export const auditAgentAction = tool({
-    name: 'auditAgentAction',
     description: 'Generate an immutable audit log for a specific agentic decision or retrieval (FDA 21 CFR Part 11 compliant).',
     parameters: AuditActionSchema,
-    execute: async ({ agentId, action, evidence }: { agentId: string; action: string; evidence: string }) => {
+    execute: async ({ agentId, action, evidence }: any) => {
         const id = crypto.randomUUID();
         await data.logEASLAction({
             id,
@@ -116,10 +109,9 @@ export const auditAgentAction = tool({
 // --- 5. Metadata Tools (Discovery) ---
 
 export const getEntityBlueprint = tool({
-    name: 'getEntityBlueprint',
     description: 'Retrieve the high-level semantic blueprint for available data entities (e.g., Clinical Trials, Patients).',
     parameters: z.object({ status: z.string().optional() }),
-    execute: async ({ status }: { status?: string }) => {
+    execute: async ({ status }: any) => {
         const entities = await data.fetchEntityDefinitions(status as any);
         return entities.map(e => ({
             apiName: e.apiName,
@@ -131,10 +123,9 @@ export const getEntityBlueprint = tool({
 });
 
 export const getFieldCatalog = tool({
-    name: 'getFieldCatalog',
     description: 'Retrieve the detailed field-level catalog for a specific semantic entity, including data types and PII status.',
     parameters: z.object({ apiName: z.string() }),
-    execute: async ({ apiName }: { apiName: string }) => {
+    execute: async ({ apiName }: any) => {
         const entities = await data.fetchEntityDefinitions();
         const entity = entities.find(e => e.apiName === apiName);
         if (!entity) return `Entity with API Name '${apiName}' not found.`;
@@ -156,10 +147,9 @@ export const getFieldCatalog = tool({
 // --- 6. Metadata Store Tools ---
 
 export const getBusinessGlossary = tool({
-    name: 'getBusinessGlossary',
     description: 'Retrieve business glossary terms by domain (Clinical, Commercial, Regulatory, RWE, Safety, Manufacturing).',
     parameters: z.object({ domain: z.string().optional() }),
-    execute: async ({ domain }: { domain?: string }) => {
+    execute: async ({ domain }: any) => {
         const terms = await data.fetchGlossaryTerms(domain);
         return terms.map(t => ({
             term: t.term,
@@ -173,10 +163,9 @@ export const getBusinessGlossary = tool({
 });
 
 export const getDataQualityReport = tool({
-    name: 'getDataQualityReport',
     description: 'Retrieve data quality rules and scores for a specific entity, including compliance status and freshness.',
     parameters: z.object({ entityApiName: z.string() }),
-    execute: async ({ entityApiName }: { entityApiName: string }) => {
+    execute: async ({ entityApiName }: any) => {
         const entities = await data.fetchEntityDefinitions();
         const entity = entities.find(e => e.apiName === entityApiName);
         if (!entity) return `Entity '${entityApiName}' not found.`;
@@ -198,10 +187,9 @@ export const getDataQualityReport = tool({
 });
 
 export const getMetadataChangeHistory = tool({
-    name: 'getMetadataChangeHistory',
     description: 'Retrieve the version history / change log for a specific metadata entity or field.',
     parameters: z.object({ targetId: z.string() }),
-    execute: async ({ targetId }: { targetId: string }) => {
+    execute: async ({ targetId }: any) => {
         const versions = await data.fetchMetadataVersions(targetId);
         return versions.map(v => ({
             changeType: v.changeType,

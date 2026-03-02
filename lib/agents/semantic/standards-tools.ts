@@ -1,4 +1,4 @@
-import { tool } from '@voltagent/core';
+import { tool } from 'ai';
 import { z } from 'zod';
 import * as data from './data';
 
@@ -29,10 +29,9 @@ const ComplianceGuardrailSchema = z.object({
 // --- 1. CDISC Hardening Tools ---
 
 export const validateCDISCMapping = tool({
-    name: 'validateCDISCMapping',
     description: 'Validates if a proposed mapping conforms to CDISC (SDTM or ADaM) standards.',
     parameters: CDISCMappingSchema,
-    execute: async ({ sourceField, standard, proposedVariable, domain }) => {
+    execute: async ({ sourceField, standard, proposedVariable, domain }: any) => {
         // Logic synthesis check: In a real system, this would query a standard specification DB.
         const isValid = proposedVariable.startsWith('USUBJID') ||
             proposedVariable.length <= 8 && standard === 'SDTM' ||
@@ -51,10 +50,9 @@ export const validateCDISCMapping = tool({
 // --- 2. OMOP CDM Tools ---
 
 export const getOMOPConceptMapping = tool({
-    name: 'getOMOPConceptMapping',
     description: 'Suggests the standard OMOP Concept IDs for a given business term or source value.',
     parameters: OMOPConceptSchema,
-    execute: async ({ term, vocabularyId }) => {
+    execute: async ({ term, vocabularyId }: any) => {
         // Mocking the OHDSI Athena lookup
         const mappings: Record<string, any> = {
             'Diabetes': { conceptId: 201826, conceptName: 'Diabetes mellitus', domainId: 'Condition', vocabularyId: 'SNOMED' },
@@ -75,10 +73,9 @@ export const getOMOPConceptMapping = tool({
 // --- 3. Regulatory Guardrail Tools ---
 
 export const fetchRegulatoryGuardrails = tool({
-    name: 'fetchRegulatoryGuardrails',
     description: 'Retrieve specific regulatory constraints (FDA, HIPAA, GDPR) for a given domain and action.',
     parameters: ComplianceGuardrailSchema,
-    execute: async ({ domain, action }) => {
+    execute: async ({ domain, action }: any) => {
         const guardrails: any = {
             'Clinical': {
                 'Export': 'Data must be de-identified per HIPAA Safe Harbor; FDA 21 CFR Part 11 audit trail required.',

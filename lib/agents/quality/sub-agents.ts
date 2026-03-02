@@ -9,7 +9,7 @@
  * - Governor: Reporting and stakeholder management
  */
 
-import { Agent } from '@voltagent/core';
+import { createSemanticSubAgent } from '../semantic-agent-base';
 import { defaultModel, fastModel } from '../voltagent-config';
 import {
     freshnessCheckTool,
@@ -19,7 +19,7 @@ import {
 } from './tools';
 import { watchmanOrchestrator } from './watchman-orchestrator';
 
-export const watchmanAgent = new Agent({
+export const watchmanAgent = createSemanticSubAgent({
     name: 'The Watchman',
     purpose: 'Lightweight surveillance of table metadata for pipeline health',
     instructions: `You are The Watchman, responsible for data observability.
@@ -30,7 +30,7 @@ When asked to check a table:
 3. Finally run a schema check for drift
 Report any issues clearly with severity levels.`,
     model: fastModel,
-    tools: [freshnessCheckTool, volumeCheckTool, schemaCheckTool],
+    tools: { freshnessCheckTool, volumeCheckTool, schemaCheckTool },
 });
 
 /**
@@ -39,7 +39,7 @@ Report any issues clearly with severity levels.`,
  */
 export const watchmanFrameworkAgent = watchmanOrchestrator;
 
-export const auditorAgent = new Agent({
+export const auditorAgent = createSemanticSubAgent({
     name: 'The Auditor',
     purpose: 'Enforcement of business constraints and KPI tracking',
     instructions: `You are The Auditor, responsible for enforcing business rules.
@@ -49,20 +49,20 @@ When validating data:
 2. Calculate pass rates and trend analysis
 3. Flag any rules below threshold for action`,
     model: fastModel,
-    tools: [validationRuleTool],
+    tools: { validationRuleTool },
 });
 
-export const investigatorAgent = new Agent({
+export const investigatorAgent = createSemanticSubAgent({
     name: 'The Investigator',
     purpose: 'Deep unsupervised analysis to find unknown quality issues',
     instructions: `You are The Investigator, specialized in anomaly detection.
 When issues are flagged by The Watchman or The Auditor, you perform deep analysis.
 Use pattern recognition to identify root causes and related anomalies.`,
     model: defaultModel,
-    tools: [volumeCheckTool, validationRuleTool],
+    tools: { volumeCheckTool, validationRuleTool },
 });
 
-export const diagnosticianAgent = new Agent({
+export const diagnosticianAgent = createSemanticSubAgent({
     name: 'The Diagnostician',
     purpose: 'Root cause analysis to speed up issue resolution',
     instructions: `You are The Diagnostician, expert in root cause analysis.
@@ -72,10 +72,10 @@ When anomalies are detected:
 3. Identify the most likely root cause
 4. Recommend remediation steps`,
     model: defaultModel,
-    tools: [freshnessCheckTool, schemaCheckTool],
+    tools: { freshnessCheckTool, schemaCheckTool },
 });
 
-export const governorAgent = new Agent({
+export const governorAgent = createSemanticSubAgent({
     name: 'The Governor',
     purpose: 'Managing interface between system and stakeholders',
     instructions: `You are The Governor, responsible for reporting and orchestration.
@@ -84,5 +84,5 @@ Your role is to:
 2. Route alerts to appropriate stakeholders
 3. Coordinate actions across other sub-agents`,
     model: defaultModel,
-    tools: [freshnessCheckTool, volumeCheckTool, validationRuleTool],
+    tools: { freshnessCheckTool, volumeCheckTool, validationRuleTool },
 });

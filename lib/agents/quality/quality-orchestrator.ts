@@ -7,12 +7,15 @@
  */
 
 import { z } from 'zod';
+import { generateText, tool } from 'ai';
 import { defaultModel, logger, reasoningModel } from '../voltagent-config';
 import { invokeModelPrompt } from '../model-invoke';
 import { watchmanOrchestrator } from './watchman-orchestrator';
 import { auditorOrchestrator } from './auditor-orchestrator';
 import { investigatorOrchestrator } from './investigator-orchestrator';
 import { auditorAgent, investigatorAgent, diagnosticianAgent, governorAgent } from './sub-agents';
+import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../../semantic-registry';
+import { dispatchSemanticAction } from '../../actions/semantic-actions';
 
 // =============================================================================
 // State & Schema Definitions
@@ -62,17 +65,19 @@ class QualityOrchestrator {
      */
     private async classifyIntent() {
         logger.info(`[Quality Graph] Node: IntentClassification`);
+        const ontology = getOntologyContextByDomain('Global');
+        const availableActionNames = ontology.availableActions.map((a: OntologyAction) => a.type).join(', ');
 
         const prompt = `
             You are the Quality Platform Router for Helix OS.
             Analyze the following user request and classify it into exactly ONE intent.
             
             INTENTS:
-            - observability: Checking table metadata (freshness, volume, schema drift).
-            - validation: Running business rules, data constraints, or pass-rate audits.
-            - anomaly: Deep analysis into patterns or unsupervised detection.
-            - rca: Root cause analysis for a known failure.
-            - governance: Exporting logs, reporting, or stakeholder updates.
+            - observability: Checking table metadata (freshness, volume, schema drift). Uses ${availableActionNames}
+            - validation: Running business rules, data constraints, or pass-rate audits. Uses ${availableActionNames}
+            - anomaly: Deep analysis into patterns or unsupervised detection. Uses ${availableActionNames}
+            - rca: Root cause analysis for a known failure. Uses ${availableActionNames}
+            - governance: Exporting logs, reporting, or stakeholder updates. Uses ${availableActionNames}
             
             REQUEST: "${this.state.request}"
             
@@ -158,9 +163,10 @@ class QualityOrchestrator {
      */
     private async synthesizeResponse() {
         logger.info(`[Quality Graph] Node: Synthesis`);
+        const ontology = getOntologyContextByDomain('Global');
 
         const prompt = `
-            You are the Quality Platform Agent for Helix OS.
+            You are an Ontology-Aware Quality Platform Agent for Helix OS.
             Synthesize a final response for the user based on the following execution trace.
             
             USER REQUEST: "${this.state.request}"
@@ -168,12 +174,60 @@ class QualityOrchestrator {
             TARGET AGENT: ${this.state.delegation.targetAgent}
             EXECUTION RESULTS: ${JSON.stringify(this.state.results)}
             
+            # Ontology Action Framework Constraints
+            You may optionally propose or automate analytical actions that exist in this bound registry if needed:
+            Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}
+            Actions: ${JSON.stringify(ontology.availableActions.map((a: OntologyAction) => a.type))}
+            
             Provide a professional summary. If an automated fix was initiated or recommended by the sub-agent, highlight that clearly.
         `;
 
         try {
-            const response = await invokeModelPrompt(defaultModel, prompt);
-            this.state.finalResponse = response || "Execution complete.";
+            const { text, toolCalls } = await generateText({
+                model: defaultModel,
+                prompt,
+                tools: {
+                    ExecuteValidationRule: tool({
+                        description: 'Runs data quality validation rules against a data asset.',
+                        parameters: z.object({
+                            dataAssetId: z.string().describe('The ID of the data asset to validate'),
+                            ruleId: z.string().optional().describe('Optional specific rule ID to run. If omitted, runs all rules for the asset.')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Executing validation for ${args.dataAssetId}`);
+                            return (await dispatchSemanticAction('ExecuteValidationRule', args)) as any;
+                        }
+                    }),
+                    TriggerRCA: tool({
+                        description: 'Initiates a Root Cause Analysis investigation for a specific data incident.',
+                        parameters: z.object({
+                            incidentId: z.string().describe('The ID of the data incident to investigate'),
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Triggering RCA for incident ${args.incidentId}`);
+                            return (await dispatchSemanticAction('TriggerRCA', args)) as any;
+                        }
+                    }),
+                    ProfileDataVolume: tool({
+                        description: 'Profiles the row counts, freshness, and volume heuristics of a data asset.',
+                        parameters: z.object({
+                            dataAssetId: z.string().describe('The ID of the data asset to profile'),
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Profiling data volume for asset ${args.dataAssetId}`);
+                            return (await dispatchSemanticAction('ProfileDataVolume', args)) as any;
+                        }
+                    })
+                }
+            });
+
+            if (toolCalls && toolCalls.length > 0) {
+                this.state.finalResponse = `Executed semantic actions: ${toolCalls.map(t => t.toolName).join(', ')}. ${text}`;
+                this.state.results.semanticActions = toolCalls;
+            } else {
+                this.state.finalResponse = text || "Execution complete.";
+            }
+
         } catch (e) {
             this.state.finalResponse = "I have completed the requested data quality operations. Please check the 'Tasks' tab for detailed execution metrics.";
         }

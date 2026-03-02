@@ -7,6 +7,7 @@
 import { z } from 'zod';
 import { defaultModel, fastModel, logger } from '../voltagent-config';
 import { policySearchTool, policyComplianceTool } from './tools';
+import { createSemanticSubAgent } from '../semantic-agent-base';
 
 // =============================================================================
 // 1. The Sentinel — Compliance Monitoring Orchestrator
@@ -131,19 +132,9 @@ export const enforcerAgent = {
 // 3. The Codifier — Policy-as-Code Orchestrator
 // =============================================================================
 
-export const codifierAgent = {
+export const codifierAgent = createSemanticSubAgent({
     name: 'The Codifier',
     purpose: 'Translates natural language policies into executable guardrails',
-    generateText: async (message: string) => {
-        const prompt = `
-            You are The Codifier, specialized in Policy-as-Code.
-            Translate the following policy intent into a technical specification or SQL-like guardrail:
-            "${message}"
-        `;
-        const response = await (defaultModel as any).call({ prompt });
-        return {
-            text: typeof response === 'string' ? response : response?.text || "Code generated.",
-            state: { intent: message, timestamp: Date.now() }
-        };
-    }
-};
+    instructions: 'You are The Codifier, specialized in Policy-as-Code. Translate the policy intent into a technical specification or SQL-like guardrail.',
+    model: defaultModel,
+});

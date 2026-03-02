@@ -3,8 +3,11 @@
  */
 
 import { z } from 'zod';
+import { generateText, tool } from 'ai';
 import { defaultModel, logger, reasoningModel } from '../voltagent-config';
 import { gatekeeperAgent, provisionerAgent, reviewerAgent } from './sub-agents';
+import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../../semantic-registry';
+import { dispatchSemanticAction } from '../../actions/semantic-actions';
 
 export const AccessPlatformStateSchema = z.object({
     requestId: z.string(),
@@ -35,12 +38,15 @@ class AccessOrchestrator {
     }
 
     private async classifyIntent() {
+        const ontology = getOntologyContextByDomain('Global');
+        const availableActionNames = ontology.availableActions.map((a: OntologyAction) => a.type).join(', ');
+
         const prompt = `
             You are the Access Platform Router for Helix OS.
             Classify the intent:
-            - request: New access request or validation
-            - provision: Granting or syncing permissions
-            - review: Access certification and audits
+            - request: New access request or validation. Uses ${availableActionNames}
+            - provision: Granting or syncing permissions. Uses ${availableActionNames}
+            - review: Access certification and audits. Uses ${availableActionNames}
             
             REQUEST: "${this.state.request}"
             Respond with only the intent name.
@@ -76,14 +82,54 @@ class AccessOrchestrator {
     }
 
     private async synthesis() {
+        const ontology = getOntologyContextByDomain('Global');
+
         const prompt = `
-            You are the Access Agent for Helix OS.
+            You are an Ontology-Aware Access Agent for Helix OS.
             Synthesize a response for: "${this.state.request}"
             Results: ${JSON.stringify(this.state.results)}
+            
+            # Ontology Action Framework Constraints
+            You may optionally propose or automate analytical actions that exist in this bound registry if needed:
+            Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}
+            Actions: ${JSON.stringify(ontology.availableActions.map((a: OntologyAction) => a.type))}
         `;
         try {
-            const response = await (defaultModel as any).call({ prompt });
-            this.state.finalResponse = typeof response === 'string' ? response : response?.text || "Access evaluation complete.";
+            const { text, toolCalls } = await generateText({
+                model: defaultModel,
+                prompt,
+                tools: {
+                    ProvisionAccessRole: tool({
+                        description: 'Grants or syncs permissions for a specific access role to a user.',
+                        parameters: z.object({
+                            roleId: z.string().describe('The Semantic Object ID of the access role'),
+                            userId: z.string().describe('The Semantic Object ID of the user identity')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Provisioning access role ${args.roleId} for user ${args.userId}`);
+                            return (await dispatchSemanticAction('ProvisionAccessRole', args)) as any;
+                        }
+                    }),
+                    CertifyAccessReview: tool({
+                        description: 'Completes an access certification audit for a user identity.',
+                        parameters: z.object({
+                            userId: z.string().describe('The Semantic Object ID of the user identity')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Certifying access review for user ${args.userId}`);
+                            return (await dispatchSemanticAction('CertifyAccessReview', args)) as any;
+                        }
+                    })
+                }
+            });
+
+            if (toolCalls && toolCalls.length > 0) {
+                this.state.finalResponse = `Executed semantic actions: ${toolCalls.map(t => t.toolName).join(', ')}. ${text}`;
+                this.state.results.semanticActions = toolCalls;
+            } else {
+                this.state.finalResponse = text || "Access evaluation complete.";
+            }
+
         } catch (e) {
             this.state.finalResponse = "Access assessment complete.";
         }

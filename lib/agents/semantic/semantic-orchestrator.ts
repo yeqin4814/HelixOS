@@ -1,7 +1,9 @@
 import { z } from 'zod';
-import { defaultModel, reasoningModel } from '../voltagent-config';
-import { generateText } from 'ai';
+import { defaultModel, logger, reasoningModel } from '../voltagent-config';
+import { generateText, tool } from 'ai';
 import { semanticSubAgents } from './sub-agents';
+import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../../semantic-registry';
+import { dispatchSemanticAction } from '../../actions/semantic-actions';
 
 /**
  * EASL Domain Context & Types
@@ -35,14 +37,17 @@ export interface EASLContext {
  */
 class IntentClassifier {
     async classify(request: string): Promise<EASLIntent> {
+        const ontology = getOntologyContextByDomain('Global');
+        const availableActionNames = ontology.availableActions.map((a: OntologyAction) => a.type).join(', ');
+
         const prompt = `
             Analyze the following request for the Enterprise Agentic Semantic Layer (EASL):
-            - modeling: Schema design, ontology mapping, logic synthesis.
-            - context: Endorsed status, workspace guides, tribal knowledge.
-            - memory: Log discovery, session continuity, preferences.
-            - retrieval: Hybrid search, temporal queries, data joins.
-            - compliance: HIPAA/FDA audit trails, CDISC mapping.
-            - metadata: Asset discovery, glossary, quality scores.
+            - modeling: Schema design, ontology mapping, logic synthesis. Uses ${availableActionNames}
+            - context: Endorsed status, workspace guides, tribal knowledge. Uses ${availableActionNames}
+            - memory: Log discovery, session continuity, preferences. Uses ${availableActionNames}
+            - retrieval: Hybrid search, temporal queries, data joins. Uses ${availableActionNames}
+            - compliance: HIPAA/FDA audit trails, CDISC mapping. Uses ${availableActionNames}
+            - metadata: Asset discovery, glossary, quality scores. Uses ${availableActionNames}
             
             REQUEST: "${request}"
             Respond with ONLY the lowercase intent name.
@@ -103,6 +108,8 @@ class AgentDispatcher {
  */
 class ResponseSynthesizer {
     async synthesize(context: EASLContext): Promise<string> {
+        const ontology = getOntologyContextByDomain('Global');
+
         const prompt = `
             You are the host of the Enterprise Agentic Semantic Layer (EASL).
             Request: "${context.request}"
@@ -111,14 +118,59 @@ class ResponseSynthesizer {
             
             Synthesize these findings into a concise, technical, and board-room ready summary. 
             Highlight any governance implications or data trust impacts.
+            
+            # Ontology Action Framework Constraints
+            You may optionally propose or automate analytical actions that exist in this bound registry if needed:
+            Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}
+            Actions: ${JSON.stringify(ontology.availableActions.map((a: OntologyAction) => a.type))}
         `;
 
         try {
-            const { text } = await generateText({
+            const { text, toolCalls } = await generateText({
                 model: defaultModel,
                 prompt,
-                system: "You are the EASL Voice. Be executive, brief, and authoritative."
+                system: "You are the EASL Voice. Be executive, brief, and authoritative.",
+                tools: {
+                    QueryAgentMemory: tool({
+                        description: 'Searches through agent session history and tribal knowledge.',
+                        parameters: z.object({
+                            memoryId: z.string().describe('The Semantic Object ID of the agent memory'),
+                            query: z.string().describe('The search query for memory')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Querying agent memory ${args.memoryId} for ${args.query}`);
+                            return (await dispatchSemanticAction('QueryAgentMemory', args)) as any;
+                        }
+                    }),
+                    MapOntologySchema: tool({
+                        description: 'Generates relationships and semantic tags within a knowledge graph.',
+                        parameters: z.object({
+                            graphId: z.string().describe('The Semantic Object ID of the ontology graph'),
+                            schemaData: z.record(z.string(), z.any()).describe('The schema mapping data')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Mapping ontology schema for ${args.graphId}`);
+                            return (await dispatchSemanticAction('MapOntologySchema', args)) as any;
+                        }
+                    }),
+                    ExecuteHybridRetrieval: tool({
+                        description: 'Conducts a hybrid lexical and semantic search across the ontology framework.',
+                        parameters: z.object({
+                            graphId: z.string().describe('The Semantic Object ID of the ontology graph'),
+                            hybridQuery: z.string().describe('The hybrid search query')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Executing hybrid retrieval on ${args.graphId} with query: ${args.hybridQuery}`);
+                            return (await dispatchSemanticAction('ExecuteHybridRetrieval', args)) as any;
+                        }
+                    })
+                }
             });
+
+            if (toolCalls && toolCalls.length > 0) {
+                return `Executed semantic actions: ${toolCalls.map(t => t.toolName).join(', ')}. ${text}`;
+            }
+
             return text;
         } catch (e) {
             return "EASL operation completed successfully. Data substrate synchronized.";

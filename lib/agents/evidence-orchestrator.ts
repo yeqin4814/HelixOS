@@ -3,8 +3,11 @@
  */
 
 import { z } from 'zod';
+import { generateText, tool } from 'ai';
 import { defaultModel, logger, reasoningModel } from './voltagent-config';
 import { tteFrameworkTool, scenarioTool } from './evidence-agents';
+import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../semantic-registry';
+import { dispatchSemanticAction } from '../actions/semantic-actions';
 
 export const EvidencePlatformStateSchema = z.object({
     requestId: z.string(),
@@ -35,13 +38,16 @@ class EvidenceOrchestrator {
     }
 
     private async classifyIntent() {
+        const ontology = getOntologyContextByDomain('Global');
+        const availableActionNames = ontology.availableActions.map((a: OntologyAction) => a.type).join(', ');
+
         const prompt = `
             You are the Evidence Platform Router for Helix OS.
             Classify the intent:
-            - design: Study design, TTE framework, or protocol scenarios
-            - analytics: Causal inference or data execution
-            - reporting: Regulatory reports or safety narratives
-            - scoring: Fit-for-purpose scoring
+            - design: Study design, TTE framework, or protocol scenarios. Uses ${availableActionNames}
+            - analytics: Causal inference or data execution. Uses ${availableActionNames}
+            - reporting: Regulatory reports or safety narratives. Uses ${availableActionNames}
+            - scoring: Fit-for-purpose scoring. Uses ${availableActionNames}
             
             REQUEST: "${this.state.request}"
             Respond with only the intent name.
@@ -73,14 +79,54 @@ class EvidenceOrchestrator {
     }
 
     private async synthesis() {
+        const ontology = getOntologyContextByDomain('Global');
+
         const prompt = `
-            You are the Evidence Agent for Helix OS.
+            You are an Ontology-Aware Evidence Agent for Helix OS.
             Synthesize a response for: "${this.state.request}"
             Results: ${JSON.stringify(this.state.results)}
+            
+            # Ontology Action Framework Constraints
+            You may optionally propose or automate analytical actions that exist in this bound registry if needed:
+            Objects: ${JSON.stringify(ontology.availableObjects.map((o: OntologyObject) => o.type))}
+            Actions: ${JSON.stringify(ontology.availableActions.map((a: OntologyAction) => a.type))}
         `;
         try {
-            const response = await (defaultModel as any).call({ prompt });
-            this.state.finalResponse = typeof response === 'string' ? response : response?.text || "Study design complete.";
+            const { text, toolCalls } = await generateText({
+                model: defaultModel,
+                prompt,
+                tools: {
+                    RunScenarioSimulation: tool({
+                        description: 'Executes a multi-arm scenario simulation on a synthetic or RWE cohort.',
+                        parameters: z.object({
+                            cohortId: z.string().describe('The Semantic Object ID of the simulation cohort'),
+                            parameters: z.record(z.string(), z.any()).describe('Simulation configuration parameters')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Running simulation scenario for cohort ${args.cohortId}`);
+                            return (await dispatchSemanticAction('RunScenarioSimulation', args)) as any;
+                        }
+                    }),
+                    GenerateSafetyNarrative: tool({
+                        description: 'Generates a regulatory-compliant safety narrative for a study protocol.',
+                        parameters: z.object({
+                            protocolId: z.string().describe('The Semantic Object ID of the study protocol')
+                        }),
+                        execute: async (args: any) => {
+                            logger.info(`[SEMANTIC LAYER] Generating safety narrative for protocol ${args.protocolId}`);
+                            return (await dispatchSemanticAction('GenerateSafetyNarrative', args)) as any;
+                        }
+                    })
+                }
+            });
+
+            if (toolCalls && toolCalls.length > 0) {
+                this.state.finalResponse = `Executed semantic actions: ${toolCalls.map(t => t.toolName).join(', ')}. ${text}`;
+                this.state.results.semanticActions = toolCalls;
+            } else {
+                this.state.finalResponse = text || "Study design complete.";
+            }
+
         } catch (e) {
             this.state.finalResponse = "Evidence assessment complete.";
         }

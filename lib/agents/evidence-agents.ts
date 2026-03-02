@@ -1,6 +1,7 @@
-import { Agent, tool } from '@voltagent/core';
+import { tool } from 'ai';
 import { z } from 'zod';
 import { defaultModel, fastModel, reasoningModel, logger } from './voltagent-config';
+import { createSemanticSubAgent } from './semantic-agent-base';
 
 // =============================================================================
 // Study Design Tools
@@ -17,12 +18,11 @@ export const TTEFrameworkSchema = z.object({
 });
 
 export const tteFrameworkTool = tool({
-    name: 'generate_tte_framework',
     description: 'Generates a regulatory-grade Target Trial Emulation (TTE) framework for a given study concept',
     parameters: z.object({
         concept: z.string().describe('The initial study concept or research question'),
     }),
-    execute: async (args) => {
+    execute: async (args: any) => {
         logger.info(`Generating TTE framework for: ${args.concept}`);
         // In a real implementation, this would call Gemini to structure the concept
         return {
@@ -41,10 +41,9 @@ export const tteFrameworkTool = tool({
 });
 
 export const scenarioTool = tool({
-    name: 'propose_protocol_scenarios',
     description: 'Generates 5 distinct protocol scenarios for the Multi-Path Scenario selection',
     parameters: TTEFrameworkSchema,
-    execute: async (args) => {
+    execute: async (args: any) => {
         logger.info(`Generating protocol scenario options for: ${args.studyName}`);
         return [
             { id: "v1", name: "Stringent Inclusion", description: "Narrow population focus to minimize confounding.", highlight: "Highest Bias Protection" },
@@ -61,7 +60,7 @@ export const scenarioTool = tool({
 // =============================================================================
 
 // Sub-Agent: The Researcher (TTE Definition)
-const researcherAgent = new Agent({
+const researcherAgent = createSemanticSubAgent({
     name: 'The Researcher',
     purpose: 'Definition of Target Trial Emulation (TTE) frameworks and causal estimands',
     instructions: `You are The Researcher, specialized in causal inference architecture.
@@ -71,11 +70,11 @@ Your role is to transform vague research questions into rigorous TTE frameworks.
 3. Define the primary causal estimand aligned with ICH E9(R1).
 Ensure all definitions avoid immortal time bias and selection bias.`,
     model: defaultModel,
-    tools: [tteFrameworkTool],
+    tools: { tteFrameworkTool },
 });
 
 // Sub-Agent: The Scenario Architect (Option Generation)
-const scenarioArchitectAgent = new Agent({
+const scenarioArchitectAgent = createSemanticSubAgent({
     name: 'The Scenario Architect',
     purpose: 'Generating and scoring protocol scenarios for technical selection',
     instructions: `You are The Scenario Architect.
@@ -84,11 +83,11 @@ Your goal is to provide optionality in study design.
 2. Ensure scenarios cover different strategic trade-offs (feasibility vs. rigor).
 3. Prepare scenarios for the Triadic Judge System scoring.`,
     model: reasoningModel,
-    tools: [scenarioTool],
+    tools: { scenarioTool },
 });
 
 // Main Agent: Protocol & SAP Agent
-export const protocolAgent = new Agent({
+export const protocolAgent = createSemanticSubAgent({
     name: 'Protocol & SAP Agent',
     purpose: 'Orchestrates the design of clinical protocols and statistical analysis plans',
     instructions: `You are the Protocol & SAP Agent in the Evidence Center.
