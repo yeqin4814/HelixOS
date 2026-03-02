@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest",
-    "db:sync": "export $(cat .env.local | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts"
+    "db:sync": "export $(cat .env.local | grep -v '^#' | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts",
+    "db:sync:prod": "export $(cat .env.production.local | grep -v '^#' | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.22",
