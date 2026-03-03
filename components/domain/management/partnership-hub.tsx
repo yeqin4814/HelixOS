@@ -13,11 +13,9 @@ import {
     Clock,
     CheckCircle2,
     AlertCircle,
-    Sparkles,
-    X,
-    Loader2
+    Sparkles
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { PartnershipRadar } from './partnership-radar';
 
 const vendors = [
@@ -79,23 +77,6 @@ const taNeeds = [
 
 export function PartnershipHub() {
     const [selectedVendor, setSelectedVendor] = useState(vendors[0]);
-    const [isActing, setIsActing] = useState(false);
-    const [actionResult, setActionResult] = useState<any>(null);
-    const [actionType, setActionType] = useState<string>('');
-
-    const handleAIAction = async (type: "EVALUATE" | "REMEDIATE" | "OUTREACH" | "SENTIMENT", label: string) => {
-        setIsActing(true);
-        setActionType(label);
-        try {
-            const { initiatePartnershipAction } = await import('@/lib/actions/partnership-actions');
-            const res = await initiatePartnershipAction(selectedVendor.id, selectedVendor.name, type);
-            setActionResult(res);
-        } catch (e) {
-            setActionResult({ error: 'Failed to process AI task.' });
-        } finally {
-            setIsActing(false);
-        }
-    };
 
     return (
         <div className="space-y-8 pb-12">
@@ -230,18 +211,8 @@ export function PartnershipHub() {
                                 &quot;EHR-Link Networks shows significant degradation in **Leadership Support**. I recommend initiating a partnership review and exploring potential **Datavant-compatible** alternatives.&quot;
                             </p>
                             <div className="flex gap-3">
-                                <button
-                                    onClick={() => handleAIAction("EVALUATE", "Initiate Review")}
-                                    className="h-9 px-5 rounded-lg bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all font-heading"
-                                >
-                                    Initiate Review (Human-in-Loop)
-                                </button>
-                                <button
-                                    onClick={() => handleAIAction("SENTIMENT", "Sentiment Scan")}
-                                    className="h-9 px-5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold uppercase tracking-widest hover:bg-slate-700 transition-all font-heading"
-                                >
-                                    Run Sentiment Scan
-                                </button>
+                                <button className="h-9 px-5 rounded-lg bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all font-heading">Initiate Review (Human-in-Loop)</button>
+                                <button className="h-9 px-5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold uppercase tracking-widest hover:bg-slate-700 transition-all font-heading">Run Sentiment Scan</button>
                             </div>
                         </div>
                     </div>
@@ -294,97 +265,31 @@ export function PartnershipHub() {
                             <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Outreach & Engagement</h4>
                             <Sparkles className="h-3 w-3 text-primary" />
                         </div>
-                        <button
-                            onClick={() => handleAIAction("OUTREACH", "Consolidate Outreach")}
-                            className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
-                        >
-                            <div className="space-y-0.5">
-                                <p className="text-[11px] font-bold">Consolidate Outreach</p>
-                                <p className="text-[9px] text-muted-foreground">Draft email based on gaps</p>
-                            </div>
-                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                        </button>
-                        <button
-                            onClick={() => handleAIAction("REMEDIATE", "Workshop Agenda")}
-                            className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
-                        >
-                            <div className="space-y-0.5">
-                                <p className="text-[11px] font-bold">Workshop Agenda</p>
-                                <p className="text-[9px] text-muted-foreground">Remediation tracks</p>
-                            </div>
-                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                        </button>
+                        <div className="grid grid-cols-1 gap-2">
+                            <button
+                                onClick={() => alert("Agent Generating Outreach Email for " + selectedVendor.name + "...")}
+                                className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
+                            >
+                                <div className="space-y-0.5">
+                                    <p className="text-[11px] font-bold">Consolidate Outreach</p>
+                                    <p className="text-[9px] text-muted-foreground">Draft email based on gaps</p>
+                                </div>
+                                <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                            </button>
+                            <button
+                                onClick={() => alert("Drafting Workshop Agenda for " + selectedVendor.name + "...")}
+                                className="flex items-center justify-between p-3 rounded-xl border border-border hover:bg-muted transition-all text-left"
+                            >
+                                <div className="space-y-0.5">
+                                    <p className="text-[11px] font-bold">Workshop Agenda</p>
+                                    <p className="text-[9px] text-muted-foreground">Remediation tracks</p>
+                                </div>
+                                <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            {/* AI Action Modal */}
-            <AnimatePresence>
-                {(isActing || actionResult) && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="bg-card w-full max-w-2xl rounded-2xl border border-border shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
-                        >
-                            <div className="p-4 border-b border-border flex items-center justify-between bg-muted/30">
-                                <div className="flex items-center gap-2">
-                                    <Sparkles className="w-5 h-5 text-primary" />
-                                    <h3 className="font-bold text-sm tracking-wide text-foreground">{actionType}</h3>
-                                </div>
-                                {!isActing && (
-                                    <button onClick={() => setActionResult(null)} className="p-1 rounded-md hover:bg-muted text-muted-foreground transition-colors">
-                                        <X className="w-5 h-5" />
-                                    </button>
-                                )}
-                            </div>
-
-                            <div className="p-6 overflow-y-auto flex-1 dark:bg-slate-900 bg-slate-50">
-                                {isActing ? (
-                                    <div className="flex flex-col items-center justify-center py-12 space-y-4">
-                                        <div className="relative">
-                                            <Loader2 className="w-10 h-10 text-primary animate-spin" />
-                                            <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full" />
-                                        </div>
-                                        <p className="text-sm font-medium text-muted-foreground animate-pulse">
-                                            Orchestrating agentic task for {selectedVendor.name}...
-                                        </p>
-                                    </div>
-                                ) : actionResult?.error ? (
-                                    <div className="flex flex-col items-center justify-center py-8 text-red-500">
-                                        <AlertCircle className="w-10 h-10 mb-4" />
-                                        <p className="font-medium text-sm">{actionResult.error}</p>
-                                    </div>
-                                ) : (
-                                    <div className="space-y-6">
-                                        <div className="prose prose-sm dark:prose-invert max-w-none text-foreground whitespace-pre-wrap leading-relaxed">
-                                            {actionResult?.message || "Task completed successfully."}
-                                        </div>
-                                        {actionResult?.state && (
-                                            <div className="bg-slate-950 rounded-xl p-4 border border-slate-800 text-xs overflow-x-auto shadow-inner">
-                                                <div className="text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-widest">Execution Trace & State</div>
-                                                <pre className="text-emerald-400/90 font-mono mt-2">{JSON.stringify(actionResult.state, null, 2)}</pre>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-
-                            {!isActing && (
-                                <div className="p-4 border-t border-border flex justify-end bg-muted/30">
-                                    <button
-                                        onClick={() => setActionResult(null)}
-                                        className="h-9 px-6 rounded-lg bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all font-heading shadow-md shadow-primary/20"
-                                    >
-                                        Acknowledge
-                                    </button>
-                                </div>
-                            )}
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
         </div>
     );
 }
