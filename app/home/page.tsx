@@ -65,7 +65,7 @@ export default function HelixCommandHUD() {
                         <div className="flex items-center gap-2 px-1">
                             <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest leading-none">
-                                User: Miruna_S | Bio-Pharma Orchestrator
+                                User: Miruna_S | US Chief Data Officer
                             </span>
                         </div>
                     </div>
