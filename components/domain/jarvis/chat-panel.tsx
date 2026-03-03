@@ -56,7 +56,7 @@ export function JarvisChat() {
     }
 
     return (
-        <div className="w-96 flex flex-col bg-slate-900/20 border-l border-slate-800/50 glass-dark">
+        <div className="w-[450px] flex flex-col bg-slate-900/20 border-l border-slate-800/50 glass-dark hidden lg:flex">
             {/* Chat Header */}
             <div className="p-6 border-b border-slate-800/50 flex items-center justify-between bg-slate-900/40">
                 <div className="flex items-center gap-3">

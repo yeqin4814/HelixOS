@@ -60,8 +60,8 @@ function MetricWidget({ title, value, subValue, icon, color, progress, delay = 0
 
 export function JarvisMetrics() {
     return (
-        <div className="w-80 flex flex-col gap-6 p-6">
-            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-600 flex items-center gap-2 mb-2">
+        <div className="w-96 flex flex-col gap-8 p-8 border-r border-slate-800/30 bg-slate-900/10 hidden xl:flex">
+            <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-600 flex items-center gap-2 mb-2">
                 <Cpu className="h-3 w-3" />
                 Tactical Interface
             </h2>

@@ -12,178 +12,143 @@ import {
     Maximize2,
     Command,
     ExternalLink,
-    ChevronRight,
-    Activity
+    Activity,
+    Clock,
+    LayoutDashboard,
+    Database,
+    Binary
 } from "lucide-react"
-import { JarvisOrb } from "@/components/domain/jarvis/orb"
-import { JarvisMetrics } from "@/components/domain/jarvis/metrics-sidebar"
-import { JarvisChat } from "@/components/domain/jarvis/chat-panel"
+import { HelixCore } from "@/components/domain/jarvis/helix-core"
+import { EcosystemHealth } from "@/components/domain/jarvis/ecosystem-health"
+import { ClinicalTrialVelocity } from "@/components/domain/jarvis/trial-velocity"
+import { RiskRadar } from "@/components/domain/jarvis/risk-radar"
+import { PipelineWatch, ComplianceSentinel } from "@/components/domain/jarvis/pipeline-sentinel"
+import { DecisionLog } from "@/components/domain/jarvis/decision-log"
 import { cn } from "@/lib/utils"
-import { useAuth } from "@/components/auth-context"
 
-export default function BusinessHomePage() {
-    const { user } = useAuth()
-    const [isListening, setIsListening] = useState(false)
-    const [isProcessing, setIsProcessing] = useState(false)
-    const [isSpeaking, setIsSpeaking] = useState(false)
+export default function HelixCommandHUD() {
     const [mounted, setMounted] = useState(false)
-    const [showDetails, setShowDetails] = useState(false)
+    const [isProcessing, setIsProcessing] = useState(false)
+    const [currentTime, setCurrentTime] = useState(new Date())
 
     useEffect(() => {
         setMounted(true)
-        // Subtle boot-up sequence simulation
-        const timer = setTimeout(() => {
-            setIsSpeaking(true)
-            setTimeout(() => setIsSpeaking(false), 2000)
-        }, 1000)
-        return () => clearTimeout(timer)
+        const timer = setInterval(() => setCurrentTime(new Date()), 1000)
+        return () => clearInterval(timer)
     }, [])
 
     if (!mounted) return null
 
     return (
-        <div className="fixed inset-0 bg-[#020617] text-slate-200 overflow-hidden flex font-sans">
-            {/* Background Grid & Atmosphere */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20" />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none" />
+        <div className="fixed inset-0 bg-[#050A14] text-slate-200 overflow-hidden flex font-sans selection:bg-teal-500/30">
+            {/* Hexagonal Mesh Overlay */}
+            <div
+                className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 17.32V51.96L30 69.28L0 51.96V17.32L30 0Z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")`,
+                    backgroundSize: '60px 104px'
+                }}
+            />
 
-            {/* Left Sidebar: Tactical Metrics */}
-            <JarvisMetrics />
+            {/* Atmospheric Glows */}
+            <div className="absolute top-0 left-1/4 w-1/2 h-1/2 bg-teal-500/5 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-0 right-1/4 w-1/3 h-1/3 bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none" />
 
-            {/* Center: Agent Hub */}
-            <main className="flex-1 relative flex flex-col items-center justify-center p-8">
-                {/* HUD Header Overlay */}
-                <div className="absolute top-8 left-8 right-8 flex items-center justify-between pointer-events-none">
-                    <div className="flex flex-col gap-1 pointer-events-auto">
+            {/* Left Sidebar: Tactical Modules */}
+            <aside className="w-[420px] flex flex-col border-r border-white/5 bg-slate-950/20 backdrop-blur-xl z-20 overflow-y-auto no-scrollbar">
+                <div className="p-8 flex flex-col gap-10">
+                    <div className="flex flex-col gap-2">
                         <div className="flex items-center gap-3">
-                            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary bg-primary/10 px-3 py-1 rounded-md border border-primary/20 shadow-[0_0_20px_rgba(var(--primary),0.2)]">
-                                Command Center
-                            </span>
+                            <Binary className="h-5 w-5 text-teal-500" />
+                            <h1 className="text-[14px] font-black uppercase tracking-[0.5em] text-white">Helix Command</h1>
                         </div>
                         <div className="flex items-center gap-2 px-1">
-                            <div className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse" />
+                            <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest leading-none">
-                                User: {user?.name || "Global Product Lead"} | Level 4 Auth
+                                User: Miruna_S | Bio-Pharma Orchestrator
                             </span>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-4 pointer-events-auto">
-                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/50 border border-slate-800 shadow-xl backdrop-blur-md">
-                            <Command className="h-3.5 w-3.5 text-slate-500" />
-                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest tabular-nums">CTRL + K</span>
+                    <EcosystemHealth />
+                    <ClinicalTrialVelocity />
+                    <RiskRadar />
+                </div>
+            </aside>
+
+            {/* Center: The Core */}
+            <main className="flex-1 relative flex flex-col z-10">
+                {/* HUD Header */}
+                <header className="h-24 flex items-center justify-between px-12 border-b border-white/5 backdrop-blur-md">
+                    <div className="flex items-center gap-8">
+                        <div className="flex flex-col gap-1">
+                            <div className="text-[9px] font-black uppercase tracking-widest text-slate-500">System Time</div>
+                            <div className="text-sm font-black text-white tabular-nums flex items-center gap-2">
+                                <Clock className="h-3.5 w-3.5 text-teal-500" />
+                                {currentTime.toLocaleTimeString()}
+                            </div>
                         </div>
-                        <div className="flex gap-1">
-                            {[Bell, Search, Settings].map((Icon, i) => (
-                                <button key={i} className="h-9 w-9 flex items-center justify-center rounded-xl bg-slate-900/50 border border-slate-800 hover:border-primary/50 text-slate-400 hover:text-primary transition-all shadow-xl backdrop-blur-md group">
-                                    <Icon className="h-4 w-4 transition-transform group-hover:scale-110" />
+                        <div className="h-8 w-px bg-white/5" />
+                        <div className="flex flex-col gap-1">
+                            <div className="text-[9px] font-black uppercase tracking-widest text-slate-500">Global Registry</div>
+                            <div className="text-sm font-black text-emerald-500 flex items-center gap-2">
+                                <Shield className="h-3.5 w-3.5" />
+                                21 CFR Compliant
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
+                            <Search className="h-4 w-4 text-slate-500" />
+                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Global Protocol Search</span>
+                        </div>
+                        <div className="flex gap-2">
+                            {[Bell, Settings].map((Icon, i) => (
+                                <button key={i} className="h-10 w-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 text-slate-400 hover:text-teal-400 transition-all">
+                                    <Icon className="h-4 w-4" />
                                 </button>
                             ))}
                         </div>
                     </div>
+                </header>
+
+                <div className="flex-1 relative flex items-center justify-center">
+                    <HelixCore isProcessing={isProcessing} />
                 </div>
 
-                {/* The Orb */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                >
-                    <JarvisOrb
-                        isListening={isListening}
-                        isProcessing={isProcessing}
-                        isSpeaking={isSpeaking}
-                        onClick={() => {
-                            setIsListening(!isListening)
-                            if (!isListening) {
-                                // Simulate processing after listening
-                                setTimeout(() => {
-                                    setIsListening(false)
-                                    setIsProcessing(true)
-                                    setTimeout(() => {
-                                        setIsProcessing(false)
-                                        setIsSpeaking(true)
-                                        setTimeout(() => setIsSpeaking(false), 2000)
-                                    }, 1500)
-                                }, 3000)
-                            }
-                        }}
-                    />
-                </motion.div>
-
-                {/* Active Analysis Ticker */}
-                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-[500px] flex flex-col items-center gap-4">
-                    <div className="flex items-center gap-6 text-slate-500">
-                        <div className="flex items-center gap-2">
-                            <Shield className="h-3 w-3 text-emerald-500" />
-                            <span className="text-[9px] font-bold uppercase tracking-widest leading-none">Auth: Persistent</span>
-                        </div>
-                        <div className="w-px h-3 bg-slate-800" />
-                        <div className="flex items-center gap-2">
-                            <Zap className="h-3 w-3 text-primary" />
-                            <span className="text-[9px] font-bold uppercase tracking-widest leading-none">Sync: 12ms</span>
-                        </div>
-                        <div className="w-px h-3 bg-slate-800" />
-                        <div className="flex items-center gap-2">
-                            <Activity className="h-3 w-3 text-indigo-500" />
-                            <span className="text-[9px] font-bold uppercase tracking-widest leading-none">Fleet: 42 Active</span>
-                        </div>
-                    </div>
-
-                    {/* Perspective Toggle (Details on Demand) */}
-                    <button
-                        onClick={() => setShowDetails(!showDetails)}
-                        className="group flex items-center gap-3 px-6 py-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-primary/50 transition-all shadow-2xl relative overflow-hidden"
-                    >
-                        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                        <Maximize2 className="h-3 w-3 text-slate-500 group-hover:text-primary transition-colors" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 group-hover:text-white transition-colors">
-                            Surrender Contextual Detail
-                        </span>
-                    </button>
-                </div>
-
-                {/* Contextual Overlay (Appears on command) */}
-                <AnimatePresence>
-                    {showDetails && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 40 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 40 }}
-                            className="absolute bottom-24 p-8 w-full max-w-4xl bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-slate-700/50 shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col gap-6"
-                        >
-                            <div className="flex items-center justify-between">
-                                <h3 className="text-xs font-black uppercase tracking-[0.3em] text-white flex items-center gap-2">
-                                    <Cpu className="h-4 w-4 text-primary" />
-                                    Active Context: Clinical Trial Lineage
-                                </h3>
-                                <button className="text-[10px] font-bold uppercase tracking-widest text-[#006A9E] hover:underline flex items-center gap-1">
-                                    Open Substrate <ExternalLink className="h-3 w-3" />
-                                </button>
-                            </div>
-
-                            <div className="grid grid-cols-3 gap-6">
-                                {[1, 2, 3].map((i) => (
-                                    <div key={i} className="p-4 rounded-2xl bg-slate-950/50 border border-slate-800 hover:border-slate-700 transition-colors">
-                                        <div className="flex items-center justify-between mb-3">
-                                            <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
-                                            <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">Node {i}</span>
-                                        </div>
-                                        <div className="h-2 w-full bg-slate-900 rounded-full mb-3 overflow-hidden">
-                                            <div className="h-full w-2/3 bg-emerald-500" />
-                                        </div>
-                                        <p className="text-[10px] font-bold text-slate-300">PD-L1 Biomarker Cluster</p>
-                                        <p className="text-[9px] text-slate-500 mt-1 uppercase font-medium">92% Confidence Score</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                {/* Bottom Dock: Pipeline & Compliance */}
+                <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-white/5 backdrop-blur-md">
+                    <PipelineWatch />
+                    <ComplianceSentinel />
+                </footer>
             </main>
 
-            {/* Right Sidebar: Chat */}
-            <JarvisChat />
+            {/* Right Sidebar: Decision Log */}
+            <aside className="w-[450px] z-20">
+                <DecisionLog />
+            </aside>
+
+            {/* Floating Navigation Dock */}
+            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 rounded-2xl bg-slate-900/40 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50">
+                {[
+                    { icon: LayoutDashboard, label: "HUD", active: true },
+                    { icon: Database, label: "Substrate" },
+                    { icon: Activity, label: "Simulations" },
+                    { icon: Shield, label: "Protocol" }
+                ].map((item, i) => (
+                    <button
+                        key={i}
+                        className={cn(
+                            "flex items-center gap-3 px-5 py-2.5 rounded-xl transition-all group",
+                            item.active ? "bg-teal-500 text-slate-950 shadow-[0_0_20px_rgba(45,212,191,0.3)]" : "text-slate-400 hover:bg-white/5"
+                        )}
+                    >
+                        <item.icon className={cn("h-4 w-4", item.active ? "text-slate-950" : "text-slate-500 group-hover:text-white")} />
+                        <span className="text-[10px] font-black uppercase tracking-widest">{item.label}</span>
+                    </button>
+                ))}
+            </div>
         </div>
     )
 }
