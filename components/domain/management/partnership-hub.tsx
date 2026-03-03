@@ -819,7 +819,7 @@ export function PartnershipHub() {
             {/* Evaluation Framework Modal (Consistent with Marketplace Concierge) */}
             <AnimatePresence>
                 {isEvalModalOpen && evalModalVendor && (
-                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xl overscroll-behavior-contain">
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-zinc-900/70 backdrop-blur-xl overscroll-behavior-contain">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -963,7 +963,7 @@ export function PartnershipHub() {
             {/* AI Action Modal */}
             <AnimatePresence>
                 {(isActing || actionResult) && (
-                    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
+                    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-zinc-900/70 backdrop-blur-md">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
