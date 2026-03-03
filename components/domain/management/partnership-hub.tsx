@@ -442,25 +442,25 @@ export function PartnershipHub() {
             </div>
 
             <Tabs defaultValue="board" className="w-full">
-                <div className="flex items-center justify-between border-b border-border mb-8 overflow-x-auto no-scrollbar">
-                    <TabsList variant="line" className="bg-transparent h-auto p-0 gap-8 justify-start">
+                <div className="flex items-center justify-between border-b border-border mb-8 overflow-x-auto no-scrollbar transition-all">
+                    <TabsList variant="line" className="bg-transparent h-auto p-0 gap-1 justify-start">
                         <TabsTrigger
                             value="board"
-                            className="text-sm font-medium gap-2 border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary px-0 py-3 rounded-none bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none transition-all hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                            className="relative flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all hover:text-primary border-transparent data-[state=active]:border-primary data-[state=active]:text-primary bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none outline-none focus-visible:ring-2 focus-visible:ring-primary/20 rounded-none"
                         >
                             <Trophy className="h-4 w-4" />
                             Leaderboard
                         </TabsTrigger>
                         <TabsTrigger
                             value="funnel"
-                            className="text-sm font-medium gap-2 border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary px-0 py-3 rounded-none bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none transition-all hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                            className="relative flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all hover:text-primary border-transparent data-[state=active]:border-primary data-[state=active]:text-primary bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none outline-none focus-visible:ring-2 focus-visible:ring-primary/20 rounded-none"
                         >
                             <Network className="h-4 w-4" />
                             Pipeline Funnel
                         </TabsTrigger>
                         <TabsTrigger
                             value="value"
-                            className="text-sm font-medium gap-2 border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary px-0 py-3 rounded-none bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none transition-all hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                            className="relative flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all hover:text-primary border-transparent data-[state=active]:border-primary data-[state=active]:text-primary bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none outline-none focus-visible:ring-2 focus-visible:ring-primary/20 rounded-none"
                         >
                             <BarChart3 className="h-4 w-4" />
                             Value Metrics
@@ -819,35 +819,35 @@ export function PartnershipHub() {
             {/* Evaluation Framework Modal (Consistent with Marketplace Concierge) */}
             <AnimatePresence>
                 {isEvalModalOpen && evalModalVendor && (
-                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/40 backdrop-blur-xl overscroll-behavior-contain">
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xl overscroll-behavior-contain">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="bg-card w-full max-w-5xl h-[85vh] rounded-3xl border border-border shadow-2xl overflow-hidden flex flex-col relative"
+                            className="bg-slate-950 w-full max-w-5xl h-[85vh] rounded-3xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col relative text-slate-100"
                         >
                             {/* Modal Header */}
-                            <div className="p-6 border-b border-border flex items-center justify-between bg-muted/20">
+                            <div className="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/50">
                                 <div className="flex items-center gap-4">
-                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                                    <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/30">
                                         <ShieldCheck className="h-6 w-6 text-primary" />
                                     </div>
                                     <div>
-                                        <h3 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+                                        <h3 className="text-xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
                                             {evalModalVendor.name} - Evaluation Framework
                                             <span className={cn("text-[10px] uppercase font-black px-2 py-0.5 rounded-full border", CLASSIFICATION_COLORS[evalModalVendor.classification])}>
                                                 {evalModalVendor.classification}
                                             </span>
                                         </h3>
-                                        <p className="text-xs text-muted-foreground mt-0.5">Comprehensive audit across Table Stakes, Product Capability, and Strategic Alignment</p>
+                                        <p className="text-xs text-slate-400 mt-0.5 font-medium">Comprehensive audit across Table Stakes, Product Capability, and Strategic Alignment</p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsEvalModalOpen(false)}
-                                    className="h-10 w-10 rounded-full border border-border bg-background flex items-center justify-center hover:bg-muted transition-colors shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    className="h-10 w-10 rounded-full border border-slate-800 bg-slate-900 flex items-center justify-center hover:bg-slate-800 transition-colors shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     aria-label="Close evaluation modal"
                                 >
-                                    <X className="h-5 w-5" />
+                                    <X className="h-5 w-5 text-slate-400" />
                                 </button>
                             </div>
 
@@ -858,16 +858,16 @@ export function PartnershipHub() {
                                     <div className="col-span-8 space-y-6">
                                         <div className="grid grid-cols-3 gap-6">
                                             {/* Table Stakes */}
-                                            <div className="p-6 rounded-2xl border border-border bg-muted/5 space-y-4">
+                                            <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/30 space-y-4">
                                                 <div className="flex items-center gap-2 mb-2">
-                                                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Table Stakes</span>
+                                                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Table Stakes</span>
                                                 </div>
                                                 <div className="space-y-3">
                                                     {["Data Accuracy", "SLA Adherence", "Auditability", "Compliance"].map(label => (
-                                                        <div key={label} className="flex items-center justify-between text-[11px] font-medium">
-                                                            <span className="text-muted-foreground">{label}</span>
-                                                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                                                        <div key={label} className="flex items-center justify-between text-[11px] font-semibold">
+                                                            <span className="text-slate-300">{label}</span>
+                                                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                                                         </div>
                                                     ))}
                                                 </div>
@@ -941,15 +941,15 @@ export function PartnershipHub() {
                                     </div>
 
                                     {/* Right: Radar Chart */}
-                                    <div className="col-span-4 flex flex-col items-center justify-center bg-muted/10 rounded-3xl border border-border p-6 shadow-inner">
+                                    <div className="col-span-4 flex flex-col items-center justify-center bg-slate-900/50 rounded-3xl border border-slate-800 p-6 shadow-inner">
                                         <PartnershipRadar data={evalModalVendor.radar} vendorName={evalModalVendor.name} />
                                         <div className="mt-8 w-full space-y-4">
-                                            <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground border-b border-border pb-2">Capability Matrix Keys</div>
+                                            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 border-b border-slate-800 pb-2">Capability Matrix Keys</div>
                                             <div className="grid grid-cols-2 gap-y-2 text-[10px]">
-                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary" /> Leadership</div>
-                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary/60" /> Business Match</div>
-                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary/40" /> Investment</div>
-                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary/20" /> Openness</div>
+                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary" /> Leadership</div>
+                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary/60" /> Business Match</div>
+                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary/40" /> Investment</div>
+                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary/20" /> Openness</div>
                                             </div>
                                         </div>
                                     </div>
