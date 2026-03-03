@@ -16,7 +16,8 @@ import {
     Clock,
     LayoutDashboard,
     Database,
-    Binary
+    Binary,
+    HandCoins
 } from "lucide-react"
 import { HelixCore } from "@/components/domain/jarvis/helix-core"
 import { EcosystemHealth } from "@/components/domain/jarvis/ecosystem-health"
@@ -24,15 +25,18 @@ import { ClinicalTrialVelocity } from "@/components/domain/jarvis/trial-velocity
 import { RiskRadar } from "@/components/domain/jarvis/risk-radar"
 import { PipelineWatch, ComplianceSentinel } from "@/components/domain/jarvis/pipeline-sentinel"
 import { DecisionLog } from "@/components/domain/jarvis/decision-log"
+import { ThemeToggle } from "@/components/domain/jarvis/theme-toggle"
+import { HUDMetrics } from "@/components/domain/jarvis/hud-metrics"
 import { cn } from "@/lib/utils"
 
 export default function HelixCommandHUD() {
     const [mounted, setMounted] = useState(false)
     const [isProcessing, setIsProcessing] = useState(false)
-    const [currentTime, setCurrentTime] = useState(new Date())
+    const [currentTime, setCurrentTime] = useState<Date | null>(null)
 
     useEffect(() => {
         setMounted(true)
+        setCurrentTime(new Date())
         const timer = setInterval(() => setCurrentTime(new Date()), 1000)
         return () => clearInterval(timer)
     }, [])
@@ -40,12 +44,12 @@ export default function HelixCommandHUD() {
     if (!mounted) return null
 
     return (
-        <div className="fixed inset-0 bg-[#050A14] text-slate-200 overflow-hidden flex font-sans selection:bg-teal-500/30">
+        <div className="fixed inset-0 bg-slate-50 dark:bg-[#050A14] text-slate-900 dark:text-slate-200 overflow-hidden flex font-sans selection:bg-teal-500/30 transition-colors duration-700">
             {/* Hexagonal Mesh Overlay */}
             <div
-                className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                className="absolute inset-0 opacity-[0.03] dark:opacity-[0.03] pointer-events-none"
                 style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 17.32V51.96L30 69.28L0 51.96V17.32L30 0Z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")`,
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 17.32V51.96L30 69.28L0 51.96V17.32L30 0Z' fill='none' stroke='currentColor' stroke-width='1'/%3E%3C/svg%3E")`,
                     backgroundSize: '60px 104px'
                 }}
             />
@@ -55,16 +59,16 @@ export default function HelixCommandHUD() {
             <div className="absolute bottom-0 right-1/4 w-1/3 h-1/3 bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none" />
 
             {/* Left Sidebar: Tactical Modules */}
-            <aside className="w-[420px] flex flex-col border-r border-white/5 bg-slate-950/20 backdrop-blur-xl z-20 overflow-y-auto no-scrollbar">
+            <aside className="w-[420px] flex flex-col border-r border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-950/20 backdrop-blur-xl z-20 overflow-y-auto no-scrollbar transition-colors duration-700">
                 <div className="p-8 flex flex-col gap-10">
                     <div className="flex flex-col gap-2">
                         <div className="flex items-center gap-3">
-                            <Binary className="h-5 w-5 text-teal-500" />
-                            <h1 className="text-[14px] font-black uppercase tracking-[0.5em] text-white">Helix Command</h1>
+                            <Binary className="h-5 w-5 text-teal-600 dark:text-teal-500" />
+                            <h1 className="text-[14px] font-black uppercase tracking-[0.5em] text-slate-900 dark:text-white">Helix Command</h1>
                         </div>
                         <div className="flex items-center gap-2 px-1">
                             <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest leading-none">
+                            <span className="text-[9px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest leading-none">
                                 User: Miruna_S | US Chief Data Officer
                             </span>
                         </div>
@@ -79,33 +83,24 @@ export default function HelixCommandHUD() {
             {/* Center: The Core */}
             <main className="flex-1 relative flex flex-col z-10">
                 {/* HUD Header */}
-                <header className="h-24 flex items-center justify-between px-12 border-b border-white/5 backdrop-blur-md">
+                <header className="h-24 flex items-center justify-between px-12 border-b border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
                     <div className="flex items-center gap-8">
                         <div className="flex flex-col gap-1">
                             <div className="text-[9px] font-black uppercase tracking-widest text-slate-500">System Time</div>
-                            <div className="text-sm font-black text-white tabular-nums flex items-center gap-2">
-                                <Clock className="h-3.5 w-3.5 text-teal-500" />
-                                {currentTime.toLocaleTimeString()}
+                            <div className="text-sm font-black text-slate-900 dark:text-white tabular-nums flex items-center gap-2">
+                                <Clock className="h-3.5 w-3.5 text-teal-600 dark:text-teal-500" />
+                                {currentTime ? currentTime.toLocaleTimeString() : "--:--:--"}
                             </div>
                         </div>
-                        <div className="h-8 w-px bg-white/5" />
-                        <div className="flex flex-col gap-1">
-                            <div className="text-[9px] font-black uppercase tracking-widest text-slate-500">Global Registry</div>
-                            <div className="text-sm font-black text-emerald-500 flex items-center gap-2">
-                                <Shield className="h-3.5 w-3.5" />
-                                21 CFR Compliant
-                            </div>
-                        </div>
+                        <div className="h-8 w-px bg-slate-200 dark:bg-white/5" />
+                        <HUDMetrics />
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-                            <Search className="h-4 w-4 text-slate-500" />
-                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Global Protocol Search</span>
-                        </div>
+                        <ThemeToggle />
                         <div className="flex gap-2">
                             {[Bell, Settings].map((Icon, i) => (
-                                <button key={i} className="h-10 w-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 text-slate-400 hover:text-teal-400 transition-all">
+                                <button key={i} className="h-10 w-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-teal-500/40 text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-all">
                                     <Icon className="h-4 w-4" />
                                 </button>
                             ))}
@@ -118,33 +113,33 @@ export default function HelixCommandHUD() {
                 </div>
 
                 {/* Bottom Dock: Pipeline & Compliance */}
-                <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-white/5 backdrop-blur-md">
+                <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
                     <PipelineWatch />
                     <ComplianceSentinel />
                 </footer>
             </main>
 
             {/* Right Sidebar: Decision Log */}
-            <aside className="w-[450px] z-20">
+            <aside className="w-[450px] z-20 transition-colors duration-700">
                 <DecisionLog />
             </aside>
 
             {/* Floating Navigation Dock */}
-            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 rounded-2xl bg-slate-900/40 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50">
+            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 rounded-2xl bg-white/60 dark:bg-slate-900/40 backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 transition-all">
                 {[
                     { icon: LayoutDashboard, label: "HUD", active: true },
-                    { icon: Database, label: "Substrate" },
-                    { icon: Activity, label: "Simulations" },
-                    { icon: Shield, label: "Protocol" }
+                    { icon: Shield, label: "Governance" },
+                    { icon: Activity, label: "Quality" },
+                    { icon: HandCoins, label: "Partnership" }
                 ].map((item, i) => (
                     <button
                         key={i}
                         className={cn(
                             "flex items-center gap-3 px-5 py-2.5 rounded-xl transition-all group",
-                            item.active ? "bg-teal-500 text-slate-950 shadow-[0_0_20px_rgba(45,212,191,0.3)]" : "text-slate-400 hover:bg-white/5"
+                            item.active ? "bg-teal-600 dark:bg-teal-500 text-white dark:text-slate-950 shadow-[0_0_20px_rgba(45,212,191,0.3)]" : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5"
                         )}
                     >
-                        <item.icon className={cn("h-4 w-4", item.active ? "text-slate-950" : "text-slate-500 group-hover:text-white")} />
+                        <item.icon className={cn("h-4 w-4", item.active ? "text-white dark:text-slate-950" : "text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white")} />
                         <span className="text-[10px] font-black uppercase tracking-widest">{item.label}</span>
                     </button>
                 ))}

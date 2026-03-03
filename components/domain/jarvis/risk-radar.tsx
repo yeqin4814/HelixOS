@@ -15,9 +15,9 @@ interface RiskItemProps {
 
 function RiskItem({ title, description, status, label, delay = 0 }: RiskItemProps) {
     const colors = {
-        healthy: "text-emerald-500 bg-emerald-500/5 border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.05)]",
-        warning: "text-amber-500 bg-amber-500/5 border-amber-500/20 shadow-[0_0_15px_rgba(245,158,11,0.05)]",
-        critical: "text-rose-500 bg-rose-500/5 border-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.05)]"
+        healthy: "text-emerald-600 dark:text-emerald-500 bg-emerald-50 dark:bg-emerald-500/5 border-emerald-200 dark:border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.05)]",
+        warning: "text-amber-600 dark:text-amber-500 bg-amber-50 dark:bg-amber-500/5 border-amber-200 dark:border-amber-500/20 shadow-[0_0_15px_rgba(245,158,11,0.05)]",
+        critical: "text-rose-600 dark:text-rose-500 bg-rose-50 dark:bg-rose-500/5 border-rose-200 dark:border-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.05)]"
     }
 
     const Icons = {
@@ -33,7 +33,7 @@ function RiskItem({ title, description, status, label, delay = 0 }: RiskItemProp
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay }}
             className={cn(
-                "p-4 rounded-xl border glass-dark backdrop-blur-xl group transition-all duration-500 hover:scale-[1.02]",
+                "p-4 rounded-xl border backdrop-blur-xl group transition-all duration-500 hover:scale-[1.02]",
                 colors[status]
             )}
         >
@@ -43,13 +43,13 @@ function RiskItem({ title, description, status, label, delay = 0 }: RiskItemProp
                     <span className="text-[9px] font-black uppercase tracking-widest">{label}</span>
                 </div>
                 {status !== "healthy" && (
-                    <button className="text-[8px] font-bold uppercase tracking-widest bg-white/5 px-2 py-0.5 rounded border border-white/10 hover:bg-white/10 transition-colors">
+                    <button className="text-[8px] font-bold uppercase tracking-widest bg-white/20 dark:bg-white/5 px-2 py-0.5 rounded border border-current hover:bg-current hover:text-white transition-colors">
                         Mitigate
                     </button>
                 )}
             </div>
-            <h4 className="text-[11px] font-bold text-slate-100 mb-1">{title}</h4>
-            <p className="text-[9px] text-slate-400 font-medium leading-relaxed">{description}</p>
+            <h4 className="text-[11px] font-bold text-slate-900 dark:text-slate-100 mb-1">{title}</h4>
+            <p className="text-[9px] text-slate-600 dark:text-slate-400 font-medium leading-relaxed">{description}</p>
         </motion.div>
     )
 }
@@ -57,7 +57,7 @@ function RiskItem({ title, description, status, label, delay = 0 }: RiskItemProp
 export function RiskRadar() {
     return (
         <div className="flex flex-col gap-4">
-            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-600 flex items-center gap-2 mb-2">
+            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 dark:text-slate-600 flex items-center gap-2 mb-2">
                 <ShieldCheck className="h-3 w-3" />
                 Risk Sentinel
             </h2>
@@ -90,10 +90,10 @@ export function RiskRadar() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="w-full mt-2 py-3 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-center justify-center gap-3 group hover:bg-rose-500/20 transition-all"
+                className="w-full mt-2 py-3 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-xl flex items-center justify-center gap-3 group hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all duration-700"
             >
-                <Zap className="h-3.5 w-3.5 text-rose-500" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-500">
+                <Zap className="h-3.5 w-3.5 text-rose-600 dark:text-rose-500" />
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600 dark:text-rose-500">
                     Initiate Mitigation Protocol
                 </span>
             </motion.button>

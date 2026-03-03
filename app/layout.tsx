@@ -5,6 +5,7 @@ import { Header } from "@/components/shell/header";
 import { AuthProvider } from "@/components/auth-context";
 import { ResearchCommandPalette } from "@/components/domain/evidence-center/research-command-palette";
 import { MarketplaceProvider } from "@/components/domain/marketplace/marketplace-context";
+import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,14 +39,16 @@ export default function RootLayout({
       >
         <AuthProvider>
           <MarketplaceProvider>
-            <SidebarProvider>
-              <ToastProvider>
-                <SidebarShell>
-                  {children}
-                  <ResearchCommandPalette />
-                </SidebarShell>
-              </ToastProvider>
-            </SidebarProvider>
+            <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+              <SidebarProvider>
+                <ToastProvider>
+                  <SidebarShell>
+                    {children}
+                    <ResearchCommandPalette />
+                  </SidebarShell>
+                </ToastProvider>
+              </SidebarProvider>
+            </ThemeProvider>
           </MarketplaceProvider>
         </AuthProvider>
       </body>
