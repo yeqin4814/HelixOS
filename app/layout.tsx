@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 import { SidebarProvider } from "@/components/shell/sidebar-context";
 import { SidebarShell } from "@/components/shell/sidebar-shell";
 import { ToastProvider } from "@/components/ui/toast";
+import { ThemeProvider } from "@/components/theme-provider";
 
 export default function RootLayout({
   children,
@@ -34,20 +35,22 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${outfit.variable} antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${outfit.variable} antialiased`}
       >
-        <AuthProvider>
-          <MarketplaceProvider>
-            <SidebarProvider>
-              <ToastProvider>
-                <SidebarShell>
-                  {children}
-                  <ResearchCommandPalette />
-                </SidebarShell>
-              </ToastProvider>
-            </SidebarProvider>
-          </MarketplaceProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <MarketplaceProvider>
+              <SidebarProvider>
+                <ToastProvider>
+                  <SidebarShell>
+                    {children}
+                    <ResearchCommandPalette />
+                  </SidebarShell>
+                </ToastProvider>
+              </SidebarProvider>
+            </MarketplaceProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

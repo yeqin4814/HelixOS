@@ -22,8 +22,8 @@ export function ScoreCircle({ score, verdict }: ScoreCircleProps) {
     return (
         <Card className="md:col-span-1 border-border relative overflow-hidden bg-background/50 shadow-none">
             <CardHeader className="p-5">
-                <CardTitle className="text-[11px] font-black text-foreground uppercase tracking-widest">Data Trust Score</CardTitle>
-                <CardDescription className="text-[11px] font-bold text-muted-foreground uppercase tracking-tight">Overall Fit-for-Purpose</CardDescription>
+                <CardTitle className="text-[12px] font-black text-foreground uppercase tracking-widest">Data Trust Score</CardTitle>
+                <CardDescription className="text-[12px] font-bold text-muted-foreground uppercase tracking-tight">Overall Fit-for-Purpose</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col items-center justify-center pt-0 pb-6">
                 <div className="relative h-28 w-28 flex items-center justify-center">

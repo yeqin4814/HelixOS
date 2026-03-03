@@ -24,6 +24,7 @@ import {
 import { useAuth } from "@/components/auth-context"
 import { useSidebar } from "./sidebar-context"
 import { cn } from "@/lib/utils"
+import { useTheme } from "next-themes"
 
 import { NAVIGATION_ITEMS } from "./sidebar-config"
 import { filterNavigation } from "./sidebar-logic"
@@ -33,6 +34,7 @@ export function Sidebar() {
     const pathname = usePathname()
     const { isBusinessUser, isAdmin, isOperationsLead, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
+    const { theme } = useTheme()
     const [showOperations, setShowOperations] = useState(false)
 
     // Use centralized filtered navigation logic
@@ -41,13 +43,17 @@ export function Sidebar() {
     return (
         <aside className={cn(
             "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-300 ease-in-out",
-            "backdrop-blur-xl border-white/10 shadow-2xl",
+            "backdrop-blur-xl shadow-2xl overflow-hidden",
             isCollapsed ? "w-16" : "w-64",
             isMobile && isCollapsed && "-translate-x-full",
-            isAdmin ? "bg-slate-950/90 text-slate-200" : isOperationsLead ? "bg-[#9e2a0e]/95 text-orange-50" : "bg-[#00314b]/95 text-white"
+            // Premium Theme-aware backgrounds
+            theme === "dark"
+                ? (isAdmin ? "bg-slate-950/95 border-white/5 text-slate-200" : isOperationsLead ? "bg-[#0f0301]/98 border-red-500/10 text-orange-50" : "bg-[#010810]/98 border-blue-500/10 text-white")
+                : (isAdmin ? "bg-slate-900 border-slate-800 text-slate-100" : isOperationsLead ? "bg-[#2a0802] border-red-900/20 text-orange-50" : "bg-white border-slate-200 text-slate-900")
         )}>
             <div className={cn(
-                "flex h-20 items-center border-b border-white/5 transition-all duration-300",
+                "flex h-20 items-center border-b transition-all duration-300",
+                theme === "dark" ? "border-white/5" : "border-slate-200/50",
                 isCollapsed ? "justify-center px-0" : "px-4"
             )}>
                 <div className="flex items-center gap-3 overflow-hidden">
@@ -108,7 +114,10 @@ export function Sidebar() {
                 })}
 
                 {isAdmin && !isCollapsed && (
-                    <div className="pt-2 mt-2 px-3 border-t border-white/5">
+                    <div className={cn(
+                        "pt-2 mt-2 px-3 border-t",
+                        theme === "dark" ? "border-white/5" : "border-slate-200/50"
+                    )}>
                         <button
                             onClick={() => setShowOperations(!showOperations)}
                             className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest text-[#a8b8d8] hover:text-white transition-colors w-full p-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10"
@@ -121,7 +130,10 @@ export function Sidebar() {
             </nav>
 
             {/* User / Footer Section */}
-            <div className="mt-auto border-t border-white/5 p-3">
+            <div className={cn(
+                "mt-auto border-t p-3",
+                theme === "dark" ? "border-white/5" : "border-slate-200/50"
+            )}>
                 <div className={cn(
                     "flex items-center gap-3 rounded-2xl p-2 transition-all",
                     !isCollapsed && "bg-white/5 border border-white/5"
@@ -157,7 +169,10 @@ export function Sidebar() {
             <button
                 onClick={toggleSidebar}
                 aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                className="absolute -right-3 top-[68px] flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 border border-white/10 text-slate-400 hover:text-white hover:border-primary/50 transition-all shadow-xl z-[60]"
+                className={cn(
+                    "absolute -right-3 top-[68px] flex h-6 w-6 items-center justify-center rounded-full border transition-all shadow-xl z-[60]",
+                    theme === "dark" ? "bg-slate-900 border-white/10 text-slate-400 hover:text-white" : "bg-white border-slate-200 text-slate-600 hover:text-primary"
+                )}
             >
                 {isCollapsed ? <ChevronRight className="h-3 w-3" aria-hidden="true" /> : <ChevronLeft className="h-3 w-3" aria-hidden="true" />}
             </button>

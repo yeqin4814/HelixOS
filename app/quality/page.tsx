@@ -7,6 +7,7 @@ import { TrustIndexHeatmap } from "@/components/domain/command-center/quality-ce
 import { QualityRemediationFeed } from "@/components/domain/command-center/quality-center/QualityRemediationFeed"
 import { QualitySidebar } from "@/components/domain/command-center/quality-center/QualitySidebar"
 import { ModelTrustPanel } from "@/components/domain/command-center/quality-center/ModelTrustPanel"
+import { RecentIncidents } from "@/components/domain/quality/recent-incidents"
 
 export default function QualitySubPage() {
     return (
@@ -18,9 +19,10 @@ export default function QualitySubPage() {
                 {/* Main Operations Area */}
                 <div className="flex-1 flex flex-col gap-8">
                     {/* Visual Insights Grid */}
-                    <div className="grid gap-8 md:grid-cols-2">
+                    <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
                         <TrustIndexHeatmap />
                         <QualityRemediationFeed />
+                        <RecentIncidents />
                     </div>
 
                     {/* Model Trust Boundary (Unified Governance) */}

@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -9,9 +11,11 @@ import { useToast } from "@/components/ui/toast"
 
 import { MOCK_INCIDENTS } from "@/lib/data/mock-quality-data"
 import { Incident } from "@/lib/types/quality"
+import { AutoRemediateModal } from "./auto-remediate-modal"
 
 export function RecentIncidents() {
     const { showToast } = useToast()
+    const [remediating, setRemediating] = useState<Incident | null>(null)
     const handleInvestigate = (id: string) => {
         console.log(`Investigating incident ${id}`)
         showToast({ title: "Incident Investigation", description: `Opening incident timeline and details for ${id}.`, type: "info" })
@@ -82,12 +86,27 @@ export function RecentIncidents() {
                                     >
                                         Investigate
                                     </Button>
+                                    <Button
+                                        size="sm"
+                                        className="h-7 text-xs w-full active:scale-95 transition-transform bg-primary font-bold text-primary-foreground hover:bg-primary/90"
+                                        onClick={() => setRemediating(incident)}
+                                    >
+                                        Auto-Remediate
+                                    </Button>
                                 </div>
                             </div>
                         ))}
                     </div>
                 )}
             </ScrollArea>
+            {remediating && (
+                <AutoRemediateModal
+                    incidentId={remediating.id}
+                    asset={remediating.asset}
+                    type={remediating.type}
+                    onClose={() => setRemediating(null)}
+                />
+            )}
         </Card>
     )
 }
