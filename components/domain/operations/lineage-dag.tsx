@@ -240,8 +240,8 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
             {/* Metadata Dialog */}
             <Dialog.Root open={!!selectedNode} onOpenChange={(open) => !open && setSelectedNode(null)}>
                 <Dialog.Portal>
-                    <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-                    <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-6 w-[400px] z-50 animate-in zoom-in-95 duration-200 border border-slate-200">
+                    <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[10000] animate-in fade-in duration-200" />
+                    <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-6 w-[400px] z-[10000] animate-in zoom-in-95 duration-200 border border-slate-200">
                         <div className="flex items-center justify-between mb-6">
                             <Dialog.Title className="text-xl font-heading font-bold text-slate-900 leading-none">
                                 {selectedNode?.data.label}

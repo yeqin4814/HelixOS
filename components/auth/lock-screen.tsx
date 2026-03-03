@@ -32,7 +32,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-background">
             <div className="w-full max-w-md p-8 animate-in fade-in zoom-in-95 duration-500">
                 <div className="flex flex-col items-center text-center space-y-6">
                     <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center ring-8 ring-primary/5">

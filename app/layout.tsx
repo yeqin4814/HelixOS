@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
-import { Sidebar } from "@/components/shell/sidebar";
-import { Header } from "@/components/shell/header";
+import { SidebarProvider } from "@/components/shell/sidebar-context";
+import { SidebarShell } from "@/components/shell/sidebar-shell";
+import { ToastProvider } from "@/components/ui/toast";
+import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-context";
 import { ResearchCommandPalette } from "@/components/domain/evidence-center/research-command-palette";
 import { MarketplaceProvider } from "@/components/domain/marketplace/marketplace-context";
@@ -22,22 +24,17 @@ export const metadata: Metadata = {
   description: "Enterprise Data & AI Operating System",
 };
 
-import { SidebarProvider } from "@/components/shell/sidebar-context";
-import { SidebarShell } from "@/components/shell/sidebar-shell";
-import { ToastProvider } from "@/components/ui/toast";
-import { ThemeProvider } from "@/components/theme-provider";
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${outfit.variable} antialiased`}
       >
-        <ThemeProvider>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <AuthProvider>
             <MarketplaceProvider>
               <SidebarProvider>
