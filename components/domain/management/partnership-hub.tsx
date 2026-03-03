@@ -824,30 +824,30 @@ export function PartnershipHub() {
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="bg-slate-950 w-full max-w-5xl h-[85vh] rounded-3xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col relative text-slate-100"
+                            className="bg-card w-full max-w-5xl h-[85vh] rounded-3xl border border-border shadow-2xl overflow-hidden flex flex-col relative"
                         >
                             {/* Modal Header */}
-                            <div className="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/50">
+                            <div className="p-6 border-b border-border flex items-center justify-between bg-muted/20">
                                 <div className="flex items-center gap-4">
-                                    <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/30">
+                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
                                         <ShieldCheck className="h-6 w-6 text-primary" />
                                     </div>
                                     <div>
-                                        <h3 className="text-xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
+                                        <h3 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
                                             {evalModalVendor.name} - Evaluation Framework
                                             <span className={cn("text-[10px] uppercase font-black px-2 py-0.5 rounded-full border", CLASSIFICATION_COLORS[evalModalVendor.classification])}>
                                                 {evalModalVendor.classification}
                                             </span>
                                         </h3>
-                                        <p className="text-xs text-slate-400 mt-0.5 font-medium">Comprehensive audit across Table Stakes, Product Capability, and Strategic Alignment</p>
+                                        <p className="text-xs text-muted-foreground mt-0.5">Comprehensive audit across Table Stakes, Product Capability, and Strategic Alignment</p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsEvalModalOpen(false)}
-                                    className="h-10 w-10 rounded-full border border-slate-800 bg-slate-900 flex items-center justify-center hover:bg-slate-800 transition-colors shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    className="h-10 w-10 rounded-full border border-border bg-background flex items-center justify-center hover:bg-muted transition-colors shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     aria-label="Close evaluation modal"
                                 >
-                                    <X className="h-5 w-5 text-slate-400" />
+                                    <X className="h-5 w-5" />
                                 </button>
                             </div>
 
@@ -858,16 +858,16 @@ export function PartnershipHub() {
                                     <div className="col-span-8 space-y-6">
                                         <div className="grid grid-cols-3 gap-6">
                                             {/* Table Stakes */}
-                                            <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/30 space-y-4">
+                                            <div className="p-6 rounded-2xl border border-border bg-muted/5 space-y-4">
                                                 <div className="flex items-center gap-2 mb-2">
-                                                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Table Stakes</span>
+                                                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Table Stakes</span>
                                                 </div>
                                                 <div className="space-y-3">
                                                     {["Data Accuracy", "SLA Adherence", "Auditability", "Compliance"].map(label => (
-                                                        <div key={label} className="flex items-center justify-between text-[11px] font-semibold">
-                                                            <span className="text-slate-300">{label}</span>
-                                                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                                                        <div key={label} className="flex items-center justify-between text-[11px] font-medium">
+                                                            <span className="text-muted-foreground">{label}</span>
+                                                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                                                         </div>
                                                     ))}
                                                 </div>
@@ -941,15 +941,15 @@ export function PartnershipHub() {
                                     </div>
 
                                     {/* Right: Radar Chart */}
-                                    <div className="col-span-4 flex flex-col items-center justify-center bg-slate-900/50 rounded-3xl border border-slate-800 p-6 shadow-inner">
+                                    <div className="col-span-4 flex flex-col items-center justify-center bg-muted/10 rounded-3xl border border-border p-6 shadow-inner">
                                         <PartnershipRadar data={evalModalVendor.radar} vendorName={evalModalVendor.name} />
                                         <div className="mt-8 w-full space-y-4">
-                                            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 border-b border-slate-800 pb-2">Capability Matrix Keys</div>
+                                            <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground border-b border-border pb-2">Capability Matrix Keys</div>
                                             <div className="grid grid-cols-2 gap-y-2 text-[10px]">
-                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary" /> Leadership</div>
-                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary/60" /> Business Match</div>
-                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary/40" /> Investment</div>
-                                                <div className="flex items-center gap-2 text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-primary/20" /> Openness</div>
+                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary" /> Leadership</div>
+                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary/60" /> Business Match</div>
+                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary/40" /> Investment</div>
+                                                <div className="flex items-center gap-2"><div className="h-1.5 w-1.5 rounded-full bg-primary/20" /> Openness</div>
                                             </div>
                                         </div>
                                     </div>
