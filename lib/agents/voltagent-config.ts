@@ -17,7 +17,7 @@ interface ModelConfig {
 }
 
 const DEFAULT_OLLAMA_BASE_URL = 'https://clinivisa.com/v1';
-const DEFAULT_OLLAMA_MODEL = 'qwen3.5:35b';
+const DEFAULT_OLLAMA_MODEL = 'qwen3.5:9b';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();

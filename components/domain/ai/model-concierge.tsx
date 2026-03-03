@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useCallback, memo } from "react"
+import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     Sparkles,
@@ -8,14 +8,13 @@ import {
     Target,
     Zap,
     ArrowRight,
-    ShieldCheck,
-    Activity,
     Search,
-    BrainCircuit,
-    ChevronRight,
-    MessageSquare,
     Cpu,
-    X
+    X,
+    Activity,
+    ShieldCheck,
+    Key,
+    ExternalLink
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -31,42 +30,123 @@ interface ModelConciergeProps {
 type ConciergeStep = "INTENT" | "SYNTHESIS" | "ANALYSIS" | "BLUEPRINT"
 type AgentState = "CURATING" | "EVALUATING" | "GUARDING" | "IDLE"
 
-const PerformanceBar = ({ label, score, color = "bg-primary" }: { label: string, score: number, color?: string }) => (
-    <div className="space-y-1.5 flex-1">
-        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
-            <span>{label}</span>
-            <span className="text-foreground/80">{score}%</span>
+// Fit Calculator (Mock logic based on performance scores for demonstration)
+const calculateFit = (model: any) => {
+    if (!model.scores) return 85;
+    return Math.round((model.scores.reasoning * 0.4) + (model.scores.extraction * 0.4) + (model.scores.speed * 0.2));
+}
+
+// Reusable inline agent status indicator
+const AgentIndicator = ({ name, label, active, color = "primary" }: { name: string; label: string; active: boolean; color?: "primary" | "emerald" }) => (
+    <div className="flex items-center gap-3">
+        <div className={cn("h-1.5 w-1.5 rounded-full", active ? `bg-${color} animate-pulse` : "bg-muted-foreground/30")} />
+        <div className="flex flex-col leading-none">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">{name}</span>
+            <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", active ? `text-${color}` : "text-muted-foreground/40")}>{label}</span>
         </div>
-        <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+    </div>
+)
+
+const QualityDimension = ({ label, score }: { label: string; score: number }) => (
+    <div className="flex flex-col gap-1 flex-1">
+        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-muted-foreground/60">
+            <span>{label}</span>
+            <span className="text-foreground">{score}%</span>
+        </div>
+        <div className="h-1 w-full bg-muted rounded-full overflow-hidden">
             <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${score}%` }}
-                className={cn("h-full rounded-full", color)}
+                className={cn(
+                    "h-full rounded-full",
+                    score > 90 ? "bg-emerald-500" : score > 75 ? "bg-amber-500" : "bg-red-500"
+                )}
             />
         </div>
     </div>
 )
 
-const ComparisonRow = ({ label, values }: { label: string, values: any[] }) => (
-    <div className="grid grid-cols-3 gap-4 py-3 border-b border-border/50 items-center">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">{label}</span>
-        {values.map((v, i) => (
-            <span key={i} className="text-[11px] font-bold text-foreground/80 text-center">
-                {typeof v === 'number' && label !== 'Cost' ? `${v}%` : label === 'Cost' ? `$${v.toFixed(4)}` : v}
-            </span>
-        ))}
-    </div>
-)
+const AIModelCard = ({ model, index, onDeploy }: { model: any, index: number, onDeploy: (model: any) => void }) => {
+    const fit = calculateFit(model);
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className="group relative flex flex-col rounded-2xl p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
+        >
+            <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
+                <Target className="h-24 w-24" />
+            </div>
+
+            <div className="flex items-start justify-between mb-6 relative z-10">
+                <div className="flex items-center gap-4">
+                    <div className="h-10 w-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
+                        <Cpu className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                        <h4 className="text-sm font-bold text-foreground tracking-tight">{model.name}</h4>
+                        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{model.provider} • {model.type}</p>
+                    </div>
+                </div>
+                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 border border-emerald-500/20 font-black text-xs tabular-nums">
+                    {fit}%
+                </div>
+            </div>
+
+            <p className="text-[13px] text-muted-foreground/80 leading-relaxed mb-6 font-medium line-clamp-2 relative z-10">
+                Optimized for {model.objectives?.join(', ').toLowerCase() || 'general'} objective matching. Delivers high performance with a {model.contextWindow / 1000}k context window.
+            </p>
+
+            <div className="grid grid-cols-2 gap-4 mb-4 relative z-10">
+                <div className="p-3 rounded-xl bg-muted/30 border border-border/50 text-center">
+                    <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 block mb-1">Context</span>
+                    <span className="text-sm font-black text-foreground">{model.contextWindow / 1000}k</span>
+                </div>
+                <div className="p-3 rounded-xl bg-muted/30 border border-border/50 text-center">
+                    <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 block mb-1">Cost / 1k</span>
+                    <span className="text-sm font-black text-foreground">${model.costPer1k.toFixed(3)}</span>
+                </div>
+            </div>
+
+            {model.scores && (
+                <div className="mt-2 mb-6 p-3 rounded-xl bg-muted/20 border border-border/50 flex flex-col gap-3 relative z-10">
+                    <div className="flex items-center gap-2 mb-1">
+                        <ShieldCheck className="h-3 w-3 text-primary" />
+                        <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Performance Profile</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+                        <QualityDimension label="Reasoning" score={model.scores.reasoning} />
+                        <QualityDimension label="Extraction" score={model.scores.extraction} />
+                        <QualityDimension label="Speed" score={model.scores.speed} />
+                        <QualityDimension label="Safety" score={model.guardrails?.clinicalSafety || 95} />
+                    </div>
+                </div>
+            )}
+
+            <div className="flex items-center gap-2 mt-auto relative z-10 w-full pt-4 border-t border-border focus:outline-none">
+                <button
+                    onClick={() => onDeploy(model)}
+                    className="flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-[transform,background-color,color] duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95"
+                >
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    Developer Blueprint
+                </button>
+            </div>
+        </motion.div>
+    )
+}
 
 export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConciergeProps) {
     const [step, setStep] = useState<ConciergeStep>("INTENT")
-    const [agentState, setAgentState] = useState<AgentState>("IDLE")
     const [intent, setIntent] = useState("")
     const [aiResponse, setAiResponse] = useState("")
     const [reasoning, setReasoning] = useState<any[]>([])
     const [isLoading, setIsLoading] = useState(false)
     const [recommendedModels, setRecommendedModels] = useState<any[]>([])
-    const [comparisonData, setComparisonData] = useState<any[]>([])
+    const [view, setView] = useState<"results" | "blueprint">("results")
+    const [selectedModel, setSelectedModel] = useState<any>(null)
 
     if (!isOpen) return null;
 
@@ -74,7 +154,6 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
         if (!intent.trim()) return
 
         setStep("SYNTHESIS")
-        setAgentState("CURATING")
         setIsLoading(true)
 
         try {
@@ -88,24 +167,22 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
 
             // Dispatch Recommendation
             const data = await dispatchSemanticAction('RecommendModelByObjective', { intent });
-            setRecommendedModels(data)
+
+            // Sort by fit (mocked correlation for now)
+            const sortedData = [...data].sort((a, b) => calculateFit(b) - calculateFit(a));
+            setRecommendedModels(sortedData)
 
             // Next semantic agent status
             setReasoning([reasoningSteps[0], reasoningSteps[1]])
-            setAgentState("EVALUATING")
-
-            // Dispatch Comparison for top 2
-            const topIds = data.slice(0, 2).map((m: any) => m.id);
-            const comparison = await dispatchSemanticAction('CompareModelsByPerformance', { modelIds: topIds });
-            setComparisonData(comparison)
-
-            setReasoning(reasoningSteps)
-            setAgentState("GUARDING")
 
             setTimeout(() => {
-                const modelNames = data.map((m: any) => m.name).join(", ");
-                setAiResponse(`Strategic synthesis complete. Based on your objective, I've identified **${data[0]?.name}** as the optimal primary engine, with ${data.length > 1 ? `**${data[1]?.name}** as a high-performance alternative.` : 'no secondary matches meeting the threshold.'}`);
-                onModelsFound(data)
+                setReasoning(reasoningSteps)
+            }, 300)
+
+            setTimeout(() => {
+                setAiResponse(`Strategic synthesis complete. Based on your objective, I've identified **${sortedData[0]?.name}** as the optimal primary engine, with ${sortedData.length > 1 ? `**${sortedData[1]?.name}** as a high-performance alternative.` : 'no secondary matches meeting the threshold.'}`);
+                onModelsFound(sortedData)
+                setView("results")
                 setStep("ANALYSIS")
                 setIsLoading(false)
             }, 600)
@@ -114,7 +191,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
             console.error("Concierge failed:", error)
             setIsLoading(false)
             setStep("INTENT")
-            setAgentState("IDLE")
+            setView("results")
         }
     }
 
@@ -134,62 +211,10 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-6xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex"
+                        className="relative w-full max-w-4xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex mx-auto"
                     >
-                        {/* Left Panel - Persistent Context & Trace */}
-                        <div className="w-[280px] border-r border-border bg-slate-950/5 p-6 flex flex-col h-full shrink-0 z-20 hidden md:flex">
-                            <div className="flex items-center gap-3 mb-8">
-                                <div className="h-8 w-8 items-center justify-center rounded-lg bg-primary text-white shadow-lg shadow-primary/20 flex shrink-0">
-                                    <BrainCircuit className="h-4 w-4" />
-                                </div>
-                                <div className="flex flex-col leading-tight">
-                                    <span className="text-[9px] font-bold uppercase tracking-widest opacity-80 text-muted-foreground">Marketplace</span>
-                                    <h2 className="text-sm font-black tracking-tight text-foreground">Concierge</h2>
-                                </div>
-                            </div>
-
-                            <div className="flex-1 overflow-y-auto no-scrollbar pb-4">
-                                <AnimatePresence>
-                                    {reasoning.length > 0 && (
-                                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                                            <ReasoningTrace
-                                                agentResults={reasoning.reduce((acc, step) => {
-                                                    acc[step.id] = { agent: step.agent, output: step.status };
-                                                    return acc;
-                                                }, {} as any)}
-                                            />
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-
-                            <div className="mt-auto space-y-4 pt-6 border-t border-border/50">
-                                <div className="flex items-center gap-3">
-                                    <div className={cn("h-1.5 w-1.5 rounded-full", agentState === "CURATING" ? "bg-primary animate-pulse" : "bg-muted-foreground/30")} />
-                                    <div className="flex flex-col leading-none">
-                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">Curator</span>
-                                        <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", agentState === "CURATING" ? "text-primary" : "text-muted-foreground/40")}>{agentState === "CURATING" ? "Active" : "Id. Catalog"}</span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className={cn("h-1.5 w-1.5 rounded-full", agentState === "EVALUATING" ? "bg-primary animate-pulse" : "bg-muted-foreground/30")} />
-                                    <div className="flex flex-col leading-none">
-                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">Evaluator</span>
-                                        <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", agentState === "EVALUATING" ? "text-primary" : "text-muted-foreground/40")}>{agentState === "EVALUATING" ? "Active" : "Wait"}</span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className={cn("h-1.5 w-1.5 rounded-full", agentState === "GUARDING" ? "bg-emerald-500 animate-pulse" : "bg-muted-foreground/30")} />
-                                    <div className="flex flex-col leading-none">
-                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">Guardian</span>
-                                        <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", agentState === "GUARDING" ? "text-emerald-500" : "text-slate-700")}>{agentState === "GUARDING" ? "Shielded" : "Standby"}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
                         {/* Main Content Area */}
-                        <div className="flex-1 flex flex-col relative overflow-hidden bg-background border-l border-border/50 rounded-tl-2xl rounded-bl-2xl shadow-xl shadow-black/5">
+                        <div className="flex-1 flex flex-col relative overflow-hidden bg-background shadow-xl shadow-black/5">
                             {/* Modal Header */}
                             <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/20 z-10">
                                 <div className="flex items-center gap-3">
@@ -323,157 +348,121 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                             key="analysis"
                                             initial={{ opacity: 0, x: 20 }}
                                             animate={{ opacity: 1, x: 0 }}
-                                            className="space-y-10"
+                                            className="flex flex-col gap-10 w-full"
                                         >
-                                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                                                {/* Left: Summary and Primary Pick */}
-                                                <div className="lg:col-span-12 space-y-8">
-                                                    <div className="p-8 rounded-2xl border border-primary/20 bg-primary/5 shadow-inner relative overflow-hidden">
-                                                        <div className="absolute top-0 right-0 p-10 opacity-[0.03]">
-                                                            <Target className="h-32 w-32" />
-                                                        </div>
-                                                        <div className="flex items-start gap-8 z-10 relative">
-                                                            <div className="h-16 w-16 rounded-xl bg-primary flex items-center justify-center shadow-2xl shadow-primary/30">
-                                                                <Zap className="h-8 w-8 text-white fill-white" />
+                                            <AnimatePresence mode="wait">
+                                                {view === "results" && (
+                                                    <motion.div
+                                                        key="results-view"
+                                                        initial={{ opacity: 0, y: 10 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        exit={{ opacity: 0, y: -10 }}
+                                                        className="flex flex-col gap-8"
+                                                    >
+                                                        <div className="flex items-center justify-between">
+                                                            <div className="flex items-center gap-4">
+                                                                <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                                    <span>Ranked Models</span>
+                                                                    <ArrowRight className="h-3 w-3" />
+                                                                </div>
                                                             </div>
-                                                            <div className="flex-1 space-y-6">
-                                                                <div className="flex items-center justify-between">
-                                                                    <span data-testid="synthesis-complete" className="text-xs font-black uppercase tracking-[0.2em] text-primary">Strategic Decision Engine</span>
+                                                            <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black text-emerald-600 tracking-widest">
+                                                                <Activity className="h-3.5 w-3.5" />
+                                                                REAL-TIME RANKING
+                                                            </div>
+                                                        </div>
+
+                                                        {/* AI Synthesis */}
+                                                        {aiResponse && (
+                                                            <motion.div
+                                                                initial={{ opacity: 0, y: 10 }}
+                                                                animate={{ opacity: 1, y: 0 }}
+                                                                className="p-5 rounded-2xl glass border border-primary/20 bg-primary/5 shadow-inner"
+                                                            >
+                                                                <div className="flex items-center gap-2 mb-2">
+                                                                    <Sparkles className="h-4 w-4 text-primary" />
+                                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary">AI Concierge Synthesis</span>
+                                                                </div>
+                                                                <div className="flex items-start justify-between">
+                                                                    <p className="text-sm text-foreground/90 leading-relaxed italic pr-4">
+                                                                        {aiResponse}
+                                                                    </p>
                                                                     <button
                                                                         onClick={() => setStep("INTENT")}
-                                                                        className="text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
+                                                                        className="text-[10px] shrink-0 font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
                                                                     >
                                                                         <ArrowRight className="h-3 w-3 rotate-180" />
-                                                                        Adjust Objective
+                                                                        Adjust
                                                                     </button>
                                                                 </div>
-                                                                <p className="text-lg font-semibold leading-relaxed text-foreground/90">
-                                                                    {aiResponse}
-                                                                </p>
+                                                            </motion.div>
+                                                        )}
+
+                                                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                                            {recommendedModels.map((model, i) => (
+                                                                <AIModelCard
+                                                                    key={model.id}
+                                                                    model={model}
+                                                                    index={i}
+                                                                    onDeploy={(selected) => {
+                                                                        setSelectedModel(selected)
+                                                                        setView("blueprint")
+                                                                    }}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                    </motion.div>
+                                                )}
+
+                                                {view === "blueprint" && selectedModel && (
+                                                    <motion.div
+                                                        key="blueprint-view"
+                                                        initial={{ opacity: 0, x: 20 }}
+                                                        animate={{ opacity: 1, x: 0 }}
+                                                        exit={{ opacity: 0, x: -20 }}
+                                                        className="h-full flex flex-col min-h-0 space-y-8"
+                                                    >
+                                                        <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
+                                                            <button type="button" className="hover:text-primary transition-colors" onClick={() => setView("results")}>Ranked Models</button>
+                                                            <ArrowRight className="h-3 w-3" />
+                                                            <span className="text-foreground">Developer Blueprint</span>
+                                                        </div>
+
+                                                        <div className="flex items-center gap-4 px-2">
+                                                            <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
+                                                                <Cpu className="h-6 w-6 text-emerald-500" />
+                                                            </div>
+                                                            <div>
+                                                                <h3 className="text-2xl font-black tracking-tight text-foreground">Developer Blueprint</h3>
+                                                                <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-[0.2em]">Ready for Integration with {selectedModel.name}</p>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </div>
 
-                                                {/* Column 1: Performance Scorecard */}
-                                                <div className="lg:col-span-5 space-y-6">
-                                                    <div className="p-8 rounded-[2.5rem] bg-slate-900 border border-slate-800 space-y-8">
-                                                        <div className="flex items-center gap-3">
-                                                            <Activity className="h-5 w-5 text-primary" />
-                                                            <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-white">Model Performance Profile</h4>
-                                                        </div>
-
-                                                        <div className="space-y-6">
-                                                            <PerformanceBar label="Logic Density" score={recommendedModels[0]?.scores?.reasoning || 0} />
-                                                            <PerformanceBar label="Extraction Accuracy" score={recommendedModels[0]?.scores?.extraction || 0} color="bg-emerald-500" />
-                                                            <PerformanceBar label="Latency Index" score={recommendedModels[0]?.scores?.speed || 0} color="bg-amber-500" />
-                                                            <PerformanceBar label="Clinical Safety" score={recommendedModels[0]?.guardrails?.clinicalSafety || 0} color="bg-cyan-500" />
-                                                        </div>
-
-                                                        <div className="pt-6 border-t border-slate-800 grid grid-cols-2 gap-4">
-                                                            <div className="space-y-1">
-                                                                <span className="text-[9px] font-bold text-slate-600 uppercase tracking-widest">Pricing</span>
-                                                                <p className="text-lg font-black text-white">${recommendedModels[0]?.costPer1k}/1k</p>
+                                                        <div className="rounded-2xl bg-muted/20 border border-border overflow-hidden">
+                                                            <div className="px-8 py-4 bg-muted/40 border-b border-border flex items-center justify-between">
+                                                                <div className="flex items-center gap-2">
+                                                                    <div className="h-2 w-2 rounded-full bg-red-500" />
+                                                                    <div className="h-2 w-2 rounded-full bg-amber-500" />
+                                                                    <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                                                                    <span className="ml-4 text-[11px] font-mono text-muted-foreground/40">{selectedModel.id}_deployment.ts</span>
+                                                                </div>
+                                                                <Button size="sm" variant="ghost" className="text-[10px] font-bold uppercase tracking-widest text-primary">Copy Snippet</Button>
                                                             </div>
-                                                            <div className="space-y-1">
-                                                                <span className="text-[9px] font-bold text-slate-600 uppercase tracking-widest">Context</span>
-                                                                <p className="text-lg font-black text-white">{recommendedModels[0]?.contextWindow.toLocaleString()}k</p>
+                                                            <div className="p-10 font-mono text-sm leading-relaxed text-muted-foreground">
+                                                                <pre className="whitespace-pre-wrap">
+                                                                    {`import { HelixAgent } from '@helix/sdk';\n\n// Initialize optimal model as recommended by Concierge\nconst agent = new HelixAgent({\n  modelId: "${selectedModel.id}",\n  objective: "${intent}",\n  guardrails: true,\n  auditTrace: true\n});\n\nconst stream = await agent.execute({\n  prompt: "Synthesize target trial data...",\n  format: "clinical_sdtm"\n});`}
+                                                                </pre>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </div>
 
-                                                {/* Column 2: Comparative Benchmarking */}
-                                                <div className="lg:col-span-7 space-y-6">
-                                                    <div className="p-8 rounded-2xl bg-muted/20 border border-border/50 flex flex-col h-full">
-                                                        <div className="flex items-center justify-between mb-8">
-                                                            <div className="flex items-center gap-3">
-                                                                <Search className="h-5 w-5 text-primary" />
-                                                                <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-foreground">Comparative Analysis</h4>
-                                                            </div>
-                                                            <ShieldCheck className="h-5 w-5 text-emerald-500" />
-                                                        </div>
-
-                                                        <div className="flex-1 space-y-1">
-                                                            <div className="grid grid-cols-3 gap-4 pb-4 border-b border-border">
-                                                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/30">Metric</span>
-                                                                <span className="text-[10px] font-black uppercase tracking-widest text-primary text-center">Primary</span>
-                                                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center">Alt Case</span>
-                                                            </div>
-                                                            {comparisonData.length > 0 && (
-                                                                <>
-                                                                    <ComparisonRow label="Reasoning" values={comparisonData.map(c => c.reasoning)} />
-                                                                    <ComparisonRow label="Extraction" values={comparisonData.map(c => c.extraction)} />
-                                                                    <ComparisonRow label="Speed" values={comparisonData.map(c => c.speed)} />
-                                                                    <ComparisonRow label="Cost" values={comparisonData.map(c => c.cost)} />
-                                                                    <ComparisonRow label="Safety" values={comparisonData.map(c => c.safety)} />
-                                                                </>
-                                                            )}
-                                                        </div>
-
-                                                        <div className="mt-8">
-                                                            <Button
-                                                                onClick={() => setStep("BLUEPRINT")}
-                                                                variant="secondary"
-                                                                className="w-full rounded-xl py-6 h-auto text-[11px] font-black uppercase tracking-[0.2em] bg-muted hover:bg-muted/80 text-foreground border-none group"
-                                                            >
-                                                                Generate Implementation Blueprint
-                                                                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                                                        <div className="flex justify-center gap-4 pt-4">
+                                                            <Button onClick={onClose} className="rounded-2xl px-12 py-7 h-auto text-sm font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-transform bg-primary text-primary-foreground">
+                                                                Deploy to Workspace
                                                             </Button>
                                                         </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </motion.div>
-                                    )}
-
-                                    {step === "BLUEPRINT" && (
-                                        <motion.div
-                                            key="blueprint"
-                                            initial={{ opacity: 0, y: 10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            className="space-y-10 py-10"
-                                        >
-                                            <div className="flex items-center justify-between px-2">
-                                                <div className="flex items-center gap-4">
-                                                    <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
-                                                        <Cpu className="h-6 w-6 text-emerald-500" />
-                                                    </div>
-                                                    <div>
-                                                        <h3 className="text-2xl font-black tracking-tight text-foreground">Developer Blueprint</h3>
-                                                        <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-[0.2em]">Ready for Integration with {recommendedModels[0]?.name}</p>
-                                                    </div>
-                                                </div>
-                                                <button
-                                                    onClick={() => setStep("ANALYSIS")}
-                                                    className="text-[11px] font-bold text-muted-foreground hover:text-foreground uppercase tracking-widest transition-colors"
-                                                >
-                                                    ← Back to Benchmarks
-                                                </button>
-                                            </div>
-
-                                            <div className="rounded-2xl bg-muted/20 border border-border overflow-hidden">
-                                                <div className="px-8 py-4 bg-muted/40 border-b border-border flex items-center justify-between">
-                                                    <div className="flex items-center gap-2">
-                                                        <div className="h-2 w-2 rounded-full bg-red-500" />
-                                                        <div className="h-2 w-2 rounded-full bg-amber-500" />
-                                                        <div className="h-2 w-2 rounded-full bg-emerald-500" />
-                                                        <span className="ml-4 text-[11px] font-mono text-muted-foreground/40">{recommendedModels[0]?.id}_deployment.ts</span>
-                                                    </div>
-                                                    <Button size="sm" variant="ghost" className="text-[10px] font-bold uppercase tracking-widest text-primary">Copy Snippet</Button>
-                                                </div>
-                                                <div className="p-10 font-mono text-sm leading-relaxed text-muted-foreground">
-                                                    <pre className="whitespace-pre-wrap">
-                                                        {`import { HelixAgent } from '@helix/sdk';\n\n// Initialize optimal model as recommended by Concierge\nconst agent = new HelixAgent({\n  modelId: "${recommendedModels[0]?.id}",\n  objective: "${intent}",\n  guardrails: true,\n  auditTrace: true\n});\n\nconst stream = await agent.execute({\n  prompt: "Synthesize target trial data...",\n  format: "clinical_sdtm"\n});`}
-                                                    </pre>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex justify-center gap-4">
-                                                <Button onClick={onClose} className="rounded-2xl px-12 py-7 h-auto text-sm font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20">
-                                                    Deploy to Workspace
-                                                </Button>
-                                            </div>
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
                                         </motion.div>
                                     )}
                                 </AnimatePresence>

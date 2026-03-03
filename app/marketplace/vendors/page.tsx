@@ -142,7 +142,7 @@ export default function VendorsPage() {
                         Request a new vendor onboarding or data source evaluation through the Data Concierge.
                     </p>
                 </div>
-                <Button variant="secondary" onClick={() => showToast({ title: "Vendor Onboarding", description: "Navigating to Legal/Procurement concierge...", type: "info" })}>Request New Vendor</Button>
+                <Button variant="secondary" onClick={() => showToast({ title: "Vendor Onboarding", description: "Navigating to Legal/Procurement concierge…", type: "info" })}>Request New Vendor</Button>
             </div>
         </div>
     )

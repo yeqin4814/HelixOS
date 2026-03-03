@@ -129,7 +129,7 @@ export default function CodifiedPolicyPage() {
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 hidden md:flex">
                                 <div className={cn("h-1.5 w-1.5 rounded-full bg-emerald-500", !isValidating && "shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse")} />
                                 <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">
-                                    {isValidating ? "Validating..." : "Live Sync"}
+                                    {isValidating ? "Validating…" : "Live Sync"}
                                 </span>
                             </div>
                         </div>
@@ -227,7 +227,7 @@ export default function CodifiedPolicyPage() {
                                                 className="flex flex-col items-center gap-2 text-primary"
                                             >
                                                 <Loader2 className="h-6 w-6 animate-spin" />
-                                                <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Running Technical Validation...</span>
+                                                <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Running Technical Validation…</span>
                                             </motion.div>
                                         ) : selectedRule.status === "Compliant" ? (
                                             <motion.div

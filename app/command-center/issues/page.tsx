@@ -150,7 +150,7 @@ export default function IssuesPage() {
                                         disabled={isDispatching}
                                     >
                                         <Bell className={cn("h-3 w-3", isDispatching && "animate-bounce")} />
-                                        {isDispatching ? "Dispatching..." : "Dispatch Alerts"}
+                                        {isDispatching ? "Dispatching…" : "Dispatch Alerts"}
                                     </Button>
                                 </div>
                                 <div className="space-y-1.5">

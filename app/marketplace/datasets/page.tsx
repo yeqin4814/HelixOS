@@ -120,7 +120,7 @@ export default function DatasetsPage() {
                     <div className="mb-6 relative">
                         <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input
-                            placeholder="Search within datasets (e.g. CDISC, OMOP)..."
+                            placeholder="Search within datasets (e.g. CDISC, OMOP)…"
                             className="pl-10 h-10"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}

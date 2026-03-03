@@ -20,17 +20,17 @@ export function AssetGovernanceTable() {
         <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
                 <div className="flex flex-col">
-                    <h2 className="text-xl font-bold font-heading">Certified Asset Inventory</h2>
-                    <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Governance & Trust Compliance</p>
+                    <h2 className="text-xl font-bold font-heading text-wrap-balance">Certified Asset Inventory</h2>
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold text-wrap-balance">Governance & Trust Compliance</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <div className="relative group w-64">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                         <Input
-                            placeholder="Filter by name or domain..."
+                            placeholder="Filter by name or domain…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="pl-9 h-10 rounded-xl bg-white/50 backdrop-blur-sm focus:bg-white transition-all shadow-sm"
+                            className="pl-9 h-10 rounded-xl bg-white/50 backdrop-blur-sm focus:bg-white transition-all shadow-sm focus-visible:ring-1 focus-visible:ring-primary"
                         />
                     </div>
                 </div>
@@ -82,7 +82,7 @@ export function AssetGovernanceTable() {
                                                     )}
                                                 />
                                             </div>
-                                            <span className="font-mono text-xs font-black text-slate-700">{asset.score}%</span>
+                                            <span className="font-mono text-xs font-black text-slate-700 tabular-nums">{asset.score}%</span>
                                         </div>
                                     </td>
                                     <td className="p-4">

@@ -11,7 +11,7 @@ import { UrgentActionsList } from "@/components/domain/command-center/urgent-act
 
 export default function CommandCenterPage() {
     return (
-        <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700">
+        <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700 tabular-nums text-wrap-balance">
             {/* KPI Row */}
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
                 <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={<Activity className="h-4 w-4" />} />
@@ -29,7 +29,7 @@ export default function CommandCenterPage() {
                     className="xl:col-span-4 h-[440px] rounded-3xl bg-white border border-slate-200 p-6 shadow-sm overflow-hidden"
                 >
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-heading font-black text-xs tracking-[0.2em] uppercase text-slate-400 italic">Risk Distribution Topology</h3>
+                        <h3 className="font-heading font-black text-xs tracking-[0.2em] uppercase text-slate-400 italic text-wrap-balance">Risk Distribution Topology</h3>
                         <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[9px] font-black uppercase tracking-widest text-slate-600">
                             Visual Matrix
                         </div>

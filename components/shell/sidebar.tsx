@@ -82,7 +82,7 @@ export function Sidebar() {
                             href={item.href}
                             target="_self"
                             className={cn(
-                                "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]",
+                                "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                                 isActive
                                     ? (isOperationsLead ? "bg-black/20 text-white shadow-inner" : "bg-primary text-white shadow-lg shadow-primary/20 glow-primary")
                                     : (isOperationsLead ? "hover:bg-white/10 text-white/70 hover:text-white" : "hover:bg-white/5 text-muted-foreground hover:text-white")
@@ -138,7 +138,8 @@ export function Sidebar() {
                     {!isCollapsed && (
                         <button
                             onClick={logout}
-                            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-500 hover:text-white transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-500 hover:text-white transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+                            aria-label="Sign out"
                         >
                             <LogOut className="h-4 w-4" />
                         </button>

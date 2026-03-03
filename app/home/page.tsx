@@ -84,7 +84,7 @@ export default function BusinessHomePage() {
     }, []);
 
     return (
-        <div className="flex flex-col gap-6 pt-4 w-full max-w-[1600px] mx-auto animate-in fade-in duration-700">
+        <div className="flex flex-col gap-6 pt-4 w-full max-w-[1600px] mx-auto animate-in fade-in duration-700 tabular-nums">
             <PageHeader
                 title="My Home Page"
                 description="What would you like to accomplish today?"
@@ -126,7 +126,14 @@ export default function BusinessHomePage() {
                                 <div
                                     key={i}
                                     onClick={() => router.push(`/marketplace?asset=${asset.id}`)}
-                                    className="group flex items-center justify-between p-4 rounded-xl glass border border-border/50 hover:border-[#006A9E]/30 transition-all cursor-pointer"
+                                    className="group flex items-center justify-between p-4 rounded-xl glass border border-border/50 hover:border-[#006A9E]/30 transition-[border-color,background-color] duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#006A9E]/40"
+                                    role="button"
+                                    tabIndex={0}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                            router.push(`/marketplace?asset=${asset.id}`)
+                                        }
+                                    }}
                                 >
                                     <div className="flex items-center gap-3">
                                         <div className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
@@ -196,7 +203,7 @@ export default function BusinessHomePage() {
                             {isLoadingModels ? (
                                 <div className="flex items-center justify-center p-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
                                     <Loader2 className="h-4 w-4 text-indigo-500 animate-spin mr-2" />
-                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Syncing logic...</span>
+                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Syncing logic…</span>
                                 </div>
                             ) : certifiedModels.length === 0 ? (
                                 <div className="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-center">
@@ -368,10 +375,18 @@ export default function BusinessHomePage() {
 function ProjectCard({ title, type, description, icon: Icon, active, completed, tags }: any) {
     return (
         <div className={cn(
-            "group relative p-4 rounded-xl glass border border-border/50 hover:border-[#006A9E]/30 transition-all cursor-pointer flex flex-col gap-3",
+            "group relative p-4 rounded-xl glass border border-border/50 hover:border-[#006A9E]/30 transition-[border-color,box-shadow,transform] duration-200 cursor-pointer flex flex-col gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[#006A9E]/40",
             active && "border-l-4 border-l-[#006A9E] shadow-lg shadow-[#006A9E]/5",
             completed && "opacity-80 grayscale-[0.5] hover:opacity-100 hover:grayscale-0"
-        )}>
+        )}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    // Future: trigger navigation or details
+                }
+            }}
+        >
             <div className="flex items-start justify-between">
                 <div className={cn(
                     "h-8 w-8 rounded-lg flex items-center justify-center border transition-colors",

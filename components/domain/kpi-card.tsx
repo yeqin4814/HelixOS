@@ -37,7 +37,7 @@ export function KPICard({ title, value, trend, trendUp, icon, className, index =
                 </div>
             </div>
 
-            <div className="relative flex items-end justify-between gap-4">
+            <div className="relative flex items-end justify-between gap-4 tabular-nums">
                 <div className="text-3xl font-bold font-heading text-foreground tracking-tight items-baseline flex gap-1">
                     {value}
                     {typeof value === 'number' && <span className="text-sm font-medium opacity-40">units</span>}

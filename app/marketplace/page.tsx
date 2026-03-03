@@ -108,7 +108,7 @@ export default function MarketplacePage() {
                             transition={{ duration: 0.3, delay: (index * 0.1) + (i * 0.05) }}
                             className="flex items-start gap-2.5 group cursor-pointer"
                         >
-                            <div className="h-7 w-7 rounded-lg bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors border border-transparent group-hover:border-primary/20">
+                            <div className="h-7 w-7 rounded-lg bg-muted/50 flex-shrink-0 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-[color,background-color,border-color] border border-transparent group-hover:border-primary/20">
                                 <ChevronRight className="h-4 w-4" />
                             </div>
                             <div className="pt-0.5">
@@ -119,7 +119,7 @@ export default function MarketplacePage() {
                     ))}
                 </div>
                 <div className="mt-4 pt-4 border-t border-border/40">
-                    <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70" onClick={() => router.push('/marketplace/datasets')}>
+                    <Button variant="ghost" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:bg-transparent hover:text-primary/70 outline-none focus-visible:ring-1 focus-visible:ring-primary" onClick={() => router.push('/marketplace/datasets')}>
                         Explore Directory →
                     </Button>
                 </div>
@@ -128,7 +128,7 @@ export default function MarketplacePage() {
     }
 
     return (
-        <div className="flex flex-col gap-6 pt-4 w-full">
+        <div className="flex flex-col gap-6 pt-4 w-full tabular-nums">
             {/* Agentic Concierge Modal */}
             <AgenticConciergeModal
                 isOpen={isConciergeOpen}
@@ -271,17 +271,14 @@ export default function MarketplacePage() {
                             Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
                         </p>
                     </div>
-                    <Button
-                        onClick={() => showToast({
-                            title: "Snowflake Connector",
-                            description: "The Snowflake Connection Wizard will be available in v0.6.1 (Q2 2026).",
-                            type: "info"
-                        })}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
-                    >
-                        <Zap className="h-4 w-4 mr-2" />
-                        Connect Snowflake
-                    </Button>
+                    <Link href="/marketplace/connectors/snowflake">
+                        <Button
+                            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
+                        >
+                            <Zap className="h-4 w-4 mr-2" />
+                            Connect Snowflake
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </div>

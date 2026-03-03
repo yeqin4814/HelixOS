@@ -10,7 +10,7 @@ import { ModelTrustPanel } from "@/components/domain/command-center/quality-cent
 
 export default function QualitySubPage() {
     return (
-        <div className="flex flex-col gap-8 animate-in fade-in duration-700">
+        <div className="flex flex-col gap-8 animate-in fade-in duration-700 tabular-nums">
             {/* Top Level KPIs */}
             <QualityKPIHeader />
 
@@ -26,7 +26,7 @@ export default function QualitySubPage() {
                     {/* Model Trust Boundary (Unified Governance) */}
                     <div className="space-y-4">
                         <div className="flex items-center gap-2">
-                            <h2 className="text-xl font-bold font-heading">Model Trust & Safety</h2>
+                            <h2 className="text-xl font-bold font-heading text-wrap-balance">Model Trust & Safety</h2>
                             <div className="h-1px flex-1 bg-slate-100" />
                         </div>
                         <ModelTrustPanel />

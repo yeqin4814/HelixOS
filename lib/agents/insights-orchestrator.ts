@@ -7,6 +7,14 @@ import { generateText, tool, LanguageModel } from 'ai';
 import { defaultModel, logger, reasoningModel } from './voltagent-config';
 import { invokeModelPrompt } from './model-invoke';
 import { getOntologyContextByDomain, OntologyAction, OntologyObject } from '../semantic-registry';
+import {
+    createAgentPipeline,
+    createRunContext,
+    runMiddlewareStage,
+    isBlocked,
+    getBlockReason,
+    type AgentRunContext,
+} from './agent-middleware';
 
 export const InsightsPlatformStateSchema = z.object({
     requestId: z.string(),
@@ -166,17 +174,61 @@ class InsightsOrchestrator {
     }
 }
 
+const middlewarePipeline = createAgentPipeline();
+
 export const insightsPlatformOrchestrator = {
     name: 'Insights Agent',
     purpose: 'Self-service business intelligence, scenario simulation, and visualization',
-    version: '1.0.0-rc',
+    version: '1.1.0',
     getSubAgents: () => [
         { name: 'The Analyst', purpose: 'Performing complex statistical and trend analysis' },
         { name: 'The Storyteller', purpose: 'Synthesizing data into executive narratives and briefs' }
     ],
     generateText: async (message: string) => {
+        const ctx = createRunContext('insights-agent', 'Insights Agent', message);
+
+        await runMiddlewareStage('beforeRun', middlewarePipeline, ctx);
+
+        if (isBlocked(ctx)) {
+            return {
+                text: getBlockReason(ctx) || 'Request blocked by guardrails.',
+                state: { finalResponse: getBlockReason(ctx), telemetry: { startTime: ctx.startTime, endTime: Date.now(), tokenUsage: 0 } },
+                traces: ctx.traces,
+                governance: ctx.governance,
+            };
+        }
+
         const orchestrator = new InsightsOrchestrator(message);
-        const state = await orchestrator.run();
-        return { text: state.finalResponse, state };
+
+        await (orchestrator as any).classifyIntent();
+        ctx.intent = (orchestrator as any).state.intent;
+        await runMiddlewareStage('afterClassify', middlewarePipeline, ctx);
+
+        await (orchestrator as any).dispatch();
+        ctx.results = (orchestrator as any).state.results;
+        await runMiddlewareStage('afterDispatch', middlewarePipeline, ctx);
+
+        if (ctx.governance?.requiresApproval) {
+            return {
+                text: 'This action requires governance approval before proceeding.',
+                state: (orchestrator as any).state,
+                traces: ctx.traces,
+                governance: ctx.governance,
+            };
+        }
+
+        await runMiddlewareStage('beforeSynthesis', middlewarePipeline, ctx);
+        await (orchestrator as any).synthesis();
+        const state = (orchestrator as any).state;
+
+        await runMiddlewareStage('afterRun', middlewarePipeline, ctx);
+
+        return {
+            text: state.finalResponse,
+            state,
+            traces: ctx.traces,
+            governance: ctx.governance,
+        };
     }
 };
+

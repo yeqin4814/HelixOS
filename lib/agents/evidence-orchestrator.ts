@@ -8,6 +8,14 @@ import { defaultModel, logger, reasoningModel } from './voltagent-config';
 import { tteFrameworkTool, scenarioTool } from './evidence-agents';
 import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../semantic-registry';
 import { dispatchSemanticAction } from '../actions/semantic-actions';
+import {
+    createAgentPipeline,
+    createRunContext,
+    runMiddlewareStage,
+    isBlocked,
+    getBlockReason,
+    type AgentRunContext,
+} from './agent-middleware';
 
 export const EvidencePlatformStateSchema = z.object({
     requestId: z.string(),
@@ -141,17 +149,68 @@ class EvidenceOrchestrator {
     }
 }
 
+const middlewarePipeline = createAgentPipeline();
+
 export const evidencePlatformOrchestrator = {
     name: 'Evidence Agent',
     purpose: 'Orchestration of RWE studies, causal inference, and regulatory reporting',
-    version: '1.0.0-rc',
+    version: '1.1.0',
     getSubAgents: () => [
         { name: 'The Notary', purpose: 'Immutable evidence logging and blockchain anchoring' },
         { name: 'The Historian', purpose: 'Tracking historical lineage and versioning of datasets' }
     ],
     generateText: async (message: string) => {
+        // Create middleware context
+        const ctx = createRunContext('evidence-agent', 'Evidence Agent', message);
+
+        // Pre-run guardrails & trace init
+        await runMiddlewareStage('beforeRun', middlewarePipeline, ctx);
+
+        if (isBlocked(ctx)) {
+            return {
+                text: getBlockReason(ctx) || 'Request blocked by guardrails.',
+                state: { finalResponse: getBlockReason(ctx), telemetry: { startTime: ctx.startTime, endTime: Date.now(), tokenUsage: 0 } },
+                traces: ctx.traces,
+                governance: ctx.governance,
+            };
+        }
+
         const orchestrator = new EvidenceOrchestrator(message);
-        const state = await orchestrator.run();
-        return { text: state.finalResponse, state };
+
+        // Classify
+        await (orchestrator as any).classifyIntent();
+        ctx.intent = (orchestrator as any).state.intent;
+        await runMiddlewareStage('afterClassify', middlewarePipeline, ctx);
+
+        // Dispatch
+        await (orchestrator as any).dispatch();
+        ctx.results = (orchestrator as any).state.results;
+        await runMiddlewareStage('afterDispatch', middlewarePipeline, ctx);
+
+        // Check governance gate
+        if (ctx.governance?.requiresApproval) {
+            return {
+                text: 'This action requires governance approval before proceeding.',
+                state: (orchestrator as any).state,
+                traces: ctx.traces,
+                governance: ctx.governance,
+            };
+        }
+
+        // Synthesis
+        await runMiddlewareStage('beforeSynthesis', middlewarePipeline, ctx);
+        await (orchestrator as any).synthesis();
+        const state = (orchestrator as any).state;
+
+        // Post-run
+        await runMiddlewareStage('afterRun', middlewarePipeline, ctx);
+
+        return {
+            text: state.finalResponse,
+            state,
+            traces: ctx.traces,
+            governance: ctx.governance,
+        };
     }
 };
+

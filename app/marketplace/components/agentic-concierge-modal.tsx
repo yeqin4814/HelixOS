@@ -1,33 +1,22 @@
 "use client"
 
-import { useState, useCallback, useMemo, useEffect, useRef, memo } from "react"
+import { useState, useCallback, useEffect, useRef } from "react"
 import dynamic from "next/dynamic"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     X,
     Sparkles,
-    Send,
-    Target,
-    Zap,
     ArrowRight,
-    ShieldCheck,
     Activity,
-    Lock,
-    Search,
-    Filter,
-    ClipboardCheck,
-    ChevronDown,
     Plus,
-    ExternalLink,
-    Key,
     Bot
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { IntentCanvas } from "@/app/agentic-marketplace/components/intent-canvas"
 import { semanticMarketplaceAction } from "@/lib/actions/semantic-market-actions"
-import { dispatchSemanticAction } from "@/lib/actions/semantic-actions"
 import { ReasoningTrace } from "@/components/domain/semantic/ReasoningTrace"
+import { AssetCard } from "./asset-card"
 
 
 // Performance: Dynamic Imports for heavy sub-components
@@ -47,7 +36,7 @@ interface AgenticConciergeModalProps {
     asset?: any
 }
 
-type ConciergeStep = "INTENT" | "SYNTHESIS" | "ANALYSIS" | "BLUEPRINT" | "EXPLORATION"
+type ConciergeStep = "INTENT" | "ANALYSIS" | "EXPLORATION"
 type AgentState = "CURATING" | "EVALUATING" | "GUARDING" | "IDLE" | "VALIDATING_ANALYST" | "VALIDATING_BROKER"
 
 interface Asset {
@@ -144,65 +133,16 @@ const MOCK_ASSETS: Asset[] = [
     }
 ]
 
-const QualityDimension = ({ label, score }: { label: string, score: number }) => (
-    <div className="flex flex-col gap-1 flex-1">
-        <div className="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-muted-foreground/60">
-            <span>{label}</span>
-            <span className="text-foreground">{score}%</span>
-        </div>
-        <div className="h-1 w-full bg-muted rounded-full overflow-hidden">
-            <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${score}%` }}
-                className={cn(
-                    "h-full rounded-full",
-                    score > 90 ? "bg-emerald-500" : score > 75 ? "bg-amber-500" : "bg-red-500"
-                )}
-            />
+// Reusable inline agent status indicator
+const AgentIndicator = ({ name, label, active, color = "amber" }: { name: string; label: string; active: boolean; color?: "amber" | "emerald" }) => (
+    <div className="flex items-center gap-3" aria-live="polite">
+        <div className={cn("h-1.5 w-1.5 rounded-full", active ? `bg-${color}-500 animate-pulse` : "bg-muted-foreground/30")} />
+        <div className="flex flex-col leading-none">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">{name}</span>
+            <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", active ? `text-${color}-500` : "text-muted-foreground/40")}>{label}</span>
         </div>
     </div>
 )
-
-const PharmaScorecard = ({ quality }: { quality: Asset['pharmaQuality'] }) => {
-    if (!quality) return null
-    return (
-        <div className="mt-4 p-3 rounded-xl bg-muted/20 border border-border/50 flex flex-col gap-3">
-            <div className="flex items-center gap-2 mb-1">
-                <ShieldCheck className="h-3 w-3 text-primary" />
-                <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Pharma Quality Excellence (GxP)</span>
-            </div>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-                <QualityDimension label="Volume" score={quality.volume} />
-                <QualityDimension label="Reliability" score={quality.reliability} />
-                <QualityDimension label="Usability" score={quality.usability} />
-                <QualityDimension label="Compliance" score={quality.compliance} />
-            </div>
-        </div>
-    )
-}
-
-
-
-// Pharma Quality Excellence Dimension Component
-
-
-
-
-// Performance: Memoized Status Component
-const MemoizedAgentStatus = memo(({ name, status, active = false }: { name: string, status: string, active?: boolean }) => (
-    <div className="flex items-center gap-2" aria-live="polite">
-        <div className={cn(
-            "h-1.5 w-1.5 rounded-full",
-            active ? "bg-primary animate-pulse" : "bg-muted-foreground/30"
-        )} />
-        <div className="flex flex-col leading-none">
-            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">{name}</span>
-            <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", active ? "text-primary" : "text-muted-foreground/40")}>{status}</span>
-        </div>
-    </div>
-))
-MemoizedAgentStatus.displayName = "AgentStatus"
-
 export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConciergeModalProps) {
     const [step, setStep] = useState<ConciergeStep>("INTENT")
     const [view, setView] = useState<"results" | "comparison" | "preview" | "negotiate">("results")
@@ -217,6 +157,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     const [isLoading, setIsLoading] = useState(false)
     const [reasoning, setReasoning] = useState<any[]>([])
     const modalRef = useRef<HTMLDivElement>(null)
+    const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
 
     // Handle external asset triggering (Deep Linking)
     useEffect(() => {
@@ -267,6 +208,10 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     const performMatching = useCallback((currentIntent: string, currentReqs: string[]) => {
         if (!currentIntent) return
 
+        // Clear any pending timers from previous calls
+        timersRef.current.forEach(clearTimeout)
+        timersRef.current = []
+
         setIsLoading(true)
         setAgentState("CURATING")
         setStep("ANALYSIS")
@@ -274,40 +219,42 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         setAiResponse("")
 
         const reasoningSteps = [
-            { id: "1", agent: "Market Curator", status: "Scanning Registry for Quality Alignment...", duration: "12ms" },
-            { id: "2", agent: "Performance Evaluator", status: "Ranking Assets by Evidence Density...", duration: "18ms" },
-            { id: "3", agent: "Policy Guardian", status: "Verifying Compliance & IP Constraints...", duration: "24ms" }
+            { id: "1", agent: "Market Curator", status: "Scanning Registry for Quality Alignment…", duration: "12ms" },
+            { id: "2", agent: "Performance Evaluator", status: "Ranking Assets by Evidence Density…", duration: "18ms" },
+            { id: "3", agent: "Policy Guardian", status: "Verifying Compliance & IP Constraints…", duration: "24ms" }
         ]
         setReasoning([reasoningSteps[0]])
 
         const query = `${currentIntent}. Additional constraints: ${currentReqs.join(", ")}`
         setMappedResults(MOCK_ASSETS)
 
-        // Advance tracing stages instantly
-        let isDone = false;
-        const t1 = setTimeout(() => {
-            if (isDone) return;
-            setReasoning([reasoningSteps[0], reasoningSteps[1]])
-            setAgentState("EVALUATING")
-        }, 400);
+        // Advance tracing stages with cleanup-safe timers
+        timersRef.current.push(
+            setTimeout(() => {
+                setReasoning([reasoningSteps[0], reasoningSteps[1]])
+                setAgentState("EVALUATING")
+            }, 400),
+            setTimeout(() => {
+                setReasoning(reasoningSteps)
+                setAgentState("GUARDING")
+            }, 800)
+        )
 
-        const t2 = setTimeout(() => {
-            if (isDone) return;
-            setReasoning(reasoningSteps)
-            setAgentState("GUARDING")
-        }, 800);
-
-        const t3 = setTimeout(() => {
-            isDone = true;
-            setReasoning(reasoningSteps);
-            setIsLoading(false);
-            setAgentState("IDLE");
-        }, 1200);
-
-        // Run orchestration in the background (fire and forget as response visual is removed)
-        semanticMarketplaceAction(query).catch(err => {
-            console.warn("[CONCIERGE] Orchestrator call failed, falling back to local mocks:", err);
-        });
+        // Run orchestration in the background — populate AI synthesis when done
+        semanticMarketplaceAction(query).then(result => {
+            if (result.success) {
+                setAiResponse(result.text || "")
+                setSemanticState(result.state)
+            } else {
+                setAiResponse("The concierge encountered a brief interruption. Results shown are from the local catalog.")
+            }
+        }).catch(err => {
+            console.warn("[CONCIERGE] Orchestrator call failed:", err)
+            setAiResponse("The concierge encountered a brief interruption. Results shown are from the local catalog.")
+        }).finally(() => {
+            setIsLoading(false)
+            setAgentState("IDLE")
+        })
 
     }, []);
 
@@ -362,7 +309,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                     className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
                     role="dialog"
                     aria-modal="true"
-                    aria-labelledby="concierge-title"
+                    aria-labelledby="concierge-panel-title"
                 >
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -386,7 +333,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                 </div>
                                 <div className="flex flex-col leading-tight">
                                     <span className="text-[9px] font-bold uppercase tracking-widest opacity-80 text-muted-foreground">Marketplace</span>
-                                    <h2 className="text-sm font-black tracking-tight text-foreground">Concierge</h2>
+                                    <h2 id="concierge-panel-title" className="text-sm font-black tracking-tight text-foreground">Concierge</h2>
                                 </div>
                             </div>
 
@@ -469,27 +416,22 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                             </div>
 
                             <div className="mt-auto space-y-4 pt-6 border-t border-border/50">
-                                <div className="flex items-center gap-3">
-                                    <div className={cn("h-1.5 w-1.5 rounded-full", agentState === "CURATING" ? "bg-amber-500 animate-pulse" : "bg-muted-foreground/30")} />
-                                    <div className="flex flex-col leading-none">
-                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">Curator</span>
-                                        <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", agentState === "CURATING" ? "text-amber-500" : "text-muted-foreground/40")}>{agentState === "CURATING" ? "Thinking" : "Id. Catalog"}</span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className={cn("h-1.5 w-1.5 rounded-full", agentState === "VALIDATING_ANALYST" || view === "preview" ? "bg-amber-500 animate-pulse" : "bg-muted-foreground/30")} />
-                                    <div className="flex flex-col leading-none">
-                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">Analyst</span>
-                                        <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", agentState === "VALIDATING_ANALYST" || view === "preview" ? "text-amber-500" : "text-muted-foreground/40")}>{agentState === "VALIDATING_ANALYST" ? "Validating" : "Wait"}</span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className={cn("h-1.5 w-1.5 rounded-full", agentState === "VALIDATING_BROKER" || view === "negotiate" ? "bg-emerald-500 animate-pulse" : "bg-muted-foreground/30")} />
-                                    <div className="flex flex-col leading-none">
-                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight leading-none">Broker</span>
-                                        <span className={cn("text-[9px] font-semibold uppercase tracking-tighter", agentState === "VALIDATING_BROKER" || view === "negotiate" ? "text-emerald-500" : "text-slate-700")}>{agentState === "VALIDATING_BROKER" ? "Scanning" : view === "negotiate" ? "Negot." : "Standby"}</span>
-                                    </div>
-                                </div>
+                                <AgentIndicator
+                                    name="Curator"
+                                    label={agentState === "CURATING" ? "Thinking" : "Id. Catalog"}
+                                    active={agentState === "CURATING"}
+                                />
+                                <AgentIndicator
+                                    name="Analyst"
+                                    label={agentState === "VALIDATING_ANALYST" ? "Validating" : "Wait"}
+                                    active={agentState === "VALIDATING_ANALYST" || view === "preview"}
+                                />
+                                <AgentIndicator
+                                    name="Broker"
+                                    label={agentState === "VALIDATING_BROKER" ? "Scanning" : view === "negotiate" ? "Negot." : "Standby"}
+                                    active={agentState === "VALIDATING_BROKER" || view === "negotiate"}
+                                    color="emerald"
+                                />
                             </div>
                         </div>
 
@@ -572,78 +514,34 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                         </div>
                                                                     </div>
 
-
+                                                                    {/* AI Synthesis — streams in from background orchestration */}
+                                                                    {aiResponse && (
+                                                                        <motion.div
+                                                                            initial={{ opacity: 0, y: 10 }}
+                                                                            animate={{ opacity: 1, y: 0 }}
+                                                                            className="p-5 rounded-2xl glass border border-primary/20 bg-primary/5 shadow-inner"
+                                                                        >
+                                                                            <div className="flex items-center gap-2 mb-2">
+                                                                                <Sparkles className="h-4 w-4 text-primary" />
+                                                                                <span className="text-[10px] font-bold uppercase tracking-widest text-primary">AI Concierge Synthesis</span>
+                                                                            </div>
+                                                                            <p className="text-sm text-foreground/90 leading-relaxed italic">
+                                                                                {aiResponse}
+                                                                            </p>
+                                                                        </motion.div>
+                                                                    )}
 
                                                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                                                         {mappedResults.map((asset, i) => (
-                                                                            <motion.div
+                                                                            <AssetCard
                                                                                 key={asset.id}
-                                                                                initial={{ opacity: 0, y: 20 }}
-                                                                                animate={{ opacity: 1, y: 0 }}
-                                                                                transition={{ delay: i * 0.1 }}
-                                                                                className="group relative flex flex-col rounded-2xl p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
-                                                                            >
-                                                                                {/* Asset Background Detail */}
-                                                                                <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
-                                                                                    <Target className="h-24 w-24" />
-                                                                                </div>
-
-                                                                                <div className="flex items-start justify-between mb-6 relative z-10">
-                                                                                    <div className="flex items-center gap-4">
-                                                                                        <div className="h-10 w-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
-                                                                                            <Search className="h-5 w-5" aria-hidden="true" />
-                                                                                        </div>
-                                                                                        <div>
-                                                                                            <h4 className="text-sm font-bold text-foreground tracking-tight">{asset.name}</h4>
-                                                                                            <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{asset.type} • {asset.region}</p>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 border border-emerald-500/20 font-black text-xs tabular-nums">
-                                                                                        {asset.fit}%
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <p className="text-[13px] text-muted-foreground/80 leading-relaxed mb-6 font-medium line-clamp-2 relative z-10">
-                                                                                    {asset.description}
-                                                                                </p>
-
-                                                                                <PharmaScorecard quality={asset.pharmaQuality} />
-
-                                                                                <div className="flex items-center gap-2 pt-4 border-t border-border mt-auto relative z-10 w-full">
-                                                                                    <button
-                                                                                        onClick={() => handleAnalystHandoff(asset.name)}
-                                                                                        disabled={agentState !== "IDLE"}
-                                                                                        className="flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-[transform,background-color,color] duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95"
-                                                                                    >
-                                                                                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                                                                                        {agentState === "VALIDATING_ANALYST" && selectedAsset === asset.name ? "Validating…" : "Ask Agent"}
-                                                                                    </button>
-                                                                                    <button
-                                                                                        onClick={() => handleBrokerHandoff(asset.name)}
-                                                                                        disabled={agentState !== "IDLE"}
-                                                                                        className={cn(
-                                                                                            "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 transition-all",
-                                                                                            asset.hasAccess
-                                                                                                ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200"
-                                                                                                : "bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20"
-                                                                                        )}
-                                                                                    >
-                                                                                        {agentState === "VALIDATING_BROKER" && selectedAsset === asset.name
-                                                                                            ? "Scanning…"
-                                                                                            : asset.hasAccess ? (
-                                                                                                <>
-                                                                                                    <ExternalLink className="h-3.5 w-3.5" />
-                                                                                                    Open Asset
-                                                                                                </>
-                                                                                            ) : (
-                                                                                                <>
-                                                                                                    <Key className="h-3.5 w-3.5" />
-                                                                                                    Request Access
-                                                                                                </>
-                                                                                            )}
-                                                                                    </button>
-                                                                                </div>
-                                                                            </motion.div>
+                                                                                asset={asset}
+                                                                                index={i}
+                                                                                agentState={agentState}
+                                                                                selectedAsset={selectedAsset}
+                                                                                onAnalystHandoff={handleAnalystHandoff}
+                                                                                onBrokerHandoff={handleBrokerHandoff}
+                                                                            />
                                                                         ))}
                                                                     </div>
                                                                 </motion.div>
@@ -658,7 +556,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                     className="h-full flex flex-col min-h-0"
                                                                 >
                                                                     <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
-                                                                        <span className="cursor-pointer hover:text-primary transition-colors" onClick={() => setView("results")}>Matches</span>
+                                                                        <button type="button" className="hover:text-primary transition-colors" onClick={() => setView("results")}>Matches</button>
                                                                         <ArrowRight className="h-3 w-3" />
                                                                         <span className="text-foreground">Analyst Sandbox</span>
                                                                     </div>
@@ -679,9 +577,9 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                     className="h-full flex flex-col min-h-0"
                                                                 >
                                                                     <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
-                                                                        <span className="cursor-pointer hover:text-primary transition-colors" onClick={() => setView("results")}>Matches</span>
+                                                                        <button type="button" className="hover:text-primary transition-colors" onClick={() => setView("results")}>Matches</button>
                                                                         <ArrowRight className="h-3 w-3" />
-                                                                        <span className="cursor-pointer hover:text-primary transition-colors" onClick={() => setView("preview")}>Sandbox</span>
+                                                                        <button type="button" className="hover:text-primary transition-colors" onClick={() => setView("preview")}>Sandbox</button>
                                                                         <ArrowRight className="h-3 w-3" />
                                                                         <span className="text-foreground">Policy Analysis</span>
                                                                     </div>
