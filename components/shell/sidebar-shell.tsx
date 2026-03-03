@@ -9,6 +9,11 @@ import { usePathname } from "next/navigation"
 export function SidebarShell({ children }: { children: React.ReactNode }) {
     const { isCollapsed, isMobile } = useSidebar()
     const pathname = usePathname()
+    const isJarvis = pathname.startsWith("/jarvis")
+
+    if (isJarvis) {
+        return <div className="min-h-screen bg-background overflow-hidden">{children}</div>
+    }
 
     return (
         <div className="min-h-screen bg-background relative">

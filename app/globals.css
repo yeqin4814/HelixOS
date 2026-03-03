@@ -48,46 +48,52 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
+  --background: #F1F5F9;
+  /* Slightly deeper base for cards to pop */
+  --foreground: #020617;
   --card: #FFFFFF;
   --card-foreground: #0F172A;
   --popover: #FFFFFF;
   --popover-foreground: #0F172A;
   --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9;
+  --secondary: #E2E8F0;
   --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --accent: #F1F5F9;
+  --muted: #E2E8F0;
+  --muted-foreground: #475569;
+  /* Darker muted text for legibility */
+  --accent: #E2E8F0;
   --accent-foreground: #0F172A;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
+  --border: #CBD5E1;
+  /* Sharper border for high resolution screens */
+  --input: #CBD5E1;
   --ring: #3B82F6;
 }
 
 .dark {
-  --background: #0F172A;
+  --background: #020617;
+  /* Slate 950 - Deepest Professional Base */
   --foreground: #F8FAFC;
-  --card: #1E293B;
+  --card: #0F172A;
+  /* Slate 900 */
   --card-foreground: #F8FAFC;
-  --popover: #1E293B;
+  --popover: #0F172A;
   --popover-foreground: #F8FAFC;
   --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
   --secondary: #1E293B;
-  --secondary-foreground: #F8FAFC;
+  --secondary-foreground: #F1F5F9;
   --muted: #1E293B;
   --muted-foreground: #94A3B8;
   --accent: #1E293B;
   --accent-foreground: #F8FAFC;
-  --destructive: #7F1D1D;
+  --destructive: #991B1B;
   --destructive-foreground: #F8FAFC;
   --border: #1E293B;
-  --input: #1E293B;
+  /* Slightly lighter than card for hierarchy */
+  --input: #0F172A;
   --ring: #3B82F6;
 }
 
@@ -99,6 +105,7 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
@@ -112,8 +119,10 @@
 
   .dark .glass {
     background-color: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Ultra-thin border */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px);
   }
 
   .glow-primary {
@@ -127,6 +136,15 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .focus-ring {
+    outline: none;
+    transition: box-shadow 0.2s ease-in-out;
+  }
+
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
   }
 
   /* Enterprise Dense Layout Utilities */

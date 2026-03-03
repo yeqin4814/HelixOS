@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-context"
 import { useSidebar } from "./sidebar-context"
 import { useRouter } from "next/navigation"
+import { ThemeToggle } from "./theme-toggle"
 
 export function Header() {
     const { isAdmin, isOperationsLead, setRole, user, logout, isLoading } = useAuth()
@@ -74,8 +75,9 @@ export function Header() {
             {/* Spacer */}
             <div className="flex-1 hidden md:block" />
 
-            {/* Actions */}
             <div className="flex items-center gap-2 md:gap-4">
+                <ThemeToggle />
+
                 <button
                     aria-label="View notifications"
                     className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl hover:bg-accent text-muted-foreground transition-colors relative"

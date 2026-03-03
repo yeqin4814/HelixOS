@@ -13,13 +13,13 @@ export function BusinessValueCard() {
     ]
 
     return (
-        <div className="group relative rounded-2xl glass p-6 transition-all hover:shadow-2xl hover:shadow-emerald-500/5 overflow-hidden h-full flex flex-col">
+        <div tabIndex={0} className="group relative rounded-2xl glass p-6 transition-all hover:shadow-2xl hover:shadow-emerald-500/5 overflow-hidden h-full flex flex-col focus-ring">
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
 
             <div className="flex items-center justify-between mb-8 relative">
                 <div>
                     <h3 className="font-heading font-extrabold text-sm uppercase tracking-[0.2em] text-muted-foreground/60">Business Impact</h3>
-                    <p className="text-[10px] font-bold text-muted-foreground/40 mt-0.5">Value Realization Index</p>
+                    <p className="text-[10px] font-bold text-muted-foreground/40 mt-0.5">Value Realization Index…</p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-emerald-500/5 text-emerald-600 border border-emerald-500/10 group-hover:bg-emerald-500 group-hover:text-white group-hover:glow-emerald transition-all">
                     <Star className="h-5 w-5" />

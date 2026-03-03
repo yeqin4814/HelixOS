@@ -1,77 +1,49 @@
 {
     "project": "HelixOS",
-    "branchName": "ralph/data-partnership-hub",
-    "description": "Data Partnership Hub - Strategic Management Command Center for Vendor Health and Partnership Readiness",
+    "branchName": "ralph/platform-hardening",
+    "description": "Platform Hardening - UX compliance, SOLID refactor, and build stability",
     "userStories": [
         {
             "id": "US-001",
-            "title": "Partnership Summary Dashboard",
-            "description": "As a Management user, I want a high-level summary of all active data partnerships so that I can identify at-risk vendors quickly.",
+            "title": "UX Audit Remediation",
+            "description": "As a user, I want a consistent and accessible UI so that the application feels premium and reliable.",
             "acceptanceCriteria": [
-                "Dashboard displays list of active vendors (minimum 3)",
-                "Aggregate Integrity Score per vendor is visible",
+                "All page headings follow a hierarchical structure (one H1 per page)",
+                "All ellipses (...) are replaced with typographic ellipses (…)",
+                "Interactive cards in Command Center have visible focus-visible rings",
                 "Typecheck passes",
                 "Verify in browser using dev-browser skill"
             ],
             "priority": 1,
-            "passes": true,
-            "notes": "Implemented in PartnershipHub.tsx"
+            "passes": false,
+            "notes": ""
         },
         {
             "id": "US-002",
-            "title": "Partnership Readiness Radar",
-            "description": "As a Management user, I want a radar chart visualizing partnership readiness across four pillars so that I can understand the nature of partnership friction.",
+            "title": "SOLID Refactor: Auth Decoupling",
+            "description": "As a developer, I want the security logic to be decoupled from the auth provider so that we can swap libraries or update roles without breaking the core system.",
             "acceptanceCriteria": [
-                "Radar chart visualizes Leadership, Business Match, Investment, and Openness",
-                "Chart is responsive and updates on vendor selection",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
+                "Create IAuthService interface in lib/api/types.ts",
+                "Implement AuthService class that wraps better-auth",
+                "Update lib/api/route-security.ts to use IAuthService via Dependency Inversion",
+                "Typecheck passes"
             ],
             "priority": 2,
-            "passes": true,
-            "notes": "Implemented in PartnershipRadar.tsx"
+            "passes": false,
+            "notes": ""
         },
         {
             "id": "US-003",
-            "title": "TA Data Needs & Capability Analysis",
-            "description": "As a Management user, I want to see a cross-mapping of TA data needs against current vendor capabilities so I can identify procurement gaps.",
+            "title": "Production Build Verification",
+            "description": "As an Operations Lead, I want to ensure the application builds successfully for production so that we can deploy with confidence.",
             "acceptanceCriteria": [
-                "View TA Data Wishlist for at least 2 TAs (e.g. Oncology, Immunology)",
-                "Identify capability needs (NLP, Multimodal, Tokenization)",
-                "Capability badges visible on vendor cards",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
-            ],
-            "priority": 3,
-            "passes": true,
-            "notes": "Added to PartnershipHub.tsx"
-        },
-        {
-            "id": "US-004",
-            "title": "Vendor Ecosystem Tracking",
-            "description": "As a Management user, I want to understand a vendor's partnership ecosystem to manage third-party risk.",
-            "acceptanceCriteria": [
-                "Ecosystem map or list of strategic partners visible per vendor",
-                "Ecosystem Reach/Synergy score displayed",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
-            ],
-            "priority": 4,
-            "passes": true,
-            "notes": "Implemented Ecosystem Insight panel"
-        },
-        {
-            "id": "US-005",
-            "title": "Agentic Advisory & Reviews",
-            "description": "As a Management user, I want agents to advise on partnership risks and trigger reviews.",
-            "acceptanceCriteria": [
-                "Advisory panel displays AI-driven recommendations",
-                "ScanLeadershipSentiment action integrated into registry",
+                "npm run build completes without errors",
+                "All critical paths are verified in the build output",
                 "Typecheck passes"
             ],
-            "priority": 5,
-            "passes": true,
-            "notes": "Implemented in semantic-actions.ts handlers"
+            "priority": 3,
+            "passes": false,
+            "notes": ""
         }
     ]
 }

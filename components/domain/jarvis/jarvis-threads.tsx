@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Send, Bot, User, Sparkles, Activity, AlertTriangle, CheckCircle2, X, BrainCircuit, Mic, ChevronDown } from "lucide-react"
+import { Send, Bot, User, Sparkles, Activity, AlertTriangle, CheckCircle2, X, BrainCircuit, Mic, ChevronDown, Zap, Database } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 // --- Mocked EASL Response for Demo ---

@@ -21,16 +21,16 @@ export default function CommandCenterPage() {
             </div>
 
             {/* Main Content Grid */}
-            <div className="grid gap-6 grid-cols-1 xl:grid-cols-7 text-slate-700">
+            <div className="grid gap-6 grid-cols-1 xl:grid-cols-7 text-foreground">
                 {/* Risk Heatmap (Left 4 cols) */}
                 <AnimatedSection
                     delay={0.1}
                     animation="fade-up"
-                    className="xl:col-span-4 h-[440px] rounded-3xl bg-white border border-slate-200 p-6 shadow-sm overflow-hidden"
+                    className="xl:col-span-4 h-[440px] rounded-3xl bg-card border border-border p-6 shadow-sm overflow-hidden"
                 >
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-heading font-black text-xs tracking-[0.2em] uppercase text-slate-400 italic text-wrap-balance">Risk Distribution Topology</h3>
-                        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[9px] font-black uppercase tracking-widest text-slate-600">
+                        <h3 className="font-heading font-black text-xs tracking-[0.2em] uppercase text-muted-foreground/60 italic text-wrap-balance">Risk Distribution Topology</h3>
+                        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted/40 border border-border text-[9px] font-black uppercase tracking-widest text-muted-foreground">
                             Visual Matrix
                         </div>
                     </div>
@@ -43,7 +43,7 @@ export default function CommandCenterPage() {
                 <AnimatedSection
                     delay={0.2}
                     animation="fade-left"
-                    className="xl:col-span-3 h-[440px] rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col overflow-hidden"
+                    className="xl:col-span-3 h-[440px] rounded-3xl bg-card border border-border p-6 shadow-sm flex flex-col overflow-hidden"
                 >
                     <UrgentActionsList />
                 </AnimatedSection>

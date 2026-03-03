@@ -52,10 +52,8 @@ export default function ScorecardPage() {
             <Tabs defaultValue="all" className="space-y-6">
                 <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between">
-                        <div>
-                            <h2 className="text-xl font-bold">Value Realization Tracker</h2>
-                            <p className="text-sm text-muted-foreground">Automated ROI signals and domain-specific impact.</p>
-                        </div>
+                        <h1 className="text-xl font-bold">Value Realization Tracker</h1>
+                        <p className="text-sm text-muted-foreground">Automated ROI signals and domain-specific impact.</p>
                         <TabsList>
                             <TabsTrigger value="all">Enterprise View</TabsTrigger>
                             <TabsTrigger value="domains">By Domain</TabsTrigger>
@@ -107,7 +105,7 @@ export default function ScorecardPage() {
                     <TabsContent value="domains" className="mt-0">
                         <div className="grid gap-4 md:grid-cols-3">
                             {ROI_DATA.map((domain) => (
-                                <div key={domain.label} className="group rounded-xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 transition-colors">
+                                <div key={domain.label} tabIndex={0} className="group rounded-xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 transition-colors focus-ring">
                                     <div className="flex items-center justify-between mb-4">
                                         <h3 className="font-bold text-lg">{domain.label}</h3>
                                         <Badge variant="outline" className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors">

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Slider } from "@/components/ui/slider"
-import { Clock, History, Play, Pause, ChevronLeft, ChevronRight, Zap } from "lucide-react"
+import { Clock, History, Play, Pause, ChevronLeft, ChevronRight, Zap, Activity, Binary } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function TimeDial() {
@@ -107,12 +107,4 @@ export function TimeDial() {
 
 function HistoryIcon({ className }: { className?: string }) {
     return <History className={className} />
-}
-
-function Activity({ className }: { className?: string }) {
-    return <Activity className={className} />
-}
-
-function Binary({ className }: { className?: string }) {
-    return <Binary className={className} />
 }

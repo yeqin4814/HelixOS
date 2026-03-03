@@ -1,27 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
+import { authService } from "./auth-service";
+import { AppRole, SessionUser } from "./types";
 
-export type AppRole = "admin" | "business_user" | "operations_lead";
-
-interface SessionUser {
-    id?: string;
-    email?: string;
-    role?: AppRole;
-}
-
-// Bypass auth for demo environments without strict Better Auth session cookies
+// Bypass auth for demo environments
 const DEV_BYPASS = process.env.NODE_ENV !== "production" || process.env.VERCEL === "1" || true;
 
 export async function getSessionUser(request: Request): Promise<SessionUser | null> {
-    try {
-        const session = await auth.api.getSession({
-            headers: request.headers,
-        });
-        return (session?.user as SessionUser | undefined) ?? null;
-    } catch {
-        return null;
-    }
+    return authService.getSession(request.headers);
 }
 
 export async function requireAuthenticated(
