@@ -49,7 +49,11 @@ export const evaluateAccessIntentTool = tool({
             3. Any mention of "Verification" or "Testing" for production assets should be ESCLATED.
             
             # Output Format (JSON):
-            { "status": "APPROVED" | "REJECTED" | "ESCALATED", "reasoning": ["point A", "point B"], "riskScore": 0-100 }
+            { 
+              "status": "APPROVED" | "REJECTED" | "ESCALATED", 
+              "reasoning": ["Concise point 1", "Concise point 2"], // Maximum 3 very short points
+              "riskScore": 0-100 
+            }
         `;
 
         try {

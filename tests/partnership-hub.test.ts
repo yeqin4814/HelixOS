@@ -55,7 +55,7 @@ test.describe('Partnership Hub Strategic Loop', () => {
 
         // 4. Verify TA Data Gaps
         console.log("[TEST] Verifying TA Data Gaps Panel...");
-        await expect(page.getByText('Therapeutic Area Data Gaps')).toBeVisible();
+        await expect(page.getByText('TA Alignment Gaps')).toBeVisible();
 
         console.log("[TEST] Partnership Hub Ralph Loop Verification Successful.");
     });

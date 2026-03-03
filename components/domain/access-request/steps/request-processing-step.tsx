@@ -15,16 +15,16 @@ export function RequestProcessingStep({ intent, onComplete }: RequestProcessingS
     useEffect(() => {
         const timer = setInterval(() => {
             setProgress((oldProgress) => {
-                const diff = Math.random() * 10
+                const diff = Math.random() * 20
                 if (oldProgress + diff >= 100) {
                     clearInterval(timer)
                     // Wait a moment at 100% before completing
-                    setTimeout(onComplete, 500)
+                    setTimeout(onComplete, 300)
                     return 100
                 }
                 return oldProgress + diff
             })
-        }, 150)
+        }, 80)
         return () => clearInterval(timer)
     }, [onComplete])
 

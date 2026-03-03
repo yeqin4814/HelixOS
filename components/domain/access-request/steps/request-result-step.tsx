@@ -91,39 +91,30 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
                     )}
                 </div>
 
-                <div className="w-full max-w-md space-y-4">
-                    {/* Extension Instruction */}
+                <div className="w-full max-w-md space-y-3">
+                    {/* Extension Instruction - Only show if approved and small */}
                     {status === "APPROVED" && (
-                        <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-xl p-4 text-left flex gap-3 text-sm">
-                            <Clock className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                            <div className="space-y-1">
-                                <span className="font-semibold text-blue-900 dark:text-blue-300 block">Need an extension?</span>
-                                <p className="text-blue-800 dark:text-blue-400 text-xs">
-                                    Access is automatically revoked on expiration. To extend, please submit a new request 7 days before expiration.
-                                </p>
-                            </div>
+                        <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-lg p-3 text-left flex gap-2 text-xs">
+                            <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                            <p className="text-blue-800 dark:text-blue-400">
+                                Access expires in {approvedDuration || "90 days"}. Submit renewal 7 days prior.
+                            </p>
                         </div>
                     )}
 
                     {justification && (
-                        <div className="bg-muted/30 border border-border rounded-xl p-4 text-left space-y-1">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                                Business Justification
-                            </span>
-                            <p className="text-sm text-foreground italic">
+                        <div className="bg-muted/20 border border-border rounded-lg p-3 text-left">
+                            <p className="text-xs text-foreground italic line-clamp-2">
                                 "{justification}"
                             </p>
                         </div>
                     )}
 
-                    <div className="bg-muted/30 border border-border rounded-xl p-4 text-left space-y-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                            AI Reasoning
-                        </span>
-                        <ul className="space-y-2">
+                    <div className="bg-muted/20 border border-border rounded-lg p-3 text-left space-y-1.5">
+                        <ul className="space-y-1">
                             {reasoning.map((r, i) => (
-                                <li key={i} className="text-sm flex gap-2 items-start text-foreground/80">
-                                    <span className={`${config.color} mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0`} />
+                                <li key={i} className="text-[13px] flex gap-2 items-start text-foreground/80 font-medium">
+                                    <span className={`${config.color} mt-1.5 h-1 w-1 rounded-full flex-shrink-0`} />
                                     {r}
                                 </li>
                             ))}

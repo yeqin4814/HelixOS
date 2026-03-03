@@ -10,6 +10,7 @@ import { useMarketplace } from "@/components/domain/marketplace/marketplace-cont
 import dynamic from "next/dynamic"
 import { useToast } from "@/components/ui/toast"
 
+import { DataEconomicsDashboard } from "@/components/domain/marketplace/data-economics-dashboard"
 import { SyntheticTwinPlayground } from "@/components/domain/marketplace/synthetic-twin-playground"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
@@ -122,6 +123,10 @@ export default function DatasetDetailPage() {
                         <Sparkles className="h-4 w-4 mr-2" />
                         Safe Preview Playground
                     </TabsTrigger>
+                    <TabsTrigger value="economics" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full px-6 text-sm font-semibold text-emerald-600 data-[state=inactive]:text-emerald-600/70 border-b-2 border-transparent">
+                        <Database className="h-4 w-4 mr-2" />
+                        Data Economics
+                    </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview" className="mt-0">
@@ -217,6 +222,10 @@ export default function DatasetDetailPage() {
 
                 <TabsContent value="synthetic" className="mt-0">
                     <SyntheticTwinPlayground datasetId={asset.id} isApproved={isApproved} />
+                </TabsContent>
+
+                <TabsContent value="economics" className="mt-6">
+                    <DataEconomicsDashboard datasetId={asset.id} isApproved={isApproved} />
                 </TabsContent>
             </Tabs>
         </div>
