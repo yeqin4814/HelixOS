@@ -76,7 +76,7 @@ export function ComplianceSentinel() {
             <div className="grid gap-3">
                 <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/50 flex flex-col gap-2 relative overflow-hidden group">
                     <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 leading-none">FDA Submission</span>
+                        <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 leading-none">Rhapsido® US Launch</span>
                         <Timer className="h-3 w-3 text-slate-600" />
                     </div>
                     <div className="text-xl font-black text-white tabular-nums">14:02:51:12</div>
