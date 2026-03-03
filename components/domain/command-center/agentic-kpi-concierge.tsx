@@ -92,7 +92,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
         <AnimatePresence>
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+                    className="fixed inset-0 z-[10000] flex items-center justify-center p-4 md:p-8"
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="kpi-concierge-title"
