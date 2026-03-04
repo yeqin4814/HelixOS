@@ -1,6 +1,5 @@
 "use client"
 
-import { Checkbox } from "@/components/ui/checkbox"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
@@ -26,6 +25,7 @@ export function FacetedFilter({ title, options, onFilterChange, activeValue }: F
                     <button
                         key={option.value}
                         onClick={() => onFilterChange?.(activeValue === option.value ? null : option.value)}
+                        aria-pressed={activeValue === option.value}
                         className={cn(
                             "flex w-full items-center justify-between group py-1 px-2 rounded-lg transition-all",
                             activeValue === option.value
@@ -40,7 +40,7 @@ export function FacetedFilter({ title, options, onFilterChange, activeValue }: F
                             )} />
                             <span className="text-xs">{option.label}</span>
                         </div>
-                        {option.count && (
+                        {option.count != null && (
                             <span className="text-[9px] font-mono bg-muted/50 px-1.5 py-0.5 rounded border border-border/50">
                                 {option.count}
                             </span>

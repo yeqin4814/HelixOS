@@ -262,12 +262,12 @@ export default function MarketplacePage() {
                 </motion.div>
 
                 <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8">
-                    <div className="h-20 w-20 flex-shrink-0 bg-white rounded-2xl shadow-xl flex items-center justify-center p-4 border border-slate-100">
+                    <div className="h-20 w-20 flex-shrink-0 bg-card rounded-2xl shadow-xl flex items-center justify-center p-4 border border-border">
                         <img src="https://www.snowflake.com/wp-content/uploads/2023/06/Snowflake_Logo.png" alt="Snowflake" className="w-full grayscale opacity-70" />
                     </div>
                     <div className="flex-1 text-center xl:text-left">
-                        <h3 className="text-xl font-heading font-bold text-slate-900 mb-1">Snowflake Data Connector</h3>
-                        <p className="text-sm text-slate-500 max-w-xl mx-auto xl:mx-0">
+                        <h3 className="text-xl font-heading font-bold text-foreground mb-1">Snowflake Data Connector</h3>
+                        <p className="text-sm text-muted-foreground max-w-xl mx-auto xl:mx-0">
                             Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
                         </p>
                     </div>

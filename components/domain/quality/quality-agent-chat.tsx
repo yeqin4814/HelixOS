@@ -11,10 +11,34 @@ import { ModelMessage as CoreMessage } from "ai"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ReasoningTrace } from "../semantic/ReasoningTrace"
+import type { QualityKPIs, ProcessGap } from "@/lib/agents/quality-agent"
+
+// --- Typed chat message (eliminates `as any` casts) ---
+
+interface CriticalIssue {
+    id: string
+    description: string
+    criticality: string
+    addressedBy: string
+    owner: string
+    impact: string
+}
+
+interface ToolCall {
+    toolName: string
+    args: Record<string, unknown>
+}
+
+interface ChatMessage {
+    role: "user" | "assistant"
+    content: string
+    data?: QualityKPIs | CriticalIssue[] | ProcessGap[]
+    state?: { toolCalls?: ToolCall[] }
+}
 
 // --- Helper Components for Tool Outputs ---
 
-function KPIView({ data }: { data: any }) {
+function KPIView({ data }: { data: QualityKPIs | undefined }) {
     if (!data) return null
     return (
         <div className="grid grid-cols-2 gap-2 mt-2">
@@ -30,7 +54,7 @@ function KPIView({ data }: { data: any }) {
     )
 }
 
-function IssuesList({ data }: { data: any[] }) {
+function IssuesList({ data }: { data: CriticalIssue[] | undefined }) {
     if (!data || data.length === 0) return <div className="text-sm text-muted-foreground">No issues found.</div>
     return (
         <div className="space-y-2 mt-2">
@@ -49,7 +73,7 @@ function IssuesList({ data }: { data: any[] }) {
     )
 }
 
-function ProcessGapsList({ data }: { data: any[] }) {
+function ProcessGapsList({ data }: { data: ProcessGap[] | undefined }) {
     if (!data || data.length === 0) return <div className="text-sm text-muted-foreground">No gaps identified.</div>
     return (
         <div className="space-y-2 mt-2">
@@ -71,7 +95,7 @@ function ProcessGapsList({ data }: { data: any[] }) {
 // --- Main Chat Component ---
 
 export function QualityAgentChat() {
-    const [messages, setMessages] = useState<CoreMessage[]>([
+    const [messages, setMessages] = useState<ChatMessage[]>([
         { role: "assistant", content: "Hello, I'm the Quality Agent. I can help monitoring KPIs, identifying process gaps, or triggering quality checks." }
     ])
     const [input, setInput] = useState("")
@@ -95,13 +119,13 @@ export function QualityAgentChat() {
         e?.preventDefault()
         if (!input.trim() || isLoading) return
 
-        const userMsg: CoreMessage = { role: "user", content: input }
+        const userMsg: ChatMessage = { role: "user", content: input }
         setMessages(prev => [...prev, userMsg])
         setInput("")
         setIsLoading(true)
 
         try {
-            const response = await chatWithQualityAgent([...messages, userMsg]) as any;
+            const response = await chatWithQualityAgent([...messages, userMsg as CoreMessage]);
 
             // Handle Tool Calls visualization (simplified)
             // In a streaming setup, we'd render partials. Here we just show the final result.
@@ -110,7 +134,7 @@ export function QualityAgentChat() {
             const newMessages = [...messages, userMsg]
 
             if (response.toolResults && response.toolResults.length > 0) {
-                response.toolResults.forEach((toolResult: any) => {
+                response.toolResults?.forEach((toolResult) => {
                     // We construct a 'fake' assistant message to hold the UI component for the tool result
                     // or we allow the final text response to summarize it. 
                     // Ideally, we'd have a message type that supports 'component' rendering.
@@ -125,20 +149,20 @@ export function QualityAgentChat() {
 
             setMessages(prev => [...prev, {
                 role: "assistant",
-                content: response.text,
-                state: response.state // Contains toolCalls from SemanticSubAgent
-            } as any])
+                content: response.text ?? "",
+                state: { toolCalls: response.toolCalls }
+            }])
 
             // If tools returned data, we could append a separate "data" message for rendering cards.
             // Let's hack it for MVP: check tool calls and append a "data visualization" message.
             if (response.toolResults && response.toolResults.length > 0) {
-                response.toolResults.forEach((tr: any) => {
+                response.toolResults.forEach((tr) => {
                     if (tr.toolName === 'getQualityKPIs') {
-                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:KPI", data: tr.result } as any])
+                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:KPI", data: tr.result as QualityKPIs }])
                     } else if (tr.toolName === 'getTopIssues') {
-                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:ISSUES", data: tr.result } as any])
+                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:ISSUES", data: tr.result as CriticalIssue[] }])
                     } else if (tr.toolName === 'getProcessGaps') {
-                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:GAPS", data: tr.result } as any])
+                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:GAPS", data: tr.result as ProcessGap[] }])
                     }
                 })
             }
@@ -201,14 +225,14 @@ export function QualityAgentChat() {
                                 }
 
                                 {/* Reasoning Trace */}
-                                {m.role === 'assistant' && (m as any).state?.toolCalls && (
-                                    <ReasoningTrace toolCalls={(m as any).state.toolCalls} />
+                                {m.role === 'assistant' && m.state?.toolCalls && (
+                                    <ReasoningTrace toolCalls={m.state.toolCalls} />
                                 )}
 
                                 {/* Handle Data Visualizations */}
-                                {m.content === "DATA_VIS:KPI" && <KPIView data={(m as any).data} />}
-                                {m.content === "DATA_VIS:ISSUES" && <IssuesList data={(m as any).data} />}
-                                {m.content === "DATA_VIS:GAPS" && <ProcessGapsList data={(m as any).data} />}
+                                {m.content === "DATA_VIS:KPI" && <KPIView data={m.data as QualityKPIs} />}
+                                {m.content === "DATA_VIS:ISSUES" && <IssuesList data={m.data as CriticalIssue[]} />}
+                                {m.content === "DATA_VIS:GAPS" && <ProcessGapsList data={m.data as ProcessGap[]} />}
                             </div>
 
                             {m.role === 'user' && (

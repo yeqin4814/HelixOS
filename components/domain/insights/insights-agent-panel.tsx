@@ -73,19 +73,19 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
     };
 
     return (
-        <div className="h-full flex flex-col bg-white">
+        <div className="h-full flex flex-col bg-card">
             {/* Header */}
-            <div className="p-4 border-b border-slate-100 bg-white">
+            <div className="p-4 border-b border-border bg-card">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-200">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
                         <Sparkles className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                        <h3 className="font-bold text-slate-900 leading-tight">Insight Concierge</h3>
-                        <p className="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Decision Support Agent</p>
+                        <h3 className="font-bold text-foreground leading-tight">Insight Concierge</h3>
+                        <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Decision Support Agent</p>
                     </div>
                     {selectedStencil && (
-                        <Button variant="ghost" size="icon" className="ml-auto h-8 w-8 text-slate-400" onClick={onReset}>
+                        <Button variant="ghost" size="icon" className="ml-auto h-8 w-8 text-muted-foreground" onClick={onReset}>
                             <Trash2 className="h-4 w-4" />
                         </Button>
                     )}
@@ -93,7 +93,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
             </div>
 
             {/* Chat Input */}
-            <div className="p-4 border-b border-slate-100 bg-slate-50/30">
+            <div className="p-4 border-b border-border bg-muted/30">
                 <div className="relative">
                     <input
                         type="text"
@@ -101,7 +101,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSend()}
                         placeholder="Refine your question or parameters…"
-                        className="w-full h-10 pl-4 pr-12 rounded-full border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-sm"
+                        className="w-full h-10 pl-4 pr-12 rounded-full border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-sm"
                     />
                     <Button
                         size="icon"
@@ -112,7 +112,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
                         <Send className="h-3.5 w-3.5 text-white" />
                     </Button>
                 </div>
-                <p className="text-[9px] text-slate-400 text-center mt-2 font-medium tracking-tight">
+                <p className="text-[9px] text-muted-foreground text-center mt-2 font-medium tracking-tight">
                     Stencil-Guided • Human-Verified • Governed Insights
                 </p>
             </div>

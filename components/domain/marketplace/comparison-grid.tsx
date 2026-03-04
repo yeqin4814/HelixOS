@@ -1,5 +1,7 @@
 "use client"
 
+import React from "react"
+
 import { useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -30,7 +32,7 @@ export interface ComparisonMetric {
 
 export interface ComparisonCategory {
     name: string
-    icon: any // Allowing any for the Lucide component specifically to avoid complex prop drilling types
+    icon: React.ComponentType<{ className?: string }>
     fields: ComparisonMetric[]
 }
 
@@ -85,11 +87,13 @@ const BadgeRenderer = ({ value, fieldKey }: MetricRendererProps & { fieldKey: st
     </span>
 )
 
-const RENDERERS: Record<MetricType, React.ComponentType<any>> = {
-    score: ScoreRenderer as any,
-    text: TextRenderer as any,
-    badge: BadgeRenderer as any,
-    custom: TextRenderer as any
+type AnyRendererProps = MetricRendererProps & { fieldKey?: string }
+
+const RENDERERS: Record<MetricType, React.ComponentType<AnyRendererProps>> = {
+    score: ScoreRenderer,
+    text: TextRenderer,
+    badge: BadgeRenderer,
+    custom: TextRenderer
 }
 
 // --- Sub-components (SRP) ---
@@ -235,12 +239,12 @@ export function ComparisonGrid({ sources: initialSources, useCase, categories }:
                                     const Renderer = RENDERERS[field.type] || TextRenderer
 
                                     // Extract value logic
-                                    let rawValue: any
+                                    let rawValue: string | number | string[]
                                     if (field.type === "score") {
                                         const scoreObj = source.scores.find(s => s.useCase === useCase) || source.scores[0]
-                                        rawValue = scoreObj[field.key as keyof typeof scoreObj]
+                                        rawValue = scoreObj[field.key as keyof typeof scoreObj] as number
                                     } else {
-                                        rawValue = (source as any)[field.key]
+                                        rawValue = (source as Record<string, string | number | string[]>)[field.key]
                                     }
 
                                     return (

@@ -13,14 +13,14 @@ import { InsightCard } from "./insight-card";
 export function InsightsHero() {
     return (
         <div className="text-center space-y-4 mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-4">
                 <Sparkles className="h-3.5 w-3.5" />
                 Insights Decision Board
             </div>
-            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight lg:text-4xl">
+            <h1 className="text-3xl font-extrabold text-foreground tracking-tight lg:text-4xl">
                 Democratize RWD Intelligence
             </h1>
-            <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Generate actionable business logic through pre-validated templates.
                 Bridging the gap between raw data and commercial decisions.
             </p>
@@ -40,12 +40,12 @@ export function ZoneCanvas({ zones, activeZone, onSelectZone }: ZoneCanvasProps)
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                    <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
                         Functional Decision Zones
                     </h2>
-                    <p className="text-xs text-slate-500">Select a zone to explore specialized analytical stencils</p>
+                    <p className="text-xs text-muted-foreground">Select a zone to explore specialized analytical stencils</p>
                 </div>
-                <Button variant="outline" size="sm" className="h-8 border-slate-200 text-xs font-bold text-slate-600 gap-1.5 shadow-sm" onClick={() => showToast({ title: "View All Stencils", description: "Opening full stencil directory...", type: "info" })}>
+                <Button variant="outline" size="sm" className="h-8 border-border text-xs font-bold text-muted-foreground gap-1.5 shadow-sm" onClick={() => showToast({ title: "View All Stencils", description: "Opening full stencil directory...", type: "info" })}>
                     <LayoutGrid className="h-3.5 w-3.5" />
                     View All Stencils
                 </Button>
@@ -83,11 +83,11 @@ export function StencilExplorer({ stencils, activeZone, selectedStencilId, onSel
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
                     Featured Stencils: {activeZone}
                 </h2>
-                <Badge variant="secondary" className="bg-slate-100 text-slate-500 border-none font-bold">
+                <Badge variant="secondary" className="bg-muted text-muted-foreground border-none font-bold">
                     {filteredStencils.length} Available
                 </Badge>
             </div>
@@ -115,7 +115,7 @@ export function RecentDecisions({ results }: RecentDecisionsProps) {
     return (
         <div className="space-y-6 pb-8">
             <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
                     Recent Decisions
                 </h2>
                 <Button variant="link" className="text-emerald-600 font-bold text-xs p-0 h-auto" onClick={() => showToast({ title: "Decision Log", description: "Navigating to historical decisions...", type: "info" })}>

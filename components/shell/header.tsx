@@ -117,12 +117,13 @@ export function Header() {
                     {isMenuOpen && (
                         <>
                             <div className="fixed inset-0 z-40 bg-black/5 overscroll-behavior-contain" onClick={() => setIsMenuOpen(false)} />
-                            <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover/90 backdrop-blur-xl p-1.5 shadow-2xl z-[9999] animate-in fade-in zoom-in-95 duration-200 overscroll-behavior-contain">
+                            <div role="menu" aria-label="Switch persona" className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover/90 backdrop-blur-xl p-1.5 shadow-2xl z-[9999] animate-in fade-in zoom-in-95 duration-200 overscroll-behavior-contain">
                                 <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
                                     Switch Persona
                                 </div>
 
                                 <button
+                                    role="menuitem"
                                     data-testid="role-option-admin"
                                     onClick={() => toggleRole("admin")}
                                     className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
@@ -133,6 +134,7 @@ export function Header() {
                                 </button>
 
                                 <button
+                                    role="menuitem"
                                     data-testid="role-option-operations"
                                     onClick={() => toggleRole("operations_lead")}
                                     className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
@@ -143,6 +145,7 @@ export function Header() {
                                 </button>
 
                                 <button
+                                    role="menuitem"
                                     data-testid="role-option-business"
                                     onClick={() => toggleRole("business_user")}
                                     className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"

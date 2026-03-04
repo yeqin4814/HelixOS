@@ -1,4 +1,4 @@
-import { createClient } from "@libsql/client"
+import { createClient, type InValue } from "@libsql/client"
 import path from "path"
 // better-sqlite3 is imported dynamically in createDatabase to avoid Vercel build errors
 
@@ -9,21 +9,36 @@ import path from "path"
 
 const isProd = process.env.NODE_ENV === "production" || process.env.TURSO_DATABASE_URL
 
+// Generic result shapes
+interface ExecuteResult {
+    changes?: number
+    lastInsertRowid?: number | bigint
+    rows?: Row[]
+}
+
+type Row = Record<string, unknown>
+
 // Interface for our unified DB wrapper
 interface IDatabase {
-    execute(sql: string, args?: any[]): Promise<any>
-    query(sql: string, args?: any[]): Promise<any[]>
-    batch(records: { sql: string, args?: any[] }[]): Promise<any>
+    execute(sql: string, args?: unknown[]): Promise<ExecuteResult>
+    query(sql: string, args?: unknown[]): Promise<Row[]>
+    batch(records: { sql: string, args?: unknown[] }[]): Promise<ExecuteResult[]>
+}
+
+// Minimal shape for the better-sqlite3 instance (avoids `any` on private field)
+interface BetterSqlite3Instance {
+    prepare(sql: string): { run(...args: unknown[]): ExecuteResult; all(...args: unknown[]): Row[] }
+    pragma(pragma: string): unknown
 }
 
 class LocalDB implements IDatabase {
-    private db: any
+    private db: BetterSqlite3Instance
 
     constructor() {
         // Use eval('require') to hide the native dependency from the Next.js/Vercel bundler
         const Database = eval('require')("better-sqlite3")
         // Use a global variable to preserve the connection across hot reloads in development
-        const globalForDb = global as unknown as { db: any }
+        const globalForDb = global as unknown as { db: BetterSqlite3Instance }
 
         const dbPath = path.join(process.cwd(), "helix.db")
         console.log(`[DB] Opening local database at: ${dbPath}`)
@@ -32,18 +47,18 @@ class LocalDB implements IDatabase {
         if (process.env.NODE_ENV !== "production") globalForDb.db = this.db
     }
 
-    async execute(sql: string, args: any[] = []): Promise<any> {
+    async execute(sql: string, args: unknown[] = []): Promise<ExecuteResult> {
         const stmt = this.db.prepare(sql)
         return stmt.run(...args)
     }
 
-    async query(sql: string, args: any[] = []): Promise<any[]> {
+    async query(sql: string, args: unknown[] = []): Promise<Row[]> {
         const stmt = this.db.prepare(sql)
         return stmt.all(...args)
     }
 
-    async batch(records: { sql: string, args?: any[] }[]): Promise<any> {
-        const results = []
+    async batch(records: { sql: string, args?: unknown[] }[]): Promise<ExecuteResult[]> {
+        const results: ExecuteResult[] = []
         for (const record of records) {
             results.push(await this.execute(record.sql, record.args))
         }
@@ -62,30 +77,30 @@ class RemoteDB implements IDatabase {
         })
     }
 
-    async execute(sql: string, args: any[] = []): Promise<any> {
-        return this.client.execute({ sql, args })
+    async execute(sql: string, args: InValue[] = []): Promise<ExecuteResult> {
+        return this.client.execute({ sql, args }) as Promise<ExecuteResult>
     }
 
-    async query(sql: string, args: any[] = []): Promise<any[]> {
+    async query(sql: string, args: InValue[] = []): Promise<Row[]> {
         const result = await this.client.execute({ sql, args })
-        return result.rows
+        return result.rows as unknown as Row[]
     }
 
-    async batch(records: { sql: string, args?: any[] }[]): Promise<any> {
-        return this.client.batch(records as any)
+    async batch(records: { sql: string, args?: InValue[] }[]): Promise<ExecuteResult[]> {
+        return this.client.batch(records) as unknown as Promise<ExecuteResult[]>
     }
 }
 
 class MockDB implements IDatabase {
-    async execute(sql: string, args: any[] = []): Promise<any> {
+    async execute(sql: string, args: unknown[] = []): Promise<ExecuteResult> {
         console.warn("MOCK DB EXECUTE: Database not configured.")
         return { rows: [] }
     }
-    async query(sql: string, args: any[] = []): Promise<any[]> {
+    async query(sql: string, args: unknown[] = []): Promise<Row[]> {
         console.warn("MOCK DB QUERY: Database not configured.")
         return []
     }
-    async batch(records: { sql: string, args?: any[] }[]): Promise<any> {
+    async batch(records: { sql: string, args?: unknown[] }[]): Promise<ExecuteResult[]> {
         console.warn("MOCK DB BATCH: Database not configured.")
         return []
     }

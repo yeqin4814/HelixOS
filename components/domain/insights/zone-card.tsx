@@ -38,12 +38,12 @@ export function ZoneCard({
     };
 
     return (
-        <div className={`group relative rounded-xl border-2 border-dashed border-slate-200 bg-white p-6 transition-all cursor-pointer ${colorClasses[color]}`}>
+        <div className={`group relative rounded-xl border-2 border-dashed border-border bg-card p-6 transition-all cursor-pointer ${colorClasses[color]}`}>
             <div className={`h-12 w-12 rounded-xl flex items-center justify-center mb-4 ${iconBgClasses[color]}`}>
                 <Icon className={`h-6 w-6 ${textClasses[color]}`} />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">{title}</h3>
-            <p className="text-sm text-slate-500 line-clamp-2 leading-relaxed">{description}</p>
+            <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
+            <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{description}</p>
             <div className="absolute inset-x-0 bottom-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${iconBgClasses[color]} ${textClasses[color]}`}>
                     <Sparkles className="h-3 w-3" /> Explore Stencils

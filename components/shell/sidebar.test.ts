@@ -2,18 +2,16 @@
 import { describe, it, expect } from 'vitest'
 import { LayoutDashboard, Store, ShieldCheck, Activity, BrainCircuit, FlaskConical } from "lucide-react"
 
-// We are planning to extract this logic, so we write the test assuming the function exists
-// This follows the "Write the test for the code you wish you had" TDD principle
 import { filterNavigation, NavigationItem } from './sidebar-logic'
 
 describe('Sidebar Navigation Logic', () => {
     const navigation: NavigationItem[] = [
-        { name: "Command Center", href: "/command-center", icon: LayoutDashboard, restricted: true },
-        { name: "Policy Center", href: "/policies", icon: ShieldCheck, restricted: true },
-        { name: "Quality Center", href: "/quality", icon: Activity, restricted: true },
-        { name: "AI Registry", href: "/ai-registry", icon: BrainCircuit, restricted: false, businessOrder: 3 },
-        { name: "Marketplace", href: "/marketplace", icon: Store, restricted: false, businessOrder: 1 },
-        { name: "Evidence Center", href: "/evidence-center", icon: FlaskConical, restricted: false, businessOnly: true, businessOrder: 2 },
+        { name: "Command Center", href: "/command-center", icon: LayoutDashboard, hiddenFrom: ["business_user", "operations_lead"] },
+        { name: "Policy Center", href: "/policies", icon: ShieldCheck, hiddenFrom: ["business_user", "operations_lead"] },
+        { name: "Quality Center", href: "/quality", icon: Activity, hiddenFrom: ["business_user"] },
+        { name: "AI Registry", href: "/ai-registry", icon: BrainCircuit, sortOrder: { business_user: 3 } },
+        { name: "Marketplace", href: "/marketplace", icon: Store, sortOrder: { business_user: 1 } },
+        { name: "Evidence Center", href: "/evidence-center", icon: FlaskConical, visibleTo: ["business_user"], sortOrder: { business_user: 2 } },
     ]
 
     it('returns management items for Admin user (excludes businessOnly)', () => {

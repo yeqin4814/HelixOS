@@ -127,9 +127,9 @@ export default function EvidenceCenterPage() {
     }
 
     return (
-        <div className="flex h-full bg-slate-50 overflow-hidden text-slate-900 font-sans">
+        <div className="flex h-full bg-background overflow-hidden text-foreground font-sans">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
-                <DialogContent className="w-[92vw] max-w-5xl border-slate-200 bg-slate-50 p-6 sm:p-8">
+                <DialogContent className="w-[92vw] max-w-5xl border-border bg-background p-6 sm:p-8">
                     <DialogTitle className="sr-only">Select Research Objective</DialogTitle>
                     <DialogDescription className="sr-only">
                         Choose a focus for the Evidence Center workbench: General, Regulator, Payer, or HCP.
@@ -141,7 +141,7 @@ export default function EvidenceCenterPage() {
             <Dialog open={activeWorkflowElement !== null} onOpenChange={(open) => {
                 if (!open) setActiveWorkflowElement(null)
             }}>
-                <DialogContent className="w-[94vw] max-w-4xl border-slate-200 bg-slate-50 p-6 sm:p-8">
+                <DialogContent className="w-[94vw] max-w-4xl border-border bg-background p-6 sm:p-8">
                     <DialogTitle className="sr-only">
                         {activeWorkflowElement ? `${activeWorkflowElement} Study Design Workflow` : "Study Design Workflow"}
                     </DialogTitle>
@@ -164,12 +164,12 @@ export default function EvidenceCenterPage() {
             </Dialog>
 
             {/* Left Sidebar - Navigation / Context */}
-            <div className="w-64 border-r border-slate-200 bg-white flex flex-col shadow-sm">
+            <div className="w-64 border-r border-border bg-card flex flex-col shadow-sm">
                 <div className="p-6 space-y-8">
                     <div className="space-y-2">
                         <div className="flex items-center gap-2">
                             <Rocket className="h-3.5 w-3.5 text-indigo-600" />
-                            <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                            <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
                                 {config.label} Focus
                             </h2>
                             <Button
@@ -178,21 +178,21 @@ export default function EvidenceCenterPage() {
                                 size="icon"
                                 data-testid="switch-focus-button"
                                 onClick={() => setIsFocusModalOpen(true)}
-                                className="h-5 w-5 text-slate-400 hover:text-indigo-600"
+                                className="h-5 w-5 text-muted-foreground hover:text-indigo-600"
                                 title="Switch focus"
                             >
                                 <Repeat className="h-3.5 w-3.5" />
                                 <span className="sr-only">Switch focus</span>
                             </Button>
                         </div>
-                        <p className="text-xs font-bold text-slate-900 tracking-tight">Active Strategic Objective</p>
+                        <p className="text-xs font-bold text-foreground tracking-tight">Active Strategic Objective</p>
                     </div>
 
                     <nav className="space-y-1">
                         <button
                             data-testid="tab-canvas"
                             onClick={() => setActiveTab("canvas")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "canvas" ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" : "text-slate-500 hover:text-indigo-600 hover:bg-slate-50"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "canvas" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shadow-sm border border-indigo-500/20" : "text-muted-foreground hover:text-indigo-600 hover:bg-muted"}`}
                         >
                             <Target className="h-4 w-4" />
                             Study Canvas
@@ -200,7 +200,7 @@ export default function EvidenceCenterPage() {
                         <button
                             data-testid="tab-sandbox"
                             onClick={() => setActiveTab("sandbox")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "sandbox" ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" : "text-slate-500 hover:text-indigo-600 hover:bg-slate-50"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "sandbox" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shadow-sm border border-indigo-500/20" : "text-muted-foreground hover:text-indigo-600 hover:bg-muted"}`}
                         >
                             <Database className="h-4 w-4" />
                             Data Sandbox
@@ -208,7 +208,7 @@ export default function EvidenceCenterPage() {
                         <button
                             data-testid="tab-templates"
                             onClick={() => setActiveTab("templates")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "templates" ? "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100" : "text-slate-500 hover:text-indigo-600 hover:bg-slate-50"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "templates" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shadow-sm border border-indigo-500/20" : "text-muted-foreground hover:text-indigo-600 hover:bg-muted"}`}
                         >
                             <FileTextIcon className="h-4 w-4" />
                             Protocol Library
@@ -216,7 +216,7 @@ export default function EvidenceCenterPage() {
                         <button
                             data-testid="tab-gaps"
                             onClick={() => setActiveTab("gaps")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "gaps" ? "bg-amber-50 text-amber-700 shadow-sm border border-amber-100" : "text-slate-500 hover:text-amber-600 hover:bg-slate-50"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "gaps" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-sm border border-amber-500/20" : "text-muted-foreground hover:text-amber-600 hover:bg-muted"}`}
                         >
                             <Layers className="h-4 w-4" />
                             Evidence Gap Hub
@@ -224,29 +224,29 @@ export default function EvidenceCenterPage() {
                         <button
                             data-testid="tab-causal"
                             onClick={() => setActiveTab("causal")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "causal" ? "bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-100" : "text-slate-500 hover:text-emerald-600 hover:bg-slate-50"}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "causal" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-sm border border-emerald-500/20" : "text-muted-foreground hover:text-emerald-600 hover:bg-muted"}`}
                         >
                             <Binary className="h-4 w-4" />
                             Causal Inference
                         </button>
                     </nav>
 
-                    <div className="space-y-4 pt-4 border-t border-slate-100">
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Collaborating Agents</h3>
+                    <div className="space-y-4 pt-4 border-t border-border">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Collaborating Agents</h3>
                         <div className="space-y-2">
                             {(config?.type === 'regulator'
                                 ? [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Biostatistics" }]
                                 : [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Research" }]
                             ).map((agent) => (
                                 <div key={agent.name} className="flex items-center gap-3 group">
-                                    <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500 group-hover:border-indigo-300 transition-colors font-mono">
+                                    <div className="w-8 h-8 rounded-lg bg-muted border border-border flex items-center justify-center text-[10px] font-bold text-muted-foreground group-hover:border-indigo-300 transition-colors font-mono">
                                         {agent.name[0]}
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-bold text-slate-700">{agent.name}</p>
+                                        <p className="text-[10px] font-bold text-foreground">{agent.name}</p>
                                         <div className="flex items-center gap-1">
                                             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                            <span className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Ready</span>
+                                            <span className="text-[8px] font-black text-muted-foreground uppercase tracking-tighter">Ready</span>
                                         </div>
                                     </div>
                                 </div>
@@ -254,11 +254,11 @@ export default function EvidenceCenterPage() {
                         </div>
                     </div>
 
-                    <div className="space-y-4 pt-4 border-t border-slate-100">
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Live Pool</h3>
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                            <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Total N-Count</div>
-                            <div className="text-lg font-black text-slate-900 tracking-tighter">35,502</div>
+                    <div className="space-y-4 pt-4 border-t border-border">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Live Pool</h3>
+                        <div className="p-3 rounded-xl bg-muted/50 border border-border space-y-1">
+                            <div className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Total N-Count</div>
+                            <div className="text-lg font-black text-foreground tracking-tighter">35,502</div>
                             <div className="flex items-center gap-1">
                                 <Activity className="h-2 w-2 text-emerald-500" />
                                 <span className="text-[7px] font-bold text-emerald-600 uppercase">Streaming Certified</span>
@@ -267,11 +267,11 @@ export default function EvidenceCenterPage() {
                     </div>
                 </div>
 
-                <div className="mt-auto p-4 border-t border-slate-100 bg-slate-50/50" />
+                <div className="mt-auto p-4 border-t border-border bg-muted/30" />
             </div>
 
             {/* Main Area */}
-            <div className="flex-1 flex flex-col relative bg-white">
+            <div className="flex-1 flex flex-col relative bg-background">
                 <main className="flex-1 overflow-auto p-8 lg:p-12">
                     <div className="max-w-6xl mx-auto h-full">
                         {activeTab === "canvas" && (
@@ -283,15 +283,15 @@ export default function EvidenceCenterPage() {
                                                 stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
                                                     stakeholderMode === 'hcp'
                                                         ? "bg-violet-100 text-violet-700 border border-violet-200"
-                                                        : "bg-slate-100 text-slate-700 border border-slate-200"
+                                                        : "bg-muted text-muted-foreground border border-border"
                                         )}>
                                             {config.objectiveTitle}
                                         </div>
                                     </div>
-                                    <h1 className="text-4xl font-black text-slate-900 tracking-tighter">
-                                        Research Design <span className="text-slate-300">Canvas</span>
+                                    <h1 className="text-4xl font-black text-foreground tracking-tighter">
+                                        Research Design <span className="text-muted-foreground/40">Canvas</span>
                                     </h1>
-                                    <p className="text-slate-500 text-sm max-w-2xl leading-relaxed">
+                                    <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed">
                                         {stakeholderMode === 'regulator'
                                             ? "Target Trial Emulation (TTE) workflow enabled. Mapping real-world data to a hypothetical trial protocol for causal inference."
                                             : stakeholderMode === 'payer'
@@ -303,26 +303,26 @@ export default function EvidenceCenterPage() {
                                 </div>
 
                                 <div className="pt-2 pb-6">
-                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">E2E Lifecycle Tracking</h2>
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-4">E2E Lifecycle Tracking</h2>
                                     <div className="flex gap-2">
                                         <div className="flex-1 rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-center">
                                             <div className="text-[8px] font-black uppercase text-indigo-500 mb-1">Phase 1</div>
                                             <div className="text-[10px] md:text-xs font-bold text-indigo-700">Protocol Design</div>
                                         </div>
-                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-slate-300" /></div>
-                                        <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center opacity-50">
-                                            <div className="text-[8px] font-black uppercase text-slate-500 mb-1">Phase 2</div>
-                                            <div className="text-[10px] md:text-xs font-bold text-slate-700">Data Feasibility</div>
+                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-muted-foreground/40" /></div>
+                                        <div className="flex-1 rounded-xl bg-muted/50 border border-border p-3 text-center opacity-50">
+                                            <div className="text-[8px] font-black uppercase text-muted-foreground mb-1">Phase 2</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-foreground">Data Feasibility</div>
                                         </div>
-                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-slate-300" /></div>
-                                        <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center opacity-50">
-                                            <div className="text-[8px] font-black uppercase text-slate-500 mb-1">Phase 3</div>
-                                            <div className="text-[10px] md:text-xs font-bold text-slate-700">Analytics</div>
+                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-muted-foreground/40" /></div>
+                                        <div className="flex-1 rounded-xl bg-muted/50 border border-border p-3 text-center opacity-50">
+                                            <div className="text-[8px] font-black uppercase text-muted-foreground mb-1">Phase 3</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-foreground">Analytics</div>
                                         </div>
-                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-slate-300" /></div>
-                                        <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center opacity-50">
-                                            <div className="text-[8px] font-black uppercase text-slate-500 mb-1">Phase 4</div>
-                                            <div className="text-[10px] md:text-xs font-bold text-slate-700">Communication</div>
+                                        <div className="w-4 flex items-center justify-center opacity-50"><Target className="h-3 w-3 text-muted-foreground/40" /></div>
+                                        <div className="flex-1 rounded-xl bg-muted/50 border border-border p-3 text-center opacity-50">
+                                            <div className="text-[8px] font-black uppercase text-muted-foreground mb-1">Phase 4</div>
+                                            <div className="text-[10px] md:text-xs font-bold text-foreground">Communication</div>
                                         </div>
                                     </div>
                                 </div>
@@ -379,7 +379,7 @@ export default function EvidenceCenterPage() {
                                 </div>
 
                                 <div className="pt-12 space-y-4">
-                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Recent Evidence Generation</h2>
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Recent Evidence Generation</h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <StudyCard title="GLP-1 Comparative Effectiveness" status="active" phase="Analysis" updated="2h ago" standards={["OMOP"]} />
                                         <StudyCard title="Synthea: Prediabetes Comorbidity RWE" status="active" phase="EASL Logic Applied" updated="Just now" standards={["OMOP", "FHIR"]} />
@@ -443,7 +443,7 @@ export default function EvidenceCenterPage() {
                                                                             e.stopPropagation();
                                                                             router.push('/command-center?tab=mission-control');
                                                                         }}
-                                                                        className="text-[8px] font-bold text-slate-400 font-mono hover:text-indigo-500"
+                                                                        className="text-[8px] font-bold text-muted-foreground font-mono hover:text-indigo-500"
                                                                     >
                                                                         model-synthea-prediabetes
                                                                     </span>
@@ -477,16 +477,16 @@ export default function EvidenceCenterPage() {
                                                 </div>
 
                                                 {queryResult ? (
-                                                    <div className="p-4 bg-white/50 rounded-xl border border-indigo-100 space-y-3">
+                                                    <div className="p-4 bg-card/50 rounded-xl border border-indigo-500/20 space-y-3">
                                                         <div className="flex justify-between items-center">
-                                                            <span className="text-[10px] font-bold text-slate-400 uppercase">Target Cohort</span>
+                                                            <span className="text-[10px] font-bold text-muted-foreground uppercase">Target Cohort</span>
                                                             <span className="text-sm font-black text-indigo-600">{queryResult.count} Patients</span>
                                                         </div>
                                                         <div className="flex justify-between items-center">
-                                                            <span className="text-[10px] font-bold text-slate-400 uppercase">Avg Condition Density</span>
+                                                            <span className="text-[10px] font-bold text-muted-foreground uppercase">Avg Condition Density</span>
                                                             <span className="text-sm font-black text-indigo-600">{queryResult.avg.toFixed(1)} / Pat</span>
                                                         </div>
-                                                        <div className="pt-2 border-t border-indigo-100 flex items-center gap-2">
+                                                        <div className="pt-2 border-t border-indigo-500/20 flex items-center gap-2">
                                                             <ShieldCheck className="h-3 w-3 text-emerald-500" />
                                                             <span className="text-[9px] font-bold text-emerald-600 uppercase">Logic Verified via EASL</span>
                                                         </div>
@@ -521,8 +521,8 @@ export default function EvidenceCenterPage() {
                                                     </Button>
                                                 )}
 
-                                                <p className="text-[10px] text-slate-500 leading-relaxed italic">
-                                                    Execution utilizes the <span className="font-mono bg-indigo-100 text-indigo-700 px-1 rounded">model-synthea-prediabetes</span> logic codified in the Governance layer.
+                                                <p className="text-[10px] text-muted-foreground leading-relaxed italic">
+                                                    Execution utilizes the <span className="font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-1 rounded">model-synthea-prediabetes</span> logic codified in the Governance layer.
                                                 </p>
                                             </div>
                                         ) : (
@@ -574,16 +574,16 @@ export default function EvidenceCenterPage() {
                         {activeTab === "gaps" && (
                             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                                 <div className="space-y-2">
-                                    <h1 className="text-3xl font-black tracking-tight text-slate-900">Evidence <span className="text-amber-500">Gap Hub</span></h1>
-                                    <p className="text-slate-500 text-sm italic">Autonomous identification of data scarcity and population under-representation across prioritized RWE objectives.</p>
+                                    <h1 className="text-3xl font-black tracking-tight text-foreground">Evidence <span className="text-amber-500">Gap Hub</span></h1>
+                                    <p className="text-muted-foreground text-sm italic">Autonomous identification of data scarcity and population under-representation across prioritized RWE objectives.</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     <div className="md:col-span-2 space-y-6">
-                                        <div className="p-1 rounded-2xl bg-slate-100/50 flex gap-1">
-                                            <button className="flex-1 py-1.5 px-3 rounded-xl bg-white text-[10px] font-black uppercase tracking-widest text-slate-900 shadow-sm border border-slate-200">Systemic Gaps</button>
-                                            <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-700">Population Bias</button>
-                                            <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-700">Missing Biomarkers</button>
+                                        <div className="p-1 rounded-2xl bg-muted/50 flex gap-1">
+                                            <button className="flex-1 py-1.5 px-3 rounded-xl bg-card text-[10px] font-black uppercase tracking-widest text-foreground shadow-sm border border-border">Systemic Gaps</button>
+                                            <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground">Population Bias</button>
+                                            <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground">Missing Biomarkers</button>
                                         </div>
 
                                         <div className="space-y-3">
@@ -592,19 +592,19 @@ export default function EvidenceCenterPage() {
                                                 { title: "Sample Attrition: Taiwan Regional", severity: "Med", domain: "Demographics", impact: "Reduced power for sub-national analysis." },
                                                 { title: "Missing Comorbidity Baseline", severity: "High", domain: "Clinical", impact: "Prevents PSM balance on cardiovascular risk." }
                                             ].map((gap, i) => (
-                                                <div key={i} className="p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-300 transition-colors cursor-pointer group shadow-sm">
+                                                <div key={i} className="p-4 rounded-xl border border-border bg-card hover:border-amber-300 transition-colors cursor-pointer group shadow-sm">
                                                     <div className="flex justify-between items-start mb-2">
                                                         <div className="flex items-center gap-2">
                                                             <div className={cn("px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-tighter",
                                                                 gap.severity === "High" ? "bg-red-50 text-red-600 border border-red-100" : "bg-amber-50 text-amber-600 border border-amber-100")}>
                                                                 {gap.severity} Severity
                                                             </div>
-                                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{gap.domain}</span>
+                                                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{gap.domain}</span>
                                                         </div>
-                                                        <span className="text-[10px] font-mono text-slate-300">#GAP-{(102 + i).toString()}</span>
+                                                        <span className="text-[10px] font-mono text-muted-foreground/40">#GAP-{(102 + i).toString()}</span>
                                                     </div>
-                                                    <h3 className="font-black text-slate-900 mb-1 group-hover:text-amber-600 transition-colors uppercase tracking-tight">{gap.title}</h3>
-                                                    <p className="text-xs text-slate-500 italic leading-relaxed">{gap.impact}</p>
+                                                    <h3 className="font-black text-foreground mb-1 group-hover:text-amber-600 transition-colors uppercase tracking-tight">{gap.title}</h3>
+                                                    <p className="text-xs text-muted-foreground italic leading-relaxed">{gap.impact}</p>
                                                 </div>
                                             ))}
                                         </div>
@@ -613,7 +613,7 @@ export default function EvidenceCenterPage() {
                                     <div className="space-y-6">
                                         <div className="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-4">
                                             <h3 className="text-[10px] font-black uppercase tracking-widest text-amber-600">Gap Intensity Map</h3>
-                                            <div className="h-40 bg-white/50 rounded-xl border border-amber-100 flex flex-col items-center justify-center gap-2 p-4">
+                                            <div className="h-40 bg-card/50 rounded-xl border border-amber-500/20 flex flex-col items-center justify-center gap-2 p-4">
                                                 <div className="w-full flex justify-between items-center text-[10px] font-bold text-amber-800 uppercase">
                                                     <span>Data Reliability</span>
                                                     <span>82%</span>
@@ -637,7 +637,7 @@ export default function EvidenceCenterPage() {
                                         <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-4 shadow-xl">
                                             <div className="flex items-center gap-2">
                                                 <ShieldCheck className="h-4 w-4 text-indigo-400" />
-                                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 italic">Policy-Anchored remediation</span>
+                                                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground italic">Policy-Anchored remediation</span>
                                             </div>
                                             <h4 className="text-sm font-black tracking-tight leading-tight">Apply Part 11 remediation to missing Taiwan demographics?</h4>
                                             <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-widest py-6 h-auto">
@@ -652,16 +652,16 @@ export default function EvidenceCenterPage() {
                         {activeTab === "causal" && (
                             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                                 <div className="space-y-2">
-                                    <h1 className="text-3xl font-black tracking-tight text-slate-900">Causal Inference <span className="text-emerald-500">Engine</span></h1>
-                                    <p className="text-slate-500 text-sm italic">Target Trial Emulation (TTE) results utilizing Doubly Robust Estimators for Real-World Evidence (RWE).</p>
+                                    <h1 className="text-3xl font-black tracking-tight text-foreground">Causal Inference <span className="text-emerald-500">Engine</span></h1>
+                                    <p className="text-muted-foreground text-sm italic">Target Trial Emulation (TTE) results utilizing Doubly Robust Estimators for Real-World Evidence (RWE).</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                                     <div className="lg:col-span-2 space-y-6">
                                         {/* Hazard Ratio Plot UI */}
-                                        <div className="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm relative overflow-hidden group">
+                                        <div className="p-8 rounded-3xl border border-border bg-card shadow-sm relative overflow-hidden group">
                                             <div className="flex justify-between items-center mb-8">
-                                                <h3 className="text-[12px] font-black uppercase tracking-widest text-slate-400">Treatment Effect: Hazard Ratio (OS)</h3>
+                                                <h3 className="text-[12px] font-black uppercase tracking-widest text-muted-foreground">Treatment Effect: Hazard Ratio (OS)</h3>
                                                 <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 rounded-full border border-emerald-100">
                                                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                                                     <span className="text-[10px] font-black text-emerald-700 uppercase tracking-widest">Doubly Robust</span>
@@ -670,18 +670,18 @@ export default function EvidenceCenterPage() {
 
                                             <div className="relative h-48 flex items-center justify-center">
                                                 <div className="absolute inset-0 flex items-center">
-                                                    <div className="w-full h-px border-t border-dashed border-slate-200" />
+                                                    <div className="w-full h-px border-t border-dashed border-border" />
                                                 </div>
-                                                <div className="absolute left-[33.33%] h-full w-px border-l border-slate-100" />
-                                                <div className="absolute left-[50%] h-full w-[2px] bg-slate-400 opacity-20" /> {/* Line of Null Effect: 1.0 */}
+                                                <div className="absolute left-[33.33%] h-full w-px border-l border-border/50" />
+                                                <div className="absolute left-[50%] h-full w-[2px] bg-muted-foreground opacity-20" /> {/* Line of Null Effect: 1.0 */}
 
                                                 {/* The Forest Plot Representation */}
                                                 <div className="relative flex items-center">
                                                     <div className="w-48 h-[2px] bg-emerald-500" />
-                                                    <div className="absolute left-1/2 -ml-3 w-6 h-6 rounded-lg bg-emerald-600 shadow-lg border-4 border-white transform hover:scale-125 transition-transform cursor-crosshair" />
+                                                    <div className="absolute left-1/2 -ml-3 w-6 h-6 rounded-lg bg-emerald-600 shadow-lg border-4 border-background transform hover:scale-125 transition-transform cursor-crosshair" />
                                                 </div>
 
-                                                <div className="absolute bottom-0 w-full flex justify-between text-[10px] font-black font-mono text-slate-400 pt-4">
+                                                <div className="absolute bottom-0 w-full flex justify-between text-[10px] font-black font-mono text-muted-foreground pt-4">
                                                     <span>0.25</span>
                                                     <span>0.50</span>
                                                     <span>0.72 (HR)</span>
@@ -690,18 +690,18 @@ export default function EvidenceCenterPage() {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-8 flex justify-around border-t border-slate-50 pt-6">
+                                            <div className="mt-8 flex justify-around border-t border-border/50 pt-6">
                                                 <div className="text-center">
-                                                    <div className="text-xs font-black text-slate-900">0.72</div>
-                                                    <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Hazard Ratio</div>
+                                                    <div className="text-xs font-black text-foreground">0.72</div>
+                                                    <div className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Hazard Ratio</div>
                                                 </div>
                                                 <div className="text-center">
-                                                    <div className="text-xs font-black text-slate-900">[0.65, 0.81]</div>
-                                                    <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">95% Confidence Interval</div>
+                                                    <div className="text-xs font-black text-foreground">[0.65, 0.81]</div>
+                                                    <div className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">95% Confidence Interval</div>
                                                 </div>
                                                 <div className="text-center">
-                                                    <div className="text-xs font-black text-slate-900">&lt; 0.001</div>
-                                                    <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">P-Value</div>
+                                                    <div className="text-xs font-black text-foreground">&lt; 0.001</div>
+                                                    <div className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">P-Value</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -712,31 +712,31 @@ export default function EvidenceCenterPage() {
                                                 <div className="text-3xl font-black tracking-tighter">0.984</div>
                                                 <p className="text-[10px] text-emerald-300 italic mt-2">Post-PSM/IPTW weights indicate excellent covariate overlap across groups.</p>
                                             </div>
-                                            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                                                <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Attrition Summary</div>
+                                            <div className="p-6 rounded-2xl bg-card border border-border shadow-sm">
+                                                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">Attrition Summary</div>
                                                 <div className="flex items-end gap-2">
-                                                    <span className="text-3xl font-black text-slate-900 tracking-tighter">2,402</span>
+                                                    <span className="text-3xl font-black text-foreground tracking-tighter">2,402</span>
                                                     <span className="text-xs font-bold text-red-500 mb-1">-12%</span>
                                                 </div>
-                                                <p className="text-[10px] text-slate-500 italic mt-2">Excluded due to lack of overlap or missing baseline covariates.</p>
+                                                <p className="text-[10px] text-muted-foreground italic mt-2">Excluded due to lack of overlap or missing baseline covariates.</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div className="space-y-6">
-                                        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-4 group">
+                                        <div className="p-6 rounded-2xl border border-border bg-card space-y-4 group">
                                             <div className="flex items-center gap-2">
                                                 <Activity className="h-4 w-4 text-amber-500" />
-                                                <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Balance Matrix (SMD)</h3>
+                                                <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Balance Matrix (SMD)</h3>
                                             </div>
                                             <div className="space-y-3">
                                                 {['Age', 'Packs/Year', 'Baseline BMI', 'Comorbidity Score'].map((feature, i) => (
                                                     <div key={i} className="space-y-1">
                                                         <div className="flex justify-between items-center text-[10px] font-bold">
-                                                            <span className="text-slate-700">{feature}</span>
+                                                            <span className="text-foreground">{feature}</span>
                                                             <span className="text-emerald-600">SMD &lt; 0.1</span>
                                                         </div>
-                                                        <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+                                                        <div className="w-full h-1 bg-muted rounded-full overflow-hidden">
                                                             <div className="h-full bg-emerald-500" style={{ width: `${90 + (i * 2)}%` }} />
                                                         </div>
                                                     </div>
@@ -788,15 +788,15 @@ export default function EvidenceCenterPage() {
             </div>
 
             {/* AI Chat Sidebar */}
-            <div className="w-80 border-l border-slate-200 bg-slate-50 flex flex-col shadow-sm">
-                <div className="p-4 border-b border-slate-200 bg-white">
+            <div className="w-80 border-l border-border bg-card flex flex-col shadow-sm">
+                <div className="p-4 border-b border-border bg-card">
                     <div className="flex items-center gap-3">
                         <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center">
                             <Sparkles className="h-5 w-5 text-white" />
                         </div>
                         <div>
-                            <h3 className="font-bold text-[10px] uppercase tracking-wider text-slate-400">Strategic Agent</h3>
-                            <p className="text-sm font-black text-slate-900 tracking-tight">Helix Co-Pilot</p>
+                            <h3 className="font-bold text-[10px] uppercase tracking-wider text-muted-foreground">Strategic Agent</h3>
+                            <p className="text-sm font-black text-foreground tracking-tight">Helix Co-Pilot</p>
                         </div>
                     </div>
                 </div>
@@ -806,7 +806,7 @@ export default function EvidenceCenterPage() {
                         <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                             <div className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm shadow-sm ${msg.role === "user"
                                 ? "bg-indigo-600 text-white rounded-tr-sm"
-                                : "bg-white border border-slate-200 rounded-tl-sm text-slate-600"
+                                : "bg-card border border-border rounded-tl-sm text-muted-foreground"
                                 }`}>
                                 <p data-testid="ai-message" className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
                             </div>
@@ -814,7 +814,7 @@ export default function EvidenceCenterPage() {
                     ))}
                 </div>
 
-                <div className="p-4 border-t border-slate-200 bg-white">
+                <div className="p-4 border-t border-border bg-card">
                     <div className="relative">
                         <input
                             type="text"
@@ -822,7 +822,7 @@ export default function EvidenceCenterPage() {
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSend()}
                             placeholder="Ask Research Co-Pilot…"
-                            className="w-full h-11 pl-4 pr-12 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                            className="w-full h-11 pl-4 pr-12 rounded-xl border border-border bg-muted/30 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                         />
                         <Button
                             size="icon"

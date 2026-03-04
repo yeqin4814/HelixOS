@@ -77,7 +77,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
 
     return (
         <AuthContext.Provider value={{
-            role: currentRole as any,
+            role: currentRole,
             isAdmin,
             isBusinessUser,
             isOperationsLead,

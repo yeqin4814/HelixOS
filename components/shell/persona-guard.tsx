@@ -63,6 +63,18 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
     }
 }
 
+/**
+ * Declarative authorization map (OCP).
+ * Maps requiredRole → set of UserRoles that are authorized.
+ * To add a new role, extend this map — no control-flow changes needed.
+ */
+const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, readonly UserRole[]> = {
+    admin: ["admin"],
+    operations_lead: ["operations_lead", "admin"],
+    business_user: ["business_user"],
+    any: ["admin", "business_user", "operations_lead"],
+}
+
 export function PersonaGuard({ children, requiredRole = "admin", blockOperationsLead = false }: PersonaGuardProps) {
     const { isAdmin, isOperationsLead, role, isLoading } = useAuth()
 
@@ -75,11 +87,8 @@ export function PersonaGuard({ children, requiredRole = "admin", blockOperations
         )
     }
 
-    let authorized = false
-    if (requiredRole === "admin") authorized = isAdmin
-    else if (requiredRole === "operations_lead") authorized = isOperationsLead || isAdmin
-    else if (requiredRole === "any") authorized = true
-    else authorized = role === requiredRole
+    const allowedRoles = AUTHORIZATION_MAP[requiredRole] ?? []
+    let authorized = allowedRoles.includes(role)
 
     if (blockOperationsLead && isOperationsLead) {
         authorized = false

@@ -61,6 +61,7 @@ export function RequestsTab() {
                                             variant="ghost"
                                             className="h-8 w-8 p-0 text-destructive hover:text-destructive/90 hover:bg-destructive/10"
                                             onClick={() => rejectRequest(req.id)}
+                                            aria-label="Reject Request"
                                             title="Reject Request"
                                         >
                                             <XCircle className="h-4 w-4" />
@@ -70,6 +71,7 @@ export function RequestsTab() {
                                             variant="ghost"
                                             className="h-8 w-8 p-0 text-amber-600 hover:text-amber-700 hover:bg-amber-50"
                                             onClick={() => escalateRequest(req.id, "Escalated by management")}
+                                            aria-label="Escalate to Incident"
                                             title="Escalate to Incident"
                                         >
                                             <AlertTriangle className="h-4 w-4" />
@@ -79,6 +81,7 @@ export function RequestsTab() {
                                             variant="ghost"
                                             className="h-8 w-8 p-0 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                                             onClick={() => approveAsset(req.assetId)}
+                                            aria-label="Approve Request"
                                             title="Approve Request"
                                         >
                                             <CheckCircle2 className="h-4 w-4" />

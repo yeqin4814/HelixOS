@@ -1,50 +1,79 @@
 
 import { LucideIcon } from "lucide-react"
 
-export interface NavigationItem {
+/** Roles recognised by the navigation system */
+export type NavRole = "admin" | "business_user" | "operations_lead"
+
+/**
+ * BaseNavItem — core fields every nav link needs (ISP).
+ */
+export interface BaseNavItem {
     name: string
     href: string
     icon: LucideIcon
-    restricted: boolean      // If true, hidden from business users
-    adminOnly?: boolean      // If true, strictly Governance/Admin only
-    businessOnly?: boolean   // If true, hidden from management/ops
-    businessOrder?: number   // Sort order for business users
-    operationsOnly?: boolean // If true, only visible to operations lead
-    operationsOrder?: number // Sort order for ops users
-    hideFromOps?: boolean    // If true, hidden from operations lead
 }
 
-export function filterNavigation(items: NavigationItem[], isBusinessUser: boolean, isOperationsLead: boolean = false, showOperationsForAdmin: boolean = false): NavigationItem[] {
-    const isAdmin = !isBusinessUser && !isOperationsLead
+/**
+ * NavigationItem — extends BaseNavItem with declarative
+ * role-visibility arrays (OCP-friendly, replaces boolean flags).
+ *
+ * • visibleTo — if set, ONLY these roles see the item.
+ * • hiddenFrom — if set, these roles are denied (everyone else sees it).
+ *
+ * When BOTH are set, visibleTo takes priority.
+ * When NEITHER is set, the item is visible to all.
+ *
+ * sortOrder — optional per-role ordering overrides.
+ */
+export interface NavigationItem extends BaseNavItem {
+    visibleTo?: NavRole[]
+    hiddenFrom?: NavRole[]
+    sortOrder?: Partial<Record<NavRole, number>>
+}
 
-    const filtered = items.filter(item => {
-        // Business users: strictly confined to business areas. Hide restricted, operationsOnly, or management-specific items.
-        if (isBusinessUser && (item.restricted || item.operationsOnly || item.adminOnly)) return false
+// ---- Compatibility helpers (drop after full migration) ----
 
-        // Operations Leads: Provide access to their specific tools + general platform modules like Marketplace.
-        if (isOperationsLead) {
-            if (item.businessOnly || item.adminOnly || item.hideFromOps) return false
-            // Note: We allow them to see restricted items if they are operationsOnly OR if we want them to see high-level governance.
-            return true
-        }
+function resolveRole(isBusinessUser: boolean, isOperationsLead: boolean): NavRole {
+    if (isBusinessUser) return "business_user"
+    if (isOperationsLead) return "operations_lead"
+    return "admin"
+}
 
-        // Management (Admins): Access to everything except strictly business-only consumer tools.
-        if (isAdmin) {
-            if (item.businessOnly) return false
-            if (item.operationsOnly && !showOperationsForAdmin) return false
-            return true
-        }
+function isVisibleFor(item: NavigationItem, role: NavRole, showOperationsForAdmin: boolean): boolean {
+    // Explicit allowlist takes priority
+    if (item.visibleTo && item.visibleTo.length > 0) {
+        if (item.visibleTo.includes(role)) return true
+        // Admin can optionally see operations items
+        if (role === "admin" && showOperationsForAdmin && item.visibleTo.includes("operations_lead")) return true
+        return false
+    }
 
-        return true
+    // Explicit denylist
+    if (item.hiddenFrom && item.hiddenFrom.length > 0) {
+        if (item.hiddenFrom.includes(role)) return false
+    }
+
+    return true
+}
+
+/**
+ * filterNavigation — pure function that returns only the items
+ * visible for the resolved role, sorted by that role's sortOrder.
+ */
+export function filterNavigation(
+    items: NavigationItem[],
+    isBusinessUser: boolean,
+    isOperationsLead: boolean = false,
+    showOperationsForAdmin: boolean = false,
+): NavigationItem[] {
+    const role = resolveRole(isBusinessUser, isOperationsLead)
+
+    const filtered = items.filter(item => isVisibleFor(item, role, showOperationsForAdmin))
+
+    // Sort by role-specific order (defaults to 99 = end)
+    return filtered.sort((a, b) => {
+        const orderA = a.sortOrder?.[role] ?? 99
+        const orderB = b.sortOrder?.[role] ?? 99
+        return orderA - orderB
     })
-
-    // Sort by role-specific order if applicable
-    if (isBusinessUser) {
-        return filtered.sort((a, b) => (a.businessOrder ?? 99) - (b.businessOrder ?? 99))
-    }
-    if (isOperationsLead) {
-        return filtered.sort((a, b) => (a.operationsOrder ?? 99) - (b.operationsOrder ?? 99))
-    }
-
-    return filtered
 }

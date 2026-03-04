@@ -55,9 +55,9 @@ export default function InsightsPage() {
     if (validationError) {
         return (
             <div className="flex items-center justify-center h-full bg-slate-50">
-                <div className="p-8 bg-white border border-red-200 rounded-lg shadow-sm text-center">
-                    <h2 className="text-xl font-bold text-slate-900 mb-2">Service Temporarily Unavailable</h2>
-                    <p className="text-slate-600 mb-6">{validationError}</p>
+                <div className="p-8 bg-card border border-destructive/20 rounded-lg shadow-sm text-center">
+                    <h2 className="text-xl font-bold text-foreground mb-2">Service Temporarily Unavailable</h2>
+                    <p className="text-muted-foreground mb-6">{validationError}</p>
                     <button
                         onClick={() => window.location.reload()}
                         className="px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 transition-colors"
@@ -70,7 +70,7 @@ export default function InsightsPage() {
     }
 
     return (
-        <div className="flex h-full bg-slate-50/30 overflow-hidden">
+        <div className="flex h-full bg-background overflow-hidden">
             {/* Main Canvas Area */}
             <div className="flex-1 overflow-auto">
                 <div className="max-w-6xl mx-auto p-8 space-y-12">
@@ -94,7 +94,7 @@ export default function InsightsPage() {
             </div>
 
             {/* AI Concierge Sidebar */}
-            <div className="w-96 border-l border-slate-200 bg-white flex flex-col flex-shrink-0 shadow-[0_0_40px_-15px_rgba(0,0,0,0.1)]">
+            <div className="w-96 border-l border-border bg-card flex flex-col flex-shrink-0 shadow-[0_0_40px_-15px_rgba(0,0,0,0.1)]">
                 <InsightsAgentPanel
                     selectedStencil={selectedStencil}
                     onReset={() => setSelectedStencil(null)}
