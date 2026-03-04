@@ -11,17 +11,17 @@ export default function ObservabilityPage() {
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900">
+                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-slate-100">
                         <ActivitySquare className="h-8 w-8 text-indigo-500" />
                         Data Observability Engine
                     </h1>
-                    <p className="text-slate-500 mt-2 font-medium">Continuous data health monitoring, alert thresholds, and automated cleansing queues.</p>
+                    <p className="text-slate-500 dark:text-slate-400 dark:text-slate-500 mt-2 font-medium">Continuous data health monitoring, alert thresholds, and automated cleansing queues.</p>
                 </div>
 
                 {/* Rollup Metrics */}
                 <div className="flex gap-4">
-                    <div className="bg-rose-50 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600">
+                    <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600 dark:text-rose-400">
                             <ActivitySquare className="h-5 w-5" />
                         </div>
                         <div>
@@ -39,7 +39,7 @@ export default function ObservabilityPage() {
                         <MetricStream />
                     </div>
                 </div>
-                <div className="flex flex-col gap-6 overflow-hidden pl-2 border-l border-slate-200 h-full">
+                <div className="flex flex-col gap-6 overflow-hidden pl-2 border-l border-slate-200 dark:border-slate-700 h-full">
                     <div className="flex-1 overflow-hidden min-h-0">
                         <HealthScorecard />
                     </div>

@@ -70,8 +70,8 @@ WHERE standard_deviation IS NULL;
                         {step === 0 ? <Loader2 className="h-4 w-4 text-amber-500 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
                         <div>
                             <span className="text-amber-500 font-bold">[1/3] ANALYZING REPOSITORY</span>
-                            <div className="text-slate-500">Scanning dbt blocks & snowflake schemas for \`{asset}\`...</div>
-                            {step === 0 && <div className="text-slate-600 animate-pulse mt-1">Connecting to Github REST API...</div>}
+                            <div className="text-slate-500 dark:text-slate-400 dark:text-slate-500">Scanning dbt blocks & snowflake schemas for \`{asset}\`...</div>
+                            {step === 0 && <div className="text-slate-600 dark:text-slate-400 dark:text-slate-500 animate-pulse mt-1">Connecting to Github REST API...</div>}
                         </div>
                     </motion.div>
 
@@ -81,7 +81,7 @@ WHERE standard_deviation IS NULL;
                             {step === 1 ? <Loader2 className="h-4 w-4 text-primary animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
                             <div className="flex-1">
                                 <span className="text-primary font-bold">[2/3] SYNTHESIZING SQL PATCH</span>
-                                <div className="text-slate-500">Generating constraint validation & median imputation logic...</div>
+                                <div className="text-slate-500 dark:text-slate-400 dark:text-slate-500">Generating constraint validation & median imputation logic...</div>
                                 {step >= 2 && (
                                     <div className="mt-3 p-3 bg-slate-900 border border-slate-800 rounded-lg text-[10px] text-emerald-400 overflow-x-auto">
                                         <pre>{patchCode}</pre>
@@ -97,7 +97,7 @@ WHERE standard_deviation IS NULL;
                             {step === 2 ? <Loader2 className="h-4 w-4 text-fuchsia-500 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
                             <div>
                                 <span className="text-fuchsia-500 font-bold">[3/3] COMMITTING TO REPOSITORY</span>
-                                <div className="text-slate-500">Opening Pull Request against main branch...</div>
+                                <div className="text-slate-500 dark:text-slate-400 dark:text-slate-500">Opening Pull Request against main branch...</div>
                             </div>
                         </motion.div>
                     )}
@@ -108,8 +108,8 @@ WHERE standard_deviation IS NULL;
                     <div className="flex items-center gap-2">
                         {step === 3 ? (
                             <>
-                                <GitPullRequest className="h-4 w-4 text-emerald-600" />
-                                <span className="text-xs font-bold text-emerald-600 pr-2">PR #124 Created Automatically</span>
+                                <GitPullRequest className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 pr-2">PR #124 Created Automatically</span>
                             </>
                         ) : (
                             <>

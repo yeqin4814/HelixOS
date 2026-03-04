@@ -36,27 +36,27 @@ const MOCK_PROFILE = {
 
 export default function ProfilingReportPage() {
     return (
-        <div className="h-full w-full bg-slate-50 dark:bg-slate-950 overflow-y-auto flex flex-col">
+        <div className="h-full w-full bg-slate-50 dark:bg-slate-800/50 dark:bg-slate-950 overflow-y-auto flex flex-col">
             {/* Header */}
-            <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center shadow-sm z-10">
+            <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 dark:border-slate-800 px-6 py-4 flex justify-between items-center shadow-sm z-10">
                 <div className="flex items-center gap-4">
                     <Link href="/quality/fit-assessment">
-                        <Button variant="ghost" size="icon" className="text-slate-500 hover:text-slate-800 dark:hover:text-white">
+                        <Button variant="ghost" size="icon" className="text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-800 dark:text-slate-200 dark:hover:text-white">
                             <ChevronLeft className="h-5 w-5" />
                         </Button>
                     </Link>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h1 className="text-xl font-bold text-slate-800 dark:text-white">Data Profiling Report</h1>
+                            <h1 className="text-xl font-bold text-slate-800 dark:text-slate-200 dark:text-white">Data Profiling Report</h1>
                             <Badge variant={MOCK_PROFILE.qualityScore > 80 ? "default" : "destructive"} className="ml-2">
                                 Score: {MOCK_PROFILE.qualityScore}/100
                             </Badge>
                         </div>
-                        <p className="text-sm text-slate-500 font-mono mt-0.5">{MOCK_PROFILE.tableName} • {MOCK_PROFILE.rowCount.toLocaleString()} Rows</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500 font-mono mt-0.5">{MOCK_PROFILE.tableName} • {MOCK_PROFILE.rowCount.toLocaleString()} Rows</p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-slate-600">
+                    <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-slate-600 dark:text-slate-400 dark:text-slate-500">
                         <Share2 className="h-4 w-4" />
                         Share
                     </Button>
@@ -72,9 +72,9 @@ export default function ProfilingReportPage() {
                 {/* 1. Sentinel Alerts Bar */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {MOCK_PROFILE.alerts.map((alert) => (
-                        <div key={alert.id} className={`p-4 rounded-lg border flex gap-3 ${alert.type === 'CRITICAL' ? 'bg-red-50 border-red-200 text-red-900 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200' :
-                            alert.type === 'WARNING' ? 'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-900/20 dark:border-amber-800 dark:text-amber-200' :
-                                'bg-blue-50 border-blue-200 text-blue-900 dark:bg-blue-900/20 dark:border-blue-800 dark:text-blue-200'
+                        <div key={alert.id} className={`p-4 rounded-lg border flex gap-3 ${alert.type === 'CRITICAL' ? 'bg-red-50 dark:bg-red-950/30 border-red-200 text-red-900 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200' :
+                            alert.type === 'WARNING' ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/50 text-amber-900 dark:bg-amber-900/20 dark:border-amber-800 dark:text-amber-200' :
+                                'bg-blue-50 dark:bg-blue-950/30 border-blue-200 text-blue-900 dark:bg-blue-900/20 dark:border-blue-800 dark:text-blue-200'
                             }`}>
                             <div className="mt-0.5">
                                 {alert.type === 'CRITICAL' && <ShieldAlert className="h-5 w-5" />}
@@ -91,13 +91,13 @@ export default function ProfilingReportPage() {
 
                 {/* 2. Column Analysis Grid */}
                 <div>
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200 dark:text-white mb-4 flex items-center gap-2">
                         <Database className="h-5 w-5 text-indigo-500" />
                         Column Analysis
                     </h3>
-                    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 shadow-sm overflow-hidden">
                         <table className="w-full text-sm text-left">
-                            <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase text-xs font-semibold">
+                            <thead className="bg-slate-50 dark:bg-slate-800/50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-700 dark:border-slate-800 text-slate-500 dark:text-slate-400 dark:text-slate-500 uppercase text-xs font-semibold">
                                 <tr>
                                     <th className="px-6 py-3">Column Name</th>
                                     <th className="px-6 py-3">Type</th>
@@ -108,18 +108,18 @@ export default function ProfilingReportPage() {
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                 {MOCK_PROFILE.columns.map((col) => (
-                                    <tr key={col.name} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                                        <td className="px-6 py-4 font-medium text-slate-700 dark:text-slate-200 font-mono">{col.name}</td>
-                                        <td className="px-6 py-4 text-slate-500">{col.type}</td>
+                                    <tr key={col.name} className="hover:bg-slate-50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <td className="px-6 py-4 font-medium text-slate-700 dark:text-slate-300 dark:text-slate-200 font-mono">{col.name}</td>
+                                        <td className="px-6 py-4 text-slate-500 dark:text-slate-400 dark:text-slate-500">{col.type}</td>
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-2">
-                                                <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                <div className="w-16 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                                     <div className={`h-full ${col.nullRate > 5 ? 'bg-red-500' : 'bg-emerald-500'}`} style={{ width: `${Math.min(col.nullRate, 100)}%` }}></div>
                                                 </div>
                                                 <span className={`${col.nullRate > 5 ? 'text-red-600 font-bold' : 'text-slate-500'}`}>{col.nullRate}%</span>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 text-slate-500">{col.uniqueScore}%</td>
+                                        <td className="px-6 py-4 text-slate-500 dark:text-slate-400 dark:text-slate-500">{col.uniqueScore}%</td>
                                         <td className="px-6 py-4">
                                             {col.phi ? (
                                                 <Badge variant="destructive" className="flex w-fit items-center gap-1">
@@ -127,7 +127,7 @@ export default function ProfilingReportPage() {
                                                     {col.risk}
                                                 </Badge>
                                             ) : (
-                                                <Badge variant="outline" className="border-emerald-200 text-emerald-600 bg-emerald-50 dark:bg-emerald-900/10 dark:border-emerald-800 dark:text-emerald-400">
+                                                <Badge variant="outline" className="border-emerald-200 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 dark:bg-emerald-900/10 dark:border-emerald-800 dark:text-emerald-400">
                                                     <CheckCircle className="h-3 w-3 mr-1" />
                                                     Safe
                                                 </Badge>
@@ -142,14 +142,14 @@ export default function ProfilingReportPage() {
 
                 {/* 3. Sample Data Preview */}
                 <div>
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200 dark:text-white mb-4 flex items-center gap-2">
                         <Search className="h-5 w-5 text-indigo-500" />
                         Sample Data (First 5 Rows)
                     </h3>
-                    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 shadow-sm overflow-hidden">
                         <ScrollArea className="w-full whitespace-nowrap">
                             <table className="w-full text-sm text-left">
-                                <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase text-xs font-semibold">
+                                <thead className="bg-slate-50 dark:bg-slate-800/50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-700 dark:border-slate-800 text-slate-500 dark:text-slate-400 dark:text-slate-500 uppercase text-xs font-semibold">
                                     <tr>
                                         {MOCK_PROFILE.columns.map(c => (
                                             <th key={c.name} className="px-6 py-3">{c.name}</th>
@@ -158,14 +158,14 @@ export default function ProfilingReportPage() {
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {MOCK_PROFILE.sampleData.map((row: any, i) => (
-                                        <tr key={i} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                            <td className="px-6 py-3 font-mono text-slate-600 dark:text-slate-400">{row.id}</td>
-                                            <td className="px-6 py-3 text-indigo-600 font-medium">{row.pat}</td>
-                                            <td className={`px-6 py-3 ${!row.dx ? 'bg-red-50 text-red-600 font-bold' : 'text-slate-600'}`}>{row.dx || 'NULL'}</td>
-                                            <td className="px-6 py-3 text-slate-600 dark:text-slate-400">{row.proc || 'NULL'}</td>
-                                            <td className="px-6 py-3 text-slate-600 dark:text-slate-400">{row.date}</td>
-                                            <td className="px-6 py-3 text-slate-600 font-mono">${row.amt.toFixed(2)}</td>
-                                            <td className="px-6 py-3 text-slate-500 font-mono text-xs">{row.prov}</td>
+                                        <tr key={i} className="hover:bg-slate-50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50">
+                                            <td className="px-6 py-3 font-mono text-slate-600 dark:text-slate-400 dark:text-slate-500 dark:text-slate-400 dark:text-slate-500">{row.id}</td>
+                                            <td className="px-6 py-3 text-indigo-600 dark:text-indigo-400 font-medium">{row.pat}</td>
+                                            <td className={`px-6 py-3 ${!row.dx ? 'bg-red-50 dark:bg-red-950/30 text-red-600 font-bold' : 'text-slate-600'}`}>{row.dx || 'NULL'}</td>
+                                            <td className="px-6 py-3 text-slate-600 dark:text-slate-400 dark:text-slate-500 dark:text-slate-400 dark:text-slate-500">{row.proc || 'NULL'}</td>
+                                            <td className="px-6 py-3 text-slate-600 dark:text-slate-400 dark:text-slate-500 dark:text-slate-400 dark:text-slate-500">{row.date}</td>
+                                            <td className="px-6 py-3 text-slate-600 dark:text-slate-400 dark:text-slate-500 font-mono">${row.amt.toFixed(2)}</td>
+                                            <td className="px-6 py-3 text-slate-500 dark:text-slate-400 dark:text-slate-500 font-mono text-xs">{row.prov}</td>
                                         </tr>
                                     ))}
                                 </tbody>

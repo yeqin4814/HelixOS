@@ -32,14 +32,14 @@ export function NeuralLogFeed() {
                 </div>
                 <div>
                     <h3 className="text-sm font-black tracking-widest uppercase text-slate-100">Neural Log Ingest</h3>
-                    <p className="text-[9px] text-slate-500 font-mono">FRAMEWORK_LOGS • RC.6 • GLOBAL_MESH</p>
+                    <p className="text-[9px] text-slate-500 dark:text-slate-400 dark:text-slate-500 font-mono">FRAMEWORK_LOGS • RC.6 • GLOBAL_MESH</p>
                 </div>
             </div>
 
             <div className="space-y-2 h-40 overflow-y-auto font-mono text-[11px] no-scrollbar scroll-smooth">
                 {LOG_MESSAGES.map((log, i) => (
-                    <div key={i} className="flex gap-4 items-start py-1 border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors px-2 rounded">
-                        <span className="text-slate-500 whitespace-nowrap">[{log.time}]</span>
+                    <div key={i} className="flex gap-4 items-start py-1 border-b border-white/5 last:border-0 hover:bg-white dark:bg-slate-900/5 transition-colors px-2 rounded">
+                        <span className="text-slate-500 dark:text-slate-400 dark:text-slate-500 whitespace-nowrap">[{log.time}]</span>
                         <span className={cn(
                             "font-bold whitespace-nowrap",
                             log.type === 'ROUTING' ? 'text-blue-400' :

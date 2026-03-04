@@ -29,7 +29,7 @@ export default function QualitySubPage() {
                     <div className="space-y-4">
                         <div className="flex items-center gap-2">
                             <h2 className="text-xl font-bold font-heading text-wrap-balance">Model Trust & Safety</h2>
-                            <div className="h-1px flex-1 bg-slate-100" />
+                            <div className="h-1px flex-1 bg-slate-100 dark:bg-slate-800" />
                         </div>
                         <ModelTrustPanel />
                     </div>

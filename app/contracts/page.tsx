@@ -16,17 +16,17 @@ export default function ContractsPage() {
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900">
+                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-slate-100">
                         <LinkIcon className="h-8 w-8 text-indigo-500" />
                         Contract, Compliance & Access Gateway
                     </h1>
-                    <p className="text-slate-500 mt-2 font-medium">Monitor active data agreements, privacy queue (RTBF), provision access, and audit logs.</p>
+                    <p className="text-slate-500 dark:text-slate-400 dark:text-slate-500 mt-2 font-medium">Monitor active data agreements, privacy queue (RTBF), provision access, and audit logs.</p>
                 </div>
 
                 {/* Rollup Metrics */}
                 <div className="flex gap-4">
                     <div className="bg-indigo-50 border border-indigo-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
+                        <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600 dark:text-indigo-400">
                             <Activity className="h-5 w-5" />
                         </div>
                         <div>
@@ -34,8 +34,8 @@ export default function ContractsPage() {
                             <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600/80 mt-1">Active Contracts</div>
                         </div>
                     </div>
-                    <div className="bg-rose-50 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600">
+                    <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600 dark:text-rose-400">
                             <ShieldAlert className="h-5 w-5" />
                         </div>
                         <div>
@@ -43,8 +43,8 @@ export default function ContractsPage() {
                             <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600/80 mt-1">SLA Breaches</div>
                         </div>
                     </div>
-                    <div className="bg-amber-50 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-amber-100 rounded-lg text-amber-600">
+                    <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-amber-100 rounded-lg text-amber-600 dark:text-amber-400">
                             <Trash2 className="h-5 w-5" />
                         </div>
                         <div>
@@ -62,7 +62,7 @@ export default function ContractsPage() {
                     aria-label="Active Contracts"
                     aria-selected={activeTab === "contracts"}
                     onClick={() => setActiveTab("contracts")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "contracts" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "contracts" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <LinkIcon className="h-4 w-4" />
                     Active Contracts
@@ -72,7 +72,7 @@ export default function ContractsPage() {
                     aria-label="Right to be Forgotten"
                     aria-selected={activeTab === "rtbf"}
                     onClick={() => setActiveTab("rtbf")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "rtbf" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "rtbf" ? "border-rose-500 text-rose-600 dark:text-rose-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <UserX className="h-4 w-4" />
                     Right to be Forgotten
@@ -82,7 +82,7 @@ export default function ContractsPage() {
                     aria-label="Access Provisioning"
                     aria-selected={activeTab === "access"}
                     onClick={() => setActiveTab("access")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "access" ? "border-amber-500 text-amber-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "access" ? "border-amber-500 text-amber-600 dark:text-amber-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <Key className="h-4 w-4" />
                     Access Provisioning
@@ -92,7 +92,7 @@ export default function ContractsPage() {
                     aria-label="Immutable Audit Log"
                     aria-selected={activeTab === "audit"}
                     onClick={() => setActiveTab("audit")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "audit" ? "border-emerald-500 text-emerald-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "audit" ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <FileDigit className="h-4 w-4" />
                     Immutable Audit Log
@@ -100,7 +100,7 @@ export default function ContractsPage() {
             </div>
 
             {/* Main Workspace (Views) */}
-            <div className="flex-1 overflow-hidden bg-white border border-slate-200 shadow-sm rounded-2xl relative">
+            <div className="flex-1 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm rounded-2xl relative">
                 {activeTab === "contracts" && <ContractGrid />}
                 {activeTab === "rtbf" && <RightToBeForgottenQueue />}
                 {activeTab === "access" && <AccessProvisioning />}

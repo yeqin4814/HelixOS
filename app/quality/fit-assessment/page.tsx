@@ -108,7 +108,7 @@ function FitAssessmentContent() {
             <div className="bg-background/50 backdrop-blur-sm border border-border rounded-2xl p-2 md:p-3 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-none">
                 <div className="flex flex-wrap items-center gap-4 w-full lg:w-auto">
                     <div className="hidden md:flex items-center gap-2 px-3 border-r border-border">
-                        <Target className="h-4 w-4 text-blue-600" />
+                        <Target className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                         <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground/70">Target Asset</span>
                     </div>
 
@@ -134,8 +134,8 @@ function FitAssessmentContent() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -20 }}
                                 className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest ${scanResult.status === 'success'
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
-                                    : 'bg-red-50 text-red-700 border border-red-100'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 border border-emerald-100'
+                                    : 'bg-red-50 dark:bg-red-950/30 text-red-700 border border-red-100'
                                     }`}
                             >
                                 {scanResult.status === 'success' ? <CheckCircle className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
@@ -150,7 +150,7 @@ function FitAssessmentContent() {
                             disabled={isSentinelRunning}
                             size="sm"
                             variant="outline"
-                            className="border-border bg-background/50 text-foreground/70 hover:bg-muted/50 hover:text-blue-600 h-9 px-4 font-bold tracking-tight shadow-none"
+                            className="border-border bg-background/50 text-foreground/70 hover:bg-muted/50 hover:text-blue-600 dark:text-blue-400 h-9 px-4 font-bold tracking-tight shadow-none"
                         >
                             {isSentinelRunning ? (
                                 <>
@@ -202,15 +202,15 @@ function FitAssessmentContent() {
                         <div className="mb-6 pb-6 border-b border-border flex justify-between items-start">
                             <div className="space-y-1">
                                 <div className="flex items-center gap-2">
-                                    <Badge variant="outline" className="bg-blue-500/10 text-blue-600 border-blue-500/20 text-[11px] font-black uppercase tracking-widest px-2 py-0.5">
+                                    <Badge variant="outline" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 text-[11px] font-black uppercase tracking-widest px-2 py-0.5">
                                         Active Assessment
                                     </Badge>
                                 </div>
-                                <h2 className="text-2xl font-black text-slate-800 tracking-tighter uppercase mt-2">
+                                <h2 className="text-2xl font-black text-slate-800 dark:text-slate-200 tracking-tighter uppercase mt-2">
                                     Fitness Verification
                                 </h2>
-                                <p className="text-[11px] text-slate-400 uppercase font-black tracking-widest">
-                                    Targeting business intent: <span className="text-blue-600">Standard of Care Analysis</span>
+                                <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase font-black tracking-widest">
+                                    Targeting business intent: <span className="text-blue-600 dark:text-blue-400">Standard of Care Analysis</span>
                                     <span className="mx-2 text-slate-300">|</span>
                                     Stage: <span className="text-violet-600">{selectedStage.toUpperCase()}</span>
                                 </p>
@@ -219,7 +219,7 @@ function FitAssessmentContent() {
                             <div className="flex flex-col items-end gap-2">
                                 <div className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em]">Selected Asset</div>
                                 <div className="flex items-center gap-2 bg-muted/30 px-3 py-1.5 rounded-lg border border-border">
-                                    <Database className="h-3.5 w-3.5 text-blue-600" />
+                                    <Database className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                                     <span className="text-[11px] font-bold text-foreground/80 truncate max-w-[150px]">{activeDataset.name}</span>
                                 </div>
                             </div>
@@ -235,7 +235,7 @@ function FitAssessmentContent() {
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-colors" />
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                                     <CardTitle className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Data Profiling Intelligence</CardTitle>
-                                    <FileText className="h-5 w-5 text-blue-600" />
+                                    <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                                 </CardHeader>
                                 <CardContent>
                                     <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed font-bold">Statistical breakdown and null-rate distribution for diagnostic cohorts.</p>
@@ -253,10 +253,10 @@ function FitAssessmentContent() {
 export default function FitAssessmentPage() {
     return (
         <Suspense fallback={
-            <div className="w-full h-[calc(100vh-120px)] flex items-center justify-center bg-slate-50/50 p-6 rounded-3xl">
+            <div className="w-full h-[calc(100vh-120px)] flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl">
                 <div className="flex flex-col items-center gap-4">
                     <Loader2 className="h-12 w-12 text-blue-500 animate-spin opacity-20" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Loading Assessment Context…</span>
+                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Loading Assessment Context…</span>
                 </div>
             </div>
         }>

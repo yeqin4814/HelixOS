@@ -23,17 +23,17 @@ export default function TriageHubPage() {
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900">
+                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-slate-100">
                         <Inbox className="h-8 w-8 text-amber-500" />
                         SWAT Triage & Issue Remediation Hub
                     </h1>
-                    <p className="text-slate-500 mt-2 font-medium">Severity-based ticketing, automated playbooks, and exception handling.</p>
+                    <p className="text-slate-500 dark:text-slate-400 dark:text-slate-500 mt-2 font-medium">Severity-based ticketing, automated playbooks, and exception handling.</p>
                 </div>
 
                 {/* Rollup Metrics */}
                 <div className="flex gap-4">
-                    <div className="bg-rose-50 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600">
+                    <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600 dark:text-rose-400">
                             <ShieldAlert className="h-5 w-5" />
                         </div>
                         <div>
@@ -41,8 +41,8 @@ export default function TriageHubPage() {
                             <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600/80 mt-1">Sev1 Open</div>
                         </div>
                     </div>
-                    <div className="bg-amber-50 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-amber-100 rounded-lg text-amber-600">
+                    <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-amber-100 rounded-lg text-amber-600 dark:text-amber-400">
                             <Clock className="h-5 w-5" />
                         </div>
                         <div>
@@ -50,8 +50,8 @@ export default function TriageHubPage() {
                             <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600/80 mt-1">SLA At Risk</div>
                         </div>
                     </div>
-                    <div className="bg-emerald-50 border border-emerald-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                    <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
+                        <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600 dark:text-emerald-400">
                             <CheckCircle2 className="h-5 w-5" />
                         </div>
                         <div>
@@ -69,7 +69,7 @@ export default function TriageHubPage() {
                     aria-label="Active Incidents (Sev1/Sev2/Sev3)"
                     aria-selected={activeTab === "incidents"}
                     onClick={() => setActiveTab("incidents")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "incidents" ? "border-amber-500 text-amber-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "incidents" ? "border-amber-500 text-amber-600 dark:text-amber-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <AlertTriangle className="h-4 w-4" />
                     <h2 className="text-sm">Active Incidents (Sev1/Sev2/Sev3)</h2>
@@ -79,7 +79,7 @@ export default function TriageHubPage() {
                     aria-label="Exception Console"
                     aria-selected={activeTab === "exceptions"}
                     onClick={() => setActiveTab("exceptions")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "exceptions" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "exceptions" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <FileWarning className="h-4 w-4" />
                     Exception Console
@@ -89,20 +89,20 @@ export default function TriageHubPage() {
                     aria-label="Automated Playbooks"
                     aria-selected={activeTab === "playbooks"}
                     onClick={() => setActiveTab("playbooks")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "playbooks" ? "border-emerald-500 text-emerald-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "playbooks" ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <PlayCircle className="h-4 w-4" />
                     Automated Playbooks
                 </button>
 
-                <div className="h-4 w-px bg-slate-200 mx-2" />
+                <div className="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-2" />
 
                 <button
                     role="tab"
                     aria-label="Context Engineering"
                     aria-selected={activeTab === "semantic-context"}
                     onClick={() => setActiveTab("semantic-context")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-context" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-context" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <Layers className="h-4 w-4" />
                     Context Hub
@@ -112,7 +112,7 @@ export default function TriageHubPage() {
                     aria-label="Model Governance"
                     aria-selected={activeTab === "semantic-models"}
                     onClick={() => setActiveTab("semantic-models")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-models" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-models" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <Database className="h-4 w-4" />
                     Model Governance
@@ -122,7 +122,7 @@ export default function TriageHubPage() {
                     aria-label="Memory Trace"
                     aria-selected={activeTab === "semantic-memory"}
                     onClick={() => setActiveTab("semantic-memory")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-memory" ? "border-indigo-500 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300")}
+                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-memory" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
                 >
                     <History className="h-4 w-4" />
                     Memory Trace
@@ -130,7 +130,7 @@ export default function TriageHubPage() {
             </div>
 
             {/* Main Workspace (Grid + Split Pane) */}
-            <div className="flex-1 bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden flex relative">
+            <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm rounded-2xl overflow-hidden flex relative">
                 {activeTab === "incidents" && (
                     <>
                         <div className="flex-1 overflow-hidden p-6 relative">

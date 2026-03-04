@@ -105,7 +105,7 @@ export function FleetCenter() {
 
                 <div className="space-y-2 h-44 overflow-y-auto font-mono text-[11px] no-scrollbar">
                     {LOG_MESSAGES.map((log, i) => (
-                        <div key={i} className="flex gap-4 items-start py-1 border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors px-2 rounded">
+                        <div key={i} className="flex gap-4 items-start py-1 border-b border-white/5 last:border-0 hover:bg-white dark:bg-slate-900/5 transition-colors px-2 rounded">
                             <span className="text-muted-foreground whitespace-nowrap">[{log.time}]</span>
                             <span className={cn(
                                 "font-bold whitespace-nowrap",
