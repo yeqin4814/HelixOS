@@ -15,9 +15,9 @@ interface RiskItemProps {
 
 function RiskItem({ title, description, status, label, delay = 0 }: RiskItemProps) {
     const colors = {
-        healthy: "text-emerald-600 dark:text-emerald-500 bg-emerald-50 dark:bg-emerald-500/5 border-emerald-200 dark:border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.05)]",
-        warning: "text-amber-600 dark:text-amber-500 bg-amber-50 dark:bg-amber-500/5 border-amber-200 dark:border-amber-500/20 shadow-[0_0_15px_rgba(245,158,11,0.05)]",
-        critical: "text-rose-600 dark:text-rose-500 bg-rose-50 dark:bg-rose-500/5 border-rose-200 dark:border-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.05)]"
+        healthy: "text-emerald-600 dark:text-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/5 border-emerald-100 dark:border-emerald-500/20 shadow-sm dark:shadow-none",
+        warning: "text-amber-600 dark:text-amber-500 bg-amber-50/50 dark:bg-amber-500/5 border-amber-100 dark:border-amber-500/20 shadow-sm dark:shadow-none",
+        critical: "text-rose-600 dark:text-rose-500 bg-rose-50/50 dark:bg-rose-500/5 border-rose-100 dark:border-rose-500/20 shadow-sm dark:shadow-none"
     }
 
     const Icons = {

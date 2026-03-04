@@ -31,8 +31,18 @@ export function useAudioVisualizer() {
     }, [])
 
     const stopVisualizer = useCallback(() => {
-        streamRef.current?.getTracks().forEach(t => t.stop())
-        audioContextRef.current?.close().catch(console.error)
+        // Stop all tracks in the stream
+        if (streamRef.current) {
+            streamRef.current.getTracks().forEach(t => t.stop())
+            streamRef.current = null
+        }
+
+        // Close AudioContext only if it's not already closed
+        if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
+            audioContextRef.current.close().catch(console.error)
+            audioContextRef.current = null
+        }
+
         setAnalyserNode(null)
     }, [])
 

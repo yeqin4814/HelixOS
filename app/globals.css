@@ -47,29 +47,34 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: #F1F5F9;
-  /* Slightly deeper base for cards to pop */
-  --foreground: #020617;
+  --radius: 0.75rem;
+  --background: #F8FAFC;
+  /* Slate 50 - Cleaner, more premium base */
+  --foreground: #0F172A;
+  /* Slate 900 */
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #1E293B;
+  /* Slate 800 */
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #3B82F6;
+  --popover-foreground: #1E293B;
+  --primary: #0EA5E9;
+  /* Sky 500 - More vibrant and modern than default blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #E2E8F0;
-  --secondary-foreground: #0F172A;
-  --muted: #E2E8F0;
-  --muted-foreground: #475569;
-  /* Darker muted text for legibility */
-  --accent: #E2E8F0;
+  --secondary: #F1F5F9;
+  /* Slate 100 */
+  --secondary-foreground: #334155;
+  /* Slate 700 */
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  /* Slate 500 */
+  --accent: #F1F5F9;
   --accent-foreground: #0F172A;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #CBD5E1;
-  /* Sharper border for high resolution screens */
-  --input: #CBD5E1;
-  --ring: #3B82F6;
+  --border: #E2E8F0;
+  /* Slate 200 - Softer, less intrusive borders */
+  --input: #E2E8F0;
+  --ring: #0EA5E9;
 }
 
 .dark {

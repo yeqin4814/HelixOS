@@ -69,7 +69,7 @@ Your role is to transform vague research questions into rigorous TTE frameworks.
 2. Specify intervention and comparator cohorts.
 3. Define the primary causal estimand aligned with ICH E9(R1).
 Ensure all definitions avoid immortal time bias and selection bias.`,
-    model: defaultModel,
+    model: reasoningModel,
     tools: { tteFrameworkTool },
 });
 

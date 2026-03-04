@@ -33,16 +33,19 @@ export async function processJarvisDirective(
             ? `\nCurrent theater view: ${context.currentView || 'briefing'}. ${context.recentCards?.length ? `Recent cards shown: ${context.recentCards.join(', ')}` : ''}`
             : '';
 
-        const result = await generateObject({
+        const systemPrompt = JARVIS_SYSTEM_PROMPT + contextStr + "\nNote: Be extra concise in your body text to optimize for inference speed.";
+
+        const { object } = await generateObject({
             model: fastModel as LanguageModel,
             schema: JarvisResponseSchema,
-            system: JARVIS_SYSTEM_PROMPT + contextStr,
+            system: systemPrompt,
             prompt: userMessage,
-            temperature: 0.7,
+            temperature: 0.1, // Faster, more deterministic
+            abortSignal: AbortSignal.timeout(90000), // Increased tolerance for server lag
         });
 
-        logger.info(`[JARVIS] Generated ${result.object.cards.length} cards`);
-        return result.object;
+        logger.info(`[JARVIS] Generated ${object.cards.length} cards`);
+        return object;
 
     } catch (error) {
         logger.error(`[JARVIS] LLM invocation failed: ${error instanceof Error ? error.message : String(error)}`);

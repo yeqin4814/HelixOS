@@ -17,7 +17,7 @@ interface ModelConfig {
 }
 
 const DEFAULT_OLLAMA_BASE_URL = 'https://clinivisa.com/v1';
-const DEFAULT_OLLAMA_MODEL = 'qwen3.5:9b';
+const DEFAULT_OLLAMA_MODEL = 'qwen3.5:35b';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();
@@ -44,16 +44,27 @@ const moonshot = createOpenAICompatible({
     headers: { Authorization: `Bearer ${process.env.MOONSHOT_API_KEY}` }
 });
 
-const getOllamaProvider = () => {
+const DEFAULT_OLLAMA_REASONING_MODEL = 'qwen3.5:35b';
+
+const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
     let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
     const clinivisa = createOpenAICompatible({
         name: 'clinivisa',
         baseURL: activeBaseUrl,
-        headers: { Authorization: 'Bearer ollama' }
+        headers: { Authorization: `Bearer ollama` }
     });
-    const modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim() || DEFAULT_OLLAMA_MODEL;
+
+    // Tiered model selection for Clinivisa
+    let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
+
+    if (tier === 'fast') {
+        modelName = (process.env.OLLAMA_FAST_MODEL || modelName).trim();
+    } else if (tier === 'reasoning') {
+        modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
+    }
+
     return clinivisa(modelName);
 };
 
@@ -62,7 +73,7 @@ const PROVIDER_STRATEGIES: Record<ProviderId, (tier: 'fast' | 'reasoning' | 'def
     google: () => googleProvider, // Gemini 1.5 Flash is good for everything in this context
     openai: (tier) => tier === 'reasoning' ? openai('gpt-4o') : openai('gpt-4o-mini'),
     moonshot: () => moonshot('moonshot-v1-8k'),
-    ollama: () => getOllamaProvider(),
+    ollama: (tier) => getOllamaProvider(tier),
     mock: () => googleProvider, // Fallback for demo
 };
 

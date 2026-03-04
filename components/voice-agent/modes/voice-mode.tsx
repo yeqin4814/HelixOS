@@ -24,9 +24,11 @@ const CDO_VOICE_SUGGESTIONS = [
 ]
 
 export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
-    const { submitDirective, loading } = useCDOTheater()
+    const { submitDirective, isDirectiveLoading } = useCDOTheater()
     const [editMode, setEditMode] = useState(false)
     const [editedText, setEditedText] = useState("")
+    const [silenceProgress, setSilenceProgress] = useState(0)
+    const lastActivityRef = useRef<number>(Date.now())
 
     const handleResult = useCallback((text: string) => {
         setEditedText(text)
@@ -47,15 +49,33 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
 
     const { analyserNode, startVisualizer, stopVisualizer } = useAudioVisualizer()
 
+    // Automatically stop visualizer if listening stops unexpectedly
+    useEffect(() => {
+        if (!isListening) {
+            stopVisualizer()
+        }
+    }, [isListening, stopVisualizer])
+
     useEffect(() => {
         if (!editMode && transcript) {
             setEditedText(transcript)
         }
     }, [transcript, editMode])
 
-    const handleSubmit = useCallback(async () => {
-        const text = editedText.trim()
-        if (!text || loading) return
+    const handleSubmit = useCallback(async (textOverride?: string) => {
+        const text = textOverride || editedText.trim()
+        if (!text || isDirectiveLoading) return
+
+        const cleanText = text.toLowerCase()
+        if (cleanText === "hi jarvis" || cleanText === "hello jarvis" || cleanText === "jarvis" || cleanText === "hey jarvis") {
+            // Intercept here so we reset the input state immediately, allowing new voice input
+            await submitDirective(text)
+            resetTranscript()
+            setEditedText("")
+            setEditMode(false)
+            setSilenceProgress(0)
+            return
+        }
 
         await submitDirective(text)
 
@@ -63,39 +83,107 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         resetTranscript()
         setEditedText("")
         setEditMode(false)
-    }, [editedText, loading, submitDirective, resetTranscript])
+        setSilenceProgress(0)
+    }, [editedText, isDirectiveLoading, submitDirective, resetTranscript])
 
     const handleToggle = useCallback(async () => {
         if (isListening) {
             stopListening()
             stopVisualizer()
+            setSilenceProgress(0)
         } else {
             resetTranscript()
             setEditedText("")
             setEditMode(false)
+            setSilenceProgress(0)
             await startVisualizer()
             startListening()
         }
     }, [isListening, startListening, stopListening, resetTranscript, startVisualizer, stopVisualizer])
 
+    // Update last activity whenever transcript or user edits change
+    useEffect(() => {
+        lastActivityRef.current = Date.now()
+    }, [transcript, interimTranscript, editedText])
+
+    // Silence detection for auto-submission
+    useEffect(() => {
+        if (!isListening || editMode || isDirectiveLoading) {
+            setSilenceProgress(0)
+            return
+        }
+
+        const currentText = (editedText || transcript || interimTranscript).trim()
+        // Require a minimum length to avoid submitting accidental noises
+        if (!currentText || currentText.length < 4) {
+            setSilenceProgress(0)
+            return
+        }
+
+        const checkInterval = setInterval(() => {
+            const now = Date.now()
+            const elapsed = now - lastActivityRef.current
+            const progress = Math.min((elapsed / 1000) * 100, 100)
+
+            setSilenceProgress(progress)
+
+            if (elapsed >= 1000) {
+                clearInterval(checkInterval)
+                handleSubmit(currentText)
+                handleToggle() // Stop listening after command
+            }
+        }, 50)
+
+        return () => clearInterval(checkInterval)
+    }, [isListening, editMode, isDirectiveLoading, transcript, interimTranscript, editedText, handleSubmit, handleToggle])
+
     const hasAutoStarted = useRef(false)
     useEffect(() => {
-        if (autoStart && !isListening && !loading && !hasAutoStarted.current) {
+        if (autoStart && !isListening && !isDirectiveLoading && !hasAutoStarted.current) {
             hasAutoStarted.current = true
             handleToggle()
         }
-    }, [autoStart, isListening, loading, handleToggle])
+    }, [autoStart, isListening, isDirectiveLoading, handleToggle])
 
     if (!isSupported) {
         return (
-            <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-                <div className="h-16 w-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
-                    <MicOff className="h-8 w-8 text-destructive" />
+            <div className="flex flex-col items-center justify-center py-12 gap-8 text-center pointer-events-auto w-full">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="h-16 w-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
+                        <MicOff className="h-8 w-8 text-destructive" />
+                    </div>
+                    <div>
+                        <h3 className="text-sm font-bold text-foreground">Voice Not Supported</h3>
+                        <p className="text-xs text-muted-foreground max-w-xs mt-1">
+                            Your browser doesn&apos;t support speech recognition. Use Chrome, Edge, or Safari.
+                        </p>
+                    </div>
                 </div>
-                <h3 className="text-sm font-bold text-foreground">Voice Not Supported</h3>
-                <p className="text-xs text-muted-foreground max-w-xs">
-                    Your browser doesn&apos;t support speech recognition. Use Chrome, Edge, or Safari.
-                </p>
+
+                {/* Suggestions for fallback */}
+                {!isDirectiveLoading && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.1 }}
+                        className="flex flex-col gap-3 w-full max-w-lg items-center"
+                    >
+                        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1 px-1">
+                            Try saying...
+                        </p>
+                        <div className="flex flex-wrap gap-2 justify-center">
+                            {CDO_VOICE_SUGGESTIONS.map((suggestion, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => submitDirective(suggestion)}
+                                    className="px-4 py-2 rounded-full border border-border bg-card text-sm text-muted-foreground hover:text-foreground hover:border-teal-500/30 hover:bg-teal-500/5 transition-all shadow-sm hover:shadow active:scale-95 text-left"
+                                >
+                                    {suggestion}
+                                </button>
+                            ))}
+                        </div>
+                    </motion.div>
+                )}
             </div>
         )
     }
@@ -129,13 +217,13 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                 )}
                 <button
                     onClick={handleToggle}
-                    disabled={loading}
+                    disabled={isDirectiveLoading}
                     className={cn(
                         "relative h-20 w-20 rounded-full flex items-center justify-center transition-all shadow-2xl",
                         isListening
                             ? "bg-teal-500 text-white shadow-teal-500/40 scale-110"
                             : "bg-card border border-border text-foreground hover:border-teal-500/50 hover:shadow-lg",
-                        loading && "opacity-50 cursor-not-allowed"
+                        isDirectiveLoading && "opacity-50 cursor-not-allowed"
                     )}
                     aria-label={isListening ? "Stop listening" : "Start listening"}
                 >
@@ -150,66 +238,96 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
             {/* Transcript */}
             <div className="w-full min-h-[80px] flex flex-col gap-3">
                 {(transcript || interimTranscript || editedText) && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="p-4 rounded-2xl bg-card border border-border shadow-sm"
-                    >
-                        {editMode ? (
-                            <textarea
-                                value={editedText}
-                                onChange={(e) => setEditedText(e.target.value)}
-                                className="w-full bg-transparent text-sm text-foreground resize-none focus:outline-none min-h-[60px] font-medium"
-                                autoFocus
-                            />
-                        ) : (
-                            <p className="text-sm text-foreground leading-relaxed font-medium">
-                                {editedText || transcript}
-                                {interimTranscript && (
-                                    <span className="text-muted-foreground/60 italic"> {interimTranscript}</span>
-                                )}
-                            </p>
+                    <div className="relative">
+                        <motion.div
+                            initial={{ opacity: 0, y: 5 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="p-4 rounded-2xl bg-card border border-border shadow-sm overflow-hidden"
+                        >
+                            {editMode ? (
+                                <textarea
+                                    value={editedText}
+                                    onChange={(e) => setEditedText(e.target.value)}
+                                    className="w-full bg-transparent text-sm text-foreground resize-none focus:outline-none min-h-[60px] font-medium"
+                                    autoFocus
+                                />
+                            ) : (
+                                <p className="text-sm text-foreground leading-relaxed font-medium">
+                                    {editedText || transcript}
+                                    {interimTranscript && (
+                                        <span className="text-muted-foreground/60 italic"> {interimTranscript}</span>
+                                    )}
+                                </p>
+                            )}
+
+                            {/* Auto-submit progress bar */}
+                            {isListening && silenceProgress > 0 && (
+                                <div className="absolute bottom-0 left-0 h-1 bg-teal-500/30 transition-all duration-75" style={{ width: `${silenceProgress}%` }} />
+                            )}
+                        </motion.div>
+
+                        {isListening && silenceProgress > 10 && (
+                            <motion.span
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                className="absolute -top-6 right-2 text-[8px] font-black uppercase tracking-widest text-teal-500/60 animate-pulse"
+                            >
+                                Auto-submitting in {Math.ceil((100 - silenceProgress) / 100)}...
+                            </motion.span>
                         )}
-                    </motion.div>
+                    </div>
                 )}
 
                 {(transcript || editedText) && !isListening && (
                     <motion.div
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex items-center justify-center gap-2"
+                        className="flex flex-col items-center gap-3"
                     >
-                        <button
-                            onClick={() => setEditMode(!editMode)}
-                            disabled={loading}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all disabled:opacity-50"
-                        >
-                            <Pencil className="h-3 w-3" />
-                            {editMode ? "Done" : "Edit"}
-                        </button>
-                        <button
-                            onClick={handleSubmit}
-                            disabled={!editedText.trim() || loading}
-                            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest text-white bg-teal-500 hover:bg-teal-600 shadow-lg shadow-teal-500/20 transition-all disabled:opacity-50 min-w-[120px] justify-center"
-                        >
-                            {loading ? (
-                                <>
-                                    <Clock className="h-3.5 w-3.5 animate-spin" />
-                                    Routing...
-                                </>
-                            ) : (
-                                <>
-                                    <CornerDownLeft className="h-3.5 w-3.5" />
-                                    Submit
-                                </>
-                            )}
-                        </button>
+                        <div className="flex items-center justify-center gap-2">
+                            <button
+                                onClick={() => setEditMode(!editMode)}
+                                disabled={isDirectiveLoading}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all disabled:opacity-50"
+                            >
+                                <Pencil className="h-3 w-3" />
+                                {editMode ? "Done" : "Edit"}
+                            </button>
+                            <button
+                                onClick={() => handleSubmit()}
+                                disabled={!editedText.trim() || isDirectiveLoading}
+                                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest text-white bg-teal-500 hover:bg-teal-600 shadow-lg shadow-teal-500/20 transition-all disabled:opacity-50 min-w-[120px] justify-center"
+                            >
+                                {isDirectiveLoading ? (
+                                    <>
+                                        <Clock className="h-3.5 w-3.5 animate-spin" />
+                                        Inference...
+                                    </>
+                                ) : (
+                                    <>
+                                        <CornerDownLeft className="h-3.5 w-3.5" />
+                                        Submit
+                                    </>
+                                )}
+                            </button>
+                        </div>
+
+                        {isDirectiveLoading && (
+                            <motion.p
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 8 }}
+                                className="text-[10px] text-muted-foreground/60 italic text-center animate-pulse"
+                            >
+                                JARVIS is synthesizing response via 9B model...
+                            </motion.p>
+                        )}
                     </motion.div>
                 )}
             </div>
 
             {/* Suggestions */}
-            {!transcript && !isListening && !loading && (
+            {!transcript && !isDirectiveLoading && (
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

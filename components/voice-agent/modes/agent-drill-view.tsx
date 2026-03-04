@@ -146,7 +146,7 @@ function AgentRosterCard({ agent, index }: { agent: PlatformAgent; index: number
 
 /** Detailed view when a specific agent is selected */
 function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
-    const { setView } = useCDOTheater()
+    const { drillIntoAgent } = useCDOTheater()
     const Icon = AGENT_ICON_MAP[agent.id] || BrainCircuit
     const subs = MOCK_SUB_STATUS[agent.id] || []
 
@@ -155,7 +155,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
             {/* Back + Agent Header */}
             <div className="flex items-center gap-4">
                 <button
-                    onClick={() => setView("agent-drill")}
+                    onClick={() => drillIntoAgent(null)}
                     className="h-8 w-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all"
                 >
                     <ArrowLeft className="h-4 w-4" />
@@ -224,7 +224,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
 }
 
 export function AgentDrillView() {
-    const { activeAgentId } = useCDOTheater()
+    const { activeAgentId, setView } = useCDOTheater()
     const activeAgent = activeAgentId ? PLATFORM_AGENTS.find(a => a.id === activeAgentId) : null
 
     if (activeAgent) {
@@ -236,11 +236,24 @@ export function AgentDrillView() {
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
+                className="flex items-center gap-4"
             >
-                <h3 className="text-lg font-heading font-black tracking-tight text-foreground mb-1">Platform Agents</h3>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
-                    6 agents · {Object.values(MOCK_SUB_STATUS).flat().filter(s => s.status === "active").length} sub-agents active
-                </p>
+                <button
+                    onClick={() => setView("briefing")}
+                    className="h-8 w-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all shrink-0"
+                    title="Back to Briefing"
+                >
+                    <ArrowLeft className="h-4 w-4" />
+                </button>
+
+                <div className="h-8 w-px bg-border/40 shrink-0" />
+
+                <div>
+                    <h3 className="text-lg font-heading font-black tracking-tight text-foreground mb-1">Platform Agents</h3>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                        6 agents · {Object.values(MOCK_SUB_STATUS).flat().filter(s => s.status === "active").length} sub-agents active
+                    </p>
+                </div>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

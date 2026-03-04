@@ -101,7 +101,7 @@ class EvidenceOrchestrator {
         `;
         try {
             const { text, toolCalls } = await generateText({
-                model: defaultModel,
+                model: reasoningModel,
                 prompt,
                 tools: {
                     RunScenarioSimulation: tool({

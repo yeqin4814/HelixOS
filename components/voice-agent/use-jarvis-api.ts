@@ -1,16 +1,22 @@
-import { useState, useCallback } from "react"
+import { useState, useCallback, useRef } from "react"
 import type { TheaterView } from "./voice-agent-context"
+import { MOCK_DAILY_BRIEFING } from "./context-router"
 
 export function useJarvisAPI() {
-    const [loading, setLoading] = useState(false)
+    const [isBriefingLoading, setIsBriefingLoading] = useState(false)
+    const [isDirectiveLoading, setIsDirectiveLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const [cards, setCards] = useState<any[]>([])
-    const [summary, setSummary] = useState<string | null>(null)
+    const [cards, setCards] = useState<any[]>(MOCK_DAILY_BRIEFING)
+    const [summary, setSummary] = useState<string | null>("System initialized. Fetching latest real-time intelligence...")
     const [followUps, setFollowUps] = useState<string[]>([])
 
+    // We can use a ref to track if we've already done an initial fetch
+    const hasFetched = useRef(false)
+
     const fetchBriefing = useCallback(async () => {
-        setLoading(true)
+        setIsBriefingLoading(true)
         setError(null)
+        hasFetched.current = true
         try {
             const res = await fetch('/api/agents/jarvis')
             const result = await res.json()
@@ -24,12 +30,12 @@ export function useJarvisAPI() {
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Unknown error')
         } finally {
-            setLoading(false)
+            setIsBriefingLoading(false)
         }
     }, [])
 
     const submitDirective = useCallback(async (message: string, currentView: TheaterView): Promise<boolean> => {
-        setLoading(true)
+        setIsDirectiveLoading(true)
         setError(null)
         try {
             const res = await fetch('/api/agents/jarvis', {
@@ -54,7 +60,7 @@ export function useJarvisAPI() {
             setError(err instanceof Error ? err.message : 'Unknown error')
             return false
         } finally {
-            setLoading(false)
+            setIsDirectiveLoading(false)
         }
     }, [])
 
@@ -62,9 +68,12 @@ export function useJarvisAPI() {
         cards,
         summary,
         followUps,
-        loading,
+        loading: isBriefingLoading || isDirectiveLoading,
+        isBriefingLoading,
+        isDirectiveLoading,
         error,
         fetchBriefing,
-        submitDirective
+        submitDirective,
+        hasFetched: hasFetched.current
     }
 }

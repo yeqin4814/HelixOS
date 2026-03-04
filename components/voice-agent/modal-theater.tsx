@@ -5,7 +5,8 @@ import {
     X, Mic, LayoutDashboard, Search,
     AlertTriangle, TrendingUp, Lightbulb, ShieldAlert, CheckCircle2,
     ChevronRight, ArrowLeft, Keyboard, Zap,
-    BarChart3, Shield, Activity, Store, Lock, Layers, BrainCircuit
+    BarChart3, Shield, Activity, Store, Lock, Layers, BrainCircuit,
+    Volume2, VolumeX
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useCDOTheater, type TheaterView } from "./voice-agent-context"
@@ -38,7 +39,7 @@ const VIEW_TABS: { id: TheaterView; label: string; icon: React.ElementType }[] =
 ]
 
 export function ModalTheater() {
-    const { isOpen, view, closeTheater, setView, activeAgentId } = useCDOTheater()
+    const { isOpen, view, closeTheater, setView, activeAgentId, toggleVoice, isVoiceEnabled, isSpeaking } = useCDOTheater()
 
     return (
         <AnimatePresence>
@@ -115,13 +116,31 @@ export function ModalTheater() {
                                 })}
                             </div>
 
-                            <button
-                                onClick={closeTheater}
-                                aria-label="Close JARVIS"
-                                className="rounded-xl p-2 hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-                            >
-                                <X className="h-4 w-4" />
-                            </button>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    onClick={toggleVoice}
+                                    title={isVoiceEnabled ? "Disable Voice Feedback" : "Enable Voice Feedback"}
+                                    className={cn(
+                                        "rounded-xl p-2 transition-all",
+                                        isVoiceEnabled
+                                            ? "bg-teal-500/10 text-teal-500 shadow-sm shadow-teal-500/10"
+                                            : "hover:bg-muted text-muted-foreground"
+                                    )}
+                                >
+                                    {isVoiceEnabled ? (
+                                        <Volume2 className={cn("h-4 w-4", isSpeaking && "animate-pulse")} />
+                                    ) : (
+                                        <VolumeX className="h-4 w-4" />
+                                    )}
+                                </button>
+                                <button
+                                    onClick={closeTheater}
+                                    aria-label="Close JARVIS"
+                                    className="rounded-xl p-2 hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                                >
+                                    <X className="h-4 w-4" />
+                                </button>
+                            </div>
                         </div>
 
                         {/* Content */}

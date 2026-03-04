@@ -5,6 +5,7 @@ import type { UserRole } from "@/components/auth-context"
 
 interface DemoRoleContextType {
     demoRole: UserRole | null
+    isHydrated: boolean
     updateDemoRole: (role: UserRole | null) => void
 }
 
@@ -12,12 +13,14 @@ const DemoRoleContext = createContext<DemoRoleContextType | undefined>(undefined
 
 export function DemoRoleProvider({ children }: { children: ReactNode }) {
     const [demoRole, setDemoRole] = useState<UserRole | null>(null)
+    const [isHydrated, setIsHydrated] = useState(false)
 
     useEffect(() => {
         const savedRole = localStorage.getItem("helix_demo_role") as UserRole | null
         if (savedRole) {
             setDemoRole(savedRole)
         }
+        setIsHydrated(true)
     }, [])
 
     const updateDemoRole = (role: UserRole | null) => {
@@ -30,7 +33,7 @@ export function DemoRoleProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <DemoRoleContext.Provider value={{ demoRole, updateDemoRole }}>
+        <DemoRoleContext.Provider value={{ demoRole, isHydrated, updateDemoRole }}>
             {children}
         </DemoRoleContext.Provider>
     )

@@ -3,14 +3,15 @@
 import React, { createContext, useContext, useEffect, useState } from "react"
 import { authClient } from "@/lib/auth-client"
 
-export type UserRole = "admin" | "business_user" | "operations_lead"
+export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo"
 
 interface AuthContextType {
-    role: "admin" | "business_user" | "operations_lead"
+    role: UserRole
     isAdmin: boolean
     isBusinessUser: boolean
     isOperationsLead: boolean
-    setRole: (role: "admin" | "business_user" | "operations_lead") => Promise<void>
+    isCDO: boolean
+    setRole: (role: UserRole) => Promise<void>
     isLoading: boolean
     user: typeof authClient.$Infer.Session.user | null
     logout: () => Promise<void>
@@ -35,6 +36,7 @@ export function resolveUserRole(
     if (userRole === "admin") return "admin"
     if (userRole === "operations_lead") return "operations_lead"
     if (userRole === "business_user") return "business_user"
+    if (userRole === "cdo") return "cdo"
 
     // Fallback logic for demo/errors
     // Default to 'business_user' for guests and established sessions that aren't admin.
@@ -44,7 +46,7 @@ export function resolveUserRole(
 
 function AuthFacade({ children }: { children: React.ReactNode }) {
     const { data: session, isPending, error } = authClient.useSession()
-    const { demoRole, updateDemoRole } = useDemoRole()
+    const { demoRole, isHydrated, updateDemoRole } = useDemoRole()
     const { isLocked, unlock } = useSessionLock()
 
     const isError = !!error
@@ -53,13 +55,19 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
     const currentRole = resolveUserRole(session, demoRole, isError)
     const isAdmin = currentRole === "admin"
     const isOperationsLead = currentRole === "operations_lead"
-    const isBusinessUser = !isAdmin && !isOperationsLead
+    const isCDO = currentRole === "cdo"
+    const isBusinessUser = currentRole === "business_user"
 
     const setRole = async (targetRole: UserRole) => {
         updateDemoRole(targetRole)
         try {
+            let email = "user@helix.os"
+            if (targetRole === "admin") email = "admin@helix.os"
+            else if (targetRole === "operations_lead") email = "ops@helix.os"
+            else if (targetRole === "cdo") email = "cdo@helix.os"
+
             await authClient.signIn.email({
-                email: targetRole === "admin" ? "admin@helix.os" : targetRole === "operations_lead" ? "ops@helix.os" : "user@helix.os",
+                email,
                 password: "HelixOS2026",
             })
         } catch (err) {
@@ -70,8 +78,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
     const logout = async () => {
         updateDemoRole(null)
         localStorage.removeItem("helix_session_unlocked")
-        // Logic to trigger re-lock can be handled here or via a global state change
-        window.location.reload() // Simplest way to re-lock for demo
+        window.location.reload()
         await authClient.signOut()
     }
 
@@ -81,8 +88,9 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             isAdmin,
             isBusinessUser,
             isOperationsLead,
+            isCDO,
             setRole,
-            isLoading: isPending && !isError,
+            isLoading: (isPending && !isError) || !isHydrated,
             user: effectiveUser as AuthContextType["user"],
             logout
         }}>

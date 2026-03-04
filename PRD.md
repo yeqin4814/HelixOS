@@ -599,6 +599,10 @@ Two-level navigation:
 
 #### View 3: Hybrid Voice View
 - **Integrated Intelligence**: Combines voice input with the Daily Briefing feed. Cards appear below the voice interface to provide immediate context for commands.
+- **Short Interactive Dialogs (No Long Speeches)**: 
+  - When the user says "Hi Jarvis", the system responds with a short, friendly greeting: "Hi, I am here. What can I do for you?" without triggering a backend LLM call.
+  - When the user gives a command, the system immediately acknowledges it: "Got it, let me put this together for you. It might take up to 90 seconds."
+  - The system **must not** recite the generated briefing cards. Users will read and process the visual items without additional dialog unless another voice command is initiated.
 - **Auto-Activation**: Mic recording starts automatically when launched via the JARVIS Orb (with manual toggle support).
 - **Mic toggle** with animated pulse ring when listening.
 - **Real-time waveform visualization** via Canvas + Web Audio API AnalyserNode.

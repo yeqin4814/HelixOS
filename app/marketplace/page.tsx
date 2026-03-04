@@ -35,6 +35,7 @@ import {
     ShoppingCart
 } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
+import { PersonaGuard } from "@/components/shell/persona-guard"
 import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { useRouter } from "next/navigation"
 
@@ -128,159 +129,161 @@ export default function MarketplacePage() {
     }
 
     return (
-        <div className="flex flex-col gap-6 pt-4 w-full tabular-nums">
-            {/* Agentic Concierge Modal */}
-            <AgenticConciergeModal
-                isOpen={isConciergeOpen}
-                onClose={() => setIsConciergeOpen(false)}
-                asset={selectedAssetForConcierge}
-            />
+        <PersonaGuard requiredRole="business_user">
+            <div className="flex flex-col gap-6 pt-4 w-full tabular-nums">
+                {/* Agentic Concierge Modal */}
+                <AgenticConciergeModal
+                    isOpen={isConciergeOpen}
+                    onClose={() => setIsConciergeOpen(false)}
+                    asset={selectedAssetForConcierge}
+                />
 
-            <PageHeader
-                title="Data Marketplace"
-                description="Discover, analyze, and provision elite data assets across the enterprise."
-                icon={ShoppingCart}
-            />
+                <PageHeader
+                    title="Data Marketplace"
+                    description="Discover, analyze, and provision elite data assets across the enterprise."
+                    icon={ShoppingCart}
+                />
 
-            {/* Hero Search & Concierge */}
-            <div className="relative">
-                <div className="absolute inset-0 bg-primary/5 blur-[80px] rounded-full -z-10" />
+                {/* Hero Search & Concierge */}
+                <div className="relative">
+                    <div className="absolute inset-0 bg-primary/5 blur-[80px] rounded-full -z-10" />
 
-                <div className="flex flex-col gap-6">
-                    <div className="flex flex-col xl:flex-row gap-4 items-stretch">
-                        <div className="flex-1 relative">
-                            <div className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
-                                <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
-                                <input
-                                    type="text"
-                                    name="marketplace-search"
-                                    aria-label="Search the Enterprise Data Catalog"
-                                    placeholder="Search the Enterprise Data Catalog…"
-                                    className="flex-1 h-full bg-transparent border-0 px-5 text-sm md:text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
-                                />
-                                <div className="hidden md:flex h-full px-5 border-l border-border/50 items-center gap-2">
-                                    <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                                        <span className="text-xs">⌘</span>K
-                                    </kbd>
+                    <div className="flex flex-col gap-6">
+                        <div className="flex flex-col xl:flex-row gap-4 items-stretch">
+                            <div className="flex-1 relative">
+                                <div className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
+                                    <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
+                                    <input
+                                        type="text"
+                                        name="marketplace-search"
+                                        aria-label="Search the Enterprise Data Catalog"
+                                        placeholder="Search the Enterprise Data Catalog…"
+                                        className="flex-1 h-full bg-transparent border-0 px-5 text-sm md:text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
+                                    />
+                                    <div className="hidden md:flex h-full px-5 border-l border-border/50 items-center gap-2">
+                                        <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+                                            <span className="text-xs">⌘</span>K
+                                        </kbd>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                onClick={() => setIsConciergeOpen(true)}
+                                className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all"
+                            >
+                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
+                                    <Zap className="h-4 w-4 fill-white" />
+                                </div>
+                                <div className="flex flex-col items-start leading-tight">
+                                    <span className="text-[9px] font-bold uppercase tracking-widest opacity-80">Concierge</span>
+                                    <span className="text-xs font-bold tracking-tight">Active Support</span>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
 
-                        <div
-                            onClick={() => setIsConciergeOpen(true)}
-                            className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all"
-                        >
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
-                                <Zap className="h-4 w-4 fill-white" />
-                            </div>
-                            <div className="flex flex-col items-start leading-tight">
-                                <span className="text-[9px] font-bold uppercase tracking-widest opacity-80">Concierge</span>
-                                <span className="text-xs font-bold tracking-tight">Active Support</span>
-                            </div>
+                {/* Browse By Topic */}
+                <div>
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex items-center gap-3 mb-4"
+                    >
+                        <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 text-wrap-balance">Library Topics</h2>
+                        <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
+                    </motion.div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                        <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" index={0} />
+                        <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" index={1} />
+                        <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" index={2} />
+                        <CategoryCard title="Use Cases" icon={Users} count="89" href="/marketplace/use-cases" index={3} />
+                        <CategoryCard title="Compare" icon={Layers} count="12" href="/marketplace/compare" index={4} />
+                    </div>
+                </div>
+
+                {/* Widget Area */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pb-10">
+                    <WidgetList
+                        index={0}
+                        title="Recommended"
+                        icon={Star}
+                        items={[
+                            { label: "American Hospital Association (AHA)", sub: "Vendor" },
+                            { label: "Amplify Health", sub: "Vendor" },
+                            { label: "AHA Annual Survey Database", sub: "Offering" },
+                            { label: "AMA Physician Masterfile", sub: "Asset" }
+                        ]}
+                    />
+                    <WidgetList
+                        index={1}
+                        title="Popular"
+                        icon={Zap}
+                        items={[
+                            { label: "AHA Annual Survey Database", sub: "Offering" },
+                            { label: "DDD Commercial Insights", sub: "Offering" },
+                            { label: "IDV Claims Data", sub: "Offering" },
+                            { label: "AMA Physician Masterfile", sub: "Offering" }
+                        ]}
+                    />
+                    <WidgetList
+                        index={2}
+                        title="Recent"
+                        icon={Clock}
+                        items={[
+                            { label: "DDD Weekly Feed", sub: "Dataset" },
+                            { label: "Symphony APLD", sub: "Dataset" },
+                            { label: "AHA IT Healthcare Database", sub: "Dataset" },
+                            { label: "AMA Physician Masterfile", sub: "Dataset" }
+                        ]}
+                    />
+                    <WidgetList
+                        index={3}
+                        title="Favorites"
+                        icon={Users}
+                        items={[
+                            { label: "Patient segmentation for Brand X", sub: "Marketing" },
+                            { label: "Oncology Site Selection", sub: "R&D" },
+                            { label: "HCP Targeting Analysis", sub: "Commercial" },
+                            { label: "Territory Alignment", sub: "Sales" }
+                        ]}
+                    />
+                </div>
+
+                {/* Snowflake Connector Section */}
+                <div className="mb-10">
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex items-center gap-3 mb-4"
+                    >
+                        <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Data Connectivity</h2>
+                        <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
+                    </motion.div>
+
+                    <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8">
+                        <div className="h-20 w-20 flex-shrink-0 bg-card rounded-2xl shadow-xl flex items-center justify-center p-4 border border-border">
+                            <img src="https://www.snowflake.com/wp-content/uploads/2023/06/Snowflake_Logo.png" alt="Snowflake" className="w-full grayscale opacity-70" />
                         </div>
+                        <div className="flex-1 text-center xl:text-left">
+                            <h3 className="text-xl font-heading font-bold text-foreground mb-1">Snowflake Data Connector</h3>
+                            <p className="text-sm text-muted-foreground max-w-xl mx-auto xl:mx-0">
+                                Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
+                            </p>
+                        </div>
+                        <Link href="/marketplace/connectors/snowflake">
+                            <Button
+                                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
+                            >
+                                <Zap className="h-4 w-4 mr-2" />
+                                Connect Snowflake
+                            </Button>
+                        </Link>
                     </div>
                 </div>
             </div>
-
-            {/* Browse By Topic */}
-            <div>
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-3 mb-4"
-                >
-                    <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 text-wrap-balance">Library Topics</h2>
-                    <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
-                </motion.div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-                    <CategoryCard title="Vendors" icon={Building2} count="42" href="/marketplace/vendors" index={0} />
-                    <CategoryCard title="Datasets" icon={FileText} count="156" href="/marketplace/datasets" index={1} />
-                    <CategoryCard title="Products" icon={Zap} count="24" href="/marketplace/products" index={2} />
-                    <CategoryCard title="Use Cases" icon={Users} count="89" href="/marketplace/use-cases" index={3} />
-                    <CategoryCard title="Compare" icon={Layers} count="12" href="/marketplace/compare" index={4} />
-                </div>
-            </div>
-
-            {/* Widget Area */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pb-10">
-                <WidgetList
-                    index={0}
-                    title="Recommended"
-                    icon={Star}
-                    items={[
-                        { label: "American Hospital Association (AHA)", sub: "Vendor" },
-                        { label: "Amplify Health", sub: "Vendor" },
-                        { label: "AHA Annual Survey Database", sub: "Offering" },
-                        { label: "AMA Physician Masterfile", sub: "Asset" }
-                    ]}
-                />
-                <WidgetList
-                    index={1}
-                    title="Popular"
-                    icon={Zap}
-                    items={[
-                        { label: "AHA Annual Survey Database", sub: "Offering" },
-                        { label: "DDD Commercial Insights", sub: "Offering" },
-                        { label: "IDV Claims Data", sub: "Offering" },
-                        { label: "AMA Physician Masterfile", sub: "Offering" }
-                    ]}
-                />
-                <WidgetList
-                    index={2}
-                    title="Recent"
-                    icon={Clock}
-                    items={[
-                        { label: "DDD Weekly Feed", sub: "Dataset" },
-                        { label: "Symphony APLD", sub: "Dataset" },
-                        { label: "AHA IT Healthcare Database", sub: "Dataset" },
-                        { label: "AMA Physician Masterfile", sub: "Dataset" }
-                    ]}
-                />
-                <WidgetList
-                    index={3}
-                    title="Favorites"
-                    icon={Users}
-                    items={[
-                        { label: "Patient segmentation for Brand X", sub: "Marketing" },
-                        { label: "Oncology Site Selection", sub: "R&D" },
-                        { label: "HCP Targeting Analysis", sub: "Commercial" },
-                        { label: "Territory Alignment", sub: "Sales" }
-                    ]}
-                />
-            </div>
-
-            {/* Snowflake Connector Section */}
-            <div className="mb-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-3 mb-4"
-                >
-                    <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Data Connectivity</h2>
-                    <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
-                </motion.div>
-
-                <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8">
-                    <div className="h-20 w-20 flex-shrink-0 bg-card rounded-2xl shadow-xl flex items-center justify-center p-4 border border-border">
-                        <img src="https://www.snowflake.com/wp-content/uploads/2023/06/Snowflake_Logo.png" alt="Snowflake" className="w-full grayscale opacity-70" />
-                    </div>
-                    <div className="flex-1 text-center xl:text-left">
-                        <h3 className="text-xl font-heading font-bold text-foreground mb-1">Snowflake Data Connector</h3>
-                        <p className="text-sm text-muted-foreground max-w-xl mx-auto xl:mx-0">
-                            Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
-                        </p>
-                    </div>
-                    <Link href="/marketplace/connectors/snowflake">
-                        <Button
-                            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
-                        >
-                            <Zap className="h-4 w-4 mr-2" />
-                            Connect Snowflake
-                        </Button>
-                    </Link>
-                </div>
-            </div>
-        </div>
+        </PersonaGuard>
     )
 }

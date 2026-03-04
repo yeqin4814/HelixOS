@@ -1,7 +1,8 @@
 "use client"
 
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react"
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react"
 import { useJarvisAPI } from "./use-jarvis-api"
+import { useSpeechSynthesis } from "./use-speech-synthesis"
 
 /**
  * CDO Theater Context — manages the Modal Theater state
@@ -27,6 +28,8 @@ interface CDOTheaterState {
     isOpen: boolean
     view: TheaterView
     loading: boolean
+    /** Is it currently processing a directive? */
+    isDirectiveLoading: boolean
     error: string | null
     /** The dynamic cards returned by JARVIS (LLM) */
     cards: any[]
@@ -38,11 +41,17 @@ interface CDOTheaterState {
     openTheater: (view?: TheaterView, agentId?: string) => void
     closeTheater: () => void
     setView: (view: TheaterView) => void
-    drillIntoAgent: (agentId: string) => void
+    drillIntoAgent: (agentId: string | null) => void
     /** Trigger LLM to generate/refresh briefing */
     fetchBriefing: () => Promise<void>
     /** Submit a voice/text directive to JARVIS */
     submitDirective: (message: string) => Promise<void>
+    /** Audio control */
+    isSpeaking: boolean
+    isVoiceEnabled: boolean
+    toggleVoice: () => void
+    stopSpeaking: () => void
+    primeAudio: () => void
 }
 
 const CDOTheaterContext = createContext<CDOTheaterState | null>(null)
@@ -52,47 +61,84 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
     const [view, setView] = useState<TheaterView>("briefing")
     const [activeAgentId, setActiveAgentId] = useState<string | null>(null)
 
+    const [isVoiceEnabled, setIsVoiceEnabled] = useState(true)
+
+    const {
+        isSpeaking,
+        speak,
+        stop: stopSpeaking,
+        prime: primeAudio
+    } = useSpeechSynthesis({
+        onEnd: () => console.log("[JARVIS] Voice feedback complete")
+    })
+
     const {
         cards,
         summary,
         followUps,
         loading,
+        isDirectiveLoading,
         error,
         fetchBriefing,
-        submitDirective: submitJarvisDirective
+        submitDirective: submitJarvisDirective,
+        hasFetched
     } = useJarvisAPI()
 
+    // We removed the automatic speaking of the summary per user request
+    // "We don't need long speech or recite the briefly"
+
     const submitDirective = useCallback(async (message: string) => {
+        stopSpeaking() // Stop any current speaking before submitting
+
+        const text = message.trim().toLowerCase()
+
+        // Intercept greetings
+        if (text === "hi jarvis" || text === "hello jarvis" || text === "jarvis" || text === "hey jarvis") {
+            if (isVoiceEnabled) {
+                speak("Hi, I am here. What can I do for you?")
+            }
+            // Keep us in voice view, no LLM call
+            return
+        }
+
+        // It's a real command
+        if (isVoiceEnabled) {
+            speak("Got it, let me put this together for you. It might take up to 90 seconds.")
+        }
+
         const success = await submitJarvisDirective(message, view)
         if (success && view === "voice") {
             setView("briefing")
         }
-    }, [view, submitJarvisDirective])
+    }, [view, submitJarvisDirective, stopSpeaking, isVoiceEnabled, speak])
 
     const openTheater = useCallback((initialView: TheaterView = "briefing", agentId?: string) => {
+        primeAudio() // Prime on user gesture
         setView(initialView)
         setActiveAgentId(agentId || null)
         setIsOpen(true)
         // Auto-fetch briefing if opening for the first time
-        if (cards.length === 0) {
+        if (!hasFetched) {
             fetchBriefing()
         }
-    }, [cards.length, fetchBriefing])
+    }, [hasFetched, fetchBriefing, primeAudio])
 
     const closeTheater = useCallback(() => {
         setIsOpen(false)
         setActiveAgentId(null)
     }, [])
 
-    const drillIntoAgent = useCallback((agentId: string) => {
+    const drillIntoAgent = useCallback((agentId: string | null) => {
         setActiveAgentId(agentId)
         setView("agent-drill")
     }, [])
 
     return (
         <CDOTheaterContext.Provider value={{
-            isOpen, view, activeAgentId, loading, error, cards, summary, followUps,
-            openTheater, closeTheater, setView, drillIntoAgent, fetchBriefing, submitDirective
+            isOpen, view, activeAgentId, loading, isDirectiveLoading, error, cards, summary, followUps,
+            openTheater, closeTheater, setView, drillIntoAgent, fetchBriefing, submitDirective,
+            isSpeaking, isVoiceEnabled, toggleVoice: () => setIsVoiceEnabled(!isVoiceEnabled), stopSpeaking,
+            primeAudio
         }}>
             {children}
         </CDOTheaterContext.Provider>

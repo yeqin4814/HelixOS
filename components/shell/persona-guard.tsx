@@ -2,12 +2,12 @@
 
 import React from "react"
 import { useAuth, type UserRole } from "@/components/auth-context"
-import { ShieldAlert, ArrowLeft, Home, LayoutDashboard, Activity, Store } from "lucide-react"
+import { ShieldAlert, ArrowLeft, Home, LayoutDashboard, Activity, Store, Zap } from "lucide-react"
 import Link from "next/link"
 
 interface PersonaGuardProps {
     children: React.ReactNode
-    requiredRole?: "admin" | "business_user" | "operations_lead" | "any"
+    requiredRole?: "admin" | "business_user" | "operations_lead" | "cdo" | "any"
     blockOperationsLead?: boolean
 }
 
@@ -25,9 +25,9 @@ const PERSONA_CONFIG: Record<UserRole, {
 }> = {
     business_user: {
         label: "Business Analyst",
-        homeHref: "/marketplace",
-        homeLabel: "Return to Marketplace",
-        homeIcon: Store,
+        homeHref: "/home",
+        homeLabel: "Return to My Home",
+        homeIcon: Home,
         secondaryHref: "/",
         secondaryLabel: "Go to Dashboard",
     },
@@ -40,12 +40,20 @@ const PERSONA_CONFIG: Record<UserRole, {
         secondaryLabel: "Go to Observability",
     },
     admin: {
-        label: "CDO Admin",
+        label: "Management Admin",
         homeHref: "/command-center",
         homeLabel: "Return to Command Center",
         homeIcon: LayoutDashboard,
         secondaryHref: "/",
         secondaryLabel: "Go to Dashboard",
+    },
+    cdo: {
+        label: "Chief Data Officer",
+        homeHref: "/CDO",
+        homeLabel: "Return to CDO Theater",
+        homeIcon: Zap,
+        secondaryHref: "/home",
+        secondaryLabel: "Go to My Home",
     },
 }
 
@@ -59,6 +67,7 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
         case "admin": return "Management & Governance"
         case "operations_lead": return "Operations & Infrastructure"
         case "business_user": return "Business Intelligence"
+        case "cdo": return "CDO Command Theater"
         default: return "this"
     }
 }
@@ -69,14 +78,15 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
  * To add a new role, extend this map — no control-flow changes needed.
  */
 const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, readonly UserRole[]> = {
-    admin: ["admin"],
-    operations_lead: ["operations_lead", "admin"],
-    business_user: ["business_user"],
-    any: ["admin", "business_user", "operations_lead"],
+    admin: ["admin", "cdo"],
+    operations_lead: ["operations_lead", "admin", "cdo"],
+    business_user: ["business_user", "admin", "cdo"],
+    cdo: ["cdo"],
+    any: ["admin", "business_user", "operations_lead", "cdo"],
 }
 
 export function PersonaGuard({ children, requiredRole = "admin", blockOperationsLead = false }: PersonaGuardProps) {
-    const { isAdmin, isOperationsLead, role, isLoading } = useAuth()
+    const { isAdmin, isOperationsLead, isCDO, role, isLoading } = useAuth()
 
     if (isLoading) {
         return (
