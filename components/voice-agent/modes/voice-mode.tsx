@@ -12,8 +12,14 @@ import { useCDOTheater } from "../voice-agent-context"
 /**
  * VoiceMode — Voice input for the CDO to speak commands to the agent swarm.
  *
- * Mic toggle, real-time waveform, live transcript, edit + submit.
- * Scoped to CDO command context (not generic).
+ * Dialog Flow:
+ * 1. User activates mic → listening begins
+ * 2. User speaks → transcript appears live
+ * 3. After 1.5s of silence → mic stops → text is evaluated
+ * 4a. If greeting ("Hi Jarvis") → JARVIS responds briefly → mic auto-restarts
+ * 4b. If command → JARVIS acknowledges → LLM processes → cards appear
+ *
+ * Critical: Mic is ALWAYS stopped before JARVIS speaks to prevent feedback.
  */
 
 const CDO_VOICE_SUGGESTIONS = [
@@ -23,12 +29,26 @@ const CDO_VOICE_SUGGESTIONS = [
     "Give me a quick status on all platform agents."
 ]
 
+const SILENCE_TIMEOUT_MS = 1500 // 1.5 seconds of silence before auto-submit
+const MIN_TEXT_LENGTH = 3       // Minimum chars to trigger auto-submit
+
+function isGreeting(text: string): boolean {
+    const clean = text.trim().toLowerCase().replace(/[.,!?]/g, "")
+    const greetings = [
+        "hi jarvis", "hello jarvis", "hey jarvis", "jarvis",
+        "hi j.a.r.v.i.s", "hello j.a.r.v.i.s",
+    ]
+    return greetings.includes(clean)
+}
+
 export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
-    const { submitDirective, isDirectiveLoading } = useCDOTheater()
+    const { submitDirective, isDirectiveLoading, isSpeaking } = useCDOTheater()
     const [editMode, setEditMode] = useState(false)
     const [editedText, setEditedText] = useState("")
     const [silenceProgress, setSilenceProgress] = useState(0)
+    const [statusMessage, setStatusMessage] = useState<string | null>(null)
     const lastActivityRef = useRef<number>(Date.now())
+    const pendingRestartRef = useRef(false)
 
     const handleResult = useCallback((text: string) => {
         setEditedText(text)
@@ -56,35 +76,64 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         }
     }, [isListening, stopVisualizer])
 
+    // Sync transcript → editedText when not in edit mode
     useEffect(() => {
         if (!editMode && transcript) {
             setEditedText(transcript)
         }
     }, [transcript, editMode])
 
+    // Auto-restart mic after JARVIS finishes speaking (for greeting flow)
+    useEffect(() => {
+        if (!isSpeaking && pendingRestartRef.current) {
+            pendingRestartRef.current = false
+            // Small delay to avoid picking up tail-end of speech
+            const timer = setTimeout(async () => {
+                resetTranscript()
+                setEditedText("")
+                setStatusMessage(null)
+                await startVisualizer()
+                startListening()
+            }, 300)
+            return () => clearTimeout(timer)
+        }
+    }, [isSpeaking, resetTranscript, startVisualizer, startListening])
+
+    /**
+     * Core submission handler.
+     * ALWAYS stops the mic first, then processes.
+     */
     const handleSubmit = useCallback(async (textOverride?: string) => {
         const text = textOverride || editedText.trim()
         if (!text || isDirectiveLoading) return
 
-        const cleanText = text.toLowerCase()
-        if (cleanText === "hi jarvis" || cleanText === "hello jarvis" || cleanText === "jarvis" || cleanText === "hey jarvis") {
-            // Intercept here so we reset the input state immediately, allowing new voice input
+        // 1. STOP the mic first — critical to prevent feedback
+        stopListening()
+        stopVisualizer()
+        setSilenceProgress(0)
+
+        // 2. Check if it's a greeting
+        if (isGreeting(text)) {
+            setStatusMessage("Greeting recognized")
+            // Submit to context (which will speak the response)
             await submitDirective(text)
+            // Schedule mic restart after speech finishes
+            pendingRestartRef.current = true
             resetTranscript()
             setEditedText("")
             setEditMode(false)
-            setSilenceProgress(0)
             return
         }
 
+        // 3. It's a command — submit and let context handle the response
+        setStatusMessage("Processing command...")
         await submitDirective(text)
 
         // Cleanup
         resetTranscript()
         setEditedText("")
         setEditMode(false)
-        setSilenceProgress(0)
-    }, [editedText, isDirectiveLoading, submitDirective, resetTranscript])
+    }, [editedText, isDirectiveLoading, submitDirective, resetTranscript, stopListening, stopVisualizer])
 
     const handleToggle = useCallback(async () => {
         if (isListening) {
@@ -96,26 +145,26 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
             setEditedText("")
             setEditMode(false)
             setSilenceProgress(0)
+            setStatusMessage(null)
             await startVisualizer()
             startListening()
         }
     }, [isListening, startListening, stopListening, resetTranscript, startVisualizer, stopVisualizer])
 
-    // Update last activity whenever transcript or user edits change
+    // Update last activity whenever speech input changes
     useEffect(() => {
         lastActivityRef.current = Date.now()
     }, [transcript, interimTranscript, editedText])
 
-    // Silence detection for auto-submission
+    // Silence detection for auto-submission (only while mic is ON)
     useEffect(() => {
-        if (!isListening || editMode || isDirectiveLoading) {
+        if (!isListening || editMode || isDirectiveLoading || isSpeaking) {
             setSilenceProgress(0)
             return
         }
 
         const currentText = (editedText || transcript || interimTranscript).trim()
-        // Require a minimum length to avoid submitting accidental noises
-        if (!currentText || currentText.length < 4) {
+        if (!currentText || currentText.length < MIN_TEXT_LENGTH) {
             setSilenceProgress(0)
             return
         }
@@ -123,20 +172,20 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         const checkInterval = setInterval(() => {
             const now = Date.now()
             const elapsed = now - lastActivityRef.current
-            const progress = Math.min((elapsed / 1000) * 100, 100)
+            const progress = Math.min((elapsed / SILENCE_TIMEOUT_MS) * 100, 100)
 
             setSilenceProgress(progress)
 
-            if (elapsed >= 1000) {
+            if (elapsed >= SILENCE_TIMEOUT_MS) {
                 clearInterval(checkInterval)
                 handleSubmit(currentText)
-                handleToggle() // Stop listening after command
             }
         }, 50)
 
         return () => clearInterval(checkInterval)
-    }, [isListening, editMode, isDirectiveLoading, transcript, interimTranscript, editedText, handleSubmit, handleToggle])
+    }, [isListening, editMode, isDirectiveLoading, isSpeaking, transcript, interimTranscript, editedText, handleSubmit])
 
+    // Auto-start mic on mount if requested
     const hasAutoStarted = useRef(false)
     useEffect(() => {
         if (autoStart && !isListening && !isDirectiveLoading && !hasAutoStarted.current) {
@@ -144,6 +193,14 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
             handleToggle()
         }
     }, [autoStart, isListening, isDirectiveLoading, handleToggle])
+
+    // Clear status message after a delay
+    useEffect(() => {
+        if (statusMessage) {
+            const timer = setTimeout(() => setStatusMessage(null), 4000)
+            return () => clearTimeout(timer)
+        }
+    }, [statusMessage])
 
     if (!isSupported) {
         return (
@@ -206,6 +263,17 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                 />
             </div>
 
+            {/* Status message (JARVIS response feedback) */}
+            {(isSpeaking || statusMessage) && (
+                <motion.div
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="px-4 py-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-xs font-bold text-teal-600 dark:text-teal-400 text-center"
+                >
+                    {isSpeaking ? "🔊 JARVIS is speaking..." : statusMessage}
+                </motion.div>
+            )}
+
             {/* Mic Button */}
             <div className="relative">
                 {isListening && (
@@ -217,13 +285,13 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                 )}
                 <button
                     onClick={handleToggle}
-                    disabled={isDirectiveLoading}
+                    disabled={isDirectiveLoading || isSpeaking}
                     className={cn(
                         "relative h-20 w-20 rounded-full flex items-center justify-center transition-all shadow-2xl",
                         isListening
                             ? "bg-teal-500 text-white shadow-teal-500/40 scale-110"
                             : "bg-card border border-border text-foreground hover:border-teal-500/50 hover:shadow-lg",
-                        isDirectiveLoading && "opacity-50 cursor-not-allowed"
+                        (isDirectiveLoading || isSpeaking) && "opacity-50 cursor-not-allowed"
                     )}
                     aria-label={isListening ? "Stop listening" : "Start listening"}
                 >
@@ -266,19 +334,19 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                             )}
                         </motion.div>
 
-                        {isListening && silenceProgress > 10 && (
+                        {isListening && silenceProgress > 20 && (
                             <motion.span
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 className="absolute -top-6 right-2 text-[8px] font-black uppercase tracking-widest text-teal-500/60 animate-pulse"
                             >
-                                Auto-submitting in {Math.ceil((100 - silenceProgress) / 100)}...
+                                Submitting shortly...
                             </motion.span>
                         )}
                     </div>
                 )}
 
-                {(transcript || editedText) && !isListening && (
+                {(transcript || editedText) && !isListening && !isSpeaking && (
                     <motion.div
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -327,7 +395,7 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
             </div>
 
             {/* Suggestions */}
-            {!transcript && !isDirectiveLoading && (
+            {!transcript && !isDirectiveLoading && !isSpeaking && (
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

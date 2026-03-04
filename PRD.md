@@ -599,18 +599,21 @@ Two-level navigation:
 
 #### View 3: Hybrid Voice View
 - **Integrated Intelligence**: Combines voice input with the Daily Briefing feed. Cards appear below the voice interface to provide immediate context for commands.
-- **Short Interactive Dialogs (No Long Speeches)**: 
-  - When the user says "Hi Jarvis", the system responds with a short, friendly greeting: "Hi, I am here. What can I do for you?" without triggering a backend LLM call.
-  - When the user gives a command, the system immediately acknowledges it: "Got it, let me put this together for you. It might take up to 90 seconds."
-  - The system **must not** recite the generated briefing cards. Users will read and process the visual items without additional dialog unless another voice command is initiated.
+- **Dialog Flow Rules**:
+  1. **Mic stops before speaking**: The microphone MUST be turned off before JARVIS speaks any response. This prevents audio feedback loops and stuttering.
+  2. **Silence detection**: After 1.5 seconds of silence following finalized speech, the text is auto-submitted. A progress bar shows the countdown.
+  3. **Greeting flow**: When the user says "Hi Jarvis" → mic stops → JARVIS responds "Hi, I am here. What can I do for you?" → after response finishes → mic auto-restarts for the next command.
+  4. **Command flow**: When the user gives a command → mic stops → JARVIS acknowledges "Got it, let me put this together for you. It might take up to 90 seconds." → LLM processes → Intelligence Cards appear.
+  5. **No briefing recitation**: The system **must not** read aloud the generated briefing cards. Users read and process the visual items without additional dialog.
+  6. **Voice profile**: US English female, gentle/professional tone (Samantha on macOS, Google US English on Chrome).
 - **Auto-Activation**: Mic recording starts automatically when launched via the JARVIS Orb (with manual toggle support).
-- **Mic toggle** with animated pulse ring when listening.
+- **Mic toggle** with animated pulse ring when listening. Disabled while JARVIS is speaking.
 - **Real-time waveform visualization** via Canvas + Web Audio API AnalyserNode.
 - **Live transcript** with interim (gray italic) and final text.
 - **Edit mode** — user can edit the transcript before submitting.
 - **Compact UI**: Optimized vertical layout to ensure the "Contextual Briefing" is visible without excessive scrolling.
 - **Teal color scheme** matching JARVIS brand.
-- **Graceful fallback** for unsupported browsers.
+- **Graceful fallback** for unsupported browsers (shows suggestion buttons for click-based interaction).
 
 ### 3.3 Visual Design
 

@@ -5,12 +5,11 @@ import { useState, useCallback, useRef, useEffect } from "react"
 /**
  * Custom hook wrapping the Web Speech API (SpeechSynthesis).
  * 
- * Provides a simple function to speak text and status of currently speaking.
+ * Uses a US English female voice for a professional, gentle AI assistant feel.
+ * Includes debounce and queue management to prevent stutters and repetition.
  */
 
 interface UseSpeechSynthesisOptions {
-    /** Voice name to use (e.g. "Daniel", "Samantha") */
-    voiceName?: string
     /** Pitch (0 to 2) */
     pitch?: number
     /** Rate (0.1 to 10) */
@@ -25,10 +24,43 @@ interface UseSpeechSynthesisOptions {
     onError?: (error: any) => void
 }
 
+/**
+ * Preferred US female voices in priority order.
+ * These are premium, natural-sounding voices on macOS/iOS/Chrome
+ */
+const PREFERRED_VOICES = [
+    "Samantha",           // macOS premium US female
+    "Karen",              // macOS Australian English female (gentle tone)
+    "Google US English",  // Chrome built-in US female
+    "Microsoft Zira",     // Windows US female
+    "Moira",              // macOS Irish English female (gentle tone)
+    "Tessa",              // macOS South African English female
+]
+
+function findBestVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+    // First, try each preferred voice by name
+    for (const name of PREFERRED_VOICES) {
+        const match = voices.find(v => v.name.includes(name))
+        if (match) return match
+    }
+
+    // Fallback: find any US English female-sounding voice
+    const usEnglish = voices.filter(v => v.lang === "en-US")
+    if (usEnglish.length > 0) {
+        // Prefer non-male voices (heuristic: avoid names like "Alex", "Daniel", "Fred", "Tom")
+        const maleNames = ["alex", "daniel", "fred", "tom", "ralph", "bruce", "albert"]
+        const nonMale = usEnglish.find(v => !maleNames.some(m => v.name.toLowerCase().includes(m)))
+        if (nonMale) return nonMale
+        return usEnglish[0]
+    }
+
+    // Ultimate fallback: any English voice
+    return voices.find(v => v.lang.startsWith("en")) || null
+}
+
 export function useSpeechSynthesis({
-    voiceName = "Daniel", // Daniel is a common "English (UK)" premium-sounding male voice on macOS
     pitch = 1,
-    rate = 1.05, // Slightly faster for a proactive JARVIS feel
+    rate = 0.95,   // Slightly slower for clear, professional delivery
     volume = 1,
     onStart,
     onEnd,
@@ -36,18 +68,24 @@ export function useSpeechSynthesis({
 }: UseSpeechSynthesisOptions = {}) {
     const [isSpeaking, setIsSpeaking] = useState(false)
     const [isSupported, setIsSupported] = useState(false)
-    const [voicesReady, setVoicesReady] = useState(false)
     const synthRef = useRef<SpeechSynthesis | null>(null)
+    const selectedVoiceRef = useRef<SpeechSynthesisVoice | null>(null)
+    const lastSpokenRef = useRef<string>("")
+    const lastSpokenTimeRef = useRef<number>(0)
 
     useEffect(() => {
         if (typeof window !== "undefined" && window.speechSynthesis) {
             setIsSupported(true)
             synthRef.current = window.speechSynthesis
 
-            // Voices are loaded asynchronously
             const updateVoices = () => {
                 const voices = window.speechSynthesis.getVoices()
-                if (voices.length > 0) setVoicesReady(true)
+                if (voices.length > 0) {
+                    selectedVoiceRef.current = findBestVoice(voices)
+                    if (selectedVoiceRef.current) {
+                        console.log(`[JARVIS] Voice selected: ${selectedVoiceRef.current.name} (${selectedVoiceRef.current.lang})`)
+                    }
+                }
             }
 
             window.speechSynthesis.onvoiceschanged = updateVoices
@@ -72,58 +110,75 @@ export function useSpeechSynthesis({
     const speak = useCallback((text: string) => {
         if (!synthRef.current || !text) return
 
-        // Wait for voices if not ready
-        if (synthRef.current.getVoices().length === 0) {
-            console.warn("[JARVIS] Speech Synthesis: Voices not loaded yet. Retrying in 100ms...")
-            setTimeout(() => speak(text), 100)
+        // Debounce: prevent speaking the exact same text within 2 seconds
+        const now = Date.now()
+        if (text === lastSpokenRef.current && now - lastSpokenTimeRef.current < 2000) {
+            console.log("[JARVIS] Debounced duplicate speech:", text.substring(0, 40))
             return
         }
 
-        // Stop any current speaking
+        // Wait for voices if not ready yet (max 3 retries)
+        const voices = synthRef.current.getVoices()
+        if (voices.length === 0) {
+            console.warn("[JARVIS] Voices not loaded, waiting...")
+            // One-shot retry rather than recursive to prevent loops
+            setTimeout(() => {
+                if (synthRef.current && synthRef.current.getVoices().length > 0) {
+                    speak(text)
+                }
+            }, 300)
+            return
+        }
+
+        // Stop any current speaking cleanly
         stop()
 
-        const utterance = new SpeechSynthesisUtterance(text)
+        // Small delay after stop() to avoid audio glitch/stutter
+        setTimeout(() => {
+            if (!synthRef.current) return
 
-        // Try to find the requested voice
-        const voices = synthRef.current.getVoices()
-        const selectedVoice = voices.find(v => v.name.includes(voiceName)) ||
-            voices.find(v => v.lang === "en-GB") || // Fallback to UK English
-            voices.find(v => v.lang.startsWith("en")) // Fallback to any English
+            const utterance = new SpeechSynthesisUtterance(text)
 
-        if (selectedVoice) {
-            utterance.voice = selectedVoice
-        }
+            // Use cached best voice, or re-find
+            if (!selectedVoiceRef.current) {
+                selectedVoiceRef.current = findBestVoice(synthRef.current.getVoices())
+            }
+            if (selectedVoiceRef.current) {
+                utterance.voice = selectedVoiceRef.current
+            }
 
-        utterance.pitch = pitch
-        utterance.rate = rate
-        utterance.volume = volume
+            utterance.pitch = pitch
+            utterance.rate = rate
+            utterance.volume = volume
 
-        utterance.onstart = () => {
-            setIsSpeaking(true)
-            onStart?.()
-        }
+            utterance.onstart = () => {
+                setIsSpeaking(true)
+                onStart?.()
+            }
 
-        utterance.onend = () => {
-            setIsSpeaking(false)
-            onEnd?.()
-        }
+            utterance.onend = () => {
+                setIsSpeaking(false)
+                onEnd?.()
+            }
 
-        utterance.onerror = (event) => {
-            // "interrupted" or "canceled" are expected when we call stop() or speak a new text
-            if (event.error === 'interrupted' || event.error === 'canceled') return
+            utterance.onerror = (event) => {
+                // "interrupted" or "canceled" are expected when we call stop()
+                if (event.error === 'interrupted' || event.error === 'canceled') return
+                console.error("[JARVIS] Speech error:", event.error)
+                setIsSpeaking(false)
+                onError?.(event)
+            }
 
-            console.error("Speech Synthesis Error:", event)
-            setIsSpeaking(false)
-            onError?.(event)
-        }
+            lastSpokenRef.current = text
+            lastSpokenTimeRef.current = Date.now()
 
-        synthRef.current.speak(utterance)
-    }, [voiceName, pitch, rate, volume, onStart, onEnd, onError, stop])
+            synthRef.current!.speak(utterance)
+        }, 50)
+    }, [pitch, rate, volume, onStart, onEnd, onError, stop])
 
     return {
         isSpeaking,
         isSupported,
-        voicesReady,
         speak,
         stop,
         prime
