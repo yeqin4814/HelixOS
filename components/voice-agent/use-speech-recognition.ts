@@ -30,7 +30,6 @@ interface UseSpeechRecognitionReturn {
     startListening: () => void
     stopListening: () => void
     resetTranscript: () => void
-    analyserNode: AnalyserNode | null
 }
 
 export function useSpeechRecognition({
@@ -42,11 +41,8 @@ export function useSpeechRecognition({
     const [isListening, setIsListening] = useState(false)
     const [transcript, setTranscript] = useState("")
     const [interimTranscript, setInterimTranscript] = useState("")
-    const [analyserNode, setAnalyserNode] = useState<AnalyserNode | null>(null)
 
     const recognitionRef = useRef<SpeechRecognition | null>(null)
-    const audioContextRef = useRef<AudioContext | null>(null)
-    const streamRef = useRef<MediaStream | null>(null)
 
     const isSupported = typeof window !== "undefined" &&
         ("SpeechRecognition" in window || "webkitSpeechRecognition" in window)
@@ -55,31 +51,16 @@ export function useSpeechRecognition({
     useEffect(() => {
         return () => {
             recognitionRef.current?.abort()
-            streamRef.current?.getTracks().forEach(t => t.stop())
-            audioContextRef.current?.close()
         }
     }, [])
 
-    const startListening = useCallback(async () => {
+    const startListening = useCallback(() => {
         if (!isSupported) {
             onError?.("Speech recognition is not supported in this browser.")
             return
         }
 
         try {
-            // Setup microphone for waveform visualization
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-            streamRef.current = stream
-
-            const audioCtx = new AudioContext()
-            audioContextRef.current = audioCtx
-            const source = audioCtx.createMediaStreamSource(stream)
-            const analyser = audioCtx.createAnalyser()
-            analyser.fftSize = 256
-            analyser.smoothingTimeConstant = 0.8
-            source.connect(analyser)
-            setAnalyserNode(analyser)
-
             // Setup SpeechRecognition
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
             const recognition = new SpeechRecognition()
@@ -111,10 +92,6 @@ export function useSpeechRecognition({
             recognition.onend = () => {
                 setIsListening(false)
                 setInterimTranscript("")
-                // Cleanup audio
-                stream.getTracks().forEach(t => t.stop())
-                audioCtx.close()
-                setAnalyserNode(null)
 
                 // Emit final transcript
                 setTranscript(prev => {
@@ -156,7 +133,6 @@ export function useSpeechRecognition({
         interimTranscript,
         startListening,
         stopListening,
-        resetTranscript,
-        analyserNode
+        resetTranscript
     }
 }

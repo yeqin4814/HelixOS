@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import { Mic, MicOff, Square, CornerDownLeft, Pencil, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSpeechRecognition } from "../use-speech-recognition"
+import { useAudioVisualizer } from "../use-audio-visualizer"
 import { WaveformVisualizer } from "../waveform-visualizer"
 import { useCDOTheater } from "../voice-agent-context"
 
@@ -38,12 +39,13 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         interimTranscript,
         startListening,
         stopListening,
-        resetTranscript,
-        analyserNode
+        resetTranscript
     } = useSpeechRecognition({
         onResult: handleResult,
         continuous: true
     })
+
+    const { analyserNode, startVisualizer, stopVisualizer } = useAudioVisualizer()
 
     useEffect(() => {
         if (!editMode && transcript) {
@@ -63,16 +65,18 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         setEditMode(false)
     }, [editedText, loading, submitDirective, resetTranscript])
 
-    const handleToggle = useCallback(() => {
+    const handleToggle = useCallback(async () => {
         if (isListening) {
             stopListening()
+            stopVisualizer()
         } else {
             resetTranscript()
             setEditedText("")
             setEditMode(false)
+            await startVisualizer()
             startListening()
         }
-    }, [isListening, startListening, stopListening, resetTranscript])
+    }, [isListening, startListening, stopListening, resetTranscript, startVisualizer, stopVisualizer])
 
     const hasAutoStarted = useRef(false)
     useEffect(() => {

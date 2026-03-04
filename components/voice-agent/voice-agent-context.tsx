@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react"
+import { useJarvisAPI } from "./use-jarvis-api"
 
 /**
  * CDO Theater Context — manages the Modal Theater state
@@ -50,62 +51,23 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
     const [isOpen, setIsOpen] = useState(false)
     const [view, setView] = useState<TheaterView>("briefing")
     const [activeAgentId, setActiveAgentId] = useState<string | null>(null)
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState<string | null>(null)
-    const [cards, setCards] = useState<any[]>([])
-    const [summary, setSummary] = useState<string | null>(null)
-    const [followUps, setFollowUps] = useState<string[]>([])
 
-    const fetchBriefing = useCallback(async () => {
-        setLoading(true)
-        setError(null)
-        try {
-            const res = await fetch('/api/agents/jarvis')
-            const result = await res.json()
-            if (result.success) {
-                setCards(result.data.cards)
-                setSummary(result.data.summary)
-                setFollowUps(result.data.suggestedFollowUps)
-            } else {
-                setError(result.error || 'Failed to fetch briefing')
-            }
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Unknown error')
-        } finally {
-            setLoading(false)
-        }
-    }, [])
+    const {
+        cards,
+        summary,
+        followUps,
+        loading,
+        error,
+        fetchBriefing,
+        submitDirective: submitJarvisDirective
+    } = useJarvisAPI()
 
     const submitDirective = useCallback(async (message: string) => {
-        setLoading(true)
-        setError(null)
-        try {
-            const res = await fetch('/api/agents/jarvis', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    message,
-                    context: { currentView: view }
-                })
-            })
-            const result = await res.json()
-            if (result.success) {
-                setCards(result.data.cards)
-                setSummary(result.data.summary)
-                setFollowUps(result.data.suggestedFollowUps)
-                // If we were in voice mode, transition to briefing view to see results
-                if (view === "voice") {
-                    setView("briefing")
-                }
-            } else {
-                setError(result.error || 'Failed to process directive')
-            }
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Unknown error')
-        } finally {
-            setLoading(false)
+        const success = await submitJarvisDirective(message, view)
+        if (success && view === "voice") {
+            setView("briefing")
         }
-    }, [view])
+    }, [view, submitJarvisDirective])
 
     const openTheater = useCallback((initialView: TheaterView = "briefing", agentId?: string) => {
         setView(initialView)
