@@ -44,7 +44,7 @@ const Ring = ({
     </motion.svg>
 )
 
-export function HelixCore({ isProcessing = false }: { isProcessing?: boolean }) {
+export function HelixCore({ isProcessing = false, onActivate, isTheaterOpen = false }: { isProcessing?: boolean; onActivate?: () => void; isTheaterOpen?: boolean }) {
     return (
         <div className="relative h-[550px] w-[550px] flex items-center justify-center transition-all duration-700">
             {/* Atmosphere/Glow Layer */}
@@ -67,38 +67,58 @@ export function HelixCore({ isProcessing = false }: { isProcessing?: boolean }) 
                 {/* Secondary Processing Ring */}
                 <Ring size={28} strokeWidth={3} dashArray="10, 100" duration={8} opacity={0.3} className="text-teal-600 dark:text-teal-400" />
 
-                {/* The Sentient Center */}
-                <div className="relative h-40 w-40 flex items-center justify-center">
+                {/* The Sentient Center — clickable to activate theater */}
+                <button
+                    onClick={onActivate}
+                    className="relative h-40 w-40 flex items-center justify-center group cursor-pointer focus:outline-none"
+                    aria-label="Activate JARVIS Theater"
+                >
                     <motion.div
                         animate={{
-                            scale: isProcessing ? [1, 1.1, 1] : [1, 1.05, 1],
-                            opacity: isProcessing ? [0.4, 0.7, 0.4] : [0.2, 0.4, 0.2]
+                            scale: isTheaterOpen ? [1, 1.15, 1] : isProcessing ? [1, 1.1, 1] : [1, 1.05, 1],
+                            opacity: isTheaterOpen ? [0.5, 0.8, 0.5] : isProcessing ? [0.4, 0.7, 0.4] : [0.2, 0.4, 0.2]
                         }}
-                        transition={{ duration: isProcessing ? 1 : 3, repeat: Infinity }}
+                        transition={{ duration: isTheaterOpen ? 1.5 : isProcessing ? 1 : 3, repeat: Infinity }}
                         className="absolute inset-0 bg-teal-500 rounded-full blur-2xl"
                     />
 
+                    {/* Hover ring */}
+                    <motion.div
+                        className="absolute inset-[-8px] rounded-full border-2 border-teal-500/0 group-hover:border-teal-500/40 transition-all duration-500"
+                    />
+
                     {/* Inner Core Glass */}
-                    <div className="relative h-24 w-24 rounded-full border border-teal-500/30 bg-teal-500/5 backdrop-blur-md flex items-center justify-center shadow-[0_0_30px_rgba(45,212,191,0.2)]">
+                    <div className={cn(
+                        "relative h-24 w-24 rounded-full border backdrop-blur-md flex items-center justify-center transition-all duration-500",
+                        isTheaterOpen
+                            ? "border-teal-400/50 bg-teal-500/15 shadow-[0_0_50px_rgba(45,212,191,0.4)] scale-110"
+                            : "border-teal-500/30 bg-teal-500/5 shadow-[0_0_30px_rgba(45,212,191,0.2)] group-hover:shadow-[0_0_40px_rgba(45,212,191,0.3)] group-hover:scale-105"
+                    )}>
                         <motion.div
                             animate={{ rotate: 360 }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                            className="absolute inset-2 border-t-2 border-teal-500 rounded-full"
+                            transition={{ duration: isTheaterOpen ? 2 : 4, repeat: Infinity, ease: "linear" }}
+                            className={cn(
+                                "absolute inset-2 border-t-2 rounded-full transition-colors",
+                                isTheaterOpen ? "border-teal-400" : "border-teal-500"
+                            )}
                         />
                         <div className="h-12 w-12 rounded-full border border-teal-500/50 flex items-center justify-center">
-                            <div className="h-4 w-4 rounded-full bg-teal-500 shadow-[0_0_15px_rgba(45,212,191,0.8)] animate-pulse" />
+                            <div className={cn(
+                                "rounded-full bg-teal-500 animate-pulse transition-all",
+                                isTheaterOpen ? "h-5 w-5 shadow-[0_0_20px_rgba(45,212,191,1)]" : "h-4 w-4 shadow-[0_0_15px_rgba(45,212,191,0.8)] group-hover:h-5 group-hover:w-5"
+                            )} />
                         </div>
                     </div>
 
                     {/* Scanning Line */}
                     <motion.div
                         animate={{ rotate: 360 }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                        transition={{ duration: isTheaterOpen ? 1.2 : 2, repeat: Infinity, ease: "linear" }}
                         className="absolute inset-0 origin-center"
                     >
                         <div className="absolute top-1/2 left-1/2 w-[180px] h-[1px] bg-gradient-to-r from-teal-500/0 via-teal-500/50 to-teal-500/0 -translate-y-1/2" />
                     </motion.div>
-                </div>
+                </button>
             </div>
 
             {/* Central HUD Ticker */}
@@ -108,14 +128,27 @@ export function HelixCore({ isProcessing = false }: { isProcessing?: boolean }) 
                     animate={{ opacity: 1, scale: 1 }}
                     className="flex flex-col items-center gap-4 mt-[420px]"
                 >
-                    <div className="flex items-center gap-2 bg-white/40 dark:bg-slate-950/40 backdrop-blur-md px-6 py-2 rounded-full border border-slate-200 dark:border-teal-500/20 shadow-[0_0_20px_rgba(45,212,191,0.1)] transition-colors duration-700">
-                        <div className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
+                    <div className={cn(
+                        "flex items-center gap-2 backdrop-blur-md px-6 py-2 rounded-full border shadow-[0_0_20px_rgba(45,212,191,0.1)] transition-all duration-700",
+                        isTheaterOpen
+                            ? "bg-teal-500/10 dark:bg-teal-500/20 border-teal-500/30"
+                            : "bg-white/40 dark:bg-slate-950/40 border-slate-200 dark:border-teal-500/20"
+                    )}>
+                        <div className={cn(
+                            "h-2 w-2 rounded-full bg-teal-500",
+                            isTheaterOpen ? "animate-ping" : "animate-pulse"
+                        )} />
                         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-teal-600 dark:text-teal-400">
                             JARVIS
                         </span>
                     </div>
-                    <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest bg-white/20 dark:bg-slate-950/20 px-4 py-1 rounded-md border border-slate-200 dark:border-slate-800 transition-colors duration-700">
-                        Awaiting CDO Directive
+                    <div className={cn(
+                        "text-[9px] font-bold uppercase tracking-widest px-4 py-1 rounded-md border transition-all duration-700",
+                        isTheaterOpen
+                            ? "text-teal-500 bg-teal-500/5 dark:bg-teal-500/10 border-teal-500/20"
+                            : "text-slate-500 bg-white/20 dark:bg-slate-950/20 border-slate-200 dark:border-slate-800"
+                    )}>
+                        {isTheaterOpen ? "Theater Active" : "Awaiting CDO Directive"}
                     </div>
                 </motion.div>
             </div>

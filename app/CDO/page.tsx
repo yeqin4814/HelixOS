@@ -27,11 +27,13 @@ import { PipelineWatch, ComplianceSentinel } from "@/components/domain/jarvis/pi
 import { DecisionLog } from "@/components/domain/jarvis/decision-log"
 import { ThemeToggle } from "@/components/domain/jarvis/theme-toggle"
 import { HUDMetrics } from "@/components/domain/jarvis/hud-metrics"
+import { CDOTheaterProvider, useCDOTheater } from "@/components/voice-agent/voice-agent-context"
+import { ModalTheater } from "@/components/voice-agent/modal-theater"
 import { cn } from "@/lib/utils"
 
-export default function HelixCommandHUD() {
+function HelixCommandHUDInner() {
+    const { isOpen, openTheater, closeTheater, loading } = useCDOTheater()
     const [mounted, setMounted] = useState(false)
-    const [isProcessing, setIsProcessing] = useState(false)
     const [currentTime, setCurrentTime] = useState<Date | null>(null)
 
     useEffect(() => {
@@ -40,6 +42,18 @@ export default function HelixCommandHUD() {
         const timer = setInterval(() => setCurrentTime(new Date()), 1000)
         return () => clearInterval(timer)
     }, [])
+
+    // Keyboard shortcut for JARVIS (⌘J)
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === "j") {
+                e.preventDefault()
+                isOpen ? closeTheater() : openTheater("briefing")
+            }
+        }
+        window.addEventListener("keydown", handleKeyDown)
+        return () => window.removeEventListener("keydown", handleKeyDown)
+    }, [isOpen, openTheater, closeTheater])
 
     if (!mounted) return null
 
@@ -109,7 +123,11 @@ export default function HelixCommandHUD() {
                 </header>
 
                 <div className="flex-1 relative flex items-center justify-center">
-                    <HelixCore isProcessing={isProcessing} />
+                    <HelixCore
+                        isProcessing={loading}
+                        isTheaterOpen={isOpen}
+                        onActivate={() => isOpen ? closeTheater() : openTheater("voice")}
+                    />
                 </div>
 
                 {/* Bottom Dock: Pipeline & Compliance */}
@@ -144,6 +162,15 @@ export default function HelixCommandHUD() {
                     </button>
                 ))}
             </div>
+            <ModalTheater />
         </div>
+    )
+}
+
+export default function HelixCommandHUD() {
+    return (
+        <CDOTheaterProvider>
+            <HelixCommandHUDInner />
+        </CDOTheaterProvider>
     )
 }
