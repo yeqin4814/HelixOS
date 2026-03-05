@@ -125,7 +125,7 @@ export default function NewStudyPage() {
     return (
         <div className="min-h-full bg-[#F8FAFC] flex flex-col">
             {/* Wizard Header */}
-            <header className="bg-white border-b border-[#E2E8F0] px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+            <header className="bg-card border-b border-[#E2E8F0] px-8 py-4 flex items-center justify-between sticky top-0 z-10">
                 <div className="flex items-center gap-4">
                     <Button
                         variant="ghost"
@@ -154,7 +154,7 @@ export default function NewStudyPage() {
 
             <div className="flex-1 flex overflow-hidden">
                 {/* Sidebar Navigation */}
-                <aside className="w-80 border-r border-[#E2E8F0] bg-white p-6 overflow-y-auto hidden md:block shadow-sm">
+                <aside className="w-80 border-r border-[#E2E8F0] bg-card p-6 overflow-y-auto hidden md:block shadow-sm">
                     <div className="space-y-1">
                         {STEPS.map((step, idx) => {
                             const isPast = idx < currentStep
@@ -171,7 +171,7 @@ export default function NewStudyPage() {
                                 >
                                     <div className={cn(
                                         "h-10 w-10 min-w-[40px] rounded-lg flex items-center justify-center border-2 transition-colors",
-                                        isCurrent ? "border-[#8B5CF6] bg-white text-[#8B5CF6]" :
+                                        isCurrent ? "border-[#8B5CF6] bg-card text-[#8B5CF6]" :
                                             isPast ? "border-[#10B981] bg-[#ECFDF5] text-[#10B981]" :
                                                 "border-[#E2E8F0] bg-muted text-muted-foreground"
                                     )}>
@@ -204,7 +204,7 @@ export default function NewStudyPage() {
                 </aside>
 
                 {/* Main Content Area */}
-                <main className="flex-1 overflow-y-auto bg-slate-50/30">
+                <main className="flex-1 overflow-y-auto bg-muted/30/30">
                     <div className="max-w-5xl mx-auto p-12">
                         {currentStep === 0 && (
                             showScenario ? (
@@ -215,7 +215,7 @@ export default function NewStudyPage() {
                                         <div className="flex items-start justify-between gap-4">
                                             <div>
                                                 <h2 className="text-sm font-black uppercase tracking-wider text-indigo-700">Study Design Focus</h2>
-                                                <p className="text-xs text-slate-600 mt-1">Select PICO type to anchor this study design step.</p>
+                                                <p className="text-xs text-muted-foreground mt-1">Select PICO type to anchor this study design step.</p>
                                                 {loadedStudyId && (
                                                     <p data-testid="loaded-study-banner" className="mt-2 text-[11px] font-semibold text-indigo-700">
                                                         Loaded from saved draft: {loadedStudyId} {loadedTemplateName ? `• Template: ${loadedTemplateName}` : ""}
@@ -234,7 +234,7 @@ export default function NewStudyPage() {
                                                         "rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
                                                         selectedPicoType === option.id
                                                             ? "border-indigo-400 bg-indigo-100 text-indigo-700"
-                                                            : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
+                                                            : "border-border bg-card text-muted-foreground hover:border-indigo-300"
                                                     )}
                                                 >
                                                     {option.label}
@@ -274,7 +274,7 @@ export default function NewStudyPage() {
                         {currentStep === 4 && <ReportingLayerContent />}
                         {currentStep > 4 && (
                             <div className="flex flex-col items-center justify-center h-[50vh] text-center space-y-4">
-                                <div className="h-16 w-16 rounded-2xl bg-white border border-border flex items-center justify-center shadow-sm">
+                                <div className="h-16 w-16 rounded-2xl bg-card border border-border flex items-center justify-center shadow-sm">
                                     <Sparkles className="h-8 w-8 text-muted-foreground/40" />
                                 </div>
                                 <div>

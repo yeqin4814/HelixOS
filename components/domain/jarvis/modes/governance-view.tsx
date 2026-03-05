@@ -101,7 +101,7 @@ export function GovernanceRightSidebar() {
 
 export function GovernanceFooter() {
     return (
-        <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
+        <footer className="p-8 pb-24 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Ethics & Trust</h3>
                 <div className="p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-500/5 border border-indigo-100 dark:border-indigo-500/20 flex items-center gap-4 shadow-sm dark:shadow-none transition-all hover:bg-indigo-100/50">

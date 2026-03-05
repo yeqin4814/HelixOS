@@ -32,16 +32,15 @@ export function resolveUserRole(
 ): UserRole {
     if (demoRole) return demoRole
 
-    const userRole = session?.user?.role
+    const userRole = (session?.user?.role || "").toLowerCase()
     if (userRole === "admin") return "admin"
-    if (userRole === "operations_lead") return "operations_lead"
-    if (userRole === "business_user") return "business_user"
-    if (userRole === "cdo") return "cdo"
+    if (userRole === "operations_lead" || userRole === "ops") return "operations_lead"
+    if (userRole === "business_user" || userRole === "user") return "business_user"
+    if (userRole === "cdo" || userRole === "chief_data_officer") return "cdo"
 
     // Fallback logic for demo/errors
-    // Default to 'business_user' for guests and established sessions that aren't admin.
-    if (isError) return "admin"
-    return "business_user"
+    // Default to 'admin' (Management) as requested.
+    return "admin"
 }
 
 function AuthFacade({ children }: { children: React.ReactNode }) {

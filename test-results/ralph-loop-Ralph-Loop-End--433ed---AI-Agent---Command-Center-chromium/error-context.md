@@ -1,0 +1,380 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - generic [ref=e10]:
+      - text: Rendering
+      - generic [ref=e11]:
+        - generic [ref=e12]: .
+        - generic [ref=e13]: .
+        - generic [ref=e14]: .
+  - alert [ref=e15]
+  - generic [ref=e16]:
+    - complementary [ref=e17]:
+      - generic [ref=e19]:
+        - img "ZS" [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]: HELIX OS
+          - generic [ref=e24]: Unified Data AI Platform
+      - navigation [ref=e25]:
+        - link "Home" [ref=e26] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e27]
+          - generic [ref=e30]: Home
+        - link "Marketplace" [ref=e31] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e32]
+          - generic [ref=e36]: Marketplace
+        - link "Evidence Center" [ref=e38] [cursor=pointer]:
+          - /url: /evidence-center
+          - img [ref=e39]
+          - generic [ref=e41]: Evidence Center
+        - link "Insights Center" [ref=e42] [cursor=pointer]:
+          - /url: /insights
+          - img [ref=e43]
+          - generic [ref=e46]: Insights Center
+        - link "AI Model Registry" [ref=e47] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e48]
+          - generic [ref=e60]: AI Model Registry
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - img [ref=e64]
+          - generic [ref=e68]:
+            - generic [ref=e69]: Commercial Lead
+            - generic [ref=e70]: Business
+          - button "Sign out" [ref=e71]:
+            - img [ref=e72]
+        - generic [ref=e75]:
+          - generic [ref=e76]: Helix OS
+          - generic [ref=e77]: v0.9.6
+      - button "Collapse sidebar" [ref=e78]:
+        - img [ref=e79]
+    - generic [ref=e81]:
+      - banner [ref=e82]:
+        - generic [ref=e83]:
+          - img [ref=e84]
+          - textbox "Global Search" [ref=e87]:
+            - /placeholder: Search…
+        - generic [ref=e88]:
+          - button "Toggle Theme" [ref=e89]:
+            - img [ref=e91]
+          - button "View notifications" [ref=e97]:
+            - img [ref=e98]
+          - button "Business Guest" [ref=e103]:
+            - generic [ref=e104]:
+              - generic [ref=e105]: Business
+              - generic [ref=e106]: Guest
+            - img [ref=e108]
+            - img [ref=e111]
+      - main [ref=e113]:
+        - generic [ref=e114]:
+          - generic [ref=e116]:
+            - navigation [ref=e117]:
+              - link "Home" [ref=e118] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Vendors" [ref=e119] [cursor=pointer]:
+                - /url: /marketplace/vendors
+              - link "Datasets" [ref=e120] [cursor=pointer]:
+                - /url: /marketplace/datasets
+              - link "Products" [ref=e121] [cursor=pointer]:
+                - /url: /marketplace/products
+              - link "Use Cases" [ref=e122] [cursor=pointer]:
+                - /url: /marketplace/use-cases
+              - link "Data Comparison" [ref=e123] [cursor=pointer]:
+                - /url: /marketplace/compare
+            - button "Cart" [ref=e125]:
+              - img
+              - text: Cart
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - generic [ref=e129]:
+                - img [ref=e131]
+                - generic [ref=e134]:
+                  - heading "Data Products Library" [level=1] [ref=e135]
+                  - paragraph [ref=e136]: High-value, curated data products combining multiple assets for specific business outcomes.
+              - generic [ref=e139]:
+                - button "All Products" [ref=e140]
+                - button "My Access" [ref=e141]:
+                  - img
+                  - text: My Access
+            - generic [ref=e142]:
+              - complementary [ref=e143]:
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - img [ref=e146]
+                    - text: Filters
+                  - generic [ref=e148]:
+                    - heading "Domain" [level=4] [ref=e149]
+                    - generic [ref=e150]:
+                      - button "Commercial 2" [ref=e151]:
+                        - generic [ref=e154]: Commercial
+                        - generic [ref=e155]: "2"
+                      - button "R&D 2" [ref=e156]:
+                        - generic [ref=e159]: R&D
+                        - generic [ref=e160]: "2"
+                      - button "Medical 2" [ref=e161]:
+                        - generic [ref=e164]: Medical
+                        - generic [ref=e165]: "2"
+                      - button "Safety 1" [ref=e166]:
+                        - generic [ref=e169]: Safety
+                        - generic [ref=e170]: "1"
+                      - button "Operations 1" [ref=e171]:
+                        - generic [ref=e174]: Operations
+                        - generic [ref=e175]: "1"
+                  - generic [ref=e176]:
+                    - heading "Tier" [level=4] [ref=e177]
+                    - generic [ref=e178]:
+                      - button "Platinum 1" [ref=e179]:
+                        - generic [ref=e182]: Platinum
+                        - generic [ref=e183]: "1"
+                      - button "Gold 5" [ref=e184]:
+                        - generic [ref=e187]: Gold
+                        - generic [ref=e188]: "5"
+                      - button "Silver 2" [ref=e189]:
+                        - generic [ref=e192]: Silver
+                        - generic [ref=e193]: "2"
+                  - generic [ref=e194]:
+                    - heading "Use Case" [level=4] [ref=e195]
+                    - generic [ref=e196]:
+                      - button "Targeting 4" [ref=e197]:
+                        - generic [ref=e200]: Targeting
+                        - generic [ref=e201]: "4"
+                      - button "Safety 2" [ref=e202]:
+                        - generic [ref=e205]: Safety
+                        - generic [ref=e206]: "2"
+                      - button "Planning 3" [ref=e207]:
+                        - generic [ref=e210]: Planning
+                        - generic [ref=e211]: "3"
+              - generic [ref=e212]:
+                - generic [ref=e213]:
+                  - img [ref=e214]
+                  - textbox "Search data products" [ref=e217]:
+                    - /placeholder: Search data products…
+                - generic [ref=e218]:
+                  - generic [ref=e219]:
+                    - generic [ref=e220]:
+                      - generic [ref=e222]:
+                        - img [ref=e224]
+                        - generic [ref=e228]:
+                          - heading "Trial Design Cohort" [level=3] [ref=e229]
+                          - generic [ref=e230]:
+                            - generic [ref=e231]: R&D
+                            - generic [ref=e233]: Gold
+                      - paragraph [ref=e234]: "\"Optimized patient cohort definitions for oncology site selection, aggregating clinical trials and real-world data.\""
+                      - generic [ref=e235]:
+                        - generic [ref=e236]:
+                          - generic [ref=e237]: SF
+                          - generic [ref=e238]: AZ
+                          - generic [ref=e239]: GCP
+                        - generic [ref=e240]: + 5 secure protocols
+                      - generic [ref=e241]:
+                        - generic [ref=e242]: Site Selection
+                        - generic [ref=e243]: Feasibility
+                        - generic [ref=e244]: Protocol Design
+                    - generic [ref=e245]:
+                      - generic [ref=e246]:
+                        - img [ref=e247]
+                        - generic [ref=e251]: 5 Sources Attached
+                      - button "Request Access" [ref=e253]:
+                        - text: Request Access
+                        - img
+                  - generic [ref=e254]:
+                    - generic [ref=e255]:
+                      - generic [ref=e257]:
+                        - img [ref=e259]
+                        - generic [ref=e263]:
+                          - heading "Sales Planning Analytics" [level=3] [ref=e264]
+                          - generic [ref=e265]:
+                            - generic [ref=e266]: Commercial
+                            - generic [ref=e268]: Silver
+                      - paragraph [ref=e269]: "\"Comprehensive HCP targeting inputs combining script volumes, referral patterns, and affiliation networks.\""
+                      - generic [ref=e270]:
+                        - generic [ref=e271]:
+                          - generic [ref=e272]: SF
+                          - generic [ref=e273]: AZ
+                          - generic [ref=e274]: GCP
+                        - generic [ref=e275]: + 3 secure protocols
+                      - generic [ref=e276]:
+                        - generic [ref=e277]: Territory Planning
+                        - generic [ref=e278]: Targeting
+                        - generic [ref=e279]: Incentive Comp
+                    - generic [ref=e280]:
+                      - generic [ref=e281]:
+                        - img [ref=e282]
+                        - generic [ref=e286]: 3 Sources Attached
+                      - generic [ref=e288] [cursor=pointer]:
+                        - img [ref=e289]
+                        - generic [ref=e292]: Requested
+                  - generic [ref=e293]:
+                    - generic [ref=e294]:
+                      - generic [ref=e296]:
+                        - img [ref=e298]
+                        - generic [ref=e302]:
+                          - heading "Care Gaps Engine" [level=3] [ref=e303]
+                          - generic [ref=e304]:
+                            - generic [ref=e305]: Medical
+                            - generic [ref=e307]: Gold
+                      - paragraph [ref=e308]: "\"Identifies non-adherence patterns and care gaps in chronic disease populations using claims and EHR feeds.\""
+                      - generic [ref=e309]:
+                        - generic [ref=e310]:
+                          - generic [ref=e311]: SF
+                          - generic [ref=e312]: AZ
+                          - generic [ref=e313]: GCP
+                        - generic [ref=e314]: + 8 secure protocols
+                      - generic [ref=e315]:
+                        - generic [ref=e316]: Adherence
+                        - generic [ref=e317]: Patient Support
+                        - generic [ref=e318]: Outcomes Research
+                    - generic [ref=e319]:
+                      - generic [ref=e320]:
+                        - img [ref=e321]
+                        - generic [ref=e325]: 8 Sources Attached
+                      - generic [ref=e327] [cursor=pointer]:
+                        - img [ref=e328]
+                        - generic [ref=e331]: Requested
+                  - generic [ref=e332]:
+                    - generic [ref=e333]:
+                      - generic [ref=e335]:
+                        - img [ref=e337]
+                        - generic [ref=e341]:
+                          - heading "Precision Treatment Response" [level=3] [ref=e342]
+                          - generic [ref=e343]:
+                            - generic [ref=e344]: R&D
+                            - generic [ref=e346]: Gold
+                      - paragraph [ref=e347]: "\"Linked genomic and clinical response data for biomarker discovery and patient stratification.\""
+                      - generic [ref=e348]:
+                        - generic [ref=e349]:
+                          - generic [ref=e350]: SF
+                          - generic [ref=e351]: AZ
+                          - generic [ref=e352]: GCP
+                        - generic [ref=e353]: + 4 secure protocols
+                      - generic [ref=e354]:
+                        - generic [ref=e355]: Biomarker Discovery
+                        - generic [ref=e356]: Stratification
+                        - generic [ref=e357]: Safety
+                    - generic [ref=e358]:
+                      - generic [ref=e359]:
+                        - img [ref=e360]
+                        - generic [ref=e364]: 4 Sources Attached
+                      - button "Request Access" [ref=e366]:
+                        - text: Request Access
+                        - img
+                  - generic [ref=e367]:
+                    - generic [ref=e368]:
+                      - generic [ref=e370]:
+                        - img [ref=e372]
+                        - generic [ref=e376]:
+                          - heading "RWE Safety Signal Detection" [level=3] [ref=e377]
+                          - generic [ref=e378]:
+                            - generic [ref=e379]: Safety
+                            - generic [ref=e381]: Gold
+                      - paragraph [ref=e382]: "\"Post-market surveillance signals derived from social listening, spontaneous reporting, and EHR data.\""
+                      - generic [ref=e383]:
+                        - generic [ref=e384]:
+                          - generic [ref=e385]: SF
+                          - generic [ref=e386]: AZ
+                          - generic [ref=e387]: GCP
+                        - generic [ref=e388]: + 12 secure protocols
+                      - generic [ref=e389]:
+                        - generic [ref=e390]: Pharmacovigilance
+                        - generic [ref=e391]: Signal Detection
+                        - generic [ref=e392]: Risk Mgmt
+                    - generic [ref=e393]:
+                      - generic [ref=e394]:
+                        - img [ref=e395]
+                        - generic [ref=e399]: 12 Sources Attached
+                      - button "Request Access" [ref=e401]:
+                        - text: Request Access
+                        - img
+                  - generic [ref=e402]:
+                    - generic [ref=e403]:
+                      - generic [ref=e405]:
+                        - img [ref=e407]
+                        - generic [ref=e411]:
+                          - heading "Omnichannel Marketing 360" [level=3] [ref=e412]
+                          - generic [ref=e413]:
+                            - generic [ref=e414]: Commercial
+                            - generic [ref=e416]: Platinum
+                      - paragraph [ref=e417]: "\"Unified HCP engagement scoring traversing digital, personal, and congress channels.\""
+                      - generic [ref=e418]:
+                        - generic [ref=e419]:
+                          - generic [ref=e420]: SF
+                          - generic [ref=e421]: AZ
+                          - generic [ref=e422]: GCP
+                        - generic [ref=e423]: + 15 secure protocols
+                      - generic [ref=e424]:
+                        - generic [ref=e425]: Next Best Action
+                        - generic [ref=e426]: Marketing Mix
+                        - generic [ref=e427]: Engagement
+                    - generic [ref=e428]:
+                      - generic [ref=e429]:
+                        - img [ref=e430]
+                        - generic [ref=e434]: 15 Sources Attached
+                      - button "Request Access" [ref=e436]:
+                        - text: Request Access
+                        - img
+                  - generic [ref=e437]:
+                    - generic [ref=e438]:
+                      - generic [ref=e440]:
+                        - img [ref=e442]
+                        - generic [ref=e446]:
+                          - heading "KOL Influence Map" [level=3] [ref=e447]
+                          - generic [ref=e448]:
+                            - generic [ref=e449]: Medical
+                            - generic [ref=e451]: Silver
+                      - paragraph [ref=e452]: "\"Network analysis of Key Opinion Leaders based on publications, trials, and speaking engagements.\""
+                      - generic [ref=e453]:
+                        - generic [ref=e454]:
+                          - generic [ref=e455]: SF
+                          - generic [ref=e456]: AZ
+                          - generic [ref=e457]: GCP
+                        - generic [ref=e458]: + 6 secure protocols
+                      - generic [ref=e459]:
+                        - generic [ref=e460]: KOL Identification
+                        - generic [ref=e461]: Scientific Exchange
+                        - generic [ref=e462]: MSL Planning
+                    - generic [ref=e463]:
+                      - generic [ref=e464]:
+                        - img [ref=e465]
+                        - generic [ref=e469]: 6 Sources Attached
+                      - button "Request Access" [ref=e471]:
+                        - text: Request Access
+                        - img
+                  - generic [ref=e472]:
+                    - generic [ref=e473]:
+                      - generic [ref=e475]:
+                        - img [ref=e477]
+                        - generic [ref=e481]:
+                          - heading "Supply Chain Risk Monitor" [level=3] [ref=e482]
+                          - generic [ref=e483]:
+                            - generic [ref=e484]: Operations
+                            - generic [ref=e486]: Gold
+                      - paragraph [ref=e487]: "\"Predictive API shortage modeling using internal inventory and external geopolitical risk data.\""
+                      - generic [ref=e488]:
+                        - generic [ref=e489]:
+                          - generic [ref=e490]: SF
+                          - generic [ref=e491]: AZ
+                          - generic [ref=e492]: GCP
+                        - generic [ref=e493]: + 9 secure protocols
+                      - generic [ref=e494]:
+                        - generic [ref=e495]: Risk Mitigation
+                        - generic [ref=e496]: Inventory Planning
+                        - generic [ref=e497]: Sourcing
+                    - generic [ref=e498]:
+                      - generic [ref=e499]:
+                        - img [ref=e500]
+                        - generic [ref=e504]: 9 Sources Attached
+                      - button "Request Access" [ref=e506]:
+                        - text: Request Access
+                        - img
+  - generic [ref=e509]:
+    - generic [ref=e510]:
+      - img [ref=e512]
+      - generic [ref=e515]:
+        - heading "Access Assistant" [level=3] [ref=e516]
+        - paragraph [ref=e517]: AI-Powered Governance
+    - button [ref=e518]:
+      - img [ref=e519]
+```

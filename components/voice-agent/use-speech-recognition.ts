@@ -1,21 +1,15 @@
 "use client"
 
 import { useState, useCallback, useRef, useEffect } from "react"
-
-/**
- * Custom hook wrapping the Web Speech API (SpeechRecognition).
- *
- * Returns isListening state, transcript, analyser node for waveform viz,
- * and start/stop controls.
- *
- * Falls back gracefully when SpeechRecognition is unavailable (e.g. Firefox).
- */
+import { cleanTranscript, correctTranscription } from "@/lib/voice/transcription-utils"
 
 interface UseSpeechRecognitionOptions {
     /** Language for recognition (BCP-47, e.g. "en-US") */
     lang?: string
     /** Continuous mode — keeps listening after pauses */
     continuous?: boolean
+    /** Custom vocabulary map for corrections */
+    vocabMap?: Record<string, string>
     /** Called with final transcript on recognition end */
     onResult?: (transcript: string) => void
     /** Called when an error occurs */
@@ -35,6 +29,7 @@ interface UseSpeechRecognitionReturn {
 export function useSpeechRecognition({
     lang = "en-US",
     continuous = false,
+    vocabMap,
     onResult,
     onError
 }: UseSpeechRecognitionOptions = {}): UseSpeechRecognitionReturn {
@@ -59,71 +54,28 @@ export function useSpeechRecognition({
         recognition.continuous = continuous
         recognition.interimResults = true
 
-        const PHARMA_VOCAB_MAP: Record<string, string> = {
-            "see do": "CDO",
-            "see deals": "CDO",
-            "c du": "CDO",
-            "helix a": "Helix OS",
-            "helix assay": "Helix OS",
-            "helix os": "Helix OS",
-            "helix oss": "Helix OS",
-            "phi": "PHI",
-            "hipaa": "HIPAA",
-            "cdisc": "CDISC",
-            "sdtm": "SDTM",
-            "adam": "ADaM",
-            "rwe": "RWE",
-            "ehr": "EHR",
-            "oncology": "Oncology",
-            "miruna": "Miruna",
-            "jarvis": "JARVIS",
-            "hey jarvis": "JARVIS,",
-            "jarvis please": "JARVIS, please",
-            "p i i": "PII",
-            "data economics": "Data Economics",
-            "evidence gap": "Evidence Gap",
-        }
-
-        function cleanTranscript(text: string): string {
-            // Remove redundant leading wake words if multiple "JARVIS," or "hey JARVIS" appear at start
-            return text.replace(/^((hey\s+)?JARVIS[,!\?\s]*)+/i, "JARVIS, ")
-        }
-
-        function correctTranscription(text: string): string {
-            let corrected = text
-            Object.entries(PHARMA_VOCAB_MAP).forEach(([wrong, right]) => {
-                const regex = new RegExp(`\\b${wrong}\\b`, "gi")
-                corrected = corrected.replace(regex, right)
-            })
-            return corrected
-        }
-
         recognition.onresult = (event: any) => {
-            let finalText = ""
+            let finalizedHistory = ""
             let interimText = ""
 
-            // resultIndex is the index of the first result that has changed in this event.
-            // Iterating from 0 was causing previously final results to be re-appended.
-            for (let i = event.resultIndex; i < event.results.length; i++) {
+            for (let i = 0; i < event.results.length; i++) {
                 const result = event.results[i]
                 if (result.isFinal) {
-                    finalText += result[0].transcript
+                    finalizedHistory += result[0].transcript
                 } else {
                     interimText += result[0].transcript
                 }
             }
 
-            if (finalText) {
-                const corrected = correctTranscription(finalText)
-                setTranscript(prev => {
-                    const newTotal = (prev + " " + corrected).trim()
-                    return cleanTranscript(newTotal)
-                })
-                // Clear interim when a chunk is finalized
+            const correctedFinal = correctTranscription(finalizedHistory, vocabMap)
+            const cleanedFinal = cleanTranscript(correctedFinal)
+            setTranscript(cleanedFinal)
+
+            if (interimText) {
+                const correctedInterim = correctTranscription(interimText, vocabMap)
+                setInterimTranscript(correctedInterim)
+            } else {
                 setInterimTranscript("")
-            } else if (interimText) {
-                const corrected = correctTranscription(interimText)
-                setInterimTranscript(corrected)
             }
         }
 
@@ -145,14 +97,15 @@ export function useSpeechRecognition({
                 setIsListening(false)
                 setInterimTranscript("")
                 setTranscript(prev => {
-                    if (prev.trim()) onResult?.(prev.trim())
+                    const final = prev.trim()
+                    if (final) onResult?.(final)
                     return prev
                 })
             }
         }
 
         return recognition
-    }, [isSupported, lang, continuous, onResult, onError])
+    }, [isSupported, lang, continuous, vocabMap, onResult, onError])
 
     const startListening = useCallback(() => {
         if (!isSupported) {

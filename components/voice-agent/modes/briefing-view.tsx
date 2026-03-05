@@ -186,7 +186,7 @@ export function BriefingView({ hideHeader = false }: { hideHeader?: boolean }) {
                 <div className="flex flex-col items-center justify-center p-12 text-center bg-muted/10 rounded-3xl border border-dashed border-border/50">
                     <Layers className="h-8 w-8 text-muted-foreground/30 mb-4" />
                     <h4 className="text-sm font-black text-muted-foreground mb-1">No Intelligence Surface</h4>
-                    <p className="text-xs text-muted-foreground/60 max-w-[240px]">Jarvis hasn't analyzed the platform data yet. Synchronize to clear the gap.</p>
+                    <p className="text-xs text-muted-foreground/60 max-w-[240px]">Jarvis hasn&apos;t analyzed the platform data yet. Synchronize to clear the gap.</p>
                 </div>
             )}
         </div>

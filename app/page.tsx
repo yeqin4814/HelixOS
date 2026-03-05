@@ -11,6 +11,7 @@ export default function RootPage() {
   useEffect(() => {
     if (isLoading) return
 
+    // Default to Command Center (Management) for default/unauthenticated users
     if (isOperationsLead) {
       router.push("/triage-hub")
     } else if (isBusinessUser) {
@@ -18,7 +19,7 @@ export default function RootPage() {
     } else {
       router.push("/command-center")
     }
-  }, [isOperationsLead, isLoading, router])
+  }, [isOperationsLead, isBusinessUser, isLoading, router])
 
   return (
     <div className="flex h-screen w-full items-center justify-center">

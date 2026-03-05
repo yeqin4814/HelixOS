@@ -81,6 +81,7 @@ Request → [Input Guardrails] → [Classify Intent] → [Dispatch Strategy] →
 |---|---|
 | **Reasoning Trace Emitter** | Streams structured `TraceStep` events at each pipeline stage for live UI display (Think → Search → Analyze) |
 | **Input Guardrails** | PII detection, token budget enforcement, and scope boundary validation |
+| **Intent Detection Engine** | Decoupled logic using the `detectIntent` utility for real-time classification of greetings, commands, and dismissals |
 | **Governance Gate** | Flags high-risk intents (`policy-change`, `data-deletion`, `access-grant`) for human approval via modal UI |
 
 ### 2. The Agentic AI Layer
@@ -121,11 +122,19 @@ At the heart of Helix OS is a sophisticated multi-agent architecture with **7 Pl
 
 ### 3. Core Functional Modules
 
-#### A. Executive Command Center
-A high-contrast "Ops Mode" dashboard for leadership with unified tab navigation.
+#### A. CDO HUD (Executive Command Center)
+A high-contrast "Ops Mode" dashboard for leadership that serves as the default entry point for management personas.
+- **Orb-Centric Hub**: The central **HelixCore** orb acts as the gravity well for the interface, serving as the high-fidelity trigger for JARVIS.
+- **Zen-to-Tactical Flow**: Employs a progressive disclosure pattern where users begin in a "Zen" operational atmosphere, with tactical grids and agent drill-downs available on demand.
 - **Risk Heatmap**: Global view of data risk across Clinical, Commercial, and R&D domains.
 - **Policy Score Card**: Real-time tracking of compliance coverage and adoption.
 - **Value Realization**: Quantified commercial impact of data initiatives.
+- **JARVIS Voice Orchestrator**: A production-grade voice-agent interface featuring:
+  - **Context-Aware Briefing**: LLM-curated daily briefing surfacing critical alerts across the 7-agent fleet.
+  - **Orb-Triggered Interactivity**: Deeply integrated into the HUD's core, responding to voice directives (e.g., "Hi Jarvis", "Show me the clinical risk") with zero-latency visual feedback.
+  - **Dynamic Follow-up Suggestions**: AI-generated bar for rapid deep-drill investigations.
+  - **Agent Swarm Telemetry**: Live status indicators for cross-agent synchronization ("Syncing", "Inference", "Active").
+  - **Transcription Sanitization**: Domain-specific (Pharma) auto-correction for high-accuracy speech-to-intent.
 - **Mission Control**: Real-time telemetry, mission queuing, and performance metrics for the 7-agent fleet.
 - **KPI Agent Concierge**: One-click AI-powered root-cause analysis on any KPI deviation.
 
@@ -156,6 +165,10 @@ A dedicated registry for governing AI models and their lifecycle.
 #### F. Policy Center ("The Governance Library")
 - **Policy-as-Code**: Translates natural language policies into executable technical rules.
 - **Lifecycle Management**: Full version control, approval workflows, and automated enforcement.
+- **Governance Intelligence Stream (NEW)**: A progressive disclosure UI for high-density policy triggers:
+  - **Zen Mode**: Calm, high-level operational status indicator.
+  - **Interactive Stream**: Tactical grid for managing high-risk governance events.
+  - **Resolution Drilldown**: Precision tuning interface for manual policy overrides and risk assessment.
 
 #### G. Evidence Center
 - **Agentic RWE Lifecycle**: End-to-end orchestration from study design to scientific communication.
@@ -169,7 +182,8 @@ A dedicated registry for governing AI models and their lifecycle.
 - **Tabular numerals** for consistent data alignment in KPI cards and tables.
 - **Typographic ellipses** and balanced text wrapping for professional readability.
 - **Accessibility**: Focus rings, ARIA labels, and keyboard navigation on all interactive elements.
-- **Unified tab navigation**: Command Center-style underline tabs with icons for all executive modules.
+- **HUD-Centric Navigation**: Unified tab navigation with underline indicators, optimized for executive-level oversight and rapid module switching.
+- **Persona-Driven Entry**: Role-based landing logic that defaults Management personas to the high-density CDO HUD upon login.
 
 ## Business Value
 - **Accelerated Insights**: Reduce time-to-data from weeks to minutes with automated access and discovery.

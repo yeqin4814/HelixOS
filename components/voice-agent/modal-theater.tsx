@@ -39,7 +39,11 @@ const VIEW_TABS: { id: TheaterView; label: string; icon: React.ElementType }[] =
 ]
 
 export function ModalTheater() {
-    const { isOpen, view, closeTheater, setView, activeAgentId, toggleVoice, isVoiceEnabled, isSpeaking } = useCDOTheater()
+    const {
+        isOpen, view, closeTheater, setView, activeAgentId,
+        toggleVoice, isVoiceEnabled, isSpeaking, loading,
+        followUps, submitDirective
+    } = useCDOTheater()
 
     return (
         <AnimatePresence>
@@ -192,19 +196,53 @@ export function ModalTheater() {
                             </AnimatePresence>
                         </div>
 
-                        {/* Footer */}
-                        <div className="flex items-center justify-between px-6 py-3 border-t border-border/30 shrink-0 bg-muted/10">
-                            <div className="flex items-center gap-1.5 text-[9px] text-muted-foreground/40 font-mono">
-                                <Keyboard className="h-3 w-3" />
-                                <span>
-                                    <kbd className="px-1 py-0.5 rounded bg-muted border border-border/50 text-[8px]">Esc</kbd> Close
-                                    <span className="mx-1.5">·</span>
-                                    <kbd className="px-1 py-0.5 rounded bg-muted border border-border/50 text-[8px]">⌘J</kbd> Toggle
-                                </span>
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                                <div className="h-1.5 w-1.5 rounded-full bg-teal-500" />
-                                <span className="text-[9px] font-bold text-teal-500/70">6 AGENTS ACTIVE</span>
+                        {/* Footer & Follow-ups */}
+                        <div className="shrink-0 flex flex-col">
+                            {/* Follow-up Suggestions Bar */}
+                            <AnimatePresence>
+                                {view === "briefing" && followUps.length > 0 && (
+                                    <motion.div
+                                        initial={{ height: 0, opacity: 0 }}
+                                        animate={{ height: "auto", opacity: 1 }}
+                                        exit={{ height: 0, opacity: 0 }}
+                                        className="bg-teal-500/5 border-t border-teal-500/10 overflow-hidden"
+                                    >
+                                        <div className="px-6 py-3 flex items-center gap-4 overflow-x-auto no-scrollbar">
+                                            <span className="text-[10px] font-black uppercase tracking-widest text-teal-600/60 shrink-0">Follow-up:</span>
+                                            <div className="flex items-center gap-2">
+                                                {followUps.map((text, i) => (
+                                                    <button
+                                                        key={i}
+                                                        onClick={() => submitDirective(text)}
+                                                        className="px-3 py-1.5 rounded-xl border border-teal-500/20 bg-card/50 text-[10px] font-bold text-teal-700 dark:text-teal-300 hover:bg-teal-500 hover:text-white transition-all whitespace-nowrap"
+                                                    >
+                                                        {text}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+
+                            <div className="flex items-center justify-between px-6 py-3 border-t border-border/30 bg-muted/10">
+                                <div className="flex items-center gap-1.5 text-[9px] text-muted-foreground/40 font-mono">
+                                    <Keyboard className="h-3 w-3" />
+                                    <span>
+                                        <kbd className="px-1 py-0.5 rounded bg-muted border border-border/50 text-[8px]">Esc</kbd> Close
+                                        <span className="mx-1.5">·</span>
+                                        <kbd className="px-1 py-0.5 rounded bg-muted border border-border/50 text-[8px]">⌘J</kbd> Toggle
+                                    </span>
+                                </div>
+                                <div className="flex items-center gap-1.5">
+                                    <div className={cn(
+                                        "h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(20,184,166,0.5)]",
+                                        loading ? "bg-amber-500 animate-pulse shadow-amber-500/50" : "bg-teal-500"
+                                    )} />
+                                    <span className="text-[9px] font-bold text-teal-500/70 uppercase tracking-widest">
+                                        {loading ? "Agent Swarm Syncing..." : "6 AGENTS ACTIVE"}
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </motion.div>

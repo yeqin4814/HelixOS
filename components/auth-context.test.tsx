@@ -27,13 +27,13 @@ describe("resolveUserRole", () => {
         expect(result).toBe("admin")
     })
 
-    it("should fallback to business_user if no session exists", () => {
+    it("should fallback to admin if no session exists", () => {
         const result = resolveUserRole(null, null)
-        expect(result).toBe("business_user")
+        expect(result).toBe("admin")
     })
 
-    it("should default to business_user for established sessions if not admin", () => {
+    it("should default to admin for established sessions if not business_user", () => {
         const result = resolveUserRole(mockSession(null), null)
-        expect(result).toBe("business_user")
+        expect(result).toBe("admin")
     })
 })

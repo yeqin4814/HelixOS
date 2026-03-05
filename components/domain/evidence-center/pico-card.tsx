@@ -85,7 +85,7 @@ export function PicoCard({
             onClick={onClick}
             data-testid={testId}
             className={cn(
-            "group relative rounded-2xl border-2 border-dashed border-slate-200 bg-white p-6 cursor-pointer shadow-sm hover:shadow-md",
+            "group relative rounded-2xl border-2 border-dashed border-border bg-card p-6 cursor-pointer shadow-sm hover:shadow-md",
             styles.hoverBorder,
             styles.hoverBg
             )}
@@ -108,14 +108,14 @@ export function PicoCard({
             </div>
 
             <div className="relative z-10">
-                <h3 className="text-sm font-black text-slate-900 mb-1 mt-4 tracking-wider uppercase transition-colors group-hover:text-indigo-600">
+                <h3 className="text-sm font-black text-foreground mb-1 mt-4 tracking-wider uppercase transition-colors group-hover:text-indigo-600">
                     {title}
                 </h3>
-                <p className="text-sm text-slate-500 line-clamp-2 leading-relaxed font-medium">{description}</p>
+                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed font-medium">{description}</p>
             </div>
 
             <div className="absolute inset-x-0 bottom-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0 shadow-sm z-10 transition-all">
-                <span className={cn("inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white text-[10px] font-black uppercase tracking-widest border border-slate-200 shadow-sm", styles.text)}>
+                <span className={cn("inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-card text-[10px] font-black uppercase tracking-widest border border-border shadow-sm", styles.text)}>
                     <Plus className="h-3 w-3" /> Map Element
                 </span>
             </div>

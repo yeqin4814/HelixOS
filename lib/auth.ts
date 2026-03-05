@@ -4,22 +4,35 @@ import { admin } from "better-auth/plugins";
 
 // Database configuration for Better Auth
 const getAuthDatabase = () => {
-    // Only use Remote Turso DB for validation in Production
-    if (process.env.NODE_ENV === "production" && process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN) {
-        const client = createClient({
-            url: process.env.TURSO_DATABASE_URL,
-            authToken: process.env.TURSO_AUTH_TOKEN,
-        });
-        return {
-            provider: "libsql",
-            connection: client
+    const isProd = process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
+    const hasTurso = !!(process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN);
+
+    // Only use Remote Turso DB if fully configured
+    if (isProd && hasTurso) {
+        try {
+            const client = createClient({
+                url: process.env.TURSO_DATABASE_URL!,
+                authToken: process.env.TURSO_AUTH_TOKEN!,
+            });
+            return {
+                provider: "libsql",
+                connection: client
+            }
+        } catch (e) {
+            console.error("[AUTH] Failed to initialize Turso client:", e);
         }
     }
 
-    // In local dev, we use better-sqlite3 with a local file for stability.
-    // We import it dynamically here to be safe across environments.
-    const Database = eval('require')("better-sqlite3");
-    return new Database("auth.db");
+    // Fallback to better-sqlite3
+    try {
+        const Database = eval('require')("better-sqlite3");
+        const db = new Database("auth.db");
+        db.pragma("journal_mode = WAL");
+        return db;
+    } catch (e) {
+        console.error("[AUTH] Better-sqlite3 fallback failed:", e);
+        return { provider: "sqlite", connection: { execute: async () => ({ rows: [] }) } } as any; // Ultimate fallback
+    }
 }
 
 export const auth = betterAuth({

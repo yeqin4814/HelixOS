@@ -25,7 +25,7 @@ export const StakeholderPortal = ({ onSelect }: StakeholderPortalProps) => {
                 <motion.h2
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-3xl font-black text-slate-900 tracking-tight sm:text-4xl"
+                    className="text-3xl font-black text-foreground tracking-tight sm:text-4xl"
                 >
                     Select Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-indigo-800">Objective</span>
                 </motion.h2>
@@ -33,7 +33,7 @@ export const StakeholderPortal = ({ onSelect }: StakeholderPortalProps) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.15 }}
-                    className="text-slate-600 text-sm max-w-2xl mx-auto"
+                    className="text-muted-foreground text-sm max-w-2xl mx-auto"
                 >
                     Calibrate your workbench focus for stakeholder requirements and clinical guardrails.
                 </motion.p>
@@ -88,43 +88,43 @@ const StakeholderCard = ({
                         ? "bg-emerald-500"
                         : config.type === 'hcp'
                             ? "bg-violet-500"
-                            : "bg-slate-500"
+                            : "bg-muted-foreground"
             )} />
 
-            <div className="relative bg-white border border-slate-200 rounded-3xl p-6 h-full flex flex-col space-y-4 group-hover:border-indigo-200 group-hover:shadow-xl transition-all shadow-sm">
+            <div className="relative bg-card border border-border rounded-3xl p-6 h-full flex flex-col space-y-4 group-hover:border-indigo-200 group-hover:shadow-xl transition-all shadow-sm">
                 <div className={cn(
                     "w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 border",
                     config.type === 'regulator' ? "bg-indigo-50 text-indigo-600 border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white" :
                         config.type === 'payer' ? "bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white" :
                             config.type === 'hcp'
                                 ? "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600 group-hover:text-white"
-                                : "bg-slate-50 text-slate-600 border-slate-100 group-hover:bg-slate-700 group-hover:text-white"
+                                : "bg-muted/30 text-muted-foreground border-border group-hover:bg-accent group-hover:text-accent-foreground"
                 )}>
                     <Icon className="w-6 h-6" />
                 </div>
 
                 <div className="space-y-2">
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors tracking-tight">{config.label} Focus</h3>
-                    <p className="text-slate-500 text-sm leading-relaxed">{config.objectiveSubtitle}</p>
+                    <h3 className="text-xl font-bold text-foreground group-hover:text-indigo-600 transition-colors tracking-tight">{config.label} Focus</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{config.objectiveSubtitle}</p>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-slate-100">
+                <div className="space-y-3 pt-4 border-t border-border">
                     <div className="flex items-center gap-2">
-                        <Target className="w-3 h-3 text-slate-400" />
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Target Core Objective</span>
+                        <Target className="w-3 h-3 text-muted-foreground" />
+                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Target Core Objective</span>
                     </div>
-                    <p className="text-slate-800 font-semibold text-sm">{config.primaryGoal}</p>
+                    <p className="text-foreground font-semibold text-sm">{config.primaryGoal}</p>
                 </div>
 
                 <div className="space-y-3 pt-2">
                     <div className="flex items-center gap-2">
-                        <Sparkles className="w-3 h-3 text-slate-400" />
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Value Levers</span>
+                        <Sparkles className="w-3 h-3 text-muted-foreground" />
+                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Value Levers</span>
                     </div>
                     <ul className="space-y-2">
                         {config.capabilityHighlights.map((cap, i) => (
-                            <li key={i} className="flex items-start gap-2 text-xs text-slate-500">
-                                <div className="mt-1.5 w-1 h-1 rounded-full bg-slate-300" />
+                            <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
+                                <div className="mt-1.5 w-1 h-1 rounded-full bg-muted-foreground/50" />
                                 {cap}
                             </li>
                         ))}
@@ -137,7 +137,7 @@ const StakeholderCard = ({
                             <div
                                 key={i}
                                 title={agent}
-                                className="w-8 h-8 rounded-full bg-slate-50 border-2 border-white flex items-center justify-center text-[10px] font-bold text-slate-600 ring-2 ring-transparent group-hover:ring-indigo-100 transition-all font-mono"
+                                className="w-8 h-8 rounded-full bg-muted/30 border-2 border-white flex items-center justify-center text-[10px] font-bold text-muted-foreground ring-2 ring-transparent group-hover:ring-indigo-100 transition-all font-mono"
                             >
                                 {agent[0]}
                             </div>

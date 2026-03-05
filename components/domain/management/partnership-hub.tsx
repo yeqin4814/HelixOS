@@ -501,7 +501,7 @@ export function PartnershipHub() {
                                     >
                                         <div className="flex items-start justify-between mb-4">
                                             <div className="flex items-center gap-4">
-                                                <div className="h-12 w-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-border shrink-0">
+                                                <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center border border-border shrink-0">
                                                     <Network className={cn("h-6 w-6", vendor.classification === 'Strategic Partner' ? "text-emerald-500" : "text-muted-foreground")} />
                                                 </div>
                                                 <div>
@@ -627,7 +627,7 @@ export function PartnershipHub() {
                                 const stageVendors = vendors.filter(v => pipelineVendorIds.has(v.id) && v.stage === stageEntry.stage);
 
                                 return (
-                                    <div key={stageEntry.stage} className="flex-1 min-w-[300px] bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-4 border border-border flex flex-col max-h-[600px] overflow-hidden">
+                                    <div key={stageEntry.stage} className="flex-1 min-w-[300px] bg-muted/30 rounded-2xl p-4 border border-border flex flex-col max-h-[600px] overflow-hidden">
 
                                         {/* Swimlane Column Header */}
                                         <div className="mb-4">
@@ -803,7 +803,7 @@ export function PartnershipHub() {
                             </div>
                         </div>
 
-                        <div className="mt-8 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-border">
+                        <div className="mt-8 p-6 bg-muted/30 rounded-2xl border border-border">
                             <h4 className="text-xs font-bold uppercase tracking-widest mb-4 flex items-center gap-2"><LineChart className="h-4 w-4 text-primary" /> Vendor Contribution: {selectedVendor.name}</h4>
                             <p className="text-sm leading-relaxed text-muted-foreground mb-4">
                                 Based on current usage within the commercial data ecosystem, {selectedVendor.name} directly influences <strong className="text-foreground">22%</strong> of the overall Launch Acceleration impact, primarily due to their {selectedVendor.capabilities.join(", ")} capabilities mapping directly to the RWE baseline.
@@ -982,7 +982,7 @@ export function PartnershipHub() {
                                 )}
                             </div>
 
-                            <div className="p-6 overflow-y-auto flex-1 dark:bg-slate-900 bg-slate-50">
+                            <div className="p-6 overflow-y-auto flex-1 bg-muted/30">
                                 {isActing ? (
                                     <div className="flex flex-col items-center justify-center py-12 space-y-4">
                                         <div className="relative">

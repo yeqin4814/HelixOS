@@ -97,7 +97,7 @@ export function PartnershipRightSidebar() {
 
 export function PartnershipFooter() {
     return (
-        <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md">
+        <footer className="p-8 pb-24 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md">
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Global Exchange Watch</h3>
                 <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex items-center gap-4 group cursor-pointer hover:bg-emerald-500/10 transition-colors">

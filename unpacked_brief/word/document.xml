@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14">
+  <w:body>
+    <w:p w14:paraId="2D3373F9" w14:textId="0AF06FC9" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:t>Solution Brief: ZS Helix OS - The Unified Data Operating System</w:t>
+      </w:r>
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="29F4E41C" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:t>Executive Summary</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="32DFD90B" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Helix OS</w:t>
+      </w:r>
+      <w:r>
+        <w:t xml:space="preserve"> is the first dedicated &quot;Operating System&quot; for Chief Data Officers (CDOs) in the pharmaceutical industry. It moves beyond disjointed point solutions to provide a unified, persona-driven platform for managing the lifecycle, quality, and governance of critical data assets (EHR, Claims, Clinical Trials, CRM).</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="509650CA" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t xml:space="preserve">Built on a modern </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>&quot;Signal&quot; Architecture</w:t>
+      </w:r>
+      <w:r>
+        <w:t>, Helix OS prioritizes high-density executive signals over raw data tables, enabling proactive decision-making through automated verification loops and intelligent agent orchestration.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="31A62E66" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:t>High-Level Solution Architecture</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4F4ED0CD" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t>The Helix OS platform bridges the gap between executive decision-making and underlying data infrastructure through a unified interface and an intelligent agentic layer.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="759C6AEC" w14:textId="77777777" w:rsidR="00510B4C" w:rsidRDefault="00510B4C">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="0ECD6C87" w14:textId="70B8FB03" w:rsidR="00510B4C" w:rsidRDefault="00510B4C">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="0382A3F2" wp14:editId="25DFDFC0">
+            <wp:extent cx="5943600" cy="3714115"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="1621343255" name="Picture 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1621343255" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId5"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5943600" cy="3714115"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="36D29215" w14:textId="77777777" w:rsidR="00510B4C" w:rsidRDefault="00510B4C">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="17043D7C" w14:textId="79C933BB" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:t>The Challenge: Governance Fatigue</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="18B78A2D" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t>Pharma data teams today are overwhelmed by:</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="543CA8CD" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>• Fragmented Tooling: Quality in one tool, catalog in another, policy in a PDF.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3624B31D" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:lastRenderedPageBreak/>
+        <w:t>• Passive Metadata: Catalogs that are stale the moment they are updated.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="38F835EE" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>• Manual Governance: Endlessly chasing data owners for approvals and descriptions.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2539AF7F" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:t>The Solution: An Agentic Operating System</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="310E7248" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t xml:space="preserve">Helix OS introduces a revolutionary </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Agentic AI Layer</w:t>
+      </w:r>
+      <w:r>
+        <w:t xml:space="preserve"> with an </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Agno-inspired Middleware Pipeline</w:t>
+      </w:r>
+      <w:r>
+        <w:t xml:space="preserve"> that transforms governance from a manual burden into an automated background process.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1242F127" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading3"/>
+      </w:pPr>
+      <w:r>
+        <w:t>1. The Agentic AI Layer (New)</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2D2A131A" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t xml:space="preserve">At the heart of Helix OS is a sophisticated multi-agent architecture powered by an </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Agno-inspired Middleware Pipeline</w:t>
+      </w:r>
+      <w:r>
+        <w:t>, designed to autonomously manage data health and compliance.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="422B8D2F" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>Hierarchical Multi-Agent Structure</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1BD41B85" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t xml:space="preserve">Helix OS employs a hierarchical multi-agent system where </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>7 Platform-Level Agents</w:t>
+      </w:r>
+      <w:r>
+        <w:t xml:space="preserve"> orchestrate specialized </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Sub-Agents</w:t>
+      </w:r>
+      <w:r>
+        <w:t xml:space="preserve"> for domain-specific operations.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="19D51027" w14:textId="77777777" w:rsidR="00E77538" w:rsidRDefault="00E77538"/>
+    <w:p w14:paraId="33306FD2" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="CodeBlock"/>
+      </w:pPr>
+      <w:r>
+        <w:t>┌─────────────────────────────────────────────────────────────────────────────────────────────┐ │                                HELIX OS AGENT ARCHITECTURE                                  │ ├─────────────────────────────────────────────────────────────────────────────────────────────┤ │  ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌──────────────┐ │ │  │  POLICY   │ │  QUALITY  │ │  ACCESS   │ │   KPI     │ │  SEARCH   │ │   EVIDENCE   │ │ │  │  AGENT    │ │  AGENT    │ │  AGENT    │ │  AGENT    │ │  AGENT    │ │    AGENT     │ │ │  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └──────┬───────┘ │ │        │             │             │             │             │              │         │ │  ┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐  ┌─────▼─────┐   │ │  │ Sentinel  │ │ Watchman  │ │ Gatekeeper│ │ Analyst   │ │ Indexer   │  │ Designer  │   │ │  │ Codifier  │ │ Auditor   │ │ Provisioner││ Forecaster│ │ Ranker    │  │ Analyst   │   │ │  │ Enforcer  │ │Investigator││ Reviewer  │ │ Alerter   │ │ Recommender│ │ Supervisor│   │ │  │ Arbiter   │ │Diagnostician││ Auditor  │ │ Narrator  │ │ Curator   │  │ Simulator │   │ │  │ Steward   │ │ Governor  │ │ Revoker   │ │ Optimizer │ │ Federator │  │ Scribe    │   │ │  └───────────┘ └───────────┘ └───────────┘ └───────────┘ └───────────┘  └───────────┘   │ └─────────────────────────────────────────────────────────────────────────────────────────────┘</w:t>
+      </w:r>
+      
+      
+      
+      
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="643E8F19" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>Platform Agent Capabilities</w:t>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:w="9360" w:type="dxa"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          <w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          <w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:left w:w="10" w:type="dxa"/>
+          <w:right w:w="10" w:type="dxa"/>
+        </w:tblCellMar>
+        <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="1560"/>
+        <w:gridCol w:w="1560"/>
+        <w:gridCol w:w="3120"/>
+        <w:gridCol w:w="3120"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00892F09" w14:paraId="249C3A10" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:trPr>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>
+          </w:tcPr>
+          <w:p w14:paraId="4F049AAE" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>
+          </w:tcPr>
+          <w:p w14:paraId="7EAEF4ED" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Domain</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>
+          </w:tcPr>
+          <w:p w14:paraId="18F721A2" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Primary Responsibility</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>
+          </w:tcPr>
+          <w:p w14:paraId="5BD20F27" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Sub-Agents</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00892F09" w14:paraId="0EB32092" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="186C4B10" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+              <w:t>Policy Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="0D8850B9" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Governance</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="418D8D9E" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Policy lifecycle, compliance, and enforcement automation</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="6E7EBA04" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Sentinel, Codifier, Enforcer, Arbiter, Steward</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00892F09" w14:paraId="0CFCE8C1" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="08F530EC" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+              <w:t>Quality Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="416283D5" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Data Quality</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="7B6861C2" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Data observability, validation, anomaly detection, and remediation</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="6E7B5871" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Watchman, Auditor, Investigator, Diagnostician, Governor</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00892F09" w14:paraId="7B1DD9AD" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="5D79F7C6" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+              <w:t>Access Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="2B234198" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Access Control</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="029835D2" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Identity management, access requests, and permission lifecycle</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="24556559" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Gatekeeper, Provisioner, Reviewer, Auditor, Revoker</w:t>
+            </w:r>
+            
+            
+            
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00892F09" w14:paraId="2F862E95" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="4334CA98" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+              <w:t>KPI Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="5B4CEFBA" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Business Intelligence</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="3195897D" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Metrics tracking, trend analysis, and executive reporting</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="50C84EDC" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Analyst, Forecaster, Alerter, Narrator, Optimizer</w:t>
+            </w:r>
+            
+            
+            
+            
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00892F09" w14:paraId="27A5C105" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="49B5C9BE" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+              <w:lastRenderedPageBreak/>
+              <w:t>Search Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="5E096007" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Discovery</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="28B5DCDD" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Asset indexing, semantic search, and cross-catalog federation</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="63E6C879" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Indexer, Ranker, Recommender, Curator, Federator</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00892F09" w14:paraId="22705661" w14:textId="77777777">
+        <w:tblPrEx>
+          <w:tblCellMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="0" w:type="dxa"/>
+          </w:tblCellMar>
+        </w:tblPrEx>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="1CEAA859" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+              <w:t>Evidence Agent</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="1560" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="71491567" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>RWE &amp; Clinical</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="1BC6FDAA" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Regulatory-grade study design, causal inference, and evidence generation</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3120" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="3BFE3627" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+            <w:r>
+              <w:t>Designer, Analyst, Supervisor, Simulator, Scribe</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="4AAE8368" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00892F09"/>
+    <w:p w14:paraId="23F40127" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading3"/>
+      </w:pPr>
+      <w:r>
+        <w:t>2. Core Functional Modules</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="62DCFCDF" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>A. Executive Command Center</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="52DDF0B2" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t>A high-contrast &quot;Ops Mode&quot; dashboard for leadership.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2767B5E8" w14:textId="72111FEA" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Risk Heatmap: Global view of data risk across Clinical, Commercial, and R&amp;D domains.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="50BA4592" w14:textId="710F5CAD" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Policy Score Card: Real-time tracking of compliance coverage and adoption.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="150BC609" w14:textId="7E0BC886" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Value Realization: Quantified commercial impact of data initiatives.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3A12BC4E" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>JARVIS Modal Theater: Production-grade voice orchestration with follow-up suggestions and agent swarm telemetry.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7FB9127E" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>B. Data Marketplace</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7A077A0F" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:r>
+        <w:t>A consumer-grade shopping experience for data assets.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0BE28F42" w14:textId="3E895914" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Faceted Search: Discovery across Datasets, Products, and AI Models.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0D9E898E" w14:textId="2E671815" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Dynamic Asset Views: Rich, metadata-driven pages with automated lineage and quality scores.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="160FD75E" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>C. Quality Center</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="78C5EF43" w14:textId="3FEE90BF" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Automated Observability: Continuous monitoring of pipelines and CDEs.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="5C78CD6E" w14:textId="617F817A" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Trust Scores: &quot;Certified&quot; asset indicators based on real-time validation rules.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="216DEAFA" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>D. Policy Center (&quot;The Governance Library&quot;)</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="10DC2F85" w14:textId="04E12163" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Policy-as-Code: Translates natural language policies into executable technical rules.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6A17CBB8" w14:textId="3304B531" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Lifecycle Management: Full version control, approval workflows, and automated enforcement.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4D12BB5F" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Governance Intelligence Stream: Modular UI for high-density policy triggers with Zen Mode and Resolution Drilldown.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2DEF39D8" w14:textId="77777777" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading4"/>
+      </w:pPr>
+      <w:r>
+        <w:t>E. Evidence Center</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4D8AF1CE" w14:textId="006579AC" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Study Design Layer: Cognitive anchoring for GMP-compliant protocols and Target Trial Emulation (TTE).</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="666B399C" w14:textId="306A564C" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Analytics Execution: Automated causal methods (IPTW/PSM) and double programming reconciliation.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3A8E0457" w14:textId="58CC329B" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Clean Room Governance: Pre-specification firewalls and immutable audit trails for regulatory readiness.</w:t>
+      </w:r>
+      
+      
+    </w:p>
+    <w:p w14:paraId="0AAA3F06" w14:textId="77777777" w:rsidR="00510B4C" w:rsidRDefault="00510B4C">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="06FD938F" w14:textId="77777777" w:rsidR="00510B4C" w:rsidRDefault="00510B4C">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="7549624E" w14:textId="40408A11" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:lastRenderedPageBreak/>
+        <w:t>Business Value</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1B4D4F56" w14:textId="1B03D6BA" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Accelerated Insights: Reduce time-to-data from weeks to minutes with automated access and discovery.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7FE95999" w14:textId="35FD8FBF" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Risk Reduction: Proactive detection of quality drifts and policy violations.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="361F4E19" w14:textId="64E22B7D" w:rsidR="00892F09" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:t>Operational Efficiency: Offload up to 50% of manual stewardship tasks to autonomous agents.</w:t>
+      </w:r>
+    </w:p>
+    <w:sectPr w:rsidR="00892F09">
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="360"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

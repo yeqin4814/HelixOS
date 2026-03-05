@@ -113,7 +113,7 @@ export function QualityRightSidebar() {
 
 export function QualityFooter() {
     return (
-        <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md">
+        <footer className="p-8 pb-24 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md">
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Pipeline Drift</h3>
                 <div className="p-4 rounded-xl bg-teal-500/5 border border-teal-500/20 flex items-center gap-4">

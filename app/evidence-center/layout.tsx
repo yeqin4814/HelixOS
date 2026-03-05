@@ -69,7 +69,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                                             <span className={cn(
                                                 "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold",
                                                 isActive
-                                                    ? "bg-white/20 text-white"
+                                                    ? "bg-card/20 text-white"
                                                     : "bg-primary/10 text-primary"
                                             )}>
                                                 {item.badge}

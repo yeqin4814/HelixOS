@@ -8,7 +8,7 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 
 // --- Provider Registry (OCP) ---
 
-export type ProviderId = 'google' | 'openai' | 'moonshot' | 'ollama' | 'mock';
+export type ProviderId = 'google' | 'openai' | 'ollama' | 'mock';
 
 interface ModelConfig {
     fast: any;
@@ -18,11 +18,12 @@ interface ModelConfig {
 
 const DEFAULT_OLLAMA_BASE_URL = 'https://clinivisa.com/v1';
 const DEFAULT_OLLAMA_MODEL = 'qwen3.5:35b';
+const DEFAULT_OLLAMA_FAST_MODEL = 'qwen3.5:9b';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();
-    if (normalized === 'google' || normalized === 'openai' || normalized === 'moonshot' || normalized === 'ollama' || normalized === 'mock') {
-        return normalized;
+    if (normalized === 'google' || normalized === 'openai' || normalized === 'ollama' || normalized === 'mock') {
+        return normalized as ProviderId;
     }
     return undefined;
 };
@@ -30,7 +31,6 @@ const toProviderId = (value?: string): ProviderId | undefined => {
 const isProviderConfigured = (id: ProviderId): boolean => {
     if (id === 'google') return !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
     if (id === 'openai') return !!process.env.OPENAI_API_KEY;
-    if (id === 'moonshot') return !!process.env.MOONSHOT_API_KEY;
     if (id === 'ollama') return true; // Clinivisa endpoint has sensible defaults
     return true; // mock
 };
@@ -38,11 +38,6 @@ const isProviderConfigured = (id: ProviderId): boolean => {
 // Low-level provider definitions
 const googleProvider = google('gemini-1.5-flash');
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
-const moonshot = createOpenAICompatible({
-    name: 'moonshot',
-    baseURL: 'https://api.moonshot.cn/v1',
-    headers: { Authorization: `Bearer ${process.env.MOONSHOT_API_KEY}` }
-});
 
 const DEFAULT_OLLAMA_REASONING_MODEL = 'qwen3.5:35b';
 
@@ -60,7 +55,7 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
     let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
 
     if (tier === 'fast') {
-        modelName = (process.env.OLLAMA_FAST_MODEL || modelName).trim();
+        modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
     } else if (tier === 'reasoning') {
         modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
     }
@@ -72,7 +67,6 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
 const PROVIDER_STRATEGIES: Record<ProviderId, (tier: 'fast' | 'reasoning' | 'default') => any> = {
     google: () => googleProvider, // Gemini 1.5 Flash is good for everything in this context
     openai: (tier) => tier === 'reasoning' ? openai('gpt-4o') : openai('gpt-4o-mini'),
-    moonshot: () => moonshot('moonshot-v1-8k'),
     ollama: (tier) => getOllamaProvider(tier),
     mock: () => googleProvider, // Fallback for demo
 };
@@ -98,7 +92,6 @@ const resolveProviderId = (): ProviderId => {
     if (process.env.NODE_ENV === 'production') return 'ollama';
     if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) return 'google';
     if (process.env.OPENAI_API_KEY) return 'openai';
-    if (process.env.MOONSHOT_API_KEY) return 'moonshot';
     return fallback;
 };
 
@@ -171,9 +164,9 @@ export const agentDefaults = {
 // =============================================================================
 
 export const providerInfo = {
-    name: (provider === 'ollama' || provider === 'moonshot') ? `OpenAI Compatible (${provider})` : (provider === 'mock' ? 'Simulation Mode' : 'Gemini Antigravity Auth'),
-    model: (provider === 'ollama' || provider === 'moonshot') ? (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL) : (provider === 'mock' ? 'Rule-Based Engine' : 'Gemini 1.5 Flash'),
-    documentation: provider === 'moonshot' ? 'https://platform.moonshot.cn' : (provider === 'ollama' ? 'https://ollama.com' : 'https://antigravity.google/docs'),
+    name: (provider === 'ollama') ? `OpenAI Compatible (${provider})` : (provider === 'mock' ? 'Simulation Mode' : 'Gemini Antigravity Auth'),
+    model: (provider === 'ollama') ? (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL) : (provider === 'mock' ? 'Rule-Based Engine' : 'Gemini 1.5 Flash'),
+    documentation: provider === 'ollama' ? 'https://ollama.com' : 'https://antigravity.google/docs',
     isConfigured: true,
     endpoint: (provider === 'ollama') ? (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL) : 'Cloud',
     fallbackProvider,

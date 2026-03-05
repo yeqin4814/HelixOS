@@ -22,9 +22,9 @@ export function InsightCard({ insight, onClick }: InsightCardProps) {
                     <div className="space-y-1">
                         <div className="flex items-center gap-2">
                             <Badge variant="secondary" className={cn(
-                                "text-[10px] uppercase font-bold px-1.5 py-0 border-none",
-                                insight.status === 'active' ? "bg-emerald-100 text-emerald-700" :
-                                    insight.status === 'review' ? "bg-amber-100 text-amber-700" :
+                                "text-[9px] font-black uppercase tracking-widest px-2 py-0 border-none",
+                                insight.status === 'active' ? "bg-primary/20 text-primary border border-primary/20 shadow-sm" :
+                                    insight.status === 'review' ? "bg-amber-500/10 text-amber-500 border border-amber-500/20 shadow-sm" :
                                         "bg-muted text-muted-foreground"
                             )}>
                                 {insight.status}
@@ -34,34 +34,34 @@ export function InsightCard({ insight, onClick }: InsightCardProps) {
                                 {insight.updatedAt}
                             </span>
                         </div>
-                        <CardTitle className="text-sm font-bold text-foreground group-hover:text-emerald-500 transition-colors">
+                        <CardTitle className="text-sm font-black text-foreground group-hover:text-primary transition-colors uppercase tracking-tight">
                             {insight.title}
                         </CardTitle>
                     </div>
                 </div>
             </CardHeader>
             <CardContent className="p-4 pt-0 space-y-3">
-                <p className="text-xs font-semibold text-emerald-700 line-clamp-1">
+                <p className="text-[11px] font-bold text-primary/80 line-clamp-1 italic px-2 py-0.5 bg-primary/5 rounded border-l-2 border-primary/30">
                     {insight.headline}
                 </p>
 
                 <div className="grid grid-cols-2 gap-2">
                     {insight.metrics.slice(0, 2).map((m, i) => (
-                        <div key={i} className="bg-muted/50 p-2 rounded border border-border">
-                            <div className="text-[10px] text-muted-foreground font-medium truncate uppercase tracking-tighter">{m.label}</div>
-                            <div className="flex items-center justify-between mt-0.5">
-                                <span className="text-xs font-bold text-foreground">{m.value}</span>
-                                {m.trend === 'up' && <TrendingUp className="h-3 w-3 text-emerald-500" />}
-                                {m.trend === 'down' && <TrendingDown className="h-3 w-3 text-rose-500" />}
-                                {m.trend === 'stable' && <Minus className="h-3 w-3 text-muted-foreground/50" />}
+                        <div key={i} className="bg-muted/30 p-2.5 rounded-lg border border-border shadow-inner group-hover/card:bg-muted/50 transition-colors">
+                            <div className="text-[9px] text-muted-foreground font-black truncate uppercase tracking-[0.15em] mb-1">{m.label}</div>
+                            <div className="flex items-center justify-between">
+                                <span className="text-sm font-black text-foreground">{m.value}</span>
+                                {m.trend === 'up' && <TrendingUp className="h-4 w-4 text-primary" />}
+                                {m.trend === 'down' && <TrendingDown className="h-4 w-4 text-destructive" />}
+                                {m.trend === 'stable' && <Minus className="h-4 w-4 text-muted-foreground/30" />}
                             </div>
                         </div>
                     ))}
                 </div>
 
-                <div className="pt-2 border-t border-border flex items-center justify-between text-[10px]">
-                    <span className="text-muted-foreground font-medium">Click to view decision log</span>
-                    <ArrowRight className="h-3 w-3 text-muted-foreground/50 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all" />
+                <div className="pt-3 border-t border-border/50 flex items-center justify-between text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 group-hover:text-primary transition-colors">
+                    <span>Access Decision Vault</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-1 transition-all" />
                 </div>
             </CardContent>
         </Card>

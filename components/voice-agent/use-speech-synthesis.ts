@@ -29,7 +29,9 @@ interface UseSpeechSynthesisOptions {
  * These are premium, natural-sounding voices on macOS/iOS/Chrome
  */
 const PREFERRED_VOICES = [
-    "Samantha",           // macOS premium US female
+    "Ava",                // Modern, high-quality macOS US female
+    "Victoria",           // Naturally brighter macOS US female
+    "Samantha",           // Classic macOS US female
     "Karen",              // macOS Australian English female (gentle tone)
     "Google US English",  // Chrome built-in US female
     "Microsoft Zira",     // Windows US female
@@ -59,8 +61,8 @@ function findBestVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | n
 }
 
 export function useSpeechSynthesis({
-    pitch = 1,
-    rate = 0.95,   // Slightly slower for clear, professional delivery
+    pitch = 1.15, // Increased for a brighter, more energetic tone
+    rate = 1.05,  // Slightly faster for professional "bright" delivery
     volume = 1,
     onStart,
     onEnd,
@@ -121,10 +123,11 @@ export function useSpeechSynthesis({
         const voices = synthRef.current.getVoices()
         if (voices.length === 0) {
             console.warn("[JARVIS] Voices not loaded, waiting...")
-            // One-shot retry rather than recursive to prevent loops
+            // Use local variable for recursion to avoid temporal dead zone
+            const retrySpeak = speak
             setTimeout(() => {
                 if (synthRef.current && synthRef.current.getVoices().length > 0) {
-                    speak(text)
+                    retrySpeak(text)
                 }
             }, 300)
             return
@@ -133,9 +136,16 @@ export function useSpeechSynthesis({
         // Stop any current speaking cleanly
         stop()
 
+        // Set isSpeaking immediately to block early mic restart in VoiceMode.
+        // Even though the actual utterance starts after 50ms, we are now "in the process" of speaking.
+        setIsSpeaking(true)
+
         // Small delay after stop() to avoid audio glitch/stutter
         setTimeout(() => {
-            if (!synthRef.current) return
+            if (!synthRef.current) {
+                setIsSpeaking(false)
+                return
+            }
 
             const utterance = new SpeechSynthesisUtterance(text)
 

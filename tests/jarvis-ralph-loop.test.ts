@@ -86,8 +86,7 @@ test.describe('JARVIS Theater Ralph Loop', () => {
 
         // 1. Navigate to restricted CDO zone
         console.log("[TEST] Navigating to CDO Hub as Business User...");
-        await page.goto('/CDO');
-        await page.waitForLoadState('networkidle');
+        await page.goto('/CDO', { waitUntil: 'domcontentloaded' });
 
         // 2. Verify at least ONE "Restricted Access" heading is visible
         // The CDO page has 3 PersonaGuard zones; we only need at least one to show the lockdown

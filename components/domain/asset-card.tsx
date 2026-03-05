@@ -57,8 +57,8 @@ export const AssetCard = memo(function AssetCard({ asset }: { asset: AssetCardPr
                             className={cn(
                                 "flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-widest shadow-sm",
                                 isRegulatoryStandard(std)
-                                    ? "bg-slate-900 text-white border border-slate-700"
-                                    : "bg-blue-50 text-blue-700 border border-blue-100"
+                                    ? "bg-primary text-primary-foreground border-primary/20"
+                                    : "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
                             )}
                         >
                             {isRegulatoryStandard(std) && <Sparkles className="h-2 w-2 text-blue-400" />}

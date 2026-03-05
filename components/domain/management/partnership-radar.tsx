@@ -24,10 +24,10 @@ interface PartnershipRadarProps {
 
 export function PartnershipRadar({ data, vendorName }: PartnershipRadarProps) {
     return (
-        <div className="h-full w-full bg-card rounded-3xl border border-border p-6 shadow-xl flex flex-col items-center justify-center">
+        <div className="h-full w-full flex flex-col items-center justify-center p-2 text-muted-foreground">
             <div className="mb-4 text-center">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">Partnership Readiness</h4>
-                <p className="text-sm font-bold truncate max-w-[200px]">{vendorName}</p>
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 mb-1">Partnership Readiness</h4>
+                <p className="text-sm font-bold text-foreground truncate max-w-[200px]">{vendorName}</p>
             </div>
 
             <div className="h-[250px] w-full">
@@ -36,7 +36,7 @@ export function PartnershipRadar({ data, vendorName }: PartnershipRadarProps) {
                         <PolarGrid stroke="hsl(var(--border))" />
                         <PolarAngleAxis
                             dataKey="subject"
-                            tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10, fontWeight: 700 }}
+                            tick={{ fill: 'currentColor', fontSize: 10, fontWeight: 700, opacity: 0.8 }}
                         />
                         <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} stroke="transparent" />
                         <Radar
@@ -55,9 +55,9 @@ export function PartnershipRadar({ data, vendorName }: PartnershipRadarProps) {
             <div className="mt-4 grid grid-cols-2 gap-4 w-full">
                 {data.map((item) => (
                     <div key={item.subject} className="flex flex-col">
-                        <span className="text-[10px] text-muted-foreground uppercase font-bold">{item.subject}</span>
-                        <span className="text-xs font-bold font-variant-numeric-tabular-nums">{item.A}/100</span>
-                        <div className="h-1 w-full bg-muted rounded-full mt-1 overflow-hidden">
+                        <span className="text-[9px] text-muted-foreground/60 uppercase font-black tracking-widest">{item.subject}</span>
+                        <span className="text-xs font-bold text-foreground font-variant-numeric-tabular-nums">{item.A}/100</span>
+                        <div className="h-1 w-full bg-muted/40 rounded-full mt-1.5 overflow-hidden">
                             <motion.div
                                 initial={{ width: 0 }}
                                 animate={{ width: `${item.A}%` }}

@@ -54,7 +54,7 @@ export function AnalyticsExecutionLayer({
             </section>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div className="p-8 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm space-y-6">
+                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                     <div className="flex items-center gap-3">
                         <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
                             <BarChart3 className="h-5 w-5" />
@@ -74,7 +74,7 @@ export function AnalyticsExecutionLayer({
                                     "p-4 rounded-2xl border transition-all cursor-pointer group select-none",
                                     selectedMethod === m.id
                                         ? "bg-blue-50 border-blue-300 ring-1 ring-blue-100"
-                                        : "bg-slate-50/50 border-[#E2E8F0] hover:border-blue-200"
+                                        : "bg-muted/30/50 border-[#E2E8F0] hover:border-blue-200"
                                 )}
                             >
                                 <div className="flex items-center justify-between mb-1">
@@ -84,7 +84,7 @@ export function AnalyticsExecutionLayer({
                                     )}>{m.label}</span>
                                     <div className={cn(
                                         "h-4 w-4 rounded-full border-2 transition-all",
-                                        selectedMethod === m.id ? "border-blue-500 bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" : "border-slate-300"
+                                        selectedMethod === m.id ? "border-blue-500 bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" : "border-border"
                                     )} />
                                 </div>
                                 <p className="text-xs text-muted-foreground leading-relaxed">{m.desc}</p>
@@ -93,7 +93,7 @@ export function AnalyticsExecutionLayer({
                     </div>
                 </div>
 
-                <div className="p-8 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col justify-between space-y-8 relative overflow-hidden group">
+                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm flex flex-col justify-between space-y-8 relative overflow-hidden group">
                     <div className="absolute right-0 top-0 h-32 w-32 bg-emerald-50/50 rounded-full -mr-16 -mt-16 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
 
                     <div className="space-y-6 relative z-10">
@@ -108,8 +108,8 @@ export function AnalyticsExecutionLayer({
                             The Causal Inference Agent will generate separate **R** (Primary) and **Python** (Validation) scripts to ensure methodological consistency.
                         </p>
 
-                        <div className="p-5 rounded-2xl bg-slate-900 text-slate-300 font-mono text-[11px] space-y-2 relative overflow-hidden border border-slate-700 shadow-inner">
-                            <div className="text-slate-500"># IPTW Weighting Analysis</div>
+                        <div className="p-5 rounded-2xl bg-muted text-muted-foreground/70 font-mono text-[11px] space-y-2 relative overflow-hidden border border-border shadow-inner">
+                            <div className="text-muted-foreground"># IPTW Weighting Analysis</div>
                             <div>{"library(weightit)"}</div>
                             <div className="text-emerald-400 opacity-60">{"# [Agentic Logic Staging]"}</div>
                         </div>

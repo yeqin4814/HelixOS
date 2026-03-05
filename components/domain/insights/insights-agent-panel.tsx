@@ -75,14 +75,17 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
     return (
         <div className="h-full flex flex-col bg-card">
             {/* Header */}
-            <div className="p-4 border-b border-border bg-card">
-                <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                        <Sparkles className="h-5 w-5 text-white" />
+            <div className="p-6 border-b border-border bg-card/40 backdrop-blur-md relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-2 opacity-10">
+                    <Sparkles className="h-20 w-20 text-primary rotate-12" />
+                </div>
+                <div className="flex items-center gap-4 relative z-10">
+                    <div className="h-12 w-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-500">
+                        <Sparkles className="h-6 w-6 animate-pulse" />
                     </div>
                     <div>
-                        <h3 className="font-bold text-foreground leading-tight">Insight Concierge</h3>
-                        <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Decision Support Agent</p>
+                        <h3 className="font-black text-foreground leading-tight uppercase tracking-tight italic">Insight <span className="text-primary not-italic">Concierge</span></h3>
+                        <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] opacity-70">Strategic Decision Logic</p>
                     </div>
                     {selectedStencil && (
                         <Button variant="ghost" size="icon" className="ml-auto h-8 w-8 text-muted-foreground" onClick={onReset}>
@@ -93,23 +96,23 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
             </div>
 
             {/* Chat Input */}
-            <div className="p-4 border-b border-border bg-muted/30">
-                <div className="relative">
+            <div className="p-6 border-b border-border bg-muted/20 relative">
+                <div className="relative group/input">
                     <input
                         type="text"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                        placeholder="Refine your question or parameters…"
-                        className="w-full h-10 pl-4 pr-12 rounded-full border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-sm"
+                        placeholder="Refine strategic parameters…"
+                        className="w-full h-12 pl-5 pr-14 rounded-2xl border border-border bg-background/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all shadow-inner placeholder:italic"
                     />
                     <Button
                         size="icon"
                         onClick={handleSend}
                         disabled={!input.trim()}
-                        className="absolute right-1 top-1 h-8 w-8 rounded-full bg-emerald-600 hover:bg-emerald-700"
+                        className="absolute right-1.5 top-1.5 h-9 w-9 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95"
                     >
-                        <Send className="h-3.5 w-3.5 text-white" />
+                        <Send className="h-4 w-4" />
                     </Button>
                 </div>
                 <p className="text-[9px] text-muted-foreground text-center mt-2 font-medium tracking-tight">

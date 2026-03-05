@@ -26,12 +26,12 @@ interface Entity {
 }
 
 const DIMENSION_CONFIG: Record<string, { icon: typeof ShieldCheck; color: string; bg: string }> = {
-    COMPLETENESS: { icon: CheckCircle2, color: "text-blue-500", bg: "bg-blue-500" },
-    FRESHNESS: { icon: Clock, color: "text-emerald-500", bg: "bg-emerald-500" },
-    VALIDITY: { icon: ShieldCheck, color: "text-purple-500", bg: "bg-purple-500" },
-    UNIQUENESS: { icon: Activity, color: "text-cyan-500", bg: "bg-cyan-500" },
-    CONSISTENCY: { icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-500" },
-    ACCURACY: { icon: CheckCircle2, color: "text-indigo-500", bg: "bg-indigo-500" },
+    COMPLETENESS: { icon: CheckCircle2, color: "text-blue-500", bg: "bg-blue-500/20" },
+    FRESHNESS: { icon: Clock, color: "text-emerald-500", bg: "bg-emerald-500/20" },
+    VALIDITY: { icon: ShieldCheck, color: "text-purple-500", bg: "bg-purple-500/20" },
+    UNIQUENESS: { icon: Activity, color: "text-cyan-500", bg: "bg-cyan-500/20" },
+    CONSISTENCY: { icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-500/20" },
+    ACCURACY: { icon: CheckCircle2, color: "text-indigo-500", bg: "bg-indigo-500/20" },
 };
 
 function ScoreRing({ score, size = 80, strokeWidth = 6 }: { score: number; size?: number; strokeWidth?: number }) {
@@ -157,8 +157,8 @@ export function DataQualityDashboard() {
                             transition={{ delay: 0.4 + i * 0.05 }}
                             onClick={() => setSelectedEntity(isSelected ? null : entity)}
                             className={`cursor-pointer bg-background/80 backdrop-blur-sm border rounded-xl p-5 transition-all ${isSelected
-                                    ? "border-primary/50 shadow-lg shadow-primary/5 ring-2 ring-primary/10"
-                                    : "border-border/50 hover:border-border hover:shadow-md"
+                                ? "border-primary/50 shadow-lg shadow-primary/5 ring-2 ring-primary/10"
+                                : "border-border/50 hover:border-border hover:shadow-md"
                                 }`}
                         >
                             <div className="flex items-center justify-between">
@@ -241,11 +241,11 @@ export function DataQualityDashboard() {
                                                 </td>
                                                 <td className="px-4 py-3 text-center">
                                                     {rule.status === 'FAILING' ? (
-                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800">
+                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
                                                             <AlertTriangle className="w-2.5 h-2.5" /> FAILING
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                                             <CheckCircle2 className="w-2.5 h-2.5" /> ACTIVE
                                                         </span>
                                                     )}

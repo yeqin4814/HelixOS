@@ -1,0 +1,455 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - generic [ref=e10]:
+      - text: Compiling
+      - generic [ref=e11]:
+        - generic [ref=e12]: .
+        - generic [ref=e13]: .
+        - generic [ref=e14]: .
+  - alert [ref=e15]
+  - generic [ref=e16]:
+    - complementary [ref=e17]:
+      - generic [ref=e19]:
+        - img "ZS" [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]: HELIX OS
+          - generic [ref=e24]: Unified Data AI Platform
+      - navigation [ref=e25]:
+        - link "Command Center" [ref=e26] [cursor=pointer]:
+          - /url: /command-center
+          - img [ref=e27]
+          - generic [ref=e32]: Command Center
+        - link "Policy Center" [ref=e33] [cursor=pointer]:
+          - /url: /policies
+          - img [ref=e34]
+          - generic [ref=e37]: Policy Center
+        - link "EASL Center" [ref=e38] [cursor=pointer]:
+          - /url: /easl-center
+          - img [ref=e39]
+          - generic [ref=e43]: EASL Center
+        - link "Partnership Hub" [ref=e44] [cursor=pointer]:
+          - /url: /management/partnerships
+          - img [ref=e45]
+          - generic [ref=e50]: Partnership Hub
+        - link "Quality Hub" [ref=e52] [cursor=pointer]:
+          - /url: /quality
+          - img [ref=e53]
+          - generic [ref=e55]: Quality Hub
+        - link "Marketplace" [ref=e56] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e57]
+          - generic [ref=e61]: Marketplace
+        - link "AI Model Registry" [ref=e62] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e63]
+          - generic [ref=e75]: AI Model Registry
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - img [ref=e79]
+          - generic [ref=e83]:
+            - generic [ref=e84]: Commercial Lead
+            - generic [ref=e85]: Business
+          - button "Sign out" [ref=e86]:
+            - img [ref=e87]
+        - generic [ref=e90]:
+          - generic [ref=e91]: Helix OS
+          - generic [ref=e92]: v0.9.6
+      - button "Collapse sidebar" [ref=e93]:
+        - img [ref=e94]
+    - generic [ref=e96]:
+      - banner [ref=e97]:
+        - generic [ref=e98]:
+          - img [ref=e99]
+          - textbox "Global Search" [ref=e102]:
+            - /placeholder: Search…
+        - generic [ref=e103]:
+          - button "Toggle Theme" [ref=e104]:
+            - img [ref=e106]
+          - button "View notifications" [ref=e112]:
+            - img [ref=e113]
+          - button "Business Guest" [ref=e118]:
+            - generic [ref=e119]:
+              - generic [ref=e120]: Business
+              - generic [ref=e121]: Guest
+            - img [ref=e123]
+            - img [ref=e126]
+      - main [ref=e128]:
+        - generic [ref=e129]:
+          - generic [ref=e131]:
+            - heading "Data Partnership Hub" [level=1] [ref=e132]
+            - paragraph [ref=e133]: Strategic Vendor & Partnership Management
+          - generic [ref=e134]:
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - generic [ref=e137]:
+                  - img [ref=e139]
+                  - heading "Active Catalog" [level=4] [ref=e144]
+                - generic [ref=e145]:
+                  - generic [ref=e146]: "11"
+                  - generic [ref=e147]:
+                    - img [ref=e148]
+                    - text: 2 Strategic
+              - generic [ref=e151]:
+                - generic [ref=e152]:
+                  - img [ref=e154]
+                  - heading "Assets Under License" [level=4] [ref=e158]
+                - generic [ref=e159]:
+                  - generic [ref=e160]: "204"
+                  - generic [ref=e161]: Active Usage
+              - generic [ref=e162]:
+                - generic [ref=e163]:
+                  - img [ref=e165]
+                  - heading "Active Pipeline" [level=4] [ref=e167]
+                - generic [ref=e168]:
+                  - generic [ref=e169]: "8"
+                  - generic [ref=e170]: In assessment
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - img [ref=e174]
+                  - heading "At-Risk Contracts" [level=4] [ref=e176]
+                - generic [ref=e177]:
+                  - generic [ref=e178]: "1"
+                  - button "Review Funnel" [ref=e179]
+            - generic [ref=e180]:
+              - tablist [ref=e182]:
+                - tab "Leaderboard" [selected] [ref=e183]:
+                  - img
+                  - text: Leaderboard
+                - tab "Pipeline Funnel" [ref=e184]:
+                  - img
+                  - text: Pipeline Funnel
+                - tab "Value Metrics" [ref=e185]:
+                  - img
+                  - text: Value Metrics
+              - tabpanel "Leaderboard" [ref=e186]:
+                - generic [ref=e187]:
+                  - generic [ref=e188]:
+                    - generic [ref=e189]:
+                      - generic [ref=e190]:
+                        - heading "Data Provider Catalog" [level=3] [ref=e191]
+                        - paragraph [ref=e192]: Select an organization to view deep-dive Advisory insights, or add them to the Pipeline Funnel for assessment tracking.
+                      - button "Search" [ref=e194]:
+                        - img [ref=e195]
+                        - text: Search
+                    - generic [ref=e198]:
+                      - button "Flatiron Health Strategic Partner | oncology, ehr, mutation 98 Value Gen. $12.5M (Launch Tx) Cost Tier High Assets Used 14 Datasets Funnel Stage Enablement" [ref=e199] [cursor=pointer]:
+                        - generic [ref=e200]:
+                          - generic [ref=e201]:
+                            - img [ref=e203]
+                            - generic [ref=e208]:
+                              - heading "Flatiron Health" [level=4] [ref=e209]:
+                                - text: Flatiron Health
+                                - img [ref=e210]
+                              - generic [ref=e213]:
+                                - generic [ref=e214]: Strategic Partner
+                                - generic [ref=e215]: "| oncology, ehr, mutation"
+                          - paragraph [ref=e217]: "98"
+                        - generic [ref=e218]:
+                          - generic [ref=e219]:
+                            - generic [ref=e220]: Value Gen.
+                            - generic [ref=e221]: $12.5M (Launch Tx)
+                          - generic [ref=e222]:
+                            - generic [ref=e223]: Cost Tier
+                            - generic [ref=e224]: High
+                          - generic [ref=e225]:
+                            - generic [ref=e226]: Assets Used
+                            - generic [ref=e227]: 14 Datasets
+                          - generic [ref=e228]:
+                            - generic [ref=e229]: Funnel Stage
+                            - generic [ref=e230]: Enablement
+                      - button "Optum Premier Vendor | claims, global, pricing 94 In Pipeline Value Gen. $4.2M (Price Defense) Cost Tier Moderate Assets Used 45 Datasets Funnel Stage Contract" [ref=e231] [cursor=pointer]:
+                        - generic [ref=e232]:
+                          - generic [ref=e233]:
+                            - img [ref=e235]
+                            - generic [ref=e240]:
+                              - heading "Optum" [level=4] [ref=e241]
+                              - generic [ref=e242]:
+                                - generic [ref=e243]: Premier Vendor
+                                - generic [ref=e244]: "| claims, global, pricing"
+                          - generic [ref=e245]:
+                            - paragraph [ref=e246]: "94"
+                            - generic [ref=e247]: In Pipeline
+                        - generic [ref=e248]:
+                          - generic [ref=e249]:
+                            - generic [ref=e250]: Value Gen.
+                            - generic [ref=e251]: $4.2M (Price Defense)
+                          - generic [ref=e252]:
+                            - generic [ref=e253]: Cost Tier
+                            - generic [ref=e254]: Moderate
+                          - generic [ref=e255]:
+                            - generic [ref=e256]: Assets Used
+                            - generic [ref=e257]: 45 Datasets
+                          - generic [ref=e258]:
+                            - generic [ref=e259]: Funnel Stage
+                            - generic [ref=e260]: Contract
+                      - button "Truveta Emerging Partner | clinical, trial, site 85 In Pipeline Value Gen. PoC Active Cost Tier Moderate Assets Used 3 Datasets Funnel Stage Capability" [ref=e261] [cursor=pointer]:
+                        - generic [ref=e262]:
+                          - generic [ref=e263]:
+                            - img [ref=e265]
+                            - generic [ref=e270]:
+                              - heading "Truveta" [level=4] [ref=e271]
+                              - generic [ref=e272]:
+                                - generic [ref=e273]: Emerging Partner
+                                - generic [ref=e274]: "| clinical, trial, site"
+                          - generic [ref=e275]:
+                            - paragraph [ref=e276]: "85"
+                            - generic [ref=e277]: In Pipeline
+                        - generic [ref=e278]:
+                          - generic [ref=e279]:
+                            - generic [ref=e280]: Value Gen.
+                            - generic [ref=e281]: PoC Active
+                          - generic [ref=e282]:
+                            - generic [ref=e283]: Cost Tier
+                            - generic [ref=e284]: Moderate
+                          - generic [ref=e285]:
+                            - generic [ref=e286]: Assets Used
+                            - generic [ref=e287]: 3 Datasets
+                          - generic [ref=e288]:
+                            - generic [ref=e289]: Funnel Stage
+                            - generic [ref=e290]: Capability
+                      - button "Symphony Health (ICON) Preferred Vendor | specialty, apld, us 80 In Pipeline Value Gen. Evaluating Cost Tier Low Assets Used 8 Datasets Funnel Stage Capability" [ref=e291] [cursor=pointer]:
+                        - generic [ref=e292]:
+                          - generic [ref=e293]:
+                            - img [ref=e295]
+                            - generic [ref=e300]:
+                              - heading "Symphony Health (ICON)" [level=4] [ref=e301]
+                              - generic [ref=e302]:
+                                - generic [ref=e303]: Preferred Vendor
+                                - generic [ref=e304]: "| specialty, apld, us"
+                          - generic [ref=e305]:
+                            - paragraph [ref=e306]: "80"
+                            - generic [ref=e307]: In Pipeline
+                        - generic [ref=e308]:
+                          - generic [ref=e309]:
+                            - generic [ref=e310]: Value Gen.
+                            - generic [ref=e311]: Evaluating
+                          - generic [ref=e312]:
+                            - generic [ref=e313]: Cost Tier
+                            - generic [ref=e314]: Low
+                          - generic [ref=e315]:
+                            - generic [ref=e316]: Assets Used
+                            - generic [ref=e317]: 8 Datasets
+                          - generic [ref=e318]:
+                            - generic [ref=e319]: Funnel Stage
+                            - generic [ref=e320]: Capability
+                      - button "IQVIA Premier Vendor | prescriptions, claims, global 96 To Pipeline Value Gen. $28M (Market Share) Cost Tier High Assets Used 120 Datasets Funnel Stage Enablement" [ref=e321] [cursor=pointer]:
+                        - generic [ref=e322]:
+                          - generic [ref=e323]:
+                            - img [ref=e325]
+                            - generic [ref=e330]:
+                              - heading "IQVIA" [level=4] [ref=e331]
+                              - generic [ref=e332]:
+                                - generic [ref=e333]: Premier Vendor
+                                - generic [ref=e334]: "| prescriptions, claims, global"
+                          - generic [ref=e335]:
+                            - paragraph [ref=e336]: "96"
+                            - button "To Pipeline" [ref=e337]:
+                              - img [ref=e338]
+                              - text: To Pipeline
+                        - generic [ref=e339]:
+                          - generic [ref=e340]:
+                            - generic [ref=e341]: Value Gen.
+                            - generic [ref=e342]: $28M (Market Share)
+                          - generic [ref=e343]:
+                            - generic [ref=e344]: Cost Tier
+                            - generic [ref=e345]: High
+                          - generic [ref=e346]:
+                            - generic [ref=e347]: Assets Used
+                            - generic [ref=e348]: 120 Datasets
+                          - generic [ref=e349]:
+                            - generic [ref=e350]: Funnel Stage
+                            - generic [ref=e351]: Enablement
+                      - button "Datavant Strategic Partner | tokenization, privacy, linkage 97 Value Gen. $18M (RWE Linkage) Cost Tier Moderate Assets Used 2 Datasets Funnel Stage Enablement" [ref=e352] [cursor=pointer]:
+                        - generic [ref=e353]:
+                          - generic [ref=e354]:
+                            - img [ref=e356]
+                            - generic [ref=e361]:
+                              - heading "Datavant" [level=4] [ref=e362]:
+                                - text: Datavant
+                                - img [ref=e363]
+                              - generic [ref=e366]:
+                                - generic [ref=e367]: Strategic Partner
+                                - generic [ref=e368]: "| tokenization, privacy, linkage"
+                          - paragraph [ref=e370]: "97"
+                        - generic [ref=e371]:
+                          - generic [ref=e372]:
+                            - generic [ref=e373]: Value Gen.
+                            - generic [ref=e374]: $18M (RWE Linkage)
+                          - generic [ref=e375]:
+                            - generic [ref=e376]: Cost Tier
+                            - generic [ref=e377]: Moderate
+                          - generic [ref=e378]:
+                            - generic [ref=e379]: Assets Used
+                            - generic [ref=e380]: 2 Datasets
+                          - generic [ref=e381]:
+                            - generic [ref=e382]: Funnel Stage
+                            - generic [ref=e383]: Enablement
+                      - button "TriNetX Preferred Vendor | trial-design, ehr, feasibility 82 In Pipeline Value Gen. $2M Cost Tier High Assets Used 5 Datasets Funnel Stage Funding" [ref=e384] [cursor=pointer]:
+                        - generic [ref=e385]:
+                          - generic [ref=e386]:
+                            - img [ref=e388]
+                            - generic [ref=e393]:
+                              - heading "TriNetX" [level=4] [ref=e394]
+                              - generic [ref=e395]:
+                                - generic [ref=e396]: Preferred Vendor
+                                - generic [ref=e397]: "| trial-design, ehr, feasibility"
+                          - generic [ref=e398]:
+                            - paragraph [ref=e399]: "82"
+                            - generic [ref=e400]: In Pipeline
+                        - generic [ref=e401]:
+                          - generic [ref=e402]:
+                            - generic [ref=e403]: Value Gen.
+                            - generic [ref=e404]: $2M
+                          - generic [ref=e405]:
+                            - generic [ref=e406]: Cost Tier
+                            - generic [ref=e407]: High
+                          - generic [ref=e408]:
+                            - generic [ref=e409]: Assets Used
+                            - generic [ref=e410]: 5 Datasets
+                          - generic [ref=e411]:
+                            - generic [ref=e412]: Funnel Stage
+                            - generic [ref=e413]: Funding
+                      - button "Komodo Health Emerging Partner | healthcare-map, apld, analytics 65 In Pipeline Value Gen. Evaluation Cost Tier High Assets Used 1 Datasets Funnel Stage Strategy" [ref=e414] [cursor=pointer]:
+                        - generic [ref=e415]:
+                          - generic [ref=e416]:
+                            - img [ref=e418]
+                            - generic [ref=e423]:
+                              - heading "Komodo Health" [level=4] [ref=e424]
+                              - generic [ref=e425]:
+                                - generic [ref=e426]: Emerging Partner
+                                - generic [ref=e427]: "| healthcare-map, apld, analytics"
+                          - generic [ref=e428]:
+                            - paragraph [ref=e429]: "65"
+                            - generic [ref=e430]: In Pipeline
+                        - generic [ref=e431]:
+                          - generic [ref=e432]:
+                            - generic [ref=e433]: Value Gen.
+                            - generic [ref=e434]: Evaluation
+                          - generic [ref=e435]:
+                            - generic [ref=e436]: Cost Tier
+                            - generic [ref=e437]: High
+                          - generic [ref=e438]:
+                            - generic [ref=e439]: Assets Used
+                            - generic [ref=e440]: 1 Datasets
+                          - generic [ref=e441]:
+                            - generic [ref=e442]: Funnel Stage
+                            - generic [ref=e443]: Strategy
+                      - button "Tempus Preferred Vendor | genomics, oncology, multimodal 88 In Pipeline Value Gen. PoC Completed Cost Tier High Assets Used 4 Datasets Funnel Stage Contract" [ref=e444] [cursor=pointer]:
+                        - generic [ref=e445]:
+                          - generic [ref=e446]:
+                            - img [ref=e448]
+                            - generic [ref=e453]:
+                              - heading "Tempus" [level=4] [ref=e454]
+                              - generic [ref=e455]:
+                                - generic [ref=e456]: Preferred Vendor
+                                - generic [ref=e457]: "| genomics, oncology, multimodal"
+                          - generic [ref=e458]:
+                            - paragraph [ref=e459]: "88"
+                            - generic [ref=e460]: In Pipeline
+                        - generic [ref=e461]:
+                          - generic [ref=e462]:
+                            - generic [ref=e463]: Value Gen.
+                            - generic [ref=e464]: PoC Completed
+                          - generic [ref=e465]:
+                            - generic [ref=e466]: Cost Tier
+                            - generic [ref=e467]: High
+                          - generic [ref=e468]:
+                            - generic [ref=e469]: Assets Used
+                            - generic [ref=e470]: 4 Datasets
+                          - generic [ref=e471]:
+                            - generic [ref=e472]: Funnel Stage
+                            - generic [ref=e473]: Contract
+                      - button "Ovation.io Vendor | ibd, genomics, biobank 55 In Pipeline Value Gen. Pre-PoC Cost Tier Low Assets Used 0 Datasets Funnel Stage Define Needs" [ref=e474] [cursor=pointer]:
+                        - generic [ref=e475]:
+                          - generic [ref=e476]:
+                            - img [ref=e478]
+                            - generic [ref=e483]:
+                              - heading "Ovation.io" [level=4] [ref=e484]
+                              - generic [ref=e485]:
+                                - generic [ref=e486]: Vendor
+                                - generic [ref=e487]: "| ibd, genomics, biobank"
+                          - generic [ref=e488]:
+                            - paragraph [ref=e489]: "55"
+                            - generic [ref=e490]: In Pipeline
+                        - generic [ref=e491]:
+                          - generic [ref=e492]:
+                            - generic [ref=e493]: Value Gen.
+                            - generic [ref=e494]: Pre-PoC
+                          - generic [ref=e495]:
+                            - generic [ref=e496]: Cost Tier
+                            - generic [ref=e497]: Low
+                          - generic [ref=e498]:
+                            - generic [ref=e499]: Assets Used
+                            - generic [ref=e500]: 0 Datasets
+                          - generic [ref=e501]:
+                            - generic [ref=e502]: Funnel Stage
+                            - generic [ref=e503]: Define Needs
+                      - button "Definitive Healthcare Vendor | hcp-affiliation, facility-data 60 In Pipeline Value Gen. $500k Cost Tier Low Assets Used 2 Datasets Funnel Stage Strategy" [ref=e504] [cursor=pointer]:
+                        - generic [ref=e505]:
+                          - generic [ref=e506]:
+                            - img [ref=e508]
+                            - generic [ref=e513]:
+                              - heading "Definitive Healthcare" [level=4] [ref=e514]
+                              - generic [ref=e515]:
+                                - generic [ref=e516]: Vendor
+                                - generic [ref=e517]: "| hcp-affiliation, facility-data"
+                          - generic [ref=e518]:
+                            - paragraph [ref=e519]: "60"
+                            - generic [ref=e520]: In Pipeline
+                        - generic [ref=e521]:
+                          - generic [ref=e522]:
+                            - generic [ref=e523]: Value Gen.
+                            - generic [ref=e524]: $500k
+                          - generic [ref=e525]:
+                            - generic [ref=e526]: Cost Tier
+                            - generic [ref=e527]: Low
+                          - generic [ref=e528]:
+                            - generic [ref=e529]: Assets Used
+                            - generic [ref=e530]: 2 Datasets
+                          - generic [ref=e531]:
+                            - generic [ref=e532]: Funnel Stage
+                            - generic [ref=e533]: Strategy
+                  - generic [ref=e534]:
+                    - generic [ref=e536]:
+                      - generic [ref=e537]:
+                        - heading "Partnership Readiness" [level=4] [ref=e538]
+                        - paragraph [ref=e539]: Flatiron Health
+                      - application [ref=e543]:
+                        - generic [ref=e559]:
+                          - generic [ref=e561]: Leadership
+                          - generic [ref=e563]: Business Match
+                          - generic [ref=e565]: Investment
+                          - generic [ref=e567]: Openness
+                      - generic [ref=e570]:
+                        - generic [ref=e571]:
+                          - generic [ref=e572]: Leadership
+                          - generic [ref=e573]: 95/100
+                        - generic [ref=e576]:
+                          - generic [ref=e577]: Business Match
+                          - generic [ref=e578]: 98/100
+                        - generic [ref=e581]:
+                          - generic [ref=e582]: Investment
+                          - generic [ref=e583]: 90/100
+                        - generic [ref=e586]:
+                          - generic [ref=e587]: Openness
+                          - generic [ref=e588]: 95/100
+                    - generic [ref=e591]:
+                      - img [ref=e593]
+                      - generic [ref=e595]:
+                        - generic [ref=e596]:
+                          - generic [ref=e599]: User Sentiment
+                          - paragraph [ref=e600]: "\"High-fidelity longitudinal oncology records, excellent integration speed\""
+                        - generic [ref=e602]:
+                          - generic [ref=e605]: Agentic Advisory
+                          - paragraph [ref=e606]: Evaluate Flatiron Health's current position as a Strategic Partner. Consider triggering automated outreach to assess co-investment appetite.
+                          - generic [ref=e607]:
+                            - button "Draft Co-Invest Proposal" [ref=e608]:
+                              - generic [ref=e609]: Draft Co-Invest Proposal
+                              - img [ref=e610]
+                            - button "Run Cross-Team Survey" [ref=e613]:
+                              - generic [ref=e614]: Run Cross-Team Survey
+                              - img [ref=e615]
+```

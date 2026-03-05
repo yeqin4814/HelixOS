@@ -30,24 +30,24 @@ export function AssetGovernanceTable() {
                             placeholder="Filter by name or domain…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="pl-9 h-10 rounded-xl bg-white dark:bg-slate-900/50 backdrop-blur-sm focus:bg-white dark:bg-slate-900 transition-all shadow-sm focus-visible:ring-1 focus-visible:ring-primary"
+                            className="pl-9 h-10 rounded-xl bg-background/50 backdrop-blur-sm transition-all shadow-sm focus-visible:ring-1 focus-visible:ring-primary border-border/50"
                         />
                     </div>
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/70 backdrop-blur-xl overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl overflow-hidden shadow-sm">
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Asset Identity</th>
-                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Domain</th>
-                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Health Index</th>
-                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Status</th>
-                            <th className="text-right p-4 font-bold uppercase tracking-wider text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-500">Validation</th>
+                        <tr className="bg-muted/50 border-b border-border">
+                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-muted-foreground/60">Asset Identity</th>
+                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-muted-foreground/60">Domain</th>
+                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-muted-foreground/60">Health Index</th>
+                            <th className="text-left p-4 font-bold uppercase tracking-wider text-[10px] text-muted-foreground/60">Status</th>
+                            <th className="text-right p-4 font-bold uppercase tracking-wider text-[10px] text-muted-foreground/60">Validation</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-border/50">
                         <AnimatePresence mode="popLayout">
                             {filteredAssets.map((asset) => (
                                 <motion.tr
@@ -60,18 +60,18 @@ export function AssetGovernanceTable() {
                                 >
                                     <td className="p-4">
                                         <div className="flex flex-col">
-                                            <span className="font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:text-blue-400 transition-colors">{asset.name}</span>
-                                            <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono tracking-tighter uppercase">{asset.id}</span>
+                                            <span className="font-bold text-foreground group-hover:text-primary transition-colors">{asset.name}</span>
+                                            <span className="text-[10px] text-muted-foreground/60 font-mono tracking-tighter uppercase">{asset.id}</span>
                                         </div>
                                     </td>
                                     <td className="p-4">
-                                        <Badge variant="outline" className="text-[10px] bg-slate-100/50 text-slate-600 dark:text-slate-400 dark:text-slate-500 border-border">
+                                        <Badge variant="outline" className="text-[10px] bg-muted/50 text-muted-foreground border-border">
                                             {asset.domain}
                                         </Badge>
                                     </td>
                                     <td className="p-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                            <div className="w-24 h-1.5 bg-muted rounded-full overflow-hidden">
                                                 <motion.div
                                                     initial={{ width: 0 }}
                                                     animate={{ width: `${asset.score}%` }}
@@ -82,7 +82,7 @@ export function AssetGovernanceTable() {
                                                     )}
                                                 />
                                             </div>
-                                            <span className="font-mono text-xs font-black text-slate-700 dark:text-slate-300 tabular-nums">{asset.score}%</span>
+                                            <span className="font-mono text-xs font-black text-muted-foreground/80 tabular-nums">{asset.score}%</span>
                                         </div>
                                     </td>
                                     <td className="p-4">
@@ -96,13 +96,13 @@ export function AssetGovernanceTable() {
                                             )}
                                             <span className={cn(
                                                 "text-[11px] font-bold uppercase tracking-tight",
-                                                asset.status === 'Certified' ? "text-emerald-700" : asset.status === 'Degraded' ? "text-amber-700" : "text-blue-700"
+                                                asset.status === 'Certified' ? "text-emerald-500" : asset.status === 'Degraded' ? "text-amber-500" : "text-blue-500"
                                             )}>
                                                 {asset.status}
                                             </span>
                                         </div>
                                     </td>
-                                    <td className="p-4 text-right font-mono text-xs text-slate-400 dark:text-slate-500">
+                                    <td className="p-4 text-right font-mono text-xs text-muted-foreground/60">
                                         {asset.lastValidated}
                                     </td>
                                 </motion.tr>

@@ -602,8 +602,8 @@ Two-level navigation:
 - **Dialog Flow Rules**:
   1. **Mic stops before speaking**: The microphone MUST be turned off before JARVIS speaks any response. This prevents audio feedback loops and stuttering.
   2. **Silence detection**: After 1.5 seconds of silence following finalized speech, the text is auto-submitted. A progress bar shows the countdown.
-  3. **Greeting flow**: When the user says "Hi Jarvis" → mic stops → JARVIS responds "Hi, I am here. What can I do for you?" → after response finishes → mic auto-restarts for the next command.
-  4. **Command flow**: When the user gives a command → mic stops → JARVIS acknowledges "Got it, let me put this together for you. It might take up to 90 seconds." → LLM processes → Intelligence Cards appear.
+  3. **Greeting flow**: When the user says "Hi Jarvis" → mic stops → JARVIS responds "Hi, there" → after response finishes → mic auto-restarts for the next command.
+  4. **Command flow**: When the user gives a command → mic stops → JARVIS acknowledges "Got it, let me put this list together for you" → LLM processes → Intelligence Cards appear.
   5. **No briefing recitation**: The system **must not** read aloud the generated briefing cards. Users read and process the visual items without additional dialog.
   6. **Voice profile**: US English female, gentle/professional tone (Samantha on macOS, Google US English on Chrome).
 - **Auto-Activation**: Mic recording starts automatically when launched via the JARVIS Orb (with manual toggle support).

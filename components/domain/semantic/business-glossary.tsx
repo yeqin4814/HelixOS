@@ -23,7 +23,7 @@ const DOMAIN_COLORS: Record<string, string> = {
     RWE: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
     Safety: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
     Manufacturing: "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
-    General: "bg-gray-500/10 text-gray-600 dark:text-gray-400 border-gray-500/20",
+    General: "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border-zinc-500/20",
 };
 
 const STATUS_BADGE: Record<string, string> = {
@@ -153,7 +153,7 @@ export function BusinessGlossary() {
                                                 {term.term}
                                             </h3>
                                             {term.abbreviation && (
-                                                <span className="text-[10px] font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded">
+                                                <span className="text-[10px] font-mono text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
                                                     {term.abbreviation}
                                                 </span>
                                             )}
@@ -229,7 +229,7 @@ export function BusinessGlossary() {
 
                             <h2 className="text-xl font-bold mb-1">{selectedTerm.term}</h2>
                             {selectedTerm.abbreviation && (
-                                <p className="text-sm font-mono text-muted-foreground bg-muted/30 inline-block px-2 py-0.5 rounded mb-4">
+                                <p className="text-sm font-mono text-muted-foreground bg-muted px-2 py-0.5 rounded mb-4">
                                     {selectedTerm.abbreviation}
                                 </p>
                             )}

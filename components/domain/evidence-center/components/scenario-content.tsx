@@ -39,7 +39,7 @@ export function ScenarioContent({ onBack }: { onBack: () => void }) {
                                 {scenario.highlight}
                             </span>
                         </div>
-                        <Button className="mt-4 w-full bg-white border border-[#E2E8F0] text-[#1E293B] hover:bg-[#006A9E] hover:text-white transition-colors">
+                        <Button className="mt-4 w-full bg-card border border-[#E2E8F0] text-[#1E293B] hover:bg-[#006A9E] hover:text-white transition-colors">
                             Select Scenario
                         </Button>
                     </div>

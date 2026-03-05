@@ -27,7 +27,7 @@ export function HUDRightSidebar() {
 
 export function HUDFooter() {
     return (
-        <footer className="p-8 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
+        <footer className="p-8 pb-24 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
             <PipelineWatch />
             <ComplianceSentinel />
         </footer>

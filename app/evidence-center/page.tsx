@@ -19,7 +19,10 @@ import {
     Rocket,
     Repeat,
     Layers,
-    Binary
+    Binary,
+    Cpu,
+    Play,
+    FileCheck
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -37,8 +40,12 @@ import { StakeholderType } from "@/lib/evidence-center/types"
 import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { PopulationStudyWorkflow } from "@/components/domain/evidence-center/population-study-workflow"
+import { LogicTerminal } from "@/components/domain/evidence-center/logic-terminal"
+import { generateAnalyticLogic, ReconciledLogicBundle } from "@/lib/evidence-center/logic-generator"
+import { ReportingHub } from "@/components/domain/evidence-center/reporting-hub"
+import { generateCSRDraft, CSRDraft } from "@/lib/agents/reporting-agent"
 
-type TabId = "canvas" | "sandbox" | "templates" | "gaps" | "causal"
+type TabId = "canvas" | "sandbox" | "templates" | "gaps" | "causal" | "reporting"
 type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
 export default function EvidenceCenterPage() {
@@ -49,6 +56,9 @@ export default function EvidenceCenterPage() {
     const [queryResult, setQueryResult] = useState<{ count: number; avg: number } | null>(null)
     const [queryError, setQueryError] = useState<string | null>(null)
     const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
+    const [isLogicTerminalOpen, setIsLogicTerminalOpen] = useState(false)
+    const [activeLogicBundle, setActiveLogicBundle] = useState<ReconciledLogicBundle | null>(null)
+    const [csrDraft, setCsrDraft] = useState<CSRDraft | null>(null)
 
     // Stakeholder Mode State
     const [isFocusModalOpen, setIsFocusModalOpen] = useState(false)
@@ -163,6 +173,32 @@ export default function EvidenceCenterPage() {
                 </DialogContent>
             </Dialog>
 
+            <Dialog open={isLogicTerminalOpen} onOpenChange={(open) => {
+                if (!open) setIsLogicTerminalOpen(false)
+            }}>
+                <DialogContent className="w-[98vw] max-w-[1400px] h-[90vh] border-border bg-background p-0 overflow-hidden rounded-[2rem] shadow-2xl">
+                    <DialogTitle className="sr-only">Logic Terminal: Double Programming Reconciliation</DialogTitle>
+                    <DialogDescription className="sr-only">
+                        Mandatory technical gate to reconcile primary R logic against Python validation.
+                    </DialogDescription>
+                    {activeLogicBundle && (
+                        <LogicTerminal
+                            studyId={activeLogicBundle.studyId}
+                            studyName="Comparative Effectiveness: Daratumumab vs SoC"
+                            primaryScript={activeLogicBundle.primary}
+                            validationScript={activeLogicBundle.validation}
+                            discrepancies={activeLogicBundle.discrepancies}
+                            onExecute={(log) => {
+                                console.log(log)
+                                setIsLogicTerminalOpen(false)
+                                setActiveTab("causal")
+                            }}
+                            onCancel={() => setIsLogicTerminalOpen(false)}
+                        />
+                    )}
+                </DialogContent>
+            </Dialog>
+
             {/* Left Sidebar - Navigation / Context */}
             <div className="w-64 border-r border-border bg-card flex flex-col shadow-sm">
                 <div className="p-6 space-y-8">
@@ -228,6 +264,14 @@ export default function EvidenceCenterPage() {
                         >
                             <Binary className="h-4 w-4" />
                             Causal Inference
+                        </button>
+                        <button
+                            data-testid="tab-reporting"
+                            onClick={() => setActiveTab("reporting")}
+                            className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${activeTab === "reporting" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shadow-sm border border-indigo-500/20" : "text-muted-foreground hover:text-indigo-600 hover:bg-muted"}`}
+                        >
+                            <FileCheck className="h-4 w-4" />
+                            Reporting Terminal
                         </button>
                     </nav>
 
@@ -376,6 +420,49 @@ export default function EvidenceCenterPage() {
                                         onClick={() => setActiveWorkflowElement("outcome")}
                                         testId="pico-outcome-card"
                                     />
+                                </div>
+
+                                <div className="mt-12 p-8 rounded-[2rem] bg-card border border-border relative overflow-hidden group shadow-lg">
+                                    <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:scale-110 transition-transform">
+                                        <Cpu className="h-40 w-40 text-primary" />
+                                    </div>
+                                    <div className="relative z-10 space-y-6 max-w-xl">
+                                        <div className="flex items-center gap-2">
+                                            <ShieldCheck className="h-4 w-4 text-primary" />
+                                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary italic">Technical Readiness Protocol</span>
+                                        </div>
+                                        <h3 className="text-3xl font-black text-foreground tracking-tighter leading-tight drop-shadow-md">
+                                            Design Locked? Proceed to <span className="text-primary">Technical Engine</span>
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground font-bold leading-relaxed opacity-90">
+                                            Execute the **Structured Pipeline Engine**. This will initiate the **Double Programming** reconciliation gate. The Analyst Agent will synthesize the R/Python validation logic for your current design.
+                                        </p>
+                                        <Button
+                                            onClick={async () => {
+                                                setIsExecuting(true)
+                                                // Simulated Agent Synthesis Time
+                                                await new Promise(resolve => setTimeout(resolve, 1500))
+                                                const bundle = generateAnalyticLogic("EVD-001", "Daratumumab Study")
+                                                setActiveLogicBundle(bundle)
+                                                setIsExecuting(false)
+                                                setIsLogicTerminalOpen(true)
+                                            }}
+                                            disabled={isExecuting}
+                                            className="bg-primary text-primary-foreground hover:bg-primary/90 font-black text-xs uppercase tracking-widest px-10 py-7 h-auto rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95 group/btn"
+                                        >
+                                            {isExecuting ? (
+                                                <>
+                                                    <Loader2 className="h-4 w-4 animate-spin mr-3" />
+                                                    Analyst Agent Synthesizing...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Play className="h-4 w-4 mr-3 group-hover/btn:translate-x-1 transition-transform" />
+                                                    Run Statistical Engine
+                                                </>
+                                            )}
+                                        </Button>
+                                    </div>
                                 </div>
 
                                 <div className="pt-12 space-y-4">
@@ -634,12 +721,12 @@ export default function EvidenceCenterPage() {
                                             </p>
                                         </div>
 
-                                        <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-4 shadow-xl">
+                                        <div className="p-6 rounded-2xl bg-muted border border-border space-y-4 shadow-xl">
                                             <div className="flex items-center gap-2">
                                                 <ShieldCheck className="h-4 w-4 text-indigo-400" />
                                                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground italic">Policy-Anchored remediation</span>
                                             </div>
-                                            <h4 className="text-sm font-black tracking-tight leading-tight">Apply Part 11 remediation to missing Taiwan demographics?</h4>
+                                            <h4 className="text-sm font-black tracking-tight leading-tight text-foreground">Apply Part 11 remediation to missing Taiwan demographics?</h4>
                                             <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-widest py-6 h-auto">
                                                 Invoke Remediation Loop
                                             </Button>
@@ -707,10 +794,10 @@ export default function EvidenceCenterPage() {
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-4">
-                                            <div className="p-6 rounded-2xl bg-emerald-900 text-white shadow-xl">
-                                                <div className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-2">Cohort Balance Score</div>
-                                                <div className="text-3xl font-black tracking-tighter">0.984</div>
-                                                <p className="text-[10px] text-emerald-300 italic mt-2">Post-PSM/IPTW weights indicate excellent covariate overlap across groups.</p>
+                                            <div className="p-6 rounded-2xl bg-muted/50 border border-border shadow-xl">
+                                                <div className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-2">Cohort Balance Score</div>
+                                                <div className="text-3xl font-black text-foreground tracking-tighter">0.984</div>
+                                                <p className="text-[10px] text-muted-foreground italic mt-2">Post-PSM/IPTW weights indicate excellent covariate overlap across groups.</p>
                                             </div>
                                             <div className="p-6 rounded-2xl bg-card border border-border shadow-sm">
                                                 <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">Attrition Summary</div>
@@ -744,9 +831,9 @@ export default function EvidenceCenterPage() {
                                             </div>
                                         </div>
 
-                                        <div className="p-1 rounded-2xl bg-indigo-50/50 border border-indigo-100 p-6 space-y-4">
-                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-indigo-400 italic">EASL Interpretation</h3>
-                                            <p className="text-xs text-indigo-900/80 leading-relaxed font-bold">
+                                        <div className="p-1 rounded-2xl bg-primary/5 border border-primary/20 p-6 space-y-4">
+                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-primary italic">EASL Interpretation</h3>
+                                            <p className="text-xs text-foreground/80 leading-relaxed font-bold">
                                                 Clinical effect remains robust after adjusting for socio-economic variables. Propose generating Regulatory Narrative for submission?
                                             </p>
                                             <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-widest py-3">
@@ -779,7 +866,28 @@ export default function EvidenceCenterPage() {
                                     exit={{ opacity: 0, scale: 0.98 }}
                                     transition={{ duration: 0.3 }}
                                 >
-                                    <CausalInferenceEngine />
+                                    <CausalInferenceEngine onGenerateReport={() => {
+                                        const draft = generateCSRDraft("EVD-001", "Daratumumab Comparative Effectiveness", { hr: 0.72, pValue: "< 0.001" })
+                                        setCsrDraft(draft)
+                                        setActiveTab("reporting")
+                                    }} />
+                                </motion.div>
+                            )}
+
+                            {activeTab === "reporting" && (
+                                <motion.div
+                                    key="reporting"
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, scale: 0.98 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <div className="h-[calc(100vh-140px)]">
+                                        <ReportingHub
+                                            report={csrDraft || generateCSRDraft("EVD-001", "Daratumumab Study", { hr: 0.72, pValue: "< 0.001" })}
+                                            onDownload={() => alert("Regulatory Package Compiled Successfully.")}
+                                        />
+                                    </div>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -836,6 +944,6 @@ export default function EvidenceCenterPage() {
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     )
 }

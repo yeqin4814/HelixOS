@@ -14,7 +14,7 @@ export function DataLayerContent() {
             </section>
 
             <div className="grid grid-cols-2 gap-8">
-                <div className="p-8 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm space-y-6">
+                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className="h-10 w-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
@@ -34,15 +34,15 @@ export function DataLayerContent() {
                                 <span className="text-[10px] text-muted-foreground">Create 5,000 synthetic patient records</span>
                             </div>
                             <div className="h-6 w-11 bg-[#8B5CF6] rounded-full relative">
-                                <div className="absolute right-1 top-1 h-4 w-4 bg-white rounded-full shadow-sm" />
+                                <div className="absolute right-1 top-1 h-4 w-4 bg-card rounded-full shadow-sm" />
                             </div>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                            <div className="p-3 rounded-xl border border-[#E2E8F0] bg-white text-center">
+                            <div className="p-3 rounded-xl border border-[#E2E8F0] bg-card text-center">
                                 <div className="text-xs font-bold text-[#1E293B]">98.2%</div>
                                 <div className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Fidelity Score</div>
                             </div>
-                            <div className="p-3 rounded-xl border border-[#E2E8F0] bg-white text-center">
+                            <div className="p-3 rounded-xl border border-[#E2E8F0] bg-card text-center">
                                 <div className="text-xs font-bold text-[#1E293B]">&lt; 0.1%</div>
                                 <div className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Leakage Risk</div>
                             </div>
@@ -50,7 +50,7 @@ export function DataLayerContent() {
                     </div>
                 </div>
 
-                <div className="p-8 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm space-y-6">
+                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
@@ -67,14 +67,14 @@ export function DataLayerContent() {
                             { name: "Renal Function Emulator", type: "Chronic Disease", status: "Validated" },
                             { name: "New Twin Generation", type: "Custom", status: "Agentic" }
                         ].map((twin, i) => (
-                            <div key={i} className="flex items-center justify-between p-4 rounded-2xl border border-[#E2E8F0] hover:bg-slate-50 transition-colors cursor-pointer group">
+                            <div key={i} className="flex items-center justify-between p-4 rounded-2xl border border-[#E2E8F0] hover:bg-muted/50 transition-colors cursor-pointer group">
                                 <div className="flex flex-col">
                                     <span className="text-sm font-bold text-[#1E293B] group-hover:text-[#8B5CF6] transition-colors">{twin.name}</span>
                                     <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">{twin.type}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-600 uppercase italic tracking-widest">{twin.status}</span>
-                                    <ChevronRight className="h-4 w-4 text-slate-300" />
+                                    <ChevronRight className="h-4 w-4 text-muted-foreground/70" />
                                 </div>
                             </div>
                         ))}

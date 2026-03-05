@@ -1,0 +1,234 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - img [ref=e8]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e15]:
+        - img "ZS" [ref=e17]
+        - generic [ref=e18]:
+          - generic [ref=e19]: HELIX OS
+          - generic [ref=e20]: Unified Data AI Platform
+      - navigation [ref=e21]:
+        - link "Command Center" [ref=e22] [cursor=pointer]:
+          - /url: /command-center
+          - img [ref=e23]
+          - generic [ref=e28]: Command Center
+        - link "Policy Center" [ref=e29] [cursor=pointer]:
+          - /url: /policies
+          - img [ref=e30]
+          - generic [ref=e33]: Policy Center
+        - link "EASL Center" [ref=e34] [cursor=pointer]:
+          - /url: /easl-center
+          - img [ref=e35]
+          - generic [ref=e39]: EASL Center
+        - link "Partnership Hub" [ref=e40] [cursor=pointer]:
+          - /url: /management/partnerships
+          - img [ref=e41]
+          - generic [ref=e46]: Partnership Hub
+        - link "Quality Hub" [ref=e47] [cursor=pointer]:
+          - /url: /quality
+          - img [ref=e48]
+          - generic [ref=e50]: Quality Hub
+        - link "Marketplace" [ref=e51] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e52]
+          - generic [ref=e56]: Marketplace
+        - link "AI Model Registry" [ref=e57] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e58]
+          - generic [ref=e70]: AI Model Registry
+        - button "Show Operations Menu" [ref=e72]:
+          - img [ref=e73]
+          - text: Show Operations Menu
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - img [ref=e79]
+          - generic [ref=e83]:
+            - generic [ref=e84]: Governance Lead
+            - generic [ref=e85]: Management
+          - button "Sign out" [ref=e86]:
+            - img [ref=e87]
+        - generic [ref=e90]:
+          - generic [ref=e91]: Helix OS
+          - generic [ref=e92]: v0.9.6
+      - button "Collapse sidebar" [ref=e93]:
+        - img [ref=e94]
+    - generic [ref=e96]:
+      - banner [ref=e97]:
+        - generic [ref=e98]:
+          - img [ref=e99]
+          - textbox "Global Search" [ref=e102]:
+            - /placeholder: Search…
+        - generic [ref=e103]:
+          - button "Toggle Theme" [ref=e104]:
+            - img [ref=e106]
+          - button "View notifications" [ref=e112]:
+            - img [ref=e113]
+          - button "Management Guest" [ref=e118]:
+            - generic [ref=e119]:
+              - generic [ref=e120]: Management
+              - generic [ref=e121]: Guest
+            - img [ref=e123]
+            - img [ref=e126]
+      - main [ref=e128]:
+        - generic [ref=e129]:
+          - generic [ref=e131]:
+            - generic [ref=e132]:
+              - generic [ref=e133]:
+                - img [ref=e134]
+                - text: Insights Decision Board
+              - heading "Democratize RWD Intelligence" [level=1] [ref=e137]
+              - paragraph [ref=e138]: Generate actionable business logic through pre-validated templates. Bridging the gap between raw data and commercial decisions.
+            - generic [ref=e139]:
+              - generic [ref=e140]:
+                - generic [ref=e141]:
+                  - heading "Functional Decision Zones" [level=2] [ref=e142]
+                  - paragraph [ref=e143]: Select a zone to explore specialized analytical stencils
+                - button "View All Stencils" [ref=e144]:
+                  - img
+                  - text: View All Stencils
+              - generic [ref=e145]:
+                - generic [ref=e147] [cursor=pointer]:
+                  - img [ref=e149]
+                  - heading "Clinical Development" [level=3] [ref=e161]
+                  - paragraph [ref=e162]: Feasibility, Site Selection, and Diversity Planning.
+                  - generic [ref=e164]:
+                    - img [ref=e165]
+                    - text: Explore Stencils
+                - generic [ref=e169] [cursor=pointer]:
+                  - img [ref=e171]
+                  - heading "Medical Affairs" [level=3] [ref=e173]
+                  - paragraph [ref=e174]: Standard of Care evolution and Patient Journey mapping.
+                  - generic [ref=e176]:
+                    - img [ref=e177]
+                    - text: Explore Stencils
+                - generic [ref=e181] [cursor=pointer]:
+                  - img [ref=e183]
+                  - heading "Market Access" [level=3] [ref=e187]
+                  - paragraph [ref=e188]: Cost of Care, Budget Impact, and Comparative Effectiveness.
+                  - generic [ref=e190]:
+                    - img [ref=e191]
+                    - text: Explore Stencils
+                - generic [ref=e195] [cursor=pointer]:
+                  - img [ref=e197]
+                  - heading "Commercial Insights" [level=3] [ref=e200]
+                  - paragraph [ref=e201]: Market Share, Switch Analysis, and Persistency.
+                  - generic [ref=e203]:
+                    - img [ref=e204]
+                    - text: Explore Stencils
+            - generic [ref=e207]:
+              - generic [ref=e208]:
+                - 'heading "Featured Stencils: Clinical Development" [level=2] [ref=e209]'
+                - generic [ref=e210]: 3 Available
+              - generic [ref=e211]:
+                - generic [ref=e212] [cursor=pointer]:
+                  - generic [ref=e213]:
+                    - generic [ref=e214]:
+                      - img [ref=e216]
+                      - generic [ref=e221]:
+                        - img
+                        - text: Certified
+                    - generic [ref=e222]: Synthetic Control Arm Estimator
+                  - generic [ref=e223]:
+                    - generic [ref=e224]: Creates an external comparator group using historical RWD to augment or replace a placebo arm.
+                    - generic [ref=e225]:
+                      - generic [ref=e226]: 2 Parameters
+                      - generic [ref=e227]:
+                        - text: Configure
+                        - img [ref=e228]
+                - generic [ref=e231] [cursor=pointer]:
+                  - generic [ref=e232]:
+                    - generic [ref=e233]:
+                      - img [ref=e235]
+                      - generic [ref=e237]:
+                        - img
+                        - text: Certified
+                    - generic [ref=e238]: Cohort Feasibility & Recruitment Heatmap
+                  - generic [ref=e239]:
+                    - generic [ref=e240]: Identifies optimal trial sites by mapping geographic clusters of eligible patients.
+                    - generic [ref=e241]:
+                      - generic [ref=e242]: 2 Parameters
+                      - generic [ref=e243]:
+                        - text: Configure
+                        - img [ref=e244]
+                - generic [ref=e247] [cursor=pointer]:
+                  - generic [ref=e248]:
+                    - img [ref=e251]
+                    - generic [ref=e253]: Disease Progression Trajectory
+                  - generic [ref=e254]:
+                    - generic [ref=e255]: Models the natural history of a condition, predicting time-to-next-event.
+                    - generic [ref=e256]:
+                      - generic [ref=e257]: 1 Parameters
+                      - generic [ref=e258]:
+                        - text: Configure
+                        - img [ref=e259]
+            - generic [ref=e262]:
+              - generic [ref=e263]:
+                - heading "Recent Decisions" [level=2] [ref=e264]
+                - button "View Decision Log →" [ref=e265]
+              - generic [ref=e266]:
+                - generic [ref=e267] [cursor=pointer]:
+                  - generic [ref=e270]:
+                    - generic [ref=e271]:
+                      - generic [ref=e272]: active
+                      - generic [ref=e273]:
+                        - img [ref=e274]
+                        - text: 2 hours ago
+                    - generic [ref=e277]: Q4 Lung Cancer Market Share
+                  - generic [ref=e278]:
+                    - paragraph [ref=e279]: Helix Share up 2.4% in NSCLC 2L+
+                    - generic [ref=e280]:
+                      - generic [ref=e281]:
+                        - generic [ref=e282]: Market Share
+                        - generic [ref=e284]: 18.2%
+                      - generic [ref=e287]:
+                        - generic [ref=e288]: Switch Rate
+                        - generic [ref=e289]:
+                          - generic [ref=e290]: 4.1%
+                          - img [ref=e291]
+                    - generic [ref=e294]:
+                      - generic [ref=e295]: Click to view decision log
+                      - img [ref=e296]
+                - generic [ref=e298] [cursor=pointer]:
+                  - generic [ref=e301]:
+                    - generic [ref=e302]:
+                      - generic [ref=e303]: review
+                      - generic [ref=e304]:
+                        - img [ref=e305]
+                        - text: 1 day ago
+                    - generic [ref=e308]: Multiple Myeloma 2L Pathways
+                  - generic [ref=e309]:
+                    - paragraph [ref=e310]: 40% Drop-off Observed at 18 Months
+                    - generic [ref=e311]:
+                      - generic [ref=e312]:
+                        - generic [ref=e313]: Retention
+                        - generic [ref=e314]:
+                          - generic [ref=e315]: 62%
+                          - img [ref=e316]
+                      - generic [ref=e319]:
+                        - generic [ref=e320]: Mean LoT1
+                        - generic [ref=e322]: 14.2m
+                    - generic [ref=e323]:
+                      - generic [ref=e324]: Click to view decision log
+                      - img [ref=e325]
+                - generic [ref=e327] [cursor=pointer]:
+                  - img [ref=e328]
+                  - generic [ref=e329]: Create New Insight
+          - generic [ref=e331]:
+            - generic [ref=e333]:
+              - img [ref=e335]
+              - generic [ref=e338]:
+                - heading "Insight Concierge" [level=3] [ref=e339]
+                - paragraph [ref=e340]: Decision Support Agent
+            - generic [ref=e341]:
+              - generic [ref=e342]:
+                - textbox "Refine your question or parameters…" [ref=e343]
+                - button [disabled]:
+                  - img
+              - paragraph [ref=e344]: Stencil-Guided • Human-Verified • Governed Insights
+            - paragraph [ref=e349]: Hello! I'm the Insights Concierge. Select a stencil from the Decision Board, or describe what you're looking for, and I'll help you map it to the right reusable analytic.
+```

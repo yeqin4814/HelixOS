@@ -5,6 +5,8 @@ import { MOCK_STENCILS, Stencil, FunctionalZone } from "@/lib/insights-data";
 import { MOCK_RESULTS } from "@/lib/insights-results";
 import { InsightsAgentPanel } from "@/components/domain/insights/insights-agent-panel";
 import { BrainCircuit, Activity, Globe, Scale } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { InsightsHero, ZoneCanvas, StencilExplorer, RecentDecisions } from "@/components/domain/insights/page-components";
 
 const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; description: string }[] = [
@@ -54,16 +56,19 @@ export default function InsightsPage() {
 
     if (validationError) {
         return (
-            <div className="flex items-center justify-center h-full bg-slate-50">
-                <div className="p-8 bg-card border border-destructive/20 rounded-lg shadow-sm text-center">
-                    <h2 className="text-xl font-bold text-foreground mb-2">Service Temporarily Unavailable</h2>
-                    <p className="text-muted-foreground mb-6">{validationError}</p>
-                    <button
+            <div className="flex items-center justify-center h-full bg-background/50 backdrop-blur-md">
+                <div className="p-10 bg-card border border-destructive/30 rounded-3xl shadow-2xl text-center max-w-sm">
+                    <div className="h-16 w-16 bg-destructive/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <Scale className="h-8 w-8 text-destructive" />
+                    </div>
+                    <h2 className="text-xl font-black text-foreground mb-3 uppercase tracking-tight">System Integrity Fault</h2>
+                    <p className="text-muted-foreground text-sm mb-8 leading-relaxed">{validationError}</p>
+                    <Button
                         onClick={() => window.location.reload()}
-                        className="px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 transition-colors"
+                        className="w-full h-12 rounded-xl font-black uppercase tracking-widest transition-all"
                     >
-                        Retry Load
-                    </button>
+                        Re-validate Metadata
+                    </Button>
                 </div>
             </div>
         );
@@ -94,7 +99,8 @@ export default function InsightsPage() {
             </div>
 
             {/* AI Concierge Sidebar */}
-            <div className="w-96 border-l border-border bg-card flex flex-col flex-shrink-0 shadow-[0_0_40px_-15px_rgba(0,0,0,0.1)]">
+            <div className="w-96 border-l border-border bg-card/80 backdrop-blur-xl flex flex-col flex-shrink-0 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-primary/5 pointer-events-none opacity-50" />
                 <InsightsAgentPanel
                     selectedStencil={selectedStencil}
                     onReset={() => setSelectedStencil(null)}

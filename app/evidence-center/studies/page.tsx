@@ -165,7 +165,7 @@ function StudyRow({
             </TableCell>
 
             <TableCell className="w-[120px]">
-                <span data-testid={`study-type-${study.id}`} className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                <span data-testid={`study-type-${study.id}`} className="inline-flex items-center rounded-md border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     {study.studyType}
                 </span>
             </TableCell>

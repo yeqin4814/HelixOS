@@ -62,22 +62,22 @@ export function MetadataCatalog() {
     }, [selectedEntity]);
 
     if (loading && entities.length === 0) {
-        return <div className="p-8 text-center text-slate-500">Loading Metadata Blueprint...</div>;
+        return <div className="p-8 text-center text-muted-foreground">Loading Metadata Blueprint...</div>;
     }
 
     return (
-        <div className="flex h-full border-t border-slate-200 dark:border-slate-800">
+        <div className="flex h-full border-t border-border">
             {/* Entity Sidebar */}
-            <div className="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 overflow-y-auto">
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Semantic Entities</h3>
+            <div className="w-64 border-r border-border bg-card p-4 overflow-y-auto">
+                <h3 className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest mb-4">Semantic Entities</h3>
                 <div className="space-y-1">
                     {entities.map(entity => (
                         <button
                             key={entity.id}
                             onClick={() => setSelectedEntity(entity)}
                             className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors flex items-center gap-3 ${selectedEntity?.id === entity.id
-                                ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border border-blue-100 dark:border-blue-800"
-                                : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                ? "bg-primary/10 text-primary border border-primary/20"
+                                : "text-muted-foreground hover:bg-muted/50"
                                 }`}
                         >
                             <Database className="w-4 h-4" />
@@ -88,50 +88,50 @@ export function MetadataCatalog() {
             </div>
 
             {/* Field Details */}
-            <div className="flex-1 bg-slate-50 dark:bg-slate-950 p-6 overflow-y-auto">
+            <div className="flex-1 bg-muted/20 p-6 overflow-y-auto">
                 {selectedEntity ? (
                     <div className="max-w-4xl mx-auto">
                         <div className="mb-8">
                             <div className="flex items-center gap-3 mb-2">
-                                <h2 className="text-2xl font-bold dark:text-white">{selectedEntity.name}</h2>
-                                <span className="text-xs bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded font-mono text-slate-600 dark:text-slate-400">
+                                <h2 className="text-2xl font-bold text-foreground">{selectedEntity.name}</h2>
+                                <span className="text-xs bg-muted px-2 py-0.5 rounded font-mono text-muted-foreground">
                                     {selectedEntity.apiName}
                                 </span>
-                                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 font-black uppercase tracking-widest">
+                                <span className="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 font-black uppercase tracking-widest">
                                     {selectedEntity.status}
                                 </span>
-                                <div className="flex items-center gap-1 bg-blue-500 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest shadow-sm">
+                                <div className="flex items-center gap-1 bg-blue-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest shadow-sm">
                                     <Sparkles className="w-2 h-2" /> CDISC Standardized
                                 </div>
                             </div>
-                            <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{selectedEntity.description}</p>
-                            <div className="flex items-center gap-6 py-3 border-y border-slate-200 dark:border-slate-800">
-                                <div className="text-xs text-slate-500">
-                                    Source Table: <span className="font-mono text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-1 rounded">{selectedEntity.sourceTable}</span>
+                            <p className="text-muted-foreground text-sm mb-4">{selectedEntity.description}</p>
+                            <div className="flex items-center gap-6 py-3 border-y border-border">
+                                <div className="text-xs text-muted-foreground">
+                                    Source Table: <span className="font-mono text-foreground bg-muted px-1 rounded">{selectedEntity.sourceTable}</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                                <thead className="bg-muted/50 border-b border-border">
                                     <tr>
-                                        <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Field Label</th>
-                                        <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">API Name</th>
-                                        <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Data Type</th>
-                                        <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Governance</th>
+                                        <th className="px-4 py-3 font-semibold text-foreground">Field Label</th>
+                                        <th className="px-4 py-3 font-semibold text-foreground">API Name</th>
+                                        <th className="px-4 py-3 font-semibold text-foreground">Data Type</th>
+                                        <th className="px-4 py-3 font-semibold text-foreground">Governance</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tbody className="divide-y divide-border">
                                     {fields.map(field => (
-                                        <tr key={field.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+                                        <tr key={field.id} className="hover:bg-muted/30 transition-colors group">
                                             <td className="px-4 py-4">
-                                                <div className="font-medium text-slate-900 dark:text-slate-100">{field.name}</div>
-                                                <div className="text-[11px] text-slate-400 group-hover:text-slate-500">{field.description}</div>
+                                                <div className="font-medium text-foreground">{field.name}</div>
+                                                <div className="text-[11px] text-muted-foreground/70 group-hover:text-muted-foreground transition-colors">{field.description}</div>
                                             </td>
-                                            <td className="px-4 py-4 font-mono text-[12px] text-slate-500">{field.apiName}</td>
+                                            <td className="px-4 py-4 font-mono text-[12px] text-muted-foreground/80">{field.apiName}</td>
                                             <td className="px-4 py-4">
-                                                <span className="text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400">{field.dataType}</span>
+                                                <span className="text-[10px] bg-muted px-1.5 py-0.5 rounded text-muted-foreground">{field.dataType}</span>
                                             </td>
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-2">
@@ -159,7 +159,7 @@ export function MetadataCatalog() {
                         </div>
                     </div>
                 ) : (
-                    <div className="h-full flex flex-col items-center justify-center text-slate-400 p-8 text-center">
+                    <div className="h-full flex flex-col items-center justify-center text-muted-foreground/40 p-8 text-center">
                         <Database className="w-12 h-12 mb-4 opacity-20" />
                         <h3 className="font-medium mb-1">No Entity Selected</h3>
                         <p className="text-sm max-w-xs">Select a semantic entity from the sidebar to view its field-level metadata and governance rules.</p>

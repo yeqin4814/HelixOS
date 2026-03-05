@@ -32,7 +32,7 @@ import pkg from "../../package.json"
 
 export function Sidebar() {
     const pathname = usePathname()
-    const { isBusinessUser, isAdmin, isOperationsLead, logout, user } = useAuth()
+    const { isBusinessUser, isAdmin, isOperationsLead, isCDO, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const { theme } = useTheme()
     const [showOperations, setShowOperations] = useState(false)
@@ -48,12 +48,12 @@ export function Sidebar() {
             isMobile && isCollapsed && "-translate-x-full",
             // Premium Theme-aware backgrounds
             theme === "dark"
-                ? (isAdmin ? "bg-slate-950/95 border-white/5 text-slate-200" : isOperationsLead ? "bg-[#0f0301]/98 border-red-500/10 text-orange-50" : "bg-[#010810]/98 border-blue-500/10 text-white")
-                : (isAdmin ? "bg-slate-900 border-slate-800 text-slate-100" : isOperationsLead ? "bg-[#2a0802] border-red-900/20 text-orange-50" : "bg-white border-slate-200 text-slate-900")
+                ? (isAdmin || isCDO ? "bg-slate-950/95 border-white/5 text-slate-200" : isOperationsLead ? "bg-[#0f0301]/98 border-red-500/10 text-orange-50" : "bg-[#010810]/98 border-blue-500/10 text-white")
+                : (isAdmin || isCDO ? "bg-slate-900 border-slate-800 text-slate-100" : isOperationsLead ? "bg-[#2a0802] border-red-900/20 text-orange-50" : "bg-[#010b1a] border-slate-200/20 text-blue-50")
         )}>
             <div className={cn(
                 "flex h-20 items-center border-b transition-all duration-300",
-                theme === "dark" ? "border-white/5" : "border-slate-200/50",
+                "border-white/10",
                 isCollapsed ? "justify-center px-0" : "px-4"
             )}>
                 <div className="flex items-center gap-3 overflow-hidden">
@@ -91,7 +91,7 @@ export function Sidebar() {
                                 "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                                 isActive
                                     ? (isOperationsLead ? "bg-black/20 text-white shadow-inner" : "bg-primary text-white shadow-lg shadow-primary/20 glow-primary")
-                                    : (isOperationsLead ? "hover:bg-white/10 text-white/70 hover:text-white" : "hover:bg-white/5 text-muted-foreground hover:text-white")
+                                    : (isOperationsLead ? "hover:bg-white/10 text-white/70 hover:text-white" : "hover:bg-white/5 text-slate-400 hover:text-white")
                             )}
                         >
                             <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform", !isActive && "group-hover:scale-110")} />
@@ -116,7 +116,7 @@ export function Sidebar() {
                 {isAdmin && !isCollapsed && (
                     <div className={cn(
                         "pt-2 mt-2 px-3 border-t",
-                        theme === "dark" ? "border-white/5" : "border-slate-200/50"
+                        "border-white/10"
                     )}>
                         <button
                             onClick={() => setShowOperations(!showOperations)}
@@ -132,7 +132,7 @@ export function Sidebar() {
             {/* User / Footer Section */}
             <div className={cn(
                 "mt-auto border-t p-3",
-                theme === "dark" ? "border-white/5" : "border-slate-200/50"
+                "border-white/10"
             )}>
                 <div className={cn(
                     "flex items-center gap-3 rounded-2xl p-2 transition-all",
@@ -143,8 +143,8 @@ export function Sidebar() {
                     </div>
                     {!isCollapsed && (
                         <div className="flex flex-1 flex-col overflow-hidden">
-                            <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin ? "Governance Lead" : isOperationsLead ? "Operations Lead" : "Commercial Lead")}</span>
-                            <span className="truncate text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{isAdmin ? "Management" : isOperationsLead ? "Operations" : "Business"}</span>
+                            <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin || isCDO ? "Governance Lead" : isOperationsLead ? "Operations Lead" : "Commercial Lead")}</span>
+                            <span className="truncate text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{isAdmin || isCDO ? "Management" : isOperationsLead ? "Operations" : "Business"}</span>
                         </div>
                     )}
                     {!isCollapsed && (
@@ -170,8 +170,8 @@ export function Sidebar() {
                 onClick={toggleSidebar}
                 aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
                 className={cn(
-                    "absolute -right-3 top-[68px] flex h-6 w-6 items-center justify-center rounded-full border transition-all shadow-xl z-[60]",
-                    theme === "dark" ? "bg-slate-900 border-white/10 text-slate-400 hover:text-white" : "bg-white border-slate-200 text-slate-600 hover:text-primary"
+                    "absolute -right-3 top-[72px] flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-300 z-[60] shadow-2xl",
+                    "bg-[#0a0f1d]/80 backdrop-blur-xl border-white/10 text-slate-400 hover:text-white hover:scale-110 hover:border-primary/50 hover:shadow-primary/20"
                 )}
             >
                 {isCollapsed ? <ChevronRight className="h-3 w-3" aria-hidden="true" /> : <ChevronLeft className="h-3 w-3" aria-hidden="true" />}

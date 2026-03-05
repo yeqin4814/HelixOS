@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react"
 import { useJarvisAPI } from "./use-jarvis-api"
 import { useSpeechSynthesis } from "./use-speech-synthesis"
+import { detectIntent, getGreetingResponse } from "@/lib/agents/jarvis-intents"
 
 /**
  * CDO Theater Context — manages the Modal Theater state
@@ -87,30 +88,16 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
     // We removed the automatic speaking of the summary per user request
     // "We don't need long speech or recite the briefly"
 
-    const submitDirective = useCallback(async (message: string) => {
-        stopSpeaking() // Stop any current speaking before submitting
 
-        const text = message.trim().toLowerCase()
+    const closeTheater = useCallback(() => {
+        setIsOpen(false)
+        setActiveAgentId(null)
+    }, [])
 
-        // Intercept greetings
-        if (text === "hi jarvis" || text === "hello jarvis" || text === "jarvis" || text === "hey jarvis") {
-            if (isVoiceEnabled) {
-                speak("Hi, I am here. What can I do for you?")
-            }
-            // Keep us in voice view, no LLM call
-            return
-        }
-
-        // It's a real command
-        if (isVoiceEnabled) {
-            speak("Got it, let me put this together for you. It might take up to 90 seconds.")
-        }
-
-        const success = await submitJarvisDirective(message, view)
-        if (success && view === "voice") {
-            setView("briefing")
-        }
-    }, [view, submitJarvisDirective, stopSpeaking, isVoiceEnabled, speak])
+    const drillIntoAgent = useCallback((agentId: string | null) => {
+        setActiveAgentId(agentId)
+        setView("agent-drill")
+    }, [])
 
     const openTheater = useCallback((initialView: TheaterView = "briefing", agentId?: string) => {
         primeAudio() // Prime on user gesture
@@ -123,15 +110,36 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
         }
     }, [hasFetched, fetchBriefing, primeAudio])
 
-    const closeTheater = useCallback(() => {
-        setIsOpen(false)
-        setActiveAgentId(null)
-    }, [])
+    const submitDirective = useCallback(async (message: string) => {
+        stopSpeaking() // Stop any current speaking before submitting
 
-    const drillIntoAgent = useCallback((agentId: string | null) => {
-        setActiveAgentId(agentId)
-        setView("agent-drill")
-    }, [])
+        const result = detectIntent(message)
+
+        if (result.intent === "GREETING") {
+            if (isVoiceEnabled) {
+                speak(getGreetingResponse())
+            }
+            return
+        }
+
+        if (result.intent === "DISMISSAL") {
+            if (isVoiceEnabled) {
+                speak("Understood. Closing command interface.")
+            }
+            closeTheater()
+            return
+        }
+
+        // It's a real command
+        if (isVoiceEnabled) {
+            speak("Got it, let me put this list together for you")
+        }
+
+        const success = await submitJarvisDirective(message, view)
+        if (success && view === "voice") {
+            setView("briefing")
+        }
+    }, [view, submitJarvisDirective, stopSpeaking, isVoiceEnabled, speak, closeTheater])
 
     return (
         <CDOTheaterContext.Provider value={{

@@ -1,0 +1,878 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - img [ref=e8]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e15]:
+        - img "ZS" [ref=e17]
+        - generic [ref=e18]:
+          - generic [ref=e19]: HELIX OS
+          - generic [ref=e20]: Unified Data AI Platform
+      - navigation [ref=e21]:
+        - link "Home" [ref=e22] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e23]
+          - generic [ref=e26]: Home
+        - link "Marketplace" [ref=e27] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e28]
+          - generic [ref=e32]: Marketplace
+        - link "Evidence Center" [ref=e33] [cursor=pointer]:
+          - /url: /evidence-center
+          - img [ref=e34]
+          - generic [ref=e36]: Evidence Center
+        - link "Insights Center" [ref=e37] [cursor=pointer]:
+          - /url: /insights
+          - img [ref=e38]
+          - generic [ref=e41]: Insights Center
+        - link "AI Model Registry" [ref=e42] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e43]
+          - generic [ref=e55]: AI Model Registry
+      - generic [ref=e57]:
+        - generic [ref=e58]:
+          - img [ref=e60]
+          - generic [ref=e64]:
+            - generic [ref=e65]: Commercial Lead
+            - generic [ref=e66]: Business
+          - button "Sign out" [ref=e67]:
+            - img [ref=e68]
+        - generic [ref=e71]:
+          - generic [ref=e72]: Helix OS
+          - generic [ref=e73]: v0.9.6
+      - button "Collapse sidebar" [ref=e74]:
+        - img [ref=e75]
+    - generic [ref=e77]:
+      - banner [ref=e78]:
+        - generic [ref=e79]:
+          - img [ref=e80]
+          - textbox "Global Search" [ref=e83]:
+            - /placeholder: Search…
+        - generic [ref=e84]:
+          - button "Toggle Theme" [ref=e85]:
+            - img [ref=e87]
+          - button "View notifications" [ref=e93]:
+            - img [ref=e94]
+          - button "Business Guest" [ref=e99]:
+            - generic [ref=e100]:
+              - generic [ref=e101]: Business
+              - generic [ref=e102]: Guest
+            - img [ref=e104]
+            - img [ref=e107]
+      - main [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e112]:
+            - generic [ref=e114]:
+              - heading "AI Model Registry" [level=1] [ref=e115]
+              - paragraph [ref=e116]: Catalog, monitor, and govern AI models and autonomous agents.
+            - generic [ref=e118]:
+              - button "Concierge Support" [ref=e119]:
+                - img
+                - text: Concierge Support
+              - button "Register Model" [ref=e120]:
+                - img
+                - text: Register Model
+          - generic [ref=e122]:
+            - complementary [ref=e123]:
+              - generic [ref=e124]:
+                - img [ref=e125]
+                - textbox "Search models…" [ref=e128]
+              - generic [ref=e129]:
+                - heading "Data Standards" [level=4] [ref=e130]
+                - generic [ref=e131]:
+                  - button "CDISC (SDTM/ADaM)" [ref=e132]:
+                    - generic [ref=e135]: CDISC (SDTM/ADaM)
+                  - button "OMOP (RWE/FHIR)" [ref=e136]:
+                    - generic [ref=e139]: OMOP (RWE/FHIR)
+                  - button "FHIR" [ref=e140]:
+                    - generic [ref=e143]: FHIR
+              - generic [ref=e144]:
+                - heading "Risk Level" [level=4] [ref=e145]
+                - generic [ref=e146]:
+                  - button "High Risk" [ref=e147]:
+                    - generic [ref=e150]: High Risk
+                  - button "Medium Risk" [ref=e151]:
+                    - generic [ref=e154]: Medium Risk
+                  - button "Low Risk" [ref=e155]:
+                    - generic [ref=e158]: Low Risk
+              - generic [ref=e159]:
+                - heading "Lifecycle" [level=4] [ref=e160]
+                - generic [ref=e161]:
+                  - button "Production" [ref=e162]:
+                    - generic [ref=e165]: Production
+                  - button "Staging" [ref=e166]:
+                    - generic [ref=e169]: Staging
+                  - button "Development" [ref=e170]:
+                    - generic [ref=e173]: Development
+              - generic [ref=e175]:
+                - generic [ref=e176]:
+                  - generic [ref=e177]: Summary
+                  - generic [ref=e178]: 17/17
+                - paragraph [ref=e179]: 17 models match your current filters.
+            - main [ref=e180]:
+              - generic [ref=e181]:
+                - generic [ref=e182]:
+                  - heading "Model Catalog17 TOTAL" [level=2] [ref=e183]:
+                    - text: Model Catalog
+                    - generic [ref=e184]: 17 TOTAL
+                  - paragraph [ref=e185]: Verified registry of enterprise validated agents and models.
+                - generic [ref=e187]:
+                  - img [ref=e188]
+                  - generic [ref=e190]: "Active Filters: 0"
+              - generic [ref=e191]:
+                - generic [ref=e193]:
+                  - generic [ref=e194]:
+                    - generic [ref=e195]:
+                      - img [ref=e197]
+                      - generic [ref=e200]:
+                        - heading "Clinical Recruit Predictor" [level=3] [ref=e201]
+                        - generic [ref=e202]:
+                          - generic [ref=e203]: AI-001 • v2.4.0
+                          - generic [ref=e204]:
+                            - generic [ref=e205]:
+                              - img [ref=e206]
+                              - text: CDISC
+                            - generic [ref=e209]:
+                              - img [ref=e210]
+                              - text: SDTM
+                    - generic [ref=e213]:
+                      - img
+                      - generic [ref=e214]: High
+                  - paragraph [ref=e215]: Patient identification for stage III oncology trials focusing on rare biomarkers.
+                  - generic [ref=e216]:
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: Drift
+                      - generic [ref=e219]:
+                        - img [ref=e220]
+                        - generic [ref=e222]: 1.2%
+                    - generic [ref=e223]:
+                      - generic [ref=e224]: Status
+                      - generic [ref=e226]: Production
+                  - generic [ref=e227]:
+                    - generic [ref=e230]: Compliant
+                    - generic [ref=e231]:
+                      - button "Review" [ref=e232]
+                      - button "Matrix" [ref=e233]
+                - generic [ref=e235]:
+                  - generic [ref=e236]:
+                    - generic [ref=e237]:
+                      - img [ref=e239]
+                      - generic [ref=e242]:
+                        - heading "Adverse Event Signal Detector" [level=3] [ref=e243]
+                        - generic [ref=e244]:
+                          - generic [ref=e245]: AI-002 • v1.2.5
+                          - generic [ref=e246]:
+                            - generic [ref=e247]: OMOP
+                            - generic [ref=e248]: FHIR
+                    - generic [ref=e249]:
+                      - img
+                      - generic [ref=e250]: High
+                  - paragraph [ref=e251]: Real-world data signal detection for post-market safety monitoring.
+                  - generic [ref=e252]:
+                    - generic [ref=e253]:
+                      - generic [ref=e254]: Drift
+                      - generic [ref=e255]:
+                        - img [ref=e256]
+                        - generic [ref=e258]: 0.5%
+                    - generic [ref=e259]:
+                      - generic [ref=e260]: Status
+                      - generic [ref=e262]: Production
+                  - generic [ref=e263]:
+                    - generic [ref=e266]: Compliant
+                    - generic [ref=e267]:
+                      - button "Review" [ref=e268]
+                      - button "Matrix" [ref=e269]
+                - generic [ref=e271]:
+                  - generic [ref=e272]:
+                    - generic [ref=e273]:
+                      - img [ref=e275]
+                      - generic [ref=e278]:
+                        - heading "Compound Discovery Transformer" [level=3] [ref=e279]
+                        - generic [ref=e280]:
+                          - generic [ref=e281]: AI-003 • v4.1.0
+                          - generic [ref=e283]:
+                            - img [ref=e284]
+                            - text: CDISC
+                    - generic [ref=e287]:
+                      - img
+                      - generic [ref=e288]: Medium
+                  - paragraph [ref=e289]: Transformer-based model for protein-ligand binding prediction in lead optimization.
+                  - generic [ref=e290]:
+                    - generic [ref=e291]:
+                      - generic [ref=e292]: Drift
+                      - generic [ref=e293]:
+                        - img [ref=e294]
+                        - generic [ref=e296]: 3.2%
+                    - generic [ref=e297]:
+                      - generic [ref=e298]: Status
+                      - generic [ref=e300]: Development
+                  - generic [ref=e301]:
+                    - generic [ref=e304]: Review Needed
+                    - generic [ref=e305]:
+                      - button "Review" [ref=e306]
+                      - button "Matrix" [ref=e307]
+                - generic [ref=e309]:
+                  - generic [ref=e310]:
+                    - generic [ref=e311]:
+                      - img [ref=e313]
+                      - generic [ref=e316]:
+                        - heading "Supply Chain Optimization Agent" [level=3] [ref=e317]
+                        - generic [ref=e319]: AI-004 • v0.8.2
+                    - generic [ref=e320]:
+                      - img
+                      - generic [ref=e321]: Low
+                  - paragraph [ref=e322]: Predictive logistics for global pharmaceutical distribution.
+                  - generic [ref=e323]:
+                    - generic [ref=e324]:
+                      - generic [ref=e325]: Drift
+                      - generic [ref=e326]:
+                        - img [ref=e327]
+                        - generic [ref=e329]: 0.8%
+                    - generic [ref=e330]:
+                      - generic [ref=e331]: Status
+                      - generic [ref=e334]: Staging
+                  - generic [ref=e335]:
+                    - generic [ref=e338]: Compliant
+                    - generic [ref=e339]:
+                      - button "Review" [ref=e340]
+                      - button "Matrix" [ref=e341]
+                - generic [ref=e343]:
+                  - generic [ref=e344]:
+                    - generic [ref=e345]:
+                      - img [ref=e347]
+                      - generic [ref=e350]:
+                        - heading "Marketing Content Gen (LLM)" [level=3] [ref=e351]
+                        - generic [ref=e353]: AI-005 • v1.0.0
+                    - generic [ref=e354]:
+                      - img
+                      - generic [ref=e355]: Medium
+                  - paragraph [ref=e356]: Brand-safe content generation for healthcare professional outreach.
+                  - generic [ref=e357]:
+                    - generic [ref=e358]:
+                      - generic [ref=e359]: Drift
+                      - generic [ref=e360]:
+                        - img [ref=e361]
+                        - generic [ref=e363]: 6.4%
+                    - generic [ref=e364]:
+                      - generic [ref=e365]: Status
+                      - generic [ref=e367]: Production
+                  - generic [ref=e368]:
+                    - generic [ref=e371]: Review Needed
+                    - generic [ref=e372]:
+                      - button "Review" [ref=e373]
+                      - button "Matrix" [ref=e374]
+                - generic [ref=e376]:
+                  - generic [ref=e377]:
+                    - generic [ref=e378]:
+                      - img [ref=e380]
+                      - generic [ref=e383]:
+                        - heading "R&D Document Summarizer" [level=3] [ref=e384]
+                        - generic [ref=e385]:
+                          - generic [ref=e386]: AI-006 • v2.1.0
+                          - generic [ref=e388]: FHIR
+                    - generic [ref=e389]:
+                      - img
+                      - generic [ref=e390]: Low
+                  - paragraph [ref=e391]: Automated synthesis of internal research papers and patent filings.
+                  - generic [ref=e392]:
+                    - generic [ref=e393]:
+                      - generic [ref=e394]: Drift
+                      - generic [ref=e395]:
+                        - img [ref=e396]
+                        - generic [ref=e398]: 0.2%
+                    - generic [ref=e399]:
+                      - generic [ref=e400]: Status
+                      - generic [ref=e402]: Production
+                  - generic [ref=e403]:
+                    - generic [ref=e406]: Compliant
+                    - generic [ref=e407]:
+                      - button "Review" [ref=e408]
+                      - button "Matrix" [ref=e409]
+                - generic [ref=e411]:
+                  - generic [ref=e412]:
+                    - generic [ref=e413]:
+                      - img [ref=e415]
+                      - generic [ref=e418]:
+                        - heading "DMPK Prediction Engine" [level=3] [ref=e419]
+                        - generic [ref=e421]: AI-007 • v3.5.1
+                    - generic [ref=e422]:
+                      - img
+                      - generic [ref=e423]: High
+                  - paragraph [ref=e424]: Metabolic clearance and drug-drug interaction risk assessment.
+                  - generic [ref=e425]:
+                    - generic [ref=e426]:
+                      - generic [ref=e427]: Drift
+                      - generic [ref=e430]: 12.5%
+                    - generic [ref=e431]:
+                      - generic [ref=e432]: Status
+                      - generic [ref=e435]: Staging
+                  - generic [ref=e436]:
+                    - generic [ref=e439]: Non-Compliant
+                    - generic [ref=e440]:
+                      - button "Review" [ref=e441]
+                      - button "Matrix" [ref=e442]
+                - generic [ref=e444]:
+                  - generic [ref=e445]:
+                    - generic [ref=e446]:
+                      - img [ref=e448]
+                      - generic [ref=e451]:
+                        - heading "Bio-Imaging Classifier" [level=3] [ref=e452]
+                        - generic [ref=e454]: AI-008 • v1.1.2
+                    - generic [ref=e455]:
+                      - img
+                      - generic [ref=e456]: Medium
+                  - paragraph [ref=e457]: Cell morphology and phenotype analysis for high-content screening.
+                  - generic [ref=e458]:
+                    - generic [ref=e459]:
+                      - generic [ref=e460]: Drift
+                      - generic [ref=e461]:
+                        - img [ref=e462]
+                        - generic [ref=e464]: 2.1%
+                    - generic [ref=e465]:
+                      - generic [ref=e466]: Status
+                      - generic [ref=e468]: Development
+                  - generic [ref=e469]:
+                    - generic [ref=e472]: Compliant
+                    - generic [ref=e473]:
+                      - button "Review" [ref=e474]
+                      - button "Matrix" [ref=e475]
+                - generic [ref=e477]:
+                  - generic [ref=e478]:
+                    - generic [ref=e479]:
+                      - img [ref=e481]
+                      - generic [ref=e484]:
+                        - heading "Inventory Demand Forecaster" [level=3] [ref=e485]
+                        - generic [ref=e487]: AI-009 • v0.9.5
+                    - generic [ref=e488]:
+                      - img
+                      - generic [ref=e489]: Low
+                  - paragraph [ref=e490]: Regional demand sensing for specialized therapeutics.
+                  - generic [ref=e491]:
+                    - generic [ref=e492]:
+                      - generic [ref=e493]: Drift
+                      - generic [ref=e494]:
+                        - img [ref=e495]
+                        - generic [ref=e497]: 0.4%
+                    - generic [ref=e498]:
+                      - generic [ref=e499]: Status
+                      - generic [ref=e502]: Staging
+                  - generic [ref=e503]:
+                    - generic [ref=e506]: Compliant
+                    - generic [ref=e507]:
+                      - button "Review" [ref=e508]
+                      - button "Matrix" [ref=e509]
+                - generic [ref=e511]:
+                  - generic [ref=e512]:
+                    - generic [ref=e513]:
+                      - img [ref=e515]
+                      - generic [ref=e518]:
+                        - heading "Evo 2" [level=3] [ref=e519]
+                        - generic [ref=e520]:
+                          - generic [ref=e521]: AI-010 • v1.0.0
+                          - generic [ref=e522]:
+                            - generic [ref=e523]: FASTQ
+                            - generic [ref=e524]: BAM
+                    - generic [ref=e525]:
+                      - img
+                      - generic [ref=e526]: High
+                  - paragraph [ref=e527]: Genomics foundation model trained on 1M+ genomes for sequence design and variant prediction.
+                  - generic [ref=e528]:
+                    - generic [ref=e529]:
+                      - generic [ref=e530]: Drift
+                      - generic [ref=e531]:
+                        - img [ref=e532]
+                        - generic [ref=e534]: 0.1%
+                    - generic [ref=e535]:
+                      - generic [ref=e536]: Status
+                      - generic [ref=e538]: Production
+                  - generic [ref=e539]:
+                    - generic [ref=e542]: Compliant
+                    - generic [ref=e543]:
+                      - button "Review" [ref=e544]
+                      - button "Matrix" [ref=e545]
+                - generic [ref=e547]:
+                  - generic [ref=e548]:
+                    - generic [ref=e549]:
+                      - img [ref=e551]
+                      - generic [ref=e554]:
+                        - heading "AlphaFold 3" [level=3] [ref=e555]
+                        - generic [ref=e556]:
+                          - generic [ref=e557]: AI-011 • v3.0.0
+                          - generic [ref=e558]:
+                            - generic [ref=e559]: PDB
+                            - generic [ref=e560]: mmCIF
+                    - generic [ref=e561]:
+                      - img
+                      - generic [ref=e562]: Medium
+                  - paragraph [ref=e563]: Predicting structure and interactions of all life's molecules (proteins, DNA, RNA, ligands).
+                  - generic [ref=e564]:
+                    - generic [ref=e565]:
+                      - generic [ref=e566]: Drift
+                      - generic [ref=e569]: 0.05%
+                    - generic [ref=e570]:
+                      - generic [ref=e571]: Status
+                      - generic [ref=e573]: Production
+                  - generic [ref=e574]:
+                    - generic [ref=e577]: Compliant
+                    - generic [ref=e578]:
+                      - button "Review" [ref=e579]
+                      - button "Matrix" [ref=e580]
+                - generic [ref=e582]:
+                  - generic [ref=e583]:
+                    - generic [ref=e584]:
+                      - img [ref=e586]
+                      - generic [ref=e589]:
+                        - heading "DNABERT-2" [level=3] [ref=e590]
+                        - generic [ref=e592]: AI-012 • v2.1.0
+                    - generic [ref=e593]:
+                      - img
+                      - generic [ref=e594]: Low
+                  - paragraph [ref=e595]: Transformer-based nucleotide representation for promoter and splice site identification.
+                  - generic [ref=e596]:
+                    - generic [ref=e597]:
+                      - generic [ref=e598]: Drift
+                      - generic [ref=e599]:
+                        - img [ref=e600]
+                        - generic [ref=e602]: 1.5%
+                    - generic [ref=e603]:
+                      - generic [ref=e604]: Status
+                      - generic [ref=e607]: Staging
+                  - generic [ref=e608]:
+                    - generic [ref=e611]: Compliant
+                    - generic [ref=e612]:
+                      - button "Review" [ref=e613]
+                      - button "Matrix" [ref=e614]
+                - generic [ref=e616]:
+                  - generic [ref=e617]:
+                    - generic [ref=e618]:
+                      - img [ref=e620]
+                      - generic [ref=e623]:
+                        - heading "DeepVariant" [level=3] [ref=e624]
+                        - generic [ref=e626]: AI-013 • v1.6.0
+                    - generic [ref=e627]:
+                      - img
+                      - generic [ref=e628]: High
+                  - paragraph [ref=e629]: CNN-based variant caller for high-performance germline and somatic mutation discovery.
+                  - generic [ref=e630]:
+                    - generic [ref=e631]:
+                      - generic [ref=e632]: Drift
+                      - generic [ref=e633]:
+                        - img [ref=e634]
+                        - generic [ref=e636]: 0.3%
+                    - generic [ref=e637]:
+                      - generic [ref=e638]: Status
+                      - generic [ref=e640]: Production
+                  - generic [ref=e641]:
+                    - generic [ref=e644]: Compliant
+                    - generic [ref=e645]:
+                      - button "Review" [ref=e646]
+                      - button "Matrix" [ref=e647]
+                - generic [ref=e649]:
+                  - generic [ref=e650]:
+                    - generic [ref=e651]:
+                      - img [ref=e653]
+                      - generic [ref=e656]:
+                        - heading "Unlearn (TwinGen)" [level=3] [ref=e657]
+                        - generic [ref=e658]:
+                          - generic [ref=e659]: AI-014 • v4.2.0
+                          - generic [ref=e660]:
+                            - generic [ref=e661]:
+                              - img [ref=e662]
+                              - text: CDISC
+                            - generic [ref=e665]:
+                              - img [ref=e666]
+                              - text: SDTM
+                    - generic [ref=e669]:
+                      - img
+                      - generic [ref=e670]: High
+                  - paragraph [ref=e671]: Generates prognostic digital twins for clinical trials to reduce required control arm size.
+                  - generic [ref=e672]:
+                    - generic [ref=e673]:
+                      - generic [ref=e674]: Drift
+                      - generic [ref=e675]:
+                        - img [ref=e676]
+                        - generic [ref=e678]: 0.8%
+                    - generic [ref=e679]:
+                      - generic [ref=e680]: Status
+                      - generic [ref=e682]: Production
+                  - generic [ref=e683]:
+                    - generic [ref=e686]: Compliant
+                    - generic [ref=e687]:
+                      - button "Review" [ref=e688]
+                      - button "Matrix" [ref=e689]
+                - generic [ref=e691]:
+                  - generic [ref=e692]:
+                    - generic [ref=e693]:
+                      - img [ref=e695]
+                      - generic [ref=e698]:
+                        - heading "Molformer" [level=3] [ref=e699]
+                        - generic [ref=e701]: AI-015 • v2.5.1
+                    - generic [ref=e702]:
+                      - img
+                      - generic [ref=e703]: Medium
+                  - paragraph [ref=e704]: Large-scale molecular transformer for ADMET property prediction and lead optimization.
+                  - generic [ref=e705]:
+                    - generic [ref=e706]:
+                      - generic [ref=e707]: Drift
+                      - generic [ref=e708]:
+                        - img [ref=e709]
+                        - generic [ref=e711]: 4.2%
+                    - generic [ref=e712]:
+                      - generic [ref=e713]: Status
+                      - generic [ref=e715]: Development
+                  - generic [ref=e716]:
+                    - generic [ref=e719]: Review Needed
+                    - generic [ref=e720]:
+                      - button "Review" [ref=e721]
+                      - button "Matrix" [ref=e722]
+                - generic [ref=e724]:
+                  - generic [ref=e725]:
+                    - generic [ref=e726]:
+                      - img [ref=e728]
+                      - generic [ref=e731]:
+                        - heading "Lunit INSIGHT" [level=3] [ref=e732]
+                        - generic [ref=e733]:
+                          - generic [ref=e734]: AI-016 • v5.0.0
+                          - generic [ref=e736]: DICOM
+                    - generic [ref=e737]:
+                      - img
+                      - generic [ref=e738]: High
+                  - paragraph [ref=e739]: DL-based chest X-ray and mammography triage for early cancer detection.
+                  - generic [ref=e740]:
+                    - generic [ref=e741]:
+                      - generic [ref=e742]: Drift
+                      - generic [ref=e743]:
+                        - img [ref=e744]
+                        - generic [ref=e746]: 1.1%
+                    - generic [ref=e747]:
+                      - generic [ref=e748]: Status
+                      - generic [ref=e751]: Staging
+                  - generic [ref=e752]:
+                    - generic [ref=e755]: Compliant
+                    - generic [ref=e756]:
+                      - button "Review" [ref=e757]
+                      - button "Matrix" [ref=e758]
+                - generic [ref=e760]:
+                  - generic [ref=e761]:
+                    - generic [ref=e762]:
+                      - img [ref=e764]
+                      - generic [ref=e767]:
+                        - heading "Enformer" [level=3] [ref=e768]
+                        - generic [ref=e770]: AI-017 • v1.1.0
+                    - generic [ref=e771]:
+                      - img
+                      - generic [ref=e772]: Medium
+                  - paragraph [ref=e773]: Predicting gene expression and chromatin states from primary DNA sequence.
+                  - generic [ref=e774]:
+                    - generic [ref=e775]:
+                      - generic [ref=e776]: Drift
+                      - generic [ref=e777]:
+                        - img [ref=e778]
+                        - generic [ref=e780]: 0.9%
+                    - generic [ref=e781]:
+                      - generic [ref=e782]: Status
+                      - generic [ref=e784]: Production
+                  - generic [ref=e785]:
+                    - generic [ref=e788]: Compliant
+                    - generic [ref=e789]:
+                      - button "Review" [ref=e790]
+                      - button "Matrix" [ref=e791]
+          - generic [ref=e795]:
+            - generic [ref=e796]:
+              - generic [ref=e797]:
+                - img [ref=e799]
+                - generic [ref=e801]:
+                  - generic [ref=e802]: Concierge
+                  - heading "Model Context Support" [level=2] [ref=e803]
+                  - generic [ref=e806]: Autonomous System Active
+              - button [ref=e807]:
+                - img [ref=e808]
+            - generic [ref=e813]:
+              - generic [ref=e814]:
+                - generic [ref=e816]:
+                  - generic [ref=e817]: Ranked Models
+                  - img [ref=e818]
+                - generic [ref=e820]:
+                  - img [ref=e821]
+                  - text: REAL-TIME RANKING
+              - generic [ref=e823]:
+                - generic [ref=e824]:
+                  - img [ref=e825]
+                  - generic [ref=e828]: AI Concierge Synthesis
+                - generic [ref=e829]:
+                  - paragraph [ref=e830]: Strategic synthesis complete. Based on your objective, I've identified **Claude 3.7 Sonnet** as the optimal primary engine, with **Evo 2** as a high-performance alternative.
+                  - button "Adjust" [ref=e831]:
+                    - img [ref=e832]
+                    - text: Adjust
+              - generic [ref=e834]:
+                - generic [ref=e835]:
+                  - generic:
+                    - img
+                  - generic [ref=e836]:
+                    - generic [ref=e837]:
+                      - img [ref=e839]
+                      - generic [ref=e842]:
+                        - heading "Claude 3.7 Sonnet" [level=4] [ref=e843]
+                        - paragraph [ref=e844]: Anthropic • LLM
+                    - generic [ref=e845]: 94%
+                  - paragraph [ref=e846]: Optimized for scientific, r&d objective matching. Delivers high performance with a 200k context window.
+                  - generic [ref=e847]:
+                    - generic [ref=e848]:
+                      - generic [ref=e849]: Context
+                      - generic [ref=e850]: 200k
+                    - generic [ref=e851]:
+                      - generic [ref=e852]: Cost / 1k
+                      - generic [ref=e853]: $0.003
+                  - generic [ref=e854]:
+                    - generic [ref=e855]:
+                      - img [ref=e856]
+                      - generic [ref=e859]: Performance Profile
+                    - generic [ref=e860]:
+                      - generic [ref=e862]:
+                        - generic [ref=e863]: Reasoning
+                        - generic [ref=e864]: 98%
+                      - generic [ref=e868]:
+                        - generic [ref=e869]: Extraction
+                        - generic [ref=e870]: 95%
+                      - generic [ref=e874]:
+                        - generic [ref=e875]: Speed
+                        - generic [ref=e876]: 85%
+                      - generic [ref=e880]:
+                        - generic [ref=e881]: Safety
+                        - generic [ref=e882]: 96%
+                  - button "Developer Blueprint" [ref=e886]:
+                    - img [ref=e887]
+                    - text: Developer Blueprint
+                - generic [ref=e890]:
+                  - generic:
+                    - img
+                  - generic [ref=e891]:
+                    - generic [ref=e892]:
+                      - img [ref=e894]
+                      - generic [ref=e897]:
+                        - heading "Evo 2" [level=4] [ref=e898]
+                        - paragraph [ref=e899]: Arc Institute • LLM
+                    - generic [ref=e900]: 85%
+                  - paragraph [ref=e901]: Optimized for genomics, r&d, scientific objective matching. Delivers high performance with a 1000k context window.
+                  - generic [ref=e902]:
+                    - generic [ref=e903]:
+                      - generic [ref=e904]: Context
+                      - generic [ref=e905]: 1000k
+                    - generic [ref=e906]:
+                      - generic [ref=e907]: Cost / 1k
+                      - generic [ref=e908]: $0.005
+                  - generic [ref=e909]:
+                    - generic [ref=e910]:
+                      - img [ref=e911]
+                      - generic [ref=e914]: Performance Profile
+                    - generic [ref=e915]:
+                      - generic [ref=e917]:
+                        - generic [ref=e918]: Reasoning
+                        - generic [ref=e919]: 95%
+                      - generic [ref=e923]:
+                        - generic [ref=e924]: Extraction
+                        - generic [ref=e925]: 98%
+                      - generic [ref=e929]:
+                        - generic [ref=e930]: Speed
+                        - generic [ref=e931]: 40%
+                      - generic [ref=e935]:
+                        - generic [ref=e936]: Safety
+                        - generic [ref=e937]: 99%
+                  - button "Developer Blueprint" [ref=e941]:
+                    - img [ref=e942]
+                    - text: Developer Blueprint
+                - generic [ref=e945]:
+                  - generic:
+                    - img
+                  - generic [ref=e946]:
+                    - generic [ref=e947]:
+                      - img [ref=e949]
+                      - generic [ref=e952]:
+                        - heading "Molformer" [level=4] [ref=e953]
+                        - paragraph [ref=e954]: IBM Research • SLM
+                    - generic [ref=e955]: 83%
+                  - paragraph [ref=e956]: Optimized for drug_discovery, r&d objective matching. Delivers high performance with a 0.512k context window.
+                  - generic [ref=e957]:
+                    - generic [ref=e958]:
+                      - generic [ref=e959]: Context
+                      - generic [ref=e960]: 0.512k
+                    - generic [ref=e961]:
+                      - generic [ref=e962]: Cost / 1k
+                      - generic [ref=e963]: $0.002
+                  - generic [ref=e964]:
+                    - generic [ref=e965]:
+                      - img [ref=e966]
+                      - generic [ref=e969]: Performance Profile
+                    - generic [ref=e970]:
+                      - generic [ref=e972]:
+                        - generic [ref=e973]: Reasoning
+                        - generic [ref=e974]: 70%
+                      - generic [ref=e978]:
+                        - generic [ref=e979]: Extraction
+                        - generic [ref=e980]: 92%
+                      - generic [ref=e984]:
+                        - generic [ref=e985]: Speed
+                        - generic [ref=e986]: 90%
+                      - generic [ref=e990]:
+                        - generic [ref=e991]: Safety
+                        - generic [ref=e992]: 85%
+                  - button "Developer Blueprint" [ref=e996]:
+                    - img [ref=e997]
+                    - text: Developer Blueprint
+                - generic [ref=e1000]:
+                  - generic:
+                    - img
+                  - generic [ref=e1001]:
+                    - generic [ref=e1002]:
+                      - img [ref=e1004]
+                      - generic [ref=e1007]:
+                        - heading "Unlearn (TwinGen)" [level=4] [ref=e1008]
+                        - paragraph [ref=e1009]: Unlearn.AI • SLM
+                    - generic [ref=e1010]: 83%
+                  - paragraph [ref=e1011]: Optimized for clinical_trials, simulation, r&d objective matching. Delivers high performance with a 0k context window.
+                  - generic [ref=e1012]:
+                    - generic [ref=e1013]:
+                      - generic [ref=e1014]: Context
+                      - generic [ref=e1015]: 0k
+                    - generic [ref=e1016]:
+                      - generic [ref=e1017]: Cost / 1k
+                      - generic [ref=e1018]: $0.050
+                  - generic [ref=e1019]:
+                    - generic [ref=e1020]:
+                      - img [ref=e1021]
+                      - generic [ref=e1024]: Performance Profile
+                    - generic [ref=e1025]:
+                      - generic [ref=e1027]:
+                        - generic [ref=e1028]: Reasoning
+                        - generic [ref=e1029]: 92%
+                      - generic [ref=e1033]:
+                        - generic [ref=e1034]: Extraction
+                        - generic [ref=e1035]: 85%
+                      - generic [ref=e1039]:
+                        - generic [ref=e1040]: Speed
+                        - generic [ref=e1041]: 60%
+                      - generic [ref=e1045]:
+                        - generic [ref=e1046]: Safety
+                        - generic [ref=e1047]: 98%
+                  - button "Developer Blueprint" [ref=e1051]:
+                    - img [ref=e1052]
+                    - text: Developer Blueprint
+                - generic [ref=e1055]:
+                  - generic:
+                    - img
+                  - generic [ref=e1056]:
+                    - generic [ref=e1057]:
+                      - img [ref=e1059]
+                      - generic [ref=e1062]:
+                        - heading "GPT-4o Mini" [level=4] [ref=e1063]
+                        - paragraph [ref=e1064]: OpenAI • LLM
+                    - generic [ref=e1065]: 82%
+                  - paragraph [ref=e1066]: Optimized for commercial, speed objective matching. Delivers high performance with a 128k context window.
+                  - generic [ref=e1067]:
+                    - generic [ref=e1068]:
+                      - generic [ref=e1069]: Context
+                      - generic [ref=e1070]: 128k
+                    - generic [ref=e1071]:
+                      - generic [ref=e1072]: Cost / 1k
+                      - generic [ref=e1073]: $0.000
+                  - generic [ref=e1074]:
+                    - generic [ref=e1075]:
+                      - img [ref=e1076]
+                      - generic [ref=e1079]: Performance Profile
+                    - generic [ref=e1080]:
+                      - generic [ref=e1082]:
+                        - generic [ref=e1083]: Reasoning
+                        - generic [ref=e1084]: 75%
+                      - generic [ref=e1088]:
+                        - generic [ref=e1089]: Extraction
+                        - generic [ref=e1090]: 82%
+                      - generic [ref=e1094]:
+                        - generic [ref=e1095]: Speed
+                        - generic [ref=e1096]: 98%
+                      - generic [ref=e1100]:
+                        - generic [ref=e1101]: Safety
+                        - generic [ref=e1102]: 70%
+                  - button "Developer Blueprint" [ref=e1106]:
+                    - img [ref=e1107]
+                    - text: Developer Blueprint
+                - generic [ref=e1110]:
+                  - generic:
+                    - img
+                  - generic [ref=e1111]:
+                    - generic [ref=e1112]:
+                      - img [ref=e1114]
+                      - generic [ref=e1117]:
+                        - heading "Llama 3 70B" [level=4] [ref=e1118]
+                        - paragraph [ref=e1119]: Meta • LLM
+                    - generic [ref=e1120]: 80%
+                  - paragraph [ref=e1121]: Optimized for r&d, self_hosted objective matching. Delivers high performance with a 8.192k context window.
+                  - generic [ref=e1122]:
+                    - generic [ref=e1123]:
+                      - generic [ref=e1124]: Context
+                      - generic [ref=e1125]: 8.192k
+                    - generic [ref=e1126]:
+                      - generic [ref=e1127]: Cost / 1k
+                      - generic [ref=e1128]: $0.001
+                  - generic [ref=e1129]:
+                    - generic [ref=e1130]:
+                      - img [ref=e1131]
+                      - generic [ref=e1134]: Performance Profile
+                    - generic [ref=e1135]:
+                      - generic [ref=e1137]:
+                        - generic [ref=e1138]: Reasoning
+                        - generic [ref=e1139]: 85%
+                      - generic [ref=e1143]:
+                        - generic [ref=e1144]: Extraction
+                        - generic [ref=e1145]: 80%
+                      - generic [ref=e1149]:
+                        - generic [ref=e1150]: Speed
+                        - generic [ref=e1151]: 70%
+                      - generic [ref=e1155]:
+                        - generic [ref=e1156]: Safety
+                        - generic [ref=e1157]: 82%
+                  - button "Developer Blueprint" [ref=e1161]:
+                    - img [ref=e1162]
+                    - text: Developer Blueprint
+                - generic [ref=e1165]:
+                  - generic:
+                    - img
+                  - generic [ref=e1166]:
+                    - generic [ref=e1167]:
+                      - img [ref=e1169]
+                      - generic [ref=e1172]:
+                        - heading "AlphaFold 3" [level=4] [ref=e1173]
+                        - paragraph [ref=e1174]: Google DeepMind • SLM
+                    - generic [ref=e1175]: 78%
+                  - paragraph [ref=e1176]: Optimized for drug_discovery, scientific, r&d objective matching. Delivers high performance with a 0k context window.
+                  - generic [ref=e1177]:
+                    - generic [ref=e1178]:
+                      - generic [ref=e1179]: Context
+                      - generic [ref=e1180]: 0k
+                    - generic [ref=e1181]:
+                      - generic [ref=e1182]: Cost / 1k
+                      - generic [ref=e1183]: $0.010
+                  - generic [ref=e1184]:
+                    - generic [ref=e1185]:
+                      - img [ref=e1186]
+                      - generic [ref=e1189]: Performance Profile
+                    - generic [ref=e1190]:
+                      - generic [ref=e1192]:
+                        - generic [ref=e1193]: Reasoning
+                        - generic [ref=e1194]: 99%
+                      - generic [ref=e1198]:
+                        - generic [ref=e1199]: Extraction
+                        - generic [ref=e1200]: 90%
+                      - generic [ref=e1204]:
+                        - generic [ref=e1205]: Speed
+                        - generic [ref=e1206]: 10%
+                      - generic [ref=e1210]:
+                        - generic [ref=e1211]: Safety
+                        - generic [ref=e1212]: 100%
+                  - button "Developer Blueprint" [ref=e1216]:
+                    - img [ref=e1217]
+                    - text: Developer Blueprint
+```

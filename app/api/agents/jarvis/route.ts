@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { requireAuthenticated, validateJson } from '@/lib/api/route-security'
 import { processJarvisDirective, generateDailyBriefing } from '@/lib/agents/jarvis-orchestrator'
+import { provider } from '@/lib/agents/voltagent-config'
 
 const directiveSchema = z.object({
     message: z.string().min(1, 'Message is required'),
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
             success: true,
             data: briefing,
             timestamp: new Date().toISOString(),
-            source: 'clinivisa',
+            source: provider,
         })
     } catch (error) {
         console.error('[JARVIS API] Briefing generation failed:', error)
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
             success: true,
             data: response,
             timestamp: new Date().toISOString(),
-            source: 'clinivisa',
+            source: provider,
         })
     } catch (error) {
         console.error('[JARVIS API] Directive processing failed:', error)

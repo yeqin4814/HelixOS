@@ -29,15 +29,15 @@ export function DoubleProgrammingDiff({
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-2xl font-bold text-[#1E293B]">Double Programming Reconciliation</h2>
-                    <p className="text-[#64748B]">Compare the primary R analysis against the independent Python validation.</p>
+                    <h2 className="text-2xl font-bold text-foreground">Double Programming Reconciliation</h2>
+                    <p className="text-muted-foreground/80 text-sm">Compare the primary R analysis against the independent Python validation.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 bg-amber-50 text-amber-600 border border-amber-200 text-[10px] font-bold uppercase tracking-widest rounded-full flex items-center gap-1.5">
+                    <span className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[10px] font-bold uppercase tracking-widest rounded-full flex items-center gap-1.5 shadow-sm">
                         <AlertTriangle className="h-3 w-3" />
                         Pending Reconciliation
                     </span>
-                    <Button onClick={onReconcile} className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2">
+                    <Button onClick={onReconcile} className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 font-bold shadow-lg shadow-primary/10">
                         Reconcile & Lock Design
                         <CheckCircle2 className="h-4 w-4" />
                     </Button>
@@ -47,15 +47,15 @@ export function DoubleProgrammingDiff({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Primary Script (R) */}
                 <div className="space-y-4">
-                    <div className="flex items-center gap-3 px-4 py-2 bg-blue-50 border border-blue-100 rounded-t-2xl">
-                        <FileCode className="h-4 w-4 text-blue-600" />
-                        <span className="text-sm font-bold text-blue-900 uppercase tracking-tight">Primary: {primaryScript.language}</span>
+                    <div className="flex items-center gap-3 px-4 py-2 bg-primary/5 border border-primary/10 rounded-t-2xl">
+                        <FileCode className="h-4 w-4 text-primary" />
+                        <span className="text-xs font-bold text-foreground uppercase tracking-tight">Primary Domain logic: {primaryScript.language}</span>
                     </div>
-                    <div className="p-6 rounded-b-2xl bg-slate-900 text-slate-300 font-mono text-xs border-x border-b border-slate-800 shadow-xl overflow-x-auto min-h-[300px]">
-                        <div className="text-slate-500 mb-4 italic text-[10px] border-b border-slate-800 pb-2">
-                            {primaryScript.description}
+                    <div className="p-6 rounded-b-2xl bg-zinc-950 font-mono text-xs border-x border-b border-border shadow-xl overflow-x-auto min-h-[300px] leading-relaxed">
+                        <div className="text-primary/60 mb-4 italic text-[10px] border-b border-primary/10 pb-2">
+                            # {primaryScript.description}
                         </div>
-                        <pre className="whitespace-pre-wrap leading-relaxed">
+                        <pre className="text-zinc-100/90 whitespace-pre-wrap">
                             {primaryScript.code}
                         </pre>
                     </div>
@@ -63,15 +63,15 @@ export function DoubleProgrammingDiff({
 
                 {/* Validation Script (Python) */}
                 <div className="space-y-4">
-                    <div className="flex items-center gap-3 px-4 py-2 bg-emerald-50 border border-emerald-100 rounded-t-2xl">
-                        <Code2 className="h-4 w-4 text-emerald-600" />
-                        <span className="text-sm font-bold text-emerald-900 uppercase tracking-tight">Validation: {validationScript.language}</span>
+                    <div className="flex items-center gap-3 px-4 py-2 bg-primary/5 border border-primary/10 rounded-t-2xl">
+                        <Code2 className="h-4 w-4 text-primary" />
+                        <span className="text-xs font-bold text-foreground uppercase tracking-tight">Validation Logic: {validationScript.language}</span>
                     </div>
-                    <div className="p-6 rounded-b-2xl bg-slate-950 text-slate-400 font-mono text-xs border-x border-b border-slate-900 shadow-xl overflow-x-auto min-h-[300px]">
-                        <div className="text-slate-600 mb-4 italic text-[10px] border-b border-slate-900 pb-2">
-                            {validationScript.description}
+                    <div className="p-6 rounded-b-2xl bg-zinc-950 font-mono text-xs border-x border-b border-border shadow-xl overflow-x-auto min-h-[300px] leading-relaxed">
+                        <div className="text-primary/60 mb-4 italic text-[10px] border-b border-primary/10 pb-2">
+                            # {validationScript.description}
                         </div>
-                        <pre className="whitespace-pre-wrap leading-relaxed">
+                        <pre className="text-zinc-100/90 whitespace-pre-wrap">
                             {validationScript.code}
                         </pre>
                     </div>
@@ -79,13 +79,13 @@ export function DoubleProgrammingDiff({
             </div>
 
             {/* Rationale Logic */}
-            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-white border border-[#E2E8F0] flex items-center justify-center text-blue-600 shadow-sm">
-                    <CheckCircle2 className="h-5 w-5" />
+            <div className="p-6 rounded-2xl bg-card border border-border flex items-start gap-5 shadow-sm">
+                <div className="h-11 w-11 shrink-0 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-inner">
+                    <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-[#1E293B]">Double Programming Rationale</h4>
-                    <p className="text-xs text-[#64748B] leading-relaxed italic">
+                    <h4 className="text-sm font-black uppercase tracking-widest text-foreground">Double Programming Rationale</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed italic border-l-2 border-primary/30 pl-4 py-1">
                         "{rationale}"
                     </p>
                 </div>

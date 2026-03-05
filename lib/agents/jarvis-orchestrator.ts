@@ -57,7 +57,7 @@ export async function processJarvisDirective(
                 priority: 'medium',
                 agentId: 'quality',
                 title: 'JARVIS Connectivity Issue',
-                body: `I was unable to process your request through the Clinivisa endpoint. The error was: ${error instanceof Error ? error.message : 'Unknown error'}. You can still browse agent statuses manually via the Agents tab.`,
+                body: `I was unable to process your request through the active LLM endpoint. The error was: ${error instanceof Error ? error.message : 'Unknown error'}. You can still browse agent statuses manually via the Agents tab.`,
                 actionLabel: 'View Agents',
             }],
             summary: 'JARVIS encountered an LLM connectivity issue.',

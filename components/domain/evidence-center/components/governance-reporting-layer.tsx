@@ -15,7 +15,7 @@ export function GovernanceLayerContent() {
             </section>
 
             <div className="max-w-3xl mx-auto space-y-8">
-                <div className="p-12 rounded-[40px] bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-2xl relative overflow-hidden text-center border-4 border-slate-700">
+                <div className="p-12 rounded-[40px] bg-gradient-to-br from-muted to-muted/80 text-foreground shadow-2xl relative overflow-hidden text-center border-4 border-border">
                     <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
                     <div className="relative z-10 flex flex-col items-center gap-6">
                         <div className="h-24 w-24 rounded-full bg-[#8B5CF6]/20 flex items-center justify-center border-2 border-[#8B5CF6]/50 shadow-[0_0_50px_rgba(139,92,246,0.3)] group cursor-pointer hover:scale-110 transition-transform">
@@ -23,11 +23,11 @@ export function GovernanceLayerContent() {
                         </div>
                         <div className="space-y-2">
                             <h3 className="text-2xl font-black uppercase tracking-tighter">Activate Clean Room Lockdown</h3>
-                            <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
+                            <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
                                 Once activated, the SAP and RWE Protocol will be **Immutable**. Any outcome data access will be logged to an encrypted audit trail.
                             </p>
                         </div>
-                        <Button className="mt-4 bg-[#A78BFA] hover:bg-[#8B5CF6] text-slate-900 font-black h-14 px-12 rounded-2xl text-lg uppercase tracking-widest shadow-xl">
+                        <Button className="mt-4 bg-[#A78BFA] hover:bg-[#8B5CF6] text-foreground font-black h-14 px-12 rounded-2xl text-lg uppercase tracking-widest shadow-xl">
                             Lock & Execute Study
                         </Button>
                     </div>

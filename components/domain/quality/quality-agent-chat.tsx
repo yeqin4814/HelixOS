@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ReasoningTrace } from "../semantic/ReasoningTrace"
 import type { QualityKPIs, ProcessGap } from "@/lib/agents/quality-agent"
+import { cn } from "@/lib/utils"
 
 // --- Typed chat message (eliminates `as any` casts) ---
 
@@ -26,14 +27,14 @@ interface CriticalIssue {
 
 interface ToolCall {
     toolName: string
-    args: Record<string, unknown>
+    args: any
 }
 
 interface ChatMessage {
     role: "user" | "assistant"
     content: string
     data?: QualityKPIs | CriticalIssue[] | ProcessGap[]
-    state?: { toolCalls?: ToolCall[] }
+    state?: { toolCalls?: any[] }
 }
 
 // --- Helper Components for Tool Outputs ---
@@ -156,15 +157,16 @@ export function QualityAgentChat() {
             // If tools returned data, we could append a separate "data" message for rendering cards.
             // Let's hack it for MVP: check tool calls and append a "data visualization" message.
             if (response.toolResults && response.toolResults.length > 0) {
-                response.toolResults.forEach((tr) => {
-                    if (tr.toolName === 'getQualityKPIs') {
-                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:KPI", data: tr.result as QualityKPIs }])
-                    } else if (tr.toolName === 'getTopIssues') {
-                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:ISSUES", data: tr.result as CriticalIssue[] }])
-                    } else if (tr.toolName === 'getProcessGaps') {
-                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:GAPS", data: tr.result as ProcessGap[] }])
+                for (const tr of response.toolResults) {
+                    const toolResult = tr as any;
+                    if (toolResult.toolName === 'getQualityKPIs') {
+                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:KPI", data: toolResult.result as QualityKPIs }])
+                    } else if (toolResult.toolName === 'getTopIssues') {
+                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:ISSUES", data: toolResult.result as CriticalIssue[] }])
+                    } else if (toolResult.toolName === 'getProcessGaps') {
+                        setMessages(prev => [...prev, { role: "assistant", content: "DATA_VIS:GAPS", data: toolResult.result as ProcessGap[] }])
                     }
-                })
+                }
             }
 
         } catch (error) {
@@ -214,10 +216,14 @@ export function QualityAgentChat() {
                                 </Avatar>
                             )}
 
-                            <div className={`max-w-[85%] rounded-lg p-3 text-sm ${m.role === 'user'
-                                ? 'bg-primary text-primary-foreground'
-                                : 'bg-muted/50 border border-border'
-                                }`}>
+                            <div
+                                className={cn(
+                                    "max-w-[85%] rounded-2xl px-4 py-2 text-sm shadow-sm",
+                                    m.role === "user"
+                                        ? "bg-primary text-primary-foreground ml-auto rounded-tr-none"
+                                        : "bg-muted border border-border mr-auto rounded-tl-none text-foreground"
+                                )}
+                            >
                                 {/* Handle Text Content */}
                                 {m.content.toString().startsWith("DATA_VIS:")
                                     ? null // Don't show text for data vis messages
@@ -236,7 +242,7 @@ export function QualityAgentChat() {
                             </div>
 
                             {m.role === 'user' && (
-                                <Avatar className="h-8 w-8 mt-1 lg:hidden">
+                                <Avatar className="h-8 w-8 mt-1">
                                     <AvatarFallback><User className="h-4 w-4" /></AvatarFallback>
                                 </Avatar>
                             )}
@@ -256,17 +262,27 @@ export function QualityAgentChat() {
                 </div>
             </ScrollArea>
 
-            <div className="p-4 border-t border-border bg-muted/10">
-                <form onSubmit={handleSubmit} className="flex gap-2">
+            <div className="p-4 border-t border-border bg-card">
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault()
+                        handleSubmit(e)
+                    }}
+                    className="relative flex items-center gap-2"
+                >
                     <Input
                         value={input}
-                        onChange={e => setInput(e.target.value)}
-                        placeholder="Ask about data quality issues, rules, or KPIs…"
-                        className="flex-1"
-                        disabled={isLoading}
+                        onChange={(e) => setInput(e.target.value)}
+                        placeholder="Ask about data quality issues…"
+                        className="pr-12 py-6 rounded-2xl bg-muted/10 border-border focus-visible:ring-primary h-12"
                     />
-                    <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
-                        <Send className="h-4 w-4" />
+                    <Button
+                        type="submit"
+                        size="icon"
+                        disabled={!input.trim() || isLoading}
+                        className="absolute right-1.5 h-9 w-9 rounded-xl bg-primary text-primary-foreground hover:scale-105 active:scale-95 transition-all shadow-md group"
+                    >
+                        <Send className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Button>
                 </form>
             </div>

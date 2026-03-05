@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Mic, MicOff, Square, CornerDownLeft, Pencil, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { detectIntent } from "@/lib/agents/jarvis-intents"
 import { useSpeechRecognition } from "../use-speech-recognition"
 import { useAudioVisualizer } from "../use-audio-visualizer"
 import { WaveformVisualizer } from "../waveform-visualizer"
@@ -32,14 +33,6 @@ const CDO_VOICE_SUGGESTIONS = [
 const SILENCE_TIMEOUT_MS = 1500 // 1.5 seconds of silence before auto-submit
 const MIN_TEXT_LENGTH = 3       // Minimum chars to trigger auto-submit
 
-function isGreeting(text: string): boolean {
-    const clean = text.trim().toLowerCase().replace(/[.,!?]/g, "")
-    const greetings = [
-        "hi jarvis", "hello jarvis", "hey jarvis", "jarvis",
-        "hi j.a.r.v.i.s", "hello j.a.r.v.i.s",
-    ]
-    return greetings.includes(clean)
-}
 
 export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
     const { submitDirective, isDirectiveLoading, isSpeaking } = useCDOTheater()
@@ -47,7 +40,12 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
     const [editedText, setEditedText] = useState("")
     const [silenceProgress, setSilenceProgress] = useState(0)
     const [statusMessage, setStatusMessage] = useState<string | null>(null)
-    const lastActivityRef = useRef<number>(Date.now())
+    const lastActivityRef = useRef<number>(0)
+
+    // Initialize lastActivityRef on mount
+    useEffect(() => {
+        lastActivityRef.current = Date.now()
+    }, [])
     const pendingRestartRef = useRef(false)
 
     const handleResult = useCallback((text: string) => {
@@ -112,17 +110,21 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         stopVisualizer()
         setSilenceProgress(0)
 
-        // 2. Check if it's a greeting
-        if (isGreeting(text)) {
+        // 2. Intent Detection
+        const result = detectIntent(text)
+
+        if (result.intent === "GREETING") {
             setStatusMessage("Greeting recognized")
-            // Submit to context (which will speak the response)
             await submitDirective(text)
-            // Schedule mic restart after speech finishes
-            pendingRestartRef.current = true
+
+            const timeout = setTimeout(() => {
+                pendingRestartRef.current = true
+            }, 500)
+
             resetTranscript()
             setEditedText("")
             setEditMode(false)
-            return
+            return () => clearTimeout(timeout)
         }
 
         // 3. It's a command — submit and let context handle the response
