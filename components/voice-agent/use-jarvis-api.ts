@@ -1,12 +1,12 @@
 import { useState, useCallback, useRef } from "react"
 import type { TheaterView } from "./voice-agent-context"
-import { MOCK_DAILY_BRIEFING } from "./context-router"
+import { MOCK_DAILY_BRIEFING, type BriefingCard } from "./context-router"
 
 export function useJarvisAPI() {
     const [isBriefingLoading, setIsBriefingLoading] = useState(false)
     const [isDirectiveLoading, setIsDirectiveLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const [cards, setCards] = useState<any[]>(MOCK_DAILY_BRIEFING)
+    const [cards, setCards] = useState<BriefingCard[]>(MOCK_DAILY_BRIEFING)
     const [summary, setSummary] = useState<string | null>("System initialized. Fetching latest real-time intelligence...")
     const [followUps, setFollowUps] = useState<string[]>([])
 

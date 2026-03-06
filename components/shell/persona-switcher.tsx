@@ -4,11 +4,9 @@ import { useState, useCallback } from "react"
 import { User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-context"
-import { useRouter } from "next/navigation"
 
 export function PersonaSwitcher({ className }: { className?: string }) {
     const { isAdmin, isOperationsLead, isCDO, setRole, user, logout, isLoading } = useAuth()
-    const router = useRouter()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     const toggleRole = useCallback(async (targetRole: "admin" | "business_user" | "operations_lead" | "cdo") => {
@@ -35,7 +33,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                 data-testid="role-switcher-trigger"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 disabled={isLoading}
-                className="flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
+                className="group flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
                 aria-expanded={isMenuOpen}
                 aria-haspopup="true"
             >

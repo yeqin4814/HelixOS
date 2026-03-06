@@ -1,21 +1,13 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useEffect, useState } from "react"
 import {
-    Cpu,
     Bell,
-    Search,
     Settings,
     Shield,
-    Zap,
-    Maximize2,
-    Command,
-    ExternalLink,
     Activity,
     Clock,
     LayoutDashboard,
-    Database,
     Binary,
     HandCoins
 } from "lucide-react"
@@ -36,13 +28,10 @@ type CDOTab = "HUD" | "GOVERNANCE" | "QUALITY" | "PARTNERSHIP"
 
 function HelixCommandHUDInner() {
     const { isOpen, openTheater, closeTheater, loading } = useCDOTheater()
-    const [mounted, setMounted] = useState(false)
-    const [currentTime, setCurrentTime] = useState<Date | null>(null)
+    const [currentTime, setCurrentTime] = useState(() => new Date())
     const [activeTab, setActiveTab] = useState<CDOTab>("HUD")
 
     useEffect(() => {
-        setMounted(true)
-        setCurrentTime(new Date())
         const timer = setInterval(() => setCurrentTime(new Date()), 1000)
         return () => clearInterval(timer)
     }, [])
@@ -52,14 +41,16 @@ function HelixCommandHUDInner() {
         const handleKeyDown = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key === "j") {
                 e.preventDefault()
-                isOpen ? closeTheater() : openTheater("briefing")
+                if (isOpen) {
+                    closeTheater()
+                } else {
+                    openTheater("briefing")
+                }
             }
         }
         window.addEventListener("keydown", handleKeyDown)
         return () => window.removeEventListener("keydown", handleKeyDown)
     }, [isOpen, openTheater, closeTheater])
-
-    if (!mounted) return null
 
     const renderLeftSidebar = () => {
         switch (activeTab) {
@@ -147,9 +138,12 @@ function HelixCommandHUDInner() {
                     <div className="flex items-center gap-8">
                         <div className="flex flex-col gap-1">
                             <div className="text-[9px] font-black uppercase tracking-widest text-slate-500">System Time</div>
-                            <div className="text-sm font-black text-slate-900 dark:text-white tabular-nums flex items-center gap-2">
+                            <div
+                                suppressHydrationWarning
+                                className="text-sm font-black text-slate-900 dark:text-white tabular-nums flex items-center gap-2"
+                            >
                                 <Clock className="h-3.5 w-3.5 text-teal-600 dark:text-teal-500" />
-                                {currentTime ? currentTime.toLocaleTimeString() : "--:--:--"}
+                                {currentTime.toLocaleTimeString()}
                             </div>
                         </div>
                         <div className="h-8 w-px bg-slate-200 dark:bg-white/5" />

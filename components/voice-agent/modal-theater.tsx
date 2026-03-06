@@ -2,18 +2,10 @@
 
 import { motion, AnimatePresence } from "framer-motion"
 import {
-    X, Mic, LayoutDashboard, Search,
-    AlertTriangle, TrendingUp, Lightbulb, ShieldAlert, CheckCircle2,
-    ChevronRight, ArrowLeft, Keyboard, Zap,
-    BarChart3, Shield, Activity, Store, Lock, Layers, BrainCircuit,
-    Volume2, VolumeX
+    X, Mic, LayoutDashboard, Keyboard, Zap, BrainCircuit, Volume2, VolumeX
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useCDOTheater, type TheaterView } from "./voice-agent-context"
-import {
-    PLATFORM_AGENTS, MOCK_DAILY_BRIEFING,
-    type BriefingCard, type PlatformAgent
-} from "./context-router"
 import { BriefingView } from "./modes/briefing-view"
 import { AgentDrillView } from "./modes/agent-drill-view"
 import { VoiceMode } from "./modes/voice-mode"
@@ -40,7 +32,7 @@ const VIEW_TABS: { id: TheaterView; label: string; icon: React.ElementType }[] =
 
 export function ModalTheater() {
     const {
-        isOpen, view, closeTheater, setView, activeAgentId,
+        isOpen, view, closeTheater, setView,
         toggleVoice, isVoiceEnabled, isSpeaking, loading,
         followUps, submitDirective
     } = useCDOTheater()

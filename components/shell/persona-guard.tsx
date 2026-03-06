@@ -2,7 +2,7 @@
 
 import React from "react"
 import { useAuth, type UserRole } from "@/components/auth-context"
-import { ShieldAlert, ArrowLeft, Home, LayoutDashboard, Activity, Store, Zap } from "lucide-react"
+import { ShieldAlert, Home, LayoutDashboard, Activity, Zap } from "lucide-react"
 import Link from "next/link"
 
 interface PersonaGuardProps {
@@ -86,7 +86,7 @@ const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, 
 }
 
 export function PersonaGuard({ children, requiredRole = "admin", blockOperationsLead = false }: PersonaGuardProps) {
-    const { isAdmin, isOperationsLead, isCDO, role, isLoading } = useAuth()
+    const { isOperationsLead, role, isLoading } = useAuth()
 
     if (isLoading) {
         return (

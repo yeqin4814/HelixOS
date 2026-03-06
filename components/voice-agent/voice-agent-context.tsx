@@ -1,9 +1,10 @@
 "use client"
 
-import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react"
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react"
 import { useJarvisAPI } from "./use-jarvis-api"
 import { useSpeechSynthesis } from "./use-speech-synthesis"
 import { detectIntent, getGreetingResponse } from "@/lib/agents/jarvis-intents"
+import type { BriefingCard } from "./context-router"
 
 /**
  * CDO Theater Context — manages the Modal Theater state
@@ -33,7 +34,7 @@ interface CDOTheaterState {
     isDirectiveLoading: boolean
     error: string | null
     /** The dynamic cards returned by JARVIS (LLM) */
-    cards: any[]
+    cards: BriefingCard[]
     /** One-line executive summary from JARVIS */
     summary: string | null
     /** Suggested next questions from JARVIS */
@@ -145,7 +146,7 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
         <CDOTheaterContext.Provider value={{
             isOpen, view, activeAgentId, loading, isDirectiveLoading, error, cards, summary, followUps,
             openTheater, closeTheater, setView, drillIntoAgent, fetchBriefing, submitDirective,
-            isSpeaking, isVoiceEnabled, toggleVoice: () => setIsVoiceEnabled(!isVoiceEnabled), stopSpeaking,
+            isSpeaking, isVoiceEnabled, toggleVoice: () => setIsVoiceEnabled((current) => !current), stopSpeaking,
             primeAudio
         }}>
             {children}

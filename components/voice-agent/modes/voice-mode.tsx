@@ -74,13 +74,6 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         }
     }, [isListening, stopVisualizer])
 
-    // Sync transcript → editedText when not in edit mode
-    useEffect(() => {
-        if (!editMode && transcript) {
-            setEditedText(transcript)
-        }
-    }, [transcript, editMode])
-
     // Auto-restart mic after JARVIS finishes speaking (for greeting flow)
     useEffect(() => {
         if (!isSpeaking && pendingRestartRef.current) {
@@ -160,14 +153,15 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
 
     // Silence detection for auto-submission (only while mic is ON)
     useEffect(() => {
-        if (!isListening || editMode || isDirectiveLoading || isSpeaking) {
-            setSilenceProgress(0)
-            return
-        }
-
         const currentText = (editedText || transcript || interimTranscript).trim()
-        if (!currentText || currentText.length < MIN_TEXT_LENGTH) {
-            setSilenceProgress(0)
+        const shouldTrackSilence =
+            isListening &&
+            !editMode &&
+            !isDirectiveLoading &&
+            !isSpeaking &&
+            currentText.length >= MIN_TEXT_LENGTH
+
+        if (!shouldTrackSilence) {
             return
         }
 
@@ -184,15 +178,21 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
             }
         }, 50)
 
-        return () => clearInterval(checkInterval)
+        return () => {
+            clearInterval(checkInterval)
+            setSilenceProgress(0)
+        }
     }, [isListening, editMode, isDirectiveLoading, isSpeaking, transcript, interimTranscript, editedText, handleSubmit])
 
     // Auto-start mic on mount if requested
     const hasAutoStarted = useRef(false)
     useEffect(() => {
         if (autoStart && !isListening && !isDirectiveLoading && !hasAutoStarted.current) {
-            hasAutoStarted.current = true
-            handleToggle()
+            const timer = setTimeout(() => {
+                hasAutoStarted.current = true
+                void handleToggle()
+            }, 0)
+            return () => clearTimeout(timer)
         }
     }, [autoStart, isListening, isDirectiveLoading, handleToggle])
 
@@ -356,7 +356,12 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                     >
                         <div className="flex items-center justify-center gap-2">
                             <button
-                                onClick={() => setEditMode(!editMode)}
+                                onClick={() => {
+                                    if (!editMode && !editedText.trim()) {
+                                        setEditedText(transcript)
+                                    }
+                                    setEditMode(!editMode)
+                                }}
                                 disabled={isDirectiveLoading}
                                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all disabled:opacity-50"
                             >
