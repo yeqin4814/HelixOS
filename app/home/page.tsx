@@ -68,7 +68,7 @@ export default function HomePage() {
             } else if (isOperationsLead) {
                 router.push("/triage-hub")
             } else if (isCDO) {
-                router.push("/CDO")
+                router.push("/cdo")
             }
         }
     }, [role, isAdmin, isOperationsLead, isCDO, isLoading, router])

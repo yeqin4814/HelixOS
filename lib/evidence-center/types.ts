@@ -90,6 +90,7 @@ export interface Patient {
 }
 
 export interface SyntheticDataset {
+    id: string;
     name: string;
     description: string;
     patientCount: number;

@@ -49,7 +49,7 @@ const PERSONA_CONFIG: Record<UserRole, {
     },
     cdo: {
         label: "Chief Data Officer",
-        homeHref: "/CDO",
+        homeHref: "/cdo",
         homeLabel: "Return to CDO Theater",
         homeIcon: Zap,
         secondaryHref: "/home",
@@ -115,24 +115,25 @@ export function PersonaGuard({ children, requiredRole = "admin", blockOperations
                     <ShieldAlert className="h-10 w-10" />
                 </div>
 
-                <h2 className="text-3xl font-heading font-bold tracking-tight text-foreground mb-2">
-                    Restricted Access
+                <h2 className="text-3xl font-heading font-black tracking-tight text-foreground mb-2">
+                    Persona Access Restricted
                 </h2>
-                <p className="max-w-md text-muted-foreground mb-8">
-                    The <strong>{zoneName}</strong> zone is not available to the <strong>{config.label}</strong> persona. Switch your role using the header menu to access this area.
+                <p className="max-w-md text-muted-foreground mb-8 text-sm font-medium leading-relaxed">
+                    The <span className="text-foreground font-black underline decoration-destructive/30 decoration-2 underline-offset-4">{zoneName}</span> zone is reserved for specific governance flows.
+                    As a <span className="text-primary font-black uppercase tracking-wider text-[10px] bg-primary/10 px-2 py-0.5 rounded ml-1">{config.label}</span>, you have been routed to the security perimeter.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                     <Link
                         href={config.homeHref}
-                        className="flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground font-medium shadow-sm hover:bg-primary/90 transition-all active:scale-95"
+                        className="flex items-center gap-2 px-8 py-3 rounded-2xl bg-primary text-primary-foreground font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-105 transition-all active:scale-95"
                     >
                         <HomeIcon className="h-4 w-4" />
                         {config.homeLabel}
                     </Link>
                     <Link
                         href={config.secondaryHref}
-                        className="flex items-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground font-medium hover:bg-accent transition-all active:scale-95"
+                        className="flex items-center gap-2 px-8 py-3 rounded-2xl border border-border bg-background text-foreground font-bold text-xs uppercase tracking-widest hover:bg-accent transition-all active:scale-95"
                     >
                         <Home className="h-4 w-4" />
                         {config.secondaryLabel}

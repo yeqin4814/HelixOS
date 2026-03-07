@@ -85,7 +85,7 @@ graph TD
 
 | Sub-Agent | Role | Key Capabilities |
 |-----------|------|------------------|
-| **The Watchman** | **Data Observability** | • **Freshness**: Monitors data arrival SLAs.<br>• **Volume**: Detects row count anomalies.<br>• **Schema**: Alerts on breaking schema changes. |
+| **The Watchman** | **Data Observability** | • **Freshness**: Monitors data arrival SLAs.<br>• **Volume**: Detects row count anomalies.<br>• **Unified DQ Integration**: Triggers and retrieves results from the Enterprise DQ API (Soda/GE). |
 | **The Auditor** | **Rules & Metrics** | • **Validation**: Runs deterministic SQL rules (e.g., `price > 0`).<br>• **Metrics**: Tracks custom KPIs over time.<br>• **Thresholding**: Dynamic confidence intervals for metric alerts. |
 | **The Investigator** | **ML Detection** | • **Anomaly Detection**: Unsupervised ML (Isolation Forest/XGBoost) on data samples.<br>• **Feature Eng**: Auto-encoding of data for model training.<br>• **Retraining**: Continuous learning from false positives. |
 | **The Diagnostician**| **Root Cause Analysis** | • **Explainability**: SHAP values for anomaly scores.<br>• **Segment Analysis**: Identifies "bad" data segments (e.g., `State=NY`).<br>• **Clustering**: Groups related alerts into incidents. |
@@ -108,7 +108,7 @@ graph TD
 | Sub-Agent | Role | Key Capabilities |
 |-----------|------|------------------|
 | **The Gatekeeper** | **Request Intake** | • **Validation**: Checks user role vs. asset classification.<br>• **Risk Scoring**: Calculates risk score for requests.<br>• **Auto-Approval**: Approves low-risk requests automatically. |
-| **The Provisioner**| **Granting** | • **JIT Access**: Grants temporary, time-bound access.<br>• **Sync**: Pushes permissions to Snowflake/Azure AD.<br>• **Bulk**: Handles team onboarding. |
+| **The Provisioner**| **Granting** | • **JIT Access**: Grants temporary, time-bound access.<br>• **Adapter Sync**: Pushes permissions via Snowflake and Databricks SQL adapters.<br>• **Cloud IAM**: Synchronizes with Azure AD and Okta. |
 | **The Reviewer** | **Certification** | • **Campaigns**: Generates access review campaigns.<br>• **Usage Analytics**: Flags dormant access for removal.<br>• **Delegation**: Routes reviews to owners. |
 | **The Access Auditor**| **Compliance** | • **Logging**: Immutable audit trails of all access capability.<br>• **SoD**: Detects Separation of Duties violations.<br>• **Reporting**: Generates SOX/HIPAA reports. |
 | **The Revoker** | **Termination** | • **Offboarding**: Revokes access on employee exit.<br>• **Expiration**: Enforces time-bound access limits.<br>• **Emergency**: Kill-switch for security incidents. |
@@ -132,7 +132,7 @@ graph TD
 | **The Ranker** | **Relevance** | • **Hybrid Search**: Keyword + Vector + Metadata ranking.<br>• **Freshness**: Boosts recent and high-quality assets. |
 | **The Recommender**| **Discovery** | • **Suggestions**: "Assets like this" or "Users also used".<br>• **Alerts**: Notifies on new relevant assets. |
 | **The Curator** | **Organization** | • **Tagging**: AI-driven classification and glossary mapping.<br>• **Descriptions**: Auto-generates READMEs. |
-| **The Federator** | **Connectivity** | • **Multi-Catalog**: Queries Alation/Collibra/Unity.<br>• **Normalization**: Unifies disparate metadata schemas. |
+| **The Federator** | **Connectivity** | • **Multi-Connector**: Native adapters for Collibra, Snowflake, and Unity Catalog.<br>• **Normalization**: Unifies disparate metadata schemas into EASL standards. |
 
 ### F. KPI Agent & Sub-Agents
 *Orchestrates metrics tracking and business value reporting.*

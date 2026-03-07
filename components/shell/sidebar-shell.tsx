@@ -15,7 +15,7 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
         return <div className="min-h-screen bg-background overflow-hidden">{children}</div>
     }
 
-    const isCDO = pathname === "/CDO"
+    const isCDO = pathname === "/cdo"
 
     if (isCDO) {
         return (

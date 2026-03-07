@@ -23,7 +23,7 @@ export function CDOCommandFAB() {
     const [showHint, setShowHint] = useState(false)
 
     // Hide FAB on CDO page (Orb is the entry point)
-    if (pathname === "/CDO") return null;
+    if (pathname === "/cdo") return null;
 
     // ⌘J keyboard shortcut
     useEffect(() => {

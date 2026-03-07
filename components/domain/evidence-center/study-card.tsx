@@ -1,6 +1,7 @@
-import { Clock, Activity, AlertCircle, ArrowRight } from "lucide-react"
+import { Clock, Activity, AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react"
+import { cn } from "@/lib/utils"
 
-type StudyStatus = "draft" | "active" | "review"
+type StudyStatus = "draft" | "active" | "review" | "completed"
 
 interface StudyCardProps {
     title: string
@@ -8,12 +9,15 @@ interface StudyCardProps {
     phase: string
     updated: string
     standards?: string[]
+    active?: boolean
+    onClick?: () => void
 }
 
 const statusConfig = {
     draft: { icon: Clock, color: "text-muted-foreground", bg: "bg-muted/30" },
     active: { icon: Activity, color: "text-emerald-600", bg: "bg-emerald-50" },
     review: { icon: AlertCircle, color: "text-amber-600", bg: "bg-amber-50" },
+    completed: { icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-100/50" },
 } as const
 
 export function StudyCard({
@@ -21,12 +25,23 @@ export function StudyCard({
     status,
     phase,
     updated,
-    standards
+    standards,
+    active,
+    onClick
 }: StudyCardProps) {
-    const { icon: StatusIcon, color, bg } = statusConfig[status]
+    const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.draft
+    const { icon: StatusIcon, color, bg } = config
 
     return (
-        <div className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-indigo-100 hover:shadow-lg transition-all cursor-pointer group shadow-sm">
+        <div
+            onClick={onClick}
+            className={cn(
+                "flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer group shadow-sm",
+                active
+                    ? "bg-indigo-50 border-indigo-200 ring-1 ring-indigo-200"
+                    : "bg-card border-border hover:border-indigo-100 hover:shadow-lg"
+            )}
+        >
             <div className={`h-10 w-10 rounded-lg ${bg} flex items-center justify-center border border-black/5`}>
                 <StatusIcon className={`h-5 w-5 ${color}`} />
             </div>

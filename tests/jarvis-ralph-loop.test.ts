@@ -23,7 +23,7 @@ test.describe('JARVIS Theater Ralph Loop', () => {
             localStorage.setItem('helix_session_unlocked', 'true');
         });
 
-        await page.goto('/CDO');
+        await page.goto('/cdo');
         await page.waitForLoadState('networkidle');
 
         // 2. Verify PersonaGuard authorized access to CDO Hub
@@ -86,12 +86,12 @@ test.describe('JARVIS Theater Ralph Loop', () => {
 
         // 1. Navigate to restricted CDO zone
         console.log("[TEST] Navigating to CDO Hub as Business User...");
-        await page.goto('/CDO', { waitUntil: 'domcontentloaded' });
+        await page.goto('/cdo', { waitUntil: 'domcontentloaded' });
 
         // 2. Verify at least ONE "Restricted Access" heading is visible
         // The CDO page has 3 PersonaGuard zones; we only need at least one to show the lockdown
         console.log("[TEST] Verifying access lockdown...");
-        const restrictedHeadings = page.locator('h2', { hasText: /Restricted Access/i });
+        const restrictedHeadings = page.locator('h2', { hasText: /Persona Access Restricted/i });
         // Use .first() to avoid strict mode errors with multiple matches
         await expect(restrictedHeadings.first()).toBeVisible({ timeout: 15000 });
 

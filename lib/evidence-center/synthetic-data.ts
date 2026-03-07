@@ -74,6 +74,7 @@ export function generateCohort(size: number): Patient[] {
  */
 export const SYNTHETIC_DATASETS: SyntheticDataset[] = [
     {
+        id: "oncology_rwd_10k",
         name: "Synthetic Oncology RWD (10k)",
         description: "Focuses on Multiple Myeloma and NSCLC patients with genomic biomarkers.",
         patientCount: 10000,
@@ -82,6 +83,7 @@ export const SYNTHETIC_DATASETS: SyntheticDataset[] = [
         standards: ["CDISC", "SDTM"]
     },
     {
+        id: "cardiometabolic_synthea",
         name: "Cardiometabolic Cohort (Synthea)",
         description: "General population dataset with T2D, Hypertension, and CKD comorbidities.",
         patientCount: 25000,
@@ -90,6 +92,7 @@ export const SYNTHETIC_DATASETS: SyntheticDataset[] = [
         standards: ["OMOP"]
     },
     {
+        id: "rare_disease_registry",
         name: "Rare Disease Registry Mock",
         description: "Sparse dataset for orphan drug simulation (Acromegaly, GPP).",
         patientCount: 500,
@@ -98,6 +101,7 @@ export const SYNTHETIC_DATASETS: SyntheticDataset[] = [
         standards: ["CDISC", "ADaM"]
     },
     {
+        id: "mitre_synthea_fhir",
         name: "MITRE Synthea RWE Bundle",
         description: "Real-world synthetic patient data from the MITRE Box repository. Fully relational with FHIR mapping.",
         patientCount: 100,

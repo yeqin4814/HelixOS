@@ -20,7 +20,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
         const pathMap = {
             admin: "/command-center",
             operations_lead: "/triage-hub",
-            cdo: "/CDO",
+            cdo: "/cdo",
             business_user: "/home"
         }
 
