@@ -58,8 +58,11 @@ class SemanticPlanner {
 
         // Phase 15: Heuristic Bypass for ultra-fast response
         // If the request is a standard marketplace query, skip the expensive LLM planning step
-        const isStandardQuery = request.toLowerCase().includes('data') ||
+        const isStandardQuery =
+            request.length < 200 ||
+            request.toLowerCase().includes('data') ||
             request.toLowerCase().includes('trials') ||
+            request.toLowerCase().includes('claims') ||
             request.toLowerCase().includes('oncology');
 
         if (isStandardQuery) {
@@ -137,8 +140,13 @@ class AgentDispatcher {
         });
 
         // Set a global cap on dispatch time
-        const timeoutPromise = new Promise(resolve => setTimeout(resolve, isStandard ? 3000 : 8000));
-        await Promise.race([Promise.allSettled(taskPromises), timeoutPromise]);
+        if (isStandard) {
+            await Promise.allSettled(taskPromises);
+        } else {
+            // Cut the 8000ms timeout down to 4000ms max for a brisker failover UX
+            const timeoutPromise = new Promise(resolve => setTimeout(resolve, 4000));
+            await Promise.race([Promise.allSettled(taskPromises), timeoutPromise]);
+        }
 
         // --- Phase 15.2: Background Mastra Trigger (Level 2 Reasoning) ---
         // Trigger the deep analysis workflow in the background without waiting
