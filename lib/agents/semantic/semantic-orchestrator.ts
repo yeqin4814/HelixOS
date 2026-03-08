@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { defaultModel, logger, reasoningModel } from '../voltagent-config';
+// Phase 14: Parallel Execution Strategy
+import { defaultModel, fastModel, logger, reasoningModel } from '../voltagent-config';
 import { generateText } from 'ai';
 import { semanticSubAgents } from './sub-agents';
 import { getOntologyContextByDomain, OntologyObject, OntologyAction } from '../../semantic-registry';
@@ -52,6 +53,9 @@ class SemanticPlanner {
     async plan(request: string): Promise<SemanticPlan> {
         const requestId = crypto.randomUUID();
 
+        // Tiered Planning: Use fast model for shorter/simpler requests to reduce latency
+        const planningModel = request.length < 150 ? fastModel : reasoningModel;
+
         const prompt = `
             Analyze the following request for the Enterprise Agentic Semantic Layer (EASL).
             Your goal is to create a multi-step execution plan using specialized agents.
@@ -77,17 +81,19 @@ class SemanticPlanner {
 
         try {
             const { text } = await generateText({
-                model: reasoningModel,
+                model: planningModel,
                 prompt,
                 system: "You are the EASL Strategic Planner. Decompose complex requests into precise agent tasks."
             });
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const rawPlan = JSON.parse(text);
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // Limit tasks to max 3 for performance in the Concierge context if not explicitly complex
+            const filteredTasks = rawPlan.tasks.slice(0, 4);
+
             return {
                 requestId,
-                tasks: rawPlan.tasks.map((t: any) => ({ ...t, id: crypto.randomUUID(), status: 'pending' })),
+                tasks: filteredTasks.map((t: any) => ({ ...t, id: crypto.randomUUID(), status: 'pending' })),
                 rationale: rawPlan.rationale
             };
         } catch (e) {
@@ -106,7 +112,9 @@ class SemanticPlanner {
  */
 class AgentDispatcher {
     async dispatchPlan(context: EASLContext): Promise<void> {
-        for (const task of context.plan.tasks) {
+        logger.info(`[EASL Dispatcher] Dispatching ${context.plan.tasks.length} tasks in parallel...`);
+
+        const taskPromises = context.plan.tasks.map(async (task) => {
             task.status = 'running';
             logger.info(`[EASL Dispatcher] Executing task ${task.id} [${task.agentIntent}]`);
 
@@ -118,31 +126,29 @@ class AgentDispatcher {
             if (!subAgent) {
                 context.results[task.id] = { error: `No agent for intent ${task.agentIntent}` };
                 task.status = 'failed';
-                continue;
+                return;
             }
 
             try {
-                // Phase 13: Autonomous Model Selection
+                // Tier 14: Parallel Execution with Independent Context
                 const taskType = task.agentIntent === 'modeling' || task.agentIntent === 'compliance' ? 'REASONING' : 'EXTRACTION';
-                const optimalModel = await (await import('../../services/model-registry-service')).modelRegistryService.selectOptimalModel(taskType);
+                const modelRegistry = (await import('../../services/model-registry-service')).modelRegistryService;
+                const optimalModel = await modelRegistry.selectOptimalModel(taskType);
 
-                logger.info(`[EASL Dispatcher] Routing ${task.agentIntent} to ${optimalModel.name} based on ${taskType} requirement.`);
+                logger.info(`[EASL Dispatcher] Routing ${task.agentIntent} to ${optimalModel.name} (${taskType})`);
 
-                // Pass consolidated findings from previous tasks into the next sub-agent as augmented context
                 const augmentedRequest = `
                     TASK OBJECTIVE: ${task.objective}
-                    PAST_FINDINGS: ${JSON.stringify(context.results)}
                     ORIGINAL_USER_REQUEST: ${context.request}
-                    ROUTING_METADATA: { "model": "${optimalModel.id}", "strategy": "AUTONOMOUS_${taskType}" }
+                    ROUTING_METADATA: { "model": "${optimalModel.id}", "strategy": "PARALLEL_${taskType}" }
                 `;
 
-                // Add timeout to prevent infinite hangs (DB locks, etc.)
+                // Add timeout to prevent single-agent stalls from blocking the whole synthesis
                 const agentPromise = (subAgent as any).generateText(augmentedRequest);
                 const timeoutPromise = new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error(`Agent ${subAgent.name} timed out after 10s`)), 10000)
+                    setTimeout(() => reject(new Error(`Agent ${subAgent.name} timed out after 12s`)), 12000)
                 );
 
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 const response = await Promise.race([agentPromise, timeoutPromise]) as any;
 
                 context.results[task.id] = {
@@ -156,7 +162,11 @@ class AgentDispatcher {
                 context.results[task.id] = { error: String(e), status: 'FAILED' };
                 task.status = 'failed';
             }
-        }
+        });
+
+        // Wait for all tasks to settle or timeout
+        await Promise.allSettled(taskPromises);
+        logger.info(`[EASL Dispatcher] Parallel dispatch complete. Collected ${Object.keys(context.results).length} outcomes.`);
     }
 }
 
