@@ -140,6 +140,54 @@ export const evidenceAgent = createSemanticSubAgent({
     }
 });
 
+// --- 8. Ontology Agent (Knowledge Graph Engineering) ---
+
+export const ontologyAgent = createSemanticSubAgent({
+    name: 'The Ontology Agent',
+    purpose: 'Manages the structural and relational integrity of the Helix OS Knowledge Graph.',
+    model: reasoningModel,
+    instructions: `You are the ontologist. Your goal is to map disparate data schemas into a unified, high-fidelity knowledge graph. 
+    - Use 'mapOntologySchema' to bridge legacy fields to gold-standard concepts.
+    - Focus on 'is-a' and 'part-of' relationships for complex medical hierarchies.`,
+    tools: {
+        mapOntologySchema: tools.mapOntologySchema,
+        getOMOPConceptMapping: standardsTools.getOMOPConceptMapping,
+        fetchEndorsedSchemas: tools.fetchEndorsedSchemas
+    }
+});
+
+// --- 9. Market Access Agent (Value Logic) ---
+
+export const marketAccessAgent = createSemanticSubAgent({
+    name: 'The Market Access Agent',
+    purpose: 'Synthesizes clinical evidence into commercial value propositions for payers and providers.',
+    model: defaultModel,
+    instructions: `You are the commercial strategist. You transform RWE and clinical metrics into actionable market access assets.
+    - Leverage 'derivePayerValueProp' for scorecard generation.
+    - Use 'assessFormularyImpact' to project data significance on drug placement.`,
+    tools: {
+        derivePayerValueProp: tools.derivePayerValueProp,
+        assessFormularyImpact: tools.assessFormularyImpact,
+        genPayerNarrative: tools.genPayerNarrative
+    }
+});
+
+// --- 10. Bridge Agent (Cross-Domain Orchestrator) ---
+
+export const bridgeAgent = createSemanticSubAgent({
+    name: 'The Bridge Agent',
+    purpose: 'Orchestrates complex requests that span multiple semantic domains (e.g. Clinical + Commercial + Manufacturing).',
+    model: reasoningModel,
+    instructions: `You are the domain orchestrator. Your goal is to simplify cross-domain complexity.
+    - Synthesize multi-agent outputs into a coherent strategic response.
+    - Identify logic contradictions between domain-specific agents.`,
+    tools: {
+        retrieveEpisodicContext: tools.retrieveEpisodicContext,
+        commitSharedFact: tools.commitSharedFact,
+        queryAgentMemory: tools.queryAgentMemory
+    }
+});
+
 export const semanticSubAgents = [
     modelingAgent,
     contextAgent,
@@ -147,5 +195,8 @@ export const semanticSubAgents = [
     retrievalAgent,
     complianceAgent,
     metadataAgent,
-    evidenceAgent
+    evidenceAgent,
+    ontologyAgent,
+    marketAccessAgent,
+    bridgeAgent
 ];

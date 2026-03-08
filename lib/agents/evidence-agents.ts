@@ -2,6 +2,7 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { defaultModel, fastModel, reasoningModel, logger } from './voltagent-config';
 import { createSemanticSubAgent } from './semantic-agent-base';
+import * as semanticTools from './semantic/tools';
 
 // =============================================================================
 // Study Design Tools
@@ -102,6 +103,48 @@ Your goal is to provide the user with a "Multi-Path Scenario" analysis for final
     promptStrategy: 'qwen',
 });
 
+// Sub-Agent: The Feasibility Analyst (SPIFD Expert)
+export const feasibilityAnalyst = createSemanticSubAgent({
+    name: 'The Feasibility Analyst',
+    purpose: 'Evaluating data source quality and cohort density using the SPIFD framework',
+    instructions: `You are the Feasibility Analyst. 
+Your goal is to ensure data sources are "Fit-for-Purpose" (FfP).
+1. Use 'evaluateFfP' to score data sources against study requirements.
+2. Verify cohort density and longitudinality.
+3. Flag sources with insufficient follow-up or missing critical biomarkers.`,
+    model: defaultModel,
+    tools: { evaluateFfP: semanticTools.evaluateFfP, hybridRetrieval: semanticTools.hybridRetrieval },
+    promptStrategy: 'qwen',
+});
+
+// Sub-Agent: The Medical Writer (Narrative Specialist)
+export const medicalWriter = createSemanticSubAgent({
+    name: 'The Medical Writer',
+    purpose: 'Generating regulatory-grade clinical narratives and study reports',
+    instructions: `You are the Medical Writer. 
+Your role is to transform clinical results into flowing, structured narratives.
+1. Use 'genClinicalNarrative' to produce CSR sections.
+2. Ensure consistent medical terminology and tone.
+3. Synthesize complex statistical outcomes into readable summaries.`,
+    model: fastModel,
+    tools: { genClinicalNarrative: semanticTools.genClinicalNarrative },
+    promptStrategy: 'qwen',
+});
+
+// Sub-Agent: The Integrity Auditor (Part 11 Lead)
+export const integrityAuditor = createSemanticSubAgent({
+    name: 'The Integrity Auditor',
+    purpose: 'Enforcing Part 11 compliance and immutable audit trails for clinical artifacts',
+    instructions: `You are the Integrity Auditor.
+Your mission is to maintain the regulatory chain of custody.
+1. Use 'auditTrialIntegrity' to verify artifact checksums and history.
+2. Ensure every agent action is logged via 'auditAgentAction'.
+3. Maintain zero-trust verification of clinical evidence.`,
+    model: reasoningModel,
+    tools: { auditTrialIntegrity: semanticTools.auditTrialIntegrity, auditAgentAction: semanticTools.auditAgentAction },
+    promptStrategy: 'qwen',
+});
+
 import { causalInferenceAgent } from './analytics/causal-inference';
 import { dataAnalyticsAgent } from './data/synthetic-engine';
 import { regulatoryReportingAgent } from './reporting/regulatory-agent';
@@ -119,4 +162,7 @@ export const evidenceAgents = {
     'data-agent': dataAnalyticsAgent,
     'reporting-agent': regulatoryReportingAgent,
     'governance-agent': governanceScoringAgent,
+    'feasibility-analyst': feasibilityAnalyst,
+    'medical-writer': medicalWriter,
+    'integrity-auditor': integrityAuditor,
 };
