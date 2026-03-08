@@ -14,7 +14,12 @@ interface PreviewPlaygroundProps {
 }
 
 export function PreviewPlayground({ assetName, onBack, onStartNegotiation, className }: PreviewPlaygroundProps) {
+    const [messages, setMessages] = useState([
+        { role: "analyst", content: `Hello! I'm the **In-Situ Analyst**. I've spun up a temporary sandbox for **${assetName}**. What would you like to know about this data?` }
+    ])
+    const [inputValue, setInputValue] = useState("")
     const [showViz, setShowViz] = useState(false)
+
 
     const handleSendMessage = () => {
         if (!inputValue) return
