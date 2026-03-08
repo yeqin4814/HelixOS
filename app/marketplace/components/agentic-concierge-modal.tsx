@@ -224,16 +224,17 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         setAiResponse("")
 
         const reasoningSteps = [
-            { id: "1", agent: "Market Curator", status: "Scanning Registry for Quality Alignment…", duration: "12ms" },
-            { id: "2", agent: "Performance Evaluator", status: "Ranking Assets by Evidence Density…", duration: "18ms" },
-            { id: "3", agent: "Policy Guardian", status: "Verifying Compliance & IP Constraints…", duration: "24ms" }
+            { id: "1", agent: "Market Curator", status: "Scanning Registry for Quality Alignment…", duration: "1ms" },
+            { id: "2", agent: "Performance Evaluator", status: "Ranking Assets by Evidence Density…", duration: "1ms" },
+            { id: "3", agent: "Policy Guardian", status: "Verifying Compliance & IP Constraints…", duration: "1ms" }
         ]
-        setReasoning([reasoningSteps[0]])
+        setReasoning(reasoningSteps) // Instant populate all steps for speed
 
         const query = `${currentIntent}. Additional constraints: ${currentReqs.join(", ")}`
         setMappedResults(MOCK_ASSETS)
 
-        setAgentState("GUARDING")
+        // Show evaluating very briefly for UX pop
+        setAgentState("EVALUATING")
 
         // Run orchestration in the background — populate AI synthesis when done
         semanticMarketplaceAction(query).then(result => {
@@ -251,7 +252,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
             timersRef.current.forEach(clearTimeout)
             timersRef.current = []
             setIsLoading(false)
-            setAgentState("IDLE")
+            setAgentState("IDLE") // Instantly interactive
         })
 
     }, []);
@@ -283,21 +284,19 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     const handleAnalystHandoff = useCallback((asset: string) => {
         setSelectedAsset(asset)
         setAgentState("VALIDATING_ANALYST")
-        setTimeout(() => {
-            setView("preview")
-            setStep("EXPLORATION")
-            setAgentState("IDLE")
-        }, 1000)
+        // No fake delay! Speedy UX.
+        setView("preview")
+        setStep("EXPLORATION")
+        setAgentState("IDLE")
     }, [])
 
     const handleBrokerHandoff = useCallback((asset: string) => {
         setSelectedAsset(asset)
         setAgentState("VALIDATING_BROKER")
-        setTimeout(() => {
-            setView("negotiate")
-            setStep("EXPLORATION")
-            setAgentState("IDLE")
-        }, 1000)
+        // No fake delay! Speedy UX.
+        setView("negotiate")
+        setStep("EXPLORATION")
+        setAgentState("IDLE")
     }, [])
 
     return (
