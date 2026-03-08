@@ -1,0 +1,465 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e3]:
+    - complementary [ref=e4]:
+      - generic [ref=e6]:
+        - img "ZS" [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: HELIX OS
+          - generic [ref=e11]: Unified Data AI Platform
+      - navigation [ref=e12]:
+        - link "Home" [ref=e13] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e14]
+          - generic [ref=e17]: Home
+        - link "Marketplace" [ref=e18] [cursor=pointer]:
+          - /url: /marketplace
+          - img [ref=e19]
+          - generic [ref=e23]: Marketplace
+        - link "Evidence Center" [ref=e25] [cursor=pointer]:
+          - /url: /evidence-center
+          - img [ref=e26]
+          - generic [ref=e28]: Evidence Center
+        - link "Insights Center" [ref=e29] [cursor=pointer]:
+          - /url: /insights
+          - img [ref=e30]
+          - generic [ref=e33]: Insights Center
+        - link "AI Model Registry" [ref=e34] [cursor=pointer]:
+          - /url: /ai-model-registry
+          - img [ref=e35]
+          - generic [ref=e47]: AI Model Registry
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - img [ref=e51]
+          - generic [ref=e55]:
+            - generic [ref=e56]: Commercial Lead
+            - generic [ref=e57]: Business
+          - button "Sign out" [ref=e58]:
+            - img [ref=e59]
+        - generic [ref=e62]:
+          - generic [ref=e63]: Helix OS
+          - generic [ref=e64]: v0.9.8
+      - button "Collapse sidebar" [ref=e65]:
+        - img [ref=e66]
+    - generic [ref=e68]:
+      - banner [ref=e69]:
+        - generic [ref=e70]:
+          - img [ref=e71]
+          - textbox "Global Search" [ref=e74]:
+            - /placeholder: Search…
+        - generic [ref=e75]:
+          - button "Toggle Theme" [ref=e76]:
+            - img [ref=e78]
+          - button "View notifications" [ref=e84]:
+            - img [ref=e85]
+          - button "Business demo" [ref=e90]:
+            - generic [ref=e91]:
+              - generic [ref=e92]: Business
+              - generic [ref=e93]: demo
+            - img [ref=e95]
+            - img [ref=e98]
+      - main [ref=e100]:
+        - generic [ref=e101]:
+          - generic [ref=e103]:
+            - navigation [ref=e104]:
+              - link "Home" [ref=e105] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Vendors" [ref=e106] [cursor=pointer]:
+                - /url: /marketplace/vendors
+              - link "Datasets" [ref=e107] [cursor=pointer]:
+                - /url: /marketplace/datasets
+              - link "Products" [ref=e108] [cursor=pointer]:
+                - /url: /marketplace/products
+              - link "Use Cases" [ref=e109] [cursor=pointer]:
+                - /url: /marketplace/use-cases
+              - link "Data Comparison" [ref=e110] [cursor=pointer]:
+                - /url: /marketplace/compare
+            - button "Cart" [ref=e112]:
+              - img
+              - text: Cart
+          - generic [ref=e114]:
+            - dialog "Concierge" [ref=e115]:
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - generic [ref=e119]:
+                    - img [ref=e121]
+                    - generic [ref=e124]:
+                      - generic [ref=e125]: Marketplace
+                      - heading "Concierge" [level=2] [ref=e126]
+                  - generic [ref=e127]:
+                    - generic [ref=e128]:
+                      - generic [ref=e129]:
+                        - heading "Business/Research Objective" [level=3] [ref=e130]
+                        - paragraph [ref=e131]: "\"I need oncology data for EU trials\""
+                        - button "← Refine Original Statement" [ref=e132]
+                      - generic [ref=e133]:
+                        - heading "Defined Requirements" [level=3] [ref=e134]
+                        - generic [ref=e135]:
+                          - paragraph [ref=e136]: Specify constraints to refine fit.
+                          - generic [ref=e137]:
+                            - textbox "Add requirement…" [ref=e138]
+                            - button "Add constraint" [disabled] [ref=e139]:
+                              - img [ref=e140]
+                    - generic [ref=e143]:
+                      - paragraph [ref=e144]: Semantic Reasoning Trace
+                      - generic [ref=e147]:
+                        - generic [ref=e148]:
+                          - img [ref=e150]
+                          - generic [ref=e152]:
+                            - generic [ref=e153]: Market Curator
+                            - generic [ref=e154]: Scanning Registry for Quality Alignment…
+                        - img [ref=e155]
+                  - generic [ref=e158]:
+                    - generic [ref=e161]:
+                      - generic [ref=e162]: Curator
+                      - generic [ref=e163]: Id. Catalog
+                    - generic [ref=e166]:
+                      - generic [ref=e167]: Analyst
+                      - generic [ref=e168]: Wait
+                    - generic [ref=e171]:
+                      - generic [ref=e172]: Broker
+                      - generic [ref=e173]: Standby
+                - generic [ref=e174]:
+                  - generic [ref=e175]:
+                    - generic [ref=e178]: Applying Data Policies…
+                    - button "Close modal" [ref=e179]:
+                      - img [ref=e180]
+                  - generic [ref=e188]:
+                    - generic [ref=e189]:
+                      - generic [ref=e190]:
+                        - generic [ref=e191]:
+                          - generic [ref=e192]: Matches
+                          - img [ref=e193]
+                        - generic [ref=e195]: Calibrating fit…
+                      - generic [ref=e196]:
+                        - img [ref=e197]
+                        - text: REAL-TIME FEED ACTIVE
+                    - generic [ref=e199]:
+                      - generic [ref=e201]:
+                        - img [ref=e204]
+                        - generic [ref=e207]:
+                          - generic [ref=e208]: Active Verification
+                          - generic [ref=e209]: Running Policy Simulation…
+                      - generic [ref=e210]:
+                        - generic [ref=e211]:
+                          - generic:
+                            - img
+                          - generic [ref=e212]:
+                            - generic [ref=e213]:
+                              - img [ref=e215]
+                              - generic [ref=e218]:
+                                - heading "Oncology EHR Gold v3" [level=4] [ref=e219]
+                                - paragraph [ref=e220]: Certified Data Product • Global
+                            - generic [ref=e221]: 98%
+                          - paragraph [ref=e222]: High-fidelity longitudinal records for oncology patients with mutation data.
+                          - generic [ref=e223]:
+                            - generic [ref=e224]:
+                              - img [ref=e225]
+                              - generic [ref=e228]: Pharma Quality Excellence (GxP)
+                            - generic [ref=e229]:
+                              - generic [ref=e231]:
+                                - generic [ref=e232]: Volume
+                                - generic [ref=e233]: 95%
+                              - generic [ref=e237]:
+                                - generic [ref=e238]: Reliability
+                                - generic [ref=e239]: 99%
+                              - generic [ref=e243]:
+                                - generic [ref=e244]: Usability
+                                - generic [ref=e245]: 98%
+                              - generic [ref=e249]:
+                                - generic [ref=e250]: Compliance
+                                - generic [ref=e251]: 100%
+                          - generic [ref=e254]:
+                            - button "Processing…" [disabled] [ref=e255]:
+                              - img [ref=e256]
+                              - text: Processing…
+                            - button "Standby…" [disabled] [ref=e258]:
+                              - generic [ref=e259]:
+                                - img [ref=e260]
+                                - text: Standby…
+                        - generic [ref=e264]:
+                          - generic:
+                            - img
+                          - generic [ref=e265]:
+                            - generic [ref=e266]:
+                              - img [ref=e268]
+                              - generic [ref=e271]:
+                                - heading "Claims Analysis - Global" [level=4] [ref=e272]
+                                - paragraph [ref=e273]: Certified Data Product • Global
+                            - generic [ref=e274]: 94%
+                          - paragraph [ref=e275]: Anonymized global claims data mapped to standard ontologies.
+                          - generic [ref=e276]:
+                            - generic [ref=e277]:
+                              - img [ref=e278]
+                              - generic [ref=e281]: Pharma Quality Excellence (GxP)
+                            - generic [ref=e282]:
+                              - generic [ref=e284]:
+                                - generic [ref=e285]: Volume
+                                - generic [ref=e286]: 92%
+                              - generic [ref=e290]:
+                                - generic [ref=e291]: Reliability
+                                - generic [ref=e292]: 94%
+                              - generic [ref=e296]:
+                                - generic [ref=e297]: Usability
+                                - generic [ref=e298]: 96%
+                              - generic [ref=e302]:
+                                - generic [ref=e303]: Compliance
+                                - generic [ref=e304]: 98%
+                          - generic [ref=e307]:
+                            - button "Processing…" [disabled] [ref=e308]:
+                              - img [ref=e309]
+                              - text: Processing…
+                            - button "Standby…" [disabled] [ref=e311]:
+                              - generic [ref=e312]:
+                                - img [ref=e313]
+                                - text: Standby…
+                        - generic [ref=e317]:
+                          - generic:
+                            - img
+                          - generic [ref=e318]:
+                            - generic [ref=e319]:
+                              - img [ref=e321]
+                              - generic [ref=e324]:
+                                - heading "Clinical Trial Recruitment Master" [level=4] [ref=e325]
+                                - paragraph [ref=e326]: Certified Data Product • US/EU
+                            - generic [ref=e327]: 91%
+                          - paragraph [ref=e328]: Recruitment benchmarks and site performance metrics for phase III trials.
+                          - generic [ref=e329]:
+                            - generic [ref=e330]:
+                              - img [ref=e331]
+                              - generic [ref=e334]: Pharma Quality Excellence (GxP)
+                            - generic [ref=e335]:
+                              - generic [ref=e337]:
+                                - generic [ref=e338]: Volume
+                                - generic [ref=e339]: 88%
+                              - generic [ref=e343]:
+                                - generic [ref=e344]: Reliability
+                                - generic [ref=e345]: 91%
+                              - generic [ref=e349]:
+                                - generic [ref=e350]: Usability
+                                - generic [ref=e351]: 93%
+                              - generic [ref=e355]:
+                                - generic [ref=e356]: Compliance
+                                - generic [ref=e357]: 100%
+                          - generic [ref=e360]:
+                            - button "Processing…" [disabled] [ref=e361]:
+                              - img [ref=e362]
+                              - text: Processing…
+                            - button "Standby…" [disabled] [ref=e364]:
+                              - generic [ref=e365]:
+                                - img [ref=e366]
+                                - text: Standby…
+                        - generic [ref=e370]:
+                          - generic:
+                            - img
+                          - generic [ref=e371]:
+                            - generic [ref=e372]:
+                              - img [ref=e374]
+                              - generic [ref=e377]:
+                                - heading "Symphony APLD - Specialty Pharma" [level=4] [ref=e378]
+                                - paragraph [ref=e379]: Market Asset • US
+                            - generic [ref=e380]: 85%
+                          - paragraph [ref=e381]: Anonymized patient-level data for specialty therapeutics across US markets.
+                          - generic [ref=e382]:
+                            - generic [ref=e383]:
+                              - img [ref=e384]
+                              - generic [ref=e387]: Pharma Quality Excellence (GxP)
+                            - generic [ref=e388]:
+                              - generic [ref=e390]:
+                                - generic [ref=e391]: Volume
+                                - generic [ref=e392]: 97%
+                              - generic [ref=e396]:
+                                - generic [ref=e397]: Reliability
+                                - generic [ref=e398]: 96%
+                              - generic [ref=e402]:
+                                - generic [ref=e403]: Usability
+                                - generic [ref=e404]: 95%
+                              - generic [ref=e408]:
+                                - generic [ref=e409]: Compliance
+                                - generic [ref=e410]: 98%
+                          - generic [ref=e413]:
+                            - button "Processing…" [disabled] [ref=e414]:
+                              - img [ref=e415]
+                              - text: Processing…
+                            - button "Standby…" [disabled] [ref=e417]:
+                              - generic [ref=e418]:
+                                - img [ref=e419]
+                                - text: Standby…
+            - generic [ref=e424]:
+              - img [ref=e426]
+              - generic [ref=e430]:
+                - heading "Data Marketplace" [level=1] [ref=e431]
+                - paragraph [ref=e432]: Discover, analyze, and provision elite data assets across the enterprise.
+            - generic [ref=e436]:
+              - generic [ref=e438]:
+                - img [ref=e439]
+                - textbox "Search the Enterprise Data Catalog" [ref=e442]:
+                  - /placeholder: Search the Enterprise Data Catalog…
+                - generic [ref=e443]:
+                  - generic:
+                    - generic: ⌘
+                    - text: K
+              - generic [ref=e444] [cursor=pointer]:
+                - img [ref=e446]
+                - generic [ref=e448]:
+                  - generic [ref=e449]: Concierge
+                  - generic [ref=e450]: Active Support
+            - generic [ref=e451]:
+              - heading "Library Topics" [level=2] [ref=e453]
+              - generic [ref=e455]:
+                - link "Vendors 42 Resources" [ref=e456] [cursor=pointer]:
+                  - /url: /marketplace/vendors
+                  - generic [ref=e457]:
+                    - img [ref=e460]
+                    - generic [ref=e464]:
+                      - heading "Vendors" [level=3] [ref=e465]
+                      - paragraph [ref=e466]: 42 Resources
+                - link "Datasets 156 Resources" [ref=e467] [cursor=pointer]:
+                  - /url: /marketplace/datasets
+                  - generic [ref=e468]:
+                    - img [ref=e471]
+                    - generic [ref=e474]:
+                      - heading "Datasets" [level=3] [ref=e475]
+                      - paragraph [ref=e476]: 156 Resources
+                - link "Products 24 Resources" [ref=e477] [cursor=pointer]:
+                  - /url: /marketplace/products
+                  - generic [ref=e478]:
+                    - img [ref=e481]
+                    - generic [ref=e483]:
+                      - heading "Products" [level=3] [ref=e484]
+                      - paragraph [ref=e485]: 24 Resources
+                - link "Use Cases 89 Resources" [ref=e486] [cursor=pointer]:
+                  - /url: /marketplace/use-cases
+                  - generic [ref=e487]:
+                    - img [ref=e490]
+                    - generic [ref=e495]:
+                      - heading "Use Cases" [level=3] [ref=e496]
+                      - paragraph [ref=e497]: 89 Resources
+                - link "Compare 12 Resources" [ref=e498] [cursor=pointer]:
+                  - /url: /marketplace/compare
+                  - generic [ref=e499]:
+                    - img [ref=e502]
+                    - generic [ref=e506]:
+                      - heading "Compare" [level=3] [ref=e507]
+                      - paragraph [ref=e508]: 12 Resources
+            - generic [ref=e509]:
+              - generic [ref=e510]:
+                - generic [ref=e511]:
+                  - img [ref=e513]
+                  - heading "Recommended" [level=3] [ref=e515]
+                - generic [ref=e516]:
+                  - generic [ref=e517] [cursor=pointer]:
+                    - img [ref=e519]
+                    - generic [ref=e521]:
+                      - paragraph [ref=e522]: American Hospital Association (AHA)
+                      - paragraph [ref=e523]: Vendor
+                  - generic [ref=e524] [cursor=pointer]:
+                    - img [ref=e526]
+                    - generic [ref=e528]:
+                      - paragraph [ref=e529]: Amplify Health
+                      - paragraph [ref=e530]: Vendor
+                  - generic [ref=e531] [cursor=pointer]:
+                    - img [ref=e533]
+                    - generic [ref=e535]:
+                      - paragraph [ref=e536]: AHA Annual Survey Database
+                      - paragraph [ref=e537]: Offering
+                  - generic [ref=e538] [cursor=pointer]:
+                    - img [ref=e540]
+                    - generic [ref=e542]:
+                      - paragraph [ref=e543]: AMA Physician Masterfile
+                      - paragraph [ref=e544]: Asset
+                - button "Explore Directory →" [ref=e546]
+              - generic [ref=e547]:
+                - generic [ref=e548]:
+                  - img [ref=e550]
+                  - heading "Popular" [level=3] [ref=e552]
+                - generic [ref=e553]:
+                  - generic [ref=e554] [cursor=pointer]:
+                    - img [ref=e556]
+                    - generic [ref=e558]:
+                      - paragraph [ref=e559]: AHA Annual Survey Database
+                      - paragraph [ref=e560]: Offering
+                  - generic [ref=e561] [cursor=pointer]:
+                    - img [ref=e563]
+                    - generic [ref=e565]:
+                      - paragraph [ref=e566]: DDD Commercial Insights
+                      - paragraph [ref=e567]: Offering
+                  - generic [ref=e568] [cursor=pointer]:
+                    - img [ref=e570]
+                    - generic [ref=e572]:
+                      - paragraph [ref=e573]: IDV Claims Data
+                      - paragraph [ref=e574]: Offering
+                  - generic [ref=e575] [cursor=pointer]:
+                    - img [ref=e577]
+                    - generic [ref=e579]:
+                      - paragraph [ref=e580]: AMA Physician Masterfile
+                      - paragraph [ref=e581]: Offering
+                - button "Explore Directory →" [ref=e583]
+              - generic [ref=e584]:
+                - generic [ref=e585]:
+                  - img [ref=e587]
+                  - heading "Recent" [level=3] [ref=e590]
+                - generic [ref=e591]:
+                  - generic [ref=e592] [cursor=pointer]:
+                    - img [ref=e594]
+                    - generic [ref=e596]:
+                      - paragraph [ref=e597]: DDD Weekly Feed
+                      - paragraph [ref=e598]: Dataset
+                  - generic [ref=e599] [cursor=pointer]:
+                    - img [ref=e601]
+                    - generic [ref=e603]:
+                      - paragraph [ref=e604]: Symphony APLD
+                      - paragraph [ref=e605]: Dataset
+                  - generic [ref=e606] [cursor=pointer]:
+                    - img [ref=e608]
+                    - generic [ref=e610]:
+                      - paragraph [ref=e611]: AHA IT Healthcare Database
+                      - paragraph [ref=e612]: Dataset
+                  - generic [ref=e613] [cursor=pointer]:
+                    - img [ref=e615]
+                    - generic [ref=e617]:
+                      - paragraph [ref=e618]: AMA Physician Masterfile
+                      - paragraph [ref=e619]: Dataset
+                - button "Explore Directory →" [ref=e621]
+              - generic [ref=e622]:
+                - generic [ref=e623]:
+                  - img [ref=e625]
+                  - heading "Favorites" [level=3] [ref=e630]
+                - generic [ref=e631]:
+                  - generic [ref=e632] [cursor=pointer]:
+                    - img [ref=e634]
+                    - generic [ref=e636]:
+                      - paragraph [ref=e637]: Patient segmentation for Brand X
+                      - paragraph [ref=e638]: Marketing
+                  - generic [ref=e639] [cursor=pointer]:
+                    - img [ref=e641]
+                    - generic [ref=e643]:
+                      - paragraph [ref=e644]: Oncology Site Selection
+                      - paragraph [ref=e645]: R&D
+                  - generic [ref=e646] [cursor=pointer]:
+                    - img [ref=e648]
+                    - generic [ref=e650]:
+                      - paragraph [ref=e651]: HCP Targeting Analysis
+                      - paragraph [ref=e652]: Commercial
+                  - generic [ref=e653] [cursor=pointer]:
+                    - img [ref=e655]
+                    - generic [ref=e657]:
+                      - paragraph [ref=e658]: Territory Alignment
+                      - paragraph [ref=e659]: Sales
+                - button "Explore Directory →" [ref=e661]
+            - generic [ref=e662]:
+              - heading "Data Connectivity" [level=2] [ref=e664]
+              - generic [ref=e666]:
+                - img "Snowflake" [ref=e668]
+                - generic [ref=e669]:
+                  - heading "Snowflake Data Connector" [level=3] [ref=e670]
+                  - paragraph [ref=e671]: Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
+                - link "Connect Snowflake" [ref=e672] [cursor=pointer]:
+                  - /url: /marketplace/connectors/snowflake
+                  - button "Connect Snowflake" [ref=e673]:
+                    - img
+                    - text: Connect Snowflake
+```
