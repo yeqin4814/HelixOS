@@ -65,7 +65,7 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 ├────────┴───────────────┴───────────────┴───────────────┴───────────────┴──────────┤
 │                ENTERPRISE AGENTIC SEMANTIC LAYER (EASL)                           │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
-│  │  Modeling   │ │   Context   │ │   Memory    │ │  Retrieval  │ │ Compliance  │  │
+│  │  Modeling   │ │   Context   │ │   Memory    │ │  Retrieval  │ │  Ontology   │  │
 │  │   Agent     │ │    Agent    │ │    Agent    │ │    Agent    │ │   Agent     │  │
 │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘  │
 └───────────────────────────────────────────────────────────────────────────────────┘
@@ -76,12 +76,13 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 | Agent | Domain | Sub-Agents | Primary Responsibility |
 |-------|--------|------------|------------------------|
 | **Policy Agent** | Governance | Sentinel, Codifier, Enforcer, Arbiter, Steward | Policy lifecycle, compliance, and enforcement automation |
+| **Evidence Agent** | Clinical Rigor | Researcher, Scenario Architect, Feasibility Analyst, Medical Writer, Integrity Auditor | Regulatory-grade RWE study design (TTE), CSR generation, and audit trails |
 | **Quality Agent** | Data Quality | Watchman, Auditor, Investigator, Diagnostician, Governor | Data observability, validation, anomaly detection, and remediation |
 | **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer, Auditor, Revoker | Identity management, access requests, and permission lifecycle |
 | **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
 | **Brokerage Agent**| Discovery & Fulfillment | Shopper, Broker, Analyst, Guardian, Curator | Asset recommendation, automated negotiation, in-situ value gen, and protective oversight |
 | **Insights Agent**| Self-Service | Concierge, Simulator, Artist, Storyteller | Business intent mapping, scenario simulation, viz, and reporting |
-| **Semantic Agent (EASL)**| Infrastructure | Modeling, Context, Memory, Retrieval, Compliance | Cognitive substrate, knowledge engineering, and regulatory memory |
+| **Semantic Agent**| Infrastructure | Modeling, Context, Memory, Retrieval, Metadata, Ontology | **Lead Agent**: Cognitive substrate, knowledge engineering, and regulatory memory |
 
 ---
 
@@ -415,6 +416,8 @@ The Agentic Marketplace is an advanced, autonomous environment designed for high
 2. **Shopper Alignment**: Agent identifies matching assets and gaps.
 3. **Analyst Validation**: User interacts with a "Safe Preview" of the data to verify utility.
 4. **Broker Negotiation**: Agent automatically clears the request against governance policies and provisions access.
+5. **Interactive Reveal Logic**: To maintain focus, visualization elements in the Analyst Sandbox are hidden by default and only descend upon explicit user request (e.g., "show me the visual"), ensuring a clean, text-first verification flow.
+6. **Heuristic UX Bypass**: For standard queries, the orchestrator triggers an ultra-fast (<50ms) planning bypass, providing immediate candidate results while a **Mastra Deep Analysis Workflow** runs background simulations for a comprehensive "Level 2" response.
 
 #### 3. Screen Requirements & Component Design
 

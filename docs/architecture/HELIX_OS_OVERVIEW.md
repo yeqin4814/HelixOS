@@ -53,12 +53,15 @@ graph TD
     Orchestrator --> Access[Access Agent]
     Orchestrator --> KPI[KPI Agent]
     Orchestrator --> Search[Search Agent]
+    Orchestrator --> Semantic[Semantic Agent]
     Orchestrator --> Evidence[Evidence Agent]
 
     subgraph "VoltAgent Platform Domain"
         Policy --- Sentinel --- Codifier --- Enforcer
         Quality --- Watchman --- Auditor --- Investigator
         Access --- Gatekeeper --- Provisioner --- Reviewer
+        Semantic --- Lead --- Modeling --- Ontology --- Context --- Retrieval
+        Evidence --- Researcher --- Scenario --- Feasibility --- Writer --- Auditor
     end
 ```
 
@@ -71,7 +74,8 @@ graph TD
 | **Access Agent** | Identity | Security | Just-in-Time (JIT) access and automated audit trails. |
 | **Search Agent** | Discovery | Findability | Semantic ranking and cross-catalog federation of assets. |
 | **KPI Agent** | Reporting | Value | Executive signals for ROI and operational health. |
-| **Evidence Agent**| Clinical | Rigor | Regulatory-grade RWE study design and causal analysis. |
+| **Semantic Agent** | Infrastructure | Lead | Unified cognitive substrate and Knowledge Graph (Lead Agent). |
+| **Evidence Agent**| Clinical | Rigor | Regulatory-grade RWE study design and CSR generation. |
 
 ---
 
@@ -100,7 +104,7 @@ Helix OS delivers its functionality through six integrated centers:
 ## 6. Core Tech Stack
 - **Framework**: Next.js 14+ (App Router).
 - **Styling**: Tailwind CSS v4 featuring the "Modern Data Command" design system.
-- **Intelligence**: VoltAgent Multi-Agent framework with native LLM integration.
+- **Intelligence**: VoltAgent Multi-Agent framework with **Ultra-Fast Heuristic Bypass** (<50ms) and **Mastra Deep Analysis** background workflows.
 - **Governance**: Integrated better-auth for persona-based access control.
 - **Data Layer**: Hybrid SQLite (Local) and LibSQL (Turso Remote) with WAL persistence.
 
