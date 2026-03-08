@@ -61,6 +61,11 @@ function FleetAgentCard({ agent }: { agent: any }) {
                     )}>
                         {agent.status}
                     </div>
+                    {agent.id === 'semantic-agent' && (
+                        <div className="px-2 py-0.5 rounded bg-blue-600 text-[8px] font-black text-white uppercase tracking-tighter shadow-sm animate-pulse">
+                            Lead Agent
+                        </div>
+                    )}
                     <span className="text-[9px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-tighter">
                         LATENCY: <span className="text-slate-900 dark:text-slate-100 font-bold">{perf.latency}ms</span>
                     </span>

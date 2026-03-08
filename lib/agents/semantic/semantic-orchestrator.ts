@@ -249,9 +249,10 @@ export class SemanticOrchestrator {
  * Exports & Singleton Initialization
  */
 export const semanticAgent = {
-    name: 'EASL (Semantic Layer)',
+    name: 'Semantic Agent',
     purpose: 'Unified cognitive substrate and regulatory memory',
     version: '2.0.0-advanced',
+    getSubAgents: () => semanticSubAgents,
     generateText: async (message: string) => {
         const orchestrator = new SemanticOrchestrator();
         const state = await orchestrator.run(message);

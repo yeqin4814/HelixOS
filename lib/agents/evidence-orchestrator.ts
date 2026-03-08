@@ -156,8 +156,11 @@ export const evidencePlatformOrchestrator = {
     purpose: 'Orchestration of RWE studies, causal inference, and regulatory reporting',
     version: '1.1.0',
     getSubAgents: () => [
-        { name: 'The Notary', purpose: 'Immutable evidence logging and blockchain anchoring' },
-        { name: 'The Historian', purpose: 'Tracking historical lineage and versioning of datasets' }
+        { name: 'The Researcher', purpose: 'TTE framework definition and causal architecture' },
+        { name: 'The Scenario Architect', purpose: 'Protocol scenario generation and scoring' },
+        { name: 'The Feasibility Analyst', purpose: 'SPIFD-based data source and cohort evaluation' },
+        { name: 'The Medical Writer', purpose: 'Regulatory-grade clinical narrative generation' },
+        { name: 'The Integrity Auditor', purpose: 'Part 11 compliance and immutable audit trails' }
     ],
     generateText: async (message: string) => {
         // Create middleware context

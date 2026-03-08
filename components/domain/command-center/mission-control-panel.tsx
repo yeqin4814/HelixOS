@@ -18,7 +18,7 @@ export function MissionControlPanel() {
     const [executionLog, setExecutionLog] = useState<{ agent: string, action: string, time: string, highlight?: boolean }[]>([
         {
             agent: "System",
-            action: "Global Data Swarm initialized. Microsoft Agent Framework RC. All platform agents active.",
+            action: "Global Cognitive Substrate initialized. Semantic Agent Framework active. Governance fleet operational.",
             time: "08:00 AM"
         }
     ])
@@ -32,7 +32,7 @@ export function MissionControlPanel() {
                 setFleet(data.agents?.map((a: any) => ({
                     ...a,
                     status: Math.random() > 0.1 ? 'active' : 'warning'
-                })) || [])
+                })).sort((a: any, b: any) => a.id === 'semantic-agent' ? -1 : b.id === 'semantic-agent' ? 1 : 0) || [])
             } catch (e) {
                 console.error("Failed to fetch fleet:", e)
             }

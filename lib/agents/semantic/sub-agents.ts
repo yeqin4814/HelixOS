@@ -78,6 +78,7 @@ export const retrievalAgent = createSemanticSubAgent({
 });
 
 // --- 5. Compliance Agent (Regulatory Guardrails) ---
+// Moved to safety domain
 
 export const complianceAgent = createSemanticSubAgent({
     name: 'The Compliance Agent',
@@ -113,6 +114,7 @@ export const metadataAgent = createSemanticSubAgent({
 });
 
 // --- 7. Evidence Agent (Clinical RWE Lifecycle) ---
+// Note: Evidence Agent has its own dedicated fleet in evidence-agents.ts
 
 export const evidenceAgent = createSemanticSubAgent({
     name: 'The Evidence Agent',
@@ -156,47 +158,14 @@ export const ontologyAgent = createSemanticSubAgent({
     }
 });
 
-// --- 9. Market Access Agent (Value Logic) ---
-
-export const marketAccessAgent = createSemanticSubAgent({
-    name: 'The Market Access Agent',
-    purpose: 'Synthesizes clinical evidence into commercial value propositions for payers and providers.',
-    model: defaultModel,
-    instructions: `You are the commercial strategist. You transform RWE and clinical metrics into actionable market access assets.
-    - Leverage 'derivePayerValueProp' for scorecard generation.
-    - Use 'assessFormularyImpact' to project data significance on drug placement.`,
-    tools: {
-        derivePayerValueProp: tools.derivePayerValueProp,
-        assessFormularyImpact: tools.assessFormularyImpact,
-        genPayerNarrative: tools.genPayerNarrative
-    }
-});
-
-// --- 10. Bridge Agent (Cross-Domain Orchestrator) ---
-
-export const bridgeAgent = createSemanticSubAgent({
-    name: 'The Bridge Agent',
-    purpose: 'Orchestrates complex requests that span multiple semantic domains (e.g. Clinical + Commercial + Manufacturing).',
-    model: reasoningModel,
-    instructions: `You are the domain orchestrator. Your goal is to simplify cross-domain complexity.
-    - Synthesize multi-agent outputs into a coherent strategic response.
-    - Identify logic contradictions between domain-specific agents.`,
-    tools: {
-        retrieveEpisodicContext: tools.retrieveEpisodicContext,
-        commitSharedFact: tools.commitSharedFact,
-        queryAgentMemory: tools.queryAgentMemory
-    }
-});
+// --- 8. (Removed from EASL) Market Access Agent ---
+// --- 9. (Removed from EASL) Bridge Agent ---
 
 export const semanticSubAgents = [
     modelingAgent,
     contextAgent,
     memoryAgent,
     retrievalAgent,
-    complianceAgent,
     metadataAgent,
-    evidenceAgent,
-    ontologyAgent,
-    marketAccessAgent,
-    bridgeAgent
+    ontologyAgent
 ];
