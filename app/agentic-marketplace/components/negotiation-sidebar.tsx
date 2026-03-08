@@ -15,6 +15,13 @@ interface NegotiationSidebarProps {
 export function NegotiationSidebar({ assetName, onBack, className }: NegotiationSidebarProps) {
     const [isGenerating, setIsGenerating] = useState(false)
     const [isComplete, setIsComplete] = useState(false)
+    const [step, setStep] = useState(1)
+
+    const requirements = [
+        { label: "Data Localization (GDPR)", status: "met", detail: "EU-headquarter nodes identified." },
+        { label: "Commercial Usage Intent", status: "negotiated", detail: "Usage restricted to internal R&D analytics." },
+        { label: "IP Indemnification", status: "pending", detail: "Standard pharmaceutical liability clause applied." }
+    ]
 
     const handleAccept = () => {
         setIsGenerating(true)

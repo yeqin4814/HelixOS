@@ -33,7 +33,7 @@ export function IntentCanvas({ onIntentDeclared }: IntentCanvasProps) {
                         <span className="text-[10px] font-bold uppercase tracking-widest">Shopper Agent Active</span>
                     </div>
                     <h1 className="text-xl md:text-2xl font-heading font-black tracking-tight text-foreground leading-tight">
-                        What's the <span className="text-primary">business or research objective</span> you have in mind?
+                        What&apos;s the <span className="text-primary">business or research objective</span> you have in mind?
                     </h1>
                     <p className="text-muted-foreground max-w-2xl mx-auto font-medium text-xs">
                         Describe your business problem in natural language. Our Shopper agent will synthesize your needs and broker the right data assets.

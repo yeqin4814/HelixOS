@@ -13,6 +13,7 @@ import {
     CheckCircle2
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 
 const EVAL_METRICS = [
     { name: "Faithfulness", score: 0.98, status: "EXCELLENT", trend: "+2%", desc: "How accurately the response is grounded in provided context." },
@@ -32,14 +33,14 @@ export function EvaluationEngine() {
                     <h2 className="text-xl font-black text-slate-900 tracking-tight uppercase tracking-tighter">LLM-as-a-Judge Matrix</h2>
                 </div>
                 <div className="flex gap-2">
-                    <button className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-600 shadow-sm hover:bg-slate-50 transition-all">
-                        <Filter className="h-4 w-4" />
+                    <Button variant="outline" size="sm" className="bg-white border-slate-200 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2">
+                        <Filter className="h-3.5 w-3.5" />
                         Configure Judges
-                    </button>
-                    <button className="flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-900 rounded-xl text-xs font-bold text-white shadow-lg hover:bg-slate-800 transition-all">
-                        <Download className="h-4 w-4" />
+                    </Button>
+                    <Button size="sm" className="bg-slate-900 border-slate-900 rounded-xl text-[10px] font-black uppercase tracking-widest text-white shadow-lg shadow-slate-900/20 gap-2">
+                        <Download className="h-3.5 w-3.5" />
                         Export Audit
-                    </button>
+                    </Button>
                 </div>
             </div>
 
@@ -103,8 +104,8 @@ export function EvaluationEngine() {
                                 </div>
                             </div>
                             <div className="flex flex-col gap-2">
-                                <button className="px-4 py-1.5 bg-emerald-50 text-emerald-700 rounded-xl text-[10px] font-black border border-emerald-100 hover:bg-emerald-100 transition-colors">APPROVE</button>
-                                <button className="px-4 py-1.5 bg-rose-50 text-rose-700 rounded-xl text-[10px] font-black border border-rose-100 hover:bg-rose-100 transition-colors">FLAG</button>
+                                <Button variant="outline" size="sm" className="bg-emerald-50 text-emerald-700 rounded-xl text-[9px] font-black border-emerald-100 hover:bg-emerald-100 h-8 px-4">APPROVE</Button>
+                                <Button variant="outline" size="sm" className="bg-rose-50 text-rose-700 rounded-xl text-[9px] font-black border-rose-100 hover:bg-rose-100 h-8 px-4">FLAG</Button>
                             </div>
                         </div>
                     ))}

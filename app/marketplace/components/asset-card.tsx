@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Target, Search, Sparkles, ExternalLink, Key, ShieldCheck } from "lucide-react"
+import { Target, Search, Sparkles, ExternalLink, Key, ShieldCheck, Activity, BarChart3, Database, Box, LayoutGrid } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface AssetCardProps {

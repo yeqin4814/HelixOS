@@ -32,6 +32,8 @@ import { PromptOptimizer } from "@/components/domain/operations/ai-observatory/p
 import { SystemGuardrails } from "@/components/domain/operations/ai-observatory/system-guardrails"
 import { CostAccounting } from "@/components/domain/operations/ai-observatory/cost-accounting"
 import { AgentFleetMap } from "@/components/domain/operations/ai-observatory/agent-fleet-map"
+import { Button } from "@/components/ui/button"
+import { RefreshCcw } from "lucide-react"
 
 type AITab = "traces" | "fleet" | "guardrails" | "evals" | "prompts" | "cost"
 
@@ -58,26 +60,36 @@ export default function AIObservabilityPage() {
                     </h1>
                 </div>
 
-                {/* Rollup Metrics */}
-                <div className="flex gap-4">
-                    <MetricCard
-                        icon={Terminal}
-                        value="12.4k"
-                        label="Total Traces"
-                        color="indigo"
-                    />
-                    <MetricCard
-                        icon={CheckCircle2}
-                        value="99.2%"
-                        label="Safety Rate"
-                        color="emerald"
-                    />
-                    <MetricCard
-                        icon={ShieldAlert}
-                        value="3"
-                        label="Violations"
-                        color="rose"
-                    />
+                <div className="flex items-center gap-4 relative z-10">
+                    <Button variant="outline" size="sm" className="bg-background/20 backdrop-blur-xl border-border/50 text-[10px] font-black uppercase tracking-widest h-10 px-6 gap-2 rounded-xl" onClick={() => {
+                        showToast({ title: "Telemetry Refreshed", description: "All agent signals and trace data re-synchronized.", type: "success" })
+                        // In a real app we'd fetch data here
+                    }}>
+                        <RefreshCcw className="h-3.5 w-3.5" />
+                        Refresh Telemetry
+                    </Button>
+
+                    {/* Rollup Metrics */}
+                    <div className="flex gap-4">
+                        <MetricCard
+                            icon={Terminal}
+                            value="12.4k"
+                            label="Total Traces"
+                            color="indigo"
+                        />
+                        <MetricCard
+                            icon={CheckCircle2}
+                            value="99.2%"
+                            label="Safety Rate"
+                            color="emerald"
+                        />
+                        <MetricCard
+                            icon={ShieldAlert}
+                            value="3"
+                            label="Violations"
+                            color="rose"
+                        />
+                    </div>
                 </div>
             </div>
 

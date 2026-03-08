@@ -163,22 +163,27 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     // Handle external asset triggering (Deep Linking)
     useEffect(() => {
         if (isOpen && asset) {
-            setIntent(`Contextual Handoff: ${asset.title}`)
+            const contextualIntent = `Contextual Handoff: ${asset.title || asset.name || 'Selected Asset'}`
+
+            // Use a functional update or check to avoid redundant sets if already in this state
+            setIntent(prevIntent => prevIntent === contextualIntent ? prevIntent : contextualIntent)
             setStep("ANALYSIS")
             setView("results")
+            setAgentState("IDLE")
+
             setMappedResults([
                 {
                     id: asset.id,
-                    name: asset.title,
-                    type: "Contextual Match",
-                    description: asset.description,
+                    name: asset.title || asset.name || "Target Asset",
+                    type: asset.type || "Contextual Match",
+                    description: asset.description || "Analysis in progress...",
                     tags: asset.tags || ["contextual", "pre-verified"],
                     region: asset.region || "Global",
                     fit: 95,
                     quality: "Pre-verified Context",
                     policyStatus: "Open Access",
                     hasAccess: true,
-                    pharmaQuality: {
+                    pharmaQuality: asset.pharmaQuality || {
                         volume: 90,
                         reliability: 95,
                         usability: 85,
@@ -186,7 +191,6 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                     }
                 }
             ])
-            setAgentState("IDLE")
         } else if (isOpen && !asset) {
             // Reset for fresh intent
             setStep("INTENT")
@@ -229,17 +233,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         const query = `${currentIntent}. Additional constraints: ${currentReqs.join(", ")}`
         setMappedResults(MOCK_ASSETS)
 
-        // Advance tracing stages with cleanup-safe timers
-        timersRef.current.push(
-            setTimeout(() => {
-                setReasoning([reasoningSteps[0], reasoningSteps[1]])
-                setAgentState("EVALUATING")
-            }, 400),
-            setTimeout(() => {
-                setReasoning(reasoningSteps)
-                setAgentState("GUARDING")
-            }, 800)
-        )
+        setAgentState("GUARDING")
 
         // Run orchestration in the background — populate AI synthesis when done
         semanticMarketplaceAction(query).then(result => {
@@ -253,6 +247,9 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
             console.warn("[CONCIERGE] Orchestrator call failed:", err)
             setAiResponse("The concierge encountered a brief interruption. Results shown are from the local catalog.")
         }).finally(() => {
+            // Clear remaining timers to ensure IDLE is the final state
+            timersRef.current.forEach(clearTimeout)
+            timersRef.current = []
             setIsLoading(false)
             setAgentState("IDLE")
         })
@@ -445,6 +442,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                         <span className="text-xs text-muted-foreground font-medium">
                                             {agentState === "CURATING" && "Synthesizing Requirements…"}
                                             {agentState === "EVALUATING" && "Evaluating Catalog Fit…"}
+                                            {agentState === "GUARDING" && "Applying Data Policies…"}
                                             {agentState === "IDLE" && step === "ANALYSIS" && "Refined Results Available"}
                                             {agentState === "VALIDATING_ANALYST" && "Analyst: Quality Check…"}
                                             {agentState === "VALIDATING_BROKER" && "Broker: Policy Scan…"}
@@ -517,23 +515,23 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
 
 
                                                                     <div className="relative">
+                                                                        {/* Verification Status Banner (Non-Blocking) */}
                                                                         <AnimatePresence>
                                                                             {agentState !== "IDLE" && (
                                                                                 <motion.div
-                                                                                    initial={{ opacity: 0 }}
-                                                                                    animate={{ opacity: 1 }}
-                                                                                    exit={{ opacity: 0 }}
-                                                                                    className="absolute inset-0 z-20 bg-background/40 backdrop-blur-[2px] rounded-2xl flex items-center justify-center border border-primary/10"
+                                                                                    initial={{ height: 0, opacity: 0 }}
+                                                                                    animate={{ height: "auto", opacity: 1 }}
+                                                                                    exit={{ height: 0, opacity: 0 }}
+                                                                                    className="mb-8 overflow-hidden"
                                                                                 >
-                                                                                    <div className="flex flex-col items-center gap-4 p-8 bg-background border border-border rounded-[2rem] shadow-2xl relative overflow-hidden group">
-                                                                                        <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-shimmer" />
-                                                                                        <div className="h-12 w-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary relative">
-                                                                                            <ShieldCheck className="h-6 w-6 animate-pulse" />
-                                                                                            <div className="absolute inset-0 rounded-2xl border border-primary/30 animate-ping opacity-20" />
+                                                                                    <div className="flex items-center gap-4 p-4 bg-primary/5 border border-primary/10 rounded-2xl shadow-sm relative overflow-hidden group">
+                                                                                        <div className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent animate-shimmer" />
+                                                                                        <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                                                                            <ShieldCheck className="h-5 w-5 animate-pulse" />
                                                                                         </div>
-                                                                                        <div className="flex flex-col items-center text-center">
-                                                                                            <span className="text-xs font-black uppercase tracking-[0.2em] text-foreground">Semantic Verification</span>
-                                                                                            <span className="text-[10px] font-bold text-muted-foreground uppercase mt-1 tracking-widest opacity-60">
+                                                                                        <div className="flex flex-col">
+                                                                                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/80">Active Verification</span>
+                                                                                            <span className="text-[11px] font-bold text-primary uppercase mt-0.5 tracking-widest">
                                                                                                 {agentState === "CURATING" && "Synthesizing Intent Context…"}
                                                                                                 {agentState === "EVALUATING" && "Projecting ROI & Fit…"}
                                                                                                 {agentState === "GUARDING" && "Running Policy Simulation…"}
@@ -545,8 +543,8 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                         </AnimatePresence>
 
                                                                         <div className={cn(
-                                                                            "grid grid-cols-1 lg:grid-cols-2 gap-6 transition-[filter,opacity,scale] duration-500",
-                                                                            agentState !== "IDLE" ? "blur-[1px] opacity-60 scale-[0.99]" : "blur-0 opacity-100 scale-100"
+                                                                            "grid grid-cols-1 lg:grid-cols-2 gap-6 transition-all duration-500",
+                                                                            agentState !== "IDLE" ? "opacity-80 grayscale-[20%]" : "opacity-100 grayscale-0"
                                                                         )}>
                                                                             {mappedResults.map((asset, i) => (
                                                                                 <AssetCard
