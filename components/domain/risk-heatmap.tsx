@@ -1,7 +1,7 @@
 "use client"
-import React from "react"
-
+import React, { useState } from "react"
 import { cn } from "@/lib/utils"
+import { RiskDrillDown } from "@/components/domain/command-center/risk-drill-down"
 
 // Mock Data for Heatmap
 const riskData = [
@@ -19,19 +19,41 @@ const riskData = [
 const getRiskColor = (risk: string) => {
     switch (risk) {
         case "High":
-            return "bg-destructive/10 text-destructive border-destructive/20"
+            return "bg-destructive/10 text-destructive border-destructive/20 hover:bg-destructive/15"
         case "Medium":
-            return "bg-amber-500/10 text-amber-600 border-amber-500/20"
+            return "bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/15"
         case "Low":
-            return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
+            return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 hover:bg-emerald-500/15"
         default:
             return "bg-muted text-muted-foreground"
     }
 }
 
 export function RiskHeatmap() {
+    const [drillDown, setDrillDown] = useState<{
+        isOpen: boolean;
+        region: string;
+        domain: string;
+        risk: string;
+    }>({
+        isOpen: false,
+        region: "",
+        domain: "",
+        risk: ""
+    })
+
+    const handleCellClick = (region: string, domain: string, risk: string) => {
+        if (risk === "Low") return; // Only drill down into non-low risk for now
+        setDrillDown({
+            isOpen: true,
+            region,
+            domain,
+            risk
+        })
+    }
+
     return (
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm h-full flex flex-col">
+        <div className="rounded-xl border border-border bg-card p-6 shadow-sm h-full flex flex-col relative transition-all duration-500 hover:shadow-xl">
             <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <h3 className="font-heading font-semibold text-card-foreground">Global Risk Heatmap</h3>
@@ -60,14 +82,19 @@ export function RiskHeatmap() {
                             <div className="font-medium text-foreground py-2 flex items-center">{region}</div>
                             {['Clinical', 'Commercial', 'R&D'].map((domain) => {
                                 const item = riskData.find(d => d.region === region && d.domain === domain)
+                                const risk = item?.risk || "Low"
                                 return (
                                     <div key={`${region}-${domain}`} className="flex items-center justify-center">
-                                        <div className={cn(
-                                            "flex w-full items-center justify-center rounded-md border py-2 text-xs font-semibold transition-all hover:scale-105 cursor-default shadow-sm",
-                                            getRiskColor(item?.risk || "Low")
-                                        )}>
-                                            {item?.risk}
-                                        </div>
+                                        <button
+                                            onClick={() => handleCellClick(region, domain, risk)}
+                                            className={cn(
+                                                "flex w-full items-center justify-center rounded-md border py-2 text-xs font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-sm group",
+                                                getRiskColor(risk)
+                                            )}
+                                        >
+                                            <span className="group-hover:translate-x-[-2px] transition-transform">{risk}</span>
+                                            {risk !== "Low" && <span className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity">→</span>}
+                                        </button>
                                     </div>
                                 )
                             })}
@@ -75,6 +102,14 @@ export function RiskHeatmap() {
                     ))}
                 </div>
             </div>
+
+            <RiskDrillDown
+                isOpen={drillDown.isOpen}
+                onClose={() => setDrillDown(p => ({ ...p, isOpen: false }))}
+                region={drillDown.region}
+                domain={drillDown.domain}
+                risk={drillDown.risk}
+            />
         </div>
     )
 }

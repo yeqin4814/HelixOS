@@ -166,7 +166,7 @@ export default function AgenticMarketplacePage() {
             {/* Analyst Preview Modal Overlay */}
             <AnimatePresence>
                 {isPreviewOpen && (
-                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-background/80 backdrop-blur-sm">
+                    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-6 bg-black/30 backdrop-blur-md">
                         <div className="w-full max-w-4xl h-[80vh] flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-300">
                             <PreviewPlayground
                                 assetName={selectedAsset || ""}
@@ -181,7 +181,7 @@ export default function AgenticMarketplacePage() {
             {/* Broker Negotiation Drawer Overlay */}
             <AnimatePresence>
                 {isNegotiationOpen && (
-                    <div className="fixed inset-0 z-[100] flex justify-end bg-background/40 backdrop-blur-[2px]">
+                    <div className="fixed inset-0 z-[10000] flex justify-end bg-black/30 backdrop-blur-md">
                         <motion.div
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}

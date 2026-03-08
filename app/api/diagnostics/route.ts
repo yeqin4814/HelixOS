@@ -37,22 +37,41 @@ export async function GET(request: Request) {
         diagnostics.db.error = e instanceof Error ? e.message : "Unknown database error";
     }
 
-    // 2. Check LLM Connectivity (Ping only)
+    // 2. Check LLM Connectivity & Performance
     try {
         if (process.env.OLLAMA_BASE_URL) {
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 5000); // 5s timeout
-            const ollamaUrl = process.env.OLLAMA_BASE_URL.endsWith("/v1")
-                ? process.env.OLLAMA_BASE_URL
-                : `${process.env.OLLAMA_BASE_URL}/v1`;
+            const timeout = setTimeout(() => controller.abort(), 10000); // 10s timeout
+            const ollamaUrl = (process.env.OLLAMA_BASE_URL || "https://clinivisa.com/v1").trim();
+            const base = ollamaUrl.endsWith("/v1") ? ollamaUrl : `${ollamaUrl}/v1`;
 
-            const res = await fetch(`${ollamaUrl}/models`, {
-                method: 'GET',
-                headers: { Authorization: "Bearer ollama" },
+            const startTime = Date.now();
+            const res = await fetch(`${base}/chat/completions`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': "Bearer ollama"
+                },
+                body: JSON.stringify({
+                    model: 'qwen3.5:35b',
+                    messages: [{ role: 'user', content: 'health_check' }],
+                    max_tokens: 5,
+                    stream: false
+                }),
                 signal: controller.signal
             });
             clearTimeout(timeout);
-            diagnostics.llm.status = `reachable (${res.status})`;
+
+            const duration = Date.now() - startTime;
+            diagnostics.llm.status = res.ok ? `Healthy (${duration}ms)` : `Error (${res.status})`;
+
+            if (res.ok) {
+                const modelRes = await fetch(`${base}/models`, {
+                    headers: { 'Authorization': 'Bearer ollama' }
+                });
+                const modelData = await modelRes.json();
+                (diagnostics.llm as any).availableModels = modelData.data?.length || 0;
+            }
         } else {
             diagnostics.llm.status = "skipped_no_url";
         }

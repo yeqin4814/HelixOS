@@ -45,7 +45,7 @@ export function DataSandbox({
                         />
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-3 overflow-y-auto max-h-[calc(100vh-380px)] pr-2 custom-scrollbar">
                         {SYNTHETIC_DATASETS.map((ds) => (
                             <StudyCard
                                 key={ds.id}

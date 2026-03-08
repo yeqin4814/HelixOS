@@ -15,6 +15,8 @@ import {
     ExternalLink
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { motion, AnimatePresence } from "framer-motion"
+import { Button } from "@/components/ui/button"
 
 const MOCK_TRACES = [
     {
@@ -64,70 +66,79 @@ const MOCK_TRACES = [
 ]
 
 export function TraceList() {
-    const [selectedTrace, setSelectedTrace] = useState<string | null>(null)
+    const [selectedTrace, setSelectedTrace] = useState<string | null>(MOCK_TRACES[0].id)
 
     return (
-        <div className="flex h-full overflow-hidden">
+        <div className="flex h-full overflow-hidden bg-transparent">
             {/* Left side: List */}
-            <div className="w-1/2 border-r border-slate-100 flex flex-col h-full overflow-hidden">
-                <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center gap-3">
+            <div className="w-[450px] border-r border-border flex flex-col h-full overflow-hidden bg-background/20">
+                <div className="p-6 border-b border-border bg-muted/30 backdrop-blur-md flex items-center gap-4">
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <input
-                            placeholder="Filter by trace name or ID..."
-                            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                            placeholder="Search telemetry..."
+                            className="w-full bg-background/50 border border-border rounded-xl pl-9 pr-4 py-2.5 text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/50 transition-all font-mono"
                         />
                     </div>
-                    <select className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 focus:outline-none">
-                        <option>Last Hour</option>
-                        <option>Last 6 Hours</option>
-                        <option>Last 24 Hours</option>
+                    <select className="bg-background/50 border border-border rounded-xl px-3 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground focus:outline-none hover:border-primary/50 transition-colors">
+                        <option>1H</option>
+                        <option>6H</option>
+                        <option>24H</option>
                     </select>
                 </div>
 
-                <div className="flex-1 overflow-y-auto no-scrollbar">
+                <div className="flex-1 overflow-y-auto custom-scrollbar">
                     {MOCK_TRACES.map((trace) => (
                         <div
                             key={trace.id}
                             onClick={() => setSelectedTrace(trace.id)}
                             className={cn(
-                                "p-5 border-b border-slate-100 cursor-pointer transition-all hover:bg-slate-50 relative group",
-                                selectedTrace === trace.id ? "bg-violet-50/50" : ""
+                                "p-6 border-b border-border/50 cursor-pointer transition-all hover:bg-muted/50 relative group",
+                                selectedTrace === trace.id ? "bg-primary/5 shadow-inner" : ""
                             )}
                         >
-                            <div className="flex items-center justify-between mb-2">
-                                <div className="flex items-center gap-2">
-                                    <span className="text-[10px] font-black text-slate-400 font-mono tracking-tighter">{trace.id}</span>
-                                    <h4 className="text-xs font-black text-slate-900 truncate max-w-[200px]">{trace.name}</h4>
+                            <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center gap-3">
+                                    <span className="text-[10px] font-black text-primary/60 font-mono tracking-tighter bg-primary/10 px-1.5 py-0.5 rounded uppercase">
+                                        {trace.id}
+                                    </span>
+                                    <h4 className="text-[11px] font-black text-foreground truncate max-w-[180px] uppercase tracking-tight">
+                                        {trace.name.replace(/_/g, " ")}
+                                    </h4>
                                 </div>
                                 <div className={cn(
-                                    "px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest",
-                                    trace.status === "COMPLETED" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
+                                    "px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-[0.2em] border",
+                                    trace.status === "COMPLETED"
+                                        ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                        : "bg-rose-500/10 text-rose-500 border-rose-500/20"
                                 )}>
                                     {trace.status}
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 mt-3">
-                                <div className="flex items-center gap-1.5 text-slate-500">
-                                    <Timer className="h-3 w-3" />
-                                    <span className="text-[10px] font-bold">{trace.duration}</span>
-                                </div>
-                                <div className="flex items-center gap-1.5 text-slate-500">
-                                    <Coins className="h-3 w-3" />
-                                    <span className="text-[10px] font-bold">{trace.totalTokens} tokens</span>
-                                </div>
-                                <div className="flex items-center gap-1.5 text-slate-500">
-                                    <Cpu className="h-3 w-3" />
-                                    <span className="text-[10px] font-bold uppercase">{trace.model}</span>
-                                </div>
-                                <div className="ml-auto text-[9px] font-bold text-slate-300 italic">
+                            <div className="flex items-center gap-4">
+                                <span className="flex items-center gap-1.5 text-[9px] font-black uppercase text-muted-foreground tracking-widest">
+                                    <Timer className="h-3 w-3 text-primary/60" />
+                                    {trace.duration}
+                                </span>
+                                <span className="flex items-center gap-1.5 text-[9px] font-black uppercase text-muted-foreground tracking-widest">
+                                    <Coins className="h-3 w-3 text-amber-500/60" />
+                                    {trace.totalTokens} tkn
+                                </span>
+                                <span className="flex items-center gap-1.5 text-[9px] font-black uppercase text-muted-foreground tracking-widest font-mono">
+                                    <Cpu className="h-3 w-3 text-indigo-500/60" />
+                                    {trace.model}
+                                </span>
+                                <div className="ml-auto text-[8px] font-black uppercase tracking-widest text-muted-foreground/30 italic">
                                     {trace.timestamp}
                                 </div>
                             </div>
 
                             {selectedTrace === trace.id && (
-                                <div className="absolute right-0 top-0 bottom-0 w-1 bg-violet-600" />
+                                <motion.div
+                                    layoutId="traceActiveBar"
+                                    className="absolute left-0 top-0 bottom-0 w-1 bg-primary shadow-[2px_0_10px_rgba(99,102,241,0.5)]"
+                                />
                             )}
                         </div>
                     ))}
@@ -135,77 +146,133 @@ export function TraceList() {
             </div>
 
             {/* Right side: Expand View / Hierarchy */}
-            <div className="w-1/2 bg-slate-50/30 overflow-y-auto p-8 h-full no-scrollbar">
+            <div className="flex-1 bg-muted/10 overflow-y-auto p-12 h-full custom-scrollbar relative">
                 {selectedTrace ? (
-                    <div className="animate-in fade-in slide-in-from-right-4 duration-300 flex flex-col h-full">
-                        <div className="flex items-center justify-between mb-8">
-                            <div>
-                                <h3 className="text-lg font-black text-slate-900 tracking-tight">Trace Detail <span className="text-violet-500">#8921</span></h3>
-                                <p className="text-xs text-slate-500 font-medium">Root level instrumentation for intent synthesis workflow.</p>
+                    <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="flex flex-col h-full max-w-4xl mx-auto"
+                    >
+                        <div className="flex items-center justify-between mb-12">
+                            <div className="space-y-2">
+                                <div className="flex items-center gap-3">
+                                    <h3 className="text-2xl font-black text-foreground tracking-tighter uppercase">
+                                        Trace <span className="text-primary opacity-50">#</span>{selectedTrace.split("-")[1]}
+                                    </h3>
+                                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                </div>
+                                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Root Analysis Terminal • Protocol V.2026.04</p>
                             </div>
-                            <div className="flex gap-2">
-                                <button className="p-2 bg-white border border-slate-200 rounded-lg text-slate-400 hover:text-slate-600 shadow-sm transition-colors">
-                                    <Copy className="h-4 w-4" />
-                                </button>
-                                <button className="p-2 bg-white border border-slate-200 rounded-lg text-slate-400 hover:text-slate-600 shadow-sm transition-colors">
-                                    <ExternalLink className="h-4 w-4" />
-                                </button>
+                            <div className="flex gap-3">
+                                <Button variant="outline" size="sm" className="bg-card border-border rounded-xl font-black text-[9px] uppercase tracking-widest h-10 px-4 gap-2">
+                                    <Copy className="h-3.5 w-3.5" /> Copy ID
+                                </Button>
+                                <Button variant="outline" size="sm" className="bg-card border-border rounded-xl font-black text-[9px] uppercase tracking-widest h-10 px-4 gap-2">
+                                    <ExternalLink className="h-3.5 w-3.5" /> Inspect
+                                </Button>
                             </div>
                         </div>
 
                         {/* Visualization of Spans */}
-                        <div className="space-y-4">
-                            <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Execution Spans</h4>
-                            {MOCK_TRACES.find(t => t.id === selectedTrace)?.spans.map((span, idx) => (
-                                <div key={idx} className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex items-center justify-between group hover:border-violet-200 transition-all">
-                                    <div className="flex items-center gap-4">
-                                        <div className={cn(
-                                            "h-10 w-1 bg-slate-200 rounded-full",
-                                            span.type === "LLM" ? "bg-violet-500" : span.type === "TOOL" ? "bg-blue-500" : "bg-amber-500"
-                                        )} />
-                                        <div>
-                                            <div className="flex items-center gap-2">
-                                                <span className="text-xs font-black text-slate-900">{span.name}</span>
-                                                <span className="text-[9px] font-bold uppercase bg-slate-100 px-1.5 py-0.5 rounded text-slate-500">{span.type}</span>
+                        <div className="space-y-6">
+                            <h4 className="text-[9px] font-black uppercase tracking-[0.4em] text-primary mb-4 flex items-center gap-3">
+                                <div className="h-[1px] flex-1 bg-primary/10" />
+                                Sub-Agent Reasoning Loop
+                                <div className="h-[1px] flex-1 bg-primary/10" />
+                            </h4>
+                            <div className="grid gap-3">
+                                {MOCK_TRACES.find(t => t.id === selectedTrace)?.spans.map((span, idx) => (
+                                    <motion.div
+                                        key={idx}
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: idx * 0.1 }}
+                                        className="bg-card/60 glass border border-border/50 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-all hover:bg-card/80"
+                                    >
+                                        <div className="flex items-center gap-6">
+                                            <div className={cn(
+                                                "h-12 w-1.5 rounded-full shadow-lg",
+                                                span.type === "LLM" ? "bg-violet-500 shadow-violet-500/20" :
+                                                    span.type === "TOOL" ? "bg-blue-500 shadow-blue-500/20" :
+                                                        span.type === "DB" ? "bg-emerald-500 shadow-emerald-500/20" :
+                                                            "bg-amber-500 shadow-amber-500/20"
+                                            )} />
+                                            <div>
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-xs font-black text-foreground uppercase tracking-tight">{span.name.replace(/_/g, " ")}</span>
+                                                    <span className={cn(
+                                                        "text-[8px] font-black uppercase px-2 py-0.5 rounded-md border",
+                                                        span.type === "LLM" ? "bg-violet-500/5 text-violet-500 border-violet-500/20" :
+                                                            span.type === "TOOL" ? "bg-blue-500/5 text-blue-500 border-blue-500/20" :
+                                                                "bg-muted text-muted-foreground border-border"
+                                                    )}>{span.type}</span>
+                                                </div>
+                                                <div className="text-[9px] font-bold text-muted-foreground/60 mt-2 uppercase tracking-widest italic flex items-center gap-2">
+                                                    <span>Status: Success</span>
+                                                    <span className="opacity-20">•</span>
+                                                    <span>Lat: {span.duration}</span>
+                                                </div>
                                             </div>
-                                            <div className="text-[10px] text-slate-400 font-medium mt-1">Status: Success • Duration: {span.duration}</div>
                                         </div>
-                                    </div>
-                                    <ChevronRight className="h-4 w-4 text-slate-200 group-hover:text-violet-400" />
-                                </div>
-                            ))}
+                                        <ChevronRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+                                    </motion.div>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Raw I/O Preview */}
-                        <div className="mt-12 bg-slate-900 rounded-2xl p-6 shadow-2xl overflow-hidden font-mono text-[10px] flex-1">
-                            <div className="flex items-center justify-between mb-4 pb-4 border-b border-white/10">
-                                <span className="text-white font-black uppercase tracking-widest opacity-50">Raw Prompt Context</span>
-                                <div className="h-2 w-2 rounded-full bg-emerald-500" />
-                            </div>
-                            <div className="text-emerald-400 leading-relaxed max-h-[200px] overflow-y-auto no-scrollbar">
-                                {`{
-    "role": "user",
-    "content": "Synthesize intent for market access study targeting oncology patient segmentation in EU headquarter nodes...",
-    "parameters": {
-        "temperature": 0.1,
-        "max_tokens": 1000,
-        "seed": 2026
+                        <div className="mt-12 group">
+                            <h4 className="text-[9px] font-black uppercase tracking-[0.4em] text-primary mb-4 flex items-center gap-3">
+                                <div className="h-[1px] flex-1 bg-primary/10" />
+                                Deterministic Payload
+                                <div className="h-[1px] flex-1 bg-primary/10" />
+                            </h4>
+                            <div className="bg-[#020617] rounded-[2rem] p-8 border border-white/5 shadow-2xl overflow-hidden font-mono text-xs relative">
+                                <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
+                                <div className="flex items-center justify-between mb-6">
+                                    <div className="flex gap-1.5">
+                                        <div className="h-2.5 w-2.5 rounded-full bg-rose-500/40" />
+                                        <div className="h-2.5 w-2.5 rounded-full bg-amber-500/40" />
+                                        <div className="h-2.5 w-2.5 rounded-full bg-emerald-500/40" />
+                                    </div>
+                                    <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">System Manifest</span>
+                                </div>
+                                <div className="text-indigo-400 leading-relaxed max-h-[300px] overflow-y-auto custom-scrollbar pr-4">
+                                    <pre className="whitespace-pre-wrap">
+                                        {`{
+    "directive": "INTENT_SYNTHESIS",
+    "payload": {
+        "domain": "oncology.market_access",
+        "segmentation": "eu-headquarter-nodes",
+        "causal_threshold": 0.95
     },
-    "metadata": {
-        "agent": "Shopper",
-        "environment": "production",
-        "org_id": "HELIX_PRIME"
+    "reasoning_mode": "COE_ORCHESTRATION",
+    "security": {
+        "encryption": "AES-256-GCM",
+        "guardrail_set": "PHARMA_COMPLIANCE_V4"
+    },
+    "provenance": {
+        "timestamp": "${new Date().toISOString()}",
+        "session_hash": "0x${Math.random().toString(16).slice(2, 10).toUpperCase()}"
     }
 }`}
+                                    </pre>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 ) : (
-                    <div className="h-full flex flex-col items-center justify-center opacity-30 gap-4">
-                        <div className="p-8 bg-slate-100 rounded-full border-4 border-white shadow-inner">
-                            <ActivitySquare className="h-12 w-12 text-slate-400" />
+                    <div className="h-full flex flex-col items-center justify-center text-center p-20">
+                        <div className="relative mb-8">
+                            <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
+                            <div className="relative p-10 bg-card glass border border-border shadow-2xl rounded-[2.5rem] flex items-center justify-center">
+                                <ActivitySquare className="h-16 w-16 text-primary/40" />
+                            </div>
                         </div>
-                        <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Select a trace to view deep telemetry</p>
+                        <h3 className="text-xl font-black text-foreground uppercase tracking-tight mb-2">Initialize Investigation</h3>
+                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 max-w-xs leading-loose">
+                            Select an active telemetry stream from the reasoning fleet to begin deep-packet inspection.
+                        </p>
                     </div>
                 )}
             </div>

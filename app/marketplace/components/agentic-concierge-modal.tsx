@@ -9,7 +9,8 @@ import {
     ArrowRight,
     Activity,
     Plus,
-    Bot
+    Bot,
+    ShieldCheck
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -306,7 +307,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         <AnimatePresence>
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+                    className="fixed inset-0 z-[10000] flex items-center justify-center p-4 md:p-8"
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="concierge-panel-title"
@@ -315,7 +316,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         onClick={onClose}
-                        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+                        className="absolute inset-0 bg-black/30 backdrop-blur-md"
                     />
 
                     <motion.div
@@ -514,35 +515,51 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                         </div>
                                                                     </div>
 
-                                                                    {/* AI Synthesis — streams in from background orchestration */}
-                                                                    {aiResponse && (
-                                                                        <motion.div
-                                                                            initial={{ opacity: 0, y: 10 }}
-                                                                            animate={{ opacity: 1, y: 0 }}
-                                                                            className="p-5 rounded-2xl glass border border-primary/20 bg-primary/5 shadow-inner"
-                                                                        >
-                                                                            <div className="flex items-center gap-2 mb-2">
-                                                                                <Sparkles className="h-4 w-4 text-primary" />
-                                                                                <span className="text-[10px] font-bold uppercase tracking-widest text-primary">AI Concierge Synthesis</span>
-                                                                            </div>
-                                                                            <p className="text-sm text-foreground/90 leading-relaxed italic">
-                                                                                {aiResponse}
-                                                                            </p>
-                                                                        </motion.div>
-                                                                    )}
 
-                                                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                                                        {mappedResults.map((asset, i) => (
-                                                                            <AssetCard
-                                                                                key={asset.id}
-                                                                                asset={asset}
-                                                                                index={i}
-                                                                                agentState={agentState}
-                                                                                selectedAsset={selectedAsset}
-                                                                                onAnalystHandoff={handleAnalystHandoff}
-                                                                                onBrokerHandoff={handleBrokerHandoff}
-                                                                            />
-                                                                        ))}
+                                                                    <div className="relative">
+                                                                        <AnimatePresence>
+                                                                            {agentState !== "IDLE" && (
+                                                                                <motion.div
+                                                                                    initial={{ opacity: 0 }}
+                                                                                    animate={{ opacity: 1 }}
+                                                                                    exit={{ opacity: 0 }}
+                                                                                    className="absolute inset-0 z-20 bg-background/40 backdrop-blur-[2px] rounded-2xl flex items-center justify-center border border-primary/10"
+                                                                                >
+                                                                                    <div className="flex flex-col items-center gap-4 p-8 bg-background border border-border rounded-[2rem] shadow-2xl relative overflow-hidden group">
+                                                                                        <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-shimmer" />
+                                                                                        <div className="h-12 w-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary relative">
+                                                                                            <ShieldCheck className="h-6 w-6 animate-pulse" />
+                                                                                            <div className="absolute inset-0 rounded-2xl border border-primary/30 animate-ping opacity-20" />
+                                                                                        </div>
+                                                                                        <div className="flex flex-col items-center text-center">
+                                                                                            <span className="text-xs font-black uppercase tracking-[0.2em] text-foreground">Semantic Verification</span>
+                                                                                            <span className="text-[10px] font-bold text-muted-foreground uppercase mt-1 tracking-widest opacity-60">
+                                                                                                {agentState === "CURATING" && "Synthesizing Intent Context…"}
+                                                                                                {agentState === "EVALUATING" && "Projecting ROI & Fit…"}
+                                                                                                {agentState === "GUARDING" && "Running Policy Simulation…"}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </motion.div>
+                                                                            )}
+                                                                        </AnimatePresence>
+
+                                                                        <div className={cn(
+                                                                            "grid grid-cols-1 lg:grid-cols-2 gap-6 transition-[filter,opacity,scale] duration-500",
+                                                                            agentState !== "IDLE" ? "blur-[1px] opacity-60 scale-[0.99]" : "blur-0 opacity-100 scale-100"
+                                                                        )}>
+                                                                            {mappedResults.map((asset, i) => (
+                                                                                <AssetCard
+                                                                                    key={asset.id}
+                                                                                    asset={asset}
+                                                                                    index={i}
+                                                                                    agentState={agentState}
+                                                                                    selectedAsset={selectedAsset}
+                                                                                    onAnalystHandoff={handleAnalystHandoff}
+                                                                                    onBrokerHandoff={handleBrokerHandoff}
+                                                                                />
+                                                                            ))}
+                                                                        </div>
                                                                     </div>
                                                                 </motion.div>
                                                             )}

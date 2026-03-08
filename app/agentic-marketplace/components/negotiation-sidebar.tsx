@@ -13,14 +13,18 @@ interface NegotiationSidebarProps {
 }
 
 export function NegotiationSidebar({ assetName, onBack, className }: NegotiationSidebarProps) {
-    const [step, setStep] = useState(1) // 1: Analysis, 2: Terms, 3: Fulfillment
+    const [isGenerating, setIsGenerating] = useState(false)
+    const [isComplete, setIsComplete] = useState(false)
 
-    const requirements = [
-        { label: "GXP Training Certification", status: "met", detail: "Verified via HR - 2024-01-15" },
-        { label: "Role Alignment", status: "met", detail: "Study Lead in Oncology Domain" },
-        { label: "Contractual DUA", status: "pending", detail: "Requires explicit consent for No-ReID clause" },
-        { label: "Manager Approval", status: "negotiated", detail: "Broker cleared: Request within quarterly budget" }
-    ]
+    const handleAccept = () => {
+        setIsGenerating(true)
+        // Simulate DUA generation latency
+        setTimeout(() => {
+            setIsGenerating(false)
+            setIsComplete(true)
+            setStep(3)
+        }, 2400)
+    }
 
     return (
         <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden font-medium", className)}>
@@ -36,8 +40,10 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                     </Button>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 w-fit">
-                    <Activity className="h-3 w-3 text-primary animate-pulse" />
-                    <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">Clearing Status: In-Progress</span>
+                    <Activity className={cn("h-3 w-3 text-primary", !isComplete && "animate-pulse")} />
+                    <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">
+                        {isComplete ? "Clearing Status: Verified" : "Clearing Status: In-Progress"}
+                    </span>
                 </div>
             </div>
 
@@ -49,9 +55,10 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                         <div key={s} className="flex flex-col items-center gap-2">
                             <div className={cn(
                                 "h-10 w-10 rounded-2xl flex items-center justify-center font-black transition-all",
-                                step >= s ? "bg-primary text-white shadow-lg shadow-primary/20" : "bg-muted text-muted-foreground/40"
+                                step >= s ? "bg-primary text-white shadow-lg shadow-primary/20" : "bg-muted text-muted-foreground/40",
+                                step === s && !isComplete && s !== 3 && "animate-pulse"
                             )}>
-                                {s}
+                                {isComplete && s === 3 ? <CheckCircle2 className="h-5 w-5" /> : s}
                             </div>
                             <span className={cn("text-[9px] font-bold uppercase tracking-widest", step >= s ? "text-primary" : "text-muted-foreground/20")}>
                                 {s === 1 ? "Policy" : s === 2 ? "Terms" : "Grant"}
@@ -69,11 +76,18 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.2 + (i * 0.1) }}
-                            className="p-4 rounded-2xl bg-muted/50 border border-border flex flex-col gap-2"
+                            className="p-4 rounded-2xl bg-muted/50 border border-border flex flex-col gap-2 relative overflow-hidden"
                         >
-                            <div className="flex items-center justify-between">
+                            {isComplete && req.status !== "met" && (
+                                <motion.div
+                                    initial={{ width: 0 }}
+                                    animate={{ width: "100%" }}
+                                    className="absolute inset-0 bg-emerald-500/5 z-0"
+                                />
+                            )}
+                            <div className="flex items-center justify-between relative z-10">
                                 <span className="text-sm font-bold text-foreground">{req.label}</span>
-                                {req.status === "met" ? (
+                                {isComplete || req.status === "met" ? (
                                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                                 ) : req.status === "negotiated" ? (
                                     <Zap className="h-4 w-4 text-primary" />
@@ -81,7 +95,9 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                                     <AlertCircle className="h-4 w-4 text-amber-500" />
                                 )}
                             </div>
-                            <p className="text-[10px] text-muted-foreground font-medium italic">{req.detail}</p>
+                            <p className="text-[10px] text-muted-foreground font-medium italic relative z-10">
+                                {isComplete ? "Verified & Locked via Broker Signature" : req.detail}
+                            </p>
                         </motion.div>
                     ))}
                 </div>
@@ -93,7 +109,10 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                         <span className="text-[10px] font-black uppercase tracking-widest text-primary">Broker Recommendation</span>
                     </div>
                     <p className="text-xs text-foreground/80 leading-relaxed font-bold">
-                        "I have negotiated a **48-hour temporary access grant** while the final DUA is pending. Policy allows this for your current seniority level."
+                        {isComplete
+                            ? "Access granted. The digital signature has been appended to the enterprise ledger. You may now interact with the asset."
+                            : "I have negotiated a **48-hour temporary access grant** while the final DUA is pending. Policy allows this for your current seniority level."
+                        }
                     </p>
                 </div>
             </div>
@@ -105,14 +124,36 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                         <Clock className="h-4 w-4 text-muted-foreground" />
                         <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Est. Provisioning</span>
                     </div>
-                    <span className="text-xs font-black text-foreground italic">~15 Minutes</span>
+                    <span className="text-xs font-black text-foreground italic">
+                        {isComplete ? "Complete" : "~15 Minutes"}
+                    </span>
                 </div>
                 <Button
-                    onClick={() => setStep(2)}
-                    className="w-full bg-primary hover:bg-primary/80 text-white font-bold h-12 rounded-2xl shadow-xl shadow-primary/20"
+                    onClick={handleAccept}
+                    disabled={isGenerating || isComplete}
+                    className={cn(
+                        "w-full font-bold h-12 rounded-2xl shadow-xl transition-all duration-500",
+                        isComplete
+                            ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20"
+                            : "bg-primary hover:bg-primary/80 text-white shadow-primary/20"
+                    )}
                 >
-                    Accept & Generate DUA
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    {isGenerating ? (
+                        <>
+                            <Activity className="mr-2 h-4 w-4 animate-spin" />
+                            Signing DUA…
+                        </>
+                    ) : isComplete ? (
+                        <>
+                            <CheckCircle2 className="mr-2 h-4 w-4" />
+                            Access Provisioned
+                        </>
+                    ) : (
+                        <>
+                            Accept & Generate DUA
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                        </>
+                    )}
                 </Button>
             </div>
         </div>

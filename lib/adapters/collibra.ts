@@ -5,6 +5,8 @@
  * asset discovery, and governance workflow integration.
  */
 
+import { IDataConnector, ConnectorTestResult, CatalogItem } from './base';
+
 export interface CollibraCredentials {
     baseUrl: string;
     apiKey: string;
@@ -29,11 +31,18 @@ export interface CollibraDomain {
     description: string;
 }
 
-export const collibraAdapter = {
+/**
+ * Collibra Adapter implementing IDataConnector (SOLID - ISP/DIP)
+ */
+export const collibraAdapter: IDataConnector<CollibraCredentials> & {
+    listDomains: (creds: CollibraCredentials) => Promise<CollibraDomain[]>;
+    searchAssets: (creds: CollibraCredentials, query: string) => Promise<CollibraAsset[]>;
+    getAssetDetails: (creds: CollibraCredentials, assetId: string) => Promise<CollibraAsset | null>;
+} = {
     /**
      * Test connection to Collibra API
      */
-    testConnection: async (creds: CollibraCredentials) => {
+    testConnection: async (creds: CollibraCredentials): Promise<ConnectorTestResult> => {
         try {
             // Mock API call
             if (!creds.baseUrl.includes('collibra.com')) {
@@ -42,8 +51,10 @@ export const collibraAdapter = {
             return {
                 success: true,
                 message: 'Successfully connected to Collibra DGC',
-                version: '2024.1.0',
-                tenant: creds.baseUrl.split('//')[1].split('.')[0]
+                details: {
+                    version: '2024.1.0',
+                    tenant: creds.baseUrl.split('//')[1].split('.')[0]
+                }
             };
         } catch (e) {
             return { success: false, message: e instanceof Error ? e.message : 'Collibra connection failed' };
@@ -51,10 +62,35 @@ export const collibraAdapter = {
     },
 
     /**
-     * List all domains (communities/domains) in Collibra
+     * List all items (domains) as CatalogItems
+     */
+    listItems: async (creds: CollibraCredentials): Promise<CatalogItem[]> => {
+        const domains = await collibraAdapter.listDomains(creds);
+        return domains.map(d => ({
+            id: d.id,
+            name: d.name,
+            type: 'asset',
+            metadata: { description: d.description }
+        }));
+    },
+
+    /**
+     * Search for assets as CatalogItems
+     */
+    search: async (creds: CollibraCredentials, query: string): Promise<CatalogItem[]> => {
+        const assets = await collibraAdapter.searchAssets(creds, query);
+        return assets.map(a => ({
+            id: a.id,
+            name: a.displayName,
+            type: 'asset',
+            metadata: { ...a }
+        }));
+    },
+
+    /**
+     * Legacy/Specific: List all domains (communities/domains) in Collibra
      */
     listDomains: async (creds: CollibraCredentials): Promise<CollibraDomain[]> => {
-        // Mock data
         return [
             { id: 'd1', name: 'Clinical Research', description: 'Real-world data for clinical trials' },
             { id: 'd2', name: 'Commercial Analytics', description: 'HCP and sales performance data' },
@@ -63,10 +99,9 @@ export const collibraAdapter = {
     },
 
     /**
-     * Find assets by name or tag
+     * Legacy/Specific: Find assets by name or tag
      */
     searchAssets: async (creds: CollibraCredentials, query: string): Promise<CollibraAsset[]> => {
-        // Mock search results
         return [
             {
                 id: 'a1',
@@ -82,7 +117,7 @@ export const collibraAdapter = {
     },
 
     /**
-     * Get full details for a specific asset
+     * Legacy/Specific: Get full details for a specific asset
      */
     getAssetDetails: async (creds: CollibraCredentials, assetId: string): Promise<CollibraAsset | null> => {
         return {

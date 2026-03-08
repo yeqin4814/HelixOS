@@ -100,26 +100,55 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
 
             <div className="flex items-center gap-2 pt-4 border-t border-border mt-auto relative z-10 w-full">
                 <button
+                    type="button"
                     onClick={() => onAnalystHandoff(asset.name)}
                     disabled={agentState !== "IDLE"}
-                    className="flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-[transform,background-color,color] duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95"
+                    className={cn(
+                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 h-8 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95 pointer-events-auto",
+                        agentState !== "IDLE" && "cursor-wait"
+                    )}
                 >
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    {agentState === "VALIDATING_ANALYST" && selectedAsset === asset.name ? "Validating…" : "Ask Agent"}
+                    {agentState === "VALIDATING_ANALYST" && selectedAsset === asset.name ? (
+                        <>
+                            <Activity className="h-3 w-3 animate-spin" />
+                            Validating…
+                        </>
+                    ) : agentState !== "IDLE" ? (
+                        <>
+                            <Activity className="h-3 w-3 opacity-50" />
+                            Processing…
+                        </>
+                    ) : (
+                        <>
+                            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                            Ask Agent
+                        </>
+                    )}
                 </button>
                 <button
+                    type="button"
                     onClick={() => onBrokerHandoff(asset.name)}
                     disabled={agentState !== "IDLE"}
                     className={cn(
-                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-xs gap-1.5 transition-colors",
+                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 h-8 px-3 text-xs gap-1.5 transition-all duration-300 pointer-events-auto",
+                        agentState !== "IDLE" && "cursor-wait",
                         asset.hasAccess
                             ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200"
                             : "bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20"
                     )}
                 >
-                    {agentState === "VALIDATING_BROKER" && selectedAsset === asset.name
-                        ? "Scanning…"
-                        : asset.hasAccess ? (
+                    {agentState === "VALIDATING_BROKER" && selectedAsset === asset.name ? (
+                        <>
+                            <ShieldCheck className="h-3 w-3 animate-spin" />
+                            Scanning…
+                        </>
+                    ) : agentState !== "IDLE" ? (
+                        <div className="flex items-center gap-1.5 opacity-50">
+                            {asset.hasAccess ? <ExternalLink className="h-3 w-3" /> : <Key className="h-3 w-3" />}
+                            Standby…
+                        </div>
+                    ) : (
+                        asset.hasAccess ? (
                             <>
                                 <ExternalLink className="h-3.5 w-3.5" />
                                 Open Asset
@@ -129,7 +158,8 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
                                 <Key className="h-3.5 w-3.5" />
                                 Request Access
                             </>
-                        )}
+                        )
+                    )}
                 </button>
             </div>
         </motion.div>

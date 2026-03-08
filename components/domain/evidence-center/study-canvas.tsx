@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Users, Pill, Target } from "lucide-react"
+import { Users, Pill, Target, GitCompare, Activity } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PicoCard } from "@/components/domain/evidence-center"
 import { StakeholderType } from "@/lib/evidence-center/types"
@@ -82,7 +82,24 @@ export function StudyCanvas({
                     onClick={() => setActiveWorkflowElement("intervention")}
                     testId="pico-intervention-card"
                 />
-                {/* Add other cards as needed, keeping it DRY */}
+                <PicoCard
+                    icon={GitCompare}
+                    title="Comparator"
+                    description="Standard of Care"
+                    color="amber-600"
+                    standards={["ATC", "RxNorm"]}
+                    onClick={() => setActiveWorkflowElement("comparator")}
+                    testId="pico-comparator-card"
+                />
+                <PicoCard
+                    icon={Activity}
+                    title="Outcome"
+                    description="Overall Survival (OS)"
+                    color="violet-600"
+                    standards={["ICD-10", "MedDRA"]}
+                    onClick={() => setActiveWorkflowElement("outcome")}
+                    testId="pico-outcome-card"
+                />
             </div>
         </div>
     )

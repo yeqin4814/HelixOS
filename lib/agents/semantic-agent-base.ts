@@ -1,23 +1,26 @@
-import { generateText } from 'ai';
+import { generateText, type LanguageModel } from 'ai';
 import { getOntologyContextByDomain } from '../semantic-registry';
 import { logger } from './voltagent-config';
+
+export type PromptStrategy = 'default' | 'qwen';
 
 export interface SemanticSubAgentConfig {
     name: string;
     purpose: string;
     instructions: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    model: any; // Ideally LanguageModel, but using any for SDK compatibility for now
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    model: LanguageModel;
     tools?: Record<string, any>;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     subAgents?: any[];
+    promptStrategy?: PromptStrategy;
 }
 
 export interface AgentResponse {
     text: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    state?: any;
+    state?: {
+        iterations: number;
+        actions: string[];
+        terminated?: string;
+    };
     error?: string;
 }
 
@@ -25,8 +28,13 @@ export interface AgentResponse {
  * SRP: Separate prompt construction from execution.
  */
 class SemanticPromptBuilder {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static build(config: SemanticSubAgentConfig, request: string, ontology: any): string {
+        const strategy = config.promptStrategy || 'default';
+
+        if (strategy === 'qwen') {
+            return this.buildQwenPrompt(config, request, ontology);
+        }
+
         return `
             You are ${config.name}, a specialized semantic sub-agent of the Helix OS.
             Purpose: ${config.purpose}
@@ -47,31 +55,60 @@ class SemanticPromptBuilder {
             USER REQUEST: "${request}"
         `;
     }
+
+    private static buildQwenPrompt(config: SemanticSubAgentConfig, request: string, ontology: any): string {
+        return `
+# Role
+You are ${config.name}, an expert AI agent powered by Qwen.
+Internal Purpose: ${config.purpose}
+
+# Core Instructions
+${config.instructions}
+
+# Knowledge & Ontology (OAF)
+You have access to the following semantic substrate:
+- Available Entities: ${ontology.availableObjects.map((o: any) => o.name).join(', ')}
+- Bound Actions: ${ontology.availableActions.map((a: any) => a.type).join(', ')}
+
+# Tools
+You can use tools to perform actions or retrieve information. 
+When calling a tool, you should reason first.
+
+# Output Format
+To use a tool, please use the following format:
+Thought: reason why you need the tool
+Action: tool_name
+Action Input: {"param": "value"}
+
+If you have the final answer:
+Thought: reason why you have the final answer
+Final Answer: your detailed response
+
+# Constraint
+You MUST ensure your tool usage adheres to the provided semantic actions.
+
+USER REQUEST: "${request}"
+        `;
+    }
 }
 
+/**
+ * Coordinator Pattern: Orchestrates the execution loop for a semantic agent.
+ */
 export class SemanticSubAgent {
-    private readonly config: SemanticSubAgentConfig;
-
-    constructor(config: SemanticSubAgentConfig) {
-        this.config = config;
-    }
+    constructor(private readonly config: SemanticSubAgentConfig) { }
 
     get name(): string { return this.config.name; }
     get purpose(): string { return this.config.purpose; }
     get instructions(): string { return this.config.instructions; }
 
-    /**
-     * OCP: Can be extended or modified via config without changing this class logic.
-     * DIP: High-level generateText depends on abstractions/config.
-     * ADVANCED: Uses AI SDK's autonomous tool execution loop with self-correction.
-     */
     async generateText(request: string): Promise<AgentResponse> {
-        logger.info(`[Semantic Sub-Agent] Dispatching ${this.config.name} for task: ${request.substring(0, 50)}...`);
+        logger.info(`[Semantic Sub-Agent] ${this.name} | Task: ${request.substring(0, 50)}...`);
 
         const ontology = getOntologyContextByDomain('Global');
-        const prompt = SemanticPromptBuilder.build(this.config, request, ontology);
+        const basePrompt = SemanticPromptBuilder.build(this.config, request, ontology);
 
-        let currentPrompt = prompt;
+        let currentPrompt = basePrompt;
         let iteration = 0;
         const maxIterations = 2;
         const actionsTaken: string[] = [];
@@ -79,82 +116,91 @@ export class SemanticSubAgent {
         try {
             while (iteration < maxIterations) {
                 iteration++;
-                logger.debug(`[Semantic Sub-Agent] ${this.config.name} iteration ${iteration}/${maxIterations}`);
 
-                const result = await generateText({
-                    model: this.config.model,
-                    prompt: currentPrompt,
-                    tools: this.config.tools,
-                    system: `You are an EASL Specialized Agent: ${this.config.name}. 
-                    You must complete the request precisely using your tools. 
-                    Iteration: ${iteration}/${maxIterations}`
-                });
+                const { text, toolCalls } = await this.executeIteration(currentPrompt, iteration, maxIterations);
 
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const { text, toolCalls } = result as any;
-
-                // Trace reasoning
-                if (text) logger.debug(`[REASONING] ${text.substring(0, 100)}...`);
-
-                // If no tools were called, we have completed the synthesis or reached a milestone
                 if (!toolCalls || toolCalls.length === 0) {
-                    return {
-                        text: text || "Task completed with no further reasoning required.",
-                        state: { iterations: iteration, actions: actionsTaken }
-                    };
+                    return this.buildResult(text, iteration, actionsTaken);
                 }
 
-                // Log, collect, and execute actions
-                let executedObservations = "";
-                for (const tc of toolCalls) {
-                    logger.info(`[ACTION] Agent ${this.config.name} calling tool: ${tc.toolName}`);
-                    actionsTaken.push(tc.toolName);
+                const observations = await this.executeTools(toolCalls);
+                actionsTaken.push(...toolCalls.map((tc: any) => tc.toolName));
 
-                    const toolDef = this.config.tools?.[tc.toolName] as any;
-                    if (toolDef && toolDef.execute) {
-                        try {
-                            const tr = await toolDef.execute(tc.args, {});
-                            executedObservations += `[Observation from ${tc.toolName}]: ${JSON.stringify(tr)}\n`;
-                        } catch (e: any) {
-                            executedObservations += `[Observation from ${tc.toolName}]: Execution failed - ${e.message}\n`;
-                        }
-                    } else {
-                        executedObservations += `[Observation from ${tc.toolName}]: Tool not found or un-executable\n`;
-                    }
-                }
-
-                const observations = executedObservations || 'No tools were executed.';
-
-                // Update prompt for the next iterative turn
-                currentPrompt = `
-                    # Task Context
-                    ${prompt}
-                    
-                    # Previous Iterations
-                    - Steps completed: ${iteration}
-                    - Actions taken: ${actionsTaken.join(', ')}
-                    
-                    # Latest Observations (Crucial)
-                    ${observations}
-                    
-                    # Previous Agent Reasoning
-                    ${text || "Checking substrate..."}
-                    
-                    Identify the next logical step based on these observations, or provide your final response if the task is complete.
-                `;
+                currentPrompt = this.buildIterationPrompt(basePrompt, iteration, actionsTaken, observations, text);
             }
 
-            return {
-                text: "Agent reached maximum coordination depth (5 steps). Final state synthesized.",
-                state: { iterations: iteration, actions: actionsTaken, terminated: "MAX_DEPTH" }
-            };
+            return this.buildResult("Agent reached maximum coordination depth.", iteration, actionsTaken, "MAX_DEPTH");
         } catch (error) {
-            logger.error(`[Semantic Sub-Agent] Critical Failure in ${this.config.name}: ${error}`);
-            return {
-                text: "The semantic sub-agent encountered an execution error. Substrate integrity maintained.",
-                error: error instanceof Error ? error.message : String(error)
-            };
+            return this.handleError(error);
         }
+    }
+
+    private async executeIteration(prompt: string, iteration: number, max: number) {
+        logger.debug(`[Semantic Sub-Agent] ${this.name} | Iteration ${iteration}/${max}`);
+
+        return await generateText({
+            model: this.config.model,
+            prompt: prompt,
+            tools: this.config.tools,
+            system: `You are an EASL Specialized Agent: ${this.name}. Iteration: ${iteration}/${max}`
+        });
+    }
+
+    private async executeTools(toolCalls: any[]): Promise<string> {
+        let observations = "";
+
+        for (const tc of toolCalls) {
+            logger.info(`[ACTION] ${this.name} -> ${tc.toolName}`);
+
+            const toolDef = this.config.tools?.[tc.toolName];
+            if (toolDef?.execute) {
+                try {
+                    const result = await toolDef.execute(tc.args, {});
+                    observations += `[Observation from ${tc.toolName}]: ${JSON.stringify(result)}\n`;
+                } catch (e: any) {
+                    observations += `[Observation from ${tc.toolName}]: Tool Failed - ${e.message}\n`;
+                }
+            } else {
+                observations += `[Observation from ${tc.toolName}]: Tool not found or missing execute method\n`;
+            }
+        }
+
+        return observations || 'No observations collected.';
+    }
+
+    private buildIterationPrompt(base: string, iter: number, actions: string[], obs: string, lastReasoning?: string): string {
+        return `
+            # Task Context
+            ${base}
+            
+            # Execution History
+            - Iterations: ${iter}
+            - Actions Taken: ${actions.join(', ')}
+            
+            # Latest Observations
+            ${obs}
+            
+            # Previous Reasoning
+            ${lastReasoning || "Analyzing substrate..."}
+            
+            Next step: Identify goal achievement or further reasoning needs.
+        `;
+    }
+
+    private buildResult(text: string | undefined, iter: number, actions: string[], terminated?: string): AgentResponse {
+        return {
+            text: text || "Synthesis complete.",
+            state: { iterations: iter, actions, terminated }
+        };
+    }
+
+    private handleError(error: unknown): AgentResponse {
+        const message = error instanceof Error ? error.message : String(error);
+        logger.error(`[Semantic Sub-Agent] Failure in ${this.name}: ${message}`);
+        return {
+            text: "Execution error. Integrity trace recorded.",
+            error: message
+        };
     }
 }
 
