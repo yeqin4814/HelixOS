@@ -5,6 +5,7 @@ import { Network, Server, Play, Pause, Activity, Timer, Zap, ShieldAlert, Cpu } 
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { motion, AnimatePresence } from "framer-motion"
 
 interface FleetAgent {
