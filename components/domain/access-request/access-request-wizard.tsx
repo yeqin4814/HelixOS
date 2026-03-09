@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { X, Bot } from "lucide-react"
 
@@ -22,7 +22,9 @@ interface AccessRequestWizardProps {
 
 export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: AccessRequestWizardProps) {
     const [step, setStep] = useState<"INTENT" | "PROCESSING" | "RESULT">("INTENT")
-    const [result, setResult] = useState<{ status: "APPROVED" | "REJECTED" | "ESCALATED"; reasoning: string[] } | null>(null)
+    const [result, setResult] = useState<{ status: "APPROVED" | "REJECTED" | "ESCALATED"; reasoning: string[]; approvedDuration?: string } | null>(null)
+    const [isDataReady, setIsDataReady] = useState(false)
+    const [isAnimationDone, setIsAnimationDone] = useState(false)
     const { user, role } = useAuth()
     const { addRequest, approveAsset } = useMarketplace()
     const router = useRouter()
@@ -32,19 +34,24 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
         setStep("PROCESSING")
 
         try {
-            // Call Server Action
-            const decision = await evaluateAccessRequestAction({
-                userId: user?.id || "unknown-user",
-                assetId: assetId,
-                assetName: assetTitle, // Pass the actual asset name
-                requesterName: user?.name || user?.email || "Unknown User",
-                planOfUse: intent,
-                userRole: mapAuthRoleToAccessRole(role)
-            })
+            // timeout fallback wrapper
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error("GATEWAY_TIMEOUT")), 120000)
+            )
 
-            // Simulate a slight delay for the "Processing" animation to finish if it's too fast
-            // In reality, the step component handles the animation timing, but we'll wait for the "onComplete" callback
-            // tracking state here
+            // Call Server Action or timeout
+            const decision: any = await Promise.race([
+                evaluateAccessRequestAction({
+                    userId: user?.id || "unknown-user",
+                    assetId: assetId,
+                    assetName: assetTitle,
+                    requesterName: user?.name || user?.email || "Unknown User",
+                    planOfUse: intent,
+                    userRole: mapAuthRoleToAccessRole(role)
+                }),
+                timeoutPromise
+            ])
+
             const status = decision.status as "APPROVED" | "REJECTED" | "ESCALATED"
             const finalResult = {
                 status,
@@ -52,18 +59,18 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
                 approvedDuration: decision.approvedDuration
             }
 
-            // We'll store this to show in the next step
             setResult(finalResult)
+            setIsDataReady(true)
 
-            // Update Context State with the REAL ID from the server
+            // Update Context if normal completion
             addRequest({
-                id: decision.id, // Use the server-generated ID
+                id: decision.id,
                 assetId,
                 assetName: assetTitle,
                 requester: user?.name || user?.email || "Current User",
                 status: finalResult.status,
                 reasoning: finalResult.reasoning,
-                justification: intent, // Persist user's original input
+                justification: intent,
                 timestamp: new Date().toISOString(),
                 approvedDuration: finalResult.approvedDuration,
                 issueId: finalResult.status === "ESCALATED" || finalResult.status === "REJECTED" ? `INC-${Math.floor(Math.random() * 1000)}` : undefined
@@ -73,24 +80,31 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
                 approveAsset(assetId)
             }
         } catch (error) {
-            console.error(error)
-            // Optionally, revert step or show an error state
-            setStep("INTENT") // Fallback
-            // Ideally we should show an error message. 
-            // For now, let's force the result to be ESCALATED with the error details so the user sees something.
+            console.error("Access Request Failed:", error)
+            const isTimeout = error instanceof Error && error.message === "GATEWAY_TIMEOUT"
+
             const errorResult = {
                 status: "ESCALATED" as const,
-                reasoning: ["System Error: execution failed.", error instanceof Error ? error.message : "Unknown Network Error"],
+                reasoning: isTimeout
+                    ? ["Agent Gateway Timeout: Request complexity exceeded processing window.", "Automatic escalation to Human Review initiated for safety."]
+                    : ["System Analysis Error: Unable to complete governance audit.", error instanceof Error ? error.message : "Internal Socket Error"],
                 approvedDuration: "0 days"
             }
             setResult(errorResult)
-            setStep("RESULT")
+            setIsDataReady(true)
         }
     }
 
     const handleAnimationComplete = () => {
-        setStep("RESULT")
+        setIsAnimationDone(true)
     }
+
+    // Effect to coordinate transitioning to RESULT step
+    useEffect(() => {
+        if (step === "PROCESSING" && isDataReady && isAnimationDone) {
+            setStep("RESULT")
+        }
+    }, [step, isDataReady, isAnimationDone])
 
     if (!isOpen || !mounted) return null
 

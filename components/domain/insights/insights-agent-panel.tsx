@@ -6,6 +6,8 @@ import { Stencil } from "@/lib/insights-data";
 import { Sparkles, Send, Trash2 } from "lucide-react";
 import { ChatHistory, ParameterEditor, ConciergeFooter } from "./panel-components";
 import { cn } from "@/lib/utils";
+import { dispatchSemanticAction } from "@/lib/actions/semantic-actions";
+import { useToast } from "@/components/ui/toast";
 
 interface Message {
     role: 'user' | 'assistant';
@@ -18,6 +20,7 @@ interface InsightsAgentPanelProps {
 }
 
 export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPanelProps) {
+    const { showToast } = useToast();
     const [input, setInput] = useState('');
     const [history, setHistory] = useState<Message[]>([
         {
@@ -60,16 +63,46 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
         }, 1000);
     };
 
-    const handleRun = () => {
+    const handleRun = async () => {
         setIsProcessing(true);
-        setTimeout(() => {
-            setIsProcessing(false);
-            setIsDone(true);
+        try {
+            let actionType: any = 'ExecuteAnalyticalStencil';
+            let payload: any = { stencilId: selectedStencil?.id };
+
+            // Map UI stencils to functional Modules
+            if (selectedStencil?.id === 'kol-pathway-mapper') {
+                actionType = 'ClusterHCPBehavior';
+            } else if (selectedStencil?.id === 'unmet-need-analyzer') {
+                actionType = 'IdentifyEvidenceGap';
+            }
+
+            console.log(`[UI] Executing ${actionType} for stencil: ${selectedStencil?.title}`);
+            const result = await dispatchSemanticAction(actionType, payload);
+
             setHistory(prev => [...prev, {
                 role: 'assistant',
-                content: "Analysis complete! I've generated the decision-grade visuals and summarized the key switch patterns. You can view the results on the canvas or export them to a executive briefing."
+                content: `**Execution Successful.** I've functionalized the **${selectedStencil?.title}** using the ${actionType} module. 
+
+${result.status === 'Success' ? `Identified ${result.clusters || result.targets || 'relevant'} data points across the population.` : 'The analysis has been registered in the audit trail.'}
+
+You can now view the behavioral clusters or evidence gaps on the main canvas.`
             }]);
-        }, 2500);
+
+            setIsDone(true);
+            showToast({
+                title: "Action Executed",
+                description: `Successfully physicalized ${selectedStencil?.title} via ${actionType}.`,
+                type: 'success'
+            });
+        } catch (error: any) {
+            console.error("[UI] Action Error:", error);
+            setHistory(prev => [...prev, {
+                role: 'assistant',
+                content: `I encountered an error while physicalizing this action: ${error.message}. Please check the system logs.`
+            }]);
+        } finally {
+            setIsProcessing(false);
+        }
     };
 
     return (

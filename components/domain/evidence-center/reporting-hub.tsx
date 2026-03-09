@@ -150,6 +150,9 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                                 <MetaBadge label="Analysis" value="Doubly Robust" />
                                 <MetaBadge label="Version" value="Pre-Submission" />
                                 <MetaBadge label="Owner" value="ZS Helix Analyst" />
+                                {report.digitalSignature && (
+                                    <MetaBadge label="Audit Signature (Module C)" value={report.digitalSignature.slice(0, 12) + '...'} />
+                                )}
                             </div>
                         </div>
 

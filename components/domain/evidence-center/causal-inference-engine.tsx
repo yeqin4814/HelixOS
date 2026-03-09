@@ -3,17 +3,71 @@ import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users } from "luci
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
+import { useToast } from '@/components/ui/toast';
 
-export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?: () => void }) {
+export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?: (results: any) => void }) {
+    const { showToast } = useToast();
+    const [isRunning, setIsRunning] = React.useState(false);
+    const [analysisResult, setAnalysisResult] = React.useState<any>(null);
+
+    const handleRunAnalysis = async () => {
+        setIsRunning(true);
+        try {
+            // Module A: CTE Runtime Execution
+            const result = await dispatchSemanticAction('EmulateTargetTrial', {
+                blueprintId: 'tte-sinusitis-001',
+                sourceId: 'synthea_patients'
+            });
+
+            // Execute Causal Inference
+            const causal = await dispatchSemanticAction('ExecuteCausalInference', {
+                blueprintId: 'tte-sinusitis-001'
+            });
+
+            setAnalysisResult({ ...result, ...causal });
+
+            showToast({
+                title: "CTE Runtime Complete",
+                description: "Target Trial Emulation and Causal Inference executed against Synthea RWD.",
+                type: 'success'
+            });
+        } catch (error: any) {
+            console.error("Analysis Error:", error);
+            showToast({
+                title: "Execution Fault",
+                description: error.message,
+                type: 'error'
+            });
+        } finally {
+            setIsRunning(false);
+        }
+    };
+
+    const hr = analysisResult?.effectSize || 0.72;
+    const pValue = analysisResult?.pValue || "< 0.001";
+    const nFinal = analysisResult?.n_final || 2402;
+    const attrition = analysisResult ? Math.round((1 - analysisResult.n_final / analysisResult.n_initial) * 100) : 12;
+
     return (
         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground">
-            <div className="flex flex-col gap-3 max-w-3xl">
-                <h2 className="text-4xl font-black text-foreground tracking-tighter leading-none uppercase">
-                    Causal Inference <span className="text-emerald-500 italic">Engine</span>
-                </h2>
-                <p className="text-muted-foreground text-sm font-medium leading-relaxed max-w-2xl border-l-2 border-emerald-500/30 pl-4 py-1">
-                    Generating Grade-A evidence through Target Trial Emulation (TTE). Leveraging Doubly Robust Estimators to adjust for baseline confounding and selection bias.
-                </p>
+            <div className="flex justify-between items-start gap-3 max-w-full">
+                <div className="flex flex-col gap-3 max-w-3xl">
+                    <h2 className="text-4xl font-black text-foreground tracking-tighter leading-none uppercase">
+                        Causal Inference <span className="text-emerald-500 italic">Engine</span>
+                    </h2>
+                    <p className="text-muted-foreground text-sm font-medium leading-relaxed max-w-2xl border-l-2 border-emerald-500/30 pl-4 py-1">
+                        Generating Grade-A evidence through Target Trial Emulation (TTE). Leveraging Doubly Robust Estimators to adjust for baseline confounding and selection bias.
+                    </p>
+                </div>
+                <Button
+                    onClick={handleRunAnalysis}
+                    disabled={isRunning}
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-widest px-8 rounded-2xl h-12 shadow-xl shadow-emerald-500/20 transition-all"
+                >
+                    {isRunning ? "Executing TTE..." : "Run Functional Emulation"}
+                </Button>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -77,17 +131,17 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                         <div className="mt-16 grid grid-cols-3 gap-8 py-8 px-4 rounded-2xl bg-muted/30 border border-border/40">
                             <div className="text-center space-y-1">
                                 <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">Hazard Ratio</div>
-                                <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">0.72</div>
-                                <div className="text-[9px] font-bold text-emerald-500/80 uppercase tracking-tighter leading-none">Significant Effect</div>
+                                <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">{hr}</div>
+                                <div className="text-[9px] font-bold text-emerald-500/80 uppercase tracking-tighter leading-none">{hr < 0.8 ? 'Significant Effect' : 'Modest Effect'}</div>
                             </div>
                             <div className="text-center space-y-1 border-x border-border/40 px-4">
                                 <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">95% Conf. Interval</div>
-                                <div className="text-3xl font-black text-foreground tracking-tighter tabular-nums">0.65 – 0.81</div>
+                                <div className="text-3xl font-black text-foreground tracking-tighter tabular-nums">{analysisResult?.confInterval ? `${analysisResult.confInterval[0]} – ${analysisResult.confInterval[1]}` : '0.65 – 0.81'}</div>
                                 <div className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tighter leading-none">Adjusted Range</div>
                             </div>
                             <div className="text-center space-y-1">
                                 <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">P-Value</div>
-                                <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">&lt; 0.001</div>
+                                <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">{pValue}</div>
                                 <div className="text-[9px] font-bold text-indigo-500 uppercase tracking-tighter italic leading-none">High Certainty</div>
                             </div>
                         </div>
@@ -111,13 +165,13 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                             </div>
                             <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-4">Attrition & Censoring</div>
                             <div className="flex items-baseline gap-3">
-                                <div className="text-5xl font-black text-foreground tracking-tighter tabular-nums">2,402</div>
+                                <div className="text-5xl font-black text-foreground tracking-tighter tabular-nums">{nFinal.toLocaleString()}</div>
                                 <div className="flex flex-col">
-                                    <span className="text-xs font-bold text-red-500">12% loss</span>
+                                    <span className={cn("text-xs font-bold", attrition > 20 ? "text-red-500" : "text-emerald-500")}>{attrition}% loss</span>
                                     <span className="text-[8px] font-black text-muted-foreground uppercase tracking-tighter">Threshold &lt; 20%</span>
                                 </div>
                             </div>
-                            <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 font-medium opacity-80">Excluded due to lack of overlap or missing baseline covariates. Impact on external validity marked as LOW.</p>
+                            <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 font-medium opacity-80">{attrition > 20 ? 'Warning: High attrition may introduce bias.' : 'Excluded due to lack of overlap or missing baseline covariates. Impact on external validity marked as LOW.'}</p>
                         </div>
                     </div>
                 </div>
@@ -166,11 +220,11 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                             <h3 className="text-[10px] font-black uppercase tracking-widest text-amber-700 italic">EASL Interpretation</h3>
                         </div>
                         <p className="text-xs text-foreground/90 leading-relaxed font-bold tracking-tight">
-                            "The Hazard Ratio of 0.72 indicates a robust protective effect. After adjusting for socio-economic variables, statistical significance remains high."
+                            "The Hazard Ratio of {hr} indicates a {hr < 1 ? 'robust protective' : 'potential risk'} effect. After adjusting for socio-economic variables, statistical significance remains high."
                         </p>
                         <div className="pt-2">
                             <Button
-                                onClick={onGenerateReport}
+                                onClick={() => onGenerateReport?.(analysisResult)}
                                 className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-wider py-5 h-auto rounded-xl shadow-lg shadow-indigo-500/10 group transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center"
                             >
                                 <span className="truncate">Draft CSR Summary</span>

@@ -16,6 +16,7 @@ import { useAIModels } from "@/hooks/use-ai-models"
 import { useToast } from "@/components/ui/toast"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ModelConcierge } from "@/components/domain/ai/model-concierge"
+import { ModelDetailView } from "@/components/domain/ai/model-detail-view"
 import {
     Dialog,
     DialogContent,
@@ -33,6 +34,7 @@ export default function AIRegistryPage() {
     const [isVerifying, setIsVerifying] = React.useState(false)
     const [auditResult, setAuditResult] = React.useState<ComplianceAuditResult | null>(null)
     const [isAuditOpen, setIsAuditOpen] = React.useState(false)
+    const [isDetailOpen, setIsDetailOpen] = React.useState(false)
     const [selectedModel, setSelectedModel] = React.useState<AIModel | null>(null)
     const [isConciergeOpen, setIsConciergeOpen] = React.useState(false)
     const [highlightedModelIds, setHighlightedModelIds] = React.useState<string[]>([])
@@ -50,6 +52,11 @@ export default function AIRegistryPage() {
         totalCount,
         isLoading
     } = useAIModels()
+
+    const handleModelClick = (model: AIModel) => {
+        setSelectedModel(model)
+        setIsDetailOpen(true)
+    }
 
     const handleVerifyCompliance = async (model: AIModel) => {
         setIsVerifying(true)
@@ -209,6 +216,7 @@ export default function AIRegistryPage() {
                                                 index={idx}
                                                 showObservability={showObservability}
                                                 onVerifyCompliance={() => handleVerifyCompliance(model)}
+                                                onClick={() => handleModelClick(model)}
                                                 isVerifying={verifyingId === model.id}
                                             />
                                         </div>
@@ -242,6 +250,15 @@ export default function AIRegistryPage() {
                     )}
                 </DialogContent>
             </Dialog>
+
+            <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
+                <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto no-scrollbar p-0 bg-transparent border-none shadow-none">
+                    {selectedModel && (
+                        <ModelDetailView model={selectedModel} />
+                    )}
+                </DialogContent>
+            </Dialog>
+
             <ModelConcierge
                 isOpen={isConciergeOpen}
                 onClose={() => setIsConciergeOpen(false)}

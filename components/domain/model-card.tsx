@@ -26,12 +26,22 @@ export interface AIModel {
     trainingData: string
     liveAssets?: AssetUsage[]
     standards?: string[]
+    // FAIR Metadata
+    methodology?: string
+    team?: {
+        internal: string[]
+        external?: string[]
+    }
+    objective?: string
+    applications?: string[]
+    datasets?: string[]
 }
 
 interface ModelCardProps {
     model: AIModel
     showObservability?: boolean
     onVerifyCompliance?: (model: AIModel) => void
+    onClick?: (model: AIModel) => void
     isVerifying?: boolean
 }
 
@@ -44,13 +54,14 @@ const getRiskColor = (level: AIModel["riskLevel"]) => {
     }
 }
 
-export function ModelCard({ model, showObservability = false, onVerifyCompliance, isVerifying = false, index = 0 }: ModelCardProps & { index?: number }) {
+export function ModelCard({ model, showObservability = false, onVerifyCompliance, onClick, isVerifying = false, index = 0 }: ModelCardProps & { index?: number }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="group relative rounded-xl glass p-5 transition-all hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 overflow-hidden"
+            onClick={() => onClick?.(model)}
+            className="group relative rounded-xl glass p-5 transition-all hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 overflow-hidden cursor-pointer"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
@@ -156,7 +167,10 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                         variant="ghost"
                         size="sm"
                         className="h-7 text-[10px] font-bold uppercase tracking-widest px-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 text-primary disabled:opacity-50"
-                        onClick={() => onVerifyCompliance?.(model)}
+                        onClick={(e) => {
+                            e.stopPropagation()
+                            onVerifyCompliance?.(model)
+                        }}
                         disabled={isVerifying}
                     >
                         {isVerifying ? (
@@ -165,7 +179,15 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                             "Review"
                         )}
                     </Button>
-                    <Button variant="outline" size="sm" className="h-7 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest shadow-sm" disabled={isVerifying}>Matrix</Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest shadow-sm"
+                        disabled={isVerifying}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        Matrix
+                    </Button>
                 </div>
             </div>
         </motion.div>

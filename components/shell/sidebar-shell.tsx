@@ -26,19 +26,30 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <div className="min-h-screen bg-background relative">
+        <div className="min-h-screen bg-background relative flex flex-col md:flex-row">
+            <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:absolute focus:z-[10001] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md m-2"
+            >
+                Skip to main content
+            </a>
+
             <Sidebar />
 
             <div className={cn(
-                "flex flex-col min-h-screen transition-all duration-300 ease-in-out",
+                "flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out",
                 isMobile ? "pl-0" : (isCollapsed ? "pl-16" : "pl-64")
             )}>
                 <Header />
-                <main className={cn(
-                    "flex-1 mt-16 overflow-y-auto overflow-x-hidden relative transition-all duration-300",
-                    // Policy Center handles its own padding for full-width internal layouts
-                    pathname.startsWith("/policies") ? "p-0" : "px-4 sm:px-8 lg:px-12 py-6"
-                )}>
+                <main
+                    id="main-content"
+                    tabIndex={-1}
+                    className={cn(
+                        "flex-1 mt-16 overflow-y-auto overflow-x-hidden relative transition-all duration-300 focus:outline-none",
+                        // Policy Center handles its own padding for full-width internal layouts
+                        pathname.startsWith("/policies") ? "p-0" : "px-4 sm:px-8 lg:px-12 py-6"
+                    )}
+                >
                     {children}
                 </main>
             </div>

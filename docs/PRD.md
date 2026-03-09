@@ -1,12 +1,17 @@
 # PRD: Helix OS - Unified CDO Operating System
 
 ## 1. Vision & Strategy
-A holistic, persona-based "Operating System" for CDO teams in pharmaceutical companies to manage the lifecycle, quality, and governance of critical data assets (EHR, Claims, Clinical Trials, CRM). Helix OS follows a **"Signal" Architecture**—prioritizing high-density executive signals and automated verification loops.
+A holistic, persona-based "Operating System" for CDO teams in pharmaceutical companies to manage the lifecycle, quality, and governance of critical data assets (EHR, Claims, Clinical Trials, CRM). Helix OS follows a **"Signal" Architecture**—prioritizing high-density executive signals and automated verification loops. 
+
+Helix OS treats **Governance as a Strategic Business Discipline**, transforming technical data management into an **AI Readiness Foundation** that drives enterprise trust and impact.
 
 ## 2. Personas & Experience
 - **Management Team (Ops Mode)**: 
   - Goal: Program health and risk oversight.
   - UI: High-contrast "Modern Data Command" aesthetic with staggered cascades and glowing indicators.
+- **Operations Lead (Triage Mode)**:
+  - Goal: Daily execution of DQM, SLA monitoring, and incident triage via Lineage RCA.
+  - UI: Action-oriented, high-density grids with split-pane investigation panels and severity badging.
 - **Business User (Discovery Mode)**: 
   - Goal: Discover and request access to data assets using the standard marketplace or the advanced Brokerage Ecosystem.
   - UI: **Novartis Blue (#006A9E)** branded sidebar for a distinct "Product Lab" feel.
@@ -37,7 +42,8 @@ A holistic, persona-based "Operating System" for CDO teams in pharmaceutical com
 ### C. AI Agent Panel (Mission Control)
 - **Agent Oversight**: Real-time status and cost monitoring for all platform agents and their sub-agents.
 - **Mission Queue**: Transparent visibility into automated background governance tasks.
-- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing.
+- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing using the **Qwen-Agent Framework** for robust instruction following and long-context reasoning.
+- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`qwen3.5:32b`, `qwen3.5:9b`).
 
 #### Hierarchical Multi-Agent Architecture
 Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.
@@ -199,6 +205,7 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
 - **FR 1.2 Proactive Recommendation**: Push relevant assets to users based on project lifecycle stage and peer activity.
 - **FR 1.3 Contextual Search**: Rank discovery results based on user domain (e.g., Clinical vs. Commercial) and historical successful access paths.
 - **FR 1.4 Gap Identification**: Alert data stewards when user intent exists but no matching high-quality asset is available.
+- **FR 1.5 Source-to-Catalog Reconciliation**: Proactive identification of "Ungoverned" assets in source systems (e.g., Snowflake) missing from the enterprise catalog (e.g., Collibra).
 
 ##### Sub-Agent 2: The Autonomous Broker (Negotiation & Fulfillment)
 - **FR 2.1 Automated Negotiation**: Facilitate "Request vs. Policy" negotiation, suggesting alternative access windows or masking levels.
@@ -464,7 +471,7 @@ To prevent agents from hallucinating, context must be engineered as a core infra
 
 #### 2. Agentic Memory Infrastructure (Distributed SQL Foundation)
 Agents require continuity across tasks and systems. Built on a Distributed SQL architecture (combining relational reliability with cloud elasticity), the EASL utilizes four memory mechanisms:
-- **FR 2.1 Short-Term (Working) Memory**: Holds information within the scope of a single task or dialogue turn, preventing the agent from resetting context at every interaction.
+- **FR 2.1 Short-Term (Working) Memory**: Holds information within the scope of a single task or dialogue turn, preventing the agent on resetting context at every interaction.
 - **FR 2.2 Episodic Memory (Session-Bound)**: Captures the sequence of events, actions, and outcomes tied to a specific session. Allows the agent to reflect and avoid repeating errors.
 - **FR 2.3 Long-Term Memory (LTM)**: Persists meaningful information across user sessions using heuristics, scoring, and forgetting rules.
 - **FR 2.4 Multiagent Shared Memory**: A coordinated memory layer where distributed SQL tables hold structured facts, semantic embeddings, and inter-agent commitments.
@@ -498,11 +505,13 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 ## 4. Operational Effectiveness & Automation
 - **Automated Data Cleansing**: Rule-based correction of common errors (e.g., address standardization).
 - **Self-Healing Pipelines**: Automated scripts to restart failed jobs or reprocessing queues.
+- **Automated UX Audit Framework**: Persona-driven validation suite (`tests/full-ux-audit.py`) that executes cross-role acceptance tests, captures visual evidence, and verifies accessibility/UX baselines during development.
 
 ## 5. Non-Functional Requirements (Life Sciences Specific)
 - **Compliance & Auditability**: Full audit log for FDA 21 CFR Part 11 and GDPR support.
 - **Security**: IAM integration for PHI access control during remediation.
 - **Scalability**: Support for doubling data volumes, genomic data, and real-time IoT streams.
+- **LLM Residency (Warming)**: Background heartbeat service (`llm-warmer.ts`) to maintain GPU residency for mission-critical models, preventing cold-start latency penalties.
 
 ## 6. Success Metrics (KPIs)
 1. **Time to Detect (TTD)**: Target <15 mins for Sev1.
@@ -516,3 +525,194 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 - **Authentication**: Better-Auth integrated with persona roles.
 - **Demo Resilience**: "Demo Mode" using `localStorage` persistence to ensure role-switching functionality on DB-less serverless deployments (Vercel).
 - **Deployment**: Automated Vercel production deployment pipeline.
+
+---
+
+# Module 8: J.A.R.V.I.S. — Voice Agent & Dynamic Modal Theater
+
+## 1. Vision & Purpose
+
+J.A.R.V.I.S. (Just A Rather Very Intelligent System) is the **CDO persona's overarching AI agent** — the orchestrator layer that sits on top of all platform agents and provides the CDO with a dynamic, LLM-orchestrated UI surface that goes **beyond traditional chatbot patterns**.
+
+Unlike per-module concierge modals (which remain in-context for their specific domains), JARVIS is the **executive command interface** — a single, context-aware surface that:
+
+- **Curates what matters today** — an LLM-generated daily briefing of alerts, insights, decisions, and metrics across all platform agents
+- **Orchestrates platform agents on demand** — the CDO speaks or types a directive, and JARVIS routes it to the right agent(s)
+- **Renders dynamic UI, not just text** — the Modal Theater displays structured cards, agent status panels, metric visualizations, and actionable decision surfaces
+
+### Why Not a Chatbot?
+
+Traditional chatbots force the CDO to read paragraphs of text. JARVIS instead renders **structured, actionable cards** — each with type badges, priority indicators, data chips, source attribution, and action buttons. The LLM decides **what to show and how to structure it**, not just what to say.
+
+## 2. Scope & Boundaries
+
+| In Scope | Out of Scope |
+|----------|--------------|
+| CDO module (`/CDO` route) only | Platform-wide availability |
+| JARVIS core orb as trigger (No FAB) | Global widget / FAB |
+| Hybrid Intelligence View (Voice + Cards) | Persistent sidebar mode |
+| Daily briefing (Clinivisa LLM integration) | Voice output / TTS (Phase 4) |
+| Agent roster & drill-down | Full agent-to-agent negotiation |
+| Voice input via Web Speech API | Multi-language support |
+| Keyboard shortcuts (⌘J) | |
+
+## 3. Design Requirements
+
+### 3.1 Trigger: JARVIS Core Orb
+
+The existing **HelixCore** component (the orbital visualization at the center of the CDO HUD) serves as the activation trigger. No separate FAB is needed.
+
+- **Idle State**: Concentric teal rings with slow rotation, ambient pulse, "Awaiting CDO Directive" label
+- **Hover State**: Outer ring border appears, inner core scales up slightly, cursor becomes pointer
+- **Active State (Theater Open)**: Core scales to 110%, glow intensifies, spin accelerates, label changes to "Theater Active", inner dot pulses with `animate-ping`
+- **Click**: Toggles the Modal Theater open/closed
+- **Keyboard**: `⌘J` (Cmd+J) toggles from anywhere on the CDO page
+
+### 3.2 Modal Theater (Dynamic UI Surface)
+
+A full-screen overlay modal that renders three views:
+
+#### View 1: Briefing ("What's Important Today")
+
+The primary view. LLM-curated cards sorted by priority:
+
+- **Card Types**: Alert, Insight, Recommendation, Metric Summary, Decision Required
+- **Priority Levels**: Critical (red, pulsing indicator), High (amber), Medium (blue), Low (muted)
+- **Card Anatomy**:
+  - Type badge with icon (e.g., ⚠️ Alert, 💡 Insight)
+  - Priority badge
+  - Source agent attribution (clickable → drills into that agent)
+  - Title + narrative body
+  - Structured data chips (key-value pairs from the card payload)
+  - Timestamp
+  - Optional action button
+- **Critical items** are grouped at the top under "Requires Immediate Attention"
+- **Remaining items** appear under "Agent Intelligence Feed"
+
+#### View 2: Agent Drill-Down ("Platform Agents")
+
+Two-level navigation:
+
+1. **Agent Roster**: 2-column grid of 6 platform agent cards, each showing:
+   - Agent icon with color-coded background
+   - Name, domain, description
+   - Quick status bar (active/warning sub-agent counts, task count)
+2. **Agent Detail Panel** (on click): Shows:
+   - Back navigation
+   - Sub-agent status list with live indicators (Active/Idle/Warning)
+   - Last action and task count per sub-agent
+   - Quick queries (clickable prompts)
+
+#### View 3: Hybrid Voice View
+- **Integrated Intelligence**: Combines voice input with the Daily Briefing feed. Cards appear below the voice interface to provide immediate context for commands.
+- **Dialog Flow Rules**:
+  1. **Mic stops before speaking**: The microphone MUST be turned off before JARVIS speaks any response. This prevents audio feedback loops and stuttering.
+  2. **Silence detection**: After 1.5 seconds of silence following finalized speech, the text is auto-submitted. A progress bar shows the countdown.
+  3. **Greeting flow**: When the user says "Hi Jarvis" → mic stops → JARVIS responds "Hi, there" → after response finishes → mic auto-restarts for the next command.
+  4. **Command flow**: When the user gives a command → mic stops → JARVIS acknowledges "Got it, let me put this list together for you" → LLM processes → Intelligence Cards appear.
+  5. **No briefing recitation**: The system **must not** read aloud the generated briefing cards. Users read and process the visual items without additional dialog.
+  6. **Voice profile**: US English female, gentle/professional tone (Samantha on macOS, Google US English on Chrome).
+- **Auto-Activation**: Mic recording starts automatically when launched via the JARVIS Orb (with manual toggle support).
+- **Mic toggle** with animated pulse ring when listening. Disabled while JARVIS is speaking.
+- **Real-time waveform visualization** via Canvas + Web Audio API AnalyserNode.
+- **Live transcript** with interim (gray italic) and final text.
+- **Edit mode** — user can edit the transcript before submitting.
+- **Compact UI**: Optimized vertical layout to ensure the "Contextual Briefing" is visible without excessive scrolling.
+- **Teal color scheme** matching JARVIS brand.
+- **Graceful fallback** for unsupported browsers (shows suggestion buttons for click-based interaction).
+
+### 3.3 Visual Design
+
+- **Glassmorphic shell**: `bg-background/95` with `glass` utility (backdrop-blur)
+- **Max width**: `max-w-5xl`, height `85vh` (max 800px)
+- **Border radius**: `rounded-3xl`
+- **Z-index**: `z-[10000]` (above all other content)
+- **Backdrop**: `bg-black/70 backdrop-blur-lg`
+- **Header**: JARVIS identity + pill-style tab switcher + close button
+- **Footer**: Keyboard shortcuts guide + agent status indicator
+- **Transitions**: Framer Motion spring animations for open/close and view switching
+
+## 4. Platform Agents (Orchestrated by JARVIS)
+
+JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
+
+| Agent | Domain | Color | Sub-Agents |
+|-------|--------|-------|------------|
+| **Quality Agent** | Data Quality | Emerald | Watchman, Auditor, Investigator, Diagnostician, Governor |
+| **Policy Agent** | Governance | Blue | Sentinel, Codifier, Enforcer, Arbiter, Steward |
+| **KPI Agent** | Business Intelligence | Purple | Analyst, Forecaster, Alerter, Narrator, Optimizer |
+| **Brokerage Agent** | Discovery & Fulfillment | Amber | Shopper, Broker, In-Situ Analyst, Guardian, Curator |
+| **Access Agent** | Access Control | Rose | Gatekeeper, Provisioner, Reviewer, Auditor, Revoker |
+| **EASL Agent** | Semantic Infrastructure | Cyan | Modeling, Context, Memory, Retrieval, Compliance |
+
+## 5. Technical Architecture
+
+```
+/CDO (page.tsx)
+├── CDOTheaterProvider          (React Context — theater state)
+├── HelixCommandHUDInner        (main HUD layout)
+│   └── HelixCore               (JARVIS orb — trigger)
+│       ├── onActivate → openTheater("briefing")
+│       └── isTheaterOpen → visual state changes
+├── ModalTheater                (overlay modal)
+│   ├── BriefingView            (daily briefing cards)
+│   ├── AgentDrillView          (agent roster + detail panels)
+│   └── VoiceMode               (speech input + waveform)
+└── Supporting Hooks
+    ├── useCDOTheater           (context consumer)
+    ├── useSpeechRecognition    (Web Speech API wrapper)
+    └── WaveformVisualizer      (Canvas audio viz)
+```
+
+### File Map
+
+| File | Purpose |
+|------|---------|
+| `components/voice-agent/voice-agent-context.tsx` | CDOTheaterProvider + useCDOTheater hook |
+| `components/voice-agent/modal-theater.tsx` | Modal shell with view switching |
+| `components/voice-agent/context-router.ts` | Platform agent definitions + briefing data |
+| `components/voice-agent/modes/briefing-view.tsx` | Daily briefing card renderer |
+| `components/voice-agent/modes/agent-drill-view.tsx` | Agent roster + detail panel |
+| `components/voice-agent/modes/voice-mode.tsx` | Voice input with waveform |
+| `components/voice-agent/use-speech-recognition.ts` | Web Speech API hook |
+| `components/voice-agent/waveform-visualizer.tsx` | Canvas-based frequency viz |
+| `types/speech-recognition.d.ts` | TypeScript declarations for Web Speech API |
+
+## 6. Phased Delivery
+
+### Phase 1: Foundation (Complete)
+- [x] JARVIS core orb as trigger (exclusive to CDO HUD)
+- [x] Modal Theater isolated to `/CDO` route (removed from global layout)
+- [x] Hybrid Intelligence View (Voice + Cards integration)
+- [x] Keyboard shortcut (⌘J) on CDO page
+- [x] TypeScript declarations for Web Speech API
+- [x] Waveform visualizer and canvas rendering
+
+### Phase 2: LLM Integration (In Progress)
+- [x] API Route integration (`/api/agents/jarvis`)
+- [x] Clinivisa-driven structured card generation (Zod Schema)
+- [x] Background briefing pre-fetching
+- [ ] Real-time agent status from platform telemetry
+- [ ] Contextual memory (JARVIS remembers CDO preferences)
+
+### Phase 3: Dynamic UI Theater
+- [ ] LLM-generated UI components (not just cards — charts, tables, flows)
+- [ ] "Investigation Mode" — CDO asks a question, JARVIS renders a multi-panel analysis
+- [ ] Agent collaboration view — show how multiple agents coordinate on a task
+- [ ] Decision endorsement flow — CDO can approve/reject agent recommendations inline
+- [ ] Timeline view — show agent activity over time
+
+### Phase 4: Voice Intelligence
+- [ ] Text-to-Speech (TTS) for JARVIS responses
+- [ ] Wake word detection ("Hey JARVIS")
+- [ ] Continuous listening mode with push-to-talk
+- [ ] Voice-initiated navigation ("Take me to Quality Hub")
+- [ ] Multi-language support
+
+## 7. Success Metrics
+
+1. **Activation Rate**: % of CDO sessions that open the Theater (target: >60%)
+2. **Briefing Engagement**: % of briefing cards that receive an action (target: >40%)
+3. **Voice Adoption**: % of interactions initiated via voice vs. click (track, no target)
+4. **Time to Decision**: Reduction in time from alert → CDO action (target: 50% reduction)
+5. **Agent Coverage**: % of platform agents that surface content in briefings (target: 100%)

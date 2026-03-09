@@ -185,3 +185,66 @@ export interface ClassificationTag {
     description?: string;
     parentId?: string; // For hierarchical tags
 }
+
+// --- 7. Clinical & RWE Extensions (Target Trial Emulation) ---
+
+export interface TTEBlueprint {
+    id: string;
+    name: string;
+    description: string;
+    inclusionCriteria: string[];
+    exclusionCriteria: string[];
+    indexDateColumn: string;
+    targetOutcomeColumn: string;
+    followUpDays: number;
+}
+
+export interface TTEAnalysisResult {
+    status: 'Complete' | 'Failed';
+    blueprintId: string;
+    n_initial: number;
+    n_excluded: number;
+    n_final: number;
+    attritionForecast: string;
+    km_data?: Array<{ day: number, survival: number }>;
+}
+
+// --- 8. Stakeholder Scaling (Payer Value Synthesis) ---
+
+export type PayerArchetype = 'Single-Payer' | 'Commercial' | 'Specialty-Pharmacy' | 'National';
+
+export interface PayerDossier {
+    id: string;
+    blueprintId: string;
+    archetype: PayerArchetype;
+    valueProp: 'High' | 'Moderate' | 'Low';
+    icer: number; // Simulated ICER ($/QALY)
+    rebateForecast: string;
+    narrative: string;
+    evidenceConfidence: number;
+}
+
+// --- 9. Medical Affairs Scaling (HCP Behavior Hub) ---
+
+export interface HCPProfile {
+    id: string;
+    name: string;
+    specialty: string;
+    region: string;
+    adoptionTier: string;
+}
+
+export interface HCPInteraction {
+    id: string;
+    hcpId: string;
+    date: string;
+    type: string;
+    sentiment: number;
+}
+
+export interface HCPCluster {
+    clusterName: string;
+    hcpCount: number;
+    averageSentiment: number;
+    topInteractions: string[];
+}

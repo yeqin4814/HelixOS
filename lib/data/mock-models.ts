@@ -15,7 +15,15 @@ export const MOCK_MODELS: AIModel[] = [
             { id: "ast-001", name: "Oncology EHR Stream", type: "Source", status: "Active", lastAccessed: "2m ago" },
             { id: "ast-002", name: "Patient Matching API", type: "Output", status: "Active", lastAccessed: "1m ago" }
         ],
-        standards: ["CDISC", "SDTM"]
+        standards: ["CDISC", "SDTM"],
+        methodology: "XGBoost with weighted sampling",
+        team: {
+            internal: ["Clinical Data Science Hub", "Oncology R&D"],
+            external: ["Stanford Oncology Consortium"]
+        },
+        objective: "Minimize trial enrollment duration by 30%",
+        applications: ["Trial Planner Dashboard", "Recruitment Concierge"],
+        datasets: ["Global Oncology EHR", "LabCorp Rare Disease Feed"]
     },
     {
         id: "AI-002",
@@ -30,7 +38,14 @@ export const MOCK_MODELS: AIModel[] = [
         liveAssets: [
             { id: "ast-003", name: "Safety Signal Buffer", type: "Source", status: "Active", lastAccessed: "5m ago" }
         ],
-        standards: ["OMOP", "FHIR"]
+        standards: ["OMOP", "FHIR"],
+        methodology: "Recurrent Neural Network (LSTM)",
+        team: {
+            internal: ["Global Safety Ops", "Helix AI Core"]
+        },
+        objective: "Identify AE signals 2 weeks faster than traditional pharmacovigilance",
+        applications: ["PV Signal Management Hub", "Sentinel Monitoring"],
+        datasets: ["FDA FAERS", "Social Listening Stream"]
     },
     {
         id: "AI-003",
@@ -136,7 +151,15 @@ export const MOCK_MODELS: AIModel[] = [
         driftScore: 0.05,
         complianceStatus: "Compliant",
         trainingData: "PDB, UniProt",
-        standards: ["PDB", "mmCIF"]
+        standards: ["PDB", "mmCIF"],
+        methodology: "Transformer with Diffusion-based geometric prior",
+        team: {
+            internal: ["DeepMind Science", "Google Research"],
+            external: ["Isomorphic Labs"]
+        },
+        objective: "Achieve atomic-level accuracy for protein-ligand interactions",
+        applications: ["Drug Design Studio", "Target Discovery API"],
+        datasets: ["Protein Data Bank (PDB)", "UniProtKB"]
     },
     {
         id: "AI-012",

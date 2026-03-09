@@ -1,7 +1,9 @@
 # PRD: Helix OS - Unified CDO Operating System
 
 ## 1. Vision & Strategy
-A holistic, persona-based "Operating System" for CDO teams in pharmaceutical companies to manage the lifecycle, quality, and governance of critical data assets (EHR, Claims, Clinical Trials, CRM). Helix OS follows a **"Signal" Architecture**—prioritizing high-density executive signals and automated verification loops.
+A holistic, persona-based "Operating System" for CDO teams in pharmaceutical companies to manage the lifecycle, quality, and governance of critical data assets (EHR, Claims, Clinical Trials, CRM). Helix OS follows a **"Signal" Architecture**—prioritizing high-density executive signals and automated verification loops. 
+
+Helix OS treats **Governance as a Strategic Business Discipline**, transforming technical data management into an **AI Readiness Foundation** that drives enterprise trust and impact.
 
 ## 2. Personas & Experience
 - **Management Team (Ops Mode)**: 
@@ -40,7 +42,8 @@ A holistic, persona-based "Operating System" for CDO teams in pharmaceutical com
 ### C. AI Agent Panel (Mission Control)
 - **Agent Oversight**: Real-time status and cost monitoring for all platform agents and their sub-agents.
 - **Mission Queue**: Transparent visibility into automated background governance tasks.
-- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing.
+- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing using the **Qwen-Agent Framework** for robust instruction following and long-context reasoning.
+- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`qwen3.5:32b`, `qwen3.5:9b`).
 
 #### Hierarchical Multi-Agent Architecture
 Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.
@@ -203,6 +206,7 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
 - **FR 1.2 Proactive Recommendation**: Push relevant assets to users based on project lifecycle stage and peer activity.
 - **FR 1.3 Contextual Search**: Rank discovery results based on user domain (e.g., Clinical vs. Commercial) and historical successful access paths.
 - **FR 1.4 Gap Identification**: Alert data stewards when user intent exists but no matching high-quality asset is available.
+- **FR 1.5 Source-to-Catalog Reconciliation**: Proactive identification of "Ungoverned" assets in source systems (e.g., Snowflake) missing from the enterprise catalog (e.g., Collibra).
 
 ##### Sub-Agent 2: The Autonomous Broker (Negotiation & Fulfillment)
 - **FR 2.1 Automated Negotiation**: Facilitate "Request vs. Policy" negotiation, suggesting alternative access windows or masking levels.
@@ -504,11 +508,13 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 ## 4. Operational Effectiveness & Automation
 - **Automated Data Cleansing**: Rule-based correction of common errors (e.g., address standardization).
 - **Self-Healing Pipelines**: Automated scripts to restart failed jobs or reprocessing queues.
+- **Automated UX Audit Framework**: Persona-driven validation suite (`tests/full-ux-audit.py`) that executes cross-role acceptance tests, captures visual evidence, and verifies accessibility/UX baselines during development.
 
 ## 5. Non-Functional Requirements (Life Sciences Specific)
 - **Compliance & Auditability**: Full audit log for FDA 21 CFR Part 11 and GDPR support.
 - **Security**: IAM integration for PHI access control during remediation.
 - **Scalability**: Support for doubling data volumes, genomic data, and real-time IoT streams.
+- **LLM Residency (Warming)**: Background heartbeat service (`llm-warmer.ts`) to maintain GPU residency for mission-critical models, preventing cold-start latency penalties.
 
 ## 6. Success Metrics (KPIs)
 1. **Time to Detect (TTD)**: Target <15 mins for Sev1.

@@ -313,6 +313,29 @@ const vendors: VendorData[] = [
             { subject: 'Investment', A: 30, fullMark: 100 },
             { subject: 'Openness', A: 40, fullMark: 100 },
         ]
+    },
+    {
+        id: '12',
+        name: 'EHR-Link Networks',
+        classification: 'Preferred Vendor',
+        stage: 'Capability',
+        assets: 5,
+        sla: 95.5,
+        status: 'Optimal',
+        score: 87,
+        productReadiness: 92,
+        partnershipReadiness: 88,
+        capabilities: ['ehr', 'longitudinal', 'specialty'],
+        ecosystem: ['HealthGorilla', 'Particle'],
+        valueGenerated: '$1.5M',
+        cost: 'Moderate',
+        sentiment: 'Strong clinical connectivity, rapid data normalization pipelines.',
+        radar: [
+            { subject: 'Leadership', A: 85, fullMark: 100 },
+            { subject: 'Business Match', A: 90, fullMark: 100 },
+            { subject: 'Investment', A: 80, fullMark: 100 },
+            { subject: 'Openness', A: 95, fullMark: 100 },
+        ]
     }
 ];
 
@@ -386,6 +409,13 @@ export function PartnershipHub() {
 
     return (
         <div className="space-y-8 pb-12 animate-in fade-in duration-500 tabular-nums">
+            <div className="flex items-center justify-between mb-2">
+                <div>
+                    <h1 className="text-3xl font-black tracking-tight text-foreground">Data Partnership Hub</h1>
+                    <p className="text-sm text-muted-foreground mt-1">Orchestrate and evaluate the enterprise data ecosystem.</p>
+                </div>
+            </div>
+
             {/* Executive Summary Cards */}
             <div className="grid grid-cols-4 gap-6">
                 <div className="p-6 rounded-3xl border border-border bg-card shadow-sm group hover:border-primary/50 transition-colors">
@@ -475,8 +505,8 @@ export function PartnershipHub() {
                         <div className="col-span-8 space-y-4">
                             <div className="flex items-center justify-between mb-2 px-2">
                                 <div>
-                                    <h3 className="text-sm font-bold uppercase tracking-widest text-foreground text-wrap-balance">Data Provider Catalog</h3>
-                                    <p className="text-xs text-muted-foreground mt-1">Select an organization to view deep-dive Advisory insights, or add them to the Pipeline Funnel for assessment tracking.</p>
+                                    <h3 className="text-sm font-bold uppercase tracking-widest text-foreground text-wrap-balance">Data Provider Leaderboard</h3>
+                                    <p className="text-xs text-muted-foreground mt-1">Select an organization to view deep-dive Advisory insights.</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <button className="px-3 py-1.5 rounded-lg border border-border bg-background text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-all flex items-center gap-1"><Search className="h-3 w-3" /> Search</button>
@@ -582,7 +612,7 @@ export function PartnershipHub() {
                                     <div>
                                         <div className="flex items-center gap-2 mb-2">
                                             <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Agentic Advisory</span>
+                                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Agentic Partnership Advisory</span>
                                         </div>
                                         <p className="text-xs leading-relaxed text-slate-300">
                                             Evaluate {selectedVendor.name}'s current position as a {selectedVendor.classification}. Consider triggering automated outreach to assess co-investment appetite.
@@ -591,9 +621,17 @@ export function PartnershipHub() {
                                             <button onClick={() => handleAIAction("OUTREACH", "Draft Co-Invest Proposal", selectedVendor.id, selectedVendor.name)} className="w-full h-8 rounded-lg bg-primary/20 text-primary hover:bg-primary/30 text-[10px] font-bold uppercase tracking-widest transition-colors border border-primary/20 text-left px-3 flex justify-between items-center">
                                                 <span>Draft Co-Invest Proposal</span> <ArrowUpRight className="h-3 w-3" />
                                             </button>
-                                            <button onClick={() => handleAIAction("SENTIMENT", "Run Cross-Team Survey", selectedVendor.id, selectedVendor.name)} className="w-full h-8 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-[10px] font-bold uppercase tracking-widest transition-colors border border-slate-700 text-left px-3 flex justify-between items-center">
-                                                <span>Run Cross-Team Survey</span> <ArrowUpRight className="h-3 w-3" />
-                                            </button>
+
+                                            <div className="mt-4 pt-4 border-t border-slate-800 space-y-3">
+                                                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Outreach & Engagement</span>
+                                                <button
+                                                    onClick={() => handleAIAction("OUTREACH", "Consolidate Outreach", selectedVendor.id, selectedVendor.name)}
+                                                    className="w-full h-8 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all text-[10px] font-bold uppercase tracking-widest px-3 flex items-center justify-between"
+                                                >
+                                                    <span>Consolidate Outreach</span>
+                                                    <ArrowUpRight className="h-3 w-3" />
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -700,7 +738,7 @@ export function PartnershipHub() {
                                                                 </div>
                                                                 <div>
                                                                     <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
-                                                                        <span>Partner Ready</span>
+                                                                        <span>Partnership Readiness</span>
                                                                         <span className="text-emerald-500">{v.partnershipReadiness}%</span>
                                                                     </div>
                                                                     <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">

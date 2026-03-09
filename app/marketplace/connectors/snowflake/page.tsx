@@ -398,7 +398,7 @@ export default function SnowflakeConnectorPage() {
                                     <span className="ml-2 text-sm text-slate-500">Loading databases…</span>
                                 </div>
                             ) : (
-                                <div className="border border-slate-200 rounded-xl overflow-hidden max-h-[500px] overflow-y-auto">
+                                <div role="tree" aria-label="Snowflake Schema Browser" className="border border-slate-200 rounded-xl overflow-hidden max-h-[500px] overflow-y-auto bg-white">
                                     {schemaTree.map((db, di) => (
                                         <TreeNode key={db.name} node={db} path={[di]} depth={0} onToggle={toggleNode} onSelect={(table, path) => {
                                             const dbName = schemaTree[path[0]].name
@@ -410,7 +410,7 @@ export default function SnowflakeConnectorPage() {
                                         }} />
                                     ))}
                                     {schemaTree.length === 0 && !loadingSchemas && (
-                                        <div className="p-8 text-center text-sm text-slate-400">No databases found. Check your credentials and role permissions.</div>
+                                        <div className="p-8 text-center text-sm text-slate-400 italic">No databases found. Check your credentials and role permissions.</div>
                                     )}
                                 </div>
                             )}
@@ -581,15 +581,19 @@ function TreeNode({
     const Icon = IconMap[node.type]
 
     return (
-        <div>
-            <button
+        <div role="none" className="group">
+            <div
+                role="treeitem"
+                aria-expanded={node.expanded}
+                aria-selected={false}
+                aria-busy={node.loading}
+                className={cn(
+                    "w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left hover:bg-blue-50/50 transition-colors border-b border-slate-100 cursor-pointer",
+                )}
+                style={{ paddingLeft: `${depth * 20 + 12}px` }}
                 onClick={() => {
                     if (isExpandable) onToggle(path)
                 }}
-                className={cn(
-                    "w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left hover:bg-blue-50/50 transition-colors border-b border-slate-100",
-                )}
-                style={{ paddingLeft: `${depth * 20 + 12}px` }}
             >
                 {isExpandable ? (
                     node.loading
@@ -604,19 +608,21 @@ function TreeNode({
                             node.type === 'view' ? 'text-purple-500' :
                                 'text-emerald-500'
                 )} />
-                <span className="font-medium text-slate-700">{node.name}</span>
+                <span className="font-semibold text-slate-700">{node.name}</span>
                 {node.type === 'table' && node.rows != null && (
-                    <span className="ml-auto text-[10px] text-slate-400 font-tabular-nums">{node.rows.toLocaleString()} rows</span>
+                    <span className="ml-auto text-[10px] text-slate-400 font-tabular-nums mr-2">{node.rows.toLocaleString()} rows</span>
                 )}
                 {(node.type === 'table' || node.type === 'view') && (
-                    <button
+                    <Button
+                        variant="secondary"
+                        size="xs"
+                        className="h-6 px-2 text-[10px] bg-blue-100 text-blue-700 hover:bg-blue-200 border-none font-black"
                         onClick={(e) => { e.stopPropagation(); onSelect(node.name, path) }}
-                        className="ml-2 px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 text-[10px] font-bold hover:bg-blue-200 transition-colors"
                     >
                         QUERY
-                    </button>
+                    </Button>
                 )}
-            </button>
+            </div>
             {/* Children */}
             {node.expanded && node.children && node.children.map((child, ci) => (
                 <TreeNode key={child.name} node={child} path={[...path, ci]} depth={depth + 1} onToggle={onToggle} onSelect={onSelect} />
