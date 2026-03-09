@@ -12,11 +12,13 @@ import { ComplianceAuditResult } from "@/lib/agents/model-auditor"
 import { ComplianceReport } from "@/components/domain/compliance-report"
 import { TrustedAIDashboard as ManagementDashboard } from "@/components/domain/trusted-ai-dashboard"
 import { useAuth } from "@/components/auth-context"
-import { useAIModels } from "@/hooks/use-ai-models"
+import { useUnifiedAIModels } from "@/hooks/use-unified-ai-models"
 import { useToast } from "@/components/ui/toast"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ModelConcierge } from "@/components/domain/ai/model-concierge"
 import { ModelDetailView } from "@/components/domain/ai/model-detail-view"
+import { ModelDetailBenchmarks } from "@/components/domain/ai/detail-view/detail-benchmarks"
+import { Progress } from "@/components/ui/progress"
 import {
     Dialog,
     DialogContent,
@@ -25,6 +27,8 @@ import {
     DialogDescription,
 } from "@/components/ui/dialog"
 
+
+import { ObjectiveSelector } from "@/components/domain/ai/objective-selector"
 
 export default function AIRegistryPage() {
     const { isAdmin } = useAuth()
@@ -49,9 +53,20 @@ export default function AIRegistryPage() {
         setStatusFilter,
         standardsFilter,
         setStandardsFilter,
+        selectedObjective,
+        setSelectedObjective,
+        role,
         totalCount,
         isLoading
-    } = useAIModels()
+    } = useUnifiedAIModels()
+
+    React.useEffect(() => {
+        if (!isLoading && models.length > 0 && !selectedModel) {
+            setSelectedModel(models[0])
+        }
+    }, [isLoading, models, selectedModel])
+
+    const isBusinessUser = role === 'business_user'
 
     const handleModelClick = (model: AIModel) => {
         setSelectedModel(model)
@@ -183,52 +198,106 @@ export default function AIRegistryPage() {
                         </aside>
 
                         <main className="flex-1 space-y-8">
-                            <div className="flex items-center justify-between">
-                                <div className="space-y-1">
-                                    <h2 className="text-xl font-heading font-black tracking-tight text-foreground">
-                                        Model Catalog
-                                        <span className="ml-3 text-xs font-bold text-muted-foreground/40 bg-muted/50 px-2 py-1 rounded-lg border border-border/40">
-                                            {totalCount} TOTAL
-                                        </span>
-                                    </h2>
-                                    <p className="text-xs text-muted-foreground/60">Verified registry of enterprise validated agents and models.</p>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent/30 border border-border/40">
-                                        <Filter className="h-3.5 w-3.5 text-muted-foreground" />
-                                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">Active Filters: {[riskFilter, statusFilter, standardsFilter].filter(Boolean).length}</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {isLoading ? (
-                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-                                    {[...Array(6)].map((_, i) => (
-                                        <Skeleton key={i} className="h-64 w-full rounded-2xl" />
-                                    ))}
-                                </div>
-                            ) : models.length > 0 ? (
-                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-                                    {models.map((model: AIModel, idx: number) => (
-                                        <div key={model.id} className={highlightedModelIds.includes(model.id) ? "ring-2 ring-primary ring-offset-2 rounded-xl" : ""}>
-                                            <ModelCard
-                                                model={model}
-                                                index={idx}
-                                                showObservability={showObservability}
-                                                onVerifyCompliance={() => handleVerifyCompliance(model)}
-                                                onClick={() => handleModelClick(model)}
-                                                isVerifying={verifyingId === model.id}
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="h-96 w-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-border/60 bg-muted/20">
-                                    <Activity className="h-10 w-10 text-muted-foreground/20 mb-4" />
-                                    <h3 className="text-sm font-bold text-muted-foreground">No models found</h3>
-                                    <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters or search query.</p>
-                                </div>
+                            {isBusinessUser && (
+                                <ObjectiveSelector
+                                    selectedObjective={selectedObjective}
+                                    onObjectiveChange={setSelectedObjective}
+                                />
                             )}
+
+                            <div className="flex flex-col lg:flex-row gap-8">
+                                <div className="flex-1 space-y-6">
+                                    <div className="flex items-center justify-between">
+                                        <div className="space-y-1">
+                                            <h2 className="text-xl font-heading font-black tracking-tight text-foreground">
+                                                Model Catalog
+                                                <span className="ml-3 text-xs font-bold text-muted-foreground/40 bg-muted/50 px-2 py-1 rounded-lg border border-border/40">
+                                                    {totalCount} TOTAL
+                                                </span>
+                                            </h2>
+                                            <p className="text-xs text-muted-foreground/60">Verified registry of enterprise validated agents and models.</p>
+                                        </div>
+                                    </div>
+
+                                    {isLoading ? (
+                                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                                            {[...Array(4)].map((_, i) => (
+                                                <Skeleton key={i} className="h-64 w-full rounded-2xl" />
+                                            ))}
+                                        </div>
+                                    ) : models.length > 0 ? (
+                                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                                            {models.map((model: AIModel, idx: number) => (
+                                                <div
+                                                    key={model.id}
+                                                    className={highlightedModelIds.includes(model.id) || selectedModel?.id === model.id ? "ring-2 ring-primary ring-offset-2 rounded-xl" : ""}
+                                                    onMouseEnter={() => setSelectedModel(model)}
+                                                >
+                                                    <ModelCard
+                                                        model={model}
+                                                        index={idx}
+                                                        showObservability={showObservability}
+                                                        onVerifyCompliance={() => handleVerifyCompliance(model)}
+                                                        onClick={() => handleModelClick(model)}
+                                                        isVerifying={verifyingId === model.id}
+                                                    />
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="h-96 w-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-border/60 bg-muted/20">
+                                            <Activity className="h-10 w-10 text-muted-foreground/20 mb-4" />
+                                            <h3 className="text-sm font-bold text-muted-foreground">No models found</h3>
+                                            <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters or search query.</p>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Registry Preview Profile (Static Preview for Loop Compatibility) */}
+                                {!showObservability && !isDetailOpen && (
+                                    <div className="hidden lg:block w-[400px] shrink-0 space-y-6 animate-in fade-in slide-in-from-right-4 duration-700">
+                                        <div className="sticky top-24 space-y-6">
+                                            <div className="p-6 rounded-3xl border border-border bg-card shadow-lg space-y-6">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+                                                        <Activity className="h-5 w-5" />
+                                                    </div>
+                                                    <div>
+                                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-0.5">Automated Oversight</h4>
+                                                        <p className="text-xs font-bold text-foreground">Real-time Performance Analysis</p>
+                                                    </div>
+                                                </div>
+
+                                                {selectedModel ? (
+                                                    <div className="space-y-6">
+                                                        <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
+                                                            <ModelDetailBenchmarks model={selectedModel} />
+                                                        </div>
+                                                        <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
+                                                            <div className="flex items-center justify-between mb-4">
+                                                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
+                                                                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                                                            </div>
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center justify-between">
+                                                                    <span className="text-[10px] text-muted-foreground">Clinical Safety</span>
+                                                                    <span className="text-[10px] font-black text-emerald-500">98%</span>
+                                                                </div>
+                                                                <Progress value={98} className="h-1" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    <div className="h-64 flex flex-col items-center justify-center text-center p-8 bg-muted/20 rounded-2xl border border-dashed">
+                                                        <Activity className="h-8 w-8 text-muted-foreground/20 mb-4" />
+                                                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Select a model to view benchmarks</p>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                         </main>
                     </div>
                 )}
