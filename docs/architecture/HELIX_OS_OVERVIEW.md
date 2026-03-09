@@ -32,17 +32,49 @@ The platform's knowledge base, containing:
 - **Business Metadata**: Semantic mapping of technical assets to business domains.
 - **Use-Case Registry**: Contextual framing for "Fit-for-Purpose" data.
 
-### Layer 4: Utility Integration (The "Hub")
-Bi-directional connectors to underlying infrastructure:
-- **Warehouses**: Snowflake, Databricks, BigQuery.
-- **Catalogs**: Alation, Collibra, Unity Catalog.
-- **Security**: Okta, Azure AD, IAM.
+### Layer 4: Utility Integration (The "Grip")
+Bi-directional connectors to underlying enterprise infrastructure, managed via the **Helix Connector SDK**:
+- **Structured Warehouses**: Snowflake, Databricks, BigQuery, Redshift (via unified SQL Adapters).
+- **Semantic Catalogs**: Alation, Collibra, Unity Catalog (bi-directional sync for "Endorsed" tagging).
+- **Regulatory & GRC**: ServiceNow GRC, Veeva Vault, and Microsoft Purview.
+- **Security & IAM**: Okta, Azure AD, and better-auth (Persona-based RBAC/ABAC).
 
 ---
 
-## 3. The Multi-Agent Ecosystem (VoltAgent)
+## 3. The Multi-Agent Ecosystem (Hybrid Reasoning)
 
-Helix OS employs a **6-Platform Agent** structure where each agent manages a domain and orchestrates its own team of specialized sub-agents.
+Helix OS utilizes a dual-engine architecture to balance ultra-fast UX with regulatory-grade deep reasoning.
+
+### 3.1 Orchestration Frameworks
+- **VoltAgent**: Primary real-time orchestrator for EASL and Platform Agents. Handles sub-agent planning and multi-tool execution.
+- **Mastra**: Deep Analysis engine for background asynchronous workflows (e.g., Parallel Compliance + ROI simulations).
+
+### 3.2 Decision Flow: "Intent-to-Asset"
+```mermaid
+sequenceDiagram
+    participant U as User (JARVIS/Marketplace)
+    participant S as Semantic Orchestrator
+    participant H as Heuristic Bypass (<50ms)
+    participant V as VoltAgent (Planning)
+    participant M as Mastra (Deep Analysis)
+    participant A as Domain Agents
+
+    U->>S: Natural Language Input
+    S->>H: Check Heuristic Cache
+    alt Match Found
+        H-->>U: Instant Results (Level 1)
+    else No Match
+        H->>V: Dynamic Planning
+        V->>A: Tool Execution
+        A-->>U: Federated Results
+    end
+    
+    S->>M: Trigger Background Workflow
+    M->>M: Parallel ROI + Compliance Analysis
+    M->>U: Stream Deep Reasoning (Level 2)
+```
+
+### 3.3 Platform Agent Summary
 
 ```mermaid
 graph TD
@@ -104,13 +136,30 @@ Helix OS delivers its functionality through six integrated centers:
 ## 6. Core Tech Stack
 - **Framework**: Next.js 14+ (App Router).
 - **Styling**: Tailwind CSS v4 featuring the "Modern Data Command" design system.
-- **Intelligence**: VoltAgent Multi-Agent framework with **Ultra-Fast Heuristic Bypass** (<50ms) and **Mastra Deep Analysis** background workflows.
-- **Governance**: Integrated better-auth for persona-based access control.
+- **Intelligence**: Dual-framework (VoltAgent + Mastra) with Heuristic Bypass.
+- **Governance**: Integrated better-auth with Persona-Guard.
 - **Data Layer**: Hybrid SQLite (Local) and LibSQL (Turso Remote) with WAL persistence.
 
 ---
 
-## 7. Physical Data Model
+## 7. API Ecosystem & Integration Pattern
+
+The platform exposes a secure, standardized API layer designed for machine-to-machine trust.
+
+### 7.1 Core API Routes
+- **`/api/agents`**: The primary gateway for agent interaction. Supports `GET` (fleet status) and `POST` (intent execution).
+- **`/api/marketplace`**: Handles discovery, fulfillment negotiations, and asset metadata retrieval.
+- **`/api/auth`**: Persona-managed identity lifecycle via **better-auth**.
+- **`/api/governance`**: Immutable audit logs and policy-as-code deployment triggers.
+
+### 7.2 Security Strategy
+- **Persona-Managed RBAC**: Logic-level enforcement of CDO vs. Analyst permissions.
+- **JWT-Based Sessions**: Secure, encrypted tokens stored in HTTP-only cookies.
+- **Circuit Breakers**: Automatic API throttling and failover if downstream warehouses (Snowflake/Turso) exhibit latency spikes.
+
+---
+
+## 8. Physical Data Model
 
 The platform utilizes a dual-database architecture to separate application state from identity management.
 
