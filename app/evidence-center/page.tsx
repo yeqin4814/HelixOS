@@ -69,17 +69,19 @@ export default function EvidenceCenterPage() {
     return (
         <div className="flex h-full bg-background overflow-hidden text-foreground font-sans">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
-                <DialogContent className="w-[92vw] max-w-5xl border-border bg-background p-6 sm:p-8">
+                <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background p-0 overflow-hidden shadow-2xl flex flex-col">
                     <DialogTitle className="sr-only">Select Research Objective</DialogTitle>
                     <DialogDescription className="sr-only">
                         Choose a focus for the Evidence Center workbench.
                     </DialogDescription>
-                    <StakeholderPortal onSelect={handleStakeholderSelect} />
+                    <div className="flex-1 overflow-y-auto p-12">
+                        <StakeholderPortal onSelect={handleStakeholderSelect} />
+                    </div>
                 </DialogContent>
             </Dialog>
 
             <Dialog open={activeWorkflowElement !== null} onOpenChange={(open) => !open && setActiveWorkflowElement(null)}>
-                <DialogContent className="w-[94vw] max-w-4xl border-border bg-background p-6 sm:p-8">
+                <DialogContent className="w-[96vw] max-w-6xl h-[85vh] max-h-[800px] border-border bg-background p-0 overflow-hidden shadow-2xl !flex !flex-col !gap-0 outline-none">
                     <DialogTitle className="sr-only">Study Design Workflow</DialogTitle>
                     <DialogDescription className="sr-only">Multi-step PICO study design.</DialogDescription>
                     {activeWorkflowElement && (

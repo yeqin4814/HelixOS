@@ -560,15 +560,21 @@ export async function dispatchSemanticAction(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     payload: any
 ) {
-    console.log(`[SEMANTIC LAYER] Dispatching action: ${actionType}`);
+    try {
+        console.log(`[SEMANTIC LAYER] Dispatching action: ${actionType}`);
 
-    const handler = actionHandlers[actionType];
-    if (!handler) {
-        throw new Error(`Unsupported semantic action: ${actionType}`);
+        const handler = actionHandlers[actionType];
+        if (!handler) {
+            throw new Error(`Unsupported semantic action: ${actionType}`);
+        }
+
+        // Instrument every high-level semantic action with an audit log (Phase 8)
+        await logToAuditTrail(actionType, payload);
+
+        return await handler(payload);
+    } catch (error: any) {
+        console.error(`[SEMANTIC LAYER] Action Fault: ${actionType}`, error);
+        // Throw a structured error that can be caught by the UI
+        throw new Error(error.message || "An internal error occurred during semantic orchestration.");
     }
-
-    // Instrument every high-level semantic action with an audit log (Phase 8)
-    await logToAuditTrail(actionType, payload);
-
-    return handler(payload);
 }

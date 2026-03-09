@@ -21,7 +21,12 @@ async function sync() {
         "business_glossary",
         "data_quality_rules",
         "classification_tags",
-        "metadata_versions"
+        "metadata_versions",
+        "hcp_directory",
+        "hcp_interactions",
+        "synthea_patients",
+        "synthea_encounters",
+        "synthea_conditions"
     ];
 
     for (const table of tables) {

@@ -30,6 +30,11 @@ const DDL = [
     `CREATE TABLE IF NOT EXISTS entity_relationships (id TEXT PRIMARY KEY, source_entity_id TEXT NOT NULL, target_entity_id TEXT NOT NULL, type TEXT, join_key TEXT NOT NULL, description TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)`,
     `CREATE TABLE IF NOT EXISTS data_quality_rules (id TEXT PRIMARY KEY, entity_id TEXT NOT NULL, field_id TEXT, dimension TEXT NOT NULL, rule_name TEXT NOT NULL, rule_expression TEXT NOT NULL, threshold REAL NOT NULL DEFAULT 90.0, current_score REAL, last_evaluated DATETIME, status TEXT DEFAULT 'ACTIVE', created_at DATETIME DEFAULT CURRENT_TIMESTAMP)`,
     `CREATE TABLE IF NOT EXISTS metadata_versions (id TEXT PRIMARY KEY, target_id TEXT NOT NULL, target_type TEXT NOT NULL, change_type TEXT NOT NULL, changed_by TEXT NOT NULL, change_summary TEXT NOT NULL, previous_value TEXT, new_value TEXT, timestamp DATETIME DEFAULT CURRENT_TIMESTAMP)`,
+    `CREATE TABLE IF NOT EXISTS hcp_directory (id TEXT PRIMARY KEY, name TEXT NOT NULL, specialty TEXT, region TEXT, adoption_tier TEXT)`,
+    `CREATE TABLE IF NOT EXISTS hcp_interactions (id TEXT PRIMARY KEY, hcp_id TEXT NOT NULL, date TEXT, type TEXT, sentiment REAL)`,
+    `CREATE TABLE IF NOT EXISTS synthea_patients (id TEXT PRIMARY KEY, birthdate TEXT, SSN TEXT, first TEXT, last TEXT, gender TEXT, address TEXT, city TEXT, state TEXT, zip TEXT)`,
+    `CREATE TABLE IF NOT EXISTS synthea_encounters (id TEXT PRIMARY KEY, start TEXT, stop TEXT, patient_id TEXT, provider_id TEXT, payer_id TEXT, encounter_class TEXT, code TEXT, description TEXT)`,
+    `CREATE TABLE IF NOT EXISTS synthea_conditions (id TEXT PRIMARY KEY, start TEXT, stop TEXT, patient_id TEXT, encounter_id TEXT, code TEXT, description TEXT)`
 ];
 
 // Tables to sync, in dependency order
@@ -37,6 +42,8 @@ const SYNC_TABLES = [
     "entity_definitions", "business_glossary", "classification_tags",
     "field_definitions", "entity_relationships",
     "data_quality_rules", "metadata_versions",
+    "hcp_directory", "hcp_interactions",
+    "synthea_patients", "synthea_encounters", "synthea_conditions"
 ];
 
 async function run() {
@@ -90,7 +97,7 @@ async function run() {
     process.exit(0);
 }
 
-// Auto-timeout after 30 seconds
-setTimeout(() => { console.error("[TURSO] TIMEOUT after 30s"); process.exit(1); }, 30000);
+// Auto-timeout after 5 minutes
+setTimeout(() => { console.error("[TURSO] TIMEOUT after 300s"); process.exit(1); }, 300000);
 
 run().catch(e => { console.error("[TURSO] Fatal:", e.message); process.exit(1); });

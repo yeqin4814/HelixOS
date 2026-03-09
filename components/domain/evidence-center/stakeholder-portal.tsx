@@ -70,85 +70,85 @@ const StakeholderCard = ({
                 ? Stethoscope
                 : Compass
 
+    const themeColor = config.type === 'regulator' ? 'indigo' :
+        config.type === 'payer' ? 'emerald' :
+            config.type === 'hcp' ? 'violet' : 'slate'
+
     return (
         <motion.button
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 + index * 0.1 }}
-            whileHover={{ y: -5 }}
+            transition={{ delay: 0.2 + index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             onClick={onSelect}
             type="button"
-            className="group relative w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-3xl"
+            className="group relative w-full text-left rounded-[2.5rem] p-px bg-gradient-to-b from-white/10 to-transparent hover:from-white/20 transition-all focus:outline-none focus:ring-2 focus:ring-white/20"
         >
             <div className={cn(
-                "absolute inset-0 rounded-3xl blur-xl transition-all duration-500 opacity-0 group-hover:opacity-10",
-                config.type === 'regulator'
-                    ? "bg-indigo-500"
-                    : config.type === 'payer'
-                        ? "bg-emerald-500"
-                        : config.type === 'hcp'
-                            ? "bg-violet-500"
-                            : "bg-muted-foreground"
-            )} />
-
-            <div className="relative bg-card border border-border rounded-3xl p-6 h-full flex flex-col space-y-4 group-hover:border-indigo-200 group-hover:shadow-xl transition-all shadow-sm">
+                "relative bg-[#0a0c10] rounded-[2.5rem] p-8 h-full flex flex-col space-y-6 transition-all shadow-2xl overflow-hidden",
+                "border border-white/5 active:scale-[0.98]"
+            )}>
+                {/* Background Accent Glow */}
                 <div className={cn(
-                    "w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 border",
-                    config.type === 'regulator' ? "bg-indigo-50 text-indigo-600 border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white" :
-                        config.type === 'payer' ? "bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white" :
-                            config.type === 'hcp'
-                                ? "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600 group-hover:text-white"
-                                : "bg-muted/30 text-muted-foreground border-border group-hover:bg-accent group-hover:text-accent-foreground"
-                )}>
-                    <Icon className="w-6 h-6" />
+                    "absolute -right-20 -top-20 w-64 h-64 blur-[100px] opacity-0 group-hover:opacity-20 transition-opacity duration-700",
+                    themeColor === 'indigo' ? "bg-indigo-500" :
+                        themeColor === 'emerald' ? "bg-emerald-500" :
+                            themeColor === 'violet' ? "bg-violet-500" : "bg-slate-500"
+                )} />
+
+                <div className="flex items-start justify-between relative z-10">
+                    <div className={cn(
+                        "w-16 h-16 rounded-3xl flex items-center justify-center transition-all duration-500 border shadow-2xl",
+                        themeColor === 'indigo' ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20 shadow-indigo-500/10" :
+                            themeColor === 'emerald' ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-emerald-500/10" :
+                                themeColor === 'violet' ? "bg-violet-500/10 text-violet-400 border-violet-500/20 shadow-violet-500/10" :
+                                    "bg-white/5 text-slate-400 border-white/10"
+                    )}>
+                        <Icon className="w-8 h-8" />
+                    </div>
+                    <div className="flex flex-col items-end">
+                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 mb-1 leading-none">Perspective</span>
+                        <span className="text-xs font-black text-white/40 uppercase tracking-widest leading-none">{config.type}</span>
+                    </div>
                 </div>
 
-                <div className="space-y-2">
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-indigo-600 transition-colors tracking-tight">{config.label} Focus</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{config.objectiveSubtitle}</p>
+                <div className="space-y-2 relative z-10">
+                    <h3 className="text-2xl font-black text-white tracking-tight leading-none uppercase">{config.label} Focus</h3>
+                    <p className="text-slate-400 text-sm leading-relaxed font-medium line-clamp-2 italic">{config.objectiveSubtitle}</p>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-border">
+                <div className="space-y-4 pt-6 border-t border-white/5 relative z-10">
                     <div className="flex items-center gap-2">
-                        <Target className="w-3 h-3 text-muted-foreground" />
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Target Core Objective</span>
+                        <Target className="w-3 h-3 text-white/20" />
+                        <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Mandatory Objective</span>
                     </div>
-                    <p className="text-foreground font-semibold text-sm">{config.primaryGoal}</p>
+                    <p className="text-slate-100 font-bold text-base leading-tight tracking-tight">{config.primaryGoal}</p>
                 </div>
 
-                <div className="space-y-3 pt-2">
-                    <div className="flex items-center gap-2">
-                        <Sparkles className="w-3 h-3 text-muted-foreground" />
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Value Levers</span>
+                <div className="pt-6 mt-auto flex justify-between items-end relative z-10">
+                    <div className="space-y-3">
+                        <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em] block">Agent Pods</span>
+                        <div className="flex -space-x-3">
+                            {config.primaryAgents.map((agent, i) => (
+                                <div
+                                    key={i}
+                                    title={agent}
+                                    className="w-10 h-10 rounded-full bg-[#151921] border-2 border-[#0a0c10] flex items-center justify-center text-[10px] font-black text-white/60 shadow-xl group-hover:border-white/10 transition-colors uppercase font-mono"
+                                >
+                                    {agent[0]}
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                    <ul className="space-y-2">
-                        {config.capabilityHighlights.map((cap, i) => (
-                            <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-                                <div className="mt-1.5 w-1 h-1 rounded-full bg-muted-foreground/50" />
-                                {cap}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
 
-                <div className="pt-4 mt-auto flex justify-between items-center">
-                    <div className="flex -space-x-2">
-                        {config.primaryAgents.map((agent, i) => (
-                            <div
-                                key={i}
-                                title={agent}
-                                className="w-8 h-8 rounded-full bg-muted/30 border-2 border-white flex items-center justify-center text-[10px] font-bold text-muted-foreground ring-2 ring-transparent group-hover:ring-indigo-100 transition-all font-mono"
-                            >
-                                {agent[0]}
-                            </div>
-                        ))}
+                    <div className={cn(
+                        "h-12 w-32 rounded-2xl flex items-center justify-center gap-2 text-[11px] font-black uppercase tracking-[0.1em] transition-all",
+                        themeColor === 'indigo' ? "bg-indigo-600/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white" :
+                            themeColor === 'emerald' ? "bg-emerald-600/10 text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white" :
+                                themeColor === 'violet' ? "bg-violet-600/10 text-violet-400 group-hover:bg-violet-600 group-hover:text-white" :
+                                    "bg-white/5 text-white/40 group-hover:bg-white group-hover:text-black"
+                    )}>
+                        Enter Focus <ArrowRight className="w-4 h-4" />
                     </div>
-                    <motion.div
-                        whileHover={{ x: 5 }}
-                        className="flex items-center gap-2 text-xs font-bold text-indigo-600 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                        Start <ArrowRight className="w-4 h-4" />
-                    </motion.div>
                 </div>
             </div>
         </motion.button>

@@ -32,13 +32,16 @@ import { PromptOptimizer } from "@/components/domain/operations/ai-observatory/p
 import { SystemGuardrails } from "@/components/domain/operations/ai-observatory/system-guardrails"
 import { CostAccounting } from "@/components/domain/operations/ai-observatory/cost-accounting"
 import { AgentFleetMap } from "@/components/domain/operations/ai-observatory/agent-fleet-map"
+import { ConnectorMonitoring } from "@/components/domain/operations/ai-observatory/connector-monitoring"
 import { Button } from "@/components/ui/button"
 import { RefreshCcw } from "lucide-react"
+import { useToast } from "@/components/ui/toast"
 
-type AITab = "traces" | "fleet" | "guardrails" | "evals" | "prompts" | "cost"
+type AITab = "traces" | "fleet" | "connectors" | "guardrails" | "evals" | "prompts" | "cost"
 
 export default function AIObservabilityPage() {
     const [activeTab, setActiveTab] = useState<AITab>("traces")
+    const { showToast } = useToast()
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] p-8 overflow-hidden bg-background relative">
@@ -89,6 +92,12 @@ export default function AIObservabilityPage() {
                             label="Violations"
                             color="rose"
                         />
+                        <MetricCard
+                            icon={ActivitySquare}
+                            value="8/12"
+                            label="Connectors"
+                            color="indigo"
+                        />
                     </div>
                 </div>
             </div>
@@ -98,6 +107,7 @@ export default function AIObservabilityPage() {
                 {[
                     { id: "traces", label: "Reasoning Traces", icon: Terminal },
                     { id: "fleet", label: "Agent Fleet", icon: Network },
+                    { id: "connectors", label: "Connectors & MCP", icon: ActivitySquare },
                     { id: "guardrails", label: "Guardrails", icon: Shield },
                     { id: "evals", label: "Evaluations", icon: Gauge },
                     { id: "prompts", label: "Prompt Lab", icon: FlaskConical },
@@ -138,6 +148,7 @@ export default function AIObservabilityPage() {
                     >
                         {activeTab === "traces" && <TraceList />}
                         {activeTab === "fleet" && <AgentFleetMap />}
+                        {activeTab === "connectors" && <ConnectorMonitoring />}
                         {activeTab === "guardrails" && <SystemGuardrails />}
                         {activeTab === "evals" && <EvaluationEngine />}
                         {activeTab === "prompts" && <PromptOptimizer />}

@@ -8,8 +8,15 @@ import { StakeholderType } from "@/lib/evidence-center/types"
 import { cn } from "@/lib/utils"
 import { upsertWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
 
-type StepId = "template" | "objective" | "design"
+type StepId = "template" | "objective" | "criteria" | "design"
 type PicoElement = "population" | "intervention" | "comparator" | "outcome"
+
+const ELEMENT_STEPS: Record<PicoElement, StepId[]> = {
+    population: ["template", "objective", "criteria"],
+    intervention: ["template", "objective", "design"],
+    comparator: ["template", "objective", "design"],
+    outcome: ["template", "objective", "design"],
+}
 
 interface StudyDraft {
     templateId: string
@@ -41,7 +48,6 @@ const defaultDraft: StudyDraft = {
     detailB: "",
 }
 
-const STEP_ORDER: StepId[] = ["template", "objective", "design"]
 
 const focusTone: Record<StakeholderType, string> = {
     general: "cross-functional discovery",
@@ -54,6 +60,7 @@ const elementConfig: Record<PicoElement, {
     title: string
     stepTitle: string
     objectivePlaceholder: string
+    designTitle: string
     detailALabel: string
     detailAPlaceholder: string
     detailBLabel: string
@@ -64,6 +71,7 @@ const elementConfig: Record<PicoElement, {
         title: "Population Study Design",
         stepTitle: "Choose Population Template",
         objectivePlaceholder: "Define the primary population objective.",
+        designTitle: "Inclusion & Exclusion Criteria",
         detailALabel: "Inclusion Criteria",
         detailAPlaceholder: "e.g., Adults >= 18 with confirmed diagnosis and 12-month baseline.",
         detailBLabel: "Exclusion Criteria",
@@ -77,6 +85,7 @@ const elementConfig: Record<PicoElement, {
         title: "Intervention Study Design",
         stepTitle: "Choose Intervention Template",
         objectivePlaceholder: "Define the intervention exposure objective.",
+        designTitle: "Design Specifications",
         detailALabel: "Exposure Definition",
         detailAPlaceholder: "e.g., Drug + dose + route + administration window.",
         detailBLabel: "Adherence/Continuation Rules",
@@ -90,6 +99,7 @@ const elementConfig: Record<PicoElement, {
         title: "Comparator Study Design",
         stepTitle: "Choose Comparator Template",
         objectivePlaceholder: "Define comparator strategy and decision rationale.",
+        designTitle: "Design Specifications",
         detailALabel: "Comparator Definition",
         detailAPlaceholder: "e.g., Active comparator, standard-of-care, or historical benchmark.",
         detailBLabel: "Alignment & Matching Strategy",
@@ -103,6 +113,7 @@ const elementConfig: Record<PicoElement, {
         title: "Outcome Study Design",
         stepTitle: "Choose Outcome Template",
         objectivePlaceholder: "Define primary and secondary endpoint objectives.",
+        designTitle: "Design Specifications",
         detailALabel: "Endpoint Specification",
         detailAPlaceholder: "e.g., Primary endpoint, hierarchy, and operational definitions.",
         detailBLabel: "Time Windows & Censoring",
@@ -140,7 +151,7 @@ function buildAgenticSuggestions(
                 title: "Template selection rationale",
                 rationale: "Align the template to the decision audience and analysis endpoint maturity.",
                 targetField: "studyObjective",
-                suggestedText: `${baseObjective} Anchor the template choice to primary decision use and pre-specify measurable success criteria.`,
+                suggestedText: "Anchor the template choice to primary decision use and pre-specify measurable success criteria.",
             },
             {
                 id: "template-feasibility",
@@ -148,7 +159,7 @@ function buildAgenticSuggestions(
                 title: "Feasibility guardrail",
                 rationale: "Pre-commit to minimum cohort completeness before advancing.",
                 targetField: "researchQuestion",
-                suggestedText: `${baseQuestion} Include explicit feasibility thresholds for coverage, follow-up, and coding completeness.`,
+                suggestedText: "Include explicit feasibility thresholds for coverage, follow-up, and coding completeness.",
             },
         ]
     }
@@ -161,7 +172,7 @@ function buildAgenticSuggestions(
                 title: "Objective precision",
                 rationale: "Clarify decision intent and measurable effect direction.",
                 targetField: "studyObjective",
-                suggestedText: `${baseObjective} Specify the expected effect direction and the decision this result will change.`,
+                suggestedText: "Specify the expected effect direction and the decision this result will change.",
             },
             {
                 id: "objective-bias",
@@ -169,37 +180,41 @@ function buildAgenticSuggestions(
                 title: "Bias preemption note",
                 rationale: "Reduce risk of time-zero and misclassification bias through explicit objective wording.",
                 targetField: "hypothesis",
-                suggestedText: `Hypothesis: ${element} definition and timing choices will reduce confounding risk while preserving interpretability for ${context}.`,
+                suggestedText: `${element} definition and timing choices will reduce confounding risk while preserving interpretability for ${context}.`,
             },
         ]
     }
 
-    return [
-        {
-            id: "design-protocol",
-            agent: "Protocol Designer",
-            title: "Design specification completeness",
-            rationale: "Ensure operational clarity before analysis execution.",
-            targetField: "detailA",
-            suggestedText: `${draft.detailA || ""}\n- Add explicit operational rule IDs\n- Define unit of analysis and time anchor`,
-        },
-        {
-            id: "design-feasibility",
-            agent: "Feasibility Analyst",
-            title: "Execution readiness",
-            rationale: "Design should include feasibility and fallback rules.",
-            targetField: "detailB",
-            suggestedText: `${draft.detailB || ""}\n- Add fallback handling for sparse data\n- Add minimum sample requirements by subgroup`,
-        },
-        {
-            id: "design-bias",
-            agent: "Bias Sentinel",
-            title: "Sensitivity analysis prompt",
-            rationale: "Document at least one robustness check to support confidence.",
-            targetField: "hypothesis",
-            suggestedText: `${draft.hypothesis || "Hypothesis"} Include at least one sensitivity analysis to test robustness against measurement and selection bias.`,
-        },
-    ]
+    if (step === "criteria" || step === "design") {
+        return [
+            {
+                id: "design-protocol",
+                agent: "Protocol Designer",
+                title: step === "criteria" ? "Eligibility precision" : "Design specification completeness",
+                rationale: "Ensure operational clarity before analysis execution.",
+                targetField: "detailA",
+                suggestedText: "- Add explicit operational rule IDs\n- Define unit of analysis and time anchor",
+            },
+            {
+                id: "design-feasibility",
+                agent: "Feasibility Analyst",
+                title: "Execution readiness",
+                rationale: "Design should include feasibility and fallback rules.",
+                targetField: "detailB",
+                suggestedText: "- Add fallback handling for sparse data\n- Add minimum sample requirements by subgroup",
+            },
+            {
+                id: "design-bias",
+                agent: "Bias Sentinel",
+                title: "Sensitivity analysis prompt",
+                rationale: "Document at least one robustness check to support confidence.",
+                targetField: "hypothesis",
+                suggestedText: "Include at least one sensitivity analysis to test robustness against measurement and selection bias.",
+            },
+        ]
+    }
+
+    return []
 }
 
 export function PopulationStudyWorkflow({
@@ -223,7 +238,7 @@ export function PopulationStudyWorkflow({
     const [agentSuggestions, setAgentSuggestions] = useState<AgentSuggestion[]>([])
     const [applyMode, setApplyMode] = useState<ApplyMode>("append")
     const [lastDraftSnapshot, setLastDraftSnapshot] = useState<StudyDraft | null>(null)
-    const activeIndex = STEP_ORDER.indexOf(activeStep)
+    const activeIndex = ELEMENT_STEPS[element].indexOf(activeStep)
     const templates = useMemo(() => config.templates, [config.templates])
 
     const persistDraft = (value: StudyDraft) => {
@@ -275,12 +290,12 @@ export function PopulationStudyWorkflow({
     const goNext = () => {
         if (activeStep === "template" && !canProceedFromTemplate) return
         if (activeStep === "objective" && !canProceedFromObjective) return
-        const nextStep = STEP_ORDER[Math.min(activeIndex + 1, STEP_ORDER.length - 1)]
+        const nextStep = ELEMENT_STEPS[element][Math.min(activeIndex + 1, ELEMENT_STEPS[element].length - 1)]
         setActiveStep(nextStep)
     }
 
     const goBack = () => {
-        const previousStep = STEP_ORDER[Math.max(activeIndex - 1, 0)]
+        const previousStep = ELEMENT_STEPS[element][Math.max(activeIndex - 1, 0)]
         setActiveStep(previousStep)
     }
 
@@ -306,7 +321,7 @@ export function PopulationStudyWorkflow({
         onClose(savedStudy.id)
     }
 
-    const isLastStep = activeStep === "design"
+    const isLastStep = activeIndex === ELEMENT_STEPS[element].length - 1
     const runAgenticLoop = async () => {
         setIsAgentLoopRunning(true)
         await new Promise((resolve) => setTimeout(resolve, 650))
@@ -344,242 +359,270 @@ export function PopulationStudyWorkflow({
     }
 
     return (
-        <div className="space-y-6">
-            <div className="space-y-2">
-                <h2 className="text-2xl font-black tracking-tight text-foreground" data-testid={`${element}-workflow-title`}>
-                    {config.title}
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                    Design {element} strategy with templates, objectives, and specifications tuned for {focusTone[stakeholderMode]}. Progress auto-saves to your local draft.
-                </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2" data-testid={`${element}-workflow-steps`}>
-                {STEP_ORDER.map((step, index) => (
-                    <div
-                        key={step}
-                        className={cn(
-                            "rounded-xl border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition-all",
-                            index <= activeIndex
-                                ? "border-primary/30 bg-primary/10 text-primary shadow-sm"
-                                : "border-border bg-muted/30 text-muted-foreground/50"
-                        )}
-                    >
-                        {index + 1}. {step}
+        <div className="flex flex-col h-full w-full overflow-hidden bg-background">
+            {/* 1. Sticky Header */}
+            <div className="flex-none px-8 py-6 border-b border-border/40 bg-background/50 backdrop-blur-md z-10 space-y-5">
+                <div className="flex items-start justify-between gap-4 pr-12">
+                    <div className="space-y-1">
+                        <h2 className="text-3xl font-black tracking-tight text-foreground leading-none" data-testid={`${element}-workflow-title`}>
+                            {config.title}
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            Design {element} strategy with specifications tuned for <span className="text-primary font-bold italic">{focusTone[stakeholderMode]}</span>.
+                        </p>
                     </div>
-                ))}
-            </div>
-
-            {activeStep === "template" && (
-                <section className="space-y-3" data-testid={`${element}-template-step`}>
-                    <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">{config.stepTitle}</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {templates.map((template) => {
-                            const selected = draft.templateId === template.id
-                            return (
-                                <button
-                                    key={template.id}
-                                    type="button"
-                                    data-testid={`${element}-template-${template.id}`}
-                                    onClick={() => updateDraft(prev => ({ ...prev, templateId: template.id }))}
-                                    className={cn(
-                                        "text-left rounded-2xl border p-5 transition-all group relative overflow-hidden",
-                                        selected ? "border-primary bg-primary/5 ring-1 ring-primary/20 shadow-lg" : "border-border bg-card hover:border-primary/40 hover:bg-accent/5"
-                                    )}
-                                >
-                                    <div className="flex items-center justify-between gap-2 relative z-10">
-                                        <h4 className="text-sm font-black text-foreground tracking-tight underline-offset-4 decoration-primary/30 underline">{template.name}</h4>
-                                        {selected && <CheckCircle2 className="h-5 w-5 text-primary" />}
-                                    </div>
-                                    <p className="mt-3 text-xs text-muted-foreground leading-relaxed relative z-10">{template.description}</p>
-                                    <p className="mt-3 text-[10px] font-black uppercase tracking-widest text-primary/80 relative z-10">Optimized for: {template.bestFor}</p>
-                                </button>
-                            )
-                        })}
-                    </div>
-                </section>
-            )}
-
-            {activeStep === "objective" && (
-                <section className="space-y-4" data-testid={`${element}-objective-step`}>
-                    <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">Study Objectives</h3>
-                    <div className="space-y-2">
-                        <label htmlFor={`${element}-objective`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Study Objective</label>
-                        <textarea
-                            id={`${element}-objective`}
-                            data-testid={`${element}-objective-input`}
-                            value={draft.studyObjective}
-                            onChange={(event) => updateDraft(prev => ({ ...prev, studyObjective: event.target.value }))}
-                            placeholder={config.objectivePlaceholder}
-                            className="w-full min-h-[96px] rounded-xl border border-border bg-card p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all focus:border-primary/30"
-                        />
-                    </div>
-                    <div className="space-y-2">
-                        <label htmlFor={`${element}-research-question`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Research Question</label>
-                        <Input
-                            id={`${element}-research-question`}
-                            data-testid={`${element}-research-question-input`}
-                            value={draft.researchQuestion}
-                            onChange={(event) => updateDraft(prev => ({ ...prev, researchQuestion: event.target.value }))}
-                            placeholder={`What ${element} decision should this study answer?`}
-                            className="bg-card focus:border-primary/40 focus:ring-primary/20"
-                        />
-                    </div>
-                    <div className="space-y-2">
-                        <label htmlFor={`${element}-hypothesis`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Hypothesis (Optional)</label>
-                        <textarea
-                            id={`${element}-hypothesis`}
-                            data-testid={`${element}-hypothesis-input`}
-                            value={draft.hypothesis}
-                            onChange={(event) => updateDraft(prev => ({ ...prev, hypothesis: event.target.value }))}
-                            placeholder="State expected effect direction and rationale."
-                            className="w-full min-h-[84px] rounded-xl border border-border bg-card p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all focus:border-primary/30"
-                        />
-                    </div>
-                </section>
-            )}
-
-            {activeStep === "design" && (
-                <section className="space-y-4" data-testid={`${element}-design-step`}>
-                    <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">Design Specifications</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                            <label htmlFor={`${element}-detail-a`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{config.detailALabel}</label>
-                            <textarea
-                                id={`${element}-detail-a`}
-                                data-testid={`${element}-detail-a-input`}
-                                value={draft.detailA}
-                                onChange={(event) => updateDraft(prev => ({ ...prev, detailA: event.target.value }))}
-                                placeholder={config.detailAPlaceholder}
-                                className="w-full min-h-[128px] rounded-xl border border-border bg-card p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all focus:border-primary/30"
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <label htmlFor={`${element}-detail-b`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{config.detailBLabel}</label>
-                            <textarea
-                                id={`${element}-detail-b`}
-                                data-testid={`${element}-detail-b-input`}
-                                value={draft.detailB}
-                                onChange={(event) => updateDraft(prev => ({ ...prev, detailB: event.target.value }))}
-                                placeholder={config.detailBPlaceholder}
-                                className="w-full min-h-[128px] rounded-xl border border-border bg-card p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all focus:border-primary/30"
-                            />
-                        </div>
-                    </div>
-                </section>
-            )}
-
-            <section className="rounded-2xl border border-primary/20 bg-primary/5 p-6 space-y-4 shadow-inner relative overflow-hidden" data-testid={`${element}-agentic-panel`}>
-                <div className="flex items-center justify-between gap-3 relative z-10">
-                    <div className="flex items-center gap-4">
-                        <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shadow-sm">
-                            <Bot className="h-5 w-5" />
-                        </div>
-                        <div>
-                            <h3 className="text-xs font-black uppercase tracking-widest text-primary italic">Agentic Design Loop</h3>
-                            <p className="text-[11px] font-bold text-muted-foreground/80">Protocol Designer, Feasibility Analyst, and Bias Sentinel review active segment.</p>
-                        </div>
-                    </div>
-                    <Button
-                        type="button"
-                        size="sm"
-                        onClick={runAgenticLoop}
-                        disabled={isAgentLoopRunning}
-                        data-testid={`${element}-agentic-run`}
-                        className="bg-primary hover:bg-primary/90 text-primary-foreground font-black text-[10px] uppercase tracking-widest px-6 h-9 shadow-lg shadow-primary/20"
-                    >
-                        {isAgentLoopRunning ? (
-                            <>
-                                <Sparkles className="h-4 w-4 mr-2 animate-pulse" />
-                                Synchronizing...
-                            </>
-                        ) : (
-                            <>
-                                <Wand2 className="h-4 w-4 mr-2" />
-                                Invoke Analysis
-                            </>
-                        )}
-                    </Button>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 relative z-10 border-t border-primary/10 pt-4">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70 mr-2">Insertion Logic</span>
-                    {([
-                        { id: "append", label: "Append" },
-                        { id: "replace", label: "Replace" },
-                        { id: "bulleted", label: "Bulleted" },
-                    ] as const).map((mode) => (
-                        <button
-                            key={mode.id}
-                            type="button"
-                            onClick={() => setApplyMode(mode.id)}
+
+                <div className="grid grid-cols-4 gap-2" data-testid={`${element}-workflow-steps`}>
+                    {ELEMENT_STEPS[element].map((step, index) => (
+                        <div
+                            key={step}
                             className={cn(
-                                "rounded-lg border px-3 py-1.5 text-[10px] font-black uppercase tracking-widest transition-all",
-                                applyMode === mode.id
-                                    ? "border-primary bg-primary text-primary-foreground shadow-md"
-                                    : "border-border bg-card text-muted-foreground hover:border-primary/50"
+                                "rounded-xl border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition-all text-center",
+                                index <= activeIndex
+                                    ? "border-primary/30 bg-primary/10 text-primary shadow-sm"
+                                    : "border-border bg-muted/30 text-muted-foreground/30"
                             )}
                         >
-                            {mode.label}
-                        </button>
+                            {index + 1}. {step}
+                        </div>
                     ))}
-                    <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={undoSuggestion}
-                        disabled={!lastDraftSnapshot}
-                        className="ml-auto"
-                    >
-                        Undo last apply
-                    </Button>
                 </div>
+            </div>
 
-                {agentSuggestions.length > 0 && (
-                    <div className="space-y-3 relative z-10 pt-2">
-                        {agentSuggestions.map((suggestion, index) => (
-                            <div key={suggestion.id} className="rounded-xl border border-primary/10 bg-card p-4 shadow-sm hover:shadow-md transition-shadow group/sugg" data-testid={`${element}-agentic-suggestion-${index}`}>
-                                <div className="flex items-center justify-between gap-4">
-                                    <div className="flex-1">
-                                        <div className="flex items-center gap-2 mb-1">
-                                            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-primary">{suggestion.agent}</p>
-                                        </div>
-                                        <h4 className="text-sm font-black text-foreground">{suggestion.title}</h4>
-                                    </div>
-                                    <Button
+            {/* 2. Scrollable Body */}
+            <div className="flex-1 overflow-y-auto px-8 py-8 space-y-8">
+                {activeStep === "template" && (
+                    <section className="space-y-4" data-testid={`${element}-template-step`}>
+                        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground/70">{config.stepTitle}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {templates.map((template) => {
+                                const selected = draft.templateId === template.id
+                                return (
+                                    <button
+                                        key={template.id}
                                         type="button"
-                                        size="sm"
-                                        variant="default"
-                                        onClick={() => applySuggestion(suggestion)}
-                                        className="h-8 font-black text-[10px] uppercase tracking-widest px-4"
-                                        data-testid={`${element}-agentic-apply-${index}`}
+                                        data-testid={`${element}-template-${template.id}`}
+                                        onClick={() => updateDraft(prev => ({ ...prev, templateId: template.id }))}
+                                        className={cn(
+                                            "text-left rounded-2xl border p-6 transition-all group relative overflow-hidden",
+                                            selected ? "border-primary bg-primary/5 ring-1 ring-primary/20 shadow-lg" : "border-border bg-card hover:border-primary/40 hover:bg-accent/5 hover:shadow-md"
+                                        )}
                                     >
-                                        Apply
-                                    </Button>
-                                </div>
-                                <p className="mt-3 text-xs text-muted-foreground leading-relaxed italic border-l-2 border-primary/20 pl-3">{suggestion.rationale}</p>
-                            </div>
-                        ))}
-                    </div>
+                                        <div className="flex items-center justify-between gap-2 relative z-10">
+                                            <h4 className="text-sm font-black text-foreground tracking-tight underline-offset-4 decoration-primary/30 underline">{template.name}</h4>
+                                            {selected && <CheckCircle2 className="h-5 w-5 text-primary" />}
+                                        </div>
+                                        <p className="mt-3 text-xs text-muted-foreground leading-relaxed relative z-10 line-clamp-2">{template.description}</p>
+                                        <div className="mt-4 pt-4 border-t border-border/30">
+                                            <p className="text-[10px] font-black uppercase tracking-widest text-primary/80 relative z-10">Optimized for: {template.bestFor}</p>
+                                        </div>
+                                    </button>
+                                )
+                            })}
+                        </div>
+                    </section>
                 )}
-            </section>
 
-            <div className="flex items-center justify-between pt-2">
-                <Button type="button" variant="ghost" onClick={goBack} disabled={activeIndex === 0}>
-                    Back
-                </Button>
-                <div className="flex items-center gap-2">
-                    <Button type="button" variant="outline" onClick={closeWithSave}>
-                        Save and close
-                    </Button>
+                {activeStep === "objective" && (
+                    <section className="space-y-6" data-testid={`${element}-objective-step`}>
+                        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground/70">Study Objectives</h3>
+                        <div className="space-y-3">
+                            <label htmlFor={`${element}-objective`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Study Objective</label>
+                            <textarea
+                                id={`${element}-objective`}
+                                data-testid={`${element}-objective-input`}
+                                value={draft.studyObjective}
+                                onChange={(event) => updateDraft(prev => ({ ...prev, studyObjective: event.target.value }))}
+                                placeholder={config.objectivePlaceholder}
+                                className="w-full min-h-[120px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                            />
+                        </div>
+                        <div className="grid grid-cols-1 gap-6">
+                            <div className="space-y-3">
+                                <label htmlFor={`${element}-research-question`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Research Question</label>
+                                <Input
+                                    id={`${element}-research-question`}
+                                    data-testid={`${element}-research-question-input`}
+                                    value={draft.researchQuestion}
+                                    onChange={(event) => updateDraft(prev => ({ ...prev, researchQuestion: event.target.value }))}
+                                    placeholder={`What ${element} decision should this study answer?`}
+                                    className="bg-card h-12 rounded-xl focus:ring-4 focus:ring-primary/5 transition-all border-border"
+                                />
+                            </div>
+                            <div className="space-y-3">
+                                <label htmlFor={`${element}-hypothesis`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Hypothesis (Optional)</label>
+                                <textarea
+                                    id={`${element}-hypothesis`}
+                                    data-testid={`${element}-hypothesis-input`}
+                                    value={draft.hypothesis}
+                                    onChange={(event) => updateDraft(prev => ({ ...prev, hypothesis: event.target.value }))}
+                                    placeholder="State expected effect direction and rationale."
+                                    className="w-full min-h-[100px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                />
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                {(activeStep === "design" || activeStep === "criteria") && (
+                    <section className="space-y-6" data-testid={`${element}-${activeStep}-step`}>
+                        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground/70">{config.designTitle}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                                <label htmlFor={`${element}-detail-a`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">{config.detailALabel}</label>
+                                <textarea
+                                    id={`${element}-detail-a`}
+                                    data-testid={`${element}-detail-a-input`}
+                                    value={draft.detailA}
+                                    onChange={(event) => updateDraft(prev => ({ ...prev, detailA: event.target.value }))}
+                                    placeholder={config.detailAPlaceholder}
+                                    className="w-full min-h-[180px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                />
+                            </div>
+                            <div className="space-y-3">
+                                <label htmlFor={`${element}-detail-b`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">{config.detailBLabel}</label>
+                                <textarea
+                                    id={`${element}-detail-b`}
+                                    data-testid={`${element}-detail-b-input`}
+                                    value={draft.detailB}
+                                    onChange={(event) => updateDraft(prev => ({ ...prev, detailB: event.target.value }))}
+                                    placeholder={config.detailBPlaceholder}
+                                    className="w-full min-h-[180px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                />
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                {/* Agentic Suggestion Loop Panel */}
+                <section className="rounded-[2rem] border border-primary/20 bg-primary/5 p-8 space-y-6 shadow-inner relative overflow-hidden group" data-testid={`${element}-agentic-panel`}>
+                    <div className="flex items-center justify-between gap-4 relative z-10">
+                        <div className="flex items-center gap-5">
+                            <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                                <Bot className="h-7 w-7" />
+                            </div>
+                            <div>
+                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary italic mb-1">Agentic Design Loop</h3>
+                                <p className="text-xs font-bold text-muted-foreground/60 leading-tight max-w-sm">Protocol Designer, Feasibility Analyst, and Bias Sentinel review current segment.</p>
+                            </div>
+                        </div>
+                        <Button
+                            type="button"
+                            size="lg"
+                            onClick={runAgenticLoop}
+                            disabled={isAgentLoopRunning}
+                            data-testid={`${element}-agentic-run`}
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-black text-[10px] uppercase tracking-widest px-8 h-12 shadow-xl shadow-primary/20"
+                        >
+                            {isAgentLoopRunning ? (
+                                <>
+                                    <Sparkles className="h-4 w-4 mr-2 animate-pulse" />
+                                    Synchronizing agents...
+                                </>
+                            ) : (
+                                <>
+                                    <Wand2 className="h-4 w-4 mr-2" />
+                                    Invoke Analysis
+                                </>
+                            )}
+                        </Button>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 relative z-10 border-t border-primary/10 pt-6">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70 mr-4">Text Merging Logic</span>
+                        {([
+                            { id: "append", label: "Append" },
+                            { id: "bulleted", label: "Protocol List" },
+                            { id: "replace", label: "Hard Replace" },
+                        ] as const).map((mode) => (
+                            <button
+                                key={mode.id}
+                                type="button"
+                                onClick={() => setApplyMode(mode.id)}
+                                className={cn(
+                                    "rounded-xl border px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all",
+                                    applyMode === mode.id
+                                        ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                                        : "border-border bg-card text-muted-foreground hover:border-primary/50"
+                                )}
+                            >
+                                {mode.label}
+                            </button>
+                        ))}
+                        {lastDraftSnapshot && (
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                onClick={undoSuggestion}
+                                className="ml-auto rounded-xl border-dashed h-9 text-[10px] font-black uppercase"
+                            >
+                                Revert last change
+                            </Button>
+                        )}
+                    </div>
+
+                    {agentSuggestions.length > 0 && (
+                        <div className="grid grid-cols-1 gap-4 relative z-10 pt-2 animate-in fade-in slide-in-from-top-4 duration-500">
+                            {agentSuggestions.map((suggestion, index) => (
+                                <div key={suggestion.id} className="rounded-3xl border border-primary/10 bg-card p-6 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all group/sugg" data-testid={`${element}-agentic-suggestion-${index}`}>
+                                    <div className="flex items-start justify-between gap-6">
+                                        <div className="flex-1 space-y-2">
+                                            <div className="flex items-center gap-2">
+                                                <div className="h-2 w-2 rounded-full bg-primary" />
+                                                <p className="text-[10px] font-black uppercase tracking-widest text-primary/80">{suggestion.agent}</p>
+                                            </div>
+                                            <h4 className="text-base font-black text-foreground tracking-tight underline-offset-4 decoration-primary/20 underline decoration-2">{suggestion.title}</h4>
+                                            <p className="text-xs text-muted-foreground leading-relaxed italic border-l-4 border-primary/20 pl-4 py-1">{suggestion.rationale}</p>
+                                        </div>
+                                        <Button
+                                            type="button"
+                                            onClick={() => applySuggestion(suggestion)}
+                                            className="font-black text-[10px] uppercase tracking-widest px-6 h-10 mt-2 bg-accent/10 hover:bg-accent/20 text-accent-foreground border-none"
+                                            data-testid={`${element}-agentic-apply-${index}`}
+                                        >
+                                            Apply to Draft
+                                        </Button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </section>
+            </div>
+
+            {/* 3. Sticky Footer */}
+            <div className="flex-none px-8 py-6 border-t border-border/40 bg-background/95 backdrop-blur-md z-[20] shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)]">
+                <div className="flex items-center justify-between gap-4">
                     <Button
                         type="button"
-                        onClick={isLastStep ? closeWithSave : goNext}
-                        disabled={(activeStep === "template" && !canProceedFromTemplate) || (activeStep === "objective" && !canProceedFromObjective)}
-                        data-testid={`${element}-workflow-next`}
+                        variant="ghost"
+                        onClick={goBack}
+                        disabled={activeIndex === 0}
+                        className="font-black h-12 px-6 text-xs uppercase tracking-widest hover:bg-muted"
                     >
-                        {isLastStep ? "Finish" : "Next"}
+                        Previous Step
                     </Button>
+                    <div className="flex items-center gap-4">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={closeWithSave}
+                            className="font-black h-12 px-6 text-xs uppercase tracking-widest border-border shadow-sm hover:bg-muted"
+                        >
+                            Save and Close
+                        </Button>
+                        <Button
+                            type="button"
+                            onClick={isLastStep ? closeWithSave : goNext}
+                            disabled={(activeStep === "template" && !canProceedFromTemplate) || (activeStep === "objective" && !canProceedFromObjective)}
+                            data-testid={`${element}-workflow-next`}
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 px-10 text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/30 active:scale-95 transition-all"
+                        >
+                            {isLastStep ? `Finalize ${element} Design` : "Next Design Step"}
+                        </Button>
+                    </div>
                 </div>
             </div>
         </div>
