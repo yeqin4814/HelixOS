@@ -4,12 +4,12 @@ import { WorkflowDefinition } from './types/workflow';
 import { TrackerClient } from './tracker/base';
 import { WorkspaceManager } from './workspace';
 import { AgentRunner } from './runner';
-
+import { describe, it, expect, beforeEach, afterEach, vi, type Mocked } from 'vitest';
 describe('Orchestrator Integration', () => {
     let orchestrator: Orchestrator;
-    let mockTracker: jest.Mocked<TrackerClient>;
-    let mockWorkspaceManager: jest.Mocked<WorkspaceManager>;
-    let mockAgentRunner: jest.Mocked<AgentRunner>;
+    let mockTracker: Mocked<TrackerClient>;
+    let mockWorkspaceManager: Mocked<WorkspaceManager>;
+    let mockAgentRunner: Mocked<AgentRunner>;
 
     const workflow: WorkflowDefinition = {
         config: {
@@ -37,16 +37,16 @@ describe('Orchestrator Integration', () => {
 
     beforeEach(() => {
         mockTracker = {
-            fetchCandidateIssues: jest.fn().mockResolvedValue([issue]),
-            fetchIssueStatesByIds: jest.fn().mockResolvedValue([issue])
+            fetchCandidateIssues: vi.fn().mockResolvedValue([issue]),
+            fetchIssueStatesByIds: vi.fn().mockResolvedValue([issue])
         };
         mockWorkspaceManager = {
-            ensureWorkspace: jest.fn().mockReturnValue('/tmp/workspace'),
-            getWorkspacePath: jest.fn(),
-            cleanupWorkspace: jest.fn(),
+            ensureWorkspace: vi.fn().mockReturnValue('/tmp/workspace'),
+            getWorkspacePath: vi.fn(),
+            cleanupWorkspace: vi.fn(),
         } as any;
         mockAgentRunner = {
-            runAgentAttempt: jest.fn().mockResolvedValue(undefined)
+            runAgentAttempt: vi.fn().mockResolvedValue(undefined)
         } as any;
 
         orchestrator = new Orchestrator(

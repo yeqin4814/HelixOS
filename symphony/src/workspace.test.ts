@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { WorkspaceManager } from './workspace';
-
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 describe('WorkspaceManager', () => {
     const testRoot = path.join(__dirname, 'test_workspaces');
     let manager: WorkspaceManager;

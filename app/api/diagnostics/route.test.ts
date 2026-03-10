@@ -51,7 +51,7 @@ describe("GET /api/diagnostics", () => {
         expect(res.status).toBe(200);
         expect(body.env.OLLAMA_URL_VALUE).toBe("[configured]");
         expect(body.db.status).toBe("connected");
-        expect(body.llm.status).toContain("reachable");
+        expect(body.llm.status).toContain("Healthy");
 
         process.env.OLLAMA_BASE_URL = prev;
     });

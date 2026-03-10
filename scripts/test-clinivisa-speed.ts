@@ -4,7 +4,7 @@ async function testClinivisa() {
     console.log('--- Clinivisa Performance & Output Report ---');
     const url = 'https://clinivisa.com/v1/chat/completions';
     const payload = {
-        model: 'qwen3.5:122b',
+        model: 'qwen3.5:27b',
         messages: [{ role: 'user', content: 'What is the current state of clinical trial diversity in 2024?' }],
         stream: false
     };
@@ -30,11 +30,11 @@ async function testClinivisa() {
         const data: any = await response.json();
         const content = data.choices?.[0]?.message?.content || 'No content';
         const usage = data.usage || {};
-        
+
         console.log(`Total Request Time: ${durationMs}ms`);
         console.log(`Prompt Tokens: ${usage.prompt_tokens || 'Unknown'}`);
         console.log(`Completion Tokens: ${usage.completion_tokens || 'Unknown'}`);
-        
+
         if (usage.completion_tokens) {
             const tokensPerSecond = (usage.completion_tokens / (durationMs / 1000)).toFixed(2);
             console.log(`Tokens per Second: ${tokensPerSecond} t/s`);

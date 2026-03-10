@@ -1,0 +1,363 @@
+TAP version 13
+1..33
+ok 1 - components/auth-context.test.tsx # time=2.73ms {
+    1..1
+    ok 1 - resolveUserRole # time=2.44ms {
+        1..6
+        ok 1 - should prioritize demoRole over session role # time=0.97ms
+        ok 2 - should use session role if no demoRole exists # time=0.30ms
+        ok 3 - should return admin if session is admin # time=0.10ms
+        ok 4 - should fallback to admin on error # time=0.46ms
+        ok 5 - should fallback to admin if no session exists # time=0.14ms
+        ok 6 - should default to admin for established sessions if not business_user # time=0.08ms
+    }
+}
+not ok 2 - vitest-tests/easl.test.ts # time=7.40ms {
+    1..1
+    not ok 1 - SemanticOrchestrator Strategic Pipeline # time=6.51ms {
+        1..1
+        not ok 1 - should complete the Planning -> Dispatching -> Synthesis loop # time=6.07ms
+            ---
+            error:
+                name: "AssertionError"
+                message: "expected '[Heuristic Match] Alignment confirmed…' to be 'Final synthesis report.' // Object.is equality"
+            at: "/Users/nan/Documents/Projects/unified-cdo-os/vitest-tests/easl.test.ts:64:39"
+            actual: "[Heuristic Match] Alignment confirmed for metadata. Prioritized Assets: Oncology EHR Gold v3, Claims Analysis - Global."
+            expected: "Final synthesis report."
+            ...
+    }
+}
+ok 3 - components/shell/header.test.tsx # time=71.07ms {
+    1..1
+    ok 1 - Header Role Switching # time=70.78ms {
+        1..1
+        ok 1 - switches role directly without password challenge # time=70.53ms
+    }
+}
+ok 4 - components/shell/sidebar.test.ts # time=1.96ms {
+    1..1
+    ok 1 - Sidebar Navigation Logic # time=1.59ms {
+        1..2
+        ok 1 - returns management items for Admin user (excludes businessOnly) # time=0.96ms
+        ok 2 - filters restricted items for Business User (includes businessOnly) # time=0.37ms
+    }
+}
+ok 5 - components/domain/asset-actions.test.tsx # time=223.76ms {
+    1..1
+    ok 1 - AssetActions Component # time=223.45ms {
+        1..3
+        ok 1 - renders Request button for Business User # time=189.86ms
+        ok 2 - does NOT render Request button for Admin (or non-business user) # time=5.12ms
+        ok 3 - opens modal when Request button is clicked # time=28.08ms
+    }
+}
+ok 6 - components/auth/lock-screen.test.tsx # time=1681.55ms {
+    1..1
+    ok 1 - Global Lock Screen Protection # time=1681.25ms {
+        1..4
+        ok 1 - shows lock screen by default on first load # time=39.47ms
+        ok 2 - unlocks with correct password # time=823.56ms
+        ok 3 - denies access with wrong password # time=815.67ms
+        ok 4 - remembers unlocked state # time=2.12ms
+    }
+}
+not ok 7 - symphony/src/loader.test.ts
+    ---
+    error:
+        name: "ReferenceError"
+        message: "describe is not defined"
+    at: "/Users/nan/Documents/Projects/unified-cdo-os/symphony/src/loader.test.ts:5:1"
+    ...
+not ok 8 - symphony/src/orchestrator.test.ts
+    ---
+    error:
+        name: "ReferenceError"
+        message: "describe is not defined"
+    at: "/Users/nan/Documents/Projects/unified-cdo-os/symphony/src/orchestrator.test.ts:8:1"
+    ...
+not ok 9 - symphony/src/workspace.test.ts
+    ---
+    error:
+        name: "ReferenceError"
+        message: "describe is not defined"
+    at: "/Users/nan/Documents/Projects/unified-cdo-os/symphony/src/workspace.test.ts:5:1"
+    ...
+ok 10 - lib/agents/access-agent.test.ts # time=9.49ms {
+    1..1
+    ok 1 - AccessAgentAdapter # time=8.78ms {
+        1..1
+        ok 1 - escalates when the access orchestrator does not respond in time # time=8.21ms
+    }
+}
+ok 11 - lib/agents/model-invoke.test.ts # time=4.04ms {
+    1..1
+    ok 1 - invokeModelPrompt # time=3.44ms {
+        1..3
+        ok 1 - uses call() when available # time=2.13ms
+        ok 2 - uses generateText() when call() is unavailable # time=0.41ms
+        ok 3 - falls back to ai.generateText() when model does not expose call or generateText # time=0.39ms
+    }
+}
+ok 12 - lib/agents/voltagent-config.test.ts # time=1.06ms {
+    1..1
+    ok 1 - voltagent-config getModel # time=0.86ms {
+        1..2
+        ok 1 - should return a model for each tier # time=0.53ms
+        ok 2 - should return the same model for google provider regardless of tier # time=0.10ms
+    }
+}
+ok 13 - lib/hooks/use-chat.test.ts # time=21.26ms {
+    1..1
+    ok 1 - useChat Hook # time=20.71ms {
+        1..5
+        ok 1 - initializes with provided messages # time=13.22ms
+        ok 2 - adds user message when send is called # time=1.81ms
+        ok 3 - ignores empty messages # time=0.76ms
+        ok 4 - simulates AI response after delay # time=2.09ms
+        ok 5 - clears input value after sending # time=2.34ms
+    }
+}
+ok 14 - lib/hooks/use-source-selection.test.ts # time=9.51ms {
+    1..1
+    ok 1 - useSourceSelection # time=8.93ms {
+        1..4
+        ok 1 - should initialize with the top N sources # time=5.51ms
+        ok 2 - should toggle source selection # time=1.68ms
+        ok 3 - should enforce selection limit # time=0.69ms
+        ok 4 - should prevent deselecting the last source # time=0.62ms
+    }
+}
+ok 15 - lib/services/ai-registry-agent.test.ts # time=2.95ms {
+    1..1
+    ok 1 - AI Registry Enhancement Tests # time=2.69ms {
+        1..4
+        ok 1 - should recommend models based on Scientific objective # time=1.16ms
+        ok 2 - should recommend models based on Commercial objective # time=0.28ms
+        ok 3 - should retrieve clinical safety guardrails for a model # time=0.46ms
+        ok 4 - should return null guardrails for invalid modelId # time=0.51ms
+    }
+}
+ok 16 - lib/services/model-intent.test.ts # time=2.44ms {
+    1..1
+    ok 1 - Model Registry Intent Evaluation # time=2.00ms {
+        1..3
+        ok 1 - should recommend fast and cheap models # time=1.06ms
+        ok 2 - should recommend smart scientific models # time=0.29ms
+        ok 3 - should recommend clinical extraction models # time=0.16ms
+    }
+}
+ok 17 - lib/services/partnership-intelligence.test.ts # time=1.53ms {
+    1..1
+    ok 1 - Partnership Intelligence & Outreach # time=1.29ms {
+        1..3
+        ok 1 - should generate tailored outreach email based on vendor gaps # time=0.59ms
+        ok 2 - should suggest workshop agenda correlating capability gaps # time=0.35ms
+        ok 3 - should synchronize global partnership intelligence # time=0.10ms
+    }
+}
+ok 18 - app/api/diagnostics/route.test.ts # time=13.45ms {
+    1..1
+    ok 1 - GET /api/diagnostics # time=12.96ms {
+        1..2
+        ok 1 - returns 403 when role guard denies access # time=10.11ms
+        ok 2 - returns diagnostics with redacted ollama url marker # time=2.34ms
+    }
+}
+ok 19 - components/domain/agentic-dqm/dimension-metrics.test.tsx # time=43.12ms {
+    1..1
+    ok 1 - DimensionMetrics # time=42.69ms {
+        1..2
+        ok 1 - renders all dimension labels # time=38.29ms
+        ok 2 - renders the correct score values # time=3.98ms
+    }
+}
+ok 20 - components/domain/agentic-dqm/insights-panel.test.tsx # time=57.69ms {
+    1..1
+    ok 1 - InsightsPanel # time=57.09ms {
+        1..3
+        ok 1 - renders reasoning items # time=43.64ms
+        ok 2 - renders critical risks # time=4.15ms
+        ok 3 - renders correctly even with empty arrays # time=8.74ms
+    }
+}
+ok 21 - components/domain/agentic-dqm/score-circle.test.tsx # time=41.41ms {
+    1..1
+    ok 1 - ScoreCircle # time=40.90ms {
+        1..3
+        ok 1 - renders the target score # time=33.67ms
+        ok 2 - renders the correct verdict badge # time=3.28ms
+        ok 3 - contains the SVG for the circular progress # time=3.46ms
+    }
+}
+ok 22 - components/domain/agentic-dqm/selection-assistant.test.tsx # time=265.93ms {
+    1..1
+    ok 1 - SelectionAssistant # time=265.45ms {
+        1..3
+        ok 1 - renders initial welcome message and suggested actions # time=57.31ms
+        ok 2 - sends message and displays agent response # time=190.48ms
+        ok 3 - triggers a new message when a suggested action is clicked # time=17.18ms
+    }
+}
+ok 23 - components/domain/marketplace/access-request-context.test.tsx # time=34.77ms {
+    1..1
+    ok 1 - AccessRequestProvider # time=34.15ms {
+        1..3
+        ok 1 - does not refetch when initial response already has requests # time=25.31ms
+        ok 2 - retries once after empty initial response # time=3.89ms
+        ok 3 - cleans up pending retry timer on unmount # time=3.53ms
+    }
+}
+ok 24 - components/domain/marketplace/access-workflow.test.tsx # time=56.10ms {
+    1..1
+    ok 1 - Access Workflow & Ticket Creation # time=55.80ms {
+        1..2
+        ok 1 - Admin can APPROVE a request # time=45.83ms
+        ok 2 - Admin can REJECT a request # time=9.64ms
+    }
+}
+ok 25 - components/domain/marketplace/marketplace-context.test.tsx # time=264.79ms {
+    1..1
+    ok 1 - MarketplaceContext # time=264.37ms {
+        1..6
+        ok 1 - approveAsset # time=138.79ms {
+            1..4
+            ok 1 - adds asset to approved list # time=22.73ms
+            ok 2 - does not duplicate approvals # time=3.43ms
+            ok 3 - also marks pending requests for that asset as APPROVED # time=55.73ms
+            ok 4 - persists approval for each pending request of the same asset # time=56.26ms
+        }
+        ok 2 - addRequest # time=5.30ms {
+            1..2
+            ok 1 - adds request to the list # time=4.28ms
+            ok 2 - prepends new requests (most recent first) # time=0.96ms
+        }
+        ok 3 - rejectRequest # time=55.18ms {
+            1..3
+            ok 1 - changes request status to REJECTED # time=0.87ms
+            ok 2 - creates an issue ticket on rejection # time=53.01ms
+            ok 3 - is a no-op for unknown request IDs # time=1.20ms
+        }
+        ok 4 - escalateRequest # time=59.06ms {
+            1..2
+            ok 1 - changes request status to ESCALATED # time=3.80ms
+            ok 2 - creates a Sev2 issue ticket on escalation # time=55.11ms
+        }
+        ok 5 - isRequestPending # time=4.52ms {
+            1..4
+            ok 1 - returns true for PENDING requests # time=1.35ms
+            ok 2 - returns true for ESCALATED requests (still pending human decision) # time=1.11ms
+            ok 3 - returns false for APPROVED requests # time=1.06ms
+            ok 4 - returns false for assets with no requests # time=0.93ms
+        }
+        ok 6 - isAssetApproved # time=1.14ms {
+            1..1
+            ok 1 - returns false for unapproved assets # time=1.11ms
+        }
+    }
+}
+ok 26 - lib/domain/entities/access-request.test.ts # time=1.08ms {
+    1..1
+    ok 1 - AccessRequestEntity # time=0.87ms {
+        1..1
+        ok 1 - uses provided issueId when escalated # time=0.64ms
+    }
+}
+ok 27 - lib/domain/access/user-role.test.ts # time=1.11ms {
+    1..1
+    ok 1 - mapAuthRoleToAccessRole # time=0.86ms {
+        1..3
+        ok 1 - maps business_user to Business User # time=0.46ms
+        ok 2 - maps operations_lead to Operations Lead # time=0.12ms
+        ok 3 - maps admin to Admin # time=0.05ms
+    }
+}
+ok 28 - lib/domain/lineage/impact-service.test.ts # time=2.08ms {
+    1..1
+    ok 1 - Impact Analysis Domain Service # time=1.85ms {
+        1..4
+        ok 1 - generateImpactReport # time=1.12ms {
+            1..1
+            ok 1 - returns a valid impact report structure # time=0.89ms
+        }
+        ok 2 - getDownstreamBreaches # time=0.27ms {
+            1..1
+            ok 1 - returns impact items with valid risk levels # time=0.22ms
+        }
+        ok 3 - classifyImpactSeverity # time=0.13ms {
+            1..1
+            ok 1 - correctly counts items at each risk tier # time=0.12ms
+        }
+        ok 4 - shouldBlockChange # time=0.25ms {
+            1..2
+            ok 1 - blocks changes with 2+ critical failures # time=0.17ms
+            ok 2 - allows changes within safe parameters # time=0.05ms
+        }
+    }
+}
+ok 29 - lib/domain/quality/fit-score-service.test.ts # time=2.47ms {
+    1..1
+    ok 1 - Fit Score Domain Service # time=2.03ms {
+        1..2
+        ok 1 - calculateFitScore # time=1.03ms {
+            1..3
+            ok 1 - returns UNFIT with score 45 for High risk # time=0.61ms
+            ok 2 - returns CONDITIONAL with score 75 for Medium risk # time=0.07ms
+            ok 3 - returns FIT with score 92 for Low risk # time=0.05ms
+        }
+        ok 2 - getRiskDisplayClass # time=0.92ms {
+            1..3
+            ok 1 - returns rose classes for High risk # time=0.50ms
+            ok 2 - returns amber classes for Medium risk # time=0.18ms
+            ok 3 - returns emerald classes for Low risk # time=0.19ms
+        }
+    }
+}
+ok 30 - lib/domain/quality/quality-score-service.test.ts # time=13.36ms {
+    1..1
+    ok 1 - Quality Score Domain Service # time=12.65ms {
+        1..3
+        ok 1 - classifyQualityStatus # time=9.63ms {
+            1..3
+            ok 1 - classifies scores >= 90 as healthy # time=8.59ms
+            ok 2 - classifies scores 70-89 as warning # time=0.18ms
+            ok 3 - classifies scores < 70 as critical # time=0.12ms
+        }
+        ok 2 - getQualityScores # time=1.50ms {
+            1..2
+            ok 1 - returns an array of quality scores # time=1.11ms
+            ok 2 - generates consistent statuses from scores # time=0.33ms
+        }
+        ok 3 - calculateAggregateScore # time=0.47ms {
+            1..2
+            ok 1 - calculates correct aggregate statistics # time=0.20ms
+            ok 2 - handles empty array gracefully # time=0.23ms
+        }
+    }
+}
+ok 31 - app/api/agents/[agentId]/route.test.ts # time=13.05ms {
+    1..1
+    ok 1 - Agent detail route # time=12.22ms {
+        1..3
+        ok 1 - returns auth response when unauthenticated # time=3.29ms
+        ok 2 - returns 400 for invalid POST payload # time=1.99ms
+        ok 3 - uses provided conversation id for session and response # time=6.42ms
+    }
+}
+ok 32 - app/api/rwe/query/route.test.ts # time=9.89ms {
+    1..1
+    ok 1 - POST /api/rwe/query # time=9.14ms {
+        1..3
+        ok 1 - returns 403 when role guard denies access # time=3.67ms
+        ok 2 - returns 400 for non-allowlisted query payload # time=3.46ms
+        ok 3 - executes the allowlisted query id # time=1.48ms
+    }
+}
+ok 33 - app/api/v1/access/route.test.ts # time=6.11ms {
+    1..1
+    ok 1 - POST /api/v1/access # time=5.89ms {
+        1..3
+        ok 1 - returns 403 when access guard denies # time=1.81ms
+        ok 2 - returns 400 for invalid payload # time=1.49ms
+        ok 3 - assesses and returns risk for valid request # time=2.31ms
+    }
+}

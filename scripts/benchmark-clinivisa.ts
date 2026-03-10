@@ -58,7 +58,7 @@ async function benchmarkModel(modelId: string, iterations = 3) {
 
 async function runBenchmark() {
     console.log("🚀 Starting Multi-Iteration Clinivisa Stability Test...");
-    const models = ["qwen3.5:9b", "qwen3.5:35b", "qwen3.5:122b", "qwen3-coder-next:latest"];
+    const models = ["qwen3.5:9b", "qwen3.5:27b", "qwen3-coder-next:latest"];
 
     const results = [];
     for (const model of models) {
