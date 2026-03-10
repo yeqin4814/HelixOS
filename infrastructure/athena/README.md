@@ -33,7 +33,12 @@ Because OHDSI Athena relies on a legacy Java 8/Maven ecosystem, Apache Solr, and
 
 When the database spins up, the schemas will be created, but they will be **empty**. To query realistic controlled vocabularies:
 1. Go to the official public [athena.ohdsi.org](https://athena.ohdsi.org), accept the respective EULAs (e.g., CPT4), and download your organization's required standardized vocabulary ZIP.
-2. Load the downloaded `.csv` files into the `athena-postgres` container instance via standard OMOP CDM `COPY` commands into the respective `athena_cdm_v5` tables.
+2. Run the provided automated ingestion script, pointing it to your downloaded ZIP:
+   ```bash
+   ./load-vocabularies.sh /path/to/downloaded-vocabulary.zip
+   ```
+3. The script will automatically parse, format, and `COPY` the billions of rows into the running PostgreSQL `athena_cdm_v5` schema.
+4. Restart the `athena-app` container so Apache Solr recognizes and indexes the newly loaded concepts.
 
 ### Alignment with Helix OS Data Pipeline (Phase 4)
 
