@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  athena-postgres:
+    image: postgres:14-alpine
+    container_name: athena_postgres
+    environment:
+      POSTGRES_USER: ohdsi
+      POSTGRES_PASSWORD: ohdsi
+      # The entrypoint initdb script creates the remaining databases
+    volumes:
+      - ./postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - athena_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ohdsi -d athena_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  athena-solr:
+    image: solr:8.11
+    container_name: athena_solr
+    ports:
+      - "8984:8983"
+    volumes:
+      - athena_solr_data:/var/solr
+    # We create the "concepts" core on startup
+    command:
+      - solr-precreate
+      - concepts
+
+  athena-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: athena_app
+    ports:
+      - "3010:3010"
+    environment:
+      JAVA_OPTS: >
+        -Xmx2g -Dspring.datasource-db.jdbc-url=jdbc:postgresql://athena-postgres:5432/athena_db -Dspring.datasource-v4.jdbc-url=jdbc:postgresql://athena-postgres:5432/athena_cdm_v4_5 -Dspring.datasource-v5.jdbc-url=jdbc:postgresql://athena-postgres:5432/athena_cdm_v5 -Dspring.datasource-v5-history.jdbc-url=jdbc:postgresql://athena-postgres:5432/athena_cdm_v5_history -Dathena.solrServerUrl=http://athena-solr:8983/solr -Dspring.mail.host=localhost
+    depends_on:
+      athena-postgres:
+        condition: service_healthy
+      athena-solr:
+        condition: service_started
+
+volumes:
+  athena_pg_data:
+  athena_solr_data:
