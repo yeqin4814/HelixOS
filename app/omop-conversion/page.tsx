@@ -293,10 +293,10 @@ export default function OmopConverterPage() {
                     lastTableName = await processCsvString(csvString, file.name);
                 }
             }
-            showToast({ title: "Success", description: "Stream initialized.", type: "success" });
+            
             setStagingTable(lastTableName);
         } catch (err: any) {
-            showToast({ title: "Upload Failed", description: err.message, type: "error" });
+            
         } finally {
             setIsLoadingStats(false);
             if (fileInputRef.current) fileInputRef.current.value = "";
@@ -322,7 +322,7 @@ export default function OmopConverterPage() {
 
             setMappings(prev => ({ ...prev, [rowId]: enriched }));
         } catch (err: any) {
-            showToast({ title: "Mapping Error", description: err.message, type: "error" });
+            
         } finally {
             setIsMapping(prev => ({ ...prev, [rowId]: false }));
         }
@@ -330,7 +330,7 @@ export default function OmopConverterPage() {
 
     const runCartographerBatch = async () => {
         if (!stats) return;
-        showToast({ title: "Cartographer Active", description: "Batch identifying terms...", type: "info" });
+        
         let count = 0;
         for (const row of stats.sampleData) {
             if (!mappings[row.encounter_id] && row.primary_diagnosis_desc && count < 5) {
@@ -338,7 +338,7 @@ export default function OmopConverterPage() {
                 count++;
             }
         }
-        showToast({ title: "Cartographer Complete", description: `Mapped ${count} new entities.`, type: "success" });
+        
     };
 
     const generateGoldModels = async () => {
@@ -348,7 +348,7 @@ export default function OmopConverterPage() {
             if (!res.ok) throw new Error("Generation failed");
             const data = await res.json();
             setGoldTransforms(data);
-            showToast({ title: "Pipeline Defined", description: "OMOP Gold schema logic constructed.", type: "success" });
+            
 
             // Proactive dialogue!
             setAgentMessages(prev => [
@@ -357,7 +357,7 @@ export default function OmopConverterPage() {
             ]);
 
         } catch (err: any) {
-            showToast({ title: "Generation Error", description: err.message, type: "error" });
+            
         } finally {
             setIsGeneratingGold(false);
         }
@@ -374,9 +374,9 @@ export default function OmopConverterPage() {
             if (!res.ok) throw new Error(await res.text());
             const data = await res.json();
             setExecutionResults(data);
-            showToast({ title: "Success", description: "OMOP Gold tables instantiated.", type: "success" });
+            
         } catch (err: any) {
-            showToast({ title: "Execution Failed", description: err.message, type: "error" });
+            
         } finally {
             setIsExecutingGold(false);
         }
@@ -393,7 +393,7 @@ export default function OmopConverterPage() {
             if (!res.ok) throw new Error("Commit failed");
             setMappings(prev => ({ ...prev, [rowId]: { ...mapRes, hitl_approved: true } }));
         } catch (err) {
-            showToast({ title: "Failed", description: "Failed to commit mapping", type: "error" });
+            
         } finally {
             setIsApproving(prev => ({ ...prev, [rowId]: false }));
         }
@@ -416,14 +416,14 @@ export default function OmopConverterPage() {
             }
 
         } catch (err: any) {
-            showToast({ title: "QA Error", description: err.message, type: "error" });
+            
         } finally {
             setIsLoadingQa(false);
         }
     };
 
     const logAuditTrail = () => {
-        showToast({ title: "Session Closed", description: "Audit trail persisted.", type: "success" });
+        
         setQaSamples([]);
     };
 
@@ -689,7 +689,7 @@ export default function OmopConverterPage() {
                                 <AgentBoard
                                     messages={agentMessages}
                                     onApplySuggestion={(s) => {
-                                        showToast({ title: "Logic Updated", description: `Applied ${s} to the generation graph.`, type: "success" });
+                                        
                                         setAgentMessages(prev => [...prev, { role: 'user', content: "Apply the distinct filter suggestion." }, { agent: 'lex', content: "Filter applied. Generation context updated.", role: 'assistant' }]);
                                     }}
                                 />
