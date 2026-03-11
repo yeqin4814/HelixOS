@@ -18,7 +18,8 @@ import {
     Star,
     Clock,
     ShoppingCart,
-    ChevronRight
+    ChevronRight,
+    Activity
 } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
 import { PersonaGuard } from "@/components/shell/persona-guard"
@@ -242,33 +243,33 @@ export default function MarketplacePage() {
                     />
                 </div>
 
-                {/* Snowflake Connector Section */}
+                {/* OHDSI Athena Connector Section */}
                 <div className="mb-10">
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="flex items-center gap-3 mb-4"
                     >
-                        <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">Data Connectivity</h2>
+                        <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 focus:outline-none">Medical Ontology Federated</h2>
                         <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
                     </motion.div>
 
-                    <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8">
+                    <div className="rounded-2xl glass p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8 bg-gradient-to-br from-teal-500/5 to-transparent">
                         <div className="h-20 w-20 flex-shrink-0 bg-card rounded-2xl shadow-xl flex items-center justify-center p-4 border border-border">
-                            <img src="https://www.snowflake.com/wp-content/uploads/2023/06/Snowflake_Logo.png" alt="Snowflake" className="w-full grayscale opacity-70" />
+                            <Activity className="h-10 w-10 text-teal-500" />
                         </div>
                         <div className="flex-1 text-center xl:text-left">
-                            <h3 className="text-xl font-heading font-bold text-foreground mb-1">Snowflake Data Connector</h3>
+                            <h3 className="text-xl font-heading font-bold text-foreground mb-1">OHDSI Athena Connector</h3>
                             <p className="text-sm text-muted-foreground max-w-xl mx-auto xl:mx-0">
-                                Enumerate assets, map lineage, and automate quality checks directly from your Snowflake Data Cloud.
+                                Standardize clinical data with 10M+ OMOP concepts. Resolve medical entities and map disparate coding systems locally.
                             </p>
                         </div>
-                        <Link href="/marketplace/connectors/snowflake">
+                        <Link href="/marketplace/connectors/athena">
                             <Button
-                                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95 whitespace-nowrap"
+                                className="bg-teal-600 hover:bg-teal-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-teal-100 transition-all active:scale-95 whitespace-nowrap"
                             >
                                 <Zap className="h-4 w-4 mr-2" />
-                                Connect Snowflake
+                                Connect Athena
                             </Button>
                         </Link>
                     </div>

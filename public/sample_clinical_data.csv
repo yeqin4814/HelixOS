@@ -1,0 +1,11 @@
+encounter_id,patient_ident,visit_date,primary_diagnosis_code,primary_diagnosis_desc,lab_test_name,lab_result_value,lab_unit
+ENC-001,PT-8890,2023-10-01,E11.9,Type 2 diabetes mellitus without complications,Hemoglobin A1c,8.1,%
+ENC-002,PT-8890,2023-11-15,I10,Essential primary hypertension,Systolic Blood Pressure,150,mmHg
+ENC-003,PT-4421,2023-09-22,J45.909,Unspecified asthma uncomplicated,FEV1,2.0,L
+ENC-004,PT-3312,2023-12-05,E78.5,Hyperlipidemia,Total Cholesterol,255,mg/dL
+ENC-005,PT-7764,2023-08-30,I48.91,Unspecified atrial fibrillation,Heart Rate,110,bpm
+ENC-006,PT-1998,2023-07-12,M19.90,Unspecified osteoarthritis,C-Reactive Protein,12,mg/L
+ENC-007,PT-5544,2023-10-18,K21.9,Gastro-esophageal reflux disease without esophagitis,pH level,4.5,pH
+ENC-008,PT-1102,2023-05-20,F32.9,Major depressive disorder single episode unspecified,PHQ-9 Score,15,Score
+ENC-009,PT-6688,2023-04-14,N18.3,Chronic kidney disease stage 3,eGFR,55,mL/min/1.73m2
+ENC-010,PT-2299,2023-11-28,G43.909,Migraine unspecified not intractable,Pain Score,8,Scale

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -28,9 +28,10 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     // Operations-only
     { name: "Triage Hub", href: "/triage-hub", icon: Inbox, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 1 } },
     { name: "Data Contracts", href: "/contracts", icon: LinkIcon, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 2 } },
-    { name: "Data Lineage", href: "/lineage", icon: Network, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 3 } },
-    { name: "Data Observability", href: "/observability", icon: ActivitySquare, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 4 } },
-    { name: "AI Observability", href: "/ai-observability", icon: BrainCircuit, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 5 } },
+    { name: "OMOP Conversion", href: "/omop-conversion", icon: ArrowRightLeft, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 3 } },
+    { name: "Data Lineage", href: "/lineage", icon: Network, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 4 } },
+    { name: "Data Observability", href: "/observability", icon: ActivitySquare, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 5 } },
+    { name: "AI Observability", href: "/ai-observability", icon: BrainCircuit, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 6 } },
 
     // Admin + Business (hidden from ops)
     { name: "Marketplace", href: "/marketplace", icon: Store, hiddenFrom: ["operations_lead"], sortOrder: { business_user: 1 } },

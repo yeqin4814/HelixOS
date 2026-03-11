@@ -37,6 +37,14 @@ export async function GET() {
             status: 'Active',
             configFields: ['system', 'apiToken'],
             capabilities: ['Freshness Checks', 'Null Checks', 'Volume Anomalies']
+        },
+        {
+            id: 'athena',
+            name: 'OHDSI Athena',
+            type: 'Medical Ontology',
+            status: 'Active',
+            configFields: ['baseUrl'],
+            capabilities: ['Concept Search', 'OMOP Mapping', 'Hierarchy Traversal']
         }
     ];
 
