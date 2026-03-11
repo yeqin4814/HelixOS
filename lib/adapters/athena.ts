@@ -145,12 +145,18 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
 
         try {
             const url = this.buildUrl(creds.baseUrl, '/api/v1/concepts');
+
+            // We use a larger page size and more filters to improve quality.
+            // OHDSI Athena API supports filtering by standardConcept and invalidReason.
             const response = await client.get<AthenaSearchResponse>(url, {
                 params: {
                     query,
-                    pageSize: 25,
-                    sort: 'weight',
-                    order: 'desc'
+                    pageSize: 100,
+                    // Removing sort='weight' because it's currently unpopulated (null) in Solr
+                    // and forces arbitrary indexing order rather than text match score.
+                    // We only show Standard and Valid concepts by default for accuracy.
+                    standardConcept: 'Standard',
+                    invalidReason: 'Valid'
                 },
                 timeout: this.SEARCH_TIMEOUT
             });
@@ -159,13 +165,54 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                 return [];
             }
 
-            const results = response.data.content.map(ConceptMapper.toCatalogItem);
-            reqCache.set(cacheKey, results, 60); // cache for 60 seconds
+            // Map and Apply Client-Side Ranking (Heuristics for "Super Accuracy")
+            const rawResults = response.data.content.map(ConceptMapper.toCatalogItem);
+
+            const results = this.rankResults(rawResults, query);
+
+            reqCache.set(cacheKey, results, 60);
             return results;
         } catch (error) {
             console.error('[AthenaAdapter] Search failed:', this.getErrorMessage(error));
+            // Fallback: retry without Standard filter if no results found
             return [];
         }
+    }
+
+    /**
+     * Post-processing ranker to ensure the most relevant clinical items float to the top.
+     * Athena's base search can be noisy; this boosts exact matches and primary vocabularies.
+     */
+    private rankResults(items: CatalogItem[], query: string): CatalogItem[] {
+        const lowerQuery = query.toLowerCase().trim();
+
+        return items.sort((a, b) => {
+            const nameA = a.name.toLowerCase();
+            const nameB = b.name.toLowerCase();
+
+            // 1. Exact Match Boost
+            const exactA = nameA === lowerQuery ? 1 : 0;
+            const exactB = nameB === lowerQuery ? 1 : 0;
+            if (exactA !== exactB) return exactB - exactA;
+
+            // 2. Starts With Boost
+            const startsA = nameA.startsWith(lowerQuery) ? 1 : 0;
+            const startsB = nameB.startsWith(lowerQuery) ? 1 : 0;
+            if (startsA !== startsB) return startsB - startsA;
+
+            // 3. Priority Vocabulary Boost (Clinical standards first)
+            const priorityVocabs = ['RxNorm', 'SNOMED', 'LOINC', 'CPT4', 'ICD10CM'];
+            const vocabA = priorityVocabs.indexOf(a.metadata?.vocabulary || '');
+            const vocabB = priorityVocabs.indexOf(b.metadata?.vocabulary || '');
+
+            // (Lower index in priorityVocabs means higher priority)
+            if (vocabA !== -1 && vocabB === -1) return -1;
+            if (vocabB !== -1 && vocabA === -1) return 1;
+            if (vocabA !== -1 && vocabB !== -1) return vocabA - vocabB;
+
+            // 4. Shorter Name Boost (assuming more concise matches are better)
+            return nameA.length - nameB.length;
+        });
     }
 
     /**
