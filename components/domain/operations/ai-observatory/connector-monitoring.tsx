@@ -102,6 +102,28 @@ const INITIAL_CONNECTORS: ConnectorItem[] = [
         uptime: "0h 15m",
         lastPing: "fail",
         location: "azure-internal"
+    },
+    {
+        id: "athena-1",
+        name: "OHDSI Athena Server",
+        type: "api",
+        status: "Online",
+        latency: 156,
+        errorRate: "0.04%",
+        uptime: "28d 14h",
+        lastPing: "1s ago",
+        location: "clinivisa-cloud"
+    },
+    {
+        id: "athena-2",
+        name: "OHDSI Solr Search",
+        type: "mcp",
+        status: "Online",
+        latency: 42,
+        errorRate: "0.01%",
+        uptime: "28d 14h",
+        lastPing: "2s ago",
+        location: "clinivisa-cloud"
     }
 ]
 
@@ -171,14 +193,14 @@ export function ConnectorMonitoring() {
                         value="Optimal"
                         icon={Terminal}
                         color="indigo"
-                        sub="4/4 Servers Active"
+                        sub="5/5 Servers Active"
                     />
                     <StatusSummaryCard
                         label="API Availability"
-                        value="99.98%"
+                        value="99.99%"
                         icon={Link2}
                         color="emerald"
-                        sub="Latency: 142ms Avg"
+                        sub="Latency: 124ms Avg"
                     />
                     <StatusSummaryCard
                         label="Data Bridge Status"
