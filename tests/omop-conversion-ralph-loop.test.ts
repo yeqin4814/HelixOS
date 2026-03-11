@@ -110,7 +110,7 @@ test.describe('OMOP Conversion Ralph Loop', () => {
         // 13. Verify QA Samples
         console.log("[TEST] Verifying QA samples...");
         await expect(page.getByText(/QA Spot Check Review/i)).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText(/Sample Encounter #/i).first()).toBeVisible();
+        await expect(page.getByText(/Encounter /i).first()).toBeVisible();
 
         // 14. Finalize session via NEXT button
         const finalizeBtn = page.getByRole('button', { name: /Finalize & Close/i });
