@@ -29,7 +29,7 @@ test.describe('OMOP Conversion Ralph Loop', () => {
 
         // 3. Verify Module Shell/Header loaded
         await expect(page.getByRole('heading', { name: /Automated OMOP Conversion/i })).toBeVisible();
-        await expect(page.getByText('HitL Triage Board & Schema Semantic Alignment')).toBeVisible();
+        await expect(page.getByText('Agentic Semantic Layer Guided Process')).toBeVisible();
 
         // 4. Verify structural UI elements
         await expect(page.getByRole('button', { name: /Load & Map/i })).toBeVisible();

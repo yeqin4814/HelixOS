@@ -345,7 +345,7 @@ export default function OmopConverterPage() {
                             <ArrowRightLeft className="h-8 w-8 text-indigo-500" />
                             Automated OMOP Conversion
                         </h1>
-                        <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">HitL Triage Board & Schema Semantic Alignment</p>
+                        <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">Agentic Semantic Layer Guided Process</p>
                     </div>
 
                     <div className="flex gap-4">
