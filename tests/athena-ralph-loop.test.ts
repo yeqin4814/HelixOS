@@ -56,11 +56,13 @@ test.describe('Athena Connector Ralph Loop', () => {
         await searchInput.fill('Aspirin');
         await searchInput.press('Enter');
 
-        // 5. Verify Results
-        console.log("[TEST] Waiting for search results for 'Aspirin'...");
-        // Results are rendered as items in the left panel
-        await expect(page.getByText('Aspirin', { exact: false }).first()).toBeVisible({ timeout: 20000 });
+        // 5. Verify Results & Accuracy
+        console.log("[TEST] Verifying Search Accuracy for 'Aspirin'...");
+        // The first result should be the most relevant exact match (RxNorm aspirin)
+        const firstResult = page.locator('.space-y-3 > div').first();
+        await expect(firstResult).toContainText('aspirin', { ignoreCase: true });
+        await expect(firstResult).toContainText('RxNorm');
 
-        console.log("[RALPH LOOP] Athena Connector verified: Config -> Health -> Search flow successful.");
+        console.log("[RALPH LOOP] Athena Connector verified: Config -> Health -> High-Accuracy Search successful.");
     });
 });

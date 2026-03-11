@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+.vercel
+*.db*
+test-results
+workspaces
+external_tools
+symphony
+artifacts
+tmp
+unpacked_brief
+infrastructure
+.git
