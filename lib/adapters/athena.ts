@@ -18,7 +18,35 @@ const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 50 });
 const client = axios.create({
     httpAgent,
     httpsAgent,
-    timeout: 10000 // default fallback
+    timeout: 10000,
+    headers: {
+        'Accept': 'application/json',
+        'Accept-Encoding': 'gzip, deflate, br'
+    }
+});
+
+/**
+ * Enhanced Axios interceptor for resilient service-to-service communication.
+ * Implements exponential backoff and retry for transient network/server errors.
+ */
+client.interceptors.response.use(undefined, async (error) => {
+    const { config, response } = error;
+
+    // Only retry on certain status codes or connection issues
+    const retryableErrors = [408, 429, 500, 502, 503, 504];
+    const isRetryable = !response || retryableErrors.includes(response.status);
+
+    if (!config || !isRetryable || config.__retryCount >= 2) {
+        return Promise.reject(error);
+    }
+
+    config.__retryCount = (config.__retryCount || 0) + 1;
+    const backoffDelay = Math.pow(2, config.__retryCount) * 1000;
+
+    console.warn(`[AthenaAdapter] Retrying request (${config.__retryCount}/2) in ${backoffDelay}ms...`);
+    await new Promise(resolve => setTimeout(resolve, backoffDelay));
+
+    return client(config);
 });
 
 // A very lightweight memory cache to reduce repetitive calls 
@@ -41,6 +69,9 @@ class MemoryCache {
 }
 
 const reqCache = new MemoryCache();
+
+// In-flight request registry to prevent duplicate parallel requests
+const inflightRequests = new Map<string, Promise<any>>();
 
 // =============================================================================
 // Value Objects & Domain Types
@@ -140,43 +171,58 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
      */
     async search(creds: AthenaCredentials, query: string): Promise<CatalogItem[]> {
         const cacheKey = `search:${creds.baseUrl}:${query}`;
+
+        // 1. Check Memory Cache
         const cached = reqCache.get<CatalogItem[]>(cacheKey);
         if (cached) return cached;
 
-        try {
-            const url = this.buildUrl(creds.baseUrl, '/api/v1/concepts');
-
-            // We use a larger page size and more filters to improve quality.
-            // OHDSI Athena API supports filtering by standardConcept and invalidReason.
-            const response = await client.get<AthenaSearchResponse>(url, {
-                params: {
-                    query,
-                    pageSize: 100,
-                    // Removing sort='weight' because it's currently unpopulated (null) in Solr
-                    // and forces arbitrary indexing order rather than text match score.
-                    // We only show Standard and Valid concepts by default for accuracy.
-                    standardConcept: 'Standard',
-                    invalidReason: 'Valid'
-                },
-                timeout: this.SEARCH_TIMEOUT
-            });
-
-            if (!response.data?.content || !Array.isArray(response.data.content)) {
-                return [];
-            }
-
-            // Map and Apply Client-Side Ranking (Heuristics for "Super Accuracy")
-            const rawResults = response.data.content.map(ConceptMapper.toCatalogItem);
-
-            const results = this.rankResults(rawResults, query);
-
-            reqCache.set(cacheKey, results, 60);
-            return results;
-        } catch (error) {
-            console.error('[AthenaAdapter] Search failed:', this.getErrorMessage(error));
-            // Fallback: retry without Standard filter if no results found
-            return [];
+        // 2. Check In-flight (Deduplication)
+        if (inflightRequests.has(cacheKey)) {
+            return inflightRequests.get(cacheKey);
         }
+
+        const requestPromise = (async () => {
+            try {
+                const url = this.buildUrl(creds.baseUrl, '/api/v1/concepts');
+
+                // We use a larger page size and more filters to improve quality.
+
+                // We use a larger page size and more filters to improve quality.
+                // OHDSI Athena API supports filtering by standardConcept and invalidReason.
+                const response = await client.get<AthenaSearchResponse>(url, {
+                    params: {
+                        query,
+                        pageSize: 100,
+                        // Removing sort='weight' because it's currently unpopulated (null) in Solr
+                        // and forces arbitrary indexing order rather than text match score.
+                        // We only show Standard and Valid concepts by default for accuracy.
+                        standardConcept: 'Standard',
+                        invalidReason: 'Valid'
+                    },
+                    timeout: this.SEARCH_TIMEOUT
+                });
+
+                if (!response.data?.content || !Array.isArray(response.data.content)) {
+                    return [];
+                }
+
+                // Map and Apply Client-Side Ranking (Heuristics for "Super Accuracy")
+                const rawResults = response.data.content.map(ConceptMapper.toCatalogItem);
+
+                const results = this.rankResults(rawResults, query);
+
+                reqCache.set(cacheKey, results, 60);
+                return results;
+            } catch (error) {
+                console.error('[AthenaAdapter] Search failed:', this.getErrorMessage(error));
+                return [];
+            } finally {
+                inflightRequests.delete(cacheKey);
+            }
+        })();
+
+        inflightRequests.set(cacheKey, requestPromise);
+        return requestPromise;
     }
 
     /**
@@ -219,16 +265,50 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
      * Get full details for a specific concept
      */
     async getConceptDetails(creds: AthenaCredentials, id: string): Promise<AthenaConcept | null> {
-        try {
-            const url = this.buildUrl(creds.baseUrl, `/api/v1/concepts/${id}`);
-            const response = await client.get<AthenaConcept>(url, {
-                timeout: this.DEFAULT_TIMEOUT
-            });
-            return response.data;
-        } catch (error) {
-            console.error(`[AthenaAdapter] Failed to fetch details for concept ${id}:`, this.getErrorMessage(error));
-            return null;
+        const cacheKey = `details:${creds.baseUrl}:${id}`;
+
+        // 1. Memory Cache
+        const cached = reqCache.get<AthenaConcept>(cacheKey);
+        if (cached) return cached;
+
+        // 2. In-flight Deduplication
+        if (inflightRequests.has(cacheKey)) {
+            return inflightRequests.get(cacheKey);
         }
+
+        const requestPromise = (async () => {
+            try {
+                const url = this.buildUrl(creds.baseUrl, `/api/v1/concepts/${id}`);
+                const response = await client.get<AthenaConcept>(url, {
+                    timeout: this.DEFAULT_TIMEOUT
+                });
+
+                if (response.data) {
+                    reqCache.set(cacheKey, response.data, 300); // cache details for 5 mins
+                }
+                return response.data;
+            } catch (error) {
+                console.error(`[AthenaAdapter] Failed to fetch details for concept ${id}:`, this.getErrorMessage(error));
+                return null;
+            } finally {
+                inflightRequests.delete(cacheKey);
+            }
+        })();
+
+        inflightRequests.set(cacheKey, requestPromise);
+        return requestPromise;
+    }
+
+    /**
+     * Batch lookup for multiple concept IDs.
+     * Uses parallel execution with individual error isolation.
+     */
+    async getConceptsBatch(creds: AthenaCredentials, ids: string[]): Promise<AthenaConcept[]> {
+        const uniqueIds = Array.from(new Set(ids));
+        const tasks = uniqueIds.map(id => this.getConceptDetails(creds, id));
+
+        const results = await Promise.all(tasks);
+        return results.filter((c): c is AthenaConcept => c !== null);
     }
 
     /**
