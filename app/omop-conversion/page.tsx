@@ -392,7 +392,6 @@ export default function OmopConverterPage() {
             });
             if (!res.ok) throw new Error("Commit failed");
             setMappings(prev => ({ ...prev, [rowId]: { ...mapRes, hitl_approved: true } }));
-            showToast({ title: "Committed", description: "Lineage approved.", type: "success" });
         } catch (err) {
             showToast({ title: "Failed", description: "Failed to commit mapping", type: "error" });
         } finally {
