@@ -66,7 +66,7 @@ test.describe('OMOP Conversion Ralph Loop', () => {
 
         // 7. Verify Right Panel Semantic Output and HitL controls
         // Using mock data, we should see an Athena semantic LLM match inside the DOM
-        await expect(page.getByText(/Semantically aligns/i).first()).toBeVisible({ timeout: 10000 });
+        await expect(page.getByText(/Proposed Match/i).first()).toBeVisible({ timeout: 10000 });
 
         // 8. Commit Rationale via HitL mapping approval
         // The button might dynamically say "Approve Match" or "Confirm Auto-Map" depending on confidence
@@ -75,20 +75,49 @@ test.describe('OMOP Conversion Ralph Loop', () => {
         await approveBtn.click();
 
         // Validate mapping was committed
-        await page.waitForTimeout(1000);
-        await expect(page.getByText(/Lineage Authenticated/i)).toBeVisible();
+        // 9. Navigate to Gold Transformations using the new NEXT button
+        console.log("[TEST] Navigating to Transformations via footer button...");
+        const toTransformationsBtn = page.getByRole('button', { name: /Continue to Transformations/i });
+        await toTransformationsBtn.scrollIntoViewIfNeeded();
+        await toTransformationsBtn.click();
 
-        // 9. Navigate to Gold Transformations
-        const goldTab = page.getByRole('button', { name: /Conversion & Commit/i });
-        await goldTab.click();
+        await expect(page.getByRole('heading', { name: /Fabric Gold Conversions/i })).toBeVisible();
+        const toReviewBtn = page.getByRole('button', { name: /Continue to Review & QA/i });
+        await toReviewBtn.scrollIntoViewIfNeeded();
+        await expect(toReviewBtn).toBeVisible();
 
-        await expect(page.getByRole('heading', { name: /Fabric Silver-to-Gold Transforms/i })).toBeVisible();
-        const generateBtn = page.getByRole('button', { name: /Generate Synapse Notebooks/i });
+        const generateBtn = page.getByRole('button', { name: /Generate Payloads/i });
         await generateBtn.click();
 
-        await page.waitForTimeout(3000);
-        await expect(page.getByText(/healthcare#_msft_omop_drug_exposure_era_sample/i)).toBeVisible();
+        // 10. Wait for payload generation
+        console.log("[TEST] Waiting for payload generation...");
+        await expect(page.getByText(/Pipeline Defined/i)).toBeVisible({ timeout: 15000 });
+        await expect(page.getByText(/condition_occurrence.sql/i)).toBeVisible();
 
-        console.log('[Ralph] OMOP Conversion flow completed successfully.');
+        // 11. Execute Pipelines
+        const executeBtn = page.getByRole('button', { name: /Execute Pipelines/i });
+        await executeBtn.click();
+        await expect(page.getByText(/OMOP Gold tables instantiated/i)).toBeVisible({ timeout: 30000 });
+
+        // 12. Navigate to Review & QA via NEXT button
+        console.log("[TEST] Navigating to Review & QA via footer button...");
+        await toReviewBtn.click();
+
+        await expect(page.getByRole('heading', { name: /Review & Quality Assurance/i })).toBeVisible();
+        const startQaBtn = page.getByRole('button', { name: /Start Spot Check/i });
+        await startQaBtn.click();
+
+        // 13. Verify QA Samples
+        console.log("[TEST] Verifying QA samples...");
+        await expect(page.getByText(/QA Spot Check Review/i)).toBeVisible({ timeout: 15000 });
+        await expect(page.getByText(/Sample Encounter #/i).first()).toBeVisible();
+
+        // 14. Finalize session via NEXT button
+        const finalizeBtn = page.getByRole('button', { name: /Finalize & Close/i });
+        await finalizeBtn.scrollIntoViewIfNeeded();
+        await finalizeBtn.click();
+
+        await expect(page.getByText(/Session Closed/i)).toBeVisible();
+        console.log("[TEST] Ralph Loop Completed Successfully!");
     });
 });
