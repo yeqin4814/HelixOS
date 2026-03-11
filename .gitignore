@@ -44,3 +44,15 @@ next-env.d.ts
 # database & results
 *.db*
 test-results/
+workspaces/
+external_tools/
+symphony/
+*.db*
+*.log
+
+workspaces/
+external_tools/
+symphony/
+*.db*
+*.log
+test-results/
