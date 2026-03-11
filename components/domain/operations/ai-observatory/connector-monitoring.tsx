@@ -131,7 +131,7 @@ export function ConnectorMonitoring() {
     const [connectors, setConnectors] = useState<ConnectorItem[]>(INITIAL_CONNECTORS)
     const { showToast } = useToast()
 
-    const resolveIssue = (id: string, name: string) => {
+    const resolveIssue = async (id: string, name: string) => {
         showToast({
             title: "Issue Resolution Initiated",
             description: `Recalibrating ${name} connection and clearing local state buffers...`,
@@ -145,7 +145,35 @@ export function ConnectorMonitoring() {
             return c
         }))
 
-        // Simulate resolution
+        // Real health check for Athena
+        if (id === "athena-1" || id === "athena-2") {
+            try {
+                const res = await fetch('/api/connectors/athena/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ baseUrl: 'https://athena.clinivisa.com' })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    setConnectors(prev => prev.map(c => {
+                        if (c.id === id) {
+                            return { ...c, status: "Online", latency: data.latency || c.latency }
+                        }
+                        return c
+                    }))
+                    showToast({
+                        title: "Connectivity Restored",
+                        description: `${name} is back to nominal performance.`,
+                        type: "success"
+                    })
+                    return;
+                }
+            } catch (error) {
+                console.error("Monitoring health check failed:", error);
+            }
+        }
+
+        // Default simulated resolution
         setTimeout(() => {
             setConnectors(prev => prev.map(c => {
                 if (c.id === id) {
