@@ -1,0 +1,84 @@
+import { NextRequest, NextResponse } from "next/server";
+import { omopAdapter } from "@/lib/adapters/omopConverter";
+import { athenaAdapter } from "@/lib/adapters/athena";
+
+// Temporary credentials for Athena (would be drawn from .env/auth in production)
+const MOCK_ATHENA_CREDS = { baseUrl: "https://athena.clinivisa.com" };
+
+export async function GET(req: NextRequest) {
+    const { searchParams } = new URL(req.url);
+    const action = searchParams.get("action");
+
+    try {
+        if (action === "stats") {
+            const tableName = searchParams.get("table");
+            if (!tableName) return NextResponse.json({ error: "Missing table" }, { status: 400 });
+
+            const stats = await omopAdapter.getStagingSchemaDetails(tableName);
+            return NextResponse.json(stats);
+
+        } else if (action === "ground") {
+            const query = searchParams.get("query");
+            const context = searchParams.get("context") || "unknown";
+
+            if (!query) return NextResponse.json({ error: "Missing query" }, { status: 400 });
+
+            // This invokes the "OMOP-Loop"
+            const mapping = await omopAdapter.mapSourceValueToStandardConcept(query, context, MOCK_ATHENA_CREDS);
+            return NextResponse.json(mapping);
+
+        } else if (action === "transform") {
+            const tableName = searchParams.get("table");
+            if (!tableName) return NextResponse.json({ error: "Missing table" }, { status: 400 });
+
+            const transformations = await omopAdapter.generateGoldTransformations(tableName);
+            return NextResponse.json(transformations);
+
+        } else if (action === "qa") {
+            const tableName = searchParams.get("table");
+            if (!tableName) return NextResponse.json({ error: "Missing table" }, { status: 400 });
+
+            const samples = await omopAdapter.getQASamples(tableName, 100);
+            return NextResponse.json(samples);
+        }
+
+        return NextResponse.json({ error: "Invalid action" }, { status: 400 });
+
+    } catch (err: any) {
+        console.error("OMOP API Error:", err);
+        return NextResponse.json({ error: err.message }, { status: 500 });
+    }
+}
+
+export async function POST(req: NextRequest) {
+    try {
+        const body = await req.json();
+
+        if (body.action === 'upload') {
+            const { tableName, columns, rows, isFirstChunk } = body;
+            if (!tableName || !columns || !rows) {
+                return NextResponse.json({ error: "Missing required upload parameters" }, { status: 400 });
+            }
+            await omopAdapter.uploadStagingData(tableName, columns, rows, isFirstChunk !== false);
+            return NextResponse.json({ success: true, message: `Staging table '${tableName}' structured and loaded.` });
+        } else if (body.action === 'execute') {
+            const { tableName } = body;
+            if (!tableName) return NextResponse.json({ error: "Missing required execution parameters" }, { status: 400 });
+
+            const results = await omopAdapter.executeGoldTransformations(tableName);
+            return NextResponse.json(results);
+        }
+
+        const { mapping, user } = body;
+
+        if (!mapping || !user) {
+            return NextResponse.json({ error: "Mapping payload and user identity required" }, { status: 400 });
+        }
+
+        await omopAdapter.approveAndCommitMapping(mapping, user);
+        return NextResponse.json({ success: true, message: "Lineage committed to OMOP Metadata" });
+    } catch (err: any) {
+        console.error("OMOP API Post Error:", err);
+        return NextResponse.json({ error: err.message }, { status: 500 });
+    }
+}

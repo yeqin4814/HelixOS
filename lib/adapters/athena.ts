@@ -1,0 +1,228 @@
+/**
+ * OHDSI Athena Data Adapter
+ *
+ * Provides connection management and concept browsing for the OHDSI Athena instance.
+ * Part of the Helix OS Enterprise Agentic Semantic Layer (EASL).
+ */
+
+import axios from 'axios';
+import http from 'http';
+import https from 'https';
+import { IDataConnector, ConnectorTestResult, CatalogItem } from './base';
+
+// Configure a high-performance, keep-alive connection pool
+// This ensures that high-volume API requests don't exhaust ephemeral TCP ports
+const httpAgent = new http.Agent({ keepAlive: true, maxSockets: 50 });
+const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 50 });
+
+const client = axios.create({
+    httpAgent,
+    httpsAgent,
+    timeout: 10000 // default fallback
+});
+
+// A very lightweight memory cache to reduce repetitive calls 
+// under heavy UI load (e.g. repeated searches or listing vocabularies)
+class MemoryCache {
+    private store = new Map<string, { value: any; expiry: number }>();
+
+    get<T>(key: string): T | undefined {
+        const item = this.store.get(key);
+        if (item && Date.now() < item.expiry) {
+            return item.value as T;
+        }
+        this.store.delete(key);
+        return undefined;
+    }
+
+    set(key: string, value: any, ttlSeconds: number = 60) {
+        this.store.set(key, { value, expiry: Date.now() + (ttlSeconds * 1000) });
+    }
+}
+
+const reqCache = new MemoryCache();
+
+// =============================================================================
+// Value Objects & Domain Types
+// =============================================================================
+
+export interface AthenaCredentials {
+    baseUrl: string; // e.g., https://athena.clinivisa.com
+    apiKey?: string; // For future secure access
+}
+
+export interface AthenaConcept {
+    id: number;
+    name: string;
+    code: string;
+    vocabulary: string;
+    domain: string;
+    conceptClass: string;
+    standardConcept: string;
+    invalidReason?: string;
+}
+
+export interface AthenaSearchResponse {
+    content: any[];
+    totalElements: number;
+    totalPages: number;
+    size: number;
+    number: number;
+}
+
+// =============================================================================
+// Mappers (SRP)
+// =============================================================================
+
+class ConceptMapper {
+    /**
+     * Maps Athena raw concept to Helix CatalogItem
+     */
+    static toCatalogItem(concept: any): CatalogItem {
+        return {
+            id: concept.id.toString(),
+            name: concept.name,
+            type: 'asset',
+            metadata: {
+                code: concept.code,
+                vocabulary: concept.vocabulary,
+                domain: concept.domain,
+                conceptClass: concept.conceptClass,
+                standardConcept: concept.standardConcept,
+                invalidReason: concept.invalidReason || 'Valid'
+            }
+        };
+    }
+}
+
+// =============================================================================
+// Adapter Implementation (SOLID)
+// =============================================================================
+
+export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
+    private readonly DEFAULT_TIMEOUT = 5000;
+    private readonly SEARCH_TIMEOUT = 10000;
+
+    /**
+     * Test connection to the self-hosted Athena instance
+     */
+    async testConnection(creds: AthenaCredentials): Promise<ConnectorTestResult> {
+        try {
+            const url = this.buildUrl(creds.baseUrl, '/api/v1/build-number');
+            const response = await client.get(url, {
+                timeout: this.DEFAULT_TIMEOUT,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.status === 200) {
+                return {
+                    success: true,
+                    message: 'Connected successfully to OHDSI Athena',
+                    version: response.data.projectVersion || 'Unknown',
+                    details: response.data
+                };
+            }
+
+            return {
+                success: false,
+                message: `Athena returned unexpected status ${response.status}`
+            };
+        } catch (error: any) {
+            return {
+                success: false,
+                message: `Failed to connect to Athena: ${this.getErrorMessage(error)}`
+            };
+        }
+    }
+
+    /**
+     * Search for concepts in the Athena vocabulary
+     */
+    async search(creds: AthenaCredentials, query: string): Promise<CatalogItem[]> {
+        const cacheKey = `search:${creds.baseUrl}:${query}`;
+        const cached = reqCache.get<CatalogItem[]>(cacheKey);
+        if (cached) return cached;
+
+        try {
+            const url = this.buildUrl(creds.baseUrl, '/api/v1/concepts');
+            const response = await client.get<AthenaSearchResponse>(url, {
+                params: {
+                    query,
+                    pageSize: 25,
+                    sort: 'weight',
+                    order: 'desc'
+                },
+                timeout: this.SEARCH_TIMEOUT
+            });
+
+            if (!response.data?.content || !Array.isArray(response.data.content)) {
+                return [];
+            }
+
+            const results = response.data.content.map(ConceptMapper.toCatalogItem);
+            reqCache.set(cacheKey, results, 60); // cache for 60 seconds
+            return results;
+        } catch (error) {
+            console.error('[AthenaAdapter] Search failed:', this.getErrorMessage(error));
+            return [];
+        }
+    }
+
+    /**
+     * Get full details for a specific concept
+     */
+    async getConceptDetails(creds: AthenaCredentials, id: string): Promise<AthenaConcept | null> {
+        try {
+            const url = this.buildUrl(creds.baseUrl, `/api/v1/concepts/${id}`);
+            const response = await client.get<AthenaConcept>(url, {
+                timeout: this.DEFAULT_TIMEOUT
+            });
+            return response.data;
+        } catch (error) {
+            console.error(`[AthenaAdapter] Failed to fetch details for concept ${id}:`, this.getErrorMessage(error));
+            return null;
+        }
+    }
+
+    /**
+     * List vocabularies currently loaded in the instance
+     */
+    async listVocabularies(creds: AthenaCredentials): Promise<string[]> {
+        const cacheKey = `vocabs:${creds.baseUrl}`;
+        const cached = reqCache.get<string[]>(cacheKey);
+        if (cached) return cached;
+
+        try {
+            const url = this.buildUrl(creds.baseUrl, '/api/v1/vocabularies');
+            const response = await client.get(url, { timeout: this.DEFAULT_TIMEOUT });
+            if (Array.isArray(response.data)) {
+                const results = response.data.map((v: any) => v.id);
+                reqCache.set(cacheKey, results, 300); // cache vocabs for 5 minutes
+                return results;
+            }
+            return [];
+        } catch (error) {
+            console.error('[AthenaAdapter] Failed to list vocabularies:', this.getErrorMessage(error));
+            return [];
+        }
+    }
+
+    // =============================================================================
+    // Private Helpers
+    // =============================================================================
+
+    private buildUrl(baseUrl: string, path: string): string {
+        const base = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+        const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+        return `${base}${normalizedPath}`;
+    }
+
+    private getErrorMessage(error: any): string {
+        if (axios.isAxiosError(error)) {
+            return error.response?.data?.message || error.message;
+        }
+        return error instanceof Error ? error.message : String(error);
+    }
+}
+
+export const athenaAdapter = new AthenaAdapter();
