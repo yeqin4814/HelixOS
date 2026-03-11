@@ -219,9 +219,11 @@ export class OmopConverterAdapter {
             ];
 
             await db.execute(insertQuery, values);
-        } catch (err) {
+        } catch (err: any) {
             console.error('Failed to commit concept scaling:', err);
-            throw err;
+            // Log the mapping data to help debug
+            console.log('Mapping payload:', JSON.stringify(mapping, null, 2));
+            throw new Error(`Database commit failed: ${err.message}`);
         }
     }
 
