@@ -107,8 +107,8 @@ export class OmopConverterAdapter {
         // Before hitting Athena/LLM, we check our 'concept_rationale' memory 
         // for any historical HITL (Human-in-the-Loop) decisions.
         try {
-            const historicalMappings = await db.query(
-                `SELECT target_concept_id, themis_domain_routing, llm_rationale 
+                const historicalMappings = await db.query(
+                `SELECT target_concept_id, target_concept_name, themis_domain_routing, llm_rationale 
                  FROM concept_rationale 
                  WHERE LOWER(source_code) = LOWER(?) AND hitl_status = 'APPROVED' 
                  ORDER BY approved_at DESC 
@@ -117,18 +117,18 @@ export class OmopConverterAdapter {
             ).catch(() => []);
 
             if (historicalMappings && historicalMappings.length > 0) {
-                const hist = historicalMappings[0];
+                const hist = historicalMappings[0] as any;
                 
-                // Fetch the concept name from Athena if possible, or use a placeholder
-                // (In a full implementation, we'd cache these names too)
+                // Fetch the concept name from memory
                 const conceptId = Number(hist.target_concept_id);
+                const conceptName = (hist.target_concept_name as string) || `OMOP Concept ${conceptId}`;
                 
                 return {
                     source_value: sourceValue,
                     source_table: sourceContext,
                     source_column: 'historical_memory',
                     proposed_concept_id: conceptId,
-                    proposed_concept_name: `[Learned] From past HITL decision`,
+                    proposed_concept_name: conceptName,
                     confidence_score: 1.0, // Historical human approval is considered ground truth
                     domain_id: hist.themis_domain_routing as string,
                     llm_rationale: `Reinforced from historical User alignment: ${hist.llm_rationale}`,
@@ -225,11 +225,13 @@ export class OmopConverterAdapter {
      */
     async approveAndCommitMapping(mapping: GroundedMappingResult, user: string): Promise<void> {
         try {
+            // Ensure table exists with all required columns
             await db.execute(`CREATE TABLE IF NOT EXISTS concept_rationale (
                 rationale_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 source_code TEXT,
                 source_vocabulary TEXT,
                 target_concept_id INTEGER,
+                target_concept_name TEXT,
                 confidence_score REAL,
                 hitl_status TEXT,
                 approved_by TEXT,
@@ -238,28 +240,33 @@ export class OmopConverterAdapter {
                 themis_domain_routing TEXT
             )`);
 
+            // Migration: Add target_concept_name if table existed without it
+            try {
+                await db.execute(`ALTER TABLE concept_rationale ADD COLUMN target_concept_name TEXT`).catch(() => {});
+            } catch (e) { /* Column likely already exists */ }
+
             const insertQuery = `
             INSERT INTO concept_rationale 
-            (source_code, source_vocabulary, target_concept_id, confidence_score, hitl_status, approved_by, approved_at, llm_rationale, themis_domain_routing)
-            VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?)
+            (source_code, source_vocabulary, target_concept_id, target_concept_name, confidence_score, hitl_status, approved_by, approved_at, llm_rationale, themis_domain_routing)
+            VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?)
             `;
 
+            // Ensure all values are primitives to avoid "Unsupported type of value" errors from DB driver
             const values = [
-                mapping.source_value ?? '',
+                String(mapping.source_value ?? ''),
                 'Helix_Local_Code',
-                mapping.proposed_concept_id ?? 0,
-                mapping.confidence_score ?? 1.0,
+                Number(mapping.proposed_concept_id ?? 0),
+                String(mapping.proposed_concept_name ?? ''),
+                Number(mapping.confidence_score ?? 1.0),
                 'APPROVED',
-                user ?? 'Unknown User',
-                mapping.llm_rationale ?? 'Manual override via HITL',
-                mapping.domain_id ?? 'Observation'
+                String(user ?? 'Unknown User'),
+                String(mapping.llm_rationale ?? 'Manual override via HITL'),
+                String(mapping.domain_id ?? 'Observation')
             ];
 
             await db.execute(insertQuery, values);
         } catch (err: any) {
             console.error('Failed to commit concept scaling:', err);
-            // Log the mapping data to help debug
-            console.log('Mapping payload:', JSON.stringify(mapping, null, 2));
             throw new Error(`Database commit failed: ${err.message}`);
         }
     }

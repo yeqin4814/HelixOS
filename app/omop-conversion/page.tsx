@@ -114,8 +114,23 @@ export default function OmopConverterPage() {
             llm_rationale: `User manually mapped "${currentMapping?.source_value || athenaSearchQuery}" to ${concept.name} (${concept.id})`
         };
 
-        await approveAndCommit(browsingRowId, newMapping);
-        setIsAthenaBrowserOpen(false);
+        const success = await approveAndCommit(browsingRowId, newMapping);
+        
+        if (success) {
+            showToast({
+                title: "Mapping Overridden",
+                description: `Successfully mapped to ${concept.name} (${concept.id}).`,
+                type: "success"
+            });
+            setIsAthenaBrowserOpen(false);
+            setBrowsingRowId(null);
+        } else {
+            showToast({
+                title: "Mapping Failed",
+                description: "The database could not persist this choice. Check terminal logs.",
+                type: "error"
+            });
+        }
     };
 
     return (

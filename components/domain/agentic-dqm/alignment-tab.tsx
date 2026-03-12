@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useToast } from "@/components/ui/toast";
-import { BrainCircuit, Upload, Bot, Database, Search, Check, ShieldAlert, Sparkles, Activity, Diamond, Zap, ArrowRight, Wand2, Table as TableIcon } from "lucide-react";
+import { BrainCircuit, Upload, Bot, Database, Search, Check, ShieldAlert, ShieldCheck, Sparkles, Activity, Diamond, Zap, ArrowRight, Wand2, Table as TableIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -132,15 +132,6 @@ export const AlignmentTab = ({
                             <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Load Data</h2>
                         </div>
                         <div className="flex gap-4">
-                            <Button 
-                                onClick={handleRunAutomap} 
-                                disabled={!stats || isBatchRunning} 
-                                size="lg"
-                                className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 shadow-2xl hover:-translate-y-0.5 transition-all rounded-[20px] h-12 px-6 border-none"
-                            >
-                                <Bot className="h-4 w-4 mr-3" /> 
-                                <span className="text-sm font-bold uppercase tracking-wider">{isBatchRunning ? "Mapping..." : "Run Automap"}</span>
-                            </Button>
                         </div>
                         <input
                             type="file"
@@ -293,22 +284,38 @@ export const AlignmentTab = ({
                         >
                             <div className="relative z-10 space-y-8">
                                 {dataSourceMode === 'pipeline' && (
-                                    <div className="flex gap-6 items-end">
-                                        <div className="flex-1 space-y-2">
-                                            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-[0.2em] px-1">Select Dataset Asset</label>
-                                            <DatasetAssetSelector
-                                                activeDatasetId={selectedAsset}
-                                                onSelectDataset={setSelectedAsset}
-                                                selectedStage={lifecycleStage}
-                                                datasets={MOCK_DATASETS}
-                                            />
+                                    <div className="flex gap-6 items-stretch">
+                                        <div className="w-[35%] group/stage relative">
+                                            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-[32px] blur opacity-0 group-hover/stage:opacity-100 transition duration-1000 group-hover/stage:duration-200"></div>
+                                            <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[28px] shadow-sm hover:shadow-md transition-all space-y-3">
+                                                <div className="flex items-center gap-2 mb-1">
+                                                    <div className="h-6 w-6 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center">
+                                                        <Activity className="h-3.5 w-3.5 text-indigo-600" />
+                                                    </div>
+                                                    <label className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-[0.2em]">Lifecycle State</label>
+                                                </div>
+                                                <LifecycleStageSelector
+                                                    activeStageId={lifecycleStage}
+                                                    onSelectStage={setLifecycleStage}
+                                                />
+                                            </div>
                                         </div>
-                                        <div className="w-[30%] space-y-2">
-                                            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-[0.2em] px-1">Lifecycle Stage</label>
-                                            <LifecycleStageSelector
-                                                activeStageId={lifecycleStage}
-                                                onSelectStage={setLifecycleStage}
-                                            />
+                                        <div className="flex-1 group/asset relative">
+                                            <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-[32px] blur opacity-0 group-hover/asset:opacity-100 transition duration-1000 group-hover/asset:duration-200"></div>
+                                            <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[28px] shadow-sm hover:shadow-md transition-all space-y-3">
+                                                <div className="flex items-center gap-2 mb-1">
+                                                    <div className="h-6 w-6 rounded-lg bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center">
+                                                        <Database className="h-3.5 w-3.5 text-purple-600" />
+                                                    </div>
+                                                    <label className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-[0.2em]">Inventory Asset</label>
+                                                </div>
+                                                <DatasetAssetSelector
+                                                    activeDatasetId={selectedAsset}
+                                                    onSelectDataset={setSelectedAsset}
+                                                    selectedStage={lifecycleStage}
+                                                    datasets={MOCK_DATASETS}
+                                                />
+                                            </div>
                                         </div>
                                     </div>
                                 )}
@@ -337,28 +344,27 @@ export const AlignmentTab = ({
                                             <Bot className="h-7 w-7" />
                                         </div>
                                         <div className="flex-1 relative z-10">
-                                            <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-1">Standard Reference Data</p>
-                                            <h4 className="text-lg font-bold text-slate-900 dark:text-white uppercase tracking-tight">upld_sample_clinical_data.csv</h4>
-                                            <p className="text-[10px] font-medium text-slate-500 uppercase mt-1">Contains 1,000 anonymized patient encounters for validation</p>
+                                            <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-1">Sample Ingestion</p>
+                                            <h4 className="text-lg font-bold text-slate-900 dark:text-white uppercase tracking-tight">Standard Reference Dataset</h4>
+                                            <p className="text-[10px] font-medium text-slate-500 uppercase mt-1">Validated clinical samples for semantic alignment testing</p>
                                         </div>
                                     </div>
                                 )}
 
-                                <div className="flex items-center gap-8 pt-8 border-t border-slate-100 dark:border-slate-800">
-                                    <div className="h-14 w-14 rounded-[20px] bg-slate-50 dark:bg-slate-900 text-indigo-600 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-800 shadow-inner">
-                                        <TableIcon className="h-7 w-7 opacity-80" />
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500 mb-1.5 px-0.5">
-                                            <div className="h-1 w-1 rounded-full bg-indigo-500" />
-                                            <h3 className="text-[10px] font-bold uppercase tracking-[0.25em]">{dataSourceMode === 'pipeline' ? "Target Stream ID" : "Source Identifier"}</h3>
+                                <div className="flex items-center justify-between gap-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                                    <div className="flex-1 flex items-center gap-5 min-w-0">
+                                        <div className="h-14 w-14 rounded-[22px] bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 flex items-center justify-center shrink-0 shadow-inner">
+                                            <Database className="h-7 w-7 text-indigo-500 opacity-70" />
                                         </div>
-                                        <input
-                                            className="bg-transparent border-none p-0 text-xl font-bold font-heading tracking-tight uppercase focus:ring-0 w-full placeholder:text-slate-200 dark:placeholder:text-slate-800 text-slate-900 dark:text-white truncate"
-                                            value={stagingTable}
-                                            onChange={(e) => setStagingTable(e.target.value)}
-                                            placeholder={dataSourceMode === 'pipeline' ? "Enter registration ID..." : "Name your source..."}
-                                        />
+                                        <div className="flex-1 min-w-0">
+                                            <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.25em] block mb-1">Active Workspace Stream</label>
+                                            <input
+                                                className="bg-transparent border-none p-0 text-xl font-bold font-heading tracking-tight uppercase focus:ring-0 w-full placeholder:text-slate-200 dark:placeholder:text-slate-800 text-slate-900 dark:text-white truncate"
+                                                value={stagingTable}
+                                                onChange={(e) => setStagingTable(e.target.value)}
+                                                placeholder="Initialize context..."
+                                            />
+                                        </div>
                                     </div>
                                     <div className="flex gap-4">
                                         {!hasInitialized && (
@@ -373,12 +379,19 @@ export const AlignmentTab = ({
                                         <Button
                                             size="lg"
                                             onClick={handleRunAutomap}
+                                            disabled={!stats || isBatchRunning}
                                             className="bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-2xl shadow-indigo-500/20 dark:shadow-none rounded-[22px] h-14 px-10 hover:-translate-y-1 transition-all border-none group/automap overflow-hidden relative"
                                         >
                                             <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-violet-600 opacity-0 group-hover/automap:opacity-100 transition-opacity" />
                                             <div className="relative z-10 flex items-center">
-                                                <Wand2 className="h-5 w-5 mr-3 group-hover/automap:rotate-12 transition-transform" />
-                                                <span className="text-sm font-bold uppercase tracking-wider">Run Automap</span>
+                                                {isBatchRunning ? (
+                                                    <Activity className="h-5 w-5 mr-3 animate-spin" />
+                                                ) : (
+                                                    <Wand2 className="h-5 w-5 mr-3 group-hover/automap:rotate-12 transition-transform" />
+                                                )}
+                                                <span className="text-sm font-bold uppercase tracking-wider">
+                                                    {isBatchRunning ? "Mapping..." : "Run Automap"}
+                                                </span>
                                             </div>
                                         </Button>
                                     </div>
@@ -552,9 +565,6 @@ export const AlignmentTab = ({
                                     <CardHeader className="p-8 pb-4">
                                         <div className="flex justify-between items-start">
                                             <div className="space-y-2">
-                                                <div className="text-xs font-bold text-slate-400 dark:text-slate-600 tracking-wider uppercase flex items-center gap-3">
-                                                    <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" /> Encounter {id}
-                                                </div>
                                                 <CardTitle className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">{m.source_term}</CardTitle>
                                             </div>
                                             <div className="flex gap-2 scale-90 origin-right">
@@ -565,11 +575,11 @@ export const AlignmentTab = ({
                                         </div>
                                     </CardHeader>
                                     <CardContent className="p-8 pt-2">
-                                        <div className="mt-6 space-y-5">
+                                        <div className="mt-6 space-y-6">
                                             {m.is_manual && m.original_suggestion && (
                                                 <div className="p-5 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 relative opacity-40 grayscale hover:grayscale-0 transition-all">
                                                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
-                                                        <span>Original Mapping</span>
+                                                        <span>Original Automated Goal</span>
                                                         <span className="font-mono bg-slate-200 dark:bg-slate-900 px-2 py-0.5 rounded-md text-slate-500">{m.original_suggestion.athena_id}</span>
                                                     </div>
                                                     <div className="flex justify-between items-center">
@@ -585,17 +595,22 @@ export const AlignmentTab = ({
                                                 "p-6 rounded-[32px] relative transition-all duration-300 group/item border-2",
                                                 m.is_manual 
                                                     ? "bg-indigo-600 dark:bg-indigo-500 border-indigo-400/30 text-white shadow-2xl shadow-indigo-500/40" 
-                                                    : "bg-slate-50 dark:bg-slate-950 border-slate-100 dark:border-slate-800"
+                                                    : "bg-slate-50 dark:bg-slate-950 border-slate-100 dark:border-slate-800 hover:border-indigo-500/30"
                                             )}>
                                                 <div className={cn(
                                                     "text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-2",
                                                     m.is_manual ? "text-indigo-100" : "text-indigo-600 dark:text-indigo-400"
                                                  )}>
-                                                    {m.is_manual ? "Manual Selection" : "Automated Suggestion"}
+                                                    {m.is_manual ? "Manual Override" : "AI Recommended Alignment"}
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <div>
-                                                        <div className="font-bold text-2xl tracking-tighter uppercase mb-2 leading-none">{m.matched_concept_name}</div>
+                                                        <div className="font-bold text-2xl tracking-tighter uppercase mb-2 leading-none flex items-center gap-3">
+                                                            {m.matched_concept_name}
+                                                            {m.from_reinforcement && (
+                                                                <Sparkles className="h-5 w-5 text-indigo-500 animate-pulse shrink-0" />
+                                                            )}
+                                                        </div>
                                                         <div className={cn(
                                                             "text-xs font-mono font-bold flex gap-4 tracking-tighter",
                                                             m.is_manual ? "text-indigo-200" : "text-slate-500 dark:text-slate-400"
@@ -604,41 +619,24 @@ export const AlignmentTab = ({
                                                             <span>Domain: {m.domain_id}</span>
                                                         </div>
                                                     </div>
-                                                    <div className={cn(
-                                                        "flex flex-col items-center gap-1 px-4 py-3 rounded-2xl border-2 backdrop-blur-md transition-all group-hover/item:scale-105",
-                                                        m.is_manual 
-                                                            ? "bg-white/10 border-white/20" 
-                                                            : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 shadow-lg shadow-indigo-500/5 text-indigo-600 dark:text-indigo-400"
-                                                    )}>
-                                                        <span className="text-xl font-bold font-mono tracking-tighter leading-none">
-                                                            {(m.confidence * 100).toFixed(0)}%
-                                                        </span>
-                                                        <span className="text-xs font-bold uppercase tracking-wider opacity-60">Match</span>
-                                                    </div>
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        onClick={() => {
+                                                            setAthenaSearchQuery(m.source_term);
+                                                            setBrowsingRowId(id);
+                                                            setIsAthenaBrowserOpen(true);
+                                                        }}
+                                                        className={cn(
+                                                            "h-12 w-12 p-0 rounded-[18px] transition-all hover:scale-110 active:scale-95 border-2",
+                                                            m.is_manual 
+                                                                ? "bg-white text-indigo-600 border-transparent shadow-lg" 
+                                                                : "bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-100 dark:border-slate-800"
+                                                        )}
+                                                    >
+                                                        <Search className="h-5 w-5" />
+                                                    </Button>
                                                 </div>
-                                                {m.from_reinforcement && (
-                                                    <div className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
-                                                        <Sparkles className="h-3 w-3 text-indigo-500 animate-pulse" />
-                                                        <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-tight">Reinforced</span>
-                                                    </div>
-                                                )}
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    onClick={() => {
-                                                        setAthenaSearchQuery(m.source_term);
-                                                        setBrowsingRowId(id);
-                                                        setIsAthenaBrowserOpen(true);
-                                                    }}
-                                                    className={cn(
-                                                        "absolute -right-3 -top-3 h-12 w-12 p-0 rounded-[18px] shadow-2xl transition-all hover:scale-110 active:scale-95 border-2 group-hover/item:rotate-6",
-                                                        m.is_manual 
-                                                            ? "bg-white text-indigo-600 border-indigo-400 shadow-indigo-600/30" 
-                                                            : "bg-slate-900 text-white dark:bg-white dark:text-slate-950 border-white dark:border-slate-800 shadow-slate-950/20"
-                                                    )}
-                                                >
-                                                    <Search className="h-5 w-5" />
-                                                </Button>
                                             </div>
                                         </div>
 
@@ -648,12 +646,12 @@ export const AlignmentTab = ({
                                                     "flex-1 font-bold uppercase tracking-wider text-sm h-14 transition-all duration-300 rounded-[22px] shadow-2xl border-none",
                                                     m.hitl_approved 
                                                         ? "bg-emerald-500 text-white shadow-emerald-500/20 hover:bg-emerald-600" 
-                                                        : "bg-slate-900 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-slate-900/10"
+                                                        : "bg-slate-950 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-slate-900/10"
                                                 )}
                                                 disabled={isApproving[id] || (m.hitl_approved && !m.from_reinforcement)}
                                                 onClick={() => approveAndCommit(id, m)}
                                             >
-                                                {isApproving[id] ? "Committing..." : (m.hitl_approved && !m.from_reinforcement) ? "Committed" : m.from_reinforcement ? "Confirm Recommendation" : (m.confidence > 0.9 ? "Approve Selection" : "Confirm Manual Mapping")}
+                                                {isApproving[id] ? "Processing..." : (m.hitl_approved && !m.from_reinforcement) ? "Alignment Committed" : m.from_reinforcement ? "Confirm Recommendation" : (m.confidence > 0.9 ? "Approve Selection" : "Confirm Mapping")}
                                                 {(m.hitl_approved && !m.from_reinforcement) ? <Check className="ml-3 h-5 w-5" /> : <ArrowRight className="ml-3 h-4 w-4" />}
                                             </Button>
                                         </div>
@@ -663,13 +661,13 @@ export const AlignmentTab = ({
                                                 <motion.div 
                                                     initial={{ opacity: 0, height: 0 }}
                                                     animate={{ opacity: 1, height: 'auto' }}
-                                                    className="mt-6 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 p-4 rounded-2xl border border-emerald-500/10 overflow-hidden"
+                                                    className="mt-6 flex items-center justify-between text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 p-4 rounded-2xl border border-emerald-500/10 overflow-hidden"
                                                 >
                                                     <div className="flex items-center gap-3">
-                                                        <ShieldAlert className="h-4 w-4" />
-                                                        <span className="tracking-wider uppercase">Verified by Antigravity Agent</span>
+                                                        <ShieldCheck className="h-4 w-4" />
+                                                        <span className="tracking-[0.15em] uppercase">Helix OS Certified</span>
                                                     </div>
-                                                    <div className="font-mono tracking-wider px-3 py-1 bg-white dark:bg-slate-900 rounded-lg shadow-inner">CDM-{id.slice(0, 6).toUpperCase()}</div>
+                                                    <div className="font-mono tracking-wider px-3 py-1 bg-white dark:bg-slate-900 rounded-lg shadow-inner">ID: {id.slice(0, 8).toUpperCase()}</div>
                                                 </motion.div>
                                             )}
                                         </AnimatePresence>
