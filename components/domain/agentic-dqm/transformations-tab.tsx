@@ -27,123 +27,175 @@ export const TransformationsTab = ({
     setActiveTab
 }: TransformationsTabProps) => {
     return (
-        <div className="flex flex-col h-full overflow-hidden">
-            <div className="flex-1 p-12 overflow-y-auto no-scrollbar">
-                <div className="max-w-4xl mx-auto space-y-12">
+        <div className="flex flex-col h-full overflow-hidden bg-transparent">
+            <div className="flex-1 p-10 overflow-y-auto no-scrollbar">
+                <div className="max-w-4xl mx-auto space-y-16 py-10">
                     <header className="space-y-4 text-center">
-                        <Badge variant="outline" className="px-3 py-1 bg-indigo-50 border-indigo-200 text-indigo-700 font-bold uppercase tracking-tighter">Phase 2: Distribution</Badge>
-                        <h2 className="text-4xl font-extrabold font-heading text-slate-900 dark:text-white">Fabric Gold Generation</h2>
-                        <p className="text-slate-500 max-w-xl mx-auto">Automate the projection of aligned staging data into standardized OMOP Fabric Gold tables (Condition, Measurement, Drug Exposure).</p>
+                        <Badge variant="outline" className="px-4 py-1 bg-indigo-600 dark:bg-indigo-500 text-white border-none font-black uppercase tracking-widest text-[9px] shadow-lg shadow-indigo-600/20">
+                            Orchestrator Sequence: Step 02
+                        </Badge>
+                        <h2 className="text-4xl font-black font-heading tracking-tighter text-slate-900 dark:text-white">OMOP Transformation Pipeline</h2>
+                        <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed italic">
+                            Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
+                        </p>
                     </header>
 
                     <div className="grid grid-cols-3 gap-6">
-                        <Card className="border shadow-sm bg-slate-50/50">
+                        <Card className="border shadow-sm bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl">
                             <CardContent className="p-6 text-center">
-                                <div className="text-[10px] uppercase font-black text-slate-400 tracking-widest mb-1">Source Table</div>
-                                <div className="font-bold font-mono text-sm mb-4 truncate">{stats?.tableName || '---'}</div>
-                                <Button variant="outline" size="sm" className="w-full text-xs">View Lineage</Button>
+                                <div className="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-2 flex items-center justify-center gap-2">
+                                    <div className="h-1 w-1 bg-slate-300 rounded-full" /> Source Payload
+                                </div>
+                                <div className="font-bold font-mono text-xs text-slate-600 dark:text-slate-400 mb-4 truncate bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-800">{stats?.tableName || '---'}</div>
+                                <Button variant="ghost" size="sm" className="w-full text-[10px] font-black uppercase tracking-widest hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Lineage Map</Button>
                             </CardContent>
                         </Card>
-                        <Card className="border shadow-sm border-indigo-100 bg-indigo-50/30">
-                            <CardContent className="p-6 text-center flex flex-col items-center justify-center">
-                                <ArrowRightLeft className="h-5 w-5 text-indigo-500 mb-2" />
-                                <div className="text-[10px] uppercase font-black text-indigo-600 tracking-widest">Target Logic</div>
-                                <div className="font-bold text-sm">CDM V5.4.1</div>
+                        <Card className="border-2 shadow-xl shadow-indigo-200/20 border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/30 dark:bg-indigo-500/5 backdrop-blur-sm rounded-2xl relative overflow-hidden">
+                            <div className="absolute top-0 right-0 p-4 opacity-10">
+                                <ArrowRightLeft className="h-12 w-12 text-indigo-600" />
+                            </div>
+                            <CardContent className="p-6 text-center flex flex-col items-center justify-center relative z-10">
+                                <ArrowRightLeft className="h-6 w-6 text-indigo-500 mb-2" />
+                                <div className="text-[9px] uppercase font-black text-indigo-600 dark:text-indigo-400 tracking-widest">Standard Spec</div>
+                                <div className="font-black text-sm text-indigo-900 dark:text-indigo-100 uppercase tracking-tight">CDM V5.4.1</div>
                             </CardContent>
                         </Card>
-                        <Card className="border shadow-sm bg-slate-50/50">
+                        <Card className="border shadow-sm bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl">
                             <CardContent className="p-6 text-center">
-                                <div className="text-[10px] uppercase font-black text-slate-400 tracking-widest mb-1">Aligned Mappings</div>
-                                <div className="font-bold text-xl">100%</div>
-                                <Progress value={100} className="h-1 mt-3" />
+                                <div className="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-2 flex items-center justify-center gap-2">
+                                    <div className="h-1 w-1 bg-emerald-300 rounded-full" /> HitL Readiness
+                                </div>
+                                <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 tabular-nums">100%</div>
+                                <Progress value={100} className="h-1.5 mt-4 bg-emerald-100 dark:bg-emerald-900/40" />
+                                <div className="text-[10px] uppercase font-bold text-emerald-600 mt-2">Verified</div>
                             </CardContent>
                         </Card>
                     </div>
 
                     {!goldTransforms ? (
-                        <div className="p-12 border-2 border-dashed rounded-3xl flex flex-col items-center justify-center text-center space-y-6 bg-white dark:bg-slate-900 shadow-sm">
-                            <div className="h-20 w-20 rounded-full bg-indigo-50 flex items-center justify-center">
-                                <BrainCircuit className="h-10 w-10 text-indigo-500 animate-pulse" />
+                        <div className="p-16 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[2.5rem] flex flex-col items-center justify-center text-center space-y-8 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm shadow-inner relative group overflow-hidden">
+                            <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 to-emerald-50/50 dark:from-indigo-950/20 dark:to-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                            
+                            <div className="h-24 w-24 rounded-3xl bg-white dark:bg-slate-900 shadow-2xl shadow-indigo-200 dark:shadow-none border border-indigo-100 dark:border-indigo-800 flex items-center justify-center relative z-10 transition-transform duration-500 group-hover:scale-110">
+                                <BrainCircuit className="h-12 w-12 text-indigo-600 dark:text-indigo-400 animate-pulse" />
                             </div>
-                            <div>
-                                <h3 className="text-xl font-bold mb-1">Generate Logical Projections</h3>
-                                <p className="text-sm text-slate-500 max-w-sm">The agent team will now draft the SQL transformation logic for the Gold layer based on your approved alignments.</p>
+                            <div className="relative z-10 space-y-2">
+                                <h3 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Initialize Agentic Drafting</h3>
+                                <p className="text-sm text-slate-500 max-w-sm font-medium leading-relaxed italic">The agent roundtable will dynamically project standardized SQL based on your approved mappings.</p>
                             </div>
                             <Button
                                 size="lg"
-                                className="bg-indigo-600 hover:bg-indigo-700 px-12 h-14 rounded-2xl font-bold shadow-xl shadow-indigo-200 dark:shadow-none"
+                                className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-100 px-12 h-16 rounded-2xl font-black tracking-widest uppercase text-xs shadow-2xl shadow-slate-200 dark:shadow-none relative z-10 group-hover:translate-y-[-4px] transition-all duration-300"
                                 onClick={generateGoldModels}
                                 disabled={isGeneratingGold}
                             >
                                 {isGeneratingGold ? (
                                     <>
-                                        <Bot className="mr-2 h-5 w-5 animate-spin" /> Drafting Gold Logic...
+                                        <Bot className="mr-3 h-5 w-5 animate-spin" /> Fabricating Gold Projections...
                                     </>
                                 ) : (
                                     <>
-                                        <Target className="mr-2 h-5 w-5" /> Initialize Gold Projection
+                                        <Target className="mr-3 h-5 w-5 text-indigo-500" /> Start Logic Generation
                                     </>
                                 )}
                             </Button>
                         </div>
                     ) : (
-                        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                            <div className="flex items-center justify-between">
-                                <h3 className="text-lg font-bold flex items-center gap-2">
-                                    <Scale className="h-5 w-5 text-slate-400" />
-                                    Drafted Fabric Gold Tables
+                        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+                            <div className="flex items-center justify-between px-2">
+                                <h3 className="text-xl font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
+                                    <div className="h-1.5 w-4 bg-indigo-500 rounded-full" />
+                                    Fabric Gold Logic <span className="text-slate-400 dark:text-slate-600 font-medium">/ drafts pending commit</span>
                                 </h3>
-                                <Badge variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50">Verified Logic</Badge>
+                                <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-500/10 font-black tracking-widest text-[9px] px-3 py-1">SYNTACTICALLY CORRECT</Badge>
                             </div>
 
-                            <div className="grid grid-cols-1 gap-4">
-                                {goldTransforms.transforms.map((t: any, idx: number) => (
-                                    <Card key={idx} className="border shadow-none overflow-hidden group">
-                                        <div className="flex">
-                                            <div className="w-12 bg-slate-50 dark:bg-slate-800 border-r flex items-center justify-center">
-                                                <div className="text-xs font-mono font-black text-slate-300">0{idx + 1}</div>
+                            <div className="grid grid-cols-1 gap-6">
+                                {goldTransforms.transforms?.map((t: any, idx: number) => (
+                                    <div key={idx} className="group relative border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300">
+                                        <div className="flex min-h-[160px]">
+                                            <div className="w-14 bg-slate-50/50 dark:bg-slate-800/50 border-r border-slate-200/40 dark:border-slate-800/40 flex items-center justify-center">
+                                                <div className="text-[10px] font-mono font-black text-slate-300 dark:text-slate-600 rotate-180 [writing-mode:vertical-lr]">PROJECTION 0{idx + 1}</div>
                                             </div>
-                                            <div className="flex-1 p-4">
-                                                <div className="flex justify-between items-center mb-2">
-                                                    <div className="font-bold text-sm uppercase tracking-tight">{t.target_table}</div>
-                                                    <div className="text-[10px] text-slate-400 font-mono italic">Primary Key Policy: Synthetic Guid</div>
+                                            <div className="flex-1 p-7">
+                                                <div className="flex justify-between items-center mb-6">
+                                                    <div>
+                                                        <div className="text-[10px] font-black text-indigo-500 uppercase tracking-widest mb-1">Target Dimension</div>
+                                                        <div className="font-black text-lg uppercase tracking-tighter text-slate-900 dark:text-white leading-none">{t.target_table}</div>
+                                                    </div>
+                                                    <div className="flex flex-col items-end">
+                                                        <div className="text-[9px] text-slate-400 font-black uppercase tracking-tighter italic">Primary Key Strategy</div>
+                                                        <div className="text-[10px] font-mono font-bold text-slate-600 dark:text-slate-500">Synthetic UUIDv4</div>
+                                                    </div>
                                                 </div>
-                                                <div className="bg-slate-50 dark:bg-slate-900 rounded-lg p-3 text-[10px] font-mono whitespace-pre text-slate-600 dark:text-slate-400 border max-h-32 overflow-y-auto">
-                                                    {t.sql_logic}
+                                                <div className="bg-slate-950 dark:bg-black rounded-2xl p-6 text-[11px] font-mono whitespace-pre text-emerald-400/90 border border-slate-800 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] max-h-48 overflow-y-auto custom-scrollbar leading-relaxed">
+                                                    <div className="flex gap-4">
+                                                        <div className="flex flex-col text-slate-700 select-none border-r border-slate-800/50 pr-4 italic">
+                                                            {t.sql_logic.split('\n').map((_:any, i:number) => (
+                                                                <span key={i}>{i+1}</span>
+                                                            ))}
+                                                        </div>
+                                                        <div className="flex-1">
+                                                            {t.sql_logic}
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </Card>
+                                    </div>
                                 ))}
                             </div>
 
-                            <div className="pt-8 border-t flex justify-center">
+                            <div className="pt-12 border-t border-slate-200/60 dark:border-slate-800/60 flex justify-center pb-10">
                                 <Button
                                     size="lg"
-                                    className={`px-16 h-16 rounded-2xl font-black text-lg transition-all ${executionResults ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-slate-900 hover:bg-black shadow-2xl'}`}
+                                    className={`px-20 h-20 rounded-3xl font-black text-base uppercase tracking-widest transition-all duration-500 shadow-2xl relative group overflow-hidden ${executionResults ? 'bg-emerald-500 text-white shadow-emerald-200 dark:shadow-none' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-emerald-50 shadow-slate-200 dark:shadow-none'}`}
                                     onClick={executeGoldModels}
                                     disabled={isExecutingGold || !!executionResults}
                                 >
+                                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                                     {isExecutingGold ? (
-                                        <>Executing Write-A-Head Logs...</>
+                                        <div className="flex items-center gap-3">
+                                            <div className="h-2 w-2 rounded-full bg-white animate-bounce" />
+                                            <div className="h-2 w-2 rounded-full bg-white animate-bounce delay-75" />
+                                            <div className="h-2 w-2 rounded-full bg-white animate-bounce delay-150" />
+                                            <span>Committing Projections</span>
+                                        </div>
                                     ) : executionResults ? (
-                                        <><CheckCircle2 className="mr-3 h-6 w-6" /> Transformation Finalized</>
+                                        <div className="flex items-center gap-4 scale-110">
+                                            <CheckCircle2 className="h-8 w-8 text-white drop-shadow-sm" /> 
+                                            Finalization Complete
+                                        </div>
                                     ) : (
-                                        <>Finalize & Commit to Gold Layer</>
+                                        <div className="flex items-center gap-4">
+                                            <Target className="h-6 w-6 text-indigo-400" />
+                                            Commit to Gold Lakehouse
+                                        </div>
                                     )}
                                 </Button>
                             </div>
 
                             {executionResults && (
-                                <div className="mt-8 p-6 bg-emerald-50 border border-emerald-100 rounded-3xl animate-in zoom-in-95 duration-300">
-                                    <div className="flex items-center gap-4">
-                                        <div className="h-12 w-12 rounded-2xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-200">
-                                            <Check className="h-6 w-6 text-white" />
+                                <div className="p-8 bg-emerald-500 dark:bg-emerald-600 rounded-[2.5rem] shadow-2xl shadow-emerald-200 dark:shadow-none animate-in zoom-in-95 duration-500 relative overflow-hidden">
+                                     <div className="absolute top-0 right-0 p-8 opacity-10">
+                                        <CheckCircle2 className="h-32 w-32 text-white" />
+                                    </div>
+                                    <div className="flex items-center gap-8 relative z-10 text-white">
+                                        <div className="h-16 w-16 rounded-3xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-lg">
+                                            <Check className="h-8 w-8 text-white" />
                                         </div>
-                                        <div>
-                                            <div className="font-bold text-emerald-900 italic">"Gold Records successfully persisted to Data Lakehouse."</div>
-                                            <div className="text-xs text-emerald-700 font-mono mt-1">
-                                                Transaction hash: {executionResults.tx_id} | Latency: 420ms | Agents synchronized.
+                                        <div className="flex-1">
+                                            <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80">Persistence Sequence Successful</div>
+                                            <div className="font-bold text-xl tracking-tight leading-tight italic">"Gold records successfully committed to the High-Performance Lakehouse cluster."</div>
+                                            <div className="flex gap-6 mt-4">
+                                                <div className="flex flex-col">
+                                                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Transaction Identifier</span>
+                                                    <span className="text-[10px] font-bold font-mono uppercase truncate max-w-[120px]">{executionResults.tx_id}</span>
+                                                </div>
+                                                <div className="flex flex-col border-l border-white/20 pl-6">
+                                                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Node Latency</span>
+                                                    <span className="text-[10px] font-bold font-mono">420ms</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

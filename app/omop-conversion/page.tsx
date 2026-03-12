@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import {
-    Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert
+    Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -119,23 +119,28 @@ export default function OmopConverterPage() {
 
     return (
         <PersonaGuard requiredRole="operations_lead">
-            <div className="flex flex-col h-screen bg-white dark:bg-slate-950 overflow-hidden">
+            <div className="flex flex-col h-screen bg-[#FDFDFF] dark:bg-slate-950 overflow-hidden relative">
+                {/* Subtle Background Pattern */}
+                <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-50" />
+
                 {/* Global Context Header */}
-                <div className="px-8 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between shrink-0">
-                    <div className="flex items-center gap-8">
+                <div className="px-8 py-4 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md flex items-center justify-between shrink-0 z-10">
+                    <div className="flex items-center gap-10">
                         <div>
-                            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                                <Activity className="h-3 w-3 text-indigo-500" /> System: Helix Fabric v2.4
+                            <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2">
+                                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                Helix Fabric v2.4 <span className="text-slate-300 dark:text-slate-700">|</span> Node: CLU-US-EAST
                             </div>
-                            <h1 className="text-xl font-extrabold font-heading tracking-tight flex items-center gap-3">
+                            <h1 className="text-xl font-bold font-heading tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
                                 Agentic OMOP Conversion
-                                <Badge variant="secondary" className="bg-indigo-600 text-white border-none text-[9px] px-2 h-4 uppercase font-black tracking-widest shadow-sm">Agentic-DQM</Badge>
+                                <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-1" />
+                                <Badge variant="secondary" className="bg-indigo-600/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400 border-indigo-200/50 dark:border-indigo-500/30 text-[9px] px-2 h-5 uppercase font-black tracking-widest shadow-sm">
+                                    Agentic-DQM
+                                </Badge>
                             </h1>
                         </div>
 
-                        <div className="h-10 w-px bg-slate-200 dark:bg-slate-800 mx-2" />
-
-                        <div className="flex gap-4">
+                        <div className="flex gap-4 items-center">
                             <DatasetAssetSelector
                                 activeDatasetId={activeDatasetId}
                                 onSelectDataset={setActiveDatasetId}
@@ -151,52 +156,67 @@ export default function OmopConverterPage() {
                         </div>
                     </div>
 
-                    <div className="flex gap-4">
+                    <div className="flex items-center gap-6">
                         <div className="flex flex-col items-end">
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Processing Node</div>
-                            <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">CLU-US-EAST-04</div>
+                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Compliance Status</div>
+                            <div className="flex items-center gap-1.5">
+                                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">HIPAA Protected</span>
+                            </div>
                         </div>
-                        <div className="h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse" />
+                        <div className="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-inner">
+                            <Activity className="h-4 w-4 text-slate-400 animate-pulse" />
+                            <div className="absolute -top-1 -right-1 h-3 w-3 bg-indigo-500 rounded-full border-2 border-white dark:border-slate-950 shadow-sm" />
+                        </div>
                     </div>
                 </div>
 
                 {/* Main Workspace */}
-                <div className="flex-1 flex overflow-hidden">
+                <div className="flex-1 flex overflow-hidden relative z-0">
                     {/* Tab Navigation Vertical */}
-                    <div className="w-20 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-col items-center py-8 gap-10 shrink-0">
+                    <div className="w-24 border-r border-slate-200/60 dark:border-slate-800/60 bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm flex flex-col items-center py-10 gap-10 shrink-0">
                         <button
                             onClick={() => setActiveTab('alignment')}
-                            className={`flex flex-col items-center gap-2 group transition-all ${activeTab === 'alignment' ? 'text-indigo-600' : 'text-slate-300 hover:text-slate-600'}`}
+                            className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'alignment' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            <div className={`h-11 w-11 rounded-2xl flex items-center justify-center transition-all ${activeTab === 'alignment' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200' : 'bg-slate-50 dark:bg-slate-900 group-hover:scale-110'}`}>
-                                <Sparkles className="h-5 w-5" />
+                            {activeTab === 'alignment' && (
+                                <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-2 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />
+                            )}
+                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'alignment' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <Sparkles className={`h-5 w-5 ${activeTab === 'alignment' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className="text-[9px] font-black uppercase tracking-tighter">Align</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'alignment' ? 'opacity-100' : 'opacity-60'}`}>Map</span>
                         </button>
 
                         <button
                             onClick={() => setActiveTab('transformations')}
-                            className={`flex flex-col items-center gap-2 group transition-all ${activeTab === 'transformations' ? 'text-indigo-600' : 'text-slate-300 hover:text-slate-600'}`}
+                            className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'transformations' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            <div className={`h-11 w-11 rounded-2xl flex items-center justify-center transition-all ${activeTab === 'transformations' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200' : 'bg-slate-50 dark:bg-slate-900 group-hover:scale-110'}`}>
-                                <Bot className="h-5 w-5" />
+                            {activeTab === 'transformations' && (
+                                <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-2 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />
+                            )}
+                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'transformations' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <Bot className={`h-5 w-5 ${activeTab === 'transformations' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className="text-[9px] font-black uppercase tracking-tighter">Distill</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'transformations' ? 'opacity-100' : 'opacity-60'}`}>Convert</span>
                         </button>
 
                         <button
                             onClick={() => setActiveTab('review')}
-                            className={`flex flex-col items-center gap-2 group transition-all ${activeTab === 'review' ? 'text-indigo-600' : 'text-slate-300 hover:text-slate-600'}`}
+                            className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'review' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            <div className={`h-11 w-11 rounded-2xl flex items-center justify-center transition-all ${activeTab === 'review' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200' : 'bg-slate-50 dark:bg-slate-900 group-hover:scale-110'}`}>
-                                <ShieldAlert className="h-5 w-5" />
+                            {activeTab === 'review' && (
+                                <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-2 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />
+                            )}
+                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'review' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <ShieldAlert className={`h-5 w-5 ${activeTab === 'review' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className="text-[9px] font-black uppercase tracking-tighter">Govern</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'review' ? 'opacity-100' : 'opacity-60'}`}>Verify</span>
                         </button>
                     </div>
 
                     {/* Active Viewport */}
-                    <div className="flex-1 bg-white dark:bg-slate-950 overflow-hidden">
+                    <div className="flex-1 bg-white dark:bg-slate-950 overflow-hidden relative shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)] border-l border-slate-200 dark:border-slate-800">
                         {activeTab === 'alignment' && (
                             <AlignmentTab
                                 stagingTable={stagingTable}
@@ -254,7 +274,7 @@ export default function OmopConverterPage() {
                                 <Card className="max-w-md w-full shadow-2xl border-amber-200 dark:border-amber-900/50 animate-in fade-in zoom-in duration-300">
                                     <CardHeader className="bg-amber-50 dark:bg-amber-900/20 border-b border-amber-100 dark:border-amber-800/30">
                                         <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
-                                            <div className="bg-amber-100 p-1.5 rounded-lg"><Edit3Icon className="h-4 w-4" /></div>
+                                            <div className="bg-amber-100 p-1.5 rounded-lg"><Edit3 className="h-4 w-4" /></div>
                                             <CardTitle className="text-sm font-bold">Mediator Priority Intervention</CardTitle>
                                         </div>
                                     </CardHeader>
@@ -338,6 +358,3 @@ export default function OmopConverterPage() {
     );
 }
 
-const Edit3Icon = ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
-);

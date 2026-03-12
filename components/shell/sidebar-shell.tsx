@@ -38,7 +38,7 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
 
             <div className={cn(
                 "flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out",
-                isMobile ? "pl-0" : (isCollapsed ? "pl-16" : "pl-64")
+                isMobile ? "pl-0" : (isCollapsed ? "pl-16" : "pl-56")
             )}>
                 <Header />
                 <main
@@ -46,8 +46,10 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
                     tabIndex={-1}
                     className={cn(
                         "flex-1 mt-16 overflow-y-auto overflow-x-hidden relative transition-all duration-300 focus:outline-none",
-                        // Policy Center handles its own padding for full-width internal layouts
-                        pathname.startsWith("/policies") ? "p-0" : "px-4 sm:px-8 lg:px-12 py-6"
+                        // Policy Center and Evidence Center handle their own internal layout for full-width components
+                        pathname.startsWith("/policies") || 
+                        pathname.startsWith("/evidence-center") || 
+                        pathname === "/home" ? "p-0" : "px-4 sm:px-6 lg:px-8 py-6"
                     )}
                 >
                     {children}

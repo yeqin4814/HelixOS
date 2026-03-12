@@ -36,11 +36,12 @@ test.describe('Ralph Loop End-to-End', () => {
             localStorage.clear();
             localStorage.setItem('helix_demo_role', 'business_user');
             localStorage.setItem('helix_session_unlocked', 'true');
+            localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
         });
 
         console.log("[TEST] Reloading page to apply Business User persona...");
         await page.reload();
-        await page.waitForLoadState('networkidle');
+        // await page.waitForLoadState('networkidle'); // REMOVED: Unreliable due to background polls
 
         // Enable console logging
         page.on('console', msg => console.log(`[Browser]: ${msg.text()}`));
@@ -123,12 +124,12 @@ test.describe('Ralph Loop End-to-End', () => {
 
         console.log("[TEST] Reloading page to apply Admin persona...");
         await page.reload();
-        await page.waitForLoadState('networkidle');
+        // await page.waitForLoadState('networkidle');
 
         console.log("[TEST] Navigating directly to Command Center requests...");
         await page.goto('/command-center/requests');
         await page.waitForURL('**/command-center/requests', { timeout: 15000 });
-        await page.waitForLoadState('networkidle');
+        // await page.waitForLoadState('networkidle');
 
         // Final wait for data synchronization with retry-reload logic
         console.log("[TEST] Verifying request persistence in Command Center...");
@@ -149,7 +150,7 @@ test.describe('Ralph Loop End-to-End', () => {
                 }
                 console.warn(`[TEST] Verification attempt ${i + 1} failed for ${productTitle}. Reloading...`);
                 await page.reload();
-                await page.waitForLoadState('networkidle');
+                // await page.waitForLoadState('networkidle');
                 await expect(page.getByText('Data Access Requests', { exact: true })).toBeVisible({ timeout: 15000 });
             }
         }

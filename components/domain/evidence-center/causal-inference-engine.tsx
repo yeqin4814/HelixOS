@@ -4,10 +4,21 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { StakeholderType } from "@/lib/evidence-center/types";
 import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
 import { useToast } from '@/components/ui/toast';
 
-export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?: (results: any) => void }) {
+interface CausalInferenceEngineProps {
+    onGenerateReport?: (results: any) => void;
+    stakeholderMode?: StakeholderType;
+    config?: any;
+}
+
+export function CausalInferenceEngine({ 
+    onGenerateReport,
+    stakeholderMode = 'general',
+    config = { objectiveTitle: 'General Research' }
+}: CausalInferenceEngineProps) {
     const { showToast } = useToast();
     const [isRunning, setIsRunning] = React.useState(false);
     const [analysisResult, setAnalysisResult] = React.useState<any>(null);
@@ -51,30 +62,40 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
     const attrition = analysisResult ? Math.round((1 - analysisResult.n_final / analysisResult.n_initial) * 100) : 12;
 
     return (
-        <div className="space-y-12 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground">
+        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12">
             <div className="flex justify-between items-start gap-3 max-w-full">
                 <div className="flex flex-col gap-3 max-w-3xl">
-                    <h2 className="text-4xl font-black text-foreground tracking-tighter leading-none uppercase">
-                        Causal Inference <span className="text-emerald-500 italic">Engine</span>
+                    <div className="flex items-center gap-2">
+                        <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
+                            stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
+                                stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
+                                    stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
+                                        "bg-muted text-muted-foreground border border-border"
+                        )}>
+                            {config.objectiveTitle}
+                        </div>
+                    </div>
+                    <h2 className="text-3xl font-black text-foreground tracking-tighter leading-none">
+                        Causal Inference <span className="text-muted-foreground/40">Engine</span>
                     </h2>
-                    <p className="text-muted-foreground text-sm font-medium leading-relaxed max-w-2xl border-l-2 border-emerald-500/30 pl-4 py-1">
+                    <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">
                         Generating Grade-A evidence through Target Trial Emulation (TTE). Leveraging Doubly Robust Estimators to adjust for baseline confounding and selection bias.
                     </p>
                 </div>
                 <Button
                     onClick={handleRunAnalysis}
                     disabled={isRunning}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-widest px-8 rounded-2xl h-12 shadow-xl shadow-emerald-500/20 transition-all"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-widest px-8 rounded-2xl h-12 shadow-xl shadow-emerald-500/20 transition-all active:scale-95"
                 >
                     {isRunning ? "Executing TTE..." : "Run Functional Emulation"}
                 </Button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                <div className="lg:col-span-3 space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+                <div className="lg:col-span-3 space-y-4">
                     {/* Hazard Ratio Plot UI - Forest Plot Style */}
-                    <div className="p-10 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md shadow-sm relative overflow-hidden group">
-                        <div className="flex justify-between items-start mb-12">
+                    <div className="p-4 rounded-xl glass border border-white/40 shadow-2xl relative overflow-hidden group">
+                        <div className="flex justify-between items-start mb-6">
                             <div>
                                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-1">Treatment Effect (Overall Survival)</h3>
                                 <p className="text-xs font-bold text-foreground">Adjusted Hazard Ratio: GLP-1 vs. SGLT2i</p>
@@ -128,7 +149,7 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                             </div>
                         </div>
 
-                        <div className="mt-16 grid grid-cols-3 gap-8 py-8 px-4 rounded-2xl bg-muted/30 border border-border/40">
+                        <div className="mt-10 grid grid-cols-3 gap-6 py-6 px-4 rounded-2xl bg-white/40 border border-white/40 shadow-inner">
                             <div className="text-center space-y-1">
                                 <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">Hazard Ratio</div>
                                 <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">{hr}</div>
@@ -147,8 +168,8 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-6">
-                        <div className="p-8 rounded-3xl bg-card border border-border/50 shadow-sm relative overflow-hidden group">
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="p-6 rounded-3xl bg-card border border-border/50 shadow-sm relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Binary className="h-12 w-12 text-emerald-500" />
                             </div>
@@ -159,7 +180,7 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                             </div>
                             <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 font-medium opacity-80">Post-PSM/IPTW weights indicate excellent covariate overlap. Propensity score density shows &gt;90% common support.</p>
                         </div>
-                        <div className="p-8 rounded-3xl bg-card border border-border/50 shadow-sm relative overflow-hidden group">
+                        <div className="p-6 rounded-3xl bg-card border border-border/50 shadow-sm relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Users className="h-12 w-12 text-indigo-500" />
                             </div>
@@ -176,9 +197,9 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                     </div>
                 </div>
 
-                <div className="space-y-8">
+                <div className="space-y-6">
                     {/* SMD Matrix Sidebar */}
-                    <div className="p-8 rounded-3xl border border-border/50 bg-card shadow-sm space-y-6">
+                    <div className="p-6 rounded-3xl border border-border/50 bg-card shadow-sm space-y-4">
                         <div className="flex items-center justify-between">
                             <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Covariate Balance</h3>
                             <Badge className="bg-emerald-500/10 text-emerald-600 border-none text-[9px] font-black uppercase tracking-widest">Compliant</Badge>
@@ -209,7 +230,7 @@ export function CausalInferenceEngine({ onGenerateReport }: { onGenerateReport?:
                     </div>
 
                     {/* EASL Insight Card */}
-                    <div className="p-8 rounded-3xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-sm space-y-4 relative overflow-hidden">
+                    <div className="p-6 rounded-3xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-sm space-y-4 relative overflow-hidden">
                         <div className="absolute -right-4 -top-4">
                             <Activity className="h-16 w-16 text-amber-500/10" />
                         </div>

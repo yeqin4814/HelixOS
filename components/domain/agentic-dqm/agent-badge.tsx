@@ -1,5 +1,7 @@
 import { type LucideIcon, BrainCircuit, ShieldCheck } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const Edit3Icon = ({ className }: { className?: string }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
@@ -37,9 +39,16 @@ export const AgentBadge = ({ type, thought }: AgentBadgeProps) => {
         <TooltipProvider>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <div className={`p-1.5 rounded-full ${config.bg} cursor-help transition-transform hover:scale-110`}>
-                        <Icon className={`h-3.5 w-3.5 ${config.color}`} />
-                    </div>
+                    <motion.div 
+                        whileHover={{ scale: 1.15, rotate: 5 }}
+                        whileTap={{ scale: 0.95 }}
+                        className={cn(
+                            "p-2 rounded-xl cursor-help shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-white/10 transition-all",
+                            config.bg
+                        )}
+                    >
+                        <Icon className={cn("h-4 w-4", config.color)} />
+                    </motion.div>
                 </TooltipTrigger>
                 <TooltipContent side="top" className="max-w-xs p-3">
                     <div className="flex items-center gap-2 mb-1">

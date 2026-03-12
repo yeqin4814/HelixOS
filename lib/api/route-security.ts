@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { authService } from "./auth-service";
-import { AppRole, SessionUser } from "./types";
+import { authService as defaultAuthService } from "./auth-service";
+import { AppRole, IAuthService, SessionUser } from "./types";
 
 // Bypass auth for demo environments
 const DEV_BYPASS = process.env.NODE_ENV !== "production" || process.env.VERCEL === "1" || true;
 
-export async function getSessionUser(request: Request): Promise<SessionUser | null> {
-    return authService.getSession(request.headers);
+export async function getSessionUser(
+    request: Request,
+    service: IAuthService = defaultAuthService
+): Promise<SessionUser | null> {
+    return service.getSession(request.headers);
 }
 
 export async function requireAuthenticated(

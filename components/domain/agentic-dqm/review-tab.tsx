@@ -1,4 +1,4 @@
-import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot } from "lucide-react";
+import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,141 +25,183 @@ export const ReviewTab = ({
     setActiveTab
 }: ReviewTabProps) => {
     return (
-        <div className="flex flex-col h-full overflow-hidden">
-            <div className="flex-1 p-12 overflow-y-auto no-scrollbar">
-                <div className="max-w-5xl mx-auto space-y-12">
-                    <header className="flex justify-between items-end">
-                        <div className="space-y-2">
-                            <Badge variant="outline" className="px-3 py-1 bg-amber-50 border-amber-200 text-amber-700 font-bold uppercase tracking-tighter">Phase 3: Governance</Badge>
-                            <h2 className="text-3xl font-extrabold font-heading text-slate-900 dark:text-white">QA Spot Check Review</h2>
-                            <div className="flex gap-2">
-                                <p className="text-slate-500 max-w-lg">Examine 0.1% statistically significant randomized samples from the generated Gold data to ensure referential integrity.</p>
+        <div className="flex flex-col h-full overflow-hidden bg-transparent">
+            <div className="flex-1 p-10 overflow-y-auto no-scrollbar">
+                <div className="max-w-5xl mx-auto space-y-16 py-10">
+                    <header className="flex justify-between items-end gap-10">
+                        <div className="space-y-4">
+                            <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-black uppercase tracking-widest text-[9px] shadow-lg shadow-amber-600/20">
+                                Verification Sequence: Step 03
+                            </Badge>
+                            <h2 className="text-4xl font-black font-heading tracking-tighter text-slate-900 dark:text-white">QA Governance Review</h2>
+                            <div className="flex items-center gap-4">
+                                <p className="text-sm text-slate-500 font-medium max-w-lg leading-relaxed italic">
+                                    Performing statistical spot-checks on the Gold fabric. Examine randomized payloads to ensure referential integrity before final commit.
+                                </p>
                                 {qaSamples.length > 0 && (
-                                    <Badge variant="outline" className="h-6 bg-indigo-50/50 text-indigo-600 border-indigo-100 flex items-center gap-1 font-bold">
-                                        <Scale className="h-3 w-3" /> Mediator Active (Conflict Detection)
-                                    </Badge>
+                                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+                                        <Scale className="h-3.5 w-3.5" />
+                                        <span className="text-[10px] font-black uppercase tracking-tight">Mediator Active</span>
+                                    </div>
                                 )}
                             </div>
                         </div>
                         <Button
-                            variant="secondary"
-                            className="bg-slate-100 hover:bg-slate-200 shadow-none border h-11 px-6 rounded-xl font-bold"
+                            className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-100 h-14 px-8 rounded-2xl font-black tracking-widest uppercase text-xs shadow-xl transition-all hover:translate-y-[-2px]"
                             disabled={isLoadingQa}
                             onClick={fetchQASamples}
                         >
-                            {isLoadingQa ? "Sampling Fabric..." : "Generate New Sample Set"}
+                            {isLoadingQa ? (
+                                <div className="flex items-center gap-2">
+                                    <Bot className="h-4 w-4 animate-spin" />
+                                    <span>Sampling Gold Layer...</span>
+                                </div>
+                            ) : (
+                                "Refresh Sample Set"
+                            )}
                         </Button>
                     </header>
 
-                    <div className="space-y-6">
+                    <div className="space-y-8">
                         {isLoadingQa ? (
-                            <div className="grid grid-cols-1 gap-4">
-                                {[1, 2, 3].map(i => <Skeleton key={i} className="h-40 w-full rounded-2xl" />)}
+                            <div className="grid grid-cols-1 gap-6">
+                                {[1, 2, 3].map(i => (
+                                    <div key={i} className="h-48 w-full rounded-[2rem] bg-slate-100 dark:bg-slate-800 animate-pulse relative overflow-hidden">
+                                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 dark:via-slate-700/50 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
+                                    </div>
+                                ))}
                             </div>
                         ) : qaSamples.length > 0 ? (
-                            <div className="grid grid-cols-1 gap-6">
+                            <div className="grid grid-cols-1 gap-8">
                                 {qaSamples.map((s, idx) => (
-                                    <Card key={idx} className={`border-2 transition-all ${flaggedRows[idx] ? 'border-amber-400 bg-amber-50/10' : 'border-slate-100 dark:border-slate-800'}`}>
-                                        <CardHeader className="p-6 border-b bg-slate-50/50 dark:bg-slate-800/50">
-                                            <div className="flex justify-between items-center">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-8 w-8 rounded-lg bg-white dark:bg-slate-700 border flex items-center justify-center font-bold text-xs ring-2 ring-slate-100">#{idx + 1}</div>
-                                                    <div>
-                                                        <CardTitle className="text-sm font-bold">Encounter {s.ID || s.id}</CardTitle>
-                                                        <CardDescription className="text-[10px] font-mono">Row Index: {Math.floor(Math.random() * 100000)} | Partition: P2024_03</CardDescription>
-                                                    </div>
+                                    <div 
+                                        key={idx} 
+                                        className={`group relative border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden ${flaggedRows[idx] ? 'border-amber-500 bg-amber-50/20 dark:bg-amber-500/5' : 'border-slate-200/60 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-200 dark:hover:border-indigo-800'}`}
+                                    >
+                                        <div className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 flex justify-between items-center bg-slate-50/40 dark:bg-slate-800/40">
+                                            <div className="flex items-center gap-5">
+                                                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-black text-sm text-slate-800 dark:text-slate-200 shadow-sm">
+                                                    #{idx + 1}
                                                 </div>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    className={`h-8 px-3 rounded-lg text-[10px] font-black uppercase tracking-widest ${flaggedRows[idx] ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'text-slate-400 hover:text-slate-600'}`}
-                                                    onClick={() => toggleFlag(idx)}
-                                                >
-                                                    <Flag className={`h-3 w-3 mr-2 ${flaggedRows[idx] ? 'fill-amber-700' : ''}`} />
-                                                    {flaggedRows[idx] ? "Flagged for Audit" : "Flag Discrepancy"}
-                                                </Button>
+                                                <div>
+                                                    <div className="flex items-center gap-2">
+                                                        <h3 className="text-lg font-black tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ID || s.id}</h3>
+                                                        <Badge variant="ghost" className="text-[9px] font-mono tracking-tighter bg-slate-200/50 dark:bg-slate-800 text-slate-500">P2024_Q1_SEG_0{idx + 1}</Badge>
+                                                    </div>
+                                                    <p className="text-[10px] font-mono text-slate-400 mt-1 uppercase tracking-widest">Global Index Hash: 0x{Math.random().toString(16).substring(2, 10).toUpperCase()}</p>
+                                                </div>
                                             </div>
-                                        </CardHeader>
-                                        <CardContent className="p-0">
-                                            <div className="grid grid-cols-2">
-                                                <div className="p-6 border-r border-slate-100 dark:border-slate-800 space-y-4">
-                                                    <div className="text-[9px] font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
-                                                        <div className="h-1.5 w-1.5 rounded-full bg-slate-400" />
-                                                        Source Record Preview (Raw)
-                                                    </div>
-                                                    <div className="space-y-3">
-                                                        <div className="flex justify-between">
-                                                            <span className="text-[10px] text-slate-500">Diagnosis Code:</span>
-                                                            <span className="text-[10px] font-mono font-bold">{s.DIAGNOSIS_CODE}</span>
-                                                        </div>
-                                                        <div className="flex justify-between">
-                                                            <span className="text-[10px] text-slate-500">Diagnosis Desc:</span>
-                                                            <span className="text-[10px] font-bold text-right ml-4">{s.DIAGNOSIS_DESCRIPTION}</span>
-                                                        </div>
-                                                        <div className="flex justify-between">
-                                                            <span className="text-[10px] text-slate-500">Provider ID:</span>
-                                                            <span className="text-[10px] font-mono">{s.PROVIDER_ID}</span>
-                                                        </div>
-                                                    </div>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className={`h-11 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${flaggedRows[idx] ? 'bg-amber-500 text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                                                onClick={() => toggleFlag(idx)}
+                                            >
+                                                <Flag className={`h-4 w-4 mr-2 ${flaggedRows[idx] ? 'fill-white' : ''}`} />
+                                                {flaggedRows[idx] ? "Flagged for Re-Audit" : "Flag Discrepancy"}
+                                            </Button>
+                                        </div>
+                                        <div className="grid grid-cols-2 min-h-[220px]">
+                                            <div className="p-10 border-r border-slate-200/40 dark:border-slate-800/40 space-y-8">
+                                                <div className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] flex items-center gap-3">
+                                                    <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                                                    Source Layer Payload
                                                 </div>
-                                                <div className="p-6 space-y-4 bg-indigo-50/10">
-                                                    <div className="text-[9px] font-black uppercase text-indigo-500 tracking-widest flex items-center gap-2">
-                                                        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-                                                        Transformed Condition Occurrence
+                                                <div className="space-y-5">
+                                                    <div className="flex justify-between items-baseline group/item">
+                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">ICD-10-CM / Code</span>
+                                                        <span className="text-xs font-mono font-black text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">{s.DIAGNOSIS_CODE}</span>
                                                     </div>
-                                                    <div className="space-y-3">
-                                                        <div className="flex justify-between">
-                                                            <span className="text-[10px] text-indigo-600/70">Concept ID:</span>
-                                                            <div className="flex items-center gap-1">
-                                                                <span className="text-[10px] font-mono font-bold text-indigo-700">{s.target_concept_id || '9201'}</span>
-                                                                <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500" />
-                                                            </div>
-                                                        </div>
-                                                        <div className="flex justify-between">
-                                                            <span className="text-[10px] text-indigo-600/70">Condition Name:</span>
-                                                            <span className="text-[10px] font-bold text-indigo-900 text-right ml-4 underline decoration-indigo-200">{s.target_concept_name || 'Inpatient visit'}</span>
-                                                        </div>
-                                                        <div className="flex justify-between">
-                                                            <span className="text-[10px] text-indigo-600/70">Source Domain:</span>
-                                                            <Badge className="text-[8px] h-4 bg-indigo-600">Condition</Badge>
-                                                        </div>
+                                                    <div className="flex justify-between items-baseline group/item">
+                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">Full Descriptor</span>
+                                                        <span className="text-xs font-bold text-slate-900 dark:text-white text-right ml-10 italic leading-snug">"{s.DIAGNOSIS_DESCRIPTION}"</span>
+                                                    </div>
+                                                    <div className="flex justify-between items-baseline group/item">
+                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">NPI Provider</span>
+                                                        <span className="text-xs font-mono text-slate-500">{s.PROVIDER_ID}</span>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </CardContent>
-                                    </Card>
+                                            <div className="p-10 space-y-8 bg-indigo-500/5 group-hover:bg-indigo-500/10 transition-colors duration-500">
+                                                <div className="text-[10px] font-black uppercase text-indigo-500 dark:text-indigo-400 tracking-[0.2em] flex items-center gap-3">
+                                                    <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                                                    Gold Standard Projection
+                                                </div>
+                                                <div className="space-y-5">
+                                                    <div className="flex justify-between items-baseline">
+                                                        <span className="text-[10px] font-black text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tighter">OMOP Concept ID</span>
+                                                        <div className="flex items-center gap-2">
+                                                            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                                                            <span className="text-sm font-mono font-black text-indigo-900 dark:text-indigo-100 underline decoration-indigo-300 decoration-2 underline-offset-4">{s.target_concept_id || '9201'}</span>
+                                                            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex justify-between items-baseline">
+                                                        <span className="text-[10px] font-black text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tighter">Target Domain Name</span>
+                                                        <span className="text-sm font-black text-indigo-950 dark:text-indigo-50 text-right ml-10 uppercase tracking-tight">{s.target_concept_name || 'Inpatient visit'}</span>
+                                                    </div>
+                                                    <div className="flex justify-between items-center pt-2">
+                                                        <span className="text-[10px] font-black text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tighter">Table Domain</span>
+                                                        <Badge className="text-[9px] font-black tracking-widest px-3 py-1 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20">CONDITION_OCCURRENCE</Badge>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="h-96 border-2 border-dashed rounded-3xl flex flex-col items-center justify-center text-slate-400 bg-slate-50/50">
-                                <Scale className="h-12 w-12 mb-4 opacity-10" />
-                                <p className="text-sm font-medium">Click "Generate New Sample Set" to initiate spot-check.</p>
+                            <div className="h-[400px] border-4 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex flex-col items-center justify-center text-slate-400 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-700">
+                                <Scale className="h-20 w-20 mb-6 opacity-5 group-hover:scale-110 group-hover:opacity-10 transition-all duration-700" />
+                                <div className="text-center space-y-2">
+                                    <p className="text-lg font-black text-slate-400 dark:text-slate-600 tracking-tighter">No Active Sample Stream</p>
+                                    <p className="text-sm font-medium text-slate-400/80 italic">Initialize spot-check to verify the conversion artifacts.</p>
+                                </div>
                             </div>
                         )}
                     </div>
 
                     {qaSamples.length > 0 && (
-                        <div className="p-10 bg-slate-900 rounded-[3rem] text-center space-y-6 shadow-2xl">
-                            <div className="h-16 w-16 bg-emerald-500 rounded-full mx-auto flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                                <ShieldAlert className="h-8 w-8 text-white" />
+                        <div className="relative p-1 bg-slate-900 dark:bg-black rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden group">
+                            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-emerald-500/20 to-transparent opacity-50" />
+                            <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-indigo-500 opacity-20 group-hover:opacity-40 blur-2xl transition-opacity duration-1000" />
+                            
+                            <div className="relative bg-slate-900 dark:bg-slate-950 rounded-[3.4rem] p-16 text-center space-y-10 border border-white/5">
+                                <div className="h-24 w-24 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-[2rem] mx-auto flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.3)] rotate-3 hover:rotate-0 transition-transform duration-500">
+                                    <ShieldCheck className="h-12 w-12 text-white" />
+                                </div>
+                                <div className="space-y-4">
+                                    <h3 className="text-4xl font-black text-white font-heading tracking-tighter">Attest & Finalize Governance</h3>
+                                    <p className="text-slate-400 text-base max-w-xl mx-auto font-medium leading-relaxed italic">
+                                        Confirming this action will sign the transformation manifest with your identity, seal the audit trail, and promote these projections to the production-ready Gold zone.
+                                    </p>
+                                </div>
+                                <Button
+                                    size="lg"
+                                    className="bg-white text-slate-900 hover:bg-emerald-50 hover:scale-105 active:scale-95 px-16 h-20 rounded-3xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl transition-all duration-300"
+                                    onClick={logAuditTrail}
+                                >
+                                    <CheckCircle2 className="mr-4 h-6 w-6 text-emerald-500" />
+                                    Sign & Promote to Production
+                                </Button>
+                                <div className="flex justify-center items-center gap-8 pt-4">
+                                    <div className="flex flex-col items-center">
+                                        <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Trust Store</span>
+                                        <span className="text-xs font-bold text-slate-400">SOC2 Type II</span>
+                                    </div>
+                                    <div className="h-8 w-px bg-white/10" />
+                                    <div className="flex flex-col items-center">
+                                        <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Protocol</span>
+                                        <span className="text-xs font-bold text-slate-400">AES-256 GCM</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div className="space-y-2">
-                                <h3 className="text-2xl font-bold text-white font-heading tracking-tight">Finalize Governance Approval</h3>
-                                <p className="text-slate-400 text-sm max-w-md mx-auto">Confirming this step will seal the transformation log and update the metadata catalog for all downstream users.</p>
-                            </div>
-                            <Button
-                                size="lg"
-                                className="bg-white text-slate-900 hover:bg-slate-100 px-12 h-14 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl"
-                                onClick={logAuditTrail}
-                            >
-                                Sealed & Finalized Approval
-                            </Button>
                         </div>
                     )}
                 </div>
             </div>
             {/* Persistent Footer */}
-            <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+            <div className="p-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
                 <StepNavigation onBack={() => setActiveTab('transformations')} showNext={false} showSave={false} />
             </div>
         </div>

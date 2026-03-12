@@ -11,7 +11,7 @@ export const useOmopQA = (stagingTable: string) => {
             const res = await fetch(`/api/omop?action=qa&table=${stagingTable}`);
             if (res.ok) {
                 const data = await res.json();
-                setQaSamples(data.samples);
+                setQaSamples(data.samples || []);
 
                 // Mocking auto-mediator intervention on 1st record for conflict demonstration
                 if (data.samples && data.samples.length > 0 && onConflict) {

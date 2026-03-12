@@ -18,10 +18,10 @@ export function StudyCanvas({
     setActiveWorkflowElement
 }: StudyCanvasProps) {
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div className="space-y-4">
+        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                    <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
+                    <div className={cn("px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-widest",
                         stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
                             stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
                                 stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
@@ -30,10 +30,10 @@ export function StudyCanvas({
                         {config.objectiveTitle}
                     </div>
                 </div>
-                <h2 className="text-4xl font-black text-foreground tracking-tighter">
-                    Research Design <span className="text-muted-foreground/40">Canvas</span>
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
+                    Evidence Design <span className="text-muted-foreground/40 font-medium">Canvas</span>
                 </h2>
-                <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed">
+                <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">
                     {stakeholderMode === 'regulator'
                         ? "Target Trial Emulation (TTE) workflow enabled. Mapping real-world data to a hypothetical trial protocol for causal inference."
                         : stakeholderMode === 'payer'
@@ -44,8 +44,8 @@ export function StudyCanvas({
                 </p>
             </div>
 
-            <div className="pt-2 pb-6">
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-4">E2E Lifecycle Tracking</h2>
+            <div className="pt-2 pb-4 px-4 py-3 rounded-xl glass border border-white/40 shadow-sm">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-3">E2E Lifecycle Tracking</h2>
                 <div className="flex gap-2">
                     <PhaseCard title="Protocol Design" phase="Phase 1" active />
                     <Separator />
@@ -57,7 +57,7 @@ export function StudyCanvas({
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <PicoCard
                     icon={Users}
                     title="Population"
@@ -111,7 +111,7 @@ function PhaseCard({ title, phase, active = false }: { title: string; phase: str
             "flex-1 rounded-xl p-3 text-center border transition-all",
             active ? "bg-indigo-50 border-indigo-200" : "bg-muted/50 border-border opacity-50"
         )}>
-            <div className={cn("text-[8px] font-black uppercase mb-1", active ? "text-indigo-500" : "text-muted-foreground")}>{phase}</div>
+            <div className={cn("text-[8px] font-bold uppercase mb-1", active ? "text-indigo-500" : "text-muted-foreground")}>{phase}</div>
             <div className={cn("text-[10px] md:text-xs font-bold", active ? "text-indigo-700" : "text-foreground")}>{title}</div>
         </div>
     )

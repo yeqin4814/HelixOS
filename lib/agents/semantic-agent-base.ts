@@ -2,93 +2,29 @@ import { generateText, type LanguageModel } from 'ai';
 import { getOntologyContextByDomain } from '../semantic-registry';
 import { logger } from './voltagent-config';
 
-export type PromptStrategy = 'default' | 'qwen';
-
-export interface SemanticSubAgentConfig {
-    name: string;
-    purpose: string;
-    instructions: string;
-    model: LanguageModel;
-    tools?: Record<string, any>;
-    subAgents?: any[];
-    promptStrategy?: PromptStrategy;
-}
-
-export interface AgentResponse {
-    text: string;
-    state?: {
-        iterations: number;
-        actions: string[];
-        terminated?: string;
-    };
-    error?: string;
-}
+import { PromptStrategy, SemanticSubAgentConfig, AgentResponse } from './types';
 
 /**
  * SRP: Separate prompt construction from execution.
  */
+import { DefaultPromptStrategy } from './prompt-strategies/default-strategy';
+import { QwenPromptStrategy } from './prompt-strategies/qwen-strategy';
+import { IPromptStrategy } from './prompt-strategies/types';
+
+/**
+ * SRP: Separate prompt construction from execution.
+ * OCP: Expansion via IPromptStrategy registry.
+ */
 class SemanticPromptBuilder {
+    private static strategies: Record<PromptStrategy, IPromptStrategy> = {
+        'default': new DefaultPromptStrategy(),
+        'qwen': new QwenPromptStrategy()
+    };
+
     static build(config: SemanticSubAgentConfig, request: string, ontology: any): string {
-        const strategy = config.promptStrategy || 'default';
-
-        if (strategy === 'qwen') {
-            return this.buildQwenPrompt(config, request, ontology);
-        }
-
-        return `
-            You are ${config.name}, a specialized semantic sub-agent of the Helix OS.
-            Purpose: ${config.purpose}
-            
-            # Core Instructions
-            ${config.instructions}
-            
-            # Ontology Action Framework (OAF)
-            You are bound by the following semantic substrate. Every decision must align with the definitions here:
-            Objects: ${JSON.stringify(ontology.availableObjects.map((o: any) => ({ type: o.type, name: o.name })))}
-            Actions: ${JSON.stringify(ontology.availableActions.map((a: any) => ({ type: a.type, description: a.description })))}
-            
-            # Operational Constraints
-            - If you lack sufficient context, use the provided tools to discover it.
-            - If a request violates regulatory standards (indicated in your instructions), use compliance tools to audit and flag it.
-            - Provide your final response in a clear, executive format.
-            
-            USER REQUEST: "${request}"
-        `;
-    }
-
-    private static buildQwenPrompt(config: SemanticSubAgentConfig, request: string, ontology: any): string {
-        return `
-# Role
-You are ${config.name}, an expert AI agent powered by Qwen.
-Internal Purpose: ${config.purpose}
-
-# Core Instructions
-${config.instructions}
-
-# Knowledge & Ontology (OAF)
-You have access to the following semantic substrate:
-- Available Entities: ${ontology.availableObjects.map((o: any) => o.name).join(', ')}
-- Bound Actions: ${ontology.availableActions.map((a: any) => a.type).join(', ')}
-
-# Tools
-You can use tools to perform actions or retrieve information. 
-When calling a tool, you should reason first.
-
-# Output Format
-To use a tool, please use the following format:
-Thought: reason why you need the tool
-Action: tool_name
-Action Input: {"param": "value"}
-
-If you have the final answer:
-Thought: reason why you have the final answer
-Final Answer: your detailed response
-
-# Constraint
-You MUST ensure your tool usage adheres to the provided semantic actions.
-
-USER REQUEST: "${request}"
-        `;
+        const key = config.promptStrategy || 'default';
+        const strategy = this.strategies[key] || this.strategies['default'];
+        return strategy.build(config, request, ontology);
     }
 }
 

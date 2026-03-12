@@ -408,17 +408,10 @@ export function PartnershipHub() {
     };
 
     return (
-        <div className="space-y-8 pb-12 animate-in fade-in duration-500 tabular-nums">
-            <div className="flex items-center justify-between mb-2">
-                <div>
-                    <h1 className="text-3xl font-black tracking-tight text-foreground">Data Partnership Hub</h1>
-                    <p className="text-sm text-muted-foreground mt-1">Orchestrate and evaluate the enterprise data ecosystem.</p>
-                </div>
-            </div>
-
+        <div className="space-y-8 pb-12 animate-in fade-in duration-700 tabular-nums">
             {/* Executive Summary Cards */}
             <div className="grid grid-cols-4 gap-6">
-                <div className="p-6 rounded-3xl border border-border bg-card shadow-sm group hover:border-primary/50 transition-colors">
+                <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm group hover:border-primary/50 transition-all hover:shadow-md">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-transform">
                             <Users className="h-5 w-5 text-primary" />
@@ -431,7 +424,7 @@ export function PartnershipHub() {
                     </div>
                 </div>
 
-                <div className="p-6 rounded-3xl border border-border bg-card shadow-sm group hover:border-orange-500/50 transition-colors">
+                <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm group hover:border-orange-500/50 transition-all hover:shadow-md">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="h-10 w-10 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20 group-hover:scale-110 transition-transform">
                             <Target className="h-5 w-5 text-orange-500" />
@@ -444,7 +437,7 @@ export function PartnershipHub() {
                     </div>
                 </div>
 
-                <div className="p-6 rounded-3xl border border-border bg-card shadow-sm group hover:border-blue-500/50 transition-colors">
+                <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm group hover:border-blue-500/50 transition-all hover:shadow-md">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 group-hover:scale-110 transition-transform">
                             <KanbanSquare className="h-5 w-5 text-blue-500" />
@@ -457,7 +450,7 @@ export function PartnershipHub() {
                     </div>
                 </div>
 
-                <div className="p-6 rounded-3xl border border-border bg-card shadow-sm ring-2 ring-red-500/20 group">
+                <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm ring-1 ring-red-500/10 group hover:ring-red-500/30 transition-all">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="h-10 w-10 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20 group-hover:scale-110 transition-transform flex-shrink-0">
                             <ShieldAlert className="h-5 w-5 text-red-500" />
@@ -472,8 +465,8 @@ export function PartnershipHub() {
             </div>
 
             <Tabs defaultValue="board" className="w-full">
-                <div className="flex items-center justify-between border-b border-border mb-8 overflow-x-auto no-scrollbar transition-all">
-                    <TabsList variant="line" className="bg-transparent h-auto p-0 gap-1 justify-start">
+                <div className="flex items-center justify-between border-b border-border/50 mb-8 overflow-x-auto no-scrollbar">
+                    <TabsList variant="line" className="bg-transparent h-auto p-0 gap-8 justify-start">
                         <TabsTrigger
                             value="board"
                             className="relative flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-all hover:text-primary border-transparent data-[state=active]:border-primary data-[state=active]:text-primary bg-transparent data-[state=active]:bg-transparent shadow-none data-[state=active]:shadow-none outline-none focus-visible:ring-2 focus-visible:ring-primary/20 rounded-none"
@@ -519,7 +512,7 @@ export function PartnershipHub() {
                                         key={vendor.id}
                                         layoutId={vendor.id}
                                         onClick={() => setSelectedVendor(vendor)}
-                                        className={`p-6 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-300 cursor-pointer group outline-none focus-visible:ring-2 focus-visible:ring-primary ${selectedVendor.id === vendor.id ? 'border-primary bg-primary/5 shadow-md' : 'border-border bg-card hover:border-primary/30 hover:shadow-sm'}`}
+                                        className={`p-6 rounded-xl border transition-all duration-300 cursor-pointer group outline-none focus-visible:ring-2 focus-visible:ring-primary ${selectedVendor.id === vendor.id ? 'border-primary/50 bg-primary/5 shadow-lg shadow-primary/5 ring-1 ring-primary/20' : 'border-border bg-card glass hover:border-primary/30 hover:shadow-md'}`}
                                         role="button"
                                         tabIndex={0}
                                         onKeyDown={(e) => {
@@ -644,7 +637,7 @@ export function PartnershipHub() {
 
                 {/* TAB 3: Pipeline Funnel (KANBAN) */}
                 <TabsContent value="funnel" className="mt-0">
-                    <div className="bg-card border border-border rounded-3xl p-8 shadow-sm flex flex-col min-h-[700px]">
+                    <div className="bg-card glass border border-border/50 rounded-2xl p-8 shadow-sm flex flex-col min-h-[700px]">
                         <div className="mb-6 border-b border-border pb-6 flex items-center justify-between">
                             <div>
                                 <h3 className="text-2xl font-black tracking-tight text-foreground flex items-center gap-3 text-wrap-balance">
@@ -789,7 +782,7 @@ export function PartnershipHub() {
 
                 {/* TAB 4: Value Metrics */}
                 <TabsContent value="value" className="mt-0">
-                    <div className="bg-card border border-border rounded-3xl p-8 shadow-sm">
+                    <div className="bg-card glass border border-border/50 rounded-2xl p-8 shadow-sm">
                         <div className="mb-8 border-b border-border pb-6 flex items-center justify-between">
                             <div>
                                 <h3 className="text-2xl font-black tracking-tight text-foreground flex items-center gap-3">

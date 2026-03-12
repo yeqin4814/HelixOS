@@ -13,6 +13,12 @@ export function BackgroundWarmer() {
     const isWarmedRef = useRef(false);
 
     useEffect(() => {
+        // 0. Check if heartbeats are disabled (used for E2E testing stability)
+        if (typeof window !== 'undefined' && localStorage.getItem('HELIX_DISABLE_HEARTBEAT') === 'true') {
+            console.log("[Helix-OS] LLM Residency Heartbeat disabled via flag.");
+            return;
+        }
+
         // 1. Immediate Warm-up on session start (initialization)
         if (!isWarmedRef.current) {
             console.log("[Helix-OS] Booting LLM Residency Heartbeat...");

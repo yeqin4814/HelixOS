@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 // UI Components
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
@@ -128,8 +129,8 @@ export default function EvidenceCenterPage() {
             />
 
             <div className="flex-1 flex flex-col relative bg-background">
-                <main className="flex-1 overflow-auto p-8 lg:p-12">
-                    <div className="max-w-6xl mx-auto h-full">
+                <main className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
+                    <div className="max-w-full mx-auto h-full space-y-6">
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
                                 <StudyCanvas
@@ -151,6 +152,8 @@ export default function EvidenceCenterPage() {
                                     queryError={queryError}
                                     statsResult={statsResult}
                                     onReconcile={handleReconcile}
+                                    stakeholderMode={stakeholderMode}
+                                    config={config}
                                 />
                             )}
 
@@ -159,18 +162,34 @@ export default function EvidenceCenterPage() {
                                     key="templates"
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="space-y-8"
+                                    className="space-y-6"
                                 >
-                                    <div className="space-y-2">
-                                        <h2 className="text-4xl font-black text-foreground tracking-tighter leading-none">Protocol & Template Library</h2>
-                                        <p className="text-muted-foreground">Accelerate study design with regulatory-grade SAP and Publication templates.</p>
-                                    </div>
-                                    <section className="space-y-4">
-                                        <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Statistical Analysis Plans (SAP)</h2>
+                                    <section className="space-y-6">
+                                        <div className="space-y-4">
+                                            <div className="flex items-center gap-2">
+                                                <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
+                                                    stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
+                                                        stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
+                                                            stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
+                                                                "bg-muted text-muted-foreground border border-border"
+                                                )}>
+                                                    {config.objectiveTitle}
+                                                </div>
+                                            </div>
+                                            <h2 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
+                                                Protocol <span className="text-muted-foreground/40 font-medium">Library</span>
+                                            </h2>
+                                            <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">Standardized protocol templates and statistical analysis plan frameworks aligned with global regulatory standards.</p>
+                                        </div>
+                                        <div className="flex items-center justify-between pt-4">
+                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 italic">Statistical Analysis Plans (SAP)</h3>
+                                        </div>
                                         <TemplateGallery type="sap" onSelect={(id) => console.log("Selected SAP:", id)} />
                                     </section>
-                                    <section className="space-y-4">
-                                        <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Publication Output Templates</h2>
+                                    <section className="space-y-6">
+                                        <div className="flex items-center justify-between mb-4">
+                                            <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 italic">Publication Output Templates</h2>
+                                        </div>
                                         <TemplateGallery type="publication" onSelect={(id) => console.log("Selected Pub:", id)} />
                                     </section>
                                 </motion.div>
@@ -178,17 +197,21 @@ export default function EvidenceCenterPage() {
 
                             {activeTab === "gaps" && (
                                 <motion.div key="gaps" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
-                                    <GapHub />
+                                    <GapHub stakeholderMode={stakeholderMode} config={config} />
                                 </motion.div>
                             )}
 
                             {activeTab === "causal" && (
                                 <motion.div key="causal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
-                                    <CausalInferenceEngine onGenerateReport={() => {
-                                        const draft = generateCSRDraft("EVD-001", "Daratumumab Comparative Effectiveness", { hr: 0.72, pValue: "< 0.001" })
-                                        setCsrDraft(draft)
-                                        setActiveTab("reporting")
-                                    }} />
+                                    <CausalInferenceEngine 
+                                        onGenerateReport={() => {
+                                            const draft = generateCSRDraft("EVD-001", "Daratumumab Comparative Effectiveness", { hr: 0.72, pValue: "< 0.001" })
+                                            setCsrDraft(draft)
+                                            setActiveTab("reporting")
+                                        }} 
+                                        stakeholderMode={stakeholderMode}
+                                        config={config}
+                                    />
                                 </motion.div>
                             )}
 
@@ -198,6 +221,8 @@ export default function EvidenceCenterPage() {
                                         <ReportingHub
                                             report={csrDraft || generateCSRDraft("EVD-001", "Daratumumab Study", { hr: 0.72, pValue: "< 0.001" })}
                                             onDownload={() => alert("Regulatory Package Compiled Successfully.")}
+                                            stakeholderMode={stakeholderMode}
+                                            config={config}
                                         />
                                     </div>
                                 </motion.div>

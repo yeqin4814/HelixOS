@@ -3,6 +3,7 @@ import { Layers, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { StakeholderType } from "@/lib/evidence-center/types";
 
 interface Gap {
     title: string;
@@ -17,7 +18,15 @@ const MOCK_GAPS: Gap[] = [
     { title: "Missing Comorbidity Baseline", severity: "High", domain: "Clinical", impact: "Prevents PSM balance on cardiovascular risk." }
 ];
 
-export function GapHub() {
+interface GapHubProps {
+    stakeholderMode?: StakeholderType
+    config?: any
+}
+
+export function GapHub({
+    stakeholderMode = 'general',
+    config = { objectiveTitle: 'General Research' }
+}: GapHubProps) {
     const [isRemediating, setIsRemediating] = React.useState(false);
     const [remediated, setRemediated] = React.useState(false);
 
@@ -30,18 +39,30 @@ export function GapHub() {
     };
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div className="space-y-2">
-                <h1 className="text-3xl font-black tracking-tight text-foreground">Evidence <span className="text-amber-500">Gap Hub</span></h1>
-                <p className="text-muted-foreground text-sm italic">Autonomous identification of data scarcity and population under-representation across prioritized RWE objectives.</p>
+        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                    <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
+                        stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
+                            stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
+                                stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
+                                    "bg-muted text-muted-foreground border border-border"
+                    )}>
+                        {config.objectiveTitle}
+                    </div>
+                </div>
+                <h2 className="text-3xl font-black text-foreground tracking-tighter leading-none">
+                    Evidence <span className="text-muted-foreground/40">Gap Hub</span>
+                </h2>
+                <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">Autonomous identification of data scarcity and population under-representation across prioritized RWE objectives.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="md:col-span-2 space-y-6">
-                    <div className="p-1 rounded-2xl bg-muted/50/50 flex gap-1">
-                        <button className="flex-1 py-1.5 px-3 rounded-xl bg-card text-[10px] font-black uppercase tracking-widest text-foreground shadow-sm border border-border">Systemic Gaps</button>
-                        <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground">Population Bias</button>
-                        <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground">Missing Biomarkers</button>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="md:col-span-2 space-y-4">
+                    <div className="p-1 rounded-2xl glass border border-white/20 flex gap-1 shadow-sm">
+                        <button className="flex-1 py-1.5 px-3 rounded-xl bg-white text-[10px] font-black uppercase tracking-widest text-foreground shadow-sm border border-border">Systemic Gaps</button>
+                        <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">Population Bias</button>
+                        <button className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">Missing Biomarkers</button>
                     </div>
 
                     <div className="space-y-3">
@@ -66,11 +87,14 @@ export function GapHub() {
                     </div>
                 </div>
 
-                <div className="space-y-6">
-                    <div className="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-4 shadow-sm">
+                <div className="space-y-4">
+                    <div className="p-4 rounded-xl glass border border-amber-500/20 space-y-3 shadow-xl relative overflow-hidden">
+                        <div className="absolute top-0 right-0 p-4 opacity-5">
+                            <Layers className="h-12 w-12 text-amber-500" />
+                        </div>
                         <h3 className="text-[10px] font-black uppercase tracking-widest text-amber-500/80">Gap Intensity Map</h3>
-                        <div className="h-40 bg-zinc-950/40 rounded-xl border border-border/50 flex flex-col items-center justify-center gap-3 p-4 backdrop-blur-sm">
-                            <div className="w-full flex justify-between items-center text-[10px] font-black text-amber-500/90 uppercase tracking-tighter">
+                        <div className="h-40 bg-white/40 rounded-xl border border-border/50 flex flex-col items-center justify-center gap-3 p-4 backdrop-blur-sm">
+                            <div className="w-full flex justify-between items-center text-[10px] font-black text-amber-600 uppercase tracking-tighter">
                                 <span>Data Reliability</span>
                                 <span>{remediated ? 95 : 82}%</span>
                             </div>
@@ -81,7 +105,8 @@ export function GapHub() {
                                     className="h-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.4)]"
                                 />
                             </div>
-                            <div className="w-full flex justify-between items-center text-[10px] font-black text-amber-500/90 uppercase tracking-tighter mt-2">
+                            <div className="w-full h-px bg-amber-500/10" />
+                            <div className="w-full flex justify-between items-center text-[10px] font-black text-amber-600 uppercase tracking-tighter">
                                 <span>Pop representation</span>
                                 <span>{remediated ? 88 : 68}%</span>
                             </div>
@@ -98,7 +123,7 @@ export function GapHub() {
                         </p>
                     </div>
 
-                    <div className="p-6 rounded-2xl bg-card border border-border text-foreground space-y-4 shadow-xl relative overflow-hidden group/remed">
+                    <div className="p-4 rounded-xl glass border border-primary/20 text-foreground space-y-3 shadow-2xl relative overflow-hidden group/remed">
                         <div className="absolute inset-x-0 bottom-0 h-1 bg-primary/20" />
                         <div className="flex items-center gap-2">
                             <ShieldCheck className="h-4 w-4 text-primary" />

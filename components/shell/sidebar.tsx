@@ -44,7 +44,7 @@ export function Sidebar() {
         <aside className={cn(
             "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-300 ease-in-out",
             "backdrop-blur-xl shadow-2xl overflow-hidden",
-            isCollapsed ? "w-16" : "w-64",
+            isCollapsed ? "w-16" : "w-56",
             isMobile && isCollapsed && "-translate-x-full",
             // Premium Theme-aware backgrounds
             theme === "dark"

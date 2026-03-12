@@ -4,10 +4,11 @@ import React, { useState } from 'react';
 import { MOCK_STENCILS, Stencil, FunctionalZone } from "@/lib/insights-data";
 import { MOCK_RESULTS } from "@/lib/insights-results";
 import { InsightsAgentPanel } from "@/components/domain/insights/insights-agent-panel";
-import { BrainCircuit, Activity, Globe, Scale } from "lucide-react";
+import { BrainCircuit, Activity, Globe, Scale, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { InsightsHero, ZoneCanvas, StencilExplorer, RecentDecisions } from "@/components/domain/insights/page-components";
+import { PageHeader } from "@/components/ui/page-header";
+import { ZoneCanvas, StencilExplorer, RecentDecisions } from "@/components/domain/insights/page-components";
 
 const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; description: string }[] = [
     {
@@ -77,9 +78,13 @@ export default function InsightsPage() {
     return (
         <div className="flex h-full bg-background overflow-hidden">
             {/* Main Canvas Area */}
-            <div className="flex-1 overflow-auto">
-                <div className="max-w-6xl mx-auto p-8 space-y-12">
-                    <InsightsHero />
+            <div className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
+                <div className="max-w-full mx-auto space-y-12">
+                    <PageHeader 
+                        title="Insights Center" 
+                        description="Democratize RWD Intelligence through pre-validated analytical stencils. Bridge the gap between raw data and commercial outcomes."
+                        icon={Sparkles}
+                    />
                     <ZoneCanvas
                         zones={ZONES}
                         activeZone={activeZone}

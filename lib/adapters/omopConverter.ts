@@ -271,8 +271,10 @@ export class OmopConverterAdapter {
 
         const transformations = {
             agent_mapping: JSON.stringify(mappingJson, null, 2),
-
-            condition_occurrence: `
+            transforms: [
+                {
+                    target_table: 'condition_occurrence',
+                    sql_logic: `
 -- OMOP CDM v5.4.0 condition_occurrence table generation from ${tableName}
 -- PyOMOP Agentic JSON Mapping Applied
 INSERT INTO gold_cdm.condition_occurrence
@@ -298,9 +300,11 @@ INNER JOIN gold_cdm.person p ON s.${mappingJson.person_source_value} = p.person_
 INNER JOIN metadata.concept_rationale cr ON s.${mappingJson.condition_source_value} = cr.source_code
 INNER JOIN gold_cdm.visit_occurrence v ON s.${mappingJson.visit_source_value} = v.visit_source_value
 WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Condition';
-            `.trim(),
-
-            measurement: `
+                    `.trim()
+                },
+                {
+                    target_table: 'measurement',
+                    sql_logic: `
 -- OMOP CDM v5.4.0 measurement table generation from ${tableName}
 -- PyOMOP Agentic JSON Mapping Applied
 INSERT INTO gold_cdm.measurement
@@ -330,9 +334,11 @@ INNER JOIN gold_cdm.person p ON s.${mappingJson.person_source_value} = p.person_
 INNER JOIN metadata.concept_rationale cr ON s.${mappingJson.measurement_source_value} = cr.source_code
 INNER JOIN gold_cdm.visit_occurrence v ON s.${mappingJson.visit_source_value} = v.visit_source_value
 WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
-            `.trim(),
-
-            drug_era: `
+                    `.trim()
+                },
+                {
+                    target_table: 'drug_era',
+                    sql_logic: `
 -- Microsoft Fabric: OMOP Drug Exposure Era Sample Notebook execution (PySpark -> SQL fallback)
 -- Simulates the drug_era grouping pipeline
 WITH cteDrugTarget AS (
@@ -364,7 +370,9 @@ SELECT
 FROM cteDrugTarget t
 JOIN cteEndDates e ON t.person_id = e.person_id AND t.drug_concept_id = e.drug_concept_id AND e.end_date >= t.drug_exposure_start_date
 GROUP BY t.person_id, t.drug_concept_id;
-            `.trim()
+                    `.trim()
+                }
+            ]
         };
 
         return transformations;

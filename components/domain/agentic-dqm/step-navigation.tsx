@@ -25,23 +25,34 @@ export const StepNavigation = ({
     showNext = true,
     showSave = true
 }: StepNavigationProps) => (
-    <div className="flex items-center justify-between w-full">
+    <div className="flex items-center justify-between w-full max-w-7xl mx-auto">
         <div>
             {showBack && onBack && (
-                <Button variant="outline" onClick={onBack}>
-                    <ArrowLeft className="mr-2 h-4 w-4" /> {backLabel}
+                <Button 
+                    variant="outline" 
+                    onClick={onBack}
+                    className="border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-black uppercase tracking-widest px-8 h-12 rounded-[20px] hover:bg-slate-50 dark:hover:bg-slate-900 transition-all"
+                >
+                    <ArrowLeft className="mr-3 h-4 w-4" /> {backLabel}
                 </Button>
             )}
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-4">
             {showSave && onSave && (
-                <Button variant="ghost" onClick={onSave} className="text-slate-500">
-                    <Save className="mr-2 h-4 w-4" /> Save Progress
+                <Button 
+                    variant="ghost" 
+                    onClick={onSave} 
+                    className="text-slate-400 hover:text-slate-900 dark:hover:text-white font-black uppercase tracking-widest px-6 h-12 rounded-[20px] transition-all"
+                >
+                    <Save className="mr-3 h-4 w-4" /> Save Progress
                 </Button>
             )}
             {showNext && onNext && (
-                <Button onClick={onNext} className="bg-indigo-600 hover:bg-indigo-700 shadow-sm px-6">
-                    {nextLabel} <ArrowRight className="ml-2 h-4 w-4" />
+                <Button 
+                    onClick={onNext} 
+                    className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 font-black uppercase tracking-widest px-10 h-12 rounded-[20px] shadow-2xl hover:-translate-y-1 transition-all"
+                >
+                    {nextLabel} <ArrowRight className="ml-3 h-4 w-4" />
                 </Button>
             )}
         </div>

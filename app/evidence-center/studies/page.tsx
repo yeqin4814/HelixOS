@@ -26,6 +26,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
+import { PageHeader } from "@/components/ui/page-header"
 
 interface Study {
     id: string
@@ -327,21 +328,20 @@ export default function StudiesPage() {
     }
 
     return (
-        <div className="p-8">
-            <div className="max-w-6xl mx-auto space-y-6">
+        <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
+            <div className="w-full space-y-6">
                 {/* Header */}
-                <div className="flex items-center justify-between">
-                    <div>
-                        <h1 className="text-2xl font-bold text-foreground">Studies</h1>
-                        <p className="text-sm text-muted-foreground">Manage your RWE study protocols and analyses</p>
-                    </div>
+                <PageHeader
+                    title="Studies"
+                    description="Manage your RWE study protocols and analyses"
+                >
                     <Link href="/evidence-center/studies/new">
                         <Button className="gap-2">
                             <Plus className="h-4 w-4" />
                             New Study
                         </Button>
                     </Link>
-                </div>
+                </PageHeader>
 
                 {/* Filters */}
                 <div className="flex items-center gap-4">

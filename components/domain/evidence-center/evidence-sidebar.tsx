@@ -10,7 +10,8 @@ import {
     FileCheck,
     Rocket,
     Repeat,
-    Activity
+    Activity,
+    Terminal
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -31,12 +32,12 @@ export function EvidenceSidebar({
     onSwitchFocus
 }: EvidenceSidebarProps) {
     return (
-        <div className="w-64 border-r border-border bg-card flex flex-col shadow-sm h-full overflow-y-auto">
-            <div className="p-6 space-y-8">
+        <div className="w-52 border-r border-border bg-card flex flex-col shadow-sm h-full overflow-y-auto">
+            <div className="px-3 py-4 space-y-6">
                 <div className="space-y-2">
                     <div className="flex items-center gap-2">
                         <Rocket className="h-3.5 w-3.5 text-indigo-600" />
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                        <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                             {stakeholderConfig.label} Focus
                         </h2>
                         <Button
@@ -102,14 +103,15 @@ export function EvidenceSidebar({
                         id="reporting"
                         activeId={activeTab}
                         onClick={() => setActiveTab("reporting")}
-                        icon={FileCheck}
+                        icon={Terminal}
                         label="Reporting Terminal"
+                        color="violet"
                         testId="tab-reporting"
                     />
                 </nav>
 
                 <div className="space-y-4 pt-4 border-t border-border">
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Collaborating Agents</h3>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Collaborating Agents</h3>
                     <div className="space-y-2">
                         {(stakeholderConfig?.type === 'regulator'
                             ? [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Biostatistics" }]
@@ -121,10 +123,10 @@ export function EvidenceSidebar({
                 </div>
 
                 <div className="space-y-4 pt-4 border-t border-border">
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Live Pool</h3>
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Live Pool</h3>
                     <div className="p-3 rounded-xl bg-muted/50 border border-border space-y-1">
-                        <div className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Total N-Count</div>
-                        <div className="text-lg font-black text-foreground tracking-tighter">35,502</div>
+                        <div className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">Total N-Count</div>
+                        <div className="text-lg font-bold text-foreground tracking-tighter">35,502</div>
                         <div className="flex items-center gap-1">
                             <Activity className="h-2 w-2 text-emerald-500" />
                             <span className="text-[7px] font-bold text-emerald-600 uppercase">Streaming Certified</span>
@@ -143,7 +145,7 @@ function TabLink({ id, activeId, onClick, icon: Icon, label, color = "indigo", t
     onClick: () => void,
     icon: any,
     label: string,
-    color?: "indigo" | "amber" | "emerald",
+    color?: "indigo" | "amber" | "emerald" | "violet",
     testId?: string
 }) {
     const isActive = id === activeId
@@ -151,6 +153,7 @@ function TabLink({ id, activeId, onClick, icon: Icon, label, color = "indigo", t
         indigo: isActive ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20" : "text-muted-foreground hover:text-indigo-600 hover:bg-muted",
         amber: isActive ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20" : "text-muted-foreground hover:text-amber-600 hover:bg-muted",
         emerald: isActive ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" : "text-muted-foreground hover:text-emerald-600 hover:bg-muted",
+        violet: isActive ? "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20" : "text-muted-foreground hover:text-violet-600 hover:bg-muted",
     }
 
     return (

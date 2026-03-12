@@ -92,31 +92,18 @@ export default function HomePage() {
     if (isAdmin || isOperationsLead || isCDO) return null
 
     return (
-        <div className="p-8 max-w-[1600px] mx-auto">
+        <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-10 max-w-full mx-auto">
             <motion.div
                 variants={container}
                 initial="hidden"
                 animate="show"
-                className="space-y-10"
+                className="space-y-6"
             >
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-[#006A9E] mb-2 px-1">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
-                            </span>
-                            Workspace Active
-                        </div>
-                        <h1 className="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-4">
-                            My Home <span className="text-slate-300 dark:text-slate-700 font-light">/</span> Dashboard
-                        </h1>
-                        <p className="text-slate-500 font-medium max-w-2xl">
-                            Welcome back. Access your datasets, monitor your evidence generation, and manage your data contracts.
-                        </p>
-                    </div>
-
+                <PageHeader
+                    title="My Home / Dashboard"
+                    description="Welcome back. Access your datasets, monitor your evidence generation, and manage your data contracts."
+                >
                     <div className="flex items-center gap-3">
                         <div className="glass px-4 py-2 rounded-xl flex items-center gap-3 border border-border/50">
                             <Clock className="h-4 w-4 text-[#006A9E]" />
@@ -129,25 +116,25 @@ export default function HomePage() {
                             Start New Request
                         </Button>
                     </div>
-                </div>
+                </PageHeader>
 
-                <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 xl:grid-cols-4 gap-3">
                     {/* Activity Feed / Key Stats */}
-                    <div className="xl:col-span-2 space-y-8">
+                    <div className="xl:col-span-3 space-y-4">
                         {/* Quick Access Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             {[
                                 { label: "Active Jobs", value: "12", icon: Zap, color: "text-amber-500 bg-amber-500/10" },
                                 { label: "Datasets", value: "156", icon: Database, color: "text-sky-500 bg-sky-500/10" },
                                 { label: "Pending ACLs", value: "3", icon: ShieldCheck, color: "text-emerald-500 bg-emerald-500/10" },
                                 { label: "ROI Saved", value: "$4.2M", icon: BarChart3, color: "text-indigo-500 bg-indigo-500/10" },
                             ].map((stat, i) => (
-                                <motion.div key={i} variants={item} className="p-5 rounded-2xl glass border border-border/50 hover:shadow-xl hover:shadow-primary/5 transition-all">
-                                    <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center mb-4 border border-border/50 shadow-sm", stat.color)}>
-                                        <stat.icon className="h-5 w-5" />
+                                <motion.div key={i} variants={item} className="p-4 rounded-xl glass border border-border/50 hover:shadow-xl hover:shadow-primary/5 transition-all">
+                                    <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center mb-3 border border-border/50 shadow-sm", stat.color)}>
+                                        <stat.icon className="h-4 w-4" />
                                     </div>
-                                    <div className="text-2xl font-black tabular-nums">{stat.value}</div>
-                                    <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">{stat.label}</div>
+                                    <div className="text-xl font-black tabular-nums">{stat.value}</div>
+                                    <div className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-0.5">{stat.label}</div>
                                 </motion.div>
                             ))}
                         </div>
@@ -158,19 +145,19 @@ export default function HomePage() {
                                 <History className="h-3 w-3" />
                                 Recent Workflows
                             </h2>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <ProjectCard
                                     title="Oncology Evidence Gap"
                                     type="Evidence Analysis"
-                                    description="Automated gap analysis for solid tumor therapies in EU5 markets."
+                                    description="Automated gap analysis."
                                     icon={Microscope}
                                     active
-                                    tags={["R&D", "Priority"]}
+                                    tags={["R&D"]}
                                 />
                                 <ProjectCard
                                     title="Region X Targeting"
                                     type="Analytics"
-                                    description="HCP segmentations for Q1 launch preparation."
+                                    description="HCP segmentations."
                                     icon={Users}
                                     completed
                                     tags={["Sales"]}
@@ -180,7 +167,7 @@ export default function HomePage() {
                     </div>
 
                     {/* Right Column: Information Pane */}
-                    <div className="space-y-8">
+                    <div className="space-y-6">
                         {/* Governance Feed */}
                         <motion.section variants={item} className="glass rounded-3xl p-6 border border-border/50 flex flex-col h-full bg-white dark:bg-slate-950/20">
                             <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2 mb-6">
@@ -231,22 +218,22 @@ export default function HomePage() {
                 </div>
 
                 {/* Secondary Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     {/* Initiatives */}
                     <motion.section variants={item} className="space-y-4">
                         <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
                             <Star className="h-3 w-3" />
                             Governance Initiatives
                         </h2>
-                        <div className="grid gap-3">
+                        <div className="grid gap-2">
                             {[
                                 { title: "Quality Leap 2026", sub: "Focus: Data Accuracy, Standards", color: "text-[#006A9E] bg-[#006A9E]/5" },
                                 { title: "Privacy First", sub: "Focus: Compliance, GDPR, SOC2", color: "text-emerald-500 bg-emerald-500/5" },
                                 { title: "Interoperability Sprint", sub: "Focus: System & Cloud Integration", color: "text-indigo-500 bg-indigo-500/5" },
                             ].map((init, i) => (
-                                <div key={i} className="flex items-center gap-4 p-4 rounded-xl glass border border-border/50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
-                                    <div className={cn("h-10 w-10 flex-shrink-0 rounded-lg flex items-center justify-center", init.color)}>
-                                        <ShieldCheck className="h-5 w-5" />
+                                <div key={i} className="flex items-center gap-3 p-3 rounded-lg glass border border-border/50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
+                                    <div className={cn("h-8 w-8 flex-shrink-0 rounded-lg flex items-center justify-center", init.color)}>
+                                        <ShieldCheck className="h-4 w-4" />
                                     </div>
                                     <div className="flex-1">
                                         <h3 className="text-sm font-bold text-foreground group-hover:text-[#006A9E] transition-colors">{init.title}</h3>
@@ -264,7 +251,7 @@ export default function HomePage() {
                             <LayoutGrid className="h-3 w-3" />
                             Global Tools
                         </h2>
-                        <div className="grid gap-4">
+                        <div className="grid gap-2">
                             <ToolCard
                                 name="Snowflake"
                                 icon={Snowflake}
@@ -294,7 +281,7 @@ export default function HomePage() {
 function ProjectCard({ title, type, description, icon: Icon, active, completed, tags }: any) {
     return (
         <div className={cn(
-            "group relative p-4 rounded-xl glass border border-border/50 hover:border-[#006A9E]/30 transition-all cursor-pointer flex flex-col gap-3",
+            "group relative p-3 rounded-lg glass border border-border/50 hover:border-[#006A9E]/30 transition-all cursor-pointer flex flex-col gap-2",
             active && "border-l-4 border-l-[#006A9E] shadow-lg shadow-[#006A9E]/5",
             completed && "opacity-80 grayscale-[0.5] hover:opacity-100 hover:grayscale-0"
         )}>
@@ -339,7 +326,7 @@ function ProjectCard({ title, type, description, icon: Icon, active, completed, 
 
 function ToolCard({ name, icon: Icon, description, color }: any) {
     return (
-        <div className="flex items-center gap-4 p-4 rounded-xl glass border border-border/50 hover:-translate-y-0.5 transition-all cursor-pointer group hover:shadow-lg hover:shadow-[#006A9E]/5 overflow-hidden relative">
+        <div className="flex items-center gap-3 p-3 rounded-lg glass border border-border/50 hover:-translate-y-0.5 transition-all cursor-pointer group hover:shadow-lg hover:shadow-[#006A9E]/5 overflow-hidden relative">
             <div className="absolute top-0 right-0 p-2 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Icon className="h-12 w-12" />
             </div>

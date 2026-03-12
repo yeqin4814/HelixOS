@@ -21,13 +21,21 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
 import { CSRDraft, ReportSection } from "@/lib/agents/reporting-agent"
+import { StakeholderType } from "@/lib/evidence-center/types"
 
 interface ReportingHubProps {
     report: CSRDraft
     onDownload: () => void
+    stakeholderMode?: StakeholderType
+    config?: any
 }
 
-export function ReportingHub({ report, onDownload }: ReportingHubProps) {
+export function ReportingHub({ 
+    report, 
+    onDownload,
+    stakeholderMode = 'general',
+    config = { objectiveTitle: 'General Research' }
+}: ReportingHubProps) {
     const [activeSection, setActiveSection] = useState<string>(report.sections[0].id)
     const [isExporting, setIsExporting] = useState(false)
 
@@ -39,13 +47,14 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
     }
 
     return (
-        <div className="flex h-full bg-[#05081a] overflow-hidden rounded-[2rem] border border-white/5 shadow-2xl relative">
-            {/* Terminal Scanline Effect Overlay */}
-            <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.02),rgba(0,255,0,0.01),rgba(0,0,255,0.02))] z-[100] bg-[length:100%_2px,3px_100%]" />
+        <div className="flex h-full bg-slate-50 overflow-hidden rounded-2xl border border-border/50 shadow-2xl relative">
+            {/* Subtle Texture Overlay */}
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-30 z-0" />
+            
             {/* Sidebar: Navigation & Checklist */}
-            <div className="w-80 border-r border-border bg-muted/20 flex flex-col p-6 space-y-8 overflow-y-auto">
-                <div className="space-y-4">
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Report Architecture</h3>
+            <div className="w-56 border-r border-border bg-muted/20 flex flex-col p-4 space-y-5 overflow-y-auto relative z-10">
+                <div className="space-y-3">
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-indigo-600">Report Architecture</h3>
                     <div className="space-y-2">
                         {report.sections.map((section) => (
                             <button
@@ -54,8 +63,8 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                                 className={cn(
                                     "w-full flex items-center justify-between p-3 rounded-xl transition-all text-left group",
                                     activeSection === section.id
-                                        ? "bg-indigo-500/20 border border-indigo-500/40 text-white shadow-[0_0_15px_rgba(99,102,241,0.1)]"
-                                        : "hover:bg-white/5 text-slate-400"
+                                        ? "bg-indigo-50 border border-indigo-200 text-indigo-700 shadow-sm"
+                                        : "hover:bg-indigo-50/50 text-slate-500"
                                 )}
                             >
                                 <span className="text-[11px] font-black truncate pr-2 uppercase tracking-tight">{section.title}</span>
@@ -73,9 +82,9 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                     </div>
                 </div>
 
-                <div className="space-y-6 pt-6 border-t border-border">
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Submission Package</h3>
-                    <div className="space-y-4">
+                <div className="space-y-5 pt-5 border-t border-border">
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Submission Package</h3>
+                    <div className="space-y-3">
                         <ChecklistItem label="TARGET 2025 Checklist" status="complete" />
                         <ChecklistItem label="Reconciliation Certificate" status="complete" />
                         <ChecklistItem label="Audit Log Hash (SHA-256)" status="complete" />
@@ -85,16 +94,16 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                 </div>
 
                 <div className="mt-auto pt-6">
-                    <div className="p-4 rounded-2xl bg-indigo-500/5 border border-indigo-500/20 space-y-3">
-                        <div className="flex items-center justify-between font-black text-[10px] uppercase text-indigo-400">
+                    <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-100 space-y-2">
+                        <div className="flex items-center justify-between font-black text-[10px] uppercase text-indigo-600">
                             <span>Regulatory Score</span>
                             <span>{report.complianceScore}%</span>
                         </div>
-                        <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                        <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
                             <motion.div
                                 initial={{ width: 0 }}
                                 animate={{ width: `${report.complianceScore}%` }}
-                                className="h-full bg-indigo-500"
+                                className="h-full bg-indigo-600"
                             />
                         </div>
                         <p className="text-[9px] text-muted-foreground leading-relaxed italic">
@@ -105,23 +114,23 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
             </div>
 
             {/* Main Content: Writer View */}
-            <div className="flex-1 flex flex-col min-w-0 bg-[#020617]">
+            <div className="flex-1 flex flex-col min-w-0 bg-white z-10 shadow-[-20px_0_40px_rgba(0,0,0,0.02)]">
                 {/* Fixed Toolbar */}
-                <div className="h-14 border-b border-border/50 flex items-center justify-between px-8 bg-muted/30 backdrop-blur-md sticky top-0 z-10">
+                <div className="h-12 border-b border-border/50 flex items-center justify-between px-6 bg-white/80 backdrop-blur-md sticky top-0 z-10">
                     <div className="flex items-center gap-4">
                         <div className="flex items-center gap-2">
-                            <FileCheck className="h-4 w-4 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.3)]" />
-                            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-white drop-shadow-md">CSR Drafting Terminal</span>
+                            <FileCheck className="h-4 w-4 text-emerald-600" />
+                            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">CSR Drafting Terminal</span>
                         </div>
-                        <div className="h-4 w-px bg-white/10" />
-                        <span className="text-[10px] font-mono text-slate-400 font-bold tracking-tight">FORMAT: FDA-ICH-E3 v.2025</span>
+                        <div className="h-4 w-px bg-border/50" />
+                        <span className="text-[10px] font-mono text-muted-foreground font-bold tracking-tight">FORMAT: FDA-ICH-E3 v.2025</span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-white hover:bg-white/5">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-slate-100">
                             <Printer className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-white hover:bg-white/5">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-slate-100">
                             <Share2 className="h-4 w-4" />
                         </Button>
                         <Button
@@ -136,14 +145,23 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                 </div>
 
                 {/* Report Canvas */}
-                <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
-                    <div className="max-w-3xl mx-auto space-y-12 pb-24">
+                <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+                    <div className="max-w-3xl mx-auto space-y-8 pb-16">
                         {/* Title Section */}
                         <div className="space-y-6">
-                            <div className="h-1 w-20 bg-indigo-500 rounded-full" />
-                            <h2 className="text-4xl font-black text-white tracking-tighter leading-tight drop-shadow-sm">
+                            <div className="flex items-center gap-2">
+                                <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
+                                    stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
+                                        stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
+                                            stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
+                                                "bg-muted text-muted-foreground border border-border"
+                                )}>
+                                    {config.objectiveTitle}
+                                </div>
+                            </div>
+                            <h2 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
                                 Clinical Study Report: <br />
-                                <span className="text-slate-400">{report.studyTitle}</span>
+                                <span className="text-muted-foreground/60 font-medium">{report.studyTitle}</span>
                             </h2>
                             <div className="flex flex-wrap gap-4 pt-4">
                                 <MetaBadge label="Protocol" value="V1.4.2" />
@@ -157,13 +175,13 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                         </div>
 
                         {/* Abstract */}
-                        <div className="p-10 rounded-[2.5rem] bg-indigo-500/5 border border-indigo-500/10 leading-relaxed italic text-slate-300 text-xl font-medium shadow-inner relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500/30" />
+                        <div className="p-10 rounded-[2.5rem] bg-indigo-50/50 border border-indigo-100 leading-relaxed italic text-slate-600 text-xl font-medium shadow-inner relative overflow-hidden">
+                            <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-600/10" />
                             "{report.abstract}"
                         </div>
 
                         {/* Sections */}
-                        <div className="space-y-16">
+                        <div className="space-y-10">
                             {report.sections.map((section) => (
                                 <motion.div
                                     key={section.id}
@@ -176,25 +194,25 @@ export function ReportingHub({ report, onDownload }: ReportingHubProps) {
                                     )}
                                 >
                                     <div className="flex items-center justify-between">
-                                        <h4 className="text-xl font-black text-white tracking-tight">{section.title}</h4>
+                                        <h4 className="text-xl font-bold text-foreground tracking-tight uppercase">{section.title}</h4>
                                         <div className="flex gap-2">
                                             {section.citations.map((cite) => (
-                                                <span key={cite} className="text-[10px] font-mono bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded-full flex items-center gap-1 border border-indigo-500/20">
+                                                <span key={cite} className="text-[10px] font-mono bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full flex items-center gap-1 border border-indigo-100">
                                                     <ShieldCheck className="h-2.5 w-2.5" />
                                                     {cite}
                                                 </span>
                                             ))}
                                         </div>
                                     </div>
-                                    <p className="text-lg text-slate-200 font-medium leading-[1.8] tracking-tight text-justify drop-shadow-sm selection:bg-indigo-500/30">
+                                    <p className="text-lg text-slate-700 font-medium leading-[1.8] tracking-tight text-justify selection:bg-indigo-500/10">
                                         {section.content}
                                     </p>
                                     <div className="flex items-center gap-4 pt-4">
-                                        <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-400 transition-colors">
+                                        <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-600 transition-colors">
                                             <MessageSquare className="h-3 w-3" />
                                             Annotate
                                         </button>
-                                        <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-400 transition-colors">
+                                        <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-600 transition-colors">
                                             <Search className="h-3 w-3" />
                                             Verify Citation
                                         </button>
@@ -214,13 +232,13 @@ function ChecklistItem({ label, status }: { label: string; status: "complete" | 
         <div className="flex items-center gap-3 group cursor-help">
             <div className={cn(
                 "h-5 w-5 rounded-lg flex items-center justify-center transition-all",
-                status === "complete" ? "bg-emerald-500/10 text-emerald-500" : "bg-muted text-muted-foreground group-hover:bg-amber-500/10 group-hover:text-amber-500"
+                status === "complete" ? "bg-emerald-500/10 text-emerald-600" : "bg-slate-100 text-slate-400 group-hover:bg-amber-500/10 group-hover:text-amber-600"
             )}>
                 {status === "complete" ? <CheckCircle2 className="h-3 w-3" /> : <AlertCircle className="h-3 w-3" />}
             </div>
             <span className={cn(
                 "text-[10px] font-bold tracking-tight",
-                status === "complete" ? "text-muted-foreground/70" : "text-muted-foreground group-hover:text-amber-500"
+                status === "complete" ? "text-slate-500/70" : "text-slate-500 group-hover:text-amber-600"
             )}>{label}</span>
         </div>
     )
@@ -228,9 +246,9 @@ function ChecklistItem({ label, status }: { label: string; status: "complete" | 
 
 function MetaBadge({ label, value }: { label: string; value: string }) {
     return (
-        <div className="px-5 py-2.5 bg-white/5 border border-white/10 rounded-2xl flex flex-col gap-1.5 shadow-sm backdrop-blur-sm">
-            <span className="text-[8px] font-black uppercase tracking-[0.2em] text-indigo-400/80 italic">{label}</span>
-            <span className="text-[11px] font-black text-slate-200 tracking-tight">{value}</span>
+        <div className="px-5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col gap-1.5 shadow-sm">
+            <span className="text-[8px] font-black uppercase tracking-[0.2em] text-indigo-600/80 italic">{label}</span>
+            <span className="text-[11px] font-black text-slate-800 tracking-tight">{value}</span>
         </div>
     )
 }

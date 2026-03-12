@@ -1,0 +1,64 @@
+{
+    "project": "Helix OS",
+    "branchName": "ralph/easl-clinical-scaling",
+    "description": "EASL: Clinical & Stakeholder Scaling - Expand the Enterprise Agentic Semantic Layer with autonomous loops, clinical knowledge graph, and Payer/HCP evidence domains.",
+    "userStories": [
+        {
+            "id": "US-001",
+            "title": "Autonomous Agentic Reasoning Loop",
+            "description": "As a system architect, I want semantic agents to perform autonomous multi-step reasoning so they can self-correct and discover state independently.",
+            "acceptanceCriteria": [
+                "Implement manual iteration loop in `SemanticSubAgent.generateText` (max 5 iterations)",
+                "Capture tool results as prompt observations for subsequent turns",
+                "Ensure state tracking (iterations, actionsTaken) is returned in AgentResponse",
+                "Typecheck passes"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Implemented in lib/agents/semantic-agent-base.ts"
+        },
+        {
+            "id": "US-002",
+            "title": "Strategic Multi-Stage Orchestration",
+            "description": "As an operator, I want the semantic orchestrator to plan, dispatch, and synthesize agent outcomes in a structured pipeline.",
+            "acceptanceCriteria": [
+                "Implement `SemanticPlanner` to decompose requests into tasks",
+                "Implement `AgentDispatcher` to manage sequential task execution with context accumulation",
+                "Implement `ResponseSynthesizer` to consolidate multi-agent traces into a final report",
+                "Typecheck passes"
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": "Implemented in lib/agents/semantic/semantic-orchestrator.ts"
+        },
+        {
+            "id": "US-003",
+            "title": "Clinical Knowledge Graph Expansion",
+            "description": "As a medical researcher, I want the semantic layer to understand clinical concepts like TTE, FfP, and Causal Inference.",
+            "acceptanceCriteria": [
+                "Add `ClinicalStudy`, `TTEBlueprint`, and `Biomarker` to the ontology registry",
+                "Implement domain-specific CKG abstractions and access service",
+                "Register Evidence Agent in the sub-agent fleet",
+                "Typecheck passes"
+            ],
+            "priority": 3,
+            "passes": true,
+            "notes": "Implemented in lib/domain/clinical-kg.ts and semantic-registry.ts"
+        },
+        {
+            "id": "US-004",
+            "title": "Stakeholder Evidence Domain Integration",
+            "description": "As a product lead, I want the system to support Payer and HCP-specific evidence requirements.",
+            "acceptanceCriteria": [
+                "Expand ontology with `PayerEvidence` and `HCPInsight` objects",
+                "Implement tools for `derivePayerValueProp` and `clusterHCPBehavior`",
+                "Wire server-side handlers for economic and behavioral simulations",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 4,
+            "passes": true,
+            "notes": "Verified in production via Ralph Loop E2E tests (ralph-loop.test.ts)."
+        }
+    ]
+}
