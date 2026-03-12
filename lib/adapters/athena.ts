@@ -115,10 +115,10 @@ class ConceptMapper {
             name: concept.name,
             type: 'asset',
             metadata: {
-                code: concept.code,
-                vocabulary: concept.vocabulary,
-                domain: concept.domain,
-                conceptClass: concept.conceptClass,
+                code: concept.code || concept.conceptCode,
+                vocabulary: concept.vocabulary || concept.vocabularyId,
+                domain: concept.domain || concept.domainId,
+                conceptClass: concept.conceptClass || concept.conceptClassId,
                 standardConcept: concept.standardConcept,
                 invalidReason: concept.invalidReason || 'Valid'
             }
@@ -194,9 +194,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                         query,
                         pageSize: 100,
                         // Removing sort='weight' because it's currently unpopulated (null) in Solr
-                        // and forces arbitrary indexing order rather than text match score.
-                        // We only show Standard and Valid concepts by default for accuracy.
-                        standardConcept: 'Standard',
+                        // We only show Valid concepts by default for accuracy.
                         invalidReason: 'Valid'
                     },
                     timeout: this.SEARCH_TIMEOUT
@@ -235,28 +233,34 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
         return items.sort((a, b) => {
             const nameA = a.name.toLowerCase();
             const nameB = b.name.toLowerCase();
+            const codeA = (a.metadata?.code || '').toLowerCase();
+            const codeB = (b.metadata?.code || '').toLowerCase();
 
-            // 1. Exact Match Boost
+            // 1. Exact Code Match Boost (Crucial for clinical codes like ICD-10/CPT)
+            const exactCodeA = codeA === lowerQuery ? 1 : 0;
+            const exactCodeB = codeB === lowerQuery ? 1 : 0;
+            if (exactCodeA !== exactCodeB) return exactCodeB - exactCodeA;
+
+            // 2. Exact Name Match Boost
             const exactA = nameA === lowerQuery ? 1 : 0;
             const exactB = nameB === lowerQuery ? 1 : 0;
             if (exactA !== exactB) return exactB - exactA;
 
-            // 2. Starts With Boost
+            // 3. Starts With Boost
             const startsA = nameA.startsWith(lowerQuery) ? 1 : 0;
             const startsB = nameB.startsWith(lowerQuery) ? 1 : 0;
             if (startsA !== startsB) return startsB - startsA;
 
-            // 3. Priority Vocabulary Boost (Clinical standards first)
+            // 4. Priority Vocabulary Boost (Clinical standards and major terminologies)
             const priorityVocabs = ['RxNorm', 'SNOMED', 'LOINC', 'CPT4', 'ICD10CM'];
             const vocabA = priorityVocabs.indexOf(a.metadata?.vocabulary || '');
             const vocabB = priorityVocabs.indexOf(b.metadata?.vocabulary || '');
 
-            // (Lower index in priorityVocabs means higher priority)
             if (vocabA !== -1 && vocabB === -1) return -1;
             if (vocabB !== -1 && vocabA === -1) return 1;
             if (vocabA !== -1 && vocabB !== -1) return vocabA - vocabB;
 
-            // 4. Shorter Name Boost (assuming more concise matches are better)
+            // 5. Shorter Name Boost
             return nameA.length - nameB.length;
         });
     }
@@ -264,7 +268,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
     /**
      * Get full details for a specific concept
      */
-    async getConceptDetails(creds: AthenaCredentials, id: string): Promise<AthenaConcept | null> {
+    async getConceptDetails(creds: AthenaCredentials, id: string): Promise<CatalogItem | null> {
         const cacheKey = `details:${creds.baseUrl}:${id}`;
 
         // 1. Memory Cache
@@ -284,9 +288,11 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                 });
 
                 if (response.data) {
-                    reqCache.set(cacheKey, response.data, 300); // cache details for 5 mins
+                    const mapped = ConceptMapper.toCatalogItem(response.data);
+                    reqCache.set(cacheKey, mapped, 300); // cache details for 5 mins
+                    return mapped as any;
                 }
-                return response.data;
+                return null;
             } catch (error) {
                 console.error(`[AthenaAdapter] Failed to fetch details for concept ${id}:`, this.getErrorMessage(error));
                 return null;
@@ -303,12 +309,45 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
      * Batch lookup for multiple concept IDs.
      * Uses parallel execution with individual error isolation.
      */
-    async getConceptsBatch(creds: AthenaCredentials, ids: string[]): Promise<AthenaConcept[]> {
+    async getConceptsBatch(creds: AthenaCredentials, ids: string[]): Promise<CatalogItem[]> {
         const uniqueIds = Array.from(new Set(ids));
         const tasks = uniqueIds.map(id => this.getConceptDetails(creds, id));
 
         const results = await Promise.all(tasks);
-        return results.filter((c): c is AthenaConcept => c !== null);
+        return results.filter((c): c is CatalogItem => c !== null);
+    }
+
+    /**
+     * Fetch relationships for a concept
+     */
+    async getRelationships(creds: AthenaCredentials, id: string): Promise<any[]> {
+        const cacheKey = `rels:${creds.baseUrl}:${id}`;
+        const cached = reqCache.get<any[]>(cacheKey);
+        if (cached) return cached;
+
+        try {
+            const url = this.buildUrl(creds.baseUrl, `/api/v1/concepts/${id}/relationships`);
+            const response = await client.get(url, { 
+                params: { std: false },
+                timeout: this.DEFAULT_TIMEOUT 
+            });
+            
+            // Athena API returns a nested structure: { items: [ { relationships: [...] } ] }
+            const rawItems = response.data?.items || [];
+            const results: any[] = [];
+            
+            rawItems.forEach((group: any) => {
+                if (group.relationships && Array.isArray(group.relationships)) {
+                    results.push(...group.relationships);
+                }
+            });
+
+            reqCache.set(cacheKey, results, 300);
+            return results;
+        } catch (error) {
+            console.error(`[AthenaAdapter] Failed to fetch relationships for ${id}:`, this.getErrorMessage(error));
+            return [];
+        }
     }
 
     /**

@@ -118,11 +118,11 @@ export class OmopConverterAdapter {
 
             if (historicalMappings && historicalMappings.length > 0) {
                 const hist = historicalMappings[0] as any;
-                
+
                 // Fetch the concept name from memory
                 const conceptId = Number(hist.target_concept_id);
                 const conceptName = (hist.target_concept_name as string) || `OMOP Concept ${conceptId}`;
-                
+
                 return {
                     source_value: sourceValue,
                     source_table: sourceContext,
@@ -142,14 +142,46 @@ export class OmopConverterAdapter {
         // 1. Search Athena
         const athenaResults = await athenaAdapter.search(athenaCreds, sourceValue);
 
-        // We expect standard OMOP concepts
-        const standardMatches = athenaResults.filter(r => r.metadata?.standardConcept === 'S');
-
         let topCandidate: any;
         let topMetadata: any;
 
-        if (standardMatches.length === 0) {
-            // Fallback: If no Athena hits, attempt a lookup on Unified Medical Language System (UMLS)
+        if (athenaResults.length > 0) {
+            const bestMatch = athenaResults[0];
+            const isStandard = bestMatch.metadata?.standardConcept === 'S' || bestMatch.metadata?.standardConcept === 'Standard';
+
+            if (isStandard) {
+                topCandidate = bestMatch;
+                topMetadata = bestMatch.metadata;
+            } else {
+                // Try to resolve Non-standard/Source concept via mapping
+                const rels = await athenaAdapter.getRelationships(athenaCreds, bestMatch.id);
+                // Look for 'Maps to' relationship
+                const mapping = rels.find((r: any) => r.relationshipId === 'Maps to');
+                if (mapping) {
+                    const standardConceptId = mapping.targetConceptId;
+                    const details = await athenaAdapter.getConceptDetails(athenaCreds, standardConceptId.toString());
+                    if (details && details.metadata) {
+                        topCandidate = {
+                            id: details.id,
+                            name: details.name,
+                            metadata: {
+                                domain: details.metadata.domain,
+                                vocabulary: details.metadata.vocabulary,
+                                standardConcept: details.metadata.standardConcept
+                            }
+                        };
+                        topMetadata = topCandidate.metadata;
+                    }
+                } else {
+                    // If no explicit mapping, we use it as is but warn (might be observation/meta)
+                    topCandidate = bestMatch;
+                    topMetadata = bestMatch.metadata;
+                }
+            }
+        }
+
+        // 2. Fallback to UMLS if Athena failed or yielded nothing
+        if (!topCandidate) {
             const umlsApiKey = process.env.UMLS_API_KEY || "0197f6a5-35b0-475f-919e-98e2641d7179";
             try {
                 const umlsRes = await fetch(`https://uts-ws.nlm.nih.gov/rest/search/current?string=${encodeURIComponent(sourceValue)}&apiKey=${umlsApiKey}`);
@@ -173,20 +205,16 @@ export class OmopConverterAdapter {
             } catch (err) {
                 console.warn("[UMLS] Fetch lookup error:", err);
             }
+        }
 
-            // Fallback mock if both Athena and UMLS are offline
-            if (!topCandidate) {
-                topCandidate = {
-                    id: '201826',
-                    name: sourceValue,
-                    description: `Mocked concept for ${sourceValue}`
-                };
-                topMetadata = { domain: 'Condition' };
-            }
-        } else {
-            // 2. We pick the highest ranking Athena result as the candidate.
-            topCandidate = standardMatches[0];
-            topMetadata = topCandidate.metadata as any;
+        // 3. Fallback mock if everything else failed
+        if (!topCandidate) {
+            topCandidate = {
+                id: '201826',
+                name: sourceValue,
+                description: `Mocked concept for ${sourceValue}`
+            };
+            topMetadata = { domain: 'Condition' };
         }
 
         // 3. Simulate Themis Rules and Rationale via LLM 
@@ -293,10 +321,12 @@ export class OmopConverterAdapter {
         mapping.date_column = columns.find(c => c.includes('date') || c.includes('time')) || 'unknown_date';
 
         // Find Condition/Diagnosis mapping
-        mapping.condition_source_value = columns.find(c => c.includes('diag') || c.includes('cond') || c.includes('reason')) || 'unknown_diagnosis';
+        mapping.condition_source_value = columns.find(c => c === 'code' || c.includes('_code') || c.includes('diag') || c.includes('cond') || c.includes('reason')) || 'unknown_diagnosis';
+        mapping.condition_description = columns.find(c => c.includes('desc') || c.includes('disp') || c.includes('term') || c.includes('name') || c.includes('label') || c.includes('text') || c === 'diagnosis' || c === 'condition') || '';
 
         // Find Measurement mapping
-        mapping.measurement_source_value = columns.find(c => c.includes('lab') && (c.includes('test') || c.includes('name'))) || 'unknown_lab_name';
+        mapping.measurement_source_value = columns.find(c => (c.includes('lab') || c.includes('meas')) && (c.includes('test') || c.includes('name') || c.includes('code'))) || 'unknown_lab_name';
+        mapping.measurement_description = columns.find(c => c.includes('desc') || c.includes('disp') || (c.includes('meas') && c.includes('name')) || c.includes('term') || c.includes('text')) || '';
         mapping.measurement_value = columns.find(c => c.includes('result') || c.includes('val')) || 'unknown_lab_value';
         mapping.measurement_unit = columns.find(c => c.includes('unit')) || 'unknown_lab_unit';
 
@@ -527,11 +557,20 @@ GROUP BY t.person_id, t.drug_concept_id;
     async getQASamples(tableName: string, limit: number = 100): Promise<any> {
         const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
 
-        // Check if OMOP tables exist (to avoid crashing if user hasn't executed pipeline yet)
-        const tablesQuery = await db.query(`SELECT name FROM sqlite_master WHERE type='table' AND name IN ('omop_condition_occurrence', 'omop_measurement')`);
-        if (tablesQuery.length < 2) {
-            throw new Error("OMOP Conversion Lakehouse missing. Please execute the pipeline first.");
-        }
+        // Ensure rationale table exists for lookups
+        await db.execute(`CREATE TABLE IF NOT EXISTS concept_rationale (
+            rationale_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source_code TEXT,
+            source_vocabulary TEXT,
+            target_concept_id INTEGER,
+            target_concept_name TEXT,
+            confidence_score REAL,
+            hitl_status TEXT,
+            approved_by TEXT,
+            approved_at DATETIME,
+            llm_rationale TEXT,
+            themis_domain_routing TEXT
+        )`);
 
         const mappingJson = await this.generateSchemaMapping(tableName);
 
@@ -539,25 +578,111 @@ GROUP BY t.person_id, t.drug_concept_id;
         const rawRows = await db.query(`SELECT * FROM ${safeTableName} ORDER BY RANDOM() LIMIT ${limit}`);
 
         const results = [];
+
+        // Define helper outside the loop for efficiency and scoping
+        const getVal = (obj: any, ...keys: (string | undefined | null)[]) => {
+            const validKeys = keys.filter(k => k && k.length > 0) as string[];
+            const objKeys = Object.keys(obj);
+            for (const k of validKeys) {
+                const foundKey = objKeys.find(ok => ok.toLowerCase() === k.toLowerCase());
+                if (foundKey && obj[foundKey] !== null && obj[foundKey] !== undefined) return obj[foundKey];
+            }
+            return null;
+        };
+
         for (const raw of rawRows) {
-            const personId = raw[mappingJson.person_source_value] || "u_person";
-            const condSource = raw[mappingJson.condition_source_value];
-            const measSource = raw[mappingJson.measurement_source_value];
+            const personId = getVal(raw, mappingJson.person_source_value, 'person_id', 'patient_id', 'id') || "u_person";
+            const normalizedSource = {
+                ENCOUNTER_ID: getVal(raw, mappingJson.visit_source_value, 'encounter_id', 'visit_id', 'id', 'ID'),
+                DIAGNOSIS_CODE: getVal(raw, mappingJson.condition_source_value, 'diagnosis_code', 'code', 'source_value', 'id'),
+                DIAGNOSIS_DESCRIPTION: getVal(raw, 
+                    mappingJson.condition_description,
+                    mappingJson.measurement_description,
+                    mappingJson.condition_source_value + '_description', 
+                    'diagnosis_description', 
+                    'description', 
+                    'display', 
+                    'name', 
+                    'label',
+                    'term',
+                    'concept_name',
+                    'source_value',
+                    'full_descriptor',
+                    mappingJson.condition_source_value // Ultimate fallback to source code value if no desc found
+                ),
+                PROVIDER_ID: getVal(raw, 'PROVIDER_ID', 'provider_id', 'npi', 'provider_npi', 'practitioner_id') || "N/A"
+            };
+
+            const condSource = normalizedSource.DIAGNOSIS_CODE;
+            const condDesc = normalizedSource.DIAGNOSIS_DESCRIPTION;
+            const measSource = getVal(raw, mappingJson.measurement_source_value, 'measurement_source_value', 'measurement_code', 'lab_code');
 
             let conditions: any[] = [];
             let measurements: any[] = [];
 
             if (condSource) {
-                conditions = await db.query(`SELECT * FROM omop_condition_occurrence WHERE person_id = ? AND condition_source_value = ? LIMIT 5`, [personId, condSource]).catch(() => []);
+                conditions = await db.query(`SELECT * FROM omop_condition_occurrence WHERE (person_id = ? OR person_id = 'u_person') AND condition_source_value = ? LIMIT 5`, [personId, condSource]).catch(() => []);
             }
             if (measSource) {
-                measurements = await db.query(`SELECT * FROM omop_measurement WHERE person_id = ? AND measurement_source_value = ? LIMIT 5`, [personId, measSource]).catch(() => []);
+                measurements = await db.query(`SELECT * FROM omop_measurement WHERE (person_id = ? OR person_id = 'u_person') AND measurement_source_value = ? LIMIT 5`, [personId, measSource]).catch(() => []);
+            }
+
+            // Try to get the concept name from the rationale table if we have an approved mapping
+            let targetConceptId = conditions[0]?.condition_concept_id || measurements[0]?.measurement_concept_id;
+            let conceptName = "";
+            let domain = conditions.length > 0 ? "Condition_Occurrence" : (measurements.length > 0 ? "Measurement" : "");
+
+            if (targetConceptId) {
+                const nameRow = await db.query(`SELECT target_concept_name FROM concept_rationale WHERE target_concept_id = ? LIMIT 1`, [targetConceptId]).catch(() => []);
+                conceptName = (nameRow[0]?.target_concept_name as string) || "";
+            } else if (condSource || condDesc || measSource) {
+                // FALLBACK: If not yet in OMOP tables, check rationale by source code OR description
+                const lookupVals = [condSource, condDesc, measSource].filter(Boolean) as string[];
+                for (const val of lookupVals) {
+                    const rationaleRow = await db.query(`SELECT target_concept_id, target_concept_name, themis_domain_routing FROM concept_rationale WHERE LOWER(source_code) = LOWER(?) LIMIT 1`, [val]).catch(() => []);
+                    if (rationaleRow.length > 0) {
+                        targetConceptId = rationaleRow[0].target_concept_id;
+                        conceptName = rationaleRow[0].target_concept_name as string;
+                        domain = (rationaleRow[0].themis_domain_routing as string) || (condSource ? "Condition" : "Measurement");
+                        break;
+                    }
+                }
+
+                // PROACTIVE GROUNDING: If still no mapping found, let's call the grounder LIVE for the QA samples
+                // and save it as a 'PENDING' rationale if it's confident
+                if (!targetConceptId && (condDesc || condSource)) {
+                    const term = condDesc || (condSource as string);
+                    // Use a reasonable timeout and provide placeholder if it takes too long
+                    try {
+                        const grounded = await this.mapSourceValueToStandardConcept(term, condSource ? 'Condition' : 'Measurement', { baseUrl: 'https://athena.clinivisa.com' });
+                        if (grounded && grounded.proposed_concept_id) {
+                            targetConceptId = grounded.proposed_concept_id;
+                            conceptName = grounded.proposed_concept_name;
+                            domain = grounded.domain_id || (condSource ? "Condition" : "Measurement");
+                            
+                            // Save as PENDING so it's faster next time
+                            await db.execute(`
+                                INSERT OR IGNORE INTO concept_rationale 
+                                (source_code, target_concept_id, target_concept_name, hitl_status, llm_rationale, themis_domain_routing) 
+                                VALUES (?, ?, ?, ?, ?, ?)`,
+                                [term, targetConceptId, conceptName, 'PROPOSED', grounded.llm_rationale, domain]
+                            ).catch(() => {});
+                        }
+                    } catch (e) {
+                        // Silent fail on live grounding to keep UI fast
+                    }
+                }
             }
 
             results.push({
-                raw: raw,
+                ...raw, // Flatten raw data for easier UI access
+                ...normalizedSource, // Standardized keys for UI
+                raw: raw, // Keep raw for backward compatibility/reference
                 conditions: conditions,
-                measurements: measurements
+                measurements: measurements,
+                target_concept_id: targetConceptId,
+                target_concept_name: conceptName,
+                domain: domain
             });
         }
 

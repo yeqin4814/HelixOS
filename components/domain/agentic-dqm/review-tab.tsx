@@ -33,7 +33,7 @@ export const ReviewTab = ({
                             <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-amber-600/20">
                                 Verification Sequence: Step 03
                             </Badge>
-                            <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">QA Governance Review</h2>
+                            <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">QA Review</h2>
                             <div className="flex items-center gap-4">
                                 <p className="text-sm text-slate-500 font-medium max-w-lg leading-relaxed italic">
                                     Performing statistical spot-checks on the Gold fabric. Examine randomized payloads to ensure referential integrity before final commit.
@@ -85,7 +85,7 @@ export const ReviewTab = ({
                                                 </div>
                                                 <div>
                                                     <div className="flex items-center gap-2">
-                                                        <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ID || s.id}</h3>
+                                                        <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ENCOUNTER_ID || 'UNSPECIFIED'}</h3>
                                                         <Badge variant="ghost" className="text-xs font-mono tracking-tight bg-slate-200/50 dark:bg-slate-800 text-slate-500">P2024_Q1_SEG_0{idx + 1}</Badge>
                                                     </div>
                                                     <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">Global Index Hash: 0x{Math.random().toString(16).substring(2, 10).toUpperCase()}</p>
@@ -105,44 +105,56 @@ export const ReviewTab = ({
                                             <div className="p-10 border-r border-slate-200/40 dark:border-slate-800/40 space-y-8">
                                                 <div className="text-xs font-bold uppercase text-slate-400 tracking-wider flex items-center gap-3">
                                                     <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
-                                                    Source Layer Payload
+                                                    Source Data
                                                 </div>
                                                 <div className="space-y-5">
                                                     <div className="flex justify-between items-baseline group/item">
                                                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">ICD-10-CM / Code</span>
-                                                        <span className="text-xs font-mono font-black text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">{s.DIAGNOSIS_CODE}</span>
+                                                        <span className="text-xs font-mono font-black text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
+                                                            {s.DIAGNOSIS_CODE || 'N/A'}
+                                                        </span>
                                                     </div>
                                                     <div className="flex justify-between items-baseline group/item">
                                                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">Full Descriptor</span>
-                                                        <span className="text-xs font-bold text-slate-900 dark:text-white text-right ml-10 italic leading-snug">"{s.DIAGNOSIS_DESCRIPTION}"</span>
+                                                        <span className="text-xs font-bold text-slate-900 dark:text-white text-right ml-10 italic leading-snug">
+                                                            "{s.DIAGNOSIS_DESCRIPTION || 'No Description'}"
+                                                        </span>
                                                     </div>
                                                     <div className="flex justify-between items-baseline group/item">
                                                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">NPI Provider</span>
-                                                        <span className="text-xs font-mono text-slate-500">{s.PROVIDER_ID}</span>
+                                                        <span className="text-xs font-mono text-slate-500">
+                                                            {s.PROVIDER_ID || 'N/A'}
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div className="p-10 space-y-8 bg-indigo-500/5 group-hover:bg-indigo-500/10 transition-colors duration-500">
                                                 <div className="text-xs font-bold uppercase text-indigo-500 dark:text-indigo-400 tracking-wider flex items-center gap-3">
                                                     <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-                                                    Gold Standard Projection
+                                                    Converted Data
                                                 </div>
                                                 <div className="space-y-5">
                                                     <div className="flex justify-between items-baseline">
                                                         <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">OMOP Concept ID</span>
                                                         <div className="flex items-center gap-2">
                                                             <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                                                            <span className="text-sm font-mono font-bold text-indigo-900 dark:text-indigo-100 underline decoration-indigo-300 decoration-2 underline-offset-4">{s.target_concept_id || '9201'}</span>
+                                                            <span className="text-sm font-mono font-bold text-indigo-900 dark:text-indigo-100 underline decoration-indigo-300 decoration-2 underline-offset-4">
+                                                                {s.target_concept_id || (s.raw && (s.raw.target_concept_id || s.raw.condition_concept_id)) || 'N/A'}
+                                                            </span>
                                                             <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                                                         </div>
                                                     </div>
                                                     <div className="flex justify-between items-baseline">
                                                         <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">Target Domain Name</span>
-                                                        <span className="text-sm font-bold text-indigo-950 dark:text-indigo-50 text-right ml-10 uppercase tracking-tight">{s.target_concept_name || 'Inpatient visit'}</span>
+                                                        <span className="text-sm font-bold text-indigo-950 dark:text-indigo-50 text-right ml-10 uppercase tracking-tight">
+                                                            {s.target_concept_name || (s.raw && (s.raw.target_concept_name || s.raw.concept_name)) || 'No Mapping Found'}
+                                                        </span>
                                                     </div>
                                                     <div className="flex justify-between items-center pt-2">
                                                         <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">Table Domain</span>
-                                                        <Badge className="text-xs font-bold tracking-wider px-3 py-1 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20 uppercase">Condition_Occurrence</Badge>
+                                                        <Badge className="text-xs font-bold tracking-wider px-3 py-1 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20 uppercase">
+                                                            {s.domain || (s.raw && s.raw.domain) || 'UNKNOWN'}
+                                                        </Badge>
                                                     </div>
                                                 </div>
                                             </div>
