@@ -29,8 +29,8 @@ import { ReviewTab } from "@/components/domain/agentic-dqm/review-tab";
 
 export default function OmopConverterPage() {
     const [activeTab, setActiveTab] = useState<'alignment' | 'transformations' | 'review'>('alignment');
-    const [selectedStage, setSelectedStage] = useState('ingestion');
-    const [activeDatasetId, setActiveDatasetId] = useState('ds-claims-2024');
+    const [lifecycleStage, setLifecycleStage] = useState('PROD');
+    const [selectedAsset, setSelectedAsset] = useState('clinical_encounters_v3');
     const { showToast } = useToast();
 
     // 1. Ingestion Logic
@@ -65,9 +65,9 @@ export default function OmopConverterPage() {
     const [isMediatorAlertOpen, setIsMediatorAlertOpen] = useState(false);
     const [conflictData, setConflictData] = useState<any>(null);
 
-    // Initial load
+    // Initial load - Empty per user request to ensure clean start
     useEffect(() => {
-        fetchStagingForTable('upld_sample_clinical_data');
+        // fetchStagingForTable('upld_sample_clinical_data');
     }, []);
 
     const logAuditTrail = () => {
@@ -80,40 +80,41 @@ export default function OmopConverterPage() {
         // showToast({ title: "Compliance record generated.", type: "success" });
     };
 
-    const handleAthenaSelection = (concept: any) => {
+    const handleAthenaSelection = async (concept: any) => {
         if (!browsingRowId) return;
         const currentMapping = mappings[browsingRowId];
-        setMappings(prev => ({
-            ...prev,
-            [browsingRowId]: {
-                ...currentMapping,
-                original_suggestion: currentMapping?.is_manual
-                    ? currentMapping.original_suggestion
-                    : {
-                        matched_concept_name: currentMapping?.matched_concept_name,
-                        athena_id: currentMapping?.athena_id,
-                        domain_id: currentMapping?.domain_id,
-                        confidence: currentMapping?.confidence
-                    },
-                source_term: athenaSearchQuery,
-                source_value: athenaSearchQuery,
-                athena_id: concept.id,
-                proposed_concept_id: parseInt(concept.id, 10),
-                matched_concept_name: concept.name,
-                proposed_concept_name: concept.name,
-                domain_id: concept.domainId || concept.domain_id,
-                confidence: 1.0,
-                confidence_score: 1.0,
-                is_manual: true,
-                hitl_approved: true, // Manual selection is auto-approved
-                agent_insights: {
-                    lex: "User manually overrode mapping with Athena Browser.",
-                    provost: "Clinical feasibility verified by human operator.",
-                    scrivener: "Lineage branch updated: Manually remediated."
+        
+        const newMapping = {
+            ...currentMapping,
+            original_suggestion: currentMapping?.is_manual
+                ? currentMapping.original_suggestion
+                : {
+                    matched_concept_name: currentMapping?.matched_concept_name,
+                    athena_id: currentMapping?.athena_id,
+                    domain_id: currentMapping?.domain_id,
+                    confidence: currentMapping?.confidence
                 },
-                llm_rationale: "User manually overrode mapping with Athena Browser."
-            }
-        }));
+            source_term: currentMapping?.source_term || athenaSearchQuery,
+            source_value: currentMapping?.source_value || athenaSearchQuery,
+            athena_id: concept.id,
+            proposed_concept_id: parseInt(concept.id, 10) || 0,
+            matched_concept_name: concept.name || "Unknown Concept",
+            proposed_concept_name: concept.name || "Unknown Concept",
+            domain_id: concept.domainId || concept.domain_id || concept.metadata?.domain || 'Observation',
+            confidence: 1.0,
+            confidence_score: 1.0,
+            is_manual: true,
+            hitl_approved: true,
+            from_reinforcement: false,
+            agent_insights: {
+                lex: "User manually overrode mapping with Athena Browser.",
+                provost: "Clinical feasibility verified by human operator.",
+                scrivener: "Lineage branch updated: Manually remediated."
+            },
+            llm_rationale: `User manually mapped "${currentMapping?.source_value || athenaSearchQuery}" to ${concept.name} (${concept.id})`
+        };
+
+        await approveAndCommit(browsingRowId, newMapping);
         setIsAthenaBrowserOpen(false);
     };
 
@@ -124,35 +125,28 @@ export default function OmopConverterPage() {
                 <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-50" />
 
                 {/* Global Context Header */}
-                <div className="px-8 py-4 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md flex items-center justify-between shrink-0 z-10">
-                    <div className="flex items-center gap-10">
-                        <div>
-                            <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-2">
-                                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                Helix Fabric v2.4 <span className="text-slate-300 dark:text-slate-700">|</span> Node: CLU-US-EAST
+                <div className="px-10 py-6 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between shrink-0 z-20 shadow-sm">
+                    <div className="flex items-center gap-12">
+                        <div className="flex items-center gap-5">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 border border-indigo-500/10 shadow-sm shrink-0">
+                                <Sparkles className="h-6 w-6" />
                             </div>
-                            <h1 className="text-2xl font-bold font-heading tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
-                                Agentic OMOP Conversion
-                                <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-1" />
-                                <Badge variant="secondary" className="bg-indigo-600/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400 border-indigo-200/50 dark:border-indigo-500/30 text-xs px-2 h-6 uppercase font-bold tracking-wider shadow-sm">
-                                    Agentic-DQM
-                                </Badge>
-                            </h1>
+                            <div>
+                                <div className="text-[10px] font-black text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] mb-1.5 flex items-center gap-2">
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                                    </span>
+                                    Helix Fabric 2.4 / Semantic Engine
+                                </div>
+                                <h1 className="text-3xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">
+                                    Agentic OMOP Conversion
+                                </h1>
+                            </div>
                         </div>
 
                         <div className="flex gap-4 items-center">
-                            <DatasetAssetSelector
-                                activeDatasetId={activeDatasetId}
-                                onSelectDataset={setActiveDatasetId}
-                                selectedStage={selectedStage}
-                                datasets={MOCK_DATASETS}
-                            />
-                            <div className="w-48">
-                                <LifecycleStageSelector
-                                    activeStageId={selectedStage}
-                                    onSelectStage={setSelectedStage}
-                                />
-                            </div>
+                            {/* Selectors moved to AlignmentTab for refined workflow */}
                         </div>
                     </div>
 
@@ -171,10 +165,9 @@ export default function OmopConverterPage() {
                     </div>
                 </div>
 
-                {/* Main Workspace */}
                 <div className="flex-1 flex overflow-hidden relative z-0">
                     {/* Tab Navigation Vertical */}
-                    <div className="w-24 border-r border-slate-200/60 dark:border-slate-800/60 bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm flex flex-col items-center py-10 gap-10 shrink-0">
+                    <div className="w-24 border-r border-slate-200/40 dark:border-slate-800/40 bg-white dark:bg-slate-950 flex flex-col items-center py-12 gap-12 shrink-0 z-10 transition-all">
                         <button
                             onClick={() => setActiveTab('alignment')}
                             className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'alignment' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
@@ -216,7 +209,7 @@ export default function OmopConverterPage() {
                     </div>
 
                     {/* Active Viewport */}
-                    <div className="flex-1 bg-white dark:bg-slate-950 overflow-hidden relative shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)] border-l border-slate-200 dark:border-slate-800">
+                    <div className="flex-1 bg-white dark:bg-slate-950 overflow-hidden relative shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none">
                         {activeTab === 'alignment' && (
                             <AlignmentTab
                                 stagingTable={stagingTable}
@@ -237,6 +230,10 @@ export default function OmopConverterPage() {
                                 onLoadStream={fetchStagingForTable}
                                 batchProgress={batchProgress}
                                 isBatchRunning={isBatchRunning}
+                                selectedAsset={selectedAsset}
+                                setSelectedAsset={setSelectedAsset}
+                                lifecycleStage={lifecycleStage}
+                                setLifecycleStage={setLifecycleStage}
                             />
                         )}
 

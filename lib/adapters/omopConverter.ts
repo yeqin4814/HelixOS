@@ -1,4 +1,4 @@
-import { db } from '@/lib/db';
+import { db } from '../db';
 import { athenaAdapter, AthenaCredentials } from './athena';
 
 export interface StagingStats {
@@ -17,6 +17,7 @@ export interface GroundedMappingResult {
     confidence_score: number;
     domain_id: string;
     llm_rationale: string;
+    from_reinforcement?: boolean;
 }
 
 export class OmopConverterAdapter {
@@ -102,6 +103,42 @@ export class OmopConverterAdapter {
         sourceContext: string,
         athenaCreds: AthenaCredentials
     ): Promise<GroundedMappingResult> {
+        // --- REINFORCEMENT LEARNING LOOP (Memory Layer) ---
+        // Before hitting Athena/LLM, we check our 'concept_rationale' memory 
+        // for any historical HITL (Human-in-the-Loop) decisions.
+        try {
+            const historicalMappings = await db.query(
+                `SELECT target_concept_id, themis_domain_routing, llm_rationale 
+                 FROM concept_rationale 
+                 WHERE LOWER(source_code) = LOWER(?) AND hitl_status = 'APPROVED' 
+                 ORDER BY approved_at DESC 
+                 LIMIT 1`,
+                [sourceValue]
+            ).catch(() => []);
+
+            if (historicalMappings && historicalMappings.length > 0) {
+                const hist = historicalMappings[0];
+                
+                // Fetch the concept name from Athena if possible, or use a placeholder
+                // (In a full implementation, we'd cache these names too)
+                const conceptId = Number(hist.target_concept_id);
+                
+                return {
+                    source_value: sourceValue,
+                    source_table: sourceContext,
+                    source_column: 'historical_memory',
+                    proposed_concept_id: conceptId,
+                    proposed_concept_name: `[Learned] From past HITL decision`,
+                    confidence_score: 1.0, // Historical human approval is considered ground truth
+                    domain_id: hist.themis_domain_routing as string,
+                    llm_rationale: `Reinforced from historical User alignment: ${hist.llm_rationale}`,
+                    from_reinforcement: true
+                };
+            }
+        } catch (err) {
+            console.warn("[RL Loop] Memory lookup bypassed:", err);
+        }
+
         // 1. Search Athena
         const athenaResults = await athenaAdapter.search(athenaCreds, sourceValue);
 
@@ -208,14 +245,14 @@ export class OmopConverterAdapter {
             `;
 
             const values = [
-                mapping.source_value,
+                mapping.source_value ?? '',
                 'Helix_Local_Code',
-                mapping.proposed_concept_id,
-                mapping.confidence_score,
+                mapping.proposed_concept_id ?? 0,
+                mapping.confidence_score ?? 1.0,
                 'APPROVED',
-                user,
-                mapping.llm_rationale,
-                mapping.domain_id
+                user ?? 'Unknown User',
+                mapping.llm_rationale ?? 'Manual override via HITL',
+                mapping.domain_id ?? 'Observation'
             ];
 
             await db.execute(insertQuery, values);

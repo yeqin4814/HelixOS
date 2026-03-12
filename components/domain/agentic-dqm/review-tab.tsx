@@ -33,7 +33,7 @@ export const ReviewTab = ({
                             <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-amber-600/20">
                                 Verification Sequence: Step 03
                             </Badge>
-                            <h2 className="text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">QA Governance Review</h2>
+                            <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">QA Governance Review</h2>
                             <div className="flex items-center gap-4">
                                 <p className="text-sm text-slate-500 font-medium max-w-lg leading-relaxed italic">
                                     Performing statistical spot-checks on the Gold fabric. Examine randomized payloads to ensure referential integrity before final commit.

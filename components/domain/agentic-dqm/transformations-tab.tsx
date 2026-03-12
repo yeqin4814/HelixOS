@@ -34,7 +34,7 @@ export const TransformationsTab = ({
                         <Badge variant="outline" className="px-4 py-1 bg-indigo-600 dark:bg-indigo-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-indigo-600/20">
                             Orchestrator Sequence: Step 02
                         </Badge>
-                        <h2 className="text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">OMOP Transformation Pipeline</h2>
+                        <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">OMOP Transformation Pipeline</h2>
                         <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed italic">
                             Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
                         </p>

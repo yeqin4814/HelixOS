@@ -1,5 +1,6 @@
-import { useRef } from "react";
-import { BrainCircuit, Upload, Bot, Database, Search, Check, ShieldAlert, Sparkles, Activity, Diamond, Zap, ArrowRight, Table as TableIcon } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { useToast } from "@/components/ui/toast";
+import { BrainCircuit, Upload, Bot, Database, Search, Check, ShieldAlert, Sparkles, Activity, Diamond, Zap, ArrowRight, Wand2, Table as TableIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,6 +10,10 @@ import { AgentBadge } from "./agent-badge";
 import { StepNavigation } from "./step-navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { DatasetAssetSelector } from "./dataset-asset-selector";
+import { LifecycleStageSelector } from "./lifecycle-stage-selector";
+import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+
 
 interface AlignmentTabProps {
     stagingTable: string;
@@ -29,6 +34,10 @@ interface AlignmentTabProps {
     onLoadStream: (tableName: string) => void;
     batchProgress: number;
     isBatchRunning: boolean;
+    selectedAsset: string;
+    setSelectedAsset: (id: string) => void;
+    lifecycleStage: string;
+    setLifecycleStage: (stage: string) => void;
 }
 
 export const AlignmentTab = ({
@@ -49,9 +58,65 @@ export const AlignmentTab = ({
     setActiveTab,
     onLoadStream,
     batchProgress,
-    isBatchRunning
+    isBatchRunning,
+    selectedAsset,
+    setSelectedAsset,
+    lifecycleStage,
+    setLifecycleStage
 }: AlignmentTabProps) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const [dataSourceMode, setDataSourceMode] = useState<'pipeline' | 'upload' | 'sample'>('pipeline');
+    const [hasInitialized, setHasInitialized] = useState(false);
+    const { showToast } = useToast();
+
+    // Reset initialization when mode changes
+    useEffect(() => {
+        setHasInitialized(false);
+    }, [dataSourceMode]);
+
+    const handleInitialize = async () => {
+        const tableToLoad = dataSourceMode === 'sample' ? 'upld_sample_clinical_data' : stagingTable;
+        if (dataSourceMode === 'sample') {
+            setStagingTable('upld_sample_clinical_data');
+        }
+        await onLoadStream(tableToLoad);
+        setHasInitialized(true);
+    };
+
+    const handleFileUploadWrapper = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files.length > 0) {
+            await handleFileUpload(e);
+            setHasInitialized(true);
+        }
+    };
+
+    const handleRunAutomap = async () => {
+        if (!hasInitialized) {
+            await handleInitialize();
+        }
+
+        // Pre-validation to ensure user understands why it might "do nothing"
+        const mappableCount = stats?.sampleData?.filter((r: any) => {
+            const keys = Object.keys(r);
+            const variants = [
+                'diagnosisdescription', 'diagnosis', 'term', 'primarydiagnosisdesc', 
+                'primarydiagnosis', 'description', 'sourcevalue', 'value', 'condition', 
+                'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus'
+            ];
+            return keys.some(k => variants.includes(k.toLowerCase().replace(/_/g, '')));
+        }).length || 0;
+
+        if (mappableCount === 0) {
+            showToast({
+                title: "Incompatible Schema Detected",
+                description: "The uploaded file does not contain recognized clinical columns (Diagnosis, Condition, etc.) or demographics for auto-mapping.",
+                type: "error"
+            });
+            return;
+        }
+
+        runCartographerBatch();
+    };
 
     return (
         <div className="flex flex-col h-full overflow-hidden bg-slate-50 dark:bg-slate-950">
@@ -59,37 +124,28 @@ export const AlignmentTab = ({
                 {/* Left Pane: Sources */}
                 <div className="flex-1 p-10 overflow-y-auto no-scrollbar border-r border-slate-200 dark:border-slate-800">
                     <div className="flex justify-between items-end mb-12">
-                        <div>
+                         <div>
                             <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 mb-2">
                                 <Activity className="h-4 w-4" />
                                 <h3 className="text-xs font-bold uppercase tracking-wider">Ingestion Engine</h3>
                             </div>
-                            <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Data Entry</h2>
+                            <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Load Data</h2>
                         </div>
                         <div className="flex gap-4">
                             <Button 
-                                variant="outline" 
-                                size="lg" 
-                                onClick={() => fileInputRef.current?.click()}
-                                className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all rounded-[20px] h-12 px-6"
-                            >
-                                <Upload className="h-4 w-4 mr-3 text-indigo-500" /> 
-                                <span className="text-sm font-bold uppercase tracking-wider">Upload Sources</span>
-                            </Button>
-                            <Button 
-                                onClick={runCartographerBatch} 
+                                onClick={handleRunAutomap} 
                                 disabled={!stats || isBatchRunning} 
                                 size="lg"
                                 className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 shadow-2xl hover:-translate-y-0.5 transition-all rounded-[20px] h-12 px-6 border-none"
                             >
                                 <Bot className="h-4 w-4 mr-3" /> 
-                                <span className="text-sm font-bold uppercase tracking-wider">{isBatchRunning ? "Mapping..." : "Run Cartographer"}</span>
+                                <span className="text-sm font-bold uppercase tracking-wider">{isBatchRunning ? "Mapping..." : "Run Automap"}</span>
                             </Button>
                         </div>
                         <input
                             type="file"
                             ref={fileInputRef}
-                            onChange={handleFileUpload}
+                            onChange={handleFileUploadWrapper}
                             className="hidden"
                             multiple
                             accept=".csv,.zip"
@@ -116,7 +172,7 @@ export const AlignmentTab = ({
                                                 <Bot className="h-7 w-7 text-white animate-bounce-subtle" />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <h4 className="text-sm font-bold uppercase tracking-wider opacity-80">Cartographer Active</h4>
+                                                <h4 className="text-sm font-bold uppercase tracking-wider opacity-80">Automap Engine Active</h4>
                                                 <span className="text-base font-bold tracking-tight">Agentic Synchronization...</span>
                                             </div>
                                         </div>
@@ -148,76 +204,231 @@ export const AlignmentTab = ({
                             </motion.div>
                         )}
                     </AnimatePresence>
+ 
+                    <div className="space-y-6">
+                        <div className="grid grid-cols-3 gap-6">
+                            <Card 
+                                onClick={() => setDataSourceMode('pipeline')}
+                                className={cn(
+                                    "group/card cursor-pointer transition-all duration-300 border-2 rounded-[30px] p-6 text-left relative overflow-hidden",
+                                    dataSourceMode === 'pipeline' 
+                                        ? "border-indigo-600 bg-indigo-50/50 dark:bg-indigo-900/10 shadow-lg shadow-indigo-500/10" 
+                                        : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900"
+                                )}
+                            >
+                                <div className="flex flex-col gap-3 relative z-10">
+                                    <div className={cn(
+                                        "h-12 w-12 rounded-2xl flex items-center justify-center transition-transform group-hover/card:scale-110 duration-300", 
+                                        dataSourceMode === 'pipeline' ? "bg-indigo-600 text-white" : "bg-slate-50 dark:bg-slate-950 text-slate-400 group-hover/card:text-indigo-500"
+                                    )}>
+                                        <Database className="h-6 w-6" />
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-tight">Pipeline Asset</div>
+                                        <p className="text-[10px] uppercase font-bold text-slate-400 mt-1.5 leading-relaxed">Select from existing<br/>fabric assets</p>
+                                    </div>
+                                </div>
+                                {dataSourceMode === 'pipeline' && (
+                                    <motion.div layoutId="mode-bg" className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent pointer-events-none" />
+                                )}
+                            </Card>
 
-                    <div className="space-y-10">
+                            <Card 
+                                onClick={() => setDataSourceMode('upload')}
+                                className={cn(
+                                    "group/card cursor-pointer transition-all duration-300 border-2 rounded-[30px] p-6 text-left relative overflow-hidden",
+                                    dataSourceMode === 'upload' 
+                                        ? "border-indigo-600 bg-indigo-50/50 dark:bg-indigo-900/10 shadow-lg shadow-indigo-500/10" 
+                                        : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900"
+                                )}
+                            >
+                                <div className="flex flex-col gap-3 relative z-10">
+                                    <div className={cn(
+                                        "h-12 w-12 rounded-2xl flex items-center justify-center transition-transform group-hover/card:scale-110 duration-300", 
+                                        dataSourceMode === 'upload' ? "bg-indigo-600 text-white" : "bg-slate-50 dark:bg-slate-950 text-slate-400 group-hover/card:text-indigo-500"
+                                    )}>
+                                        <Upload className="h-6 w-6" />
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-tight">Upload Data</div>
+                                        <p className="text-[10px] uppercase font-bold text-slate-400 mt-1.5 leading-relaxed">CSVs or Zip sources<br/>via local drag-drop</p>
+                                    </div>
+                                </div>
+                                {dataSourceMode === 'upload' && (
+                                    <motion.div layoutId="mode-bg" className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent pointer-events-none" />
+                                )}
+                            </Card>
+
+                            <Card 
+                                onClick={() => setDataSourceMode('sample')}
+                                className={cn(
+                                    "group/card cursor-pointer transition-all duration-300 border-2 rounded-[30px] p-6 text-left relative overflow-hidden",
+                                    dataSourceMode === 'sample' 
+                                        ? "border-indigo-600 bg-indigo-50/50 dark:bg-indigo-900/10 shadow-lg shadow-indigo-500/10" 
+                                        : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900"
+                                )}
+                            >
+                                <div className="flex flex-col gap-3 relative z-10">
+                                    <div className={cn(
+                                        "h-12 w-12 rounded-2xl flex items-center justify-center transition-transform group-hover/card:scale-110 duration-300", 
+                                        dataSourceMode === 'sample' ? "bg-indigo-600 text-white" : "bg-slate-50 dark:bg-slate-950 text-slate-400 group-hover/card:text-indigo-500"
+                                    )}>
+                                        <Sparkles className="h-6 w-6" />
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-tight">Sample File</div>
+                                        <p className="text-[10px] uppercase font-bold text-slate-400 mt-1.5 leading-relaxed">Use sandbox clinical<br/>data for testing</p>
+                                    </div>
+                                </div>
+                                {dataSourceMode === 'sample' && (
+                                    <motion.div layoutId="mode-bg" className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent pointer-events-none" />
+                                )}
+                            </Card>
+                        </div>
+
                         <motion.div 
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-white dark:bg-slate-900/50 p-12 rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/20 dark:shadow-none relative overflow-hidden group backdrop-blur-sm"
+                            className="bg-white dark:bg-slate-900/50 p-10 rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/20 dark:shadow-none relative overflow-hidden group backdrop-blur-sm"
                         >
-                            <div className="absolute -right-10 -bottom-10 h-64 w-64 bg-indigo-500/5 rounded-full blur-[80px] group-hover:bg-indigo-500/10 transition-colors duration-700 pointer-events-none" />
-                            
-                            <div className="relative z-10 flex items-center gap-6 mb-10">
-                                <div className="h-16 w-16 rounded-3xl bg-indigo-600 text-white shadow-2xl shadow-indigo-500/30 flex items-center justify-center transform group-hover:rotate-6 transition-transform">
-                                    <Database className="h-8 w-8" />
-                                </div>
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500 mb-2">
-                                        <h3 className="text-sm font-black uppercase tracking-[0.2em]">Active Table</h3>
+                            <div className="relative z-10 space-y-8">
+                                {dataSourceMode === 'pipeline' && (
+                                    <div className="flex gap-6 items-end">
+                                        <div className="flex-1 space-y-2">
+                                            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-[0.2em] px-1">Select Dataset Asset</label>
+                                            <DatasetAssetSelector
+                                                activeDatasetId={selectedAsset}
+                                                onSelectDataset={setSelectedAsset}
+                                                selectedStage={lifecycleStage}
+                                                datasets={MOCK_DATASETS}
+                                            />
+                                        </div>
+                                        <div className="w-[30%] space-y-2">
+                                            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-[0.2em] px-1">Lifecycle Stage</label>
+                                            <LifecycleStageSelector
+                                                activeStageId={lifecycleStage}
+                                                onSelectStage={setLifecycleStage}
+                                            />
+                                        </div>
                                     </div>
-                                    <input
-                                        className="bg-transparent border-none p-0 text-3xl font-black font-heading tracking-tighter uppercase focus:ring-0 w-full placeholder:text-slate-200 dark:placeholder:text-slate-800 text-slate-900 dark:text-white"
-                                        value={stagingTable}
-                                        onChange={(e) => setStagingTable(e.target.value)}
-                                        placeholder="Enter staging table name..."
-                                    />
-                                </div>
-                                <Button
-                                    size="lg"
-                                    onClick={() => onLoadStream(stagingTable)}
-                                    className="bg-white dark:bg-slate-950 text-slate-900 dark:text-white border-2 border-slate-100 dark:border-slate-800 shadow-xl rounded-[20px] h-12 px-8 hover:-translate-y-1 transition-all"
-                                >
-                                    <span className="text-sm font-bold uppercase tracking-wider">Initialize</span>
-                                </Button>
-                            </div>
+                                )}
 
-                            <AnimatePresence mode="wait">
-                                {isLoadingStats ? (
-                                    <motion.div 
-                                        key="loading"
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        className="grid grid-cols-2 gap-6 mt-6"
+                                {dataSourceMode === 'upload' && (
+                                    <div 
+                                        onClick={() => fileInputRef.current?.click()}
+                                        className="border-[2.5px] border-dashed border-slate-200 dark:border-slate-800 rounded-[35px] p-12 flex flex-col items-center justify-center gap-5 hover:border-indigo-400 hover:bg-slate-50/50 dark:hover:bg-indigo-500/5 transition-all cursor-pointer group/upload"
                                     >
-                                        <Skeleton className="h-24 rounded-[30px]" />
-                                        <Skeleton className="h-24 rounded-[30px]" />
-                                    </motion.div>
-                                ) : stats ? (
-                                    <motion.div 
-                                        key="stats"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="grid grid-cols-2 gap-8 mt-10"
-                                    >
-                                        <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
-                                            <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
-                                                <TableIcon className="h-3 w-3 text-indigo-500" /> Total Records
-                                            </div>
-                                            <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
+                                        <div className="h-16 w-16 rounded-[22px] bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-slate-400 group-hover/upload:bg-indigo-600 group-hover/upload:text-white group-hover/upload:rotate-6 transition-all duration-300 shadow-sm">
+                                            <Upload className="h-8 w-8" />
                                         </div>
-                                        <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
-                                            <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
-                                                <Zap className="h-3 w-3 text-amber-500" /> Detected Domains
-                                            </div>
-                                            <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
+                                        <div className="text-center">
+                                            <p className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight">Drop clinical datasets here</p>
+                                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-2 opacity-60">CSVs or Zip sources accepted</p>
                                         </div>
-                                    </motion.div>
-                                ) : null}
-                            </AnimatePresence>
+                                    </div>
+                                )}
+
+                                {dataSourceMode === 'sample' && (
+                                    <div className="p-8 rounded-[35px] bg-indigo-50/30 dark:bg-indigo-900/10 border-2 border-indigo-100 dark:border-indigo-900/30 flex items-center gap-6 relative overflow-hidden group/sample">
+                                        <div className="absolute top-0 right-0 p-4 opacity-5">
+                                            <Sparkles className="h-24 w-24 text-indigo-600" />
+                                        </div>
+                                        <div className="h-14 w-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 relative z-10">
+                                            <Bot className="h-7 w-7" />
+                                        </div>
+                                        <div className="flex-1 relative z-10">
+                                            <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-1">Standard Reference Data</p>
+                                            <h4 className="text-lg font-bold text-slate-900 dark:text-white uppercase tracking-tight">upld_sample_clinical_data.csv</h4>
+                                            <p className="text-[10px] font-medium text-slate-500 uppercase mt-1">Contains 1,000 anonymized patient encounters for validation</p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="flex items-center gap-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                                    <div className="h-14 w-14 rounded-[20px] bg-slate-50 dark:bg-slate-900 text-indigo-600 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-800 shadow-inner">
+                                        <TableIcon className="h-7 w-7 opacity-80" />
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500 mb-1.5 px-0.5">
+                                            <div className="h-1 w-1 rounded-full bg-indigo-500" />
+                                            <h3 className="text-[10px] font-bold uppercase tracking-[0.25em]">{dataSourceMode === 'pipeline' ? "Target Stream ID" : "Source Identifier"}</h3>
+                                        </div>
+                                        <input
+                                            className="bg-transparent border-none p-0 text-xl font-bold font-heading tracking-tight uppercase focus:ring-0 w-full placeholder:text-slate-200 dark:placeholder:text-slate-800 text-slate-900 dark:text-white truncate"
+                                            value={stagingTable}
+                                            onChange={(e) => setStagingTable(e.target.value)}
+                                            placeholder={dataSourceMode === 'pipeline' ? "Enter registration ID..." : "Name your source..."}
+                                        />
+                                    </div>
+                                    <div className="flex gap-4">
+                                        {!hasInitialized && (
+                                            <Button
+                                                size="lg"
+                                                onClick={handleInitialize}
+                                                className="bg-white dark:bg-slate-900 text-indigo-600 border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-600 dark:hover:border-indigo-500 shadow-sm rounded-[22px] h-14 px-8 transition-all group/init"
+                                            >
+                                                <span className="text-sm font-bold uppercase tracking-wider group-hover/init:scale-105 transition-transform">Initialize</span>
+                                            </Button>
+                                        )}
+                                        <Button
+                                            size="lg"
+                                            onClick={handleRunAutomap}
+                                            className="bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-2xl shadow-indigo-500/20 dark:shadow-none rounded-[22px] h-14 px-10 hover:-translate-y-1 transition-all border-none group/automap overflow-hidden relative"
+                                        >
+                                            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-violet-600 opacity-0 group-hover/automap:opacity-100 transition-opacity" />
+                                            <div className="relative z-10 flex items-center">
+                                                <Wand2 className="h-5 w-5 mr-3 group-hover/automap:rotate-12 transition-transform" />
+                                                <span className="text-sm font-bold uppercase tracking-wider">Run Automap</span>
+                                            </div>
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
                         </motion.div>
 
-                        {stats && (
-                            <div className="space-y-6">
+                        <AnimatePresence mode="wait">
+                            {hasInitialized && isLoadingStats ? (
+                                <motion.div 
+                                    key="loading"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    className="grid grid-cols-2 gap-6 mt-6"
+                                >
+                                    <Skeleton className="h-24 rounded-[30px]" />
+                                    <Skeleton className="h-24 rounded-[30px]" />
+                                </motion.div>
+                            ) : stats ? (
+                                <motion.div 
+                                    key="stats"
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="grid grid-cols-2 gap-8 mt-10"
+                                >
+                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
+                                        <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
+                                            <TableIcon className="h-3 w-3 text-indigo-500" /> Total Records
+                                        </div>
+                                        <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
+                                    </div>
+                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
+                                        <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
+                                            <Zap className="h-3 w-3 text-amber-500" /> Detected Domains
+                                        </div>
+                                        <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
+                                    </div>
+                                </motion.div>
+                            ) : null}
+                        </AnimatePresence>
+                    </div>
+
+                        <AnimatePresence mode="wait">
+                            {hasInitialized && stats && (
+                                <motion.div 
+                                    key="results"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                >
+                                    <div className="space-y-6 mt-10">
                                 <div className="flex items-center justify-between px-4">
                                     <div className="flex items-center gap-3">
                                         <div className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse" />
@@ -228,11 +439,21 @@ export const AlignmentTab = ({
                                 
                                 <div className="grid gap-5">
                                     {stats.sampleData.map((row: any, i: number) => {
-                                        const rowId = row.ID || row.id || row.internal_id || Object.values(row)[0];
-                                        const term = row.DIAGNOSIS_DESCRIPTION || row.diagnosis || row.term ||
-                                            row.primary_diagnosis_desc || row.diagnosis_description ||
-                                            row.description || row.source_value || row.value ||
-                                            row.PRIMARY_DIAGNOSIS_DESC || row.DIAGNOSIS || row.TERM;
+                                        const keys = Object.keys(row);
+                                        const findValByVariants = (variants: string[]) => {
+                                            const key = keys.find(k => variants.includes(k.toLowerCase().replace(/_/g, '')));
+                                            return key ? row[key] : null;
+                                        };
+
+                                        // Case-insensitive ID lookup
+                                        const rowId = findValByVariants(['id', 'internalid', 'uuid', 'pk']) || `idx_${i}`;
+                                        
+                                        // Expanded Clinical & Demographic Discovery
+                                        const term = findValByVariants([
+                                            'diagnosisdescription', 'diagnosis', 'term', 'primarydiagnosisdesc', 
+                                            'primarydiagnosis', 'description', 'sourcevalue', 'value', 'condition', 
+                                            'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus'
+                                        ]);
                                             
                                         const isMapped = !!mappings[rowId];
 
@@ -295,11 +516,12 @@ export const AlignmentTab = ({
                                             </motion.div>
                                         );
                                     })}
+                                    </div>
                                 </div>
-                            </div>
-                        )}
+                            </motion.div>
+                            )}
+                        </AnimatePresence>
                     </div>
-                </div>
 
                 {/* Right Pane: Semantic Alignments */}
                 <div className="w-[48%] p-14 overflow-y-auto no-scrollbar bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 relative z-20">
@@ -376,10 +598,10 @@ export const AlignmentTab = ({
                                                         <div className="font-bold text-2xl tracking-tighter uppercase mb-2 leading-none">{m.matched_concept_name}</div>
                                                         <div className={cn(
                                                             "text-xs font-mono font-bold flex gap-4 tracking-tighter",
-                                                            m.is_manual ? "text-indigo-100/70" : "text-slate-400"
+                                                            m.is_manual ? "text-indigo-200" : "text-slate-500 dark:text-slate-400"
                                                         )}>
-                                                            <span className="flex items-center gap-1.5"><Activity className="h-3 w-3" /> {m.athena_id}</span>
-                                                            <span className="flex items-center gap-1.5"><Database className="h-3 w-3" /> {m.domain_id}</span>
+                                                            <span>CO: {m.athena_id}</span>
+                                                            <span>Domain: {m.domain_id}</span>
                                                         </div>
                                                     </div>
                                                     <div className={cn(
@@ -394,6 +616,12 @@ export const AlignmentTab = ({
                                                         <span className="text-xs font-bold uppercase tracking-wider opacity-60">Match</span>
                                                     </div>
                                                 </div>
+                                                {m.from_reinforcement && (
+                                                    <div className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
+                                                        <Sparkles className="h-3 w-3 text-indigo-500 animate-pulse" />
+                                                        <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-tight">Reinforced</span>
+                                                    </div>
+                                                )}
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
@@ -422,11 +650,11 @@ export const AlignmentTab = ({
                                                         ? "bg-emerald-500 text-white shadow-emerald-500/20 hover:bg-emerald-600" 
                                                         : "bg-slate-900 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-slate-900/10"
                                                 )}
-                                                disabled={isApproving[id] || m.hitl_approved}
+                                                disabled={isApproving[id] || (m.hitl_approved && !m.from_reinforcement)}
                                                 onClick={() => approveAndCommit(id, m)}
                                             >
-                                                {isApproving[id] ? "Committing..." : m.hitl_approved ? "Committed" : (m.confidence > 0.9 ? "Approve Selection" : "Confirm Manual Mapping")}
-                                                {m.hitl_approved ? <Check className="ml-3 h-5 w-5" /> : <ArrowRight className="ml-3 h-4 w-4" />}
+                                                {isApproving[id] ? "Committing..." : (m.hitl_approved && !m.from_reinforcement) ? "Committed" : m.from_reinforcement ? "Confirm Recommendation" : (m.confidence > 0.9 ? "Approve Selection" : "Confirm Manual Mapping")}
+                                                {(m.hitl_approved && !m.from_reinforcement) ? <Check className="ml-3 h-5 w-5" /> : <ArrowRight className="ml-3 h-4 w-4" />}
                                             </Button>
                                         </div>
                                         
@@ -452,18 +680,27 @@ export const AlignmentTab = ({
 
                         {Object.keys(mappings).length === 0 && (
                             <div className="h-[600px] flex flex-col items-center justify-center">
+
                                 <motion.div 
-                                    animate={{ 
-                                        scale: [1, 1.05, 1],
-                                        rotate: [0, 5, 0, -5, 0]
-                                    }}
-                                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                                    className="h-32 w-32 rounded-[40px] bg-slate-50 dark:bg-slate-900 border-4 border-dashed border-slate-100 dark:border-slate-800 flex items-center justify-center mb-10 shadow-inner"
+                                    initial={{ opacity: 0, scale: 0.8 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    className="h-40 w-40 rounded-[50px] bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 flex items-center justify-center mb-10 relative overflow-hidden group/await"
                                 >
-                                    <BrainCircuit className="h-14 w-14 text-slate-200 dark:text-slate-800" />
+                                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent opacity-0 group-hover/await:opacity-100 transition-opacity" />
+                                    <BrainCircuit className="h-16 w-16 text-slate-200 dark:text-slate-800 group-hover/await:text-indigo-500/30 transition-colors duration-500" />
+                                    <motion.div 
+                                        animate={{ 
+                                            rotate: 360,
+                                            scale: [1, 1.2, 1]
+                                        }}
+                                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                                        className="absolute inset-0 border-2 border-dashed border-indigo-500/10 rounded-full scale-125"
+                                    />
                                 </motion.div>
-                                <p className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase mb-2">Awaiting Analysis</p>
-                                <p className="text-xs uppercase font-bold tracking-wider text-slate-400">Enter a table name to begin semantic alignment</p>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight uppercase mb-3">Workspace Optimized</h3>
+                                <p className="text-xs uppercase font-bold tracking-[0.2em] text-slate-400 max-w-[280px] text-center leading-relaxed">
+                                    Initialize the data stream or upload sources to begin semantic alignment
+                                </p>
                             </div>
                         )}
                     </div>

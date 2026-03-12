@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export const useOmopMapping = (stagingTable: string) => {
     const [mappings, setMappings] = useState<Record<string, any>>({});
@@ -8,12 +8,29 @@ export const useOmopMapping = (stagingTable: string) => {
     const [isGeneratingGold, setIsGeneratingGold] = useState(false);
     const [isExecutingGold, setIsExecutingGold] = useState(false);
     const [executionResults, setExecutionResults] = useState<any>(null);
+    const [batchProgress, setBatchProgress] = useState(0);
+    const [isBatchRunning, setIsBatchRunning] = useState(false);
+
+    // Reset state when staging table changes
+    useEffect(() => {
+        setMappings({});
+        setGoldTransforms(null);
+        setExecutionResults(null);
+        setBatchProgress(0);
+    }, [stagingTable]);
 
     const getClinicalTerm = (row: any) => {
-        return row.DIAGNOSIS_DESCRIPTION || row.diagnosis || row.term ||
-            row.primary_diagnosis_desc || row.diagnosis_description ||
-            row.description || row.source_value || row.value ||
-            row.PRIMARY_DIAGNOSIS_DESC || row.DIAGNOSIS || row.TERM;
+        const keys = Object.keys(row);
+        const findVal = (variants: string[]) => {
+            const key = keys.find(k => variants.includes(k.toLowerCase().replace(/_/g, '')));
+            return key ? row[key] : null;
+        };
+
+        return findVal([
+            'diagnosisdescription', 'diagnosis', 'term', 'primarydiagnosisdesc', 
+            'primarydiagnosis', 'description', 'sourcevalue', 'value', 'condition', 
+            'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus'
+        ]);
     };
 
     const runAutomatedMapping = async (rowId: string, diagnosisDesc: string) => {
@@ -40,7 +57,8 @@ export const useOmopMapping = (stagingTable: string) => {
                         lex: data.llm_rationale || "Matched via SNOMED hierarchy traversal (92% overlap).",
                         provost: "Clinical feasibility score: 1.0 (Confirmed standard diagnosis).",
                         scrivener: "Lineage Jump: Source Table -> Proposed OMOP Concept mapped via Solr v9.0."
-                    }
+                    },
+                    from_reinforcement: data.from_reinforcement || false
                 };
 
                 setMappings(prev => ({ ...prev, [rowId]: mappedData }));
@@ -52,11 +70,12 @@ export const useOmopMapping = (stagingTable: string) => {
         }
     };
 
-    const [batchProgress, setBatchProgress] = useState(0);
-    const [isBatchRunning, setIsBatchRunning] = useState(false);
-
     const runCartographerBatch = async (sampleData: any[]) => {
-        if (!sampleData || sampleData.length === 0) return 0;
+        console.log(`Starting Automap batch for ${sampleData?.length || 0} rows. Mode: ${stagingTable}`);
+        if (!sampleData || sampleData.length === 0) {
+            console.warn("No sample data available for batch mapping.");
+            return 0;
+        }
         setIsBatchRunning(true);
         setBatchProgress(0);
 
@@ -65,8 +84,17 @@ export const useOmopMapping = (stagingTable: string) => {
 
         for (let i = 0; i < total; i++) {
             const row = sampleData[i];
-            const rowId = row.ID || row.id || row.internal_id || Object.values(row)[0];
+            const keys = Object.keys(row);
+            const rowId = keys.find(k => ['id', 'internalid', 'uuid', 'pk'].includes(k.toLowerCase().replace(/_/g, ''))) 
+                ? row[keys.find(k => ['id', 'internalid', 'uuid', 'pk'].includes(k.toLowerCase().replace(/_/g, '')))!]
+                : `idx_${i}`;
+            
             const term = getClinicalTerm(row);
+            
+            if (!term) {
+                console.warn(`Row ${i} missing clinical term. Keys:`, Object.keys(row));
+            }
+
             if (term && !mappings[rowId]) {
                 await runAutomatedMapping(rowId, term);
                 count++;
@@ -74,6 +102,7 @@ export const useOmopMapping = (stagingTable: string) => {
             setBatchProgress(((i + 1) / total) * 100);
         }
 
+        console.log(`Automap batch complete. Processed ${count} new mappings.`);
         setIsBatchRunning(false);
         return count;
     };
@@ -86,11 +115,50 @@ export const useOmopMapping = (stagingTable: string) => {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ mapping: mapRes, user: "Operations Lead" })
             });
+
             if (!res.ok) {
                 const errorData = await res.json().catch(() => ({}));
                 throw new Error(errorData.error || "Commit failed");
             }
-            setMappings(prev => ({ ...prev, [rowId]: { ...mapRes, hitl_approved: true } }));
+
+            // Propagate HITL 'Learning' to all similar rows in the current view
+            // This is the Client-Side RL reinforcement
+            setMappings(prev => {
+                const updated = { ...prev };
+                const approvedValue = mapRes.source_value;
+                
+                // Update the current row
+                updated[rowId] = { ...mapRes, hitl_approved: true, from_reinforcement: false };
+                
+                // Propagation Logic: Find all rows that share the same source value but aren't approved yet
+                Object.keys(updated).forEach(id => {
+                    const currentVal = (updated[id].source_value || updated[id].source_term || "").toLowerCase().trim();
+                    const targetVal = approvedValue.toLowerCase().trim();
+                    
+                    // Propagation Logic: Find all rows that share the same source value.
+                    // Overwrite if they aren't approved yet, OR if they were approved via reinforcement (learned).
+                    // We don't overwrite rows that were specifically manually mapped by the user unless they are the current row.
+                    if (id !== rowId && currentVal === targetVal) {
+                        const isUnapproved = !updated[id].hitl_approved;
+                        const isReinforced = updated[id].from_reinforcement;
+                        
+                        if (isUnapproved || isReinforced) {
+                            updated[id] = { 
+                                ...updated[id], 
+                                ...mapRes, 
+                                hitl_approved: true, 
+                                from_reinforcement: true,
+                                agent_insights: {
+                                    ...updated[id].agent_insights,
+                                    lex: `[Remediated] Updated mapping from row ${rowId} via global HITL override.`
+                                }
+                            };
+                        }
+                    }
+                });
+                return updated;
+            });
+
             return true;
         } catch (err) {
             console.error("Commit failed", err);

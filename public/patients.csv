@@ -1,0 +1,6 @@
+id,gender,race,ethnicity,marital_status
+1,FEMALE,White,Not Hispanic,Married
+2,MALE,White,Not Hispanic,Single
+3,FEMALE,Black,Not Hispanic,Married
+4,MALE,White,Not Hispanic,Married
+5,FEMALE,Asian,Not Hispanic,Single
