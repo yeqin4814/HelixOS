@@ -28,7 +28,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                 <div className="flex flex-col">
                     <div className="flex items-center gap-2">
                         <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="font-black text-[10px] uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Node Cluster: Alpha</span>
+                        <span className="font-bold text-xs uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Node Cluster: Alpha</span>
                     </div>
                     <div className="flex items-center gap-2 mt-1">
                         <Sparkles className="h-4 w-4 text-indigo-500" />
@@ -49,7 +49,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                 {messages.length === 0 && (
                     <div className="h-full flex flex-col items-center justify-center text-center opacity-40 py-20 grayscale">
                         <Bot className="h-10 w-10 mb-4 text-slate-400" />
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Waiting for Agent Synthesis...</p>
+                        <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Waiting for Agent Synthesis...</p>
                     </div>
                 )}
                 {messages.map((m, i) => {
@@ -64,8 +64,8 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                                     <div className={`h-6 w-6 rounded-lg ${config.bg} flex items-center justify-center shadow-lg shadow-indigo-500/5`}>
                                         <Icon className={`h-3 w-3 ${config.color}`} />
                                     </div>
-                                    <span className={`text-[9px] font-black uppercase tracking-widest ${config.color}`}>{config.label}</span>
-                                    <span className="text-[8px] text-slate-400 font-mono">• {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                    <span className={`text-xs font-bold uppercase tracking-widest ${config.color}`}>{config.label}</span>
+                                    <span className="text-[10px] text-slate-400 font-mono">• {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                 </div>
                             )}
                             <div className={`relative px-4 py-3.5 text-xs transition-all duration-300 group ${!isAgent ? 'bg-indigo-600 text-white rounded-[1.2rem] rounded-tr-none shadow-xl shadow-indigo-600/10' : 'bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-800 rounded-[1.2rem] rounded-tl-none text-slate-700 dark:text-slate-300 shadow-sm'}`}>
@@ -74,7 +74,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                                     <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/50">
                                         <Button
                                             size="sm"
-                                            className="w-full text-[9px] h-8 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 font-black uppercase tracking-widest rounded-lg shadow-none"
+                                            className="w-full text-xs h-8 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 font-bold uppercase tracking-widest rounded-lg shadow-none"
                                             onClick={() => onApplySuggestion(m.suggestion!)}
                                         >
                                             <Zap className="h-3 w-3 mr-2 fill-indigo-500" />
@@ -93,7 +93,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                     <div className="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-2xl opacity-0 group-focus-within/input:opacity-20 transition-opacity duration-500 blur-sm" />
                     <div className="relative flex items-center bg-slate-100 dark:bg-slate-800 rounded-2xl p-1 shadow-inner border border-transparent group-focus-within/input:border-indigo-500/30 transition-all">
                         <input
-                            className="flex-1 text-[11px] bg-transparent border-none py-2.5 px-4 focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-600 font-medium text-slate-700 dark:text-slate-200"
+                            className="flex-1 text-xs bg-transparent border-none py-2.5 px-4 focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-600 font-medium text-slate-700 dark:text-slate-200"
                             placeholder="Message the roundtable..."
                         />
                         <TooltipProvider>
@@ -103,7 +103,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                                         <Send className="h-3.5 w-3.5" />
                                     </Button>
                                 </TooltipTrigger>
-                                <TooltipContent side="top" className="text-[10px] font-black uppercase tracking-widest">Transmit</TooltipContent>
+                                <TooltipContent side="top" className="text-xs font-bold uppercase tracking-widest">Transmit</TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
                     </div>

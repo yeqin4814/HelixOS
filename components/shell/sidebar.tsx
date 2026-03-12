@@ -71,7 +71,7 @@ export function Sidebar() {
                             className="flex flex-col"
                         >
                             <span className="font-heading font-black tracking-tighter text-lg leading-none">HELIX OS</span>
-                            <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-primary/80 mt-1">Unified Data AI Platform</span>
+                            <span className="text-xs font-bold uppercase tracking-[0.1em] text-primary/80 mt-1">Unified Data AI Platform</span>
                         </motion.div>
                     )}
                 </div>
@@ -120,7 +120,7 @@ export function Sidebar() {
                     )}>
                         <button
                             onClick={() => setShowOperations(!showOperations)}
-                            className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest text-[#a8b8d8] hover:text-white transition-colors w-full p-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10"
+                            className="flex items-center gap-2 text-xs uppercase font-bold tracking-widest text-[#a8b8d8] hover:text-white transition-colors w-full p-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10"
                         >
                             <Settings className="h-3 w-3" />
                             {showOperations ? "Hide Operations Menu" : "Show Operations Menu"}
@@ -144,7 +144,7 @@ export function Sidebar() {
                     {!isCollapsed && (
                         <div className="flex flex-1 flex-col overflow-hidden">
                             <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin || isCDO ? "Governance Lead" : isOperationsLead ? "Operations Lead" : "Commercial Lead")}</span>
-                            <span className="truncate text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{isAdmin || isCDO ? "Management" : isOperationsLead ? "Operations" : "Business"}</span>
+                            <span className="truncate text-xs text-muted-foreground uppercase font-bold tracking-widest">{isAdmin || isCDO ? "Management" : isOperationsLead ? "Operations" : "Business"}</span>
                         </div>
                     )}
                     {!isCollapsed && (
@@ -158,7 +158,7 @@ export function Sidebar() {
                     )}
                 </div>
                 {!isCollapsed && (
-                    <div className="mt-2 px-2 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold text-white/20">
+                    <div className="mt-2 px-2 flex items-center justify-between text-xs uppercase tracking-widest font-bold text-white/20">
                         <span>Helix OS</span>
                         <span>v{pkg.version}</span>
                     </div>
