@@ -53,7 +53,7 @@ export const AgentBadge = ({ type, thought }: AgentBadgeProps) => {
                 <TooltipContent side="top" className="max-w-xs p-3">
                     <div className="flex items-center gap-2 mb-1">
                         <Icon className={`h-3 w-3 ${config.color}`} />
-                        <span className="text-[10px] font-bold uppercase tracking-wider">{config.label}</span>
+                        <span className="text-xs font-bold uppercase tracking-wider">{config.label}</span>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300 italic">"{thought}"</p>
                 </TooltipContent>

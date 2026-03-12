@@ -31,7 +31,7 @@ export const StepNavigation = ({
                 <Button 
                     variant="outline" 
                     onClick={onBack}
-                    className="border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-black uppercase tracking-widest px-8 h-12 rounded-[20px] hover:bg-slate-50 dark:hover:bg-slate-900 transition-all"
+                    className="border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold uppercase tracking-wider px-8 h-12 rounded-[20px] hover:bg-slate-50 dark:hover:bg-slate-900 transition-all"
                 >
                     <ArrowLeft className="mr-3 h-4 w-4" /> {backLabel}
                 </Button>
@@ -42,7 +42,7 @@ export const StepNavigation = ({
                 <Button 
                     variant="ghost" 
                     onClick={onSave} 
-                    className="text-slate-400 hover:text-slate-900 dark:hover:text-white font-black uppercase tracking-widest px-6 h-12 rounded-[20px] transition-all"
+                    className="text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold uppercase tracking-wider px-6 h-12 rounded-[20px] transition-all"
                 >
                     <Save className="mr-3 h-4 w-4" /> Save Progress
                 </Button>
@@ -50,7 +50,7 @@ export const StepNavigation = ({
             {showNext && onNext && (
                 <Button 
                     onClick={onNext} 
-                    className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 font-black uppercase tracking-widest px-10 h-12 rounded-[20px] shadow-2xl hover:-translate-y-1 transition-all"
+                    className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 font-bold uppercase tracking-wider px-10 h-12 rounded-[20px] shadow-2xl hover:-translate-y-1 transition-all"
                 >
                     {nextLabel} <ArrowRight className="ml-3 h-4 w-4" />
                 </Button>

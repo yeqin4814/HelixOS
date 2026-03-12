@@ -127,14 +127,14 @@ export default function OmopConverterPage() {
                 <div className="px-8 py-4 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md flex items-center justify-between shrink-0 z-10">
                     <div className="flex items-center gap-10">
                         <div>
-                            <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2">
+                            <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-2">
                                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                 Helix Fabric v2.4 <span className="text-slate-300 dark:text-slate-700">|</span> Node: CLU-US-EAST
                             </div>
-                            <h1 className="text-xl font-bold font-heading tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
+                            <h1 className="text-2xl font-bold font-heading tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
                                 Agentic OMOP Conversion
                                 <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-1" />
-                                <Badge variant="secondary" className="bg-indigo-600/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400 border-indigo-200/50 dark:border-indigo-500/30 text-[9px] px-2 h-5 uppercase font-black tracking-widest shadow-sm">
+                                <Badge variant="secondary" className="bg-indigo-600/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400 border-indigo-200/50 dark:border-indigo-500/30 text-xs px-2 h-6 uppercase font-bold tracking-wider shadow-sm">
                                     Agentic-DQM
                                 </Badge>
                             </h1>
@@ -158,7 +158,7 @@ export default function OmopConverterPage() {
 
                     <div className="flex items-center gap-6">
                         <div className="flex flex-col items-end">
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Compliance Status</div>
+                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Compliance Status</div>
                             <div className="flex items-center gap-1.5">
                                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                                 <span className="text-xs font-bold text-slate-600 dark:text-slate-300">HIPAA Protected</span>
@@ -185,7 +185,7 @@ export default function OmopConverterPage() {
                             <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'alignment' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
                                 <Sparkles className={`h-5 w-5 ${activeTab === 'alignment' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'alignment' ? 'opacity-100' : 'opacity-60'}`}>Map</span>
+                            <span className={`text-xs font-bold uppercase tracking-wider ${activeTab === 'alignment' ? 'opacity-100' : 'opacity-60'}`}>Map</span>
                         </button>
 
                         <button
@@ -198,7 +198,7 @@ export default function OmopConverterPage() {
                             <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'transformations' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
                                 <Bot className={`h-5 w-5 ${activeTab === 'transformations' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'transformations' ? 'opacity-100' : 'opacity-60'}`}>Convert</span>
+                            <span className={`text-xs font-bold uppercase tracking-wider ${activeTab === 'transformations' ? 'opacity-100' : 'opacity-60'}`}>Convert</span>
                         </button>
 
                         <button
@@ -211,7 +211,7 @@ export default function OmopConverterPage() {
                             <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'review' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
                                 <ShieldAlert className={`h-5 w-5 ${activeTab === 'review' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'review' ? 'opacity-100' : 'opacity-60'}`}>Verify</span>
+                            <span className={`text-xs font-bold uppercase tracking-wider ${activeTab === 'review' ? 'opacity-100' : 'opacity-60'}`}>Verify</span>
                         </button>
                     </div>
 
@@ -275,7 +275,7 @@ export default function OmopConverterPage() {
                                     <CardHeader className="bg-amber-50 dark:bg-amber-900/20 border-b border-amber-100 dark:border-amber-800/30">
                                         <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
                                             <div className="bg-amber-100 p-1.5 rounded-lg"><Edit3 className="h-4 w-4" /></div>
-                                            <CardTitle className="text-sm font-bold">Mediator Priority Intervention</CardTitle>
+                                            <CardTitle className="text-sm font-bold uppercase tracking-wider">Mediator Priority Intervention</CardTitle>
                                         </div>
                                     </CardHeader>
                                     <CardContent className="p-6 text-left">
@@ -284,7 +284,7 @@ export default function OmopConverterPage() {
                                                 <div className="flex items-start gap-2">
                                                     <ShieldAlert className="h-4 w-4 text-red-600 mt-0.5" />
                                                     <div>
-                                                        <div className="text-[10px] font-black text-red-700 uppercase tracking-widest">Ambiguity Cluster Detected</div>
+                                                        <div className="text-xs font-bold text-red-700 uppercase tracking-wider">Ambiguity Cluster Detected</div>
                                                         <p className="text-xs text-red-800 mt-1 italic font-medium leading-relaxed">
                                                             "Source value '{conflictData?.DIAGNOSIS_DESCRIPTION || conflictData?.diagnosis}' matches two highly valid SNOMED concepts (Active vs History)."
                                                         </p>
@@ -293,7 +293,7 @@ export default function OmopConverterPage() {
                                             </div>
 
                                             <div className="grid gap-2">
-                                                <div className="text-[10px] uppercase font-black text-slate-400 tracking-widest px-1">Select Clinical Context:</div>
+                                                <div className="text-xs uppercase font-bold text-slate-400 tracking-wider px-1">Select Clinical Context:</div>
                                                 <Button
                                                     variant="outline"
                                                     className="justify-start text-xs h-auto py-3 text-left border-indigo-100 hover:bg-slate-50 hover:border-indigo-300 transition-all rounded-xl"
@@ -304,7 +304,7 @@ export default function OmopConverterPage() {
                                                             <div className="h-2 w-2 rounded-full bg-indigo-500" />
                                                             Active Condition (Standard)
                                                         </div>
-                                                        <div className="text-[10px] text-slate-500 ml-4 font-mono font-bold mt-0.5">Concept ID: 44054003</div>
+                                                        <div className="text-xs text-slate-500 ml-4 font-mono font-bold mt-0.5">Concept ID: 44054003</div>
                                                     </div>
                                                 </Button>
                                                 <Button
@@ -317,7 +317,7 @@ export default function OmopConverterPage() {
                                                             <div className="h-2 w-2 rounded-full bg-slate-300" />
                                                             Personal History (Reported)
                                                         </div>
-                                                        <div className="text-[10px] text-slate-500 ml-4 font-mono font-bold mt-0.5">Concept ID: 199042004</div>
+                                                        <div className="text-xs text-slate-500 ml-4 font-mono font-bold mt-0.5">Concept ID: 199042004</div>
                                                     </div>
                                                 </Button>
                                             </div>
@@ -326,7 +326,7 @@ export default function OmopConverterPage() {
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
-                                                    className="w-full text-[10px] font-black uppercase text-slate-400 tracking-widest hover:text-indigo-600"
+                                                    className="w-full text-xs font-bold uppercase text-slate-400 tracking-wider hover:text-indigo-600"
                                                     onClick={() => setIsMediatorAlertOpen(false)}
                                                 >
                                                     Defer to Manual Curation

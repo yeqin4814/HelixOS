@@ -31,10 +31,10 @@ export const TransformationsTab = ({
             <div className="flex-1 p-10 overflow-y-auto no-scrollbar">
                 <div className="max-w-4xl mx-auto space-y-16 py-10">
                     <header className="space-y-4 text-center">
-                        <Badge variant="outline" className="px-4 py-1 bg-indigo-600 dark:bg-indigo-500 text-white border-none font-black uppercase tracking-widest text-[9px] shadow-lg shadow-indigo-600/20">
+                        <Badge variant="outline" className="px-4 py-1 bg-indigo-600 dark:bg-indigo-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-indigo-600/20">
                             Orchestrator Sequence: Step 02
                         </Badge>
-                        <h2 className="text-4xl font-black font-heading tracking-tighter text-slate-900 dark:text-white">OMOP Transformation Pipeline</h2>
+                        <h2 className="text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">OMOP Transformation Pipeline</h2>
                         <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed italic">
                             Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
                         </p>
@@ -43,11 +43,11 @@ export const TransformationsTab = ({
                     <div className="grid grid-cols-3 gap-6">
                         <Card className="border shadow-sm bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl">
                             <CardContent className="p-6 text-center">
-                                <div className="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-2 flex items-center justify-center gap-2">
+                                <div className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2 flex items-center justify-center gap-2">
                                     <div className="h-1 w-1 bg-slate-300 rounded-full" /> Source Payload
                                 </div>
                                 <div className="font-bold font-mono text-xs text-slate-600 dark:text-slate-400 mb-4 truncate bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-800">{stats?.tableName || '---'}</div>
-                                <Button variant="ghost" size="sm" className="w-full text-[10px] font-black uppercase tracking-widest hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Lineage Map</Button>
+                                <Button variant="ghost" size="sm" className="w-full text-xs font-bold uppercase tracking-wider hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Lineage Map</Button>
                             </CardContent>
                         </Card>
                         <Card className="border-2 shadow-xl shadow-indigo-200/20 border-indigo-100 dark:border-indigo-500/20 bg-indigo-50/30 dark:bg-indigo-500/5 backdrop-blur-sm rounded-2xl relative overflow-hidden">
@@ -56,18 +56,18 @@ export const TransformationsTab = ({
                             </div>
                             <CardContent className="p-6 text-center flex flex-col items-center justify-center relative z-10">
                                 <ArrowRightLeft className="h-6 w-6 text-indigo-500 mb-2" />
-                                <div className="text-[9px] uppercase font-black text-indigo-600 dark:text-indigo-400 tracking-widest">Standard Spec</div>
-                                <div className="font-black text-sm text-indigo-900 dark:text-indigo-100 uppercase tracking-tight">CDM V5.4.1</div>
+                                <div className="text-xs uppercase font-bold text-indigo-600 dark:text-indigo-400 tracking-wider">Standard Spec</div>
+                                <div className="font-bold text-sm text-indigo-900 dark:text-indigo-100 uppercase tracking-tight">CDM V5.4.1</div>
                             </CardContent>
                         </Card>
                         <Card className="border shadow-sm bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl">
                             <CardContent className="p-6 text-center">
-                                <div className="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-2 flex items-center justify-center gap-2">
+                                <div className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2 flex items-center justify-center gap-2">
                                     <div className="h-1 w-1 bg-emerald-300 rounded-full" /> HitL Readiness
                                 </div>
-                                <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 tabular-nums">100%</div>
+                                <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">100%</div>
                                 <Progress value={100} className="h-1.5 mt-4 bg-emerald-100 dark:bg-emerald-900/40" />
-                                <div className="text-[10px] uppercase font-bold text-emerald-600 mt-2">Verified</div>
+                                <div className="text-xs uppercase font-bold text-emerald-600 mt-2 tracking-wider">Verified</div>
                             </CardContent>
                         </Card>
                     </div>
@@ -103,11 +103,11 @@ export const TransformationsTab = ({
                     ) : (
                         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
                             <div className="flex items-center justify-between px-2">
-                                <h3 className="text-xl font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
+                                <h3 className="text-xl font-bold tracking-tight flex items-center gap-3 text-slate-900 dark:text-white">
                                     <div className="h-1.5 w-4 bg-indigo-500 rounded-full" />
                                     Fabric Gold Logic <span className="text-slate-400 dark:text-slate-600 font-medium">/ drafts pending commit</span>
                                 </h3>
-                                <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-500/10 font-black tracking-widest text-[9px] px-3 py-1">SYNTACTICALLY CORRECT</Badge>
+                                <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-500/10 font-bold tracking-wider text-xs px-3 py-1 uppercase">Syntactically Correct</Badge>
                             </div>
 
                             <div className="grid grid-cols-1 gap-6">
@@ -115,17 +115,17 @@ export const TransformationsTab = ({
                                     <div key={idx} className="group relative border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300">
                                         <div className="flex min-h-[160px]">
                                             <div className="w-14 bg-slate-50/50 dark:bg-slate-800/50 border-r border-slate-200/40 dark:border-slate-800/40 flex items-center justify-center">
-                                                <div className="text-[10px] font-mono font-black text-slate-300 dark:text-slate-600 rotate-180 [writing-mode:vertical-lr]">PROJECTION 0{idx + 1}</div>
+                                                <div className="text-xs font-mono font-bold text-slate-300 dark:text-slate-600 rotate-180 [writing-mode:vertical-lr] uppercase tracking-wider">Projection 0{idx + 1}</div>
                                             </div>
                                             <div className="flex-1 p-7">
                                                 <div className="flex justify-between items-center mb-6">
                                                     <div>
-                                                        <div className="text-[10px] font-black text-indigo-500 uppercase tracking-widest mb-1">Target Dimension</div>
-                                                        <div className="font-black text-lg uppercase tracking-tighter text-slate-900 dark:text-white leading-none">{t.target_table}</div>
+                                                        <div className="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-1">Target Dimension</div>
+                                                        <div className="font-bold text-lg uppercase tracking-tighter text-slate-900 dark:text-white leading-none">{t.target_table}</div>
                                                     </div>
                                                     <div className="flex flex-col items-end">
-                                                        <div className="text-[9px] text-slate-400 font-black uppercase tracking-tighter italic">Primary Key Strategy</div>
-                                                        <div className="text-[10px] font-mono font-bold text-slate-600 dark:text-slate-500">Synthetic UUIDv4</div>
+                                                        <div className="text-xs text-slate-400 font-bold uppercase tracking-wider italic mb-1">Primary Key Strategy</div>
+                                                        <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-500">Synthetic UUIDv4</div>
                                                     </div>
                                                 </div>
                                                 <div className="bg-slate-950 dark:bg-black rounded-2xl p-6 text-[11px] font-mono whitespace-pre text-emerald-400/90 border border-slate-800 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] max-h-48 overflow-y-auto custom-scrollbar leading-relaxed">
@@ -185,16 +185,16 @@ export const TransformationsTab = ({
                                             <Check className="h-8 w-8 text-white" />
                                         </div>
                                         <div className="flex-1">
-                                            <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80">Persistence Sequence Successful</div>
+                                            <div className="text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Persistence Sequence Successful</div>
                                             <div className="font-bold text-xl tracking-tight leading-tight italic">"Gold records successfully committed to the High-Performance Lakehouse cluster."</div>
                                             <div className="flex gap-6 mt-4">
                                                 <div className="flex flex-col">
-                                                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Transaction Identifier</span>
-                                                    <span className="text-[10px] font-bold font-mono uppercase truncate max-w-[120px]">{executionResults.tx_id}</span>
+                                                    <span className="text-xs font-bold uppercase tracking-wider opacity-60">Transaction Identifier</span>
+                                                    <span className="text-xs font-bold font-mono uppercase truncate max-w-[120px]">{executionResults.tx_id}</span>
                                                 </div>
                                                 <div className="flex flex-col border-l border-white/20 pl-6">
-                                                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Node Latency</span>
-                                                    <span className="text-[10px] font-bold font-mono">420ms</span>
+                                                    <span className="text-xs font-bold uppercase tracking-wider opacity-60">Node Latency</span>
+                                                    <span className="text-xs font-bold font-mono">420ms</span>
                                                 </div>
                                             </div>
                                         </div>

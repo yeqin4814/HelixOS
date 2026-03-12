@@ -30,10 +30,10 @@ export const ReviewTab = ({
                 <div className="max-w-5xl mx-auto space-y-16 py-10">
                     <header className="flex justify-between items-end gap-10">
                         <div className="space-y-4">
-                            <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-black uppercase tracking-widest text-[9px] shadow-lg shadow-amber-600/20">
+                            <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-amber-600/20">
                                 Verification Sequence: Step 03
                             </Badge>
-                            <h2 className="text-4xl font-black font-heading tracking-tighter text-slate-900 dark:text-white">QA Governance Review</h2>
+                            <h2 className="text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">QA Governance Review</h2>
                             <div className="flex items-center gap-4">
                                 <p className="text-sm text-slate-500 font-medium max-w-lg leading-relaxed italic">
                                     Performing statistical spot-checks on the Gold fabric. Examine randomized payloads to ensure referential integrity before final commit.
@@ -41,7 +41,7 @@ export const ReviewTab = ({
                                 {qaSamples.length > 0 && (
                                     <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
                                         <Scale className="h-3.5 w-3.5" />
-                                        <span className="text-[10px] font-black uppercase tracking-tight">Mediator Active</span>
+                                        <span className="text-xs font-bold uppercase tracking-wider">Mediator Active</span>
                                     </div>
                                 )}
                             </div>
@@ -80,21 +80,21 @@ export const ReviewTab = ({
                                     >
                                         <div className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 flex justify-between items-center bg-slate-50/40 dark:bg-slate-800/40">
                                             <div className="flex items-center gap-5">
-                                                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-black text-sm text-slate-800 dark:text-slate-200 shadow-sm">
+                                                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-bold text-sm text-slate-800 dark:text-slate-200 shadow-sm">
                                                     #{idx + 1}
                                                 </div>
                                                 <div>
                                                     <div className="flex items-center gap-2">
-                                                        <h3 className="text-lg font-black tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ID || s.id}</h3>
-                                                        <Badge variant="ghost" className="text-[9px] font-mono tracking-tighter bg-slate-200/50 dark:bg-slate-800 text-slate-500">P2024_Q1_SEG_0{idx + 1}</Badge>
+                                                        <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ID || s.id}</h3>
+                                                        <Badge variant="ghost" className="text-xs font-mono tracking-tight bg-slate-200/50 dark:bg-slate-800 text-slate-500">P2024_Q1_SEG_0{idx + 1}</Badge>
                                                     </div>
-                                                    <p className="text-[10px] font-mono text-slate-400 mt-1 uppercase tracking-widest">Global Index Hash: 0x{Math.random().toString(16).substring(2, 10).toUpperCase()}</p>
+                                                    <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">Global Index Hash: 0x{Math.random().toString(16).substring(2, 10).toUpperCase()}</p>
                                                 </div>
                                             </div>
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                className={`h-11 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${flaggedRows[idx] ? 'bg-amber-500 text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                                                className={`h-11 px-6 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${flaggedRows[idx] ? 'bg-amber-500 text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                                 onClick={() => toggleFlag(idx)}
                                             >
                                                 <Flag className={`h-4 w-4 mr-2 ${flaggedRows[idx] ? 'fill-white' : ''}`} />
@@ -103,7 +103,7 @@ export const ReviewTab = ({
                                         </div>
                                         <div className="grid grid-cols-2 min-h-[220px]">
                                             <div className="p-10 border-r border-slate-200/40 dark:border-slate-800/40 space-y-8">
-                                                <div className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] flex items-center gap-3">
+                                                <div className="text-xs font-bold uppercase text-slate-400 tracking-wider flex items-center gap-3">
                                                     <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
                                                     Source Layer Payload
                                                 </div>
@@ -123,26 +123,26 @@ export const ReviewTab = ({
                                                 </div>
                                             </div>
                                             <div className="p-10 space-y-8 bg-indigo-500/5 group-hover:bg-indigo-500/10 transition-colors duration-500">
-                                                <div className="text-[10px] font-black uppercase text-indigo-500 dark:text-indigo-400 tracking-[0.2em] flex items-center gap-3">
+                                                <div className="text-xs font-bold uppercase text-indigo-500 dark:text-indigo-400 tracking-wider flex items-center gap-3">
                                                     <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
                                                     Gold Standard Projection
                                                 </div>
                                                 <div className="space-y-5">
                                                     <div className="flex justify-between items-baseline">
-                                                        <span className="text-[10px] font-black text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tighter">OMOP Concept ID</span>
+                                                        <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">OMOP Concept ID</span>
                                                         <div className="flex items-center gap-2">
                                                             <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                                                            <span className="text-sm font-mono font-black text-indigo-900 dark:text-indigo-100 underline decoration-indigo-300 decoration-2 underline-offset-4">{s.target_concept_id || '9201'}</span>
+                                                            <span className="text-sm font-mono font-bold text-indigo-900 dark:text-indigo-100 underline decoration-indigo-300 decoration-2 underline-offset-4">{s.target_concept_id || '9201'}</span>
                                                             <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                                                         </div>
                                                     </div>
                                                     <div className="flex justify-between items-baseline">
-                                                        <span className="text-[10px] font-black text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tighter">Target Domain Name</span>
-                                                        <span className="text-sm font-black text-indigo-950 dark:text-indigo-50 text-right ml-10 uppercase tracking-tight">{s.target_concept_name || 'Inpatient visit'}</span>
+                                                        <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">Target Domain Name</span>
+                                                        <span className="text-sm font-bold text-indigo-950 dark:text-indigo-50 text-right ml-10 uppercase tracking-tight">{s.target_concept_name || 'Inpatient visit'}</span>
                                                     </div>
                                                     <div className="flex justify-between items-center pt-2">
-                                                        <span className="text-[10px] font-black text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tighter">Table Domain</span>
-                                                        <Badge className="text-[9px] font-black tracking-widest px-3 py-1 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20">CONDITION_OCCURRENCE</Badge>
+                                                        <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">Table Domain</span>
+                                                        <Badge className="text-xs font-bold tracking-wider px-3 py-1 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20 uppercase">Condition_Occurrence</Badge>
                                                     </div>
                                                 </div>
                                             </div>
@@ -186,13 +186,13 @@ export const ReviewTab = ({
                                 </Button>
                                 <div className="flex justify-center items-center gap-8 pt-4">
                                     <div className="flex flex-col items-center">
-                                        <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Trust Store</span>
-                                        <span className="text-xs font-bold text-slate-400">SOC2 Type II</span>
+                                        <span className="text-sm font-bold text-slate-600 uppercase tracking-wider">Trust Store</span>
+                                        <span className="text-sm font-bold text-slate-400">SOC2 Type II</span>
                                     </div>
                                     <div className="h-8 w-px bg-white/10" />
                                     <div className="flex flex-col items-center">
-                                        <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Protocol</span>
-                                        <span className="text-xs font-bold text-slate-400">AES-256 GCM</span>
+                                        <span className="text-sm font-bold text-slate-600 uppercase tracking-wider">Protocol</span>
+                                        <span className="text-sm font-bold text-slate-400">AES-256 GCM</span>
                                     </div>
                                 </div>
                             </div>

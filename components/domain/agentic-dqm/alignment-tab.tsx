@@ -62,9 +62,9 @@ export const AlignmentTab = ({
                         <div>
                             <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 mb-2">
                                 <Activity className="h-4 w-4" />
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em]">Ingestion Engine</h3>
+                                <h3 className="text-xs font-bold uppercase tracking-wider">Ingestion Engine</h3>
                             </div>
-                            <h2 className="text-3xl font-black font-heading tracking-tighter text-slate-900 dark:text-white uppercase">Data Entry</h2>
+                            <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Data Entry</h2>
                         </div>
                         <div className="flex gap-4">
                             <Button 
@@ -74,7 +74,7 @@ export const AlignmentTab = ({
                                 className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all rounded-[20px] h-12 px-6"
                             >
                                 <Upload className="h-4 w-4 mr-3 text-indigo-500" /> 
-                                <span className="text-xs font-black uppercase tracking-widest">Upload Sources</span>
+                                <span className="text-sm font-bold uppercase tracking-wider">Upload Sources</span>
                             </Button>
                             <Button 
                                 onClick={runCartographerBatch} 
@@ -83,7 +83,7 @@ export const AlignmentTab = ({
                                 className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 shadow-2xl hover:-translate-y-0.5 transition-all rounded-[20px] h-12 px-6 border-none"
                             >
                                 <Bot className="h-4 w-4 mr-3" /> 
-                                <span className="text-xs font-black uppercase tracking-widest">{isBatchRunning ? "Mapping..." : "Run Cartographer"}</span>
+                                <span className="text-sm font-bold uppercase tracking-wider">{isBatchRunning ? "Mapping..." : "Run Cartographer"}</span>
                             </Button>
                         </div>
                         <input
@@ -116,13 +116,13 @@ export const AlignmentTab = ({
                                                 <Bot className="h-7 w-7 text-white animate-bounce-subtle" />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <h4 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Cartographer Active</h4>
-                                                <span className="text-sm font-black tracking-tight">Agentic Synchronization...</span>
+                                                <h4 className="text-sm font-bold uppercase tracking-wider opacity-80">Cartographer Active</h4>
+                                                <span className="text-base font-bold tracking-tight">Agentic Synchronization...</span>
                                             </div>
                                         </div>
                                         <div className="flex flex-col items-end">
-                                            <span className="text-4xl font-black font-mono tracking-tighter">{Math.round(batchProgress)}%</span>
-                                            <span className="text-[9px] font-black uppercase tracking-widest opacity-50">Precision Sync</span>
+                                            <span className="text-3xl font-bold font-mono tracking-tighter">{Math.round(batchProgress)}%</span>
+                                            <span className="text-sm font-bold uppercase tracking-wider opacity-50">Precision Sync</span>
                                         </div>
                                     </div>
                                     <div className="relative h-2.5 bg-white/10 rounded-full overflow-hidden border border-white/5 shadow-inner">
@@ -136,12 +136,12 @@ export const AlignmentTab = ({
                                     </div>
                                     <div className="mt-8 flex flex-wrap gap-4">
                                         <div className="bg-white/5 backdrop-blur-md px-5 py-2.5 rounded-2xl flex items-center gap-3 border border-white/10 hover:bg-white/10 transition-colors">
-                                            <Activity className="h-3 w-3 text-indigo-300" />
-                                            <span className="text-[10px] font-black uppercase tracking-[0.15em]">Lex Terminology Check</span>
+                                            <Activity className="h-4 w-4 text-indigo-300" />
+                                            <span className="text-sm font-bold uppercase tracking-wider">Lex Terminology Check</span>
                                         </div>
                                         <div className="bg-white/5 backdrop-blur-md px-5 py-2.5 rounded-2xl flex items-center gap-3 border border-white/10 hover:bg-white/10 transition-colors">
-                                            <ShieldAlert className="h-3 w-3 text-emerald-300" />
-                                            <span className="text-[10px] font-black uppercase tracking-[0.15em]">Provost Logic Audit</span>
+                                            <ShieldAlert className="h-4 w-4 text-emerald-300" />
+                                            <span className="text-sm font-bold uppercase tracking-wider">Provost Logic Audit</span>
                                         </div>
                                     </div>
                                 </div>
@@ -163,7 +163,7 @@ export const AlignmentTab = ({
                                 </div>
                                 <div className="flex-1">
                                     <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500 mb-2">
-                                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em]">Active Table</h3>
+                                        <h3 className="text-sm font-black uppercase tracking-[0.2em]">Active Table</h3>
                                     </div>
                                     <input
                                         className="bg-transparent border-none p-0 text-3xl font-black font-heading tracking-tighter uppercase focus:ring-0 w-full placeholder:text-slate-200 dark:placeholder:text-slate-800 text-slate-900 dark:text-white"
@@ -177,7 +177,7 @@ export const AlignmentTab = ({
                                     onClick={() => onLoadStream(stagingTable)}
                                     className="bg-white dark:bg-slate-950 text-slate-900 dark:text-white border-2 border-slate-100 dark:border-slate-800 shadow-xl rounded-[20px] h-12 px-8 hover:-translate-y-1 transition-all"
                                 >
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">Initialize</span>
+                                    <span className="text-sm font-bold uppercase tracking-wider">Initialize</span>
                                 </Button>
                             </div>
 
@@ -200,16 +200,16 @@ export const AlignmentTab = ({
                                         className="grid grid-cols-2 gap-8 mt-10"
                                     >
                                         <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
-                                            <div className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black tracking-[0.2em] mb-4 flex items-center gap-2">
+                                            <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
                                                 <TableIcon className="h-3 w-3 text-indigo-500" /> Total Records
                                             </div>
-                                            <div className="text-5xl font-black text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
+                                            <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
                                         </div>
                                         <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
-                                            <div className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black tracking-[0.2em] mb-4 flex items-center gap-2">
+                                            <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
                                                 <Zap className="h-3 w-3 text-amber-500" /> Detected Domains
                                             </div>
-                                            <div className="text-5xl font-black text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
+                                            <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
                                         </div>
                                     </motion.div>
                                 ) : null}
@@ -221,9 +221,9 @@ export const AlignmentTab = ({
                                 <div className="flex items-center justify-between px-4">
                                     <div className="flex items-center gap-3">
                                         <div className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse" />
-                                        <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Raw Samples</h3>
+                                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Raw Samples</h3>
                                     </div>
-                                    <Badge variant="outline" className="text-[9px] bg-slate-50 dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-800 uppercase font-black px-3 py-1 rounded-full">Read-Only View</Badge>
+                                    <Badge variant="outline" className="text-xs bg-slate-50 dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-800 uppercase font-bold px-3 py-1 rounded-full">Read-Only View</Badge>
                                 </div>
                                 
                                 <div className="grid gap-5">
@@ -253,7 +253,7 @@ export const AlignmentTab = ({
                                                     <CardContent className="p-6 flex items-center justify-between relative z-10">
                                                         <div className="flex items-center gap-6">
                                                             <div className={cn(
-                                                                "h-12 w-12 rounded-2xl flex items-center justify-center font-mono text-[10px] font-black transition-all shadow-sm",
+                                                                "h-12 w-12 rounded-2xl flex items-center justify-center font-mono text-xs font-bold transition-all shadow-sm",
                                                                 isMapped 
                                                                     ? "bg-indigo-600 text-white" 
                                                                     : "bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 border border-slate-100 dark:border-slate-800"
@@ -261,8 +261,8 @@ export const AlignmentTab = ({
                                                                 {i + 1}
                                                             </div>
                                                             <div>
-                                                                <div className="text-[10px] font-black text-slate-400 dark:text-slate-600 uppercase tracking-[0.2em] mb-1">Row {i + 1}</div>
-                                                                <div className="text-lg font-black font-heading text-slate-900 dark:text-white tracking-tight truncate max-w-[320px]">
+                                                                <div className="text-xs font-bold text-slate-400 dark:text-slate-600 uppercase tracking-wider mb-1">Row {i + 1}</div>
+                                                                <div className="text-lg font-bold font-heading text-slate-900 dark:text-white tracking-tight truncate max-w-[320px]">
                                                                     {term || "No Description"}
                                                                 </div>
                                                             </div>
@@ -271,7 +271,7 @@ export const AlignmentTab = ({
                                                             {isMapped && (
                                                                 <div className="flex items-center gap-2 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10">
                                                                     <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                                                    <span className="text-[9px] font-black text-emerald-600 uppercase">Synchronized</span>
+                                                                    <span className="text-xs font-bold text-emerald-600 uppercase">Synchronized</span>
                                                                 </div>
                                                             )}
                                                             <Button
@@ -280,7 +280,7 @@ export const AlignmentTab = ({
                                                                 disabled={isMapping[rowId]}
                                                                 onClick={() => runAutomatedMapping(rowId, term)}
                                                                 className={cn(
-                                                                    "text-[10px] font-black uppercase tracking-widest h-10 px-5 rounded-[15px] transition-all",
+                                                                    "text-xs font-bold uppercase tracking-wider h-10 px-5 rounded-[15px] transition-all",
                                                                     isMapping[rowId] ? "animate-pulse" : isMapped ? "text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10" : "bg-slate-900 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0"
                                                                 )}
                                                             >
@@ -307,8 +307,8 @@ export const AlignmentTab = ({
                     
                     <div className="relative z-10 flex justify-between items-end mb-12">
                         <div>
-                            <h2 className="text-3xl font-black font-heading tracking-tighter text-slate-900 dark:text-white uppercase">Concept Alignments</h2>
-                            <p className="text-[10px] font-bold text-slate-400 dark:text-slate-600 tracking-[0.2em] mt-2 uppercase">Mapping Workspace</p>
+                            <h2 className="text-3xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Concept Alignments</h2>
+                            <p className="text-sm font-bold text-slate-400 dark:text-slate-600 tracking-wider mt-2 uppercase">Mapping Workspace</p>
                         </div>
                     </div>
 
@@ -330,10 +330,10 @@ export const AlignmentTab = ({
                                     <CardHeader className="p-8 pb-4">
                                         <div className="flex justify-between items-start">
                                             <div className="space-y-2">
-                                                <div className="text-[10px] font-black text-slate-400 dark:text-slate-600 tracking-[0.2em] uppercase flex items-center gap-3">
+                                                <div className="text-xs font-bold text-slate-400 dark:text-slate-600 tracking-wider uppercase flex items-center gap-3">
                                                     <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" /> Encounter {id}
                                                 </div>
-                                                <CardTitle className="text-xl font-black text-slate-900 dark:text-white tracking-tight uppercase">{m.source_term}</CardTitle>
+                                                <CardTitle className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">{m.source_term}</CardTitle>
                                             </div>
                                             <div className="flex gap-2 scale-90 origin-right">
                                                 <AgentBadge type="lex" thought={m.agent_insights?.lex || "Checking terminology..."} />
@@ -346,14 +346,14 @@ export const AlignmentTab = ({
                                         <div className="mt-6 space-y-5">
                                             {m.is_manual && m.original_suggestion && (
                                                 <div className="p-5 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 relative opacity-40 grayscale hover:grayscale-0 transition-all">
-                                                    <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center justify-between">
+                                                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
                                                         <span>Original Mapping</span>
-                                                        <span className="font-mono bg-slate-200 dark:bg-slate-900 px-2 py-0.5 rounded-md">{m.original_suggestion.athena_id}</span>
+                                                        <span className="font-mono bg-slate-200 dark:bg-slate-900 px-2 py-0.5 rounded-md text-slate-500">{m.original_suggestion.athena_id}</span>
                                                     </div>
                                                     <div className="flex justify-between items-center">
                                                         <div>
                                                             <div className="font-bold text-sm text-slate-600 dark:text-slate-400 line-through tracking-tight">{m.original_suggestion.matched_concept_name}</div>
-                                                            <div className="text-[9px] text-slate-500 font-black uppercase mt-1 tracking-tighter">Confidence: {(m.original_suggestion.confidence * 100).toFixed(0)}%</div>
+                                                            <div className="text-xs text-slate-500 font-bold uppercase mt-1 tracking-tighter">Confidence: {(m.original_suggestion.confidence * 100).toFixed(0)}%</div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -366,16 +366,16 @@ export const AlignmentTab = ({
                                                     : "bg-slate-50 dark:bg-slate-950 border-slate-100 dark:border-slate-800"
                                             )}>
                                                 <div className={cn(
-                                                    "text-[10px] font-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2",
+                                                    "text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-2",
                                                     m.is_manual ? "text-indigo-100" : "text-indigo-600 dark:text-indigo-400"
                                                  )}>
                                                     {m.is_manual ? "Manual Selection" : "Automated Suggestion"}
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <div>
-                                                        <div className="font-black text-2xl tracking-tighter uppercase mb-2 leading-none">{m.matched_concept_name}</div>
+                                                        <div className="font-bold text-2xl tracking-tighter uppercase mb-2 leading-none">{m.matched_concept_name}</div>
                                                         <div className={cn(
-                                                            "text-[10px] font-mono font-bold flex gap-4 tracking-tighter",
+                                                            "text-xs font-mono font-bold flex gap-4 tracking-tighter",
                                                             m.is_manual ? "text-indigo-100/70" : "text-slate-400"
                                                         )}>
                                                             <span className="flex items-center gap-1.5"><Activity className="h-3 w-3" /> {m.athena_id}</span>
@@ -388,10 +388,10 @@ export const AlignmentTab = ({
                                                             ? "bg-white/10 border-white/20" 
                                                             : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 shadow-lg shadow-indigo-500/5 text-indigo-600 dark:text-indigo-400"
                                                     )}>
-                                                        <span className="text-xl font-black font-mono tracking-tighter leading-none">
+                                                        <span className="text-xl font-bold font-mono tracking-tighter leading-none">
                                                             {(m.confidence * 100).toFixed(0)}%
                                                         </span>
-                                                        <span className="text-[8px] font-black uppercase tracking-widest opacity-60">Match</span>
+                                                        <span className="text-xs font-bold uppercase tracking-wider opacity-60">Match</span>
                                                     </div>
                                                 </div>
                                                 <Button
@@ -417,7 +417,7 @@ export const AlignmentTab = ({
                                         <div className="mt-10 flex gap-4">
                                             <Button
                                                 className={cn(
-                                                    "flex-1 font-black uppercase tracking-[0.2em] text-[10px] h-14 transition-all duration-300 rounded-[22px] shadow-2xl border-none",
+                                                    "flex-1 font-bold uppercase tracking-wider text-sm h-14 transition-all duration-300 rounded-[22px] shadow-2xl border-none",
                                                     m.hitl_approved 
                                                         ? "bg-emerald-500 text-white shadow-emerald-500/20 hover:bg-emerald-600" 
                                                         : "bg-slate-900 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-slate-900/10"
@@ -435,13 +435,13 @@ export const AlignmentTab = ({
                                                 <motion.div 
                                                     initial={{ opacity: 0, height: 0 }}
                                                     animate={{ opacity: 1, height: 'auto' }}
-                                                    className="mt-6 flex items-center justify-between text-[11px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 p-4 rounded-2xl border border-emerald-500/10 overflow-hidden"
+                                                    className="mt-6 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 p-4 rounded-2xl border border-emerald-500/10 overflow-hidden"
                                                 >
                                                     <div className="flex items-center gap-3">
                                                         <ShieldAlert className="h-4 w-4" />
-                                                        <span className="tracking-[0.1em] uppercase">Verified by Antigravity Agent</span>
+                                                        <span className="tracking-wider uppercase">Verified by Antigravity Agent</span>
                                                     </div>
-                                                    <div className="font-mono tracking-widest px-3 py-1 bg-white dark:bg-slate-900 rounded-lg shadow-inner">CDM-{id.slice(0, 6).toUpperCase()}</div>
+                                                    <div className="font-mono tracking-wider px-3 py-1 bg-white dark:bg-slate-900 rounded-lg shadow-inner">CDM-{id.slice(0, 6).toUpperCase()}</div>
                                                 </motion.div>
                                             )}
                                         </AnimatePresence>
@@ -462,8 +462,8 @@ export const AlignmentTab = ({
                                 >
                                     <BrainCircuit className="h-14 w-14 text-slate-200 dark:text-slate-800" />
                                 </motion.div>
-                                <p className="text-xl font-black text-slate-900 dark:text-white tracking-tighter uppercase mb-2">Awaiting Analysis</p>
-                                <p className="text-[10px] uppercase font-black tracking-[0.2em] text-slate-400">Enter a table name to begin semantic alignment</p>
+                                <p className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase mb-2">Awaiting Analysis</p>
+                                <p className="text-xs uppercase font-bold tracking-wider text-slate-400">Enter a table name to begin semantic alignment</p>
                             </div>
                         )}
                     </div>
