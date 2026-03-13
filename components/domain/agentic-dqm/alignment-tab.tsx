@@ -65,6 +65,7 @@ export const AlignmentTab = ({
     setLifecycleStage
 }: AlignmentTabProps) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const samplesRef = useRef<HTMLDivElement>(null);
     const [dataSourceMode, setDataSourceMode] = useState<'pipeline' | 'upload' | 'sample'>('pipeline');
     const [hasInitialized, setHasInitialized] = useState(false);
     const { showToast } = useToast();
@@ -81,6 +82,11 @@ export const AlignmentTab = ({
         }
         await onLoadStream(tableToLoad);
         setHasInitialized(true);
+        
+        // Auto scroll to samples
+        setTimeout(() => {
+            samplesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
     };
 
     const handleFileUploadWrapper = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -351,13 +357,13 @@ export const AlignmentTab = ({
                                     </div>
                                 )}
 
-                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pt-8 border-t border-slate-100 dark:border-slate-800">
-                                    <div className="flex-1 flex items-center gap-5 min-w-0">
+                                <div className="flex flex-col gap-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                                    <div className="flex items-center gap-5 min-w-0 max-w-full">
                                         <div className="h-14 w-14 rounded-[22px] bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 flex items-center justify-center shrink-0 shadow-inner">
                                             <Database className="h-7 w-7 text-indigo-500 opacity-70" />
                                         </div>
-                                        <div className="flex-1 min-w-[200px] overflow-hidden">
-                                            <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.25em] block mb-1">Active Workspace Stream</label>
+                                        <div className="min-w-0">
+                                            <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.25em] block mb-1 whitespace-nowrap">Active Workspace Stream</label>
                                             <input
                                                 className="bg-transparent border-none p-0 text-xl font-bold font-heading tracking-tight uppercase focus:ring-0 w-full placeholder:text-slate-200 dark:placeholder:text-slate-800 text-slate-900 dark:text-white truncate"
                                                 value={stagingTable}
@@ -366,7 +372,7 @@ export const AlignmentTab = ({
                                             />
                                         </div>
                                     </div>
-                                    <div className="flex gap-4 shrink-0">
+                                    <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-50 dark:border-slate-800/50">
                                         {!hasInitialized && (
                                             <Button
                                                 size="lg"
@@ -438,6 +444,7 @@ export const AlignmentTab = ({
                             {hasInitialized && stats && (
                                 <motion.div 
                                     key="results"
+                                    ref={samplesRef}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                 >

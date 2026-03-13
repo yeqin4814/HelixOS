@@ -88,7 +88,7 @@ export const ReviewTab = ({
                                                         <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ENCOUNTER_ID || 'UNSPECIFIED'}</h3>
                                                         <Badge variant="ghost" className="text-xs font-mono tracking-tight bg-slate-200/50 dark:bg-slate-800 text-slate-500">P2024_Q1_SEG_0{idx + 1}</Badge>
                                                     </div>
-                                                    <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">Global Index Hash: 0x{Math.random().toString(16).substring(2, 10).toUpperCase()}</p>
+                                                    <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">Global Index Hash: 0x{((idx + 1) * 0xABCDEF).toString(16).substring(0, 8).toUpperCase()}</p>
                                                 </div>
                                             </div>
                                             <Button
@@ -109,19 +109,21 @@ export const ReviewTab = ({
                                                 </div>
                                                 <div className="space-y-5">
                                                     <div className="flex justify-between items-baseline group/item">
-                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">ICD-10-CM / Code</span>
+                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">
+                                                            {s.domain === 'Drug' ? 'Drug / NDC' : (s.domain === 'Measurement' ? 'LOINC / Lab' : (s.domain === 'Procedure' ? 'CPT / Code' : 'Source Code'))}
+                                                        </span>
                                                         <span className="text-xs font-mono font-black text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                                                            {s.DIAGNOSIS_CODE || 'N/A'}
+                                                            {s.SOURCE_CODE || s.DIAGNOSIS_CODE || 'N/A'}
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between items-baseline group/item">
                                                         <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">Full Descriptor</span>
                                                         <span className="text-xs font-bold text-slate-900 dark:text-white text-right ml-10 italic leading-snug">
-                                                            "{s.DIAGNOSIS_DESCRIPTION || 'No Description'}"
+                                                            "{s.SOURCE_DESCRIPTION || s.DIAGNOSIS_DESCRIPTION || 'No Description'}"
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between items-baseline group/item">
-                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">NPI Provider</span>
+                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-tighter">Entity Identity</span>
                                                         <span className="text-xs font-mono text-slate-500">
                                                             {s.PROVIDER_ID || 'N/A'}
                                                         </span>

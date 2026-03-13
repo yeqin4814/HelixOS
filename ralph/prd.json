@@ -1,16 +1,17 @@
 {
   "project": "Helix OS",
-  "branchName": "ralph/solid-orchestration-refactor",
-  "description": "SOLID Orchestration Refactor - Apply SOLID principles to the agent orchestration layer to improve maintainability and testability.",
+  "branchName": "ralph/omop-hardening",
+  "description": "OMOP Conversion Hardening - Improve mapping accuracy for clinical codes and enhance the robustness of the schema mapper and data transformation pipeline.",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Strategy-Based Intent Dispatcher",
-      "description": "As a developer, I want to add new intents without modifying the core orchestrator, so that the system is easily extensible.",
+      "title": "Harden Schema Mapping Regex Patterns",
+      "description": "As a data engineer, I want the schema mapper to recognize more clinical column name variations so that mapping is automated and accurate.",
       "acceptanceCriteria": [
-        "Define an `IntentHandler` interface in `lib/agents/types.ts`",
-        "Refactor `EvidenceOrchestrator` to use a Map of handlers instead of a switch statement",
-        "Ensure existing 'design' intent works correctly after refactor",
+        "Add patterns for person (pat_no, subject_id, patient_num) in `generateSchemaMapping`",
+        "Add patterns for visit (enc_no, stay_id, visit_num) in `generateSchemaMapping`",
+        "Add patterns for condition (icd, dx, diag) in `generateSchemaMapping`",
+        "Verify with scratch test using multiple column name variations",
         "Typecheck passes"
       ],
       "priority": 1,
@@ -19,12 +20,12 @@
     },
     {
       "id": "US-002",
-      "title": "Agent Service Decomposition",
-      "description": "As a developer, I want classification and synthesis logic extracted into separate services to improve testability and SRP compliance.",
+      "title": "Improved Concept Grounding & Relationship Resolution",
+      "description": "As a clinical coder, I want non-standard codes like ICD10 to map correctly to SNOMED concepts via 'Maps to' relationships.",
       "acceptanceCriteria": [
-        "Create `IntentClassifierService` in `lib/agents/services/`",
-        "Create `ResponseSynthesizerService` in `lib/agents/services/`",
-        "Update `EvidenceOrchestrator` to inject these services",
+        "Ensure `mapSourceValueToStandardConcept` correctly follows 'Maps to' relationships",
+        "Implement a more nuanced confidence scoring logic for mappings",
+        "Verify mapping of I48.91, E78.5, and E11.9 with a scratch test",
         "Typecheck passes"
       ],
       "priority": 2,
@@ -33,30 +34,15 @@
     },
     {
       "id": "US-003",
-      "title": "Model Provider Dependency Inversion",
-      "description": "As a system architect, I want to decouple agents from specific model libraries so we can easily swap LLM providers.",
+      "title": "Comprehensive Playwright Hardening Loop",
+      "description": "As a QA engineer, I want an automated loop test that verifies common and edge-case code mappings to prevent regressions.",
       "acceptanceCriteria": [
-        "Implement `LLMProvider` interface with a `generate` method",
-        "Create `VercelAIProvider` implementation",
-        "Update `voltagent-config.ts` to export the provider instead of raw models",
+        "Create `tests/omop-hardening-loop.test.ts` with a loop over multiple code scenarios",
+        "Verify each scenario uploads data, runs mapping, and checks for correct SNOMED concepts",
+        "Run the test suite and ensure all cases pass",
         "Typecheck passes"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": ""
-    },
-    {
-      "id": "US-004",
-      "title": "Browser-Based Layout Verification",
-      "description": "As a UI engineer, I want to verify that all the standardized layouts look correct in the browser.",
-      "acceptanceCriteria": [
-        "Verify Home page header and spacing in browser",
-        "Verify Evidence Center (Studies, Canvas, Sandbox) in browser",
-        "Verify Insights Center header in browser",
-        "Verify Sidebar alignment (pt-4 standard)",
-        "Use pinchtab skill for all browser interactions"
-      ],
-      "priority": 4,
       "passes": false,
       "notes": ""
     }

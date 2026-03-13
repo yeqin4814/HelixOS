@@ -10,14 +10,15 @@ export interface StagingStats {
 
 export interface GroundedMappingResult {
     source_value: string;
-    source_table: string;
-    source_column: string;
-    proposed_concept_id: number;
-    proposed_concept_name: string;
-    confidence_score: number;
-    domain_id: string;
-    llm_rationale: string;
+    source_table?: string;
+    source_column?: string;
+    proposed_concept_id?: number;
+    proposed_concept_name?: string;
+    confidence_score?: number;
+    domain_id?: string;
+    llm_rationale?: string;
     from_reinforcement?: boolean;
+    error?: string;
 }
 
 export class OmopConverterAdapter {
@@ -101,7 +102,8 @@ export class OmopConverterAdapter {
     async mapSourceValueToStandardConcept(
         sourceValue: string,
         sourceContext: string,
-        athenaCreds: AthenaCredentials
+        athenaCreds: AthenaCredentials,
+        domainId?: string
     ): Promise<GroundedMappingResult> {
         // --- REINFORCEMENT LEARNING LOOP (Memory Layer) ---
         // Before hitting Athena/LLM, we check our 'concept_rationale' memory 
@@ -139,46 +141,59 @@ export class OmopConverterAdapter {
             console.warn("[RL Loop] Memory lookup bypassed:", err);
         }
 
-        // 1. Search Athena
-        const athenaResults = await athenaAdapter.search(athenaCreds, sourceValue);
+        // 1. Search Athena Broadly
+        const athenaResults = await athenaAdapter.search(athenaCreds, sourceValue, {
+            domainId: domainId 
+        });
 
-        let topCandidate: any;
-        let topMetadata: any;
+        let topCandidate: any = null;
+        let topMetadata: any = null;
+        let mappingRationale = "";
 
-        if (athenaResults.length > 0) {
-            const bestMatch = athenaResults[0];
-            const isStandard = bestMatch.metadata?.standardConcept === 'S' || bestMatch.metadata?.standardConcept === 'Standard';
+        // Check top 5 results for standard concepts or valid mappings to increase "Cartographer" recall
+        const candidatesToTry = athenaResults.slice(0, 5);
+        
+        for (const candidate of candidatesToTry) {
+            const isStandard = candidate.metadata?.standardConcept === 'S' || candidate.metadata?.standardConcept === 'Standard';
 
             if (isStandard) {
-                topCandidate = bestMatch;
-                topMetadata = bestMatch.metadata;
+                topCandidate = candidate;
+                topMetadata = candidate.metadata;
+                mappingRationale = `Directly matched standard concept: ${candidate.name} (${candidate.id})`;
+                break;
             } else {
-                // Try to resolve Non-standard/Source concept via mapping
-                const rels = await athenaAdapter.getRelationships(athenaCreds, bestMatch.id);
-                // Look for 'Maps to' relationship
-                const mapping = rels.find((r: any) => r.relationshipId === 'Maps to');
-                if (mapping) {
-                    const standardConceptId = mapping.targetConceptId;
-                    const details = await athenaAdapter.getConceptDetails(athenaCreds, standardConceptId.toString());
-                    if (details && details.metadata) {
-                        topCandidate = {
-                            id: details.id,
-                            name: details.name,
-                            metadata: {
-                                domain: details.metadata.domain,
-                                vocabulary: details.metadata.vocabulary,
-                                standardConcept: details.metadata.standardConcept
-                            }
-                        };
-                        topMetadata = topCandidate.metadata;
+                // Try to resolve Non-standard/Source concept (e.g. ICD10) via 'Maps to' relationship
+                try {
+                    const rels = await athenaAdapter.getRelationships(athenaCreds, candidate.id);
+                    const mapping = rels.find((r: any) => r.relationshipId === 'Maps to');
+                    
+                    if (mapping) {
+                        const standardConceptId = mapping.targetConceptId;
+                        const details = await athenaAdapter.getConceptDetails(athenaCreds, standardConceptId.toString());
+                        if (details && details.metadata) {
+                            topCandidate = {
+                                id: details.id,
+                                name: details.name,
+                                metadata: details.metadata
+                            };
+                            topMetadata = topCandidate.metadata;
+                            mappingRationale = `Mapped non-standard "${candidate.name}" to standard concept "${details.name}" via OHDSI 'Maps to' lineage.`;
+                            break;
+                        }
                     }
-                } else {
-                    // If no explicit mapping, we use it as is but warn (might be observation/meta)
-                    topCandidate = bestMatch;
-                    topMetadata = bestMatch.metadata;
+                } catch (err) {
+                    console.warn(`[Athena Mapping] Relationship lookup failed for ${candidate.id}:`, err);
                 }
             }
         }
+
+        // Final fallback if no standard mapping found
+        if (!topCandidate && athenaResults.length > 0) {
+            topCandidate = athenaResults[0];
+            topMetadata = topCandidate.metadata;
+            mappingRationale = `No standard target found; using best lexical match: ${topCandidate.name}`;
+        }
+
 
         // 2. Fallback to UMLS if Athena failed or yielded nothing
         if (!topCandidate) {
@@ -207,14 +222,12 @@ export class OmopConverterAdapter {
             }
         }
 
-        // 3. Fallback mock if everything else failed
+        // 3. Fail gracefully if nothing found
         if (!topCandidate) {
-            topCandidate = {
-                id: '201826',
-                name: sourceValue,
-                description: `Mocked concept for ${sourceValue}`
+            return {
+                error: `No standard mapping found for "${sourceValue}" in target domain "${domainId || 'any'}"`,
+                source_value: sourceValue
             };
-            topMetadata = { domain: 'Condition' };
         }
 
         // 3. Simulate Themis Rules and Rationale via LLM 
@@ -234,7 +247,11 @@ export class OmopConverterAdapter {
         const rationale = `Semantically aligns "${sourceValue}" to SNOMED concept ${topCandidate.id} within the ${topMetadata.domain} domain, adhering to standard OHDSI conventions.`;
 
         // Heuristically calculate a mock confidence score based on lexical similarity (just for UI interaction)
-        const confidence_score = sourceValue.toLowerCase() === topCandidate.name.toLowerCase() ? 0.98 : 0.85;
+        const lexicalSimilarity = topCandidate.name.toLowerCase() === sourceValue.toLowerCase() ? 0.98 : 
+                                 topCandidate.name.toLowerCase().includes(sourceValue.toLowerCase()) ? 0.85 : 0.70;
+        
+        // Boost confidence if it came from a standard mapping lineage
+        const confidence_score = mappingRationale.includes('standard concept') ? Math.min(0.99, lexicalSimilarity + 0.1) : lexicalSimilarity;
 
         return {
             source_value: sourceValue,
@@ -244,7 +261,7 @@ export class OmopConverterAdapter {
             proposed_concept_name: topCandidate.name,
             confidence_score,
             domain_id: topMetadata.domain,
-            llm_rationale: rationale
+            llm_rationale: mappingRationale
         };
     }
 
@@ -300,35 +317,128 @@ export class OmopConverterAdapter {
     }
 
     /**
-     * Schema Cartographer: Extracts staging schema and generates declarative JSON mapping structure
-     * (In production, this is an LLM agent converting table_info to \`mapping.json\`)
+     * Helix Cartographer v2: Robust Score-Based Schema Mapper
+     * Extracts staging schema and generates a high-confidence declarative JSON mapping.
      */
     async generateSchemaMapping(tableName: string): Promise<Record<string, string>> {
         const colQuery = `PRAGMA table_info(${tableName})`;
         const colsRes = await db.query(colQuery);
         const columns = colsRes.map((r: any) => r.name.toLowerCase());
 
-        // Simple heuristic agent / LLM mock for generating generic mapping.json
         const mapping: Record<string, string> = {};
 
-        // Find Person ID mapping
-        mapping.person_source_value = columns.find(c => c.includes('pat') || c.includes('person')) || 'unknown_patient_id';
+        // Helper to find the best candidate for a field based on scoring
+        const findBest = (patterns: { score: number, regex: RegExp }[], exclude: string[] = []): string | null => {
+            let bestCol: string | null = null;
+            let maxScore = -1;
 
-        // Find Visit / Encounter ID mapping
-        mapping.visit_source_value = columns.find(c => c.includes('enc') || c.includes('visit')) || 'unknown_encounter_id';
+            for (const col of columns) {
+                if (exclude.includes(col)) continue;
+                
+                let currentMax = 0;
+                for (const p of patterns) {
+                    if (p.regex.test(col)) {
+                        currentMax = Math.max(currentMax, p.score);
+                    }
+                }
 
-        // Find Date mapping
-        mapping.date_column = columns.find(c => c.includes('date') || c.includes('time')) || 'unknown_date';
+                if (currentMax > maxScore) {
+                    maxScore = currentMax;
+                    bestCol = col;
+                }
+            }
+            return maxScore > 0 ? bestCol : null;
+        };
 
-        // Find Condition/Diagnosis mapping
-        mapping.condition_source_value = columns.find(c => c === 'code' || c.includes('_code') || c.includes('diag') || c.includes('cond') || c.includes('reason')) || 'unknown_diagnosis';
-        mapping.condition_description = columns.find(c => c.includes('desc') || c.includes('disp') || c.includes('term') || c.includes('name') || c.includes('label') || c.includes('text') || c === 'diagnosis' || c === 'condition') || '';
+        // 1. Core Identity & Timing
+        const personCol = findBest([
+            { score: 100, regex: /^person_id$|^patient_id$|^subject_id$/ },
+            { score: 95, regex: /^pat_no$|^patient_num$|^subject_num$/ },
+            { score: 90, regex: /^pat_id$|^mrn$|^member_id$|^person_source_value$/ },
+            { score: 70, regex: /patient|person|subject|member/ },
+            { score: 30, regex: /id/ }
+        ]);
+        mapping.person_source_value = personCol || 'unknown_patient_id';
 
-        // Find Measurement mapping
-        mapping.measurement_source_value = columns.find(c => (c.includes('lab') || c.includes('meas')) && (c.includes('test') || c.includes('name') || c.includes('code'))) || 'unknown_lab_name';
-        mapping.measurement_description = columns.find(c => c.includes('desc') || c.includes('disp') || (c.includes('meas') && c.includes('name')) || c.includes('term') || c.includes('text')) || '';
-        mapping.measurement_value = columns.find(c => c.includes('result') || c.includes('val')) || 'unknown_lab_value';
-        mapping.measurement_unit = columns.find(c => c.includes('unit')) || 'unknown_lab_unit';
+        const visitCol = findBest([
+            { score: 100, regex: /^visit_id$|^encounter_id$|^visit_occurrence_id$/ },
+            { score: 95, regex: /^visit_no$|^enc_no$|^stay_id$|^visit_num$/ },
+            { score: 90, regex: /^enc_id$|^claim_id$|^case_id$|^visit_source_value$/ },
+            { score: 70, regex: /encounter|visit|stay|claim|case/ },
+            { score: 10, regex: /id/ }
+        ], personCol ? [personCol] : []);
+        mapping.visit_source_value = visitCol || 'unknown_encounter_id';
+
+        mapping.date_column = findBest([
+            { score: 100, regex: /^start_date$|^event_date$|^occurred_date$/ },
+            { score: 95, regex: /^dt$|^timestamp$|^date_time$/ },
+            { score: 90, regex: /date|time|timestamp|dt$/ },
+            { score: 50, regex: /occurred/ }
+        ]) || 'unknown_date';
+
+        // 2. Condition/Diagnosis Domain
+        const condCodeCol = findBest([
+            { score: 100, regex: /^diagnosis_code$|^condition_code$|^icd_code$|^icd10$|^icd9$/ },
+            { score: 95, regex: /^diag_code$|^dx_code$|^dx_id$|^snomed$/ },
+            { score: 80, regex: /code/ }, 
+            { score: 60, regex: /diag|cond|dx|disease/ }
+        ], [mapping.person_source_value, mapping.visit_source_value]);
+        mapping.condition_source_value = condCodeCol || 'unknown_diagnosis';
+
+        mapping.condition_description = findBest([
+            { score: 100, regex: /^diagnosis_description$|^condition_name$|^dx_name$/ },
+            { score: 90, regex: /desc|display|name|label|term|text/ },
+            { score: 40, regex: /diag|cond/ }
+        ], [mapping.condition_source_value]) || '';
+
+        // 3. Drug/Medication Domain
+        mapping.drug_source_value = findBest([
+            { score: 100, regex: /^drug_code$|^ndc$|^rxnorm$|^medication_code$|^rx_code$/ },
+            { score: 95, regex: /^generic_name$|^brand_name$|^med_id$/ },
+            { score: 90, regex: /drug|med|rx|pharm/ },
+            { score: 40, regex: /code/ }
+        ], [mapping.condition_source_value]) || 'unknown_drug';
+
+
+        mapping.drug_quantity = findBest([
+            { score: 100, regex: /^quantity$|^qty$/ },
+            { score: 80, regex: /amount|dose|dosage/ }
+        ]) || '';
+
+        // 4. Procedure Domain
+        mapping.procedure_source_value = findBest([
+            { score: 100, regex: /^procedure_code$|^cpt$|^hcpcs$/ },
+            { score: 90, regex: /proc|px/ },
+            { score: 40, regex: /code/ }
+        ], [mapping.condition_source_value, mapping.drug_source_value]) || 'unknown_procedure';
+
+        // 5. Measurement/Lab Domain
+        mapping.measurement_source_value = findBest([
+            { score: 100, regex: /loinc|meas.*code|lab.*test|test.*code/ },
+            { score: 90, regex: /lab|meas|test/ },
+            { score: 40, regex: /code/ }
+        ], [mapping.condition_source_value, mapping.drug_source_value, mapping.procedure_source_value]) || 'unknown_lab_name';
+
+        mapping.measurement_value = findBest([
+            { score: 100, regex: /value_as_number|result_value|result_val/ },
+            { score: 90, regex: /result|val|numeric/ }
+        ], [mapping.measurement_source_value]) || 'unknown_lab_value';
+
+        mapping.measurement_unit = findBest([
+            { score: 100, regex: /^unit$|^uom$/ },
+            { score: 90, regex: /unit/ }
+        ]) || 'unknown_lab_unit';
+
+        // 6. Demographics
+        mapping.gender_source_value = findBest([
+            { score: 100, regex: /^gender$|^sex$/ },
+            { score: 80, regex: /sex|gender/ }
+        ]) || '';
+
+        mapping.birth_date = findBest([
+            { score: 100, regex: /^birth_date$|^dob$/ },
+            { score: 90, regex: /birth|born/ }
+        ]) || '';
 
         return mapping;
     }
@@ -408,6 +518,70 @@ INNER JOIN gold_cdm.person p ON s.${mappingJson.person_source_value} = p.person_
 INNER JOIN metadata.concept_rationale cr ON s.${mappingJson.measurement_source_value} = cr.source_code
 INNER JOIN gold_cdm.visit_occurrence v ON s.${mappingJson.visit_source_value} = v.visit_source_value
 WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
+                    `.trim()
+                },
+                {
+                    target_table: 'drug_exposure',
+                    sql_logic: `
+-- OMOP CDM v5.4.0 drug_exposure table generation from ${tableName}
+INSERT INTO gold_cdm.drug_exposure
+SELECT
+    GENERATE_UUID() AS drug_exposure_id,
+    p.person_id AS person_id,
+    cr.target_concept_id AS drug_concept_id,
+    CAST(s.${mappingJson.date_column} AS DATE) AS drug_exposure_start_date,
+    NULL AS drug_exposure_start_datetime,
+    CAST(s.${mappingJson.date_column} AS DATE) AS drug_exposure_end_date,
+    NULL AS drug_exposure_end_datetime,
+    NULL AS verbatim_end_date,
+    38000177 AS drug_type_concept_id, -- Prescription written
+    NULL AS stop_reason,
+    NULL AS refills,
+    CAST(COALESCE(s.${mappingJson.drug_quantity}, '1') AS FLOAT) AS quantity,
+    NULL AS days_supply,
+    NULL AS sig,
+    NULL AS route_concept_id,
+    NULL AS lot_number,
+    NULL AS provider_id,
+    v.visit_occurrence_id AS visit_occurrence_id,
+    NULL AS visit_detail_id,
+    s.${mappingJson.drug_source_value} AS drug_source_value,
+    0 AS drug_source_concept_id,
+    NULL AS route_source_value,
+    NULL AS dose_unit_source_value
+FROM staging.${tableName} s
+INNER JOIN gold_cdm.person p ON s.${mappingJson.person_source_value} = p.person_source_value
+INNER JOIN metadata.concept_rationale cr ON s.${mappingJson.drug_source_value} = cr.source_code
+INNER JOIN gold_cdm.visit_occurrence v ON s.${mappingJson.visit_source_value} = v.visit_source_value
+WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Drug';
+                    `.trim()
+                },
+                {
+                    target_table: 'procedure_occurrence',
+                    sql_logic: `
+-- OMOP CDM v5.4.0 procedure_occurrence table generation from ${tableName}
+INSERT INTO gold_cdm.procedure_occurrence
+SELECT
+    GENERATE_UUID() AS procedure_occurrence_id,
+    p.person_id AS person_id,
+    cr.target_concept_id AS procedure_concept_id,
+    CAST(s.${mappingJson.date_column} AS DATE) AS procedure_date,
+    NULL AS procedure_datetime,
+    NULL AS procedure_end_date,
+    38000275 AS procedure_type_concept_id, -- EHR order
+    NULL AS modifier_concept_id,
+    NULL AS quantity,
+    NULL AS provider_id,
+    v.visit_occurrence_id AS visit_occurrence_id,
+    NULL AS visit_detail_id,
+    s.${mappingJson.procedure_source_value} AS procedure_source_value,
+    0 AS procedure_source_concept_id,
+    NULL AS modifier_source_value
+FROM staging.${tableName} s
+INNER JOIN gold_cdm.person p ON s.${mappingJson.person_source_value} = p.person_source_value
+INNER JOIN metadata.concept_rationale cr ON s.${mappingJson.procedure_source_value} = cr.source_code
+INNER JOIN gold_cdm.visit_occurrence v ON s.${mappingJson.visit_source_value} = v.visit_source_value
+WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Procedure';
                     `.trim()
                 },
                 {
@@ -589,90 +763,120 @@ GROUP BY t.person_id, t.drug_concept_id;
             }
             return null;
         };
-
         for (const raw of rawRows) {
-            const personId = getVal(raw, mappingJson.person_source_value, 'person_id', 'patient_id', 'id') || "u_person";
+            let targetConceptId = null;
+            let conceptName = "";
+            let domain = "Observation";
+
+            const personId = getVal(raw, mappingJson.person_source_value, 'person_id', 'patient_id') || "u_person";
             const normalizedSource = {
-                ENCOUNTER_ID: getVal(raw, mappingJson.visit_source_value, 'encounter_id', 'visit_id', 'id', 'ID'),
-                DIAGNOSIS_CODE: getVal(raw, mappingJson.condition_source_value, 'diagnosis_code', 'code', 'source_value', 'id'),
-                DIAGNOSIS_DESCRIPTION: getVal(raw, 
+                ENCOUNTER_ID: getVal(raw, mappingJson.visit_source_value, 'encounter_id', 'visit_id'),
+                SOURCE_CODE: getVal(raw, 
+                    mappingJson.condition_source_value, 
+                    mappingJson.drug_source_value, 
+                    mappingJson.procedure_source_value,
+                    mappingJson.measurement_source_value,
+                    'diagnosis_code', 'code', 'ndc', 'cpt', 'loinc'
+                ),
+                SOURCE_DESCRIPTION: getVal(raw, 
                     mappingJson.condition_description,
                     mappingJson.measurement_description,
-                    mappingJson.condition_source_value + '_description', 
-                    'diagnosis_description', 
-                    'description', 
-                    'display', 
-                    'name', 
-                    'label',
-                    'term',
-                    'concept_name',
-                    'source_value',
-                    'full_descriptor',
-                    mappingJson.condition_source_value // Ultimate fallback to source code value if no desc found
+                    mappingJson.drug_description,
+                    mappingJson.procedure_description,
+                    'diagnosis_description', 'description', 'term', 'full_descriptor'
                 ),
                 PROVIDER_ID: getVal(raw, 'PROVIDER_ID', 'provider_id', 'npi', 'provider_npi', 'practitioner_id') || "N/A"
             };
 
-            const condSource = normalizedSource.DIAGNOSIS_CODE;
-            const condDesc = normalizedSource.DIAGNOSIS_DESCRIPTION;
-            const measSource = getVal(raw, mappingJson.measurement_source_value, 'measurement_source_value', 'measurement_code', 'lab_code');
+            // Aliases for UI compatibility
+            (normalizedSource as any).DIAGNOSIS_CODE = normalizedSource.SOURCE_CODE;
+            (normalizedSource as any).DIAGNOSIS_DESCRIPTION = normalizedSource.SOURCE_DESCRIPTION;
+
+            const sourceCode = normalizedSource.SOURCE_CODE;
+            const sourceTerm = normalizedSource.SOURCE_DESCRIPTION;
+            const fallbackCode = sourceCode || sourceTerm || "N/A";
 
             let conditions: any[] = [];
             let measurements: any[] = [];
 
-            if (condSource) {
-                conditions = await db.query(`SELECT * FROM omop_condition_occurrence WHERE (person_id = ? OR person_id = 'u_person') AND condition_source_value = ? LIMIT 5`, [personId, condSource]).catch(() => []);
-            }
-            if (measSource) {
-                measurements = await db.query(`SELECT * FROM omop_measurement WHERE (person_id = ? OR person_id = 'u_person') AND measurement_source_value = ? LIMIT 5`, [personId, measSource]).catch(() => []);
+            if (sourceCode) {
+                conditions = await db.query(`SELECT * FROM omop_condition_occurrence WHERE (person_id = ? OR person_id = 'u_person') AND condition_source_value = ? LIMIT 2`, [personId, sourceCode]).catch(() => []);
+                measurements = await db.query(`SELECT * FROM omop_measurement WHERE (person_id = ? OR person_id = 'u_person') AND measurement_source_value = ? LIMIT 2`, [personId, sourceCode]).catch(() => []);
+                const drugs = await db.query(`SELECT * FROM omop_drug_exposure WHERE (person_id = ? OR person_id = 'u_person') AND drug_source_value = ? LIMIT 2`, [personId, sourceCode]).catch(() => []);
+                const procedures = await db.query(`SELECT * FROM omop_procedure_occurrence WHERE (person_id = ? OR person_id = 'u_person') AND procedure_source_value = ? LIMIT 2`, [personId, sourceCode]).catch(() => []);
+                
+                targetConceptId = conditions[0]?.condition_concept_id || 
+                                measurements[0]?.measurement_concept_id || 
+                                drugs[0]?.drug_concept_id || 
+                                procedures[0]?.procedure_concept_id;
+
+                if (conditions.length > 0) domain = "Condition";
+                else if (measurements.length > 0) domain = "Measurement";
+                else if (drugs.length > 0) domain = "Drug";
+                else if (procedures.length > 0) domain = "Procedure";
             }
 
             // Try to get the concept name from the rationale table if we have an approved mapping
-            let targetConceptId = conditions[0]?.condition_concept_id || measurements[0]?.measurement_concept_id;
-            let conceptName = "";
-            let domain = conditions.length > 0 ? "Condition_Occurrence" : (measurements.length > 0 ? "Measurement" : "");
-
             if (targetConceptId) {
                 const nameRow = await db.query(`SELECT target_concept_name FROM concept_rationale WHERE target_concept_id = ? LIMIT 1`, [targetConceptId]).catch(() => []);
                 conceptName = (nameRow[0]?.target_concept_name as string) || "";
-            } else if (condSource || condDesc || measSource) {
-                // FALLBACK: If not yet in OMOP tables, check rationale by source code OR description
-                const lookupVals = [condSource, condDesc, measSource].filter(Boolean) as string[];
+            } else if (sourceCode || sourceTerm) {
+                // FALLBACK: If not yet in OMOP tables, check rationale by source code OR term
+                const lookupVals = [sourceCode, sourceTerm].filter(Boolean) as string[];
                 for (const val of lookupVals) {
                     const rationaleRow = await db.query(`SELECT target_concept_id, target_concept_name, themis_domain_routing FROM concept_rationale WHERE LOWER(source_code) = LOWER(?) LIMIT 1`, [val]).catch(() => []);
                     if (rationaleRow.length > 0) {
                         targetConceptId = rationaleRow[0].target_concept_id;
                         conceptName = rationaleRow[0].target_concept_name as string;
-                        domain = (rationaleRow[0].themis_domain_routing as string) || (condSource ? "Condition" : "Measurement");
+                        domain = (rationaleRow[0].themis_domain_routing as string) || "Observation";
                         break;
                     }
                 }
 
-                // PROACTIVE GROUNDING: If still no mapping found, let's call the grounder LIVE for the QA samples
-                // and save it as a 'PENDING' rationale if it's confident
-                if (!targetConceptId && (condDesc || condSource)) {
-                    const term = condDesc || (condSource as string);
-                    // Use a reasonable timeout and provide placeholder if it takes too long
-                    try {
-                        const grounded = await this.mapSourceValueToStandardConcept(term, condSource ? 'Condition' : 'Measurement', { baseUrl: 'https://athena.clinivisa.com' });
-                        if (grounded && grounded.proposed_concept_id) {
-                            targetConceptId = grounded.proposed_concept_id;
-                            conceptName = grounded.proposed_concept_name;
-                            domain = grounded.domain_id || (condSource ? "Condition" : "Measurement");
-                            
-                            // Save as PENDING so it's faster next time
-                            await db.execute(`
-                                INSERT OR IGNORE INTO concept_rationale 
-                                (source_code, target_concept_id, target_concept_name, hitl_status, llm_rationale, themis_domain_routing) 
-                                VALUES (?, ?, ?, ?, ?, ?)`,
-                                [term, targetConceptId, conceptName, 'PROPOSED', grounded.llm_rationale, domain]
-                            ).catch(() => {});
+                // PROACTIVE GROUNDING
+                if (!targetConceptId && (sourceTerm || sourceCode)) {
+                    const uselessTerms = ['no description', 'n/a', 'unknown', 'none', 'null', 'undefined', 'no mapping', 'no value'];
+                    const isUselessDesc = sourceTerm && uselessTerms.some(t => sourceTerm.toLowerCase().includes(t));
+                    const termToGround = (isUselessDesc || !sourceTerm) ? (sourceCode as string) : (sourceTerm as string);
+                    
+                    if (termToGround && termToGround.length > 0 && !uselessTerms.includes(termToGround.toLowerCase())) {
+                        try {
+                            // Infer domain intent for grounding
+                            let domainHint = undefined;
+                            if (mappingJson.condition_source_value === sourceCode) domainHint = 'Condition';
+                            else if (mappingJson.drug_source_value === sourceCode) domainHint = 'Drug';
+                            else if (mappingJson.measurement_source_value === sourceCode) domainHint = 'Measurement';
+                            else if (mappingJson.procedure_source_value === sourceCode) domainHint = 'Procedure';
+
+                            const grounded = await this.mapSourceValueToStandardConcept(
+                                termToGround, 
+                                domainHint || 'Observation', 
+                                { baseUrl: 'https://athena.clinivisa.com' },
+                                domainHint
+                            );
+                            if (grounded && grounded.proposed_concept_id) {
+                                targetConceptId = grounded.proposed_concept_id;
+                                conceptName = grounded.proposed_concept_name || "";
+                                domain = grounded.domain_id || (domainHint || "Observation");
+                                
+                                // Save as PENDING so it's faster next time
+                                await db.execute(`
+                                    INSERT OR REPLACE INTO concept_rationale 
+                                    (source_code, target_concept_id, target_concept_name, hitl_status, llm_rationale, themis_domain_routing) 
+                                    VALUES (?, ?, ?, ?, ?, ?)`,
+                                    [termToGround, targetConceptId, conceptName, 'PROPOSED', grounded.llm_rationale || '', domain]
+                                ).catch(() => {});
+                            }
+                        } catch (e) {
+                            // Silent fail on live grounding to keep UI fast
                         }
-                    } catch (e) {
-                        // Silent fail on live grounding to keep UI fast
                     }
                 }
             }
+
+            // Final check: if we have a target ID but no name, or no mapping, try to at least show status
+            if (targetConceptId && !conceptName) conceptName = `Concept ${targetConceptId}`;
+            if (!targetConceptId) conceptName = `[Pending Mapping] ${sourceCode || sourceTerm || "No Identifier Found"}`;
 
             results.push({
                 ...raw, // Flatten raw data for easier UI access

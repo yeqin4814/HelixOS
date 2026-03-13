@@ -167,10 +167,14 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
     }
 
     /**
-     * Search for concepts in the Athena vocabulary
+     * Search for concepts in the Athena vocabulary with optional filtering.
      */
-    async search(creds: AthenaCredentials, query: string): Promise<CatalogItem[]> {
-        const cacheKey = `search:${creds.baseUrl}:${query}`;
+    async search(
+        creds: AthenaCredentials, 
+        query: string, 
+        filters: { standardConcept?: string; domainId?: string } = {}
+    ): Promise<CatalogItem[]> {
+        const cacheKey = `search:${creds.baseUrl}:${query}:${JSON.stringify(filters)}`;
 
         // 1. Check Memory Cache
         const cached = reqCache.get<CatalogItem[]>(cacheKey);
@@ -185,18 +189,24 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
             try {
                 const url = this.buildUrl(creds.baseUrl, '/api/v1/concepts');
 
-                // We use a larger page size and more filters to improve quality.
+                // Athena API supports filtering by domain, standardConcept, vocabulary, etc.
+                const params: any = {
+                    query,
+                    pageSize: 100,
+                    invalidReason: 'Valid'
+                };
 
-                // We use a larger page size and more filters to improve quality.
-                // OHDSI Athena API supports filtering by standardConcept and invalidReason.
+                if (filters.standardConcept) {
+                    // Athena uses 'Standard', 'Classification', 'Non-standard'
+                    params.standardConcept = filters.standardConcept;
+                }
+
+                if (filters.domainId) {
+                    params.domain = filters.domainId;
+                }
+
                 const response = await client.get<AthenaSearchResponse>(url, {
-                    params: {
-                        query,
-                        pageSize: 100,
-                        // Removing sort='weight' because it's currently unpopulated (null) in Solr
-                        // We only show Valid concepts by default for accuracy.
-                        invalidReason: 'Valid'
-                    },
+                    params,
                     timeout: this.SEARCH_TIMEOUT
                 });
 
@@ -207,6 +217,9 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                 // Map and Apply Client-Side Ranking (Heuristics for "Super Accuracy")
                 const rawResults = response.data.content.map(ConceptMapper.toCatalogItem);
 
+                // If domain filter was applied but no results were found, 
+                // we might want a fallback to an unfiltered search, but for strictness 
+                // in 'mature' systems, we return what was requested.
                 const results = this.rankResults(rawResults, query);
 
                 reqCache.set(cacheKey, results, 60);
@@ -272,7 +285,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
         const cacheKey = `details:${creds.baseUrl}:${id}`;
 
         // 1. Memory Cache
-        const cached = reqCache.get<AthenaConcept>(cacheKey);
+        const cached = reqCache.get<CatalogItem>(cacheKey);
         if (cached) return cached;
 
         // 2. In-flight Deduplication

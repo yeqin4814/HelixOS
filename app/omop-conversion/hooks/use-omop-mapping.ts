@@ -27,9 +27,11 @@ export const useOmopMapping = (stagingTable: string) => {
         };
 
         return findVal([
-            'diagnosisdescription', 'diagnosis', 'term', 'primarydiagnosisdesc', 
-            'primarydiagnosis', 'description', 'sourcevalue', 'value', 'condition', 
-            'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus'
+            'diagnosisdescription', 'diagnosisdesc', 'diagnosis', 'term', 'clinicalterm', 
+            'primarydiagnosisdesc', 'primarydiagnosis', 'description', 'sourcevalue', 
+            'value', 'condition', 'problem', 'conditionname', 'rxdesc', 'drugdesc', 
+            'medication', 'drug', 'rx', 'code', 'diagcode', 'icdcode', 'icd10',
+            'gender', 'race', 'ethnicity', 'maritalstatus'
         ]);
     };
 
