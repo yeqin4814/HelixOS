@@ -87,7 +87,7 @@ export default function EvidenceCenterPage() {
 
 
     return (
-        <div className="flex h-full bg-background overflow-hidden text-foreground font-sans">
+        <div data-testid="evidence-center-root" className="flex h-full bg-background overflow-hidden text-foreground font-sans">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
                 <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background p-0 overflow-hidden shadow-2xl flex flex-col">
                     <DialogTitle className="sr-only">Select Research Objective</DialogTitle>

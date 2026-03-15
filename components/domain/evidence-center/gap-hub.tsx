@@ -5,39 +5,43 @@ import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { StakeholderType } from "@/lib/evidence-center/types";
-
-interface Gap {
-    title: string;
-    severity: "High" | "Med" | "Low";
-    domain: string;
-    impact: string;
-}
-
-const MOCK_GAPS: Gap[] = [
-    { title: "Missing PD-L1 Status", severity: "High", domain: "Oncology", impact: "Causal confounding in NSCLC population." },
-    { title: "Sample Attrition: Taiwan Regional", severity: "Med", domain: "Demographics", impact: "Reduced power for sub-national analysis." },
-    { title: "Missing Comorbidity Baseline", severity: "High", domain: "Clinical", impact: "Prevents PSM balance on cardiovascular risk." }
-];
+import { useEvidenceGaps, Gap } from '@/lib/evidence-center/use-evidence-gaps';
 
 interface GapHubProps {
     stakeholderMode?: StakeholderType
     config?: any
 }
 
+/**
+ * GapCard Component - Represents a single evidence gap. 
+ * (SOLID: SRP)
+ */
+function GapCard({ gap, id, remediated }: { gap: Gap, id: number, remediated: boolean }) {
+    return (
+        <div className="p-5 rounded-xl border border-border bg-card hover:border-amber-400 transition-all cursor-pointer group shadow-sm" data-testid={`gap-card-${id}`}>
+            <div className="flex justify-between items-start mb-3">
+                <div className="flex items-center gap-2">
+                    <div className={cn("px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border",
+                        gap.severity === "High" ? "bg-red-50 text-red-600 border-red-100" : "bg-amber-50 text-amber-600 border-amber-100")}>
+                        {gap.severity} Severity
+                    </div>
+                    <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider">{gap.domain}</span>
+                </div>
+                <span className="text-[10px] font-mono text-muted-foreground/20">#GAP-{(102 + id).toString()}</span>
+            </div>
+            <h3 className="font-bold text-foreground mb-1 group-hover:text-amber-600 transition-colors tracking-tight">{gap.title}</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+                {remediated && gap.title.includes("Taiwan") ? "REMEDIATION ACTIVE: Standardizing covariates..." : gap.impact}
+            </p>
+        </div>
+    );
+}
+
 export function GapHub({
     stakeholderMode = 'general',
     config = { objectiveTitle: 'General Research' }
 }: GapHubProps) {
-    const [isRemediating, setIsRemediating] = React.useState(false);
-    const [remediated, setRemediated] = React.useState(false);
-
-    const handleRemediate = () => {
-        setIsRemediating(true);
-        setTimeout(() => {
-            setIsRemediating(false);
-            setRemediated(true);
-        }, 2000);
-    };
+    const { gaps, isRemediating, remediated, remediate } = useEvidenceGaps();
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
@@ -66,23 +70,8 @@ export function GapHub({
                     </div>
 
                     <div className="space-y-3">
-                        {MOCK_GAPS.map((gap, i) => (
-                            <div key={i} className="p-5 rounded-xl border border-border bg-card hover:border-amber-400 transition-all cursor-pointer group shadow-sm">
-                                <div className="flex justify-between items-start mb-3">
-                                    <div className="flex items-center gap-2">
-                                        <div className={cn("px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border",
-                                            gap.severity === "High" ? "bg-red-50 text-red-600 border-red-100" : "bg-amber-50 text-amber-600 border-amber-100")}>
-                                            {gap.severity} Severity
-                                        </div>
-                                        <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider">{gap.domain}</span>
-                                    </div>
-                                    <span className="text-[10px] font-mono text-muted-foreground/20">#GAP-{(102 + i).toString()}</span>
-                                </div>
-                                <h3 className="font-bold text-foreground mb-1 group-hover:text-amber-600 transition-colors tracking-tight">{gap.title}</h3>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
-                                    {remediated && gap.title.includes("Taiwan") ? "REMEDIATION ACTIVE: Standardizing covariates..." : gap.impact}
-                                </p>
-                            </div>
+                        {gaps.map((gap, i) => (
+                            <GapCard key={i} gap={gap} id={i} remediated={remediated} />
                         ))}
                     </div>
                 </div>
@@ -133,12 +122,13 @@ export function GapHub({
                             {remediated ? "Taiwan remediation cycle initiated." : "Apply Part 11 remediation to missing Taiwan demographics?"}
                         </h4>
                         <Button
-                            onClick={handleRemediate}
+                            onClick={remediate}
                             disabled={isRemediating || remediated}
                             className={cn(
                                 "w-full font-bold text-[10px] uppercase tracking-wider py-5 h-auto transition-all shadow-sm",
                                 remediated ? "bg-emerald-600 text-white" : "bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
                             )}
+                            data-testid="remediate-button"
                         >
                             {isRemediating ? "Initializing Loop..." : remediated ? "Loop Active" : "Invoke Remediation Loop"}
                         </Button>

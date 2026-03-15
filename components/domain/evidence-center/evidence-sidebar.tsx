@@ -30,7 +30,7 @@ export function EvidenceSidebar({
     onSwitchFocus
 }: EvidenceSidebarProps) {
     return (
-        <aside className="w-64 border-r border-border bg-card flex flex-col h-full">
+        <aside data-testid="evidence-sidebar" className="w-64 border-r border-border bg-card flex flex-col h-full">
             {/* Domain Focus Header */}
             <div className="p-4 border-b border-border">
                 <div className="flex items-center justify-between mb-3">

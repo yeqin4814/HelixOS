@@ -15,6 +15,16 @@ import type { NavigationItem } from "./sidebar-logic"
 export const NAVIGATION_ITEMS: NavigationItem[] = [
     // --- Discover Section ---
     { 
+        name: "Home", 
+        href: "/home", 
+        icon: Home, 
+        visibleTo: ["business_user"], 
+        section: "Discover",
+        sortOrder: {
+            business_user: 0
+        }
+    },
+    { 
         name: "Dashboard", 
         href: "/command-center", 
         icon: LayoutDashboard, 

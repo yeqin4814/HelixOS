@@ -135,7 +135,7 @@ export function Sidebar() {
                         className="flex flex-col"
                     >
                         <span className="font-heading font-black tracking-tighter text-xl leading-none text-foreground">HELIX OS</span>
-                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground mt-1.5 whitespace-nowrap">Agentic Dataverse</span>
+                        <span className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground mt-1.5 whitespace-nowrap">Agentic Dataverse</span>
                     </motion.div>
                 )}
             </div>

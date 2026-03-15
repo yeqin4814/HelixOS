@@ -102,8 +102,7 @@ export default function HomePage() {
             >
                 {/* Header Section */}
                 <PageHeader
-                    title="Helix OS"
-                    secondaryTitle="Home"
+                    title="Home"
                     description="AI-native data platform for clinical evidence generation and real-world results."
                     badge="Business Access"
                     badgeVariant="indigo"

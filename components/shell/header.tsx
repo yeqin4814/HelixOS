@@ -26,7 +26,7 @@ export function Header() {
         <header className={cn(
             "fixed top-0 right-0 z-[9000] flex h-20 items-center transition-all duration-500 ease-in-out px-8 gap-8",
             "bg-background/40 backdrop-blur-3xl border-b border-black/5 dark:border-white/5",
-            isMobile ? "left-0" : (isCollapsed ? "left-20" : "left-52")
+            isMobile ? "left-0" : (isCollapsed ? "left-20" : "left-64")
         )}>
             {/* Left Section - Quick Navigation Aligned Left */}
             <div className="flex items-center gap-8 flex-1">

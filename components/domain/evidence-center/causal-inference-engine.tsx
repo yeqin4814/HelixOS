@@ -6,8 +6,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { StakeholderType } from "@/lib/evidence-center/types";
-import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
-import { useToast } from '@/components/ui/toast';
+import { useCausalAnalysis, CausalAnalysisResult } from '@/lib/evidence-center/use-causal-analysis';
 
 interface CausalInferenceEngineProps {
     onGenerateReport?: (results: any) => void;
@@ -15,52 +14,130 @@ interface CausalInferenceEngineProps {
     config?: any;
 }
 
+/**
+ * ForestPlot Component - Responsible for rendering the hazard ratio visualization.
+ * (SOLID: SRP)
+ */
+function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
+    const hr = result?.effectSize || 0.72;
+    
+    return (
+        <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
+            <div className="flex justify-between items-start mb-6">
+                <div>
+                    <h3 className="text-xs font-bold text-muted-foreground mb-1">Treatment Effect (Overall Survival)</h3>
+                    <p className="text-sm font-semibold text-foreground">Adjusted Hazard Ratio: GLP-1 vs. SGLT2i</p>
+                </div>
+                <div className="flex flex-col items-end gap-2">
+                    <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
+                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span className="text-[10px] font-bold uppercase tracking-wider">Doubly Robust (PSM + IPTW)</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-muted-foreground/60 uppercase">Model: Cox-PH Survival v.2.4</span>
+                </div>
+            </div>
+
+            <div className="relative h-64 flex items-center px-12">
+                <div className="absolute inset-0 flex px-12">
+                    <div className="w-full flex justify-between h-full border-x border-border/30">
+                        <div className="w-px h-full bg-border/10" />
+                        <div className="w-px h-full bg-border/10" />
+                        <div className="w-[1.5px] h-full bg-foreground/20 z-0 shadow-[0_0_15px_rgba(0,0,0,0.05)]" title="Line of Null Effect (1.0)" />
+                        <div className="w-px h-full bg-border/10" />
+                        <div className="w-px h-full bg-border/10" />
+                    </div>
+                </div>
+
+                <div className="w-full relative flex items-center justify-center">
+                    <div className="absolute left-[20%] right-[35%] h-[2px] bg-emerald-500/40 rounded-full" />
+                    <div className="absolute left-[20%] h-3 w-[2px] bg-emerald-500/60 rounded-full" />
+                    <div className="absolute right-[35%] h-3 w-[2px] bg-emerald-500/60 rounded-full" />
+
+                    <motion.div
+                        whileHover={{ scale: 1.2 }}
+                        className="relative z-10 w-8 h-8 flex items-center justify-center cursor-help"
+                    >
+                        <div className="w-5 h-5 bg-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.4)] rotate-45 border-2 border-background transform transition-transform" />
+                    </motion.div>
+                </div>
+
+                <div className="absolute bottom-0 inset-x-0 px-12 flex justify-between text-[10px] font-bold font-mono text-muted-foreground pt-4 border-t border-border/20">
+                    <span>0.25 <span className="text-[8px] opacity-40 italic block mt-1 tracking-tighter uppercase">(Protective)</span></span>
+                    <span>0.50</span>
+                    <span className="text-emerald-600 font-black text-xs">{hr} <span className="text-[8px] opacity-100 italic block mt-1 tracking-tighter font-bold uppercase">(Adjusted HR)</span></span>
+                    <span className="text-foreground">1.00 <span className="text-[8px] opacity-40 italic block mt-1 tracking-tighter uppercase">(Null)</span></span>
+                    <span>1.50 <span className="text-[8px] opacity-40 italic block mt-1 tracking-tighter uppercase">(Risk)</span></span>
+                    <span>2.00</span>
+                </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-3 gap-6 py-6 px-6 rounded-xl bg-muted/30 border border-border">
+                <div className="text-center space-y-1">
+                    <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Hazard Ratio</div>
+                    <div className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{hr}</div>
+                    <div className="text-[10px] font-bold text-emerald-600 uppercase">{hr < 0.8 ? 'Significant' : 'Modest'}</div>
+                </div>
+                <div className="text-center space-y-1 border-x border-border px-4">
+                    <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">95% Conf. Interval</div>
+                    <div className="text-2xl font-bold text-foreground tracking-tight tabular-nums">{result?.confInterval ? `${result.confInterval[0]} – ${result.confInterval[1]}` : '0.65 – 0.81'}</div>
+                    <div className="text-[10px] font-bold text-muted-foreground/60 uppercase">Adjusted Range</div>
+                </div>
+                <div className="text-center space-y-1">
+                    <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">P-Value</div>
+                    <div className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{result?.pValue || "< 0.001"}</div>
+                    <div className="text-[10px] font-bold text-indigo-600 uppercase">High Certainty</div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/**
+ * AnalysisQualityStats Component - Metrics regarding the quality of the analysis.
+ * (SOLID: SRP)
+ */
+function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null }) {
+    const nFinal = result?.n_final || 2402;
+    const nInitial = result?.n_initial || 2730;
+    const attrition = Math.round((1 - nFinal / nInitial) * 100);
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <Binary className="h-12 w-12 text-emerald-500" />
+                </div>
+                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">Cohort Balance Quality</div>
+                <div className="flex items-baseline gap-2">
+                    <div className="text-4xl font-bold text-foreground tracking-tight tabular-nums">0.984</div>
+                    <span className="text-xs font-bold text-emerald-600 uppercase">Optimal</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed mt-4 font-medium">Post-PSM/IPTW weights indicate excellent covariate overlap. Common support &gt;90%.</p>
+            </div>
+            <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <Users className="h-12 w-12 text-indigo-500" />
+                </div>
+                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">Attrition & Censoring</div>
+                <div className="flex items-baseline gap-3">
+                    <div className="text-4xl font-bold text-foreground tracking-tight tabular-nums">{nFinal.toLocaleString()}</div>
+                    <div className="flex flex-col">
+                        <span className={cn("text-[10px] font-bold", attrition > 20 ? "text-red-500" : "text-emerald-500")}>{attrition}% loss</span>
+                        <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-tighter">Threshold &lt; 20%</span>
+                    </div>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed mt-4 font-medium">{attrition > 20 ? 'Warning: High attrition may introduce bias.' : 'Excluded due to lack of overlap. Impact on external validity marked as LOW.'}</p>
+            </div>
+        </div>
+    );
+}
+
 export function CausalInferenceEngine({ 
     onGenerateReport,
     stakeholderMode = 'general',
     config = { objectiveTitle: 'General Research' }
 }: CausalInferenceEngineProps) {
-    const { showToast } = useToast();
-    const [isRunning, setIsRunning] = React.useState(false);
-    const [analysisResult, setAnalysisResult] = React.useState<any>(null);
-
-    const handleRunAnalysis = async () => {
-        setIsRunning(true);
-        try {
-            // Module A: CTE Runtime Execution
-            const result = await dispatchSemanticAction('EmulateTargetTrial', {
-                blueprintId: 'tte-sinusitis-001',
-                sourceId: 'synthea_patients'
-            });
-
-            // Execute Causal Inference
-            const causal = await dispatchSemanticAction('ExecuteCausalInference', {
-                blueprintId: 'tte-sinusitis-001'
-            });
-
-            setAnalysisResult({ ...result, ...causal });
-
-            showToast({
-                title: "CTE Runtime Complete",
-                description: "Target Trial Emulation and Causal Inference executed against Synthea RWD.",
-                type: 'success'
-            });
-        } catch (error: any) {
-            console.error("Analysis Error:", error);
-            showToast({
-                title: "Execution Fault",
-                description: error.message,
-                type: 'error'
-            });
-        } finally {
-            setIsRunning(false);
-        }
-    };
-
-    const hr = analysisResult?.effectSize || 0.72;
-    const pValue = analysisResult?.pValue || "< 0.001";
-    const nFinal = analysisResult?.n_final || 2402;
-    const attrition = analysisResult ? Math.round((1 - analysisResult.n_final / analysisResult.n_initial) * 100) : 12;
+    const { isRunning, result, runAnalysis } = useCausalAnalysis();
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12">
@@ -80,10 +157,11 @@ export function CausalInferenceEngine({
                 size="compact"
             >
                 <Button
-                    onClick={handleRunAnalysis}
+                    onClick={() => runAnalysis()}
                     disabled={isRunning}
                     size="sm"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all active:scale-95 h-9 px-4 text-[10px] uppercase tracking-widest"
+                    data-testid="run-analysis-button"
                 >
                     {isRunning ? <Sparkles className="h-3 w-3 mr-2 animate-pulse" /> : <Activity className="h-3 w-3 mr-2" />}
                     {isRunning ? "Executing TTE..." : "Run Functional Emulation"}
@@ -92,108 +170,8 @@ export function CausalInferenceEngine({
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
                 <div className="lg:col-span-3 space-y-4">
-                    {/* Hazard Ratio Plot UI - Forest Plot Style */}
-                    <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
-                        <div className="flex justify-between items-start mb-6">
-                            <div>
-                                <h3 className="text-xs font-bold text-muted-foreground mb-1">Treatment Effect (Overall Survival)</h3>
-                                <p className="text-sm font-semibold text-foreground">Adjusted Hazard Ratio: GLP-1 vs. SGLT2i</p>
-                            </div>
-                            <div className="flex flex-col items-end gap-2">
-                                <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    <span className="text-[10px] font-bold uppercase tracking-wider">Doubly Robust (PSM + IPTW)</span>
-                                </div>
-                                <span className="text-[10px] font-mono text-muted-foreground/60 uppercase">Model: Cox-PH Survival v.2.4</span>
-                            </div>
-                        </div>
-
-                        <div className="relative h-64 flex items-center px-12">
-                            {/* Background Grid Lines */}
-                            <div className="absolute inset-0 flex px-12">
-                                <div className="w-full flex justify-between h-full border-x border-border/30">
-                                    <div className="w-px h-full bg-border/10" />
-                                    <div className="w-px h-full bg-border/10" />
-                                    <div className="w-[1.5px] h-full bg-foreground/20 z-0 shadow-[0_0_15px_rgba(0,0,0,0.05)]" title="Line of Null Effect (1.0)" />
-                                    <div className="w-px h-full bg-border/10" />
-                                    <div className="w-px h-full bg-border/10" />
-                                </div>
-                            </div>
-
-                            {/* The Forest Plot Representation */}
-                            <div className="w-full relative flex items-center justify-center">
-                                {/* Confidence Interval Line */}
-                                <div className="absolute left-[20%] right-[35%] h-[2px] bg-emerald-500/40 rounded-full" />
-                                {/* Caps for Interval */}
-                                <div className="absolute left-[20%] h-3 w-[2px] bg-emerald-500/60 rounded-full" />
-                                <div className="absolute right-[35%] h-3 w-[2px] bg-emerald-500/60 rounded-full" />
-
-                                {/* Point Estimate Diamond */}
-                                <motion.div
-                                    whileHover={{ scale: 1.2 }}
-                                    className="relative z-10 w-8 h-8 flex items-center justify-center cursor-help"
-                                >
-                                    <div className="w-5 h-5 bg-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.4)] rotate-45 border-2 border-background transform transition-transform" />
-                                </motion.div>
-                            </div>
-
-                            {/* Axis Labels */}
-                            <div className="absolute bottom-0 inset-x-0 px-12 flex justify-between text-[10px] font-bold font-mono text-muted-foreground pt-4 border-t border-border/20">
-                                <span>0.25 <span className="text-[8px] opacity-40 italic block mt-1 tracking-tighter uppercase">(Protective)</span></span>
-                                <span>0.50</span>
-                                <span className="text-emerald-600 font-black text-xs">0.72 <span className="text-[8px] opacity-100 italic block mt-1 tracking-tighter font-bold uppercase">(Adjusted HR)</span></span>
-                                <span className="text-foreground">1.00 <span className="text-[8px] opacity-40 italic block mt-1 tracking-tighter uppercase">(Null)</span></span>
-                                <span>1.50 <span className="text-[8px] opacity-40 italic block mt-1 tracking-tighter uppercase">(Risk)</span></span>
-                                <span>2.00</span>
-                            </div>
-                        </div>
-
-                        <div className="mt-8 grid grid-cols-3 gap-6 py-6 px-6 rounded-xl bg-muted/30 border border-border">
-                            <div className="text-center space-y-1">
-                                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Hazard Ratio</div>
-                                <div className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{hr}</div>
-                                <div className="text-[10px] font-bold text-emerald-600 uppercase">{hr < 0.8 ? 'Significant' : 'Modest'}</div>
-                            </div>
-                            <div className="text-center space-y-1 border-x border-border px-4">
-                                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">95% Conf. Interval</div>
-                                <div className="text-2xl font-bold text-foreground tracking-tight tabular-nums">{analysisResult?.confInterval ? `${analysisResult.confInterval[0]} – ${analysisResult.confInterval[1]}` : '0.65 – 0.81'}</div>
-                                <div className="text-[10px] font-bold text-muted-foreground/60 uppercase">Adjusted Range</div>
-                            </div>
-                            <div className="text-center space-y-1">
-                                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">P-Value</div>
-                                <div className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{pValue}</div>
-                                <div className="text-[10px] font-bold text-indigo-600 uppercase">High Certainty</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                <Binary className="h-12 w-12 text-emerald-500" />
-                            </div>
-                            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">Cohort Balance Quality</div>
-                            <div className="flex items-baseline gap-2">
-                                <div className="text-4xl font-bold text-foreground tracking-tight tabular-nums">0.984</div>
-                                <span className="text-xs font-bold text-emerald-600 uppercase">Optimal</span>
-                            </div>
-                            <p className="text-xs text-muted-foreground leading-relaxed mt-4 font-medium">Post-PSM/IPTW weights indicate excellent covariate overlap. Common support &gt;90%.</p>
-                        </div>
-                        <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                <Users className="h-12 w-12 text-indigo-500" />
-                            </div>
-                            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">Attrition & Censoring</div>
-                            <div className="flex items-baseline gap-3">
-                                <div className="text-4xl font-bold text-foreground tracking-tight tabular-nums">{nFinal.toLocaleString()}</div>
-                                <div className="flex flex-col">
-                                    <span className={cn("text-[10px] font-bold", attrition > 20 ? "text-red-500" : "text-emerald-500")}>{attrition}% loss</span>
-                                    <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-tighter">Threshold &lt; 20%</span>
-                                </div>
-                            </div>
-                            <p className="text-xs text-muted-foreground leading-relaxed mt-4 font-medium">{attrition > 20 ? 'Warning: High attrition may introduce bias.' : 'Excluded due to lack of overlap. Impact on external validity marked as LOW.'}</p>
-                        </div>
-                    </div>
+                    <ForestPlot result={result} />
+                    <AnalysisQualityStats result={result} />
                 </div>
 
                 <div className="space-y-6">
@@ -228,7 +206,7 @@ export function CausalInferenceEngine({
                         </div>
                     </div>
 
-                    {/* EASL Insight Card */}
+                    {/* EASL Interpretation Card */}
                     <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 space-y-4 relative overflow-hidden shadow-sm">
                         <div className="absolute -right-4 -top-4">
                             <Activity className="h-16 w-16 text-amber-500/10" />
@@ -240,12 +218,13 @@ export function CausalInferenceEngine({
                             <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">EASL Interpretation</h3>
                         </div>
                         <p className="text-sm text-foreground/80 leading-relaxed font-medium">
-                            The Hazard Ratio of <span className="font-bold text-amber-700">{hr}</span> indicates a {hr < 1 ? 'robust protective' : 'potential risk'} effect with high statistical significance.
+                            The Hazard Ratio of <span className="font-bold text-amber-700">{result?.effectSize || 0.72}</span> indicates a {(result?.effectSize || 0.72) < 1 ? 'robust protective' : 'potential risk'} effect with high statistical significance.
                         </p>
                         <div className="pt-2">
                             <Button
-                                onClick={() => onGenerateReport?.(analysisResult)}
+                                onClick={() => onGenerateReport?.(result)}
                                 className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-5 h-auto group transition-all"
+                                data-testid="generate-report-button"
                             >
                                 <span className="truncate">Draft CSR Summary</span>
                                 <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />

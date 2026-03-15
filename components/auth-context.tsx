@@ -89,7 +89,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             isOperationsLead,
             isCDO,
             setRole,
-            isLoading: (isPending && !isError) || !isHydrated,
+            isLoading: (!isHydrated) || (isPending && !isError && !demoRole),
             user: effectiveUser as AuthContextType["user"],
             logout
         }}>
