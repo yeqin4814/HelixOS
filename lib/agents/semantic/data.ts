@@ -1,4 +1,5 @@
 import { db } from "../../db";
+import { heartbeatAggregator } from "./heartbeat-aggregator";
 import {
     ContextNode,
     WorkspaceGuide,
@@ -42,7 +43,7 @@ export const fetchContextNodes = async (type?: ContextNode['type']) => {
     const rows = await db.query(sql, type ? [type] : []);
     return rows.map(r => ({
         ...r,
-        metadata: JSON.parse(r.metadata || '{}')
+        metadata: JSON.parse((r.metadata as string) || '{}')
     }) as ContextNode);
 };
 
@@ -60,7 +61,8 @@ export const saveWorkspaceGuide = async (guide: WorkspaceGuide) => {
 
 export const fetchWorkspaceGuides = async (topic?: string) => {
     const sql = topic ? `SELECT * FROM workspace_guides WHERE topic = ?` : `SELECT * FROM workspace_guides`;
-    return db.query(sql, topic ? [topic] : []) as Promise<WorkspaceGuide[]>;
+    const rows = await db.query(sql, topic ? [topic] : []);
+    return rows as unknown as WorkspaceGuide[];
 };
 
 export const saveSemanticModel = async (model: SemanticModel) => {
@@ -90,27 +92,16 @@ export const fetchSemanticModels = async (ontologyStandard?: string) => {
     const rows = await db.query(sql, ontologyStandard ? [ontologyStandard] : []);
     return rows.map(r => ({
         ...r,
-        ontologyStandard: r.ontology_standard,
-        ontologyPath: JSON.parse(r.ontology_path || '[]'),
-        HDO_CURIE: r.hdo_curie
+        ontologyStandard: r.ontology_standard as string,
+        ontologyPath: JSON.parse((r.ontology_path as string) || '[]'),
+        HDO_CURIE: r.hdo_curie as string
     }) as SemanticModel);
 };
 
 // --- 2. Agentic Memory Infrastructure ---
 
 export const commitMemoryFragment = async (fragment: MemoryFragment) => {
-    return db.execute(`
-        INSERT INTO memory_fragments (id, tier, session_id, agent_id, content, score, fact_check_status)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-    `, [
-        fragment.id || crypto.randomUUID(),
-        fragment.tier,
-        fragment.sessionId || null,
-        fragment.agentId,
-        fragment.content,
-        fragment.score || 1.0,
-        fragment.factCheckStatus || 'Unverified'
-    ]);
+    return heartbeatAggregator.addMemory(fragment);
 };
 
 export const getMemories = async (tier: MemoryFragment['tier'], agentId?: string) => {
@@ -133,17 +124,7 @@ export const getMemories = async (tier: MemoryFragment['tier'], agentId?: string
 // --- 3. Operational Guardrails & Audit ---
 
 export const logEASLAction = async (log: OperationalAuditLog) => {
-    return db.execute(`
-        INSERT INTO easl_audit_logs (id, requestor_id, action, decisions, timing, audit_trail_hash)
-        VALUES (?, ?, ?, ?, ?, ?)
-    `, [
-        log.id || crypto.randomUUID(),
-        log.requestorId,
-        log.action,
-        JSON.stringify(log.decisions || []),
-        log.timing || 0,
-        log.auditTrail || null
-    ]);
+    return heartbeatAggregator.addAuditLog(log);
 };
 
 export const fetchAuditLogs = async (requestorId?: string) => {
@@ -151,9 +132,9 @@ export const fetchAuditLogs = async (requestorId?: string) => {
     const rows = await db.query(sql, requestorId ? [requestorId] : []);
     return rows.map(r => ({
         ...r,
-        requestorId: r.requestor_id,
-        decisions: JSON.parse(r.decisions || '[]'),
-        auditTrail: r.audit_trail_hash
+        requestorId: r.requestor_id as string,
+        decisions: JSON.parse((r.decisions as string) || '[]'),
+        auditTrail: r.audit_trail_hash as string
     }) as OperationalAuditLog);
 };
 
@@ -195,12 +176,12 @@ export const fetchEntityDefinitions = async (status?: EntityDefinition['status']
     const rows = await db.query(sql, status ? [status] : []);
     return rows.map(r => ({
         ...r,
-        apiName: r.api_name,
-        sourceTable: r.source_table,
-        primaryKey: r.primary_key,
-        qualityScore: r.quality_score,
-        tags: JSON.parse(r.tags || '[]'),
-        metadata: JSON.parse(r.metadata || '{}')
+        apiName: r.api_name as string,
+        sourceTable: r.source_table as string,
+        primaryKey: r.primary_key as string,
+        qualityScore: r.quality_score as number,
+        tags: JSON.parse((r.tags as string) || '[]'),
+        metadata: JSON.parse((r.metadata as string) || '{}')
     }) as EntityDefinition);
 };
 
@@ -238,15 +219,15 @@ export const fetchFieldDefinitions = async (entityId: string) => {
     const rows = await db.query(`SELECT * FROM field_definitions WHERE entity_id = ?`, [entityId]);
     return rows.map(r => ({
         ...r,
-        entityId: r.entity_id,
-        apiName: r.api_name,
-        dataType: r.data_type,
+        entityId: r.entity_id as string,
+        apiName: r.api_name as string,
+        dataType: r.data_type as string,
         isPii: Boolean(r.is_pii),
         nullable: Boolean(r.nullable),
-        defaultValue: r.default_value,
-        validationRule: r.validation_rule,
-        glossaryTermId: r.glossary_term_id,
-        semanticTag: r.semantic_tag
+        defaultValue: r.default_value as string,
+        validationRule: r.validation_rule as string,
+        glossaryTermId: r.glossary_term_id as string,
+        semanticTag: r.semantic_tag as string
     }) as FieldDefinition);
 };
 
@@ -356,8 +337,8 @@ export const fetchGlossaryTerms = async (domain?: string) => {
     const rows = await db.query(sql, domain ? [domain] : []);
     return rows.map(r => ({
         ...r,
-        synonyms: JSON.parse(r.synonyms || '[]'),
-        relatedTerms: JSON.parse(r.related_terms || '[]')
+        synonyms: JSON.parse((r.synonyms as string) || '[]'),
+        relatedTerms: JSON.parse((r.related_terms as string) || '[]')
     }) as BusinessGlossaryTerm);
 };
 
@@ -396,12 +377,12 @@ export const fetchDataQualityRules = async (entityId?: string) => {
     const rows = await db.query(sql, entityId ? [entityId] : []);
     return rows.map(r => ({
         ...r,
-        entityId: r.entity_id,
-        fieldId: r.field_id,
-        ruleName: r.rule_name,
-        ruleExpression: r.rule_expression,
-        currentScore: r.current_score,
-        lastEvaluated: r.last_evaluated ? new Date(r.last_evaluated) : undefined
+        entityId: r.entity_id as string,
+        fieldId: r.field_id as string,
+        ruleName: r.rule_name as string,
+        ruleExpression: r.rule_expression as string,
+        currentScore: r.current_score as number,
+        lastEvaluated: r.last_evaluated ? new Date(r.last_evaluated as string) : undefined
     }) as DataQualityRule);
 };
 
@@ -434,6 +415,6 @@ export const fetchClassificationTags = async (category?: string) => {
     const rows = await db.query(sql, category ? [category] : []);
     return rows.map(r => ({
         ...r,
-        parentId: r.parent_id
+        parentId: r.parent_id as string
     }) as ClassificationTag);
 };

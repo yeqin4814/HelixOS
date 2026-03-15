@@ -140,7 +140,7 @@ export function HelixCore({ isProcessing = false, onActivate, isTheaterOpen = fa
                         )} />
                         <span
                             data-testid="jarvis-hud-ticker"
-                            className="text-[10px] font-black uppercase tracking-[0.4em] text-teal-600 dark:text-teal-400"
+                            className="text-[10px] font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400"
                         >
                             JARVIS
                         </span>

@@ -38,6 +38,7 @@ interface AlignmentTabProps {
     setSelectedAsset: (id: string) => void;
     lifecycleStage: string;
     setLifecycleStage: (stage: string) => void;
+    detectedTables: string[];
 }
 
 export const AlignmentTab = ({
@@ -62,7 +63,8 @@ export const AlignmentTab = ({
     selectedAsset,
     setSelectedAsset,
     lifecycleStage,
-    setLifecycleStage
+    setLifecycleStage,
+    detectedTables
 }: AlignmentTabProps) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const samplesRef = useRef<HTMLDivElement>(null);
@@ -107,7 +109,8 @@ export const AlignmentTab = ({
             const variants = [
                 'diagnosisdescription', 'diagnosis', 'term', 'primarydiagnosisdesc', 
                 'primarydiagnosis', 'description', 'sourcevalue', 'value', 'condition', 
-                'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus'
+                'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus',
+                'clinicalcode', 'code', 'displayname'
             ];
             return keys.some(k => variants.includes(k.toLowerCase().replace(/_/g, '')));
         }).length || 0;
@@ -372,6 +375,34 @@ export const AlignmentTab = ({
                                             />
                                         </div>
                                     </div>
+                                    
+                                    {detectedTables.length > 1 && (
+                                        <div className="pt-4 space-y-3">
+                                            <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.25em] block">Discovered Source Tables</label>
+                                            <div className="flex flex-wrap gap-2">
+                                                {detectedTables.map((t) => (
+                                                    <Button
+                                                        key={t}
+                                                        size="sm"
+                                                        variant={stagingTable === t ? "default" : "outline"}
+                                                        onClick={() => {
+                                                            onLoadStream(t);
+                                                            setHasInitialized(true);
+                                                        }}
+                                                        className={cn(
+                                                            "rounded-full px-4 h-8 text-[10px] font-bold uppercase tracking-wider transition-all",
+                                                            stagingTable === t 
+                                                                ? "bg-indigo-600 text-white border-indigo-600" 
+                                                                : "border-slate-200 dark:border-slate-800 text-slate-500 hover:border-indigo-400"
+                                                        )}
+                                                    >
+                                                        {t}
+                                                    </Button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
                                     <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-50 dark:border-slate-800/50">
                                         {!hasInitialized && (
                                             <Button
@@ -472,7 +503,8 @@ export const AlignmentTab = ({
                                         const term = findValByVariants([
                                             'diagnosisdescription', 'diagnosis', 'term', 'primarydiagnosisdesc', 
                                             'primarydiagnosis', 'description', 'sourcevalue', 'value', 'condition', 
-                                            'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus'
+                                            'problem', 'conditionname', 'gender', 'race', 'ethnicity', 'maritalstatus',
+                                            'clinicalcode', 'code', 'displayname'
                                         ]);
                                             
                                         const isMapped = !!mappings[rowId];
@@ -503,8 +535,13 @@ export const AlignmentTab = ({
                                                             </div>
                                                             <div>
                                                                 <div className="text-xs font-bold text-slate-400 dark:text-slate-600 uppercase tracking-wider mb-1">Row {i + 1}</div>
-                                                                <div className="text-lg font-bold font-heading text-slate-900 dark:text-white tracking-tight truncate max-w-[320px]">
+                                                                <div className="text-lg font-bold font-heading text-slate-900 dark:text-white tracking-tight truncate max-w-[320px] flex items-center gap-3">
                                                                     {term || "No Description"}
+                                                                    {findValByVariants(['clinicalcode', 'code']) && findValByVariants(['clinicalcode', 'code']) !== term && (
+                                                                        <Badge variant="outline" className="text-[10px] font-mono font-bold bg-slate-50 dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-800 uppercase px-2 py-0">
+                                                                            {findValByVariants(['clinicalcode', 'code'])}
+                                                                        </Badge>
+                                                                    )}
                                                                 </div>
                                                             </div>
                                                         </div>

@@ -2,18 +2,6 @@
  * Platform Agents — Registry & Facade
  * 
  * This file is the single entry point for all platform agents.
- * Agent definitions are split into domain modules (SRP):
- * 
- * lib/agents/
- * ├── quality/       — Quality Agent (tools, sub-agents, platform agent)
- * ├── policy/        — Policy Agent
- * ├── access/        — Access Agent
- * ├── kpi/           — KPI Agent
- * └── search/        — Search Agent
- * 
- * Adding a new agent only requires:
- * 1. Creating a new domain module
- * 2. Adding one line to the registry below (OCP)
  */
 
 import { Agent } from '@voltagent/core';
@@ -24,8 +12,9 @@ import { policyPlatformOrchestrator } from './policy/policy-orchestrator';
 import { accessPlatformOrchestrator } from './access/access-orchestrator';
 import { kpiPlatformOrchestrator } from './kpi/kpi-orchestrator';
 import { searchPlatformOrchestrator } from './search/search-orchestrator';
-import { insightsPlatformOrchestrator } from './insights-orchestrator';
+import { insightsPlatformOrchestrator } from './insights/insights-orchestrator';
 import { semanticPlatformOrchestrator } from './semantic/semantic-orchestrator';
+import { teamOrchestrator } from './team-orchestrator';
 
 // Backward-compatible named exports
 export const qualityAgent = qualityPlatformOrchestrator;
@@ -35,11 +24,9 @@ export const kpiAgent = kpiPlatformOrchestrator;
 export const searchAgent = searchPlatformOrchestrator;
 export const insightsAgent = insightsPlatformOrchestrator;
 export const semanticAgent = semanticPlatformOrchestrator;
+export const teamAgent = teamOrchestrator;
 
-// =============================================================================
 // Agent Registry
-// =============================================================================
-
 export const platformAgents: Record<string, any> = {
     'quality-agent': qualityAgent,
     'policy-agent': policyAgent,
@@ -48,6 +35,7 @@ export const platformAgents: Record<string, any> = {
     'search-agent': searchAgent,
     'insights-agent': insightsAgent,
     'semantic-agent': semanticAgent,
+    'team-agent': teamAgent,
 };
 
 export type PlatformAgentId = keyof typeof platformAgents;
@@ -59,10 +47,6 @@ export function getAgent(agentId: PlatformAgentId): any {
 export function getAllAgents(): any[] {
     return Object.values(platformAgents);
 }
-
-// =============================================================================
-// Agent Metadata (for UI display)
-// =============================================================================
 
 export interface AgentMetadata {
     id: string;

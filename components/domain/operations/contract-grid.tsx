@@ -8,14 +8,14 @@ import { cn } from "@/lib/utils"
 
 function ContractTypeBadge({ type }: { type: DataContract["type"] }) {
     let icon = <FileJson2 className="h-3.5 w-3.5" />
-    let color = "bg-blue-50 text-blue-600 border-blue-200"
+    let color = "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
 
     if (type === "Freshness") {
         icon = <Clock className="h-3.5 w-3.5" />
-        color = "bg-purple-50 text-purple-600 border-purple-200"
+        color = "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
     } else if (type === "Volume") {
         icon = <Database className="h-3.5 w-3.5" />
-        color = "bg-emerald-50 text-emerald-600 border-emerald-200"
+        color = "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
     }
 
     return (
@@ -42,7 +42,7 @@ function AdherenceBar({ score }: { score: number }) {
 
     return (
         <div className="w-full flex items-center gap-3">
-            <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden border border-border/50">
                 <div
                     className={cn(
                         "h-full rounded-full transition-all duration-500",
@@ -73,9 +73,9 @@ export function ContractGrid() {
     )
 
     return (
-        <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden flex flex-col h-full">
+        <div className="bg-card/50 backdrop-blur-md border border-border shadow-sm rounded-2xl overflow-hidden flex flex-col h-full">
             {/* Toolbar */}
-            <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div className="p-4 border-b border-border flex items-center justify-between bg-muted/30">
                 <div className="flex items-center gap-4">
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -84,19 +84,19 @@ export function ContractGrid() {
                             placeholder="Search contracts…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-72 transition-all shadow-sm"
+                            className="pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-72 transition-all shadow-sm"
                         />
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <button className="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-2">
+                    <button className="px-4 py-2 bg-card border border-border text-foreground text-sm font-semibold rounded-xl shadow-sm hover:bg-muted transition-colors flex items-center gap-2">
                         <AlertTriangle className="h-4 w-4 text-rose-500" /> Show Breached
                     </button>
                 </div>
             </div>
 
             {/* Grid Header */}
-            <div className="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 bg-white">
+            <div className="grid grid-cols-12 gap-4 px-6 py-4 text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b border-border bg-card/80">
                 <div className="col-span-3">Contract Definition</div>
                 <div className="col-span-1">Type</div>
                 <div className="col-span-3">Data Flow (Producer → Consumer)</div>
@@ -107,7 +107,7 @@ export function ContractGrid() {
 
             {/* Grid Body */}
             <div className="flex-1 overflow-y-auto w-full">
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-border/50">
                     {filteredContracts.map((contract) => {
                         const isExpanded = expandedId === contract.id
                         return (
@@ -115,22 +115,22 @@ export function ContractGrid() {
                                 {/* Main Row */}
                                 <div
                                     className={cn(
-                                        "grid grid-cols-12 gap-4 px-6 py-4 items-center cursor-pointer transition-colors hover:bg-slate-50/80",
-                                        isExpanded && "bg-slate-50"
+                                        "grid grid-cols-12 gap-4 px-6 py-4 items-center cursor-pointer transition-colors hover:bg-muted/40",
+                                        isExpanded && "bg-muted/60"
                                     )}
                                     onClick={() => setExpandedId(isExpanded ? null : contract.id)}
                                 >
                                     <div className="col-span-3 pr-4">
-                                        <div className="font-bold text-slate-900 truncate">{contract.title}</div>
-                                        <div className="text-xs text-slate-500 truncate mt-1 font-mono">{contract.id}</div>
+                                        <div className="font-bold text-foreground truncate">{contract.title}</div>
+                                        <div className="text-[10px] text-muted-foreground/60 truncate mt-1 font-mono">{contract.id}</div>
                                     </div>
                                     <div className="col-span-1">
                                         <ContractTypeBadge type={contract.type} />
                                     </div>
                                     <div className="col-span-3 flex items-center gap-2">
-                                        <div className="bg-slate-100 px-2 py-1 flex-1 rounded text-xs font-semibold text-slate-600 truncate text-center border border-slate-200">{contract.producerSystem}</div>
-                                        <ArrowRight className="h-3.5 w-3.5 text-slate-300 shrink-0" />
-                                        <div className="bg-slate-100 px-2 py-1 flex-1 rounded text-xs font-semibold text-slate-600 truncate text-center border border-slate-200">{contract.consumerSystem}</div>
+                                        <div className="bg-muted px-2 py-1 flex-1 rounded text-[10px] font-bold text-muted-foreground truncate text-center border border-border">{contract.producerSystem}</div>
+                                        <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/40 shrink-0" />
+                                        <div className="bg-muted px-2 py-1 flex-1 rounded text-[10px] font-bold text-muted-foreground truncate text-center border border-border">{contract.consumerSystem}</div>
                                     </div>
                                     <div className="col-span-1">
                                         <StatusBadge status={contract.status} />
@@ -155,26 +155,26 @@ export function ContractGrid() {
                                             initial={{ height: 0, opacity: 0 }}
                                             animate={{ height: "auto", opacity: 1 }}
                                             exit={{ height: 0, opacity: 0 }}
-                                            className="overflow-hidden bg-slate-50/50 border-t border-slate-100"
+                                            className="overflow-hidden bg-muted/20 border-t border-border/50"
                                         >
                                             <div className="px-6 py-6 pl-[30%]">
-                                                <div className="p-5 bg-white border border-slate-200 rounded-xl shadow-sm">
-                                                    <h4 className="text-sm font-bold text-slate-900 mb-2">Contract Terms & SLAs</h4>
-                                                    <p className="text-sm text-slate-600 mb-4">{contract.description}</p>
+                                                <div className="p-5 bg-card border border-border rounded-xl shadow-premium">
+                                                    <h4 className="text-sm font-bold text-foreground mb-2">Contract Terms & SLAs</h4>
+                                                    <p className="text-sm text-muted-foreground mb-4">{contract.description}</p>
 
                                                     <div className="space-y-2">
-                                                        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Enforcement Thresholds</div>
+                                                        <div className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest mb-3">Enforcement Thresholds</div>
                                                         {contract.thresholds.map((threshold, idx) => (
-                                                            <div key={idx} className="flex items-center gap-2 text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-100">
-                                                                <div className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+                                                            <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-muted-foreground bg-muted/30 px-3 py-2 rounded-lg border border-border/50">
+                                                                <div className="h-1.5 w-1.5 rounded-full bg-primary/40" />
                                                                 {threshold}
                                                             </div>
                                                         ))}
                                                     </div>
 
-                                                    <div className="mt-5 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                                                        <div>Created on: {contract.createdAt}</div>
-                                                        <div>Last Automated Validation: <span className="text-slate-900 font-semibold">{contract.lastValidatedAt}</span></div>
+                                                    <div className="mt-5 pt-5 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground/60 font-bold uppercase tracking-wider">
+                                                        <div>Created: {contract.createdAt}</div>
+                                                        <div>Validation: <span className="text-foreground">{contract.lastValidatedAt}</span></div>
                                                     </div>
                                                 </div>
                                             </div>

@@ -5,43 +5,80 @@ import { cn } from "@/lib/utils"
 
 interface PageHeaderProps {
     title: string
+    secondaryTitle?: string
     description?: string
+    badge?: string
+    badgeVariant?: 'default' | 'indigo' | 'emerald' | 'violet' | 'amber'
     icon?: any
     children?: React.ReactNode
     className?: string
+    size?: 'default' | 'compact'
 }
 
 export function PageHeader({
     title,
+    secondaryTitle,
     description,
+    badge,
+    badgeVariant = 'default',
     icon: Icon,
     children,
-    className
+    className,
+    size = 'default'
 }: PageHeaderProps) {
+    const badgeColors = {
+        default: "bg-muted text-muted-foreground border-border",
+        indigo: "bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800",
+        emerald: "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800",
+        violet: "bg-violet-100 text-violet-700 border-violet-200 dark:bg-violet-900/30 dark:text-violet-300 dark:border-violet-800",
+        amber: "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800",
+    }
+
     return (
-        <div className={cn("flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 mb-4", className)}>
-            <div className="flex items-center gap-4">
+        <div className={cn("flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 relative", className)}>
+            <div className="flex items-start gap-5">
                 {Icon && (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/10 shrink-0">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
+                    <div className={cn(
+                        "flex items-center justify-center rounded-2xl bg-primary text-primary-foreground border border-black/5 shadow-premium shrink-0 mt-1 transition-all hover:scale-105 duration-500",
+                        size === 'compact' ? "h-11 w-11" : "h-14 w-14"
+                    )}>
+                        <Icon className={cn(size === 'compact' ? "h-5 w-5" : "h-7 w-7")} aria-hidden="true" />
                     </div>
                 )}
-                <div>
-                    <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground text-wrap-balance">
+                <div className="space-y-3">
+                    {badge && (
+                        <div className={cn("inline-flex px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border w-fit", badgeColors[badgeVariant])}>
+                            {badge}
+                        </div>
+                    )}
+                    <h1 className={cn(
+                        "font-bold tracking-tight text-foreground leading-[1.1]",
+                        size === 'compact' ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"
+                    )}>
                         {title}
+                        {secondaryTitle && (
+                            <span className="text-muted-foreground/40 font-medium ml-1.5">
+                                {secondaryTitle}
+                            </span>
+                        )}
                     </h1>
                     {description && (
-                        <p className="text-muted-foreground text-sm mt-1 text-wrap-balance">
+                        <p className={cn(
+                            "text-muted-foreground leading-relaxed border-l-2 border-primary/20 pl-4 py-1",
+                            size === 'compact' ? "text-xs max-w-xl" : "text-sm max-w-2xl"
+                        )}>
                             {description}
                         </p>
                     )}
                 </div>
             </div>
             {children && (
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 pt-2">
                     {children}
                 </div>
             )}
+            {/* Subtle accent line */}
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-50" />
         </div>
     )
 }

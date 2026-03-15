@@ -40,13 +40,15 @@ test.describe('OMOP Conversion Ralph Loop', () => {
         await expect(convertTab).toBeVisible();
         await expect(verifyTab).toBeVisible();
         
-        await expect(page.getByRole('button', { name: /Upload Sources/i })).toBeVisible();
+        // Use Sample File mode to ensure predictable data
+        await page.getByText(/Sample File/i).click();
+        await page.getByRole('button', { name: /Initialize/i }).click();
+
         await expect(page.getByText(/Total Records/i)).toBeVisible();
         await expect(page.getByText(/Raw Samples/i)).toBeVisible();
-        await expect(page.getByRole('button', { name: /Run Cartographer/i })).toBeEnabled();
 
-        // 6. Execute "Cartographer" Batch Mapping Functionality
-        const runBtn = page.getByRole('button', { name: /Run Cartographer/i });
+        // 6. Execute "Automap" Batch Mapping Functionality
+        const runBtn = page.getByRole('button', { name: /Run Automap/i });
         await runBtn.click();
 
         // Should trigger mapping, updating right panel UI

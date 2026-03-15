@@ -1,34 +1,35 @@
 "use client"
 
-import { FileDigit, Lock, Search, Filter } from "lucide-react"
+import { FileDigit, Lock, Search, Filter, ShieldCheck } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 export function ImmutableAuditLog() {
     return (
         <div className="h-full flex flex-col pt-2">
-            <div className="mb-6 px-4">
-                <h2 className="text-xl font-heading font-black tracking-tight text-slate-900 flex items-center gap-2">
-                    <FileDigit className="h-5 w-5 text-indigo-500" />
+            <div className="mb-8 px-6 pt-4">
+                <h2 className="text-xl font-heading font-black tracking-tight flex items-center gap-3">
+                    <FileDigit className="h-6 w-6 text-emerald-500 animate-pulse" />
                     Compliance Audit Ledger
                 </h2>
-                <p className="text-sm text-slate-500 font-medium">Cryptographically verifiable lineage of all compliance actions and access grants.</p>
+                <p className="text-xs text-muted-foreground font-medium mt-1 uppercase tracking-wider opacity-70"> Cryptographically verifiable lineage of all compliance actions and access grants.</p>
             </div>
 
-            <div className="px-4 mb-4 flex gap-2">
-                <div className="flex-1 relative">
-                    <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <div className="px-6 mb-6 flex gap-3">
+                <div className="flex-1 relative group">
+                    <Search className="h-4 w-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/40 group-focus-within:text-emerald-500 transition-colors" />
                     <input
                         type="text"
                         placeholder="Search cryptographic hash, user, or asset ID…"
-                        className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-mono"
+                        className="w-full pl-11 pr-4 py-3 bg-card/40 border border-border/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all font-mono placeholder:text-muted-foreground/30"
                     />
                 </div>
-                <button className="px-4 py-2 border border-slate-200 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2 transition-colors">
+                <button className="px-6 py-3 bg-card/40 border border-border/50 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-card/60 flex items-center gap-2.5 transition-all shadow-premium">
                     <Filter className="h-3.5 w-3.5" />
                     Filters
                 </button>
             </div>
 
-            <div className="grid grid-cols-12 gap-4 px-8 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-t border-slate-100 bg-slate-50">
+            <div className="grid grid-cols-12 gap-4 px-10 py-4 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em] border-y border-border/30 bg-muted/20 backdrop-blur-sm">
                 <div className="col-span-2">Timestamp</div>
                 <div className="col-span-4">Event Identity</div>
                 <div className="col-span-2">Origin</div>
@@ -61,13 +62,19 @@ export function ImmutableAuditLog() {
 
 function AuditRow({ timestamp, event, origin, txHash }: any) {
     return (
-        <div className="grid grid-cols-12 gap-4 px-4 py-3 items-center rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all duration-200">
-            <div className="col-span-2 text-xs text-slate-500 font-mono">{timestamp}</div>
-            <div className="col-span-4 font-semibold text-slate-900 truncate pr-2">{event}</div>
-            <div className="col-span-2 text-xs font-medium text-slate-700 truncate">{origin}</div>
-            <div className="col-span-4 flex justify-end items-center gap-2">
-                <Lock className="h-3 w-3 text-emerald-500" />
-                <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">{txHash}</span>
+        <div className="grid grid-cols-12 gap-4 px-6 py-4 items-center rounded-2xl hover:bg-card/60 border border-transparent hover:border-border/50 transition-all duration-300 group cursor-default">
+            <div className="col-span-2 text-xs text-muted-foreground/60 font-mono tracking-tighter group-hover:text-foreground transition-colors">{timestamp}</div>
+            <div className="col-span-4">
+                <span className="font-bold text-foreground text-sm tracking-tight group-hover:text-emerald-500 transition-colors">{event}</span>
+            </div>
+            <div className="col-span-2">
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{origin}</span>
+            </div>
+            <div className="col-span-4 flex justify-end items-center gap-3">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                    <span className="text-[10px] font-mono text-emerald-500/80 font-bold">{txHash}</span>
+                </div>
             </div>
         </div>
     )

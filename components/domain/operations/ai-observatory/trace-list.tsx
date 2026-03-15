@@ -252,8 +252,8 @@ export function TraceList() {
         "guardrail_set": "PHARMA_COMPLIANCE_V4"
     },
     "provenance": {
-        "timestamp": "${new Date().toISOString()}",
-        "session_hash": "0x${Math.random().toString(16).slice(2, 10).toUpperCase()}"
+        "timestamp": "2026-03-12T10:00:00.000Z",
+        "session_hash": "0xABCDEF12"
     }
 }`}
                                     </pre>

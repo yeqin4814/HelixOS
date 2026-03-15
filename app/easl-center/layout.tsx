@@ -14,8 +14,11 @@ export default function EASLCenterLayout({
             <div className="flex flex-col w-full h-full">
                 <div className="px-6 pt-4 w-full relative z-20">
                     <PageHeader
-                        title="EASL Center"
-                        description="Enterprise Agentic Semantic Layer management and blueprinting."
+                        title="EASL"
+                        secondaryTitle="Center"
+                        description="Enterprise Agentic Semantic Layer / Advanced blueprinting and metadata orchestration for unified clinical foundations."
+                        badge="Semantic Fabric"
+                        badgeVariant="violet"
                         icon={Layers}
                         className="mb-4"
                     />

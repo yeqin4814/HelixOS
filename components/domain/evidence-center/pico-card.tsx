@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react"
+import { Plus, ArrowUpRight } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -6,7 +6,7 @@ interface PicoCardProps {
     icon: LucideIcon
     title: string
     description: string
-    color: 'indigo-600' | 'emerald-600' | 'amber-600' | 'violet-600'
+    color: 'indigo-600' | 'emerald-600' | 'amber-600' | 'violet-600' | 'blue-600' | 'rose-600'
     standards?: string[]
     onClick?: () => void
     testId?: string
@@ -60,6 +60,30 @@ const colorMaps = {
         tagBg: 'bg-violet-100',
         tagText: 'text-violet-700',
         tagBorder: 'border-violet-200'
+    },
+    'blue-600': {
+        bg: 'bg-blue-50',
+        border: 'border-blue-200',
+        hoverBorder: 'hover:border-blue-600',
+        hoverBg: 'hover:bg-blue-50/50',
+        iconBg: 'bg-blue-100/50',
+        iconBorder: 'border-blue-200',
+        text: 'text-blue-600',
+        tagBg: 'bg-blue-100',
+        tagText: 'text-blue-700',
+        tagBorder: 'border-blue-200'
+    },
+    'rose-600': {
+        bg: 'bg-rose-50',
+        border: 'border-rose-200',
+        hoverBorder: 'hover:border-rose-600',
+        hoverBg: 'hover:bg-rose-50/50',
+        iconBg: 'bg-rose-100/50',
+        iconBorder: 'border-rose-200',
+        text: 'text-rose-600',
+        tagBg: 'bg-rose-100',
+        tagText: 'text-rose-700',
+        tagBorder: 'border-rose-200'
     }
 }
 
@@ -85,21 +109,18 @@ export function PicoCard({
             onClick={onClick}
             data-testid={testId}
             className={cn(
-            "group relative rounded-2xl border-2 border-dashed border-border bg-card p-6 cursor-pointer shadow-sm hover:shadow-md",
-            styles.hoverBorder,
-            styles.hoverBg
+                "group relative rounded-2xl border border-border bg-card p-5 cursor-pointer transition-all duration-200 hover:border-primary/30 hover:shadow-md text-left",
+                styles.hoverBorder
             )}
         >
-            <div className={cn("absolute -top-10 -right-10 w-32 h-32 rounded-full blur-[60px]", styles.iconBg)} />
-
-            <div className="flex justify-between items-start mb-2 relative z-10">
-                <div className={cn("h-12 w-12 rounded-xl flex items-center justify-center border", styles.iconBg, styles.iconBorder, styles.text)}>
-                    <Icon className="h-6 w-6" />
+            <div className="flex justify-between items-start mb-4">
+                <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center border", styles.iconBg, styles.iconBorder, styles.text)}>
+                    <Icon className="h-5 w-5" />
                 </div>
                 {standards && standards.length > 0 && (
-                    <div className="flex gap-1 flex-wrap justify-end">
+                    <div className="flex gap-1.5 flex-wrap justify-end">
                         {standards.map((s, idx) => (
-                            <span key={idx} className={cn("px-1.5 py-0.5 rounded border text-[8px] font-black uppercase tracking-tighter", styles.tagBg, styles.tagText, styles.tagBorder)}>
+                            <span key={idx} className={cn("px-2 py-0.5 rounded text-[10px] font-medium border", styles.tagBg, styles.tagText, styles.tagBorder)}>
                                 {s}
                             </span>
                         ))}
@@ -107,17 +128,18 @@ export function PicoCard({
                 )}
             </div>
 
-            <div className="relative z-10">
-                <h3 className="text-sm font-black text-foreground mb-1 mt-4 tracking-wider uppercase transition-colors group-hover:text-indigo-600">
+            <div>
+                <h3 className="text-sm font-semibold text-foreground mb-1">
                     {title}
                 </h3>
-                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed font-medium">{description}</p>
+                <p className="text-xs text-muted-foreground line-clamp-2">
+                    {description}
+                </p>
             </div>
 
-            <div className="absolute inset-x-0 bottom-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0 shadow-sm z-10 transition-all">
-                <span className={cn("inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-card text-[10px] font-black uppercase tracking-widest border border-border shadow-sm", styles.text)}>
-                    <Plus className="h-3 w-3" /> Map Element
-                </span>
+            <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between">
+                <span className={cn("text-xs font-medium", styles.text)}>Map Element</span>
+                <ArrowUpRight className={cn("h-4 w-4", styles.text)} />
             </div>
         </button>
     )

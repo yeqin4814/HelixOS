@@ -14,6 +14,7 @@ import { AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Layers, Database, History } from "lucide-react"
 import { PersonaGuard } from "@/components/shell/persona-guard"
+import { PageHeader } from "@/components/ui/page-header"
 
 export default function TriageHubPage() {
     const [selectedIncident, setSelectedIncident] = useState<TriageIncident | null>(null)
@@ -21,48 +22,46 @@ export default function TriageHubPage() {
 
     return (
         <PersonaGuard requiredRole="operations_lead">
-            <div className="flex flex-col h-[calc(100vh-4rem)] p-8">
-                {/* Header */}
-                <div className="flex items-center justify-between mb-8">
-                    <div>
-                        <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-slate-100">
-                            <Inbox className="h-8 w-8 text-amber-500" />
-                            SWAT Triage & Issue Remediation Hub
-                        </h1>
-                        <p className="text-slate-500 dark:text-slate-400 dark:text-slate-500 mt-2 font-medium">Severity-based ticketing, automated playbooks, and exception handling.</p>
-                    </div>
-
+            <div className="flex flex-col h-[calc(100vh-theme(spacing.20))]">
+                <PageHeader
+                    title="Triage"
+                    secondaryTitle="Hub"
+                    description="Enterprise orchestration of active incidents, automated playbooks, and exception remediation workflows."
+                    badge="Incident Control"
+                    badgeVariant="amber"
+                    icon={Inbox}
+                >
                     {/* Rollup Metrics */}
                     <div className="flex gap-4">
-                        <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                            <div className="p-2 bg-rose-100 rounded-lg text-rose-600 dark:text-rose-400">
+                        <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4 shadow-sm transition-all hover:bg-rose-100/50">
+                            <div className="p-2 bg-rose-100 dark:bg-rose-900 rounded-lg text-rose-600 dark:text-rose-400">
                                 <ShieldAlert className="h-5 w-5" />
                             </div>
                             <div>
-                                <div className="text-2xl font-black text-rose-950 font-mono leading-none">2</div>
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600/80 mt-1">Sev1 Open</div>
+                                <div className="text-2xl font-black text-rose-950 dark:text-rose-100 font-mono leading-none">2</div>
+                                <div className="text-[10px] font-bold uppercase tracking-widest text-rose-600/80 mt-1.5">Sev1 Open</div>
                             </div>
                         </div>
-                        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                            <div className="p-2 bg-amber-100 rounded-lg text-amber-600 dark:text-amber-400">
+                        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4 shadow-sm transition-all hover:bg-amber-100/50">
+                            <div className="p-2 bg-amber-100 dark:bg-amber-900 rounded-lg text-amber-600 dark:text-amber-400">
                                 <Clock className="h-5 w-5" />
                             </div>
                             <div>
-                                <div className="text-2xl font-black text-amber-950 font-mono leading-none">5</div>
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600/80 mt-1">SLA At Risk</div>
+                                <div className="text-2xl font-black text-amber-950 dark:text-amber-100 font-mono leading-none">5</div>
+                                <div className="text-[10px] font-bold uppercase tracking-widest text-amber-600/80 mt-1.5">SLA At Risk</div>
                             </div>
                         </div>
-                        <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                            <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600 dark:text-emerald-400">
+                        <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100/50 rounded-xl p-3 px-4 flex items-center gap-4 shadow-sm transition-all hover:bg-emerald-100/50">
+                            <div className="p-2 bg-emerald-100 dark:bg-emerald-900 rounded-lg text-emerald-600 dark:text-emerald-400">
                                 <CheckCircle2 className="h-5 w-5" />
                             </div>
                             <div>
-                                <div className="text-2xl font-black text-emerald-950 font-mono leading-none">12</div>
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/80 mt-1">Resolved (24h)</div>
+                                <div className="text-2xl font-black text-emerald-950 dark:text-emerald-100 font-mono leading-none">12</div>
+                                <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-600/80 mt-1.5">Resolved (24h)</div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </PageHeader>
 
                 {/* Tab Navigation */}
                 <div className="flex items-center gap-2 mb-4 border-b border-border pb-px" role="tablist">

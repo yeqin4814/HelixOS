@@ -1,0 +1,6 @@
+patient_id,visit_date_utc,clinical_code,display_name,result_value,system_unit
+P101,2024-03-12 10:00:00,I48.91,Unspecified atrial fibrillation,0,
+P101,2024-03-12 10:15:00,E11.9,Type 2 diabetes mellitus without complications,0,
+P102,2024-03-12 11:00:00,2339-0,Glucose [Mass/volume] in Blood,125,mg/dL
+P102,2024-03-12 11:00:00,88304,Level III - Surgical pathology,1,unit
+P103,2024-03-12 09:00:00,457.1,Lymphedema,0,

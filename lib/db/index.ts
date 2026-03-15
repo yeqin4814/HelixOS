@@ -1,7 +1,7 @@
-import { IDatabase } from "./db/types";
-import { LocalDB } from "./db/local";
-import { RemoteDB } from "./db/remote";
-import { MockDB } from "./db/mock";
+import { IDatabase } from "./types";
+import { LocalDB } from "./local";
+import { RemoteDB } from "./remote";
+import { MockDB } from "./mock";
 
 /**
  * Database Factory & Entry Point
@@ -28,4 +28,4 @@ function createDatabase(): IDatabase {
 }
 
 export const db: IDatabase = createDatabase();
-export * from "./db/types";
+export * from "./types";

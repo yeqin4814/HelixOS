@@ -4,6 +4,7 @@ import { IDatabase, ExecuteResult, Row } from "./types";
 interface BetterSqlite3Instance {
     prepare(sql: string): { run(...args: unknown[]): ExecuteResult; all(...args: unknown[]): Row[] }
     pragma(pragma: string): unknown
+    transaction(fn: Function): Function
 }
 
 export class LocalDB implements IDatabase {
@@ -16,7 +17,7 @@ export class LocalDB implements IDatabase {
         const globalForDb = global as unknown as { db: BetterSqlite3Instance }
 
         const dbPath = path.join(process.cwd(), "helix.db")
-        console.log(`[DB] Opening local database at: ${dbPath}`)
+        console.log(`[DB] Opening local database at: ${path.resolve(dbPath)}`)
         this.db = globalForDb.db || new Database(dbPath)
         this.db.pragma('journal_mode = WAL')
         if (process.env.NODE_ENV !== "production") globalForDb.db = this.db
@@ -29,14 +30,17 @@ export class LocalDB implements IDatabase {
 
     async query(sql: string, args: unknown[] = []): Promise<Row[]> {
         const stmt = this.db.prepare(sql)
-        return stmt.all(...args)
+        const rows = stmt.all(...args)
+        return rows
     }
 
     async batch(records: { sql: string, args?: unknown[] }[]): Promise<ExecuteResult[]> {
-        const results: ExecuteResult[] = []
-        for (const record of records) {
-            results.push(await this.execute(record.sql, record.args))
-        }
-        return results
+        const executeMany = this.db.transaction((recs: { sql: string, args?: unknown[] }[]) => {
+            return recs.map(record => {
+                const stmt = this.db.prepare(record.sql)
+                return stmt.run(...(record.args || []))
+            })
+        })
+        return executeMany(records)
     }
 }

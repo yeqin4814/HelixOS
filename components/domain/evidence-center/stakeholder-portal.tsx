@@ -21,13 +21,13 @@ interface StakeholderPortalProps {
 export const StakeholderPortal = ({ onSelect }: StakeholderPortalProps) => {
     return (
         <div className="space-y-6">
-            <div className="text-center space-y-3">
+            <div className="text-center space-y-2 mb-8">
                 <motion.h2
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-3xl font-black text-foreground tracking-tight sm:text-4xl"
+                    className="text-2xl font-bold text-foreground tracking-tight sm:text-3xl"
                 >
-                    Select Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-indigo-800">Objective</span>
+                    Research <span className="text-primary">Objective</span>
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0 }}
@@ -76,16 +76,15 @@ const StakeholderCard = ({
 
     return (
         <motion.button
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 + index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.1 + index * 0.05, duration: 0.5 }}
             onClick={onSelect}
             type="button"
-            className="group relative w-full text-left rounded-[2.5rem] p-px bg-gradient-to-b from-white/10 to-transparent hover:from-white/20 transition-all focus:outline-none focus:ring-2 focus:ring-white/20"
+            className="group relative w-full text-left focus:outline-none"
         >
             <div className={cn(
-                "relative bg-[#0a0c10] rounded-[2.5rem] p-8 h-full flex flex-col space-y-6 transition-all shadow-2xl overflow-hidden",
-                "border border-white/5 active:scale-[0.98]"
+                "relative bg-card rounded-xl p-6 h-full flex flex-col space-y-6 transition-all border border-border shadow-sm group-hover:border-primary/50 active:scale-[0.99] overflow-hidden"
             )}>
                 {/* Background Accent Glow */}
                 <div className={cn(
@@ -97,42 +96,42 @@ const StakeholderCard = ({
 
                 <div className="flex items-start justify-between relative z-10">
                     <div className={cn(
-                        "w-16 h-16 rounded-3xl flex items-center justify-center transition-all duration-500 border shadow-2xl",
-                        themeColor === 'indigo' ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20 shadow-indigo-500/10" :
-                            themeColor === 'emerald' ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-emerald-500/10" :
-                                themeColor === 'violet' ? "bg-violet-500/10 text-violet-400 border-violet-500/20 shadow-violet-500/10" :
-                                    "bg-white/5 text-slate-400 border-white/10"
+                        "w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border shadow-sm",
+                        themeColor === 'indigo' ? "bg-indigo-50 text-indigo-600 border-indigo-100" :
+                            themeColor === 'emerald' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
+                                themeColor === 'violet' ? "bg-violet-50 text-violet-600 border-violet-100" :
+                                    "bg-muted text-slate-500 border-border"
                     )}>
-                        <Icon className="w-8 h-8" />
+                        <Icon className="w-6 h-6" />
                     </div>
                     <div className="flex flex-col items-end">
-                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 mb-1 leading-none">Perspective</span>
-                        <span className="text-xs font-black text-white/40 uppercase tracking-widest leading-none">{config.type}</span>
+                        <span className="text-[10px] font-semibold text-muted-foreground/60 mb-1 leading-none">Perspective</span>
+                        <span className="text-[10px] font-bold text-primary leading-none capitalize">{config.type}</span>
                     </div>
                 </div>
 
-                <div className="space-y-2 relative z-10">
-                    <h3 className="text-2xl font-black text-white tracking-tight leading-none uppercase">{config.label} Focus</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed font-medium line-clamp-2 italic">{config.objectiveSubtitle}</p>
+                <div className="space-y-1.5 relative z-10">
+                    <h3 className="text-xl font-bold text-foreground tracking-tight leading-none">{config.label}</h3>
+                    <p className="text-muted-foreground text-xs leading-relaxed font-medium line-clamp-2">{config.objectiveSubtitle}</p>
                 </div>
 
-                <div className="space-y-4 pt-6 border-t border-white/5 relative z-10">
+                <div className="space-y-3 pt-5 border-t border-border relative z-10">
                     <div className="flex items-center gap-2">
-                        <Target className="w-3 h-3 text-white/20" />
-                        <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Mandatory Objective</span>
+                        <Target className="w-3 h-3 text-muted-foreground/40" />
+                        <span className="text-[10px] font-semibold text-muted-foreground/60">Primary Goal</span>
                     </div>
-                    <p className="text-slate-100 font-bold text-base leading-tight tracking-tight">{config.primaryGoal}</p>
+                    <p className="text-foreground font-semibold text-sm leading-tight tracking-tight">{config.primaryGoal}</p>
                 </div>
 
-                <div className="pt-6 mt-auto flex justify-between items-end relative z-10">
-                    <div className="space-y-3">
-                        <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em] block">Agent Pods</span>
-                        <div className="flex -space-x-3">
+                <div className="pt-4 mt-auto flex justify-between items-end relative z-10">
+                    <div className="space-y-2">
+                        <span className="text-[9px] font-semibold text-muted-foreground/60 block mb-1">Agent Pods</span>
+                        <div className="flex -space-x-2">
                             {config.primaryAgents.map((agent, i) => (
                                 <div
                                     key={i}
                                     title={agent}
-                                    className="w-10 h-10 rounded-full bg-[#151921] border-2 border-[#0a0c10] flex items-center justify-center text-[10px] font-black text-white/60 shadow-xl group-hover:border-white/10 transition-colors uppercase font-mono"
+                                    className="w-8 h-8 rounded-full bg-background border-2 border-card flex items-center justify-center text-[9px] font-bold text-muted-foreground shadow-sm group-hover:border-primary/20 transition-colors uppercase font-mono"
                                 >
                                     {agent[0]}
                                 </div>
@@ -141,13 +140,10 @@ const StakeholderCard = ({
                     </div>
 
                     <div className={cn(
-                        "h-12 w-32 rounded-2xl flex items-center justify-center gap-2 text-[11px] font-black uppercase tracking-[0.1em] transition-all",
-                        themeColor === 'indigo' ? "bg-indigo-600/10 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white" :
-                            themeColor === 'emerald' ? "bg-emerald-600/10 text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white" :
-                                themeColor === 'violet' ? "bg-violet-600/10 text-violet-400 group-hover:bg-violet-600 group-hover:text-white" :
-                                    "bg-white/5 text-white/40 group-hover:bg-white group-hover:text-black"
+                        "h-10 px-4 rounded-lg flex items-center justify-center gap-2 text-[10px] font-bold transition-all shadow-sm",
+                        "bg-primary text-primary-foreground hover:bg-primary/90"
                     )}>
-                        Enter Focus <ArrowRight className="w-4 h-4" />
+                        Enter <ArrowRight className="w-3 h-3" />
                     </div>
                 </div>
             </div>

@@ -48,7 +48,11 @@ function WaveformVisualizerInner({ analyserNode, isActive, color = "blue", width
 
         const [colorStart, colorEnd] = COLOR_MAP[color] || COLOR_MAP.blue
 
+        let isMounted = true
+
         const draw = () => {
+            if (!isMounted) return
+            
             ctx.clearRect(0, 0, width, height)
 
             if (analyserNode && isActive) {
@@ -61,7 +65,6 @@ function WaveformVisualizerInner({ analyserNode, isActive, color = "blue", width
                 const gap = (width / barCount) * 0.4
 
                 for (let i = 0; i < barCount; i++) {
-                    // Sample from different parts of the frequency spectrum
                     const dataIndex = Math.floor((i / barCount) * bufferLength * 0.75)
                     const value = dataArray[dataIndex] / 255
                     const barHeight = Math.max(2, value * height * 0.85)
@@ -69,7 +72,6 @@ function WaveformVisualizerInner({ analyserNode, isActive, color = "blue", width
                     const x = i * (barWidth + gap) + gap / 2
                     const y = (height - barHeight) / 2
 
-                    // Gradient per bar
                     const gradient = ctx.createLinearGradient(x, y + barHeight, x, y)
                     gradient.addColorStop(0, colorStart + "80")
                     gradient.addColorStop(1, colorEnd)
@@ -80,7 +82,6 @@ function WaveformVisualizerInner({ analyserNode, isActive, color = "blue", width
                     ctx.fill()
                 }
             } else {
-                // Idle state — subtle idle bars
                 const barCount = 32
                 const barWidth = (width / barCount) * 0.6
                 const gap = (width / barCount) * 0.4
@@ -104,7 +105,10 @@ function WaveformVisualizerInner({ analyserNode, isActive, color = "blue", width
         draw()
 
         return () => {
-            cancelAnimationFrame(animationRef.current)
+            isMounted = false
+            if (animationRef.current) {
+                cancelAnimationFrame(animationRef.current)
+            }
         }
     }, [analyserNode, isActive, color, width, height])
 

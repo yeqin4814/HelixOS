@@ -75,17 +75,17 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
         <div className="flex flex-col h-full animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-6">
 
-                <div className={`h-20 w-20 rounded-full ${config.bg} ${config.color} flex items-center justify-center border-4 ${config.border} shadow-lg animate-in zoom-in-75 duration-300`}>
+                <div className={`h-20 w-20 rounded-full ${config.bg} ${config.color} flex items-center justify-center border-2 ${config.border} shadow-sm animate-in zoom-in-75 duration-300`}>
                     <Icon className="h-10 w-10" />
                 </div>
 
                 <div className="space-y-2">
-                    <h2 className={`text-2xl font-bold ${config.color}`}>{config.title}</h2>
-                    <p className="text-muted-foreground max-w-xs mx-auto">
+                    <h2 className={`text-xl font-bold ${config.color}`}>{config.title}</h2>
+                    <p className="text-sm text-muted-foreground max-w-xs mx-auto">
                         {config.desc}
                     </p>
                     {expirationDate && (
-                        <div className="inline-block bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-medium border border-emerald-200 dark:border-emerald-800 mt-2">
+                        <div className="inline-block bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border border-emerald-200 dark:border-emerald-800 mt-2">
                             Expires: {expirationDate}
                         </div>
                     )}
@@ -94,27 +94,27 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
                 <div className="w-full max-w-md space-y-3">
                     {/* Extension Instruction - Only show if approved and small */}
                     {status === "APPROVED" && (
-                        <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-lg p-3 text-left flex gap-2 text-xs">
+                        <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-xl p-3 text-left flex gap-2 text-xs">
                             <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
-                            <p className="text-blue-800 dark:text-blue-400">
+                            <p className="text-blue-800 dark:text-blue-400 font-medium">
                                 Access expires in {approvedDuration || "90 days"}. Submit renewal 7 days prior.
                             </p>
                         </div>
                     )}
 
                     {justification && (
-                        <div className="bg-muted/20 border border-border rounded-lg p-3 text-left">
-                            <p className="text-xs text-foreground italic line-clamp-2">
+                        <div className="bg-muted/10 border border-border rounded-xl p-3 text-left">
+                            <p className="text-xs text-muted-foreground italic line-clamp-2">
                                 "{justification}"
                             </p>
                         </div>
                     )}
 
-                    <div className="bg-muted/20 border border-border rounded-lg p-3 text-left space-y-1.5">
+                    <div className="bg-muted/10 border border-border rounded-xl p-3 text-left space-y-1.5">
                         <ul className="space-y-1">
                             {reasoning.map((r, i) => (
-                                <li key={i} className="text-[13px] flex gap-2 items-start text-foreground/80 font-medium">
-                                    <span className={`${config.color} mt-1.5 h-1 w-1 rounded-full flex-shrink-0`} />
+                                <li key={i} className="text-[13px] flex gap-2 items-start text-foreground/80 font-medium leading-relaxed">
+                                    <span className={`${config.color} mt-2 h-1 w-1 rounded-full flex-shrink-0`} />
                                     {r}
                                 </li>
                             ))}
@@ -123,11 +123,11 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
                 </div>
             </div>
 
-            <div className="p-4 border-t border-border bg-muted/20 flex justify-center">
+            <div className="p-4 border-t border-border bg-muted/10 flex justify-center">
                 <Button
                     onClick={onClose}
                     size="lg"
-                    className={`w-full max-w-sm ${status === 'APPROVED' ? 'bg-emerald-600 hover:bg-emerald-700' : ''}`}
+                    className="w-full max-w-sm rounded-xl shadow-sm"
                 >
                     {config.btn} {status === 'APPROVED' && <ArrowRight className="ml-2 h-4 w-4" />}
                 </Button>

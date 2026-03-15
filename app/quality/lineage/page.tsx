@@ -2,18 +2,50 @@
 
 import { useState } from "react"
 import { KPICard } from "@/components/domain/kpi-card"
-import { ShieldCheck, Activity, Bot, Radar } from "lucide-react"
+import { ShieldCheck, Activity, Bot, Radar, GitBranch, Share2, AlertCircle } from "lucide-react"
 import { ImpactRadar } from "./components/impact-radar"
 import { LineageDAG } from "./components/lineage-dag"
 import { ActiveChains } from "./components/active-chains"
 import { CrossModuleLinks } from "./components/cross-module-links"
+import { PageHeader } from "@/components/ui/page-header"
 import { BLAST_RADIUS_SCENARIOS, LINEAGE_CHAINS, DAG_NODES, CROSS_MODULE_LINKS } from "./lineage-data"
 
 export default function LineagePage() {
     const [selectedChain, setSelectedChain] = useState<string | null>(null)
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-8 animate-in fade-in duration-700">
+            <PageHeader
+                title="Lineage"
+                secondaryTitle="& Impact"
+                description="Cross-domain dependency mapping, blast radius simulation, and transitive risk orchestration."
+                badge="Active Simulations: 3"
+                badgeVariant="violet"
+                icon={GitBranch}
+                size="compact"
+            >
+                <div className="flex gap-4">
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                        <div className="p-2 bg-violet-500/10 rounded-lg text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform border border-violet-500/20">
+                            <Share2 className="h-4 w-4" />
+                        </div>
+                        <div>
+                            <div className="text-xl font-black text-foreground font-mono leading-none">2.4k</div>
+                            <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Nodes</div>
+                        </div>
+                    </div>
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                        <div className="p-2 bg-emerald-500/10 rounded-lg text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform border border-emerald-500/20">
+                            <Activity className="h-4 w-4" />
+                        </div>
+                        <div>
+                            <div className="text-xl font-black text-foreground font-mono leading-none">94%</div>
+                            <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Health</div>
+                        </div>
+                    </div>
+                </div>
+            </PageHeader>
+
             {/* KPI Row (Executive View) */}
             <div className="grid gap-4 md:grid-cols-4">
                 <KPICard title="Enterprise Risk Score" value="A-" trend="+0.2" trendUp={true} icon={<ShieldCheck className="h-4 w-4" />} />

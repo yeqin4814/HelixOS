@@ -31,7 +31,8 @@ export const useOmopMapping = (stagingTable: string) => {
             'primarydiagnosisdesc', 'primarydiagnosis', 'description', 'sourcevalue', 
             'value', 'condition', 'problem', 'conditionname', 'rxdesc', 'drugdesc', 
             'medication', 'drug', 'rx', 'code', 'diagcode', 'icdcode', 'icd10',
-            'gender', 'race', 'ethnicity', 'maritalstatus'
+            'gender', 'race', 'ethnicity', 'maritalstatus',
+            'clinicalcode', 'displayname'
         ]);
     };
 

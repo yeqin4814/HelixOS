@@ -30,12 +30,10 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
     ]);
     const [isProcessing, setIsProcessing] = useState(false);
     const [isDone, setIsDone] = useState(false);
+    const [parameters, setParameters] = useState<Record<string, any>>({});
 
     useEffect(() => {
         if (selectedStencil) {
-            // Hardening: Guardrail - Ensure stencil matches the session zone (Simulated)
-            console.log(`[GUARDRAIL] Routing intent for ${selectedStencil.title} in ${selectedStencil.functionalZone}`);
-
             setHistory(prev => [
                 ...prev,
                 {
@@ -43,49 +41,83 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
                     content: `Great choice! I've loaded the **${selectedStencil.title}** stencil. I've pre-configured the parameters based on your role, but feel free to adjust them below or ask me to refine the cohort.`
                 }
             ]);
+            
+            const defaults: Record<string, any> = {};
+            selectedStencil.parameters.forEach(p => {
+                defaults[p.id] = p.defaultValue;
+            });
+            setParameters(defaults);
             setIsDone(false);
         }
     }, [selectedStencil]);
 
-    const handleSend = () => {
-        if (!input.trim()) return;
+    const handleParameterChange = (id: string, value: any) => {
+        setParameters(prev => ({ ...prev, [id]: value }));
+    };
+
+    const handleSend = async () => {
+        if (!input.trim() || isProcessing) return;
 
         const userMsg = input;
         setInput('');
         setHistory(prev => [...prev, { role: 'user', content: userMsg }]);
+        setIsProcessing(true);
 
-        // Simulate agent response
-        setTimeout(() => {
+        try {
+            const res = await fetch('/api/insights/orchestrate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    request: userMsg,
+                    context: { 
+                        stencilId: selectedStencil?.id,
+                        parameters 
+                    }
+                })
+            });
+            const data = await res.json();
+            
             setHistory(prev => [...prev, {
                 role: 'assistant',
-                content: `I've updated the analysis parameters to include "${userMsg}". Should we proceed with the execution on the Oncology EMR dataset?`
+                content: data.finalResponse || "I've processed your request."
             }]);
-        }, 1000);
+        } catch (error) {
+            console.error("Orchestration failed", error);
+            setHistory(prev => [...prev, {
+                role: 'assistant',
+                content: "I'm sorry, I encountered an error while processing your request."
+            }]);
+        } finally {
+            setIsProcessing(false);
+        }
     };
 
     const handleRun = async () => {
         setIsProcessing(true);
         try {
             let actionType: any = 'ExecuteAnalyticalStencil';
-            let payload: any = { stencilId: selectedStencil?.id };
+            let payload: any = { 
+                stencilId: selectedStencil?.id,
+                parameters 
+            };
 
-            // Map UI stencils to functional Modules
             if (selectedStencil?.id === 'kol-pathway-mapper') {
                 actionType = 'ClusterHCPBehavior';
             } else if (selectedStencil?.id === 'unmet-need-analyzer') {
                 actionType = 'IdentifyEvidenceGap';
+            } else if (selectedStencil?.id === 'synthetic-control-arm') {
+                actionType = 'SyntheticControlArm';
+            } else if (selectedStencil?.id === 'budget-impact') {
+                actionType = 'BudgetImpactSimulation';
+            } else if (selectedStencil?.id === 'patient-journey-dropoff') {
+                actionType = 'AnalyzePatientJourney';
             }
 
-            console.log(`[UI] Executing ${actionType} for stencil: ${selectedStencil?.title}`);
             const result = await dispatchSemanticAction(actionType, payload);
 
             setHistory(prev => [...prev, {
                 role: 'assistant',
-                content: `**Execution Successful.** I've functionalized the **${selectedStencil?.title}** using the ${actionType} module. 
-
-${result.status === 'Success' ? `Identified ${result.clusters || result.targets || 'relevant'} data points across the population.` : 'The analysis has been registered in the audit trail.'}
-
-You can now view the behavioral clusters or evidence gaps on the main canvas.`
+                content: `**Execution Successful.** I've functionalized the **${selectedStencil?.title}** using the ${actionType} module. \n\n Analysis completed and registered in the Helix OS audit trail.`
             }]);
 
             setIsDone(true);
@@ -98,7 +130,7 @@ You can now view the behavioral clusters or evidence gaps on the main canvas.`
             console.error("[UI] Action Error:", error);
             setHistory(prev => [...prev, {
                 role: 'assistant',
-                content: `I encountered an error while physicalizing this action: ${error.message}. Please check the system logs.`
+                content: `I encountered an error while physicalizing this action: ${error.message}.`
             }]);
         } finally {
             setIsProcessing(false);
@@ -108,57 +140,66 @@ You can now view the behavioral clusters or evidence gaps on the main canvas.`
     return (
         <div className="h-full flex flex-col bg-card">
             {/* Header */}
-            <div className="p-6 border-b border-border bg-card/40 backdrop-blur-md relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-2 opacity-10">
-                    <Sparkles className="h-20 w-20 text-primary rotate-12" />
-                </div>
+            <div className="p-6 border-b border-border bg-card">
                 <div className="flex items-center gap-4 relative z-10">
-                    <div className="h-12 w-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-500">
-                        <Sparkles className="h-6 w-6 animate-pulse" />
+                    <div className="h-10 w-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
+                        <Sparkles className="h-5 w-5" />
                     </div>
                     <div>
-                        <h3 className="font-black text-foreground leading-tight uppercase tracking-tight italic">Insight <span className="text-primary not-italic">Concierge</span></h3>
-                        <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] opacity-70">Strategic Decision Logic</p>
+                        <h3 className="text-base font-bold text-foreground tracking-tight flex items-center gap-2">
+                            Insight Concierge
+                        </h3>
+                        <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">Strategic AI Orchestrator</p>
                     </div>
                     {selectedStencil && (
-                        <Button variant="ghost" size="icon" className="ml-auto h-8 w-8 text-muted-foreground" onClick={onReset}>
+                        <Button variant="ghost" size="icon" className="ml-auto h-8 w-8 text-muted-foreground hover:text-destructive transition-colors" onClick={onReset}>
                             <Trash2 className="h-4 w-4" />
                         </Button>
                     )}
                 </div>
             </div>
 
+            {/* Content Area */}
+            <div className="flex-1 overflow-y-auto flex flex-col no-scrollbar">
+                <ChatHistory history={history} />
+                {selectedStencil && !isDone && (
+                    <div className="animate-in fade-in slide-in-from-top-4 duration-700">
+                        <ParameterEditor 
+                            stencil={selectedStencil} 
+                            parameters={parameters}
+                            onParameterChange={handleParameterChange}
+                        />
+                    </div>
+                )}
+            </div>
+
             {/* Chat Input */}
-            <div className="p-6 border-b border-border bg-muted/20 relative">
+            <div className="p-6 border-t border-border bg-muted/20 relative">
                 <div className="relative group/input">
                     <input
                         type="text"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                        placeholder="Refine strategic parameters…"
-                        className="w-full h-12 pl-5 pr-14 rounded-2xl border border-border bg-background/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all shadow-inner placeholder:italic"
+                        placeholder="Refine strategic results..."
+                        className="w-full h-11 pl-4 pr-12 rounded-lg border border-border bg-background text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary/30 transition-all placeholder:text-muted-foreground/50 shadow-sm"
                     />
                     <Button
                         size="icon"
                         onClick={handleSend}
                         disabled={!input.trim()}
-                        className="absolute right-1.5 top-1.5 h-9 w-9 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95"
+                        className="absolute right-1 top-1 h-9 w-9 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground transition-all shadow-sm"
                     >
                         <Send className="h-4 w-4" />
                     </Button>
                 </div>
-                <p className="text-[9px] text-muted-foreground text-center mt-2 font-medium tracking-tight">
-                    Stencil-Guided • Human-Verified • Governed Insights
-                </p>
-            </div>
-
-            {/* Content Area */}
-            <div className="flex-1 overflow-y-auto flex flex-col">
-                <ChatHistory history={history} />
-                {selectedStencil && !isDone && (
-                    <ParameterEditor stencil={selectedStencil} />
-                )}
+                <div className="flex items-center justify-center gap-2 mt-4">
+                    <div className="h-1 w-1 rounded-full bg-border" />
+                    <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider">
+                        Governed Intelligence • Real-Time RWD
+                    </p>
+                    <div className="h-1 w-1 rounded-full bg-border" />
+                </div>
             </div>
 
             {/* Footer Actions */}

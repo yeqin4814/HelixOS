@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator"
 import { useRouter } from "next/navigation"
 import { useToast } from "@/components/ui/toast"
 import Link from "next/link"
+import { PageHeader } from "@/components/ui/page-header"
 
 import { LineageContextPanel } from "@/components/domain/operations/lineage-context-panel"
 
@@ -51,15 +52,14 @@ export default function LineagePage() {
         <div className="flex h-[calc(100vh-4rem)] bg-background">
             {/* Left Sidebar: Mode Selection & Quick Info */}
             <aside className="w-80 border-r border-border bg-card flex flex-col shrink-0">
-                <div className="p-6 border-b border-border flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-indigo-500 shadow-lg shadow-indigo-500/20 flex items-center justify-center text-white">
-                        <Network className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h1 className="text-xl font-black tracking-tight text-foreground">Lineage Engine</h1>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Operations Control</p>
-                    </div>
-                </div>
+                <PageHeader
+                    title="Lineage"
+                    secondaryTitle="Engine"
+                    description="End-to-end RWD pedigree tracking, transformation audit trails, and automated root-cause analysis."
+                    badge="Operations Hub"
+                    badgeVariant="indigo"
+                    icon={Network}
+                />
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-2">
                     <div className="pb-4 mb-2">
@@ -97,7 +97,7 @@ export default function LineagePage() {
 
                     <div className="pt-4 mt-2 border-t border-border space-y-1">
                         <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 px-2 flex items-center gap-2">
-                            <Network className="h-3 w-3" />
+                            <Activity className="h-3 w-3" />
                             Graph Navigator
                         </h2>
                         {modes.map((m) => (

@@ -102,19 +102,30 @@ export function Sidebar() {
         )
     }
 
+    const personaAccent = useMemo(() => {
+        if (isOperationsLead) return "bg-primary/40 shadow-[0_0_20px_var(--primary)]"
+        if (isBusinessUser) return "bg-teal-500/40 shadow-[0_0_20px_rgba(20,184,166,0.6)]"
+        if (isAdmin) return "bg-indigo-500/40 shadow-[0_0_20px_rgba(99,102,241,0.6)]"
+        return "bg-primary/40"
+    }, [isOperationsLead, isBusinessUser, isAdmin])
+
     return (
-        <aside className={cn(
-            "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
-            "bg-background/80 dark:bg-card/40 backdrop-blur-3xl overflow-hidden shadow-premiumRounded",
-            isCollapsed ? "w-20" : "w-64",
-            isMobile && isCollapsed && "-translate-x-full"
-        )}>
+        <aside
+            className={cn(
+                "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
+                "bg-background/80 dark:bg-card/40 backdrop-blur-3xl overflow-hidden shadow-premiumRounded",
+                isCollapsed ? "w-20" : "w-64",
+                isMobile && isCollapsed && "-translate-x-full"
+            )}
+        >
+            {/* Persona Accent Glow */}
+            <div className={cn("absolute top-0 left-0 right-0 h-[3px] opacity-60 z-50 transition-all duration-700", personaAccent)} />
             {/* 0. Brand Logo Header */}
             <div className={cn(
                 "pt-10 pb-6 px-6 flex items-center gap-3 transition-all duration-300 border-b border-black/5 dark:border-white/5",
                 isCollapsed && "px-0 justify-center pb-8 pt-10"
             )}>
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/20 p-2 overflow-hidden transition-all duration-500 hover:scale-110">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/40 dark:bg-white/5 backdrop-blur-md shadow-sm border border-black/5 dark:border-white/10 p-1 overflow-hidden transition-all duration-500 hover:scale-110">
                     <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
                 </div>
                 {!isCollapsed && (
@@ -124,7 +135,7 @@ export function Sidebar() {
                         className="flex flex-col"
                     >
                         <span className="font-heading font-black tracking-tighter text-xl leading-none text-foreground">HELIX OS</span>
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mt-1.5">Agentic Dataverse</span>
+                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground mt-1.5 whitespace-nowrap">Agentic Dataverse</span>
                     </motion.div>
                 )}
             </div>
@@ -200,17 +211,29 @@ export function Sidebar() {
                                                     className={cn(
                                                         "group relative flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-300 outline-none",
                                                         isActive
-                                                            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02] ring-1 ring-primary/50"
-                                                            : "text-muted-foreground hover:text-primary hover:bg-primary/10 dark:hover:bg-primary/20",
+                                                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-[1.01] ring-1 ring-primary/30"
+                                                            : "text-muted-foreground hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10",
                                                         isCollapsed && "justify-center px-2"
                                                     )}
                                                 >
-                                                    <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform duration-300", !isActive && "group-hover:scale-110")} />
+                                                    {/* Active Indicator Bar */}
+                                                    {isActive && (
+                                                        <motion.div
+                                                            layoutId="active-nav-bar"
+                                                            className="absolute left-0 w-1 h-5 bg-primary rounded-r-full"
+                                                            style={{ 
+                                                                backgroundColor: "currentColor",
+                                                                opacity: 0.8
+                                                            }}
+                                                        />
+                                                    )}
+                                                    
+                                                    <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform duration-500", !isActive && "group-hover:scale-110 group-hover:rotate-3")} />
                                                     {!isCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
                                                     {isActive && !isCollapsed && (
                                                         <motion.div
                                                             layoutId="active-pill"
-                                                            className="absolute right-3 h-1.5 w-1.5 rounded-full bg-primary-foreground"
+                                                            className="absolute right-3 h-1.5 w-1.5 rounded-full bg-primary-foreground/80 shadow-sm"
                                                         />
                                                     )}
                                                 </Link>
@@ -259,7 +282,7 @@ export function Sidebar() {
                 isCollapsed && "flex justify-center"
             )}>
                     <div className="space-y-1">
-                        <Link 
+                        <Link
                             href="/settings"
                             className={cn(
                                 "flex items-center gap-3 px-6 py-3 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 rounded-xl mx-2",

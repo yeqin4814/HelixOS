@@ -15,8 +15,11 @@ export default function QualityLayout({
             <div className="flex flex-col w-full">
                 <div className="px-6 pt-4 w-full">
                     <PageHeader
-                        title="Quality Center"
-                        description="Monitor data quality, enforce rules, and orchestrate quality agents."
+                        title="Quality"
+                        secondaryTitle="Center"
+                        description="Consistency across organizational datasets."
+                        badge="SLA: 99.9%"
+                        badgeVariant="emerald"
                         icon={Activity}
                         className="mb-3"
                     />

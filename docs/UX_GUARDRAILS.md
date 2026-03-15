@@ -1,38 +1,32 @@
-# UX Guardrails: Layout & Alignment
+# Helix OS UX Development Guardrails
 
-To ensure a "restful" and consistent user experience as Helix OS expands, we adhere to the following technical guardrails.
-
-## 1. Global Layout Ownership
+These guardrails ensure the Helix OS remains a high-density, accessible, and premium expert system. 
 
 > [!IMPORTANT]
-> **Individual pages are Layout-Agnostic.** They should only contain content, leaving shell concerns (padding, margins, overflow) to the `SidebarShell`.
+> For all visual styling, color themes (Light/Dark), and typography standards, refer to the [PREMIUM_UI_GUIDELINES.md](./PREMIUM_UI_GUIDELINES.md).
 
-### The Gutter Standard
-- **Baseline Gutter**: **48px** (`px-12`).
-- **Implementation**: Managed via `padding-left` in `SidebarShell.tsx`.
-- **Module De-duplication**: All pages in `/app` must use `w-full` and avoid `px-6` or `p-6` on their root container.
+## 1. Structural Standards
 
-## 2. Horizontal Overflow Prevention
+- **Horizontal Alignment**: All main page content must respect the **48px baseline horizontal gutter** (`px-12`).
+- **Vertical Rhythm**: Use `space-y-6` or `space-y-8` for section spacing. Avoid excessive vertical gaps.
+- **Root Container**: Ensure all modules use a consistent `SidebarShell` layout.
 
-- **Padding Over Margins**: Use `padding-left` on the content container instead of `margin-left`. Margins on fixed-width elements can cause overflow on small viewports when combined with `w-full`.
-- **Shell Containment**: The root wrapper in `SidebarShell` should use `min-h-screen relative` and avoid `flex` on the outermost container to prevent horizontal stretching.
-- **Main Scroll Container**: The `<main>` element handles vertical scrolling and horizontal clamping (`overflow-x-hidden`).
+## 2. Component Usage
 
-## 3. Component Alignment
+- **Headers**: Never build custom headers. Use `<PageHeader />` for consistency.
+- **Cards**: Use `rounded-2xl` for standard cards. Use `glass` utility for dark mode cards.
+- **Buttons**: Prefer the primary button variant for main actions. Use `size="sm"` or `compact` props for high-density triage interfaces.
 
-### Page Headers
-- **Component**: `<PageHeader />`
-- **Rule**: All module pages must start with this component to ensure the title, description, and primary actions align with the **48px baseline**.
+## 3. Interaction & Accessibility
 
-### Header (Top Bar)
-- **Constraint**: The `Header` must align its internal content (`px-12`) with the main page gutter for a uniform vertical rhythm.
+- **Loading States**: Use the `animate-beam` for active processing and `Skeleton` components for initial loads.
+- **Focus Rings**: All interactive elements MUST have visible focus rings for keyboard navigation.
+- **ARIA**: Use semantic HTML tags (`main`, `nav`, `section`) and ensure descriptive `aria-label` attributes on icon-only buttons.
 
-## 4. Verification Workflow
+## 4. Persona-Specific UX
 
-Before completing any UI work, the developer or agent MUST:
-1. **Vertical Baseline Audit**: Confirm module title and global search align vertically.
-2. **Horizontal Gutter Audit**: Confirm the 48px gap is consistent across 3 distinct routes.
-3. **Resilience Check**: Collapse/expand the sidebar and confirm zero horizontal jumping or overflow.
+- **Ops/Triage**: Prioritize action over reading. Use visible buttons and high-contrast status badges.
+- **Governance/Clinical**: Prioritize reading over action. Use clear typography and ample line height for long-form protocols.
 
 ---
-*Version: v0.3.9 (UX Hardening Release)*
+*Refer to PREMIUM_UI_GUIDELINES.md for the full design specification.*

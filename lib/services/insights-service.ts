@@ -70,6 +70,73 @@ export class InsightsService {
             adoptionTier: r.adoption_tier as string
         }));
     }
+
+    /**
+     * Estimates Synthetic Control Arm metrics.
+     */
+    async estimateSyntheticControlArm(diseaseModel: string, matchingAlgorithm: string): Promise<any> {
+        console.log(`[INSIGHTS SERVICE] Estimating SCA for ${diseaseModel} using ${matchingAlgorithm}...`);
+        
+        // In a real system, this would query historical RWD (OMOP)
+        // Here we simulate the logic
+        const baseCohortSize = diseaseModel === 'oncology' ? 1200 : 450;
+        const matchingRatio = matchingAlgorithm === 'psm' ? 0.82 : 0.95;
+        const finalCohortSize = Math.floor(baseCohortSize * matchingRatio);
+
+        return {
+            source: "Helix OS RWD Datamart",
+            populationCount: baseCohortSize,
+            matchedCount: finalCohortSize,
+            balanceMetric: matchingRatio.toFixed(2),
+            hazardRatioEstimate: 0.68,
+            confidenceInterval: [0.55, 0.81],
+            methodology: `Non-interventional external comparator identified via ${matchingAlgorithm.toUpperCase()} matching against historical standard-of-care arms.`
+        };
+    }
+
+    /**
+     * Simulates Budget Impact on payers.
+     */
+    async simulateBudgetImpact(marketShare: number): Promise<any> {
+        console.log(`[INSIGHTS SERVICE] Simulating Budget Impact for ${marketShare}% share...`);
+        
+        const treatedPatients = 25000;
+        const monthlyCost = 12500;
+        const totalImpact = treatedPatients * (marketShare / 100) * monthlyCost * 12;
+
+        return {
+            totalBudgetImpact: totalImpact,
+            perMemberPerMonth: (totalImpact / 1000000 / 12).toFixed(4),
+            assumptions: {
+                treatedPatients,
+                monthlyCost,
+                uptakeHorizon: "12 Months"
+            },
+            recommendation: marketShare > 20 ? "Significant budget pressure: Consider risk-sharing agreement." : "Manageable impact for Tier 1 health plans."
+        };
+    }
+
+    /**
+     * Analyzes Patient Journey drop-offs.
+     */
+    async analyzePatientJourney(funnelStage: string): Promise<any> {
+        console.log(`[INSIGHTS SERVICE] Analyzing journey drop-offs for ${funnelStage}...`);
+        
+        const stages = funnelStage === 'dx-rx' 
+            ? ["Diagnosis", "Treatment Decision", "Rx Written"]
+            : ["Rx Written", "Prior Auth Submitted", "Rx Fulfilled"];
+            
+        return {
+            funnel: stages.map((s, i) => ({
+                stage: s,
+                retention: 100 - (i * 15 + Math.random() * 10),
+                dropOffReason: i === 1 ? "Cost/Payer Block" : "Clinical Choice"
+            })),
+            criticalGap: stages[1],
+            impactOnRevenue: "-12.5% annualized revenue leak due to friction at this stage."
+        };
+    }
 }
 
 export const insightsService = new InsightsService();
+

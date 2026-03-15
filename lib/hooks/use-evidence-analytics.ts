@@ -12,7 +12,7 @@ export function useEvidenceAnalytics() {
     const [activeLogicBundle, setActiveLogicBundle] = useState<ReconciledLogicBundle | null>(null)
     const [csrDraft, setCsrDraft] = useState<CSRDraft | null>(null)
 
-    const runSyntheaQuery = async () => {
+    const runSyntheaQuery = async (studyId: string) => {
         setIsExecuting(true)
         setQueryResult(null)
         setQueryError(null)
@@ -20,7 +20,10 @@ export function useEvidenceAnalytics() {
             const res = await fetch('/api/rwe/query', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ queryId: "prediabetes_patient_condition_counts" })
+                body: JSON.stringify({ 
+                    queryId: "prediabetes_patient_condition_counts",
+                    studyId
+                })
             });
             const data = await res.json();
             if (data.results) {
@@ -38,6 +41,7 @@ export function useEvidenceAnalytics() {
             setIsExecuting(false)
         }
     }
+
 
     return {
         isExecuting,

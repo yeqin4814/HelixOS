@@ -13,17 +13,17 @@ import { InsightCard } from "./insight-card";
 
 export function InsightsHero() {
     return (
-        <div className="text-center space-y-6 mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-4 shadow-sm shadow-primary/5">
-                <Sparkles className="h-3.5 w-3.5 active:animate-ping" />
+        <div className="text-center space-y-4 mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="h-3 w-3" />
                 Insights Decision Board
             </div>
-            <h1 className="text-4xl font-black text-foreground tracking-tight lg:text-5xl uppercase italic">
-                Democratize <span className="text-primary not-italic">RWD Intelligence</span>
+            <h1 className="text-3xl font-bold text-foreground tracking-tight lg:text-4xl">
+                Democratize RWD Intelligence
             </h1>
-            <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed font-bold italic border-l border-r border-primary/20 px-8">
+            <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
                 Generate actionable business logic through pre-validated stencils.
-                Bridging the gap between raw data and commercial outcomes.
+                Bridged the gap between raw data and commercial outcomes.
             </p>
         </div>
     );
@@ -124,8 +124,8 @@ export function RecentDecisions({ results }: RecentDecisionsProps) {
                 <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
                     Recent Decisions
                 </h2>
-                <Button variant="link" className="text-primary font-black text-[10px] uppercase tracking-widest p-0 h-auto" onClick={() => showToast({ title: "Decision Log", description: "Navigating to historical decisions...", type: "info" })}>
-                    Access Decision Vault →
+                <Button variant="link" className="text-primary font-bold text-[10px] uppercase tracking-wider p-0 h-auto" onClick={() => showToast({ title: "Decision Log", description: "Navigating to historical decisions...", type: "info" })}>
+                    Access Decision Vault
                 </Button>
             </div>
 
@@ -133,11 +133,11 @@ export function RecentDecisions({ results }: RecentDecisionsProps) {
                 {results.map((insight) => (
                     <InsightCard key={insight.id} insight={insight} />
                 ))}
-                <div className="rounded-xl border-2 border-dashed border-border bg-card/30 flex flex-col items-center justify-center p-8 text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all cursor-pointer group shadow-inner" onClick={() => showToast({ title: "New Insight", description: "Select a stencil above to start.", type: "info" })}>
-                    <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center mb-3 group-hover:bg-primary/10 group-hover:scale-110 transition-all">
+                <div className="rounded-xl border border-dashed border-border bg-card flex flex-col items-center justify-center p-8 text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all cursor-pointer group shadow-sm" onClick={() => showToast({ title: "New Insight", description: "Select a stencil above to start.", type: "info" })}>
+                    <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center mb-3 transition-all">
                         <Plus className="h-5 w-5" />
                     </div>
-                    <span className="text-[10px] font-black uppercase tracking-widest">Invoke New Logic</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider">Invoke New Logic</span>
                 </div>
             </div>
         </div>

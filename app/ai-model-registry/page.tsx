@@ -5,7 +5,7 @@ import { ModelCard, AIModel } from "@/components/domain/model-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Search, Plus, Filter, Activity, Loader2, ShieldCheck, ShieldAlert, Sparkles, LayoutDashboard } from "lucide-react"
+import { Search, Plus, Filter, Activity, Loader2, ShieldCheck, ShieldAlert, Sparkles, LayoutDashboard, BrainCircuit } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
 import { verifyModelComplianceAction, generateTrustReportAction } from "@/lib/actions/model-actions"
 import { ComplianceAuditResult } from "@/lib/agents/model-auditor"
@@ -103,8 +103,12 @@ export default function AIRegistryPage() {
         <div className="w-full space-y-6 pt-4">
             <div className="w-full">
                 <PageHeader
-                    title="AI Model Registry"
-                    description="Catalog, monitor, and govern AI models and autonomous agents."
+                    title="AI Model"
+                    secondaryTitle="Registry"
+                    description="Verified catalog of enterprise-validated foundation models, specialized medical agents, and autonomous sub-systems."
+                    badge="Intelligence Foundation"
+                    badgeVariant="violet"
+                    icon={BrainCircuit}
                     className="mb-3"
                 >
                     <div className="flex items-center gap-2">
@@ -113,7 +117,7 @@ export default function AIRegistryPage() {
                                 data-testid="view-toggle"
                                 variant={showObservability ? "default" : "outline"}
                                 onClick={() => setShowObservability(!showObservability)}
-                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm"
+                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm border-border/50 transition-all"
                             >
                                 <LayoutDashboard className="h-4 w-4" />
                                 {showObservability ? "Registry View" : "Management View"}
@@ -124,13 +128,13 @@ export default function AIRegistryPage() {
                                 data-testid="concierge-trigger"
                                 variant="outline"
                                 onClick={() => setIsConciergeOpen(true)}
-                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm border-primary/20 hover:border-primary/50 transition-all group"
+                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm border-primary/20 hover:border-primary/50 transition-all group shadow-sm bg-background/50"
                             >
                                 <Sparkles className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
                                 Concierge Support
                             </Button>
                         )}
-                        <Button className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm">
+                        <Button className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-premium transition-all hover:scale-[1.02] active:scale-95">
                             <Plus className="h-4 w-4" />
                             Register Model
                         </Button>
@@ -208,14 +212,14 @@ export default function AIRegistryPage() {
                             <div className="flex flex-col lg:flex-row gap-8">
                                 <div className="flex-1 space-y-6">
                                     <div className="flex items-center justify-between">
-                                        <div className="space-y-1">
-                                            <h2 className="text-xl font-heading font-black tracking-tight text-foreground">
-                                                Model Catalog
-                                                <span className="ml-3 text-xs font-bold text-muted-foreground/40 bg-muted/50 px-2 py-1 rounded-lg border border-border/40">
+                                        <div className="space-y-2">
+                                            <h2 className="text-xl font-heading font-black tracking-tight text-foreground flex items-center">
+                                                Model <span className="text-muted-foreground/40 font-medium ml-1.5">Catalog</span>
+                                                <span className="ml-3 text-[10px] font-black text-primary/60 bg-primary/5 px-2 py-0.5 rounded border border-primary/10 tracking-widest">
                                                     {totalCount} TOTAL
                                                 </span>
                                             </h2>
-                                            <p className="text-xs text-muted-foreground/60">Verified registry of enterprise validated agents and models.</p>
+                                            <p className="text-xs text-muted-foreground/60 italic border-l-2 border-primary/20 pl-4 py-1">Verified registry of enterprise validated agents and medical sub-systems.</p>
                                         </div>
                                     </div>
 
@@ -322,6 +326,10 @@ export default function AIRegistryPage() {
 
             <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
                 <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto no-scrollbar p-0 bg-transparent border-none shadow-none">
+                    <DialogTitle className="sr-only">Model Details: {selectedModel?.name}</DialogTitle>
+                    <DialogDescription className="sr-only">
+                        In-depth technical specifications, performance benchmarks, and governance data for {selectedModel?.name}.
+                    </DialogDescription>
                     {selectedModel && (
                         <ModelDetailView model={selectedModel} />
                     )}

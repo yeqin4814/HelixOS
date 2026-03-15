@@ -12,6 +12,7 @@ export interface OmopStats {
 export const useOmopIngestion = () => {
     const [stagingTable, setStagingTable] = useState('upld_sample_clinical_data');
     const [stats, setStats] = useState<OmopStats | null>(null);
+    const [detectedTables, setDetectedTables] = useState<string[]>([]);
     const [isLoadingStats, setIsLoadingStats] = useState(false);
 
     const processCsvString = (csvText: string, fileName: string): Promise<string> => {
@@ -93,7 +94,8 @@ export const useOmopIngestion = () => {
         if (!files || files.length === 0) return;
 
         setIsLoadingStats(true);
-        let lastTableName = stagingTable;
+        const collectedTables: string[] = [];
+        let firstTableName = '';
 
         try {
             for (let i = 0; i < files.length; i++) {
@@ -104,17 +106,24 @@ export const useOmopIngestion = () => {
                     for (const [relativePath, zipEntry] of Object.entries(zip.files)) {
                         if (!zipEntry.dir && relativePath.toLowerCase().endsWith('.csv')) {
                             const csvString = await zipEntry.async("string");
-                            lastTableName = await processCsvString(csvString, relativePath.split('/').pop() || "zip_extract");
+                            const tName = await processCsvString(csvString, relativePath.split('/').pop() || "zip_extract");
+                            collectedTables.push(tName);
+                            if (!firstTableName) firstTableName = tName;
                         }
                     }
                 } else if (file.name.toLowerCase().endsWith('.csv')) {
                     const csvString = await file.text();
-                    lastTableName = await processCsvString(csvString, file.name);
+                    const tName = await processCsvString(csvString, file.name);
+                    collectedTables.push(tName);
+                    if (!firstTableName) firstTableName = tName;
                 }
             }
 
-            setStagingTable(lastTableName);
-            return lastTableName;
+            setDetectedTables(prev => [...new Set([...prev, ...collectedTables])]);
+            if (firstTableName) {
+                await fetchStagingForTable(firstTableName);
+            }
+            return firstTableName;
         } catch (err: any) {
             console.error(err);
         } finally {
@@ -130,6 +139,8 @@ export const useOmopIngestion = () => {
             if (res.ok) {
                 const data = await res.json();
                 setStats(data);
+                // Also ensure it's in detected tables if manually typed
+                setDetectedTables(prev => prev.includes(tName) ? prev : [...prev, tName]);
             }
         } catch (err) {
             console.error("Failed to fetch mock staging", err);
@@ -141,6 +152,7 @@ export const useOmopIngestion = () => {
     return {
         stagingTable,
         setStagingTable,
+        detectedTables,
         stats,
         setStats,
         isLoadingStats,

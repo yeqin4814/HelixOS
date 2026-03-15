@@ -25,7 +25,7 @@ const STEPS: WizardStep[] = [
     { id: "design", label: "Study Design", icon: FileText, sub: "RWE & Protocol" },
     { id: "analytics", label: "Analytics", icon: LayoutDashboard, sub: "Causal Methods" },
     { id: "data", label: "Data Layer", icon: Database, sub: "Synthetic Twins" },
-    { id: "governance", label: "Governance", icon: ShieldCheck, sub: "Clean Room" },
+    { id: "governance", label: "Study Protocol", icon: ShieldCheck, sub: "Clean Room" },
     { id: "reporting", label: "Reporting", icon: Sparkles, sub: "CSR Drafting" }
 ]
 
@@ -123,9 +123,9 @@ export default function NewStudyPage() {
     ]), [])
 
     return (
-        <div className="min-h-full bg-[#F8FAFC] flex flex-col">
+        <div className="min-h-full bg-background flex flex-col">
             {/* Wizard Header */}
-            <header className="bg-card border-b border-[#E2E8F0] px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+            <header className="bg-card border-b border-border px-8 py-4 flex items-center justify-between sticky top-0 z-10">
                 <div className="flex items-center gap-4">
                     <Button
                         variant="ghost"
@@ -138,14 +138,14 @@ export default function NewStudyPage() {
                     </Button>
                     <div className="h-4 w-[1px] bg-border mx-2" />
                     <div>
-                        <h1 className="text-lg font-bold text-[#1E293B]">New RWE Study</h1>
-                        <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Mission Control • Step {currentStep + 1} of {STEPS.length}</p>
+                        <h1 className="text-lg font-bold text-foreground">New RWE Study</h1>
+                        <p className="text-[10px] text-muted-foreground font-semibold tracking-tight">Mission Control • Step {currentStep + 1} of {STEPS.length}</p>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                     <Button variant="outline" onClick={() => router.back()}>Cancel</Button>
-                    <Button onClick={nextStep} className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white gap-2 transition-all shadow-sm shadow-purple-200">
+                    <Button onClick={nextStep} className="gap-2 transition-all shadow-sm">
                         {currentStep === STEPS.length - 1 ? "Complete Design" : "Next Phase"}
                         <ChevronRight className="h-4 w-4" />
                     </Button>
@@ -154,7 +154,7 @@ export default function NewStudyPage() {
 
             <div className="flex-1 flex overflow-hidden">
                 {/* Sidebar Navigation */}
-                <aside className="w-80 border-r border-[#E2E8F0] bg-card p-6 overflow-y-auto hidden md:block shadow-sm">
+                <aside className="w-80 border-r border-border bg-card p-6 overflow-y-auto hidden md:block shadow-sm">
                     <div className="space-y-1">
                         {STEPS.map((step, idx) => {
                             const isPast = idx < currentStep
@@ -166,39 +166,39 @@ export default function NewStudyPage() {
                                     key={step.id}
                                     className={cn(
                                         "relative flex items-start gap-4 p-4 rounded-xl transition-all mb-2",
-                                        isCurrent ? "bg-[#F5F3FF] ring-1 ring-[#DDD6FE]" : "hover:bg-muted/50"
+                                        isCurrent ? "bg-primary/10 ring-1 ring-primary/20" : "hover:bg-muted/50"
                                     )}
                                 >
                                     <div className={cn(
                                         "h-10 w-10 min-w-[40px] rounded-lg flex items-center justify-center border-2 transition-colors",
-                                        isCurrent ? "border-[#8B5CF6] bg-card text-[#8B5CF6]" :
-                                            isPast ? "border-[#10B981] bg-[#ECFDF5] text-[#10B981]" :
-                                                "border-[#E2E8F0] bg-muted text-muted-foreground"
+                                        isCurrent ? "border-primary bg-card text-primary" :
+                                            isPast ? "border-emerald-500 bg-emerald-500/10 text-emerald-600" :
+                                                "border-border bg-muted text-muted-foreground"
                                     )}>
                                         {isPast ? <CheckCircle2 className="h-5 w-5" /> : <StepIcon className="h-5 w-5" />}
                                     </div>
                                     <div className="flex flex-col">
                                         <span className={cn(
                                             "text-sm font-bold uppercase tracking-tight",
-                                            isCurrent ? "text-[#1E293B]" : "text-muted-foreground"
+                                            isCurrent ? "text-foreground" : "text-muted-foreground"
                                         )}>
                                             {step.label}
                                         </span>
                                         <span className="text-xs text-muted-foreground font-medium">{step.sub}</span>
                                     </div>
-                                    {isCurrent && <div className="absolute right-4 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[#8B5CF6] animate-pulse" />}
+                                    {isCurrent && <div className="absolute right-4 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-primary animate-pulse" />}
                                 </div>
                             )
                         })}
                     </div>
 
-                    <div className="mt-12 p-4 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
+                    <div className="mt-12 p-4 rounded-xl bg-muted/50 border border-border">
                         <div className="flex items-center gap-2 mb-2">
-                            <Lock className="h-4 w-4 text-[#64748B]" />
-                            <h4 className="text-xs font-bold uppercase tracking-widest text-[#475569]">Governance Status</h4>
+                            <Lock className="h-4 w-4 text-muted-foreground" />
+                            <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Protocol Status</h4>
                         </div>
-                        <p className="text-[11px] text-[#64748B] leading-relaxed">
-                            Study design is currently <span className="text-[#8B5CF6] font-bold italic underline">Unrestricted</span>. Prespecification firewall will lock upon SAP completion.
+                        <p className="text-[11px] text-muted-foreground leading-relaxed">
+                            Study design is currently <span className="text-primary font-bold italic underline">Unrestricted</span>. Prespecification firewall will lock upon SAP completion.
                         </p>
                     </div>
                 </aside>
@@ -278,7 +278,7 @@ export default function NewStudyPage() {
                                     <Sparkles className="h-8 w-8 text-muted-foreground/40" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-[#1E293B]">{STEPS[currentStep].label} Layer</h3>
+                                    <h3 className="text-lg font-bold text-foreground">{STEPS[currentStep].label} Layer</h3>
                                     <p className="text-sm text-muted-foreground max-w-xs mx-auto">This regulatory-grade module is currently being finalized by the AI Supervisor.</p>
                                 </div>
                             </div>

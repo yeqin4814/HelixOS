@@ -1,8 +1,9 @@
 "use client"
 
 import React from "react"
-import { Users, Pill, Target, GitCompare, Activity } from "lucide-react"
+import { Users, Pill, GitCompare, Activity, ArrowUpRight, Binary, LayoutDashboard } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { PageHeader } from "@/components/ui/page-header"
 import { PicoCard } from "@/components/domain/evidence-center"
 import { StakeholderType } from "@/lib/evidence-center/types"
 
@@ -18,46 +19,48 @@ export function StudyCanvas({
     setActiveWorkflowElement
 }: StudyCanvasProps) {
     return (
-        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                    <div className={cn("px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-widest",
-                        stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
-                            stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
-                                stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
-                                    "bg-muted text-muted-foreground border border-border"
-                    )}>
-                        {config.objectiveTitle}
+        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-3 duration-500 pb-20">
+            <PageHeader
+                title="Study"
+                secondaryTitle="Canvas"
+                description={stakeholderMode === 'regulator'
+                    ? "Interactive environment for specifying target-trial emulation parameters and PICO definitions aligned with ICH-E9 standards."
+                    : stakeholderMode === 'payer'
+                        ? "Design value-based evidence studies and comparative effectiveness analysis for reimbursement submission."
+                        : "Define clinical investigation parameters for HCP-led observational studies and retrospective analysis."
+                }
+                badge={config.objectiveTitle}
+                badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
+                icon={LayoutDashboard}
+                className="pb-0"
+                size="compact"
+            >
+                <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-muted/30 text-muted-foreground/60 border border-border/50 shadow-sm">
+                    Protocol ID: EVD-001-A
+                </div>
+            </PageHeader>
+
+            <div className="rounded-2xl bg-card border border-border p-6 shadow-sm">
+                <div className="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Lifecycle Manifest</h3>
+                        <p className="text-xs text-muted-foreground mt-1">Operational Blueprint Tracker</p>
+                    </div>
+                    <div className="flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
+                        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="text-xs font-medium text-emerald-700">Phase 1 Active</span>
                     </div>
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
-                    Evidence Design <span className="text-muted-foreground/40 font-medium">Canvas</span>
-                </h2>
-                <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">
-                    {stakeholderMode === 'regulator'
-                        ? "Target Trial Emulation (TTE) workflow enabled. Mapping real-world data to a hypothetical trial protocol for causal inference."
-                        : stakeholderMode === 'payer'
-                            ? "Value-based assessment active. Benchmarking evidence against clinical endpoints and cost-effectiveness thresholds."
-                            : stakeholderMode === 'hcp'
-                                ? "High-integrity clinical research portal. Coordinating evidence generation for peer-reviewed medical communications."
-                                : "General evidence workbench mode. Explore balanced hypotheses before specializing toward regulator, payer, or HCP priorities."}
-                </p>
-            </div>
-
-            <div className="pt-2 pb-4 px-4 py-3 rounded-xl glass border border-white/40 shadow-sm">
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-3">E2E Lifecycle Tracking</h2>
-                <div className="flex gap-2">
-                    <PhaseCard title="Protocol Design" phase="Phase 1" active />
-                    <Separator />
-                    <PhaseCard title="Data Feasibility" phase="Phase 2" />
-                    <Separator />
-                    <PhaseCard title="Analytics" phase="Phase 3" />
-                    <Separator />
-                    <PhaseCard title="Communication" phase="Phase 4" />
+                
+                <div className="flex gap-4 overflow-x-auto pb-2">
+                    <PhaseCard title="Protocol Design" phase="Phase 01" active />
+                    <PhaseCard title="Data Feasibility" phase="Phase 02" />
+                    <PhaseCard title="Analytic Model" phase="Phase 03" />
+                    <PhaseCard title="Evidence Output" phase="Phase 04" />
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <PicoCard
                     icon={Users}
                     title="Population"
@@ -69,7 +72,7 @@ export function StudyCanvas({
                                 ? "Multi-morbid Elderly"
                                 : "Cross-stakeholder Discovery Cohort"}
                     color="indigo-600"
-                    standards={["OMOP", "RxNorm"]}
+                    standards={["OMOP", "RxNorm", "SNOMED"]}
                     onClick={() => setActiveWorkflowElement("population")}
                     testId="pico-population-card"
                 />
@@ -78,7 +81,7 @@ export function StudyCanvas({
                     title="Intervention"
                     description="Daratumumab + SoC"
                     color="emerald-600"
-                    standards={["RxNorm", "NDC"]}
+                    standards={["RxNorm", "NDC", "CVX"]}
                     onClick={() => setActiveWorkflowElement("intervention")}
                     testId="pico-intervention-card"
                 />
@@ -87,7 +90,7 @@ export function StudyCanvas({
                     title="Comparator"
                     description="Standard of Care"
                     color="amber-600"
-                    standards={["ATC", "RxNorm"]}
+                    standards={["ATC", "RxNorm", "LOINC"]}
                     onClick={() => setActiveWorkflowElement("comparator")}
                     testId="pico-comparator-card"
                 />
@@ -96,10 +99,25 @@ export function StudyCanvas({
                     title="Outcome"
                     description="Overall Survival (OS)"
                     color="violet-600"
-                    standards={["ICD-10", "MedDRA"]}
+                    standards={["ICD-10", "MedDRA", "CPT4"]}
                     onClick={() => setActiveWorkflowElement("outcome")}
                     testId="pico-outcome-card"
                 />
+            </div>
+            
+            <div className="rounded-2xl bg-primary text-primary-foreground p-6 flex items-center justify-between border-b-4 border-primary/80">
+                <div className="flex gap-4 items-center">
+                    <div className="h-12 w-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <Binary className="h-6 w-6" />
+                    </div>
+                    <div>
+                        <p className="text-sm font-semibold">Inference Pipeline Primed</p>
+                        <p className="text-xs text-primary-foreground/70">4 Validated Components</p>
+                    </div>
+                </div>
+                <div className="h-10 w-10 bg-white text-primary rounded-full flex items-center justify-center">
+                    <ArrowUpRight className="h-5 w-5" />
+                </div>
             </div>
         </div>
     )
@@ -108,19 +126,15 @@ export function StudyCanvas({
 function PhaseCard({ title, phase, active = false }: { title: string; phase: string; active?: boolean }) {
     return (
         <div className={cn(
-            "flex-1 rounded-xl p-3 text-center border transition-all",
-            active ? "bg-indigo-50 border-indigo-200" : "bg-muted/50 border-border opacity-50"
+            "flex-1 min-w-[140px] rounded-xl p-4 text-center border transition-all",
+            active 
+                ? "bg-primary border-primary text-primary-foreground shadow-sm" 
+                : "bg-muted/30 border-border text-muted-foreground hover:bg-muted/50"
         )}>
-            <div className={cn("text-[8px] font-bold uppercase mb-1", active ? "text-indigo-500" : "text-muted-foreground")}>{phase}</div>
-            <div className={cn("text-[10px] md:text-xs font-bold", active ? "text-indigo-700" : "text-foreground")}>{title}</div>
-        </div>
-    )
-}
-
-function Separator() {
-    return (
-        <div className="w-4 flex items-center justify-center opacity-50">
-            <Target className="h-3 w-3 text-muted-foreground/40" />
+            <div className={cn("text-[10px] font-semibold uppercase tracking-wider mb-2", active ? "text-primary-foreground/70" : "text-muted-foreground")}>{phase}</div>
+            <div className={cn("text-sm font-semibold", active ? "text-primary-foreground" : "text-foreground")}>
+                {title}
+            </div>
         </div>
     )
 }

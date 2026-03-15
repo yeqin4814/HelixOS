@@ -37,7 +37,7 @@ graph TD
         GovGate[Governance Gate<br/>(Approval Workflows)]:::middleware
     end
 
-    subgraph "Agentic Intelligence Layer"
+    subgraph "Agentic Dataverse"
         Mission[Mission Control Panel]:::agent
         Agents[Orchestration Layer<br/>(7 Platform Agents)]:::agent
     end
@@ -138,24 +138,26 @@ A high-contrast "Ops Mode" dashboard for leadership that serves as the default e
 - **Mission Control**: Real-time telemetry, mission queuing, and performance metrics for the 7-agent fleet.
 - **KPI Agent Concierge**: One-click AI-powered root-cause analysis on any KPI deviation.
 
-#### B. Data Marketplace
-A consumer-grade shopping experience for data assets with agentic concierge.
-- **Faceted Search**: Discovery across Datasets, Products, and AI Models.
-- **Dynamic Asset Views**: Rich, metadata-driven pages with automated lineage and quality scores.
-- **AI Concierge (Agentic)**: Semantic orchestration for intelligent data product matching and vendor recommendation.
+#### B. Agentic Marketplace (Discovery & Provisioning)
+A sophisticated multi-modal experience for data asset procurement and in-situ analysis.
+- **Intent Canvas & Synthesis**: A transformative entry point where users declare complex business intents (e.g., "Find oncology patients with PD-L1 markers in the UK").
+- **Brokerage Floor**: A high-density match environment where the **Shopper Agent** aligns multi-vendor datasets against declared intent with "Trust Scores" and "Policy Readiness" indicators.
+- **Active Support Concierge**: Dynamic AI-led guidance for data product matching and acquisition strategy.
+- **In-Situ Analyst (Analyst Agent)**: One-click "Ask Analyst" playground for previewing and querying datasets via natural language before procurement.
+- **Negotiation Sidebar**: Real-time agentic negotiation interface for resolving access conditions and licensing terms.
 
-#### C. Partnership Hub (NEW)
-A vendor lifecycle management module for data partnerships.
-- **Performance Leaderboard**: Ranked vendor scorecards with classification tiers.
-- **Pipeline Funnel (Kanban)**: Visual vendor progression through evaluation stages.
-- **Evaluation Framework Modal**: Deep-dive vendor assessment triggered from the Kanban board.
-- **Value Metrics**: Quantified ROI and partnership health indicators.
+#### C. Partnership Hub & Vendor Management
+A lifecycle management module for managing external data supply chains.
+- **Performance Leaderboard**: Ranked vendor scorecards (IQVIA, Optum, Komodo) with classification tiers.
+- **Negotiation Workflow**: Integration with the **Broker Agent** for managing contract cycles and SLA adherence.
+- **Data Concierge Integration**: Direct link to request new vendor onboarding or data source evaluation through human-agent collaboration.
 
 #### D. AI Registry
-A dedicated registry for governing AI models and their lifecycle.
-- **Model Card Generation**: Automated generation of model cards with vital metadata.
-- **Performance Tracking**: Longitudinal tracking of model accuracy and drift.
-- **Governance Integration**: Linking models to training datasets and usage policies.
+A dedicated registry for governing the lifecycle and ethics of enterprise AI models.
+- **Objective-Based Selection**: Role-specific **Objective Selector** that filters models based on R&D goals (e.g., "Patient Recruitment", "Market Entry").
+- **Model Concierge**: Intelligent support bot that matches validated models to specific research prompts.
+- **Compliance Audit Loop**: Real-time governance audits performed by the **AI Auditor** sub-agent, generating transparency reports on model drift and clinical safety.
+- **Model Card Generation**: Automated generation of technical and ethical model cards with lineage to training datasets.
 
 #### E. Quality Center
 - **Automated Observability**: Continuous monitoring of pipelines and CDEs.
@@ -172,10 +174,24 @@ A dedicated registry for governing AI models and their lifecycle.
 
 #### G. Evidence Center
 - **Agentic RWE Lifecycle**: End-to-end orchestration from study design to scientific communication.
-- **Study Design Layer**: GMP-compliant protocols and **Target Trial Emulation (TTE)** blueprints.
-- **Analytics Execution**: Automated causal methods (IPTW/PSM) and **Automated Double Programming**.
-- **Regulatory Stress-Testing**: Simulation modules for evidence gaps and sensitivity analysis.
-- **Scientific Communication**: Automated CSR and draft publications from verified results.
+- **Agentic OMOP Ingestion (NEW)**: A high-performance **Data Foundations Layer** that automates the transition from raw source data to standardized OMOP Gold Lakehouse:
+  - **Multi-Table ZIP Support**: Native ingestion of relational archives (e.g., Patient + Condition CSVs).
+  - **Cartographer (Schema Discovery)**: Autonomous mapping of source columns to OMOP CDM 5.4.
+  - **Arborist (Standardized Grounding)**: RAG-driven alignment using Athena and UMLS.
+- **Analytics Execution**: Automated causal methods (IPTW/PSM) and Target Trial Emulation (TTE).
+
+#### H. Contract, Compliance & Access Gateway
+A centralized command center for managing the "Legal & Trust Chain" of the data ecosystem.
+- **Active Contract Management**: Monitoring of 100+ active data agreements and SLA adherence.
+- **Right to be Forgotten (RTBF)**: Automated queue for processing privacy requests and data deletion workflows.
+- **Identity-Linked Provisioning**: Real-time access granting and revocation tied to internal IAM (Okta/Azure).
+- **Immutable Audit Log**: Transparent tracing of all access grants and policy modifications for regulatory compliance.
+
+#### I. Business Control Tower (Home Dashboard)
+The primary cockpit for non-administrative users to track their data-driven research.
+- **ROI Tracking**: Live quantified value realization of data initiatives and analytic workflows.
+- **Project Resume**: Deep-linked history of recent workflows (Gap Analysis, Targeting, Segmentations).
+- **Compliance Health Meter**: Real-time signal of training status and project audit safety.
 
 ## Platform Design Standards
 - **Vercel Web Interface Guidelines** compliance across all modules.

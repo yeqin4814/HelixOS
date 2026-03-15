@@ -100,6 +100,19 @@ export const PLATFORM_AGENTS: PlatformAgent[] = [
             "Agent memory utilization across platform.",
             "Check CDISC mapping compliance."
         ]
+    },
+    {
+        id: "team",
+        name: "Team Orchestrator",
+        domain: "Collaboration",
+        color: "indigo",
+        description: "Hierarchical delegation, cross-agent workflows, and multi-domain coordination.",
+        subAgents: ["Decomposer", "Delegator", "Synthesizer"],
+        queries: [
+            "Orchestrate a data provisioning request with quality check.",
+            "What's the status of the cross-agent trial workflow?",
+            "Resolve policy-access conflicts for oncology assets."
+        ]
     }
 ]
 

@@ -2,6 +2,7 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import { generateText, tool, ModelMessage as CoreMessage } from "ai"
 import { z } from "zod"
 import { provider, defaultModel } from "./voltagent-config"
+import { auditService } from "./semantic/audit-service"
 
 // Agent State
 export type QualityAgentState = {
@@ -70,7 +71,13 @@ export const qualityTools = {
             assetId: z.string().optional().describe("Target asset ID")
         }),
         execute: async ({ ruleName }) => {
-            // Simulate action
+            // Log the action
+            await auditService.logAction({
+                requestorId: 'quality-agent',
+                action: 'TRIGGER_RULE',
+                decisions: [`Rule: ${ruleName}`],
+                timing: 10
+            });
             return { success: true, message: `Triggered quality check '${ruleName}'. Results will appear in the dashboard shortly.` }
         },
     }),

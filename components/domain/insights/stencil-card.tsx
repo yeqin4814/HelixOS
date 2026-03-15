@@ -38,50 +38,50 @@ export function StencilCard({ stencil, onClick, isSelected }: StencilCardProps) 
     return (
         <Card
             className={cn(
-                "group relative overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer border-border bg-card/40 backdrop-blur-sm",
-                isSelected && "border-primary ring-1 ring-primary/30 bg-primary/10 shadow-lg shadow-primary/5"
+                "group relative overflow-hidden transition-all duration-300 hover:shadow-sm cursor-pointer border-border bg-card rounded-xl",
+                isSelected && "border-primary ring-1 ring-primary/20 bg-primary/5 shadow-md scale-[1.01]"
             )}
             onClick={onClick}
         >
-            <CardHeader className="p-4 pb-2">
-                <div className="flex justify-between items-start mb-2">
+            <CardHeader className="p-5 pb-3">
+                <div className="flex justify-between items-start mb-4">
                     <div className={cn(
-                        "p-2.5 rounded-xl bg-muted text-muted-foreground transition-all duration-500",
-                        isSelected ? "bg-primary text-primary-foreground shadow-md rotate-3" : "group-hover:bg-primary/10 group-hover:text-primary group-hover:-rotate-3"
+                        "h-10 w-10 rounded-lg bg-muted flex items-center justify-center text-muted-foreground transition-all duration-300",
+                        isSelected ? "bg-primary text-primary-foreground shadow-sm" : "group-hover:bg-primary/10 group-hover:text-primary"
                     )}>
                         <Icon className="h-5 w-5" />
                     </div>
                     {stencil.isCertified && (
-                        <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 flex gap-1 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest">
+                        <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 flex gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm">
                             <CheckCircle2 className="h-3 w-3" />
                             Certified
                         </Badge>
                     )}
                 </div>
-                <CardTitle className="text-base font-black tracking-tight text-foreground group-hover:text-primary transition-colors">{stencil.title}</CardTitle>
+                <CardTitle className="text-sm font-bold tracking-tight text-foreground group-hover:text-primary transition-colors leading-tight">{stencil.title}</CardTitle>
             </CardHeader>
-            <CardContent className="p-4 pt-0">
-                <CardDescription className="text-sm line-clamp-2 leading-relaxed">
+            <CardContent className="p-5 pt-0">
+                <CardDescription className="text-xs line-clamp-2 leading-relaxed font-medium text-muted-foreground">
                     {stencil.description}
                 </CardDescription>
 
-                <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
-                        {stencil.parameters.length} Variables
+                <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+                        {stencil.parameters.length} Parameters
                     </span>
                     <div className={cn(
-                        "flex items-center text-[10px] font-black uppercase tracking-widest transition-all",
-                        isSelected ? "text-primary" : "text-muted-foreground/80 group-hover:text-primary"
+                        "flex items-center text-[10px] font-bold uppercase tracking-wider transition-all",
+                        isSelected ? "text-primary" : "text-muted-foreground/60 group-hover:text-primary"
                     )}>
-                        Configure Stencil
-                        <ChevronRight className="h-3.5 w-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+                        Configure
+                        <ChevronRight className="h-3 w-3 ml-1" />
                     </div>
                 </div>
             </CardContent>
 
-            {/* Hover overlay/effect */}
+            {/* Premium highlight beam */}
             <div className={cn(
-                "absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity duration-500",
+                "absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-700 pointer-events-none",
                 isSelected ? "opacity-100" : "group-hover:opacity-100"
             )} />
         </Card>

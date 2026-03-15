@@ -22,13 +22,50 @@ async function initDb() {
         `)
 
         console.log("✅ access_requests table ready.")
-
-        // Ensure clean state for integration tests
         await db.execute("DELETE FROM access_requests;")
-        console.log("✅ access_requests table truncated.")
 
-        // Optional: We could also create an 'issues' table here if we wanted to persist those too,
-        // but for now we'll focus on the user request.
+        // Create Workflow Studies Table (Evidence Center)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS workflow_studies (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                status TEXT NOT NULL,
+                phase TEXT,
+                owner TEXT,
+                population TEXT,
+                element TEXT,
+                stakeholder_mode TEXT,
+                template_id TEXT,
+                template_name TEXT,
+                study_objective TEXT,
+                research_question TEXT,
+                hypothesis TEXT,
+                detail_a TEXT,
+                detail_b TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        `)
+        console.log("✅ workflow_studies table ready.")
+
+        // Create Insight Results Table (Insights Center)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS insight_results (
+                id TEXT PRIMARY KEY,
+                stencil_id TEXT NOT NULL,
+                title TEXT NOT NULL,
+                status TEXT NOT NULL,          -- active, review, completed
+                headline TEXT,
+                summary TEXT,
+                metrics TEXT,                  -- JSON stringified array
+                next_actions TEXT,             -- JSON stringified array
+                params TEXT,                  -- JSON stringified used parameters
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        `)
+        console.log("✅ insight_results table ready.")
+
 
     } catch (error) {
         console.error("❌ Failed to initialize database:", error)

@@ -1,0 +1,6 @@
+PatientID,EventDate,Term_Type,Clinical_Term,Value
+P001,2023-01-01,Condition,Unspecified atrial fibrillation (I48.91),120
+P002,2023-02-01,Condition,Hyperlipidemia (E78.5),200
+P003,2023-03-01,Condition,Type 2 diabetes mellitus (E11.9),150
+P004,2023-04-01,Drug,Metoprolol Tartrate 50 MG Oral Tablet,1
+P005,2023-05-01,Drug,Atorvastatin 20 MG Oral Tablet,1

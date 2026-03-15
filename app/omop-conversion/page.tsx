@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
 import { PersonaGuard } from "@/components/shell/persona-guard";
+import { PageHeader } from "@/components/ui/page-header";
 import { AthenaConceptSelector } from "@/components/domain/agentic-dqm/athena-concept-selector";
 import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
 import { LifecycleStageSelector } from "@/components/domain/agentic-dqm/lifecycle-stage-selector";
@@ -36,7 +37,7 @@ export default function OmopConverterPage() {
     // 1. Ingestion Logic
     const {
         stagingTable, setStagingTable, stats, setStats, isLoadingStats,
-        handleFileUpload, fetchStagingForTable
+        handleFileUpload, fetchStagingForTable, detectedTables
     } = useOmopIngestion();
 
     // 2. Mapping Logic
@@ -140,45 +141,28 @@ export default function OmopConverterPage() {
                 <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-50" />
 
                 {/* Global Context Header */}
-                <div className="px-10 py-6 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between shrink-0 z-20 shadow-sm">
-                    <div className="flex items-center gap-12">
-                        <div className="flex items-center gap-5">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 border border-indigo-500/10 shadow-sm shrink-0">
-                                <Sparkles className="h-6 w-6" />
-                            </div>
-                            <div>
-                                <div className="text-[10px] font-black text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] mb-1.5 flex items-center gap-2">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-                                    </span>
-                                    Helix Fabric 2.4 / Semantic Engine
-                                </div>
-                                <h1 className="text-3xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">
-                                    Agentic OMOP Conversion
-                                </h1>
-                            </div>
-                        </div>
-
-                        <div className="flex gap-4 items-center">
-                            {/* Selectors moved to AlignmentTab for refined workflow */}
-                        </div>
-                    </div>
-
+                <PageHeader
+                    title="Agentic"
+                    secondaryTitle="OMOP Converter"
+                    description="Helix Fabric 2.4 / Automated terminology alignment and structural transformation engine for clinical data standardization."
+                    badge="Semantic Engine"
+                    badgeVariant="indigo"
+                    icon={Sparkles}
+                >
                     <div className="flex items-center gap-6">
                         <div className="flex flex-col items-end">
-                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Compliance Status</div>
-                            <div className="flex items-center gap-1.5">
+                            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Compliance Status</div>
+                            <div className="flex items-center gap-1.5 bg-emerald-500/5 px-2 py-1 rounded-md border border-emerald-500/10">
                                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">HIPAA Protected</span>
+                                <span className="text-[10px] font-black text-emerald-600 uppercase tracking-wider">HIPAA Protected</span>
                             </div>
                         </div>
-                        <div className="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-inner">
-                            <Activity className="h-4 w-4 text-slate-400 animate-pulse" />
+                        <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-inner">
+                            <Activity className="h-5 w-5 text-slate-400 animate-pulse" />
                             <div className="absolute -top-1 -right-1 h-3 w-3 bg-indigo-500 rounded-full border-2 border-white dark:border-slate-950 shadow-sm" />
                         </div>
                     </div>
-                </div>
+                </PageHeader>
 
                 <div className="flex-1 flex overflow-hidden relative z-0">
                     {/* Tab Navigation Vertical */}
@@ -249,6 +233,7 @@ export default function OmopConverterPage() {
                                 setSelectedAsset={setSelectedAsset}
                                 lifecycleStage={lifecycleStage}
                                 setLifecycleStage={setLifecycleStage}
+                                detectedTables={detectedTables}
                             />
                         )}
 

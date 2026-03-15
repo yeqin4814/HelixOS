@@ -4,13 +4,13 @@ import { Shield, ShieldAlert, CheckCircle2, AlertTriangle } from "lucide-react"
 
 export function SystemGuardrails() {
     return (
-        <div className="h-full flex flex-col pt-2 bg-white rounded-xl">
-            <div className="mb-6 px-4">
-                <h2 className="text-xl font-heading font-black tracking-tight text-slate-900 flex items-center gap-2">
-                    <Shield className="h-5 w-5 text-rose-500" />
+        <div className="h-full flex flex-col pt-4 bg-transparent">
+            <div className="mb-8 px-6">
+                <h2 className="text-xl font-heading font-black tracking-tight flex items-center gap-3">
+                    <Shield className="h-6 w-6 text-rose-500 animate-[pulse_3s_infinite]" />
                     Deterministic Guardrails
                 </h2>
-                <p className="text-sm text-slate-500 font-medium">Hard-coded bounds preventing LLM hallucination damage and enforcing infosec rules.</p>
+                <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-widest opacity-70 mt-1">Hard-coded boundaries preventing LLM deviation and enforcing global security policies.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 overflow-y-auto">
@@ -59,14 +59,18 @@ function GuardrailCard({ name, description, status, blockedCount, risk }: Guardr
     const isWarning = status === "Warning"
 
     return (
-        <div className={`p-5 rounded-xl border ${isWarning ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200 bg-white'} shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group`}>
+        <div className={`p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden group hover:scale-[1.02] ${
+            isWarning 
+                ? 'border-amber-500/30 bg-amber-500/5 shadow-[0_0_20px_rgba(245,158,11,0.05)]' 
+                : 'border-border/50 bg-card/40 shadow-premium'
+        }`}>
             {/* Status indicator line */}
-            <div className={`absolute top-0 left-0 w-1 h-full ${isWarning ? 'bg-amber-400' : 'bg-emerald-500'}`} />
+            <div className={`absolute top-0 left-0 w-1.5 h-full ${isWarning ? 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]' : 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]'}`} />
 
-            <div className="flex items-start justify-between mb-3 pl-2">
-                <h3 className="font-bold text-slate-900">{name}</h3>
+            <div className="flex items-start justify-between mb-4 pl-3">
+                <h3 className="font-black text-foreground tracking-tight text-sm uppercase">{name}</h3>
                 <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">{risk}</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 bg-muted/50 border border-border/30 px-2 py-0.5 rounded-md">{risk}</span>
                     {isWarning ? (
                         <ShieldAlert className="h-4 w-4 text-amber-500" />
                     ) : (
@@ -75,11 +79,11 @@ function GuardrailCard({ name, description, status, blockedCount, risk }: Guardr
                 </div>
             </div>
 
-            <p className="text-xs text-slate-500 leading-relaxed mb-6 pl-2">{description}</p>
+            <p className="text-[11px] text-muted-foreground/80 leading-relaxed mb-6 pl-3 font-medium">{description}</p>
 
-            <div className="pl-2 flex items-center gap-3">
-                <div className="flex-1 h-px bg-slate-100" />
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-1 rounded-md border border-rose-100">
+            <div className="pl-3 flex items-center gap-3">
+                <div className="flex-1 h-px bg-border/30" />
+                <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-rose-500 bg-rose-500/10 px-3 py-1.5 rounded-lg border border-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.1)]">
                     <AlertTriangle className="h-3.5 w-3.5" />
                     {blockedCount} Intrusions Blocked
                 </div>

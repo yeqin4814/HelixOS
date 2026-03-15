@@ -22,8 +22,8 @@ export function ScoreCircle({ score, verdict }: ScoreCircleProps) {
     return (
         <Card className="md:col-span-1 border-border relative overflow-hidden bg-background/50 shadow-none">
             <CardHeader className="p-5">
-                <CardTitle className="text-[12px] font-black text-foreground uppercase tracking-widest">Data Trust Score</CardTitle>
-                <CardDescription className="text-[12px] font-bold text-muted-foreground uppercase tracking-tight">Overall Fit-for-Purpose</CardDescription>
+                <CardTitle className="text-sm font-semibold text-foreground">Data Trust Score</CardTitle>
+                <CardDescription className="text-xs font-medium text-muted-foreground">Overall Fit-for-Purpose</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col items-center justify-center pt-0 pb-6">
                 <div className="relative h-28 w-28 flex items-center justify-center">
@@ -52,10 +52,10 @@ export function ScoreCircle({ score, verdict }: ScoreCircleProps) {
                             className="text-blue-500"
                         />
                     </svg>
-                    <span className="absolute text-3xl font-black text-foreground italic">{score}</span>
+                    <span className="absolute text-3xl font-bold text-foreground">{score}</span>
                 </div>
                 <Badge className={cn(
-                    "mt-6 font-black uppercase tracking-tighter text-[11px] px-3 py-1 ring-1",
+                    "mt-6 font-bold uppercase tracking-wider text-[10px] px-3 py-1 ring-1",
                     verdict === 'FIT' ? "bg-emerald-50 text-emerald-700 ring-emerald-100" :
                         verdict === 'UNFIT' ? "bg-red-50 text-red-700 ring-red-100" :
                             "bg-amber-50 text-amber-700 ring-amber-100"

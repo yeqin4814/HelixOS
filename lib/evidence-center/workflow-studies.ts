@@ -18,7 +18,7 @@ export interface WorkflowStudyDraftInput {
 export interface SavedWorkflowStudy {
     id: string
     title: string
-    status: "draft"
+    status: "draft" | "locked" | "governance_approved"
     phase: string
     owner: string
     population: string
@@ -33,6 +33,9 @@ export interface SavedWorkflowStudy {
     hypothesis: string
     detailA: string
     detailB: string
+    lockStatus?: "unlocked" | "locked"
+    version?: string
+    digitalSignature?: string
 }
 
 const WORKFLOW_STUDIES_KEY = "helix_evidence_workflow_studies"
@@ -123,4 +126,29 @@ export function upsertWorkflowStudy(input: WorkflowStudyDraftInput): SavedWorkfl
 
     localStorage.setItem(WORKFLOW_STUDIES_KEY, JSON.stringify(next))
     return savedStudy
+}
+export async function fetchSavedWorkflowStudiesAsync(): Promise<SavedWorkflowStudy[]> {
+    try {
+        const response = await fetch('/api/evidence/studies');
+        const data = await response.json();
+        return data.studies || [];
+    } catch (error) {
+        console.error("Failed to fetch studies from API", error);
+        return getSavedWorkflowStudies(); // Fallback to localStorage
+    }
+}
+
+export async function upsertWorkflowStudyAsync(input: WorkflowStudyDraftInput): Promise<SavedWorkflowStudy> {
+    try {
+        const response = await fetch('/api/evidence/studies', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(input)
+        });
+        const data = await response.json();
+        return data.study;
+    } catch (error) {
+        console.error("Failed to upsert study to API", error);
+        return upsertWorkflowStudy(input); // Fallback to localStorage
+    }
 }

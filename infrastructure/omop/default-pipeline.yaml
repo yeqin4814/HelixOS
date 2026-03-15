@@ -1,0 +1,44 @@
+id: standard_omop_v5.4
+version: "1.0.0"
+strategy: PARALLEL_BATCH
+batch_size: 5000
+concurrency: 4
+tasks:
+  - name: condition_etl
+    target_table: omop_condition_occurrence
+    domain_filter: Condition
+    mappings:
+      - target: person_id
+        source: $person_id
+      - target: condition_concept_id
+        source: $mapped_concept_id
+      - target: condition_start_date
+        source: clinical_date
+      - target: condition_source_value
+        source: lab_test
+      - target: condition_type_concept_id
+        constant: 32020
+      - target: source_lineage_id
+        source: $internal_id
+
+  - name: measurement_etl
+    target_table: omop_measurement
+    domain_filter: Measurement
+    mappings:
+      - target: person_id
+        source: $person_id
+      - target: measurement_concept_id
+        source: $mapped_concept_id
+      - target: measurement_date
+        source: clinical_date
+      - target: value_as_number
+        source: lab_value
+        transform: parse_float
+      - target: unit_source_value
+        source: lab_unit
+      - target: measurement_source_value
+        source: lab_test
+      - target: measurement_type_concept_id
+        constant: 5001
+      - target: source_lineage_id
+        source: $internal_id

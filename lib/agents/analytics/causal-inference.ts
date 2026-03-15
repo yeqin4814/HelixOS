@@ -1,4 +1,6 @@
 import { Agent, tool } from '@voltagent/core';
+import { generateText } from 'ai';
+
 import { z } from 'zod';
 import { defaultModel, reasoningModel, logger } from '../voltagent-config';
 
@@ -15,7 +17,30 @@ export const doubleProgrammingTool = tool({
         covariates: z.array(z.string()),
     }),
     execute: async (args) => {
-        logger.info(`Generating double programming scripts for method: ${args.method}`);
+        logger.info(`Generating intelligent double programming scripts for method: ${args.method}`);
+
+        const { text: rationale } = await generateText({
+            model: reasoningModel,
+            prompt: `Explain the importance of double programming for a ${args.method} study with covariates: ${args.covariates.join(', ')}. Keep it concise and technical.`
+        });
+
+        const { text: rCode } = await generateText({
+            model: reasoningModel,
+            prompt: `Generate a production-grade R script for ${args.method} analysis. 
+            Estimand: ${args.estimand}. 
+            Covariates: ${args.covariates.join(', ')}. 
+            Use tidyverse and standardized packages like weightit or survival. 
+            Include comments and sanity checks. Output ONLY the code.`
+        });
+
+        const { text: pythonCode } = await generateText({
+            model: reasoningModel,
+            prompt: `Generate a production-grade Python script for ${args.method} analysis to validate an R implementation. 
+            Estimand: ${args.estimand}. 
+            Covariates: ${args.covariates.join(', ')}. 
+            Use pandas, lifelines, or causallib. 
+            Include comments. Output ONLY the code.`
+        });
 
         const methodLabels = {
             iptw: "Inverse Probability of Treatment Weighting",
@@ -27,18 +52,19 @@ export const doubleProgrammingTool = tool({
             methodName: methodLabels[args.method],
             primaryScript: {
                 language: 'R',
-                description: 'Primary script using weightit for robust propensity weighting.',
-                code: `library(weightit)\n# Estimating weights for ${args.estimand}\nps <- weightit(treat ~ ${args.covariates.join(' + ')}, \n               data = df, \n               method = "ps", \n               estimand = "ATE")\n\n# Assessing balance\nbalance <- bal.tab(ps, un = TRUE)\nprint(summary(ps))`,
+                description: `Primary R implementation using ${args.method} methodology.`,
+                code: rCode.trim().replace(/^```[a-z]*\n|```$/g, ''),
             },
             validationScript: {
                 language: 'Python',
-                description: 'Validation script using CausalLib to verify weighting consistency.',
-                code: `from causallib.estimation import IPW\nfrom sklearn.linear_model import LogisticRegression\n\n# Validation for ${args.estimand}\nipw = IPW(LogisticRegression())\nipw.fit(X, y)\n\n# Compute weights and check overlap\nweights = ipw.compute_weights(X, y)\nprint(f"Mean weight: {weights.mean()}")`,
+                description: `Independent Python validation script.`,
+                code: pythonCode.trim().replace(/^```[a-z]*\n|```$/g, ''),
             },
-            reconciliationStatus: 'Pending',
-            rationale: `Double programming ensures that the complex ${args.method} logic is verified across different statistical ecosystems (R vs Python), minimizing tool-specific bias and implementation errors.`
+            reconciliationStatus: 'Ready for Review',
+            rationale
         };
     },
+
 });
 
 // =============================================================================

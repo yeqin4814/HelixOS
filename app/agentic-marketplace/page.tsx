@@ -8,6 +8,7 @@ import { NegotiationSidebar } from "./components/negotiation-sidebar"
 import { GovernanceGuardian } from "./components/governance-guardian"
 import { Sparkles, ArrowRight, ShieldCheck, Zap, Activity, Info, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/ui/page-header"
 import { cn } from "@/lib/utils"
 
 export default function AgenticMarketplacePage() {
@@ -66,24 +67,22 @@ export default function AgenticMarketplacePage() {
                         className="flex flex-col gap-8 w-full"
                     >
                         {/* Brokerage Header */}
-                        <div className="flex items-center justify-between border-b border-border pb-6">
-                            <div className="flex flex-col gap-1">
-                                <div className="flex items-center gap-2">
-                                    <h1 className="text-2xl font-black text-foreground tracking-tight uppercase italic font-heading">Brokerage Floor</h1>
-                                    <div className="px-2 py-0.5 rounded bg-primary/20 border border-primary/30 text-[10px] font-bold text-primary uppercase tracking-widest">Active Ops</div>
-                                </div>
-                                <p className="text-muted-foreground text-sm font-medium">
-                                    Synthesized Intent: <span className="text-foreground italic">"{declaredIntent}"</span>
-                                </p>
-                            </div>
+                        <PageHeader
+                            title="Brokerage"
+                            secondaryTitle="Floor"
+                            description={`Synthesized Intent: "${declaredIntent}"`}
+                            badge="Agentic Marketplace"
+                            badgeVariant="emerald"
+                            icon={Zap}
+                        >
                             <Button
                                 variant="outline"
                                 onClick={() => setHasDeclaredIntent(false)}
-                                className="bg-background/50 border-border hover:bg-muted text-[10px] font-bold uppercase tracking-widest text-foreground h-9"
+                                className="bg-background/50 border-border hover:bg-muted text-[10px] font-bold uppercase tracking-widest text-foreground h-9 shadow-sm"
                             >
                                 Refine Intent
                             </Button>
-                        </div>
+                        </PageHeader>
 
                         {/* Brokerage Grid */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

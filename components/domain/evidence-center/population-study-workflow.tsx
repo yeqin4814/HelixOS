@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { StakeholderType } from "@/lib/evidence-center/types"
 import { cn } from "@/lib/utils"
-import { upsertWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
+import { upsertWorkflowStudyAsync } from "@/lib/evidence-center/workflow-studies"
 
 type StepId = "template" | "objective" | "criteria" | "design"
 type PicoElement = "population" | "intervention" | "comparator" | "outcome"
@@ -299,10 +299,10 @@ export function PopulationStudyWorkflow({
         setActiveStep(previousStep)
     }
 
-    const closeWithSave = () => {
+    const closeWithSave = async () => {
         persistDraft(draft)
         const selectedTemplate = templates.find((template) => template.id === draft.templateId)
-        const savedStudy = upsertWorkflowStudy({
+        const savedStudy = await upsertWorkflowStudyAsync({
             studyId: currentStudyId || undefined,
             element,
             stakeholderMode,
@@ -324,9 +324,21 @@ export function PopulationStudyWorkflow({
     const isLastStep = activeIndex === ELEMENT_STEPS[element].length - 1
     const runAgenticLoop = async () => {
         setIsAgentLoopRunning(true)
-        await new Promise((resolve) => setTimeout(resolve, 650))
-        setAgentSuggestions(buildAgenticSuggestions(element, activeStep, draft, stakeholderMode))
-        setIsAgentLoopRunning(false)
+        try {
+            const res = await fetch('/api/evidence/suggestions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ element, step: activeStep, draft, stakeholderMode })
+            })
+            const data = await res.json()
+            if (data.suggestions) {
+                setAgentSuggestions(data.suggestions)
+            }
+        } catch (error) {
+            console.error("Failed to fetch agent suggestions", error)
+        } finally {
+            setIsAgentLoopRunning(false)
+        }
     }
 
     const applySuggestion = (suggestion: AgentSuggestion) => {
@@ -361,32 +373,42 @@ export function PopulationStudyWorkflow({
     return (
         <div className="flex flex-col h-full w-full overflow-hidden bg-background">
             {/* 1. Sticky Header */}
-            <div className="flex-none px-8 py-6 border-b border-border/40 bg-background/50 backdrop-blur-md z-10 space-y-5">
-                <div className="flex items-start justify-between gap-4 pr-12">
+            <div className="flex-none px-10 py-6 border-b border-border bg-background/40 backdrop-blur-3xl z-10 space-y-4">
+                <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
-                        <h2 className="text-3xl font-black tracking-tight text-foreground leading-none" data-testid={`${element}-workflow-title`}>
+                        <div className="flex items-center gap-2 mb-1">
+                            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                            <span className="text-[10px] font-semibold text-primary/80">Active Protocol Design</span>
+                        </div>
+                        <h2 className="text-xl font-bold tracking-tight text-foreground" data-testid={`${element}-workflow-title`}>
                             {config.title}
                         </h2>
-                        <p className="text-sm text-muted-foreground">
-                            Design {element} strategy with specifications tuned for <span className="text-primary font-bold italic">{focusTone[stakeholderMode]}</span>.
+                        <p className="text-sm text-muted-foreground font-medium max-w-2xl">
+                            Refining {element} strategy optimized for <span className="text-primary font-semibold">{focusTone[stakeholderMode]}</span>.
                         </p>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2" data-testid={`${element}-workflow-steps`}>
-                    {ELEMENT_STEPS[element].map((step, index) => (
-                        <div
-                            key={step}
-                            className={cn(
-                                "rounded-xl border px-3 py-2 text-[10px] font-black uppercase tracking-widest transition-all text-center",
-                                index <= activeIndex
-                                    ? "border-primary/30 bg-primary/10 text-primary shadow-sm"
-                                    : "border-border bg-muted/30 text-muted-foreground/30"
-                            )}
-                        >
-                            {index + 1}. {step}
-                        </div>
-                    ))}
+                <div className="flex items-center gap-2 p-1 rounded-xl bg-muted/50 border border-border w-fit" data-testid={`${element}-workflow-steps`}>
+                    {ELEMENT_STEPS[element].map((step, index) => {
+                        const isCompleted = index < activeIndex;
+                        const isActive = index === activeIndex;
+                        return (
+                            <div
+                                key={step}
+                                className={cn(
+                                    "px-4 py-1.5 rounded-lg text-[10px] font-bold transition-all duration-300",
+                                    isActive
+                                        ? "bg-white text-primary shadow-sm border border-border"
+                                        : isCompleted
+                                            ? "text-primary/70"
+                                            : "text-muted-foreground/40"
+                                )}
+                            >
+                                {step}
+                            </div>
+                        )
+                    })}
                 </div>
             </div>
 
@@ -394,7 +416,7 @@ export function PopulationStudyWorkflow({
             <div className="flex-1 overflow-y-auto px-8 py-8 space-y-8">
                 {activeStep === "template" && (
                     <section className="space-y-4" data-testid={`${element}-template-step`}>
-                        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground/70">{config.stepTitle}</h3>
+                        <h3 className="text-[10px] font-semibold text-muted-foreground/60">{config.stepTitle}</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {templates.map((template) => {
                                 const selected = draft.templateId === template.id
@@ -405,17 +427,17 @@ export function PopulationStudyWorkflow({
                                         data-testid={`${element}-template-${template.id}`}
                                         onClick={() => updateDraft(prev => ({ ...prev, templateId: template.id }))}
                                         className={cn(
-                                            "text-left rounded-2xl border p-6 transition-all group relative overflow-hidden",
-                                            selected ? "border-primary bg-primary/5 ring-1 ring-primary/20 shadow-lg" : "border-border bg-card hover:border-primary/40 hover:bg-accent/5 hover:shadow-md"
+                                            "text-left rounded-xl border p-5 transition-all group relative overflow-hidden",
+                                            selected ? "border-primary bg-primary/5 shadow-sm" : "border-border bg-card hover:border-primary/40 hover:bg-muted/50"
                                         )}
                                     >
                                         <div className="flex items-center justify-between gap-2 relative z-10">
-                                            <h4 className="text-sm font-black text-foreground tracking-tight underline-offset-4 decoration-primary/30 underline">{template.name}</h4>
-                                            {selected && <CheckCircle2 className="h-5 w-5 text-primary" />}
+                                            <h4 className="text-sm font-bold text-foreground tracking-tight">{template.name}</h4>
+                                            {selected && <CheckCircle2 className="h-4 w-4 text-primary" />}
                                         </div>
-                                        <p className="mt-3 text-xs text-muted-foreground leading-relaxed relative z-10 line-clamp-2">{template.description}</p>
-                                        <div className="mt-4 pt-4 border-t border-border/30">
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-primary/80 relative z-10">Optimized for: {template.bestFor}</p>
+                                        <p className="mt-2 text-xs text-muted-foreground leading-relaxed relative z-10 line-clamp-2">{template.description}</p>
+                                        <div className="mt-4 pt-4 border-t border-border">
+                                            <p className="text-[10px] font-bold uppercase tracking-wider text-primary/80 relative z-10">Best for: {template.bestFor}</p>
                                         </div>
                                     </button>
                                 )
@@ -426,39 +448,39 @@ export function PopulationStudyWorkflow({
 
                 {activeStep === "objective" && (
                     <section className="space-y-6" data-testid={`${element}-objective-step`}>
-                        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground/70">Study Objectives</h3>
-                        <div className="space-y-3">
-                            <label htmlFor={`${element}-objective`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Study Objective</label>
+                        <h3 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">Study Objectives</h3>
+                        <div className="space-y-2">
+                            <label htmlFor={`${element}-objective`} className="text-[10px] font-semibold text-muted-foreground/60">Study Objective</label>
                             <textarea
                                 id={`${element}-objective`}
                                 data-testid={`${element}-objective-input`}
                                 value={draft.studyObjective}
                                 onChange={(event) => updateDraft(prev => ({ ...prev, studyObjective: event.target.value }))}
                                 placeholder={config.objectivePlaceholder}
-                                className="w-full min-h-[120px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                className="w-full min-h-[120px] rounded-lg border border-border bg-card p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-sm"
                             />
                         </div>
                         <div className="grid grid-cols-1 gap-6">
-                            <div className="space-y-3">
-                                <label htmlFor={`${element}-research-question`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Research Question</label>
+                            <div className="space-y-2">
+                                <label htmlFor={`${element}-research-question`} className="text-[10px] font-semibold text-muted-foreground/60">Research Question</label>
                                 <Input
                                     id={`${element}-research-question`}
                                     data-testid={`${element}-research-question-input`}
                                     value={draft.researchQuestion}
                                     onChange={(event) => updateDraft(prev => ({ ...prev, researchQuestion: event.target.value }))}
                                     placeholder={`What ${element} decision should this study answer?`}
-                                    className="bg-card h-12 rounded-xl focus:ring-4 focus:ring-primary/5 transition-all border-border"
+                                    className="bg-card h-10 rounded-lg border-border shadow-sm"
                                 />
                             </div>
-                            <div className="space-y-3">
-                                <label htmlFor={`${element}-hypothesis`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Hypothesis (Optional)</label>
+                            <div className="space-y-2">
+                                <label htmlFor={`${element}-hypothesis`} className="text-[10px] font-semibold text-muted-foreground/60">Hypothesis (Optional)</label>
                                 <textarea
                                     id={`${element}-hypothesis`}
                                     data-testid={`${element}-hypothesis-input`}
                                     value={draft.hypothesis}
                                     onChange={(event) => updateDraft(prev => ({ ...prev, hypothesis: event.target.value }))}
                                     placeholder="State expected effect direction and rationale."
-                                    className="w-full min-h-[100px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                    className="w-full min-h-[100px] rounded-lg border border-border bg-card p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-sm"
                                 />
                             </div>
                         </div>
@@ -467,28 +489,28 @@ export function PopulationStudyWorkflow({
 
                 {(activeStep === "design" || activeStep === "criteria") && (
                     <section className="space-y-6" data-testid={`${element}-${activeStep}-step`}>
-                        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground/70">{config.designTitle}</h3>
+                        <h3 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">{config.designTitle}</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="space-y-3">
-                                <label htmlFor={`${element}-detail-a`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">{config.detailALabel}</label>
+                            <div className="space-y-2">
+                                <label htmlFor={`${element}-detail-a`} className="text-[10px] font-semibold text-muted-foreground/60">{config.detailALabel}</label>
                                 <textarea
                                     id={`${element}-detail-a`}
                                     data-testid={`${element}-detail-a-input`}
                                     value={draft.detailA}
                                     onChange={(event) => updateDraft(prev => ({ ...prev, detailA: event.target.value }))}
                                     placeholder={config.detailAPlaceholder}
-                                    className="w-full min-h-[180px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                    className="w-full min-h-[180px] rounded-lg border border-border bg-card p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-sm"
                                 />
                             </div>
-                            <div className="space-y-3">
-                                <label htmlFor={`${element}-detail-b`} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">{config.detailBLabel}</label>
+                            <div className="space-y-2">
+                                <label htmlFor={`${element}-detail-b`} className="text-[10px] font-semibold text-muted-foreground/60">{config.detailBLabel}</label>
                                 <textarea
                                     id={`${element}-detail-b`}
                                     data-testid={`${element}-detail-b-input`}
                                     value={draft.detailB}
                                     onChange={(event) => updateDraft(prev => ({ ...prev, detailB: event.target.value }))}
                                     placeholder={config.detailBPlaceholder}
-                                    className="w-full min-h-[180px] rounded-2xl border border-border bg-card p-4 text-sm focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-inner"
+                                    className="w-full min-h-[180px] rounded-lg border border-border bg-card p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/5 transition-all focus:border-primary/40 shadow-sm"
                                 />
                             </div>
                         </div>
@@ -496,15 +518,15 @@ export function PopulationStudyWorkflow({
                 )}
 
                 {/* Agentic Suggestion Loop Panel */}
-                <section className="rounded-[2rem] border border-primary/20 bg-primary/5 p-8 space-y-6 shadow-inner relative overflow-hidden group" data-testid={`${element}-agentic-panel`}>
+                <section className="rounded-xl border border-border bg-muted/30 p-8 space-y-6 shadow-sm relative overflow-hidden group" data-testid={`${element}-agentic-panel`}>
                     <div className="flex items-center justify-between gap-4 relative z-10">
-                        <div className="flex items-center gap-5">
-                            <div className="h-14 w-14 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
-                                <Bot className="h-7 w-7" />
+                        <div className="flex items-center gap-4">
+                            <div className="h-12 w-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/10 transition-transform group-hover:scale-105">
+                                <Bot className="h-6 w-6" />
                             </div>
                             <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary italic mb-1">Agentic Design Loop</h3>
-                                <p className="text-xs font-bold text-muted-foreground/60 leading-tight max-w-sm">Protocol Designer, Feasibility Analyst, and Bias Sentinel review current segment.</p>
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Agentic Design Loop</h3>
+                                <p className="text-xs font-medium text-muted-foreground/60 leading-tight max-w-sm">AI reviews protocol specifications.</p>
                             </div>
                         </div>
                         <Button
@@ -513,38 +535,38 @@ export function PopulationStudyWorkflow({
                             onClick={runAgenticLoop}
                             disabled={isAgentLoopRunning}
                             data-testid={`${element}-agentic-run`}
-                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-black text-[10px] uppercase tracking-widest px-8 h-12 shadow-xl shadow-primary/20"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-[10px] uppercase tracking-wider px-6 h-10 rounded-lg shadow-sm"
                         >
                             {isAgentLoopRunning ? (
                                 <>
-                                    <Sparkles className="h-4 w-4 mr-2 animate-pulse" />
-                                    Synchronizing agents...
+                                    <Sparkles className="h-3 w-3 mr-2 animate-pulse" />
+                                    Analyzing...
                                 </>
                             ) : (
                                 <>
-                                    <Wand2 className="h-4 w-4 mr-2" />
+                                    <Wand2 className="h-3 w-3 mr-2" />
                                     Invoke Analysis
                                 </>
                             )}
                         </Button>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 relative z-10 border-t border-primary/10 pt-6">
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70 mr-4">Text Merging Logic</span>
+                    <div className="flex flex-wrap items-center gap-3 relative z-10 border-t border-border pt-6">
+                        <span className="text-[10px] font-semibold text-muted-foreground mr-2">Merging Strategy</span>
                         {([
                             { id: "append", label: "Append" },
-                            { id: "bulleted", label: "Protocol List" },
-                            { id: "replace", label: "Hard Replace" },
+                            { id: "bulleted", label: "List" },
+                            { id: "replace", label: "Replace" },
                         ] as const).map((mode) => (
                             <button
                                 key={mode.id}
                                 type="button"
                                 onClick={() => setApplyMode(mode.id)}
                                 className={cn(
-                                    "rounded-xl border px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all",
+                                    "rounded-lg border px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-all duration-300",
                                     applyMode === mode.id
-                                        ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                                        : "border-border bg-card text-muted-foreground hover:border-primary/50"
+                                        ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                                        : "border-border bg-background text-muted-foreground hover:border-primary/50"
                                 )}
                             >
                                 {mode.label}
@@ -554,35 +576,36 @@ export function PopulationStudyWorkflow({
                             <Button
                                 type="button"
                                 size="sm"
-                                variant="outline"
+                                variant="ghost"
                                 onClick={undoSuggestion}
-                                className="ml-auto rounded-xl border-dashed h-9 text-[10px] font-black uppercase"
+                                className="ml-auto rounded-lg h-8 text-[10px] font-bold uppercase tracking-wider text-primary"
                             >
-                                Revert last change
+                                Undo
                             </Button>
                         )}
                     </div>
 
                     {agentSuggestions.length > 0 && (
-                        <div className="grid grid-cols-1 gap-4 relative z-10 pt-2 animate-in fade-in slide-in-from-top-4 duration-500">
+                        <div className="grid grid-cols-1 gap-4 relative z-10 pt-4">
                             {agentSuggestions.map((suggestion, index) => (
-                                <div key={suggestion.id} className="rounded-3xl border border-primary/10 bg-card p-6 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all group/sugg" data-testid={`${element}-agentic-suggestion-${index}`}>
+                                <div key={suggestion.id} className="rounded-xl border border-border bg-card p-6 shadow-sm hover:border-primary/20 transition-all group/sugg" data-testid={`${element}-agentic-suggestion-${index}`}>
                                     <div className="flex items-start justify-between gap-6">
                                         <div className="flex-1 space-y-2">
                                             <div className="flex items-center gap-2">
                                                 <div className="h-2 w-2 rounded-full bg-primary" />
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-primary/80">{suggestion.agent}</p>
+                                                <p className="text-[10px] font-semibold text-primary/80">{suggestion.agent}</p>
                                             </div>
-                                            <h4 className="text-base font-black text-foreground tracking-tight underline-offset-4 decoration-primary/20 underline decoration-2">{suggestion.title}</h4>
-                                            <p className="text-xs text-muted-foreground leading-relaxed italic border-l-4 border-primary/20 pl-4 py-1">{suggestion.rationale}</p>
+                                            <h4 className="text-lg font-bold text-foreground tracking-tight group-hover/sugg:text-primary transition-colors">{suggestion.title}</h4>
+                                            <p className="text-xs text-muted-foreground leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1.5 font-medium">{suggestion.rationale}</p>
                                         </div>
                                         <Button
                                             type="button"
                                             onClick={() => applySuggestion(suggestion)}
-                                            className="font-black text-[10px] uppercase tracking-widest px-6 h-10 mt-2 bg-accent/10 hover:bg-accent/20 text-accent-foreground border-none"
+                                            variant="secondary"
+                                            className="font-bold text-[10px] uppercase tracking-wider px-4 h-9 rounded-lg shadow-sm"
                                             data-testid={`${element}-agentic-apply-${index}`}
                                         >
-                                            Apply to Draft
+                                            Apply
                                         </Button>
                                     </div>
                                 </div>
@@ -593,34 +616,34 @@ export function PopulationStudyWorkflow({
             </div>
 
             {/* 3. Sticky Footer */}
-            <div className="flex-none px-8 py-6 border-t border-border/40 bg-background/95 backdrop-blur-md z-[20] shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)]">
+            <div className="flex-none px-8 py-4 border-t border-border bg-background/95 backdrop-blur-md z-[20] shadow-sm">
                 <div className="flex items-center justify-between gap-4">
                     <Button
                         type="button"
                         variant="ghost"
                         onClick={goBack}
                         disabled={activeIndex === 0}
-                        className="font-black h-12 px-6 text-xs uppercase tracking-widest hover:bg-muted"
+                        className="font-bold h-10 px-4 text-[10px] uppercase tracking-wider"
                     >
-                        Previous Step
+                        Back
                     </Button>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                         <Button
                             type="button"
                             variant="outline"
                             onClick={closeWithSave}
-                            className="font-black h-12 px-6 text-xs uppercase tracking-widest border-border shadow-sm hover:bg-muted"
+                            className="font-bold h-10 px-4 text-[10px] uppercase tracking-wider border-border shadow-sm"
                         >
-                            Save and Close
+                            Save & Close
                         </Button>
                         <Button
                             type="button"
                             onClick={isLastStep ? closeWithSave : goNext}
                             disabled={(activeStep === "template" && !canProceedFromTemplate) || (activeStep === "objective" && !canProceedFromObjective)}
                             data-testid={`${element}-workflow-next`}
-                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 px-10 text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/30 active:scale-95 transition-all"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-10 px-6 text-[10px] uppercase tracking-wider shadow-sm transition-all"
                         >
-                            {isLastStep ? `Finalize ${element} Design` : "Next Design Step"}
+                            {isLastStep ? `Finalize Design` : "Next Step"}
                         </Button>
                     </div>
                 </div>

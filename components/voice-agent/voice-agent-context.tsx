@@ -40,14 +40,17 @@ interface CDOTheaterState {
     /** Suggested next questions from JARVIS */
     followUps: string[]
     activeAgentId: string | null
+    drillData: any | null
     openTheater: (view?: TheaterView, agentId?: string) => void
     closeTheater: () => void
     setView: (view: TheaterView) => void
-    drillIntoAgent: (agentId: string | null) => void
+    drillIntoAgent: (agentId: string | null, data?: any) => void
     /** Trigger LLM to generate/refresh briefing */
     fetchBriefing: () => Promise<void>
     /** Submit a voice/text directive to JARVIS */
     submitDirective: (message: string) => Promise<void>
+    /** Explicitly trigger a specific agent (e.g. from a drill) */
+    triggerAgentAction: (agentId: string, message: string) => Promise<any>
     /** Audio control */
     isSpeaking: boolean
     isVoiceEnabled: boolean
@@ -62,6 +65,7 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
     const [isOpen, setIsOpen] = useState(false)
     const [view, setView] = useState<TheaterView>("briefing")
     const [activeAgentId, setActiveAgentId] = useState<string | null>(null)
+    const [drillData, setDrillData] = useState<any | null>(null)
 
     const [isVoiceEnabled, setIsVoiceEnabled] = useState(true)
 
@@ -83,6 +87,7 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
         error,
         fetchBriefing,
         submitDirective: submitJarvisDirective,
+        triggerAgentAction,
         hasFetched
     } = useJarvisAPI()
 
@@ -93,10 +98,12 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
     const closeTheater = useCallback(() => {
         setIsOpen(false)
         setActiveAgentId(null)
+        setDrillData(null)
     }, [])
 
-    const drillIntoAgent = useCallback((agentId: string | null) => {
+    const drillIntoAgent = useCallback((agentId: string | null, data?: any) => {
         setActiveAgentId(agentId)
+        setDrillData(data || null)
         setView("agent-drill")
     }, [])
 
@@ -144,8 +151,9 @@ export function CDOTheaterProvider({ children }: { children: ReactNode }) {
 
     return (
         <CDOTheaterContext.Provider value={{
-            isOpen, view, activeAgentId, loading, isDirectiveLoading, error, cards, summary, followUps,
+            isOpen, view, activeAgentId, drillData, loading, isDirectiveLoading, error, cards, summary, followUps,
             openTheater, closeTheater, setView, drillIntoAgent, fetchBriefing, submitDirective,
+            triggerAgentAction,
             isSpeaking, isVoiceEnabled, toggleVoice: () => setIsVoiceEnabled((current) => !current), stopSpeaking,
             primeAudio
         }}>

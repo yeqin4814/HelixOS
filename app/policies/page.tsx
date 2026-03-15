@@ -4,13 +4,27 @@ import React, { useMemo } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { PolicyCard } from "@/components/domain/policies/policy-card"
 import { MOCK_POLICIES } from "@/lib/domain/policies/mock"
-import { ShieldCheck, Filter, Download, X, Plus } from "lucide-react"
+import { PageHeader } from "@/components/ui/page-header"
+import { ShieldCheck, Filter, Download, X, Plus, Activity, Search } from "lucide-react"
 import { useToast } from "@/components/ui/toast"
 
 export default function PoliciesPage() {
     const searchParams = useSearchParams()
     const router = useRouter()
     const { showToast } = useToast()
+
+    const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        const formData = new FormData(e.currentTarget)
+        const query = formData.get("search") as string
+        const params = new URLSearchParams(searchParams.toString())
+        if (query) {
+            params.set("q", query)
+        } else {
+            params.delete("q")
+        }
+        router.push(`/policies?${params.toString()}`)
+    }
 
     // Get filter values from URL
     const activeCategory = searchParams.get("category")
@@ -36,23 +50,31 @@ export default function PoliciesPage() {
 
     return (
         <div className="space-y-6 pt-4 px-8 animate-in fade-in duration-700">
-            {/* Control Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-border/50 shrink-0">
+            <PageHeader
+                title="Policy"
+                secondaryTitle="Center"
+                description="HIPAA, GxP and clinical governance guardrails for agentic workflows."
+                badge="Governance Lock"
+                badgeVariant="indigo"
+                icon={ShieldCheck}
+            >
                 <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-5 w-5 text-primary" />
-                    <div>
-                        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Policy Repository</h2>
-                        <p className="text-[10px] text-muted-foreground font-mono">
-                            {filteredPolicies.length} / {MOCK_POLICIES.length} active requirements
-                        </p>
-                    </div>
-                </div>
-
-                <div className="flex items-center gap-2">
+                    <form onSubmit={handleSearch} className="relative group">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                        <input
+                            name="search"
+                            type="text"
+                            autoComplete="off"
+                            defaultValue={searchParams.get("q") || ""}
+                            placeholder="Search library…"
+                            className="h-9 w-64 pl-9 pr-4 rounded-xl border border-border bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-inner"
+                        />
+                    </form>
+                    <div className="h-6 w-px bg-border mx-1" />
                     {(activeCategory || activeStatus || searchQuery) && (
                         <button
                             onClick={clearFilters}
-                            className="h-9 px-4 rounded-md border border-destructive/20 bg-destructive/5 text-destructive text-xs font-semibold flex items-center gap-2 hover:bg-destructive/10 transition-all"
+                            className="h-9 px-4 rounded-xl border border-destructive/20 bg-destructive/5 text-destructive text-xs font-black flex items-center gap-2 hover:bg-destructive/10 transition-all active:scale-95"
                         >
                             <X className="h-3.5 w-3.5" />
                             Clear Filters
@@ -64,7 +86,7 @@ export default function PoliciesPage() {
                             description: "Policy sorting updated to 'Newest First'.",
                             type: "info"
                         })}
-                        className="h-9 px-4 rounded-md border border-border bg-card text-xs font-semibold flex items-center gap-2 hover:bg-accent transition-all active:scale-95"
+                        className="h-9 px-4 rounded-xl border border-border bg-card text-xs font-black flex items-center gap-2 hover:bg-accent transition-all active:scale-95"
                     >
                         <Filter className="h-3.5 w-3.5" />
                         Sort: Newest
@@ -75,13 +97,13 @@ export default function PoliciesPage() {
                             description: "Generating Immutable Policy Audit Log (PDF). Your download will start shortly.",
                             type: "success"
                         })}
-                        className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-2 shadow-sm hover:bg-primary/90 transition-all active:scale-95"
+                        className="h-9 px-4 rounded-xl bg-primary text-primary-foreground text-xs font-black flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-95"
                     >
                         <Download className="h-3.5 w-3.5" />
                         Export Audit Log
                     </button>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Statistics Bar */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-xl bg-primary/[0.03] border border-primary/10 transition-all duration-500 hover:bg-primary/[0.05]">

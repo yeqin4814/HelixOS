@@ -1,4 +1,5 @@
 import { Agent, tool } from '@voltagent/core';
+import { generateText } from 'ai';
 import { z } from 'zod';
 import { defaultModel, reasoningModel, logger } from '../voltagent-config';
 
@@ -12,18 +13,37 @@ export const regulatoryDraftingTool = tool({
     parameters: z.object({
         sections: z.array(z.string()),
         analysisSummary: z.string(),
+        studyTitle: z.string().optional()
     }),
     execute: async (args) => {
-        logger.info(`Drafting CSR sections: ${args.sections.join(', ')}`);
+        logger.info(`Drafting CSR sections for ${args.studyTitle || 'Study'}: ${args.sections.join(', ')}`);
+
+        const { text: result } = await generateText({
+            model: reasoningModel,
+            prompt: `Draft technical CSR sections for a study titled "${args.studyTitle || 'Real-World Evidence Study'}".
+            Sections requested: ${args.sections.join(', ')}.
+            Analysis Summary: ${args.analysisSummary}.
+            Use formal ICH-E3 and STROBE standards. 
+            Return a JSON object where keys are section names and values are the drafted content strings.`
+        });
+
+        let drafted: Record<string, string> = {};
+        try {
+            drafted = JSON.parse(result.trim().replace(/^```json\n|```$/g, ''));
+        } catch (e) {
+            console.error("Drafting failed to parse JSON", e);
+        }
+
         return {
             draftedSections: args.sections.map(s => ({
                 section: s,
-                content: `[Drafted Content for ${s} based on analysis: ${args.analysisSummary.substring(0, 50)}...]`,
+                content: drafted[s] || `Technical summary for ${s} pending deeper analysis.`,
                 alignment: "STROBE/ICH-E3 compliant",
             })),
         };
     },
 });
+
 
 // =============================================================================
 // Reporting Agent

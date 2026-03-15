@@ -1,6 +1,6 @@
 "use client"
 
-import { FileText, BookOpen, GraduationCap, Scale } from "lucide-react"
+import { FileText, BookOpen, GraduationCap, Scale, ShieldCheck, Activity } from "lucide-react"
 import { PicoCard } from "./pico-card"
 
 /**
@@ -18,15 +18,39 @@ export const SAP_TEMPLATES = [
     },
     {
         id: "target-trial",
-        title: "Real World Evidence (RWE) study",
+        title: "Target Trial Emulation (TTE)",
         description: "Protocol focused on causal inference and estimands for RWD studies.",
         icon: GraduationCap,
         color: "violet-600" as const,
         tags: ["Causal", "RWE"]
+    },
+    {
+        id: "ich-m14-safety",
+        title: "ICH M14 Safety Protocol",
+        description: "Aligned with March 2026 FDA standard for pharmacoepidemiological safety studies.",
+        icon: ShieldCheck,
+        color: "emerald-600" as const,
+        tags: ["Safety", "New Standard"]
+    },
+    {
+        id: "meddevice-expansion",
+        title: "MedDevice Label Expansion",
+        description: "Protocol for RWE-supported label expansion per Feb 2026 FDA guidance.",
+        icon: Activity,
+        color: "amber-600" as const,
+        tags: ["Device", "PMP"]
     }
 ];
 
 export const PUBLICATION_TEMPLATES = [
+    {
+        id: "darwin-eu",
+        title: "DARWIN EU® Alignment",
+        description: "Pre-approved protocol structure for EMA's Data Analysis and Real World Interrogation Network.",
+        icon: BookOpen,
+        color: "blue-600" as const,
+        tags: ["EMA", "Network"]
+    },
     {
         id: "nature-medicine",
         title: "Nature Medicine Format",
@@ -50,14 +74,6 @@ export const PUBLICATION_TEMPLATES = [
         icon: Scale,
         color: "indigo-600" as const,
         tags: ["Payer", "Value", "HEOR"]
-    },
-    {
-        id: "clinical-case-series",
-        title: "Pragmatic Real-World Report",
-        description: "Highlights practical utility, symptom alleviation, and treatment sequencing for HCPs.",
-        icon: GraduationCap,
-        color: "violet-600" as const,
-        tags: ["HCP", "Outcomes"]
     }
 ];
 

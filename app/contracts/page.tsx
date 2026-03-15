@@ -1,59 +1,59 @@
 "use client"
 
 import { useState } from "react"
-import { Link as LinkIcon, ShieldAlert, FileJson2, Activity, UserX, Key, FileDigit, Trash2 } from "lucide-react"
+import { Link as LinkIcon, ShieldAlert, FileJson2, Activity, UserX, Key, FileDigit, Trash2, ShieldCheck, Filter, Download, X, Plus } from "lucide-react"
 import { ContractGrid } from "@/components/domain/operations/contract-grid"
 import { RightToBeForgottenQueue } from "@/components/domain/operations/rtbf-queue"
 import { AccessProvisioning } from "@/components/domain/operations/access-provisioning"
 import { ImmutableAuditLog } from "@/components/domain/operations/immutable-audit-log"
 import { cn } from "@/lib/utils"
+import { PageHeader } from "@/components/ui/page-header"
+import { useToast } from "@/components/ui/toast"
 
 export default function ContractsPage() {
     const [activeTab, setActiveTab] = useState<"contracts" | "rtbf" | "access" | "audit">("contracts")
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] p-8">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-6">
-                <div>
-                    <h1 className="text-3xl font-heading font-black tracking-tight flex items-center gap-3 text-slate-900 dark:text-slate-100">
-                        <LinkIcon className="h-8 w-8 text-indigo-500" />
-                        Contract, Compliance & Access Gateway
-                    </h1>
-                    <p className="text-slate-500 dark:text-slate-400 dark:text-slate-500 mt-2 font-medium">Monitor active data agreements, privacy queue (RTBF), provision access, and audit logs.</p>
-                </div>
-
-                {/* Rollup Metrics */}
+            <PageHeader
+                title="Data"
+                secondaryTitle="Contract"
+                description="Immutable governance agreements, privacy enforcement, and clinical access control."
+                badge="SLA: 99.9%"
+                badgeVariant="emerald"
+                icon={Activity}
+                size="compact"
+            >
                 <div className="flex gap-4">
-                    <div className="bg-indigo-50 border border-indigo-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600 dark:text-indigo-400">
-                            <Activity className="h-5 w-5" />
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                        <div className="p-2 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform border border-indigo-500/20">
+                            <Activity className="h-4 w-4" />
                         </div>
                         <div>
-                            <div className="text-2xl font-black text-indigo-950 font-mono leading-none">148</div>
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600/80 mt-1">Active Contracts</div>
+                            <div className="text-xl font-black text-foreground font-mono leading-none">148</div>
+                            <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Active</div>
                         </div>
                     </div>
-                    <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-rose-100 rounded-lg text-rose-600 dark:text-rose-400">
-                            <ShieldAlert className="h-5 w-5" />
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                        <div className="p-2 bg-rose-500/10 rounded-lg text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform border border-rose-500/20">
+                            <ShieldAlert className="h-4 w-4" />
                         </div>
                         <div>
-                            <div className="text-2xl font-black text-rose-950 font-mono leading-none">2</div>
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600/80 mt-1">SLA Breaches</div>
+                            <div className="text-xl font-black text-foreground font-mono leading-none">2</div>
+                            <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Breaches</div>
                         </div>
                     </div>
-                    <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4">
-                        <div className="p-2 bg-amber-100 rounded-lg text-amber-600 dark:text-amber-400">
-                            <Trash2 className="h-5 w-5" />
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                        <div className="p-2 bg-amber-500/10 rounded-lg text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform border border-amber-500/20">
+                            <Trash2 className="h-4 w-4" />
                         </div>
                         <div>
-                            <div className="text-2xl font-black text-amber-950 font-mono leading-none">1</div>
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600/80 mt-1">Pending RTBF</div>
+                            <div className="text-xl font-black text-foreground font-mono leading-none">1</div>
+                            <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">RTBF</div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Tab Navigation */}
             <div className="flex items-center gap-2 mb-4 border-b border-border pb-px" role="tablist">
@@ -62,7 +62,12 @@ export default function ContractsPage() {
                     aria-label="Active Contracts"
                     aria-selected={activeTab === "contracts"}
                     onClick={() => setActiveTab("contracts")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "contracts" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
+                    className={cn(
+                        "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
+                        activeTab === "contracts"
+                            ? "border-primary text-primary"
+                            : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
+                    )}
                 >
                     <LinkIcon className="h-4 w-4" />
                     Active Contracts
@@ -72,7 +77,12 @@ export default function ContractsPage() {
                     aria-label="Right to be Forgotten"
                     aria-selected={activeTab === "rtbf"}
                     onClick={() => setActiveTab("rtbf")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "rtbf" ? "border-rose-500 text-rose-600 dark:text-rose-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
+                    className={cn(
+                        "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
+                        activeTab === "rtbf"
+                            ? "border-rose-500 text-rose-500"
+                            : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
+                    )}
                 >
                     <UserX className="h-4 w-4" />
                     Right to be Forgotten
@@ -82,7 +92,12 @@ export default function ContractsPage() {
                     aria-label="Access Provisioning"
                     aria-selected={activeTab === "access"}
                     onClick={() => setActiveTab("access")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "access" ? "border-amber-500 text-amber-600 dark:text-amber-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
+                    className={cn(
+                        "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
+                        activeTab === "access"
+                            ? "border-amber-500 text-amber-500"
+                            : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
+                    )}
                 >
                     <Key className="h-4 w-4" />
                     Access Provisioning
@@ -92,7 +107,12 @@ export default function ContractsPage() {
                     aria-label="Immutable Audit Log"
                     aria-selected={activeTab === "audit"}
                     onClick={() => setActiveTab("audit")}
-                    className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "audit" ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
+                    className={cn(
+                        "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
+                        activeTab === "audit"
+                            ? "border-emerald-500 text-emerald-500"
+                            : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
+                    )}
                 >
                     <FileDigit className="h-4 w-4" />
                     Immutable Audit Log
@@ -100,7 +120,7 @@ export default function ContractsPage() {
             </div>
 
             {/* Main Workspace (Views) */}
-            <div className="flex-1 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm rounded-2xl relative">
+            <div className="flex-1 overflow-hidden bg-card/70 backdrop-blur-xl border border-border/50 shadow-premium rounded-2xl relative">
                 {activeTab === "contracts" && <ContractGrid />}
                 {activeTab === "rtbf" && <RightToBeForgottenQueue />}
                 {activeTab === "access" && <AccessProvisioning />}

@@ -4,16 +4,19 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { BookOpen } from "lucide-react"
 
 // UI Components
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { StakeholderPortal } from "@/components/domain/evidence-center"
+import { PageHeader } from "@/components/ui/page-header"
 import { TemplateGallery } from "@/components/domain/evidence-center/study-templates"
 import { GapHub } from "@/components/domain/evidence-center/gap-hub"
 import { CausalInferenceEngine } from "@/components/domain/evidence-center/causal-inference-engine"
 import { PopulationStudyWorkflow } from "@/components/domain/evidence-center/population-study-workflow"
 import { LogicTerminal } from "@/components/domain/evidence-center/logic-terminal"
 import { ReportingHub } from "@/components/domain/evidence-center/reporting-hub"
+import { GovernanceCenter } from "@/components/domain/evidence-center/governance-center"
 
 // Refactored Components
 import { EvidenceSidebar, TabId } from "@/components/domain/evidence-center/evidence-sidebar"
@@ -61,11 +64,27 @@ export default function EvidenceCenterPage() {
     // Performance: Statistical analysis
     const statsResult = calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21])
 
-    const handleReconcile = () => {
-        const bundle = generateAnalyticLogic("EVD-001", "Daratumumab Comparative Effectiveness")
-        setActiveLogicBundle(bundle)
+    const handleReconcile = async () => {
         setIsLogicTerminalOpen(true)
+        try {
+            const res = await fetch('/api/evidence/analytics/logic', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    studyId: "EVD-001", 
+                    studyName: "Daratumumab Comparative Effectiveness",
+                    method: "iptw"
+                })
+            })
+            const data = await res.json()
+            if (data.primary) {
+                setActiveLogicBundle(data)
+            }
+        } catch (error) {
+            console.error("Failed to generate analytic logic", error)
+        }
     }
+
 
     return (
         <div className="flex h-full bg-background overflow-hidden text-foreground font-sans">
@@ -165,22 +184,16 @@ export default function EvidenceCenterPage() {
                                     className="space-y-6"
                                 >
                                     <section className="space-y-6">
-                                        <div className="space-y-4">
-                                            <div className="flex items-center gap-2">
-                                                <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
-                                                    stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
-                                                        stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
-                                                            stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
-                                                                "bg-muted text-muted-foreground border border-border"
-                                                )}>
-                                                    {config.objectiveTitle}
-                                                </div>
-                                            </div>
-                                            <h2 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
-                                                Protocol <span className="text-muted-foreground/40 font-medium">Library</span>
-                                            </h2>
-                                            <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">Standardized protocol templates and statistical analysis plan frameworks aligned with global regulatory standards.</p>
-                                        </div>
+                                        <PageHeader
+                                            title="Protocol"
+                                            secondaryTitle="Templates"
+                                            description="Standardized protocol templates and statistical analysis plan frameworks aligned with global regulatory standards."
+                                            badge={config.objectiveTitle}
+                                            badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
+                                            icon={BookOpen}
+                                            className="pb-0"
+                                            size="compact"
+                                        />
                                         <div className="flex items-center justify-between pt-4">
                                             <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 italic">Statistical Analysis Plans (SAP)</h3>
                                         </div>
@@ -204,11 +217,36 @@ export default function EvidenceCenterPage() {
                             {activeTab === "causal" && (
                                 <motion.div key="causal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
                                     <CausalInferenceEngine 
-                                        onGenerateReport={() => {
-                                            const draft = generateCSRDraft("EVD-001", "Daratumumab Comparative Effectiveness", { hr: 0.72, pValue: "< 0.001" })
-                                            setCsrDraft(draft)
-                                            setActiveTab("reporting")
+                                        onGenerateReport={async () => {
+                                            try {
+                                                const res = await fetch('/api/evidence/reporting/csr', {
+                                                    method: 'POST',
+                                                    headers: { 'Content-Type': 'application/json' },
+                                                    body: JSON.stringify({ 
+                                                        studyId: "EVD-001", 
+                                                        studyTitle: "Daratumumab Comparative Effectiveness",
+                                                        analysisSummary: "HR 0.72, p < 0.001, balanced cohorts via IPTW."
+                                                    })
+                                                })
+                                                const draft = await res.json()
+                                                if (draft.sections) {
+                                                    setCsrDraft(draft)
+                                                    setActiveTab("reporting")
+                                                }
+                                            } catch (error) {
+                                                console.error("Failed to generate CSR", error)
+                                            }
                                         }} 
+                                        stakeholderMode={stakeholderMode}
+                                        config={config}
+                                    />
+
+                                </motion.div>
+                            )}
+
+                            {activeTab === "governance" && (
+                                <motion.div key="governance" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
+                                    <GovernanceCenter 
                                         stakeholderMode={stakeholderMode}
                                         config={config}
                                     />

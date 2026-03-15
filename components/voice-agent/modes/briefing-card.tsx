@@ -31,13 +31,27 @@ const AGENT_ICON: Record<string, React.ElementType> = {
     semantic: Layers,
 }
 
-export function BriefingCardComponent({ card, index }: { card: any; index: number }) {
+import { type JarvisCard } from "@/lib/agents/jarvis-schema"
+
+const COLOR_MAP: Record<string, { bg: string; border: string; text: string; darkText: string }> = {
+    red: { bg: "bg-red-500/10", border: "border-red-500/20", text: "text-red-600", darkText: "dark:text-red-400" },
+    amber: { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-600", darkText: "dark:text-amber-400" },
+    blue: { bg: "bg-blue-500/10", border: "border-blue-500/20", text: "text-blue-600", darkText: "dark:text-blue-400" },
+    purple: { bg: "bg-purple-500/10", border: "border-purple-500/20", text: "text-purple-600", darkText: "dark:text-purple-400" },
+    rose: { bg: "bg-rose-500/10", border: "border-rose-500/20", text: "text-rose-600", darkText: "dark:text-rose-400" },
+    teal: { bg: "bg-teal-500/10", border: "border-teal-500/20", text: "text-teal-600", darkText: "dark:text-teal-400" },
+    emerald: { bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-600", darkText: "dark:text-emerald-400" },
+    slate: { bg: "bg-slate-500/10", border: "border-slate-500/20", text: "text-slate-600", darkText: "dark:text-slate-400" },
+}
+
+export function BriefingCardComponent({ card, index }: { card: JarvisCard; index: number }) {
     const { drillIntoAgent } = useCDOTheater()
-    const type = TYPE_CONFIG[card.type as BriefingCard["type"]] || TYPE_CONFIG.insight
-    const priorityBadge = PRIORITY_BADGE[card.priority as BriefingCard["priority"]] || PRIORITY_BADGE.medium
+    const type = TYPE_CONFIG[card.type] || TYPE_CONFIG.insight
+    const priorityBadge = PRIORITY_BADGE[card.priority] || PRIORITY_BADGE.medium
     const agent = PLATFORM_AGENTS.find(a => a.id === card.agentId)
-    const AgentIcon = AGENT_ICON[card.agentId] || Activity
-    const TypeIcon = type.icon
+    const AgentIcon = (AGENT_ICON[card.agentId] || Activity) as any
+    const TypeIcon = (type.icon || Activity) as any
+    const colorClasses = COLOR_MAP[type.color] || COLOR_MAP.slate
 
     return (
         <motion.div
@@ -59,12 +73,12 @@ export function BriefingCardComponent({ card, index }: { card: any; index: numbe
                     </span>
                 </div>
             )}
-
+ 
             {/* Header: Type badge + Priority + Source Agent */}
             <div className="flex items-center gap-2 mb-4 flex-wrap">
                 <div className={cn(
                     "flex items-center gap-1.5 px-3 py-1 rounded-full border text-[9px] font-black uppercase tracking-widest",
-                    `bg-${type.color}-500/10 border-${type.color}-500/20 text-${type.color}-600 dark:text-${type.color}-400`
+                    colorClasses.bg, colorClasses.border, colorClasses.text, colorClasses.darkText
                 )}>
                     <TypeIcon className="h-3 w-3" />
                     {type.label}
@@ -76,7 +90,7 @@ export function BriefingCardComponent({ card, index }: { card: any; index: numbe
                     {card.priority}
                 </div>
                 <button
-                    onClick={() => drillIntoAgent(card.agentId)}
+                    onClick={() => drillIntoAgent(card.agentId, card.data)}
                     className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-muted/30 border border-slate-200/60 dark:border-border/50 text-[8px] font-bold uppercase tracking-widest text-slate-500 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-foreground hover:bg-slate-200 dark:hover:bg-muted/50 transition-all ml-auto"
                 >
                     <AgentIcon className="h-3 w-3" />
@@ -131,12 +145,15 @@ export function BriefingCardComponent({ card, index }: { card: any; index: numbe
                     {card.timestamp || 'Just now'}
                 </span>
                 {card.actionLabel && (
-                    <button className={cn(
-                        "flex items-center gap-1.5 px-4 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all",
-                        card.priority === "critical"
-                            ? "bg-red-500 text-white shadow-[0_4px_12px_rgba(239,68,68,0.25)] hover:bg-red-600 hover:shadow-[0_8px_20px_rgba(239,68,68,0.35)]"
-                            : "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 hover:bg-teal-500/20"
-                    )}>
+                    <button 
+                        onClick={() => drillIntoAgent(card.agentId, card.data)}
+                        className={cn(
+                            "flex items-center gap-1.5 px-4 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all",
+                            card.priority === "critical"
+                                ? "bg-red-500 text-white shadow-[0_4px_12px_rgba(239,68,68,0.25)] hover:bg-red-600 hover:shadow-[0_8px_20px_rgba(239,68,68,0.35)]"
+                                : "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 hover:bg-teal-500/20"
+                        )}
+                    >
                         {card.actionLabel}
                         <ChevronRight className="h-3.5 w-3.5" />
                     </button>

@@ -74,26 +74,26 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                 <div className="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
                     <Sparkles className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-2xl font-bold font-heading">Generate a Synthetic Twin</h3>
-                <p className="text-muted-foreground mt-2 max-w-lg mb-8">
-                    Waiting on legal or compliance approval? The <strong>Autonomous Broker</strong> can generate a 100% privacy-safe, statistically identical synthetic dataset so you can start writing your analytics code immediately.
+                <h3 className="text-2xl font-bold tracking-tight">Generate a Synthetic Twin</h3>
+                <p className="text-sm text-muted-foreground mt-2 max-w-lg mb-8 leading-relaxed">
+                    Waiting on legal or compliance approval? The <strong className="text-foreground font-bold">Autonomous Broker</strong> can generate a 100% privacy-safe, statistically identical synthetic dataset so you can start writing your analytics code immediately.
                 </p>
 
                 <div className="grid grid-cols-3 gap-8 mb-8 text-sm">
                     <div className="flex flex-col items-center gap-2">
                         <ShieldCheck className="h-5 w-5 text-emerald-500" />
-                        <span className="font-medium">Zero Re-Identification Risk</span>
-                        <span className="text-xs text-muted-foreground">Safe for local exploration</span>
+                        <span className="font-semibold">Zero Re-Identification Risk</span>
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/60">Safe for local exploration</span>
                     </div>
                     <div className="flex flex-col items-center gap-2">
                         <Database className="h-5 w-5 text-blue-500" />
-                        <span className="font-medium">{">95%"} Statistical Fidelity</span>
-                        <span className="text-xs text-muted-foreground">Identical schema & distributions</span>
+                        <span className="font-semibold">{">95%"} Statistical Fidelity</span>
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/60">Identical schema & distributions</span>
                     </div>
                     <div className="flex flex-col items-center gap-2">
                         <Bot className="h-5 w-5 text-amber-500" />
-                        <span className="font-medium">Instant Generation</span>
-                        <span className="text-xs text-muted-foreground">Ready in seconds, not weeks</span>
+                        <span className="font-semibold">Instant Generation</span>
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/60">Ready in seconds, not weeks</span>
                     </div>
                 </div>
 
@@ -109,8 +109,8 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
         return (
             <div className="flex flex-col items-center justify-center p-20 text-center bg-card border border-border rounded-xl shadow-sm">
                 <Loader2 className="h-12 w-12 text-primary animate-spin mb-6" />
-                <h3 className="text-xl font-bold font-heading mb-2">Synthesizing Dataset…</h3>
-                <p className="text-sm text-muted-foreground max-w-sm mb-6 h-5">{statusText}</p>
+                <h3 className="text-xl font-bold tracking-tight mb-2">Synthesizing Dataset…</h3>
+                <p className="text-sm text-muted-foreground max-w-sm mb-6 h-5 font-medium">{statusText}</p>
                 <div className="w-full max-w-md">
                     <Progress value={progress} className="h-2" />
                     <div className="flex justify-between text-xs text-muted-foreground mt-2 font-mono">
@@ -130,10 +130,10 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between">
                     <div>
-                        <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-1">Overall Fidelity</h4>
+                        <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Overall Fidelity</h4>
                         <div className="flex items-end gap-2">
                             <span className="text-4xl font-bold tracking-tight text-blue-600 dark:text-blue-400">{MOCK_SYNTHETIC_DATA.fidelityScore}%</span>
-                            <span className="text-sm text-muted-foreground pb-1">distribution match</span>
+                            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider pb-1">match</span>
                         </div>
                     </div>
                     <Progress value={MOCK_SYNTHETIC_DATA.fidelityScore} className="h-1.5 mt-4" />
@@ -141,22 +141,22 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
 
                 <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between">
                     <div>
-                        <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-1">Privacy Safety</h4>
+                        <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Privacy Safety</h4>
                         <div className="flex items-end gap-2">
                             <span className="text-4xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">{MOCK_SYNTHETIC_DATA.privacyScore}%</span>
-                            <span className="text-sm text-muted-foreground pb-1">k-anonymity score</span>
+                            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider pb-1">k-anon</span>
                         </div>
                     </div>
                     <Progress value={MOCK_SYNTHETIC_DATA.privacyScore} className="h-1.5 mt-4" />
                 </div>
 
                 <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex flex-col justify-center items-center text-center gap-3">
-                    <Badge variant="outline" className="border-blue-500 text-blue-600 bg-blue-50 gap-1 px-3 py-1">
-                        <Sparkles className="h-3.5 w-3.5" />
+                    <Badge variant="outline" className="border-blue-500/20 text-blue-600 bg-blue-50/50 gap-1 px-3 py-1 font-bold text-[10px] uppercase tracking-wider">
+                        <Sparkles className="h-3 w-3" />
                         Safe Preview Active
                     </Badge>
-                    <p className="text-xs text-muted-foreground">
-                        You are querying a lightweight, synthetic version of the data. Your queries will transparently switch to the production table once your DUA is signed.
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        You are querying a lightweight, synthetic version of the data. Queries will transparently switch to production once DUA is signed.
                     </p>
                 </div>
             </div>

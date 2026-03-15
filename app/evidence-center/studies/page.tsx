@@ -10,14 +10,15 @@ import {
     CheckCircle2,
     AlertCircle,
     Users,
-    ArrowUpDown
+    ArrowUpDown,
+    LayoutDashboard
 } from "lucide-react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useToast } from "@/components/ui/toast"
-import { getSavedWorkflowStudies, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
+import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
 import {
     Table,
     TableBody,
@@ -263,7 +264,11 @@ export default function StudiesPage() {
     const [sortDirection, setSortDirection] = useState<SortDirection>("desc")
 
     useEffect(() => {
-        setWorkflowStudies(getSavedWorkflowStudies().map(mapSavedWorkflowStudy))
+        const loadStudies = async () => {
+            const studies = await fetchSavedWorkflowStudiesAsync()
+            setWorkflowStudies(studies.map(mapSavedWorkflowStudy))
+        }
+        loadStudies()
     }, [])
 
     useEffect(() => {
@@ -334,6 +339,8 @@ export default function StudiesPage() {
                 <PageHeader
                     title="Studies"
                     description="Manage your RWE study protocols and analyses"
+                    icon={LayoutDashboard}
+                    size="compact"
                 >
                     <Link href="/evidence-center/studies/new">
                         <Button className="gap-2">

@@ -1,14 +1,20 @@
+"use client"
+
 import { PartnershipHub } from "@/components/domain/management/partnership-hub"
+import { PageHeader } from "@/components/ui/page-header"
+import { Handshake } from "lucide-react"
 
 export default function PartnershipPage() {
     return (
         <div className="flex-1 overflow-auto p-8">
-            <div className="mb-8 flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-heading font-bold tracking-tight">Data Partnership Hub</h1>
-                    <p className="text-muted-foreground text-sm font-mono uppercase tracking-widest text-[10px]">Strategic Vendor &amp; Partnership Management</p>
-                </div>
-            </div>
+            <PageHeader
+                title="Partnership"
+                secondaryTitle="Hub"
+                description="Strategic Data Vendor & Institutional Partnership Management / Alliance performance and data-sharing orchestration."
+                badge="Strategic Alliances"
+                badgeVariant="amber"
+                icon={Handshake}
+            />
 
             <PartnershipHub />
         </div>

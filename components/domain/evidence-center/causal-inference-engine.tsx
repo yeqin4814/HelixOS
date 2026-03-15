@@ -2,6 +2,7 @@ import React from 'react';
 import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { StakeholderType } from "@/lib/evidence-center/types";
@@ -62,50 +63,48 @@ export function CausalInferenceEngine({
     const attrition = analysisResult ? Math.round((1 - analysisResult.n_final / analysisResult.n_initial) * 100) : 12;
 
     return (
-        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12">
-            <div className="flex justify-between items-start gap-3 max-w-full">
-                <div className="flex flex-col gap-3 max-w-3xl">
-                    <div className="flex items-center gap-2">
-                        <div className={cn("px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
-                            stakeholderMode === 'regulator' ? "bg-indigo-100 text-indigo-700 border border-indigo-200" :
-                                stakeholderMode === 'payer' ? "bg-emerald-100 text-emerald-700 border border-emerald-200" :
-                                    stakeholderMode === 'hcp' ? "bg-violet-100 text-violet-700 border border-violet-200" :
-                                        "bg-muted text-muted-foreground border border-border"
-                        )}>
-                            {config.objectiveTitle}
-                        </div>
-                    </div>
-                    <h2 className="text-3xl font-black text-foreground tracking-tighter leading-none">
-                        Causal Inference <span className="text-muted-foreground/40">Engine</span>
-                    </h2>
-                    <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">
-                        Generating Grade-A evidence through Target Trial Emulation (TTE). Leveraging Doubly Robust Estimators to adjust for baseline confounding and selection bias.
-                    </p>
-                </div>
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12">
+            <PageHeader
+                title="Inference"
+                secondaryTitle="Engine"
+                description={stakeholderMode === 'regulator'
+                     ? "Generate Grade-A evidence through Target Trial Emulation (TTE) with automated bias monitoring and adjusted hazard ratios."
+                     : stakeholderMode === 'payer'
+                        ? "Execute comparative effectiveness analysis using G-computation to support value-based pricing and coverage."
+                        : "Advanced causal discovery and effect estimation leveraging robust estimators to eliminate baseline confounding."
+                }
+                badge={config.objectiveTitle}
+                badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
+                icon={Binary}
+                className="pb-0"
+                size="compact"
+            >
                 <Button
                     onClick={handleRunAnalysis}
                     disabled={isRunning}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-widest px-8 rounded-2xl h-12 shadow-xl shadow-emerald-500/20 transition-all active:scale-95"
+                    size="sm"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all active:scale-95 h-9 px-4 text-[10px] uppercase tracking-widest"
                 >
+                    {isRunning ? <Sparkles className="h-3 w-3 mr-2 animate-pulse" /> : <Activity className="h-3 w-3 mr-2" />}
                     {isRunning ? "Executing TTE..." : "Run Functional Emulation"}
                 </Button>
-            </div>
+            </PageHeader>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
                 <div className="lg:col-span-3 space-y-4">
                     {/* Hazard Ratio Plot UI - Forest Plot Style */}
-                    <div className="p-4 rounded-xl glass border border-white/40 shadow-2xl relative overflow-hidden group">
+                    <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
                         <div className="flex justify-between items-start mb-6">
                             <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-1">Treatment Effect (Overall Survival)</h3>
-                                <p className="text-xs font-bold text-foreground">Adjusted Hazard Ratio: GLP-1 vs. SGLT2i</p>
+                                <h3 className="text-xs font-bold text-muted-foreground mb-1">Treatment Effect (Overall Survival)</h3>
+                                <p className="text-sm font-semibold text-foreground">Adjusted Hazard Ratio: GLP-1 vs. SGLT2i</p>
                             </div>
                             <div className="flex flex-col items-end gap-2">
-                                <div className="flex items-center gap-2 px-3 py-1 bg-emerald-500/10 rounded-full border border-emerald-500/20">
+                                <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
                                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Doubly Robust (PSM + IPTW)</span>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider">Doubly Robust (PSM + IPTW)</span>
                                 </div>
-                                <span className="text-[9px] font-mono text-muted-foreground opacity-60 uppercase">Model: Cox-PH Survival v.2.4</span>
+                                <span className="text-[10px] font-mono text-muted-foreground/60 uppercase">Model: Cox-PH Survival v.2.4</span>
                             </div>
                         </div>
 
@@ -149,60 +148,60 @@ export function CausalInferenceEngine({
                             </div>
                         </div>
 
-                        <div className="mt-10 grid grid-cols-3 gap-6 py-6 px-4 rounded-2xl bg-white/40 border border-white/40 shadow-inner">
+                        <div className="mt-8 grid grid-cols-3 gap-6 py-6 px-6 rounded-xl bg-muted/30 border border-border">
                             <div className="text-center space-y-1">
-                                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">Hazard Ratio</div>
-                                <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">{hr}</div>
-                                <div className="text-[9px] font-bold text-emerald-500/80 uppercase tracking-tighter leading-none">{hr < 0.8 ? 'Significant Effect' : 'Modest Effect'}</div>
+                                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Hazard Ratio</div>
+                                <div className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{hr}</div>
+                                <div className="text-[10px] font-bold text-emerald-600 uppercase">{hr < 0.8 ? 'Significant' : 'Modest'}</div>
                             </div>
-                            <div className="text-center space-y-1 border-x border-border/40 px-4">
-                                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">95% Conf. Interval</div>
-                                <div className="text-3xl font-black text-foreground tracking-tighter tabular-nums">{analysisResult?.confInterval ? `${analysisResult.confInterval[0]} – ${analysisResult.confInterval[1]}` : '0.65 – 0.81'}</div>
-                                <div className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tighter leading-none">Adjusted Range</div>
+                            <div className="text-center space-y-1 border-x border-border px-4">
+                                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">95% Conf. Interval</div>
+                                <div className="text-2xl font-bold text-foreground tracking-tight tabular-nums">{analysisResult?.confInterval ? `${analysisResult.confInterval[0]} – ${analysisResult.confInterval[1]}` : '0.65 – 0.81'}</div>
+                                <div className="text-[10px] font-bold text-muted-foreground/60 uppercase">Adjusted Range</div>
                             </div>
                             <div className="text-center space-y-1">
-                                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none">P-Value</div>
-                                <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">{pValue}</div>
-                                <div className="text-[9px] font-bold text-indigo-500 uppercase tracking-tighter italic leading-none">High Certainty</div>
+                                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">P-Value</div>
+                                <div className="text-3xl font-bold text-foreground tracking-tight tabular-nums">{pValue}</div>
+                                <div className="text-[10px] font-bold text-indigo-600 uppercase">High Certainty</div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="p-6 rounded-3xl bg-card border border-border/50 shadow-sm relative overflow-hidden group">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Binary className="h-12 w-12 text-emerald-500" />
                             </div>
-                            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-4">Cohort Balance Quality</div>
+                            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">Cohort Balance Quality</div>
                             <div className="flex items-baseline gap-2">
-                                <div className="text-5xl font-black text-foreground tracking-tighter tabular-nums">0.984</div>
-                                <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">Optimal</span>
+                                <div className="text-4xl font-bold text-foreground tracking-tight tabular-nums">0.984</div>
+                                <span className="text-xs font-bold text-emerald-600 uppercase">Optimal</span>
                             </div>
-                            <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 font-medium opacity-80">Post-PSM/IPTW weights indicate excellent covariate overlap. Propensity score density shows &gt;90% common support.</p>
+                            <p className="text-xs text-muted-foreground leading-relaxed mt-4 font-medium">Post-PSM/IPTW weights indicate excellent covariate overlap. Common support &gt;90%.</p>
                         </div>
-                        <div className="p-6 rounded-3xl bg-card border border-border/50 shadow-sm relative overflow-hidden group">
+                        <div className="p-6 rounded-xl bg-card border border-border shadow-sm relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Users className="h-12 w-12 text-indigo-500" />
                             </div>
-                            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-4">Attrition & Censoring</div>
+                            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">Attrition & Censoring</div>
                             <div className="flex items-baseline gap-3">
-                                <div className="text-5xl font-black text-foreground tracking-tighter tabular-nums">{nFinal.toLocaleString()}</div>
+                                <div className="text-4xl font-bold text-foreground tracking-tight tabular-nums">{nFinal.toLocaleString()}</div>
                                 <div className="flex flex-col">
-                                    <span className={cn("text-xs font-bold", attrition > 20 ? "text-red-500" : "text-emerald-500")}>{attrition}% loss</span>
-                                    <span className="text-[8px] font-black text-muted-foreground uppercase tracking-tighter">Threshold &lt; 20%</span>
+                                    <span className={cn("text-[10px] font-bold", attrition > 20 ? "text-red-500" : "text-emerald-500")}>{attrition}% loss</span>
+                                    <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-tighter">Threshold &lt; 20%</span>
                                 </div>
                             </div>
-                            <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 font-medium opacity-80">{attrition > 20 ? 'Warning: High attrition may introduce bias.' : 'Excluded due to lack of overlap or missing baseline covariates. Impact on external validity marked as LOW.'}</p>
+                            <p className="text-xs text-muted-foreground leading-relaxed mt-4 font-medium">{attrition > 20 ? 'Warning: High attrition may introduce bias.' : 'Excluded due to lack of overlap. Impact on external validity marked as LOW.'}</p>
                         </div>
                     </div>
                 </div>
 
                 <div className="space-y-6">
                     {/* SMD Matrix Sidebar */}
-                    <div className="p-6 rounded-3xl border border-border/50 bg-card shadow-sm space-y-4">
+                    <div className="p-6 rounded-xl border border-border bg-card shadow-sm space-y-4">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Covariate Balance</h3>
-                            <Badge className="bg-emerald-500/10 text-emerald-600 border-none text-[9px] font-black uppercase tracking-widest">Compliant</Badge>
+                            <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Covariate Balance</h3>
+                            <Badge className="bg-emerald-50 text-emerald-700 border-none text-[10px] font-bold">Compliant</Badge>
                         </div>
                         <div className="space-y-4">
                             {['Age / Demographics', 'Packs / Year', 'Baseline BMI', 'Comorbidity Score'].map((feature, i) => (
@@ -211,45 +210,45 @@ export function CausalInferenceEngine({
                                         <span className="text-foreground/70 group-hover:text-foreground transition-colors uppercase">{feature}</span>
                                         <span className="text-emerald-600 font-mono tracking-tighter">SMD &lt; 0.1</span>
                                     </div>
-                                    <div className="w-full h-1 bg-muted rounded-full overflow-hidden shadow-inner">
+                                    <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
                                         <motion.div
                                             initial={{ width: 0 }}
                                             animate={{ width: `${92 + (i * 2)}%` }}
                                             transition={{ duration: 1, delay: i * 0.1 }}
-                                            className="h-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.3)]"
+                                            className="h-full bg-emerald-500"
                                         />
                                     </div>
                                 </div>
                             ))}
                         </div>
-                        <div className="pt-4 border-t border-border/30">
-                            <p className="text-[9px] text-muted-foreground font-medium italic leading-relaxed uppercase tracking-tight">
-                                SMD Threshold set to &lt; 0.1 for regulatory grade balance verification via EASL.
+                        <div className="pt-4 border-t border-border">
+                            <p className="text-[10px] text-muted-foreground font-medium leading-relaxed">
+                                SMD Threshold &lt; 0.1 for regulatory grade balance verification.
                             </p>
                         </div>
                     </div>
 
                     {/* EASL Insight Card */}
-                    <div className="p-6 rounded-3xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-sm space-y-4 relative overflow-hidden">
+                    <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 space-y-4 relative overflow-hidden shadow-sm">
                         <div className="absolute -right-4 -top-4">
                             <Activity className="h-16 w-16 text-amber-500/10" />
                         </div>
                         <div className="flex items-center gap-3">
-                            <div className="p-1.5 bg-amber-500/20 rounded-lg">
-                                <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+                            <div className="p-1.5 bg-amber-200/50 rounded-lg">
+                                <Sparkles className="h-4 w-4 text-amber-600" />
                             </div>
-                            <h3 className="text-[10px] font-black uppercase tracking-widest text-amber-700 italic">EASL Interpretation</h3>
+                            <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">EASL Interpretation</h3>
                         </div>
-                        <p className="text-xs text-foreground/90 leading-relaxed font-bold tracking-tight">
-                            "The Hazard Ratio of {hr} indicates a {hr < 1 ? 'robust protective' : 'potential risk'} effect. After adjusting for socio-economic variables, statistical significance remains high."
+                        <p className="text-sm text-foreground/80 leading-relaxed font-medium">
+                            The Hazard Ratio of <span className="font-bold text-amber-700">{hr}</span> indicates a {hr < 1 ? 'robust protective' : 'potential risk'} effect with high statistical significance.
                         </p>
                         <div className="pt-2">
                             <Button
                                 onClick={() => onGenerateReport?.(analysisResult)}
-                                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-wider py-5 h-auto rounded-xl shadow-lg shadow-indigo-500/10 group transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center"
+                                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-5 h-auto group transition-all"
                             >
                                 <span className="truncate">Draft CSR Summary</span>
-                                <ArrowRight className="h-3.5 w-3.5 ml-2 group-hover:translate-x-1 transition-transform shrink-0" />
+                                <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
                             </Button>
                         </div>
                     </div>

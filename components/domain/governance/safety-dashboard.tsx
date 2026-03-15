@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { Shield, ShieldAlert, ShieldCheck, History, RotateCcw, Ban, Sparkles, Activity } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
+import { PageHeader } from "@/components/ui/page-header"
 import { useToast } from "@/components/ui/toast"
 import { getAuditTrailAction, vetoAction, revertAction } from "@/lib/actions/governance-actions"
 
@@ -59,41 +60,28 @@ export function SafetyDashboard() {
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-            {/* Shield Status Header */}
-            <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-primary/5 p-8 shadow-2xl">
-                <div className="absolute top-0 right-0 p-12 opacity-10">
-                    <Shield className="h-64 w-64 text-primary" />
-                </div>
-
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="space-y-2">
-                        <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
-                                <ShieldCheck className="h-6 w-6 text-primary" />
-                            </div>
-                            <h1 className="text-3xl font-heading font-bold tracking-tight">Helix Shield</h1>
-                        </div>
-                        <p className="text-muted-foreground text-sm max-w-lg">
-                            Active Governance Layer for semi-autonomous agentic operations.
-                            Monitoring HIPAA compliance, spend limits, and clinical integrity in real-time.
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="rounded-2xl glass p-4 border border-white/10 shadow-sm">
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Enforcement</p>
-                            <div className="flex items-end gap-2 px-1">
-                                <span className="text-2xl font-bold text-emerald-500">Active</span>
-                                <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse mb-2" />
-                            </div>
-                        </div>
-                        <div className="rounded-2xl glass p-4 border border-white/10 shadow-sm">
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Sensitivity</p>
-                            <span className="text-2xl font-bold px-1 text-primary">High</span>
+            <PageHeader
+                title="Helix"
+                secondaryTitle="Shield"
+                description="Active Governance Layer for semi-autonomous operations / Real-time HIPAA compliance and clinical integrity surveillance."
+                badge="Security Genesis"
+                badgeVariant="indigo"
+                icon={ShieldCheck}
+            >
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="rounded-xl glass p-3 border border-white/10 shadow-sm bg-background/50 backdrop-blur-sm min-w-[120px]">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Enforcement</p>
+                        <div className="flex items-end gap-2 px-1">
+                            <span className="text-xl font-bold text-emerald-500">Active</span>
+                            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse mb-1.5" />
                         </div>
                     </div>
+                    <div className="rounded-xl glass p-3 border border-white/10 shadow-sm bg-background/50 backdrop-blur-sm min-w-[120px]">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Sensitivity</p>
+                        <span className="text-xl font-bold px-1 text-primary">High</span>
+                    </div>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Main Content Grid */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">

@@ -18,7 +18,7 @@ export function useChat(initialMessages: Message[]) {
     const [history, setHistory] = useState<Message[]>(initialMessages)
     const [input, setInput] = useState("")
 
-    const send = useCallback((message: string) => {
+    const send = useCallback(async (message: string) => {
         if (!message.trim()) return
 
         // Add user message
@@ -27,17 +27,33 @@ export function useChat(initialMessages: Message[]) {
         // Clear input
         setInput("")
 
-        // Simulate AI response (TODO: Replace with actual API call)
-        setTimeout(() => {
+        try {
+            const res = await fetch('/api/evidence/orchestrate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt: message })
+            });
+            const data = await res.json();
+            
             setHistory(prev => [
                 ...prev,
                 {
                     role: "assistant",
-                    content: generatePicoResponse(message)
+                    content: data.response || "I encountered an error processing your request."
                 }
             ])
-        }, 1500)
+        } catch (error) {
+            console.error("Chat orchestration failed", error);
+            setHistory(prev => [
+                ...prev,
+                {
+                    role: "assistant",
+                    content: "I'm sorry, I'm having trouble connecting to the orchestration engine right now."
+                }
+            ])
+        }
     }, [])
+
 
     return {
         history,

@@ -92,7 +92,8 @@ export default function HomePage() {
     if (isAdmin || isOperationsLead || isCDO) return null
 
     return (
-        <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-10 max-w-full mx-auto">
+        <div className="max-w-full mx-auto">
+
             <motion.div
                 variants={container}
                 initial="hidden"
@@ -101,8 +102,12 @@ export default function HomePage() {
             >
                 {/* Header Section */}
                 <PageHeader
-                    title="My Home / Dashboard"
-                    description="Welcome back. Access your datasets, monitor your evidence generation, and manage your data contracts."
+                    title="Helix OS"
+                    secondaryTitle="Home"
+                    description="AI-native data platform for clinical evidence generation and real-world results."
+                    badge="Business Access"
+                    badgeVariant="indigo"
+                    icon={Home}
                 >
                     <div className="flex items-center gap-3">
                         <div className="glass px-4 py-2 rounded-xl flex items-center gap-3 border border-border/50">

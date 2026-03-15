@@ -90,6 +90,7 @@ export interface OperationalAuditLog {
     decisions: string[];
     timing: number; // ms
     auditTrail: string; // Immutable log hash/ID
+    timestamp: Date;
 }
 // --- 5. Metadata Blueprint (Agentic Data Objects) ---
 

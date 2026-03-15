@@ -11,7 +11,6 @@ import {
     Clock,
     Code2,
     Filter,
-    Search,
     Bot
 } from "lucide-react"
 import { PersonaGuard } from "@/components/shell/persona-guard"
@@ -46,18 +45,6 @@ function PolicyLayoutContent({ children }: { children: React.ReactNode }) {
         pathname.startsWith("/policies/agents")
 
 
-    const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        const formData = new FormData(e.currentTarget)
-        const query = formData.get("search") as string
-        const params = new URLSearchParams(searchParams.toString())
-        if (query) {
-            params.set("q", query)
-        } else {
-            params.delete("q")
-        }
-        router.push(`${pathname}?${params.toString()}`)
-    }
 
     const setCategory = (category: string) => {
         const params = new URLSearchParams(searchParams.toString())
@@ -144,26 +131,6 @@ function PolicyLayoutContent({ children }: { children: React.ReactNode }) {
 
                 {/* Main Content Area */}
                 <main className="flex-1 flex flex-col overflow-hidden min-w-0">
-                    <header className="h-16 border-b border-border px-8 flex items-center justify-between bg-card/30 backdrop-blur-md shrink-0">
-                        <div className="flex items-center gap-4">
-                            <h1 className="text-3xl font-bold tracking-tight text-foreground">
-                                Policy Center
-                            </h1>
-                        </div>
-                        <div className="flex items-center gap-3">
-                            <form onSubmit={handleSearch} className="relative group">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                                <input
-                                    name="search"
-                                    type="text"
-                                    autoComplete="off"
-                                    defaultValue={searchParams.get("q") || ""}
-                                    placeholder="Search library…"
-                                    className="h-9 w-64 pl-9 pr-4 rounded-full border border-border bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-inner"
-                                />
-                            </form>
-                        </div>
-                    </header>
                     <div className="flex-1 overflow-y-auto custom-scrollbar">
                         {children}
                     </div>

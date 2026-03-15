@@ -27,6 +27,7 @@ const AGENT_ICON_MAP: Record<string, React.ElementType> = {
     brokerage: Store,
     access: Lock,
     semantic: Layers,
+    team: Users,
 }
 
 // Mock sub-agent status data
@@ -73,6 +74,11 @@ const MOCK_SUB_STATUS: Record<string, { name: string; status: "active" | "idle" 
         { name: "Retrieval", status: "active", lastAction: "Semantic-transactional join", tasks: 6 },
         { name: "Compliance", status: "active", lastAction: "CDISC mapping check", tasks: 1 },
     ],
+    team: [
+        { name: "Decomposer", status: "active", lastAction: "Planning multi-agent DAG", tasks: 2 },
+        { name: "Delegator", status: "active", lastAction: "Syncing Quality & Policy", tasks: 1 },
+        { name: "Synthesizer", status: "idle", lastAction: "Waiting for task completion", tasks: 0 },
+    ],
 }
 
 const STATUS_INDICATOR = {
@@ -84,7 +90,7 @@ const STATUS_INDICATOR = {
 /** Agent Card for the roster view */
 function AgentRosterCard({ agent, index }: { agent: PlatformAgent; index: number }) {
     const { drillIntoAgent } = useCDOTheater()
-    const Icon = AGENT_ICON_MAP[agent.id] || BrainCircuit
+    const Icon = (AGENT_ICON_MAP[agent.id] || BrainCircuit) as any
     const subs = MOCK_SUB_STATUS[agent.id] || []
     const activeCount = subs.filter(s => s.status === "active").length
     const warningCount = subs.filter(s => s.status === "warning").length
@@ -144,32 +150,93 @@ function AgentRosterCard({ agent, index }: { agent: PlatformAgent; index: number
     )
 }
 
+import { QualityDrill } from "./agent-drills/quality-drill"
+import { KPIDrill } from "./agent-drills/kpi-drill"
+import { PolicyDrill } from "./agent-drills/policy-drill"
+import { SemanticDrill } from "./agent-drills/semantic-drill"
+import { BrokerageDrill } from "./agent-drills/brokerage-drill"
+import { AccessDrill } from "./agent-drills/access-drill"
+import { TeamDrill } from "./agent-drills/team-drill"
+
 /** Detailed view when a specific agent is selected */
 function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
-    const { drillIntoAgent } = useCDOTheater()
-    const Icon = AGENT_ICON_MAP[agent.id] || BrainCircuit
+    const { drillIntoAgent, drillData } = useCDOTheater()
+    const Icon = (AGENT_ICON_MAP[agent.id] || BrainCircuit) as any
     const subs = MOCK_SUB_STATUS[agent.id] || []
 
     return (
         <div className="flex flex-col gap-6">
             {/* Back + Agent Header */}
-            <div className="flex items-center gap-4">
-                <button
-                    onClick={() => drillIntoAgent(null)}
-                    className="h-8 w-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all"
-                >
-                    <ArrowLeft className="h-4 w-4" />
-                </button>
-                <div className={cn(
-                    "h-11 w-11 rounded-xl flex items-center justify-center shadow-lg",
-                    `bg-${agent.color}-500 shadow-${agent.color}-500/30`
-                )}>
-                    <Icon className="h-5 w-5 text-white" />
+            <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                    <button
+                        onClick={() => drillIntoAgent(null)}
+                        className="h-8 w-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all"
+                    >
+                        <ArrowLeft className="h-4 w-4" />
+                    </button>
+                    <div className={cn(
+                        "h-11 w-11 rounded-xl flex items-center justify-center shadow-lg",
+                        `bg-${agent.color}-500 shadow-${agent.color}-500/30`
+                    )}>
+                        <Icon className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                        <h3 className="text-lg font-heading font-black tracking-tight text-foreground">{agent.name}</h3>
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">{agent.domain}</p>
+                    </div>
                 </div>
-                <div>
-                    <h3 className="text-lg font-heading font-black tracking-tight text-foreground">{agent.name}</h3>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">{agent.domain}</p>
+                
+                <div className="flex flex-col items-end">
+                  <span className="text-[10px] font-black tracking-widest text-emerald-500 uppercase">Synchronized</span>
+                  <span className="text-[9px] text-muted-foreground/40 font-mono italic">Last sync: 12s ago</span>
                 </div>
+            </div>
+
+            {/* Specialized Intelligence Theater */}
+            <div className="flex flex-col gap-3">
+              {agent.id === 'quality' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Observability Intelligence</h4>
+                  <QualityDrill data={drillData} />
+                </>
+              )}
+              {agent.id === 'kpi' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Performance Intelligence</h4>
+                  <KPIDrill data={drillData} />
+                </>
+              )}
+              {agent.id === 'policy' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Compliance Intelligence</h4>
+                  <PolicyDrill data={drillData} />
+                </>
+              )}
+              {agent.id === 'semantic' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Cognitive Intelligence</h4>
+                  <SemanticDrill data={drillData} />
+                </>
+              )}
+              {agent.id === 'brokerage' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Discovery Intelligence</h4>
+                  <BrokerageDrill data={drillData} />
+                </>
+              )}
+              {agent.id === 'access' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Identity Intelligence</h4>
+                  <AccessDrill data={drillData} />
+                </>
+              )}
+              {agent.id === 'team' && (
+                <>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Collaboration Intelligence</h4>
+                  <TeamDrill data={drillData} />
+                </>
+              )}
             </div>
 
             {/* Sub-Agent Status Grid */}

@@ -72,8 +72,11 @@ export default function CommandCenterLayout({
             <div className="flex flex-col w-full">
                 <div className="px-6 pt-4 w-full relative z-20">
                     <PageHeader
-                        title="Governance Command Center"
-                        description="Executive overview of data governance, risk, and value."
+                        title="Governance"
+                        secondaryTitle="Command Center"
+                        description="Executive orchestration of data product health, risk distribution, and generated business value across the enterprise."
+                        badge="Enterprise Pulse"
+                        badgeVariant="default"
                         icon={LayoutDashboard}
                         className="mb-1"
                     />

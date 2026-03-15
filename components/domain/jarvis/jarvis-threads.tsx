@@ -58,18 +58,18 @@ export function JarvisThreads() {
             {/* Header */}
             <header className="p-6 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-2xl bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30">
-                        <Sparkles className="h-6 w-6 text-indigo-400" />
+                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                        <Sparkles className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                        <h3 className="font-black text-sm tracking-tight text-white uppercase italic">Active Thread</h3>
-                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Protocol J.A.R.V.I.S.</p>
+                        <h3 className="font-bold text-sm tracking-tight text-white">Active Thread</h3>
+                        <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">Protocol J.A.R.V.I.S.</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 rounded-full border border-emerald-500/20">
                         <div className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-[9px] font-black text-emerald-400 uppercase tracking-widest">SYNCED</span>
+                        <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider">SYNCED</span>
                     </div>
                 </div>
             </header>
@@ -80,20 +80,20 @@ export function JarvisThreads() {
                     {messages.map((m, i) => (
                         <div key={i} className={cn("flex gap-5", m.role === 'user' ? 'flex-row-reverse' : 'flex-row')}>
                             <div className={cn(
-                                "h-10 w-10 shrink-0 rounded-2xl flex items-center justify-center border",
+                                "h-10 w-10 shrink-0 rounded-xl flex items-center justify-center border",
                                 m.role === 'assistant'
-                                    ? "bg-indigo-500/10 border-indigo-500/30 text-indigo-400"
-                                    : "bg-white/5 border-white/10 text-slate-500"
+                                    ? "bg-primary/10 border-primary/30 text-primary"
+                                    : "bg-white/5 border-white/10 text-muted-foreground"
                             )}>
                                 {m.role === 'assistant' ? <BrainCircuit className="h-5 w-5" /> : <User className="h-5 w-5" />}
                             </div>
 
                             <div className={cn("flex flex-col gap-3 max-w-[85%]", m.role === 'user' ? 'items-end' : 'items-start')}>
                                 <div className={cn(
-                                    "rounded-2xl p-4 text-sm leading-relaxed",
+                                    "rounded-xl p-4 text-sm leading-relaxed",
                                     m.role === 'user'
-                                        ? "bg-white/5 border border-white/10 text-slate-200"
-                                        : "bg-indigo-500/5 border border-indigo-500/20 text-indigo-100 shadow-[0_0_40px_rgba(79,70,229,0.05)]"
+                                        ? "bg-white/5 border border-white/10 text-white"
+                                        : "bg-primary/5 border border-primary/20 text-indigo-50 shadow-sm"
                                 )}>
                                     <div className="whitespace-pre-wrap">{m.content}</div>
                                 </div>
@@ -101,21 +101,21 @@ export function JarvisThreads() {
                                 {/* Reasoning Trace (Floating Cards) */}
                                 {m.reasoning && (
                                     <div className="grid grid-cols-1 gap-2 w-full mt-2 animate-in fade-in slide-in-from-top-4 duration-500">
-                                        <div className="text-[9px] font-black text-slate-500 uppercase tracking-[0.2em] mb-1 px-1">Agentic Trace (EASL)</div>
+                                        <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider mb-1 px-1">Agentic Trace (EASL)</div>
                                         {m.reasoning.map((r: any, idx: number) => (
-                                            <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 group hover:border-indigo-500/50 transition-all cursor-default">
+                                            <div key={idx} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10 group hover:border-primary/50 transition-all cursor-default">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="h-6 w-6 rounded-lg bg-white/5 flex items-center justify-center text-slate-500 group-hover:text-indigo-400 transition-colors">
+                                                    <div className="h-6 w-6 rounded-md bg-white/5 flex items-center justify-center text-muted-foreground group-hover:text-primary transition-colors">
                                                         <Activity className="h-3.5 w-3.5" />
                                                     </div>
                                                     <div className="flex flex-col">
-                                                        <span className="text-[9px] font-black text-slate-400 uppercase leading-none mb-1">{r.agent}</span>
-                                                        <span className="text-[10px] font-medium text-slate-500 leading-none">{r.action}</span>
+                                                        <span className="text-[9px] font-bold text-muted-foreground uppercase leading-none mb-1">{r.agent}</span>
+                                                        <span className="text-[10px] font-medium text-muted-foreground/60 leading-none">{r.action}</span>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
                                                     <CheckCircle2 className="h-3 w-3 text-emerald-500/70" />
-                                                    <span className="text-[8px] font-black text-emerald-500/70 uppercase">OK</span>
+                                                    <span className="text-[8px] font-bold text-emerald-500/70 uppercase">OK</span>
                                                 </div>
                                             </div>
                                         ))}
@@ -126,15 +126,15 @@ export function JarvisThreads() {
                     ))}
                     {isLoading && (
                         <div className="flex gap-5">
-                            <div className="h-10 w-10 shrink-0 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 animate-pulse">
+                            <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary animate-pulse">
                                 <BrainCircuit className="h-5 w-5" />
                             </div>
-                            <div className="bg-indigo-500/5 border border-indigo-500/20 rounded-2xl p-4 text-sm flex items-center gap-3 text-indigo-300 shadow-[0_0_40px_rgba(79,70,229,0.05)]">
-                                <span className="animate-pulse font-bold tracking-tight">JARVIS IS THINKING</span>
+                            <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 text-sm flex items-center gap-3 text-indigo-100 shadow-sm">
+                                <span className="animate-pulse font-bold tracking-tight uppercase text-xs">Thinking</span>
                                 <div className="flex gap-1">
-                                    <span className="h-1 w-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.3s]" />
-                                    <span className="h-1 w-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.15s]" />
-                                    <span className="h-1 w-1 rounded-full bg-indigo-400 animate-bounce" />
+                                    <span className="h-1 w-1 rounded-full bg-primary/40 animate-bounce [animation-delay:-0.3s]" />
+                                    <span className="h-1 w-1 rounded-full bg-primary/40 animate-bounce [animation-delay:-0.15s]" />
+                                    <span className="h-1 w-1 rounded-full bg-primary/40 animate-bounce" />
                                 </div>
                             </div>
                         </div>
@@ -150,8 +150,8 @@ export function JarvisThreads() {
                         <Input
                             value={input}
                             onChange={e => setInput(e.target.value)}
-                            placeholder="Collaborate with the swarm…"
-                            className="h-14 bg-white/5 border-white/10 focus:ring-indigo-500 focus:border-indigo-500 text-white rounded-2xl px-6 py-4 placeholder:text-slate-600 font-medium"
+                            placeholder="Collaborate with the swarm..."
+                            className="h-12 bg-white/5 border-white/10 focus:ring-primary focus:border-primary text-white rounded-xl px-4 py-3 placeholder:text-muted-foreground/40 font-medium shadow-sm transition-all"
                             disabled={isLoading}
                         />
                         <button
@@ -165,21 +165,21 @@ export function JarvisThreads() {
                         type="submit"
                         size="icon"
                         disabled={isLoading || !input.trim()}
-                        className="h-14 w-14 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_0_30px_rgba(79,70,229,0.4)] transition-all duration-300 border-none active:scale-95"
+                        className="h-12 w-12 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all duration-300 border-none active:scale-95"
                     >
-                        <Send className="h-6 w-6" />
+                        <Send className="h-5 w-5" />
                     </Button>
                 </form>
                 <div className="mt-4 flex items-center justify-center gap-6">
-                    <button className="text-[9px] font-black text-slate-600 uppercase tracking-widest hover:text-indigo-400 transition-colors flex items-center gap-2 group">
+                    <button className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider hover:text-primary transition-colors flex items-center gap-2 group">
                         <Zap className="h-3 w-3 group-hover:animate-pulse" />
                         Force Predict
                     </button>
-                    <button className="text-[9px] font-black text-slate-600 uppercase tracking-widest hover:text-indigo-400 transition-colors flex items-center gap-2 group">
+                    <button className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider hover:text-primary transition-colors flex items-center gap-2 group">
                         <Database className="h-3 w-3 group-hover:rotate-12 transition-transform" />
                         Catalog Map
                     </button>
-                    <button className="text-[9px] font-black text-slate-600 uppercase tracking-widest hover:text-indigo-400 transition-colors flex items-center gap-2 group">
+                    <button className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider hover:text-primary transition-colors flex items-center gap-2 group">
                         <AlertTriangle className="h-3 w-3 group-hover:scale-110 transition-transform" />
                         RCA Loop
                     </button>

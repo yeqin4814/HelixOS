@@ -24,88 +24,94 @@ const EVAL_METRICS = [
 
 export function EvaluationEngine() {
     return (
-        <div className="p-8 h-full overflow-y-auto no-scrollbar bg-slate-50/50">
-            <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-3">
-                    <div className="p-2 bg-emerald-100/50 text-emerald-600 rounded-lg">
-                        <ShieldCheck className="h-5 w-5" />
+        <div className="p-8 h-full overflow-y-auto no-scrollbar bg-transparent">
+            <div className="flex items-center justify-between mb-10">
+                <div className="flex items-center gap-4">
+                    <div className="p-2.5 bg-emerald-500/10 text-emerald-500 rounded-xl border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                        <ShieldCheck className="h-6 w-6" />
                     </div>
-                    <h2 className="text-xl font-black text-slate-900 tracking-tight uppercase tracking-tighter">LLM-as-a-Judge Matrix</h2>
+                    <div>
+                        <h2 className="text-2xl font-black text-foreground tracking-tighter uppercase">LLM-as-a-Judge Matrix</h2>
+                        <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest opacity-60 mt-1">Real-time model reasoning & quality audit pipeline</p>
+                    </div>
                 </div>
-                <div className="flex gap-2">
-                    <Button variant="outline" size="sm" className="bg-white border-slate-200 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2">
-                        <Filter className="h-3.5 w-3.5" />
+                <div className="flex gap-3">
+                    <Button variant="outline" size="sm" className="bg-card/40 border-border/50 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2.5 px-4 h-10 shadow-premium backdrop-blur-md">
+                        <Filter className="h-4 w-4" />
                         Configure Judges
                     </Button>
-                    <Button size="sm" className="bg-slate-900 border-slate-900 rounded-xl text-[10px] font-black uppercase tracking-widest text-white shadow-lg shadow-slate-900/20 gap-2">
-                        <Download className="h-3.5 w-3.5" />
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 rounded-xl text-[10px] font-black uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/20 gap-2.5 px-5 h-10">
+                        <Download className="h-4 w-4" />
                         Export Audit
                     </Button>
                 </div>
             </div>
 
             {/* Metric Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                 {EVAL_METRICS.map((metric) => (
-                    <div key={metric.name} className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
-                        <div className="flex items-center justify-between mb-4">
-                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{metric.name}</span>
+                    <div key={metric.name} className="bg-card/40 border border-border/50 rounded-[32px] p-7 shadow-premium hover:shadow-[0_0_30px_rgba(var(--primary),0.05)] hover:bg-card/60 hover:scale-[1.02] transition-all group overflow-hidden relative backdrop-blur-xl">
+                        <div className="flex items-center justify-between mb-5">
+                            <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">{metric.name}</span>
                             <div className={cn(
-                                "h-2 w-2 rounded-full",
-                                metric.status === "EXCELLENT" || metric.status === "LOW" ? "bg-emerald-500" : "bg-amber-500"
+                                "h-2 w-2 rounded-full shadow-[0_0_8px_currentColor]",
+                                metric.status === "EXCELLENT" || metric.status === "LOW" ? "bg-emerald-500 text-emerald-500" : "bg-amber-500 text-amber-500"
                             )} />
                         </div>
-                        <div className="flex items-baseline gap-2">
-                            <div className="text-4xl font-black text-slate-900 font-mono tracking-tighter">{(metric.score * 100).toFixed(0)}%</div>
-                            <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
+                        <div className="flex items-baseline gap-2.5">
+                            <div className="text-4xl font-black text-foreground font-mono tracking-tighter">{(metric.score * 100).toFixed(0)}%</div>
+                            <div className="text-[10px] font-black text-emerald-500 flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                                 <TrendingUp className="h-3 w-3" />
                                 {metric.trend}
                             </div>
                         </div>
-                        <p className="text-[10px] text-slate-500 font-medium mt-4 leading-relaxed line-clamp-2">{metric.desc}</p>
+                        <p className="text-[10px] text-muted-foreground/70 font-bold mt-5 leading-relaxed line-clamp-2 uppercase tracking-tight">{metric.desc}</p>
 
-                        <div className="absolute -bottom-2 -right-2 opacity-[0.03] group-hover:scale-110 transition-transform">
-                            <Gauge className="h-24 w-24 text-slate-900" />
+                        <div className="absolute -bottom-4 -right-4 opacity-[0.05] group-hover:scale-125 group-hover:opacity-[0.08] transition-all group-hover:rotate-12">
+                            <Gauge className="h-32 w-32 text-foreground" />
                         </div>
                     </div>
                 ))}
             </div>
 
             {/* Detailed Evaluation Feed */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-                <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">Automated Evaluation Feed</h3>
-                <div className="space-y-4">
+            <div className="bg-card/40 border border-border/50 rounded-[32px] p-8 shadow-premium backdrop-blur-xl">
+                <h3 className="text-xs font-black text-muted-foreground/50 uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
+                    <div className="h-1 w-8 bg-primary/30 rounded-full" />
+                    Automated Evaluation Feed
+                </h3>
+                <div className="space-y-6">
                     {[1, 2, 3].map((i) => (
-                        <div key={i} className="flex items-start gap-6 p-6 rounded-2xl border border-slate-100 hover:border-violet-100 hover:bg-violet-50/10 transition-all">
-                            <div className="p-3 bg-slate-100 rounded-2xl text-slate-600">
-                                <FileSearch className="h-5 w-5" />
+                        <div key={i} className="flex items-start gap-8 p-8 rounded-3xl border border-border/30 bg-muted/20 hover:bg-muted/40 hover:border-primary/20 transition-all group">
+                            <div className="p-4 bg-muted/50 rounded-2xl text-muted-foreground border border-border/30 group-hover:text-primary transition-colors">
+                                <FileSearch className="h-6 w-6" />
                             </div>
-                            <div className="flex-1">
-                                <div className="flex items-center justify-between mb-2">
-                                    <h4 className="text-sm font-black text-slate-900">Consistency Audit: Patient_Segmentation_v2</h4>
-                                    <span className="text-[10px] font-bold text-slate-400">14:04 PM • Judge: Opik-Sonnet-1.2</span>
+                            <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between mb-3">
+                                    <h4 className="text-base font-black text-foreground tracking-tight">Consistency Audit: Patient_Segmentation_v2</h4>
+                                    <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest bg-muted/50 px-3 py-1 rounded-full border border-border/30">14:04 PM • Judge: Opik-Sonnet-1.2</span>
                                 </div>
-                                <p className="text-xs text-slate-500 font-medium mb-4 leading-relaxed italic">
+                                <p className="text-sm text-muted-foreground/80 font-medium mb-6 leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">
                                     "The agent correctly identified the risk profile but assigned a slightly divergent severity score compared to the verified golden dataset."
                                 </p>
-                                <div className="flex items-center gap-6">
-                                    <div className="flex items-center gap-2">
-                                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                        <span className="text-[10px] font-bold text-slate-700">Faithfulness: 0.99</span>
+                                <div className="flex items-center gap-8">
+                                    <div className="flex items-center gap-2.5">
+                                        <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono">Faithfulness: 0.99</span>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <div className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                                        <span className="text-[10px] font-bold text-slate-700">Hallucination: 0.04</span>
+                                    <div className="flex items-center gap-2.5">
+                                        <div className="h-2 w-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+                                        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono">Hallucination: 0.04</span>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <div className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-                                        <span className="text-[10px] font-bold text-slate-700">Critique: Low Precision</span>
+                                    <div className="flex items-center gap-2.5">
+                                        <div className="h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]" />
+                                        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono text-rose-500/80">Critique: Low Precision</span>
                                     </div>
                                 </div>
                             </div>
-                            <div className="flex flex-col gap-2">
-                                <Button variant="outline" size="sm" className="bg-emerald-50 text-emerald-700 rounded-xl text-[9px] font-black border-emerald-100 hover:bg-emerald-100 h-8 px-4">APPROVE</Button>
-                                <Button variant="outline" size="sm" className="bg-rose-50 text-rose-700 rounded-xl text-[9px] font-black border-rose-100 hover:bg-rose-100 h-8 px-4">FLAG</Button>
+                            <div className="flex flex-col gap-3">
+                                <Button variant="outline" size="sm" className="bg-emerald-500/10 text-emerald-500 rounded-xl text-[10px] font-black border-emerald-500/20 hover:bg-emerald-500/20 h-9 px-6 uppercase tracking-widest">APPROVE</Button>
+                                <Button variant="outline" size="sm" className="bg-rose-500/10 text-rose-500 rounded-xl text-[10px] font-black border-rose-500/20 hover:bg-rose-500/20 h-9 px-6 uppercase tracking-widest">FLAG</Button>
                             </div>
                         </div>
                     ))}

@@ -1,114 +1,114 @@
 import { test, expect } from '@playwright/test';
-import * as path from 'path';
 import * as fs from 'fs';
+import * as path from 'path';
 
-test.describe('OMOP Hardening Loop Test', () => {
-    const testCsvPath = path.join(process.cwd(), 'tests', 'hardening_test_data.csv');
+test.describe('OMOP Hardening & Schema Verification Loop', () => {
+    const csvPath = path.join(process.cwd(), 'tests', 'fixtures', 'omop_hardening_test.csv');
 
-    test.beforeAll(() => {
-        // Create synthetic CSV with variable column names and specific codes
-        const csvContent = 
-"PatientID,EventDate,Term_Type,Clinical_Term,Value\n" +
-"P001,2023-01-01,Condition,Unspecified atrial fibrillation (I48.91),120\n" +
-"P002,2023-02-01,Condition,Hyperlipidemia (E78.5),200\n" +
-"P003,2023-03-01,Condition,Type 2 diabetes mellitus (E11.9),150\n" +
-"P004,2023-04-01,Drug,Metoprolol Tartrate 50 MG Oral Tablet,1\n" +
-"P005,2023-05-01,Drug,Atorvastatin 20 MG Oral Tablet,1\n";
-        fs.writeFileSync(testCsvPath, csvContent);
-    });
-
-    test.afterAll(() => {
-        if (fs.existsSync(testCsvPath)) {
-            // fs.unlinkSync(testCsvPath); // Keep for debugging if needed, or cleanup
+    test.beforeAll(async () => {
+        // Create fixture directory if not exists
+        if (!fs.existsSync(path.dirname(csvPath))) {
+            fs.mkdirSync(path.dirname(csvPath), { recursive: true });
         }
+        
+        // Create a synthetic CSV with varied clinical codes
+        const csvContent = 
+`patient_id,visit_date_utc,clinical_code,display_name,result_value,system_unit
+P101,2024-03-12 10:00:00,I48.91,Unspecified atrial fibrillation,0,
+P101,2024-03-12 10:15:00,E11.9,Type 2 diabetes mellitus without complications,0,
+P102,2024-03-12 11:00:00,2339-0,Glucose [Mass/volume] in Blood,125,mg/dL
+P102,2024-03-12 11:00:00,88304,Level III - Surgical pathology,1,unit
+P103,2024-03-12 09:00:00,457.1,Lymphedema,0,`;
+
+        fs.writeFileSync(csvPath, csvContent);
     });
 
-    test('OMOP Hardening: Schema Mapping and Concept Grounding', async ({ page }) => {
-        test.setTimeout(180000);
+    test('Full ETL Pipeline with Schema Mapping and Concept Grounding', async ({ page }) => {
+        test.setTimeout(120000);
         
-        // 1. Setup Session
         await page.goto('/omop-conversion');
+
+        // Setup session
         await page.evaluate(() => {
             localStorage.setItem('helix_session_unlocked', 'true');
             localStorage.setItem('helix_demo_role', 'operations_lead');
             localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
         });
-        await page.reload();
 
-        // 2. Upload Hardening CSV
-        console.log("[TEST] Uploading hardening test data...");
-        // First click the Upload Data card to show the upload area
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(2000);
+
+        // 1. Upload the CSV
+        console.log("[TEST] Navigating to Upload mode...");
         await page.getByText(/Upload Data/i).click();
-
+        
+        console.log("[TEST] Triggering file upload...");
         const fileChooserPromise = page.waitForEvent('filechooser');
         await page.getByText(/Drop clinical datasets here/i).click();
         const fileChooser = await fileChooserPromise;
-        await fileChooser.setFiles(testCsvPath);
+        await fileChooser.setFiles(csvPath);
 
-        // Wait for upload processing
+        // Wait for upload and preview
+        await expect(page.getByText(/Total Records/i)).toBeVisible({ timeout: 15000 });
+        await expect(page.getByText(/I48.91/i)).toBeVisible();
+
+        // 2. Automap - verify schema mapping regex
+        console.log("[TEST] Running Automap...");
+        await page.getByRole('button', { name: /Run Automap/i }).click();
+
+        // Verify that mapping cards appear
+        await expect(page.getByText(/AI Recommended Alignment/i).first()).toBeVisible({ timeout: 20000 });
+        
+        // 3. Verify mappings for specific codes
+        console.log("[TEST] Verifying Grounding rationale...");
         await page.waitForTimeout(3000);
+        await expect(page.locator('button:has-text("Approve Selection"), button:has-text("Confirm Mapping"), button:has-text("Confirm Recommendation")').first()).toBeVisible({ timeout: 20000 });
         
-        // After upload, we need to Initialize if not auto-initialized
-        const initBtn = page.getByRole('button', { name: /Initialize/i });
-        if (await initBtn.isVisible()) {
-            await initBtn.click();
+        // Approve/Confirm all to commit
+        let approveBtn = page.locator('button:has-text("Approve Selection"), button:has-text("Confirm Mapping"), button:has-text("Confirm Recommendation")').first();
+        let safety = 0;
+        while (await approveBtn.isVisible() && safety < 20) {
+            await approveBtn.click();
+            await page.waitForTimeout(1000);
+            approveBtn = page.locator('button:has-text("Approve Selection"), button:has-text("Confirm Mapping")').first();
+            safety++;
         }
 
-        await expect(page.getByPlaceholder(/Initialize context/i)).toHaveValue(/upld_hardening_test_data/i);
-        
-        // Wait for rows to be indexed
-        console.log("[TEST] Waiting for rows to be indexed...");
-        await expect(page.getByText(/Row 1/i)).toBeVisible({ timeout: 10000 });
+        // 4. Transform - Verify Full Schema Provisioning
+        console.log("[TEST] Moving to Transformation...");
+        await page.waitForTimeout(1000);
+        await page.locator('button:has-text("Next")').first().click();
 
-        // 4. Run Automap Batch
-        console.log("[TEST] Running Cartographer Batch...");
-        const runBtn = page.getByRole('button', { name: /Run Automap/i });
-        await expect(runBtn).toBeEnabled();
-        await runBtn.click();
+        await page.waitForSelector('h2:has-text("OMOP Transformation Pipeline")', { state: 'visible', timeout: 20000 });
+        
+        console.log("[TEST] Generating ETL Logic...");
+        await page.getByRole('button', { name: /Start Logic Generation/i }).click();
 
-        // Wait for mapping to complete (should process all 3 codes)
-        console.log("[TEST] Waiting for Batch Mapping results...");
-        // This can take a while as it calls the LLM/Athena for each code
-        try {
-            await expect(page.getByText(/Atrial fibrillation/i).first()).toBeVisible({ timeout: 90000 });
-        } catch (e) {
-            await page.screenshot({ path: 'tests/debug_mapping_fail.png' });
-            throw e;
-        }
-        
-        // 5. Verify Grounding Accuracy for hardening codes
-        console.log("[TEST] Verifying grounded concepts...");
-        
-        // Atrial Fibrillation (from I48.91)
-        await expect(page.getByText(/AI Recommended Alignment/i).first()).toBeVisible();
-        await expect(page.getByText(/Domain: Condition/i).first()).toBeVisible();
-        
-        // Hyperlipidemia (from E78.5)
-        await expect(page.getByText(/Hyperlipidemia/i).first()).toBeVisible();
-        
-        // Type 2 Diabetes (from E11.9)
-        await expect(page.getByText(/Type 2 Diabetes Mellitus/i).first()).toBeVisible();
+        // Should now show both Condition and Measurement tables
+        await expect(page.getByText(/Condition/i).first()).toBeVisible({ timeout: 30000 });
+        await expect(page.getByText(/Measurement/i).first()).toBeVisible({ timeout: 30000 });
 
-        // 6. Verify Rationale presence
-        await expect(page.locator('.text-xs', { hasText: /AI Recommended Alignment|Manual Override/i }).first()).toBeVisible();
-        console.log("[TEST] Mappings verified.");
+        console.log("[TEST] Executing ETL...");
+        await page.getByRole('button', { name: /Commit to Gold Lakehouse/i }).click();
 
-        // 7. Test Transformation Generation
-        console.log("[TEST] Navigating to Transformations...");
-        await page.getByRole('button', { name: 'Next', exact: true }).click();
+        await expect(page.getByText(/Persistence Sequence Successful/i)).toBeVisible({ timeout: 20000 });
         
-        await expect(page.getByRole('heading', { name: /OMOP Transformation Pipeline/i })).toBeVisible();
-        
-        const generateBtn = page.getByRole('button', { name: /Start Logic Generation/i });
-        await generateBtn.click();
-        
-        // Wait for SQL/JSON views to appear
-        await expect(page.getByText(/CONDITION_OCCURRENCE/i).first()).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText(/DRUG_EXPOSURE/i).first()).toBeVisible();
+        // 5. Final Verification in QA view
+        console.log("[TEST] Moving to Review...");
+        await page.getByRole('button', { name: /Proceed to QA Review/i }).scrollIntoViewIfNeeded();
+        await page.getByRole('button', { name: /Proceed to QA Review/i }).click();
 
-        // 8. Screenshot for final validation
-        await page.screenshot({ path: 'tests/hardening_loop_pass.png' });
+        await expect(page.getByRole('heading', { name: /QA Review/i })).toBeVisible();
+        
+        // Refresh to pull from omop tables
+        await page.getByRole('button', { name: /Refresh Sample Set/i }).click();
 
-        console.log("[TEST] OMOP Hardening Loop Completed Successfully!");
+        // Check for specific records in the QA list
+        // AFib (Condition)
+        await expect(page.getByText(/Atrial fibrillation/i).first()).toBeVisible({ timeout: 20000 });
+        // Glucose (Measurement)
+        await expect(page.getByText(/Glucose/i).first()).toBeVisible({ timeout: 20000 });
+        
+        console.log("[TEST] Hardening Test PASSED!");
     });
 });

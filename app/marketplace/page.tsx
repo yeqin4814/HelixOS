@@ -117,7 +117,7 @@ export default function MarketplacePage() {
 
     return (
         <PersonaGuard requiredRole="business_user">
-            <div className="flex flex-col gap-6 pt-4 w-full tabular-nums">
+            <div className="flex flex-col gap-6 w-full tabular-nums">
                 {/* Agentic Concierge Modal */}
                 <AgenticConciergeModal
                     isOpen={isConciergeOpen}
@@ -126,8 +126,11 @@ export default function MarketplacePage() {
                 />
 
                 <PageHeader
-                    title="Data Marketplace"
+                    title="Agentic"
+                    secondaryTitle="Marketplace"
                     description="Discover, analyze, and provision elite data assets across the enterprise."
+                    badge="Catalog Enabled"
+                    badgeVariant="emerald"
                     icon={ShoppingCart}
                 />
 

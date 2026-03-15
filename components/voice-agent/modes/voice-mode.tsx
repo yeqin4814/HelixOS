@@ -62,7 +62,16 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         resetTranscript
     } = useSpeechRecognition({
         onResult: handleResult,
-        continuous: true
+        continuous: true,
+        onError: (err) => {
+            if (err === 'audio-capture') {
+                setStatusMessage("🎙️ Microphone access denied. Check browser permissions.")
+            } else if (err === 'not-allowed') {
+              setStatusMessage("🚫 Permission blocked. Enable microphone to speak.")
+            } else {
+                setStatusMessage(`⚠️ Voice Error: ${err}`)
+            }
+        }
     })
 
     const { analyserNode, startVisualizer, stopVisualizer } = useAudioVisualizer()
@@ -83,8 +92,16 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                 resetTranscript()
                 setEditedText("")
                 setStatusMessage(null)
-                await startVisualizer()
+                
+                // Use the same sequential start pattern
                 startListening()
+                setTimeout(async () => {
+                    try {
+                        await startVisualizer()
+                    } catch (e) {
+                         console.warn("Visualizer failed in auto-restart", e)
+                    }
+                }, 500)
             }, 300)
             return () => clearTimeout(timer)
         }
@@ -141,8 +158,18 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
             setEditMode(false)
             setSilenceProgress(0)
             setStatusMessage(null)
-            await startVisualizer()
+            
+            // Start recognition FIRST
             startListening()
+            
+            // Delay visualizer slightly to avoid hardware lock/conflict
+            setTimeout(async () => {
+                try {
+                    await startVisualizer()
+                } catch (e) {
+                    console.warn("Visualizer failed to start, proceed with voice only", e)
+                }
+            }, 500)
         }
     }, [isListening, startListening, stopListening, resetTranscript, startVisualizer, stopVisualizer])
 

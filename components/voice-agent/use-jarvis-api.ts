@@ -64,6 +64,25 @@ export function useJarvisAPI() {
         }
     }, [])
 
+    const triggerAgentAction = useCallback(async (agentId: string, message: string) => {
+        setIsDirectiveLoading(true)
+        setError(null)
+        try {
+            const res = await fetch('/api/agents', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ agentId, message })
+            })
+            const result = await res.json()
+            return result
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Unknown error')
+            return null
+        } finally {
+            setIsDirectiveLoading(false)
+        }
+    }, [])
+
     return {
         cards,
         summary,
@@ -74,6 +93,7 @@ export function useJarvisAPI() {
         error,
         fetchBriefing,
         submitDirective,
+        triggerAgentAction,
         hasFetched: hasFetched.current
     }
 }

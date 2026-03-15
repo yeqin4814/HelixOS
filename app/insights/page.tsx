@@ -43,17 +43,32 @@ export default function InsightsPage() {
     const [activeZone, setActiveZone] = useState<FunctionalZone>('Clinical Development');
     const [selectedStencil, setSelectedStencil] = useState<Stencil | null>(null);
     const [validationError, setValidationError] = useState<string | null>(null);
+    const [results, setResults] = useState<any[]>([]);
 
-    // Hardening: Validate mock data on mount
+    const fetchResults = async () => {
+        try {
+            const res = await fetch('/api/insights/results');
+            const data = await res.json();
+            if (data.results) {
+                setResults(data.results);
+            }
+        } catch (error) {
+            console.error("Failed to fetch insight results", error);
+        }
+    };
+
+    // Hardening: Validate mock data on mount and fetch real results
     React.useEffect(() => {
         try {
             MOCK_STENCILS.forEach(stencil => StencilSchema.parse(stencil));
             console.log("[HARDENING] Insights Metadata Validated Successfully");
+            fetchResults();
         } catch (error) {
             console.error("[HARDENING] Metadata Validation Failed:", error);
             setValidationError("One or more analytical stencils failed validation.");
         }
     }, []);
+
 
     if (validationError) {
         return (
@@ -81,8 +96,11 @@ export default function InsightsPage() {
             <div className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
                 <div className="max-w-full mx-auto space-y-12">
                     <PageHeader 
-                        title="Insights Center" 
+                        title="Insights" 
+                        secondaryTitle="Center"
                         description="Democratize RWD Intelligence through pre-validated analytical stencils. Bridge the gap between raw data and commercial outcomes."
+                        badge="RWD Intelligence"
+                        badgeVariant="emerald"
                         icon={Sparkles}
                     />
                     <ZoneCanvas
@@ -99,7 +117,8 @@ export default function InsightsPage() {
                         selectedStencilId={selectedStencil?.id}
                         onSelect={setSelectedStencil}
                     />
-                    <RecentDecisions results={MOCK_RESULTS} />
+                    <RecentDecisions results={results.length > 0 ? results : MOCK_RESULTS} />
+
                 </div>
             </div>
 
