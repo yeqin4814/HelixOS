@@ -6,13 +6,14 @@ import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
 import { ThemeToggle } from "./theme-toggle"
 import { PersonaSwitcher } from "./persona-switcher"
+import { RadiantPromptInput } from "@/components/ui/radiant-prompt-input"
 
 export function Header() {
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const [searchQuery, setSearchQuery] = useState("")
 
-    const handleSearch = (e: React.FormEvent) => {
-        e.preventDefault()
+    const handleSearch = (value: string) => {
+        setSearchQuery(value)
         // Trigger Cmd+K event to open ResearchCommandPalette
         const event = new KeyboardEvent('keydown', {
             key: 'k',
@@ -28,7 +29,7 @@ export function Header() {
             "bg-background/40 backdrop-blur-3xl border-b border-black/5 dark:border-white/5",
             isMobile ? "left-0" : (isCollapsed ? "left-20" : "left-64")
         )}>
-            {/* Left Section - Quick Navigation Aligned Left */}
+            {/* Left Section - Quick Spacing or Logo Area */}
             <div className="flex items-center gap-8 flex-1">
                 {isMobile && (
                     <button
@@ -38,23 +39,20 @@ export function Header() {
                         {isCollapsed ? <Menu className="h-5 w-5" /> : <X className="h-5 w-5" />}
                     </button>
                 )}
-
-                {/* Center -> Now Left - Premium Search */}
-                <form onSubmit={handleSearch} className="relative group max-w-sm w-full">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                    <input
-                        type="text"
-                        name="global-search"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Quick Navigation (Cmd + K)"
-                        className="h-10 w-full pl-11 pr-4 rounded-xl border border-black/5 dark:border-white/5 bg-black/5 dark:bg-white/5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-background transition-all"
-                    />
-                </form>
             </div>
 
             {/* Right Section - Account/System */}
             <div className="flex items-center gap-3 shrink-0">
+                {/* Premium Radiant Search relocated to right */}
+                <div className="hidden md:block w-64 lg:w-80 translate-y-0.5">
+                    <RadiantPromptInput 
+                        value={searchQuery}
+                        onChange={setSearchQuery}
+                        onSubmit={handleSearch}
+                        placeholder="Ask Helix Anything..."
+                    />
+                </div>
+
                 <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
                     <ThemeToggle />
                     <div className="w-[1px] h-4 bg-muted-foreground/20" />

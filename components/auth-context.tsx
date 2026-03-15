@@ -76,7 +76,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
 
     const logout = async () => {
         updateDemoRole(null)
-        localStorage.removeItem("helix_session_unlocked")
+        sessionStorage.removeItem("helix_session_unlocked")
         window.location.reload()
         await authClient.signOut()
     }

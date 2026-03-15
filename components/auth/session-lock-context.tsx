@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react"
 import { LockScreen } from "@/components/auth/lock-screen"
+import { LandingPage } from "@/components/landing/landing-page"
 
 interface SessionLockContextType {
     isLocked: boolean
@@ -16,7 +17,7 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         setMounted(true)
-        const isUnlocked = localStorage.getItem("helix_session_unlocked") === "true"
+        const isUnlocked = sessionStorage.getItem("helix_session_unlocked") === "true"
         if (isUnlocked) {
             setIsLocked(false)
         }
@@ -24,7 +25,7 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
 
     const unlock = () => {
         setIsLocked(false)
-        localStorage.setItem("helix_session_unlocked", "true")
+        sessionStorage.setItem("helix_session_unlocked", "true")
     }
 
     if (!mounted) return null
@@ -32,7 +33,7 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
     return (
         <SessionLockContext.Provider value={{ isLocked, unlock }}>
             {isLocked ? (
-                <LockScreen onUnlock={unlock} />
+                <LandingPage onUnlock={unlock} />
             ) : (
                 children
             )}

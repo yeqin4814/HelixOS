@@ -11,12 +11,20 @@ interface StudyCanvasProps {
     stakeholderMode: StakeholderType
     config: any
     setActiveWorkflowElement: (element: any) => void
+    prePopulatedPico?: {
+        population?: string | null
+        intervention?: string | null
+        comparator?: string | null
+        outcome?: string | null
+        source?: string | null
+    }
 }
 
 export function StudyCanvas({
     stakeholderMode,
     config,
-    setActiveWorkflowElement
+    setActiveWorkflowElement,
+    prePopulatedPico
 }: StudyCanvasProps) {
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-3 duration-500 pb-20">
@@ -35,8 +43,15 @@ export function StudyCanvas({
                 className="pb-0"
                 size="compact"
             >
-                <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-muted/30 text-muted-foreground/60 border border-border/50 shadow-sm">
-                    Protocol ID: EVD-001-A
+                <div className="flex items-center gap-3">
+                    <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-muted/30 text-muted-foreground/60 border border-border/50 shadow-sm">
+                        Protocol ID: EVD-001-A
+                    </div>
+                    {prePopulatedPico?.source && (
+                        <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-500 border border-blue-200 shadow-sm">
+                            Source: {prePopulatedPico.source}
+                        </div>
+                    )}
                 </div>
             </PageHeader>
 
@@ -64,13 +79,13 @@ export function StudyCanvas({
                 <PicoCard
                     icon={Users}
                     title="Population"
-                    description={stakeholderMode === 'regulator'
+                    description={prePopulatedPico?.population || (stakeholderMode === 'regulator'
                         ? "Oncology MM Cohort"
                         : stakeholderMode === 'payer'
                             ? "High-Risk Cost Cohort"
                             : stakeholderMode === 'hcp'
                                 ? "Multi-morbid Elderly"
-                                : "Cross-stakeholder Discovery Cohort"}
+                                : "Cross-stakeholder Discovery Cohort")}
                     color="indigo-600"
                     standards={["OMOP", "RxNorm", "SNOMED"]}
                     onClick={() => setActiveWorkflowElement("population")}
@@ -79,7 +94,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={Pill}
                     title="Intervention"
-                    description="Daratumumab + SoC"
+                    description={prePopulatedPico?.intervention || "Daratumumab + SoC"}
                     color="emerald-600"
                     standards={["RxNorm", "NDC", "CVX"]}
                     onClick={() => setActiveWorkflowElement("intervention")}
@@ -88,7 +103,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={GitCompare}
                     title="Comparator"
-                    description="Standard of Care"
+                    description={prePopulatedPico?.comparator || "Standard of Care"}
                     color="amber-600"
                     standards={["ATC", "RxNorm", "LOINC"]}
                     onClick={() => setActiveWorkflowElement("comparator")}
@@ -97,7 +112,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={Activity}
                     title="Outcome"
-                    description="Overall Survival (OS)"
+                    description={prePopulatedPico?.outcome || "Overall Survival (OS)"}
                     color="violet-600"
                     standards={["ICD-10", "MedDRA", "CPT4"]}
                     onClick={() => setActiveWorkflowElement("outcome")}

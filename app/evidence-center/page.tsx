@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { BookOpen } from "lucide-react"
@@ -60,6 +60,16 @@ export default function EvidenceCenterPage() {
     const [activeTab, setActiveTab] = useState<TabId>("canvas")
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
     const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
+    const searchParams = useSearchParams()
+
+    // Extract pre-population data
+    const prePopulatedPico = {
+        population: searchParams.get('population'),
+        intervention: searchParams.get('intervention'),
+        comparator: searchParams.get('comparator'),
+        outcome: searchParams.get('outcome'),
+        source: searchParams.get('source'),
+    }
 
     // Performance: Statistical analysis
     const statsResult = calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21])
@@ -153,10 +163,10 @@ export default function EvidenceCenterPage() {
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
                                 <StudyCanvas
-                                    key="canvas"
                                     stakeholderMode={stakeholderMode}
                                     config={config}
                                     setActiveWorkflowElement={setActiveWorkflowElement}
+                                    prePopulatedPico={prePopulatedPico}
                                 />
                             )}
 

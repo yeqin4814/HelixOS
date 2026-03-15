@@ -16,7 +16,7 @@ export function DemoRoleProvider({ children }: { children: ReactNode }) {
     const [isHydrated, setIsHydrated] = useState(false)
 
     useEffect(() => {
-        const savedRole = localStorage.getItem("helix_demo_role") as UserRole | null
+        const savedRole = sessionStorage.getItem("helix_demo_role") as UserRole | null
         if (savedRole) {
             setDemoRole(savedRole)
         }
@@ -26,9 +26,9 @@ export function DemoRoleProvider({ children }: { children: ReactNode }) {
     const updateDemoRole = (role: UserRole | null) => {
         setDemoRole(role)
         if (role) {
-            localStorage.setItem("helix_demo_role", role)
+            sessionStorage.setItem("helix_demo_role", role)
         } else {
-            localStorage.removeItem("helix_demo_role")
+            sessionStorage.removeItem("helix_demo_role")
         }
     }
 

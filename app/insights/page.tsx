@@ -9,6 +9,11 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/page-header";
 import { ZoneCanvas, StencilExplorer, RecentDecisions } from "@/components/domain/insights/page-components";
+import { useSignalDiscovery } from "@/lib/hooks/use-signal-discovery";
+import { SignalBeacon } from "@/components/domain/insights/signal-beacon";
+import { ExecutiveBriefing } from "@/components/domain/insights/executive-briefing";
+import { useRouter } from "next/navigation";
+import { InsightSignal } from "@/lib/insights/signals";
 
 const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; description: string }[] = [
     {
@@ -44,6 +49,28 @@ export default function InsightsPage() {
     const [selectedStencil, setSelectedStencil] = useState<Stencil | null>(null);
     const [validationError, setValidationError] = useState<string | null>(null);
     const [results, setResults] = useState<any[]>([]);
+    const router = useRouter();
+    const { 
+        signals, 
+        isScanning, 
+        hasNewSignals, 
+        selectedSignal, 
+        selectSignal 
+    } = useSignalDiscovery();
+
+    const handleVerifyRigor = (signal: InsightSignal) => {
+        // Handover logic: Navigate to Evidence Center with PICO context
+        const queryParams = new URLSearchParams({
+            mode: 'create',
+            population: signal.pico?.population || '',
+            intervention: signal.pico?.intervention || '',
+            comparator: signal.pico?.comparator || '',
+            outcome: signal.pico?.outcome || '',
+            source: 'Insights Alpha',
+            signalId: signal.id
+        });
+        router.push(`/evidence-center?${queryParams.toString()}`);
+    };
 
     const fetchResults = async () => {
         try {
@@ -102,7 +129,17 @@ export default function InsightsPage() {
                         badge="RWD Intelligence"
                         badgeVariant="emerald"
                         icon={Sparkles}
-                    />
+                    >
+                        <SignalBeacon 
+                            hasNewSignals={hasNewSignals}
+                            isScanning={isScanning}
+                            onClick={() => {
+                                if (signals.length > 0) {
+                                    selectSignal(signals[0]);
+                                }
+                            }}
+                        />
+                    </PageHeader>
                     <ZoneCanvas
                         zones={ZONES}
                         activeZone={activeZone}
@@ -130,6 +167,13 @@ export default function InsightsPage() {
                     onReset={() => setSelectedStencil(null)}
                 />
             </div>
+
+            {/* Alpha Expansion: Executive Briefing Modal */}
+            <ExecutiveBriefing 
+                signal={selectedSignal}
+                onClose={() => selectSignal(null)}
+                onVerifyRigor={handleVerifyRigor}
+            />
         </div>
     );
 }
