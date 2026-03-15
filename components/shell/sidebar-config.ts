@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -13,31 +13,144 @@ import type { NavigationItem } from "./sidebar-logic"
  * Adding a new nav item only requires modifying this file.
  */
 export const NAVIGATION_ITEMS: NavigationItem[] = [
-    // Business-only
-    { name: "Home", href: "/home", icon: Home, visibleTo: ["business_user"], sortOrder: { business_user: 0 } },
+    // --- Discover Section ---
+    { 
+        name: "Dashboard", 
+        href: "/command-center", 
+        icon: LayoutDashboard, 
+        visibleTo: ["admin"], 
+        section: "Discover" 
+    },
+    { 
+        name: "Market", 
+        href: "/marketplace", 
+        icon: Store, 
+        hiddenFrom: ["operations_lead"], 
+        section: "Discover",
+        items: [
+            { name: "Datasets", href: "/marketplace/datasets", icon: Database },
+            { name: "Products", href: "/marketplace/products", icon: Box },
+        ]
+    },
+    { 
+        name: "AI Registry", 
+        href: "/ai-model-registry", 
+        icon: BrainCircuit, 
+        hiddenFrom: ["operations_lead"], 
+        section: "Discover"
+    },
 
-    // Admin-only
-    { name: "Command Center", href: "/command-center", icon: LayoutDashboard, visibleTo: ["admin"] },
-    { name: "Policy Center", href: "/policies", icon: ShieldCheck, visibleTo: ["admin"] },
-    { name: "EASL Center", href: "/easl-center", icon: Layers, visibleTo: ["admin"] },
-    { name: "Partnership Hub", href: "/management/partnerships", icon: Network, visibleTo: ["admin"] },
+    // --- Workspace Section ---
+    { 
+        name: "Evidence", 
+        href: "/evidence-center", 
+        icon: FlaskConical, 
+        visibleTo: ["business_user"], 
+        section: "Workspace",
+        items: [
+            { name: "Protocols", href: "/evidence-center/studies", icon: Layers },
+            { name: "Cohorts", href: "/evidence-center/cohorts", icon: Layers },
+            { name: "Variables", href: "/evidence-center/variables", icon: Layers },
+        ]
+    },
+    { 
+        name: "Insights", 
+        href: "/insights", 
+        icon: Sparkles, 
+        visibleTo: ["business_user"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "Policy", 
+        href: "/policies", 
+        icon: ShieldCheck, 
+        visibleTo: ["admin"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "Quality", 
+        href: "/quality", 
+        icon: Activity, 
+        hiddenFrom: ["business_user"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "Partnership", 
+        href: "/management/partnerships", 
+        icon: Handshake, 
+        visibleTo: ["admin"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "Observability", 
+        href: "/observability", 
+        icon: ActivitySquare, 
+        visibleTo: ["operations_lead", "admin"], 
+        section: "Workspace",
+        sectionOverrides: {
+            operations_lead: "Discover"
+        },
+        sortOrder: {
+            operations_lead: 2
+        }
+    },
+    { 
+        name: "EASL", 
+        href: "/easl-center", 
+        icon: Layers, 
+        visibleTo: ["admin"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "Triage", 
+        href: "/triage-hub", 
+        icon: Inbox, 
+        visibleTo: ["operations_lead"], 
+        section: "Workspace",
+        sectionOverrides: {
+            operations_lead: "Discover"
+        },
+        sortOrder: {
+            operations_lead: 1
+        }
+    },
+    { 
+        name: "Contracts", 
+        href: "/contracts", 
+        icon: FileText, 
+        visibleTo: ["operations_lead"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "Lineage", 
+        href: "/lineage", 
+        icon: Network, 
+        visibleTo: ["operations_lead"], 
+        section: "Workspace" 
+    },
+    { 
+        name: "OMOP", 
+        href: "/omop-conversion", 
+        icon: ArrowRightLeft, 
+        visibleTo: ["operations_lead"], 
+        section: "Workspace" 
+    },
 
-    // Admin + Operations (restricted from business)
-    { name: "Quality Hub", href: "/quality", icon: Activity, hiddenFrom: ["business_user"], sortOrder: { operations_lead: 0 } },
-
-    // Operations-only
-    { name: "Triage Hub", href: "/triage-hub", icon: Inbox, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 1 } },
-    { name: "Data Contracts", href: "/contracts", icon: LinkIcon, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 2 } },
-    { name: "OMOP Conversion", href: "/omop-conversion", icon: ArrowRightLeft, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 3 } },
-    { name: "Data Lineage", href: "/lineage", icon: Network, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 4 } },
-    { name: "Data Observability", href: "/observability", icon: ActivitySquare, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 5 } },
-    { name: "AI Observability", href: "/ai-observability", icon: BrainCircuit, visibleTo: ["operations_lead"], sortOrder: { operations_lead: 6 } },
-
-    // Admin + Business (hidden from ops)
-    { name: "Marketplace", href: "/marketplace", icon: Store, hiddenFrom: ["operations_lead"], sortOrder: { business_user: 1 } },
-    { name: "AI Model Registry", href: "/ai-model-registry", icon: BrainCircuit, hiddenFrom: ["operations_lead"], sortOrder: { business_user: 4 } },
-
-    // Business-only consumer tools
-    { name: "Evidence Center", href: "/evidence-center", icon: FlaskConical, visibleTo: ["business_user"], sortOrder: { business_user: 2 } },
-    { name: "Insights Center", href: "/insights", icon: Sparkles, visibleTo: ["business_user"], sortOrder: { business_user: 3 } },
+    // --- Admin Section ---
+    { 
+        name: "Team", 
+        href: "/admin/team", 
+        icon: UserCircle, 
+        visibleTo: ["admin", "operations_lead"], 
+        section: "Admin",
+        isRestricted: true 
+    },
+    { 
+        name: "Billing & Plans", 
+        href: "/admin/billing", 
+        icon: LinkIcon, 
+        visibleTo: ["admin"], 
+        section: "Admin",
+        isRestricted: true 
+    },
 ]

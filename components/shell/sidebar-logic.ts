@@ -29,6 +29,10 @@ export interface NavigationItem extends BaseNavItem {
     visibleTo?: NavRole[]
     hiddenFrom?: NavRole[]
     sortOrder?: Partial<Record<NavRole, number>>
+    section?: "Discover" | "Workspace" | "Admin"
+    sectionOverrides?: Partial<Record<NavRole, "Discover" | "Workspace" | "Admin">>
+    isRestricted?: boolean
+    items?: NavigationItem[]
 }
 
 // ---- Compatibility helpers (drop after full migration) ----
@@ -71,9 +75,15 @@ export function filterNavigation(
     const filtered = items.filter(item => isVisibleFor(item, role, showOperationsForAdmin))
 
     // Sort by role-specific order (defaults to 99 = end)
-    return filtered.sort((a, b) => {
+    const sorted = filtered.sort((a, b) => {
         const orderA = a.sortOrder?.[role] ?? 99
         const orderB = b.sortOrder?.[role] ?? 99
         return orderA - orderB
     })
+
+    // Resolve section based on role overrides
+    return sorted.map(item => ({
+        ...item,
+        section: item.sectionOverrides?.[role] || item.section
+    }))
 }

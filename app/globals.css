@@ -37,69 +37,68 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+  --radius-4xl: calc(var(--radius) + 32px);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.08), 0 5px 20px -5px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 30px -10px var(--primary);
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: #F8FAFC;
-  /* Slate 50 - Cleaner, more premium base */
-  --foreground: #0F172A;
-  /* Slate 900 */
+  --radius: 1.25rem;
+  --background: #FDFDFF;
+  /* Ultra-clean off-white */
+  --foreground: #020617;
+  /* Slate 950 */
   --card: #FFFFFF;
-  --card-foreground: #1E293B;
-  /* Slate 800 */
+  --card-foreground: #0F172A;
   --popover: #FFFFFF;
-  --popover-foreground: #1E293B;
-  --primary: #0EA5E9;
-  /* Sky 500 - More vibrant and modern than default blue */
+  --popover-foreground: #0F172A;
+  --primary: #0460a9;
+  /* Helix Blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9;
-  /* Slate 100 */
-  --secondary-foreground: #334155;
-  /* Slate 700 */
-  --muted: #F1F5F9;
+  --secondary: #F8FAFC;
+  --secondary-foreground: #475569;
+  --muted: #F8FAFC;
   --muted-foreground: #64748B;
-  /* Slate 500 */
   --accent: #F1F5F9;
-  --accent-foreground: #0F172A;
+  --accent-foreground: #0460a9;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  /* Slate 200 - Softer, less intrusive borders */
-  --input: #E2E8F0;
-  --ring: #0EA5E9;
+  --border: #F1F5F9;
+  /* Very subtle borders */
+  --input: #F1F5F9;
+  --ring: #0460a9;
 }
 
 .dark {
   --background: #020617;
-  /* Slate 950 - Deepest Professional Base */
   --foreground: #F8FAFC;
   --card: #0F172A;
-  /* Slate 900 */
   --card-foreground: #F8FAFC;
   --popover: #0F172A;
   --popover-foreground: #F8FAFC;
-  --primary: #3B82F6;
-  --primary-foreground: #FFFFFF;
+  --primary: #0e7ce2;
+  /* Brighter Helix Blue for Dark Mode */
+  --primary-foreground: #020617;
   --secondary: #1E293B;
-  --secondary-foreground: #F1F5F9;
+  --secondary-foreground: #CBD5E1;
   --muted: #1E293B;
   --muted-foreground: #94A3B8;
-  --accent: #1E293B;
-  --accent-foreground: #F8FAFC;
+  --accent: #0460a9;
+  --accent-foreground: #FFFFFF;
   --destructive: #991B1B;
   --destructive-foreground: #F8FAFC;
   --border: #1E293B;
-  /* Slightly lighter than card for hierarchy */
   --input: #0F172A;
-  --ring: #3B82F6;
+  --ring: #0e7ce2;
 }
 
 @layer base {
@@ -110,24 +109,24 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: -0.01em;
   }
 }
 
 @layer utilities {
   .glass {
-    background-color: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 4px 12px 0 rgba(31, 38, 135, 0.04);
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: var(--shadow-premium);
   }
 
   .dark .glass {
-    background-color: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    /* Ultra-thin border */
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(16px);
+    background-color: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px) saturate(180%);
   }
 
   .glow-primary {

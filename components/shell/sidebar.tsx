@@ -1,25 +1,19 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import {
     LayoutDashboard,
-    ShoppingCart,
-    ShieldCheck,
-    Activity,
-    Box,
-    UserCircle,
     ChevronLeft,
     ChevronRight,
-    Settings,
     LogOut,
-    Bell,
-    Layers,
-    Database,
-    Cpu,
-    Target
+    UserCircle,
+    ChevronDown,
+    Lock,
+    Settings,
+    Circle
 } from "lucide-react"
 import { useAuth } from "@/components/auth-context"
 import { useSidebar } from "./sidebar-context"
@@ -27,138 +21,267 @@ import { cn } from "@/lib/utils"
 import { useTheme } from "next-themes"
 
 import { NAVIGATION_ITEMS } from "./sidebar-config"
-import { filterNavigation } from "./sidebar-logic"
+import { filterNavigation, NavigationItem } from "./sidebar-logic"
 import pkg from "../../package.json"
 
 export function Sidebar() {
     const pathname = usePathname()
-    const { isBusinessUser, isAdmin, isOperationsLead, isCDO, logout, user } = useAuth()
+    const router = useRouter()
+    const { isAdmin, isOperationsLead, isBusinessUser, isCDO, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
-    const { theme } = useTheme()
+    const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({})
+
     const [showOperations, setShowOperations] = useState(false)
 
     // Use centralized filtered navigation logic
-    const navItems = filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations)
+    const navItems = useMemo(() => 
+        filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations),
+        [isBusinessUser, isOperationsLead, showOperations]
+    )
+
+    // Group items by section
+    const sections = useMemo(() => {
+        const groups: Record<string, NavigationItem[]> = {
+            "Discover": [],
+            "Workspace": [],
+            "Admin": []
+        }
+        navItems.forEach(item => {
+            const section = item.section || "Discover"
+            if (!groups[section]) groups[section] = []
+            groups[section].push(item)
+        })
+        return groups
+    }, [navItems])
+
+    const toggleGroup = (name: string) => {
+        setExpandedGroups(prev => ({
+            ...prev,
+            [name]: !prev[name]
+        }))
+    }
+
+    const SectionToggle = (sectionName: string) => {
+        if (sectionName !== "Workspace" || isBusinessUser || isOperationsLead || isCollapsed) return null;
+
+        return (
+                    <div className="mx-2 mt-4 px-2 pb-2">
+                        <button
+                            onClick={() => setShowOperations(!showOperations)}
+                            className={cn(
+                                "w-full flex items-center justify-between p-3 rounded-xl transition-all duration-500 group",
+                                showOperations 
+                                    ? "bg-primary shadow-lg shadow-primary/30 ring-1 ring-primary/50 text-white" 
+                                    : "bg-muted/30 border border-transparent text-muted-foreground hover:bg-primary/5 hover:text-primary hover:border-primary/20"
+                            )}
+                        >
+                            <div className="flex flex-col items-start">
+                                <span className={cn(
+                                    "text-[10px] font-black uppercase tracking-widest leading-tight transition-opacity",
+                                    showOperations ? "opacity-70" : "opacity-40"
+                                )}>Workspace</span>
+                                <span className="text-[11px] font-bold leading-tight">
+                                    {showOperations ? "Hide Ops Menu" : "Show Ops Menu"}
+                                </span>
+                            </div>
+                            <div
+                                className={cn(
+                                    "relative inline-flex h-4 w-7 items-center rounded-full transition-all duration-300",
+                                    showOperations ? "bg-white/20" : "bg-muted-foreground/30 group-hover:bg-primary/20"
+                                )}
+                            >
+                                <span
+                                    className={cn(
+                                        "inline-block h-2.5 w-2.5 transform rounded-full bg-white transition-transform duration-300 shadow-sm",
+                                        showOperations ? "translate-x-3.5" : "translate-x-1"
+                                    )}
+                                />
+                            </div>
+                        </button>
+                    </div>
+        )
+    }
 
     return (
         <aside className={cn(
-            "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-300 ease-in-out",
-            "backdrop-blur-xl shadow-2xl overflow-hidden",
-            isCollapsed ? "w-16" : "w-56",
-            isMobile && isCollapsed && "-translate-x-full",
-            // Premium Theme-aware backgrounds
-            theme === "dark"
-                ? (isAdmin || isCDO ? "bg-slate-950/95 border-white/5 text-slate-200" : isOperationsLead ? "bg-[#0f0301]/98 border-red-500/10 text-orange-50" : "bg-[#010810]/98 border-blue-500/10 text-white")
-                : (isAdmin || isCDO ? "bg-slate-900 border-slate-800 text-slate-100" : isOperationsLead ? "bg-[#2a0802] border-red-900/20 text-orange-50" : "bg-[#010b1a] border-slate-200/20 text-blue-50")
+            "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
+            "bg-background/80 dark:bg-card/40 backdrop-blur-3xl overflow-hidden shadow-premiumRounded",
+            isCollapsed ? "w-20" : "w-64",
+            isMobile && isCollapsed && "-translate-x-full"
         )}>
+            {/* 0. Brand Logo Header */}
             <div className={cn(
-                "flex h-20 items-center border-b transition-all duration-300",
-                "border-white/10",
-                isCollapsed ? "justify-center px-0" : "px-4"
+                "pt-10 pb-6 px-6 flex items-center gap-3 transition-all duration-300 border-b border-black/5 dark:border-white/5",
+                isCollapsed && "px-0 justify-center pb-8 pt-10"
             )}>
-                <div className="flex items-center gap-3 overflow-hidden">
-
-
-
-
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-lg shadow-primary/20 p-1.5 overflow-hidden transition-transform duration-300">
-                        <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
-                    </div>
-                    {!isCollapsed && (
-                        <motion.div
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="flex flex-col"
-                        >
-                            <span className="font-heading font-black tracking-tighter text-lg leading-none">HELIX OS</span>
-                            <span className="text-xs font-bold uppercase tracking-[0.1em] text-primary/80 mt-1">Unified Data AI Platform</span>
-                        </motion.div>
-                    )}
-                </div>
-            </div>
-
-            {/* Navigation Section */}
-            <nav className="flex-1 space-y-0.5 px-3 py-4 overflow-y-auto no-scrollbar">
-                {navItems.map((item) => {
-                    const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
-                    const Icon = item.icon
-                    return (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            target="_self"
-                            className={cn(
-                                "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-                                isActive
-                                    ? (isOperationsLead ? "bg-black/20 text-white shadow-inner" : "bg-primary text-white shadow-lg shadow-primary/20 glow-primary")
-                                    : (isOperationsLead ? "hover:bg-white/10 text-white/70 hover:text-white" : "hover:bg-white/5 text-slate-400 hover:text-white")
-                            )}
-                        >
-                            <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform", !isActive && "group-hover:scale-110")} />
-                            {!isCollapsed && (
-                                <span className={cn(
-                                    "text-sm tracking-tight",
-                                    isOperationsLead ? "font-black tracking-wide" : "font-bold"
-                                )}>
-                                    {item.name}
-                                </span>
-                            )}
-                            {isActive && !isCollapsed && (
-                                <motion.div
-                                    layoutId="active-pill"
-                                    className="absolute right-2 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_white]"
-                                />
-                            )}
-                        </Link>
-                    )
-                })}
-
-                {isAdmin && !isCollapsed && (
-                    <div className={cn(
-                        "pt-2 mt-2 px-3 border-t",
-                        "border-white/10"
-                    )}>
-                        <button
-                            onClick={() => setShowOperations(!showOperations)}
-                            className="flex items-center gap-2 text-xs uppercase font-bold tracking-widest text-[#a8b8d8] hover:text-white transition-colors w-full p-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10"
-                        >
-                            <Settings className="h-3 w-3" />
-                            {showOperations ? "Hide Operations Menu" : "Show Operations Menu"}
-                        </button>
-                    </div>
-                )}
-            </nav>
-
-            {/* User / Footer Section */}
-            <div className={cn(
-                "mt-auto border-t p-3",
-                "border-white/10"
-            )}>
-                <div className={cn(
-                    "flex items-center gap-3 rounded-2xl p-2 transition-all",
-                    !isCollapsed && "bg-white/5 border border-white/5"
-                )}>
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800 border border-white/10 text-slate-400">
-                        <UserCircle className="h-6 w-6" />
-                    </div>
-                    {!isCollapsed && (
-                        <div className="flex flex-1 flex-col overflow-hidden">
-                            <span className="truncate text-xs font-bold text-white">{user?.name || (isAdmin || isCDO ? "Governance Lead" : isOperationsLead ? "Operations Lead" : "Commercial Lead")}</span>
-                            <span className="truncate text-xs text-muted-foreground uppercase font-bold tracking-widest">{isAdmin || isCDO ? "Management" : isOperationsLead ? "Operations" : "Business"}</span>
-                        </div>
-                    )}
-                    {!isCollapsed && (
-                        <button
-                            onClick={logout}
-                            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-500 hover:text-white transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white/20"
-                            aria-label="Sign out"
-                        >
-                            <LogOut className="h-4 w-4" />
-                        </button>
-                    )}
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/20 p-2 overflow-hidden transition-all duration-500 hover:scale-110">
+                    <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
                 </div>
                 {!isCollapsed && (
-                    <div className="mt-2 px-2 flex items-center justify-between text-xs uppercase tracking-widest font-bold text-white/20">
+                    <motion.div
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="flex flex-col"
+                    >
+                        <span className="font-heading font-black tracking-tighter text-xl leading-none text-foreground">HELIX OS</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mt-1.5">Agentic Dataverse</span>
+                    </motion.div>
+                )}
+            </div>
+
+            {/* 2. Scrollable Navigation */}
+            <nav className="flex-1 overflow-y-auto no-scrollbar py-8 px-4 space-y-8">
+                {Object.entries(sections).map(([sectionName, items]) => {
+                    if (items.length === 0) return null
+                    
+                    return (
+                        <div key={sectionName} className="space-y-2">
+                            {!isCollapsed && (
+                                <div className="flex items-center justify-between px-3 mb-3">
+                                    <h3 className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em]">
+                                        {sectionName}
+                                    </h3>
+                                    {sectionName === "Admin" && (
+                                        <span className="text-[9px] text-muted-foreground/40 font-bold flex items-center gap-1 uppercase tracking-widest">
+                                            <Lock className="w-2.5 h-2.5" />
+                                            Restricted
+                                        </span>
+                                    )}
+                                </div>
+                            )}
+
+                            <div className="space-y-1">
+                                {items.map((item) => {
+                                    const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
+                                    const hasSubItems = item.items && item.items.length > 0
+                                    const isExpanded = expandedGroups[item.name]
+                                    const Icon = item.icon
+
+                                    if (item.isRestricted && !isAdmin) {
+                                        return (
+                                            <div 
+                                                key={item.name}
+                                                className="group relative flex items-center gap-3 px-4 py-3 rounded-2xl opacity-40 cursor-not-allowed"
+                                            >
+                                                <Icon className="w-5 h-5 shrink-0" />
+                                                {!isCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
+                                                {!isCollapsed && <Lock className="ml-auto w-3 h-3" />}
+                                            </div>
+                                        )
+                                    }
+
+                                    return (
+                                        <div key={item.name} className="space-y-1">
+                                            {hasSubItems ? (
+                                                <button
+                                                    onClick={() => {
+                                                        if (!isCollapsed) {
+                                                            toggleGroup(item.name)
+                                                        }
+                                                        if (item.href) router.push(item.href)
+                                                    }}
+                                                    className={cn(
+                                                        "w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-300 outline-none group",
+                                                        isActive ? "bg-primary/5 text-primary" : "text-muted-foreground hover:bg-primary/5 hover:text-primary",
+                                                        isCollapsed && "justify-center"
+                                                    )}
+                                                >
+                                                    <Icon className={cn("w-5 h-5 shrink-0 transition-transform duration-300", !isActive && "group-hover:scale-110")} />
+                                                    {!isCollapsed && (
+                                                        <>
+                                                            <span className="text-sm font-bold tracking-tight flex-1 text-left">{item.name}</span>
+                                                            <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", isExpanded && "rotate-180")} />
+                                                        </>
+                                                    )}
+                                                </button>
+                                            ) : (
+                                                <Link
+                                                    href={item.href}
+                                                    className={cn(
+                                                        "group relative flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-300 outline-none",
+                                                        isActive
+                                                            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02] ring-1 ring-primary/50"
+                                                            : "text-muted-foreground hover:text-primary hover:bg-primary/10 dark:hover:bg-primary/20",
+                                                        isCollapsed && "justify-center px-2"
+                                                    )}
+                                                >
+                                                    <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform duration-300", !isActive && "group-hover:scale-110")} />
+                                                    {!isCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
+                                                    {isActive && !isCollapsed && (
+                                                        <motion.div
+                                                            layoutId="active-pill"
+                                                            className="absolute right-3 h-1.5 w-1.5 rounded-full bg-primary-foreground"
+                                                        />
+                                                    )}
+                                                </Link>
+                                            )}
+
+                                            {/* Sub-items logic */}
+                                            <AnimatePresence>
+                                                {hasSubItems && isExpanded && !isCollapsed && (
+                                                    <motion.div
+                                                        initial={{ height: 0, opacity: 0 }}
+                                                        animate={{ height: "auto", opacity: 1 }}
+                                                        exit={{ height: 0, opacity: 0 }}
+                                                        className="overflow-hidden pl-11 pr-2 space-y-1"
+                                                    >
+                                                        {item.items?.map((sub: NavigationItem) => (
+                                                            <Link
+                                                                key={sub.name}
+                                                                href={sub.href}
+                                                                className={cn(
+                                                                    "block py-2 text-xs font-bold transition-colors",
+                                                                    pathname === sub.href 
+                                                                        ? "text-primary border-l-2 border-primary pl-3 -ml-3" 
+                                                                        : "text-muted-foreground hover:text-foreground"
+                                                                )}
+                                                            >
+                                                                {sub.name}
+                                                            </Link>
+                                                        ))}
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
+                                        </div>
+                                    )
+                                })}
+                                
+                                {SectionToggle(sectionName)}
+                            </div>
+                        </div>
+                    )
+                })}
+            </nav>
+
+            {/* 3. Footer Section */}
+            <div className={cn(
+                "pb-10 bg-transparent border-t border-black/5 dark:border-white/5",
+                isCollapsed && "flex justify-center"
+            )}>
+                    <div className="space-y-1">
+                        <Link 
+                            href="/settings"
+                            className={cn(
+                                "flex items-center gap-3 px-6 py-3 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 rounded-xl mx-2",
+                                isCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
+                            )}
+                        >
+                            <Settings className="w-5 h-5 shrink-0" />
+                            {!isCollapsed && <span className="font-bold text-sm">Settings</span>}
+                        </Link>
+                        <button 
+                            onClick={logout}
+                            className={cn(
+                                "flex items-center gap-3 px-6 py-4 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/5 transition-all duration-300 rounded-xl mx-2 w-[calc(100%-1rem)]",
+                                isCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
+                            )}
+                        >
+                            <LogOut className="w-5 h-5 shrink-0" />
+                            {!isCollapsed && <span className="font-bold text-sm">Log Out</span>}
+                        </button>
+                    </div>
+                {!isCollapsed && (
+                    <div className="px-6 flex items-center justify-between text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/30">
                         <span>Helix OS</span>
                         <span>v{pkg.version}</span>
                     </div>
@@ -170,8 +293,9 @@ export function Sidebar() {
                 onClick={toggleSidebar}
                 aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
                 className={cn(
-                    "absolute -right-3 top-[72px] flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-300 z-[60] shadow-2xl",
-                    "bg-[#0a0f1d]/80 backdrop-blur-xl border-white/10 text-slate-400 hover:text-white hover:scale-110 hover:border-primary/50 hover:shadow-primary/20"
+                    "absolute -right-3 top-24 flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-300 z-[60] shadow-2xl",
+                    "bg-white dark:bg-slate-800 border-black/5 dark:border-white/10 text-slate-400 hover:text-primary hover:scale-110",
+                    isCollapsed && "-right-3"
                 )}
             >
                 {isCollapsed ? <ChevronRight className="h-3 w-3" aria-hidden="true" /> : <ChevronLeft className="h-3 w-3" aria-hidden="true" />}
