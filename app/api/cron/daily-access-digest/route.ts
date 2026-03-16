@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
       },
       body: JSON.stringify({
         from: 'Helix OS <onboarding@resend.dev>',
-        to: ['qin.ye@zs.com'],
+        to: ['yeqin4814@gmail.com'],
         subject: `[Helix OS] Daily Access Requests Digest - ${dateStr}`,
         html: emailHtml,
       }),
