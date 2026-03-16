@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily-access-digest",
+      "schedule": "0 5 * * *"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Users, Mail, Clock, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
+import { EmailDigestButton } from "@/components/domain/admin/email-digest-button";
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +25,9 @@ export default async function PublicAccessRequestsPage() {
         <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
           Public Access Requests
         </h2>
+        <div className="flex items-center space-x-2">
+          <EmailDigestButton requests={requests} />
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -92,8 +96,8 @@ export default async function PublicAccessRequestsPage() {
                       <Badge 
                         variant="outline" 
                         className={`
-                          ${request.status === 'pending' ? 'border-yellow-500/50 text-yellow-400 bg-yellow-500/10' : 
-                            request.status === 'approved' ? 'border-green-500/50 text-green-400 bg-green-500/10' : 
+                          ${request.status === 'PENDING' ? 'border-yellow-500/50 text-yellow-400 bg-yellow-500/10' : 
+                            request.status === 'PROCESSED' ? 'border-green-500/50 text-green-400 bg-green-500/10' : 
                             'border-slate-500/50 text-slate-400 bg-slate-500/10'}
                           px-2.5 py-0.5 rounded-full font-medium text-[10px] uppercase tracking-tighter
                         `}
