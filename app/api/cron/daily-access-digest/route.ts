@@ -52,18 +52,27 @@ export async function GET(request: NextRequest) {
     `;
 
     // 4. Dispatch Email via Resend
-    await resend.emails.send({
-      from: 'Helix OS <system@helix-os.vercel.app>',
+    const { data, error: resendError } = await resend.emails.send({
+      from: 'Helix OS <onboarding@resend.dev>', // Use fallback for unverified domains
       to: ['qin.ye@zs.com'],
       subject: `[Helix OS] Daily Access Requests Digest - ${dateStr}`,
       html: emailHtml,
     });
 
-    console.log(`[CRON] Successfully dispatched daily digest for ${recentRequests.length} requests.`);
-    return NextResponse.json({ success: true, count: recentRequests.length });
+    if (resendError) {
+      console.error("[CRON] Resend error:", resendError);
+      return NextResponse.json({ success: false, error: resendError.message, details: resendError }, { status: 400 });
+    }
 
-  } catch (error) {
-    console.error("[CRON] Daily digest failed:", error);
-    return NextResponse.json({ success: false, error: 'Internal Server Error' }, { status: 500 });
+    console.log(`[CRON] Successfully dispatched daily digest via Resend. ID: ${data?.id}`);
+    return NextResponse.json({ success: true, count: recentRequests.length, messageId: data?.id });
+
+  } catch (error: any) {
+    console.error("[CRON] Daily digest failed with Exception:", error);
+    return NextResponse.json({ 
+      success: false, 
+      error: error.message || 'Internal Server Error',
+      stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    }, { status: 500 });
   }
 }
