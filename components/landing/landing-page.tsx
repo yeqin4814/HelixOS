@@ -78,121 +78,126 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
 
             <main className="relative z-10 max-w-7xl mx-auto px-8 pt-20 pb-32">
                 {/* Hero Section */}
-                <div className="text-center space-y-8 max-w-4xl mx-auto mb-32">
+                <div className="text-center space-y-6 max-w-4xl mx-auto mb-20">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-wider uppercase mb-4"
+                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold tracking-wider uppercase mb-2"
                     >
-                        <Zap className="h-3 w-3" /> Powered by Helix Infrastructure
+                        <Zap className="h-3 w-3" /> Powered by Helix Autonomous Infrastructure
                     </motion.div>
                     
                     <motion.h1 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.1 }}
-                        className="text-5xl md:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/50 leading-[1.1]"
+                        className="text-5xl md:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/50 leading-[1.05]"
                     >
-                        The Decision-Intelligence Operating System for Life Sciences
+                        The Ultimate <span className="text-primary italic">Command Center</span> for Modern Ops.
                     </motion.h1>
 
                     <motion.p 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+                        className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed font-medium"
                     >
-                        Helix OS orchestrates distributed AI agents to unify heterogeneous data assets into contexual intelligence. Precision governance for the future of life sciences.
+                        Helix OS orchestrates distributed AI agents to unify heterogeneous data assets into contextual intelligence. Precision governance for the future of life sciences.
                     </motion.p>
 
                     <motion.div 
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8, delay: 0.3 }}
-                        className="w-full max-w-3xl mx-auto pt-8"
+                        className="w-full max-w-2xl mx-auto pt-4"
                     >
                         <RadiantPromptInput variant="hero" onSubmit={() => setShowLock(true)} />
                     </motion.div>
                 </div>
 
                 {/* Section 1: Features */}
-                <section className="space-y-16 mb-40">
+                <section className="space-y-8 mb-20">
                     <div className="space-y-4">
-                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Contextual Intelligence & Secure Collaboration</h2>
-                        <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed">
-                            Turn complex, fragmented data into shared, actionable intelligence without compromising security.
+                        <h2 className="text-3xl md:text-5xl font-black tracking-tight leading-[1.1]">Contextual Intelligence & <br/><span className="text-primary italic">Strategic Alignment</span></h2>
+                        <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed font-medium">
+                            Turn complex, fragmented data into shared, actionable intelligence without compromising security or sovereignty.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {/* Card 1: Knowledge Graphs */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {/* Card 1: Intelligence Layer */}
                         <motion.div 
-                            whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5"
+                            whileHover={{ y: -4 }}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-card/40 p-8 hover:bg-card/60 transition-all border-white/5 shadow-sm hover:shadow-xl"
                         >
-                            <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                                <Network className="h-40 w-40 -mr-12 -mt-12" />
+                            <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                                <Target className="h-32 w-32 -mr-8 -mt-8" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
-                                    <GitBranch className="h-7 w-7 text-primary" />
+                                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                                    <Target className="h-6 w-6 text-primary" />
                                 </div>
                                 <div className="space-y-3">
-                                    <h3 className="text-2xl font-bold tracking-tight">Dynamic Knowledge Graphs & Ontologies</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Uncover hidden connections."</p>
-                                    <p className="text-muted-foreground leading-relaxed">
-                                        Link entities, events, and relationships within a dynamic graph to build deep contextual awareness. 
-                                        Powered by advanced semantic models and intuitive navigation.
+                                    <h3 className="text-xl font-bold tracking-tight">Agentic Intelligence Layer</h3>
+                                    <p className="text-muted-foreground leading-relaxed text-sm italic">"Autonomous data synthesis."</p>
+                                    <p className="text-muted-foreground leading-relaxed text-sm">
+                                        Helix OS orchestrates distributed agents to build deep contextual awareness across heterogeneous data silos.
                                     </p>
                                 </div>
                             </div>
-                            <div className="pt-8 flex items-center text-primary font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowLock(true)}>
-                                Explore Graphs <ArrowRight className="ml-2 h-4 w-4" />
+                            <div className="pt-6 flex items-center text-[10px] font-bold uppercase tracking-widest text-primary group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowLock(true)}>
+                                Explore Intelligence <ArrowRight className="ml-2 h-3 w-3" />
                             </div>
                         </motion.div>
 
-                        {/* Card 2: Governance */}
+                        {/* Card 2: Partnership Hub */}
                         <motion.div 
-                            whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5"
+                            whileHover={{ y: -4 }}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-card/40 p-8 hover:bg-card/60 transition-all border-white/5 shadow-sm hover:shadow-xl"
                         >
-                            <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                                <ShieldCheck className="h-40 w-40 -mr-12 -mt-12" />
+                            <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                                <Box className="h-32 w-32 -mr-8 -mt-8" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
-                                    <Lock className="h-7 w-7 text-blue-500" />
+                                <div className="h-12 w-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                                    <Box className="h-6 w-6 text-blue-500" />
                                 </div>
                                 <div className="space-y-3">
-                                    <h3 className="text-2xl font-bold tracking-tight">Fine-Grained Governance & Collaboration</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Break down silos safely."</p>
-                                    <p className="text-muted-foreground leading-relaxed">
-                                        Enable secure, cross-functional collaboration with granular, differentiated access controls while maintaining absolute traceability and compliance.
+                                    <h3 className="text-xl font-bold tracking-tight">Data Partnership Hub</h3>
+                                    <p className="text-muted-foreground leading-relaxed text-sm italic">"Strategic ecosystem alignment."</p>
+                                    <p className="text-muted-foreground leading-relaxed text-sm">
+                                        Manage vendor health, monitor multi-contract SLAs, and automate partnership readiness scores at scale.
                                     </p>
                                 </div>
+                            </div>
+                            <div className="pt-6 flex items-center text-[10px] font-bold uppercase tracking-widest text-blue-500 group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowLock(true)}>
+                                View Ecosystem <ArrowRight className="ml-2 h-3 w-3" />
                             </div>
                         </motion.div>
 
-                        {/* Card 3: Conversational AI */}
+                        {/* Card 3: Evidence Center */}
                         <motion.div 
-                            whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5"
+                            whileHover={{ y: -4 }}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-card/40 p-8 hover:bg-card/60 transition-all border-white/5 shadow-sm hover:shadow-xl"
                         >
-                            <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                                <MessageSquare className="h-40 w-40 -mr-12 -mt-12" />
+                            <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                                <FlaskConical className="h-32 w-32 -mr-8 -mt-8" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                                    <Zap className="h-7 w-7 text-emerald-500" />
+                                <div className="h-12 w-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                                    <FlaskConical className="h-6 w-6 text-emerald-500" />
                                 </div>
                                 <div className="space-y-3">
-                                    <h3 className="text-2xl font-bold tracking-tight">Conversational AI & RAG</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Talk directly to your data."</p>
-                                    <p className="text-muted-foreground leading-relaxed">
-                                        Query complex datasets in natural language, instantly retrieve relevant insights, and generate actionable reports seamlessly.
+                                    <h3 className="text-xl font-bold tracking-tight">Medical Evidence Center</h3>
+                                    <p className="text-muted-foreground leading-relaxed text-sm italic">"GxP-compliant insights."</p>
+                                    <p className="text-muted-foreground leading-relaxed text-sm">
+                                        Generate high-fidelity clinical evidence for label expansion and post-market clinical follow-up (PMCF).
                                     </p>
                                 </div>
+                            </div>
+                            <div className="pt-6 flex items-center text-[10px] font-bold uppercase tracking-widest text-emerald-500 group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowLock(true)}>
+                                Audit Platform <ArrowRight className="ml-2 h-3 w-3" />
                             </div>
                         </motion.div>
                     </div>
@@ -243,7 +248,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-md overflow-hidden bg-zinc-950 border border-zinc-900 rounded-[2rem] shadow-2xl p-8"
+                            className="relative w-full max-w-md overflow-hidden bg-zinc-950 border border-zinc-900 rounded-xl shadow-2xl p-8"
                         >
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-20" />
 
