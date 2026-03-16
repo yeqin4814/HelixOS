@@ -5,9 +5,8 @@ import { format } from "date-fns";
 
 export const dynamic = 'force-dynamic';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function GET(request: NextRequest) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
   // 1. Verify Authorization (Vercel Cron security)
   const authHeader = request.headers.get('authorization');
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
