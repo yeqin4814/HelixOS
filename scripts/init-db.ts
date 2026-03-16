@@ -66,6 +66,17 @@ async function initDb() {
         `)
         console.log("✅ insight_results table ready.")
 
+        // Create Public Access Requests Table (Visitor Landing Page)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS public_access_requests (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                timestamp TEXT NOT NULL,
+                status TEXT NOT NULL          -- PENDING, PROCESSED
+            )
+        `)
+        console.log("✅ public_access_requests table ready.")
 
     } catch (error) {
         console.error("❌ Failed to initialize database:", error)

@@ -28,11 +28,14 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
         sessionStorage.setItem("helix_session_unlocked", "true")
     }
 
+    const pathname = typeof window !== 'undefined' ? window.location.pathname : ''
+    const isExcluded = pathname === '/access_request'
+
     if (!mounted) return null
 
     return (
         <SessionLockContext.Provider value={{ isLocked, unlock }}>
-            {isLocked ? (
+            {isLocked && !isExcluded ? (
                 <LandingPage onUnlock={unlock} />
             ) : (
                 children
