@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
 import { Resend } from "resend";
 import { format } from "date-fns";
 
