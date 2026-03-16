@@ -116,7 +116,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                     </motion.div>
                 </div>
 
-                {/* Section 1: Features */}
+                {/* Section 1: Contextual Intelligence & Secure Collaboration */}
                 <section className="space-y-16 mb-40">
                     <div className="space-y-4">
                         <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Contextual Intelligence & Secure Collaboration</h2>
@@ -126,72 +126,167 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {/* Card 1: Knowledge Graphs */}
+                        {/* Card 1: Intelligence Layer */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                                <Network className="h-40 w-40 -mr-12 -mt-12" />
+                                <Target className="h-40 w-40 -mr-12 -mt-12" />
                             </div>
                             <div className="space-y-6 relative z-10">
                                 <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
-                                    <GitBranch className="h-7 w-7 text-primary" />
+                                    <Target className="h-7 w-7 text-primary" />
                                 </div>
                                 <div className="space-y-3">
-                                    <h3 className="text-2xl font-bold tracking-tight">Dynamic Knowledge Graphs & Ontologies</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Uncover hidden connections."</p>
+                                    <h3 className="text-2xl font-bold tracking-tight">Agentic Intelligence Layer</h3>
+                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Autonomous data synthesis."</p>
                                     <p className="text-muted-foreground leading-relaxed">
-                                        Link entities, events, and relationships within a dynamic graph to build deep contextual awareness. 
-                                        Powered by advanced semantic models and intuitive navigation.
+                                        Helix OS orchestrates distributed agents to build deep contextual awareness across heterogeneous data silos.
                                     </p>
                                 </div>
                             </div>
-                            <div className="pt-8 flex items-center text-primary font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowLock(true)}>
-                                Explore Graphs <ArrowRight className="ml-2 h-4 w-4" />
+                            <div className="pt-8 flex items-center text-primary font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowAccessRequest(true)}>
+                                Explore Intelligence <ArrowRight className="ml-2 h-4 w-4" />
                             </div>
                         </motion.div>
 
-                        {/* Card 2: Governance */}
+                        {/* Card 2: Partnership Hub */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                                <ShieldCheck className="h-40 w-40 -mr-12 -mt-12" />
+                                <Box className="h-40 w-40 -mr-12 -mt-12" />
                             </div>
                             <div className="space-y-6 relative z-10">
                                 <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
-                                    <Lock className="h-7 w-7 text-blue-500" />
+                                    <Box className="h-7 w-7 text-blue-500" />
                                 </div>
                                 <div className="space-y-3">
-                                    <h3 className="text-2xl font-bold tracking-tight">Fine-Grained Governance & Collaboration</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Break down silos safely."</p>
+                                    <h3 className="text-2xl font-bold tracking-tight">Data Partnership Hub</h3>
+                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Strategic ecosystem alignment."</p>
                                     <p className="text-muted-foreground leading-relaxed">
-                                        Enable secure, cross-functional collaboration with granular, differentiated access controls while maintaining absolute traceability and compliance.
+                                        Manage vendor health, monitor multi-contract SLAs, and automate partnership readiness scores at scale.
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="pt-8 flex items-center text-blue-500 font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowAccessRequest(true)}>
+                                View Ecosystem <ArrowRight className="ml-2 h-4 w-4" />
+                            </div>
+                        </motion.div>
+
+                        {/* Card 3: Evidence Center */}
+                        <motion.div 
+                            whileHover={{ y: -8 }}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5 h-full"
+                        >
+                            <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                                <FlaskConical className="h-40 w-40 -mr-12 -mt-12" />
+                            </div>
+                            <div className="space-y-6 relative z-10">
+                                <div className="h-14 w-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                                    <FlaskConical className="h-7 w-7 text-emerald-500" />
+                                </div>
+                                <div className="space-y-3">
+                                    <h3 className="text-2xl font-bold tracking-tight">Medical Evidence Center</h3>
+                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"GxP-compliant insights."</p>
+                                    <p className="text-muted-foreground leading-relaxed">
+                                        Generate high-fidelity clinical evidence for label expansion and post-market clinical follow-up (PMCF).
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="pt-8 flex items-center text-emerald-500 font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowAccessRequest(true)}>
+                                Audit Platform <ArrowRight className="ml-2 h-4 w-4" />
+                            </div>
+                        </motion.div>
+                    </div>
+                </section>
+                <section className="space-y-16 mb-40">
+                    <div className="space-y-4">
+                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground/90">Modular by Design. Accelerated by our <span className="text-primary italic">Vertical Foundations.</span></h2>
+                        <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed">
+                            Built to adapt, scale, and deliver immediate value for highly complex industries.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {/* Modular Foundations Card */}
+                        <motion.div 
+                            whileHover={{ y: -5 }}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-white/5"
+                        >
+                            <div className="space-y-6">
+                                <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
+                                    <Box className="h-7 w-7 text-orange-500" />
+                                </div>
+                                <div className="space-y-3">
+                                    <h3 className="text-2xl font-bold tracking-tight">Flexible Modularity, No Lock-In</h3>
+                                    <p className="text-muted-foreground leading-relaxed">
+                                        HelixOS adapts to your IT strategy. Use it as a set of best-of-breed modules that complement existing investments, or deploy it as a full-stack platform to simplify, harmonize, and accelerate your entire data lifecycle.
                                     </p>
                                 </div>
                             </div>
                         </motion.div>
 
-                        {/* Card 3: Conversational AI */}
+                        {/* Extensibility Card */}
                         <motion.div 
-                            whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5"
+                            whileHover={{ y: -5 }}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-white/5"
                         >
-                            <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                                <MessageSquare className="h-40 w-40 -mr-12 -mt-12" />
-                            </div>
-                            <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                                    <Zap className="h-7 w-7 text-emerald-500" />
+                            <div className="space-y-6">
+                                <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                                    <Puzzle className="h-7 w-7 text-blue-500" />
                                 </div>
                                 <div className="space-y-3">
-                                    <h3 className="text-2xl font-bold tracking-tight">Conversational AI & RAG</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg italic">"Talk directly to your data."</p>
+                                    <h3 className="text-2xl font-bold tracking-tight">Unlimited Extensibility and Customization</h3>
                                     <p className="text-muted-foreground leading-relaxed">
-                                        Query complex datasets in natural language, instantly retrieve relevant insights, and generate actionable reports seamlessly.
+                                        Think of HelixOS as a toolbox: a rich library of components, connectors, and APIs that lets you extend the platform endlessly. Build new workflows, integrate bespoke systems, and tailor the environment to your mission without constraints.
                                     </p>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* Feature Pillar: Life Sciences (Full Width) */}
+                        <motion.div 
+                            whileHover={{ y: -5 }}
+                            className="md:col-span-2 group relative overflow-hidden rounded-[2.5rem] border bg-gradient-to-br from-primary/10 to-transparent p-12 hover:from-primary/20 transition-all border-primary/20"
+                        >
+                            <div className="absolute top-0 right-0 p-12 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
+                                <FlaskConical className="h-64 w-64 -mr-20 -mt-20" />
+                            </div>
+                            <div className="grid md:grid-cols-5 gap-12 items-center relative z-10">
+                                <div className="md:col-span-3 space-y-6 text-left">
+                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold tracking-wider uppercase">
+                                        Vertical Focus
+                                    </div>
+                                    <h3 className="text-4xl font-bold tracking-tight">Vertical Foundations to Accelerate Time to Value</h3>
+                                    <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
+                                        Life Sciences industry is known for innovation from complexity. Helix OS provides domain-specific ontologies, models, and accelerators co-created with our clients, from compliance and quality to evidence generation and lifecycle insights. These foundations cut months of setup and deliver faster, context-rich results.
+                                    </p>
+                                    <div className="pt-4">
+                                        <Button size="lg" className="rounded-full px-8 gap-2 bg-primary hover:bg-primary/90 transition-all" onClick={() => setShowAccessRequest(true)}>
+                                            Request Partnership Review <Activity className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                </div>
+                                <div className="md:col-span-2 grid grid-cols-2 gap-4">
+                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                        <div className="text-2xl font-bold text-primary italic">"Day One"</div>
+                                        <div className="text-sm text-muted-foreground">Context-rich results</div>
+                                    </div>
+                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                        <div className="text-2xl font-bold text-primary">GxP</div>
+                                        <div className="text-sm text-muted-foreground">Compliance ready</div>
+                                    </div>
+                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                        <div className="text-2xl font-bold text-primary">QMS</div>
+                                        <div className="text-sm text-muted-foreground">Quality integrated</div>
+                                    </div>
+                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                        <div className="text-2xl font-bold text-primary">RWE</div>
+                                        <div className="text-sm text-muted-foreground">Evidence generation</div>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
@@ -221,7 +316,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+                        className="fixed inset-0 z-[100] flex items-center justify-center p-4 text"
                     >
                         <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setShowLock(false)} />
                         <div className="relative z-10 w-full max-w-md">
@@ -243,13 +338,13 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-md overflow-hidden bg-zinc-950 border border-zinc-900 rounded-[2rem] shadow-2xl p-8"
+                            className="relative w-full max-w-md overflow-hidden bg-zinc-950 border border-zinc-900 rounded-[2.5rem] shadow-2xl p-10"
                         >
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-20" />
 
-                            <div className="flex justify-between items-start mb-6">
-                                <div>
-                                    <h2 className="text-2xl font-bold tracking-tight mb-1 text-zinc-100">Request Access</h2>
+                            <div className="flex justify-between items-start mb-8">
+                                <div className="space-y-1">
+                                    <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Request Access</h2>
                                     <p className="text-zinc-500 text-sm">Join the waitlist for Helix OS Enterprise.</p>
                                 </div>
                                 <button
@@ -267,7 +362,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                     animate={{ opacity: 1, y: 0 }}
                                     className="py-10 text-center space-y-4"
                                 >
-                                    <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                         <Check className="w-8 h-8 text-primary" />
                                     </div>
                                     <h3 className="text-xl font-semibold text-zinc-100">Request Received</h3>
@@ -277,7 +372,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                 <form className="space-y-6" onSubmit={handleAccessRequest}>
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Full Name</label>
+                                            <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider ml-1">Full Name</label>
                                             <input
                                                 type="text"
                                                 required
@@ -285,20 +380,20 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                                 value={requestName}
                                                 onChange={(e) => setRequestName(e.target.value)}
                                                 placeholder="e.g. Jean Dupont"
-                                                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-600"
+                                                className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-600"
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Work Email Address</label>
+                                            <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider ml-1">Work Email Address</label>
                                             <input
                                                 type="email"
                                                 required
                                                 value={requestEmail}
                                                 onChange={(e) => setRequestEmail(e.target.value)}
                                                 placeholder="e.g. name@company.com"
-                                                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-600"
+                                                className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-600"
                                             />
-                                            <p className="text-[10px] text-zinc-500">Professional emails only. Systems using public domains are filtered.</p>
+                                            <p className="text-[10px] text-zinc-500 ml-1">Professional emails only. Systems using public domains are filtered.</p>
                                         </div>
                                     </div>
 
@@ -315,7 +410,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                     <button
                                         type="submit"
                                         disabled={isPending}
-                                        className="w-full bg-primary text-white font-bold py-4 rounded-xl hover:bg-primary/90 transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                        className="w-full bg-primary text-white font-bold py-5 rounded-2xl hover:bg-primary/90 transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                     >
                                         {isPending ? (
                                             <>

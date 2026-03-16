@@ -29,25 +29,21 @@ test.describe('Production Ralph Loop', () => {
         await expect(requestAccessBtn).toBeVisible();
         await requestAccessBtn.click();
         
-        await expect(page.getByText('Join the future of Life Sciences intelligence.')).toBeVisible();
+        await expect(page.getByText('Join the waitlist for Helix OS Enterprise.')).toBeVisible();
         console.log("[TEST] Request access modal opened.");
 
-        // 3. Test Submission (Current production behavior: accepts all emails)
-        const nameInput = page.getByPlaceholder('Enter your full name');
-        const emailInput = page.getByPlaceholder('name@company.com');
+        // 3. Test Submission (Updated for restored landing page)
+        const nameInput = page.getByPlaceholder('e.g. Jean Dupont');
+        const emailInput = page.getByPlaceholder('e.g. name@company.com');
         const submitBtn = page.getByRole('button', { name: 'Submit Request' });
 
         await nameInput.fill('Production Ralph Tester');
         await emailInput.fill('ralph.loop.prod@zs.com');
 
-        // Handle the browser dialog/alert that appears in production
-        page.on('dialog', async dialog => {
-            console.log(`[TEST] Dialog detected: ${dialog.message()}`);
-            expect(dialog.message()).toContain('Access request received');
-            await dialog.accept();
-        });
-
         await submitBtn.click();
+        
+        // Success state in restored version
+        await expect(page.getByText('Request Received')).toBeVisible({ timeout: 10000 });
         
         console.log("[TEST] Production lead capture verified successfully.");
     });
