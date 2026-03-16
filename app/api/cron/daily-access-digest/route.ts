@@ -6,12 +6,13 @@ import { format } from "date-fns";
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
-  const resend = new Resend(process.env.RESEND_API_KEY);
   // 1. Verify Authorization (Vercel Cron security)
   const authHeader = request.headers.get('authorization');
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return new NextResponse('Unauthorized', { status: 401 });
   }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   try {
     const repository = new SQLitePublicAccessRepository();
