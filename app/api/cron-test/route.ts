@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
-import { format } from "date-fns";
 
 export const dynamic = 'force-dynamic';
 
@@ -11,27 +9,37 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const resend = new Resend(process.env.RESEND_API_KEY);
-
   try {
-    // 2. SKIP DB for isolation test
-    // 3. Format email body
-    const dateStr = format(new Date(), "MMMM do, yyyy");
-    const emailHtml = `<p>Helix OS Static Isolation Test for ${dateStr}</p>`;
-
-    // 4. Dispatch Email via Resend
-    const { data, error: resendError } = await resend.emails.send({
-      from: 'Helix OS <onboarding@resend.dev>',
-      to: ['qin.ye@zs.com'],
-      subject: `[Helix OS Static Test] Daily Access Requests Digest - ${dateStr}`,
-      html: emailHtml,
+    const dateStr = new Date().toLocaleDateString("en-US", { 
+      month: 'long', 
+      day: 'numeric', 
+      year: 'numeric' 
     });
 
-    if (resendError) {
-      return NextResponse.json({ success: false, error: resendError.message, details: resendError }, { status: 400 });
+    const emailHtml = `<p>Helix OS Native Fetch Test for ${dateStr}</p>`;
+
+    // 2. Dispatch Email via Native Fetch
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Helix OS <onboarding@resend.dev>',
+        to: ['qin.ye@zs.com'],
+        subject: `[Helix OS Native Test] Daily Access Requests Digest - ${dateStr}`,
+        html: emailHtml,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return NextResponse.json({ success: false, error: data.message || "Resend API Error", details: data }, { status: response.status });
     }
 
-    return NextResponse.json({ success: true, message: "Static email sent!", id: data?.id });
+    return NextResponse.json({ success: true, message: "Native fetch email sent!", id: data.id });
 
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
