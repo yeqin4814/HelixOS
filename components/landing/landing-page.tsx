@@ -12,6 +12,8 @@ import { RadiantPromptInput } from "@/components/ui/radiant-prompt-input"
 import { LockScreen } from "@/components/auth/lock-screen"
 import { cn } from "@/lib/utils"
 import { submitPublicAccessRequestAction } from "@/lib/actions/public-access-actions"
+import { ModeToggle } from "@/components/mode-toggle"
+import { useTheme } from "next-themes"
 
 export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
     const [showLock, setShowLock] = useState(false)
@@ -23,6 +25,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
     const [isPending, startTransition] = useTransition()
     const [error, setError] = useState<string | null>(null)
     const [success, setSuccess] = useState(false)
+    const { theme } = useTheme()
 
     const handleAccessRequest = (e: React.FormEvent) => {
         e.preventDefault()
@@ -51,10 +54,10 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
     return (
         <div className="relative min-h-screen w-full bg-background overflow-hidden selection:bg-primary/30">
             {/* Grid Background */}
-            <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+            <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] dark:opacity-100 opacity-50" />
 
             {/* Radiant Glow Orb */}
-            <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] opacity-50 z-0" />
+            <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] dark:opacity-50 opacity-30 z-0" />
 
             {/* Navigation */}
             <nav className="relative z-10 flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
@@ -67,6 +70,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
+                    <ModeToggle />
                     <Button variant="ghost" className="text-sm font-medium" onClick={() => setShowLock(true)}>
                         Login
                     </Button>
@@ -129,7 +133,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Card 1: Intelligence Layer */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5 h-full"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                 <Target className="h-40 w-40 -mr-12 -mt-12" />
@@ -154,7 +158,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Card 2: Partnership Hub */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5 h-full"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                 <Box className="h-40 w-40 -mr-12 -mt-12" />
@@ -179,7 +183,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Card 3: Evidence Center */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-white/5 h-full"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                 <FlaskConical className="h-40 w-40 -mr-12 -mt-12" />
@@ -214,7 +218,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Modular Foundations Card */}
                         <motion.div 
                             whileHover={{ y: -5 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-white/5"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-border/50 dark:border-white/5"
                         >
                             <div className="space-y-6">
                                 <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
@@ -232,7 +236,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Extensibility Card */}
                         <motion.div 
                             whileHover={{ y: -5 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-white/5"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-border/50 dark:border-white/5"
                         >
                             <div className="space-y-6">
                                 <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
@@ -338,14 +342,14 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-md overflow-hidden bg-zinc-950 border border-zinc-900 rounded-[2.5rem] shadow-2xl p-10"
+                            className="relative w-full max-w-md overflow-hidden bg-card border border-border dark:border-zinc-900 rounded-[2.5rem] shadow-2xl p-10"
                         >
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-20" />
 
                             <div className="flex justify-between items-start mb-8">
                                 <div className="space-y-1">
-                                    <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Request Access</h2>
-                                    <p className="text-zinc-500 text-sm">Join the waitlist for Helix OS Enterprise.</p>
+                                    <h2 className="text-3xl font-bold tracking-tight text-foreground">Request Access</h2>
+                                    <p className="text-muted-foreground text-sm">Join the waitlist for Helix OS Enterprise.</p>
                                 </div>
                                 <button
                                     onClick={() => setShowAccessRequest(false)}
@@ -380,7 +384,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                                 value={requestName}
                                                 onChange={(e) => setRequestName(e.target.value)}
                                                 placeholder="e.g. Jean Dupont"
-                                                className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-600"
+                                                className="w-full bg-muted border border-border rounded-2xl px-6 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
                                             />
                                         </div>
                                         <div className="space-y-2">
@@ -391,9 +395,9 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                                 value={requestEmail}
                                                 onChange={(e) => setRequestEmail(e.target.value)}
                                                 placeholder="e.g. name@company.com"
-                                                className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-600"
+                                                className="w-full bg-muted border border-border rounded-2xl px-6 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
                                             />
-                                            <p className="text-[10px] text-zinc-500 ml-1">Professional emails only. Systems using public domains are filtered.</p>
+                                            <p className="text-[10px] text-muted-foreground ml-1">Professional emails only. Systems using public domains are filtered.</p>
                                         </div>
                                     </div>
 
