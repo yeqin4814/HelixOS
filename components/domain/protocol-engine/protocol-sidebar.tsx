@@ -4,11 +4,11 @@ import { useProtocolStore } from "@/lib/stores/protocol-store"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
-import { BrainCircuit, Plus, FileText, Settings, History, Lock, ChevronRight, BookOpen } from "lucide-react"
+import { BrainCircuit, Plus, FileText, Settings, History, Lock, ChevronRight, BookOpen, Upload } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export default function ProtocolSidebar() {
-  const { protocols, activeProtocol, setActiveProtocol, createNewProtocol } = useProtocolStore()
+  const { protocols, activeProtocol, setActiveProtocol, createNewProtocol, uploadProtocol } = useProtocolStore()
 
   return (
     <div className="w-80 border-r border-border bg-white dark:bg-slate-950 flex flex-col h-full">
@@ -17,9 +17,32 @@ export default function ProtocolSidebar() {
           <BookOpen className="h-4 w-4 text-indigo-600" />
           Protocols
         </h2>
-        <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg hover:bg-indigo-100" onClick={createNewProtocol} aria-label="New Protocol">
-          <Plus className="h-4 w-4" />
-        </Button>
+        <div className="flex gap-1">
+          <div className="relative">
+            <input
+              type="file"
+              accept=".docx"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]
+                if (file) {
+                  try {
+                    await uploadProtocol(file)
+                  } catch (err) {
+                    console.error('Sidebar upload failed:', err)
+                  }
+                  e.target.value = ''
+                }
+              }}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+            />
+            <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg hover:bg-indigo-100" aria-label="Upload Protocol">
+              <Upload className="h-4 w-4 text-indigo-600" />
+            </Button>
+          </div>
+          <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg hover:bg-indigo-100" onClick={createNewProtocol} aria-label="New Protocol">
+            <Plus className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
 
       <ScrollArea className="flex-1">

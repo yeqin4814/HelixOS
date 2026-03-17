@@ -1,10 +1,11 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { useProtocolStore } from "@/lib/stores/protocol-store"
 import ProtocolSidebar from "./protocol-sidebar"
 import PicoEditor from "./pico-editor"
 import AgentHarness, { type AgentSuggestion } from "./agent-harness"
+import { NexusProvider } from "@/lib/agent/nexus-provider"
 import { CanvasToolbar } from "./canvas-toolbar"
 import { ProtocolIdentity } from "./protocol-identity"
 import { 
@@ -16,7 +17,9 @@ import {
     Filter,
     ArrowRight,
     Plus,
-    Sparkles
+    Sparkles,
+    Upload,
+    Loader2
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -39,10 +42,35 @@ const mockSuggestions: AgentSuggestion[] = [
 ]
 
 export default function AuthoringCanvas() {
-    const { activeProtocol, updateProtocol, setStatus, createNewProtocol } = useProtocolStore()
+    const { activeProtocol, updateProtocol, setStatus, createNewProtocol, setNexusSandbox, addAuditLog, uploadProtocol } = useProtocolStore()
     const [showHarness, setShowHarness] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
     const [isReviewing, setIsReviewing] = useState(false)
+    const [isUploading, setIsUploading] = useState(false)
+
+    // Memoize NexusProvider to avoid re-instantiation
+    const nexus = useMemo(() => new NexusProvider(), [])
+
+    // Poll for audit logs when sandbox is ready
+    useEffect(() => {
+        if (activeProtocol?.nexusStatus !== 'ready' || !activeProtocol?.nexusSandboxId) return
+
+        const sandboxId = activeProtocol.nexusSandboxId as string
+        const pollLogs = async () => {
+            const logs = await nexus.getAuditLogs(sandboxId)
+            if (logs && Array.isArray(logs)) {
+                // Determine if we have new logs
+                const currentLogCount = activeProtocol.auditLogs.length
+                const newLogs = logs.slice(currentLogCount)
+                newLogs.forEach(log => addAuditLog(log))
+            }
+        }
+
+        const interval = setInterval(pollLogs, 3000)
+        pollLogs() // Initial fetch
+
+        return () => clearInterval(interval)
+    }, [activeProtocol?.nexusStatus, activeProtocol?.nexusSandboxId, activeProtocol?.id, nexus])
 
     const handleAcceptSuggestion = (suggestion: AgentSuggestion) => {
         if (!activeProtocol || !suggestion.suggestedText) return
@@ -52,6 +80,56 @@ export default function AuthoringCanvas() {
                 [suggestion.field]: suggestion.suggestedText
             }
         })
+    }
+
+    const handleSave = async () => {
+        setIsSaving(true)
+        await new Promise(resolve => setTimeout(resolve, 800))
+        setIsSaving(false)
+    }
+
+    const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0]
+        if (!file) return
+
+        setIsUploading(true)
+        try {
+            await uploadProtocol(file)
+        } catch (error) {
+            console.error('Error uploading file:', error)
+        } finally {
+            setIsUploading(false)
+            event.target.value = ''
+        }
+    }
+
+    const handleAgentReview = async () => {
+        if (!activeProtocol) return
+        
+        setIsReviewing(true)
+        setShowHarness(true)
+        setNexusSandbox('', 'provisioning')
+        addAuditLog({ message: 'Initiating Methodological Lock handshake...', type: 'info' })
+
+        try {
+            // Step 1: Provision Sandbox on Remote Host
+            addAuditLog({ message: 'Resolving "Scientific Screener" blueprint (L4)...', type: 'info' })
+            const result = await nexus.provisionSandbox('scientific-screener-v1')
+            
+            if (result.sandboxId) {
+                setNexusSandbox(result.sandboxId, 'ready')
+                addAuditLog({ message: `Secure sandbox ${result.sandboxId} provisioned on Nexus host.`, type: 'allow' })
+                addAuditLog({ message: 'Commencing Landlock-isolated agent analysis...', type: 'info' })
+                addAuditLog({ message: 'Network egress restricted to clinical domains.', type: 'allow' })
+            } else {
+                throw new Error('Sandbox ID not returned')
+            }
+        } catch (error) {
+            setNexusSandbox('', 'failed')
+            addAuditLog({ message: 'Nexus provisioning failed. Critical infra unreachable.', type: 'error' })
+        } finally {
+            setIsReviewing(false)
+        }
     }
 
     if (!activeProtocol) {
@@ -66,29 +144,36 @@ export default function AuthoringCanvas() {
                         Create a new protocol to start the agentic PICO refinement flywheel.
                     </p>
                 </div>
-                <Button 
-                    size="lg" 
-                    onClick={createNewProtocol} 
-                    className="bg-indigo-600 hover:bg-indigo-700 rounded-xl px-8 h-12 shadow-lg shadow-indigo-600/20"
-                >
-                    <Plus className="h-5 w-5 mr-2" />
-                    New Protocol
-                </Button>
+                <div className="flex gap-4">
+                    <Button 
+                        size="lg" 
+                        onClick={createNewProtocol} 
+                        className="bg-indigo-600 hover:bg-indigo-700 rounded-xl px-8 h-12 shadow-lg shadow-indigo-600/20"
+                    >
+                        <Plus className="h-5 w-5 mr-2" />
+                        New Protocol
+                    </Button>
+                    <div className="relative">
+                        <input
+                            type="file"
+                            accept=".docx"
+                            onChange={handleFileUpload}
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                            disabled={isUploading}
+                        />
+                        <Button 
+                            size="lg" 
+                            variant="outline"
+                            className="rounded-xl px-8 h-12 border-indigo-200 hover:bg-indigo-50"
+                            disabled={isUploading}
+                        >
+                            {isUploading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : <Upload className="h-5 w-5 mr-2" />}
+                            Upload Draft
+                        </Button>
+                    </div>
+                </div>
             </div>
         )
-    }
-
-    const handleSave = async () => {
-        setIsSaving(true)
-        await new Promise(resolve => setTimeout(resolve, 800))
-        setIsSaving(false)
-    }
-
-    const handleAgentReview = async () => {
-        setIsReviewing(true)
-        await new Promise(resolve => setTimeout(resolve, 1500))
-        setIsReviewing(false)
-        setShowHarness(true)
     }
 
     return (

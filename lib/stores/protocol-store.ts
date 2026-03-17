@@ -17,6 +17,9 @@ export interface ProtocolState {
   lastModified: string
   rationale: string
   groundingLinks: string[]
+  nexusSandboxId?: string
+  nexusStatus?: 'idle' | 'provisioning' | 'ready' | 'failed'
+  auditLogs: { timestamp: string; message: string; type: 'info' | 'allow' | 'deny' | 'error' }[]
 }
 
 interface ProtocolStore {
@@ -32,6 +35,12 @@ interface ProtocolStore {
   createNewProtocol: () => void
   addGroundingLink: (url: string) => void
   removeGroundingLink: (url: string) => void
+  uploadProtocol: (file: File) => Promise<void>
+  
+  // Nexus Actions
+  setNexusSandbox: (id: string, status: ProtocolState['nexusStatus']) => void
+  addAuditLog: (log: Omit<ProtocolState['auditLogs'][0], 'timestamp'>) => void
+  clearAuditLogs: () => void
 }
 
 const initialPICO: PICO = {
@@ -84,7 +93,9 @@ export const useProtocolStore = create<ProtocolStore>()(
           status: 'draft',
           lastModified: new Date().toISOString(),
           rationale: '',
-          groundingLinks: []
+          groundingLinks: [],
+          nexusStatus: 'idle',
+          auditLogs: []
         }
         set({ activeProtocol: newProtocol })
       },
@@ -119,7 +130,69 @@ export const useProtocolStore = create<ProtocolStore>()(
               groundingLinks: state.activeProtocol.groundingLinks.filter(l => l !== url)
             } 
           : null
-      }))
+      })),
+
+      setNexusSandbox: (id, status) => set((state) => ({
+        activeProtocol: state.activeProtocol
+          ? { ...state.activeProtocol, nexusSandboxId: id, nexusStatus: status }
+          : null
+      })),
+
+      addAuditLog: (log) => set((state) => ({
+        activeProtocol: state.activeProtocol
+          ? { 
+              ...state.activeProtocol, 
+              auditLogs: [...state.activeProtocol.auditLogs, { ...log, timestamp: new Date().toISOString() }]
+            }
+          : null
+      })),
+
+      clearAuditLogs: () => set((state) => ({
+        activeProtocol: state.activeProtocol
+          ? { ...state.activeProtocol, auditLogs: [] }
+          : null
+      })),
+
+      uploadProtocol: async (file: File) => {
+        const formData = new FormData()
+        formData.append('file', file)
+
+        try {
+          const response = await fetch('/api/protocol/upload', {
+            method: 'POST',
+            body: formData,
+          })
+
+          const data = await response.json()
+          if (response.ok) {
+            const newProtocol: ProtocolState = {
+              id: crypto.randomUUID(),
+              title: data.title || file.name.replace('.docx', ''),
+              description: data.description || '',
+              pico: data.pico || { ...initialPICO },
+              status: 'draft',
+              lastModified: new Date().toISOString(),
+              rationale: '',
+              groundingLinks: [],
+              nexusStatus: 'idle',
+              auditLogs: [{ 
+                timestamp: new Date().toISOString(), 
+                message: `Protocol draft "${file.name}" uploaded and parsed via AI.`, 
+                type: 'info' 
+              }]
+            }
+            set((state) => ({ 
+              protocols: [...state.protocols, newProtocol],
+              activeProtocol: newProtocol 
+            }))
+          } else {
+            throw new Error(data.error || 'Upload failed')
+          }
+        } catch (error) {
+          console.error('Error uploading protocol:', error)
+          throw error
+        }
+      }
     }),
     {
       name: 'helix-protocol-storage'

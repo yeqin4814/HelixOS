@@ -7,3 +7,6 @@ Branch: ralph/agentic-protocol-authoring
 - [ ] US-004: PDF Archive Integration
 - [ ] US-005: Agentic Multi-Pass Screening: Title/Abstract
 - [ ] US-006: Scientific Excellence Methods Log
+- [x] US-007: Protocol Upload API (Docx parsing)
+- [x] US-008: Protocol Store Upload Integration
+- [x] US-009: Upload Protocol UI Components

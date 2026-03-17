@@ -88,6 +88,49 @@
       "priority": 6,
       "passes": false,
       "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Protocol Upload API (Docx parsing)",
+      "description": "As a Research Scientist, I want to upload a .docx draft to extract PICO parameters.",
+      "acceptanceCriteria": [
+        "Implement `/api/protocol/upload` route",
+        "Extract raw text using `mammoth` library",
+        "Use AI to parse text into title, description, and PICO fields",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Implemented using mammoth and generateObject."
+    },
+    {
+      "id": "US-008",
+      "title": "Protocol Store Upload Integration",
+      "description": "As a developer, I want the store to handle the upload state and protocol creation from API results.",
+      "acceptanceCriteria": [
+        "Add `uploadProtocol` action to `ProtocolStore`",
+        "Handle file FormData and API response",
+        "Create new protocol and set as active on success",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": true,
+      "notes": "Added uploadProtocol action to useProtocolStore."
+    },
+    {
+      "id": "US-009",
+      "title": "Upload Protocol UI Components",
+      "description": "As a Research Scientist, I want visual buttons in the sidebar and canvas to trigger uploads.",
+      "acceptanceCriteria": [
+        "Add 'Upload Draft' button to empty AuthoringCanvas state",
+        "Add 'Upload' icon button to ProtocolSidebar",
+        "Show loading state during upload/parsing",
+        "Verify in browser using dev-browser skill",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "Integrated buttons in Sidebar and Canvas with loading state support."
     }
   ]
 }
