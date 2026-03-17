@@ -31,4 +31,8 @@
   - Implement parallel batch processing for datasets exceeding 10M+ records.
 - [ ] **Semantic HITL Enhancement**:
   - Add "Automated Suggestion" logic based on RL memory matches with >98% confidence.
-  - Trigger active alerts for mapping shifts (e.g. when Athena/SNOMED vocabularies update).
+- [ ] **Phase 4: Nexus (NeMo-Claw) Integration**:
+  - [ ] Implement `NexusProvider` abstraction in `AgentHarness`.
+  - [ ] Draft Librarian & Screener Blueprints with Landlock egress rules.
+  - [ ] Stream OpenShell policy logs to the "Methods Log" UI.
+  - [ ] Implement "Provisioning" state for sandboxed agent launches.

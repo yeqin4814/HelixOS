@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -51,6 +51,18 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     },
 
     // --- Workspace Section ---
+    { 
+        name: "Protocols", 
+        href: "/protocol-engine", 
+        icon: BrainCircuit, 
+        visibleTo: ["business_user"], 
+        section: "Workspace",
+        items: [
+            { name: "Canvas", href: "/protocol-engine", icon: BrainCircuit },
+            { name: "Discovery", href: "/protocol-engine/discovery", icon: Search },
+            { name: "History", href: "/protocol-engine/history", icon: History },
+        ]
+    },
     { 
         name: "Evidence", 
         href: "/evidence-center", 

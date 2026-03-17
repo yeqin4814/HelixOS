@@ -1,0 +1,9 @@
+# Ralph Progress: Helix OS - APA
+Branch: ralph/agentic-protocol-authoring
+
+- [ ] US-001: Implement Search Strategy Generation Logic
+- [ ] US-002: Add Mandatory Strategy Lock Gate
+- [ ] US-003: Hybrid Discovery Integration (PubMed API)
+- [ ] US-004: PDF Archive Integration
+- [ ] US-005: Agentic Multi-Pass Screening: Title/Abstract
+- [ ] US-006: Scientific Excellence Methods Log

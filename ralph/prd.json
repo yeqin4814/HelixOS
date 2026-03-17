@@ -1,17 +1,16 @@
 {
-  "project": "Helix OS",
-  "branchName": "ralph/omop-hardening",
-  "description": "OMOP Conversion Hardening - Improve mapping accuracy for clinical codes and enhance the robustness of the schema mapper and data transformation pipeline.",
+  "project": "Helix OS - APA",
+  "branchName": "ralph/agentic-protocol-authoring",
+  "description": "Agentic Research Protocol Authoring (APA) - Implementation of full multi-agent search, screening, and extraction pipeline.",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Harden Schema Mapping Regex Patterns",
-      "description": "As a data engineer, I want the schema mapper to recognize more clinical column name variations so that mapping is automated and accurate.",
+      "title": "Implement Search Strategy Generation Logic",
+      "description": "As a Research Scientist, I want the system to generate Boolean search strings for PubMed and Cochrane based on my PICO input.",
       "acceptanceCriteria": [
-        "Add patterns for person (pat_no, subject_id, patient_num) in `generateSchemaMapping`",
-        "Add patterns for visit (enc_no, stay_id, visit_num) in `generateSchemaMapping`",
-        "Add patterns for condition (icd, dx, diag) in `generateSchemaMapping`",
-        "Verify with scratch test using multiple column name variations",
+        "Create utility function `generateSearchStrings` in `lib/protocol/search-generator.ts`",
+        "Generate optimized Boolean strings for PubMed and Cochrane Library",
+        "Strings must be editable by the user in the Authoring Canvas",
         "Typecheck passes"
       ],
       "priority": 1,
@@ -20,12 +19,14 @@
     },
     {
       "id": "US-002",
-      "title": "Improved Concept Grounding & Relationship Resolution",
-      "description": "As a clinical coder, I want non-standard codes like ICD10 to map correctly to SNOMED concepts via 'Maps to' relationships.",
+      "title": "Add Mandatory Strategy Lock Gate",
+      "description": "As a developer, I want to enforce a methodological lock on the search strategy before discovery starts.",
+      "state": "pending",
       "acceptanceCriteria": [
-        "Ensure `mapSourceValueToStandardConcept` correctly follows 'Maps to' relationships",
-        "Implement a more nuanced confidence scoring logic for mappings",
-        "Verify mapping of I48.91, E78.5, and E11.9 with a scratch test",
+        "Add `strategyLocked` state to `ProtocolStore`",
+        "Implement 'Lock Search Strategy' button in `AuthoringCanvas`",
+        "Discovery module remains disabled until strategy is locked",
+        "Verify in browser using dev-browser skill",
         "Typecheck passes"
       ],
       "priority": 2,
@@ -34,15 +35,57 @@
     },
     {
       "id": "US-003",
-      "title": "Comprehensive Playwright Hardening Loop",
-      "description": "As a QA engineer, I want an automated loop test that verifies common and edge-case code mappings to prevent regressions.",
+      "title": "Hybrid Discovery Integration (PubMed API)",
+      "description": "As a Research Scientist, I want to perform real-time discovery against the PubMed API using the locked search strategy.",
       "acceptanceCriteria": [
-        "Create `tests/omop-hardening-loop.test.ts` with a loop over multiple code scenarios",
-        "Verify each scenario uploads data, runs mapping, and checks for correct SNOMED concepts",
-        "Run the test suite and ensure all cases pass",
+        "Implement API client for PubMed E-Utilities",
+        "Connect `ResearchDiscovery` component to real PubMed search",
+        "Results are de-duplicated and displayed with metadata",
         "Typecheck passes"
       ],
       "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "PDF Archive Integration",
+      "description": "As a Research Scientist, I want to include local PDF archives in my evidence discovery.",
+      "acceptanceCriteria": [
+        "Add 'Upload Archive' button to `ResearchDiscovery`",
+        "Enable parsing of local PDF metadata",
+        "Archive results merged with external API results",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Agentic Multi-Pass Screening: Title/Abstract",
+      "description": "As a Research Scientist, I want a specialized agent to screen discovered documents based on the protocol.",
+      "acceptanceCriteria": [
+        "Implement `ScreeningAgent` with 'Include/Exclude' logic",
+        "Agent provides 'Rationale Snippet' for every decision",
+        "UI displays screening progress and agent reasonings",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Scientific Excellence Methods Log",
+      "description": "As a user, I want a persistent log of all agentic operations and tool calls.",
+      "acceptanceCriteria": [
+        "Create `MethodsLog` component to display session history",
+        "Capture LLM versions, system prompts, and tool results",
+        "Implement 'Export Methods Appendix' (Markdown)",
+        "Typecheck passes"
+      ],
+      "priority": 6,
       "passes": false,
       "notes": ""
     }
