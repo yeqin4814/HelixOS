@@ -25,60 +25,56 @@ interface VendorProps {
 
 export function VendorCard({ vendor }: { vendor: VendorProps }) {
     return (
-        <div className="group relative flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md hover:border-primary/50">
+        <div className="group relative flex flex-col rounded-3xl border border-border/50 bg-card p-6 shadow-sm transition-all hover:shadow-premium hover:-translate-y-1 hover:border-primary/40 dark:border-white/5 overflow-hidden dark:bg-white/[0.02] backdrop-blur-sm">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none duration-500" />
+            
             {/* Header */}
-            <div className="flex items-start justify-between mb-4">
+            <div className="relative z-10 flex items-start justify-between mb-6">
                 <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
+                    <div className="h-12 w-12 rounded-2xl bg-muted border border-border/50 flex items-center justify-center text-primary font-bold text-lg shadow-sm group-hover:bg-primary/10 group-hover:border-primary/20 transition-all">
                         {vendor.logo}
                     </div>
                     <div>
-                        <h3 className="font-heading font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
+                        <h3 className="font-bold text-lg text-foreground group-hover:text-primary transition-colors leading-tight">
                             {vendor.name}
                         </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                            <Badge variant={vendor.status === "Active" ? "default" : "secondary"} className="text-[10px] h-5">
+                        <div className="flex items-center gap-2 mt-2">
+                            <Badge variant={vendor.status === "Active" ? "default" : "secondary"} className="text-[10px] h-5 font-bold uppercase tracking-widest px-2 bg-primary/10 text-primary border-primary/20">
                                 {vendor.status}
                             </Badge>
-                            <div className="flex items-center text-xs text-amber-500 font-medium">
+                            <div className="flex items-center text-xs text-amber-500 font-bold">
                                 <Star className="h-3 w-3 fill-amber-500 mr-1" />
                                 {vendor.reviewScore.toFixed(1)}
                             </div>
-                            {vendor.pharmaScore && (
-                                <div className="flex items-center text-[10px] text-primary font-bold bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
-                                    <ShieldCheck className="h-2.5 w-2.5 mr-1" />
-                                    {vendor.pharmaScore}% PEF
-                                </div>
-                            )}
                         </div>
                     </div>
                 </div>
-                <Button variant="outline" size="sm" className="gap-2 h-8 text-xs" asChild>
+                <Button variant="outline" size="sm" className="gap-2 h-9 text-[10px] font-bold uppercase tracking-widest rounded-xl border-border/50 hover:bg-muted" asChild>
                     <Link href={`#contract-${vendor.contractId}`}>
-                        <FileText className="h-3 w-3" />
+                        <FileText className="h-3.5 w-3.5" />
                         Contract
                     </Link>
                 </Button>
             </div>
 
-            <p className="text-sm text-muted-foreground mb-6 line-clamp-2 min-h-[40px]">
+            <p className="relative z-10 text-xs font-medium text-muted-foreground/80 mb-8 line-clamp-2 min-h-[40px] leading-relaxed">
                 {vendor.description}
             </p>
 
-            <Separator className="mb-4" />
+            <Separator className="mb-6 opacity-30" />
 
             {/* Key Metrics Grid */}
-            <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+            <div className="relative z-10 grid grid-cols-2 gap-4 text-sm mb-6">
                 <div className="space-y-1">
-                    <span className="text-xs text-muted-foreground uppercase tracking-wider">Active Assets</span>
-                    <div className="flex items-center gap-2 font-medium">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase font-bold tracking-widest">Active Assets</span>
+                    <div className="flex items-center gap-2 font-bold text-foreground">
                         <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                         {vendor.activeLicenses} Licensed
                     </div>
                 </div>
                 <div className="space-y-1">
-                    <span className="text-xs text-muted-foreground uppercase tracking-wider">SLA Terms</span>
-                    <div className="flex items-center gap-2 font-medium text-xs">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase font-bold tracking-widest">SLA Terms</span>
+                    <div className="flex items-center gap-2 font-bold text-foreground overflow-hidden text-ellipsis whitespace-nowrap">
                         <ShieldCheck className="h-4 w-4 text-blue-500" />
                         {vendor.sla.delivery}
                     </div>
@@ -86,20 +82,20 @@ export function VendorCard({ vendor }: { vendor: VendorProps }) {
             </div>
 
             {/* SLA Details Footer */}
-            <div className="mt-auto rounded-lg bg-muted/50 p-3 text-xs space-y-2">
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Delivery Method:</span>
-                    <span className="font-medium">{vendor.sla.support}</span>
+            <div className="relative z-10 mt-auto rounded-2xl bg-muted/40 p-4 text-[10px] space-y-2 border border-border/30">
+                <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground font-bold uppercase tracking-widest">Delivery Method</span>
+                    <span className="font-bold text-foreground">{vendor.sla.support}</span>
                 </div>
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Data Freshness:</span>
-                    <span className="font-medium text-emerald-600">{vendor.sla.uptime}</span>
+                <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground font-bold uppercase tracking-widest">Data Freshness</span>
+                    <span className="font-bold text-emerald-500">{vendor.sla.uptime}</span>
                 </div>
             </div>
 
-            <Button variant="ghost" className="w-full mt-4 text-xs font-medium text-muted-foreground hover:text-primary justify-between group-hover:bg-primary/5">
+            <Button variant="ghost" className="relative z-10 w-full mt-6 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary justify-between group-hover:bg-primary/5 rounded-xl h-10 px-4">
                 View Vendor Profile
-                <ArrowUpRight className="h-3 w-3" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
             </Button>
         </div>
     )

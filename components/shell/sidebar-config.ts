@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -55,8 +55,11 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Protocols", 
         href: "/protocol-engine", 
         icon: BrainCircuit, 
-        visibleTo: ["business_user"], 
+        visibleTo: ["scientist"], 
         section: "Workspace",
+        sortOrder: {
+            scientist: 1
+        },
         items: [
             { name: "Canvas", href: "/protocol-engine", icon: BrainCircuit },
             { name: "Discovery", href: "/protocol-engine/discovery", icon: Search },
@@ -67,10 +70,13 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Evidence", 
         href: "/evidence-center", 
         icon: FlaskConical, 
-        visibleTo: ["business_user"], 
+        visibleTo: ["scientist"], 
         section: "Workspace",
+        sortOrder: {
+            scientist: 2
+        },
         items: [
-            { name: "Protocols", href: "/evidence-center/studies", icon: Layers },
+            { name: "Studies", href: "/evidence-center/studies", icon: Layers },
             { name: "Cohorts", href: "/evidence-center/cohorts", icon: Layers },
             { name: "Variables", href: "/evidence-center/variables", icon: Layers },
         ]
@@ -93,7 +99,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Quality", 
         href: "/quality", 
         icon: Activity, 
-        hiddenFrom: ["business_user"], 
+        hiddenFrom: ["business_user", "scientist"], 
         section: "Workspace" 
     },
     { 
@@ -156,6 +162,28 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         icon: ArrowRightLeft, 
         visibleTo: ["operations_lead"], 
         section: "Workspace" 
+    },
+    { 
+        name: "Research Lab", 
+        href: "/research-lab", 
+        icon: Microscope, 
+        visibleTo: ["scientist"], 
+        section: "Workspace",
+        sortOrder: {
+            scientist: 0
+        },
+        items: [
+            { name: "Programs", href: "/research-lab/programs", icon: Activity },
+            { name: "Molecule Lab", icon: FlaskConical, href: "/research-lab/molecule-lab" },
+            { name: "Biomarker Explorer", icon: Dna, href: "/research-lab/biomarkers" },
+            { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
+            { name: "Regulatory Red Team", icon: ScrollText, href: "/research-lab/red-team" },
+            { name: "Cohort Simulator", href: "/research-lab/simulator", icon: Binary },
+            { name: "Insight Book", icon: BookOpen, href: "/research-lab/insight-book" },
+            { name: "Signal Watchtower", href: "/research-lab/signals", icon: Activity },
+            { name: "eCTD Workspace", href: "/research-lab/submission", icon: FileText },
+            { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
+        ]
     },
 
     // --- Admin Section ---

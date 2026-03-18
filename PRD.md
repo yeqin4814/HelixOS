@@ -18,6 +18,9 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Business Analyst (Insights Mode)**:
   - Goal: Self-service analytics via parameterized stencils.
   - UI: **Emerald / Slate** palette for a "Decision Board" workspace.
+- **Scientist (Research Mode)**:
+  - Goal: Generate regulatory-grade evidence, optimize trial protocols, and ensure patient safety via high-fidelity simulations.
+  - UI: **Deep Purple / Indigo** palette with high-precision scientific visualizations (Kaplan-Meier, Forest plots) and "Document Theater" for submission review.
 
 ## 3. Core Functional Modules
 
@@ -66,6 +69,16 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 │  └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘    │
 │        │               │               │               │               │          │
 ├────────┴───────────────┴───────────────┴───────────────┴───────────────┴──────────┤
+│             EVIDENCE AGENT (Clinical Rigor) & SAFETY AGENT (Pharmacovigilance)    │
+│    ┌───────────────────────────┐           ┌──────────────────────────┐           │
+│    │      EVIDENCE AGENT       │           │       SAFETY AGENT       │           │
+│    └─────────────┬─────────────┘           └─────────────┬────────────┘           │
+│  ┌───────────────▼───────────────┐       ┌───────────────▼──────────────┐         │
+│  │ Researcher, Scenario Architect│       │  Watchtower, Triage Analyst  │         │
+│  │ Feasibility, Medical Writer  │       │  Signal Hunter, REMS Arch.   │         │
+│  └───────────────┬───────────────┘       └───────────────┬──────────────┘         │
+│                  │                                       │                        │
+├──────────────────┴───────────────────────────────────────┴────────────────────────┤
 │                ENTERPRISE AGENTIC SEMANTIC LAYER (EASL)                           │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
 │  │  Modeling   │ │   Context   │ │   Memory    │ │  Retrieval  │ │  Ontology   │  │
@@ -80,6 +93,7 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 |-------|--------|------------|------------------------|
 | **Policy Agent** | Governance | Sentinel, Codifier, Enforcer, Arbiter, Steward | Policy lifecycle, compliance, and enforcement automation |
 | **Evidence Agent** | Clinical Rigor | Researcher, Scenario Architect, Feasibility Analyst, Medical Writer, Integrity Auditor | Regulatory-grade RWE study design (TTE), CSR generation, and audit trails |
+| **Safety Agent** | Drug Safety | Watchtower, Triage Analyst, Signal Hunter, REMS Architect | Real-time surveillance, disproportionality analysis, and label impact prediction |
 | **Quality Agent** | Data Quality | Watchman, Auditor, Investigator, Diagnostician, Governor | Data observability, validation, anomaly detection, and remediation |
 | **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer, Auditor, Revoker | Identity management, access requests, and permission lifecycle |
 | **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
@@ -719,3 +733,47 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 3. **Voice Adoption**: % of interactions initiated via voice vs. click (track, no target)
 4. **Time to Decision**: Reduction in time from alert → CDO action (target: 50% reduction)
 5. **Agent Coverage**: % of platform agents that surface content in briefings (target: 100%)
+
+### I. Scientific Research Center
+*Operated by the **Evidence Agent** and the **Safety Agent**.*
+
+- **Objective**: Transform raw clinical and real-world data into regulatory-grade evidence, virtualizing the clinical trial lifecycle to accelerate market access.
+- **Core Functional Modules**:
+
+#### 1. Cohort Simulator (Digital Twin Arm)
+*Orchestrated by the **Scenario Architect** (Evidence Sub-agent).*
+- **FR 1.1 Synthetic Substrate Generation**: Create high-fidelity "Digital Twin" patient cohorts from historical RWD (OMOP) to serve as counterfactual control arms.
+- **FR 1.2 Counterfactual Projection**: Use generative AI to project patient outcomes under "No Treatment" vs. "Standard of Care" vs. "Intervention" scenarios.
+- **FR 1.3 Trial Success Predictor**: Perform Monte Carlo simulations to predict the probability of meeting primary endpoints based on simulated cohorts.
+
+#### 2. Submission Workspace (Regulatory Autopilot)
+*Orchestrated by the **Medical Writer** and **Integrity Auditor** (Evidence Sub-agents).*
+- **FR 2.1 eCTD Section Drafting**: Automatically generate initial drafts for eCTD Modules 2.5 (Clinical Overview) and 2.7 (Clinical Summary) using validated study results.
+- **FR 2.2 Consistency Validator**: Cross-reference facts across CSRs, patient narratives, and summary tables to flag contradictions before submission.
+- **FR 2.3 Regulatory Alignment**: Benchmark drafts against agency-specific "Style Guides" and internal tools (e.g., FDA Elsa patterns).
+
+#### 3. Signal Watchtower (Safety Signal Hunter)
+*Orchestrated by the **Safety Agent** (New).*
+- **FR 3.1 Passive-to-Active Surveillance**: Transition from reactive reporting to proactive signal "hunting" by scanning FAERS, social signals, and internal EMR feeds in real-time.
+- **FR 3.2 Automated Case Triage**: Summarize dense narrative reports and perform disproportionality analysis to filter noise and flag emerging risks.
+- **FR 3.3 Label Impact Analysis**: Predict how a new safety signal might necessitate a Label Change or Risk Evaluation and Mitigation Strategy (REMS).
+
+#### 5. The Safety Oracle (SAR-Safety Bridge)
+*Orchestrated by the **Toxicologist** and **Molecular Analyst** (Safety Sub-agents).*
+- **FR 5.1 Molecular Toxicity Prediction**: Use RDKit/Datomol featurization to analyze the molecular structure (SMILES) and predict potential off-target binding or reactive metabolite formation.
+- **FR 5.2 Therapeutic Class Benchmarking**: Cross-reference the candidate molecule against the **ChEMBL** and **PubChem** databases to identify known "Black Box" warnings or Class-wide adverse events associated with similar scaffolds.
+- **FR 5.3 ADR Hotspot Mapping**: Visualize the 3D molecular structure with color-coded "Toxicity Hotspots"—identifying specific functional groups or fragments contributing to simulated safety risks (e.g., hERG inhibition, hepatotoxicity).
+- **FR 5.4 Pre-Clinical to Clinical Bridge**: Link predicted molecular risks to real-world patient outcomes in the Signal Watchtower, allowing scientists to see if "predicted" risks are manifesting in early-access EMR data.
+
+#### 6. Regulatory Red Team (Adversarial Adjudication)
+*Orchestrated by **The Skeptic** (Regulator Persona) and **The Advocate** (Sponsor Persona).*
+- **FR 6.1 Adversarial Narrative Simulation**: Launch a "Deep Debate" mode where two agents review the drafted eCTD package. The **Skeptic** attempts to find methodological gaps (e.g., "improper handling of missing data in the primary endpoint"), while the **Advocate** defends with evidence citations.
+- **FR 6.2 Evidence Fragility Score**: Calculate a quantitative "Fragility Index" for key trial results—identifying how many patient outcomes would need to shift to flip a p-value from significant to non-significant.
+- **FR 6.3 Critical Gap Matrix**: Generate a prioritized table of "Regulatory Landmines"—ranked by their potential to trigger a Refusal to File (RTF) or a Complete Response Letter (CRL).
+- **FR 6.4 Adjudication Report**: Auto-generate a "Pre-Submission Risk Assessment" summarize the debate, listing the top 5 questions a human regulator is likely to ask, along with recommended evidence reinforcements.
+
+#### 7. Molecular Lead Discovery (The Molecule Lab)
+*Orchestrated by the **Lead Optimizer** (New Scientist Sub-agent).*
+- **FR 7.1 Quantum Chemistry Sandbox**: Run semi-empirical or DFT calculations (via **Rowan/pka**) to optimize molecular geometries and predict physicochemical properties (LogP, TPSA, pKa) for lead optimization.
+- **FR 7.2 Affinity Prediction Engine**: Simulate protein-ligand binding poses and estimate binding affinities to candidate targets using **DiffDock** and **DeepChem** frameworks.
+- **FR 7.3 Synthetic Path Discovery**: Suggest optimal synthetic routes for candidate molecules, cross-referenced with internal reagent availability and cost-of-goods models.

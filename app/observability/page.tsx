@@ -17,6 +17,7 @@ import {
     Database,
     Zap
 } from "lucide-react"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 
@@ -55,7 +56,7 @@ export default function ObservabilityPage() {
     }
 
     return (
-        <div className="flex flex-col h-[calc(100vh-4rem)] p-8 overflow-hidden bg-background relative animate-in fade-in duration-700">
+        <div className="flex flex-col h-screen max-h-[calc(100vh-4rem)] p-4 md:p-8 overflow-hidden bg-background relative animate-in fade-in duration-700">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -mr-64 -mt-64 pointer-events-none" />
             
@@ -100,6 +101,13 @@ export default function ObservabilityPage() {
                         </button>
                     </div>
 
+                    <Link href="/observability/nexus-benchmark">
+                        <Button variant="outline" size="sm" className="h-10 px-4 gap-2 rounded-xl group border-violet-500/20 text-violet-500 hover:bg-violet-500/10 transition-all">
+                            <Gauge className="h-4 w-4 transition-transform group-hover:scale-110" />
+                            <span className="text-[10px] font-black uppercase tracking-widest">Benchmark</span>
+                        </Button>
+                    </Link>
+
                     <Button variant="outline" size="sm" className="h-10 px-4 gap-2 rounded-xl group" onClick={handleRefresh}>
                         <RefreshCcw className="h-4 w-4 group-active:rotate-180 transition-transform duration-500" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Sync</span>
@@ -108,7 +116,7 @@ export default function ObservabilityPage() {
             </PageHeader>
 
             {/* Sub-Header Metrics & Tabs */}
-            <div className="flex flex-col gap-6 mt-6">
+            <div className="flex flex-col gap-6 mt-6 flex-1 min-h-0">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                     {/* View Specific Sub-Navigation */}
                     {viewMode === "ai" ? (
@@ -168,7 +176,7 @@ export default function ObservabilityPage() {
                 </div>
 
                 {/* Main Workspace Transition Area */}
-                <div className="flex-1 overflow-hidden min-h-[500px]">
+                <div className="flex-1 min-h-0 relative">
                     <AnimatePresence mode="wait">
                         {viewMode === "data" ? (
                             <motion.div
@@ -180,7 +188,7 @@ export default function ObservabilityPage() {
                                 className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full overflow-hidden"
                             >
                                 <div className="col-span-2 flex flex-col gap-6 overflow-hidden pr-2">
-                                    <div className="flex-1 overflow-hidden">
+                                    <div className="flex-1 overflow-hidden min-h-0">
                                         <MetricStream />
                                     </div>
                                 </div>

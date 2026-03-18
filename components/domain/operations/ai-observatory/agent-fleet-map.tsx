@@ -120,7 +120,7 @@ export function AgentFleetMap() {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-12 overflow-y-auto custom-scrollbar pb-32">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-12 overflow-y-auto custom-scrollbar pb-32 flex-1 min-h-0">
                 <AnimatePresence>
                     {agents.map((agent) => (
                         <FleetAgentCard

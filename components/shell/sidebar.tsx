@@ -27,7 +27,7 @@ import pkg from "../../package.json"
 export function Sidebar() {
     const pathname = usePathname()
     const router = useRouter()
-    const { isAdmin, isOperationsLead, isBusinessUser, isCDO, logout, user } = useAuth()
+    const { isAdmin, isOperationsLead, isBusinessUser, isCDO, isScientist, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({})
 
@@ -35,8 +35,8 @@ export function Sidebar() {
 
     // Use centralized filtered navigation logic
     const navItems = useMemo(() => 
-        filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations),
-        [isBusinessUser, isOperationsLead, showOperations]
+        filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations, isScientist),
+        [isBusinessUser, isOperationsLead, showOperations, isScientist]
     )
 
     // Group items by section

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useMemo, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { useProtocolStore } from "@/lib/stores/protocol-store"
 import ProtocolSidebar from "./protocol-sidebar"
 import PicoEditor from "./pico-editor"
@@ -41,12 +42,40 @@ const mockSuggestions: AgentSuggestion[] = [
     }
 ]
 
+import { VersionHistory } from "./version-history"
+
 export default function AuthoringCanvas() {
-    const { activeProtocol, updateProtocol, setStatus, createNewProtocol, setNexusSandbox, addAuditLog, uploadProtocol } = useProtocolStore()
+    const router = useRouter()
+    const { 
+        activeProtocol, 
+        updateProtocol, 
+        setStatus, 
+        createNewProtocol, 
+        setNexusSandbox, 
+        addAuditLog, 
+        uploadProtocol,
+        createVersion
+    } = useProtocolStore()
     const [showHarness, setShowHarness] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
     const [isReviewing, setIsReviewing] = useState(false)
     const [isUploading, setIsUploading] = useState(false)
+    const [activeTab, setActiveTab] = useState<'canvas' | 'history'>('canvas')
+
+    const handleLaunch = () => {
+        if (!activeProtocol) return
+
+        const params = new URLSearchParams({
+            population: activeProtocol.pico.population,
+            intervention: activeProtocol.pico.intervention,
+            comparator: activeProtocol.pico.comparison,
+            outcome: activeProtocol.pico.outcome,
+            source: activeProtocol.title,
+            launch: 'true'
+        })
+
+        router.push(`/evidence-center?${params.toString()}`)
+    }
 
     // Memoize NexusProvider to avoid re-instantiation
     const nexus = useMemo(() => new NexusProvider(), [])
@@ -80,10 +109,22 @@ export default function AuthoringCanvas() {
                 [suggestion.field]: suggestion.suggestedText
             }
         })
+        // Automatically create a version for the agent change
+        createVersion(
+            `Agent Refinement: ${suggestion.field}`,
+            { id: 'nexus-agent-1', name: 'Nexus Analyst', type: 'agent' }
+        )
     }
 
     const handleSave = async () => {
+        if (!activeProtocol) return
         setIsSaving(true)
+        
+        const rationale = prompt('Enter a rationale for this protocol snapshot:', 'Manual save point')
+        if (rationale !== null) {
+            createVersion(rationale)
+        }
+        
         await new Promise(resolve => setTimeout(resolve, 800))
         setIsSaving(false)
     }
@@ -186,15 +227,21 @@ export default function AuthoringCanvas() {
                     onTitleChange={(title) => updateProtocol({ title })}
                     onSave={handleSave}
                     onAgentReview={handleAgentReview}
+                    onLaunch={handleLaunch}
                     isReviewing={isReviewing}
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
                 />
 
-                <main className="flex-1 overflow-auto p-8 custom-scrollbar">
-                    <div className="max-w-5xl mx-auto space-y-12 pb-24">
-                        <ProtocolIdentity 
-                            description={activeProtocol.description || ""}
-                            onChange={(description) => updateProtocol({ description })}
-                        />
+                <main className="flex-1 overflow-auto custom-scrollbar relative">
+                    {activeTab === 'history' ? (
+                        <VersionHistory />
+                    ) : (
+                        <div className="max-w-5xl mx-auto space-y-12 p-8 pb-24">
+                            <ProtocolIdentity 
+                                description={activeProtocol.description || ""}
+                                onChange={(description) => updateProtocol({ description })}
+                            />
 
                         {/* PICO Section */}
                         <section className="space-y-6">
@@ -271,6 +318,7 @@ export default function AuthoringCanvas() {
                             )}
                         </section>
                     </div>
+                )}
                 </main>
             </div>
 

@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/ui/page-header"
+import { useToast } from "@/components/ui/toast"
 
 interface Cohort {
     id: string
@@ -153,6 +154,7 @@ function CohortCard({ cohort }: { cohort: Cohort }) {
 }
 
 export default function CohortLibraryPage() {
+    const { showToast } = useToast()
     const [searchQuery, setSearchQuery] = useState("")
     const [categoryFilter, setCategoryFilter] = useState<string>("all")
 
@@ -175,7 +177,14 @@ export default function CohortLibraryPage() {
                     icon={Library}
                     size="compact"
                 >
-                    <Button className="gap-2">
+                    <Button 
+                        className="gap-2"
+                        onClick={() => showToast({
+                            title: "Cohort Builder",
+                            description: "Initializing the agentic cohort definition environment...",
+                            type: "info"
+                        })}
+                    >
                         <Plus className="h-4 w-4" />
                         New Cohort
                     </Button>

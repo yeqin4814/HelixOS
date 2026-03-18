@@ -1,136 +1,65 @@
 {
-  "project": "Helix OS - APA",
-  "branchName": "ralph/agentic-protocol-authoring",
-  "description": "Agentic Research Protocol Authoring (APA) - Implementation of full multi-agent search, screening, and extraction pipeline.",
+  "project": "Helix OS - Insight Nexus",
+  "branchName": "ralph/insight-nexus",
+  "description": "Insight Nexus - Holistic Research Scientist Persona with Biomarker Sentinel and Insight Book integration.",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Implement Search Strategy Generation Logic",
-      "description": "As a Research Scientist, I want the system to generate Boolean search strings for PubMed and Cochrane based on my PICO input.",
+      "title": "Integrated Phase-Gate Workflow",
+      "description": "As a Research Scientist, I want a connected workflow from molecule design to evidence synthesis so that my drug discovery process is seamless.",
       "acceptanceCriteria": [
-        "Create utility function `generateSearchStrings` in `lib/protocol/search-generator.ts`",
-        "Generate optimized Boolean strings for PubMed and Cochrane Library",
-        "Strings must be editable by the user in the Authoring Canvas",
-        "Typecheck passes"
+        "Molecule Lab simulation triggers 'biomarkers' stage",
+        "Biomarker Explorer sync triggers 'safety' stage",
+        "Cohort Simulator publish triggers 'ready' stage",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Verified stage transitions in simulator and biomarkers components."
     },
     {
       "id": "US-002",
-      "title": "Add Mandatory Strategy Lock Gate",
-      "description": "As a developer, I want to enforce a methodological lock on the search strategy before discovery starts.",
-      "state": "pending",
+      "title": "Biomarker Sentinel Module",
+      "description": "As a Research Scientist, I want to map molecular targets to tumor clinical outcomes.",
       "acceptanceCriteria": [
-        "Add `strategyLocked` state to `ProtocolStore`",
-        "Implement 'Lock Search Strategy' button in `AuthoringCanvas`",
-        "Discovery module remains disabled until strategy is locked",
-        "Verify in browser using dev-browser skill",
-        "Typecheck passes"
+        "Module exists at /research-lab/biomarkers",
+        "Features Target Landscape search and Clinical Differentiation visualizing impact",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Module implemented with full UI suite."
     },
     {
       "id": "US-003",
-      "title": "Hybrid Discovery Integration (PubMed API)",
-      "description": "As a Research Scientist, I want to perform real-time discovery against the PubMed API using the locked search strategy.",
+      "title": "Insight Book Synthesis",
+      "description": "As a Research Scientist, I want a unified dossier that synthesizes all research module insights.",
       "acceptanceCriteria": [
-        "Implement API client for PubMed E-Utilities",
-        "Connect `ResearchDiscovery` component to real PubMed search",
-        "Results are de-duplicated and displayed with metadata",
-        "Typecheck passes"
+        "Insight Book exists at /research-lab/insight-book",
+        "Synthesizes Molecular, Biomarker, Safety, and Market insights",
+        "Features 'Nexus Integrity' real-time validation check",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Insight Book module created with synthesis narrative."
     },
     {
       "id": "US-004",
-      "title": "PDF Archive Integration",
-      "description": "As a Research Scientist, I want to include local PDF archives in my evidence discovery.",
+      "title": "Mission Control Visibility",
+      "description": "As a Research Scientist, I want my active studies to reflect the biomarkers stage in the dashbaord.",
       "acceptanceCriteria": [
-        "Add 'Upload Archive' button to `ResearchDiscovery`",
-        "Enable parsing of local PDF metadata",
-        "Archive results merged with external API results",
-        "Typecheck passes"
+        "Campaigns page shows 'biomarkers' badge with correct styling",
+        "Progress calculation includes biomarker stage (40% maturity)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": ""
-    },
-    {
-      "id": "US-005",
-      "title": "Agentic Multi-Pass Screening: Title/Abstract",
-      "description": "As a Research Scientist, I want a specialized agent to screen discovered documents based on the protocol.",
-      "acceptanceCriteria": [
-        "Implement `ScreeningAgent` with 'Include/Exclude' logic",
-        "Agent provides 'Rationale Snippet' for every decision",
-        "UI displays screening progress and agent reasonings",
-        "Typecheck passes"
-      ],
-      "priority": 5,
-      "passes": false,
-      "notes": ""
-    },
-    {
-      "id": "US-006",
-      "title": "Scientific Excellence Methods Log",
-      "description": "As a user, I want a persistent log of all agentic operations and tool calls.",
-      "acceptanceCriteria": [
-        "Create `MethodsLog` component to display session history",
-        "Capture LLM versions, system prompts, and tool results",
-        "Implement 'Export Methods Appendix' (Markdown)",
-        "Typecheck passes"
-      ],
-      "priority": 6,
-      "passes": false,
-      "notes": ""
-    },
-    {
-      "id": "US-007",
-      "title": "Protocol Upload API (Docx parsing)",
-      "description": "As a Research Scientist, I want to upload a .docx draft to extract PICO parameters.",
-      "acceptanceCriteria": [
-        "Implement `/api/protocol/upload` route",
-        "Extract raw text using `mammoth` library",
-        "Use AI to parse text into title, description, and PICO fields",
-        "Typecheck passes"
-      ],
-      "priority": 7,
       "passes": true,
-      "notes": "Implemented using mammoth and generateObject."
-    },
-    {
-      "id": "US-008",
-      "title": "Protocol Store Upload Integration",
-      "description": "As a developer, I want the store to handle the upload state and protocol creation from API results.",
-      "acceptanceCriteria": [
-        "Add `uploadProtocol` action to `ProtocolStore`",
-        "Handle file FormData and API response",
-        "Create new protocol and set as active on success",
-        "Typecheck passes"
-      ],
-      "priority": 8,
-      "passes": true,
-      "notes": "Added uploadProtocol action to useProtocolStore."
-    },
-    {
-      "id": "US-009",
-      "title": "Upload Protocol UI Components",
-      "description": "As a Research Scientist, I want visual buttons in the sidebar and canvas to trigger uploads.",
-      "acceptanceCriteria": [
-        "Add 'Upload Draft' button to empty AuthoringCanvas state",
-        "Add 'Upload' icon button to ProtocolSidebar",
-        "Show loading state during upload/parsing",
-        "Verify in browser using dev-browser skill",
-        "Typecheck passes"
-      ],
-      "priority": 9,
-      "passes": true,
-      "notes": "Integrated buttons in Sidebar and Canvas with loading state support."
+      "notes": "Dashboard updated with biomarkers stage and progress logic."
     }
   ]
 }

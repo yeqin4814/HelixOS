@@ -2,12 +2,12 @@
 
 import React from "react"
 import { useAuth, type UserRole } from "@/components/auth-context"
-import { ShieldAlert, Home, LayoutDashboard, Activity, Zap } from "lucide-react"
+import { ShieldAlert, Home, LayoutDashboard, Activity, Zap, Microscope } from "lucide-react"
 import Link from "next/link"
 
 interface PersonaGuardProps {
     children: React.ReactNode
-    requiredRole?: "admin" | "business_user" | "operations_lead" | "cdo" | "any"
+    requiredRole?: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "any"
     blockOperationsLead?: boolean
 }
 
@@ -15,14 +15,16 @@ interface PersonaGuardProps {
  * Dynamic persona metadata for the restricted access screen.
  * Maps the viewer's current role to context-appropriate messaging and navigation.
  */
-const PERSONA_CONFIG: Record<UserRole, {
+interface PersonaConfig {
     label: string
     homeHref: string
     homeLabel: string
-    homeIcon: React.ElementType
+    homeIcon: any
     secondaryHref: string
     secondaryLabel: string
-}> = {
+}
+
+const PERSONA_CONFIG: Record<UserRole, PersonaConfig> = {
     business_user: {
         label: "Business Analyst",
         homeHref: "/home",
@@ -55,6 +57,14 @@ const PERSONA_CONFIG: Record<UserRole, {
         secondaryHref: "/home",
         secondaryLabel: "Go to My Home",
     },
+    scientist: {
+        label: "Research Scientist",
+        homeHref: "/research-lab",
+        homeLabel: "Return to Research Lab",
+        homeIcon: Microscope,
+        secondaryHref: "/home",
+        secondaryLabel: "Go to My Home",
+    },
 }
 
 /**
@@ -68,6 +78,7 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
         case "operations_lead": return "Operations & Infrastructure"
         case "business_user": return "Business Intelligence"
         case "cdo": return "CDO Command Theater"
+        case "scientist": return "Scientific Research Center"
         default: return "this"
     }
 }
@@ -80,9 +91,10 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
 const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, readonly UserRole[]> = {
     admin: ["admin", "cdo"],
     operations_lead: ["operations_lead", "admin", "cdo"],
-    business_user: ["business_user", "operations_lead", "admin", "cdo"],
+    business_user: ["business_user", "operations_lead", "admin", "cdo", "scientist"],
     cdo: ["cdo"],
-    any: ["admin", "business_user", "operations_lead", "cdo"],
+    scientist: ["scientist", "admin"],
+    any: ["admin", "business_user", "operations_lead", "cdo", "scientist"],
 }
 
 export function PersonaGuard({ children, requiredRole = "admin", blockOperationsLead = false }: PersonaGuardProps) {
@@ -105,7 +117,7 @@ export function PersonaGuard({ children, requiredRole = "admin", blockOperations
     }
 
     if (!authorized) {
-        const config = PERSONA_CONFIG[role] ?? PERSONA_CONFIG.business_user
+        const config: PersonaConfig = PERSONA_CONFIG[role] || PERSONA_CONFIG.business_user
         const zoneName = getRestrictedZoneName(requiredRole, blockOperationsLead)
         const HomeIcon = config.homeIcon
 

@@ -70,3 +70,8 @@ To maintain a premium, coherent interface across the platform, the team adheres 
 - **Standard**: Prioritize modularity and reusability over one-off implementations.
 - **Implementation**: Design components to be Layout-Agnostic. Externalize layout concerns (margins, shell positioning) to parent containers.
 - **Goal**: Build a library of "Pluggable" UI elements that can be reused across different domain hubs (Research, Marketplace, Quality) with zero side effects.
+
+### C. Typography (Professional Standards)
+- **Standard**: Do NOT use italic fonts for UI labels, headers, or buttons.
+- **Implementation**: Use consistent font weights (e.g., `font-bold` for emphasis) and avoid `italic` classes across all Marketplace and Core OS modules.
+- **Goal**: Maintain a sophisticated, clean, and highly readable interface that aligns with professional Life Sciences standards.

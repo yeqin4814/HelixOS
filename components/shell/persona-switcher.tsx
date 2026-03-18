@@ -1,17 +1,17 @@
 "use client"
 
 import { useState, useCallback } from "react"
-import { User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2, Zap } from "lucide-react"
+import { User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2, Zap, Microscope, FlaskConical } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-context"
 
 export function PersonaSwitcher({ className }: { className?: string }) {
-    const { isAdmin, isOperationsLead, isCDO, setRole, user, logout, isLoading } = useAuth()
+    const { isAdmin, isOperationsLead, isCDO, isScientist, setRole, user, logout, isLoading } = useAuth()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    const toggleRole = useCallback(async (targetRole: "admin" | "business_user" | "operations_lead" | "cdo") => {
+    const toggleRole = useCallback(async (targetRole: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist") => {
         setIsMenuOpen(false)
-        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : isCDO ? "cdo" : "business_user"
+        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : isCDO ? "cdo" : isScientist ? "scientist" : "business_user"
         if (currentRole === targetRole) return
 
         await setRole(targetRole)
@@ -21,7 +21,8 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             admin: "/command-center",
             operations_lead: "/triage-hub",
             cdo: "/cdo",
-            business_user: "/home"
+            business_user: "/home",
+            scientist: "/research-lab"
         }
 
         window.location.href = pathMap[targetRole]
@@ -39,7 +40,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             >
                 <div className="hidden sm:flex flex-col items-end leading-none">
                     <span className="text-xs font-bold text-slate-900 dark:text-foreground">
-                        {isLoading ? "…" : (isAdmin ? "Management" : isOperationsLead ? "Operations" : isCDO ? "CDO" : "Business")}
+                        {isLoading ? "…" : (isAdmin ? "Management" : isOperationsLead ? "Operations" : isCDO ? "CDO" : isScientist ? "Scientist" : "Business")}
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-muted-foreground opacity-70">
                         {user?.email?.split('@')[0] || "Guest"}
@@ -47,7 +48,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                 </div>
                 <div className={cn(
                     "flex h-8 w-8 items-center justify-center rounded-lg ring-2 ring-background transition-all shadow-sm",
-                    isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-amber-500 text-white" : isCDO ? "bg-teal-500 text-white" : "bg-emerald-500 text-white"
+                    isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-amber-500 text-white" : isCDO ? "bg-teal-500 text-white" : isScientist ? "bg-indigo-600 text-white" : "bg-emerald-500 text-white"
                 )}>
                     {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <User className="h-4 w-4" />}
                 </div>
@@ -105,6 +106,17 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                             <Zap className="h-4 w-4 text-teal-500" />
                             <span className="flex-1 text-left font-medium">Chief Data Officer</span>
                             {isCDO && <Check className="h-4 w-4 text-teal-500" />}
+                        </button>
+
+                        <button
+                            role="menuitem"
+                            data-testid="role-option-scientist"
+                            onClick={() => toggleRole("scientist")}
+                            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-foreground"
+                        >
+                            <Microscope className="h-4 w-4 text-indigo-500" />
+                            <span className="flex-1 text-left font-medium">Research Scientist</span>
+                            {isScientist && <Check className="h-4 w-4 text-indigo-500" />}
                         </button>
 
                         <div className="h-px bg-slate-200 dark:bg-white/10 my-1.5 mx-1" />

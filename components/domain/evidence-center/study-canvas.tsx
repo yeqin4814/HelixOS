@@ -45,7 +45,7 @@ export function StudyCanvas({
             >
                 <div className="flex items-center gap-3">
                     <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-muted/30 text-muted-foreground/60 border border-border/50 shadow-sm">
-                        Protocol ID: EVD-001-A
+                        Study ID: EVD-001-A
                     </div>
                     {prePopulatedPico?.source && (
                         <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-500 border border-blue-200 shadow-sm">
@@ -86,7 +86,7 @@ export function StudyCanvas({
                             : stakeholderMode === 'hcp'
                                 ? "Multi-morbid Elderly"
                                 : "Cross-stakeholder Discovery Cohort")}
-                    color="indigo-600"
+                    color="blue-600"
                     standards={["OMOP", "RxNorm", "SNOMED"]}
                     onClick={() => setActiveWorkflowElement("population")}
                     testId="pico-population-card"
@@ -113,7 +113,7 @@ export function StudyCanvas({
                     icon={Activity}
                     title="Outcome"
                     description={prePopulatedPico?.outcome || "Overall Survival (OS)"}
-                    color="violet-600"
+                    color="rose-600"
                     standards={["ICD-10", "MedDRA", "CPT4"]}
                     onClick={() => setActiveWorkflowElement("outcome")}
                     testId="pico-outcome-card"

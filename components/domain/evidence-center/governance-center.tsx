@@ -19,7 +19,7 @@ export function GovernanceCenter({
     <div className="space-y-6">
       <PageHeader
         title="Manage"
-        secondaryTitle="Protocols"
+        secondaryTitle="Studies"
         description={stakeholderMode === 'regulator'
           ? "Standardize study lifecycle management, versioning, and regulatory audit-readiness across the evidence generation pipeline."
           : stakeholderMode === 'payer'
@@ -37,7 +37,7 @@ export function GovernanceCenter({
           className="shrink-0 h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2"
         >
           <FileCheck className="h-4 w-4" />
-          Create Protocol
+          Create Study
         </Button>
       </PageHeader>
 

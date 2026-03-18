@@ -13,7 +13,7 @@ export function SystemGuardrails() {
                 <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-widest opacity-70 mt-1">Hard-coded boundaries preventing LLM deviation and enforcing global security policies.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 overflow-y-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 overflow-y-auto flex-1 min-h-0">
                 <GuardrailCard
                     name="Data Exfiltration Barrier"
                     description="Prevents agents from emailing, exporting, or writing raw PII/PHI datasets to external IP ranges."

@@ -5,9 +5,13 @@ const NEXUS_BASE_URL = process.env.NEXUS_BASE_URL || "https://nexus.clinivisa.co
 const NEXUS_API_KEY = process.env.NEXUS_API_KEY;
 
 export async function POST(req: NextRequest) {
+    let endpoint = "";
     try {
         const body = await req.json();
-        const { endpoint, data, method = 'POST' } = body;
+        endpoint = body.endpoint;
+        const { data, method = 'POST' } = body;
+
+        console.log(`[Nexus Proxy] Forwarding ${method} to ${NEXUS_BASE_URL}${endpoint}`);
 
         if (!endpoint) {
             return NextResponse.json({ error: "Missing endpoint" }, { status: 400 });
@@ -26,9 +30,14 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json(response.data);
     } catch (err: any) {
-        console.error("[Nexus API Proxy] Error:", err.response?.data || err.message);
+        const targetUrl = `${NEXUS_BASE_URL}${endpoint}`;
+        console.error(`[Nexus API Proxy] Failed for ${targetUrl}:`, err.response?.data || err.message);
         return NextResponse.json(
-            { error: err.response?.data?.error || err.message }, 
+            { 
+                error: err.response?.data?.error || err.message,
+                details: `Proxy failed targeting: ${targetUrl}`,
+                remoteResponse: err.response?.data
+            }, 
             { status: err.response?.status || 500 }
         );
     }
@@ -51,9 +60,13 @@ export async function GET(req: NextRequest) {
 
         return NextResponse.json(response.data);
     } catch (err: any) {
-        console.error("[Nexus API Proxy] Error:", err.response?.data || err.message);
+        const targetUrl = `${NEXUS_BASE_URL}${endpoint}`;
+        console.error(`[Nexus API Proxy] Failed for ${targetUrl}:`, err.response?.data || err.message);
         return NextResponse.json(
-            { error: err.response?.data?.error || err.message }, 
+            { 
+                error: err.response?.data?.error || err.message,
+                details: `Proxy failed targeting: ${targetUrl}`
+            }, 
             { status: err.response?.status || 500 }
         );
     }

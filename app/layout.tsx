@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   description: "Enterprise Data & AI Operating System",
 };
 
+import { ProgramProvider } from "@/context/program-context";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,11 +43,13 @@ export default function RootLayout({
             <MarketplaceProvider>
               <SidebarProvider>
                 <ToastProvider>
-                  <SidebarShell>
-                    {children}
-                    <ResearchCommandPalette />
-                    <BackgroundWarmer />
-                  </SidebarShell>
+                  <ProgramProvider>
+                    <SidebarShell>
+                      {children}
+                      <ResearchCommandPalette />
+                      <BackgroundWarmer />
+                    </SidebarShell>
+                  </ProgramProvider>
                 </ToastProvider>
               </SidebarProvider>
             </MarketplaceProvider>

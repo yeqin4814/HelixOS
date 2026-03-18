@@ -8,6 +8,17 @@ export interface PICO {
   outcome: string
 }
 
+export interface ProtocolVersion {
+  id: string
+  timestamp: string
+  author: { id: string; name: string; type: 'human' | 'agent' }
+  rationale: string
+  pico: PICO
+  title: string
+  description: string
+  status: ProtocolState['status']
+}
+
 export interface ProtocolState {
   id: string
   title: string
@@ -20,6 +31,7 @@ export interface ProtocolState {
   nexusSandboxId?: string
   nexusStatus?: 'idle' | 'provisioning' | 'ready' | 'failed'
   auditLogs: { timestamp: string; message: string; type: 'info' | 'allow' | 'deny' | 'error' }[]
+  versions: ProtocolVersion[]
 }
 
 interface ProtocolStore {
@@ -36,6 +48,10 @@ interface ProtocolStore {
   addGroundingLink: (url: string) => void
   removeGroundingLink: (url: string) => void
   uploadProtocol: (file: File) => Promise<void>
+  
+  // Versioning Actions
+  createVersion: (rationale: string, author?: ProtocolVersion['author']) => void
+  rollbackToVersion: (versionId: string) => void
   
   // Nexus Actions
   setNexusSandbox: (id: string, status: ProtocolState['nexusStatus']) => void
@@ -95,7 +111,8 @@ export const useProtocolStore = create<ProtocolStore>()(
           rationale: '',
           groundingLinks: [],
           nexusStatus: 'idle',
-          auditLogs: []
+          auditLogs: [],
+          versions: []
         }
         set({ activeProtocol: newProtocol })
       },
@@ -113,6 +130,61 @@ export const useProtocolStore = create<ProtocolStore>()(
           set({ protocols: [...protocols, activeProtocol] })
         }
       },
+
+      createVersion: (rationale, author) => set((state) => {
+        if (!state.activeProtocol) return state
+
+        const newVersion: ProtocolVersion = {
+          id: crypto.randomUUID(),
+          timestamp: new Date().toISOString(),
+          author: author || { id: 'user-1', name: 'Lead Researcher', type: 'human' },
+          rationale,
+          pico: { ...state.activeProtocol.pico },
+          title: state.activeProtocol.title,
+          description: state.activeProtocol.description,
+          status: state.activeProtocol.status
+        }
+
+        return {
+          activeProtocol: {
+            ...state.activeProtocol,
+            versions: [newVersion, ...state.activeProtocol.versions],
+            auditLogs: [
+              ...state.activeProtocol.auditLogs,
+              { 
+                timestamp: new Date().toISOString(), 
+                message: `New version created: ${rationale}`, 
+                type: 'info' 
+              }
+            ]
+          }
+        }
+      }),
+
+      rollbackToVersion: (versionId) => set((state) => {
+        if (!state.activeProtocol) return state
+        const version = state.activeProtocol.versions.find(v => v.id === versionId)
+        if (!version) return state
+
+        return {
+          activeProtocol: {
+            ...state.activeProtocol,
+            title: version.title,
+            description: version.description,
+            pico: { ...version.pico },
+            status: version.status,
+            lastModified: new Date().toISOString(),
+            auditLogs: [
+              ...state.activeProtocol.auditLogs,
+              { 
+                timestamp: new Date().toISOString(), 
+                message: `Rolled back to version from ${new Date(version.timestamp).toLocaleString()}`, 
+                type: 'info' 
+              }
+            ]
+          }
+        }
+      }),
 
       addGroundingLink: (url) => set((state) => ({
         activeProtocol: state.activeProtocol 
@@ -179,7 +251,8 @@ export const useProtocolStore = create<ProtocolStore>()(
                 timestamp: new Date().toISOString(), 
                 message: `Protocol draft "${file.name}" uploaded and parsed via AI.`, 
                 type: 'info' 
-              }]
+              }],
+              versions: []
             }
             set((state) => ({ 
               protocols: [...state.protocols, newProtocol],

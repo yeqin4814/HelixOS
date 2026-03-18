@@ -13,7 +13,7 @@ export function CostAccounting() {
                 <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-widest opacity-70 mt-1">Real-time financial synthesis of LLM infrastructure utilization.</p>
             </div>
 
-            <div className="grid grid-cols-12 gap-6 p-4">
+            <div className="grid grid-cols-12 gap-6 p-4 overflow-y-auto flex-1 min-h-0">
                 {/* Spend Overview */}
                 <div className="col-span-12 lg:col-span-4 space-y-4">
                     <div className="p-7 border border-amber-500/20 bg-amber-500/5 rounded-3xl relative overflow-hidden backdrop-blur-xl group hover:border-amber-500/40 transition-all shadow-premium">

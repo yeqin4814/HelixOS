@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react"
 import { authClient } from "@/lib/auth-client"
 
-export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo"
+export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo" | "scientist"
 
 interface AuthContextType {
     role: UserRole
@@ -11,6 +11,7 @@ interface AuthContextType {
     isBusinessUser: boolean
     isOperationsLead: boolean
     isCDO: boolean
+    isScientist: boolean
     setRole: (role: UserRole) => Promise<void>
     isLoading: boolean
     user: typeof authClient.$Infer.Session.user | null
@@ -37,6 +38,7 @@ export function resolveUserRole(
     if (userRole === "operations_lead" || userRole === "ops") return "operations_lead"
     if (userRole === "business_user" || userRole === "user") return "business_user"
     if (userRole === "cdo" || userRole === "chief_data_officer") return "cdo"
+    if (userRole === "scientist" || userRole === "scientific") return "scientist"
 
     // Fallback logic for demo/errors
     // Default to 'admin' (Management) as requested.
@@ -56,6 +58,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
     const isOperationsLead = currentRole === "operations_lead"
     const isCDO = currentRole === "cdo"
     const isBusinessUser = currentRole === "business_user"
+    const isScientist = currentRole === "scientist"
 
     const setRole = async (targetRole: UserRole) => {
         updateDemoRole(targetRole)
@@ -64,6 +67,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             if (targetRole === "admin") email = "admin@helix.os"
             else if (targetRole === "operations_lead") email = "ops@helix.os"
             else if (targetRole === "cdo") email = "cdo@helix.os"
+            else if (targetRole === "scientist") email = "scientist@helix.os"
 
             await authClient.signIn.email({
                 email,
@@ -88,6 +92,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             isBusinessUser,
             isOperationsLead,
             isCDO,
+            isScientist,
             setRole,
             isLoading: (!isHydrated) || (isPending && !isError && !demoRole),
             user: effectiveUser as AuthContextType["user"],

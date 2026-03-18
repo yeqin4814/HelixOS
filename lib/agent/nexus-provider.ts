@@ -20,13 +20,34 @@ export interface SandboxResult {
 
 export class NexusProvider {
     private useProxy: boolean;
+    private mock: boolean;
 
-    constructor(config?: { useProxy?: boolean }) {
+    constructor(config?: { useProxy?: boolean, mock?: boolean }) {
         this.useProxy = config?.useProxy ?? true;
+        this.mock = config?.mock ?? false;
     }
 
     private async request(method: 'GET' | 'POST', endpoint: string, data?: any) {
+        if (this.mock) {
+            // Simulate network latency (100ms - 400ms)
+            const latency = Math.floor(Math.random() * 300) + 100;
+            await new Promise(resolve => setTimeout(resolve, latency));
+            
+            if (endpoint.includes('/warmup')) return { status: 'ok' };
+            if (endpoint.includes('/logs')) return [
+                { timestamp: new Date().toISOString(), message: "Container started" },
+                { timestamp: new Date().toISOString(), message: "Running blueprint: scientific-screener-v1" }
+            ];
+            
+            return {
+                id: `sbx_${Math.random().toString(36).substring(7)}`,
+                status: 'provisioning',
+                blueprint_id: data?.blueprint_id || 'default'
+            };
+        }
+
         if (this.useProxy) {
+            console.log(`[NexusProvider] Proxying ${method} ${endpoint} via /api/nexus`);
             const response = await axios({
                 method: 'POST', // Always POST to the proxy for simplicity
                 url: '/api/nexus',

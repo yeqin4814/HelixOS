@@ -48,7 +48,7 @@ export function EvidenceSidebar({
                 <h2 className="text-lg font-semibold text-foreground">
                     {stakeholderConfig?.label || "Evidence Center"}
                 </h2>
-                <p className="text-xs text-muted-foreground mt-1">Active Analytics Protocol</p>
+                <p className="text-xs text-muted-foreground mt-1">Active Analytics Study</p>
             </div>
 
             {/* Navigation */}
@@ -74,7 +74,7 @@ export function EvidenceSidebar({
                     activeId={activeTab}
                     onClick={() => setActiveTab("templates")}
                     icon={FileTextIcon}
-                    label="Protocol Templates"
+                    label="Study Templates"
                     testId="tab-templates"
                 />
                 <TabLink
@@ -100,7 +100,7 @@ export function EvidenceSidebar({
                     activeId={activeTab}
                     onClick={() => setActiveTab("governance")}
                     icon={ShieldCheck}
-                    label="Study Protocol"
+                    label="Study Governance"
                     color="indigo"
                     testId="tab-governance"
                 />

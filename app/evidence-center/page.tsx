@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
@@ -56,11 +56,22 @@ export default function EvidenceCenterPage() {
         setCsrDraft,
         runSyntheaQuery
     } = useEvidenceAnalytics()
+ 
+    const searchParams = useSearchParams()
+    const launchMode = searchParams.get('launch') === 'true'
 
     const [activeTab, setActiveTab] = useState<TabId>("canvas")
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
     const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
-    const searchParams = useSearchParams()
+
+    // Trigger feedback when launched from Protocol Engine
+    useEffect(() => {
+        if (launchMode) {
+            setActiveTab("canvas")
+            // Optionally add a toast or log here
+            console.log("🚀 Evidence Center: Study Primed from Protocol Engine.")
+        }
+    }, [launchMode])
 
     // Extract pre-population data
     const prePopulatedPico = {
@@ -195,7 +206,7 @@ export default function EvidenceCenterPage() {
                                 >
                                     <section className="space-y-6">
                                         <PageHeader
-                                            title="Protocol"
+                                            title="Study"
                                             secondaryTitle="Templates"
                                             description="Standardized protocol templates and statistical analysis plan frameworks aligned with global regulatory standards."
                                             badge={config.objectiveTitle}

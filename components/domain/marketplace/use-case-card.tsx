@@ -16,71 +16,73 @@ export const UseCaseCard = memo(function UseCaseCard({ useCase, onClick }: UseCa
     return (
         <div
             onClick={onClick}
-            className="group relative rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md hover:border-primary/40 flex flex-col h-full cursor-pointer overflow-hidden"
+            className="group relative rounded-3xl border border-border/50 bg-card p-6 shadow-sm transition-all hover:shadow-premium hover:border-primary/40 flex flex-col h-full cursor-pointer overflow-hidden dark:bg-white/[0.02] backdrop-blur-sm"
         >
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            
             {/* Category Header */}
-            <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-2.5">
+            <div className="relative z-10 flex items-start justify-between mb-5">
+                <div className="flex items-center gap-3">
                     <div className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 border border-border transition-colors group-hover:bg-primary/5 group-hover:border-primary/20",
+                        "flex h-10 w-10 items-center justify-center rounded-xl bg-muted border border-border/50 transition-colors group-hover:bg-primary/10 group-hover:border-primary/20",
                         meta?.color
                     )}>
                         <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                        <h3 className="font-bold text-[#1E293B] group-hover:text-primary transition-colors leading-tight">
+                        <h3 className="font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
                             {useCase.title}
                         </h3>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mt-0.5">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-1 opacity-70">
                             {useCase.category}
                         </p>
                     </div>
                 </div>
                 {useCase.isExtracted && (
-                    <Badge variant="secondary" className="bg-amber-50 text-amber-700 border-amber-200 text-[9px] uppercase tracking-tighter px-1.5 font-black">
+                    <Badge variant="secondary" className="bg-amber-500/10 text-amber-500 border-amber-500/20 text-[9px] uppercase tracking-widest px-2 font-bold rounded-lg leading-none py-1">
                         Extracted
                     </Badge>
                 )}
             </div>
 
-            <p className="text-sm text-muted-foreground line-clamp-2 mb-6 flex-grow leading-relaxed">
+            <p className="relative z-10 text-sm text-muted-foreground/80 line-clamp-2 mb-8 flex-grow leading-relaxed font-medium">
                 {useCase.description}
             </p>
 
             {/* Metrics & Meta */}
-            <div className="space-y-4 pt-4 border-t border-border/50">
+            <div className="relative z-10 space-y-5 pt-5 border-t border-border/50">
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-5">
                         <div className="flex flex-col">
-                            <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Project Volume</span>
-                            <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="text-[9px] text-muted-foreground/60 uppercase font-bold tracking-widest">Project Volume</span>
+                            <div className="flex items-center gap-1.5 mt-1">
                                 <BarChart3 className="h-3 w-3 text-primary" />
-                                <span className="text-sm font-bold text-[#1E293B]">{useCase.volume}</span>
+                                <span className="text-sm font-black text-foreground">{useCase.volume}</span>
                             </div>
                         </div>
-                        <div className="w-px h-6 bg-border mx-1" />
+                        <div className="w-px h-8 bg-border/40 mx-1" />
                         <div className="flex flex-col">
-                            <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Sources</span>
-                            <div className="flex items-center gap-1.5 mt-0.5">
-                                <Database className="h-3 w-3 text-slate-400" />
-                                <span className="text-sm font-bold text-[#1E293B]">{useCase.dataSources.length}</span>
+                            <span className="text-[9px] text-muted-foreground/60 uppercase font-bold tracking-widest">Sources</span>
+                            <div className="flex items-center gap-1.5 mt-1">
+                                <Database className="h-3 w-3 text-primary/60" />
+                                <span className="text-sm font-black text-foreground">{useCase.dataSources.length}</span>
                             </div>
                         </div>
                     </div>
-                    <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center transition-transform group-hover:translate-x-1">
-                        <ChevronRight className="h-4 w-4 text-slate-400" />
+                    <div className="h-8 w-8 rounded-full bg-muted/50 flex items-center justify-center transition-all group-hover:translate-x-1 group-hover:bg-primary group-hover:text-white border border-border/50">
+                        <ChevronRight className="h-4 w-4" />
                     </div>
                 </div>
 
                 {/* Data Tags */}
                 <div className="flex flex-wrap gap-1.5">
                     {useCase.dataSources.slice(0, 3).map((source) => (
-                        <span key={source} className="text-[9px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold border border-slate-200">
+                        <span key={source} className="text-[9px] px-2.5 py-1 rounded-lg bg-muted/50 text-muted-foreground font-bold border border-border/50 uppercase tracking-tighter hover:bg-muted transition-colors">
                             {source}
                         </span>
                     ))}
                     {useCase.dataSources.length > 3 && (
-                        <span className="text-[9px] text-muted-foreground font-medium self-center ml-1">
+                        <span className="text-[9px] text-muted-foreground/40 font-bold uppercase tracking-widest self-center ml-1">
                             +{useCase.dataSources.length - 3} more
                         </span>
                     )}
