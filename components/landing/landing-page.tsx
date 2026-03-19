@@ -302,7 +302,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
             <footer className="relative z-10 border-t py-12 px-8">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-sm text-muted-foreground">
                     <div className="flex items-center gap-6">
-                        <span>Helix OS v1.0.0</span>
+                        <span>Helix OS v1.0.1</span>
                         <span>Multicloud Native</span>
                         <span>GxP Compliant</span>
                     </div>

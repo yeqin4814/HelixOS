@@ -204,7 +204,7 @@ export const POLICY_SUB_AGENTS: SubAgent[] = [
         status: 'active',
         lastHeartbeat: new Date(),
         errorCount: 0,
-        version: '1.0.0',
+        version: '1.0.1',
     },
     {
         id: 'codifier',
@@ -226,7 +226,7 @@ export const POLICY_SUB_AGENTS: SubAgent[] = [
         status: 'active',
         lastHeartbeat: new Date(),
         errorCount: 0,
-        version: '1.0.0',
+        version: '1.0.1',
     },
     {
         id: 'arbiter',
