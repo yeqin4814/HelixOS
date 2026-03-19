@@ -164,8 +164,8 @@ export default function AIRegistryPage() {
                                     { label: "OMOP (RWE/FHIR)", value: "omop" },
                                     { label: "FHIR", value: "fhir" },
                                 ]}
-                                activeValue={standardsFilter}
-                                onFilterChange={(val: string | null) => setStandardsFilter(val)}
+                                selectedValues={standardsFilter ? [standardsFilter] : []}
+                                onSelect={(vals) => setStandardsFilter(vals.length > 0 ? vals[vals.length - 1] : null)}
                             />
                             <FacetedFilter
                                 title="Risk Level"
@@ -174,8 +174,8 @@ export default function AIRegistryPage() {
                                     { label: "Medium Risk", value: "medium" },
                                     { label: "Low Risk", value: "low" }
                                 ]}
-                                activeValue={riskFilter}
-                                onFilterChange={(val: string | null) => setRiskFilter(val)}
+                                selectedValues={riskFilter ? [riskFilter] : []}
+                                onSelect={(vals) => setRiskFilter(vals.length > 0 ? vals[vals.length - 1] : null)}
                             />
                             <FacetedFilter
                                 title="Lifecycle"
@@ -184,8 +184,8 @@ export default function AIRegistryPage() {
                                     { label: "Staging", value: "staging" },
                                     { label: "Development", value: "development" }
                                 ]}
-                                activeValue={statusFilter}
-                                onFilterChange={(val: string | null) => setStatusFilter(val)}
+                                selectedValues={statusFilter ? [statusFilter] : []}
+                                onSelect={(vals) => setStatusFilter(vals.length > 0 ? vals[vals.length - 1] : null)}
                             />
 
                             <div className="pt-4 border-t border-dashed border-border/50">

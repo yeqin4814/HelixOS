@@ -104,7 +104,10 @@ export function ModalTheater() {
                                                 />
                                             )}
                                             <span className="relative flex items-center gap-1.5">
-                                                <TabIcon className="h-3.5 w-3.5" />
+                                                {(() => {
+                                                    const Icon = tab.icon as any
+                                                    return <Icon className="h-3.5 w-3.5" />
+                                                })()}
                                                 <span className="hidden sm:inline">{tab.label}</span>
                                             </span>
                                         </button>

@@ -35,6 +35,10 @@ export const deepAnalysisWorkflow = createWorkflow({
     inputSchema: z.object({
         query: z.string(),
         assets: z.array(z.string())
+    }),
+    outputSchema: z.object({
+        status: z.string(),
+        summary: z.string()
     })
 })
     // Parallel Execution: Run Compliance and ROI checks simultaneously

@@ -124,6 +124,39 @@ const INITIAL_CONNECTORS: ConnectorItem[] = [
         uptime: "28d 14h",
         lastPing: "2s ago",
         location: "clinivisa-cloud"
+    },
+    {
+        id: "mcp-pubmed",
+        name: "PubMed Enterprise MCP",
+        type: "mcp",
+        status: "Online",
+        latency: 185,
+        errorRate: "0.05%",
+        uptime: "1d 8h",
+        lastPing: "5s ago",
+        location: "ncbi-gateway"
+    },
+    {
+        id: "mcp-ctgov",
+        name: "ClinicalTrials.gov Enterprise MCP",
+        type: "mcp",
+        status: "Online",
+        latency: 210,
+        errorRate: "0.02%",
+        uptime: "1d 2h",
+        lastPing: "10s ago",
+        location: "nih-gateway"
+    },
+    {
+        id: "mcp-openmetadata",
+        name: "OpenMetadata Enterprise MCP",
+        type: "mcp",
+        status: "Online",
+        latency: 185,
+        errorRate: "0.00%",
+        uptime: "1m",
+        lastPing: "5s ago",
+        location: "metadata.clinivisa.com"
     }
 ]
 

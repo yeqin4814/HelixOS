@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { QualityRuleList } from "@/components/domain/quality-rule-list"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Input } from "@/components/ui/input"
@@ -8,6 +9,9 @@ import { Search } from "lucide-react"
 import { MOCK_RULES } from "@/lib/data/mock-quality-data"
 
 export default function ContinuousMonitoringPage() {
+    const [statusFilter, setStatusFilter] = useState<string[]>([])
+    const [typeFilter, setTypeFilter] = useState<string[]>([])
+
     return (
         <div className="flex gap-6 h-[calc(100vh-12rem)] overflow-hidden">
             <aside className="w-64 flex-shrink-0 overflow-y-auto pr-4 space-y-6">
@@ -17,6 +21,8 @@ export default function ContinuousMonitoringPage() {
                 </div>
                 <FacetedFilter
                     title="Status"
+                    selectedValues={statusFilter}
+                    onSelect={setStatusFilter}
                     options={[
                         { label: "Pass", value: "pass", count: 120 },
                         { label: "Warning", value: "warning", count: 15 },
@@ -25,6 +31,8 @@ export default function ContinuousMonitoringPage() {
                 />
                 <FacetedFilter
                     title="Rule Type"
+                    selectedValues={typeFilter}
+                    onSelect={setTypeFilter}
                     options={[
                         { label: "Completeness", value: "completeness", count: 45 },
                         { label: "Validity", value: "validity", count: 30 },

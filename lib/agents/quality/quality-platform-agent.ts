@@ -28,5 +28,5 @@ When given a quality task:
 4. Recommend next steps based on severity`,
     model: defaultModel,
     tools: [freshnessCheckTool, volumeCheckTool, schemaCheckTool, validationRuleTool],
-    subAgents: [watchmanAgent, auditorAgent, investigatorAgent, diagnosticianAgent, governorAgent],
+    subAgents: [watchmanAgent, auditorAgent, investigatorAgent, diagnosticianAgent, governorAgent] as any[],
 });

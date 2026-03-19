@@ -13,6 +13,8 @@ import { accessPlatformOrchestrator } from './access/access-orchestrator';
 import { kpiPlatformOrchestrator } from './kpi/kpi-orchestrator';
 import { searchPlatformOrchestrator } from './search/search-orchestrator';
 import { insightsPlatformOrchestrator } from './insights/insights-orchestrator';
+import { marketplacePlatformOrchestrator } from './marketplace/marketplace-orchestrator';
+import { registryPlatformOrchestrator } from './registry/registry-orchestrator';
 import { semanticPlatformOrchestrator } from './semantic/semantic-orchestrator';
 import { teamOrchestrator } from './team-orchestrator';
 
@@ -23,6 +25,8 @@ export const accessAgent = accessPlatformOrchestrator;
 export const kpiAgent = kpiPlatformOrchestrator;
 export const searchAgent = searchPlatformOrchestrator;
 export const insightsAgent = insightsPlatformOrchestrator;
+export const marketplaceAgent = marketplacePlatformOrchestrator;
+export const registryAgent = registryPlatformOrchestrator;
 export const semanticAgent = semanticPlatformOrchestrator;
 export const teamAgent = teamOrchestrator;
 
@@ -34,6 +38,8 @@ export const platformAgents: Record<string, any> = {
     'kpi-agent': kpiAgent,
     'search-agent': searchAgent,
     'insights-agent': insightsAgent,
+    'marketplace-agent': marketplaceAgent,
+    'registry-agent': registryAgent,
     'semantic-agent': semanticAgent,
     'team-agent': teamAgent,
 };

@@ -186,6 +186,35 @@ Your goal is to provide optionality in study design.
     promptStrategy: 'qwen',
 });
 
+// Dynamic import handled inside generateText
+
+/**
+ * Enhanced Sub-Agent: The Evidence Librarian (LangGraph.js Powered)
+ */
+export const evidenceLibrarian = {
+    name: 'The Evidence Librarian',
+    purpose: 'Biomedical literature and clinical trial discovery via LangGraph.js stateful reasoning.',
+    instructions: `You are The Evidence Librarian. 
+Your role is to discover and synthesize medical evidence using iterative multi-hop searches across PubMed and ClinicalTrials.gov.`,
+    generateText: async (request: string, options?: { threadId?: string }) => {
+        const threadId = options?.threadId || `lib-${Date.now().toString(36)}`;
+        logger.info(`[Librarian Graph Integration] Running task: ${request.substring(0, 50)}... (Thread: ${threadId})`);
+        
+        const { runLibrarianGraph } = await import('./discovery/librarian-graph');
+        const result = await runLibrarianGraph(request, threadId);
+        
+        return {
+            text: result.text,
+            state: { 
+                ...result.state, 
+                engine: ' LangGraph.js ', 
+                persistence: ' MemorySaver ',
+                threadId 
+            }
+        };
+    }
+};
+
 // Main Agent: Protocol & SAP Agent
 export const protocolAgent = createSemanticSubAgent({
     name: 'Protocol & SAP Agent',
@@ -193,11 +222,12 @@ export const protocolAgent = createSemanticSubAgent({
     instructions: `You are the Protocol & SAP Agent in the Evidence Center.
 You coordinate the transformation of a research idea into a regulatory-grade study design.
 Manage your sub-agents:
+- The Evidence Librarian: For literature discovery and current state-of-the-art analysis.
 - The Researcher: For TTE framework definition.
 - The Scenario Architect: For generating protocol alternatives.
 Your goal is to provide the user with a "Multi-Path Scenario" analysis for final decision making.`,
     model: reasoningModel,
-    subAgents: [researcherAgent, scenarioArchitectAgent],
+    subAgents: [evidenceLibrarian, researcherAgent, scenarioArchitectAgent],
     promptStrategy: 'qwen',
 });
 
@@ -263,4 +293,5 @@ export const evidenceAgents = {
     'feasibility-analyst': feasibilityAnalyst,
     'medical-writer': medicalWriter,
     'integrity-auditor': integrityAuditor,
+    'evidence-librarian': evidenceLibrarian,
 };

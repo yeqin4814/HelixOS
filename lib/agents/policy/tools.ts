@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 export const policySearchTool = tool({
     description: 'Search the policy repository by keywords, type, or status',
-    parameters: z.object({
+    inputSchema: z.object({
         query: z.string().describe('Search query'),
         type: z.enum(['data', 'access', 'retention', 'security']).optional(),
         status: z.enum(['draft', 'active', 'deprecated']).optional(),
@@ -25,7 +25,7 @@ export const policySearchTool = tool({
 
 export const policyComplianceTool = tool({
     description: 'Check compliance status for a policy across data assets',
-    parameters: z.object({
+    inputSchema: z.object({
         policyId: z.string().describe('Policy ID to check'),
         assetFilter: z.string().optional().describe('Filter assets by name pattern'),
     }),

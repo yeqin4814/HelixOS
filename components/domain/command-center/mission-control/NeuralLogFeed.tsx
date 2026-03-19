@@ -5,13 +5,13 @@ import { Terminal } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const LOG_MESSAGES = [
-    { time: '17:48:02', type: 'ROUTING', msg: 'Orchestrator dispatched "Compliance Audit" to The Sentinel' },
-    { time: '17:48:05', type: 'QUALITY', msg: 'The Auditor verified checksums for dataset "PHARMA_CORE_V4"' },
-    { time: '17:48:10', type: 'SECURITY', msg: 'Gatekeeper flagged anomalous join-path in oncology patient cohort' },
-    { time: '17:48:12', type: 'SYSTEM', msg: 'KPI Agent identified latent risk in metadata expiration policies' },
-    { time: '17:48:15', type: 'SEARCH', msg: 'Indexer completed semantic vector mapping for 452 new assets' },
-    { time: '17:48:20', type: 'ROUTING', msg: 'Policy Engine activated "The Enforcer" for GDPR remediation' },
-    { time: '17:48:22', type: 'SYSTEM', msg: 'Agent Swarm health check passed. Mesh latency 142ms' },
+    { time: '09:12:05', type: 'NEXUS', msg: 'Sovereign Agent Mesh Initialized. Registry v2.1.0 Online' },
+    { time: '09:12:08', type: 'BLUEPRINT', msg: 'Provisioning "Librarian-v2-Enterprise" in secure enclave' },
+    { time: '09:12:12', type: 'LANDLOCK', msg: 'Egress Policy verified for athena.clinivisa.com (Compliant)' },
+    { time: '09:12:15', type: 'SECURITY', msg: 'OpenShell policy check: Zero-Dangerous-Patterns detected' },
+    { time: '09:12:20', type: 'ROUTING', msg: 'Librarian-v2 dispatched to "Evidence Discovery" pipeline' },
+    { time: '09:12:25', type: 'NEXUS', msg: 'Audit Log streamed to Enterprise Governance Ledger' },
+    { time: '09:12:30', type: 'SYSTEM', msg: 'Nexus Latency: 42ms | Policy Overhead: 0.1%' },
 ]
 
 export function NeuralLogFeed() {

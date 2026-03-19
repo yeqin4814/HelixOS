@@ -3,11 +3,10 @@ import { z } from 'zod';
 
 export const calculatePartnershipScoreTool = tool({
     description: 'Computes a multi-dimensional health score for a data vendor using the Radar framework.',
-    parameters: z.object({
+    inputSchema: z.object({
         vendorId: z.string().describe('The ID of the vendor to score'),
         dimensions: z.array(z.string()).optional().describe('Optional specific dimensions to score (e.g., "Leadership", "Business Match")')
     }),
-    // @ts-expect-error - AI SDK Tool Execution Signature
     execute: async (args: any) => {
         // Mocked implementation for now
         return {
@@ -26,11 +25,10 @@ export const calculatePartnershipScoreTool = tool({
 
 export const initiatePartnershipReviewTool = tool({
     description: 'Triggers a formal collaborative review loop for an underperforming data partnership.',
-    parameters: z.object({
+    inputSchema: z.object({
         vendorId: z.string().describe('The ID of the vendor to review'),
         reason: z.string().describe('The primary reason for initiating the review')
     }),
-    // @ts-expect-error - AI SDK Tool Execution Signature
     execute: async (args: any) => {
         return {
             status: "REVIEW_INITIATED",
@@ -47,10 +45,9 @@ export const initiatePartnershipReviewTool = tool({
 
 export const scanLeadershipSentimentTool = tool({
     description: 'Uses NLP to analyze internal documents and meeting notes to derive leadership support scores for a vendor.',
-    parameters: z.object({
+    inputSchema: z.object({
         vendorId: z.string().describe('The ID of the vendor to analyze')
     }),
-    // @ts-expect-error - AI SDK Tool Execution Signature
     execute: async (args: any) => {
         // Mock sentiment
         const score = Math.floor(Math.random() * 100);
@@ -73,12 +70,11 @@ export const scanLeadershipSentimentTool = tool({
 
 export const generateOutreachTemplateTool = tool({
     description: 'Generates a tailored outreach email or message based on vendor risk profile and TA data needs.',
-    parameters: z.object({
+    inputSchema: z.object({
         vendorId: z.string().describe('The ID of the vendor'),
         vendorName: z.string().describe('The name of the vendor'),
         gaps: z.array(z.string()).describe('Identified capability gaps or SLA issues to address')
     }),
-    // @ts-expect-error - AI SDK Tool Execution Signature
     execute: async (args: any) => {
         const { generateText } = await import('ai');
         const { fastModel } = await import('../voltagent-config');
@@ -112,11 +108,10 @@ export const generateOutreachTemplateTool = tool({
 
 export const suggestWorkshopAgendaTool = tool({
     description: 'Suggests a workshop agenda and list of stakeholders to address capability gaps with a vendor.',
-    parameters: z.object({
+    inputSchema: z.object({
         vendorId: z.string().describe('The ID of the vendor'),
         vendorName: z.string().describe('The name of the vendor')
     }),
-    // @ts-expect-error - AI SDK Tool Execution Signature
     execute: async (args: any) => {
         return {
             vendorName: args.vendorName,

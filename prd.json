@@ -1,49 +1,65 @@
 {
     "project": "HelixOS",
-    "branchName": "ralph/platform-hardening",
-    "description": "Platform Hardening - UX compliance, SOLID refactor, and build stability",
+    "branchName": "research-lab/molecule-lab-tdd",
+    "description": "TDD build of Molecule Lab with Activity Hub and simulation workflows",
     "userStories": [
         {
-            "id": "US-001",
-            "title": "UX Audit Remediation",
-            "description": "As a user, I want a consistent and accessible UI so that the application feels premium and reliable.",
+            "id": "RL-001",
+            "title": "Molecule Simulation Service (TDD)",
+            "description": "As a Research Scientist, I want a reliable molecular simulation tool so that I can predict binding affinity and toxicity properties for potential leads.",
             "acceptanceCriteria": [
-                "All page headings follow a hierarchical structure (one H1 per page)",
-                "All ellipses (...) are replaced with typographic ellipses (…)",
-                "Interactive cards in Command Center have visible focus-visible rings",
-                "Typecheck passes",
-                "Verify in browser using dev-browser skill"
+                "Implement simulateMolecule tool in lib/agents/tools/molecule-lab.ts",
+                "Tool returns affinity (kcal/mol), toxicity (probability), and solubility (mg/L)",
+                "Tests pass: lib/agents/tools/molecule-lab.test.ts",
+                "Typecheck passes"
             ],
             "priority": 1,
             "passes": false,
             "notes": ""
         },
         {
-            "id": "US-002",
-            "title": "SOLID Refactor: Auth Decoupling",
-            "description": "As a developer, I want the security logic to be decoupled from the auth provider so that we can swap libraries or update roles without breaking the core system.",
+            "id": "RL-002",
+            "title": "Activity Hub UI Component",
+            "description": "As a user, I want a persistent activity feed instead of toast notifications so that I can track simulation progress and history without popups.",
             "acceptanceCriteria": [
-                "Create IAuthService interface in lib/api/types.ts",
-                "Implement AuthService class that wraps better-auth",
-                "Update lib/api/route-security.ts to use IAuthService via Dependency Inversion",
-                "Typecheck passes"
+                "Create MoleculeActivityHub component in app/research-lab/molecule-lab/components/activity-hub.tsx",
+                "Component displays a list of events with icons (info, success, error, loading)",
+                "No 'useToast' hook used in MoleculeLab page",
+                "Verify in browser using dev-browser skill"
             ],
             "priority": 2,
             "passes": false,
             "notes": ""
         },
         {
-            "id": "US-003",
-            "title": "Production Build Verification",
-            "description": "As an Operations Lead, I want to ensure the application builds successfully for production so that we can deploy with confidence.",
+            "id": "RL-003",
+            "title": "Simulation Workflow Loop",
+            "description": "As a researcher, I want to trigger simulations from the UI and see progress in the Activity Hub.",
             "acceptanceCriteria": [
-                "npm run build completes without errors",
-                "All critical paths are verified in the build output",
-                "Typecheck passes"
+                "Hook 'Run Simulation' button to simulateMolecule tool (via an API or server action)",
+                "Activity Hub updates status during simulation (Simulating... -> Complete)",
+                "RADAR chart updates with results from simulation tool",
+                "Verify in browser using dev-browser skill",
+                "Tests pass"
             ],
             "priority": 3,
             "passes": false,
             "notes": ""
+        },
+        {
+            "id": "AH-001",
+            "title": "Agent Hardening & Concierge Migration",
+            "description": "As a platform architect, I want all agents to use persistent LangGraph architecture so that the system is resilient and governed.",
+            "acceptanceCriteria": [
+                "Refactor Marketplace and Registry agents to LangGraph StateGraph",
+                "Integrate with Nexus Sovereign Agent Mesh",
+                "Register Enterprise Blueprints in lib/agents/nexus-blueprints.ts",
+                "Apply standardized middleware pipeline for PII and Governance",
+                "SOLID Refactor: Decouple data services from graph nodes"
+            ],
+            "priority": 1,
+            "passes": true,
+            "notes": "Completed initial refactor and registration."
         }
     ]
 }

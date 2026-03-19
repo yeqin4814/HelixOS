@@ -96,37 +96,38 @@ export const qualityTools = {
 
 // --- Agent Logic ---
 
-export async function generateQualityResponse(messages: CoreMessage[]) {
-    try {
-        const result = await generateText({
-            model: defaultModel,
-            messages: messages,
-            tools: qualityTools,
+import { createRunContext, createAgentPipeline, runMiddlewareStage } from "./agent-middleware";
+import { logger } from "./voltagent-config";
 
-            system: `You are the Active Quality Agent for Helix OS.
-            Your role is to examine data quality, surface issues, and help the user resolve them.
-            
-            Capabilities:
-            - You can show high-level KPIs.
-            - You can list critical issues.
-            - You can identify process gaps.
-            - You can trigger new checks.
-            - You can check on your sub-agents (Watchman, Auditor, etc).
-            
-            Style:
-            - Be concise and professional.
-            - When showing lists (issues, gaps), strictly format them as clear bullet points or use the tool output directly if the UI handles it.
-            - If you trigger an action, confirm it clearly.
-            `,
-        })
+const pipeline = createAgentPipeline();
+
+export async function generateQualityResponse(input: string | CoreMessage[], threadId: string = "default-quality") {
+    try {
+        const message = typeof input === 'string' ? input : input[input.length - 1].content as string;
+        logger.info(`[Quality Agent] INVOKING GRAPH -> Thread: ${threadId} | Request: ${message.substring(0, 50)}...`);
+        
+        // Initialize Middleware Context
+        const ctx = createRunContext('quality-agent', 'Quality Agent', message);
+        await runMiddlewareStage('beforeRun', pipeline, ctx);
+
+        // Dynamic import to prevent LangGraph from leaking into client bundles
+        const { runQualityGraph } = await import("./orchestration/quality-graph");
+        const graphResult = (await runQualityGraph(message, threadId)) as any;
+
+        // Trace intent for middleware
+        ctx.intent = graphResult.intent;
+        await runMiddlewareStage('afterClassify', pipeline, ctx);
+
+        // Finalize context
+        ctx.results = graphResult.results;
+        await runMiddlewareStage('afterRun', pipeline, ctx);
 
         return {
-            text: result.text,
-            toolCalls: result.toolCalls,
-            toolResults: result.toolResults
-        }
+            text: graphResult.finalResponse || "Quality assessment complete.",
+            state: graphResult
+        };
     } catch (error) {
-        console.error("Quality Agent Error:", error)
-        return { text: "I encountered an error connecting to the Quality Engine." }
+        logger.error(`Quality Agent Error: ${error}`);
+        return { text: "I encountered an error connecting to the Quality Engine." };
     }
 }

@@ -3,18 +3,20 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText, CheckCircle2, Sparkles } from "lucide-react"
+import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText, CheckCircle2, Sparkles, ExternalLink } from "lucide-react"
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import dynamic from "next/dynamic"
 import { useToast } from "@/components/ui/toast"
+import { Loader2 } from "lucide-react"
 
 import { DataEconomicsDashboard } from "@/components/domain/marketplace/data-economics-dashboard"
 import { SyntheticTwinPlayground } from "@/components/domain/marketplace/synthetic-twin-playground"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { notFound, useParams } from "next/navigation"
+import { fetchAssetDetails } from "@/lib/services/marketplace-om"
+import { AssetDetails } from "@/lib/domain/asset-types"
 
 const AccessRequestWizard = dynamic(() => import("@/components/domain/access-request/access-request-wizard").then(mod => mod.AccessRequestWizard), {
     ssr: false,
@@ -25,18 +27,39 @@ export default function DatasetDetailPage() {
     const params = useParams()
     const rawId = params.id
     const id = (Array.isArray(rawId) ? rawId[0] : rawId) || ""
-    const asset = MOCK_DATASETS.find(a => a.id === id)
+    
+    const [asset, setAsset] = useState<AssetDetails | null>(null)
+    const [isLoading, setIsLoading] = useState(true)
     const { isAssetApproved } = useMarketplace()
     const { showToast } = useToast()
     const [isRequestOpen, setIsRequestOpen] = useState(false)
 
+    useEffect(() => {
+        async function loadAsset() {
+            setIsLoading(true)
+            const details = await fetchAssetDetails(id)
+            setAsset(details)
+            setIsLoading(false)
+        }
+        loadAsset()
+    }, [id])
+
+    if (isLoading) {
+        return (
+            <div className="flex flex-col items-center justify-center h-[60vh] gap-4">
+                <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                <p className="text-muted-foreground animate-pulse font-medium">Decompressing Knowledge Objects...</p>
+            </div>
+        )
+    }
+
     if (!asset) {
         return (
             <div className="p-8 max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 text-center">
-                <h1 className="text-2xl font-bold">Dataset Not Found</h1>
-                <p className="text-muted-foreground">The requested dataset ID &ldquo;{params.id}&rdquo; does not exist.</p>
+                <h1 className="text-2xl font-bold">Quantum Signature Not Found</h1>
+                <p className="text-muted-foreground">The asset ID &ldquo;{id}&rdquo; is not indexed in the current data plane.</p>
                 <Link href="/marketplace/datasets">
-                    <Button>Return to Catalog</Button>
+                    <Button variant="outline">Back to Catalog</Button>
                 </Link>
             </div>
         )
@@ -132,7 +155,7 @@ export default function DatasetDetailPage() {
                 <TabsContent value="overview" className="mt-0">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-                        {/* Col 1: General Info */}
+                        {/* Col 1: General Info & Vendor Enrichment */}
                         <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
                             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                                 <FileText className="h-4 w-4" /> Data Profile
@@ -141,20 +164,49 @@ export default function DatasetDetailPage() {
                             <div className="space-y-4 text-sm">
                                 <div className="grid grid-cols-2 gap-2">
                                     <div>
-                                        <span className="text-muted-foreground block text-xs">Source System</span>
-                                        <span className="font-medium">{asset.source}</span>
+                                        <span className="text-muted-foreground block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Source Vendor</span>
+                                        <button
+                                            onClick={() => asset.vendorInfo && showToast({ title: "Vendor Contact", description: `Contact ${asset.vendorInfo.contact} for procurement queries.`, type: "info" })}
+                                            className="flex items-center gap-1.5 font-bold text-primary hover:underline transition-all"
+                                        >
+                                            {asset.source}
+                                            {asset.vendorInfo && <ExternalLink className="h-3 w-3" />}
+                                        </button>
                                     </div>
                                     <div>
-                                        <span className="text-muted-foreground block text-xs">Offering Name</span>
-                                        <span className="font-medium">{asset.offering}</span>
+                                        <span className="text-muted-foreground block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Domain</span>
+                                        <span className="font-bold">{asset.domain}</span>
                                     </div>
                                 </div>
+                                
+                                {asset.vendorInfo && (
+                                    <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <span className="text-[10px] font-black uppercase text-primary/60">Marketplace Licensing</span>
+                                            <Badge variant="outline" className="text-[10px] h-4 bg-white border-primary/20 text-primary">
+                                                {asset.licenseInfo?.status}
+                                            </Badge>
+                                        </div>
+                                        <Separator className="bg-primary/10" />
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <span className="text-[10px] text-muted-foreground font-bold uppercase">Renewal Date</span>
+                                                <div className="text-xs font-bold text-amber-600">{asset.licenseInfo?.renewalDate}</div>
+                                            </div>
+                                            <div>
+                                                <span className="text-[10px] text-muted-foreground font-bold uppercase">Contract Type</span>
+                                                <div className="text-xs font-bold">{asset.licenseInfo?.type}</div>
+                                            </div>
+                                        </div>
+                                        <div className="pt-1">
+                                            <span className="text-[10px] text-muted-foreground font-bold uppercase">Cost Center</span>
+                                            <div className="text-xs font-mono font-medium">{asset.licenseInfo?.costCenter || "N/A"}</div>
+                                        </div>
+                                    </div>
+                                )}
+
                                 <div>
-                                    <span className="text-muted-foreground block text-xs">Business Domain</span>
-                                    <span className="font-medium">{asset.domain}</span>
-                                </div>
-                                <div>
-                                    <span className="text-muted-foreground block text-xs">Data Classification</span>
+                                    <span className="text-muted-foreground block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Data Classification</span>
                                     <Badge variant={asset.tier === 'Gold' ? 'default' : 'secondary'} className="mt-1">
                                         {asset.tier} Tier
                                     </Badge>

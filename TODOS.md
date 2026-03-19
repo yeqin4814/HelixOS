@@ -14,12 +14,17 @@
 - [x] **Phase 5: The Insight Nexus** (Done)
   - Create `Biomarker Explorer` for target-to-outcome mapping.
   - Create `Insight Book` for unified research synthesis.
-  - Complete "Molecule -> Biomarker -> Safety -> Red Team -> Simulator" workflow.
+- [x] **Phase 6: Strategic Intelligence Lifecycle** (Done)
+  - [x] Reorganize `app/research-lab` by lifecycle pillars (Discovery, Clinical, Market, Intelligence).
+  - [x] Create `Competitive Hub` (`app/research-lab/campaigns`) for market foresight and competitive stance.
+  - [x] Add `Market Foresight` synthesis to `Insight Book`.
+  - [x] Reorder Sidebar by lifecycle flow.
 
 ## 🛠️ Refactoring & Design
 - [ ] Standardize `useToast` usage across all research modules (Done).
 - [ ] Add "Study Status" badges to the Sidebar for the active campaign.
 - [ ] Unified "Analytics Baseline" service for safety score calculation.
+- [ ] Transition hardcoded competitive mock data in `campaigns/page.tsx` to a shared `useCompetitiveIntelligence` hook.
 
 ## 📓 Documentation
 - [ ] Update `PRD.md` with the "Campaign Orchestration" vision (Done).

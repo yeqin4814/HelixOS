@@ -15,28 +15,39 @@ export interface TrustReport {
     agentRecommendation: string
 }
 
+import { logger } from './voltagent-config';
+import { createAgentPipeline, runMiddlewareStage, createRunContext } from './agent-middleware';
+
+const pipeline = createAgentPipeline();
+
+/**
+ * Generate a Trust Report through Trust Graph Orchestration
+ */
 export async function generateTrustReport(models: any[]): Promise<TrustReport> {
-    // Simulate complex synthesis
-    await new Promise(resolve => setTimeout(resolve, 1500))
+    logger.info(`[TRUST] INVOKING GRAPH -> Models: ${models.length}`);
 
-    const totalModels = models.length
-    const compliantCount = models.filter(m => m.complianceStatus === "Compliant").length
-    const nonCompliantCount = models.filter(m => m.complianceStatus === "Non-Compliant").length
-    const reviewNeededCount = totalModels - compliantCount - nonCompliantCount
-    const activeRisks = models.filter(m => m.riskLevel === "High").length
+    try {
+        // Initialize Middleware Context
+        const ctx = createRunContext('trust-agent', 'TRUST', `Trust Report for ${models.length} models`);
+        await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-    const aggregateScore = Math.round((compliantCount / totalModels) * 100)
+        const { runTrustGraph } = await import('./orchestration/trust-graph');
+        const graphResult = (await runTrustGraph(models)) as any;
 
-    return {
-        aggregateScore,
-        compliantCount,
-        nonCompliantCount,
-        activeRisks,
-        summary: `Platform reliability is currently ${aggregateScore}%. Governance Watchman is active across ${totalModels} models. Primary exposure detected in ${activeRisks} high-risk clinical models due to training data drift.`,
-        topComplianceGaps: [
-            { area: "Commercial", gap: "SLA definitions missing for 2 models" },
-            { area: "Clinical", gap: "Bias assessment pending for High Risk Predictor" }
-        ],
-        agentRecommendation: "Prioritize automated bias scanning for AI-001 and AI-003. Consider moving Commercial Sales Forecasting back to Staging for drift remediation.",
+        // Trace intent for middleware
+        ctx.intent = 'unknown'; // Narrative synthesis
+        await runMiddlewareStage('afterClassify', pipeline, ctx);
+
+        // Finalize context
+        ctx.results = { report: graphResult.results };
+        await runMiddlewareStage('afterRun', pipeline, ctx);
+
+        logger.info(`[TRUST] GRAPH COMPLETED -> Score: ${graphResult.results.aggregateScore}`);
+
+        return graphResult.results;
+
+    } catch (error) {
+        logger.error(`[TRUST] Graph execution failed: ${error}`);
+        throw error;
     }
 }

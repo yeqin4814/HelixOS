@@ -33,9 +33,9 @@ test.describe('Ralph Loop End-to-End', () => {
         await page.goto('/marketplace/products');
 
         await page.evaluate(() => {
-            localStorage.clear();
-            localStorage.setItem('helix_demo_role', 'business_user');
-            localStorage.setItem('helix_session_unlocked', 'true');
+            sessionStorage.clear();
+            sessionStorage.setItem('helix_demo_role', 'business_user');
+            sessionStorage.setItem('helix_session_unlocked', 'true');
             localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
         });
 
@@ -47,7 +47,8 @@ test.describe('Ralph Loop End-to-End', () => {
         page.on('console', msg => console.log(`[Browser]: ${msg.text()}`));
 
         // 1. Wait for Products Page to load and CARDS TO RENDER
-        await expect(page.getByRole('heading', { name: 'Data Products Library' })).toBeVisible({ timeout: 15000 });
+        await page.waitForURL('**/marketplace/products');
+        await expect(page.locator('h1').filter({ hasText: /Data Products Library/i })).toBeVisible({ timeout: 15000 });
 
         console.log("[TEST] Waiting for product cards to appear using test-id...");
         // Use the newly added data-testid to wait for at least one card
@@ -118,8 +119,8 @@ test.describe('Ralph Loop End-to-End', () => {
         // SWITCH TO ADMIN to view Command Center
         console.log("[TEST] Switching to Admin persona for Command Center verification...");
         await page.evaluate(() => {
-            localStorage.setItem('helix_demo_role', 'admin');
-            localStorage.setItem('helix_session_unlocked', 'true');
+            sessionStorage.setItem('helix_demo_role', 'admin');
+            sessionStorage.setItem('helix_session_unlocked', 'true');
         });
 
         console.log("[TEST] Reloading page to apply Admin persona...");

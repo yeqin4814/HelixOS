@@ -19,7 +19,8 @@ import {
   MessageSquare,
   FileText,
   Printer,
-  History
+  History,
+  TrendingUp
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -218,11 +219,11 @@ export default function InsightBookPage() {
                    </div>
                 </section>
 
-                {/* Section 4: Market Stance & Red Team Verification */}
-                <section className="space-y-6">
+                {/* Section 4: Red Team Verification */}
+                <section className="space-y-6 text-slate-400">
                    <div className="flex items-center gap-3 text-rose-500 text-xs font-bold uppercase tracking-widest">
                       <div className="w-6 h-6 rounded bg-rose-950/50 flex items-center justify-center border border-rose-500/30">4</div>
-                      Red Team Defense & Strategic Moat
+                      Red Team Defense & Adversarial Review
                    </div>
                    <div className="p-6 rounded-xl border border-rose-950 bg-rose-950/5 space-y-4">
                       <div className="flex items-start gap-4">
@@ -232,19 +233,49 @@ export default function InsightBookPage() {
                         <div className="space-y-2">
                            <p className="text-sm font-bold text-white">Adversarial Review Summary</p>
                            <p className="text-xs text-zinc-500 leading-relaxed font-serif italic">
-                             "The candidate shows a robust competitive moat in the second-line setting. However, the regulatory path remains congested due to emerging standard-of-care updates from competitors."
+                             "The candidate shows a robust competitive moat in the second-line setting. However, regulatory paths are narrowing due to standard-of-care updates. Evidence fragility is within acceptable tolerance for accelerated filing."
                            </p>
-                           <div className="flex items-center gap-4 pt-2">
-                              <div className="flex items-center gap-2">
-                                <Users className="w-3 h-3 text-rose-400" />
-                                <span className="text-[10px] text-rose-300 uppercase font-bold tracking-widest">Red Team Confidence: 82%</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <Target className="w-3 h-3 text-cyan-400" />
-                                <span className="text-[10px] text-cyan-300 uppercase font-bold tracking-widest">Moat Strength: Robust</span>
-                              </div>
-                           </div>
                         </div>
+                      </div>
+                   </div>
+                </section>
+
+                {/* Section 5: Market Foresight & Competitive Intelligence */}
+                <section className="space-y-6">
+                   <div className="flex items-center gap-3 text-orange-500 text-xs font-bold uppercase tracking-widest">
+                      <div className="w-6 h-6 rounded bg-orange-950/50 flex items-center justify-center border border-orange-500/30">5</div>
+                      Market Foresight & Competitive Hub
+                   </div>
+                   <div className="p-6 rounded-xl border border-orange-950 bg-orange-950/5 space-y-6">
+                      <div className="grid grid-cols-2 gap-8">
+                         <div className="space-y-3">
+                            <p className="text-[10px] text-orange-500 font-bold uppercase tracking-widest">Competitive Stance</p>
+                            <div className="p-4 rounded-xl bg-orange-500/5 border border-orange-500/10 h-32 flex flex-col justify-center">
+                               <div className="text-2xl font-black text-white italic tracking-widest uppercase">Leader</div>
+                               <p className="text-[9px] text-slate-500 font-bold mt-1 uppercase">Vs Primary Competitive Landscape</p>
+                            </div>
+                         </div>
+                         <div className="space-y-3">
+                            <p className="text-[10px] text-orange-500 font-bold uppercase tracking-widest">Market Opportunity</p>
+                            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 h-32 flex flex-col justify-center">
+                               <div className="text-xl font-bold text-white italic">$4.2B <span className="text-[9px] not-italic text-slate-500 ml-1">TAM</span></div>
+                               <div className="flex items-center gap-2 mt-2">
+                                  <div className="h-1 flex-1 bg-slate-800 rounded-full overflow-hidden">
+                                     <div className="h-full w-[12%] bg-emerald-500" />
+                                  </div>
+                                  <span className="text-[9px] font-bold text-emerald-500">12% Share</span>
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                      <div className="bg-orange-500/5 p-4 rounded-xl border border-orange-500/10">
+                         <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="w-3 h-3 text-orange-500" />
+                            <span className="text-[10px] font-bold text-white uppercase tracking-widest">Launch Orchestration Guidance</span>
+                         </div>
+                         <p className="text-[11px] text-slate-400 font-medium italic">
+                           Strategic launch window identified for Q4 2026. Prioritize geriatric cohort differentiation for maximum payer leverage.
+                         </p>
                       </div>
                    </div>
                 </section>

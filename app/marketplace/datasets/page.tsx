@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { AssetCard } from "@/components/domain/asset-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Button } from "@/components/ui/button"
@@ -9,26 +9,35 @@ import { Separator } from "@/components/ui/separator"
 import { Search, ShoppingCart, Filter, ShieldCheck, Lock } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { PageHeader } from "@/components/ui/page-header"
-import { Database } from "lucide-react"
-
+import { Database, Loader2 } from "lucide-react"
+import { fetchMarketplaceAssets } from "@/lib/services/marketplace-om"
+import { AssetDetails } from "@/lib/domain/asset-types"
 
 export default function DatasetsPage() {
     const router = useRouter()
     const { isAssetApproved, userRole } = useMarketplace()
     const [showMyAccessOnly, setShowMyAccessOnly] = useState(false)
-    const [domainFilter, setDomainFilter] = useState<string | null>(null)
-    const [tierFilter, setTierFilter] = useState<string | null>(null)
-    const [standardsFilter, setStandardsFilter] = useState<string | null>(null)
+    const [selectedDomains, setSelectedDomains] = useState<string[]>([])
+    const [selectedTiers, setSelectedTiers] = useState<string[]>([])
+    const [selectedStandards, setSelectedStandards] = useState<string[]>([])
     const [searchQuery, setSearchQuery] = useState("")
+    const [datasets, setDatasets] = useState<AssetDetails[]>([])
+    const [isLoading, setIsLoading] = useState(true)
 
-    const filteredDatasets = MOCK_DATASETS.filter(d => {
+    useEffect(() => {
+        fetchMarketplaceAssets().then(data => {
+            setDatasets(data)
+            setIsLoading(false)
+        })
+    }, [])
+
+    const filteredDatasets = datasets.filter(d => {
         const matchesAccess = !showMyAccessOnly || isAssetApproved(d.id)
-        const matchesDomain = !domainFilter || d.domain.toLowerCase() === domainFilter.toLowerCase()
-        const matchesTier = !tierFilter || d.tier.toLowerCase() === tierFilter.toLowerCase()
-        const matchesStandards = !standardsFilter || d.standards?.some(s => s.toLowerCase() === standardsFilter.toLowerCase())
+        const matchesDomain = selectedDomains.length === 0 || selectedDomains.includes((d.domain || "").toLowerCase())
+        const matchesTier = selectedTiers.length === 0 || selectedTiers.includes((d.tier || "").toLowerCase())
+        const matchesStandards = selectedStandards.length === 0 || d.standards?.some(s => selectedStandards.includes(s.toLowerCase()))
         const matchesSearch = !searchQuery ||
             d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             d.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -81,8 +90,8 @@ export default function DatasetsPage() {
                         <Separator />
                         <FacetedFilter
                             title="Domain"
-                            activeValue={domainFilter}
-                            onFilterChange={setDomainFilter}
+                            selectedValues={selectedDomains}
+                            onSelect={setSelectedDomains}
                             options={[
                                 { label: "Clinical", value: "clinical", count: 12 },
                                 { label: "Commercial", value: "commercial", count: 8 },
@@ -93,8 +102,8 @@ export default function DatasetsPage() {
                         <Separator />
                         <FacetedFilter
                             title="Standards"
-                            activeValue={standardsFilter}
-                            onFilterChange={setStandardsFilter}
+                            selectedValues={selectedStandards}
+                            onSelect={setSelectedStandards}
                             options={[
                                 { label: "CDISC (SDTM/ADaM)", value: "cdisc", count: 5 },
                                 { label: "OMOP (RWE)", value: "omop", count: 3 },
@@ -104,8 +113,8 @@ export default function DatasetsPage() {
                         <Separator />
                         <FacetedFilter
                             title="Tier"
-                            activeValue={tierFilter}
-                            onFilterChange={setTierFilter}
+                            selectedValues={selectedTiers}
+                            onSelect={setSelectedTiers}
                             options={[
                                 { label: "Gold", value: "gold", count: 12 },
                                 { label: "Silver", value: "silver", count: 14 },
@@ -128,7 +137,12 @@ export default function DatasetsPage() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-                        {filteredDatasets.map((asset) => (
+                        {isLoading ? (
+                            <div className="col-span-full flex flex-col items-center justify-center p-20 text-muted-foreground bg-muted/10 rounded-3xl border border-dashed border-border">
+                                <Loader2 className="h-8 w-8 animate-spin text-primary mb-4" />
+                                <p className="text-sm font-medium">Syncing with OpenMetadata Catalog...</p>
+                            </div>
+                        ) : filteredDatasets.map((asset) => (
                             <div
                                 key={asset.id}
                                 onClick={() => router.push(`/marketplace/datasets/${asset.id}`)}

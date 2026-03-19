@@ -118,136 +118,148 @@ export function VersionHistory() {
 
       {/* Main Content Areas */}
       <div className="flex-1 flex flex-col min-w-0">
-        <div className="p-4 border-b border-border/50 bg-background/60 flex items-center justify-between sticky top-0 z-10">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-emerald-500/10 rounded-xl">
-              <History className="w-5 h-5 text-emerald-500" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-foreground/90 tracking-tight">Version Inspector</h2>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">
-                Snapshot Detail & PICO Analysis
-              </p>
-            </div>
+        {!selectedVersion ? (
+          <div className="flex-1 flex flex-col items-center justify-center p-12 text-muted-foreground bg-dots-grid">
+            <Clock className="w-16 h-16 mb-4 opacity-10" />
+            <h3 className="text-lg font-semibold opacity-40">No Versions Available</h3>
+            <p className="text-sm opacity-30 max-w-xs text-center">
+              Select a snapshot from the timeline to view details or perform a rollback.
+            </p>
           </div>
-          <div className="flex items-center gap-2">
-            <button 
-              onClick={() => handleRollback(selectedVersion.id)}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-xl text-xs font-bold hover:bg-emerald-600 transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Restore this Version
-            </button>
-          </div>
-        </div>
+        ) : (
+          <>
+            <div className="p-4 border-b border-border/50 bg-background/60 flex items-center justify-between sticky top-0 z-10">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-emerald-500/10 rounded-xl">
+                  <History className="w-5 h-5 text-emerald-500" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold text-foreground/90 tracking-tight">Version Inspector</h2>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">
+                    Snapshot Detail & PICO Analysis
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button 
+                  onClick={() => handleRollback(selectedVersion.id)}
+                  className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-xl text-xs font-bold hover:bg-emerald-600 transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Restore this Version
+                </button>
+              </div>
+            </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-dots-grid">
-          {/* Header Data Card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-background/80 border border-border/50 rounded-2xl p-6 relative overflow-hidden group shadow-xl"
-          >
-            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-              <History className="w-32 h-32 rotate-12" />
-            </div>
-            
-            <div className="grid grid-cols-3 gap-8 relative z-10">
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Author</span>
-                <div className="flex items-center gap-2 pt-1">
-                  <div className={cn(
-                    "w-8 h-8 rounded-full flex items-center justify-center",
-                    selectedVersion.author.type === 'agent' ? "bg-purple-500/20 text-purple-500" : "bg-blue-500/20 text-blue-500"
-                  )}>
-                    {selectedVersion.author.type === 'agent' ? <Bot size={16} /> : <User size={16} />}
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-dots-grid">
+              {/* Header Data Card */}
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-background/80 border border-border/50 rounded-2xl p-6 relative overflow-hidden group shadow-xl"
+              >
+                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                  <History className="w-32 h-32 rotate-12" />
+                </div>
+                
+                <div className="grid grid-cols-3 gap-8 relative z-10">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase">Author</span>
+                    <div className="flex items-center gap-2 pt-1">
+                      <div className={cn(
+                        "w-8 h-8 rounded-full flex items-center justify-center",
+                        selectedVersion.author.type === 'agent' ? "bg-purple-500/20 text-purple-500" : "bg-blue-500/20 text-blue-500"
+                      )}>
+                        {selectedVersion.author.type === 'agent' ? <Bot size={16} /> : <User size={16} />}
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-foreground/90 leading-none mb-1">{selectedVersion.author.name}</div>
+                        <div className="text-[10px] text-muted-foreground capitalize">{selectedVersion.author.type}</div>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-sm font-bold text-foreground/90 leading-none mb-1">{selectedVersion.author.name}</div>
-                    <div className="text-[10px] text-muted-foreground capitalize">{selectedVersion.author.type}</div>
+                  
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Timestamp</span>
+                    <div className="pt-1">
+                      <div className="text-sm font-bold text-foreground/90 leading-none mb-1">
+                        {format(new Date(selectedVersion.timestamp), 'MMMM d, yyyy')}
+                      </div>
+                      <div className="text-[10px] text-muted-foreground font-mono">
+                        {format(new Date(selectedVersion.timestamp), 'HH:mm:ss (O)')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase">Snapshot ID</span>
+                    <div className="pt-1">
+                      <div className="text-[11px] font-mono text-foreground/70 bg-muted/30 px-2 py-1 rounded border border-border/50 truncate">
+                        {selectedVersion.id}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-8 border-t border-border/50 pt-6">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase mb-2 block">Change Rationale</span>
+                  <p className="text-sm text-foreground/80 leading-relaxed font-medium bg-emerald-500/5 p-4 rounded-xl border border-emerald-500/10 italic">
+                    "{selectedVersion.rationale || 'No rationale provided for this snapshot.'}"
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* PICO Grid Comparison */}
+              <div className="grid grid-cols-2 gap-6">
+                <PICOField 
+                  label="Population" 
+                  value={selectedVersion.pico.population} 
+                  color="blue"
+                  icon="Target" 
+                />
+                <PICOField 
+                  label="Outcome" 
+                  value={selectedVersion.pico.outcome} 
+                  color="rose"
+                  icon="Sparkles" 
+                />
+                <PICOField 
+                  label="Intervention" 
+                  value={selectedVersion.pico.intervention} 
+                  color="emerald"
+                  icon="Database" 
+                />
+                  <PICOField 
+                  label="Comparator" 
+                  value={selectedVersion.pico.comparison} 
+                  color="amber"
+                  icon="ArrowRightLeft" 
+                />
+              </div>
+
+              <div className="bg-background/40 border border-border/50 rounded-2xl p-6">
+                <h3 className="text-xs font-bold text-foreground/70 uppercase mb-4 tracking-widest">Metadata Comparison</h3>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-muted/20 border border-border/20">
+                    <span className="text-xs text-muted-foreground font-medium">Protocol Title</span>
+                    <span className="text-xs font-bold text-foreground/80">{selectedVersion.title}</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-muted/20 border border-border/20">
+                    <span className="text-xs text-muted-foreground font-medium">Validation Status</span>
+                    <span className={cn(
+                      "text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-widest",
+                      selectedVersion.status === 'locked' ? "bg-red-500/10 text-red-500" : 
+                      selectedVersion.status === 'validated' ? "bg-emerald-500/10 text-emerald-500" : 
+                      "bg-blue-500/10 text-blue-500"
+                    )}>
+                      {selectedVersion.status}
+                    </span>
                   </div>
                 </div>
               </div>
-              
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Timestamp</span>
-                <div className="pt-1">
-                  <div className="text-sm font-bold text-foreground/90 leading-none mb-1">
-                    {format(new Date(selectedVersion.timestamp), 'MMMM d, yyyy')}
-                  </div>
-                  <div className="text-[10px] text-muted-foreground font-mono">
-                    {format(new Date(selectedVersion.timestamp), 'HH:mm:ss (O)')}
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Snapshot ID</span>
-                <div className="pt-1">
-                  <div className="text-[11px] font-mono text-foreground/70 bg-muted/30 px-2 py-1 rounded border border-border/50 truncate">
-                    {selectedVersion.id}
-                  </div>
-                </div>
-              </div>
             </div>
-
-            <div className="mt-8 border-t border-border/50 pt-6">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase mb-2 block">Change Rationale</span>
-              <p className="text-sm text-foreground/80 leading-relaxed font-medium bg-emerald-500/5 p-4 rounded-xl border border-emerald-500/10 italic">
-                "{selectedVersion.rationale || 'No rationale provided for this snapshot.'}"
-              </p>
-            </div>
-          </motion.div>
-
-          {/* PICO Grid Comparison */}
-          <div className="grid grid-cols-2 gap-6">
-            <PICOField 
-              label="Population" 
-              value={selectedVersion.pico.population} 
-              color="blue"
-              icon="Target" 
-            />
-            <PICOField 
-              label="Outcome" 
-              value={selectedVersion.pico.outcome} 
-              color="rose"
-              icon="Sparkles" 
-            />
-            <PICOField 
-              label="Intervention" 
-              value={selectedVersion.pico.intervention} 
-              color="emerald"
-              icon="Database" 
-            />
-              <PICOField 
-              label="Comparator" 
-              value={selectedVersion.pico.comparison} 
-              color="amber"
-              icon="ArrowRightLeft" 
-            />
-          </div>
-
-          <div className="bg-background/40 border border-border/50 rounded-2xl p-6">
-            <h3 className="text-xs font-bold text-foreground/70 uppercase mb-4 tracking-widest">Metadata Comparison</h3>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/20 border border-border/20">
-                <span className="text-xs text-muted-foreground font-medium">Protocol Title</span>
-                <span className="text-xs font-bold text-foreground/80">{selectedVersion.title}</span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/20 border border-border/20">
-                <span className="text-xs text-muted-foreground font-medium">Validation Status</span>
-                <span className={cn(
-                  "text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-widest",
-                   selectedVersion.status === 'locked' ? "bg-red-500/10 text-red-500" : 
-                   selectedVersion.status === 'validated' ? "bg-emerald-500/10 text-emerald-500" : 
-                   "bg-blue-500/10 text-blue-500"
-                )}>
-                  {selectedVersion.status}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+          </>
+        )}
       </div>
     </div>
   )

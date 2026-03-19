@@ -124,7 +124,7 @@ export interface BriefingCard {
     id: string
     type: "alert" | "insight" | "recommendation" | "metric" | "decision"
     priority: "critical" | "high" | "medium" | "low"
-    agentId: string
+    agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team"
     title: string
     body: string
     /** Structured data payload for rendering */

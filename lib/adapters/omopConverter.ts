@@ -5,7 +5,6 @@ import { PipelineBroker } from '../etl/pipeline-broker';
 import { athenaAdapter, AthenaCredentials } from './athena';
 import { TerminologyService } from './omop/terminology-service';
 import { SchemaBroker, StagingStats } from './omop/schema-broker';
-import { PipelineEngine } from './omop/pipeline-engine';
 
 export { type StagingStats };
 
@@ -28,12 +27,10 @@ export interface GroundedMappingResult {
 export class OmopConverterAdapter {
     private terminology: TerminologyService;
     private schema: SchemaBroker;
-    private pipeline: PipelineEngine;
 
     constructor() {
         this.terminology = new TerminologyService();
         this.schema = new SchemaBroker();
-        this.pipeline = new PipelineEngine();
     }
 
     /**
@@ -341,33 +338,98 @@ WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
     /**
      * Data Movement Execution: Extracts rows from the staging table, maps them to OMOP gold logic, and locally persists them
      */
+    /**
+     * Data Movement Execution (Declarative v2): 
+     * Extracts rows from the staging table, maps them to OMOP gold logic via DeclarativeEngine.
+     */
     async executeGoldTransformations(tableName: string): Promise<any> {
-        // Provision the full schema if not yet present
+        const { declarativeEngine } = require('../etl/declarative-engine');
+        
+        // 1. Provision the full schema if not yet present
         await this.provisionTargetSchema();
         
-        const mappingJson = await this.schema.generateSchemaMapping(tableName);
         const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+        const mappingJson = await this.schema.generateSchemaMapping(tableName);
+        
+        // 2. Build the Enterprise Manifest (Declarative Contract)
+        const manifest = {
+            manifest_id: `omop_v5.4_${safeTableName}`,
+            source_table: safeTableName,
+            steps: [
+                {
+                    target_table: 'omop_condition_occurrence',
+                    domain_id: 'Condition',
+                    mappings: {
+                        condition_concept_id: '$TARGET_CONCEPT_ID',
+                        condition_source_value: '$SOURCE_VALUE',
+                        condition_start_date: mappingJson.date_column || 'date',
+                    }
+                },
+                {
+                    target_table: 'omop_measurement',
+                    domain_id: 'Measurement',
+                    mappings: {
+                        measurement_concept_id: '$TARGET_CONCEPT_ID',
+                        measurement_source_value: '$SOURCE_VALUE',
+                        measurement_date: mappingJson.date_column || 'date',
+                        value_as_number: mappingJson.measurement_value || 'value',
+                    }
+                },
+                {
+                    target_table: 'omop_drug_exposure',
+                    domain_id: 'Drug',
+                    mappings: {
+                        drug_concept_id: '$TARGET_CONCEPT_ID',
+                        drug_source_value: '$SOURCE_VALUE',
+                        drug_exposure_start_date: mappingJson.date_column || 'date',
+                    }
+                }
+            ],
+            options: { batch_size: 5000 }
+        };
+
+        // 3. Helix Hardening: Ensure referential integrity for persons via autonomous extraction
+        const { demographicExtractor } = require('./omop/demographic-extractor');
         const sourceRows = await db.query(`SELECT * FROM ${safeTableName}`);
         
-        // Helix Hardening: Ensure referential integrity for persons via atomic batch
-        const sourcePersons = [...new Set(sourceRows.map((s: any) => s[mappingJson.person_source_value]))].filter(Boolean);
+        // Batch Extraction: Scan for persons and demographics
+        const personRecords = new Map<string, any>();
+        for (const row of sourceRows.slice(0, 1000) as any[]) {
+            const pValue = row[mappingJson.person_source_value];
+            if (!pValue || personRecords.has(pValue)) continue;
+
+            const snippet = `Birth Year: ${row[mappingJson.birth_year_column] || 'Unknown'} | Gender: ${row[mappingJson.gender_column] || 'Unknown'} | Note: ${row.summary || row.history || ''}`;
+            const demographics = await demographicExtractor.extractFromText(snippet);
+            
+            personRecords.set(pValue, {
+                gender_id: demographics.gender_concept_id || 0,
+                yob: demographics.year_of_birth || 1980,
+                confidence: demographics.confidence
+            });
+        }
         
+        const sourcePersons = [...new Set(sourceRows.map((s: any) => s[mappingJson.person_source_value]))].filter(Boolean);
         if (sourcePersons.length > 0) {
-            const personBatch = sourcePersons.map(pValue => ({
-                sql: `INSERT OR IGNORE INTO omop_person (person_source_value, gender_concept_id, year_of_birth, race_concept_id, ethnicity_concept_id) VALUES (?, ?, ?, ?, ?)`,
-                args: [pValue, 8532, 1980, 0, 0]
-            }));
+            const personBatch = sourcePersons.map(pValue => {
+                const enriched = personRecords.get(pValue as string) || { gender_id: 8532, yob: 1980 }; // Default Female 1980 if extraction fails
+                return {
+                    sql: `INSERT OR IGNORE INTO omop_person (person_source_value, gender_concept_id, year_of_birth, race_concept_id, ethnicity_concept_id) VALUES (?, ?, ?, ?, ?)`,
+                    args: [pValue, enriched.gender_id, enriched.yob, 0, 0]
+                };
+            });
             await db.batch(personBatch);
         }
         
         const persons = await db.query(`SELECT person_id, person_source_value FROM omop_person`);
         const pMap = Object.fromEntries(persons.map(p => [p.person_source_value, p.person_id]));
 
-        const rationaleRows = await db.query(`SELECT source_code, target_concept_id, themis_domain_routing FROM concept_rationale WHERE hitl_status = 'APPROVED'`).catch(() => []);
+        // 4. Grounding High-Confidence Bypass (>98% Confidence)
+        const rationaleRows = await db.query(`SELECT source_code, target_concept_id, themis_domain_routing, confidence_score FROM concept_rationale WHERE hitl_status = 'APPROVED' OR confidence_score > 0.98`).catch(() => []);
         const conceptMap = new Map();
         rationaleRows.forEach((r: any) => { conceptMap.set(r.source_code, { id: r.target_concept_id, domain: r.themis_domain_routing }); });
 
-        return this.pipeline.executeGoldTransformations(safeTableName, mappingJson, conceptMap, pMap);
+        // 5. Execute HTDE (High-Throughput Declarative Engine)
+        return declarativeEngine.executeManifest(manifest as any, conceptMap, pMap);
     }
 
     /**

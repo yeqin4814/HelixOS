@@ -10,7 +10,7 @@ import { Sparkles, Activity, Clock, Database, Radio, Cpu, Sun, Moon } from "luci
 import { useTheme } from "@/components/theme-provider"
 
 export default function JarvisCanvasPage() {
-    const { theme, toggleTheme } = useTheme();
+    const { theme, setTheme } = useTheme();
     const [persona, setPersona] = useState<'CDO' | 'GOV' | 'QUAL'>('CDO')
 
     return (
@@ -117,7 +117,7 @@ export default function JarvisCanvasPage() {
 
                     <div className="flex items-center gap-6">
                         <button
-                            onClick={toggleTheme}
+                            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                             className={cn(
                                 "p-3 rounded-2xl border transition-all group flex items-center justify-center h-12 w-12",
                                 "bg-accent/10 border-accent/20 hover:bg-accent/20 text-foreground"

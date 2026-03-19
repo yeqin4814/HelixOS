@@ -40,7 +40,7 @@ export function StudyCard({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ scale: 1.01, y: -2 }}
-            whileActive={{ scale: 0.99 }}
+            whileTap={{ scale: 0.99 }}
             className={cn(
                 "flex items-center gap-6 p-6 rounded-[2rem] border transition-all duration-500 cursor-pointer group relative overflow-hidden",
                 active

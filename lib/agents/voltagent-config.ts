@@ -116,6 +116,56 @@ export const fastModel = getModel('fast');
 export const largeContextModel = getModel('default');
 
 // =============================================================================
+// LangChain Adapters (for LangGraph orchestration)
+// =============================================================================
+
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
+
+/**
+ * Returns a LangChain-compatible model instance
+ */
+export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'default') => {
+    if (provider === 'openai') {
+        const modelName = tier === 'reasoning' ? 'gpt-4o' : 'gpt-4o-mini';
+        return new ChatOpenAI({
+            modelName,
+            temperature: agentDefaults.temperature,
+            apiKey: process.env.OPENAI_API_KEY,
+        });
+    }
+
+    if (provider === 'google') {
+        return new ChatGoogleGenerativeAI({
+            model: "gemini-1.5-flash",
+            temperature: agentDefaults.temperature,
+            apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+        });
+    }
+    
+    // Default to OpenAI-compatible for Ollama/Clinivisa
+    if (provider === 'ollama') {
+        let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
+        if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
+        
+        const modelName = tier === 'fast' ? DEFAULT_OLLAMA_FAST_MODEL : DEFAULT_OLLAMA_MODEL;
+
+        return new ChatOpenAI({
+            modelName,
+            temperature: agentDefaults.temperature,
+            configuration: {
+                baseURL: activeBaseUrl,
+                apiKey: 'ollama', // Header placeholder
+            }
+        });
+    }
+
+    return null;
+};
+
+
+
+// =============================================================================
 // Logger Configuration
 // =============================================================================
 

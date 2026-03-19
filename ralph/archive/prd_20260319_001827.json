@@ -1,0 +1,49 @@
+{
+    "project": "HelixOS",
+    "branchName": "ralph/platform-hardening",
+    "description": "Platform Hardening - UX compliance, SOLID refactor, and build stability",
+    "userStories": [
+        {
+            "id": "US-001",
+            "title": "UX Audit Remediation",
+            "description": "As a user, I want a consistent and accessible UI so that the application feels premium and reliable.",
+            "acceptanceCriteria": [
+                "All page headings follow a hierarchical structure (one H1 per page)",
+                "All ellipses (...) are replaced with typographic ellipses (…)",
+                "Interactive cards in Command Center have visible focus-visible rings",
+                "Typecheck passes",
+                "Verify in browser using dev-browser skill"
+            ],
+            "priority": 1,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-002",
+            "title": "SOLID Refactor: Auth Decoupling",
+            "description": "As a developer, I want the security logic to be decoupled from the auth provider so that we can swap libraries or update roles without breaking the core system.",
+            "acceptanceCriteria": [
+                "Create IAuthService interface in lib/api/types.ts",
+                "Implement AuthService class that wraps better-auth",
+                "Update lib/api/route-security.ts to use IAuthService via Dependency Inversion",
+                "Typecheck passes"
+            ],
+            "priority": 2,
+            "passes": false,
+            "notes": ""
+        },
+        {
+            "id": "US-003",
+            "title": "Production Build Verification",
+            "description": "As an Operations Lead, I want to ensure the application builds successfully for production so that we can deploy with confidence.",
+            "acceptanceCriteria": [
+                "npm run build completes without errors",
+                "All critical paths are verified in the build output",
+                "Typecheck passes"
+            ],
+            "priority": 3,
+            "passes": false,
+            "notes": ""
+        }
+    ]
+}

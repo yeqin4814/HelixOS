@@ -77,7 +77,7 @@ const TextRenderer = ({ value }: MetricRendererProps) => (
     <span className="text-foreground">{value}</span>
 )
 
-const BadgeRenderer = ({ value, fieldKey }: MetricRendererProps & { fieldKey: string }) => (
+const BadgeRenderer = ({ value, fieldKey }: MetricRendererProps & { fieldKey?: string }) => (
     <span className={cn(
         "transition-all duration-300",
         fieldKey === "tier" && value === "Gold" ? "text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 inline-block font-bold text-xs" :
@@ -244,7 +244,7 @@ export function ComparisonGrid({ sources: initialSources, useCase, categories }:
                                         const scoreObj = source.scores.find(s => s.useCase === useCase) || source.scores[0]
                                         rawValue = scoreObj[field.key as keyof typeof scoreObj] as number
                                     } else {
-                                        rawValue = (source as Record<string, string | number | string[]>)[field.key]
+                                        rawValue = (source as any)[field.key]
                                     }
 
                                     return (

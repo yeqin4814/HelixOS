@@ -3,6 +3,9 @@ import { z } from 'zod';
 import * as data from './data';
 import { dispatchSemanticAction } from '../../actions/semantic-actions';
 import { logger } from '../voltagent-config';
+import * as pubmed from '../tools/pubmed';
+import * as ctgov from '../tools/clinical-trials';
+import * as om from '../tools/open-metadata';
 
 /**
  * Enterprise Agentic Semantic Layer (EASL) — Tools
@@ -23,7 +26,7 @@ const AuditActionSchema = z.object({ agentId: z.string(), action: z.string(), ev
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const fetchEndorsedSchemas: any = tool({
     description: 'Retrieve a list of certified, blessed, and endorsed schemas for high-stakes reasoning.',
-    parameters: z.object({}),
+    inputSchema: z.object({}),
     execute: async () => {
         const nodes = await data.fetchContextNodes();
         return nodes.filter(n => n.status === 'Certified' || n.status === 'Blessed');
@@ -33,7 +36,7 @@ export const fetchEndorsedSchemas: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getWorkspaceGuide: any = tool({
     description: 'Retrieve tribal knowledge and business terminology for a specific workspace.',
-    parameters: WorkspaceIdSchema,
+    inputSchema: WorkspaceIdSchema,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ workspaceId }: any) => {
         const guides = await data.fetchWorkspaceGuides(workspaceId);
@@ -47,7 +50,7 @@ export const getWorkspaceGuide: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const commitSharedFact: any = tool({
     description: 'Commit a structured fact or business commitment to the multiagent shared memory (Distributed SQL).',
-    parameters: CommitFactSchema,
+    inputSchema: CommitFactSchema,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ fact, confidence }: any) => {
         const id = crypto.randomUUID();
@@ -67,7 +70,7 @@ export const commitSharedFact: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const retrieveEpisodicContext: any = tool({
     description: 'Retrieve the sequence of events and outcomes from the current session memory.',
-    parameters: SessionIdSchema,
+    inputSchema: SessionIdSchema,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ sessionId }: any) => {
         const memories = await data.getMemories('Episodic');
@@ -80,7 +83,7 @@ export const retrieveEpisodicContext: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const hybridRetrieval: any = tool({
     description: 'Fuses vector similarity search with relational SQL filters (HTAP/Semantic-Transactional Join).',
-    parameters: HybridRetrievalSchema,
+    inputSchema: HybridRetrievalSchema,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ query, filters }: any) => {
         logger.debug(`Executing hybrid retrieval for: ${query} with filters: ${JSON.stringify(filters)}`);
@@ -94,7 +97,7 @@ export const hybridRetrieval: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getTimeTravelState: any = tool({
     description: 'Retrieve the state of specific facts as they existed at a previous point in time (Temporal Table query).',
-    parameters: TimeTravelSchema,
+    inputSchema: TimeTravelSchema,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ factId, timestamp }: any) => {
         return { factId, state: ' Active ', value: 120, asOf: timestamp };
@@ -106,7 +109,7 @@ export const getTimeTravelState: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const auditAgentAction: any = tool({
     description: 'Generate an immutable audit log for a specific agentic decision or retrieval (FDA 21 CFR Part 11 compliant).',
-    parameters: AuditActionSchema,
+    inputSchema: AuditActionSchema,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ agentId, action, evidence }: any) => {
         const id = crypto.randomUUID();
@@ -116,7 +119,8 @@ export const auditAgentAction: any = tool({
             action,
             decisions: [evidence],
             timing: 0,
-            auditTrail: `sha256:${id.substring(0, 10)}`
+            auditTrail: `sha256:${id.substring(0, 10)}`,
+            timestamp: new Date()
         });
         return { id, signature: `sha256:${id.substring(0, 10)}`, compliant: true };
     }
@@ -126,7 +130,7 @@ export const auditAgentAction: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getEntityBlueprint: any = tool({
     description: 'Retrieve the high-level semantic blueprint for available data entities (e.g., Clinical Trials, Patients).',
-    parameters: z.object({ status: z.string().optional() }),
+    inputSchema: z.object({ status: z.string().optional() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ status }: any) => {
         const entities = await data.fetchEntityDefinitions(status as any);
@@ -142,7 +146,7 @@ export const getEntityBlueprint: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getFieldCatalog: any = tool({
     description: 'Retrieve the detailed field-level catalog for a specific semantic entity, including data types and PII status.',
-    parameters: z.object({ apiName: z.string() }),
+    inputSchema: z.object({ apiName: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ apiName }: any) => {
         const entities = await data.fetchEntityDefinitions();
@@ -168,7 +172,7 @@ export const getFieldCatalog: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getBusinessGlossary: any = tool({
     description: 'Retrieve business glossary terms by domain (Clinical, Commercial, Regulatory, RWE, Safety, Manufacturing).',
-    parameters: z.object({ domain: z.string().optional() }),
+    inputSchema: z.object({ domain: z.string().optional() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ domain }: any) => {
         const terms = await data.fetchGlossaryTerms(domain);
@@ -186,7 +190,7 @@ export const getBusinessGlossary: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getDataQualityReport: any = tool({
     description: 'Retrieve data quality rules and scores for a specific entity, including compliance status and freshness.',
-    parameters: z.object({ entityApiName: z.string() }),
+    inputSchema: z.object({ entityApiName: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ entityApiName }: any) => {
         const entities = await data.fetchEntityDefinitions();
@@ -212,7 +216,7 @@ export const getDataQualityReport: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getMetadataChangeHistory: any = tool({
     description: 'Retrieve the version history / change log for a specific metadata entity or field.',
-    parameters: z.object({ targetId: z.string() }),
+    inputSchema: z.object({ targetId: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ targetId }: any) => {
         const versions = await data.fetchMetadataVersions(targetId);
@@ -228,7 +232,7 @@ export const getMetadataChangeHistory: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const queryAgentMemory: any = tool({
     description: 'Searches through agent session history and tribal knowledge.',
-    parameters: z.object({
+    inputSchema: z.object({
         memoryId: z.string().describe('The Semantic Object ID of the agent memory'),
         query: z.string().describe('The search query for memory')
     }),
@@ -242,7 +246,7 @@ export const queryAgentMemory: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const mapOntologySchema: any = tool({
     description: 'Generates relationships and semantic tags within a knowledge graph.',
-    parameters: z.object({
+    inputSchema: z.object({
         graphId: z.string().describe('The Semantic Object ID of the ontology graph'),
         schemaData: z.record(z.string(), z.any()).describe('The schema mapping data')
     }),
@@ -257,7 +261,7 @@ export const mapOntologySchema: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const evaluateFfP: any = tool({
     description: 'Evaluates a data source for Fit-for-Purpose (FfP) status using SPIFD framework.',
-    parameters: z.object({ sourceId: z.string(), studyContext: z.string() }),
+    inputSchema: z.object({ sourceId: z.string(), studyContext: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ sourceId, studyContext }: any) => {
         logger.info(`[EASL] Evaluating FfP for ${sourceId} with context: ${studyContext}`);
@@ -268,7 +272,7 @@ export const evaluateFfP: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const emulateTargetTrial: any = tool({
     description: 'Maps raw RWD to a Target Trial Emulation (TTE) blueprint.',
-    parameters: z.object({ blueprintId: z.string(), sourceId: z.string() }),
+    inputSchema: z.object({ blueprintId: z.string(), sourceId: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ blueprintId, sourceId }: any) => {
         logger.info(`[EASL] Emulating Target Trial for ${blueprintId} using source ${sourceId}`);
@@ -279,7 +283,7 @@ export const emulateTargetTrial: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const executeCausalInference: any = tool({
     description: 'Executes causal inference methods (IPTW/PSM) on unified cohorts.',
-    parameters: z.object({ studyId: z.string(), cohortId: z.string(), method: z.enum(['PSM', 'IPTW']) }),
+    inputSchema: z.object({ studyId: z.string(), cohortId: z.string(), method: z.enum(['PSM', 'IPTW']) }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ studyId, cohortId, method }: any) => {
         logger.info(`[EASL] Executing ${method} causal inference for study ${studyId}`);
@@ -290,7 +294,7 @@ export const executeCausalInference: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const genClinicalNarrative: any = tool({
     description: 'Generates CSR or publication-ready narratives from study results.',
-    parameters: z.object({ studyId: z.string(), resultId: z.string(), tone: z.enum(['Regulatory', 'Scientific']) }),
+    inputSchema: z.object({ studyId: z.string(), resultId: z.string(), tone: z.enum(['Regulatory', 'Scientific']) }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ studyId, resultId, tone }: any) => {
         logger.info(`[EASL] Generating ${tone} clinical narrative for study ${studyId}`);
@@ -301,7 +305,7 @@ export const genClinicalNarrative: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const auditTrialIntegrity: any = tool({
     description: 'Performs an immutable Part 11 integrity audit on clinical trial artifacts.',
-    parameters: z.object({ artifactId: z.string() }),
+    inputSchema: z.object({ artifactId: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ artifactId }: any) => {
         logger.info(`[EASL] Auditing trial integrity for artifact ${artifactId}`);
@@ -314,7 +318,7 @@ export const auditTrialIntegrity: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const derivePayerValueProp: any = tool({
     description: 'Synthesizes RWE results into a Payer-specific Value Proposition scorecard.',
-    parameters: z.object({ studyId: z.string(), payerSegment: z.string() }),
+    inputSchema: z.object({ studyId: z.string(), payerSegment: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ studyId, payerSegment }: any) => {
         logger.info(`[EASL] Deriving Payer Value Prop for study ${studyId} for segment ${payerSegment}`);
@@ -325,7 +329,7 @@ export const derivePayerValueProp: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const assessFormularyImpact: any = tool({
     description: 'Assess the impact of evidence on formulary status and rebate requirements.',
-    parameters: z.object({ studyId: z.string(), marketId: z.string() }),
+    inputSchema: z.object({ studyId: z.string(), marketId: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ studyId, marketId }: any) => {
         logger.info(`[EASL] Assessing formulary impact for study ${studyId} in market ${marketId}`);
@@ -336,7 +340,7 @@ export const assessFormularyImpact: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const clusterHCPBehavior: any = tool({
     description: 'Clusters HCP prescribing behaviors and evidence affinity scores.',
-    parameters: z.object({ cohortId: z.string(), specialty: z.string() }),
+    inputSchema: z.object({ cohortId: z.string(), specialty: z.string() }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ cohortId, specialty }: any) => {
         logger.info(`[EASL] Clustering HCP behavior for cohort ${cohortId} in specialty ${specialty}`);
@@ -347,10 +351,27 @@ export const clusterHCPBehavior: any = tool({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const genPayerNarrative: any = tool({
     description: 'Generates health-economic / payer-centric narratives from RWE assets.',
-    parameters: z.object({ studyId: z.string(), format: z.enum(['ValueDossier', 'ExecutiveSummary']) }),
+    inputSchema: z.object({ studyId: z.string(), format: z.enum(['ValueDossier', 'ExecutiveSummary']) }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     execute: async ({ studyId, format }: any) => {
         logger.info(`[EASL] Generating ${format} for study ${studyId}`);
         return (await dispatchSemanticAction('GeneratePayerNarrative', { studyId, format })) as any;
     }
 });
+
+// --- 9. Evidence Discovery (PubMed & ClinicalTrials.gov) ---
+
+export const pubmedSearch: any = pubmed.pubmedSearch;
+export const fetchPubMedDetails: any = pubmed.fetchPubMedDetails;
+
+// ClinicalTrials.gov Enterprise MCP
+export const searchClinicalTrials: any = ctgov.searchClinicalTrials;
+export const getClinicalTrialDetails: any = ctgov.getClinicalTrialDetails;
+export const findEligibleTrials: any = ctgov.findEligibleTrials;
+
+// --- 10. Enterprise Metadata (OpenMetadata MCP) ---
+
+export const searchMetadata: any = om.searchMetadata;
+export const getAssetDetails: any = om.getAssetDetails;
+export const getAssetLineage: any = om.getAssetLineage;
+export const searchMarketplaceAssets: any = om.searchMarketplaceAssets;

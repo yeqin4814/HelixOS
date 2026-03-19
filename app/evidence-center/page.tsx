@@ -29,7 +29,7 @@ import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
 import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
 import { calculateTTest } from "@/lib/evidence-center/stats-library"
 import { generateAnalyticLogic } from "@/lib/evidence-center/logic-generator"
-import { generateCSRDraft } from "@/lib/agents/reporting-agent"
+// generateCSRDraft is now server-only and should be accessed via API or Server Actions
 
 type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
@@ -278,7 +278,13 @@ export default function EvidenceCenterPage() {
                                 <motion.div key="reporting" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
                                     <div className="h-[calc(100vh-140px)]">
                                         <ReportingHub
-                                            report={csrDraft || generateCSRDraft("EVD-001", "Daratumumab Study", { hr: 0.72, pValue: "< 0.001" })}
+                                            report={csrDraft || { 
+                                                studyId: "EVD-001", 
+                                                studyTitle: "Daratumumab Study", 
+                                                abstract: "Pending analytical completion...",
+                                                sections: [],
+                                                complianceScore: 0
+                                            }}
                                             onDownload={() => alert("Regulatory Package Compiled Successfully.")}
                                             stakeholderMode={stakeholderMode}
                                             config={config}

@@ -26,6 +26,8 @@ import { useToast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 
 import { useProgram } from "@/context/program-context"
+import { MoleculeActivityHub, type MoleculeActivity, type ActivityStatus } from "./components/molecule-activity-hub"
+import { runMoleculeSimulation } from "@/lib/actions/research-actions"
 
 export default function MoleculeLabPage() {
   const { showToast } = useToast()
@@ -36,6 +38,8 @@ export default function MoleculeLabPage() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [generationProgress, setGenerationProgress] = useState(0)
   const [mutations, setMutations] = useState<any[]>([])
+  const [activities, setActivities] = useState<MoleculeActivity[]>([])
+  const [simulationResult, setSimulationResult] = useState<any>(null)
 
   const MOLECULE_TEMPLATES: Record<string, any> = {
     "Aspirin": { smiles: "CC(=O)OC1=CC=CC=C1C(=O)O", energy: -124.5, affinity: -6.2 },
@@ -45,43 +49,65 @@ export default function MoleculeLabPage() {
 
   const [selectedMolecule, setSelectedMolecule] = useState<string>(activeProgram?.candidateName && MOLECULE_TEMPLATES[activeProgram.candidateName] ? activeProgram.candidateName : "Aspirin")
 
-  const handleRunSimulation = () => {
+  const addActivity = (title: string, status: ActivityStatus, description?: string) => {
+    const newActivity: MoleculeActivity = {
+      id: Math.random().toString(36).substring(2, 9),
+      title,
+      description,
+      status,
+      timestamp: Date.now()
+    }
+    setActivities(prev => [...prev.slice(-19), newActivity])
+  }
+
+  const handleRunSimulation = async () => {
     setIsComputing(true)
     setShowResults(false)
+    setSimulationResult(null)
     
+    addActivity(`Simulation: ${selectedMolecule}`, "loading", "Allocating GPU nodes for quantum geometry solver...")
+
     // Animate GPU load
     const interval = setInterval(() => {
       setGpuLoad(Math.floor(Math.random() * 40) + 60)
     }, 100)
 
-    setTimeout(() => {
-      clearInterval(interval)
-      setGpuLoad(0)
-      setIsComputing(false)
-      setShowResults(true)
+    try {
+        const smiles = (MOLECULE_TEMPLATES[selectedMolecule]?.smiles || selectedMolecule) as string;
+        const response = await runMoleculeSimulation(smiles)
 
-      const result = MOLECULE_TEMPLATES[selectedMolecule]
-      
-      if (activeProgram) {
-        updateProgram(activeProgram.id, {
-          smiles: result.smiles,
-          bindingAffinity: result.affinity,
-          candidateName: selectedMolecule,
-          stage: "biomarkers"
-        })
-      }
-
-      showToast({
-        title: "Simulation Success",
-        type: "success",
-        description: `Geometry optimized for ${selectedMolecule}. Results saved to program ${activeProgram?.name || ""}.`,
-      })
-    }, 3500)
+        if (response.success) {
+            const result = response.data as any
+            setSimulationResult(result)
+            
+            if (activeProgram) {
+                updateProgram(activeProgram.id, {
+                    smiles: result.smiles,
+                    bindingAffinity: result.affinity,
+                    candidateName: selectedMolecule,
+                    stage: "biomarkers"
+                })
+            }
+            
+            addActivity("Simulation Success", "success", `Calculated Affinity: ${result.affinity} kcal/mol. Result synced to Nexus.`)
+            setShowResults(true)
+        } else {
+            addActivity("Simulation Failed", "error", response.error || "Simulation engine returned a critical error.")
+        }
+    } catch (err) {
+        addActivity("System Fault", "error", "Local agent disconnected from compute mesh.")
+    } finally {
+        clearInterval(interval)
+        setGpuLoad(0)
+        setIsComputing(false)
+    }
   }
 
   const handleRunGenerativeSweep = () => {
     setIsGenerating(true)
     setGenerationProgress(0)
+    addActivity("Generative Sweep", "loading", "Agent synthesizing chemical variants with optimized LogP...")
+
     const interval = setInterval(() => {
       setGenerationProgress(prev => {
         if (prev >= 100) {
@@ -94,17 +120,14 @@ export default function MoleculeLabPage() {
 
     setTimeout(() => {
       setIsGenerating(false)
-      const currentAffinity = MOLECULE_TEMPLATES[selectedMolecule]?.affinity || -7.0
-      setMutations([
+      const currentAffinity = simulationResult?.affinity || MOLECULE_TEMPLATES[selectedMolecule]?.affinity || -7.0
+      const newMutations = [
         { name: `${selectedMolecule}-F1`, smiles: "C1=CC(=C(C=C1C(=O)O)F)F", impact: 1.2, affinity: currentAffinity - 1.2 },
         { name: `${selectedMolecule}-Me`, smiles: "CC1=CC=C(C=C1)C(C)C(=O)O", impact: 0.8, affinity: currentAffinity - 0.8 },
         { name: `${selectedMolecule}-Cl`, smiles: "C1=CC(=C(C=C1C(=O)O)Cl)Cl", impact: -0.4, affinity: currentAffinity + 0.4 },
-      ])
-      showToast({
-        title: "Generative Sweep Complete",
-        description: "3 variants proposed with predicted affinity deltas.",
-        type: "info"
-      })
+      ]
+      setMutations(newMutations)
+      addActivity("Sweep Complete", "info", `Proposed ${newMutations.length} optimized variants based on SAR peaks.`)
     }, 2500)
   }
 
@@ -118,11 +141,7 @@ export default function MoleculeLabPage() {
     }
     setSelectedMolecule(mutation.name)
     setMutations([])
-    showToast({
-      title: "Mutation Applied",
-      description: `${mutation.name} is now the active lead candidate.`,
-      type: "success"
-    })
+    addActivity("Candidate Updated", "success", `${mutation.name} set as primary lead for program.`)
   }
 
   return (
@@ -316,7 +335,7 @@ export default function MoleculeLabPage() {
                 <div className="flex gap-8">
                   <div className="flex flex-col gap-1">
                     <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Potential Energy</span>
-                    <span className="text-sm font-mono font-bold text-white">{showResults ? `${MOLECULE_TEMPLATES[selectedMolecule]?.energy} eV` : "0.000 eV"}</span>
+                    <span className="text-sm font-mono font-bold text-white">{showResults ? `${simulationResult?.energy || MOLECULE_TEMPLATES[selectedMolecule]?.energy} eV` : "0.000 eV"}</span>
                   </div>
                   <div className="flex flex-col gap-1">
                     <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Dipole Moment</span>
@@ -327,8 +346,10 @@ export default function MoleculeLabPage() {
                   <Button size="sm" className="bg-blue-600 hover:bg-blue-500 font-black text-[10px] px-6 h-10 rounded-xl uppercase tracking-widest">Save Lead Candidate</Button>
                   <Button size="sm" variant="ghost" className="text-zinc-600 hover:text-white font-black text-[10px] uppercase tracking-widest">Export SDF</Button>
                 </div>
-             </div>
-          </Card>
+              </div>
+           </Card>
+
+           <MoleculeActivityHub activities={activities} className="h-[250px]" />
         </div>
 
         {/* Right Sidebar: Prediction & History */}
@@ -346,10 +367,10 @@ export default function MoleculeLabPage() {
                     <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Mapping Target</span>
                     <span className="text-xs font-black text-white italic">PD-L1 (6VCN)</span>
                  </div>
-                 <div className="flex justify-between items-center bg-zinc-950/50 p-3 rounded-xl border border-zinc-900">
+                  <div className="flex justify-between items-center bg-zinc-950/50 p-3 rounded-xl border border-zinc-900">
                     <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Affinity Delta</span>
-                    <span className="text-lg font-mono font-black text-emerald-500 italic tracking-tighter">{showResults ? `${MOLECULE_TEMPLATES[selectedMolecule]?.affinity || "..."} kcal/mol` : "--"}</span>
-                 </div>
+                    <span className="text-lg font-mono font-black text-emerald-500 italic tracking-tighter">{showResults ? `${simulationResult?.affinity || MOLECULE_TEMPLATES[selectedMolecule]?.affinity || "..."} kcal/mol` : "--"}</span>
+                  </div>
                  <div className="space-y-2">
                     <div className="flex justify-between text-[8px] text-zinc-700 uppercase font-black tracking-widest">Docking Score Threshold</div>
                     <Progress value={showResults ? Math.abs((MOLECULE_TEMPLATES[selectedMolecule]?.affinity || 0) * 10) : 0} className="h-1 bg-zinc-950" indicatorClassName="bg-emerald-500" />

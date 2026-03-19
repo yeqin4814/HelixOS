@@ -37,7 +37,7 @@ export interface SubAgentPanelProps {
 
 type TabId = 'overview' | 'tasks' | 'guardrails' | 'performance';
 
-const tabs: { id: TabId; label: string; icon: React.ElementType }[] = [
+const tabs: { id: TabId; label: string; icon: any }[] = [
     { id: 'overview', label: 'Overview', icon: LayoutGrid },
     { id: 'tasks', label: 'Tasks', icon: ListTodo },
     { id: 'guardrails', label: 'Guardrails', icon: Shield },

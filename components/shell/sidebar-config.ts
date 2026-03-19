@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -176,13 +176,14 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             { name: "Programs", href: "/research-lab/programs", icon: Activity },
             { name: "Molecule Lab", icon: FlaskConical, href: "/research-lab/molecule-lab" },
             { name: "Biomarker Explorer", icon: Dna, href: "/research-lab/biomarkers" },
-            { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
-            { name: "Regulatory Red Team", icon: ScrollText, href: "/research-lab/red-team" },
             { name: "Cohort Simulator", href: "/research-lab/simulator", icon: Binary },
-            { name: "Insight Book", icon: BookOpen, href: "/research-lab/insight-book" },
-            { name: "Signal Watchtower", href: "/research-lab/signals", icon: Activity },
+            { name: "Regulatory Red Team", icon: ShieldAlert, href: "/research-lab/red-team" },
             { name: "eCTD Workspace", href: "/research-lab/submission", icon: FileText },
             { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
+            { name: "Competitive Hub", icon: TrendingUp, href: "/research-lab/campaigns" },
+            { name: "Insight Book", icon: BookOpen, href: "/research-lab/insight-book" },
+            { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
+            { name: "Signal Watchtower", href: "/research-lab/signals", icon: ActivitySquare },
         ]
     },
 

@@ -12,11 +12,18 @@ interface FilterOption {
 interface FacetedFilterProps {
     title: string
     options: FilterOption[]
-    onFilterChange?: (value: string | null) => void
-    activeValue?: string | null
+    selectedValues: string[]
+    onSelect: (values: string[]) => void
 }
 
-export function FacetedFilter({ title, options, onFilterChange, activeValue }: FacetedFilterProps) {
+export function FacetedFilter({ title, options, selectedValues, onSelect }: FacetedFilterProps) {
+    const handleToggle = (value: string) => {
+        if (selectedValues.includes(value)) {
+            onSelect(selectedValues.filter(v => v !== value))
+        } else {
+            onSelect([...selectedValues, value])
+        }
+    }
     return (
         <div className="space-y-3">
             <h4 className="text-[11px] font-bold text-muted-foreground/60 uppercase tracking-widest">{title}</h4>
@@ -24,11 +31,11 @@ export function FacetedFilter({ title, options, onFilterChange, activeValue }: F
                 {options.map((option) => (
                     <button
                         key={option.value}
-                        onClick={() => onFilterChange?.(activeValue === option.value ? null : option.value)}
-                        aria-pressed={activeValue === option.value}
+                        onClick={() => handleToggle(option.value)}
+                        aria-pressed={selectedValues.includes(option.value)}
                         className={cn(
                             "flex w-full items-center justify-between group py-1 px-2 rounded-lg transition-all",
-                            activeValue === option.value
+                            selectedValues.includes(option.value)
                                 ? "bg-primary/10 text-primary font-bold shadow-sm"
                                 : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                         )}
@@ -36,7 +43,7 @@ export function FacetedFilter({ title, options, onFilterChange, activeValue }: F
                         <div className="flex items-center gap-2.5">
                             <div className={cn(
                                 "h-1.5 w-1.5 rounded-full transition-all",
-                                activeValue === option.value ? "bg-primary scale-125 glow-primary" : "bg-border group-hover:bg-muted-foreground"
+                                selectedValues.includes(option.value) ? "bg-primary scale-125 glow-primary" : "bg-border group-hover:bg-muted-foreground"
                             )} />
                             <span className="text-xs">{option.label}</span>
                         </div>

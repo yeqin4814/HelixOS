@@ -24,8 +24,8 @@ export class SchemaDiscoveryService {
                 AND name NOT IN ('context_nodes', 'semantic_models', 'memory_fragments', 'easl_audit_logs', 'entity_definitions', 'field_definitions')
             `);
 
-            for (const table of tables) {
-                const tableName = table.name;
+            for (const table of tables as any[]) {
+                const tableName = table.name as string;
                 logger.info(`[Crawler Loop] Analyzing table: ${tableName}`);
 
                 // 2. Delegate to The Crawler for semantic mapping
@@ -37,6 +37,7 @@ export class SchemaDiscoveryService {
 
                 // 4. Persistence in "Pending" state for Admin Approval
                 await saveEntityDefinition({
+                    id: tableName,
                     apiName: tableName,
                     name: tableName.replace(/_/g, ' ').toUpperCase(),
                     description: result.text,
@@ -48,7 +49,7 @@ export class SchemaDiscoveryService {
                     metadata: { discoveryTimestamp: new Date().toISOString() }
                 });
 
-                for (const col of columns) {
+                for (const col of columns as any[]) {
                     await saveFieldDefinition({
                         id: crypto.randomUUID(),
                         entityId: tableName,

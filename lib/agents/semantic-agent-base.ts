@@ -83,25 +83,22 @@ export class SemanticSubAgent {
     }
 
     private async executeTools(toolCalls: any[]): Promise<string> {
-        let observations = "";
+        logger.info(`[ACTION] ${this.name} -> Spawning ${toolCalls.length} parallel tasks`);
 
-        for (const tc of toolCalls) {
-            logger.info(`[ACTION] ${this.name} -> ${tc.toolName}`);
-
+        const toolResponses = await Promise.all(toolCalls.map(async (tc) => {
             const toolDef = this.config.tools?.[tc.toolName];
             if (toolDef?.execute) {
                 try {
                     const result = await toolDef.execute(tc.args, {});
-                    observations += `[Observation from ${tc.toolName}]: ${JSON.stringify(result)}\n`;
+                    return `[Observation from ${tc.toolName}]: ${JSON.stringify(result)}`;
                 } catch (e: any) {
-                    observations += `[Observation from ${tc.toolName}]: Tool Failed - ${e.message}\n`;
+                    return `[Observation from ${tc.toolName}]: Tool Failed - ${e.message}`;
                 }
-            } else {
-                observations += `[Observation from ${tc.toolName}]: Tool not found or missing execute method\n`;
             }
-        }
+            return `[Observation from ${tc.toolName}]: Tool not found or missing execute method`;
+        }));
 
-        return observations || 'No observations collected.';
+        return toolResponses.join('\n') || 'No observations collected.';
     }
 
     private buildIterationPrompt(base: string, iter: number, actions: string[], obs: string, lastReasoning?: string): string {

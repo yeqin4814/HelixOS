@@ -119,19 +119,20 @@ export function EvidenceSidebar({
             <div className="p-4 border-t border-border">
                 <p className="text-[10px] font-semibold text-muted-foreground mb-3">Agent Orchestration</p>
                 <div className="space-y-2">
-                    {(stakeholderConfig?.type === 'regulator'
-                        ? [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Biostatistics" }]
-                        : [{ name: "Scribe", role: "Documentation" }, { name: "Analyst", role: "Research" }]
-                    ).map((agent) => (
-                        <div key={agent.name} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50">
-                            <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center text-sm font-medium">
+                    {[
+                        { name: "Librarian", role: "Evidence Discovery" },
+                        { name: "Scribe", role: "Documentation" }, 
+                        { name: "Analyst", role: stakeholderConfig?.type === 'regulator' ? "Biostatistics" : "Research" }
+                    ].map((agent) => (
+                        <div key={agent.name} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 group transition-all">
+                            <div className="h-8 w-8 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-[10px] font-black text-indigo-600 dark:text-indigo-400 border border-indigo-500/10">
                                 {agent.name[0]}
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium truncate">{agent.name}</p>
-                                <p className="text-xs text-muted-foreground">{agent.role}</p>
+                                <p className="text-sm font-bold truncate text-slate-900 dark:text-slate-100">{agent.name}</p>
+                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-tight">{agent.role}</p>
                             </div>
-                            <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                            <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/20" />
                         </div>
                     ))}
                 </div>
@@ -192,7 +193,7 @@ function AgentItem({ name, role, testId }: { name: string, role: string, testId?
                 {name[0]}
             </div>
             <div className="flex flex-col gap-1">
-                <p className="text-[12px] font-black text-slate-900 tracking-tight uppercase leading-none italic group-hover:translate-x-1 transition-transform">{name}</p>
+                <p className="text-[12px] font-black text-slate-900 tracking-tight uppercase leading-none group-hover:translate-x-1 transition-transform">{name}</p>
                 <div className="flex items-center gap-3">
                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{role}</span>
                     <div className="flex items-center gap-1.5 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 shadow-inner">

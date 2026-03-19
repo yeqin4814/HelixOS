@@ -77,6 +77,40 @@ async function initDb() {
             )
         `)
         console.log("✅ public_access_requests table ready.")
+        await db.execute("DELETE FROM public_access_requests;")
+
+        // Create Vendors Table (Operational Metadata)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS vendors (
+                fqn TEXT PRIMARY KEY,          -- OpenMetadata Glossary Term FQN
+                name TEXT NOT NULL,
+                legal_name TEXT,
+                procurement_contact TEXT,
+                global_sla TEXT,               -- Could be JSON or Text
+                billing_details TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        `)
+        console.log("✅ vendors table ready.")
+
+        // Create License Agreements Table (1:N Linking Vendors to Assets)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS license_agreements (
+                id TEXT PRIMARY KEY,
+                vendor_fqn TEXT NOT NULL,      -- References vendors(fqn)
+                asset_fqn TEXT NOT NULL,       -- OpenMetadata Asset FQN (Table/DataProduct)
+                license_status TEXT NOT NULL,  -- ACTIVE, EXPIRED, PENDING
+                license_type TEXT,             -- ENTERPRISE, PER_USER
+                renewal_date TEXT,
+                cost_center TEXT,
+                contract_ref TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (vendor_fqn) REFERENCES vendors(fqn)
+            )
+        `)
+        console.log("✅ license_agreements table ready.")
 
     } catch (error) {
         console.error("❌ Failed to initialize database:", error)

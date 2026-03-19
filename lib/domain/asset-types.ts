@@ -90,6 +90,18 @@ export interface AssetDetails extends BaseAsset {
     stakeholders: AssetStakeholders
     columns: ColumnSchema[]
     pharmaQuality?: PharmaQuality
+    vendorInfo?: {
+        name: string;
+        contact: string;
+        sla: string;
+        fqn: string;
+    }
+    licenseInfo?: {
+        status: string;
+        type: string;
+        renewalDate: string;
+        costCenter: string;
+    }
 }
 
 

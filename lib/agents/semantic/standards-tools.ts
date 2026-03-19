@@ -30,7 +30,7 @@ const ComplianceGuardrailSchema = z.object({
 
 export const validateCDISCMapping = tool({
     description: 'Validates if a proposed mapping conforms to CDISC (SDTM or ADaM) standards.',
-    parameters: CDISCMappingSchema,
+    inputSchema: CDISCMappingSchema,
     execute: async ({ sourceField, standard, proposedVariable, domain }: any) => {
         // Logic synthesis check: In a real system, this would query a standard specification DB.
         const isValid = proposedVariable.startsWith('USUBJID') ||
@@ -51,7 +51,7 @@ export const validateCDISCMapping = tool({
 
 export const getOMOPConceptMapping = tool({
     description: 'Suggests the standard OMOP Concept IDs for a given business term or source value.',
-    parameters: OMOPConceptSchema,
+    inputSchema: OMOPConceptSchema,
     execute: async ({ term, vocabularyId }: any) => {
         // Mocking the OHDSI Athena lookup
         const mappings: Record<string, any> = {
@@ -74,7 +74,7 @@ export const getOMOPConceptMapping = tool({
 
 export const fetchRegulatoryGuardrails = tool({
     description: 'Retrieve specific regulatory constraints (FDA, HIPAA, GDPR) for a given domain and action.',
-    parameters: ComplianceGuardrailSchema,
+    inputSchema: ComplianceGuardrailSchema,
     execute: async ({ domain, action }: any) => {
         const guardrails: any = {
             'Clinical': {

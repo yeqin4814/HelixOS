@@ -23,11 +23,11 @@ import {
 } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
 import { PersonaGuard } from "@/components/shell/persona-guard"
-import { MOCK_DATASETS } from "@/lib/marketplace-data"
 import { useRouter } from "next/navigation"
+import { fetchMarketplaceAssets } from "@/lib/services/marketplace-om"
 
 // Category Card Component
-function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: string, icon: React.ElementType, count: string, href?: string, index?: number }) {
+function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: string, icon: any, count: string, href?: string, index?: number }) {
     const Content = (
         <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -54,7 +54,7 @@ function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: st
 }
 
 // Widget List Component
-function WidgetList({ title, items, icon: Icon, index = 0, onExplore }: { title: string, items: { href?: string; label: string; sub?: string }[], icon: React.ElementType, index?: number, onExplore?: () => void }) {
+function WidgetList({ title, items, icon: Icon, index = 0, onExplore }: { title: string, items: { href?: string; label: string; sub?: string }[], icon: any, index?: number, onExplore?: () => void }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -107,11 +107,13 @@ export default function MarketplacePage() {
 
     useEffect(() => {
         if (assetId) {
-            const asset = MOCK_DATASETS.find(a => a.id === assetId)
-            if (asset) {
-                setSelectedAssetForConcierge(asset)
-                setIsConciergeOpen(true)
-            }
+            fetchMarketplaceAssets().then(datasets => {
+                const asset = datasets.find(a => a.id === assetId)
+                if (asset) {
+                    setSelectedAssetForConcierge(asset)
+                    setIsConciergeOpen(true)
+                }
+            })
         }
     }, [assetId])
 
@@ -264,7 +266,7 @@ export default function MarketplacePage() {
                         <div className="flex-1 text-center xl:text-left">
                             <h3 className="text-xl font-heading font-bold text-foreground mb-1">OHDSI Athena Connector</h3>
                             <p className="text-sm text-muted-foreground max-w-xl mx-auto xl:mx-0">
-                                Standardize clinical data with 10M+ OMOP concepts. Resolve medical entities and map disparate coding systems locally.
+Standardize clinical data with 10M+ OMOP concepts. Resolve medical entities and map disparate coding systems locally.
                             </p>
                         </div>
                         <Link href="/marketplace/connectors/athena">
@@ -272,7 +274,7 @@ export default function MarketplacePage() {
                                 className="bg-teal-600 hover:bg-teal-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-teal-100 transition-all active:scale-95 whitespace-nowrap"
                             >
                                 <Zap className="h-4 w-4 mr-2" />
-                                Connect Athena
+        Connect Athena
                             </Button>
                         </Link>
                     </div>

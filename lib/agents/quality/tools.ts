@@ -20,7 +20,7 @@ import {
 
 export const freshnessCheckTool = tool({
     description: 'Check if a table has received recent data based on expected arrival patterns',
-    parameters: FreshnessCheckInputSchema,
+    inputSchema: FreshnessCheckInputSchema,
     execute: async (args: any) => {
         logger.info('Running freshness check');
         return executeFreshnessCheck(args);
@@ -29,7 +29,7 @@ export const freshnessCheckTool = tool({
 
 export const volumeCheckTool = tool({
     description: 'Detect row count anomalies by comparing against historical baseline',
-    parameters: VolumeCheckInputSchema,
+    inputSchema: VolumeCheckInputSchema,
     execute: async (args: any) => {
         logger.info('Running volume check');
         return executeVolumeCheck(args);
@@ -38,7 +38,7 @@ export const volumeCheckTool = tool({
 
 export const schemaCheckTool = tool({
     description: 'Detect schema drift including added/dropped columns and type changes',
-    parameters: SchemaCheckInputSchema,
+    inputSchema: SchemaCheckInputSchema,
     execute: async (args: any) => {
         logger.info('Running schema check');
         return executeSchemaCheck(args);
@@ -47,7 +47,7 @@ export const schemaCheckTool = tool({
 
 export const validationRuleTool = tool({
     description: 'Execute a business validation rule and report pass/fail statistics',
-    parameters: ValidationRuleInputSchema,
+    inputSchema: ValidationRuleInputSchema,
     execute: async (args: any) => {
         logger.info(`Running validation rule: ${args.ruleName}`);
         return executeValidationRule(args);

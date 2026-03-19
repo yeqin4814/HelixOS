@@ -5,7 +5,7 @@ import { useProtocolStore } from "@/lib/stores/protocol-store"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Search, FlaskConical, Globe, BookOpen, Link as LinkIcon, Check, Plus, ExternalLink, Sparkles } from "lucide-react"
+import { Search, FlaskConical, Globe, BookOpen, Link as LinkIcon, Check, Plus, ExternalLink, Sparkles, Loader2, AlertCircle, Clock, Filter, Save } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface SearchResult {
@@ -16,6 +16,7 @@ interface SearchResult {
   relevance: number
   snippet: string
   type: 'internal' | 'external'
+  tier?: string
 }
 
 export default function ResearchDiscovery() {
@@ -23,42 +24,61 @@ export default function ResearchDiscovery() {
   const [query, setQuery] = useState("")
   const [results, setResults] = useState<SearchResult[]>([])
   const [isSearching, setIsSearching] = useState(false)
+  const [isAnalyzing, setIsAnalyzing] = useState(false)
+  const [librarianReasoning, setLibrarianReasoning] = useState("")
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
+    if (!query.trim()) return
     setIsSearching(true)
-    // Mock search logic
-    setTimeout(() => {
-      setResults([
-        {
-          id: '1',
-          title: 'SGLT2 inhibitors and cardiovascular outcomes in patients with Type 2 Diabetes: A Real-World Meta-analysis',
-          source: 'PubMed',
-          url: 'https://pubmed.ncbi.nlm.nih.gov/123456',
-          relevance: 0.98,
-          snippet: 'This study analyzes 1.2M patient records to evaluate the effectiveness of SGLT2 inhibitors in reducing cardiovascular mortality...',
-          type: 'external'
-        },
-        {
-          id: '2',
-          title: 'Internal Feasibility Report: Diabetes Cohort 2024',
-          source: 'Helix Bio-Graph',
-          url: 'https://helix.os/reports/diabetes-2024',
-          relevance: 0.92,
-          snippet: 'Baseline characteristics of T2D patients within the preferred provider network, showing aligned HbA1c distributions...',
-          type: 'internal'
-        },
-        {
-          id: '3',
-          title: 'Cochrane Review: Metformin vs SGLT2 for First-line Therapy',
-          source: 'Cochrane Library',
-          url: 'https://cochranelibrary.com/cd00123',
-          relevance: 0.85,
-          snippet: 'Systematic review of randomized controlled trials comparing metformin and SGLT2 inhibitors for glucose lowering...',
-          type: 'external'
-        }
-      ])
+    setIsAnalyzing(false)
+    setLibrarianReasoning("")
+    
+    try {
+      // Phase 1: FAST Search Results
+      const searchResponse = await fetch('/api/protocol/discovery/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      })
+      
+      if (!searchResponse.ok) throw new Error('Search failed')
+      
+      const searchData = await searchResponse.json()
+      const initialResults = searchData.results || []
+      setResults(initialResults)
       setIsSearching(false)
-    }, 800)
+
+      // Phase 2: Librarian DEEP Analysis (Background)
+      if (initialResults.length > 0) {
+        setIsAnalyzing(true)
+        const analyzeResponse = await fetch('/api/protocol/discovery/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, results: initialResults })
+        })
+
+        if (analyzeResponse.ok) {
+           const analyzeData = await analyzeResponse.json()
+           if (analyzeData.rankedIds) {
+              setResults(prev => {
+                return prev.map(r => {
+                  const rankIndex = analyzeData.rankedIds.indexOf(r.id);
+                  return {
+                    ...r,
+                    relevance: rankIndex !== -1 ? 0.99 - (rankIndex * 0.05) : 0.70
+                  };
+                }).sort((a, b) => b.relevance - a.relevance);
+              })
+           }
+           setLibrarianReasoning(analyzeData.reasoning || "")
+        }
+        setIsAnalyzing(false)
+      }
+    } catch (error) {
+      console.error('Evidence search failed:', error)
+      setIsSearching(false)
+      setIsAnalyzing(false)
+    }
   }
 
   const isGrounded = (url: string) => activeProtocol?.groundingLinks.includes(url)
@@ -102,6 +122,40 @@ export default function ResearchDiscovery() {
                {results.length > 0 ? `${results.length} Evidence Matches` : 'Recent Discoveries'}
             </h2>
           </div>
+          {isSearching && (
+            <div className="flex flex-col items-center justify-center py-12 gap-4">
+              <Loader2 className="size-8 text-indigo-500 animate-spin" />
+              <p className="text-sm text-slate-400">The Evidence Librarian is searching global registries...</p>
+            </div>
+          )}
+
+          {isAnalyzing && (
+            <div className="mb-6 flex items-center justify-center gap-3 p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl animate-pulse">
+               <Loader2 className="size-4 text-indigo-500 animate-spin" />
+               <p className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">The Librarian is ranking & selecting optimized evidence...</p>
+            </div>
+          )}
+
+          {librarianReasoning && !isAnalyzing && !isSearching && (
+            <Card className="mb-6 border-indigo-500/30 bg-indigo-500/5 backdrop-blur-sm overflow-hidden animate-in fade-in slide-in-from-top-4 duration-700">
+              <div className="flex gap-4 p-5">
+                <div className="flex-shrink-0">
+                  <div className="size-10 rounded-full bg-indigo-600 flex items-center justify-center ring-4 ring-indigo-500/20">
+                    <BookOpen className="size-5 text-white" />
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-indigo-400 mb-1 flex items-center gap-2">
+                    <Sparkles className="size-3" />
+                    The Evidence Librarian's Selection
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed italic">
+                    "{librarianReasoning}"
+                  </p>
+                </div>
+              </div>
+            </Card>
+          )}
 
           <div className="space-y-4">
             {results.length > 0 ? (
@@ -123,9 +177,14 @@ export default function ResearchDiscovery() {
                              <div className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-[10px] font-bold text-slate-500 uppercase tracking-widest">
                                 {result.source}
                              </div>
-                             <div className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded text-[10px] font-bold">
-                                {Math.round(result.relevance * 100)}% Match
-                             </div>
+                              {result.tier && (
+                                <div className="bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded text-[10px] font-bold">
+                                   {result.tier}
+                                </div>
+                              )}
+                              <div className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded text-[10px] font-bold">
+                                 {Math.round(result.relevance * 100)}% Match
+                              </div>
                           </div>
                         </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl">
@@ -191,25 +250,36 @@ export default function ResearchDiscovery() {
                  </div>
                </div>
                
-               <div className="space-y-2">
-                 <p className="text-[11px] font-bold text-indigo-600/60 uppercase tracking-widest">Agentic Suggestion</p>
-                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">
-                    "I recommend searching for 'HbA1c reduction targets' in the Helix Bio-Graph to strengthen the outcome validity for your current intervention."
-                 </p>
-                 <Button variant="outline" size="sm" className="w-full text-xs font-bold rounded-lg mt-2">
-                    Execute Recommended Search
-                 </Button>
-               </div>
+                <div className="space-y-2">
+                  <p className="text-[11px] font-bold text-indigo-600/60 uppercase tracking-widest">Agentic Librarian</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                     "I've synthesized 12 papers from PubMed and cross-referenced 3 ongoing Phase III trials on ClinicalTrials.gov. Would you like to see the recruitment density map?"
+                  </p>
+                  <Button size="sm" className="w-full text-xs font-bold rounded-lg mt-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
+                     Ask Evidence Librarian
+                  </Button>
+                </div>
             </CardContent>
           </Card>
 
           <div className="space-y-3">
-             <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">Knowledge Sources</h3>
+             <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1 tracking-wider">Enterprise MCP Connectivity</h3>
              <div className="grid gap-2">
-                {['Helix Bio-Graph', 'PubMed Central', 'Cochrane Library', 'ClinicalTrials.gov'].map(source => (
-                  <div key={source} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{source}</span>
-                    <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-sm" />
+                {[
+                  { name: 'PubMed Enterprise', status: 'Online', type: 'mcp' },
+                  { name: 'ClinicalTrials.gov Enterprise', status: 'Online', type: 'mcp' },
+                  { name: 'Helix Bio-Graph', status: 'Online', type: 'internal' },
+                  { name: 'Cochrane Library', status: 'Online', type: 'external' }
+                ].map(source => (
+                  <div key={source.name} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                      {source.type === 'mcp' && <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />}
+                      {source.name}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{source.status}</span>
+                      <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/20" />
+                    </div>
                   </div>
                 ))}
              </div>

@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 export const accessRequestTool = tool({
     description: 'Check the status of an access request or evaluate new request',
-    parameters: z.object({
+    inputSchema: z.object({
         requestId: z.string().optional().describe('Existing request ID'),
         userId: z.string().optional().describe('User requesting access'),
         assetId: z.string().optional().describe('Asset to access'),
@@ -15,19 +15,19 @@ export const accessRequestTool = tool({
     }),
     execute: async (args: any) => {
         if (args.requestId) {
-            return { requestId: args.requestId, status: 'pending', approver: 'data-steward@company.com' };
+            return { requestId: args.requestId, status: 'pending', approver: 'data-steward@company.com' } as any;
         }
         return {
             canAutoApprove: args.accessLevel === 'read',
             riskScore: args.accessLevel === 'admin' ? 8 : args.accessLevel === 'write' ? 5 : 2,
             requiredApprovals: args.accessLevel === 'read' ? 0 : 1,
-        };
+        } as any;
     },
 });
 
 export const evaluateAccessIntentTool = tool({
     description: 'Evaluate a user\'s plan of use against data access policy for a specific asset.',
-    parameters: z.object({
+    inputSchema: z.object({
         userId: z.string().describe('User requesting access'),
         assetId: z.string().describe('Asset ID'),
         planOfUse: z.string().describe('User\'s proposed research plan'),

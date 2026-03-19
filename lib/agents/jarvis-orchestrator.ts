@@ -11,61 +11,55 @@
  * DIP: Uses the platform's model-invoke abstraction (not direct HTTP).
  */
 
-import { generateObject, LanguageModel } from 'ai'
-import { fastModel, logger } from './voltagent-config'
-import { JarvisResponseSchema, type JarvisResponse, JARVIS_SYSTEM_PROMPT } from './jarvis-schema'
+import { logger } from './voltagent-config';
+import { createAgentPipeline, runMiddlewareStage, createRunContext } from './agent-middleware';
+import { type JarvisResponse } from './jarvis-schema';
 
-// =============================================================================
-// Orchestrator Functions
-// =============================================================================
+const pipeline = createAgentPipeline();
 
 /**
- * Process a CDO directive through JARVIS via Clinivisa
+ * Process a CDO directive through JARVIS via Graph Orchestration
  */
 export async function processJarvisDirective(
     userMessage: string,
-    context?: { currentView?: string; recentCards?: string[] }
+    context?: { currentView?: string; recentCards?: string[]; threadId?: string }
 ): Promise<JarvisResponse> {
-    logger.info(`[JARVIS] Processing directive: "${userMessage.substring(0, 80)}..."`);
+    const threadId = context?.threadId || "default-jarvis";
+    logger.info(`[JARVIS] INVOKING GRAPH -> Thread: ${threadId}`);
 
     try {
-        const contextStr = context
-            ? `\nCurrent theater view: ${context.currentView || 'briefing'}. ${context.recentCards?.length ? `Recent cards shown: ${context.recentCards.join(', ')}` : ''}`
-            : '';
+        // Initialize Middleware Context
+        const ctx = createRunContext('jarvis-agent', 'JARVIS', userMessage);
+        await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-        const systemPrompt = JARVIS_SYSTEM_PROMPT + contextStr + "\nNote: Be extra concise in your body text to optimize for inference speed.";
+        const { runJarvisGraph } = await import('./orchestration/jarvis-graph');
+        const graphResult = (await runJarvisGraph(userMessage, threadId)) as any;
 
-        const { object } = await generateObject({
-            model: fastModel as LanguageModel,
-            schema: JarvisResponseSchema,
-            system: systemPrompt,
-            prompt: userMessage,
-            temperature: 0.1, // Faster, more deterministic
-            abortSignal: AbortSignal.timeout(90000), // Increased tolerance for server lag
-        });
+        // Trace intent for middleware
+        ctx.intent = graphResult.intent;
+        await runMiddlewareStage('afterClassify', pipeline, ctx);
 
-        logger.info(`[JARVIS] Generated ${object.cards.length} cards`);
-        return object;
+        // Finalize context
+        ctx.results = graphResult.agentResponses;
+        await runMiddlewareStage('afterRun', pipeline, ctx);
+
+        logger.info(`[JARVIS] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
+
+        return graphResult.finalResponse!;
 
     } catch (error) {
-        logger.error(`[JARVIS] LLM invocation failed: ${error instanceof Error ? error.message : String(error)}`);
-
-        // Graceful fallback — return a single error card
+        logger.error(`[JARVIS] Graph execution failed: ${error}`);
         return {
             cards: [{
                 type: 'alert',
-                priority: 'medium',
+                priority: 'high',
                 agentId: 'quality',
-                title: 'JARVIS Connectivity Issue',
-                body: `I was unable to process your request through the active LLM endpoint. The error was: ${error instanceof Error ? error.message : 'Unknown error'}. You can still browse agent statuses manually via the Agents tab.`,
-                actionLabel: 'View Agents',
+                title: 'JARVIS Graph Error',
+                body: `Encountered connectivity issue with the Graph Engine. ${error}`,
+                actionLabel: 'Retry',
             }],
-            summary: 'JARVIS encountered an LLM connectivity issue.',
-            suggestedFollowUps: [
-                'Show me all agent statuses',
-                'What was my last briefing?',
-                'Run diagnostics on the LLM connection'
-            ],
+            summary: 'JARVIS encountered a graph orchestration error.',
+            suggestedFollowUps: ['Show agent health', 'Run diagnostics'],
         };
     }
 }
@@ -75,7 +69,7 @@ export async function processJarvisDirective(
  */
 export async function generateDailyBriefing(): Promise<JarvisResponse> {
     return processJarvisDirective(
-        "Generate my daily briefing. What's the most important thing I need to know today across all platform agents? Prioritize any critical alerts, then high-priority insights and decisions that need my attention.",
+        "Generate my daily briefing across all platform agents. Prioritize critical alerts and high-priority insights.",
         { currentView: 'briefing' }
     );
 }

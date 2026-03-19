@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { useState } from "react"
 
 export default function GovernanceCommandCenterPage() {
-    const { theme, toggleTheme } = useTheme()
+    const { theme, setTheme } = useTheme()
     const [status, setStatus] = useState('SYNCED')
 
     return (
@@ -64,7 +64,7 @@ export default function GovernanceCommandCenterPage() {
                         <div className="h-10 w-px bg-border/40" />
 
                         <button
-                            onClick={toggleTheme}
+                            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                             className="h-12 w-12 rounded-2xl bg-accent/5 border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all"
                         >
                             {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}

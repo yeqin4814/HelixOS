@@ -65,7 +65,8 @@ async function seedJarvisFoundations() {
 2. Cancellations within 24 hours are excluded from 'Gross Sales'.
 3. Regional filters must use the 'ISO-3' country code standard.
 4. Calculations for 'Net Margin' must subtract the 'Variable Cost' column in the Finance catalog.`,
-            author: 'JARVIS Modeling Agent'
+            author: 'JARVIS Modeling Agent',
+            lastUpdated: new Date()
         },
         {
             id: 'guide-nsclc-baseline',
@@ -74,7 +75,8 @@ async function seedJarvisFoundations() {
 2. Baseline measurements must be taken within 28 days of the first dose.
 3. RECIST v1.1 standards apply for all response assessments.
 4. CDISC SDTM standards are required for all regulatory submissions.`,
-            author: 'Medical Affairs Agent'
+            author: 'Medical Affairs Agent',
+            lastUpdated: new Date()
         }
     ];
 
@@ -130,7 +132,8 @@ async function seedJarvisFoundations() {
             agentId: 'Agent-JARVIS-Master',
             content: 'User "Commercial Lead" prefers visualizations in "Space Blue" theme with emphasis on quarterly trends.',
             score: 1.0,
-            factCheckStatus: 'Verified' as const
+            factCheckStatus: 'Verified' as const,
+            timestamp: new Date()
         },
         {
             id: 'mem-episodic-001',
@@ -138,7 +141,8 @@ async function seedJarvisFoundations() {
             agentId: 'Agent-DataOps-Sentinel',
             content: 'Observed query timeout on "ClinicalTrial__c" at 2026-03-02 23:45. Automated partition cleanup scheduled for tonight.',
             score: 0.9,
-            factCheckStatus: 'Verified' as const
+            factCheckStatus: 'Verified' as const,
+            timestamp: new Date()
         },
         {
             id: 'mem-stm-001',
@@ -147,7 +151,8 @@ async function seedJarvisFoundations() {
             agentId: 'Agent-Notebook-Accelerator',
             content: 'Generating SQL for "Pipeline Trending Q1 2026" based on the Revenue Attribution guide.',
             score: 1.0,
-            factCheckStatus: 'Unverified' as const
+            factCheckStatus: 'Unverified' as const,
+            timestamp: new Date()
         }
     ];
 
