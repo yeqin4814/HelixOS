@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { CausalInferenceEngine } from '@/components/domain/evidence-center/causal-inference-engine';
 import React from 'react';
@@ -10,56 +10,75 @@ vi.mock('@/components/ui/toast', () => ({
   }),
 }));
 
-describe('CausalInferenceEngine UI Modernization', () => {
-  it('renders with premium Code Forge aesthetics', () => {
-    const { container } = render(<CausalInferenceEngine />);
+// Mock framer-motion to avoid animation issues in tests
+vi.mock('framer-motion', () => ({
+  motion: new Proxy({}, {
+    get: () => ({ children, ...props }: any) => <div {...props}>{children}</div>
+  }),
+  AnimatePresence: ({ children }: any) => <>{children}</>,
+}));
+
+// Mock useCausalAnalysis to avoid real DB calls
+vi.mock('@/lib/evidence-center/use-causal-analysis', () => ({
+  useCausalAnalysis: () => ({
+    isRunning: false,
+    result: {
+      effectSize: 0.72,
+      pValue: 0.012,
+      confidenceInterval: [0.65, 0.79],
+      significance: "Significant"
+    },
+    runAnalysis: vi.fn(),
+  }),
+}));
+
+describe('CausalInferenceEngine Workflow', () => {
+  it('renders with the Analytic Model Configurator by default', () => {
+    render(<CausalInferenceEngine />);
     
-    // Check for premium container classes
-    const mainContainer = container.firstChild as HTMLElement;
-    expect(mainContainer.className).toContain('rounded-[2.5rem]');
-    expect(mainContainer.className).toContain('shadow-premium');
-    expect(mainContainer.className).toContain('bg-slate-50');
+    // Check for the Configurator title or parts of it
+    expect(screen.queryAllByText(/AI Causal Estimator Registry/i).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/Execution Preview/i).length).toBeGreaterThan(0);
     
-    // Check for the high-impact header
-    const header = screen.getByRole('heading', { name: /Causal/i });
-    expect(header.className).toContain('font-black');
-    expect(header.className).toContain('italic');
-    expect(header.className).toContain('uppercase');
-    expect(header.className).toContain('text-slate-900');
+    // Check for variable role labels
+    expect(screen.queryAllByText(/Exposure/i).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/Outcome/i).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/Confounding/i).length).toBeGreaterThan(0);
+  });
+
+  it('renders the "Review Simulation" button in setup mode', () => {
+    render(<CausalInferenceEngine />);
+    const buttons = screen.queryAllByText(/Review Simulation/i);
+    expect(buttons.length).toBeGreaterThan(0);
+  });
+
+  it('transitions to simulation view and renders result cards', async () => {
+    render(<CausalInferenceEngine />);
+    
+    // Click 'Review Simulation' to switch views
+    const reviewBtn = screen.getAllByTestId('run-analysis-button')[0];
+    fireEvent.click(reviewBtn);
+    
+    // Check for headers in simulation view
+    expect(screen.queryAllByText(/Treatment Effect/i).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/EASL Interpretation/i).length).toBeGreaterThan(0);
+    
+    // Check for the "Run Model Update" button (newly named)
+    expect(reviewBtn.textContent).toContain('Run Model Update');
+  });
+
+  it('renders the Hazard Ratio plot with adjusted metrics in simulation view', () => {
+    render(<CausalInferenceEngine />);
+    fireEvent.click(screen.getAllByTestId('run-analysis-button')[0]);
+    
+    expect(screen.queryAllByText(/Adjusted Hazard Ratio/i).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/95% Conf. Interval/i).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/P-Value/i).length).toBeGreaterThan(0);
   });
 
   it('contains the background texture overlay', () => {
     const { container } = render(<CausalInferenceEngine />);
     const texture = container.querySelector('.absolute.inset-0.pointer-events-none');
     expect(texture).toBeTruthy();
-    expect(texture?.className).toContain('bg-[radial-gradient');
-  });
-
-  it('renders the "Invoke Emulation" button with premium styling', () => {
-    render(<CausalInferenceEngine />);
-    const button = screen.getAllByText(/Invoke Emulation/i)[0];
-    const buttonEl = button.closest('button');
-    expect(buttonEl?.className).toContain('bg-indigo-600');
-    expect(buttonEl?.className).toContain('rounded-[3rem]');
-    expect(buttonEl?.className).toContain('shadow-2xl');
-    expect(buttonEl?.className).toContain('font-black');
-  });
-
-  it('renders the Hazard Ratio plot container with premium styling', () => {
-    render(<CausalInferenceEngine />);
-    const plotTitle = screen.getAllByText(/Treatment Effect Manifest/i)[0];
-    const plotContainer = plotTitle.closest('.rounded-\\[4rem\\]');
-    expect(plotContainer).toBeTruthy();
-    expect(plotContainer?.className).toContain('shadow-premium');
-    expect(plotContainer?.className).toContain('bg-white');
-  });
-
-  it('renders the EASL Interpretation card with distinctive styling', () => {
-    render(<CausalInferenceEngine />);
-    const easlTitle = screen.getAllByText(/EASL Interpretation/i)[0];
-    const card = easlTitle.closest('.rounded-\\[4rem\\]');
-    expect(card).toBeTruthy();
-    expect(card?.className).toContain('bg-amber-50');
-    expect(card?.className).toContain('border-amber-200');
   });
 });

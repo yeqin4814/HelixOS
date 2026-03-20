@@ -19,6 +19,7 @@ export interface Program {
     tumorType: string
     mechanism: string
   }
+  primaryTarget?: string
   biomarkers?: string[]
   studyRationale?: string
   lastSyncAt?: number

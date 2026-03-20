@@ -15,7 +15,7 @@ export default function FlywheelDashboard() {
     { label: 'Protocols Drafted', value: protocols.length, icon: BrainCircuit, color: 'text-indigo-600' },
     { label: 'Evidence Grounded', value: protocols.reduce((acc, p) => acc + p.groundingLinks.length, 0), icon: Database, color: 'text-emerald-600' },
     { label: 'Feasibility Pings', value: 24, icon: Zap, color: 'text-amber-600' },
-    { label: 'Decision Locked', value: protocols.filter(p => p.status === 'validated').length, icon: CheckCircle2, color: 'text-blue-600' },
+    { label: 'Decision Locked', value: protocols.filter(p => p.status === 'completed').length, icon: CheckCircle2, color: 'text-blue-600' },
   ]
 
   return (

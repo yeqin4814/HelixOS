@@ -1,7 +1,7 @@
 "use client"
 
-import { memo, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState } from "react"
+import { motion } from "framer-motion"
 import { 
     Binary, 
     ArrowRight, 
@@ -17,7 +17,7 @@ import {
     MinusCircle
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { AnalyticModelConfig, ModelParameter } from "@/lib/evidence-center/types"
+import { AnalyticModelConfig } from "@/lib/evidence-center/types"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
@@ -47,7 +47,34 @@ const MOCK_VARIABLES = [
     "Prior Lines of Treatment", "Biomarker Status (EGFR)", "TNM Stage"
 ]
 
-export const AnalyticModelConfigurator = memo(function AnalyticModelConfigurator({ 
+function VariableSlot({ label, value, variant, icon }: { label: string, value: string, variant: "primary" | "indigo", icon: React.ReactNode }) {
+    return (
+        <div className="space-y-4">
+             <div className="flex items-center gap-2">
+                <div className={cn(
+                    "p-1.5 rounded-lg",
+                    variant === "primary" ? "bg-primary/10 text-primary" : "bg-indigo-500/10 text-indigo-600"
+                )}>
+                    {icon}
+                </div>
+                <label className="text-[11px] font-black text-muted-foreground uppercase tracking-widest block">
+                    {label}
+                </label>
+             </div>
+             <div className={cn(
+                "p-4 rounded-2xl border flex items-center justify-between transition-all font-bold text-sm",
+                variant === "primary" ? "border-primary/20 bg-primary/[0.02] text-primary shadow-sm" : "border-indigo-500/20 bg-indigo-500/[0.02] text-indigo-700 shadow-sm"
+             )}>
+                {value}
+                <button className="text-muted-foreground/30 hover:text-foreground">
+                    <Link className="h-3.5 w-3.5" />
+                </button>
+             </div>
+        </div>
+    )
+}
+
+export function AnalyticModelConfigurator({ 
     onExecutionStart 
 }: { 
     onExecutionStart: (config: AnalyticModelConfig) => void 
@@ -197,8 +224,8 @@ export const AnalyticModelConfigurator = memo(function AnalyticModelConfigurator
                         </div>
                         <div className="absolute bottom-6 left-6 right-6 pt-6 border-t border-white/5 space-y-3">
                              <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-tighter text-slate-500">
-                                <span>Complexity: HIGH</span>
-                                <span>Estimator: ROBUST</span>
+                                 <span>Complexity: HIGH</span>
+                                 <span>Estimator: ROBUST</span>
                              </div>
                              <Button 
                                 onClick={() => onExecutionStart({
@@ -224,33 +251,6 @@ export const AnalyticModelConfigurator = memo(function AnalyticModelConfigurator
                      </div>
                 </div>
             </div>
-        </div>
-    )
-})
-
-function VariableSlot({ label, value, variant, icon }: { label: string, value: string, variant: "primary" | "indigo", icon: React.ReactNode }) {
-    return (
-        <div className="space-y-4">
-             <div className="flex items-center gap-2">
-                <div className={cn(
-                    "p-1.5 rounded-lg",
-                    variant === "primary" ? "bg-primary/10 text-primary" : "bg-indigo-500/10 text-indigo-600"
-                )}>
-                    {icon}
-                </div>
-                <label className="text-[11px] font-black text-muted-foreground uppercase tracking-widest block">
-                    {label}
-                </label>
-             </div>
-             <div className={cn(
-                "p-4 rounded-2xl border flex items-center justify-between transition-all font-bold text-sm",
-                variant === "primary" ? "border-primary/20 bg-primary/[0.02] text-primary shadow-sm" : "border-indigo-500/20 bg-indigo-500/[0.02] text-indigo-700 shadow-sm"
-             )}>
-                {value}
-                <button className="text-muted-foreground/30 hover:text-foreground">
-                    <Link className="h-3.5 w-3.5" />
-                </button>
-             </div>
         </div>
     )
 }

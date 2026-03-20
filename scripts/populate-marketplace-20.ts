@@ -19,7 +19,7 @@ async function seedMarketplace() {
   }
 
   const rawData = fs.readFileSync(SEED_FILE, 'utf-8');
-  const datasets = JSON.parse(rawData);
+  const datasets = JSON.parse(rawData) as any[];
 
   console.log(`🔍 Found ${datasets.length} datasets. Preparing ingestion into OpenMetadata & Local DB...`);
 
@@ -27,14 +27,15 @@ async function seedMarketplace() {
   // In a real environment, this would call the OpenMetadata API (PUT /api/v1/tables)
   // For this environment, we are ensuring the research data is ready for the Marketplace proxy.
   
-  for (const dataset of datasets) {
+  for (const d of datasets) {
+    const dataset = d as any;
     console.log(`   [+] Processing: ${dataset.name} (${dataset.vendor})`);
     
     // We simulate the 'Trust Score' and 'Metadata Tiering' logic
-    const fairScore = (Object.values(dataset.fairMetrics).reduce((a: any, b: any) => a + b, 0) / 4).toFixed(1);
+    const fairScore = ((Object as any).values((dataset as any).fairMetrics || {}).reduce((a: any, b: any) => a + b, 0) / 4).toFixed(1);
     
     console.log(`       - FAIR Score: ${fairScore}/5.0`);
-    console.log(`       - Schema: ${dataset.schema.length} fields mapped.`);
+    console.log(`       - Schema: ${((dataset as any).schema || []).length} fields mapped.`);
     
     // In our hybrid model, operational metadata is stored locally.
     // We would typically upsert to our local Postgres/DB here.

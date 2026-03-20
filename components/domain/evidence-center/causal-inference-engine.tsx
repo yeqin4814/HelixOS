@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react';
-import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users, Settings2 } from "lucide-react";
+import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users, Settings2, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
@@ -151,7 +151,12 @@ export function CausalInferenceEngine({
     const badgeVariant = stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default';
 
     return (
-        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12 relative">
+             {/* Background Texture Overlay */}
+             <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.07]" style={{ 
+                backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
+                backgroundSize: '32px 32px' 
+             }} />
             <PageHeader
                 title="Inference"
                 secondaryTitle="Engine"
@@ -169,14 +174,25 @@ export function CausalInferenceEngine({
             >
                 <div className="flex items-center gap-3">
                     {view === "simulation" && (
-                        <Button
-                            variant="outline"
-                            onClick={() => setView("setup")}
-                            className="text-[10px] font-bold uppercase tracking-widest px-4 h-9 rounded-xl gap-2 border-border/50"
-                        >
-                            <Settings2 className="h-3.5 w-3.5" />
-                            Modify Configuration
-                        </Button>
+                        <div className="flex gap-2">
+                            <Button
+                                variant="outline"
+                                onClick={() => setView("setup")}
+                                className="text-[10px] font-bold uppercase tracking-widest px-4 h-9 rounded-xl gap-2 border-border/50"
+                            >
+                                <Settings2 className="h-3.5 w-3.5" />
+                                Modify Configuration
+                            </Button>
+                            <Button
+                                variant="outline"
+                                className="text-[10px] font-bold uppercase tracking-widest px-4 h-9 rounded-xl gap-2 border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary"
+                                data-testid="generate-report-button"
+                                onClick={() => onGenerateReport?.(result)}
+                            >
+                                <FileText className="h-3.5 w-3.5" />
+                                Generate Report
+                            </Button>
+                        </div>
                     )}
                     <Button
                         onClick={() => view === "setup" ? setView("simulation") : runAnalysis()}

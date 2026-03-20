@@ -249,7 +249,7 @@ export function VersionHistory() {
                     <span className={cn(
                       "text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-widest",
                       selectedVersion.status === 'locked' ? "bg-red-500/10 text-red-500" : 
-                      selectedVersion.status === 'validated' ? "bg-emerald-500/10 text-emerald-500" : 
+                      selectedVersion.status === 'completed' ? "bg-emerald-500/10 text-emerald-500" : 
                       "bg-blue-500/10 text-blue-500"
                     )}>
                       {selectedVersion.status}
