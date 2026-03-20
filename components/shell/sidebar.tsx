@@ -248,20 +248,71 @@ export function Sidebar() {
                                                         exit={{ height: 0, opacity: 0 }}
                                                         className="overflow-hidden pl-11 pr-2 space-y-1"
                                                     >
-                                                        {item.items?.map((sub: NavigationItem) => (
-                                                            <Link
-                                                                key={sub.name}
-                                                                href={sub.href}
-                                                                className={cn(
-                                                                    "block py-2 text-xs font-bold transition-colors",
-                                                                    pathname === sub.href 
-                                                                        ? "text-primary border-l-2 border-primary pl-3 -ml-3" 
-                                                                        : "text-muted-foreground hover:text-foreground"
-                                                                )}
-                                                            >
-                                                                {sub.name}
-                                                            </Link>
-                                                        ))}
+                                                        {item.items?.map((sub: NavigationItem) => {
+                                                            const isSubActive = pathname === sub.href || pathname.startsWith(sub.href + "/")
+                                                            const hasDeepItems = sub.items && sub.items.length > 0
+                                                            const isSubExpanded = expandedGroups[sub.name]
+                                                            const SubIcon = sub.icon
+
+                                                            return (
+                                                                <div key={sub.name} className="space-y-1">
+                                                                    {hasDeepItems ? (
+                                                                        <>
+                                                                            <button
+                                                                                onClick={() => toggleGroup(sub.name)}
+                                                                                className={cn(
+                                                                                    "w-full flex items-center justify-between py-2 text-xs font-bold transition-all group/sub",
+                                                                                    isSubActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                                                                                )}
+                                                                            >
+                                                                                <div className="flex items-center gap-2">
+                                                                                    {SubIcon && <SubIcon className="w-3.5 h-3.5" />}
+                                                                                    <span>{sub.name}</span>
+                                                                                </div>
+                                                                                <ChevronDown className={cn("w-3 h-3 transition-transform duration-300", isSubExpanded && "rotate-180")} />
+                                                                            </button>
+                                                                            <AnimatePresence>
+                                                                                {isSubExpanded && (
+                                                                                    <motion.div
+                                                                                        initial={{ height: 0, opacity: 0 }}
+                                                                                        animate={{ height: "auto", opacity: 1 }}
+                                                                                        exit={{ height: 0, opacity: 0 }}
+                                                                                        className="overflow-hidden pl-4 space-y-1 border-l border-zinc-200 dark:border-zinc-800 ml-1.5"
+                                                                                    >
+                                                                                        {sub.items?.map((deepSub) => (
+                                                                                            <Link
+                                                                                                key={deepSub.name}
+                                                                                                href={deepSub.href}
+                                                                                                className={cn(
+                                                                                                    "block py-1.5 text-[11px] font-medium transition-colors",
+                                                                                                    pathname === deepSub.href 
+                                                                                                        ? "text-primary font-black" 
+                                                                                                        : "text-muted-foreground/70 hover:text-foreground"
+                                                                                                )}
+                                                                                            >
+                                                                                                {deepSub.name}
+                                                                                            </Link>
+                                                                                        ))}
+                                                                                    </motion.div>
+                                                                                )}
+                                                                            </AnimatePresence>
+                                                                        </>
+                                                                    ) : (
+                                                                        <Link
+                                                                            href={sub.href}
+                                                                            className={cn(
+                                                                                "block py-2 text-xs font-bold transition-colors",
+                                                                                pathname === sub.href 
+                                                                                    ? "text-primary border-l-2 border-primary pl-3 -ml-3" 
+                                                                                    : "text-muted-foreground hover:text-foreground"
+                                                                            )}
+                                                                        >
+                                                                            {sub.name}
+                                                                        </Link>
+                                                                    )}
+                                                                </div>
+                                                            )
+                                                        })}
                                                     </motion.div>
                                                 )}
                                             </AnimatePresence>

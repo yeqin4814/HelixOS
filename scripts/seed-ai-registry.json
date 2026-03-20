@@ -1,0 +1,101 @@
+[
+  {
+    "id": "AI-011",
+    "name": "AlphaFold 3",
+    "displayName": "AlphaFold 3 (DeepMind)",
+    "description": "Predicting structure and interactions of all life's molecules (proteins, DNA, RNA, ligands).",
+    "algorithm": "Transformer with Diffusion-based geometric prior",
+    "mlFeatures": [
+      {
+        "name": "Protein_Sequence",
+        "dataType": "Sequence",
+        "description": "Primary amino acid sequence"
+      },
+      {
+        "name": "Ligand_SMILES",
+        "dataType": "String",
+        "description": "SMILES representation of small molecules"
+      }
+    ],
+    "owner": {
+      "id": "team-001",
+      "type": "team",
+      "name": "deepmind-science",
+      "displayName": "DeepMind Science"
+    },
+    "tags": [
+      {
+        "tagFQN": "Classification.Tier.Gold",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      },
+      {
+        "tagFQN": "Domain.R&D",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      }
+    ],
+    "version": "3.0.0",
+    "usageSummary": {
+      "curr": {
+        "driftScore": 0.05,
+        "trustScore": 99.5
+      }
+    },
+    "extension": {
+      "riskLevel": "Medium",
+      "status": "Production",
+      "complianceStatus": "Compliant",
+      "trainingData": "PDB, UniProt"
+    }
+  },
+  {
+    "id": "AI-014",
+    "name": "Unlearn (TwinGen)",
+    "displayName": "Unlearn.AI Digital Twins",
+    "description": "Generates prognostic digital twins for clinical trials to reduce required control arm size.",
+    "algorithm": "Boltzman Machine / VAE",
+    "mlFeatures": [
+      {
+        "name": "Patient_Baseline",
+        "dataType": "Table",
+        "description": "CDISC SDTM Baseline data"
+      }
+    ],
+    "owner": {
+      "id": "team-002",
+      "type": "team",
+      "name": "biostatistics",
+      "displayName": "Biostatistics Ops"
+    },
+    "tags": [
+      {
+        "tagFQN": "Classification.Tier.Silver",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      },
+      {
+        "tagFQN": "Domain.Clinical",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      }
+    ],
+    "version": "4.2.0",
+    "usageSummary": {
+      "curr": {
+        "driftScore": 0.8,
+        "trustScore": 94.2
+      }
+    },
+    "extension": {
+      "riskLevel": "High",
+      "status": "Production",
+      "complianceStatus": "Compliant",
+      "trainingData": "De-identified Clinical Trial Data (CDISC)"
+    }
+  }
+]

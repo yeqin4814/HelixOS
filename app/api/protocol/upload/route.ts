@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import mammoth from "mammoth";
-import { generateObject } from "ai";
-import { z } from "zod";
-import { defaultModel } from "@/lib/agents/voltagent-config";
+import { execSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import os from "os";
 
 export async function POST(req: NextRequest) {
+    console.log("[Protocol Upload API] Starting hybrid extraction (Remote Docling + Local Fallback)...");
+    let tempFilePath: string | null = null;
+    
     try {
         const formData = await req.formData();
         const file = formData.get("file") as File;
@@ -14,33 +17,88 @@ export async function POST(req: NextRequest) {
         }
 
         const buffer = await file.arrayBuffer();
-        const result = await mammoth.extractRawText({ buffer: Buffer.from(buffer) });
-        const text = result.value;
+        let text: string | null = null;
+        let method = "unknown";
 
-        if (!text || text.trim().length === 0) {
-            return NextResponse.json({ error: "Could not extract text from document" }, { status: 400 });
+        // 1. Try Remote Docling (Fastest/Best)
+        const doclingUrl = process.env.DOCLING_API_URL || "https://clinivisa.com/extract/v1/extract";
+        console.log(`[Protocol Upload API] Attempting remote extraction at ${doclingUrl}...`);
+        
+        try {
+            const remoteFormData = new FormData();
+            remoteFormData.append("file", file);
+            
+            const remoteResponse = await fetch(doclingUrl, {
+                method: "POST",
+                body: remoteFormData,
+                headers: {
+                    // Include any required keys here if needed
+                    "Authorization": "Bearer ollama" 
+                }
+            });
+
+            if (remoteResponse.ok) {
+                const result = await remoteResponse.json();
+                text = result.content;
+                method = "docling_remote";
+                console.log("[Protocol Upload API] Remote Docling extraction successful.");
+            } else {
+                console.warn(`[Protocol Upload API] Remote Docling failed (${remoteResponse.status}). Falling back to local bridge.`);
+            }
+        } catch (remoteError: any) {
+            console.warn("[Protocol Upload API] Remote connection error. Falling back to local bridge:", remoteError.message);
         }
 
-        // Perform PICO extraction using LLM
-        const { object } = await generateObject({
-            model: defaultModel,
-            schema: z.object({
-                title: z.string().describe("The clinical study title"),
-                description: z.string().describe("A brief summary of the protocol"),
-                pico: z.object({
-                    population: z.string().describe("The population/patient description"),
-                    intervention: z.string().describe("The intervention being studied"),
-                    comparison: z.string().describe("The comparison or control group"),
-                    outcome: z.string().describe("The measured outcomes")
-                })
-            }),
-            system: "You are an expert clinical research assistant specialized in protocol parsing. Extract the study title, a brief description, and the PICO (Population, Intervention, Comparison, Outcome) elements from the provided text. If an element is missing, provide a reasonable inference or leave it empty.",
-            prompt: `Document Content:\n\n${text.substring(0, 10000)}` // Limit to first 10k chars for fast processing
+        // 2. Fallback to Local Python Bridge if Remote failed
+        if (!text) {
+            tempFilePath = path.join(os.tmpdir(), `protocol-${Date.now()}-${file.name}`);
+            fs.writeFileSync(tempFilePath, Buffer.from(buffer));
+            const scriptPath = path.join(process.cwd(), "scripts", "extract_protocol.py");
+            
+            try {
+                const result = execSync(`python3 "${scriptPath}" "${tempFilePath}"`, { encoding: "utf8" });
+                const pythonOutput = JSON.parse(result);
+                text = pythonOutput.content;
+                method = pythonOutput.method;
+                console.log(`[Protocol Upload API] Local Python fallback extraction successful (${method}).`);
+            } catch (pyError: any) {
+                console.error("[Protocol Upload API] Local Python failed:", pyError.message);
+                throw new Error("All extraction methods failed - please check server/python state.");
+            }
+        }
+
+        if (!text) throw new Error("Could not extract text from document.");
+
+        // 3. Agentic Protocol Orchestration (LangGraph)
+        const { ProtocolOrchestrator } = await import("@/lib/agents/protocol-engine/orchestrator");
+        const orchestrator = new ProtocolOrchestrator();
+        
+        console.log(`[Protocol Upload API] Starting agentic orchestration...`);
+        const { state, tasks, status } = await orchestrator.process({
+          draft: text,
+          threadId: `thread_${Date.now()}`
         });
 
-        return NextResponse.json(object);
+        return NextResponse.json({
+            title: "Analysis in progress...",
+            description: "Agentic protocol engine is refining this draft.",
+            pico: state.pico,
+            tasks,
+            status,
+            extraction_method: method,
+            raw_preview: text.substring(0, 500)
+        });
+
     } catch (error: any) {
-        console.error("[Protocol Upload API] Error:", error);
-        return NextResponse.json({ error: error.message || "Failed to parse protocol document" }, { status: 500 });
+        console.error("[Protocol Upload API] Critical Error:", error);
+        return NextResponse.json({ 
+            error: error.message || "Failed to process protocol document",
+            details: error.stack 
+        }, { status: 500 });
+    }
+ finally {
+        if (tempFilePath && fs.existsSync(tempFilePath)) {
+            try { fs.unlinkSync(tempFilePath); } catch (e) {}
+        }
     }
 }

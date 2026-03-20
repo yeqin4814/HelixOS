@@ -11,7 +11,7 @@ import {
 } from 'recharts';
 import { motion } from 'framer-motion';
 
-interface RadarData {
+export interface RadarData {
     subject: string;
     A: number;
     fullMark: number;
@@ -23,6 +23,8 @@ interface PartnershipRadarProps {
 }
 
 export function PartnershipRadar({ data, vendorName }: PartnershipRadarProps) {
+    if (!data || data.length === 0) return null;
+
     return (
         <div className="h-full w-full flex flex-col items-center justify-center p-2 text-muted-foreground">
             <div className="mb-4 text-center">
@@ -68,6 +70,23 @@ export function PartnershipRadar({ data, vendorName }: PartnershipRadarProps) {
                     </div>
                 ))}
             </div>
+        </div>
+    );
+}
+
+// LSP Fix: Adding a sub-component for the score list to allow reuse independent of the chart
+export function PartnershipScoreList({ data }: { data: RadarData[] }) {
+    return (
+        <div className="grid grid-cols-2 gap-4 w-full">
+            {data.map((item) => (
+                <div key={item.subject} className="flex flex-col">
+                    <span className="text-[9px] text-muted-foreground/60 uppercase font-black tracking-widest">{item.subject}</span>
+                    <span className="text-xs font-bold text-foreground font-variant-numeric-tabular-nums">{item.A}/100</span>
+                    <div className="h-1 w-full bg-muted/40 rounded-full mt-1.5 overflow-hidden">
+                        <div className="h-full bg-primary" style={{ width: `${item.A}%` }} />
+                    </div>
+                </div>
+            ))}
         </div>
     );
 }

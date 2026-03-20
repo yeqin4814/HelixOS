@@ -20,10 +20,16 @@ import {
     Plus,
     Sparkles,
     Upload,
-    Loader2
+    Loader2,
+    Wrench,
+    BrainCircuit,
+    ShieldCheck,
+    AlertCircle
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import AgentMethodsLog, { type MethodStep } from "./agent-methods-log"
+import { VersionHistory } from "./version-history"
 
 const mockSuggestions: AgentSuggestion[] = [
     { 
@@ -42,7 +48,41 @@ const mockSuggestions: AgentSuggestion[] = [
     }
 ]
 
-import { VersionHistory } from "./version-history"
+const mockMethodSteps: MethodStep[] = [
+    {
+        id: '1',
+        agent: 'Scientist (Planner)',
+        action: 'Decomposed Objective into Task List',
+        detail: 'Analyzed "NYHA Heart Failure HFpEF" objective. Identified key sub-tasks: Population Definition (S0), Intervention Modeling (S1), Comparator Selection (S2), and Outcome Harmonization (S3).',
+        timestamp: '14:22:05',
+        type: 'thought'
+    },
+    {
+        id: '2',
+        agent: 'Evidence Librarian',
+        action: 'Executed ClinicalTrials.gov MCP Tool',
+        detail: 'Queried "HFpEF" status in recent Phase III trials (EMPEROR-Preserved, DELIVER). Found 3 consistent outcome measures: CV Death, HF Hospitalization, and KCCQ-TSS.',
+        timestamp: '14:22:15',
+        type: 'tool',
+        source: 'clinicaltrials.gov'
+    },
+    {
+        id: '3',
+        agent: 'Medical Writer',
+        action: 'Synthesized Outcome SectionDraft',
+        detail: 'Generated primary endpoint as: "Composite of cardiovascular death or worsening heart failure event" following standard HFpEF trial architecture.',
+        timestamp: '14:22:30',
+        type: 'thought'
+    },
+    {
+        id: '4',
+        agent: 'Integrity Auditor',
+        action: 'Handshake with Policy Node (L2)',
+        detail: 'Verified outcome measure against "Cochrane Bias Framework v2.0". No bias detected in randomization plan.',
+        timestamp: '14:22:45',
+        type: 'governance'
+    }
+]
 
 export default function AuthoringCanvas() {
     const router = useRouter()
@@ -77,10 +117,8 @@ export default function AuthoringCanvas() {
         router.push(`/evidence-center?${params.toString()}`)
     }
 
-    // Memoize NexusProvider to avoid re-instantiation
     const nexus = useMemo(() => new NexusProvider(), [])
 
-    // Poll for audit logs when sandbox is ready
     useEffect(() => {
         if (activeProtocol?.nexusStatus !== 'ready' || !activeProtocol?.nexusSandboxId) return
 
@@ -88,7 +126,6 @@ export default function AuthoringCanvas() {
         const pollLogs = async () => {
             const logs = await nexus.getAuditLogs(sandboxId)
             if (logs && Array.isArray(logs)) {
-                // Determine if we have new logs
                 const currentLogCount = activeProtocol.auditLogs.length
                 const newLogs = logs.slice(currentLogCount)
                 newLogs.forEach(log => addAuditLog(log))
@@ -96,10 +133,10 @@ export default function AuthoringCanvas() {
         }
 
         const interval = setInterval(pollLogs, 3000)
-        pollLogs() // Initial fetch
+        pollLogs()
 
         return () => clearInterval(interval)
-    }, [activeProtocol?.nexusStatus, activeProtocol?.nexusSandboxId, activeProtocol?.id, nexus])
+    }, [activeProtocol?.nexusStatus, activeProtocol?.nexusSandboxId, activeProtocol?.id, nexus, activeProtocol?.auditLogs?.length, addAuditLog])
 
     const handleAcceptSuggestion = (suggestion: AgentSuggestion) => {
         if (!activeProtocol || !suggestion.suggestedText) return
@@ -109,7 +146,6 @@ export default function AuthoringCanvas() {
                 [suggestion.field]: suggestion.suggestedText
             }
         })
-        // Automatically create a version for the agent change
         createVersion(
             `Agent Refinement: ${suggestion.field}`,
             { id: 'nexus-agent-1', name: 'Nexus Analyst', type: 'agent' }
@@ -119,55 +155,32 @@ export default function AuthoringCanvas() {
     const handleSave = async () => {
         if (!activeProtocol) return
         setIsSaving(true)
-        
         const rationale = prompt('Enter a rationale for this protocol snapshot:', 'Manual save point')
         if (rationale !== null) {
             createVersion(rationale)
         }
-        
         await new Promise(resolve => setTimeout(resolve, 800))
         setIsSaving(false)
     }
 
-    const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0]
-        if (!file) return
-
-        setIsUploading(true)
-        try {
-            await uploadProtocol(file)
-        } catch (error) {
-            console.error('Error uploading file:', error)
-        } finally {
-            setIsUploading(false)
-            event.target.value = ''
-        }
-    }
-
     const handleAgentReview = async () => {
         if (!activeProtocol) return
-        
         setIsReviewing(true)
         setShowHarness(true)
         setNexusSandbox('', 'provisioning')
         addAuditLog({ message: 'Initiating Methodological Lock handshake...', type: 'info' })
 
         try {
-            // Step 1: Provision Sandbox on Remote Host
             addAuditLog({ message: 'Resolving "Scientific Screener" blueprint (L4)...', type: 'info' })
             const result = await nexus.provisionSandbox('scientific-screener-v1')
-            
             if (result.sandboxId) {
                 setNexusSandbox(result.sandboxId, 'ready')
                 addAuditLog({ message: `Secure sandbox ${result.sandboxId} provisioned on Nexus host.`, type: 'allow' })
                 addAuditLog({ message: 'Commencing Landlock-isolated agent analysis...', type: 'info' })
-                addAuditLog({ message: 'Network egress restricted to clinical domains.', type: 'allow' })
-            } else {
-                throw new Error('Sandbox ID not returned')
             }
         } catch (error) {
             setNexusSandbox('', 'failed')
-            addAuditLog({ message: 'Nexus provisioning failed. Critical infra unreachable.', type: 'error' })
+            addAuditLog({ message: 'Nexus provisioning failed.', type: 'error' })
         } finally {
             setIsReviewing(false)
         }
@@ -194,24 +207,6 @@ export default function AuthoringCanvas() {
                         <Plus className="h-5 w-5 mr-2" />
                         New Protocol
                     </Button>
-                    <div className="relative">
-                        <input
-                            type="file"
-                            accept=".docx"
-                            onChange={handleFileUpload}
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                            disabled={isUploading}
-                        />
-                        <Button 
-                            size="lg" 
-                            variant="outline"
-                            className="rounded-xl px-8 h-12 border-indigo-200 hover:bg-indigo-50"
-                            disabled={isUploading}
-                        >
-                            {isUploading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : <Upload className="h-5 w-5 mr-2" />}
-                            Upload Draft
-                        </Button>
-                    </div>
                 </div>
             </div>
         )
@@ -243,27 +238,14 @@ export default function AuthoringCanvas() {
                                 onChange={(description) => updateProtocol({ description })}
                             />
 
-                        {/* PICO Section */}
                         <section className="space-y-6">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
                                     <Filter className="h-5 w-5 text-indigo-500" />
                                     PICO Parameters
                                 </h3>
-                                <Button 
-                                    variant="ghost" 
-                                    size="sm" 
-                                    className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 gap-2 font-bold"
-                                    onClick={() => setStatus('draft')}
-                                >
-                                    <FlaskConical className="h-4 w-4" />
-                                    Feasibility Ping
-                                </Button>
                             </div>
-                            
                             <PicoEditor />
-
-                            {/* Knowledge Grounding Summary */}
                             <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/10 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-between group cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950/20 transition-all">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400">
@@ -271,21 +253,20 @@ export default function AuthoringCanvas() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-bold text-slate-800 dark:text-slate-200">Knowledge Grounding</p>
-                                        <p className="text-xs text-slate-500 dark:text-slate-400">3 Sources Found from Evidence Center</p>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">3 Sources Found</p>
                                     </div>
                                 </div>
                                 <ArrowRight className="h-4 w-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                             </div>
                         </section>
 
-                        {/* Methodological Lock Section */}
                         <section className="space-y-6">
                             <h3 className="text-xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
                                 <Lock className="h-5 w-5 text-indigo-500" />
                                 Methodological Lock
                             </h3>
                             
-                            {activeProtocol.status === 'validated' ? (
+                            {activeProtocol.status === 'locked' ? (
                                 <div className="p-8 rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 flex flex-col items-center text-center gap-4">
                                     <div className="h-12 w-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                                         <CheckCircle2 className="h-6 w-6" />
@@ -293,23 +274,15 @@ export default function AuthoringCanvas() {
                                     <div>
                                         <h4 className="text-lg font-bold text-emerald-900 dark:text-emerald-100 italic">Validated</h4>
                                         <p className="text-sm text-emerald-700 dark:text-emerald-300 max-w-md mt-1">
-                                            The PICO parameters have been validated against the Helix Bio-Graph. Drafting methodology based on validated PICO…
+                                            The PICO parameters have been validated against the Helix Bio-Graph.
                                         </p>
                                     </div>
                                 </div>
                             ) : (
                                 <div className="p-8 rounded-2xl bg-slate-100 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 border-dashed flex flex-col items-center text-center gap-6">
-                                    <div className="space-y-2">
-                                        <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
-                                            Methodological lock is required before proceeding to automated discovery and screening.
-                                        </p>
-                                        <p className="text-xs text-slate-500 italic">
-                                            Self-correction is disabled after lock to ensure Cochrane-level rigor.
-                                        </p>
-                                    </div>
                                     <Button 
                                         className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 px-8 py-6 h-auto rounded-xl gap-2 shadow-xl"
-                                        onClick={() => setStatus('validated')}
+                                        onClick={() => setStatus('locked')}
                                     >
                                         <Search className="h-5 w-5" />
                                         Validate & Lock PICO
@@ -318,8 +291,12 @@ export default function AuthoringCanvas() {
                             )}
                         </section>
                     </div>
-                )}
+                    )}
                 </main>
+            </div>
+
+            <div className="w-80 h-full hidden xl:block shadow-2xl">
+                <AgentMethodsLog steps={mockMethodSteps} />
             </div>
 
             {showHarness && (

@@ -178,6 +178,7 @@ export default function EvidenceCenterPage() {
                                     config={config}
                                     setActiveWorkflowElement={setActiveWorkflowElement}
                                     prePopulatedPico={prePopulatedPico}
+                                    setActiveTab={setActiveTab}
                                 />
                             )}
 

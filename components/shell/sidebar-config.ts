@@ -173,17 +173,45 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 0
         },
         items: [
-            { name: "Programs", href: "/research-lab/programs", icon: Activity },
-            { name: "Molecule Lab", icon: FlaskConical, href: "/research-lab/molecule-lab" },
-            { name: "Biomarker Explorer", icon: Dna, href: "/research-lab/biomarkers" },
-            { name: "Cohort Simulator", href: "/research-lab/simulator", icon: Binary },
-            { name: "Regulatory Red Team", icon: ShieldAlert, href: "/research-lab/red-team" },
-            { name: "eCTD Workspace", href: "/research-lab/submission", icon: FileText },
-            { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
-            { name: "Competitive Hub", icon: TrendingUp, href: "/research-lab/campaigns" },
-            { name: "Insight Book", icon: BookOpen, href: "/research-lab/insight-book" },
-            { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
-            { name: "Signal Watchtower", href: "/research-lab/signals", icon: ActivitySquare },
+            { 
+                name: "R&D Hub", 
+                href: "/research-lab/programs", 
+                icon: Microscope,
+                items: [
+                    { name: "Programs", href: "/research-lab/programs", icon: Activity },
+                    { name: "Molecule Lab", icon: FlaskConical, href: "/research-lab/molecule-lab" },
+                    { name: "Biomarker Explorer", icon: Dna, href: "/research-lab/biomarkers" },
+                ]
+            },
+            { 
+                name: "Execution Engine", 
+                href: "/research-lab/simulator", 
+                icon: Cpu,
+                items: [
+                    { name: "Cohort Simulator", href: "/research-lab/simulator", icon: Binary },
+                    { name: "eCTD Workspace", href: "/research-lab/submission", icon: FileText },
+                    { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
+                ]
+            },
+            { 
+                name: "Market Dynamics", 
+                href: "/research-lab/campaigns", 
+                icon: TrendingUp,
+                items: [
+                    { name: "Competitive Hub", icon: TrendingUp, href: "/research-lab/campaigns" },
+                    { name: "Insight Book", icon: BookOpen, href: "/research-lab/insight-book" },
+                ]
+            },
+            { 
+                name: "Strategic Intel", 
+                icon: Target,
+                href: "/research-lab/red-team",
+                items: [
+                    { name: "Regulatory Red Team", icon: ShieldAlert, href: "/research-lab/red-team" },
+                    { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
+                    { name: "Signal Watchtower", href: "/research-lab/signals", icon: ActivitySquare },
+                ]
+            },
         ]
     },
 

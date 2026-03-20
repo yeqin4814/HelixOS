@@ -55,7 +55,7 @@ export const AssetCard = memo(function AssetCard({ asset }: { asset: AssetCardPr
                         asset.tier === "Silver" ? "bg-slate-500/10 text-slate-600 border-slate-500/20" :
                         "bg-orange-500/10 text-orange-600 border-orange-500/20"
                     )}>
-                        {asset.tier} TIER
+                        {asset.tier}
                     </span>
                 </div>
             </div>

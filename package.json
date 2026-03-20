@@ -10,6 +10,7 @@
     "test": "vitest",
     "db:sync": "export $(cat .env.local | grep -v '^#' | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts",
     "db:sync:prod": "export $(cat .env.production.local | grep -v '^#' | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts",
+    "prd:sync": "npx tsx scripts/sync-prd.ts",
     "deploy:prod": "npm run db:sync:prod && npx vercel --prod --yes",
     "symphony:start": "export $(cat .env.local | grep -v '^#' | xargs) && npx ts-node symphony/src/index.ts"
   },

@@ -1,0 +1,183 @@
+import { VendorData, FunnelStageConfig, VendorClassification } from "./types";
+
+export const VENDORS: VendorData[] = [
+    {
+        id: '10',
+        name: 'EHR-Link Networks',
+        classification: 'Preferred Vendor',
+        stage: 'Capability',
+        assets: 5,
+        sla: 92.4,
+        status: 'Growing',
+        score: 78,
+        productReadiness: 85,
+        partnershipReadiness: 72,
+        capabilities: ['ehr', 'integrated', 'global'],
+        ecosystem: ['Cerner', 'Epic'],
+        valueGenerated: 'PoC Active',
+        cost: 'Moderate',
+        sentiment: 'Focus on EHR-Link Networks stabilization before Q3 expansion.',
+        radar: [
+            { subject: 'Leadership', A: 85, fullMark: 100 },
+            { subject: 'Business Match', A: 90, fullMark: 100 },
+            { subject: 'Investment', A: 65, fullMark: 100 },
+            { subject: 'Openness', A: 72, fullMark: 100 },
+        ]
+    },
+    {
+        id: '1',
+        name: 'Flatiron Health',
+        classification: 'Strategic Partner',
+        stage: 'Enablement',
+        assets: 14,
+        sla: 98.4,
+        status: 'Optimal',
+        score: 98,
+        productReadiness: 98,
+        partnershipReadiness: 95,
+        capabilities: ['oncology', 'ehr', 'mutation'],
+        ecosystem: ['Datavant', 'Snowflake', 'OMOP'],
+        valueGenerated: '$12.5M (Launch Tx)',
+        cost: 'High',
+        sentiment: 'High-fidelity longitudinal oncology records, excellent integration speed',
+        radar: [
+            { subject: 'Leadership', A: 95, fullMark: 100 },
+            { subject: 'Business Match', A: 98, fullMark: 100 },
+            { subject: 'Investment', A: 90, fullMark: 100 },
+            { subject: 'Openness', A: 95, fullMark: 100 },
+        ]
+    },
+    {
+        id: '2',
+        name: 'Optum',
+        classification: 'Premier Vendor',
+        stage: 'Contract',
+        assets: 45,
+        sla: 99.1,
+        status: 'Optimal',
+        score: 94,
+        productReadiness: 95,
+        partnershipReadiness: 85,
+        capabilities: ['claims', 'global', 'pricing'],
+        ecosystem: ['AWS-Health', 'LexisNexis'],
+        valueGenerated: '$4.2M (Price Defense)',
+        cost: 'Moderate',
+        sentiment: 'Anonymized global claims mapped seamlessly to standard ontologies.',
+        radar: [
+            { subject: 'Leadership', A: 80, fullMark: 100 },
+            { subject: 'Business Match', A: 95, fullMark: 100 },
+            { subject: 'Investment', A: 75, fullMark: 100 },
+            { subject: 'Openness', A: 85, fullMark: 100 },
+        ]
+    },
+    // ... including more from the original list ...
+    {
+        id: '3',
+        name: 'Truveta',
+        classification: 'Emerging Partner',
+        stage: 'Capability',
+        assets: 3,
+        sla: 88.5,
+        status: 'Growing',
+        score: 85,
+        productReadiness: 80,
+        partnershipReadiness: 90,
+        capabilities: ['clinical', 'trial', 'site'],
+        ecosystem: ['Veeva', 'Medidata'],
+        valueGenerated: 'PoC Active',
+        cost: 'Moderate',
+        sentiment: 'Innovative health system network. Eager to co-create but needs ops support.',
+        radar: [
+            { subject: 'Leadership', A: 85, fullMark: 100 },
+            { subject: 'Business Match', A: 90, fullMark: 100 },
+            { subject: 'Investment', A: 95, fullMark: 100 },
+            { subject: 'Openness', A: 90, fullMark: 100 },
+        ]
+    },
+    {
+        id: '4',
+        name: 'Symphony Health (ICON)',
+        classification: 'Preferred Vendor',
+        stage: 'Capability',
+        assets: 8,
+        sla: 96.8,
+        status: 'Optimal',
+        score: 80,
+        productReadiness: 95,
+        partnershipReadiness: 60,
+        capabilities: ['specialty', 'apld', 'us'],
+        ecosystem: ['Direct-Connect'],
+        valueGenerated: 'Evaluating',
+        cost: 'Low',
+        sentiment: 'Transactional, standard MSA in place. Reliable but low proactive engagement.',
+        radar: [
+            { subject: 'Leadership', A: 45, fullMark: 100 },
+            { subject: 'Business Match', A: 85, fullMark: 100 },
+            { subject: 'Investment', A: 40, fullMark: 100 },
+            { subject: 'Openness', A: 50, fullMark: 100 },
+        ]
+    },
+    {
+        id: '5',
+        name: 'IQVIA',
+        classification: 'Premier Vendor',
+        stage: 'Enablement',
+        assets: 120,
+        sla: 99.9,
+        status: 'Optimal',
+        score: 96,
+        productReadiness: 99,
+        partnershipReadiness: 80,
+        capabilities: ['prescriptions', 'claims', 'global'],
+        ecosystem: ['Snowflake', 'AWS', 'GCP'],
+        valueGenerated: '$28M (Market Share)',
+        cost: 'High',
+        sentiment: 'Industry standard data, robust delivery but rigid commercial models.',
+        radar: [
+            { subject: 'Leadership', A: 70, fullMark: 100 },
+            { subject: 'Business Match', A: 100, fullMark: 100 },
+            { subject: 'Investment', A: 60, fullMark: 100 },
+            { subject: 'Openness', A: 75, fullMark: 100 },
+        ]
+    },
+    {
+        id: '8',
+        name: 'Komodo Health',
+        classification: 'Emerging Partner',
+        stage: 'Strategy',
+        assets: 1,
+        sla: 95.0,
+        status: 'At-Risk',
+        score: 65,
+        productReadiness: 70,
+        partnershipReadiness: 85,
+        capabilities: ['healthcare-map', 'apld', 'analytics'],
+        ecosystem: ['Snowflake', 'Datavant'],
+        valueGenerated: 'Evaluation',
+        cost: 'High',
+        sentiment: 'Powerful unified mapping but requires heavy onboarding support vs current stacks.',
+        radar: [
+            { subject: 'Leadership', A: 85, fullMark: 100 },
+            { subject: 'Business Match', A: 70, fullMark: 100 },
+            { subject: 'Investment', A: 80, fullMark: 100 },
+            { subject: 'Openness', A: 85, fullMark: 100 },
+        ]
+    }
+];
+
+export const FUNNEL_STAGES: FunnelStageConfig[] = [
+    { stage: "Define Needs", desc: "Align on brand strategy & gaps" },
+    { stage: "Strategy", desc: "Evaluate external providers" },
+    { stage: "Capability", desc: "Assess tech & run PoCs" },
+    { stage: "Funding", desc: "Budget & Gov Review" },
+    { stage: "Contract", desc: "MSA/SOW Negotiation" },
+    { stage: "Enablement", desc: "Onboarding & Impact" }
+];
+
+export const CLASSIFICATION_COLORS: Record<VendorClassification, string> = {
+    "Vendor": "bg-slate-500/10 text-slate-500 border-slate-500/20",
+    "Preferred Vendor": "bg-blue-500/10 text-blue-500 border-blue-500/20",
+    "Premier Vendor": "bg-indigo-500/10 text-indigo-500 border-indigo-500/20",
+    "Emerging Partner": "bg-amber-500/10 text-amber-500 border-amber-500/20",
+    "Strategic Partner": "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+};

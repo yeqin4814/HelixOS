@@ -1,0 +1,364 @@
+[
+  {
+    "id": "om-flatiron-oncology-v4",
+    "name": "Flatiron Health Oncology RWE",
+    "vendor": "Flatiron Health",
+    "description": "Premium real-world data derived from de-identified EHRs across 280+ US cancer clinics. Includes longitudinal patient journeys, metastatic staging, and clinical outcomes.",
+    "category": "Electronic Health Records (EHR)",
+    "tier": "Bronze",
+    "domain": "Medical",
+    "trustScore": 96,
+    "lastUpdated": "2024-03-15",
+    "features": [
+      "Metastatic Progression Dates",
+      "Lines of Therapy (LoT)",
+      "OS / PFS Benchmarks",
+      "Structured Genomic Profiling"
+    ],
+    "fairMetrics": { "findability": 5, "accessibility": 2, "interoperability": 3, "reusability": 5 },
+    "schema": [
+      { "name": "patient_id", "type": "string", "description": "Unique de-identified anchor ID" },
+      { "name": "tumor_type", "type": "string", "description": "Primary cancer diagnosis (ICD-O-3)" },
+      { "name": "diagnosis_date", "type": "date", "description": "Date of initial diagnosis" },
+      { "name": "metastatic_date", "type": "date", "description": "First evidence of metastasis" },
+      { "name": "ecog_ps", "type": "int", "description": "Performance status score (0-4)" }
+    ]
+  },
+  {
+    "id": "om-truveta-oncology-c-1",
+    "name": "Truveta Oncology Clinical Data",
+    "vendor": "Truveta",
+    "description": "Daily-updated clinical records from 30+ Health Systems. Built for multi-system clinical mapping and real-time research with TLM-derived stage/grade notes.",
+    "category": "Electronic Health Records (EHR)",
+    "tier": "Bronze",
+    "domain": "Medical",
+    "trustScore": 94,
+    "lastUpdated": "2024-03-19",
+    "features": [
+      "Daily Refresh",
+      "De-identified Clinical Notes",
+      "Linked Mortality Data (SSDI)",
+      "Imaging Previews"
+    ],
+    "fairMetrics": { "findability": 5, "accessibility": 3, "interoperability": 5, "reusability": 4 },
+    "schema": [
+      { "name": "truveta_patient_id", "type": "string", "description": "Cross-system linked ID" },
+      { "name": "encounter_type", "type": "string", "description": "Visit type (Oncology vs. Primary)" },
+      { "name": "lab_value_normalized", "type": "float", "description": "Standardized unit lab result" },
+      { "name": "coding_system", "type": "string", "description": "ICD-10-CM / SNOMED-CT" }
+    ]
+  },
+  {
+    "id": "om-optum-clinformatics-labs",
+    "name": "Optum Clinformatics Data Mart",
+    "vendor": "Optum",
+    "description": "Longitudinal de-identified claims (Medical/Rx) linked to Lab Results for 60M+ commercial and Medicare Advantage members across the US.",
+    "category": "Claims Data",
+    "tier": "Bronze",
+    "domain": "Commercial",
+    "trustScore": 98,
+    "lastUpdated": "2024-02-10",
+    "features": [
+      "Linked Labs",
+      "Provider Identifiers (NPI)",
+      "Integrated Mortality",
+      "OMOP-mapped version available"
+    ],
+    "fairMetrics": { "findability": 5, "accessibility": 2, "interoperability": 5, "reusability": 5 },
+    "schema": [
+      { "name": "cl_member_id", "type": "string", "description": "De-identified member key" },
+      { "name": "cl_proc_code", "type": "string", "description": "CPT/HCPCS procedure code" },
+      { "name": "cl_diag_code", "type": "string", "description": "ICD-10 diagnosis code" },
+      { "name": "cl_lab_loinc", "type": "string", "description": "LOINC lab identifier" }
+    ]
+  },
+  {
+    "id": "om-uk-biobank-full-v5",
+    "name": "UK Biobank Biomedical Baseline",
+    "vendor": "UK Biobank",
+    "description": "The world's premier biomedical database containing deep genetic, imaging, and EHR information from 500,000 UK participants.",
+    "category": "Research / Genomics",
+    "tier": "Bronze",
+    "domain": "R&D",
+    "trustScore": 99,
+    "lastUpdated": "2024-03-01",
+    "features": [
+      "Whole Exome Sequencing (WES)",
+      "Body/Brain Imaging MRI",
+      "National Health Service (NHS) Links",
+      "Lifestyle & Environment Data"
+    ],
+    "fairMetrics": { "findability": 5, "accessibility": 4, "interoperability": 4, "reusability": 5 },
+    "schema": [
+      { "name": "eid", "type": "string", "description": "Unique participant identifier" },
+      { "name": "f.31.0.0", "type": "int", "description": "Sex (0=Female, 1=Male)" },
+      { "name": "f.21000.0.0", "type": "int", "description": "Ethnic background" },
+      { "name": "f.41270", "type": "string", "description": "Diagnoses (ICD-10)" }
+    ]
+  },
+  {
+    "id": "om-physionet-mimic-iv",
+    "name": "MIMIC-IV Critical Care Database",
+    "vendor": "MIT / PhysioNet",
+    "description": "Open-access comprehensive EHR for ICU patients at Beth Israel Deaconess Medical Center. Includes high-frequency waveforms and clinical notes.",
+    "category": "Electronic Health Records (EHR)",
+    "tier": "Silver",
+    "domain": "Medical",
+    "trustScore": 92,
+    "lastUpdated": "2024-01-20",
+    "features": [
+      "Open Access (GCP/BigQuery)",
+      "High-Res Vitals",
+      "ICD-9/10 Mixed Coding",
+      "Prescription Lineage"
+    ],
+    "fairMetrics": { "findability": 5, "accessibility": 5, "interoperability": 3, "reusability": 4 },
+    "schema": [
+      { "name": "subject_id", "type": "int", "description": "Unique patient ID" },
+      { "name": "hadm_id", "type": "int", "description": "Hospital admission ID" },
+      { "name": "stay_id", "type": "int", "description": "ICU stay ID" },
+      { "name": "admittime", "type": "timestamp", "description": "Time of admission" }
+    ]
+  },
+  {
+    "id": "om-trinetx-global-network",
+    "name": "TriNetX Global Health Research Network",
+    "vendor": "TriNetX",
+    "description": "Federated global database with real-time access to de-identified patient data from health systems worldwide. Ideal for feasibility studies and RWE generation.",
+    "category": "Real-World Evidence",
+    "tier": "Bronze",
+    "domain": "R&D",
+    "trustScore": 90,
+    "lastUpdated": "2024-03-20",
+    "features": [ "Real-time Querying", "Global Geographic Coverage", "Propensity Score Matching (PSM)", "Cohorted Analytics" ],
+    "fairMetrics": { "findability": 5, "accessibility": 3, "interoperability": 5, "reusability": 4 },
+    "schema": [
+      { "name": "patient_token", "type": "string", "description": "Encrypted patient handle" },
+      { "name": "mapped_diagnosis", "type": "string", "description": "i2b2/OHDSI standardized code" }
+    ]
+  },
+  {
+    "id": "om-komodo-health-sentinel",
+    "name": "Komodo Health Sentinel (US Patient)",
+    "vendor": "Komodo Health",
+    "description": "Comprehensive linked US healthcare map covering 330M+ unique patient journeys across all payers (Commercial, Medicare, Medicaid).",
+    "category": "Claims Data",
+    "tier": "Bronze",
+    "domain": "Commercial",
+    "trustScore": 97,
+    "lastUpdated": "2024-03-10",
+    "features": [ "Full HIPAA Patient Mapping", "Provider Affiliations", "Real-time Alerts", "Socio-economic Data Integration" ],
+    "fairMetrics": { "findability": 5, "accessibility": 2, "interoperability": 4, "reusability": 5 },
+    "schema": [
+      { "name": "kh_patient_id", "type": "string", "description": "Sentinel Unified Patient Key" }
+    ]
+  },
+  {
+    "id": "om-tempus-oncology-ldp",
+    "name": "Tempus Oncology Longitudinal Platform",
+    "vendor": "Tempus",
+    "description": "Multimodal clinico-genomic data linking deep molecular profiling (WES/RNA) with longitudinal EHR clinical outcomes.",
+    "category": "Genomics / EHR",
+    "tier": "Bronze",
+    "domain": "R&D",
+    "trustScore": 95,
+    "lastUpdated": "2024-03-05",
+    "features": [ "Multi-omic Linkage", "Variant Call Format (VCF) Access", "Matched Normal / Tumor samples", "Structured Next-Gen Sequencing" ],
+    "fairMetrics": { "findability": 5, "accessibility": 2, "interoperability": 4, "reusability": 4 },
+    "schema": [
+      { "name": "tempus_id", "type": "string", "description": "Genomic-Clinical Unified ID" }
+    ]
+  },
+  {
+    "id": "om-iqvia-apld-claims",
+    "name": "IQVIA Anonymous Patient-Level Data (APLD)",
+    "vendor": "IQVIA",
+    "description": "Global gold-standard for longitudinal claims and prescription data. Includes deep pharmacy transactions and integrated medical claims.",
+    "category": "Claims Data",
+    "tier": "Bronze",
+    "domain": "Commercial",
+    "trustScore": 98,
+    "lastUpdated": "2024-03-18",
+    "features": [ "Global Data Access", "Pharmacy Spans", "Market Share Analytics", "Switching/Persistence Insights" ],
+    "fairMetrics": { "findability": 5, "accessibility": 1, "interoperability": 3, "reusability": 5 },
+    "schema": [
+      { "name": "iqvia_patient_id", "type": "string", "description": "Stable longitudinal key" }
+    ]
+  },
+  {
+    "id": "om-cms-medicare-lds",
+    "name": "Medicare Limited Data Set (LDS)",
+    "vendor": "CMS",
+    "description": "Official US Government data for 100% of Medicare beneficiaries including inpatient, outpatient, and carrier claims.",
+    "category": "Claims Data",
+    "tier": "Silver",
+    "domain": "Operations",
+    "trustScore": 99,
+    "lastUpdated": "2023-12-30",
+    "features": [ "100% Sample Available", "Validated Mortality", "Inpatient Revenue Codes", "LDS Standard Privacy" ],
+    "fairMetrics": { "findability": 5, "accessibility": 5, "interoperability": 2, "reusability": 5 },
+    "schema": [
+      { "name": "bene_id", "type": "string", "description": "Beneficiary ID (Cross-referenced)" }
+    ]
+  },
+  {
+    "id": "om-veradigm-ehr-research",
+    "name": "Veradigm EHR Research Database",
+    "vendor": "Veradigm",
+    "description": "De-identified patient data from millions of unique patients across thousands of outpatient practices using Allscripts EHR solutions.",
+    "category": "Electronic Health Records (EHR)",
+    "tier": "Silver",
+    "domain": "Medical",
+    "trustScore": 91,
+    "lastUpdated": "2024-03-08",
+    "features": [ "Outpatient Focus", "Vitals Longitudinal", "Linked Claims Available", "Structured Problem Lists" ],
+    "fairMetrics": { "findability": 3, "accessibility": 3, "interoperability": 4, "reusability": 4 },
+    "schema": [
+      { "name": "ver_patient_id", "type": "string", "description": "Practice-level patient key" }
+    ]
+  },
+  {
+    "id": "om-concertai-oncology-rwe",
+    "name": "ConcertAI Oncology RWE Dataset",
+    "vendor": "ConcertAI",
+    "description": "Precision oncology data with deep longitudinal curation from over 40 community practices and 8 academic institutions.",
+    "category": "Electronic Health Records (EHR)",
+    "tier": "Bronze",
+    "domain": "Medical",
+    "trustScore": 93,
+    "lastUpdated": "2024-03-12",
+    "features": [ "Deeply Curated Histology", "Abstracted Biomarkers", "Treatment Journey Logs", "Next-Gen AI curation" ],
+    "fairMetrics": { "findability": 4, "accessibility": 2, "interoperability": 4, "reusability": 5 },
+    "schema": [
+      { "name": "cai_patient_id", "type": "string", "description": "Curated patient anchor" }
+    ]
+  },
+  {
+    "id": "om-quest-diagnostics-questlink",
+    "name": "Quest Diagnostics Lab Insights",
+    "vendor": "Quest Diagnostics",
+    "description": "The largest repository of clinical lab results in the US, covering diagnostic trends across every therapeutic area.",
+    "category": "Diagnostics / Labs",
+    "tier": "Bronze",
+    "domain": "Medical",
+    "trustScore": 99,
+    "lastUpdated": "2024-02-28",
+    "features": [ "LOINC-coded results", "National Reference Ranges", "Specimen Type Metadata", "Rapid Trend Detection" ],
+    "fairMetrics": { "findability": 5, "accessibility": 3, "interoperability": 5, "reusability": 5 },
+    "schema": [
+      { "name": "quest_id", "type": "string", "description": "Lab Order Identifier" }
+    ]
+  },
+  {
+    "id": "om-nih-all-of-us-genomics",
+    "name": "NIH All of Us Research Program",
+    "vendor": "NIH",
+    "description": "A diverse US-wide participant-led health program with deep integration of survey, EHR, wearable, and genomic data.",
+    "category": "Integrated Health",
+    "tier": "Bronze",
+    "domain": "R&D",
+    "trustScore": 98,
+    "lastUpdated": "2024-03-20",
+    "features": [ "Diverse Cohorts", "OMOP Common Data Model", "Researcher Workbench Access", "Fitbit/Wearable data streams" ],
+    "fairMetrics": { "findability": 5, "accessibility": 4, "interoperability": 5, "reusability": 5 },
+    "schema": [
+      { "name": "person_id", "type": "int", "description": "OMOP-standardized person ID" }
+    ]
+  },
+  {
+    "id": "om-merative-marketscan-comm",
+    "name": "MarketScan Commercial Claims Database",
+    "vendor": "Merative",
+    "description": "Historical insurance claims for millions of commercially insured lives in the US, used extensively for health economics and outcomes research.",
+    "category": "Claims Data",
+    "tier": "Bronze",
+    "domain": "Commercial",
+    "trustScore": 96,
+    "lastUpdated": "2024-01-15",
+    "features": [ "Inpatient Header/Detail", "Outpatient Services", "Pharmacy Claims (RedBook)", "Standard Industry Benchmarks" ],
+    "fairMetrics": { "findability": 5, "accessibility": 2, "interoperability": 3, "reusability": 5 },
+    "schema": [
+      { "name": "enrolid", "type": "string", "description": "Encryption member ID" }
+    ]
+  },
+  {
+    "id": "om-arcadia-vista-population",
+    "name": "Arcadia Vista Aggregated Health",
+    "vendor": "Arcadia",
+    "description": "Multi-payer population health data platform designed to bridge the gap between clinical risk and financial performance.",
+    "category": "Aggregated Clinical",
+    "tier": "Silver",
+    "domain": "Operations",
+    "trustScore": 89,
+    "lastUpdated": "2024-03-01",
+    "features": [ "Risk Scoring (HCC)", "Financial Attribution", "Clinical Gap Closure", "HEDIS Metric Support" ],
+    "fairMetrics": { "findability": 3, "accessibility": 3, "interoperability": 3, "reusability": 4 },
+    "schema": [
+      { "name": "arc_risk_score", "type": "float", "description": "Calculated patient risk" }
+    ]
+  },
+  {
+    "id": "om-cota-real-world-oncology",
+    "name": "COTA Real-World Dataset (RWD)",
+    "vendor": "COTA",
+    "description": "Deep clinical oncology RWE focused on bridging data gaps for regulatory submissions and life cycle management.",
+    "category": "Electronic Health Records (EHR)",
+    "tier": "Bronze",
+    "domain": "Medical",
+    "trustScore": 94,
+    "lastUpdated": "2024-03-14",
+    "features": [ "Abstracted Staging", "Pathology Report Detail", "External Control Arms (ECA)", "Regulatory-grade Curation" ],
+    "fairMetrics": { "findability": 4, "accessibility": 2, "interoperability": 4, "reusability": 5 },
+    "schema": [
+      { "name": "cota_patient_id", "type": "string", "description": "Regulatory-tracked anchor" }
+    ]
+  },
+  {
+    "id": "om-grn-integrated-research",
+    "name": "Guardian Research Network (GRN)",
+    "vendor": "Guardian Research",
+    "description": "Integrated research network of high-acuity community health systems providing deep access to de-identified patient charts.",
+    "category": "Integrated Health",
+    "tier": "Silver",
+    "domain": "Medical",
+    "trustScore": 90,
+    "lastUpdated": "2024-03-02",
+    "features": [ "Tertiary Care Focus", "Integrated Lab/Imaging access", "Rapid Feasibility Counts", "Matched Trial cohorts" ],
+    "fairMetrics": { "findability": 3, "accessibility": 3, "interoperability": 3, "reusability": 3 },
+    "schema": [
+      { "name": "grn_subject_id", "type": "string", "description": "Network unique ID" }
+    ]
+  },
+  {
+    "id": "om-symphony-health-apld-integrated",
+    "name": "Symphony Health Integrated APLD",
+    "vendor": "Symphony Health",
+    "description": "Broad coverage of claims and prescription data in the US, providing market-leading insights into patient journeys and provider behaviors.",
+    "category": "Claims Data",
+    "tier": "Bronze",
+    "domain": "Commercial",
+    "trustScore": 96,
+    "lastUpdated": "2024-03-17",
+    "features": [ "Comprehensive Rx capture", "Integrated Medical/Hospital claims", "Prescriber Insights", "NCPDP standard support" ],
+    "fairMetrics": { "findability": 5, "accessibility": 1, "interoperability": 4, "reusability": 5 },
+    "schema": [
+      { "name": "sh_patient_key", "type": "string", "description": "Encrypted patient ID" }
+    ]
+  },
+  {
+    "id": "om-aetion-evidence-platform-data",
+    "name": "Aetion Multi-Source Evidence Platform",
+    "vendor": "Aetion",
+    "description": "A regulatory-grade RWE platform that provides scientific standards for data analysis across various integrated healthcare datasets.",
+    "category": "RWE Platform",
+    "tier": "Bronze",
+    "domain": "Safety",
+    "trustScore": 95,
+    "lastUpdated": "2024-03-20",
+    "features": [ "Regulatory Review Support", "Scientific Workflow Audit", "Transparent Lineage", "Validated Analytics" ],
+    "fairMetrics": { "findability": 4, "accessibility": 1, "interoperability": 5, "reusability": 5 },
+    "schema": [
+      { "name": "aetion_run_id", "type": "string", "description": "Analytical execution ID" }
+    ]
+  }
+]

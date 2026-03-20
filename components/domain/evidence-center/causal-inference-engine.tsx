@@ -1,12 +1,15 @@
+"use client"
+
 import React from 'react';
-import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { StakeholderType } from "@/lib/evidence-center/types";
+import { StakeholderType, AnalyticModelConfig } from "@/lib/evidence-center/types";
 import { useCausalAnalysis, CausalAnalysisResult } from '@/lib/evidence-center/use-causal-analysis';
+import { AnalyticModelConfigurator } from './analytic-model-config';
 
 interface CausalInferenceEngineProps {
     onGenerateReport?: (results: any) => void;
@@ -15,8 +18,7 @@ interface CausalInferenceEngineProps {
 }
 
 /**
- * ForestPlot Component - Responsible for rendering the hazard ratio visualization.
- * (SOLID: SRP)
+ * ForestPlot Component
  */
 function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
     const hr = result?.effectSize || 0.72;
@@ -93,8 +95,7 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
 }
 
 /**
- * AnalysisQualityStats Component - Metrics regarding the quality of the analysis.
- * (SOLID: SRP)
+ * AnalysisQualityStats Component
  */
 function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null }) {
     const nFinal = result?.n_final || 2402;
@@ -138,6 +139,16 @@ export function CausalInferenceEngine({
     config = { objectiveTitle: 'General Research' }
 }: CausalInferenceEngineProps) {
     const { isRunning, result, runAnalysis } = useCausalAnalysis();
+    const [view, setView] = React.useState<"setup" | "simulation">("setup");
+    
+    const handleStartExecution = (modelConfig: AnalyticModelConfig) => {
+        setView("simulation");
+        setTimeout(() => {
+            runAnalysis();
+        }, 800);
+    }
+
+    const badgeVariant = stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default';
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-700 text-foreground pb-12">
@@ -151,88 +162,119 @@ export function CausalInferenceEngine({
                         : "Advanced causal discovery and effect estimation leveraging robust estimators to eliminate baseline confounding."
                 }
                 badge={config.objectiveTitle}
-                badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
+                badgeVariant={badgeVariant}
                 icon={Binary}
                 className="pb-0"
                 size="compact"
             >
-                <Button
-                    onClick={() => runAnalysis()}
-                    disabled={isRunning}
-                    size="sm"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all active:scale-95 h-9 px-4 text-[10px] uppercase tracking-widest"
-                    data-testid="run-analysis-button"
-                >
-                    {isRunning ? <Sparkles className="h-3 w-3 mr-2 animate-pulse" /> : <Activity className="h-3 w-3 mr-2" />}
-                    {isRunning ? "Executing TTE..." : "Run Functional Emulation"}
-                </Button>
+                <div className="flex items-center gap-3">
+                    {view === "simulation" && (
+                        <Button
+                            variant="outline"
+                            onClick={() => setView("setup")}
+                            className="text-[10px] font-bold uppercase tracking-widest px-4 h-9 rounded-xl gap-2 border-border/50"
+                        >
+                            <Settings2 className="h-3.5 w-3.5" />
+                            Modify Configuration
+                        </Button>
+                    )}
+                    <Button
+                        onClick={() => view === "setup" ? setView("simulation") : runAnalysis()}
+                        disabled={isRunning}
+                        size="sm"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all active:scale-95 h-9 px-4 text-[10px] uppercase tracking-widest"
+                        data-testid="run-analysis-button"
+                    >
+                        {isRunning ? <Sparkles className="h-3 w-3 mr-2 animate-pulse" /> : <Activity className="h-3 w-3 mr-2" />}
+                        {isRunning ? "Executing TTE..." : view === "setup" ? "Review Simulation" : "Run Model Update"}
+                    </Button>
+                </div>
             </PageHeader>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                <div className="lg:col-span-3 space-y-4">
-                    <ForestPlot result={result} />
-                    <AnalysisQualityStats result={result} />
-                </div>
-
-                <div className="space-y-6">
-                    {/* SMD Matrix Sidebar */}
-                    <div className="p-6 rounded-xl border border-border bg-card shadow-sm space-y-4">
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Covariate Balance</h3>
-                            <Badge className="bg-emerald-50 text-emerald-700 border-none text-[10px] font-bold">Compliant</Badge>
+            <AnimatePresence mode="wait">
+                {view === "setup" ? (
+                    <motion.div 
+                        key="setup" 
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                    >
+                        <AnalyticModelConfigurator onExecutionStart={handleStartExecution} />
+                    </motion.div>
+                ) : (
+                    <motion.div 
+                        key="simulation"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="grid grid-cols-1 lg:grid-cols-4 gap-4"
+                    >
+                        <div className="lg:col-span-3 space-y-4">
+                            <ForestPlot result={result} />
+                            <AnalysisQualityStats result={result} />
                         </div>
-                        <div className="space-y-4">
-                            {['Age / Demographics', 'Packs / Year', 'Baseline BMI', 'Comorbidity Score'].map((feature, i) => (
-                                <div key={i} className="space-y-2">
-                                    <div className="flex justify-between items-center text-[10px] font-bold group">
-                                        <span className="text-foreground/70 group-hover:text-foreground transition-colors uppercase">{feature}</span>
-                                        <span className="text-emerald-600 font-mono tracking-tighter">SMD &lt; 0.1</span>
-                                    </div>
-                                    <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
-                                        <motion.div
-                                            initial={{ width: 0 }}
-                                            animate={{ width: `${92 + (i * 2)}%` }}
-                                            transition={{ duration: 1, delay: i * 0.1 }}
-                                            className="h-full bg-emerald-500"
-                                        />
-                                    </div>
+
+                        <div className="space-y-6">
+                            {/* SMD Matrix Sidebar */}
+                            <div className="p-6 rounded-xl border border-border bg-card shadow-sm space-y-4">
+                                <div className="flex items-center justify-between">
+                                    <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Covariate Balance</h3>
+                                    <Badge className="bg-emerald-50 text-emerald-700 border-none text-[10px] font-bold">Compliant</Badge>
                                 </div>
-                            ))}
-                        </div>
-                        <div className="pt-4 border-t border-border">
-                            <p className="text-[10px] text-muted-foreground font-medium leading-relaxed">
-                                SMD Threshold &lt; 0.1 for regulatory grade balance verification.
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* EASL Interpretation Card */}
-                    <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 space-y-4 relative overflow-hidden shadow-sm">
-                        <div className="absolute -right-4 -top-4">
-                            <Activity className="h-16 w-16 text-amber-500/10" />
-                        </div>
-                        <div className="flex items-center gap-3">
-                            <div className="p-1.5 bg-amber-200/50 rounded-lg">
-                                <Sparkles className="h-4 w-4 text-amber-600" />
+                                <div className="space-y-4">
+                                    {['Age / Demographics', 'Packs / Year', 'Baseline BMI', 'Comorbidity Score'].map((feature, i) => (
+                                        <div key={i} className="space-y-2">
+                                            <div className="flex justify-between items-center text-[10px] font-bold group">
+                                                <span className="text-foreground/70 group-hover:text-foreground transition-colors uppercase">{feature}</span>
+                                                <span className="text-emerald-600 font-mono tracking-tighter">SMD &lt; 0.1</span>
+                                            </div>
+                                            <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
+                                                <motion.div
+                                                    initial={{ width: 0 }}
+                                                    animate={{ width: `${92 + (i * 2)}%` }}
+                                                    transition={{ duration: 1, delay: i * 0.1 }}
+                                                    className="h-full bg-emerald-500"
+                                                />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="pt-4 border-t border-border">
+                                    <p className="text-[10px] text-muted-foreground font-medium leading-relaxed">
+                                        SMD Threshold &lt; 0.1 for regulatory grade balance verification.
+                                    </p>
+                                </div>
                             </div>
-                            <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">EASL Interpretation</h3>
+
+                            {/* EASL Interpretation Card */}
+                            <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 space-y-4 relative overflow-hidden shadow-sm">
+                                <div className="absolute -right-4 -top-4">
+                                    <Activity className="h-16 w-16 text-amber-500/10" />
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <div className="p-1.5 bg-amber-200/50 rounded-lg">
+                                        <Sparkles className="h-4 w-4 text-amber-600" />
+                                    </div>
+                                    <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">EASL Interpretation</h3>
+                                </div>
+                                <p className="text-sm text-foreground/80 leading-relaxed font-medium">
+                                    The Hazard Ratio of <span className="font-bold text-amber-700">{result?.effectSize || 0.72}</span> indicates a {(result?.effectSize || 0.72) < 1 ? 'robust protective' : 'potential risk'} effect with high statistical significance.
+                                </p>
+                                <div className="pt-2">
+                                    <Button
+                                        onClick={() => onGenerateReport?.(result)}
+                                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-5 h-auto group transition-all"
+                                        data-testid="generate-report-button"
+                                    >
+                                        <span className="truncate">Draft CSR Summary</span>
+                                        <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                                    </Button>
+                                </div>
+                            </div>
                         </div>
-                        <p className="text-sm text-foreground/80 leading-relaxed font-medium">
-                            The Hazard Ratio of <span className="font-bold text-amber-700">{result?.effectSize || 0.72}</span> indicates a {(result?.effectSize || 0.72) < 1 ? 'robust protective' : 'potential risk'} effect with high statistical significance.
-                        </p>
-                        <div className="pt-2">
-                            <Button
-                                onClick={() => onGenerateReport?.(result)}
-                                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-5 h-auto group transition-all"
-                                data-testid="generate-report-button"
-                            >
-                                <span className="truncate">Draft CSR Summary</span>
-                                <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 }

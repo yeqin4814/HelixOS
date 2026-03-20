@@ -5,17 +5,22 @@ import { CheckCircle2, Sparkles, Bot, Wand2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { StakeholderType } from "@/lib/evidence-center/types"
+import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { upsertWorkflowStudyAsync } from "@/lib/evidence-center/workflow-studies"
+import { DatasetRecommendationCard } from "./dataset-recommendation-card"
+import { AttritionVisualizer } from "./attrition-visualizer"
+import { FeasibilityCertificate } from "./feasibility-certificate"
+import { DatasetRecommendation, AttritionReport, FeasibilityCertificateData } from "@/lib/evidence-center/types"
 
-type StepId = "template" | "objective" | "criteria" | "design"
+type StepId = "template" | "objective" | "criteria" | "source" | "design"
 type PicoElement = "population" | "intervention" | "comparator" | "outcome"
 
 const ELEMENT_STEPS: Record<PicoElement, StepId[]> = {
-    population: ["template", "objective", "criteria"],
-    intervention: ["template", "objective", "design"],
-    comparator: ["template", "objective", "design"],
-    outcome: ["template", "objective", "design"],
+    population: ["template", "objective", "criteria", "source"],
+    intervention: ["template", "objective", "source", "design"],
+    comparator: ["template", "objective", "source", "design"],
+    outcome: ["template", "objective", "source", "design"],
 }
 
 interface StudyDraft {
@@ -25,6 +30,7 @@ interface StudyDraft {
     hypothesis: string
     detailA: string
     detailB: string
+    selectedSourceId: string
 }
 type DraftField = keyof StudyDraft
 
@@ -46,6 +52,7 @@ const defaultDraft: StudyDraft = {
     hypothesis: "",
     detailA: "",
     detailB: "",
+    selectedSourceId: "",
 }
 
 
@@ -123,6 +130,80 @@ const elementConfig: Record<PicoElement, {
             { id: "outcome-pragmatic", name: "Pragmatic Outcomes Template", description: "Optimizes endpoint capture for routine-care data availability.", bestFor: "Feasibility and interpretability" },
         ],
     },
+}
+
+const MOCK_RECOMMENDATIONS: DatasetRecommendation[] = [
+    {
+        asset: {
+            id: "optum-ehr",
+            title: "Optum EHR - Oncology Focus",
+            domain: "Clinical",
+            type: "Dataset",
+            description: "De-identified longitudinal EHR data covering 100M+ lives with deep oncology clinical rich data.",
+            trustScore: 98,
+            freshness: "Monthly",
+            owner: "Real World Data Team",
+            tier: "Gold",
+            standards: ["OMOP", "ICD-10"]
+        },
+        matchScore: 94,
+        matchReason: "High coverage of oncology biomarkers (EGFR, ALK) and treatment lines.",
+        overlapVariables: ["Diagnosis Code", "Treatment Start", "Biomarker Status", "OS"],
+        missingVariables: ["PROs"],
+        scientificRationale: "This dataset provides the most granular clinical evidence for secondary endpoints in NSCLC, despite missing patient-reported outcomes."
+    },
+    {
+        asset: {
+            id: "marketscan-claims",
+            title: "IBM MarketScan - Commercial",
+            domain: "Commercial",
+            type: "Dataset",
+            description: "Large-scale US claims data focused on commercial and medicare populations.",
+            trustScore: 92,
+            freshness: "Quarterly",
+            owner: "RWE Core",
+            tier: "Silver",
+            standards: ["HL7"]
+        },
+        matchScore: 82,
+        matchReason: "Exhaustive claims history for cost-neutrality and HTA submissions.",
+        overlapVariables: ["Healthcare Cost", "Comorbidities", "Pharmacy Claims"],
+        missingVariables: ["Clinical Staging", "Lab Values"],
+        scientificRationale: "Ideal for economic modeling and payer landscape analysis, though clinical depth is limited for regulatory-grade evidence."
+    }
+]
+
+const MOCK_ATTRITION_REPORT: AttritionReport = {
+    originalCount: 1254000,
+    finalCount: 18450,
+    steps: [
+        {
+            label: "Inclusion: Age >= 18",
+            description: "Adult population restriction.",
+            remainingCount: 940000,
+            attritionPercent: 0.75
+        },
+        {
+            label: "Inclusion: NSCLC Diagnosis (ICD-10 C34)",
+            description: "Deep clinical match for lung cancer registry.",
+            remainingCount: 125000,
+            attritionPercent: 0.1
+        },
+        {
+            label: "Exclusion: Prior Immunotherapy",
+            description: "Treatment naive requirement for current cohort.",
+            remainingCount: 22000,
+            attritionPercent: 0.017,
+            isExclusion: true
+        },
+        {
+            label: "Exclusion: Missing Biomarker Baseline",
+            description: "Data completeness check for EGFR/ALK/PD-L1.",
+            remainingCount: 18450,
+            attritionPercent: 0.014,
+            isExclusion: true
+        }
+    ]
 }
 
 function storageKeyFor(element: PicoElement) {
@@ -238,6 +319,7 @@ export function PopulationStudyWorkflow({
     const [agentSuggestions, setAgentSuggestions] = useState<AgentSuggestion[]>([])
     const [applyMode, setApplyMode] = useState<ApplyMode>("append")
     const [lastDraftSnapshot, setLastDraftSnapshot] = useState<StudyDraft | null>(null)
+    const [showCertificate, setShowCertificate] = useState(false)
     const activeIndex = ELEMENT_STEPS[element].indexOf(activeStep)
     const templates = useMemo(() => config.templates, [config.templates])
 
@@ -313,6 +395,7 @@ export function PopulationStudyWorkflow({
             hypothesis: draft.hypothesis,
             detailA: draft.detailA,
             detailB: draft.detailB,
+            selectedSourceId: draft.selectedSourceId,
         })
         setCurrentStudyId(savedStudy.id)
         if (typeof window !== "undefined") {
@@ -514,6 +597,53 @@ export function PopulationStudyWorkflow({
                                 />
                             </div>
                         </div>
+
+                        {/* Attrition Panel */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-border/50">
+                             <div className="space-y-4">
+                                <div className="flex items-center gap-2">
+                                    <Bot className="h-4 w-4 text-primary" />
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary/80">Virtual Feasibility Insight</h4>
+                                </div>
+                                <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
+                                    <p className="text-xs font-semibold text-foreground">Estimated Analytic Power</p>
+                                    <p className="text-xs text-muted-foreground leading-relaxed italic">
+                                        "Based on current criteria, your analytic cohort is estimated at <span className="text-primary font-bold">18,450</span> patients. 
+                                        The largest drop-off is due to the <b>NSCLC Diagnosis</b> filter (-85%). Recommended to verify coding mapping if count is below expectations."
+                                    </p>
+                                </div>
+                             </div>
+                             
+                             <div className="bg-muted/10 rounded-2xl p-6 border border-border/50">
+                                <AttritionVisualizer report={MOCK_ATTRITION_REPORT} />
+                             </div>
+                        </div>
+                    </section>
+                )}
+
+                {activeStep === "source" && (
+                    <section className="space-y-6">
+                        <div className="flex items-center justify-between">
+                            <div className="space-y-1">
+                                <h3 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">Source Selection & Feasibility</h3>
+                                <p className="text-sm font-medium text-foreground">Marketplace Concierge recommended these high-fidelity sources derived from your study objectives.</p>
+                            </div>
+                            <Badge variant="outline" className="rounded-full bg-primary/5 text-primary border-primary/20 gap-2 px-4 py-1">
+                                <Sparkles className="h-3 w-3" />
+                                Concierge Active
+                            </Badge>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                            {MOCK_RECOMMENDATIONS.map((recommendation) => (
+                                <DatasetRecommendationCard 
+                                    key={recommendation.asset.id}
+                                    recommendation={recommendation}
+                                    isSelected={draft.selectedSourceId === recommendation.asset.id}
+                                    onSelect={(id) => updateDraft(prev => ({ ...prev, selectedSourceId: id }))}
+                                />
+                            ))}
+                        </div>
                     </section>
                 )}
 
@@ -615,7 +745,32 @@ export function PopulationStudyWorkflow({
                 </section>
             </div>
 
-            {/* 3. Sticky Footer */}
+            {/* 3. Feasibility Certificate Overlay */}
+            {showCertificate && (
+                <div className="absolute inset-0 z-[50] p-12 bg-background/80 backdrop-blur-md">
+                    <FeasibilityCertificate 
+                        data={{
+                            studyId: currentStudyId || "WF-DRAFT-999",
+                            studyTitle: draft.studyObjective || "New Population Study",
+                            generatedAt: new Date().toLocaleDateString(),
+                            datasetName: MOCK_RECOMMENDATIONS.find(r => r.asset.id === draft.selectedSourceId)?.asset.title || "Optum Oncology EHR",
+                            ffpScore: 92,
+                            ffpBreakdown: {
+                                clinical: 94,
+                                technical: 88,
+                                regulatory: 95
+                            },
+                            analyticSample: MOCK_ATTRITION_REPORT.finalCount,
+                            recommendation: "Go",
+                            rationale: "The selected dataset provides comprehensive longitudinal follow-up and confirmed biomarker staging. The sample size of 18,450 is sufficient for a 1:1 propensity match with current intervention cohorts (estimated power > 0.9). No critical compliance gaps were identified in the source metadata.",
+                            criticalGaps: ["PRO coverage is < 15%", "Estimated follow-up window < 12 months for 12% of cohort"]
+                        }}
+                        onClose={() => setShowCertificate(false)}
+                    />
+                </div>
+            )}
+
+            {/* 4. Sticky Footer */}
             <div className="flex-none px-8 py-4 border-t border-border bg-background/95 backdrop-blur-md z-[20] shadow-sm">
                 <div className="flex items-center justify-between gap-4">
                     <Button
@@ -638,12 +793,12 @@ export function PopulationStudyWorkflow({
                         </Button>
                         <Button
                             type="button"
-                            onClick={isLastStep ? closeWithSave : goNext}
+                            onClick={isLastStep ? () => setShowCertificate(true) : goNext}
                             disabled={(activeStep === "template" && !canProceedFromTemplate) || (activeStep === "objective" && !canProceedFromObjective)}
                             data-testid={`${element}-workflow-next`}
                             className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-10 px-6 text-[10px] uppercase tracking-wider shadow-sm transition-all"
                         >
-                            {isLastStep ? `Finalize Design` : "Next Step"}
+                            {isLastStep ? `Generate Feasibility Report` : "Next Step"}
                         </Button>
                     </div>
                 </div>

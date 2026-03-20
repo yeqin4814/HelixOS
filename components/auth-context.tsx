@@ -34,7 +34,7 @@ export function resolveUserRole(
     if (demoRole) return demoRole
 
     const userRole = (session?.user?.role || "").toLowerCase()
-    if (userRole === "admin") return "admin"
+    if (userRole === "admin" || userRole === "management_user") return "admin"
     if (userRole === "operations_lead" || userRole === "ops") return "operations_lead"
     if (userRole === "business_user" || userRole === "user") return "business_user"
     if (userRole === "cdo" || userRole === "chief_data_officer") return "cdo"

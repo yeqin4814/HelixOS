@@ -46,6 +46,27 @@ export default function DatasetsPage() {
         return matchesAccess && matchesDomain && matchesTier && matchesStandards && matchesSearch
     })
 
+    // Mirror Products domain infrastructure
+    const domainCounts = datasets.reduce((acc, d) => {
+        const dom = d.domain?.toLowerCase() || ""
+        acc[dom] = (acc[dom] || 0) + 1
+        return acc
+    }, {} as Record<string, number>)
+
+    const availableDomains = [
+        { label: "Commercial", value: "commercial", count: domainCounts["commercial"] || 0 },
+        { label: "R&D", value: "rnd", count: (domainCounts["r&d"] || 0) + (domainCounts["rnd"] || 0) },
+        { label: "Medical", value: "medical", count: domainCounts["medical"] || 0 },
+        { label: "Safety", value: "safety", count: domainCounts["safety"] || 0 },
+        { label: "Operations", value: "operations", count: domainCounts["operations"] || 0 },
+    ]
+
+    const availableTiers = Array.from(new Set(datasets.map(d => d.tier))).filter(Boolean).map(tier => ({
+        label: tier,
+        value: tier.toLowerCase(),
+        count: datasets.filter(d => d.tier === tier).length
+    }));
+
     return (
         <div className="flex flex-col gap-6 pt-4 w-full">
             {/* Header */}
@@ -92,12 +113,7 @@ export default function DatasetsPage() {
                             title="Domain"
                             selectedValues={selectedDomains}
                             onSelect={setSelectedDomains}
-                            options={[
-                                { label: "Clinical", value: "clinical", count: 12 },
-                                { label: "Commercial", value: "commercial", count: 8 },
-                                { label: "R&D", value: "rnd", count: 15 },
-                                { label: "Operations", value: "ops", count: 5 },
-                            ]}
+                            options={availableDomains}
                         />
                         <Separator />
                         <FacetedFilter
@@ -107,7 +123,7 @@ export default function DatasetsPage() {
                             options={[
                                 { label: "CDISC (SDTM/ADaM)", value: "cdisc", count: 5 },
                                 { label: "OMOP (RWE)", value: "omop", count: 3 },
-                                { label: "Controlled Terminology", value: "controlled terminology", count: 2 },
+                                { label: "OHDSI", value: "ohdsi", count: 2 },
                             ]}
                         />
                         <Separator />
@@ -115,11 +131,7 @@ export default function DatasetsPage() {
                             title="Tier"
                             selectedValues={selectedTiers}
                             onSelect={setSelectedTiers}
-                            options={[
-                                { label: "Gold", value: "gold", count: 12 },
-                                { label: "Silver", value: "silver", count: 14 },
-                                { label: "Bronze", value: "bronze", count: 8 },
-                            ]}
+                            options={availableTiers}
                         />
                     </div>
                 </aside>

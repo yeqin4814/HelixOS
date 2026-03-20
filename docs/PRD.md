@@ -716,3 +716,23 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 3. **Voice Adoption**: % of interactions initiated via voice vs. click (track, no target)
 4. **Time to Decision**: Reduction in time from alert → CDO action (target: 50% reduction)
 5. **Agent Coverage**: % of platform agents that surface content in briefings (target: 100%)
+
+
+## 8. Reference Blueprints & Workflow Catalog (Automated Sync)
+
+This section is automatically updated with recent design blueprints and workflow documents from the repository.
+
+| Blueprint / Workflow | Title | Recent Sync Date | Summary |
+| :--- | :--- | :--- | :--- |
+| [2026-03-18-vendor-metadata-integration-design.md](plans/2026-03-18-vendor-metadata-integration-design.md) | Design: Vendor & License Metadata Integration (Hybrid Reference Model) | 2026-03-19 | Helix OS needs to manage metadata for external data vendors (e.g., IQVIA, Clinivisa) who license multiple datasets to the platform. We need to support:... |
+| [prd-protocol-authoring-agentic-workflow.md](../tasks/prd-protocol-authoring-agentic-workflow.md) | PRD: Protocol Authoring Agentic Workflow (HelixOS Protocol Engine) | 2026-03-19 | The Protocol Authoring Agentic Workflow is an advanced AI system designed to move beyond simple generative prompting into an autonomous, iterative engineering process. It utilizes multiple specialized... |
+| [2026-03-03-jarvis-cdo-canvas-design.md](plans/2026-03-03-jarvis-cdo-canvas-design.md) | Design Document: JARVIS CDO Mission Control Canvas | 2026-03-16 | **Date**: 2026-03-03... |
+| [2026-03-03-jarvis-llm-ui-design.md](plans/2026-03-03-jarvis-llm-ui-design.md) | JARVIS LLM-Powered UI — Design Document | 2026-03-16 | > **Date**: March 3, 2026  ... |
+| [2026-03-07-ralph-loop-ux-repair-design.md](plans/2026-03-07-ralph-loop-ux-repair-design.md) | Ralph Loop and UX Repair Design | 2026-03-16 | **Date:** 2026-03-07... |
+| [2026-03-07-ralph-loop-ux-repair.md](plans/2026-03-07-ralph-loop-ux-repair.md) | Ralph Loop and UX Repair Implementation Plan | 2026-03-16 | > **For agent execution:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.... |
+| [2026-03-12-omop-hardening.md](plans/2026-03-12-omop-hardening.md) | OMOP Hardening Implementation Plan | 2026-03-16 | > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.... |
+| [HELIX_OS_OVERVIEW.md](architecture/HELIX_OS_OVERVIEW.md) | Helix OS: Architectural Overview | 2026-03-16 | **Helix OS** is a unified, persona-driven "Operating System" designed for Chief Data Officers (CDOs) and their teams in pharmaceutical enterprises. It bridges the gap between fragmented data utilities... |
+| [multi-agent-system.md](architecture/multi-agent-system.md) | Helix OS Multi-Agent Architecture | 2026-03-16 | This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.... |
+| [prd-agentic-research-protocol.md](../tasks/prd-agentic-research-protocol.md) | PRD: Agentic Research Protocol Authoring (HelixOS APA) | 2026-03-16 | HelixOS Agentic Protocol Authoring (APA) is an enterprise-grade system designed for **Research Scientists** to automate and systematize the creation of scientific research protocols. The system focuse... |
+
+*Last synced: 3/20/2026, 7:56:24 AM*

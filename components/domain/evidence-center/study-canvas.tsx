@@ -1,16 +1,27 @@
 "use client"
 
 import React from "react"
-import { Users, Pill, GitCompare, Activity, ArrowUpRight, Binary, LayoutDashboard } from "lucide-react"
+import { Users, Pill, GitCompare, Activity, ArrowUpRight, Binary, LayoutDashboard, Search, Import } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/ui/page-header"
 import { PicoCard } from "@/components/domain/evidence-center"
 import { StakeholderType } from "@/lib/evidence-center/types"
+import { useProtocolStore, ProtocolState } from "@/lib/stores/protocol-store"
+import { Button } from "@/components/ui/button"
+import { 
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 interface StudyCanvasProps {
     stakeholderMode: StakeholderType
     config: any
     setActiveWorkflowElement: (element: any) => void
+    setActiveTab?: (tab: any) => void
     prePopulatedPico?: {
         population?: string | null
         intervention?: string | null
@@ -24,8 +35,23 @@ export function StudyCanvas({
     stakeholderMode,
     config,
     setActiveWorkflowElement,
-    prePopulatedPico
+    setActiveTab,
+    prePopulatedPico: externalPico
 }: StudyCanvasProps) {
+    const { protocols } = useProtocolStore()
+    const [localPico, setLocalPico] = React.useState(externalPico)
+
+    const handleImport = (protocol: ProtocolState) => {
+        setLocalPico({
+            population: protocol.pico.population,
+            intervention: protocol.pico.intervention,
+            comparator: protocol.pico.comparison,
+            outcome: protocol.pico.outcome,
+            source: protocol.title
+        })
+    }
+
+    const pico = localPico || externalPico
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-3 duration-500 pb-20">
             <PageHeader
@@ -44,14 +70,41 @@ export function StudyCanvas({
                 size="compact"
             >
                 <div className="flex items-center gap-3">
-                    <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-muted/30 text-muted-foreground/60 border border-border/50 shadow-sm">
-                        Study ID: EVD-001-A
-                    </div>
-                    {prePopulatedPico?.source && (
-                        <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-500 border border-blue-200 shadow-sm">
-                            Source: {prePopulatedPico.source}
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="outline" size="sm" className="h-8 rounded-lg bg-indigo-500/10 border-indigo-200 text-indigo-700 hover:bg-indigo-500/20 hover:text-indigo-800 font-bold gap-2">
+                                <Import className="h-3.5 w-3.5" />
+                                Import Protocol
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent className="w-56" align="end">
+                            <DropdownMenuLabel>Protocol Engine Sources</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            {protocols.length === 0 ? (
+                                <DropdownMenuItem disabled className="text-xs text-muted-foreground italic">
+                                    No protocols found
+                                </DropdownMenuItem>
+                            ) : (
+                                protocols.map(p => (
+                                    <DropdownMenuItem key={p.id} onClick={() => handleImport(p)} className="flex flex-col items-start gap-0.5 py-2">
+                                        <span className="font-bold text-xs">{p.title}</span>
+                                        <span className="text-[10px] text-muted-foreground truncate w-full">{p.status} • {new Date(p.lastModified).toLocaleDateString()}</span>
+                                    </DropdownMenuItem>
+                                ))
+                            )}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+
+                    <div className="flex items-center gap-3">
+                        <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-muted/30 text-muted-foreground/60 border border-border/50 shadow-sm">
+                            Study ID: EVD-001-A
                         </div>
-                    )}
+                        {pico?.source && (
+                            <div className="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-500 border border-blue-200 shadow-sm">
+                                Source: {pico.source}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </PageHeader>
 
@@ -79,7 +132,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={Users}
                     title="Population"
-                    description={prePopulatedPico?.population || (stakeholderMode === 'regulator'
+                    description={pico?.population || (stakeholderMode === 'regulator'
                         ? "Oncology MM Cohort"
                         : stakeholderMode === 'payer'
                             ? "High-Risk Cost Cohort"
@@ -94,7 +147,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={Pill}
                     title="Intervention"
-                    description={prePopulatedPico?.intervention || "Daratumumab + SoC"}
+                    description={pico?.intervention || "Daratumumab + SoC"}
                     color="emerald-600"
                     standards={["RxNorm", "NDC", "CVX"]}
                     onClick={() => setActiveWorkflowElement("intervention")}
@@ -103,7 +156,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={GitCompare}
                     title="Comparator"
-                    description={prePopulatedPico?.comparator || "Standard of Care"}
+                    description={pico?.comparator || "Standard of Care"}
                     color="amber-600"
                     standards={["ATC", "RxNorm", "LOINC"]}
                     onClick={() => setActiveWorkflowElement("comparator")}
@@ -112,7 +165,7 @@ export function StudyCanvas({
                 <PicoCard
                     icon={Activity}
                     title="Outcome"
-                    description={prePopulatedPico?.outcome || "Overall Survival (OS)"}
+                    description={pico?.outcome || "Overall Survival (OS)"}
                     color="rose-600"
                     standards={["ICD-10", "MedDRA", "CPT4"]}
                     onClick={() => setActiveWorkflowElement("outcome")}
@@ -130,9 +183,13 @@ export function StudyCanvas({
                         <p className="text-xs text-primary-foreground/70">4 Validated Components</p>
                     </div>
                 </div>
-                <div className="h-10 w-10 bg-white text-primary rounded-full flex items-center justify-center">
-                    <ArrowUpRight className="h-5 w-5" />
-                </div>
+                <Button 
+                    onClick={() => setActiveTab?.('sandbox')}
+                    className="bg-white text-primary hover:bg-white/90 rounded-xl font-bold py-6 px-8 h-auto flex items-center gap-3 shadow-lg group"
+                >
+                    Review Data Feasibility
+                    <ArrowUpRight className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                </Button>
             </div>
         </div>
     )

@@ -1,1 +1,66 @@
-"{\n  \"project\": \"Helix OS - Insight Nexus & Strategic Intelligence\",\n  \"branchName\": \"ralph/intelligence-lifecycle\",\n  \"description\": \"Intelligence Lifecycle - Lifecycle-based Research Lab Hub and Competitive Hub integration.\",\n  \"userStories\": [\n    {\n      \"id\": \"US-001\",\n      \"title\": \"Integrated Phase-Gate Workflow\",\n      \"description\": \"As a Research Scientist, I want a connected workflow from molecule design to evidence synthesis so that my drug discovery process is seamless.\",\n      \"acceptanceCriteria\": [\n        \"Molecule Lab simulation triggers 'biomarkers' stage\",\n        \"Biomarker Explorer sync triggers 'safety' stage\",\n        \"Cohort Simulator publish triggers 'ready' stage\",\n        \"Typecheck passes\"\n      ],\n      \"priority\": 1,\n      \"passes\": true,\n      \"notes\": \"Re-verified with new lifecycle hub structure. Stage transitions operational.\"\n    },\n    {\n      \"id\": \"US-002\",\n      \"title\": \"Biomarker Sentinel Module\",\n      \"description\": \"As a Research Scientist, I want to map molecular targets to tumor clinical outcomes.\",\n      \"acceptanceCriteria\": [\n        \"Module exists at /research-lab/biomarkers\",\n        \"Features Target Landscape search and Clinical Differentiation visualizing impact\",\n        \"Typecheck passes\"\n      ],\n      \"priority\": 2,\n      \"passes\": true,\n      \"notes\": \"Sentinel module verified and linked to Discovery pillar.\"\n    },\n    {\n      \"id\": \"US-003\",\n      \"title\": \"Insight Book Synthesis\",\n      \"description\": \"As a Research Scientist, I want a unified dossier that synthesizes all research module insights.\",\n      \"acceptanceCriteria\": [\n        \"Insight Book exists at /research-lab/insight-book\",\n        \"Synthesizes Molecular, Biomarker, Safety, and Market insights\",\n        \"Features Section 5 for Market Foresight & Competitive Intelligence\",\n        \"Typecheck passes\"\n      ],\n      \"priority\": 3,\n      \"passes\": true,\n      \"notes\": \"Synthesis dossier updated with Section 5 (Market). Verified Section 5 layout and logic.\"\n    },\n    {\n      \"id\": \"US-004\",\n      \"title\": \"Mission Control Visibility\",\n      \"description\": \"As a Research Scientist, I want my active studies to reflect the biomarkers stage in the dashboard.\",\n      \"acceptanceCriteria\": [\n        \"Programs/Mission Control shows 'biomarkers' badge with correct styling\",\n        \"Progress calculation includes biomarker stage (40% maturity)\",\n        \"Typecheck passes\"\n      ],\n      \"priority\": 4,\n      \"passes\": true,\n      \"notes\": \"Mission Control dashboard metrics verified.\"\n    },\n    {\n      \"id\": \"US-005\",\n      \"title\": \"Intelligence Lifecycle Hub & Competitive Hub\",\n      \"description\": \"As a Research Scientist, I want a structured, lifecycle-based organization of my lab modules and market access foresight so that I can orchestrate a global launch strategy.\",\n      \"acceptanceCriteria\": [\n        \"/research-lab hub reorganized into 4 lifecycle pillars\",\n        \"Competitive Hub module implemented at /research-lab/campaigns\",\n        \"Landscape Mapper and Launch Strategy Orchestrator functional\",\n        \"Sidebar reordered to reflect lifecycle (Discovery -> Clinical -> Regulatory -> Market -> Intelligence)\",\n        \"Typecheck passes\"\n      ],\n      \"priority\": 5,\n      \"passes\": true,\n      \"notes\": \"Complete hub reorg and competitive hub feature suite verified by architectural review and typecheck.\"\n    }\n  ]\n}\n"
+{
+  "project": "Helix OS - Protocol Authoring Agentic Workflow",
+  "branchName": "ralph/protocol-authoring",
+  "description": "Autonomous, iterative protocol engineering using LangGraph and specialized agents.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Objective-to-Task Decomposition (Planner)",
+      "description": "As a Research Scientist, I want to define my protocol goals so the system can decompose the large task into a structured execution plan.",
+      "acceptanceCriteria": [
+        "User provides objective, success criteria, and constraints.",
+        "Planner Agent generates a multi-step task list (Decomposition).",
+        "System identifies necessary tools (MCP) and agent roles for each sub-task.",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "Orchestrator base exists. Planner node needs verification of TTE tool output."
+    },
+    {
+      "id": "US-002",
+      "title": "Autonomous Multi-Agent Drafting",
+      "description": "As a Research Scientist, I want specialized agents to research and draft protocol sections in parallel.",
+      "acceptanceCriteria": [
+        "Researcher Agent fetches real-time data using search tools.",
+        "Drafting Agent generates content based on researched facts and provided templates.",
+        "Multiple sections can be drafted simultaneously with context sharing.",
+        "All claims are linked to specific tool-retrieved sources.",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "Evidence Librarian and Medical Writer integrated in Graph. Parallel execution needs verification."
+    },
+    {
+      "id": "US-003",
+      "title": "Iterative Critique and Validation",
+      "description": "As a Research Scientist, I want the system to autonomously review and refine drafts before presenting them to me.",
+      "acceptanceCriteria": [
+        "Critique Agent identifies inconsistencies and gaps in the initial draft.",
+        "Validator Agent checks the draft against regulatory standards.",
+        "Workflow loops back to Drafter with specific improvement instructions.",
+        "System reports a 'Quality/Compliance Score' for the final iteration.",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Critique node implemented. Loop logic (up to 3-5 iterations) needs state verification."
+    },
+    {
+      "id": "US-004",
+      "title": "Human-in-the-Loop Review Console",
+      "description": "As a Research Scientist, I want to review the final draft along with the 'Thought Log' and assumptions made by the agents.",
+      "acceptanceCriteria": [
+        "UI displays the final protocol side-by-side with an 'Agent Methods Log'.",
+        "Log includes: tool calls, assumptions, and revision history.",
+        "User can provide manual edits or 'Return to Loop' with specific feedback.",
+        "Final Sign-off: User must explicitly 'Approve & Lock' the protocol.",
+        "Verify in browser"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "Flywheel dashboard mockup exists. Side-by-side review UI and Methods Log needs implementation."
+    }
+  ]
+}

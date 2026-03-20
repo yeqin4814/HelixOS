@@ -65,15 +65,19 @@ describe("POST /api/rwe/query", () => {
         const req = new Request("http://localhost/api/rwe/query", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ queryId: "prediabetes_patient_condition_counts" }),
+            body: JSON.stringify({ 
+                queryId: "prediabetes_patient_condition_counts",
+                studyId: "study-123"
+            }),
         });
 
         const res = await POST(req);
         const body = await res.json();
 
         expect(res.status).toBe(200);
-        expect(queryMock).toHaveBeenCalledTimes(1);
-        expect(queryMock.mock.calls[0][0]).toContain("SELECT patient_id");
+        // First call: study check, Second call: actual query
+        expect(queryMock).toHaveBeenCalledTimes(2);
+        expect(queryMock.mock.calls[1][0]).toContain("SELECT patient_id");
         expect(body.results).toEqual([{ patient_id: "p1", cond_count: 2 }]);
     });
 });

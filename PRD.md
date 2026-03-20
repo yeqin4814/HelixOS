@@ -774,6 +774,20 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 
 #### 7. Molecular Lead Discovery (The Molecule Lab)
 *Orchestrated by the **Lead Optimizer** (New Scientist Sub-agent).*
-- **FR 7.1 Quantum Chemistry Sandbox**: Run semi-empirical or DFT calculations (via **Rowan/pka**) to optimize molecular geometries and predict physicochemical properties (LogP, TPSA, pKa) for lead optimization.
+- **FR 7.1 3D Bio-Engine Sandbox**: Advanced 3D molecular visualization using `ngl` or `3Dmol.js` for protein-ligand interactions.
+    - **Visual Feedback**: Real-time rendering of SMILES strings into 3D space with surface shading (Van der Waals, Hydrophobic).
 - **FR 7.2 Affinity Prediction Engine**: Simulate protein-ligand binding poses and estimate binding affinities to candidate targets using **DiffDock** and **DeepChem** frameworks.
 - **FR 7.3 Synthetic Path Discovery**: Suggest optimal synthetic routes for candidate molecules, cross-referenced with internal reagent availability and cost-of-goods models.
+- **FR 7.4 Automated Docking Loops**: One-click docking simulations where the agent selects a target (e.g., HER2) and attempts to "fit" the candidate molecule, returning a fitness score.
+
+#### 8. Strategic Intelligence (Competitive Foresight)
+*Orchestrated by the **Market Oracle** and **Red-Team Analyst**.*
+- **FR 8.1 Live Signal Hunter**: Real-time monitoring of ClinicalTrials.gov, PubMed, and USPTO (Patents) for competitor activity.
+- **FR 8.2 Scenario War-Gaming**: Agent-driven simulation of "What if Competitor X launches 6 months early?" on internal portfolio value.
+- **FR 8.3 KOL Sentiment Analysis**: Passive monitoring of medical congress chatter and social signals to predict physician adoption of rival therapies.
+
+#### 9. Regulatory Automator (The Submission Factory)
+*Orchestrated by the **Medical Writer** and **Submission Architect**.*
+- **FR 9.1 PICO-to-Draft Pipeline**: Automatically convert Protocol Engine outcomes (PICO definitions) into structured eCTD document drafts.
+- **FR 9.2 Submission Readiness Audit**: Automated checklist pass over the evidence package to ensure all required tables, figures, and listings (TFLs) are present.
+- **FR 9.3 Agency-Specific "Talk-Track"**: LLM-driven adaptation of clinical summaries to match the specific "tone" and preference of different regulatory bodies (FDA vs. EMA vs. PMDA).

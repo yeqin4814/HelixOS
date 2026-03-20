@@ -12,7 +12,7 @@ test.describe('Local Landing Page Restoration Verification', () => {
         
         // 1. Verify Branding and Aesthetic
         await expect(page.getByText('The Decision-Intelligence Operating System for Life Sciences')).toBeVisible();
-        await expect(page.getByText('Agentic Intelligence Layer')).toBeVisible();
+        await expect(page.getByText('Agentic Dataverse')).toBeVisible();
         await expect(page.getByText('Data Partnership Hub')).toBeVisible();
         await expect(page.getByText('Medical Evidence Center')).toBeVisible();
         

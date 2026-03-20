@@ -107,3 +107,82 @@ export interface StatisticalResult {
     interpretation: string;
     significance: "significant" | "not-significant";
 }
+
+/**
+ * Marketplace Integration Types
+ */
+import type { BaseAsset } from "@/lib/domain/asset-types";
+
+export interface DatasetRecommendation {
+    asset: BaseAsset;
+    matchScore: number;     // 0-100
+    matchReason: string;
+    overlapVariables: string[];
+    missingVariables: string[];
+    scientificRationale: string;
+}
+
+/**
+ * Snapshot/Attrition Types
+ */
+
+export interface AttritionStep {
+    label: string;
+    description: string;
+    remainingCount: number;
+    attritionPercent: number; // 0-1
+    isExclusion?: boolean;
+}
+
+export interface AttritionReport {
+    originalCount: number;
+    finalCount: number;
+    steps: AttritionStep[];
+}
+
+/**
+ * Feasibility Certificate Types
+ */
+
+export interface FeasibilityCertificateData {
+    studyId: string;
+    studyTitle: string;
+    generatedAt: string;
+    datasetName: string;
+    ffpScore: number; // 0-100
+    ffpBreakdown: {
+        clinical: number;
+        technical: number;
+        regulatory: number;
+    };
+    analyticSample: number;
+    recommendation: "Go" | "No-Go" | "Review Required";
+    rationale: string;
+    criticalGaps: string[];
+}
+
+/**
+ * Analytic Model Configuration
+ */
+
+export interface ModelParameter {
+    name: string;
+    type: "hyperparameter" | "covariate" | "stratification";
+    value: string | number | boolean;
+    description: string;
+}
+
+export interface AnalyticModelConfig {
+    id: string;
+    name: string;
+    description: string;
+    method: "PSM" | "IPTW" | "TMLE" | "G-Computation" | "Standardization";
+    variables: {
+        exposure: string;
+        outcome: string;
+        confounders: string[];
+        mediators: string[];
+    };
+    parameters: ModelParameter[];
+    status: "Draft" | "Ready" | "Validated";
+}

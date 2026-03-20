@@ -17,7 +17,9 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         setMounted(true)
-        const isUnlocked = sessionStorage.getItem("helix_session_unlocked") === "true"
+        const isUnlocked = 
+            sessionStorage.getItem("helix_session_unlocked") === "true" ||
+            localStorage.getItem("helix_session_unlocked") === "true"
         if (isUnlocked) {
             setIsLocked(false)
         }

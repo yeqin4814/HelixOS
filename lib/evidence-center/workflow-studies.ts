@@ -13,6 +13,7 @@ export interface WorkflowStudyDraftInput {
     hypothesis: string
     detailA: string
     detailB: string
+    selectedSourceId?: string
 }
 
 export interface SavedWorkflowStudy {
@@ -33,6 +34,7 @@ export interface SavedWorkflowStudy {
     hypothesis: string
     detailA: string
     detailB: string
+    selectedSourceId?: string
     lockStatus?: "unlocked" | "locked"
     version?: string
     digitalSignature?: string
@@ -118,6 +120,7 @@ export function upsertWorkflowStudy(input: WorkflowStudyDraftInput): SavedWorkfl
         hypothesis: input.hypothesis,
         detailA: input.detailA,
         detailB: input.detailB,
+        selectedSourceId: input.selectedSourceId,
     }
 
     const next = existingIndex >= 0

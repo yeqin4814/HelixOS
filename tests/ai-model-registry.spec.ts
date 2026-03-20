@@ -41,6 +41,10 @@ test.describe('AI Model Registry', () => {
 
         // Verify summary count is visible
         await expect(page.getByText('Summary')).toBeVisible();
+
+        // Verify specific models from OpenMetadata integration
+        await expect(page.getByText('AlphaFold 3')).toBeVisible();
+        await expect(page.getByText('TwinGen')).toBeVisible();
     });
 
     test('should show search functionality', async ({ page }) => {

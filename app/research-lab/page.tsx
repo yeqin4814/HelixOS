@@ -16,30 +16,41 @@ import {
     BookOpen, 
     Gamepad2,
     Map,
-    Zap
+    Zap,
+    Dna,
+    ActivitySquare
 } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 
 const sections = [
     {
-        title: "Research & Discovery",
+        title: "R&D Hub",
         subtitle: "Target validation and molecular exploration",
         modules: [
             {
-                title: "Molecule Lab",
-                description: "AI-driven molecular generation and property prediction.",
-                href: "/research-lab/molecule-lab",
-                icon: FlaskConical,
+                title: "Programs",
+                description: "Centralized R&D program management and state monitoring.",
+                href: "/research-lab/programs",
+                icon: Activity,
                 color: "text-blue-500",
                 bg: "bg-blue-500/10",
                 border: "border-blue-500/20"
             },
             {
-                title: "Biomarker Sentinel",
+                title: "Molecule Lab",
+                description: "AI-driven molecular generation and 3D structural analysis.",
+                href: "/research-lab/molecule-lab",
+                icon: FlaskConical,
+                color: "text-cyan-500",
+                bg: "bg-cyan-500/10",
+                border: "border-cyan-500/20"
+            },
+            {
+                title: "Biomarker Explorer",
                 description: "Target landscape and differentiation profiles.",
                 href: "/research-lab/biomarkers",
-                icon: Target,
+                icon: Dna,
                 color: "text-indigo-500",
                 bg: "bg-indigo-500/10",
                 border: "border-indigo-500/20"
@@ -47,7 +58,7 @@ const sections = [
         ]
     },
     {
-        title: "Clinical & Regulatory",
+        title: "Execution Engine",
         subtitle: "Trial design and submission automation",
         modules: [
             {
@@ -69,9 +80,9 @@ const sections = [
                 border: "border-fuchsia-500/20"
             },
             {
-                title: "Red Team Lab",
-                description: "Stress-testing protocols and program failure analysis.",
-                href: "/research-lab/red-team",
+                title: "Safety Oracle",
+                description: "Regulatory precedent and program risk monitoring.",
+                href: "/research-lab/oracle",
                 icon: ShieldAlert,
                 color: "text-rose-500",
                 bg: "bg-rose-500/10",
@@ -80,18 +91,9 @@ const sections = [
         ]
     },
     {
-        title: "Market & Commercial",
+        title: "Market Dynamics",
         subtitle: "Patient journey and launch orchestration",
         modules: [
-            {
-                title: "Burden Map",
-                description: "Patient journey mapping and friction analysis.",
-                href: "/research-lab/burden",
-                icon: Map,
-                color: "text-teal-500",
-                bg: "bg-teal-500/10",
-                border: "border-teal-500/20"
-            },
             {
                 title: "Competitive Hub",
                 description: "Landscape mapping and launch strategy orchestration.",
@@ -100,21 +102,6 @@ const sections = [
                 color: "text-orange-500",
                 bg: "bg-orange-500/10",
                 border: "border-orange-500/20"
-            }
-        ]
-    },
-    {
-        title: "Strategic Intelligence",
-        subtitle: "Global monitoring and meta-synthesis",
-        modules: [
-            {
-                title: "Signal Watchtower",
-                description: "Real-time pharmacovigilance and safety signal hunting.",
-                href: "/research-lab/signals",
-                icon: Activity,
-                color: "text-emerald-500",
-                bg: "bg-emerald-500/10",
-                border: "border-emerald-500/20"
             },
             {
                 title: "Insight Book",
@@ -124,12 +111,36 @@ const sections = [
                 color: "text-amber-500",
                 bg: "bg-amber-500/10",
                 border: "border-amber-500/20"
+            }
+        ]
+    },
+    {
+        title: "Strategic Intel",
+        subtitle: "Global monitoring and meta-synthesis",
+        modules: [
+            {
+                title: "Red Team Lab",
+                description: "Stress-testing protocols and program failure analysis.",
+                href: "/research-lab/red-team",
+                icon: Target,
+                color: "text-emerald-500",
+                bg: "bg-emerald-500/10",
+                border: "border-emerald-500/20"
             },
             {
-                title: "Safety Oracle",
-                description: "Regulatory precedent and program risk monitoring.",
-                href: "/research-lab/oracle",
-                icon: Zap,
+                title: "Burden Map",
+                description: "Patient journey mapping and friction analysis.",
+                href: "/research-lab/burden",
+                icon: Network,
+                color: "text-teal-500",
+                bg: "bg-teal-500/10",
+                border: "border-teal-500/20"
+            },
+            {
+                title: "Signal Watchtower",
+                description: "Real-time pharmacovigilance and safety signal hunting.",
+                href: "/research-lab/signals",
+                icon: ActivitySquare,
                 color: "text-cyan-500",
                 bg: "bg-cyan-500/10",
                 border: "border-cyan-500/20"

@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useCallback } from "react"
 import { AIModel } from "@/components/domain/model-card"
 import { MOCK_MODELS } from "@/lib/data/mock-models"
 import { dispatchSemanticAction } from "@/lib/actions/semantic-actions"
+import { fetchAIModels } from "@/lib/services/marketplace-om"
 
 /**
  * DIP / Unified Model Discovery Hook
@@ -39,9 +40,18 @@ export function useUnifiedAIModels() {
                     objective: selectedObjective
                 })
             } else {
-                // Otherwise, use the standard list (can be semantic or mock)
-                // For now, we bridge provided MOCK_MODELS with semantic structures
-                fetchedModels = MOCK_MODELS
+                // Bridge OpenMetadata Registry + Local Context
+                const omModels = await fetchAIModels()
+                
+                // Combine OM models with local mocks, removing duplicates by ID
+                const combined = [...omModels]
+                MOCK_MODELS.forEach(mock => {
+                    if (!combined.some(m => m.id === mock.id)) {
+                        combined.push(mock)
+                    }
+                })
+
+                fetchedModels = combined
             }
 
             setModels(fetchedModels)

@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 import { RemediationArchitect } from "./remediation-architect"
+import { CompetitiveSignalCenter } from "./components/competitive-signal-center"
 
 export default function RedTeamPage() {
   const { showToast } = useToast()
@@ -263,66 +264,49 @@ export default function RedTeamPage() {
         </div>
 
         {/* Right: Submission Health & Gaps */}
-        <div className="col-span-12 lg:col-span-4 space-y-6">
-          <Card className="bg-zinc-900/50 border-zinc-800">
-            <CardHeader>
-              <CardTitle className="text-lg">Readiness Overview</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-8">
-              <div className="flex flex-col items-center">
-                <div className="relative w-40 h-40 flex items-center justify-center">
-                   <svg className="w-full h-full -rotate-90">
-                    <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-zinc-900" />
-                    <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" strokeDasharray="440" strokeDashoffset={440 - (440 * (showResults ? currentDebate.readiness : 0)) / 100} className="text-rose-500 transition-all duration-1000 ease-in-out" />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-4xl font-mono font-bold">{showResults ? currentDebate.readiness : "--"}%</span>
-                    <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">Confidence</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="text-xs font-mono uppercase text-zinc-500 border-b border-zinc-800 pb-2">Identified Landmines</div>
-                {[
-                  { title: "Missing Sensitivity", level: "Critical", icon: AlertOctagon },
-                  { title: "Subgroup Sparsity", level: "Warning", icon: TrendingDown },
-                  { title: "Source Verifiability", level: "Moderate", icon: ShieldCheck },
-                ].map((gap, i) => (
-                  <div key={i} className="flex justify-between items-center group cursor-pointer">
-                    <div className="flex items-center gap-3">
-                      <gap.icon className={cn(
-                        "w-4 h-4",
-                        gap.level === 'Critical' ? 'text-rose-500' : gap.level === 'Warning' ? 'text-amber-500' : 'text-emerald-500'
-                      )} />
-                      <span className="text-sm text-zinc-400 group-hover:text-zinc-100 transition-colors">{gap.title}</span>
+          <div className="space-y-6">
+            <Card className="bg-zinc-900/50 border-zinc-800">
+                <CardHeader>
+                <CardTitle className="text-lg uppercase tracking-tighter italic">Readiness <span className="text-rose-500">Overview</span></CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-8">
+                <div className="flex flex-col items-center">
+                    <div className="relative w-40 h-40 flex items-center justify-center">
+                    <svg className="w-full h-full -rotate-90">
+                        <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-zinc-900" />
+                        <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" strokeDasharray="440" strokeDashoffset={440 - (440 * (showResults ? currentDebate.readiness : 0)) / 100} className="text-rose-500 transition-all duration-1000 ease-in-out shadow-[0_0_15px_rgba(244,63,94,0.3)]" />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-4xl font-mono font-bold tracking-tighter text-white">{showResults ? currentDebate.readiness : "--"}%</span>
+                        <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest leading-none mt-1">Confidence</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-zinc-800 group-hover:text-zinc-500" />
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                    </div>
+                </div>
 
-          <Card className="bg-gradient-to-br from-rose-950/20 to-black border-zinc-800">
-            <CardHeader>
-              <CardTitle className="text-xs font-mono tracking-[0.2em] text-rose-500 uppercase">Red Team Briefing</CardTitle>
-            </CardHeader>
-            <CardContent>
-               <p className="text-sm text-zinc-400 leading-relaxed mb-6">
-                "We found the 'Soft Underbelly' of your submission in Chapter 2.5 of the Clinical Summary. The Regulator agent's skepticism of the crossover adjustment is a known friction point for this FDA office."
-              </p>
-              <div className="space-y-3">
-                <Button variant="outline" className="w-full border-rose-900/50 bg-rose-950/10 text-rose-500 hover:bg-rose-950/30">
-                  Generate Gap Report
-                </Button>
-                {showResults && (
-                  <RemediationArchitect gap={currentDebate.landmine} />
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+                <div className="space-y-4">
+                    <div className="text-[10px] font-mono uppercase text-zinc-500 border-b border-zinc-800 pb-2 tracking-widest">Identified Landmines</div>
+                    {[
+                    { title: "Missing Sensitivity", level: "Critical", icon: AlertOctagon },
+                    { title: "Subgroup Sparsity", level: "Warning", icon: TrendingDown },
+                    { title: "Source Verifiability", level: "Moderate", icon: ShieldCheck },
+                    ].map((gap, i) => (
+                    <div key={i} className="flex justify-between items-center group cursor-pointer p-2 rounded-xl hover:bg-zinc-900/50 transition-all">
+                        <div className="flex items-center gap-3">
+                        <gap.icon className={cn(
+                            "w-4 h-4",
+                            gap.level === 'Critical' ? 'text-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.3)]' : gap.level === 'Warning' ? 'text-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.3)]' : 'text-emerald-500'
+                        )} />
+                        <span className="text-sm text-zinc-400 group-hover:text-zinc-100 transition-colors">{gap.title}</span>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-zinc-800 group-hover:text-zinc-500" />
+                    </div>
+                    ))}
+                </div>
+                </CardContent>
+            </Card>
+
+            <CompetitiveSignalCenter />
+          </div>
       </div>
     </div>
   )

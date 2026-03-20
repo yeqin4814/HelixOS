@@ -24,10 +24,11 @@ export interface ProtocolState {
   title: string
   description: string
   pico: PICO
-  status: 'draft' | 'refining' | 'validated' | 'locked'
+  status: 'draft' | 'planning' | 'researching' | 'drafting' | 'reviewing' | 'completed' | 'locked'
   lastModified: string
   rationale: string
   groundingLinks: string[]
+  tasks: { id: string; title: string; completed?: boolean }[]
   nexusSandboxId?: string
   nexusStatus?: 'idle' | 'provisioning' | 'ready' | 'failed'
   auditLogs: { timestamp: string; message: string; type: 'info' | 'allow' | 'deny' | 'error' }[]
@@ -110,6 +111,7 @@ export const useProtocolStore = create<ProtocolStore>()(
           lastModified: new Date().toISOString(),
           rationale: '',
           groundingLinks: [],
+          tasks: [],
           nexusStatus: 'idle',
           auditLogs: [],
           versions: []
@@ -242,14 +244,15 @@ export const useProtocolStore = create<ProtocolStore>()(
               title: data.title || file.name.replace('.docx', ''),
               description: data.description || '',
               pico: data.pico || { ...initialPICO },
-              status: 'draft',
+              status: data.status || 'draft',
+              tasks: data.tasks || [],
               lastModified: new Date().toISOString(),
               rationale: '',
               groundingLinks: [],
               nexusStatus: 'idle',
               auditLogs: [{ 
                 timestamp: new Date().toISOString(), 
-                message: `Protocol draft "${file.name}" uploaded and parsed via AI.`, 
+                message: `Protocol draft "${file.name}" uploaded and started agentic refinement (${data.status}).`, 
                 type: 'info' 
               }],
               versions: []

@@ -208,7 +208,7 @@ export default function DatasetDetailPage() {
                                 <div>
                                     <span className="text-muted-foreground block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Data Classification</span>
                                     <Badge variant={asset.tier === 'Gold' ? 'default' : 'secondary'} className="mt-1">
-                                        {asset.tier} Tier
+                                        {asset.tier}
                                     </Badge>
                                 </div>
                             </div>
