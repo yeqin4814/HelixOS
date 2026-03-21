@@ -60,7 +60,7 @@ const mockMethodSteps: MethodStep[] = [
     {
         id: '2',
         agent: 'Evidence Librarian',
-        action: 'Executed ClinicalTrials.gov MCP Tool',
+        action: 'Executed MedicalMCP (ClinicalTrials) Tool',
         detail: 'Queried "HFpEF" status in recent Phase III trials (EMPEROR-Preserved, DELIVER). Found 3 consistent outcome measures: CV Death, HF Hospitalization, and KCCQ-TSS.',
         timestamp: '14:22:15',
         type: 'tool',

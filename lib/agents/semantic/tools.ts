@@ -4,7 +4,7 @@ import * as data from './data';
 import { dispatchSemanticAction } from '../../actions/semantic-actions';
 import { logger } from '../voltagent-config';
 import * as pubmed from '../tools/pubmed';
-import * as ctgov from '../tools/clinical-trials';
+import * as medicalMcp from '../tools/medical-mcp';
 import * as om from '../tools/open-metadata';
 
 /**
@@ -364,10 +364,11 @@ export const genPayerNarrative: any = tool({
 export const pubmedSearch: any = pubmed.pubmedSearch;
 export const fetchPubMedDetails: any = pubmed.fetchPubMedDetails;
 
-// ClinicalTrials.gov Enterprise MCP
-export const searchClinicalTrials: any = ctgov.searchClinicalTrials;
-export const getClinicalTrialDetails: any = ctgov.getClinicalTrialDetails;
-export const findEligibleTrials: any = ctgov.findEligibleTrials;
+// ClinicalTrials.gov Enterprise MCP (Centralized via Medical MCP)
+export const searchClinicalTrials: any = medicalMcp.searchClinicalTrials;
+export const getClinicalTrialDetails: any = medicalMcp.getClinicalTrialDetails;
+// Deep recruitment search is now handled by generalized search
+export const findEligibleTrials: any = medicalMcp.searchClinicalTrials; 
 
 // --- 10. Enterprise Metadata (OpenMetadata MCP) ---
 

@@ -96,6 +96,8 @@ function WidgetList({ title, items, icon: Icon, index = 0, onExplore }: { title:
     )
 }
 
+import { EnterpriseSearchOverlay } from "./components/enterprise-search-overlay"
+
 export default function MarketplacePage() {
     const searchParams = useSearchParams()
     const assetId = searchParams.get("asset")
@@ -103,6 +105,7 @@ export default function MarketplacePage() {
 
     const [isConciergeOpen, setIsConciergeOpen] = useState(false)
     const [selectedAssetForConcierge, setSelectedAssetForConcierge] = useState<any>(null)
+    const [searchQuery, setSearchQuery] = useState("")
     const { showToast } = useToast()
 
     useEffect(() => {
@@ -143,13 +146,24 @@ export default function MarketplacePage() {
                     <div className="flex flex-col gap-6">
                         <div className="flex flex-col xl:flex-row gap-4 items-stretch">
                             <div className="flex-1 relative">
-                                <div className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background">
+                                <form 
+                                    onSubmit={(e) => {
+                                        e.preventDefault()
+                                        if (searchQuery.trim()) {
+                                            router.push(`/marketplace/datasets?q=${encodeURIComponent(searchQuery)}`)
+                                        }
+                                    }}
+                                    className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background"
+                                >
                                     <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
                                     <input
                                         type="text"
                                         name="marketplace-search"
                                         aria-label="Search the Enterprise Data Catalog"
                                         placeholder="Search the Enterprise Data Catalog…"
+                                        autoComplete="off"
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
                                         className="flex-1 h-full bg-transparent border-0 px-5 text-sm md:text-base font-medium focus:outline-none placeholder:text-muted-foreground/40"
                                     />
                                     <div className="hidden md:flex h-full px-5 border-l border-border/50 items-center gap-2">
@@ -157,7 +171,13 @@ export default function MarketplacePage() {
                                             <span className="text-xs">⌘</span>K
                                         </kbd>
                                     </div>
-                                </div>
+                                </form>
+
+                                <EnterpriseSearchOverlay 
+                                    query={searchQuery}
+                                    onQueryChange={setSearchQuery}
+                                    onClose={() => setSearchQuery("")}
+                                />
                             </div>
 
                             <div

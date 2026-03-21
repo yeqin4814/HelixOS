@@ -5,9 +5,9 @@ import { ModelCard, AIModel } from "@/components/domain/model-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Search, Plus, Filter, Activity, Loader2, ShieldCheck, ShieldAlert, Sparkles, LayoutDashboard, BrainCircuit } from "lucide-react"
+import { Search, Plus, BrainCircuit, LayoutDashboard, Sparkles, Loader2 } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
-import { verifyModelComplianceAction, generateTrustReportAction } from "@/lib/actions/model-actions"
+import { verifyModelComplianceAction } from "@/lib/actions/model-actions"
 import { ComplianceAuditResult } from "@/lib/agents/model-auditor"
 import { ComplianceReport } from "@/components/domain/compliance-report"
 import { TrustedAIDashboard as ManagementDashboard } from "@/components/domain/trusted-ai-dashboard"
@@ -26,9 +26,8 @@ import {
     DialogTitle,
     DialogDescription,
 } from "@/components/ui/dialog"
-
-
 import { ObjectiveSelector } from "@/components/domain/ai/objective-selector"
+import { ModelSearchOverlay } from "./components/model-search-overlay"
 
 export default function AIRegistryPage() {
     const { isAdmin } = useAuth()
@@ -42,6 +41,7 @@ export default function AIRegistryPage() {
     const [selectedModel, setSelectedModel] = React.useState<AIModel | null>(null)
     const [isConciergeOpen, setIsConciergeOpen] = React.useState(false)
     const [highlightedModelIds, setHighlightedModelIds] = React.useState<string[]>([])
+    const [tempQuery, setTempQuery] = React.useState("")
 
     const {
         models,
@@ -71,6 +71,11 @@ export default function AIRegistryPage() {
     const handleModelClick = (model: AIModel) => {
         setSelectedModel(model)
         setIsDetailOpen(true)
+    }
+
+    const handleModelSelect = (model: any) => {
+        setSearchQuery(model.name)
+        setTempQuery("")
     }
 
     const handleVerifyCompliance = async (model: AIModel) => {
@@ -148,13 +153,18 @@ export default function AIRegistryPage() {
                 ) : (
                     <div className="flex h-full gap-6">
                         <aside className="w-64 space-y-6 shrink-0 mt-12">
-                            <div className="relative group">
+                            <div className="relative group z-40">
                                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                 <Input
-                                    placeholder="Search models…"
-                                    className="pl-9 h-10 rounded-xl border-border/50 focus:border-primary/50"
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder="Search enterprise models…"
+                                    className="pl-9 h-10 rounded-xl border-border/50 focus:border-primary/50 bg-background/50"
+                                    value={tempQuery}
+                                    onChange={(e) => setTempQuery(e.target.value)}
+                                />
+                                <ModelSearchOverlay 
+                                    query={tempQuery} 
+                                    onClose={() => setTempQuery("")}
+                                    onSelect={handleModelSelect}
                                 />
                             </div>
                             <FacetedFilter
@@ -249,58 +259,51 @@ export default function AIRegistryPage() {
                                             ))}
                                         </div>
                                     ) : (
-                                        <div className="h-96 w-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-border/60 bg-muted/20">
-                                            <Activity className="h-10 w-10 text-muted-foreground/20 mb-4" />
-                                            <h3 className="text-sm font-bold text-muted-foreground">No models found</h3>
-                                            <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters or search query.</p>
+                                        <div className="flex flex-col items-center justify-center py-24 border border-dashed border-border/50 rounded-3xl bg-muted/5">
+                                            <Search className="h-10 w-10 text-muted-foreground/20 mb-4" />
+                                            <h3 className="text-sm font-bold text-foreground">No Models Found</h3>
+                                            <p className="text-xs text-muted-foreground mt-1 text-center max-w-xs">
+                                                Try adjusting your filters or search query to find the specific AI resource you need.
+                                            </p>
                                         </div>
                                     )}
                                 </div>
 
-                                {/* Registry Preview Profile (Static Preview for Loop Compatibility) */}
-                                {!showObservability && !isDetailOpen && (
-                                    <div className="hidden lg:block w-[400px] shrink-0 space-y-6 animate-in fade-in slide-in-from-right-4 duration-700">
-                                        <div className="sticky top-24 space-y-6">
-                                            <div className="p-6 rounded-3xl border border-border bg-card shadow-lg space-y-6">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
-                                                        <Activity className="h-5 w-5" />
-                                                    </div>
-                                                    <div>
-                                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-0.5">Automated Oversight</h4>
-                                                        <p className="text-xs font-bold text-foreground">Real-time Performance Analysis</p>
-                                                    </div>
-                                                </div>
+                                <aside className="hidden lg:block w-80 space-y-6 shrink-0 sticky top-4 self-start">
+                                    <div className="relative">
+                                        <ModelDetailView
+                                            model={selectedModel}
+                                            isVerifying={verifyingId === selectedModel?.id}
+                                            onVerifyCompliance={() => selectedModel && handleVerifyCompliance(selectedModel)}
+                                            compact={true}
+                                        />
+                                    </div>
 
-                                                {selectedModel ? (
-                                                    <div className="space-y-6">
-                                                        <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
-                                                            <ModelDetailBenchmarks model={selectedModel} />
-                                                        </div>
-                                                        <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
-                                                            <div className="flex items-center justify-between mb-4">
-                                                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
-                                                                <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                                                            </div>
-                                                            <div className="space-y-3">
-                                                                <div className="flex items-center justify-between">
-                                                                    <span className="text-[10px] text-muted-foreground">Clinical Safety</span>
-                                                                    <span className="text-[10px] font-black text-emerald-500">98%</span>
-                                                                </div>
-                                                                <Progress value={98} className="h-1" />
-                                                            </div>
-                                                        </div>
+                                    {selectedModel && (
+                                        <div className="p-5 rounded-2xl border border-border/50 bg-background/50 backdrop-blur-sm space-y-4">
+                                            <div className="flex items-center gap-2">
+                                                <Activity className="h-4 w-4 text-primary" />
+                                                <h4 className="text-[10px] font-black uppercase tracking-widest">Model Metrics</h4>
+                                            </div>
+                                            <div className="space-y-3">
+                                                <div className="space-y-1.5">
+                                                    <div className="flex justify-between text-[10px]">
+                                                        <span className="text-muted-foreground">Accuracy</span>
+                                                        <span className="font-bold">94%</span>
                                                     </div>
-                                                ) : (
-                                                    <div className="h-64 flex flex-col items-center justify-center text-center p-8 bg-muted/20 rounded-2xl border border-dashed">
-                                                        <Activity className="h-8 w-8 text-muted-foreground/20 mb-4" />
-                                                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Select a model to view benchmarks</p>
+                                                    <Progress value={94} className="h-1" />
+                                                </div>
+                                                <div className="space-y-1.5">
+                                                    <div className="flex justify-between text-[10px]">
+                                                        <span className="text-muted-foreground">Reliability</span>
+                                                        <span className="font-bold">98%</span>
                                                     </div>
-                                                )}
+                                                    <Progress value={98} className="h-1" />
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                )}
+                                    )}
+                                </aside>
                             </div>
                         </main>
                     </div>
@@ -308,30 +311,26 @@ export default function AIRegistryPage() {
             </div>
 
             <Dialog open={isAuditOpen} onOpenChange={setIsAuditOpen}>
-                <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto no-scrollbar">
-                    <DialogHeader>
-                        <DialogTitle>Compliance Audit: {selectedModel?.name}</DialogTitle>
-                        <DialogDescription>
-                            Real-time governance audit performed by the Helix AI Auditor sub-agent.
-                        </DialogDescription>
-                    </DialogHeader>
-                    {auditResult && (
-                        <ComplianceReport
-                            report={auditResult}
-                            modelName={selectedModel?.name || "Model Audit"}
-                        />
-                    )}
+                <DialogContent className="max-w-4xl p-0 overflow-hidden rounded-3xl border-none shadow-2xl">
+                    <ComplianceReport result={auditResult} />
                 </DialogContent>
             </Dialog>
 
             <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-                <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto no-scrollbar p-0 bg-transparent border-none shadow-none">
-                    <DialogTitle className="sr-only">Model Details: {selectedModel?.name}</DialogTitle>
-                    <DialogDescription className="sr-only">
-                        In-depth technical specifications, performance benchmarks, and governance data for {selectedModel?.name}.
-                    </DialogDescription>
+                <DialogContent className="max-w-5xl p-0 overflow-hidden rounded-3xl border-none shadow-2xl">
                     {selectedModel && (
-                        <ModelDetailView model={selectedModel} />
+                        <div className="flex h-[80vh]">
+                            <div className="w-1/2 overflow-y-auto">
+                                <ModelDetailView
+                                    model={selectedModel}
+                                    isVerifying={verifyingId === selectedModel.id}
+                                    onVerifyCompliance={() => handleVerifyCompliance(selectedModel)}
+                                />
+                            </div>
+                            <div className="w-1/2 bg-muted/20 overflow-y-auto border-l border-border/50 p-8">
+                                <ModelDetailBenchmarks model={selectedModel} />
+                            </div>
+                        </div>
                     )}
                 </DialogContent>
             </Dialog>
@@ -339,15 +338,8 @@ export default function AIRegistryPage() {
             <ModelConcierge
                 isOpen={isConciergeOpen}
                 onClose={() => setIsConciergeOpen(false)}
-                onModelsFound={(foundModels) => {
-                    setHighlightedModelIds(foundModels.map(m => m.id))
-                    // setIsConciergeOpen(false) // Removed to allow users to see RESULTS in modal
-                    showToast({
-                        type: "success",
-                        title: "Concierge Strategy Applied",
-                        description: `Found ${foundModels.length} models matching your R&D objective.`
-                    })
-                }}
+                models={models}
+                onHighlightModels={setHighlightedModelIds}
             />
         </div>
     )

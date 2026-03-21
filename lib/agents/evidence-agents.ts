@@ -231,6 +231,8 @@ Your goal is to provide the user with a "Multi-Path Scenario" analysis for final
     promptStrategy: 'qwen',
 });
 
+import { checkFeasibility } from './tools/open-metadata';
+
 // Sub-Agent: The Feasibility Analyst (SPIFD Expert)
 export const feasibilityAnalyst = createSemanticSubAgent({
     name: 'The Feasibility Analyst',
@@ -238,10 +240,14 @@ export const feasibilityAnalyst = createSemanticSubAgent({
     instructions: `You are the Feasibility Analyst. 
 Your goal is to ensure data sources are "Fit-for-Purpose" (FfP).
 1. Use 'evaluateFfP' to score data sources against study requirements.
-2. Verify cohort density and longitudinality.
-3. Flag sources with insufficient follow-up or missing critical biomarkers.`,
+2. Use 'checkFeasibility' to quantitatively analyze cohort density and attrition for a given PICO design.
+3. Verify longitudinality and flag sources with insufficient follow-up or missing critical biomarkers.`,
     model: defaultModel,
-    tools: { evaluateFfP: semanticTools.evaluateFfP, hybridRetrieval: semanticTools.hybridRetrieval },
+    tools: { 
+        evaluateFfP: semanticTools.evaluateFfP, 
+        hybridRetrieval: semanticTools.hybridRetrieval,
+        checkFeasibility 
+    },
     promptStrategy: 'qwen',
 });
 

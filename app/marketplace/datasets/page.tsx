@@ -8,12 +8,14 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Search, ShoppingCart, Filter, ShieldCheck, Lock } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { PageHeader } from "@/components/ui/page-header"
 import { Database, Loader2 } from "lucide-react"
 import { fetchMarketplaceAssets } from "@/lib/services/marketplace-om"
 import { AssetDetails } from "@/lib/domain/asset-types"
+import { Domain } from "@/lib/domain/marketplace/domain"
+import { useDomainStats } from "@/lib/hooks/use-domain-stats"
 
 export default function DatasetsPage() {
     const router = useRouter()
@@ -22,9 +24,17 @@ export default function DatasetsPage() {
     const [selectedDomains, setSelectedDomains] = useState<string[]>([])
     const [selectedTiers, setSelectedTiers] = useState<string[]>([])
     const [selectedStandards, setSelectedStandards] = useState<string[]>([])
-    const [searchQuery, setSearchQuery] = useState("")
+    const searchParams = useSearchParams()
+    const urlQuery = searchParams.get("q")
+    const [searchQuery, setSearchQuery] = useState(urlQuery || "")
     const [datasets, setDatasets] = useState<AssetDetails[]>([])
     const [isLoading, setIsLoading] = useState(true)
+
+    useEffect(() => {
+        if (urlQuery) {
+            setSearchQuery(urlQuery)
+        }
+    }, [urlQuery])
 
     useEffect(() => {
         fetchMarketplaceAssets().then(data => {
@@ -33,9 +43,11 @@ export default function DatasetsPage() {
         })
     }, [])
 
+    const domainCounts = useDomainStats(datasets)
+
     const filteredDatasets = datasets.filter(d => {
         const matchesAccess = !showMyAccessOnly || isAssetApproved(d.id)
-        const matchesDomain = selectedDomains.length === 0 || selectedDomains.includes((d.domain || "").toLowerCase())
+        const matchesDomain = selectedDomains.length === 0 || selectedDomains.includes(new Domain(d.domain || "").toString())
         const matchesTier = selectedTiers.length === 0 || selectedTiers.includes((d.tier || "").toLowerCase())
         const matchesStandards = selectedStandards.length === 0 || d.standards?.some(s => selectedStandards.includes(s.toLowerCase()))
         const matchesSearch = !searchQuery ||
@@ -46,12 +58,7 @@ export default function DatasetsPage() {
         return matchesAccess && matchesDomain && matchesTier && matchesStandards && matchesSearch
     })
 
-    // Mirror Products domain infrastructure
-    const domainCounts = datasets.reduce((acc, d) => {
-        const dom = d.domain?.toLowerCase() || ""
-        acc[dom] = (acc[dom] || 0) + 1
-        return acc
-    }, {} as Record<string, number>)
+    // Moved to hook/context
 
     const availableDomains = [
         { label: "Commercial", value: "commercial", count: domainCounts["commercial"] || 0 },

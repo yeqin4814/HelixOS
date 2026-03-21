@@ -6,6 +6,7 @@
  */
 
 import axios from 'axios';
+import { logger } from '../agents/voltagent-config';
 
 export interface NexusConfig {
     baseUrl: string; // https://nexus.clinivisa.com
@@ -106,5 +107,34 @@ export class NexusProvider {
      */
     async warmUp() {
         await this.request('POST', '/v1/host/warmup');
+    }
+
+    /**
+     * Call the Medical MCP server hosted on Nexus.
+     * Provides access to authoritative medical data sources.
+     */
+    async callMedicalTool(toolName: string, args: any) {
+        logger.info(`[NexusProvider] Calling Medical MCP Tool: ${toolName}`);
+        try {
+            const baseUrl = process.env.MEDICAL_MCP_URL || "https://medical.clinivisa.com/mcp";
+            const response = await axios({
+                method: 'POST',
+                url: baseUrl,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json, text/event-stream'
+                },
+                data: {
+                    jsonrpc: '2.0',
+                    method: 'tools/call',
+                    params: { name: toolName, arguments: args },
+                    id: Date.now()
+                }
+            });
+            return response.data;
+        } catch (error) {
+            logger.error(`[NexusProvider] Medical Tool ${toolName} failed: ${error}`);
+            throw error;
+        }
     }
 }

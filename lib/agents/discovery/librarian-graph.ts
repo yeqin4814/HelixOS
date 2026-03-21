@@ -1,8 +1,9 @@
 import { StateGraph, END, Annotation, MemorySaver } from "@langchain/langgraph";
-import { BaseMessage, HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
+import { BaseMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import * as semanticTools from '../semantic/tools';
 import { logger, fastModel, defaultModel, reasoningModel } from '../voltagent-config';
 import { generateText } from 'ai';
+import * as medicalMcp from '../tools/medical-mcp';
 
 /**
  * LangGraph.js Implementation of the Evidence Librarian.
@@ -13,11 +14,19 @@ import { generateText } from 'ai';
 const LibrarianState = Annotation.Root({
     query: Annotation<string>(),
     literature: Annotation<any[]>({
-        reducer: (x, y) => x.concat(y),
+        reducer: (x: any[], y: any[]) => x.concat(y),
         default: () => [],
     }),
     trials: Annotation<any[]>({
-        reducer: (x, y) => x.concat(y),
+        reducer: (x: any[], y: any[]) => x.concat(y),
+        default: () => [],
+    }),
+    health_stats: Annotation<any[]>({
+        reducer: (x: any[], y: any[]) => x.concat(y),
+        default: () => [],
+    }),
+    drug_details: Annotation<any[]>({
+        reducer: (x: any[], y: any[]) => x.concat(y),
         default: () => [],
     }),
     synthesis: Annotation<string>(),
@@ -33,7 +42,7 @@ const LibrarianState = Annotation.Root({
 
 /**
  * Node: Discovery Planner
- * Decides search paths: pubmed, trials, or deep_research (for complex/rare disease).
+ * Decides search paths: pubmed, trials, or medical_mcp (for structured data).
  */
 const plannerNode = async (state: typeof LibrarianState.State) => {
     logger.info(`[Librarian Graph] Planning for: ${state.query}`);
@@ -44,20 +53,33 @@ const plannerNode = async (state: typeof LibrarianState.State) => {
     Choose search paths:
     - pubmed: Scholarly literature.
     - trials: Clinical trials.
-    - deep_research: Use when the topic is extremely rare, novel, or requires cross-domain synthesis.
+    - who_stats: Global health statistics.
+    - drug_info: Detailed drug labeling and safety info (FDA/RxNorm).
+    - medical_mcp: Use for deep multi-source research.
     
-    Return a comma-separated list of nodes to visit: e.g. "pubmed, trials" or "deep_research".`;
+    Return a comma-separated list of nodes to visit: e.g. "pubmed, trials" or "medical_mcp, drug_info".`;
 
-    const { text } = await generateText({
-        model: fastModel,
-        prompt,
-    });
+    logger.info("[Librarian Graph] Prompt: " + prompt.substring(0, 100));
 
-    const plan = text.toLowerCase();
-    return { 
-        status: 'searching',
-        messages: [new AIMessage({ content: `Strategy: ${plan}` })]
-    };
+    try {
+        const { text } = await generateText({
+            model: fastModel,
+            prompt,
+        });
+
+        const plan = text.toLowerCase();
+        logger.info(`[Librarian Graph] Selected Plan: ${plan}`);
+        return { 
+            status: 'searching',
+            messages: [new AIMessage({ content: `Strategy: ${plan}` })]
+        };
+    } catch (error) {
+        logger.error(`[Librarian Graph] Planner failed: ${error}`);
+        return {
+            status: 'searching',
+            messages: [new AIMessage({ content: "Strategy: medical_mcp" })] // Fallback
+        };
+    }
 };
 
 /**
@@ -85,33 +107,72 @@ const trialsNode = async (state: typeof LibrarianState.State) => {
 };
 
 /**
- * Node: Deep Research
+ * Node: Medical MCP Explorer (Consolidated Deep Research)
  */
-const deepResearchNode = async (state: typeof LibrarianState.State) => {
-    logger.info(`[Librarian Graph] Executing Deep Research (Reasoning Loop)`);
+const medicalMcpNode = async (state: typeof LibrarianState.State) => {
+    logger.info(`[Librarian Graph] Medical MCP Deep Research`);
     
-    // Simulating deep research via high-reasoning model until MCP bridge is solidified
-    const { text } = await generateText({
-        model: reasoningModel,
-        system: "You are the Deep Research lead. Perform an exhaustive analysis of available medical knowledge.",
-        prompt: `Conduct a deep research report on: ${state.query}. Consider emerging biomarkers, off-label uses, and real-world outcomes.`,
-    });
-    
-    return { 
-        deep_report: text,
-        messages: [new AIMessage({ content: `Deep Research complete. Found critical cross-domain links.` })]
-    };
+    try {
+        if (!medicalMcp.medicalSearch?.execute) throw new Error("Medical Search tool not available");
+        const result = await medicalMcp.medicalSearch.execute({ query: state.query }) as { result: string };
+        return { 
+            deep_report: result.result,
+            messages: [new AIMessage({ content: `Deep Research via Medical MCP complete.` })]
+        };
+    } catch (error) {
+        logger.error(`Medical MCP node failed: ${error}`);
+        return { messages: [new AIMessage({ content: "Medical MCP search unavailable, skipping." })] };
+    }
 };
 
 /**
- * Node: Synthesizer
+ * Node: WHO Statistics Node
  */
+const whoStatsNode = async (state: typeof LibrarianState.State) => {
+    logger.info(`[Librarian Graph] WHO Stats Retrieval`);
+    
+    try {
+        if (!medicalMcp.getHealthStats?.execute) throw new Error("Health Stats tool not available");
+        const result = await medicalMcp.getHealthStats.execute({ 
+            indicator: state.query, // Simplification
+        });
+        return { 
+            health_stats: [result],
+            messages: [new AIMessage({ content: "WHO global health statistics integrated." })]
+        };
+    } catch (error) {
+        return { messages: [new AIMessage({ content: "WHO stats retrieval failed." })] };
+    }
+};
+
+/**
+ * Node: Drug Details Explorer
+ */
+const drugDetailsNode = async (state: typeof LibrarianState.State) => {
+    logger.info(`[Librarian Graph] Drug Details Retrieval`);
+    
+    try {
+        if (!medicalMcp.getDrugDetailsByLabel?.execute) throw new Error("Drug Details tool not available");
+        const result = await medicalMcp.getDrugDetailsByLabel.execute({ 
+            drugName: state.query,
+        });
+        return { 
+            drug_details: [result],
+            messages: [new AIMessage({ content: `FDA labeling info discovered for ${state.query}.` })]
+        };
+    } catch (error) {
+        logger.error(`Drug details node failed: ${error}`);
+        return { messages: [new AIMessage({ content: "Drug labeling search failed/unavailable." })] };
+    }
+};
 const synthesizerNode = async (state: typeof LibrarianState.State) => {
     logger.info(`[Librarian Graph] Synthesizing evidence`);
     
     const context = `
     Literature: ${JSON.stringify(state.literature.slice(0, 5))}
     Clinical Trials: ${JSON.stringify(state.trials.slice(0, 5))}
+    Health Stats: ${JSON.stringify(state.health_stats)}
+    Drug Labeling: ${JSON.stringify(state.drug_details)}
     ${state.deep_report ? `Deep Research Assets: ${state.deep_report}` : ''}
     `;
 
@@ -121,6 +182,7 @@ const synthesizerNode = async (state: typeof LibrarianState.State) => {
         prompt: `Research Question: "${state.query}"\n\nContext:\n${context}\n\nKey takeaways:`,
     });
 
+    logger.info(`[Librarian Graph] Synthesis complete: ${text.substring(0, 100)}...`);
     return { 
         synthesis: text,
         messages: [new AIMessage({ content: "Full synthesis accomplished." })]
@@ -159,7 +221,9 @@ const workflow = new StateGraph(LibrarianState)
     .addNode("planner", plannerNode)
     .addNode("pubmed_search", pubmedNode)
     .addNode("trials_search", trialsNode)
-    .addNode("deep_research", deepResearchNode)
+    .addNode("medical_mcp", medicalMcpNode)
+    .addNode("who_stats", whoStatsNode)
+    .addNode("drug_info", drugDetailsNode)
     .addNode("synthesizer", synthesizerNode)
     .addNode("gap_analysis", gapAnalysisNode)
     
@@ -170,7 +234,9 @@ const workflow = new StateGraph(LibrarianState)
         (state) => {
             const plan = (state.messages[state.messages.length - 1] as AIMessage).content.toString().toLowerCase();
             const nodes = [];
-            if (plan.includes('deep_research')) return ["deep_research"];
+            if (plan.includes('medical_mcp')) nodes.push("medical_mcp");
+            if (plan.includes('who_stats')) nodes.push("who_stats");
+            if (plan.includes('drug_info')) nodes.push("drug_info");
             if (plan.includes('pubmed')) nodes.push("pubmed_search");
             if (plan.includes('trials')) nodes.push("trials_search");
             return nodes.length > 0 ? nodes : ["synthesizer"];
@@ -179,7 +245,9 @@ const workflow = new StateGraph(LibrarianState)
     
     .addEdge("pubmed_search", "synthesizer")
     .addEdge("trials_search", "synthesizer")
-    .addEdge("deep_research", "synthesizer")
+    .addEdge("medical_mcp", "synthesizer")
+    .addEdge("who_stats", "synthesizer")
+    .addEdge("drug_info", "synthesizer")
     
     .addEdge("synthesizer", "gap_analysis")
 

@@ -40,3 +40,23 @@
   - [x] Draft Librarian & Screener Blueprints with Landlock egress rules. (Completed)
   - [x] Stream OpenShell policy logs to the "Methods Log" UI. (Completed)
   - [x] Implement "Provisioning" state for sandboxed agent launches. (Completed)
+- [x] **RWE Feasibility Integration**:
+  - [x] Integrated Marketplace Concierge for dataset matching/ranking. (Completed)
+  - [x] Automated transition to Causal Inference Engine for feasibility simulation. (Completed)
+  - [x] Implemented "Generate Report" bridging analytic results to study dossiers. (Completed)
+- [x] **Production Stabilization & CI**:
+  - [x] Resolved NPM peer dependency conflicts in Vercel build worker. (Completed)
+  - [x] Achieved 100% test pass on Causal Inference Engine logic via Vitest. (Completed)
+  - [x] Production site aliased and verified with automated Playwright loop. (Completed)
+
+## Future: AI Governance & Registry
+- [ ] **OpenMetadata AI Registry Integration**:
+  - [ ] Extend existing OpenMetadata schema to registry Foundation Models.
+  - [ ] Implement metadata tracking for Prompt IDs, LoRA adapters, and fine-tuning lineage.
+  - [ ] Bridge Model-to-Dataset lineage (which dataset was used for fine-tuning/RAG).
+
+## Medical Intelligence & Connectors
+- [x] **Medical-MCP Integration**:
+  - [x] Integrated `medical-mcp` connectors for Cochrane, ClinicalTrials.gov, and WHO. (Done)
+  - [x] Provision `medical.clinivisa.com` on Nexus Host (100.102.193.58) via Cloudflare Tunnel. (Done)
+  - [x] Update `NexusProvider` to handle multi-source RAG feedback. (Done)

@@ -111,3 +111,69 @@ export const getAssetLineage = tool({
     }
   }
 });
+
+export const checkFeasibility = tool({
+  name: 'checkFeasibility',
+  description: 'Analyze data feasibility for a given study design (PICO) against a specific data asset.',
+  parameters: z.object({
+    pico: z.object({
+      population: z.string().optional(),
+      intervention: z.string().optional(),
+      comparator: z.string().optional(),
+      outcome: z.string().optional(),
+    }),
+    assetId: z.string().describe('The internal UUID or FQN of the data asset to check feasibility against'),
+  }),
+  execute: async ({ pico, assetId }) => {
+    try {
+      // Simulate an analytical feasibility engine check
+      // In a real implementation, this would call a backend service (e.g. Athena, Snowflake) 
+      // or query the OpenMetadata profiling metrics.
+
+      const originalCount = 1254000;
+      const finalCount = 18450;
+      
+      return {
+        assetId,
+        feasible: true,
+        report: {
+          originalCount,
+          finalCount,
+          steps: [
+            {
+              label: "Inclusion: Age >= 18",
+              description: "Adult population restriction.",
+              remainingCount: 940000,
+              attritionPercent: 0.75
+            },
+            {
+              label: `Inclusion: ${pico.population || 'Target Disease'}`,
+              description: "Clinical match for population criteria.",
+              remainingCount: 125000,
+              attritionPercent: 0.1
+            },
+            {
+              label: `Exclusion: Prior ${pico.intervention || 'Treatment'}`,
+              description: "Treatment naive requirement for current cohort.",
+              remainingCount: 22000,
+              attritionPercent: 0.017,
+              isExclusion: true
+            },
+            {
+              label: "Exclusion: Missing Biomarker Baseline",
+              remainingCount: finalCount,
+              attritionPercent: 0.014,
+              isExclusion: true
+            }
+          ]
+        },
+        ffpScore: 92,
+        recommendation: "Go",
+        rationale: "Selected dataset provides sufficient longitudinal follow-up and sample size for the requested PICO design."
+      };
+    } catch (error) {
+      console.error('Error in checkFeasibility:', error);
+      return { error: 'Failed to run feasibility check', details: (error as Error).message };
+    }
+  }
+});

@@ -267,7 +267,7 @@ export default function ResearchDiscovery() {
              <div className="grid gap-2">
                 {[
                   { name: 'PubMed Enterprise', status: 'Online', type: 'mcp' },
-                  { name: 'ClinicalTrials.gov Enterprise', status: 'Online', type: 'mcp' },
+                  { name: 'MedicalMCP Connector', status: 'Online', type: 'mcp' },
                   { name: 'Helix Bio-Graph', status: 'Online', type: 'internal' },
                   { name: 'Cochrane Library', status: 'Online', type: 'external' }
                 ].map(source => (

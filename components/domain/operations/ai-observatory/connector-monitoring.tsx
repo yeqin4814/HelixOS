@@ -137,15 +137,15 @@ const INITIAL_CONNECTORS: ConnectorItem[] = [
         location: "ncbi-gateway"
     },
     {
-        id: "mcp-ctgov",
-        name: "ClinicalTrials.gov Enterprise MCP",
+        id: "mcp-medical",
+        name: "MedicalMCP Connector",
         type: "mcp",
         status: "Online",
-        latency: 210,
-        errorRate: "0.02%",
-        uptime: "1d 2h",
-        lastPing: "10s ago",
-        location: "nih-gateway"
+        latency: 145,
+        errorRate: "0.01%",
+        uptime: "2d 8h",
+        lastPing: "1s ago",
+        location: "medical.clinivisa.com"
     },
     {
         id: "mcp-openmetadata",
@@ -254,7 +254,7 @@ export function ConnectorMonitoring() {
                         value="Optimal"
                         icon={Terminal}
                         color="indigo"
-                        sub="5/5 Servers Active"
+                        sub="6/6 Servers Active"
                     />
                     <StatusSummaryCard
                         label="API Availability"
