@@ -19,7 +19,7 @@ export const llmWarmerService = {
      * Warm all critical tiers
      */
     warmAll: async () => {
-        const models = ['qwen3.5:9b', 'qwen3.5:27b'];
+        const models = ['qwen3.5:9b', 'nemotron-cascade-2'];
         return Promise.all(models.map(m => llmWarmerService.warmModel(m)));
     }
 };

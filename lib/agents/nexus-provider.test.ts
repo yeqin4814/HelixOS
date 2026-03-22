@@ -21,10 +21,10 @@ describe('Nexus Provider & Blueprinting', () => {
 
     it('should correctly register and retrieve blueprints from the mesh', () => {
         // Librarian-v2-Enterprise is registered in initializeNexusMesh
-        const result = (nexus as any).registry.get('Librarian-v2-Enterprise');
+        const result = nexus.getBlueprint('Librarian-v2-Enterprise');
         expect(result).toBeDefined();
-        expect(result.version).toBe('2.1.0');
-        expect(result.policy.audit_level).toBe('FULL');
+        expect(result!.version).toBe('2.1.0');
+        expect(result!.policy.audit_level).toBe('FULL');
     });
 
     it('should enforce security policies for restricted agents', async () => {

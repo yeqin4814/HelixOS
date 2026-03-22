@@ -9,6 +9,12 @@ vi.mock('../semantic/tools', () => ({
     searchClinicalTrials: { execute: vi.fn() },
 }));
 
+vi.mock('../tools/medical-mcp', () => ({
+    medicalSearch: { execute: vi.fn() },
+    getHealthStats: { execute: vi.fn() },
+    getDrugDetailsByLabel: { execute: vi.fn() },
+}));
+
 vi.mock('ai', () => ({
     generateText: vi.fn(),
 }));
@@ -56,10 +62,11 @@ describe('Librarian LangGraph', () => {
     it('should trigger Deep Research for rare conditions', async () => {
         const threadId = 'test-deep-research';
         // 1. Planner chooses Deep Research
-        (generateText as any).mockResolvedValueOnce({ text: 'deep_research' });
+        (generateText as any).mockResolvedValueOnce({ text: 'medical_mcp' });
         
         // 2. Deep Research Node execution
-        (generateText as any).mockResolvedValueOnce({ text: 'Exhaustive report on rare disease mechanism...' });
+        const medicalMcp = await import('../tools/medical-mcp');
+        (medicalMcp.medicalSearch as any).execute.mockResolvedValueOnce({ result: 'Exhaustive report on rare disease mechanism...' });
         
         // 3. Synthesizer
         (generateText as any).mockResolvedValueOnce({ text: 'Final synthesis with deep report context.' });

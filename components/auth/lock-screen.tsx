@@ -83,9 +83,21 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                         </Button>
                     </form>
 
-                    <div className="pt-8 text-xs text-muted-foreground/60">
-                        <p>Authorized Personnel Only</p>
-                        <p>Restricted Access - Level 5 Security Clearance Required</p>
+                    <div className="pt-8 text-xs text-muted-foreground/60 space-y-4">
+                        <div className="space-y-1">
+                            <p>Authorized Personnel Only</p>
+                            <p>Restricted Access - Level 5 Security Clearance Required</p>
+                        </div>
+                        
+                        {process.env.NODE_ENV !== 'production' && (
+                            <button 
+                                type="button"
+                                onClick={onUnlock}
+                                className="text-[10px] font-bold uppercase tracking-widest text-primary/40 hover:text-primary transition-colors border-b border-primary/20"
+                            >
+                                Development Access Bypass
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>

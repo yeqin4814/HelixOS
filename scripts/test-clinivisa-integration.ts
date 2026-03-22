@@ -4,7 +4,7 @@ async function testClinivisa() {
     console.log('Testing Clinivisa Integration (OpenAI Compatible Endpoint)...');
     const url = 'https://clinivisa.com/v1/chat/completions';
     const payload = {
-        model: 'qwen3.5:27b',
+        model: 'nemotron-cascade-2',
         messages: [{ role: 'user', content: 'Write a simple python hello world script.' }],
         stream: false
     };

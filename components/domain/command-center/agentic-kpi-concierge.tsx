@@ -19,32 +19,15 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { useKPIAgent } from "@/hooks/use-kpi-agent"
 
 interface AgenticKPIConciergeProps {
     isOpen: boolean
     onClose: () => void
 }
 
-type AgentState = "IDLE" | "ANALYZING_INTENT" | "QUERYING_METRICS" | "SYNTHESIZING_ANSWER" | "COMPLETE"
-
-// Mock results returned by KPI Agent
-const MOCK_ANSWERS: Record<string, any> = {
-    default: {
-        title: "KPI Analysis Complete",
-        summary: "The variance you are observing is primarily driven by recent onboarding of the Claims Data Pipeline, which introduced a temporary drop in overall Quality Score but increased Data Capital asset counts.",
-        metrics: [
-            { label: "Pipeline Quality Drop", value: "-4.2%", trend: "down" },
-            { label: "Asset Volume Increase", value: "+150", trend: "up" },
-            { label: "SLA Adherence Impact", value: "-0.5%", trend: "down" }
-        ],
-        details: "At 14:00 UTC yesterday, 150 new assets were registered from the new Claims pipeline. These assets have not yet completed the full Fit-Assessment workflows, temporarily dragging down the global aggregate Quality Score."
-    }
-}
-
 export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConciergeProps) {
-    const [step, setStep] = useState<"intent" | "results">("intent")
-    const [agentState, setAgentState] = useState<AgentState>("IDLE")
-    const [intent, setIntent] = useState("")
+    const { step, agentState, intent, setIntent, submitIntent, reset, result } = useKPIAgent()
     const [isFocused, setIsFocused] = useState(false)
     const modalRef = useRef<HTMLDivElement>(null)
 
@@ -58,28 +41,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
         return () => window.removeEventListener("keydown", handleKeyDown)
     }, [isOpen, onClose])
 
-    const handleIntentDeclared = useCallback((val: string) => {
-        if (!val.trim()) return
 
-        setIntent(val)
-        setAgentState("ANALYZING_INTENT")
-        setStep("intent")
-
-        setTimeout(() => setAgentState("QUERYING_METRICS"), 1000)
-        setTimeout(() => setAgentState("SYNTHESIZING_ANSWER"), 2000)
-
-        setTimeout(() => {
-            setStep("results")
-            setAgentState("COMPLETE")
-        }, 3200)
-
-    }, [])
-
-    const reset = () => {
-        setStep("intent")
-        setAgentState("IDLE")
-        setIntent("")
-    }
 
     const suggestions = [
         "Why did the Quality Score drop by 2.4%?",
@@ -186,7 +148,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                     </div>
                                                     <div className="flex items-center justify-end px-3 pb-1">
                                                         <button
-                                                            onClick={() => intent && handleIntentDeclared(intent)}
+                                                            onClick={() => intent && submitIntent(intent)}
                                                             disabled={!intent}
                                                             className="flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-600/20 hover:scale-110 active:scale-95 transition-all disabled:opacity-50 disabled:grayscale"
                                                         >
@@ -270,7 +232,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                         <Sparkles className="h-5 w-5 text-purple-600" />
                                                     </div>
                                                     <div>
-                                                        <h3 className="text-xl font-black text-foreground tracking-tight">{MOCK_ANSWERS.default.title}</h3>
+                                                        <h3 className="text-xl font-black text-foreground tracking-tight">{result?.title}</h3>
                                                         <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                                                             <CheckCircle2 className="h-3 w-3 text-emerald-500" /> Confidence: 98%
                                                         </p>
@@ -278,11 +240,11 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                 </div>
 
                                                 <p className="text-sm leading-relaxed text-muted-foreground font-medium">
-                                                    {MOCK_ANSWERS.default.summary}
+                                                    {result?.summary}
                                                 </p>
 
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                                    {MOCK_ANSWERS.default.metrics.map((metric: any, i: number) => (
+                                                    {result?.metrics.map((metric: any, i: number) => (
                                                         <div key={i} className="p-4 rounded-xl bg-background border border-border flex flex-col gap-2 relative overflow-hidden group">
                                                             <div className="absolute right-0 top-0 h-16 w-16 bg-gradient-to-bl from-purple-500/5 to-transparent rounded-bl-full pointer-events-none" />
                                                             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{metric.label}</span>
@@ -302,7 +264,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                         <div className="space-y-2">
                                                             <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground">Dimensional Breakdown</h4>
                                                             <p className="text-xs text-muted-foreground leading-relaxed">
-                                                                {MOCK_ANSWERS.default.details}
+                                                                {result?.details}
                                                             </p>
                                                         </div>
                                                     </div>

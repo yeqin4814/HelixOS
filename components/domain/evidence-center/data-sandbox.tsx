@@ -13,7 +13,8 @@ import {
     ChevronRight,
     Lock,
     Activity,
-    Code
+    Code,
+    Sparkles
 } from "lucide-react";
 
 interface DataSandboxProps {
@@ -27,6 +28,10 @@ interface DataSandboxProps {
     onReconcile: () => void;
     stakeholderMode: string;
     config: any;
+    pico: any;
+    generatedSql?: string | null;
+    setQuery: (sql: string) => void;
+    onTranslate: () => void;
 }
 
 export function DataSandbox({
@@ -39,16 +44,31 @@ export function DataSandbox({
     statsResult,
     onReconcile,
     stakeholderMode,
-    config
+    config,
+    pico,
+    generatedSql,
+    setQuery: setPageQuery,
+    onTranslate
 }: DataSandboxProps) {
-    const [query, setQuery] = useState("SELECT * FROM patient_cohort\nWHERE site_id = 'S001'\nAND p_value < 0.05\nLIMIT 100;");
+    const [query, setLocalQuery] = useState("SELECT * FROM patient_cohort\nWHERE site_id = 'S001'\nAND p_value < 0.05\nLIMIT 100;");
     const [localIsExecuting, setLocalIsExecuting] = useState(false);
+
+    // Sync generated SQL from hook
+    React.useEffect(() => {
+        if (generatedSql) {
+            setLocalQuery(generatedSql);
+        }
+    }, [generatedSql]);
     
     const isExecuting = isExecutingProp || localIsExecuting;
 
     const handleExecute = () => {
         setLocalIsExecuting(true);
         setTimeout(() => setLocalIsExecuting(false), 1500);
+    };
+
+    const handleDesignEmulation = () => {
+        onTranslate();
     };
 
     return (
@@ -69,6 +89,15 @@ export function DataSandbox({
                 size="compact"
             >
                 <div className="flex gap-2">
+                    <Button
+                        size="sm"
+                        className="bg-indigo-600 text-white hover:bg-indigo-700 border-none shadow-md"
+                        onClick={handleDesignEmulation}
+                        disabled={isExecuting}
+                    >
+                        {isExecuting ? <RefreshCw className="h-3 w-3 mr-2 animate-spin" /> : <Sparkles className="h-3 w-3 mr-2" />}
+                        Emulate Design
+                    </Button>
                     <Button
                         size="sm"
                         className="bg-primary/10 text-primary hover:bg-primary/20 border-primary/20 shadow-sm"
@@ -128,7 +157,7 @@ export function DataSandbox({
                         </div>
                         <textarea 
                             value={query}
-                            onChange={(e) => setQuery(e.target.value)}
+                            onChange={(e) => setLocalQuery(e.target.value)}
                             className="w-full h-full p-4 bg-transparent font-mono text-sm focus:outline-none resize-none"
                             spellCheck={false}
                         />

@@ -299,19 +299,25 @@ function buildAgenticSuggestions(
 }
 
 export function PopulationStudyWorkflow({
-    stakeholderMode,
+    stakeholderMode = 'general',
     element = "population",
     onClose,
+    onStepChange,
 }: {
     stakeholderMode: StakeholderType
     element?: PicoElement
     onClose: (savedStudyId?: string) => void
+    onStepChange?: (step: StepId) => void
 }) {
     const config = elementConfig[element]
     const storageKey = storageKeyFor(element)
     const studyMetaKey = studyMetaKeyFor(element)
 
     const [activeStep, setActiveStep] = useState<StepId>("template")
+
+    useEffect(() => {
+        onStepChange?.(activeStep)
+    }, [activeStep, onStepChange])
     const [draft, setDraft] = useState<StudyDraft>(defaultDraft)
     const [isDraftHydrated, setIsDraftHydrated] = useState(false)
     const [currentStudyId, setCurrentStudyId] = useState<string | null>(null)
@@ -397,11 +403,17 @@ export function PopulationStudyWorkflow({
             detailB: draft.detailB,
             selectedSourceId: draft.selectedSourceId,
         })
-        setCurrentStudyId(savedStudy.id)
-        if (typeof window !== "undefined") {
-            localStorage.setItem(studyMetaKey, JSON.stringify({ studyId: savedStudy.id }))
+        
+        if (savedStudy && savedStudy.id) {
+            setCurrentStudyId(savedStudy.id)
+            if (typeof window !== "undefined") {
+                localStorage.setItem(studyMetaKey, JSON.stringify({ studyId: savedStudy.id }))
+            }
+            onClose(savedStudy.id)
+        } else {
+            console.error("[PopulationStudyWorkflow] Failed to save study")
+            onClose() // Fallback to close without ID
         }
-        onClose(savedStudy.id)
     }
 
     const isLastStep = activeIndex === ELEMENT_STEPS[element].length - 1

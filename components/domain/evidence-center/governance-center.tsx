@@ -54,7 +54,11 @@ export function GovernanceCenter({
             </div>
             <p className="text-sm">Target Trial Emulation in Metastatic NSCLC</p>
             <div className="mt-2 flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => alert("Loading immutable study ledger and audit trail...")}
+              >
                 View Details
               </Button>
             </div>

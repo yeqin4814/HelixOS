@@ -72,20 +72,10 @@ export function MarketplaceConcierge({
     }, [searchQuery])
 
     return (
-        <div className={cn("flex flex-col h-full bg-muted/30 border-l border-border animate-in slide-in-from-right duration-500", className)}>
-            <div className="p-6 border-b border-border bg-background/50 backdrop-blur-xl">
-                <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                        <div className="h-8 w-8 rounded-lg bg-indigo-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-                            <Sparkles className="h-4 w-4" />
-                        </div>
-                        <h3 className="text-sm font-bold tracking-tight text-foreground uppercase tracking-widest text-[11px]">Marketplace Concierge</h3>
-                    </div>
-                    {isSearching && <Loader2 className="h-3 w-3 animate-spin text-primary" />}
-                </div>
-                <p className="text-[10px] font-medium text-muted-foreground leading-relaxed">
-                    Agentically matching your PICO design to verified enterprise data sources in real-time.
-                </p>
+        <div className={cn("flex flex-col h-full", className)}>
+            <div className="p-4 bg-muted/20 flex items-center justify-between border-b border-border">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Global Discovery Sync</span>
+                {isSearching && <Loader2 className="h-3 w-3 animate-spin text-primary" />}
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -94,11 +84,11 @@ export function MarketplaceConcierge({
                         <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center mb-4">
                             <Info className="h-6 w-6 text-muted-foreground/40" />
                         </div>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 italic">Define PICO to start discovery</p>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 italic">Define PICO to start discovery</p>
                     </div>
                 ) : recommendations.length === 0 && !isSearching ? (
                     <div className="flex flex-col items-center justify-center h-full text-center p-8">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 italic">Scanning Enterprise Catalog...</p>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground font-medium animate-pulse">Scanning Enterprise Catalog...</p>
                     </div>
                 ) : (
                     <>

@@ -21,8 +21,10 @@ function GapCard({ gap, id, remediated }: { gap: Gap, id: number, remediated: bo
         <div className="p-5 rounded-xl border border-border bg-card hover:border-amber-400 transition-all cursor-pointer group shadow-sm" data-testid={`gap-card-${id}`}>
             <div className="flex justify-between items-start mb-3">
                 <div className="flex items-center gap-2">
-                    <div className={cn("px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border",
-                        gap.severity === "High" ? "bg-red-50 text-red-600 border-red-100" : "bg-amber-50 text-amber-600 border-amber-100")}>
+                    <div className={cn("px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border",
+                        gap.severity === "High" 
+                            ? "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20" 
+                            : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20")}>
                         {gap.severity} Severity
                     </div>
                     <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider">{gap.domain}</span>
@@ -63,8 +65,8 @@ export function GapHub({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2 space-y-4">
-                    <div className="p-1 rounded-xl bg-muted/30 border border-border flex gap-1 shadow-sm">
-                        <button className="flex-1 py-1.5 px-3 rounded-lg bg-white text-[10px] font-semibold uppercase tracking-wider text-foreground shadow-sm border border-border">Systemic Gaps</button>
+                    <div className="p-1 rounded-xl bg-muted/20 border border-border/50 flex gap-1 shadow-sm">
+                        <button className="flex-1 py-1.5 px-3 rounded-lg bg-primary text-[10px] font-black uppercase tracking-wider text-primary-foreground shadow-premium-subtle border border-primary/20 transition-all hover:scale-[1.02] active:scale-[0.98]">Evidence Gap</button>
                         <button className="flex-1 py-1.5 px-3 rounded-lg text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors uppercase">Population Bias</button>
                         <button className="flex-1 py-1.5 px-3 rounded-lg text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors uppercase">Missing Biomarkers</button>
                     </div>
@@ -81,8 +83,8 @@ export function GapHub({
                         <div className="absolute top-0 right-0 p-4 opacity-5">
                             <Layers className="h-12 w-12 text-amber-500" />
                         </div>
-                        <h3 className="text-[10px] font-bold uppercase tracking-wider text-amber-500/80">Gap Intensity Map</h3>
-                        <div className="h-40 bg-white/40 rounded-xl border border-border/50 flex flex-col items-center justify-center gap-3 p-4 backdrop-blur-sm">
+                        <h3 className="text-[10px] font-black uppercase tracking-wider text-amber-500/80">Gap Intensity Map</h3>
+                        <div className="h-40 bg-white/20 dark:bg-amber-500/5 rounded-xl border border-amber-500/10 flex flex-col items-center justify-center gap-3 p-4 backdrop-blur-sm">
                             <div className="w-full flex justify-between items-center text-[10px] font-bold text-amber-600 uppercase tracking-wider">
                                 <span>Data Reliability</span>
                                 <span>{remediated ? 95 : 82}%</span>

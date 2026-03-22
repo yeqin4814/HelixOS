@@ -144,6 +144,16 @@ export interface AttritionReport {
  * Feasibility Certificate Types
  */
 
+export type PicoElement = "population" | "intervention" | "comparator" | "outcome";
+
+export interface PICO {
+    population: string;
+    intervention: string;
+    comparator: string;
+    outcome: string;
+    source?: string | null;
+}
+
 export interface FeasibilityCertificateData {
     studyId: string;
     studyTitle: string;

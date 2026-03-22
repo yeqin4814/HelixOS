@@ -7,11 +7,10 @@ import { X, Bot } from "lucide-react"
 import { RequestIntentStep } from "./steps/request-intent-step"
 import { RequestProcessingStep } from "./steps/request-processing-step"
 import { RequestResultStep } from "./steps/request-result-step"
-import { evaluateAccessRequestAction } from "@/lib/actions/access-actions"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { useAuth } from "@/components/auth-context"
 import { useRouter } from "next/navigation"
-import { mapAuthRoleToAccessRole } from "@/lib/domain/access/user-role"
+import { useGovernanceDecision } from "@/hooks/use-governance-decision"
 
 interface AccessRequestWizardProps {
     isOpen: boolean
@@ -22,77 +21,17 @@ interface AccessRequestWizardProps {
 
 export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: AccessRequestWizardProps) {
     const [step, setStep] = useState<"INTENT" | "PROCESSING" | "RESULT">("INTENT")
-    const [result, setResult] = useState<{ status: "APPROVED" | "REJECTED" | "ESCALATED"; reasoning: string[]; approvedDuration?: string } | null>(null)
-    const [isDataReady, setIsDataReady] = useState(false)
     const [isAnimationDone, setIsAnimationDone] = useState(false)
     const { user, role } = useAuth()
     const { addRequest, approveAsset } = useMarketplace()
     const router = useRouter()
     const mounted = typeof window !== "undefined"
+    
+    const { result, isDataReady, executeDecision } = useGovernanceDecision({ addRequest, approveAsset });
 
     const handleIntentSubmit = async (intent: string) => {
         setStep("PROCESSING")
-
-        try {
-            // timeout fallback wrapper
-            const timeoutPromise = new Promise((_, reject) =>
-                setTimeout(() => reject(new Error("GATEWAY_TIMEOUT")), 120000)
-            )
-
-            // Call Server Action or timeout
-            const decision: any = await Promise.race([
-                evaluateAccessRequestAction({
-                    userId: user?.id || "unknown-user",
-                    assetId: assetId,
-                    assetName: assetTitle,
-                    requesterName: user?.name || user?.email || "Unknown User",
-                    planOfUse: intent,
-                    userRole: mapAuthRoleToAccessRole(role)
-                }),
-                timeoutPromise
-            ])
-
-            const status = decision.status as "APPROVED" | "REJECTED" | "ESCALATED"
-            const finalResult = {
-                status,
-                reasoning: decision.reasoning,
-                approvedDuration: decision.approvedDuration
-            }
-
-            setResult(finalResult)
-            setIsDataReady(true)
-
-            // Update Context if normal completion
-            addRequest({
-                id: decision.id,
-                assetId,
-                assetName: assetTitle,
-                requester: user?.name || user?.email || "Current User",
-                status: finalResult.status,
-                reasoning: finalResult.reasoning,
-                justification: intent,
-                timestamp: new Date().toISOString(),
-                approvedDuration: finalResult.approvedDuration,
-                issueId: finalResult.status === "ESCALATED" || finalResult.status === "REJECTED" ? `INC-${Math.floor(Math.random() * 1000)}` : undefined
-            })
-
-            if (status === "APPROVED") {
-                approveAsset(assetId)
-            }
-        } catch (error) {
-            console.error("Access Request Failed:", error)
-            const isTimeout = error instanceof Error && error.message === "GATEWAY_TIMEOUT"
-
-            const errorResult = {
-                status: "ESCALATED" as const,
-                reasoning: isTimeout
-                    ? ["Agent Gateway Timeout: Request complexity exceeded processing window.", "Automatic escalation to Human Review initiated for safety."]
-                    : ["System Analysis Error: Unable to complete governance audit.", error instanceof Error ? error.message : "Internal Socket Error"],
-                approvedDuration: "0 days"
-            }
-            setResult(errorResult)
-            setIsDataReady(true)
-        }
+        await executeDecision({ assetId, assetTitle, intent, user, role })
     }
 
     const handleAnimationComplete = () => {

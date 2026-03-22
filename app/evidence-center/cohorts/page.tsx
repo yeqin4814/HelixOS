@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/ui/page-header"
-import { useToast } from "@/components/ui/toast"
+import { useActivityStore } from "@/lib/stores/activity-store"
 
 interface Cohort {
     id: string
@@ -154,7 +154,7 @@ function CohortCard({ cohort }: { cohort: Cohort }) {
 }
 
 export default function CohortLibraryPage() {
-    const { showToast } = useToast()
+    const { addActivity } = useActivityStore()
     const [searchQuery, setSearchQuery] = useState("")
     const [categoryFilter, setCategoryFilter] = useState<string>("all")
 
@@ -179,7 +179,7 @@ export default function CohortLibraryPage() {
                 >
                     <Button 
                         className="gap-2"
-                        onClick={() => showToast({
+                        onClick={() => addActivity({
                             title: "Cohort Builder",
                             description: "Initializing the agentic cohort definition environment...",
                             type: "info"

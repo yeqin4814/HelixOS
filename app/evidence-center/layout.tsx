@@ -2,9 +2,13 @@
 
 import { usePathname } from "next/navigation"
 import Link from "next/link"
-import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles } from "lucide-react"
+import { useState } from "react"
+import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { EvidenceToolkit } from "@/components/domain/evidence-center/evidence-toolkit"
 import { cn } from "@/lib/utils"
 import { PersonaGuard } from "@/components/shell/persona-guard"
+import { useActivityStore } from "@/lib/stores/activity-store"
 import { PageHeader } from "@/components/ui/page-header"
 
 interface NavItem {
@@ -23,6 +27,14 @@ const navItems: NavItem[] = [
 
 export default function EvidenceCenterLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname()
+    const [isToolkitOpen, setIsToolkitOpen] = useState(false)
+    const [toolkitDefaultTab, setToolkitDefaultTab] = useState<"templates" | "cohorts" | "variables" | "activity">("templates")
+    const { activities } = useActivityStore()
+
+    const handleToolkitOpen = (tab: "templates" | "cohorts" | "variables" | "activity" = "templates") => {
+        setToolkitDefaultTab(tab)
+        setIsToolkitOpen(true)
+    }
 
     return (
         <PersonaGuard requiredRole="any" blockOperationsLead={true}>
@@ -34,47 +46,93 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                         description="Scientific Workbench for RWE Studies"
                         icon={FlaskConical}
                         size="compact"
+                        className="pb-2"
                     >
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase tracking-widest">
-                            <Sparkles className="h-3 w-3" />
-                            Agent-Assisted
-                        </span>
+                        <div className="flex items-center gap-4">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 text-[10px] font-black uppercase tracking-[0.2em] animate-pulse-slow">
+                                <Sparkles className="h-3 w-3" />
+                                Agent-Assisted
+                            </span>
+                            
+                            {/* Toolkit Toggle in Top Right of Header */}
+                            <div className="flex items-center gap-2">
+                                <Button
+                                    onClick={() => handleToolkitOpen("activity")}
+                                    variant="ghost"
+                                    className={cn(
+                                        "h-10 w-10 rounded-2xl border border-border p-0 transition-all flex items-center justify-center group relative",
+                                        activities.length > 0 ? "bg-indigo-500/10 text-indigo-600 border-indigo-200" : "bg-muted/50 text-muted-foreground"
+                                    )}
+                                >
+                                    <Clock className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
+                                    {activities.length > 0 && (
+                                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[8px] font-black text-white border-2 border-background ring-2 ring-indigo-500/10">
+                                            {activities.length}
+                                        </span>
+                                    )}
+                                </Button>
+
+                                <Button
+                                    onClick={() => handleToolkitOpen("templates")}
+                                    variant="ghost"
+                                    className={cn(
+                                        "h-10 rounded-2xl border border-border px-6 transition-all flex items-center gap-2 group",
+                                        isToolkitOpen && toolkitDefaultTab !== "activity"
+                                            ? "bg-primary text-primary-foreground shadow-premium border-primary" 
+                                            : "bg-muted/50 hover:bg-white text-muted-foreground hover:text-foreground hover:shadow-premium"
+                                    )}
+                                >
+                                    <BookOpen className={cn("h-4 w-4 shrink-0 transition-transform group-hover:scale-110", isToolkitOpen && "text-white")} />
+                                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">Toolkit</span>
+                                    <ChevronDown className={cn("h-3 w-3 transition-transform opacity-40", isToolkitOpen && "rotate-180 opacity-100")} />
+                                </Button>
+                            </div>
+                        </div>
                     </PageHeader>
 
                     {/* Horizontal Tab Navigation */}
-                    <nav className="flex items-center gap-1 -mt-2 pb-3">
-                        {navItems.map((item) => {
-                            const isActive = pathname === item.href ||
-                                (item.href !== "/evidence-center" && pathname.startsWith(item.href))
+                    <nav className="flex items-center justify-start gap-1 pb-4">
+                        <div className="flex items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 backdrop-blur-sm">
+                            {navItems.map((item) => {
+                                const isActive = pathname === item.href ||
+                                    (item.href !== "/evidence-center" && pathname.startsWith(item.href))
 
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    className={cn(
-                                        "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                                        isActive
-                                            ? "bg-primary text-primary-foreground shadow-sm"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                                    )}
-                                >
-                                    <item.icon className="h-4 w-4" />
-                                    {item.label}
-                                    {item.badge && (
-                                        <span className={cn(
-                                            "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold",
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        href={item.href}
+                                        className={cn(
+                                            "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm transition-all text-[10px] uppercase tracking-[0.15em]",
                                             isActive
-                                                ? "bg-card/20 text-white"
-                                                : "bg-primary/10 text-primary"
-                                        )}>
-                                            {item.badge}
-                                        </span>
-                                    )}
-                                </Link>
-                            )
-                        })}
+                                                ? "bg-white dark:bg-slate-900 text-foreground shadow-sm font-black border border-border/50"
+                                                : "text-muted-foreground hover:text-foreground hover:bg-white/50 font-bold"
+                                        )}
+                                    >
+                                        <item.icon className={cn("h-3.5 w-3.5", isActive ? "text-primary" : "text-muted-foreground/40")} />
+                                        {item.label}
+                                        {item.badge && (
+                                            <span className={cn(
+                                                "ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-black",
+                                                isActive
+                                                    ? "bg-primary/10 text-primary border border-primary/20"
+                                                    : "bg-muted text-muted-foreground/60"
+                                            )}>
+                                                {item.badge}
+                                            </span>
+                                        )}
+                                    </Link>
+                                )
+                            })}
+                        </div>
                     </nav>
                 </div>
+
+                <EvidenceToolkit 
+                    isOpen={isToolkitOpen} 
+                    onClose={() => setIsToolkitOpen(false)} 
+                    defaultTab={toolkitDefaultTab}
+                    onSelect={(id) => console.log("Selected Toolkit Item:", id)} 
+                />
 
                 {/* Main Content */}
                 <div className="flex-1 overflow-auto">

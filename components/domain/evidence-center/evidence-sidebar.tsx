@@ -9,12 +9,13 @@ import {
     Binary,
     Terminal,
     ShieldCheck,
-    Repeat
+    Repeat,
+    BookOpen,
+    ChevronDown
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-
-export type TabId = "canvas" | "sandbox" | "templates" | "gaps" | "causal" | "governance" | "reporting"
+export type TabId = "desk" | "canvas" | "sandbox" | "causal" | "governance" | "reporting" | "templates"
 
 interface EvidenceSidebarProps {
     activeTab: TabId
@@ -34,7 +35,7 @@ export function EvidenceSidebar({
             {/* Domain Focus Header */}
             <div className="p-4 border-b border-border">
                 <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-semibold text-muted-foreground">Domain Focus</span>
+                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Helix OS Node</span>
                     <Button
                         type="button"
                         variant="ghost"
@@ -45,75 +46,92 @@ export function EvidenceSidebar({
                         <Repeat className="h-4 w-4" />
                     </Button>
                 </div>
-                <h2 className="text-lg font-semibold text-foreground">
+                <h2 className="text-lg font-black text-foreground uppercase tracking-tight leading-none italic">
                     {stakeholderConfig?.label || "Evidence Center"}
                 </h2>
-                <p className="text-xs text-muted-foreground mt-1">Active Analytics Study</p>
+                <div className="flex items-center gap-1.5 mt-2">
+                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter italic">Active Analytics Study</span>
+                </div>
             </div>
 
-            {/* Navigation */}
-            <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-                <TabLink
-                    id="canvas"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("canvas")}
-                    icon={Target}
-                    label="Study Canvas"
-                    testId="tab-canvas"
-                />
-                <TabLink
-                    id="sandbox"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("sandbox")}
-                    icon={Database}
-                    label="Source Sandbox"
-                    testId="tab-sandbox"
-                />
-                <TabLink
-                    id="templates"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("templates")}
-                    icon={FileTextIcon}
-                    label="Study Templates"
-                    testId="tab-templates"
-                />
-                <TabLink
-                    id="gaps"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("gaps")}
-                    icon={Layers}
-                    label="Evidence Desk"
-                    color="amber"
-                    testId="tab-gaps"
-                />
-                <TabLink
-                    id="causal"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("causal")}
-                    icon={Binary}
-                    label="Inference Engine"
-                    color="emerald"
-                    testId="tab-causal"
-                />
-                <TabLink
-                    id="governance"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("governance")}
-                    icon={ShieldCheck}
-                    label="Study Governance"
-                    color="indigo"
-                    testId="tab-governance"
-                />
-                <TabLink
-                    id="reporting"
-                    activeId={activeTab}
-                    onClick={() => setActiveTab("reporting")}
-                    icon={Terminal}
-                    label="Reporting Hub"
-                    color="violet"
-                    testId="tab-reporting"
-                />
-            </nav>
+            {/* Lifecycle Navigation */}
+            <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+                
+                {/* 1. PLAN PHASE */}
+                <div className="space-y-1.5">
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">I. Plan & Design</h3>
+                    <TabLink
+                        id="desk"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("desk")}
+                        icon={Layers}
+                        label="Portfolio Desk"
+                        color="amber"
+                        testId="tab-gaps"
+                    />
+                    <TabLink
+                        id="canvas"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("canvas")}
+                        icon={Target}
+                        label="Study Canvas"
+                        testId="tab-canvas"
+                    />
+                </div>
+
+                {/* 2. TEST PHASE */}
+                <div className="space-y-1.5">
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">II. Test & Verify</h3>
+                    <TabLink
+                        id="sandbox"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("sandbox")}
+                        icon={Database}
+                        label="Feasibility Lab"
+                        color="emerald"
+                        testId="tab-sandbox"
+                    />
+                </div>
+
+                {/* 3. EXECUTE PHASE */}
+                <div className="space-y-1.5">
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">III. Execute & Valid.</h3>
+                    <TabLink
+                        id="causal"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("causal")}
+                        icon={Binary}
+                        label="Inference Engine"
+                        color="emerald"
+                        testId="tab-causal"
+                    />
+                </div>
+
+                {/* 4. PACKAGE PHASE */}
+                <div className="space-y-1.5">
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">IV. Package & Trust</h3>
+                    <TabLink
+                        id="governance"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("governance")}
+                        icon={ShieldCheck}
+                        label="Study Governance"
+                        color="indigo"
+                        testId="tab-governance"
+                    />
+                    <TabLink
+                        id="reporting"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("reporting")}
+                        icon={Terminal}
+                        label="Reporting Hub"
+                        color="violet"
+                        testId="tab-reporting"
+                    />
+                </div>
+            </div>
+
 
             {/* Agent Orchestration */}
             <div className="p-4 border-t border-border">
@@ -176,7 +194,7 @@ function TabLink({ id, activeId, onClick, icon: Icon, label, color = "indigo", t
             data-testid={testId}
             onClick={onClick}
             className={cn(
-                "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
+                "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all active:scale-[0.98] hover:scale-[1.01]",
                 colorClasses[color]
             )}
         >

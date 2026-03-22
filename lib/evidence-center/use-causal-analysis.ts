@@ -1,6 +1,6 @@
 import React from 'react';
 import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
-import { useToast } from '@/components/ui/toast';
+import { useActivityStore } from '@/lib/stores/activity-store';
 
 export interface CausalAnalysisResult {
     effectSize: number;
@@ -11,7 +11,7 @@ export interface CausalAnalysisResult {
 }
 
 export function useCausalAnalysis() {
-    const { showToast } = useToast();
+    const { addActivity } = useActivityStore();
     const [isRunning, setIsRunning] = React.useState(false);
     const [result, setResult] = React.useState<CausalAnalysisResult | null>(null);
 
@@ -39,7 +39,7 @@ export function useCausalAnalysis() {
 
             setResult(mergedResult);
 
-            showToast({
+            addActivity({
                 title: "CTE Runtime Complete",
                 description: "Target Trial Emulation and Causal Inference executed against Synthea RWD.",
                 type: 'success'
@@ -48,7 +48,7 @@ export function useCausalAnalysis() {
             return mergedResult;
         } catch (error: any) {
             console.error("Causal Analysis Error:", error);
-            showToast({
+            addActivity({
                 title: "Execution Fault",
                 description: error.message,
                 type: 'error'

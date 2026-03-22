@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 
 const baseUrl = process.env.OLLAMA_BASE_URL || 'https://clinivisa.com/v1';
-const modelId = process.env.OLLAMA_MODEL || 'qwen3.5:27b';
+const modelId = process.env.OLLAMA_MODEL || 'nemotron-cascade-2';
 
 const provider = createOpenAICompatible({
     name: 'clinivisa-test',

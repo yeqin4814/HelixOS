@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { StakeholderType } from "@/lib/evidence-center/types"
 import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
-import { useChat } from "@/lib/hooks/use-chat"
 
 export function useEvidenceFocus() {
     const [isFocusModalOpen, setIsFocusModalOpen] = useState(false)
@@ -25,21 +24,12 @@ export function useEvidenceFocus() {
         setIsFocusModalOpen(false)
     }
 
-    const { history, setHistory, input, setInput, send } = useChat([
-        { role: "assistant", content: getInitialGreeting(stakeholderMode) }
-    ]);
-
-    useEffect(() => {
-        setHistory([{ role: "assistant", content: getInitialGreeting(stakeholderMode) }]);
-    }, [stakeholderMode, setHistory]);
-
     return {
         stakeholderMode,
         config,
         isFocusModalOpen,
         setIsFocusModalOpen,
-        handleStakeholderSelect,
-        chat: { history, setHistory, input, setInput, send }
+        handleStakeholderSelect
     }
 }
 

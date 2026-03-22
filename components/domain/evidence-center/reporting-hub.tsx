@@ -36,7 +36,7 @@ export function ReportingHub({
     stakeholderMode = 'general',
     config = { objectiveTitle: 'General Research' }
 }: ReportingHubProps) {
-    const [activeSection, setActiveSection] = useState<string>(report.sections[0].id)
+    const [activeSection, setActiveSection] = useState<string>(report?.sections?.[0]?.id || "")
     const [isExporting, setIsExporting] = useState(false)
 
     const handleExport = async () => {

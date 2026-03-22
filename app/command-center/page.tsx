@@ -9,11 +9,27 @@ import { BusinessValueCard } from "@/components/domain/command-center/business-v
 import { AnimatedSection } from "@/components/ui/animated-section"
 import { UrgentActionsList } from "@/components/domain/command-center/urgent-actions-list"
 import { PersonaGuard } from "@/components/shell/persona-guard"
+import { Button } from "@/components/ui/button"
+import { Sparkles } from "lucide-react"
+import { AgenticKPIConciergeModal } from "@/components/domain/command-center/agentic-kpi-concierge"
 
 export default function CommandCenterPage() {
+    const [isConciergeOpen, setIsConciergeOpen] = React.useState(false)
+
     return (
         <PersonaGuard requiredRole="admin">
             <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700 tabular-nums text-wrap-balance">
+                <div className="flex justify-between items-center mb-2">
+                    <h2 className="text-2xl font-heading font-black tracking-tight">Command Center</h2>
+                    <Button
+                        data-testid="kpi-concierge-trigger"
+                        onClick={() => setIsConciergeOpen(true)}
+                        className="gap-2 shrink-0 bg-purple-600 hover:bg-purple-700 text-white rounded-xl"
+                    >
+                        <Sparkles className="h-4 w-4" />
+                        KPI Agent
+                    </Button>
+                </div>
                 {/* KPI Row */}
                 <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
                     <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={<Activity className="h-4 w-4" />} />
@@ -70,6 +86,11 @@ export default function CommandCenterPage() {
                     </AnimatedSection>
                 </div>
             </div>
+            
+            <AgenticKPIConciergeModal 
+                isOpen={isConciergeOpen} 
+                onClose={() => setIsConciergeOpen(false)} 
+            />
         </PersonaGuard>
     )
 }

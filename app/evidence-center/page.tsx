@@ -20,9 +20,9 @@ import { GovernanceCenter } from "@/components/domain/evidence-center/governance
 
 // Refactored Components
 import { EvidenceSidebar, TabId } from "@/components/domain/evidence-center/evidence-sidebar"
-import { EvidenceChat } from "@/components/domain/evidence-center/evidence-chat"
 import { StudyCanvas } from "@/components/domain/evidence-center/study-canvas"
 import { DataSandbox } from "@/components/domain/evidence-center/data-sandbox"
+import { EvidenceToolkit } from "@/components/domain/evidence-center/evidence-toolkit"
 
 // Refactored Hooks & Libs
 import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
@@ -40,27 +40,15 @@ export default function EvidenceCenterPage() {
         config,
         isFocusModalOpen,
         setIsFocusModalOpen,
-        handleStakeholderSelect,
-        chat
+        handleStakeholderSelect
     } = useEvidenceFocus()
 
-    const {
-        isExecuting,
-        queryResult,
-        queryError,
-        isLogicTerminalOpen,
-        setIsLogicTerminalOpen,
-        activeLogicBundle,
-        setActiveLogicBundle,
-        csrDraft,
-        setCsrDraft,
-        runSyntheaQuery
-    } = useEvidenceAnalytics()
+    const activeAnalytics = useEvidenceAnalytics()
  
     const searchParams = useSearchParams()
     const launchMode = searchParams.get('launch') === 'true'
 
-    const [activeTab, setActiveTab] = useState<TabId>("canvas")
+    const [activeTab, setActiveTab] = useState<TabId>("desk")
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
     const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
 
@@ -73,20 +61,37 @@ export default function EvidenceCenterPage() {
         }
     }, [launchMode])
 
-    // Extract pre-population data
-    const prePopulatedPico = {
-        population: searchParams.get('population'),
-        intervention: searchParams.get('intervention'),
-        comparator: searchParams.get('comparator'),
-        outcome: searchParams.get('outcome'),
-        source: searchParams.get('source'),
-    }
+    // Centralize PICO state
+    const [pico, setPico] = useState({
+        population: searchParams.get('population') || 'Adult population with target condition',
+        intervention: searchParams.get('intervention') || 'Experimental Drug/Therapy',
+        comparator: searchParams.get('comparator') || 'Standard of Care',
+        outcome: searchParams.get('outcome') || 'Primary Endpoint (e.g., Overall Survival)',
+        source: searchParams.get('source') || null,
+    })
+
+    useEffect(() => {
+        const p = searchParams.get('population')
+        const i = searchParams.get('intervention')
+        const c = searchParams.get('comparator')
+        const o = searchParams.get('outcome')
+        if (p || i || c || o) {
+            setPico(prev => ({
+                ...prev,
+                population: p || prev.population,
+                intervention: i || prev.intervention,
+                comparator: c || prev.comparator,
+                outcome: o || prev.outcome,
+                source: searchParams.get('source') || prev.source
+            }))
+        }
+    }, [searchParams])
 
     // Performance: Statistical analysis
     const statsResult = calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21])
 
     const handleReconcile = async () => {
-        setIsLogicTerminalOpen(true)
+        activeAnalytics.setIsLogicTerminalOpen(true)
         try {
             const res = await fetch('/api/evidence/analytics/logic', {
                 method: 'POST',
@@ -99,7 +104,7 @@ export default function EvidenceCenterPage() {
             })
             const data = await res.json()
             if (data.primary) {
-                setActiveLogicBundle(data)
+                activeAnalytics.setActiveLogicBundle(data)
             }
         } catch (error) {
             console.error("Failed to generate analytic logic", error)
@@ -108,7 +113,7 @@ export default function EvidenceCenterPage() {
 
 
     return (
-        <div data-testid="evidence-center-root" className="flex flex-col h-screen overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
+        <div data-testid="evidence-center-root" className="flex flex-row h-screen overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
                 <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background p-0 overflow-hidden shadow-2xl flex flex-col">
                     <DialogTitle className="sr-only">Select Research Objective</DialogTitle>
@@ -121,46 +126,6 @@ export default function EvidenceCenterPage() {
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={activeWorkflowElement !== null} onOpenChange={(open) => !open && setActiveWorkflowElement(null)}>
-                <DialogContent className="w-[96vw] max-w-6xl h-[85vh] max-h-[800px] border-border bg-background p-0 overflow-hidden shadow-2xl !flex !flex-col !gap-0 outline-none">
-                    <DialogTitle className="sr-only">Study Design Workflow</DialogTitle>
-                    <DialogDescription className="sr-only">Multi-step PICO study design.</DialogDescription>
-                    {activeWorkflowElement && (
-                        <PopulationStudyWorkflow
-                            stakeholderMode={stakeholderMode}
-                            element={activeWorkflowElement}
-                            onClose={(savedStudyId) => {
-                                setActiveWorkflowElement(null)
-                                if (savedStudyId) {
-                                    router.push(`/evidence-center/studies?highlight=${encodeURIComponent(savedStudyId)}`)
-                                }
-                            }}
-                        />
-                    )}
-                </DialogContent>
-            </Dialog>
-
-            <Dialog open={isLogicTerminalOpen} onOpenChange={(open) => !open && setIsLogicTerminalOpen(false)}>
-                <DialogContent className="w-[98vw] max-w-[1400px] h-[90vh] border-border bg-background p-0 overflow-hidden rounded-[2rem] shadow-2xl">
-                    <DialogTitle className="sr-only">Logic Terminal</DialogTitle>
-                    <DialogDescription className="sr-only">Reconcile primary R logic against Python validation.</DialogDescription>
-                    {activeLogicBundle && (
-                        <LogicTerminal
-                            studyId={activeLogicBundle.studyId}
-                            studyName="Comparative Effectiveness: Daratumumab vs SoC"
-                            primaryScript={activeLogicBundle.primary}
-                            validationScript={activeLogicBundle.validation}
-                            discrepancies={activeLogicBundle.discrepancies}
-                            onExecute={() => {
-                                setIsLogicTerminalOpen(false)
-                                setActiveTab("causal")
-                            }}
-                            onCancel={() => setIsLogicTerminalOpen(false)}
-                        />
-                    )}
-                </DialogContent>
-            </Dialog>
-
             <EvidenceSidebar
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
@@ -168,17 +133,29 @@ export default function EvidenceCenterPage() {
                 onSwitchFocus={() => setIsFocusModalOpen(true)}
             />
 
-            <div className="flex-1 flex flex-col relative bg-background">
+
+            <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-slate-950/20">
                 <main className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
                     <div className="max-w-full mx-auto h-full space-y-6">
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
                                 <StudyCanvas
+                                    key="canvas"
                                     stakeholderMode={stakeholderMode}
                                     config={config}
+                                    activeWorkflowElement={activeWorkflowElement}
                                     setActiveWorkflowElement={setActiveWorkflowElement}
-                                    prePopulatedPico={prePopulatedPico}
-                                    setActiveTab={setActiveTab}
+                                    setActiveTab={(tab: string) => setActiveTab(tab as TabId)}
+                                    pico={pico}
+                                    setPico={setPico}
+                                    onTranslate={() => activeAnalytics.translatePicoToSql(pico)}
+                                    isLogicTerminalOpen={activeAnalytics.isLogicTerminalOpen}
+                                    onCloseLogicTerminal={() => activeAnalytics.setIsLogicTerminalOpen(false)}
+                                    logicBundle={activeAnalytics.activeLogicBundle}
+                                    onLogicTerminalOpen={(el) => {
+                                        setActiveWorkflowElement(el)
+                                        activeAnalytics.setIsLogicTerminalOpen(true)
+                                    }}
                                 />
                             )}
 
@@ -187,51 +164,23 @@ export default function EvidenceCenterPage() {
                                     key="sandbox"
                                     selectedDataset={selectedDataset}
                                     setSelectedDataset={setSelectedDataset}
-                                    runSyntheaQuery={runSyntheaQuery}
-                                    isExecuting={isExecuting}
-                                    queryResult={queryResult}
-                                    queryError={queryError}
+                                    runSyntheaQuery={activeAnalytics.runSyntheaQuery}
+                                    isExecuting={activeAnalytics.isExecuting}
+                                    queryResult={activeAnalytics.queryResult}
+                                    queryError={activeAnalytics.queryError}
                                     statsResult={statsResult}
                                     onReconcile={handleReconcile}
                                     stakeholderMode={stakeholderMode}
                                     config={config}
+                                    pico={pico}
+                                    generatedSql={activeAnalytics.generatedSql}
+                                    setQuery={activeAnalytics.setGeneratedSql}
+                                    onTranslate={() => activeAnalytics.translatePicoToSql(pico)}
                                 />
                             )}
 
-                            {activeTab === "templates" && (
-                                <motion.div
-                                    key="templates"
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    className="space-y-6"
-                                >
-                                    <section className="space-y-6">
-                                        <PageHeader
-                                            title="Study"
-                                            secondaryTitle="Templates"
-                                            description="Standardized protocol templates and statistical analysis plan frameworks aligned with global regulatory standards."
-                                            badge={config.objectiveTitle}
-                                            badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
-                                            icon={BookOpen}
-                                            className="pb-0"
-                                            size="compact"
-                                        />
-                                        <div className="flex items-center justify-between pt-4">
-                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 italic">Statistical Analysis Plans (SAP)</h3>
-                                        </div>
-                                        <TemplateGallery type="sap" onSelect={(id) => console.log("Selected SAP:", id)} />
-                                    </section>
-                                    <section className="space-y-6">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 italic">Publication Output Templates</h2>
-                                        </div>
-                                        <TemplateGallery type="publication" onSelect={(id) => console.log("Selected Pub:", id)} />
-                                    </section>
-                                </motion.div>
-                            )}
-
-                            {activeTab === "gaps" && (
-                                <motion.div key="gaps" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
+                            {activeTab === "desk" && (
+                                <motion.div key="desk" initial={{ opacity: 0, scale: 0.98, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98, y: -10 }}>
                                     <GapHub stakeholderMode={stakeholderMode} config={config} />
                                 </motion.div>
                             )}
@@ -252,7 +201,7 @@ export default function EvidenceCenterPage() {
                                                 })
                                                 const draft = await res.json()
                                                 if (draft.sections) {
-                                                    setCsrDraft(draft)
+                                                    activeAnalytics.setCsrDraft(draft)
                                                     setActiveTab("reporting")
                                                 }
                                             } catch (error) {
@@ -279,7 +228,7 @@ export default function EvidenceCenterPage() {
                                 <motion.div key="reporting" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
                                     <div className="h-[calc(100vh-140px)]">
                                         <ReportingHub
-                                            report={csrDraft || { 
+                                            report={activeAnalytics.csrDraft || { 
                                                 studyId: "EVD-001", 
                                                 studyTitle: "Daratumumab Study", 
                                                 abstract: "Pending analytical completion...",
@@ -297,13 +246,6 @@ export default function EvidenceCenterPage() {
                     </div>
                 </main>
             </div>
-
-            <EvidenceChat
-                history={chat.history}
-                input={chat.input}
-                setInput={chat.setInput}
-                onSend={() => chat.send(chat.input)}
-            />
         </div>
     )
 }

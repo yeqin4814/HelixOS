@@ -7,18 +7,18 @@ import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { AlertCircle, Clock, Database, FileWarning, ArrowRight, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useToast } from "@/components/ui/toast"
+import { useActivityStore } from "@/lib/stores/activity-store"
 
 import { MOCK_INCIDENTS } from "@/lib/data/mock-quality-data"
 import { Incident } from "@/lib/types/quality"
 import { AutoRemediateModal } from "./auto-remediate-modal"
 
 export function RecentIncidents() {
-    const { showToast } = useToast()
+    const { addActivity } = useActivityStore()
     const [remediating, setRemediating] = useState<Incident | null>(null)
     const handleInvestigate = (id: string) => {
         console.log(`Investigating incident ${id}`)
-        showToast({ title: "Incident Investigation", description: `Opening incident timeline and details for ${id}.`, type: "info" })
+        addActivity({ title: "Incident Investigation", description: `Opening incident timeline and details for ${id}.`, type: "info" })
     }
 
     return (
@@ -34,7 +34,7 @@ export function RecentIncidents() {
                             Real-time alerts from data observability monitors
                         </p>
                     </div>
-                    <Button variant="ghost" size="sm" className="text-xs h-8" onClick={() => showToast({ title: "View All Incidents", description: "Navigating to incident log...", type: "info" })}>
+                    <Button variant="ghost" size="sm" className="text-xs h-8" onClick={() => addActivity({ title: "View All Incidents", description: "Navigating to incident log...", type: "info" })}>
                         View All
                     </Button>
                 </div>

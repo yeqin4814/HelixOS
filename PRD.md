@@ -46,7 +46,7 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Agent Oversight**: Real-time status and cost monitoring for all platform agents and their sub-agents.
 - **Mission Queue**: Transparent visibility into automated background governance tasks.
 - **Agent Orchestration**: Coordination layer managing agent dependencies and task routing using the **Qwen-Agent Framework** for robust instruction following and long-context reasoning.
-- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`qwen3.5:27b`, `qwen3.5:9b`).
+- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`nemotron-cascade-2`, `qwen3.5:9b`).
 
 #### Hierarchical Multi-Agent Architecture
 Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.

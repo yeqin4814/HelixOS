@@ -5,7 +5,7 @@ import { ModelCard, AIModel } from "@/components/domain/model-card"
 import { FacetedFilter } from "@/components/domain/faceted-filter"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Search, Plus, BrainCircuit, LayoutDashboard, Sparkles, Loader2 } from "lucide-react"
+import { Search, Plus, BrainCircuit, LayoutDashboard, Sparkles, Loader2, Activity } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
 import { verifyModelComplianceAction } from "@/lib/actions/model-actions"
 import { ComplianceAuditResult } from "@/lib/agents/model-auditor"
@@ -27,7 +27,7 @@ import {
     DialogDescription,
 } from "@/components/ui/dialog"
 import { ObjectiveSelector } from "@/components/domain/ai/objective-selector"
-import { ModelSearchOverlay } from "./components/model-search-overlay"
+import { RegistrySearchBox } from "./components/search-box"
 
 export default function AIRegistryPage() {
     const { isAdmin } = useAuth()
@@ -41,7 +41,6 @@ export default function AIRegistryPage() {
     const [selectedModel, setSelectedModel] = React.useState<AIModel | null>(null)
     const [isConciergeOpen, setIsConciergeOpen] = React.useState(false)
     const [highlightedModelIds, setHighlightedModelIds] = React.useState<string[]>([])
-    const [tempQuery, setTempQuery] = React.useState("")
 
     const {
         models,
@@ -75,7 +74,6 @@ export default function AIRegistryPage() {
 
     const handleModelSelect = (model: any) => {
         setSearchQuery(model.name)
-        setTempQuery("")
     }
 
     const handleVerifyCompliance = async (model: AIModel) => {
@@ -153,20 +151,7 @@ export default function AIRegistryPage() {
                 ) : (
                     <div className="flex h-full gap-6">
                         <aside className="w-64 space-y-6 shrink-0 mt-12">
-                            <div className="relative group z-40">
-                                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                                <Input
-                                    placeholder="Search enterprise models…"
-                                    className="pl-9 h-10 rounded-xl border-border/50 focus:border-primary/50 bg-background/50"
-                                    value={tempQuery}
-                                    onChange={(e) => setTempQuery(e.target.value)}
-                                />
-                                <ModelSearchOverlay 
-                                    query={tempQuery} 
-                                    onClose={() => setTempQuery("")}
-                                    onSelect={handleModelSelect}
-                                />
-                            </div>
+                            <RegistrySearchBox onSelect={handleModelSelect} />
                             <FacetedFilter
                                 title="Data Standards"
                                 options={[
@@ -271,12 +256,14 @@ export default function AIRegistryPage() {
 
                                 <aside className="hidden lg:block w-80 space-y-6 shrink-0 sticky top-4 self-start">
                                     <div className="relative">
-                                        <ModelDetailView
-                                            model={selectedModel}
-                                            isVerifying={verifyingId === selectedModel?.id}
-                                            onVerifyCompliance={() => selectedModel && handleVerifyCompliance(selectedModel)}
-                                            compact={true}
-                                        />
+                                        {selectedModel && (
+                                            <ModelDetailView
+                                                model={selectedModel}
+                                                isVerifying={verifyingId === selectedModel.id}
+                                                onVerifyCompliance={() => handleVerifyCompliance(selectedModel)}
+                                                compact={true}
+                                            />
+                                        )}
                                     </div>
 
                                     {selectedModel && (

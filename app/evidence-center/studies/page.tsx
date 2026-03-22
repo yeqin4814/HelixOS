@@ -17,7 +17,7 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { useToast } from "@/components/ui/toast"
+import { useActivityStore } from "@/lib/stores/activity-store"
 import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
 import {
     Table,
@@ -122,7 +122,7 @@ function StudyRow({
     onOpen?: (study: Study) => void
 }) {
     const { icon: StatusIcon, color, bg } = statusConfig[study.status]
-    const { showToast } = useToast()
+    const { addActivity } = useActivityStore()
     const canOpen = study.source === "workflow" && Boolean(onOpen)
     const openStudy = () => onOpen?.(study)
 
@@ -194,7 +194,7 @@ function StudyRow({
                     className="h-8 w-8 opacity-100 sm:opacity-70 sm:group-hover:opacity-100 transition-opacity"
                     onClick={(event) => {
                         event.stopPropagation()
-                        showToast({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" })
+                        addActivity({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" })
                     }}
                 >
                     <MoreHorizontal className="h-4 w-4" />

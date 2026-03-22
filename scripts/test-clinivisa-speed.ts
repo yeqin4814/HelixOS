@@ -4,7 +4,7 @@ async function testClinivisa() {
     console.log('--- Clinivisa Performance & Output Report ---');
     const url = 'https://clinivisa.com/v1/chat/completions';
     const payload = {
-        model: 'qwen3.5:27b',
+        model: 'nemotron-cascade-2',
         messages: [{ role: 'user', content: 'What is the current state of clinical trial diversity in 2024?' }],
         stream: false
     };
