@@ -53,7 +53,7 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-[450px] bg-card border-l border-border shadow-2xl z-50 flex flex-col"
+                        className="fixed right-0 top-0 bottom-0 w-[450px] bg-card border-l border-border shadow-2xl z-50 flex flex-col overflow-hidden"
                     >
                         {/* Header */}
                         <div className="p-6 border-b border-border bg-muted/20">
@@ -111,8 +111,11 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                             />
                         </div>
 
-                        {/* Content */}
-                        <div className="flex-1 overflow-y-auto px-6 pb-6 custom-scrollbar">
+                        {/* Content Area - Scrollable for non-activity tabs */}
+                        <div className={cn(
+                            "flex-1 px-6 pb-6 custom-scrollbar",
+                            activeTab !== "activity" ? "overflow-y-auto" : "overflow-hidden"
+                        )}>
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={activeTab}
@@ -120,7 +123,7 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -5 }}
                                     transition={{ duration: 0.2 }}
-                                    className="h-full space-y-6"
+                                    className={cn("space-y-6", activeTab === "activity" && "h-full flex flex-col")}
                                 >
                                     {activeTab === "templates" && (
                                         <div className="space-y-4">

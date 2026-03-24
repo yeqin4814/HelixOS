@@ -87,7 +87,7 @@ export function TemplateGallery({ type, onSelect }: TemplateGalleryProps) {
     const templates = type === "sap" ? SAP_TEMPLATES : PUBLICATION_TEMPLATES;
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4">
             {templates.map((template) => (
                 <div
                     key={template.id}
