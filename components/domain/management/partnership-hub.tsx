@@ -85,11 +85,6 @@ export function PartnershipHub() {
 
     return (
         <div className="space-y-8 pb-12 animate-in fade-in duration-700 tabular-nums overflow-hidden max-w-[1600px] mx-auto">
-            {/* Header Layer */}
-            <h2 className="text-4xl font-black tracking-tighter text-foreground flex items-center gap-4 mb-4">
-                Data Partnership Hub
-            </h2>
-
             {/* Executive Summary Layer */}
             <PartnershipSummaryCards 
                 vendors={vendors} 

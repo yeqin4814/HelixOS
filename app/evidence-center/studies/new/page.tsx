@@ -22,7 +22,8 @@ import { getSavedWorkflowStudyById, WorkflowElement } from "@/lib/evidence-cente
 
 // Wizard Steps Mapping
 const STEPS: WizardStep[] = [
-    { id: "design", label: "Study Design", icon: FileText, sub: "RWE & Protocol" },
+    { id: "hypothesis", label: "Hypothesis Lab", icon: FileText, sub: "Refine & Synthesize" },
+    { id: "simulation", label: "In Silico", icon: FileText, sub: "Validation & Power" },
     { id: "analytics", label: "Analytics", icon: LayoutDashboard, sub: "Causal Methods" },
     { id: "data", label: "Data Layer", icon: Database, sub: "Synthetic Twins" },
     { id: "governance", label: "Study Protocol", icon: ShieldCheck, sub: "Clean Room" },
@@ -48,6 +49,7 @@ export default function NewStudyPage() {
     const [selectedMethod, setSelectedMethod] = useState<"iptw" | "msm" | "gformula">("iptw")
     const [analyticsStatus, setAnalyticsStatus] = useState<"idle" | "generating" | "reconciling" | "completed">("idle")
     const [analyticsData, setAnalyticsData] = useState<AnalyticsData | null>(null)
+    const [capturedPico, setCapturedPico] = useState<any>(null)
 
     const handleGenerateAnalytics = async () => {
         setAnalyticsStatus("generating")
@@ -207,59 +209,28 @@ export default function NewStudyPage() {
                 <main className="flex-1 overflow-y-auto bg-muted/30/30">
                     <div className="max-w-5xl mx-auto p-12">
                         {currentStep === 0 && (
-                            showScenario ? (
-                                <ScenarioContent onBack={() => setShowScenario(false)} />
-                            ) : (
-                                <div className="space-y-6">
-                                    <section className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5">
-                                        <div className="flex items-start justify-between gap-4">
-                                            <div>
-                                                <h2 className="text-sm font-black uppercase tracking-wider text-indigo-700">Study Design Focus</h2>
-                                                <p className="text-xs text-muted-foreground mt-1">Select PICO type to anchor this study design step.</p>
-                                                {loadedStudyId && (
-                                                    <p data-testid="loaded-study-banner" className="mt-2 text-[11px] font-semibold text-indigo-700">
-                                                        Loaded from saved draft: {loadedStudyId} {loadedTemplateName ? `• Template: ${loadedTemplateName}` : ""}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </div>
-                                        <div className="mt-4 flex flex-wrap gap-2">
-                                            {picoTypeOptions.map((option) => (
-                                                <button
-                                                    key={option.id}
-                                                    type="button"
-                                                    data-testid={`new-study-pico-${option.id}`}
-                                                    onClick={() => setSelectedPicoType(option.id)}
-                                                    className={cn(
-                                                        "rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
-                                                        selectedPicoType === option.id
-                                                            ? "border-indigo-400 bg-indigo-100 text-indigo-700"
-                                                            : "border-border bg-card text-muted-foreground hover:border-indigo-300"
-                                                    )}
-                                                >
-                                                    {option.label}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </section>
-
-                                    <StudyDesignContent
-                                        onGenerate={handleGenerateScenario}
-                                        studyName={studyName}
-                                        setStudyName={(val) => {
-                                            setStudyName(val)
-                                            if (val.trim()) setNameError(false)
+                            <div className="space-y-8">
+                                <section>
+                                    <h2 className="text-[11px] font-black uppercase tracking-widest text-indigo-500 mb-4 flex items-center gap-2">
+                                        <Sparkles className="h-3 w-3" /> Agentic Onboarding
+                                    </h2>
+                                    <HypothesisLab 
+                                        onComplete={(pico) => {
+                                            console.log("Hypothesis Captured:", pico)
+                                            setCapturedPico(pico)
                                         }}
-                                        studyDescription={studyDescription}
-                                        setStudyDescription={setStudyDescription}
-                                        nameError={nameError}
-                                        isGenerating={isGenerating}
-                                        selectedPicoType={selectedPicoType}
                                     />
-                                </div>
-                            )
+                                </section>
+                            </div>
                         )}
                         {currentStep === 1 && (
+                            <div className="space-y-8">
+                                <InSilicoWorkbench 
+                                    pico={capturedPico}
+                                />
+                            </div>
+                        )}
+                        {currentStep === 2 && (
                             <AnalyticsExecutionLayer
                                 status={analyticsStatus}
                                 selectedMethod={selectedMethod}
@@ -269,10 +240,10 @@ export default function NewStudyPage() {
                                 onReconcile={handleReconcile}
                             />
                         )}
-                        {currentStep === 2 && <DataLayerContent />}
-                        {currentStep === 3 && <GovernanceLayerContent />}
-                        {currentStep === 4 && <ReportingLayerContent />}
-                        {currentStep > 4 && (
+                        {currentStep === 3 && <DataLayerContent />}
+                        {currentStep === 4 && <GovernanceLayerContent />}
+                        {currentStep === 5 && <ReportingLayerContent />}
+                        {currentStep > 5 && (
                             <div className="flex flex-col items-center justify-center h-[50vh] text-center space-y-4">
                                 <div className="h-16 w-16 rounded-2xl bg-card border border-border flex items-center justify-center shadow-sm">
                                     <Sparkles className="h-8 w-8 text-muted-foreground/40" />
@@ -295,3 +266,5 @@ import { StudyDesignContent } from "@/components/domain/evidence-center/componen
 import { AnalyticsExecutionLayer } from "@/components/domain/evidence-center/components/analytics-execution-layer"
 import { DataLayerContent } from "@/components/domain/evidence-center/components/data-layer-content"
 import { GovernanceLayerContent, ReportingLayerContent } from "@/components/domain/evidence-center/components/governance-reporting-layer"
+import { HypothesisLab } from "@/components/domain/evidence-center/hypothesis-lab"
+import { InSilicoWorkbench } from "@/components/domain/evidence-center/in-silico-workbench"

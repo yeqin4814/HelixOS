@@ -37,7 +37,7 @@ export interface Study {
     created: string;
 }
 
-export type WizardStepId = "design" | "analytics" | "data" | "governance" | "reporting";
+export type WizardStepId = "hypothesis" | "simulation" | "analytics" | "data" | "governance" | "reporting";
 
 export interface WizardStep {
     id: WizardStepId;

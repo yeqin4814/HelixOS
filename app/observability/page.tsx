@@ -61,12 +61,12 @@ export default function ObservabilityPage() {
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -mr-64 -mt-64 pointer-events-none" />
             
             <PageHeader
-                title="Mission"
-                secondaryTitle="Control"
+                title="Observability"
+                secondaryTitle="Suite"
                 description={viewMode === 'data' 
                     ? "Continuous surveillance of data health, quality thresholds, and automated cleansing orchestration." 
                     : "Real-time monitoring of agent reasoning traces, fleet health, and cross-connector telemetry."}
-                badge="Observability Suite"
+                badge="Data & AI"
                 badgeVariant={viewMode === 'ai' ? 'violet' : 'indigo'}
                 icon={viewMode === 'ai' ? BrainCircuit : ActivitySquare}
                 className="pb-0"
