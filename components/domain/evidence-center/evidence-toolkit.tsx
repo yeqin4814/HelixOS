@@ -53,7 +53,7 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-[450px] bg-card border-l border-border shadow-2xl z-50 flex flex-col overflow-hidden"
+                        className="fixed right-0 top-0 bottom-0 w-[500px] bg-card border-l border-border shadow-2xl z-50 flex flex-col overflow-hidden"
                     >
                         {/* Header */}
                         <div className="p-6 border-b border-border bg-muted/20">
@@ -83,8 +83,8 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                             </div>
                         </div>
 
-                        {/* Navigation Tabs */}
-                        <div className="flex border-b border-border bg-muted/10 p-1 mx-6 my-4 rounded-xl">
+                        {/* Navigation Tabs - Ensuring labels fit in the container */}
+                        <div className="flex border-b border-border bg-muted/10 p-1 mx-4 my-4 rounded-xl gap-1 overflow-x-auto no-scrollbar">
                             <ToolkitTabButton 
                                 active={activeTab === "templates"} 
                                 onClick={() => setActiveTab("templates")}
@@ -194,7 +194,7 @@ function ToolkitTabButton({ active, onClick, icon: Icon, label }: { active: bool
         <button
             onClick={onClick}
             className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-[0.98]",
+                "flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-[10px] font-black uppercase tracking-tight transition-all hover:scale-[1.02] active:scale-[0.98] min-w-0 truncate",
                 active ? "bg-white text-primary shadow-sm ring-1 ring-border/50" : "text-muted-foreground hover:bg-white/50 hover:text-foreground"
             )}
         >
