@@ -17,7 +17,13 @@ These guardrails ensure the Helix OS remains a high-density, accessible, and pre
 - **Cards**: Use `rounded-2xl` for standard cards. Use `glass` utility for dark mode cards.
 - **Buttons**: Prefer the primary button variant for main actions. Use `size="sm"` or `compact` props for high-density triage interfaces.
 
-## 3. Interaction & Accessibility
+## 3. Agentic Patterns
+
+- **Global Agents**: AI agent triggers (e.g., KPI Agent, Assistant) that transcend specific sub-pages must be implemented at the **Layout Level**.
+- **Trigger Location**: Standard trigger position is the top-right of the layout-level navigation/tab bar.
+- **State Persistence**: Use layout-level state management for agent modals to ensure continuity as the user navigates between sub-pages.
+
+## 4. Interaction & Accessibility
 
 - **Loading States**: Use the `animate-beam` for active processing and `Skeleton` components for initial loads.
 - **Focus Rings**: All interactive elements MUST have visible focus rings for keyboard navigation.

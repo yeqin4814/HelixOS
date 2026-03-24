@@ -31,7 +31,7 @@ export default function EASLCenterPage() {
             {/* Main Area */}
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Control Bar */}
-                <div className="flex justify-between items-center mb-6 px-1">
+                <div className="flex flex-wrap gap-4 justify-between items-center mb-6 px-1">
                     <div className="flex bg-muted/50 p-1 rounded-xl border border-border/50 shadow-sm backdrop-blur-md overflow-x-auto no-scrollbar max-w-full">
                         {TABS.map(tab => {
                             const Icon = tab.icon;
@@ -39,12 +39,12 @@ export default function EASLCenterPage() {
                                 <button
                                     key={tab.id}
                                     onClick={() => setView(tab.id)}
-                                    className={`flex items-center gap-2 px-5 py-2 text-[10px] font-bold uppercase tracking-widest rounded-lg transition-all flex-shrink-0 ${view === tab.id
+                                    className={`flex items-center gap-2 px-4 py-2 text-[10px] font-bold uppercase tracking-tight rounded-lg transition-all flex-shrink-0 ${view === tab.id
                                         ? "bg-background text-primary shadow-md scale-105 border border-border"
                                         : "text-muted-foreground hover:text-foreground"
                                         }`}
                                 >
-                                    <Icon className="h-4 w-4" />
+                                    <Icon className="h-3.5 w-3.5" />
                                     {tab.label}
                                 </button>
                             );

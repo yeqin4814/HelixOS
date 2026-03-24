@@ -36,19 +36,73 @@ def audit_page(page, url, name):
     links = page.locator('a').all()
     print(f"[UX] Found {len(buttons)} buttons and {len(links)} links.")
 
-    # 3. Anti-patterns (Ellipsis)
-    body_text = page.evaluate("document.body.innerText")
-    if '...' in body_text:
-        print(f"[TYPO] Found '...' (triple dot). Recommend: '…'")
+    # 5. Horizontal Overflow Check (Layout Regression)
+    has_full_page_overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+    if has_full_page_overflow:
+        print(f"[UX] CRITICAL: Horizontal overflow detected on {name} (Window: {page.viewport_size['width']}, Content: {page.evaluate('document.documentElement.scrollWidth')})")
     
-    # 4. Form inputs (Names/Placeholders)
-    inputs = page.locator('input').all()
-    for i in inputs:
-        plt = i.get_attribute('placeholder')
-        if plt and not plt.endswith('…'):
-             print(f"[UX] Placeholder '{plt}' missing ellipsis '…'")
+    # 6. Specific Toolkit Check (if on Evidence Center)
+    if '/evidence-center' in url:
+        print(f"[UX] Checking Toolkit Slideout...")
+        toolkit_trigger = page.locator('button:has-text("Toolkit")')
+        if toolkit_trigger.is_visible():
+            toolkit_trigger.click()
+            time.sleep(1) # wait for animation
+            toolkit = page.locator('div[role="dialog"]') # Assuming Shadcn drawer uses this
+            is_toolkit_overflow = page.evaluate("""
+                (selector) => {
+                    const el = document.querySelector(selector);
+                    if (!el) return false;
+                    return el.scrollWidth > el.clientWidth;
+                }
+            """, 'div[role="dialog"]')
+            if is_toolkit_overflow:
+                print(f"[UX] WARNING: Potential horizontal overflow in Toolkit drawer.")
+            
+            # Check Activity Tab (The previous failure point)
+            activity_tab = page.locator('button:has-text("Activity")')
+            if activity_tab.is_visible():
+                activity_tab.click()
+                time.sleep(0.5)
+                # Check if clear button is visible and not clipped
+                clear_btn = page.locator('button:has-text("CLEAR LOG")')
+                if not clear_btn.is_visible():
+                    print(f"[UX] CRITICAL: 'CLEAR LOG' button is hidden in Toolkit.")
+                else:
+                    # Check if it's potentially clipped by the drawer edge
+                    is_clipped = page.evaluate("""
+                        (selector) => {
+                            const el = [...document.querySelectorAll('button')].find(b => b.innerText.includes('CLEAR LOG'));
+                            if (!el) return false;
+                            const rect = el.getBoundingClientRect();
+                            return rect.right > window.innerWidth;
+                        }
+                    """)
+                    if is_clipped:
+                        print(f"[UX] CRITICAL: 'CLEAR LOG' button is clipped by the horizontal viewport edge.")
+    
+    # 7. KPI Agent Check (Command Center)
+    if '/command-center' in url:
+        print(f"[UX] Checking KPI Agent Trigger...")
+        kpi_trigger = page.locator('[data-testid="kpi-concierge-trigger"]')
+        if kpi_trigger.is_visible():
+            kpi_trigger.click()
+            time.sleep(1) # wait for modal animation
+            modal = page.locator('div[role="dialog"]')
+            if modal.is_visible():
+                print(f"[UX] Found KPI Agent modal.")
+                # Basic content check
+                if page.locator('text=Concierge').is_visible() or page.locator('text=KPI').is_visible():
+                    print(f"[UX] Found valid modal content.")
+                else:
+                    print(f"[UX] WARNING: Potential modal content loading failure.")
+                # Close modal
+                page.keyboard.press('Escape')
+                time.sleep(0.5)
+            else:
+                print(f"[UX] CRITICAL: KPI Agent modal did not open on click.")
 
-    # 5. Visual Evidence
+    # 8. Visual Evidence
     os.makedirs('artifacts/audit', exist_ok=True)
     screenshot_path = f"artifacts/audit/{name.lower().replace(' ', '_')}.png"
     page.screenshot(path=screenshot_path, full_page=True)

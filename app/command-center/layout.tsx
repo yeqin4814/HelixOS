@@ -14,12 +14,15 @@ import {
     Bot,
     GitBranch,
     Info,
-    BrainCircuit
+    BrainCircuit,
+    Sparkles
 } from "lucide-react"
 
 import { PersonaGuard } from "@/components/shell/persona-guard"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { PageHeader } from "@/components/ui/page-header"
+import { Button } from "@/components/ui/button"
+import { AgenticKPIConciergeModal } from "@/components/domain/command-center/agentic-kpi-concierge"
 
 export default function CommandCenterLayout({
     children,
@@ -28,6 +31,7 @@ export default function CommandCenterLayout({
 }) {
     const pathname = usePathname()
     const { requests, issues } = useMarketplace()
+    const [isConciergeOpen, setIsConciergeOpen] = useState(false)
 
     const pendingRequests = requests.filter(r => r.status === "PENDING" || r.status === "ESCALATED").length
     const openIssues = issues.filter(i => i.status !== "Resolved").length
@@ -99,6 +103,16 @@ export default function CommandCenterLayout({
                                 )
                             })}
                         </div>
+
+                        {/* KPI Agent — accessible from all Command Center tabs */}
+                        <Button
+                            data-testid="kpi-concierge-trigger"
+                            onClick={() => setIsConciergeOpen(true)}
+                            className="gap-2 shrink-0 bg-purple-600 hover:bg-purple-700 text-white rounded-xl shadow-lg shadow-purple-600/20 text-xs font-bold uppercase tracking-wider"
+                        >
+                            <Sparkles className="h-4 w-4" />
+                            KPI Agent
+                        </Button>
                     </div>
                 </div>
 
@@ -106,6 +120,11 @@ export default function CommandCenterLayout({
                     {children}
                 </div>
             </div>
+
+            <AgenticKPIConciergeModal
+                isOpen={isConciergeOpen}
+                onClose={() => setIsConciergeOpen(false)}
+            />
         </PersonaGuard>
     )
 }

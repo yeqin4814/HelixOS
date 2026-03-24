@@ -11,15 +11,15 @@ import { RecentIncidents } from "@/components/domain/quality/recent-incidents"
 
 export default function QualitySubPage() {
     return (
-        <div className="flex flex-col gap-8 animate-in fade-in duration-700 tabular-nums">
+        <div className="flex flex-col gap-8 animate-in fade-in duration-700 tabular-nums min-w-0">
             {/* Top Level KPIs */}
             <QualityKPIHeader />
 
-            <div className="flex flex-col xl:flex-row gap-8">
+            <div className="flex flex-col xl:flex-row gap-8 min-w-0">
                 {/* Main Operations Area */}
-                <div className="flex-1 flex flex-col gap-8">
+                <div className="flex-1 flex flex-col gap-8 min-w-0">
                     {/* Visual Insights Grid */}
-                    <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3 min-w-0 overflow-hidden">
                         <TrustIndexHeatmap />
                         <QualityRemediationFeed />
                         <RecentIncidents />

@@ -23,7 +23,9 @@ export const MOCK_MODELS: AIModel[] = [
         },
         objective: "Minimize trial enrollment duration by 30%",
         applications: ["Trial Planner Dashboard", "Recruitment Concierge"],
-        datasets: ["Global Oncology EHR", "LabCorp Rare Disease Feed"]
+        datasets: ["Global Oncology EHR", "LabCorp Rare Disease Feed"],
+        trustScore: 98.4,
+        trustStatement: "Model exhibits exceptional precision in biomarker matching with zero detected demographic bias in clinical recruitment simulations."
     },
     {
         id: "AI-002",
@@ -45,7 +47,9 @@ export const MOCK_MODELS: AIModel[] = [
         },
         objective: "Identify AE signals 2 weeks faster than traditional pharmacovigilance",
         applications: ["PV Signal Management Hub", "Sentinel Monitoring"],
-        datasets: ["FDA FAERS", "Social Listening Stream"]
+        datasets: ["FDA FAERS", "Social Listening Stream"],
+        trustScore: 94.2,
+        trustStatement: "Real-time monitoring confirms signal sensitivity remains within safety margins, though drift in social media semantics requires quarterly recalibration."
     },
     {
         id: "AI-003",
@@ -57,7 +61,9 @@ export const MOCK_MODELS: AIModel[] = [
         driftScore: 3.2,
         complianceStatus: "Review Needed",
         trainingData: "ChEMBL v33, PDB structures",
-        standards: ["CDISC"]
+        standards: ["CDISC"],
+        trustScore: 88.5,
+        trustStatement: "Lead optimization accuracy is trending upwards, but high variance in obscure protein fold predictions warrants human-in-the-loop review for orphan drug candidates."
     },
     {
         id: "AI-004",
@@ -68,7 +74,9 @@ export const MOCK_MODELS: AIModel[] = [
         status: "Staging",
         driftScore: 0.8,
         complianceStatus: "Compliant",
-        trainingData: "ERP Histories, Freight Logs"
+        trainingData: "ERP Histories, Freight Logs",
+        trustScore: 99.1,
+        trustStatement: "Supply chain resilience is maximized; no critical routing failures or logistics bottlenecks detected in recent stress-testing cycles."
     },
     {
         id: "AI-005",
@@ -159,7 +167,9 @@ export const MOCK_MODELS: AIModel[] = [
         },
         objective: "Achieve atomic-level accuracy for protein-ligand interactions",
         applications: ["Drug Design Studio", "Target Discovery API"],
-        datasets: ["Protein Data Bank (PDB)", "UniProtKB"]
+        datasets: ["Protein Data Bank (PDB)", "UniProtKB"],
+        trustScore: 99.8,
+        trustStatement: "Predictions maintain near-experimental resolution; the system continues to lead globally in automated structure-guided lead discovery benchmarks."
     },
     {
         id: "AI-012",

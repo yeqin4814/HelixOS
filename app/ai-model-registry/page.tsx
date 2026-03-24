@@ -25,6 +25,7 @@ import {
     DialogTitle,
     DialogDescription,
 } from "@/components/ui/dialog"
+import { Badge } from "@/components/ui/badge"
 
 
 import { ObjectiveSelector } from "@/components/domain/ai/objective-selector"
@@ -254,49 +255,62 @@ export default function AIRegistryPage() {
                                             <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters or search query.</p>
                                         </div>
                                     )}
-                                </div>
-
-                                {/* Registry Preview Profile (Static Preview for Loop Compatibility) */}
+                                </div>                                {/* Registry Preview Profile (Static Preview for Loop Compatibility) */}
                                 {!showObservability && !isDetailOpen && (
-                                    <div className="hidden lg:block w-[400px] shrink-0 space-y-6 animate-in fade-in slide-in-from-right-4 duration-700">
-                                        <div className="sticky top-24 space-y-6">
-                                            <div className="p-6 rounded-3xl border border-border bg-card shadow-lg space-y-6">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
-                                                        <Activity className="h-5 w-5" />
+                                    <div className="hidden lg:block w-[400px] shrink-0 space-y-6 animate-in fade-in slide-in-from-right-4 duration-700 self-start sticky top-6">
+                                        <div className="p-6 rounded-3xl border border-border bg-card shadow-lg space-y-6">
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+                                                    <Activity className="h-5 w-5" />
+                                                </div>
+                                                <div>
+                                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-0.5">Automated Oversight</h4>
+                                                    <p className="text-xs font-bold text-foreground">Real-time Performance Analysis</p>
+                                                </div>
+                                            </div>
+
+                                            {selectedModel ? (
+                                                <div className="space-y-6">
+                                                    <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
+                                                        <div className="flex items-center justify-between mb-4">
+                                                            <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Trust Score</h4>
+                                                            <Badge variant="outline" className="h-5 px-1.5 bg-primary/5 text-primary border-primary/20">
+                                                                <span className="text-[10px] font-black">{selectedModel.trustScore?.toFixed(1) || "95.0"}%</span>
+                                                            </Badge>
+                                                        </div>
+                                                        <div className="space-y-3">
+                                                            <Progress 
+                                                                value={selectedModel.trustScore || 95} 
+                                                                className="h-1.5 bg-primary/10" 
+                                                            />
+                                                            <div className="flex justify-between text-[8px] font-bold uppercase tracking-tighter text-muted-foreground/50">
+                                                                <span>Threshold: 85%</span>
+                                                                <span>Status: Nominal</span>
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                    <div>
-                                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-0.5">Automated Oversight</h4>
-                                                        <p className="text-xs font-bold text-foreground">Real-time Performance Analysis</p>
+
+                                                    <div className="p-4 rounded-2xl bg-primary/[0.03] border border-primary/10 relative overflow-hidden group/statement">
+                                                        <div className="absolute top-0 right-0 p-2 opacity-20">
+                                                            <ShieldCheck className="h-4 w-4 text-primary" />
+                                                        </div>
+                                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-primary mb-2">Assessment</h4>
+                                                        <p className="text-[11px] text-muted-foreground leading-relaxed italic relative z-10">
+                                                            &ldquo;{selectedModel.trustStatement || "No automated assessment currently available for this model version."}&rdquo;
+                                                        </p>
+                                                    </div>
+
+                                                    <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
+                                                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Detailed Metrics</h4>
+                                                        <ModelDetailBenchmarks model={selectedModel} />
                                                     </div>
                                                 </div>
-
-                                                {selectedModel ? (
-                                                    <div className="space-y-6">
-                                                        <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
-                                                            <ModelDetailBenchmarks model={selectedModel} />
-                                                        </div>
-                                                        <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
-                                                            <div className="flex items-center justify-between mb-4">
-                                                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
-                                                                <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                                                            </div>
-                                                            <div className="space-y-3">
-                                                                <div className="flex items-center justify-between">
-                                                                    <span className="text-[10px] text-muted-foreground">Clinical Safety</span>
-                                                                    <span className="text-[10px] font-black text-emerald-500">98%</span>
-                                                                </div>
-                                                                <Progress value={98} className="h-1" />
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                ) : (
-                                                    <div className="h-64 flex flex-col items-center justify-center text-center p-8 bg-muted/20 rounded-2xl border border-dashed">
-                                                        <Activity className="h-8 w-8 text-muted-foreground/20 mb-4" />
-                                                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Select a model to view benchmarks</p>
-                                                    </div>
-                                                )}
-                                            </div>
+                                            ) : (
+                                                <div className="h-64 flex flex-col items-center justify-center text-center p-8 bg-muted/20 rounded-2xl border border-dashed">
+                                                    <Activity className="h-8 w-8 text-muted-foreground/20 mb-4" />
+                                                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Select a model to view benchmarks</p>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 )}

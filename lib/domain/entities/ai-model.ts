@@ -43,6 +43,13 @@ export interface AIModelProps {
     objective?: string;
     applications?: string[];
     datasets?: string[];
+    trustScore?: number;
+    trustStatement?: string;
+    scores?: {
+        reasoning: number;
+        extraction: number;
+        speed: number;
+    };
 }
 
 // ─── Backward-Compatible Type Alias ────────────────────────────────────────────
@@ -183,4 +190,7 @@ export class AIModelEntity {
     get applications() { return this.props.applications; }
     get datasets() { return this.props.datasets; }
     get liveAssets() { return this.props.liveAssets; }
+    get trustScore() { return this.props.trustScore; }
+    get trustStatement() { return this.props.trustStatement; }
+    get scores() { return this.props.scores; }
 }

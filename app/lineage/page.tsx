@@ -192,15 +192,15 @@ export default function LineagePage() {
             </aside>
 
             {/* Main Area: Workspace & Overlays */}
-            <div className="flex-1 flex flex-col relative overflow-hidden">
+            <div className="flex-1 flex flex-col relative overflow-hidden min-w-0">
                 {/* Workspace Header */}
-                <div className="h-16 border-b border-border bg-background/80 backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-20">
-                    <div className="flex items-center gap-4">
-                        <Badge variant="outline" className="text-[10px] font-bold tracking-widest uppercase py-1 border-border">
-                            Current Mode: {mode}
+                <div className="min-h-16 border-b border-border bg-background/80 backdrop-blur-md flex flex-wrap items-center justify-between px-8 py-2 shrink-0 z-20 gap-4">
+                    <div className="flex flex-wrap items-center gap-4 min-w-0">
+                        <Badge variant="outline" className="text-[10px] font-bold tracking-widest uppercase py-1 border-border shrink-0">
+                            Mode: {mode}
                         </Badge>
-                        <Separator orientation="vertical" className="h-4" />
-                        <div className="flex items-center gap-8 px-4">
+                        <Separator orientation="vertical" className="h-4 hidden sm:block" />
+                        <div className="flex flex-wrap items-center gap-4 px-2">
                             <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-muted transition-colors">
                                 <div className="p-1.5 bg-indigo-50 rounded-md">
                                     <Activity className="h-3 w-3 text-indigo-500" />

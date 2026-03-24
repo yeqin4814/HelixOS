@@ -58,7 +58,7 @@ export default function PoliciesPage() {
                 badgeVariant="indigo"
                 icon={ShieldCheck}
             >
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-end gap-3">
                     <form onSubmit={handleSearch} className="relative group">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                         <input
