@@ -23,6 +23,19 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
         }
     }
 
+    const lastUpdatedLabel = (() => {
+        if (!product.lastUpdated) return "Recently updated"
+
+        const parsedDate = new Date(product.lastUpdated)
+        if (Number.isNaN(parsedDate.getTime())) return "Recently updated"
+
+        return `Updated ${new Intl.DateTimeFormat("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+        }).format(parsedDate)}`
+    })()
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -95,7 +108,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
                     <div className="h-8 w-8 rounded-lg bg-card flex items-center justify-center border border-border/50 dark:border-white/5 shadow-premium">
                         <Layers className="h-4 w-4" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest">{product.sourceCount} Assets</span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest">{lastUpdatedLabel}</span>
                 </div>
 
                 {/* Actions */}

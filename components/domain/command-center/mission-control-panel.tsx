@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
+import { useMissionControl } from "@/hooks/domain/use-mission-control"
 import { IntentBar } from "./mission-control/IntentBar"
 import { DataTwinMap } from "./mission-control/DataTwinMap"
 import { NarrativeFeed } from "./mission-control/NarrativeFeed"
@@ -9,76 +10,26 @@ import { FleetOverwatch } from "./mission-control/FleetOverwatch"
 import { NeuralLogFeed } from "./mission-control/NeuralLogFeed"
 
 export function MissionControlPanel() {
-    const [currentTime, setCurrentTime] = useState("")
     const [isMounted, setIsMounted] = useState(false)
     const [intent, setIntent] = useState("")
-    const [isExecuting, setIsExecuting] = useState(false)
     const [activeTab, setActiveTab] = useState<'control' | 'fleet'>('control')
-    const [fleet, setFleet] = useState<any[]>([])
-    const [executionLog, setExecutionLog] = useState<{ agent: string, action: string, time: string, highlight?: boolean }[]>([
-        {
-            agent: "System",
-            action: "Global Cognitive Substrate initialized. Semantic Agent Framework active. Governance fleet operational.",
-            time: "08:00 AM"
-        }
-    ])
+    
+    // Phase 5: Consolidated Mission Observation Hook (F12)
+    const { 
+        currentTime, 
+        fleet, 
+        isExecuting, 
+        executionLog, 
+        executeIntent 
+    } = useMissionControl();
 
     useEffect(() => {
         setIsMounted(true)
-        const fetchFleet = async () => {
-            try {
-                const res = await fetch('/api/agents')
-                const data = await res.json()
-                setFleet(data.agents?.map((a: any) => ({
-                    ...a,
-                    status: Math.random() > 0.1 ? 'active' : 'warning'
-                })).sort((a: any, b: any) => a.id === 'semantic-agent' ? -1 : b.id === 'semantic-agent' ? 1 : 0) || [])
-            } catch (e) {
-                console.error("Failed to fetch fleet:", e)
-            }
-        }
-        fetchFleet()
-    }, [])
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            const now = new Date()
-            setCurrentTime(now.toLocaleString("en-US", { timeStyle: "medium", dateStyle: "short" }) + " SYS-TIME")
-        }, 1000)
-        return () => clearInterval(interval)
     }, [])
 
     const handleExecute = async () => {
-        if (!intent.trim() || isExecuting) return;
-
-        setIsExecuting(true);
-        try {
-            const response = await fetch('/api/agents', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    agentId: 'quality-agent',
-                    message: intent
-                })
-            });
-
-            const data = await response.json();
-
-            setExecutionLog(prev => [
-                {
-                    agent: data.agentId ? data.agentId.split('-')[0].toUpperCase() : "AGENT",
-                    action: data.response || "Operation completed successfully.",
-                    time: "JUST NOW",
-                    highlight: true
-                },
-                ...prev
-            ]);
-            setIntent("");
-        } catch (error) {
-            console.error("Execution failed:", error);
-        } finally {
-            setIsExecuting(false);
-        }
+        const success = await executeIntent(intent);
+        if (success) setIntent("");
     };
 
     return (

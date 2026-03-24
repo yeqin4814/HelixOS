@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react"
-import { AIModel } from "@/components/domain/model-card"
+import { AIModel } from "@/lib/domain/entities/ai-model"
 import { MOCK_MODELS } from "@/lib/data/mock-models"
 
 export function useAIModels() {

@@ -10,7 +10,41 @@ import { Stencil } from "@/lib/insights-data";
 import { cn } from "@/lib/utils";
 
 interface ChatHistoryProps {
-    history: { role: 'user' | 'assistant'; content: string }[];
+    history: { 
+        role: 'user' | 'assistant'; 
+        content: string;
+        workflow?: { id: string; status: 'completed' | 'in-progress' | 'pending'; label: string; description: string }[];
+    }[];
+}
+
+export function WorkflowSteps({ steps }: { steps: any[] }) {
+    return (
+        <div className="mt-4 border-l-2 border-primary/20 ml-2 pl-4 space-y-4 py-1">
+            {steps.map((step) => (
+                <div key={step.id} className="relative group/step">
+                    <div className={cn(
+                        "absolute -left-[21px] top-1.5 h-4 w-4 rounded-full border-2 bg-background flex items-center justify-center transition-all",
+                        step.status === 'completed' ? "border-emerald-500 scale-110 shadow-sm" : 
+                        step.status === 'in-progress' ? "border-primary animate-pulse" : "border-muted"
+                    )}>
+                        {step.status === 'completed' && <div className="h-1.5 w-1.5 bg-emerald-500 rounded-full" />}
+                    </div>
+                    <div className="space-y-0.5">
+                        <span className={cn(
+                            "text-[10px] font-bold uppercase tracking-wider",
+                            step.status === 'completed' ? "text-emerald-600" : 
+                            step.status === 'in-progress' ? "text-primary" : "text-muted-foreground"
+                        )}>
+                            {step.label}
+                        </span>
+                        <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
+                            {step.description}
+                        </p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
 }
 
 export function ChatHistory({ history }: ChatHistoryProps) {
@@ -25,6 +59,7 @@ export function ChatHistory({ history }: ChatHistoryProps) {
                             : "bg-muted text-foreground border border-border"
                     )}>
                         <p className="whitespace-pre-wrap font-medium">{msg.content}</p>
+                        {msg.workflow && <WorkflowSteps steps={msg.workflow} />}
                     </div>
                 </div>
             ))}
@@ -56,8 +91,8 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                             )}
                         </Label>
                         {param.type === 'select' ? (
-                            <Select 
-                                value={(parameters[param.id] ?? param.defaultValue) as string} 
+                            <Select
+                                value={(parameters[param.id] ?? param.defaultValue) as string}
                                 onValueChange={(val) => onParameterChange(param.id, val)}
                             >
                                 <SelectTrigger id={param.id} className="h-9 bg-background border-border text-xs font-semibold shadow-sm rounded-lg focus:ring-2 focus:ring-primary/10 transition-all">
@@ -73,8 +108,8 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                             </Select>
                         ) : param.type === 'range' ? (
                             <div className="px-2 pt-2">
-                                <input 
-                                    type="range" 
+                                <input
+                                    type="range"
                                     id={param.id}
                                     className="w-full h-2 bg-black/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary"
                                     value={parameters[param.id] ?? param.defaultValue}
@@ -84,11 +119,11 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                                 />
                             </div>
                         ) : (
-                            <Input 
-                                id={param.id} 
-                                value={(parameters[param.id] ?? param.defaultValue) as string} 
+                            <Input
+                                id={param.id}
+                                value={(parameters[param.id] ?? param.defaultValue) as string}
                                 onChange={(e) => onParameterChange(param.id, e.target.value)}
-                                className="h-9 bg-background border-border text-xs font-semibold shadow-sm rounded-lg focus:ring-2 focus:ring-primary/10 transition-all" 
+                                className="h-9 bg-background border-border text-xs font-semibold shadow-sm rounded-lg focus:ring-2 focus:ring-primary/10 transition-all"
                             />
                         )}
                     </div>
@@ -138,7 +173,7 @@ export function ConciergeFooter({ isDone, isProcessing, onRun, onReset }: Concie
                     {isProcessing ? (
                         <>
                             <div className="h-3.5 w-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin mr-2" />
-                             Synthesizing...
+                            Synthesizing...
                         </>
                     ) : (
                         "Execute Strategic Analysis"

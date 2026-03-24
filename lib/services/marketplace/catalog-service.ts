@@ -3,9 +3,13 @@ import { Domain } from "@/lib/domain/marketplace/domain";
 // @ts-ignore
 import curatedDatasets from "../../../scripts/seed-marketplace-catalogue.json";
 
+const MARKETPLACE_ASSET_QUERY =
+  "/api/marketplace/metadata?index=table_search_index&path=search/query?q=fullyQualifiedName%3AHelixMarketplace.*&size=100";
+
 export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
+  console.time("MARKETPLACE_ASSETS_FETCH");
   try {
-    const response = await fetch('/api/marketplace/metadata');
+    const response = await fetch(MARKETPLACE_ASSET_QUERY);
     let omAssets: AssetDetails[] = [];
     
     if (response.ok) {
@@ -109,6 +113,8 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
       },
       columns: d.schema || []
     }));
+  } finally {
+    console.timeEnd("MARKETPLACE_ASSETS_FETCH");
   }
 }
 

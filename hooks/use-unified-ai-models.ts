@@ -1,10 +1,36 @@
 "use client"
 
 import { useState, useMemo, useEffect, useCallback } from "react"
-import { AIModel } from "@/components/domain/model-card"
+import { AIModel } from "@/lib/domain/entities/ai-model"
 import { MOCK_MODELS } from "@/lib/data/mock-models"
 import { dispatchSemanticAction } from "@/lib/actions/semantic-actions"
 import { fetchAIModels } from "@/lib/services/marketplace-om"
+
+/**
+ * Helper to map semantic-layer metadata to UI-layer model interface.
+ */
+function mapMetadataToAIModel(meta: any): AIModel {
+    // If it's already an AIModel (from mocks), return as is
+    if ('purpose' in meta && 'riskLevel' in meta) {
+        return meta as AIModel;
+    }
+
+    // Map from ModelMetadata (lib/services/model-registry-service.ts)
+    return {
+        id: meta.id,
+        name: meta.name,
+        version: "1.0.0", // Default since meta doesn't have it
+        purpose: `${meta.provider} ${meta.type} optimized for ${meta.objectives.join(', ')} tasks. Reasoning score: ${meta.scores?.reasoning || 0}.`,
+        riskLevel: meta.type === 'EMBEDDING' ? "Low" : (meta.scores?.reasoning > 90 ? "High" : "Medium"),
+        status: meta.id.includes('sonnet') || meta.id.includes('4o') ? "Production" : "Staging",
+        driftScore: Math.floor(Math.random() * 5), // Mock drift
+        complianceStatus: meta.guardrails?.privacy === 'Shielded' ? "Compliant" : "Review Needed",
+        trainingData: "Confidential / Propriedary Dataset",
+        standards: meta.guardrails?.compliance || [],
+        objective: meta.objectives?.[0], // Pick first as representative
+        methodology: `Semantic Registry / ${meta.provider}`,
+    };
+}
 
 /**
  * DIP / Unified Model Discovery Hook
@@ -32,11 +58,11 @@ export function useUnifiedAIModels() {
     const loadModels = useCallback(async () => {
         setIsLoading(true)
         try {
-            let fetchedModels: any[] = []
+            let rawModels: any[] = []
 
             // If objective is set, use the semantic recommender
             if (selectedObjective) {
-                fetchedModels = await dispatchSemanticAction('RecommendModelByObjective', {
+                rawModels = await dispatchSemanticAction('RecommendModelByObjective', {
                     objective: selectedObjective
                 })
             } else {
@@ -51,10 +77,11 @@ export function useUnifiedAIModels() {
                     }
                 })
 
-                fetchedModels = combined
+                rawModels = combined
             }
 
-            setModels(fetchedModels)
+            // Apply mapping for UI compatibility
+            setModels(rawModels.map(mapMetadataToAIModel))
         } catch (err) {
             console.error("Unified model discovery failed:", err)
             setError(err instanceof Error ? err : new Error("Discovery Error"))
@@ -72,13 +99,17 @@ export function useUnifiedAIModels() {
     // Client-side filtering
     const filteredModels = useMemo(() => {
         return models.filter((model) => {
-            const matchesSearch = model.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                model.purpose.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                model.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                (model.standards && model.standards.some((s: string) => s.toLowerCase().includes(searchQuery.toLowerCase())))
+            if (!model) return false;
 
-            const matchesRisk = !riskFilter || model.riskLevel.toLowerCase() === riskFilter.toLowerCase()
-            const matchesStatus = !statusFilter || model.status.toLowerCase() === statusFilter.toLowerCase()
+            const nameMatch = model.name?.toLowerCase().includes(searchQuery.toLowerCase()) || false;
+            const purposeMatch = model.purpose?.toLowerCase().includes(searchQuery.toLowerCase()) || false;
+            const idMatch = model.id?.toLowerCase().includes(searchQuery.toLowerCase()) || false;
+            const standardsMatch = model.standards?.some((s: string) => s.toLowerCase().includes(searchQuery.toLowerCase())) || false;
+
+            const matchesSearch = nameMatch || purposeMatch || idMatch || standardsMatch;
+
+            const matchesRisk = !riskFilter || model.riskLevel?.toLowerCase() === riskFilter.toLowerCase()
+            const matchesStatus = !statusFilter || model.status?.toLowerCase() === statusFilter.toLowerCase()
             const matchesStandards = !standardsFilter || (model.standards && model.standards.some((s: string) => s.toLowerCase() === standardsFilter.toLowerCase()))
 
             return matchesSearch && matchesRisk && matchesStatus && matchesStandards
@@ -90,6 +121,11 @@ export function useUnifiedAIModels() {
         totalCount: models.length,
         searchQuery,
         setSearchQuery,
+        countPerStatus: {
+            Production: models.filter(m => m.status === 'Production').length,
+            Staging: models.filter(m => m.status === 'Staging').length,
+            Development: models.filter(m => m.status === 'Development').length
+        },
         riskFilter,
         setRiskFilter,
         statusFilter,

@@ -7,10 +7,10 @@ import { CheckCircle2, Clock, XCircle, AlertTriangle } from "lucide-react"
 
 
 
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { useAccessRequests } from "@/components/domain/marketplace/marketplace-context"
 
 export function RequestsTab() {
-    const { requests, issues, approveAsset, rejectRequest, escalateRequest } = useMarketplace()
+    const { requests, approveRequest, rejectRequest, escalateRequest } = useAccessRequests()
 
     return (
         <Card>
@@ -80,7 +80,7 @@ export function RequestsTab() {
                                             size="sm"
                                             variant="ghost"
                                             className="h-8 w-8 p-0 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
-                                            onClick={() => approveAsset(req.assetId)}
+                                            onClick={() => approveRequest(req.id)}
                                             aria-label="Approve Request"
                                             title="Approve Request"
                                         >

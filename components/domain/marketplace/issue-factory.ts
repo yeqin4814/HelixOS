@@ -1,4 +1,4 @@
-import { AccessRequest, Issue } from "./marketplace-context"
+import { AccessRequest, Issue } from "@/lib/types/marketplace"
 
 /**
  * Pure function to map an Access Request to a potential Issue.

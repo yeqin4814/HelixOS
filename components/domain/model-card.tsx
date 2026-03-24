@@ -6,36 +6,10 @@ import { Button } from "@/components/ui/button"
 import { Hexagon, ShieldAlert, ShieldCheck, GitBranch, Activity, Zap, Cpu, Loader2, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-interface AssetUsage {
-    id: string
-    name: string
-    type: "Source" | "Feature" | "Output"
-    status: "Active" | "Idle" | "Stale"
-    lastAccessed: string
-}
-
-export interface AIModel {
-    id: string
-    name: string
-    version: string
-    purpose: string
-    riskLevel: "High" | "Medium" | "Low"
-    status: "Production" | "Staging" | "Development" | "Retiring"
-    driftScore: number
-    complianceStatus: "Compliant" | "Review Needed" | "Non-Compliant"
-    trainingData: string
-    liveAssets?: AssetUsage[]
-    standards?: string[]
-    // FAIR Metadata
-    methodology?: string
-    team?: {
-        internal: string[]
-        external?: string[]
-    }
-    objective?: string
-    applications?: string[]
-    datasets?: string[]
-}
+// ── Domain type is now the single source of truth ────────────────────────────
+// Re-exported here for backward compatibility with existing imports.
+export type { AIModel, AIModelProps, AssetUsage } from "@/lib/domain/entities/ai-model"
+import type { AIModel } from "@/lib/domain/entities/ai-model"
 
 interface ModelCardProps {
     model: AIModel

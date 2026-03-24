@@ -76,4 +76,7 @@ export class TeamOrchestrator {
     }
 }
 
+import { registerTeamAgent } from './platform-agents';
+
 export const teamOrchestrator = new TeamOrchestrator();
+registerTeamAgent(teamOrchestrator);

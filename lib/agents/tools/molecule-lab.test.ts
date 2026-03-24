@@ -8,17 +8,17 @@ describe('Molecule Lab Tools', () => {
         // @ts-ignore - Tool type might not be fully recognized by vitest runner until implemented
         const result = await simulateMolecule.execute({ smiles });
 
-        expect(result).toHaveProperty('affinity');
-        expect(result).toHaveProperty('toxicity');
-        expect(result).toHaveProperty('solubility');
-        expect(typeof result.affinity).toBe('number');
-        expect(result.affinity).toBeLessThan(0); // Binding affinity is usually negative
+        expect((result as any)).toHaveProperty('affinity');
+        expect((result as any)).toHaveProperty('toxicity');
+        expect((result as any)).toHaveProperty('solubility');
+        expect(typeof (result as any).affinity).toBe('number');
+        expect((result as any).affinity).toBeLessThan(0); // Binding affinity is usually negative
     });
 
     test('simulateMolecule handles invalid SMILES gracefully', async () => {
         const smiles = "INVALID_SMILES";
         // @ts-ignore
         const result = await simulateMolecule.execute({ smiles });
-        expect(result).toHaveProperty('error');
+        expect((result as any)).toHaveProperty('error');
     });
 });

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export type AppRole = "admin" | "business_user" | "operations_lead";
+export type AppRole = "admin" | "business_user" | "operations_lead" | "medtech_user";
 
 export interface SessionUser {
     id: string;
@@ -13,4 +13,4 @@ export interface IAuthService {
     isAuthenticated(request: Request): Promise<boolean>;
 }
 
-export const AppRoleSchema = z.enum(["admin", "business_user", "operations_lead"]);
+export const AppRoleSchema = z.enum(["admin", "business_user", "operations_lead", "medtech_user"]);

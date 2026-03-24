@@ -322,3 +322,18 @@ export interface ToolCall {
     status: 'success' | 'error';
     error?: string;
 }
+
+// ============================================================================
+// Trust Report Types
+// ============================================================================
+
+export interface TrustReport {
+    aggregateScore: number;
+    compliantCount: number;
+    nonCompliantCount: number;
+    activeRisks: number;
+    summary: string;
+    topComplianceGaps: Array<{ area: string; gap: string }>;
+    agentRecommendation: string;
+}
+

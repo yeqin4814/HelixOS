@@ -1,12 +1,12 @@
 "use client"
 
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { CheckCircle2, ChevronRight, Bell } from "lucide-react"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { useMarketplaceIssues } from "@/components/domain/marketplace/marketplace-context"
 
 export function UrgentActionsList() {
-    const { issues } = useMarketplace()
+    const issues = useMarketplaceIssues()
 
     return (
         <div className="h-full flex flex-col overflow-hidden">

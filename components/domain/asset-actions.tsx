@@ -7,7 +7,7 @@ import { Key, Clock } from "lucide-react"
 import { useAuth } from "@/components/auth-context"
 
 import { useRouter } from "next/navigation"
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { useAssetAccess, useAccessRequests } from "@/components/domain/marketplace/marketplace-context"
 import { ExternalLink } from "lucide-react"
 
 const AccessRequestWizard = dynamic(() => import("@/components/domain/access-request/access-request-wizard").then(mod => mod.AccessRequestWizard), {
@@ -17,7 +17,8 @@ const AccessRequestWizard = dynamic(() => import("@/components/domain/access-req
 
 export function AssetActions({ assetId, assetTitle }: { assetId: string, assetTitle: string }) {
     const { isBusinessUser } = useAuth()
-    const { isAssetApproved, approveAsset, requests } = useMarketplace()
+    const { isAssetApproved } = useAssetAccess()
+    const { requests } = useAccessRequests()
     const [isRequestOpen, setIsRequestOpen] = useState(false)
     const router = useRouter()
 

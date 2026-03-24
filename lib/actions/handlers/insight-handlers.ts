@@ -2,6 +2,7 @@ import { z } from "zod";
 import { insightsService } from "../../services/insights-service";
 import { ActionHandler } from "../types";
 import { saveInsightResultToDB } from "../../insights/insights-db";
+import { medtechHandlers } from "./medtech-handlers";
 
 
 export const insightHandlers: Record<string, ActionHandler> = {
@@ -183,6 +184,198 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
+    'AnalyzeCommercialLaunch': async (payload: any) => {
+        const { competitor, lookback } = z.object({
+            competitor: z.string().default('comp-x'),
+            lookback: z.string().default('launch')
+        }).parse(payload);
+
+        const result = await insightsService.analyzeCommercialLaunch(competitor, lookback);
+
+        await saveInsightResultToDB({
+            stencilId: "commercial-launch-trajectory",
+            title: `Commercial Launch Analysis: ${competitor}`,
+            status: "completed",
+            headline: "Pricing Elasticity Identified",
+            summary: result.recommendation
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzePatientSentiment': async (payload: any) => {
+        const { dataSource, keyword } = z.object({
+            dataSource: z.string().default('patients'),
+            keyword: z.string().default('')
+        }).parse(payload);
+
+        const result = await insightsService.analyzePatientSentiment(dataSource, keyword);
+
+        await saveInsightResultToDB({
+            stencilId: "kol-patient-sentiment",
+            title: `Qualitative Sentiment: ${keyword}`,
+            status: "completed",
+            headline: "Quality-of-Life Aha Moment Found",
+            summary: result.keyFinding
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzeTrialFeasibility': async (payload: any) => {
+        const { cohortFilters, geography } = z.object({
+            cohortFilters: z.string().default(''),
+            geography: z.string().default('na')
+        }).parse(payload);
+
+        const result = await insightsService.analyzeTrialFeasibility(cohortFilters, geography);
+
+        await saveInsightResultToDB({
+            stencilId: "trial-feasibility-design",
+            title: `Site Selection Locator`,
+            status: "completed",
+            headline: `${result.eligiblePatientsFound} Eligible Patients Mapped`,
+            summary: result.recommendation
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzePTRS': async (payload: any) => {
+        const { 'molecule-class': moleculeClass, 'study-phase': studyPhase } = z.object({
+            'molecule-class': z.string().default('biologic'),
+            'study-phase': z.string().default('p3')
+        }).parse(payload);
+
+        const result = await insightsService.analyzePTRS(moleculeClass, studyPhase);
+
+        await saveInsightResultToDB({
+            stencilId: "ptrs-predictor",
+            title: `PTRS Risk Assessment`,
+            status: "completed",
+            headline: `${result.overallPTRS} PTRS Projected`,
+            summary: result.keyRisk
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzeEnrollment': async (payload: any) => {
+        const { 'target-volume': targetVolume, 'competition-factor': competitionFactor } = z.object({
+            'target-volume': z.number().default(500),
+            'competition-factor': z.string().default('high')
+        }).parse(payload);
+
+        const result = await insightsService.analyzeEnrollment(targetVolume, competitionFactor);
+
+        await saveInsightResultToDB({
+            stencilId: "dynamic-enrollment-forecaster",
+            title: `SORM Enrollment Forecast`,
+            status: "completed",
+            headline: result.estimatedTimeline,
+            summary: result.recommendation
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzeSiteBurden': async (payload: any) => {
+        const { decentralization } = z.object({
+            decentralization: z.string().default('hybrid')
+        }).parse(payload);
+
+        const result = await insightsService.analyzeSiteBurden(decentralization);
+
+        await saveInsightResultToDB({
+            stencilId: "protocol-site-burden",
+            title: `Protocol Burden Quantifier`,
+            status: "completed",
+            headline: `${result.burdenScore} Burden Detected`,
+            summary: result.recommendation
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzeKOLImpact': async (payload: any) => {
+        const { 'engagement-lookback': lookback } = z.object({
+            'engagement-lookback': z.string().default('12m')
+        }).parse(payload);
+
+        const result = await insightsService.analyzeKOLImpact(lookback);
+
+        await saveInsightResultToDB({
+            stencilId: "kol-impact-matrix",
+            title: `MSL Execution vs KOL Impact`,
+            status: "completed",
+            headline: result.tierShift,
+            summary: result.recommendation
+        });
+
+        return { status: "Success", ...result };
+    },
+    'AnalyzeProtocolDraft': async (payload: any) => {
+        const { 'regulatory-body': regulatoryBody } = z.object({
+            'regulatory-body': z.string().default('fda')
+        }).parse(payload);
+
+        const result = await insightsService.analyzeProtocolDraft(regulatoryBody);
+
+        await saveInsightResultToDB({
+            stencilId: "protocol-auto-generator",
+            title: `GenAI Protocol Analysis`,
+            status: "completed",
+            headline: `${result.flagsDetected} Protocol Inconsistencies Detected`,
+            summary: result.recommendation
+        });
+
+        return { status: "Success", ...result };
+    },
+    'PredictAESignals': async (payload: any) => {
+        const { 'sensitivity-index': sensitivity } = z.object({
+            'sensitivity-index': z.number().default(80)
+        }).parse(payload);
+
+        const result = await insightsService.predictAESignals(sensitivity);
+
+        await saveInsightResultToDB({
+            stencilId: "ae-signal-prediction",
+            title: `AE Signal Forecasting`,
+            status: "completed",
+            headline: `Emerging Cluster: ${result.signalDetected}`,
+            summary: result.emergingCluster
+        });
+
+        return { status: "Success", ...result };
+    },
+    'ClusterAdBoard': async (payload: any) => {
+        const { 'extraction-focus': focus } = z.object({
+            'extraction-focus': z.string().default('objections')
+        }).parse(payload);
+
+        const result = await insightsService.clusterAdBoard(focus);
+
+        await saveInsightResultToDB({
+            stencilId: "ad-board-clustering",
+            title: `Advisory Board Synthesizer`,
+            status: "completed",
+            headline: result.keyTheme,
+            summary: result.consensusExtract
+        });
+
+        return { status: "Success", ...result };
+    },
+    'SummarizeCongress': async (payload: any) => {
+        const { 'congress-filter': congress } = z.object({
+            'congress-filter': z.string().default('asco26')
+        }).parse(payload);
+
+        const result = await insightsService.summarizeCongress(congress);
+
+        await saveInsightResultToDB({
+            stencilId: "congress-summarizer",
+            title: `Congress Summarizer`,
+            status: "completed",
+            headline: result.paradigmShift,
+            summary: result.competitorActivity
+        });
+
+        return { status: "Success", ...result };
+    },
     'IdentifyEvidenceGap': async () => {
         // Placeholder for evidence platform integration
         return {
@@ -190,6 +383,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
             gaps: ["Lack of 2L data in EU5", "Missing pediatric subpopulations"],
             recommendation: "Target RWD collection in German oncology registry."
         };
-    }
+    },
+    ...medtechHandlers
 };
 

@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { MOCK_SIGNALS, InsightSignal } from '@/lib/insights/signals';
+import { useAuth } from '@/components/auth-context';
 
 export function useSignalDiscovery() {
     const [signals, setSignals] = useState<InsightSignal[]>([]);
@@ -23,6 +24,14 @@ export function useSignalDiscovery() {
         setHasNewSignals(false);
     }, []);
 
+    const { isMedTechUser } = useAuth();
+
+    const filteredSignals = useMemo(() => {
+        return signals.filter(signal => 
+            isMedTechUser ? signal.zone.startsWith('MedTech') : !signal.zone.startsWith('MedTech')
+        );
+    }, [signals, isMedTechUser]);
+
     const selectSignal = useCallback((signal: InsightSignal | null) => {
         setSelectedSignal(signal);
         if (signal) markAsRead();
@@ -38,7 +47,8 @@ export function useSignalDiscovery() {
     }, [scanForSignals]);
 
     return {
-        signals,
+        signals: filteredSignals,
+        allSignals: signals,
         isScanning,
         hasNewSignals,
         selectedSignal,

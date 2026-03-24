@@ -1,0 +1,27 @@
++------------------+       +-------------------+       +-----------------------+
+|  Products Page   |       | Command Center    |       | Marketplace Context   |
+| (Product Card)   |       | (Requests Tab)    |       | (Global State)        |
++------------------+       +-------------------+       +-----------------------+
+         |                          |                                |
+         | 1. Request Access        |                                |
+         v                          |                                |
++------------------+                |                                |
+| Access Request   |                |                                |
+|    Wizard        |                |                                |
++------------------+                |                                |
+         |                          |                                |
+         | 2. executeDecision()     |                                |
+         v                          |                                |
++------------------+                |                                |
+| useGovernance    |------------------------------------------------>| 3. addRequest(fakeData)
+|    Decision      |                |                                | (Sources of Truth Drift)
++------------------+                |                                |
+         |                          |                                |
+         | 4. Next.js revalidate    |                                |
+         v                          |                                |
++------------------+                |                                |
+| Server Action    |                |                                |
++------------------+                |                                |
+                                    v                                |
+                             5. approveAsset(assetId) -------------->| 6. approveRequestByAssetId
+                             (Bug: Approves ALL requests for Asset)  | (Fans out, breaking request scope)

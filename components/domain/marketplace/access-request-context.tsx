@@ -3,12 +3,13 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react"
 import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/access-actions"
 import { dispatchSemanticAction } from "@/lib/actions/semantic-actions"
-import type { AccessRequest, RequestStatus } from "./marketplace-context"
+import type { AccessRequest, RequestStatus } from "@/lib/types/marketplace"
 
 interface AccessRequestContextType {
     requests: AccessRequest[]
     addRequest: (request: AccessRequest) => void
     approveRequestByAssetId: (assetId: string) => Promise<void>
+    approveRequest: (requestId: string) => Promise<void>
     rejectRequest: (requestId: string) => Promise<void>
     escalateRequest: (requestId: string, reason: string) => Promise<void>
     isRequestPending: (assetId: string) => boolean
@@ -87,15 +88,7 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
     }
 
     const addRequest = (request: AccessRequest) => {
-        const finalRequest = { ...request }
-        const statusUpper = request.status?.toUpperCase()
-
-        if (statusUpper === "ESCALATED" || statusUpper === "REJECTED") {
-            const issueId = request.issueId || `INC-${Math.floor(Math.random() * 1000)}`
-            finalRequest.issueId = issueId
-        }
-
-        setRequests(prev => [finalRequest, ...prev])
+        setRequests(prev => [request, ...prev])
     }
 
     const approveRequestByAssetId = async (assetId: string) => {
@@ -116,6 +109,15 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
                 )
             )
         }
+    }
+
+    const approveRequest = async (requestId: string) => {
+        setRequests(prev => prev.map(req =>
+            req.id === requestId
+                ? { ...req, status: "APPROVED" as RequestStatus }
+                : req
+        ))
+        await updateRequestStatusAction(requestId, "APPROVED")
     }
 
     const rejectRequest = async (requestId: string) => {
@@ -148,6 +150,7 @@ export function AccessRequestProvider({ children }: { children: ReactNode }) {
             requests,
             addRequest,
             approveRequestByAssetId,
+            approveRequest,
             rejectRequest,
             escalateRequest,
             isRequestPending,

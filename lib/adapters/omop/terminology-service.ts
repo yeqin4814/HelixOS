@@ -1,6 +1,6 @@
 import { db } from '../../db';
 import { athenaAdapter, AthenaCredentials } from '../athena';
-import { GroundedMappingResult } from '../omopConverter';
+import { GroundedMappingResult } from './types';
 
 export class TerminologyService {
     /**

@@ -1,12 +1,59 @@
-export interface DataProduct {
+export type RequestStatus = "PENDING" | "APPROVED" | "REJECTED" | "ESCALATED"
+
+export interface AccessRequest {
+    id: string
+    assetId: string
+    assetName: string
+    requester: string
+    status: RequestStatus
+    reasoning: string[]
+    justification?: string // User's original input
+    timestamp: string
+    sla?: string
+    issueId?: string
+    approvedDuration?: string
+}
+
+export interface Issue {
     id: string
     title: string
+    sev: "Sev1" | "Sev2" | "Sev3"
+    status: "Active" | "Investigating" | "Open" | "Resolved"
+    time: string
     domain: string
-    description: string
-    tier: "Platinum" | "Gold" | "Silver"
-    useCases: string[]
-    sourceCount: number
-    certified: boolean
-    accessStatus: "Granted" | "Requested" | "None"
-    requestDate?: string
+    impact: "High" | "Medium" | "Low"
+    sourceRequestId?: string
+}
+
+export interface MarketplaceAsset {
+    id: string;
+    title: string;
+    vendor: string;
+    type: 'EHR' | 'Claims' | 'Genomic' | 'Social' | 'Other';
+    description: string;
+    price: number;
+    status: 'Available' | 'Licensed' | 'Pending';
+}
+
+export interface DataProduct {
+    id: string;
+    title: string;
+    domain: string;
+    description: string;
+    tier: "Gold" | "Silver" | "Bronze" | "Platinum";
+    useCases: string[];
+    sourceCount: number;
+    certified: boolean;
+    accessStatus: "None" | "Requested" | "Approved" | "Active";
+    lastUpdated?: string;
+}
+
+/**
+ * Value Object: ModelAccessRequest
+ * Encapsulates the specific access lifecycle for AI assets.
+ */
+export interface ModelAccessRequest extends AccessRequest {
+    isProvisioned: boolean;
+    isCertified: boolean;
+    driftLimit: number; // e.g., 5.0 (%)
 }

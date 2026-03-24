@@ -2,11 +2,12 @@
  * Platform Agents — Registry & Facade
  * 
  * This file is the single entry point for all platform agents.
+ * It uses a registration pattern to break circular dependencies with orchestrators.
  */
 
 import { Agent } from '@voltagent/core';
 
-// Domain agent imports
+// Domain agent imports (Static - these don't have circular dependencies back to the registry)
 import { qualityPlatformOrchestrator } from './quality/quality-orchestrator';
 import { policyPlatformOrchestrator } from './policy/policy-orchestrator';
 import { accessPlatformOrchestrator } from './access/access-orchestrator';
@@ -16,32 +17,40 @@ import { insightsPlatformOrchestrator } from './insights/insights-orchestrator';
 import { marketplacePlatformOrchestrator } from './marketplace/marketplace-orchestrator';
 import { registryPlatformOrchestrator } from './registry/registry-orchestrator';
 import { semanticPlatformOrchestrator } from './semantic/semantic-orchestrator';
-import { teamOrchestrator } from './team-orchestrator';
 
-// Backward-compatible named exports
-export const qualityAgent = qualityPlatformOrchestrator;
-export const policyAgent = policyPlatformOrchestrator;
-export const accessAgent = accessPlatformOrchestrator;
-export const kpiAgent = kpiPlatformOrchestrator;
-export const searchAgent = searchPlatformOrchestrator;
-export const insightsAgent = insightsPlatformOrchestrator;
-export const marketplaceAgent = marketplacePlatformOrchestrator;
-export const registryAgent = registryPlatformOrchestrator;
-export const semanticAgent = semanticPlatformOrchestrator;
-export const teamAgent = teamOrchestrator;
+// References for lazy-loaded agents
+let teamAgentInstance: any = null;
+let evidenceAgentInstance: any = null;
+
+/**
+ * Register the Team Orchestrator instance.
+ * Called by team-orchestrator.ts to break circular dependency.
+ */
+export function registerTeamAgent(instance: any) {
+    teamAgentInstance = instance;
+}
+
+/**
+ * Register the Evidence Orchestrator instance.
+ * Called by evidence-orchestrator.ts to break circular dependency.
+ */
+export function registerEvidenceAgent(instance: any) {
+    evidenceAgentInstance = instance;
+}
 
 // Agent Registry
 export const platformAgents: Record<string, any> = {
-    'quality-agent': qualityAgent,
-    'policy-agent': policyAgent,
-    'access-agent': accessAgent,
-    'kpi-agent': kpiAgent,
-    'search-agent': searchAgent,
-    'insights-agent': insightsAgent,
-    'marketplace-agent': marketplaceAgent,
-    'registry-agent': registryAgent,
-    'semantic-agent': semanticAgent,
-    'team-agent': teamAgent,
+    'quality-agent': qualityPlatformOrchestrator,
+    'policy-agent': policyPlatformOrchestrator,
+    'access-agent': accessPlatformOrchestrator,
+    'kpi-agent': kpiPlatformOrchestrator,
+    'search-agent': searchPlatformOrchestrator,
+    'insights-agent': insightsPlatformOrchestrator,
+    'marketplace-agent': marketplacePlatformOrchestrator,
+    'registry-agent': registryPlatformOrchestrator,
+    'semantic-agent': semanticPlatformOrchestrator,
+    get 'evidence-agent'() { return evidenceAgentInstance; },
+    get 'team-agent'() { return teamAgentInstance; }
 };
 
 export type PlatformAgentId = keyof typeof platformAgents;
@@ -51,7 +60,7 @@ export function getAgent(agentId: PlatformAgentId): any {
 }
 
 export function getAllAgents(): any[] {
-    return Object.values(platformAgents);
+    return Object.keys(platformAgents).map(id => platformAgents[id]).filter(Boolean);
 }
 
 export interface AgentMetadata {
@@ -66,6 +75,16 @@ export interface AgentMetadata {
 
 export function getAgentMetadata(agentId: PlatformAgentId): AgentMetadata {
     const agent = platformAgents[agentId];
+    if (!agent) {
+        return {
+            id: agentId,
+            name: 'Initializing...',
+            purpose: 'Agent is being loaded',
+            toolCount: 0,
+            subAgentCount: 0,
+            subAgents: []
+        };
+    }
     const subAgents = agent.getSubAgents ? agent.getSubAgents() : [];
     return {
         id: agentId,

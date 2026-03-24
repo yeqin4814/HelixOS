@@ -4,25 +4,9 @@ import { arboristBroker } from '../vectors/arborist-broker';
 import { PipelineBroker } from '../etl/pipeline-broker';
 import { athenaAdapter, AthenaCredentials } from './athena';
 import { TerminologyService } from './omop/terminology-service';
-import { SchemaBroker, StagingStats } from './omop/schema-broker';
-
-export { type StagingStats };
-
-export interface GroundedMappingResult {
-    source_value: string;
-    source_table?: string;
-    source_column?: string;
-    proposed_concept_id?: number;
-    proposed_concept_name?: string;
-    confidence_score?: number;
-    domain_id?: string;
-    llm_rationale?: string;
-    from_reinforcement?: boolean;
-    model_version?: string;
-    prompt_id?: string;
-    audit_link?: string;
-    error?: string;
-}
+import { SchemaBroker } from './omop/schema-broker';
+import { GroundedMappingResult, StagingStats, DemographicRecord } from './omop/types';
+export type { GroundedMappingResult, StagingStats, DemographicRecord };
 
 export class OmopConverterAdapter {
     private terminology: TerminologyService;

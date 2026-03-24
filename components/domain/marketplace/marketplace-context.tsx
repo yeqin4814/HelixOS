@@ -6,45 +6,20 @@ import { useLocalStorageSync } from "@/lib/hooks/use-local-storage-sync"
 import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/access-actions"
 import { createIssueFromRequest } from "./issue-factory"
 
-export type RequestStatus = "PENDING" | "APPROVED" | "REJECTED" | "ESCALATED"
-
-export interface AccessRequest {
-    id: string
-    assetId: string
-    assetName: string
-    requester: string
-    status: RequestStatus
-    reasoning: string[]
-    justification?: string // User's original input
-    timestamp: string
-    sla?: string
-    issueId?: string
-    approvedDuration?: string
-}
-
-export interface Issue {
-    id: string
-    title: string
-    sev: "Sev1" | "Sev2" | "Sev3"
-    status: "Active" | "Investigating" | "Open" | "Resolved"
-    time: string
-    domain: string
-    impact: "High" | "Medium" | "Low"
-    sourceRequestId?: string
-}
+import { AccessRequest, Issue, RequestStatus } from "@/lib/types/marketplace"
 
 interface MarketplaceContextType {
     approvedAssets: string[]
     requests: AccessRequest[]
     issues: Issue[]
     approveAsset: (assetId: string) => void
+    approveRequest: (requestId: string) => void
     rejectRequest: (requestId: string) => void
     escalateRequest: (requestId: string, reason: string) => void
     addRequest: (request: AccessRequest) => void
     isAssetApproved: (assetId: string) => boolean
     isRequestPending: (assetId: string) => boolean
-    userRole: "Business User" | "Management"
-    setUserRole: (role: "Business User" | "Management") => void
+    refreshRequests: () => Promise<void>
 }
 
 const MarketplaceContext = createContext<MarketplaceContextType | undefined>(undefined)
@@ -63,15 +38,7 @@ const DEFAULT_ISSUES: Issue[] = [
  */
 function MarketplaceFacade({ children }: { children: ReactNode }) {
     const { approvedAssets, approveAsset, isAssetApproved } = useAssetAccess()
-    const { requests, addRequest, rejectRequest, escalateRequest, isRequestPending } = useAccessRequests()
-
-    // Role logic (Keep for now, consider moving to AuthContext later if it's truly global)
-    const { isAdmin, role: authRole } = useAuth()
-    const [userRole, setUserRole] = useState<"Business User" | "Management">(isAdmin ? "Management" : "Business User")
-
-    useEffect(() => {
-        setUserRole(isAdmin ? "Management" : "Business User")
-    }, [isAdmin, authRole])
+    const { requests, addRequest, approveRequest, rejectRequest, escalateRequest, isRequestPending, refreshRequests } = useAccessRequests()
 
     // Derive issues
     const derivedIssues: Issue[] = [
@@ -87,13 +54,13 @@ function MarketplaceFacade({ children }: { children: ReactNode }) {
             requests,
             issues: derivedIssues,
             approveAsset,
+            approveRequest,
             rejectRequest,
             escalateRequest,
             addRequest,
             isAssetApproved,
             isRequestPending,
-            userRole,
-            setUserRole
+            refreshRequests
         }}>
             {children}
         </MarketplaceContext.Provider>
@@ -110,6 +77,23 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
             </AssetAccessProvider>
         </AccessRequestProvider>
     )
+}
+
+export { useAssetAccess } from "./asset-access-context"
+export { useAccessRequests } from "./access-request-context"
+
+/**
+ * Hook to access derived issues from the marketplace.
+ */
+export function useMarketplaceIssues() {
+    const { requests } = useAccessRequests()
+    
+    return [
+        ...requests
+            .map(createIssueFromRequest)
+            .filter((i): i is Issue => i !== null),
+        ...DEFAULT_ISSUES
+    ]
 }
 
 export function useMarketplace() {

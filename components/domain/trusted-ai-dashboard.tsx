@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import { TrustReport } from "@/lib/agents/trust-broker"
+import { TrustReportResult } from "@/lib/domain/ports/model-auditor-port"
 import { generateTrustReportAction } from "@/lib/actions/model-actions"
 import {
     ShieldCheck,
@@ -32,7 +32,7 @@ interface TrustedAIDashboardProps {
 export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
     const { showToast } = useToast()
 
-    const [report, setReport] = useState<TrustReport | null>(null)
+    const [report, setReport] = useState<TrustReportResult | null>(null)
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {

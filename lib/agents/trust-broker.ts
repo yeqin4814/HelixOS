@@ -5,15 +5,8 @@
  * high-level executive insights for management users.
  */
 
-export interface TrustReport {
-    aggregateScore: number
-    compliantCount: number
-    nonCompliantCount: number
-    activeRisks: number
-    summary: string
-    topComplianceGaps: Array<{ area: string; gap: string }>
-    agentRecommendation: string
-}
+import { type TrustReport } from './types';
+export type { TrustReport };
 
 import { logger } from './voltagent-config';
 import { createAgentPipeline, runMiddlewareStage, createRunContext } from './agent-middleware';

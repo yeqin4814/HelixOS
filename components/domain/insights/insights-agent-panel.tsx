@@ -12,6 +12,7 @@ import { useToast } from "@/components/ui/toast";
 interface Message {
     role: 'user' | 'assistant';
     content: string;
+    workflow?: { id: string; status: 'completed' | 'in-progress' | 'pending'; label: string; description: string }[];
 }
 
 interface InsightsAgentPanelProps {
@@ -111,13 +112,42 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
                 actionType = 'BudgetImpactSimulation';
             } else if (selectedStencil?.id === 'patient-journey-dropoff') {
                 actionType = 'AnalyzePatientJourney';
+            } else if (selectedStencil?.id === 'commercial-launch-trajectory') {
+                actionType = 'AnalyzeCommercialLaunch';
+            } else if (selectedStencil?.id === 'kol-patient-sentiment') {
+                actionType = 'AnalyzePatientSentiment';
+            } else if (selectedStencil?.id === 'trial-feasibility-design') {
+                actionType = 'AnalyzeTrialFeasibility';
+            } else if (selectedStencil?.id === 'ptrs-predictor') {
+                actionType = 'AnalyzePTRS';
+            } else if (selectedStencil?.id === 'dynamic-enrollment-forecaster') {
+                actionType = 'AnalyzeEnrollment';
+            } else if (selectedStencil?.id === 'protocol-site-burden') {
+                actionType = 'AnalyzeSiteBurden';
+            } else if (selectedStencil?.id === 'kol-impact-matrix') {
+                actionType = 'AnalyzeKOLImpact';
+            } else if (selectedStencil?.id === 'protocol-auto-generator') {
+                actionType = 'AnalyzeProtocolDraft';
+            } else if (selectedStencil?.id === 'ae-signal-prediction') {
+                actionType = 'PredictAESignals';
+            } else if (selectedStencil?.id === 'ad-board-clustering') {
+                actionType = 'ClusterAdBoard';
+            } else if (selectedStencil?.id === 'congress-summarizer') {
+                actionType = 'SummarizeCongress';
+            } else if (selectedStencil?.id === 'medtech-r&d-usability') {
+                actionType = 'AnalyzeDeviceUsability';
+            } else if (selectedStencil?.id === 'hospital-value-analysis') {
+                actionType = 'SimulateHospitalValue';
+            } else if (selectedStencil?.id === 'predictive-maintenance') {
+                actionType = 'PredictDeviceMaintenance';
             }
 
             const result = await dispatchSemanticAction(actionType, payload);
 
             setHistory(prev => [...prev, {
                 role: 'assistant',
-                content: `**Execution Successful.** I've functionalized the **${selectedStencil?.title}** using the ${actionType} module. \n\n Analysis completed and registered in the Helix OS audit trail.`
+                content: `**Execution Successful.** I've functionalized the **${selectedStencil?.title}** using the ${actionType} module. \n\n Analysis completed and registered in the Helix OS audit trail.`,
+                workflow: (result as any)?.steps || (result as any)?.workflow
             }]);
 
             setIsDone(true);

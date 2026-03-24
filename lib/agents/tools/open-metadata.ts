@@ -1,12 +1,13 @@
 import { tool } from '@voltagent/core';
 import { z } from 'zod';
+import { getOpenMetadataConfig } from '@/lib/openmetadata/config';
 
 /**
  * OpenMetadata Enterprise MCP Tools
  * Powered by OpenMetadata REST API v1
  */
 
-const OM_API_BASE = process.env.OPENMETADATA_URL || 'https://clinivisa.com/api/v1';
+const OM_API_BASE = getOpenMetadataConfig().baseUrl;
 
 export const searchMetadata = tool({
   name: 'searchMetadata',

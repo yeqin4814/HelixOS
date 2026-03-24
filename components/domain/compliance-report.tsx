@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { ComplianceAuditResult } from "@/lib/agents/model-auditor"
+import { ComplianceAuditResult } from "@/lib/domain/ports/model-auditor-port"
 import { ShieldCheck, ShieldAlert, ShieldQuestion, AlertTriangle, CheckCircle2, ListChecks, History } from "lucide-react"
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"

@@ -2,7 +2,7 @@ import { StateGraph, END, START, MemorySaver, Annotation } from "@langchain/lang
 import { BaseMessage, HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
 import { z } from 'zod';
 import { getLangChainModel, logger } from '../voltagent-config';
-import { type TrustReport } from '../trust-broker';
+import { type TrustReport } from '../types';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';
 import crypto from 'crypto';
@@ -23,7 +23,7 @@ export type TrustGraphType = typeof TrustGraphState.State;
 
 // --- NODE FUNCTIONS ---
 
-async function calculateNode(state: TrustGraphType) {
+export async function calculateNode(state: TrustGraphType) {
     logger.info(`[TRUST-GRAPH] Calculating aggregate trust for ${state.models.length} models`);
 
     const totalModels = state.models.length;

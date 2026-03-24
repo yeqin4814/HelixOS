@@ -1,4 +1,4 @@
-import { AIModel } from "@/components/domain/model-card";
+import { AIModel } from "@/lib/domain/entities/ai-model";
 // @ts-ignore
 import curatedModels from "../../../scripts/seed-ai-registry.json";
 

@@ -1,4 +1,4 @@
-import { AIModel } from "@/components/domain/model-card"
+import { AIModel } from "@/lib/domain/entities/ai-model"
 
 export const MOCK_MODELS: AIModel[] = [
     {

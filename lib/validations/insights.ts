@@ -5,6 +5,8 @@ export const FunctionalZoneSchema = z.enum([
     "Medical Affairs",
     "Market Access",
     "Commercial Insights",
+    "MedTech R&D",
+    "MedTech Commercial",
 ]);
 
 export const StencilParameterSchema = z.object({

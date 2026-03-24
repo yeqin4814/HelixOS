@@ -32,7 +32,8 @@ vi.mock("@/components/ui/toast", () => ({
     useToast: () => ({ toast: vi.fn() })
 }))
 
-import { MarketplaceProvider, useMarketplace, type AccessRequest } from './marketplace-context'
+import { MarketplaceProvider, useMarketplace } from './marketplace-context'
+import { AccessRequest, Issue, RequestStatus } from "@/lib/types/marketplace"
 import { updateRequestStatusAction } from '@/lib/actions/access-actions'
 
 // Mock localStorage

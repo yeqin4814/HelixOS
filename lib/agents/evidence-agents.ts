@@ -6,6 +6,7 @@ import { createSemanticSubAgent } from './semantic-agent-base';
 import * as semanticTools from './semantic/tools';
 
 import { tteFrameworkTool, scenarioTool, gapAnalysisTool } from './tools/study-design-tools';
+export { tteFrameworkTool, scenarioTool, gapAnalysisTool };
 // =============================================================================
 // Evidence Center Agents
 // =============================================================================

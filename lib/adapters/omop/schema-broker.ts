@@ -1,11 +1,6 @@
 import { db } from '../../db';
 
-export interface StagingStats {
-    tableName: string;
-    rowCount: number;
-    columns: string[];
-    sampleData: any[];
-}
+import { StagingStats } from './types';
 
 export class SchemaBroker {
     async getStagingSchemaDetails(tableName: string): Promise<StagingStats> {

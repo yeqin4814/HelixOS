@@ -11,11 +11,9 @@ export interface RequestDecisionPayload {
 }
 
 export function useGovernanceDecision({
-    addRequest,
-    approveAsset
+    refreshRequests
 }: {
-    addRequest: (r: any) => void;
-    approveAsset: (id: string) => void;
+    refreshRequests: () => Promise<void>;
 }) {
     const [result, setResult] = useState<{ status: "APPROVED" | "REJECTED" | "ESCALATED"; reasoning: string[]; approvedDuration?: string } | null>(null)
     const [isDataReady, setIsDataReady] = useState(false)
@@ -48,22 +46,8 @@ export function useGovernanceDecision({
             setResult(finalResult)
             setIsDataReady(true)
 
-            addRequest({
-                id: decision.id,
-                assetId: payload.assetId,
-                assetName: payload.assetTitle,
-                requester: payload.user?.name || payload.user?.email || "Current User",
-                status: finalResult.status,
-                reasoning: finalResult.reasoning,
-                justification: payload.intent,
-                timestamp: new Date().toISOString(),
-                approvedDuration: finalResult.approvedDuration,
-                issueId: finalResult.status === "ESCALATED" || finalResult.status === "REJECTED" ? `INC-${Math.floor(Math.random() * 1000)}` : undefined
-            })
-
-            if (status === "APPROVED") {
-                approveAsset(payload.assetId)
-            }
+            // Strictly separate persistence and UI rendering
+            await refreshRequests()
         } catch (error) {
             console.error("Access Request Failed:", error)
             const isTimeout = error instanceof Error && error.message === "GATEWAY_TIMEOUT"

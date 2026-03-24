@@ -7,7 +7,7 @@ import { X, Bot } from "lucide-react"
 import { RequestIntentStep } from "./steps/request-intent-step"
 import { RequestProcessingStep } from "./steps/request-processing-step"
 import { RequestResultStep } from "./steps/request-result-step"
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { useAccessRequests } from "@/components/domain/marketplace/marketplace-context"
 import { useAuth } from "@/components/auth-context"
 import { useRouter } from "next/navigation"
 import { useGovernanceDecision } from "@/hooks/use-governance-decision"
@@ -23,11 +23,11 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
     const [step, setStep] = useState<"INTENT" | "PROCESSING" | "RESULT">("INTENT")
     const [isAnimationDone, setIsAnimationDone] = useState(false)
     const { user, role } = useAuth()
-    const { addRequest, approveAsset } = useMarketplace()
+    const { refreshRequests } = useAccessRequests()
     const router = useRouter()
     const mounted = typeof window !== "undefined"
     
-    const { result, isDataReady, executeDecision } = useGovernanceDecision({ addRequest, approveAsset });
+    const { result, isDataReady, executeDecision } = useGovernanceDecision({ refreshRequests });
 
     const handleIntentSubmit = async (intent: string) => {
         setStep("PROCESSING")
