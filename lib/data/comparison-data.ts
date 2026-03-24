@@ -1,4 +1,4 @@
-import type { AssetDetails } from "./domain/asset-types"
+import type { AssetDetails } from "../domain/asset-types"
 
 export interface ComparisonScore {
     useCase: string;

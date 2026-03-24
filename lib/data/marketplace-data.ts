@@ -9,9 +9,9 @@ export {
     type DataTier,
     hasDetails,
     isDataset,
-} from "./domain/asset-types"
+} from "../domain/asset-types"
 
-import type { AssetDetails } from "./domain/asset-types"
+import type { AssetDetails } from "../domain/asset-types"
 
 export const MOCK_DATASETS: AssetDetails[] = [
     {

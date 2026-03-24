@@ -7,6 +7,7 @@ import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/acce
 import { createIssueFromRequest } from "./issue-factory"
 
 import { AccessRequest, Issue, RequestStatus } from "@/lib/types/marketplace"
+export type { AccessRequest, Issue, RequestStatus }
 
 interface MarketplaceContextType {
     approvedAssets: string[]

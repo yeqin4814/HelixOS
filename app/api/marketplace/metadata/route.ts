@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     // 2. Reuse a cached token when possible to avoid repeated auth round-trips.
     const auth = await getOpenMetadataAccessToken(fetch);
 
-    if ("failure" in auth) {
+    if ("failure" in auth && auth.failure) {
       console.error('[OM_AUTH_ERROR]', auth.failure.httpStatus, auth.loginErr);
       return NextResponse.json({ 
         error: 'Helix Marketplace auth failed', 
@@ -36,8 +36,8 @@ export async function GET(request: Request) {
       }, { status: auth.failure.httpStatus });
     }
 
-    const { accessToken } = auth;
-
+    const accessToken = "accessToken" in auth ? auth.accessToken : ""
+    
     // 3. Construct Target URL (Optimized for FAIR Discovery)
     const targetUrl = sanitizedPath 
       ? `${config.baseUrl}/${sanitizedPath.replace(/^\//, '')}`

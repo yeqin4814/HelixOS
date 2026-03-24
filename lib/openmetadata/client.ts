@@ -11,7 +11,7 @@ export function resetOpenMetadataTokenCache() {
     tokenCache = null
 }
 
-function isTokenValid(entry: TokenCacheEntry | null, now = Date.now()) {
+function isTokenValid(entry: TokenCacheEntry | null, now = Date.now()): entry is TokenCacheEntry {
     return !!entry && entry.expiresAt > now
 }
 

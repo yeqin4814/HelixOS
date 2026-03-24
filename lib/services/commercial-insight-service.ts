@@ -78,6 +78,32 @@ export class CommercialInsightService {
             recommendation: "Accelerate pipeline readout to counter shifting SoC narrative."
         };
     }
+
+    /**
+     * Commercial Launch Trajectory Analysis.
+     */
+    async analyzeCommercialLaunch(competitor: string, lookback: string): Promise<any> {
+        return {
+            competitor,
+            lookback,
+            marketUptake: "14% above baseline",
+            pricingElasticity: "High",
+            recommendation: "Increase specialty pharmacy outreach in NE region."
+        };
+    }
+
+    /**
+     * Patient Journey & Funnel Drop-off Analysis.
+     */
+    async analyzePatientJourney(funnelStage: string): Promise<any> {
+        return {
+            funnelStage,
+            dropOffRate: "34%",
+            criticalGap: "Prior Authorization (PA) rejection at pharmacies",
+            impactOnRevenue: "$4.2M annualized",
+            recommendation: "Deploy automated PA assistance module for top 5 payers."
+        };
+    }
 }
 
 export const commercialInsightService = new CommercialInsightService();

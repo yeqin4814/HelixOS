@@ -30,6 +30,18 @@ export class RegulatoryInsightService {
             recommendation: sensitivity > 70 ? "Alert site investigators for preemptive dose-reduction." : "Continue monitoring."
         };
     }
+
+    /**
+     * Advisory Board Theme Clustering.
+     */
+    async clusterAdBoard(focus: string): Promise<any> {
+        return {
+            focus,
+            keyTheme: "Strong concern regarding infusion duration",
+            consensusExtract: "78% of KOLs requested subcutaneous formulation for 3L usage.",
+            recommendation: "Prioritize Life-Cycle Management (LCM) for sub-q delivery system."
+        };
+    }
 }
 
 export const regulatoryInsightService = new RegulatoryInsightService();

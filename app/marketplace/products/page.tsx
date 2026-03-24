@@ -7,12 +7,11 @@ import { Search, Sparkles, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 import { fetchMarketplaceProducts } from "@/lib/services/marketplace-om"
-import { DataProduct } from "@/lib/types/marketplace"
+import { DataProduct, AccessRequest } from "@/lib/types/marketplace"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import { useAuth } from "@/components/auth-context"
 import { AccessRequestWizard } from "@/components/domain/access-request/access-request-wizard"
 import { RequestDetailsModal } from "@/components/domain/request-details-modal"
-import { AccessRequest } from "@/components/domain/marketplace/marketplace-context"
 import { PageHeader } from "@/components/ui/page-header"
 import { Domain } from "@/lib/domain/marketplace/domain"
 import { useDomainStats } from "@/lib/hooks/use-domain-stats"
@@ -46,7 +45,7 @@ export default function ProductsPage() {
 
     const products = baseProducts.map((p): DataProduct => {
         if (isAssetApproved(p.id)) {
-            return { ...p, accessStatus: "Granted" }
+            return { ...p, accessStatus: "Approved" }
         }
         const pendingReq = requests.find(r => r.assetId === p.id && r.status !== "REJECTED")
         if (pendingReq) {
@@ -61,7 +60,7 @@ export default function ProductsPage() {
         const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
                              p.description.toLowerCase().includes(searchQuery.toLowerCase())
         const matchesDomain = selectedDomains.length === 0 || selectedDomains.includes(new Domain(p.domain).toString())
-        const matchesAccess = !showMyAccessOnly || p.accessStatus === "Granted"
+        const matchesAccess = !showMyAccessOnly || p.accessStatus === "Approved"
         return matchesSearch && matchesDomain && matchesAccess
     })
 

@@ -16,13 +16,15 @@ import { regulatoryInsightService } from "./regulatory-insight-service";
  */
 export class InsightsService {
 
-    // --- COMMERCIAL & MA DOMAIN ---
+    // --- COMMERCIAL & LAUNCH DOMAIN ---
     async clusterHCPs() { return commercialInsightService.clusterHCPs(); }
     async identifyTargets() { return commercialInsightService.identifyTargets(); }
     async analyzePatientSentiment(d: string, k: string) { return commercialInsightService.analyzePatientSentiment(d, k); }
     async analyzeKOLImpact(l: string) { return commercialInsightService.analyzeKOLImpact(l); }
     async simulateBudgetImpact(ms: number) { return commercialInsightService.simulateBudgetImpact(ms); }
     async summarizeCongress(c: string) { return commercialInsightService.summarizeCongress(c); }
+    async analyzePatientJourney(f: string) { return commercialInsightService.analyzePatientJourney(f); }
+    async analyzeCommercialLaunch(c: string, l: string) { return commercialInsightService.analyzeCommercialLaunch(c, l); }
 
     // --- CLINICAL DOMAIN ---
     async analyzeTrialFeasibility(f: string, g: string) { return clinicalInsightService.analyzeTrialFeasibility(f, g); }
@@ -30,14 +32,16 @@ export class InsightsService {
     async analyzeEnrollment(t: number, c: string) { return clinicalInsightService.analyzeEnrollment(t, c); }
     async analyzeSiteBurden(d: string) { return clinicalInsightService.analyzeSiteBurden(d); }
 
-    // --- REGULATORY & PV DOMAIN ---
+    // --- REGULATORY & PV & MEDICAL DOMAIN ---
     async analyzeProtocolDraft(rb: string) { return regulatoryInsightService.analyzeProtocolDraft(rb); }
     async predictAESignals(s: number) { return regulatoryInsightService.predictAESignals(s); }
+    async clusterAdBoard(f: string) { return regulatoryInsightService.clusterAdBoard(f); }
 
     // --- MEDTECH DOMAIN ---
     async analyzeDeviceUsability(did: string, it: string) { return medTechInsightService.analyzeDeviceUsability(did, it); }
     async simulateHospitalValue(hid: string, p: string) { return medTechInsightService.simulateHospitalValue(hid, p); }
     async predictDeviceMaintenance(ec: string) { return medTechInsightService.predictDeviceMaintenance(ec); }
+    async identifyEvidenceGap() { return { status: "Feature In Pipeline" }; }
 
     // --- LEGACY/MISC (to be refactored further) ---
     async estimateSyntheticControlArm(dm: string, ma: string): Promise<any> {
