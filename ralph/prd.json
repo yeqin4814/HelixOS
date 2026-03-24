@@ -1,66 +1,96 @@
 {
-  "project": "Helix OS - Protocol Authoring Agentic Workflow",
-  "branchName": "ralph/protocol-authoring",
-  "description": "Autonomous, iterative protocol engineering using LangGraph and specialized agents.",
+  "project": "Helix OS - MedTech RWD Lab Phase 3",
+  "branchName": "ralph/medtech-digital-twin",
+  "description": "Integrating the Digital Twin Simulation Engine with RWD missions and real-time HIL telemetry feedback.",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Objective-to-Task Decomposition (Planner)",
-      "description": "As a Research Scientist, I want to define my protocol goals so the system can decompose the large task into a structured execution plan.",
+      "title": "Centralized Mission State & Registry",
+      "description": "As a developer, I want a shared state for RWD Missions so that 'generating' a report accurately reflects in the Mission Stream UI.",
       "acceptanceCriteria": [
-        "User provides objective, success criteria, and constraints.",
-        "Planner Agent generates a multi-step task list (Decomposition).",
-        "System identifies necessary tools (MCP) and agent roles for each sub-task.",
-        "Typecheck passes"
+        "Create or refactor mission data into a shared React state or mock service (e.g. useMissions hook).",
+        "Implement 'addMission' and 'updateMissionStatus' actions.",
+        "Ensure MissionStream component consumes this shared state instead of hardcoded mock."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "Orchestrator base exists. Planner node needs verification of TTE tool output."
+      "passes": true
     },
     {
       "id": "US-002",
-      "title": "Autonomous Multi-Agent Drafting",
-      "description": "As a Research Scientist, I want specialized agents to research and draft protocol sections in parallel.",
+      "title": "PMCF Auto-Stencil Engine Implementation",
+      "description": "As a MedTech user, I want the 'Generate EU MDR Stencil' button to simulate a document generation task and add it to the mission stream.",
       "acceptanceCriteria": [
-        "Researcher Agent fetches real-time data using search tools.",
-        "Drafting Agent generates content based on researched facts and provided templates.",
-        "Multiple sections can be drafted simultaneously with context sharing.",
-        "All claims are linked to specific tool-retrieved sources.",
-        "Typecheck passes"
+        "Clicking 'Generate EU MDR Stencil' triggers a loading state in the PMCFStencil component.",
+        "After 3s simulation, a new 'PMCF Report Generation' mission appears in the MissionStream with status 'completed'."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "Evidence Librarian and Medical Writer integrated in Graph. Parallel execution needs verification."
+      "passes": true
     },
     {
       "id": "US-003",
-      "title": "Iterative Critique and Validation",
-      "description": "As a Research Scientist, I want the system to autonomously review and refine drafts before presenting them to me.",
+      "title": "Signal Drift Threshold & Compliance Alerting",
+      "description": "As a safety officer, I want to set signal drift thresholds that trigger UI-level compliance alerts.",
       "acceptanceCriteria": [
-        "Critique Agent identifies inconsistencies and gaps in the initial draft.",
-        "Validator Agent checks the draft against regulatory standards.",
-        "Workflow loops back to Drafter with specific improvement instructions.",
-        "System reports a 'Quality/Compliance Score' for the final iteration.",
-        "Typecheck passes"
+        "Add a 'Threshold' slider to the SignalFluxDisplay component (Range: 0-100%).",
+        "When real-time drift exceeds the threshold, the card border glows red."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "Critique node implemented. Loop logic (up to 3-5 iterations) needs state verification."
+      "passes": true
     },
     {
       "id": "US-004",
-      "title": "Human-in-the-Loop Review Console",
-      "description": "As a Research Scientist, I want to review the final draft along with the 'Thought Log' and assumptions made by the agents.",
+      "title": "Device Fleet Drilldown & Telemetry Focus",
+      "description": "As a fleet manager, I want to select a device from the fleet to view its specific signal history.",
       "acceptanceCriteria": [
-        "UI displays the final protocol side-by-side with an 'Agent Methods Log'.",
-        "Log includes: tool calls, assumptions, and revision history.",
-        "User can provide manual edits or 'Return to Loop' with specific feedback.",
-        "Final Sign-off: User must explicitly 'Approve & Lock' the protocol.",
-        "Verify in browser"
+        "Clicking a device row in DeviceFleet highlights the device and updates the SignalFluxDisplay title."
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "Flywheel dashboard mockup exists. Side-by-side review UI and Methods Log needs implementation."
+      "passes": true
+    },
+    {
+      "id": "US-005",
+      "title": "Digital Twin Variable selection (Cohort/Device)",
+      "description": "As a MedTech researcher, I want to select a specific cohort and device hardware model from the registry to configure the Digital Twin sandbox.",
+      "acceptanceCriteria": [
+        "Interactive selection mechanism for 'OMOP Cohort' and 'Hardware Twin' (UDI mapped).",
+        "Display selected cohort size (e.g. 14,202 Members) and Device type (MRI-SureScan).",
+        "Disable Run button until both variables are set."
+      ],
+      "priority": 1,
+      "passes": true
+    },
+    {
+      "id": "US-006",
+      "title": "Simulator-to-Mission Bridge",
+      "description": "As a researcher, I want my simulation runs to be logged in the Mission Stream so I can track longitudinal research sessions.",
+      "acceptanceCriteria": [
+        "In-progress simulation adds a 'Digital Twin HIL' mission to the mission stream.",
+        "Status changes to 'completed' when the simulation finishes."
+      ],
+      "priority": 2,
+      "passes": true
+    },
+    {
+      "id": "US-007",
+      "title": "HIL Telemetry Feed (Simulation Sync)",
+      "description": "As a hardware engineer, I want the Signal Flux display to 'react' to the digital twin simulation when it is running.",
+      "acceptanceCriteria": [
+        "SignalFluxDisplay shows a 'Simulation Mode' overlay when DigitalTwin is running.",
+        "Waveform pattern changes to represent the simulated physiological interaction."
+      ],
+      "priority": 3,
+      "passes": true
+    },
+    {
+      "id": "US-008",
+      "title": "Reliability Score Persistence",
+      "description": "As a regulatory officer, I want to save simulation results to my RWD study evidence folder.",
+      "acceptanceCriteria": [
+        "Option to 'Save to Study Evidence' appears after simulation finishes.",
+        "Triggers a 'Evidence Snapshot' mission in the stream."
+      ],
+      "priority": 4,
+      "passes": true
     }
   ]
 }

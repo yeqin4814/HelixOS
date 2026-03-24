@@ -3,7 +3,7 @@ import { getInsightsResultsFromDB, saveInsightResultToDB } from "@/lib/insights/
 import { requireRole } from "@/lib/api/route-security";
 
 export async function GET(req: Request) {
-    const authResult = await requireRole(req, ["admin", "business_user", "operations_lead"]);
+    const authResult = await requireRole(req, ["admin", "business_user", "operations_lead", "medtech_user"]);
     if ("response" in authResult) return authResult.response;
 
     try {
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-    const authResult = await requireRole(req, ["admin", "business_user", "operations_lead"]);
+    const authResult = await requireRole(req, ["admin", "business_user", "operations_lead", "medtech_user"]);
     if ("response" in authResult) return authResult.response;
 
     try {

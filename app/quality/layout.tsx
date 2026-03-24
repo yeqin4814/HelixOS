@@ -11,7 +11,7 @@ export default function QualityLayout({
     children: React.ReactNode
 }) {
     return (
-        <PersonaGuard requiredRole="operations_lead">
+        <PersonaGuard requiredRole="any">
             <div className="flex flex-col w-full">
                 <div className="px-6 pt-4 w-full">
                     <PageHeader

@@ -21,7 +21,8 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         visibleTo: ["business_user"], 
         section: "Discover",
         sortOrder: {
-            business_user: 0
+            business_user: 0,
+            medtech_user: 0
         }
     },
     { 
@@ -36,7 +37,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         href: "/marketplace", 
         icon: Store, 
         hiddenFrom: ["operations_lead"], 
-        section: "Discover",
+        visibleTo: ["business_user", "medtech_user"],        section: "Discover",
         items: [
             { name: "Datasets", href: "/marketplace/datasets", icon: Database },
             { name: "Products", href: "/marketplace/products", icon: Box },
@@ -47,7 +48,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         href: "/ai-model-registry", 
         icon: BrainCircuit, 
         hiddenFrom: ["operations_lead"], 
-        section: "Discover"
+        visibleTo: ["business_user", "medtech_user"],        section: "Discover"
     },
 
     // --- Workspace Section ---
@@ -86,7 +87,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         href: "/insights", 
         icon: Sparkles, 
         visibleTo: ["business_user"], 
-        section: "Workspace" 
+        section: "Workspace",
     },
     { 
         name: "Policy", 
@@ -213,6 +214,28 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
                 ]
             },
         ]
+    },
+
+    // --- MedTech Section ---
+    { 
+        name: "RWD Lab", 
+        href: "/evidence-center/medtech", 
+        icon: Microscope, 
+        visibleTo: ["medtech_user"], 
+        section: "Workspace",
+        sortOrder: {
+            medtech_user: 0
+        }
+    },
+    { 
+        name: "Evidence", 
+        href: "/evidence-center/studies", // Linking to studies for now as a baseline
+        icon: ScrollText, 
+        visibleTo: ["medtech_user"], 
+        section: "Workspace",
+        sortOrder: {
+            medtech_user: 1
+        }
     },
 
     // --- Admin Section ---

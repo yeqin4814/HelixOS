@@ -12,7 +12,7 @@ vi.mock('@/components/ui/toast', () => ({
 
 describe('DataSandbox UI Modernization', () => {
   it('renders with premium Code Forge aesthetics', () => {
-    const { container } = render(<DataSandbox />);
+    const { container } = render(<DataSandbox {...({} as any)} />);
     
     // Check for premium container classes
     const mainContainer = container.firstChild as HTMLElement;
@@ -28,14 +28,14 @@ describe('DataSandbox UI Modernization', () => {
   });
 
   it('contains the background texture overlay', () => {
-    const { container } = render(<DataSandbox />);
+    const { container } = render(<DataSandbox {...({} as any)} />);
     const texture = container.querySelector('.absolute.inset-0.pointer-events-none');
     expect(texture).toBeTruthy();
     expect(texture?.className).toContain('bg-[radial-gradient');
   });
 
   it('renders the "Invoke Engine" button with premium styling', () => {
-    render(<DataSandbox />);
+    render(<DataSandbox {...({} as any)} />);
     const button = screen.getAllByRole('button', { name: /Invoke Engine/i })[0];
     expect(button.className).toContain('bg-indigo-600');
     expect(button.className).toContain('rounded-[2rem]');
@@ -44,7 +44,7 @@ describe('DataSandbox UI Modernization', () => {
   });
 
   it('renders the Datasets panel with modern geometry', () => {
-    render(<DataSandbox />);
+    render(<DataSandbox {...({} as any)} />);
     const datasetsHeader = screen.getAllByText(/Active Assets/i)[0];
     const panel = datasetsHeader.closest('.rounded-\\[3rem\\]');
     expect(panel).toBeTruthy();

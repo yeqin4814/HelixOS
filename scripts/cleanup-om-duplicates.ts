@@ -1,21 +1,18 @@
+import { getOpenMetadataConfig, getOpenMetadataLoginPayload } from '../lib/openmetadata/config';
 import dotenv from 'dotenv';
+
 dotenv.config({ path: '.env.local' });
 
-const OM_URL = process.env.OPENMETADATA_URL || 'https://metadata.clinivisa.com/api/v1';
-const OM_EMAIL = process.env.OPENMETADATA_ADMIN_EMAIL || 'admin@open-metadata.org';
-const OM_PASSWORD = process.env.OPENMETADATA_ADMIN_PASSWORD || 'admin';
+const config = getOpenMetadataConfig(process.env);
 
 async function cleanupDuplicates() {
-    console.log(`Connecting to OpenMetadata at ${OM_URL}...`);
+    console.log(`Connecting to OpenMetadata at ${config.baseUrl}...`);
 
     // 1. Get Access Token
-    const loginRes = await fetch(`${OM_URL}/auth/login`, {
+    const loginRes = await fetch(`${config.baseUrl}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            email: OM_EMAIL,
-            password: Buffer.from(OM_PASSWORD).toString('base64')
-        })
+        body: JSON.stringify(getOpenMetadataLoginPayload(config))
     });
 
     if (!loginRes.ok) {
@@ -28,7 +25,7 @@ async function cleanupDuplicates() {
 
     // 2. List all Data Products
     // Data Products endpoint is /dataProducts
-    const dpRes = await fetch(`${OM_URL}/dataProducts`, {
+    const dpRes = await fetch(`${config.baseUrl}/dataProducts`, {
         headers: {
             'Authorization': `Bearer ${accessToken}`,
             'Accept': 'application/json'
@@ -58,7 +55,7 @@ async function cleanupDuplicates() {
             const toDelete = group.slice(1);
             for (const dp of toDelete) {
                 console.log(`Deleting duplicate Data Product: ${dp.id} (${dp.name})...`);
-                const delRes = await fetch(`${OM_URL}/dataProducts/${dp.id}?hardDelete=true`, {
+                const delRes = await fetch(`${config.baseUrl}/dataProducts/${dp.id}?hardDelete=true`, {
                     method: 'DELETE',
                     headers: {
                         'Authorization': `Bearer ${accessToken}`,

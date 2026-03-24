@@ -7,7 +7,7 @@ import Link from "next/link"
 
 interface PersonaGuardProps {
     children: React.ReactNode
-    requiredRole?: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "any"
+    requiredRole?: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | "any"
     blockOperationsLead?: boolean
 }
 
@@ -65,6 +65,14 @@ const PERSONA_CONFIG: Record<UserRole, PersonaConfig> = {
         secondaryHref: "/home",
         secondaryLabel: "Go to My Home",
     },
+    medtech_user: {
+        label: "MedTech Specialist",
+        homeHref: "/insights",
+        homeLabel: "Return to Insights Hub",
+        homeIcon: Zap,
+        secondaryHref: "/home",
+        secondaryLabel: "Go to My Home",
+    },
 }
 
 /**
@@ -79,6 +87,7 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
         case "business_user": return "Business Intelligence"
         case "cdo": return "CDO Command Theater"
         case "scientist": return "Scientific Research Center"
+        case "medtech_user": return "MedTech Digital Twin & Evidence Lab"
         default: return "this"
     }
 }
@@ -89,12 +98,13 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
  * To add a new role, extend this map — no control-flow changes needed.
  */
 const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, readonly UserRole[]> = {
-    admin: ["admin", "cdo"],
+    admin: ["admin", "cdo", "medtech_user"],
     operations_lead: ["operations_lead", "admin", "cdo"],
-    business_user: ["business_user", "operations_lead", "admin", "cdo", "scientist"],
+    business_user: ["business_user", "operations_lead", "admin", "cdo", "scientist", "medtech_user"],
     cdo: ["cdo"],
     scientist: ["scientist", "admin"],
-    any: ["admin", "business_user", "operations_lead", "cdo", "scientist"],
+    medtech_user: ["medtech_user"],
+    any: ["admin", "business_user", "operations_lead", "cdo", "scientist", "medtech_user"],
 }
 
 export function PersonaGuard({ children, requiredRole = "admin", blockOperationsLead = false }: PersonaGuardProps) {

@@ -20,11 +20,10 @@ import type { BriefingCard } from "./context-router"
  * DIP: Components depend on this abstraction.
  */
 
-export type TheaterView =
-    | "briefing"         // Daily briefing — cards of what matters today
-    | "agent-drill"      // Drill into a specific platform agent
-    | "voice"            // Voice input mode
-    | "investigation"    // On-demand deep investigation
+import { type TheaterView } from "./types"
+
+export type { TheaterView }
+
 
 interface CDOTheaterState {
     isOpen: boolean

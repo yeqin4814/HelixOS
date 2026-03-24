@@ -10,6 +10,7 @@ import { Search, ShoppingCart, Filter, ShieldCheck, Lock } from "lucide-react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { useAuth } from "@/components/auth-context"
 import { PageHeader } from "@/components/ui/page-header"
 import { Database, Loader2 } from "lucide-react"
 import { fetchMarketplaceAssets } from "@/lib/services/marketplace-om"
@@ -19,7 +20,8 @@ import { useDomainStats } from "@/lib/hooks/use-domain-stats"
 
 export default function DatasetsPage() {
     const router = useRouter()
-    const { isAssetApproved, userRole } = useMarketplace()
+    const { isAssetApproved } = useMarketplace()
+    const { isAdmin, isCDO } = useAuth()
     const [showMyAccessOnly, setShowMyAccessOnly] = useState(false)
     const [selectedDomains, setSelectedDomains] = useState<string[]>([])
     const [selectedTiers, setSelectedTiers] = useState<string[]>([])
@@ -83,7 +85,7 @@ export default function DatasetsPage() {
                 icon={Database}
             >
                 <div className="flex items-center gap-4">
-                    {userRole !== "Management" && (
+                    {!(isAdmin || isCDO) && (
                         <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border border-border">
                             <Button
                                 variant={!showMyAccessOnly ? "secondary" : "ghost"}

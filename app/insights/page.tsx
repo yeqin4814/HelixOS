@@ -14,6 +14,7 @@ import { SignalBeacon } from "@/components/domain/insights/signal-beacon";
 import { ExecutiveBriefing } from "@/components/domain/insights/executive-briefing";
 import { useRouter } from "next/navigation";
 import { InsightSignal } from "@/lib/insights/signals";
+import { useAuth } from "@/components/auth-context";
 
 const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; description: string }[] = [
     {
@@ -39,23 +40,43 @@ const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; des
         icon: Globe,
         color: 'emerald',
         description: 'Market Share, Switch Analysis, and Persistency.'
+    },
+    {
+        name: 'MedTech R&D',
+        icon: BrainCircuit,
+        color: 'blue',
+        description: 'Device Usability, Ergonomics, and Iterative Design.'
+    },
+    {
+        name: 'MedTech Commercial',
+        icon: Activity,
+        color: 'purple',
+        description: 'Hospital Value Analysis and Predictive Maintenance.'
     }
 ];
 
 import { StencilSchema } from "@/lib/validations/insights";
 
 export default function InsightsPage() {
-    const [activeZone, setActiveZone] = useState<FunctionalZone>('Clinical Development');
+    const { isMedTechUser } = useAuth();
+    
+    const filteredZones = ZONES.filter(zone => 
+        isMedTechUser ? zone.name.startsWith('MedTech') : !zone.name.startsWith('MedTech')
+    );
+
+    const [activeZone, setActiveZone] = useState<FunctionalZone>(
+        isMedTechUser ? 'MedTech R&D' : 'Clinical Development'
+    );
     const [selectedStencil, setSelectedStencil] = useState<Stencil | null>(null);
     const [validationError, setValidationError] = useState<string | null>(null);
     const [results, setResults] = useState<any[]>([]);
     const router = useRouter();
-    const { 
-        signals, 
-        isScanning, 
-        hasNewSignals, 
-        selectedSignal, 
-        selectSignal 
+    const {
+        signals,
+        isScanning,
+        hasNewSignals,
+        selectedSignal,
+        selectSignal
     } = useSignalDiscovery();
 
     const handleVerifyRigor = (signal: InsightSignal) => {
@@ -122,15 +143,15 @@ export default function InsightsPage() {
             {/* Main Canvas Area */}
             <div className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
                 <div className="max-w-full mx-auto space-y-12">
-                    <PageHeader 
-                        title="Insights" 
+                    <PageHeader
+                        title="Insights"
                         secondaryTitle="Center"
                         description="Democratize RWD Intelligence through pre-validated analytical stencils. Bridge the gap between raw data and commercial outcomes."
                         badge="RWD Intelligence"
                         badgeVariant="emerald"
                         icon={Sparkles}
                     >
-                        <SignalBeacon 
+                        <SignalBeacon
                             hasNewSignals={hasNewSignals}
                             isScanning={isScanning}
                             onClick={() => {
@@ -141,7 +162,7 @@ export default function InsightsPage() {
                         />
                     </PageHeader>
                     <ZoneCanvas
-                        zones={ZONES}
+                        zones={filteredZones}
                         activeZone={activeZone}
                         onSelectZone={(zone) => {
                             setActiveZone(zone);
@@ -169,7 +190,7 @@ export default function InsightsPage() {
             </div>
 
             {/* Alpha Expansion: Executive Briefing Modal */}
-            <ExecutiveBriefing 
+            <ExecutiveBriefing
                 signal={selectedSignal}
                 onClose={() => selectSignal(null)}
                 onVerifyRigor={handleVerifyRigor}

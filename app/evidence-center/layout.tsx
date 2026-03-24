@@ -3,13 +3,15 @@
 import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { useState } from "react"
-import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock } from "lucide-react"
+import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { EvidenceToolkit } from "@/components/domain/evidence-center/evidence-toolkit"
 import { cn } from "@/lib/utils"
 import { PersonaGuard } from "@/components/shell/persona-guard"
 import { useActivityStore } from "@/lib/stores/activity-store"
 import { PageHeader } from "@/components/ui/page-header"
+
+import { useAuth } from "@/components/auth-context"
 
 interface NavItem {
     label: string
@@ -18,18 +20,20 @@ interface NavItem {
     badge?: number
 }
 
-const navItems: NavItem[] = [
-    { label: "Workbench", href: "/evidence-center", icon: FlaskConical },
-    { label: "Studies", href: "/evidence-center/studies", icon: FolderKanban, badge: 3 },
-    { label: "Cohort Library", href: "/evidence-center/cohorts", icon: Library },
-    { label: "Variable Library", href: "/evidence-center/variables", icon: BookOpen },
-]
-
 export default function EvidenceCenterLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname()
     const [isToolkitOpen, setIsToolkitOpen] = useState(false)
     const [toolkitDefaultTab, setToolkitDefaultTab] = useState<"templates" | "cohorts" | "variables" | "activity">("templates")
     const { activities } = useActivityStore()
+    const isMedTech = pathname.includes("/medtech")
+
+    const navItems: NavItem[] = [
+        { label: "Workbench", href: "/evidence-center", icon: FlaskConical },
+        { label: "Studies", href: "/evidence-center/studies", icon: FolderKanban, badge: 3 },
+        { label: "Cohort Library", href: "/evidence-center/cohorts", icon: Library },
+        { label: "Variable Library", href: "/evidence-center/variables", icon: BookOpen },
+    ]
+
 
     const handleToolkitOpen = (tab: "templates" | "cohorts" | "variables" | "activity" = "templates") => {
         setToolkitDefaultTab(tab)
@@ -39,8 +43,9 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
     return (
         <PersonaGuard requiredRole="any" blockOperationsLead={true}>
             <div className="flex flex-col h-full">
-                {/* Sub-header with horizontal navigation */}
-                <div className="border-b border-border bg-card/50 px-6 pt-4">
+                {/* Sub-header with horizontal navigation - Hidden for MedTech specialized views */}
+                {!isMedTech && (
+                    <div className="border-b border-border bg-card/50 px-6 pt-4">
                     <PageHeader
                         title="Evidence Center"
                         description="Scientific Workbench for RWE Studies"
@@ -126,13 +131,16 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                         </div>
                     </nav>
                 </div>
+                )}
 
-                <EvidenceToolkit 
-                    isOpen={isToolkitOpen} 
-                    onClose={() => setIsToolkitOpen(false)} 
-                    defaultTab={toolkitDefaultTab}
-                    onSelect={(id) => console.log("Selected Toolkit Item:", id)} 
-                />
+                {!isMedTech && (
+                    <EvidenceToolkit 
+                        isOpen={isToolkitOpen} 
+                        onClose={() => setIsToolkitOpen(false)} 
+                        defaultTab={toolkitDefaultTab}
+                        onSelect={(id) => console.log("Selected Toolkit Item:", id)} 
+                    />
+                )}
 
                 {/* Main Content */}
                 <div className="flex-1 overflow-auto">

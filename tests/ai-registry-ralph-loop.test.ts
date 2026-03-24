@@ -31,12 +31,15 @@ test.describe('AI Registry Ralph Loop', () => {
         await expect(page.getByText('Initializing Helix Semantic Registry...')).not.toBeVisible({ timeout: 15000 });
 
         // 4. Verify Claude 3.7 Sonnet is still visible (Scientific model)
-        await expect(page.getByText('Claude 3.7 Sonnet').first()).toBeVisible({ timeout: 15000 });
+        const claudeCard = page.getByText(/Claude 3.7 Sonnet/i).first();
+        await expect(claudeCard).toBeVisible({ timeout: 15000 });
 
         // 5. Check Guardrails Panel
-        await page.getByText('Claude 3.7 Sonnet').first().click();
-        await expect(page.getByText('Guardrails & Safety')).toBeVisible();
-        await expect(page.getByText('Clinical Safety')).toBeVisible();
+        await claudeCard.click();
+        
+        // Wait for dialog content to be visible with regex to handle uppercase styling
+        await expect(page.getByText(/Guardrails & Safety/i).first()).toBeVisible({ timeout: 10000 });
+        await expect(page.getByText(/Clinical Safety/i).first()).toBeVisible({ timeout: 10000 });
 
         console.log("[RALPH LOOP] Business user flow verified: Objective filtering and guardrails visible.");
     });

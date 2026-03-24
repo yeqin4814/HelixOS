@@ -27,7 +27,7 @@ import pkg from "../../package.json"
 export function Sidebar() {
     const pathname = usePathname()
     const router = useRouter()
-    const { isAdmin, isOperationsLead, isBusinessUser, isCDO, isScientist, logout, user } = useAuth()
+    const { isAdmin, isOperationsLead, isBusinessUser, isCDO, isScientist, isMedTechUser, logout, user } = useAuth()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({})
 
@@ -35,8 +35,8 @@ export function Sidebar() {
 
     // Use centralized filtered navigation logic
     const navItems = useMemo(() => 
-        filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations, isScientist),
-        [isBusinessUser, isOperationsLead, showOperations, isScientist]
+        filterNavigation(NAVIGATION_ITEMS, isBusinessUser, isOperationsLead, showOperations, isScientist, isMedTechUser),
+        [isBusinessUser, isOperationsLead, showOperations, isScientist, isMedTechUser]
     )
 
     // Group items by section
@@ -61,8 +61,8 @@ export function Sidebar() {
         }))
     }
 
-    const SectionToggle = (sectionName: string) => {
-        if (sectionName !== "Workspace" || isBusinessUser || isOperationsLead || isCollapsed) return null;
+        const SectionToggle = (sectionName: string) => {
+            if (sectionName !== "Workspace" || !isAdmin || isCollapsed) return null;
 
         return (
                     <div className="mx-2 mt-4 px-2 pb-2">

@@ -4,32 +4,28 @@ test('Business User Persona Workflow', async ({ page }) => {
     // Increase timeout for this test since it involves LLM calls
     test.setTimeout(120000);
 
-    // 1. Start as Admin (Default = "Management Team")
-    await page.goto('/marketplace');
+    await page.addInitScript(() => {
+        localStorage.setItem('helix_demo_role', 'business_user');
+        localStorage.setItem('helix_session_unlocked', 'true');
+    });
 
-    // Verify Admin Links exist
-    await expect(page.getByText('Command Center')).toBeVisible();
+    // 1. Load a business-user-accessible route
+    await page.goto('/marketplace/datasets');
 
-    // 2. Switch to Business User
-    await page.getByTestId('role-switcher-trigger').click();
-    await page.getByTestId('role-option-business').click();
-    await page.waitForTimeout(1000);
-
-    // 3. Verify Sidebar Update
+    // 2. Verify sidebar update for business user
     await expect(page.getByRole('link', { name: 'Command Center' })).not.toBeVisible();
-    await expect(page.getByRole('link', { name: 'Marketplace' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Market' })).toBeVisible();
 
     // 4. Navigate to Datasets listing
-    await page.goto('/marketplace/datasets');
     await expect(page).toHaveURL(/\/marketplace\/datasets/);
 
     // 5. Verify dataset listing loads
     await expect(page.getByRole('heading', { name: 'Datasets Catalog' })).toBeVisible();
-    const requestBtns = page.getByRole('button', { name: 'Request Access' });
-    await expect(requestBtns.first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('button', { name: 'Request Access' }).first()).toBeVisible({ timeout: 5000 });
 
-    // 6. Navigate directly to a specific dataset detail page (Consumer Script Volume) to avoid collisions with other tests
-    await page.goto('/marketplace/datasets/3');
+    // 6. Open the first live dataset detail page from the current listing
+    const firstDatasetCard = page.locator('[role="button"]').filter({ has: page.getByRole('button', { name: 'Request Access' }).first() }).first();
+    await firstDatasetCard.click();
     await expect(page).toHaveURL(/\/marketplace\/datasets\/.+/);
 
     // 7. Click "Request Access" on the detail page

@@ -1,0 +1,39 @@
+{
+  "artifacts": [
+    {
+      "name": "Main PRD",
+      "path": "./PRD.md",
+      "description": "Comprehensive feature specification and roadmap for Helix OS."
+    },
+    {
+      "name": "Database Schema (OMOP)",
+      "path": "./OMOP_ddl_processed.sql",
+      "description": "Standardized OMOP CDM schema used for health data clinical modeling."
+    },
+    {
+      "name": "Marketplace Seed Data",
+      "path": "./scripts/seed-marketplace-catalogue.json",
+      "description": "Curated dataset schema and vendor catalog used for offline search fallbacks."
+    },
+    {
+      "name": "Documentation Guide",
+      "path": "./docs/",
+      "description": "Folder containing system documentation, architecture diagrams, and service blueprints."
+    },
+    {
+      "name": "Marketplace UI TODO",
+      "path": "./UXTODO.md",
+      "description": "Tracking user experience improvements and UI polish tasks."
+    },
+    {
+      "name": "API Specification",
+      "path": "./docs/api-spec.md",
+      "description": "Summary of platform REST endpoints and service pillars."
+    },
+    {
+      "name": "Database Schema Summary",
+      "path": "./docs/db-schema-summary.md",
+      "description": "Overview of user auth, operational metadata, and OMOP CDM schemas."
+    }
+  ]
+}

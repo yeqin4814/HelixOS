@@ -2,7 +2,7 @@
 import { LucideIcon } from "lucide-react"
 
 /** Roles recognised by the navigation system */
-export type NavRole = "admin" | "business_user" | "operations_lead" | "scientist"
+export type NavRole = "admin" | "business_user" | "operations_lead" | "scientist" | "medtech_user"
 
 /**
  * BaseNavItem — core fields every nav link needs (ISP).
@@ -37,7 +37,8 @@ export interface NavigationItem extends BaseNavItem {
 
 // ---- Compatibility helpers (drop after full migration) ----
 
-function resolveRole(isBusinessUser: boolean, isOperationsLead: boolean, isScientist: boolean = false): NavRole {
+function resolveRole(isBusinessUser: boolean, isOperationsLead: boolean, isScientist: boolean = false, isMedTechUser: boolean = false): NavRole {
+    if (isMedTechUser) return "medtech_user"
     if (isScientist) return "scientist"
     if (isBusinessUser) return "business_user"
     if (isOperationsLead) return "operations_lead"
@@ -71,8 +72,9 @@ export function filterNavigation(
     isOperationsLead: boolean = false,
     showOperationsForAdmin: boolean = false,
     isScientist: boolean = false,
+    isMedTechUser: boolean = false,
 ): NavigationItem[] {
-    const role = resolveRole(isBusinessUser, isOperationsLead, isScientist)
+    const role = resolveRole(isBusinessUser, isOperationsLead, isScientist, isMedTechUser)
 
     const filtered = items.filter(item => isVisibleFor(item, role, showOperationsForAdmin))
 

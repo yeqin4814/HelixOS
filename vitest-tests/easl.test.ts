@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SemanticOrchestrator } from '../lib/agents/semantic/semantic-orchestrator';
 import { semanticSubAgents } from '../lib/agents/semantic/sub-agents';

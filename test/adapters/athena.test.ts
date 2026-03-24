@@ -55,7 +55,7 @@ describe('AthenaAdapter', () => {
         const results = await athenaAdapter.search(creds, 'Aspirin');
         expect(results).toHaveLength(1);
         expect(results[0].name).toBe('Aspirin');
-        expect(results[0].metadata.vocabulary).toBe('RxNorm');
+        expect(results[0]?.metadata?.vocabulary).toBe('RxNorm');
     });
 
     it('should get concept details', async () => {

@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from "react"
-import type { TheaterView } from "./voice-agent-context"
+import type { TheaterView } from "./types"
 import { MOCK_DAILY_BRIEFING, type BriefingCard } from "./context-router"
 
 export function useJarvisAPI() {

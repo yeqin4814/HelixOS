@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useActivityStore } from "@/lib/stores/activity-store"
 import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
+import { useAuth } from "@/components/auth-context"
 import {
     Table,
     TableBody,
@@ -33,7 +34,7 @@ interface Study {
     id: string
     title: string
     status: "draft" | "active" | "review" | "completed"
-    studyType: "Regulatory" | "Payer" | "Medical" | "General"
+    studyType: "Regulatory" | "Payer" | "Medical" | "General" | "MedTech"
     phase: string
     owner: string
     population: string
@@ -102,6 +103,30 @@ const mockStudies: Study[] = [
         population: "RA, prior TNFi failure",
         updated: "1 week ago",
         created: "Dec 1, 2025"
+    },
+    {
+        id: "STU-MT-001",
+        title: "CRM Lead Reliability: Longitudinal Analysis",
+        status: "active",
+        studyType: "Medical",
+        phase: "Signal Processing",
+        owner: "MedTech Agent",
+        population: "Class III Pacemaker Recipients",
+        updated: "10 mins ago",
+        created: "Mar 20, 2026",
+        objective: "Correlate lead impedance drifts with patient activity flux"
+    },
+    {
+        id: "STU-MT-002",
+        title: "Pulse-G Stroke Detection Accuracy",
+        status: "completed",
+        studyType: "Regulatory",
+        phase: "CER Finalized",
+        owner: "MedTech Agent",
+        population: "AFib detected via wearable",
+        updated: "2 days ago",
+        created: "Feb 10, 2026",
+        objective: "Validate PPG waveform fidelity against clinical ECG gold standard"
     },
 ]
 
@@ -262,6 +287,8 @@ export default function StudiesPage() {
     const [highlightedStudyId, setHighlightedStudyId] = useState<string | null>(null)
     const [sortField, setSortField] = useState<SortField>("updated")
     const [sortDirection, setSortDirection] = useState<SortDirection>("desc")
+    const { isMedTechUser } = useAuth()
+    const isMedTech = isMedTechUser
 
     useEffect(() => {
         const loadStudies = async () => {
@@ -337,8 +364,10 @@ export default function StudiesPage() {
             <div className="w-full space-y-6">
                 {/* Header */}
                 <PageHeader
-                    title="Studies"
-                    description="Manage your RWE study protocols and analyses"
+                    title={isMedTech ? "Evidence" : "Studies"}
+                    description={isMedTech 
+                        ? "Longitudinal evidence and post-market clinical follow-up research" 
+                        : "Manage your RWE study protocols and analyses"}
                     icon={LayoutDashboard}
                     size="compact"
                 >

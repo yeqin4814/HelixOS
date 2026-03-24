@@ -1,0 +1,18 @@
+PHASE 7: PROTOCOL AUTHORING AGENTIC WORKFLOW
+STARTED: 2026-03-20
+
+LOOP IN PROGRESS:
+- US-001 (Planner): INTEGRATED (Pending Verification)
+- US-002 (Drafting): INTEGRATED (Pending Verification)
+- US-003 (Critique): INTEGRATED (Pending Verification)
+- US-004 (HITL Review): PENDING
+
+TOTAL STORIES: 4
+PASSED: 0
+FAILED: 0
+PENDING: 4
+
+NOTES:
+- Orchestrator based on LangGraph is implemented at lib/agents/protocol-engine/orchestrator.ts.
+- Basic Flywheel UI exists, but Methods Log and Side-by-Side Review are TODO.
+- Loop verification for iterative improvement (US-003) is the primary technical hurdle.

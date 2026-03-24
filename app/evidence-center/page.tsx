@@ -147,7 +147,7 @@ export default function EvidenceCenterPage() {
                                     setActiveWorkflowElement={setActiveWorkflowElement}
                                     setActiveTab={(tab: string) => setActiveTab(tab as TabId)}
                                     pico={pico}
-                                    setPico={setPico}
+                                     setPico={(p) => setPico(p as any)}
                                     onTranslate={() => activeAnalytics.translatePicoToSql(pico)}
                                     isLogicTerminalOpen={activeAnalytics.isLogicTerminalOpen}
                                     onCloseLogicTerminal={() => activeAnalytics.setIsLogicTerminalOpen(false)}

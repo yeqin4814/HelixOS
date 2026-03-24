@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { fetchMarketplaceProducts } from "@/lib/services/marketplace-om"
 import { DataProduct } from "@/lib/types/marketplace"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { useAuth } from "@/components/auth-context"
 import { AccessRequestWizard } from "@/components/domain/access-request/access-request-wizard"
 import { RequestDetailsModal } from "@/components/domain/request-details-modal"
 import { AccessRequest } from "@/components/domain/marketplace/marketplace-context"
@@ -17,7 +18,8 @@ import { Domain } from "@/lib/domain/marketplace/domain"
 import { useDomainStats } from "@/lib/hooks/use-domain-stats"
 
 export default function ProductsPage() {
-    const { userRole, requests, isAssetApproved } = useMarketplace()
+    const { requests, isAssetApproved } = useMarketplace()
+    const { isAdmin, isCDO } = useAuth()
     const [baseProducts, setBaseProducts] = useState<DataProduct[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [showMyAccessOnly, setShowMyAccessOnly] = useState(false)
@@ -81,7 +83,7 @@ export default function ProductsPage() {
                 icon={Sparkles}
             >
                 <div className="flex items-center gap-4">
-                    {userRole !== "Management" && (
+                    {!(isAdmin || isCDO) && (
                         <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-lg border border-border">
                             <Button
                                 variant={!showMyAccessOnly ? "secondary" : "ghost"}
@@ -124,7 +126,7 @@ export default function ProductsPage() {
                             { label: "Clinical", value: "clinical", count: domainCounts["clinical"] || 0 }
                         ]}
                         selectedValues={selectedDomains}
-                        onSelectedValuesChange={setSelectedDomains}
+                        onSelect={setSelectedDomains}
                     />
                 </div>
             </div>
@@ -149,21 +151,27 @@ export default function ProductsPage() {
                             key={product.id}
                             product={product}
                             onRequestAccess={() => handleRequestAccess(product)}
+                            showAccessActions
                         />
                     ))}
                 </div>
             )}
 
             <AccessRequestWizard
-                asset={selectedProduct}
+                assetTitle={selectedProduct?.title || ""}
+                assetId={selectedProduct?.id || ""}
                 isOpen={isRequestWizardOpen}
                 onClose={() => setIsRequestWizardOpen(false)}
             />
 
             <RequestDetailsModal
-                request={selectedRequest}
                 isOpen={!!selectedRequest}
                 onClose={() => setSelectedRequest(null)}
+                assetTitle={selectedProduct?.title || ""}
+                status={selectedRequest?.status || ("" as any)}
+                reasoning={selectedRequest?.reasoning || []}
+                justification={selectedRequest?.justification || ""}
+                timestamp={selectedRequest?.timestamp || ""}
             />
         </div>
     )

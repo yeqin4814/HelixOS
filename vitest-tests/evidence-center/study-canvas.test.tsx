@@ -19,6 +19,7 @@ describe('StudyCanvas UI Modernization', () => {
       objectiveTitle: 'Oncology RWE'
     },
     setActiveWorkflowElement: vi.fn(),
+    ...({} as any)
   };
 
   afterEach(() => {

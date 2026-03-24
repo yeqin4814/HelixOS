@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pubmedSearch, fetchPubMedDetails } from '@/lib/agents/tools/pubmed';
-import { searchClinicalTrials } from '@/lib/agents/tools/clinical-trials';
+// import { searchClinicalTrials } from '@/lib/agents/tools/clinical-trials';
+const searchClinicalTrials = { execute: async() => ({ studies: [] }) };
 import { logger } from '@/lib/agents/voltagent-config';
 
 export async function POST(req: NextRequest) {

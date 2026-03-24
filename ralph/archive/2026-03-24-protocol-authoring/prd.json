@@ -1,0 +1,66 @@
+{
+  "project": "Helix OS - Protocol Authoring Agentic Workflow",
+  "branchName": "ralph/protocol-authoring",
+  "description": "Autonomous, iterative protocol engineering using LangGraph and specialized agents.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Objective-to-Task Decomposition (Planner)",
+      "description": "As a Research Scientist, I want to define my protocol goals so the system can decompose the large task into a structured execution plan.",
+      "acceptanceCriteria": [
+        "User provides objective, success criteria, and constraints.",
+        "Planner Agent generates a multi-step task list (Decomposition).",
+        "System identifies necessary tools (MCP) and agent roles for each sub-task.",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "Orchestrator base exists. Planner node needs verification of TTE tool output."
+    },
+    {
+      "id": "US-002",
+      "title": "Autonomous Multi-Agent Drafting",
+      "description": "As a Research Scientist, I want specialized agents to research and draft protocol sections in parallel.",
+      "acceptanceCriteria": [
+        "Researcher Agent fetches real-time data using search tools.",
+        "Drafting Agent generates content based on researched facts and provided templates.",
+        "Multiple sections can be drafted simultaneously with context sharing.",
+        "All claims are linked to specific tool-retrieved sources.",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "Evidence Librarian and Medical Writer integrated in Graph. Parallel execution needs verification."
+    },
+    {
+      "id": "US-003",
+      "title": "Iterative Critique and Validation",
+      "description": "As a Research Scientist, I want the system to autonomously review and refine drafts before presenting them to me.",
+      "acceptanceCriteria": [
+        "Critique Agent identifies inconsistencies and gaps in the initial draft.",
+        "Validator Agent checks the draft against regulatory standards.",
+        "Workflow loops back to Drafter with specific improvement instructions.",
+        "System reports a 'Quality/Compliance Score' for the final iteration.",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Critique node implemented. Loop logic (up to 3-5 iterations) needs state verification."
+    },
+    {
+      "id": "US-004",
+      "title": "Human-in-the-Loop Review Console",
+      "description": "As a Research Scientist, I want to review the final draft along with the 'Thought Log' and assumptions made by the agents.",
+      "acceptanceCriteria": [
+        "UI displays the final protocol side-by-side with an 'Agent Methods Log'.",
+        "Log includes: tool calls, assumptions, and revision history.",
+        "User can provide manual edits or 'Return to Loop' with specific feedback.",
+        "Final Sign-off: User must explicitly 'Approve & Lock' the protocol.",
+        "Verify in browser"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "Flywheel dashboard mockup exists. Side-by-side review UI and Methods Log needs implementation."
+    }
+  ]
+}
