@@ -284,6 +284,9 @@ Our agent team at Helix OS operates within a highly sophisticated, multi-layered
 - **Medical MCP (Model Context Protocol)**: A specialized protocol for secure, standardized access to clinical datasets including Cochrane, WHO, and ClinicalTrials.gov.
 - **Agno-inspired Middleware Pipeline**: Our proprietary execution lifecycle that enforces Input Guardrails (PII Shield), Governance Gates (Approval Workflows), and Reasoning Trace Emitters (Live UI step-streaming).
 - **Vercel AI SDK**: Standardizes our multi-provider LLM integrations, enabling seamless tool-calling and inference across Google Gemini, OpenAI, and Anthropic.
+- **Phase 5 Domain-Driven Refactor**: A major architectural overhaul that decomposed monolithic "God Services" into domain-bounded contexts (Clinical, Commercial, MedTech, Regulatory), eliminating cross-pollination of business logic.
+- **Unified Orchestration Orbit (Mastra)**: Standardized deep-reasoning workflows by shimming Mastra into the core `AbstractOrchestrator` lifecycle, enabling unified telemetry and guardrail enforcement across the entire fleet.
+- **Hexagonal Repository Pattern**: Implemented port-adapter abstractions for the data layer, decoupling high-level services from specific persistence implementations (SQLite/BigQuery) and preventing raw SQL leakage.
 
 ### 🧠 Agentic Capabilities (Skills)
 - **Causal Inference & RWE**: The Evidence Agent possesses the skill to design Target Trial Emulation (TTE) frameworks and coordinate causal estimands aligned with ICH E9(R1).
