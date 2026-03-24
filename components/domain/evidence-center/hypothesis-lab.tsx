@@ -110,7 +110,7 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
         const fieldToUpdate = stepToField[currentStep]
 
         if (fieldToUpdate) {
-            setPicoState(prev => ({ ...prev, [fieldToUpdate]: input }))
+            setPicoState((prev: any) => ({ ...prev, [fieldToUpdate]: input }))
         }
 
         setInput("")
