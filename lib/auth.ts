@@ -38,6 +38,7 @@ const getAuthDatabase = () => {
 export const auth = betterAuth({
     database: getAuthDatabase(),
     baseURL: process.env.BETTER_AUTH_URL,
+    secret: process.env.BETTER_AUTH_SECRET || "HelixOS-Demo-Secret-2026-ProductionPatch",
     emailAndPassword: {
         enabled: true
     },
