@@ -196,3 +196,52 @@ export interface AnalyticModelConfig {
     parameters: ModelParameter[];
     status: "Draft" | "Ready" | "Validated";
 }
+
+/**
+ * Unified Evidence Study Domain Model
+ */
+
+export type EvidenceStudyOrigin = "wizard" | "protocol_engine_import";
+export type EvidenceStudyStage = "intake" | "feasibility" | "analytic_design" | "execution_review" | "governance" | "reporting" | "completed";
+export type EvidenceStudyStageStatus = "not_started" | "in_progress" | "completed" | "blocked";
+
+export interface EvidenceStudyArtifact {
+    id: string;
+    type: string;
+    name: string;
+    uri: string;
+    source: "mock" | "generated" | "imported" | "pushed" | "manual";
+    metadata?: Record<string, any>;
+}
+
+export interface EvidenceStudyGate {
+    requiredArtifacts: string[];
+    completedChecks: string[];
+    lockedReason: string | null;
+}
+
+export interface EvidenceStudy {
+    id: string;
+    title: string;
+    description: string;
+    origin: EvidenceStudyOrigin;
+    linkedProtocolId?: string;
+    status: StudyStatus;
+    stage: EvidenceStudyStage;
+    stageStatus: EvidenceStudyStageStatus;
+    owner: string;
+    updatedAt: string;
+    createdAt: string;
+    artifacts: EvidenceStudyArtifact[];
+    gateChecks: Partial<Record<EvidenceStudyStage, EvidenceStudyGate>>;
+    provenance: Record<string, {
+        type: "mock" | "generated" | "imported" | "approved";
+        sourceId?: string;
+        timestamp: string;
+    }>;
+    pushback: {
+        eligible: boolean;
+        lastImportedAt?: string | null;
+        lastPushedAt: string | null;
+    };
+}

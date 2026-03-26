@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
-import { WorkflowStudyDraftInput, SavedWorkflowStudy, WorkflowElement } from "./workflow-studies";
-import { StakeholderType } from "./types";
+import { WorkflowStudyDraftInput, SavedWorkflowStudy, WorkflowElement, convertSavedWorkflowToEvidenceStudy } from "./workflow-studies";
+import { StakeholderType, EvidenceStudy, StudyStatus } from "./types";
 
 function humanizeElement(element: WorkflowElement): string {
     return element.charAt(0).toUpperCase() + element.slice(1);
@@ -109,4 +109,108 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput): P
     ]);
 
     return savedStudy;
+}
+
+/**
+ * Unified Evidence Study DB methods
+ */
+
+export async function getEvidenceStudiesFromDB(): Promise<EvidenceStudy[]> {
+    try {
+        const rows = await db.query("SELECT * FROM evidence_studies ORDER BY updated_at DESC");
+        const list = rows.map(row => ({
+            id: row.id as string,
+            title: row.title as string,
+            description: row.description as string,
+            origin: row.origin as EvidenceStudy["origin"],
+            linkedProtocolId: row.linked_protocol_id as string,
+            status: row.status as StudyStatus,
+            stage: row.stage as EvidenceStudy["stage"],
+            stageStatus: row.stage_status as EvidenceStudy["stageStatus"],
+            owner: row.owner as string,
+            updatedAt: row.updated_at as string,
+            createdAt: row.created_at as string,
+            artifacts: JSON.parse(row.artifacts as string || "[]"),
+            gateChecks: JSON.parse(row.gate_checks as string || "{}"),
+            provenance: JSON.parse(row.provenance as string || "{}"),
+            pushback: {
+                eligible: Boolean(row.pushback_eligible),
+                lastImportedAt: row.last_imported_at as string,
+                lastPushedAt: row.last_pushed_at as string,
+            }
+        }));
+
+        if (list.length === 0) {
+            // Auto-migrate/convert old studies for UI continuity
+            const oldStudies = await getWorkflowStudiesFromDB();
+            return oldStudies.map(convertSavedWorkflowToEvidenceStudy);
+        }
+        return list;
+    } catch (e) {
+        // Table might not exist yet
+        return [];
+    }
+}
+
+export async function getEvidenceStudyByIdFromDB(id: string): Promise<EvidenceStudy | null> {
+    try {
+        const rows = await db.query("SELECT * FROM evidence_studies WHERE id = ?", [id]);
+        if (rows.length === 0) return null;
+        const row = rows[0];
+        return {
+            id: row.id as string,
+            title: row.title as string,
+            description: row.description as string,
+            origin: row.origin as EvidenceStudy["origin"],
+            linkedProtocolId: row.linked_protocol_id as string,
+            status: row.status as StudyStatus,
+            stage: row.stage as EvidenceStudy["stage"],
+            stageStatus: row.stage_status as EvidenceStudy["stageStatus"],
+            owner: row.owner as string,
+            updatedAt: row.updated_at as string,
+            createdAt: row.created_at as string,
+            artifacts: JSON.parse(row.artifacts as string || "[]"),
+            gateChecks: JSON.parse(row.gate_checks as string || "{}"),
+            provenance: JSON.parse(row.provenance as string || "{}"),
+            pushback: {
+                eligible: Boolean(row.pushback_eligible),
+                lastImportedAt: row.last_imported_at as string,
+                lastPushedAt: row.last_pushed_at as string,
+            }
+        };
+    } catch (e) {
+        return null;
+    }
+}
+
+export async function upsertEvidenceStudyInDB(study: EvidenceStudy): Promise<EvidenceStudy> {
+    const now = new Date().toISOString();
+    study.updatedAt = now;
+
+    await db.execute(`
+        INSERT INTO evidence_studies (
+            id, title, description, origin, linked_protocol_id, status, stage, stage_status, 
+            owner, created_at, updated_at, artifacts, gate_checks, provenance, 
+            pushback_eligible, last_imported_at, last_pushed_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            description = excluded.description,
+            status = excluded.status,
+            stage = excluded.stage,
+            stage_status = excluded.stage_status,
+            updated_at = excluded.updated_at,
+            artifacts = excluded.artifacts,
+            gate_checks = excluded.gate_checks,
+            provenance = excluded.provenance,
+            pushback_eligible = excluded.pushback_eligible,
+            last_pushed_at = excluded.last_pushed_at
+    `, [
+        study.id, study.title, study.description, study.origin, study.linkedProtocolId || null,
+        study.status, study.stage, study.stageStatus, study.owner, study.createdAt, study.updatedAt,
+        JSON.stringify(study.artifacts), JSON.stringify(study.gateChecks), JSON.stringify(study.provenance),
+        study.pushback.eligible ? 1 : 0, study.pushback.lastImportedAt || null, study.pushback.lastPushedAt || null
+    ]);
+
+    return study;
 }

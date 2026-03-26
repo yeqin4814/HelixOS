@@ -48,6 +48,30 @@ async function initDb() {
         `)
         console.log("✅ workflow_studies table ready.")
 
+        // Create Unified Evidence Studies Table
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS evidence_studies (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT,
+                origin TEXT NOT NULL,          -- wizard, protocol_engine_import
+                linked_protocol_id TEXT,
+                status TEXT NOT NULL,          -- draft, active, review, completed
+                stage TEXT NOT NULL,           -- intake, feasibility, etc.
+                stage_status TEXT NOT NULL,    -- not_started, in_progress, completed, blocked
+                owner TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                artifacts TEXT NOT NULL,       -- JSON blob
+                gate_checks TEXT NOT NULL,     -- JSON blob
+                provenance TEXT NOT NULL,      -- JSON blob
+                pushback_eligible BOOLEAN DEFAULT 0,
+                last_imported_at TEXT,
+                last_pushed_at TEXT
+            )
+        `)
+        console.log("✅ evidence_studies table ready.")
+
         // Create Insight Results Table (Insights Center)
         await db.execute(`
             CREATE TABLE IF NOT EXISTS insight_results (
@@ -111,6 +135,64 @@ async function initDb() {
             )
         `)
         console.log("✅ license_agreements table ready.")
+
+        // --- PROTOCOL ENGINE TABLES ---
+
+        // Main Protocol Table
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS protocols (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT,
+                population TEXT,
+                intervention TEXT,
+                comparison TEXT,
+                outcome TEXT,
+                status TEXT NOT NULL,          -- draft, planning, researching, locked, etc.
+                study_type TEXT,               -- interventional, observational, etc.
+                methodology TEXT,              -- RCT, Cohort, etc.
+                irb_review_level TEXT,         -- exempt, expedited, full_board
+                quality_score INTEGER DEFAULT 0,
+                refinement_count INTEGER DEFAULT 0,
+                last_saved TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        `)
+        console.log("✅ protocols table ready.")
+
+        // Immutable Version History (Snapshots)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS protocol_versions (
+                id TEXT PRIMARY KEY,
+                protocol_id TEXT NOT NULL,
+                author_id TEXT NOT NULL,
+                author_name TEXT NOT NULL,
+                author_type TEXT NOT NULL,     -- human, agent
+                rationale TEXT,
+                content_snapshot TEXT NOT NULL, -- Full JSON state blob
+                timestamp TEXT NOT NULL,
+                FOREIGN KEY (protocol_id) REFERENCES protocols(id)
+            )
+        `)
+        console.log("✅ protocol_versions table ready.")
+
+        // Associated Documents & Evidence Artifacts
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS protocol_artifacts (
+                id TEXT PRIMARY KEY,
+                protocol_id TEXT NOT NULL,
+                file_name TEXT NOT NULL,
+                file_path TEXT NOT NULL,        -- Local filesystem or S3 key
+                mime_type TEXT,
+                file_size INTEGER,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (protocol_id) REFERENCES protocols(id)
+            )
+        `)
+        console.log("✅ protocol_artifacts table ready.")
+
+        // ------------------------------
 
     } catch (error) {
         console.error("❌ Failed to initialize database:", error)

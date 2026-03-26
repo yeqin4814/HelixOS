@@ -1,4 +1,4 @@
-import { StakeholderType } from "./types"
+import { EvidenceStudy, EvidenceStudyOrigin, EvidenceStudyStage, EvidenceStudyStageStatus, StudyStatus, StakeholderType } from "./types"
 
 export type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
@@ -38,6 +38,74 @@ export interface SavedWorkflowStudy {
     lockStatus?: "unlocked" | "locked"
     version?: string
     digitalSignature?: string
+}
+
+/**
+ * Unified Evidence Study Helpers
+ */
+
+export function createDefaultEvidenceStudy(
+    id: string, 
+    title: string, 
+    origin: EvidenceStudyOrigin = "wizard",
+    owner: string = "Current User"
+): EvidenceStudy {
+    const now = new Date().toISOString();
+    return {
+        id,
+        title,
+        description: "",
+        origin,
+        status: "active",
+        stage: "intake",
+        stageStatus: "in_progress",
+        owner,
+        updatedAt: now,
+        createdAt: now,
+        artifacts: [],
+        gateChecks: {
+            intake: { requiredArtifacts: ["pico"], completedChecks: [], lockedReason: null },
+            feasibility: { requiredArtifacts: ["feasibility_certificate"], completedChecks: [], lockedReason: "Intake gate not cleared" },
+            analytic_design: { requiredArtifacts: ["analytic_model"], completedChecks: [], lockedReason: "Feasibility gate not cleared" },
+            execution_review: { requiredArtifacts: ["execution_plan"], completedChecks: [], lockedReason: "Analytic design gate not cleared" },
+            governance: { requiredArtifacts: [], completedChecks: [], lockedReason: "Execution review gate not cleared" },
+            reporting: { requiredArtifacts: ["final_report"], completedChecks: [], lockedReason: "Governance gate not cleared" },
+        },
+        provenance: {},
+        pushback: {
+            eligible: origin === "protocol_engine_import",
+            lastPushedAt: null
+        }
+    };
+}
+
+export function convertSavedWorkflowToEvidenceStudy(saved: SavedWorkflowStudy): EvidenceStudy {
+    const study = createDefaultEvidenceStudy(saved.id, saved.title, "wizard", saved.owner);
+    study.createdAt = saved.createdAt;
+    study.updatedAt = saved.updatedAt;
+    
+    // Map PICO data as initial artifact if present
+    if (saved.studyObjective || saved.hypothesis) {
+        study.artifacts.push({
+            id: `pico-${saved.id}`,
+            type: "pico",
+            name: "Initial PICO",
+            uri: `internal://evidence/pico/${saved.id}`,
+            source: "manual",
+            metadata: {
+                objective: saved.studyObjective,
+                question: saved.researchQuestion,
+                hypothesis: saved.hypothesis
+            }
+        });
+        if (study.gateChecks.intake) {
+            study.gateChecks.intake.completedChecks = ["pico"];
+            study.stage = "feasibility";
+            study.stageStatus = "in_progress";
+        }
+    }
+
+    return study;
 }
 
 const WORKFLOW_STUDIES_KEY = "helix_evidence_workflow_studies"
