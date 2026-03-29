@@ -1,8 +1,8 @@
-import { db } from "../db/index.js";
-import { logger } from "../agents/voltagent-config.js";
-import { ETLManifest, TransformationStep } from "./manifest-schema.js";
-import { terminologyBroker } from "./terminology-broker.js";
-import { qualityChecker } from "./quality-checker.js";
+import { db } from "../db/index";
+import { logger } from "../agents/voltagent-config";
+import { ETLManifest, TransformationStep } from "./manifest-schema";
+import { terminologyBroker } from "./terminology-broker";
+import { qualityChecker } from "./quality-checker";
 
 export class DeclarativeEngine {
     /**

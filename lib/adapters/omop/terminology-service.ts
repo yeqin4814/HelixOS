@@ -15,7 +15,7 @@ export class TerminologyService {
     ): Promise<GroundedMappingResult> {
         // --- UNIFIED BRAIN SEMANTIC REINFORCEMENT ---
         try {
-            const { searchMemoryGraph } = require("../tools/unified-brain");
+            const { searchMemoryGraph } = require("../../agents/tools/unified-brain");
             
             // Search for previously established mappings related to this source value
             const brainMatches = await searchMemoryGraph.execute({ 

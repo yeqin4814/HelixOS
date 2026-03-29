@@ -1,5 +1,5 @@
-import { db } from "../db/index.js";
-import { logger } from "../agents/voltagent-config.js";
+import { db } from "../db/index";
+import { logger } from "../agents/voltagent-config";
 
 /**
  * High-Integrity Terminology Broker 

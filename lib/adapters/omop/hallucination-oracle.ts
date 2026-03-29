@@ -28,7 +28,7 @@ export class HallucinationOracle {
         }
 
         try {
-            const { searchMemoryGraph } = require("../tools/unified-brain");
+            const { searchMemoryGraph } = require("../../agents/tools/unified-brain");
 
             const brainMatches = await searchMemoryGraph.execute({
                 query: `OMOP Concept ID: ${mapping.proposed_concept_id}`,
