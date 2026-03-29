@@ -118,7 +118,7 @@ export class QualityChecker {
         const base = this.getBaseName(table);
         const results = [];
         if (base === 'visit') {
-            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE visit_end_date < visit_start_date`);
+            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE visit_end_date < visit_start_date AND visit_end_date IS NOT NULL`);
             const count = (res as any)[0].count;
             results.push({
                 table,
@@ -126,7 +126,30 @@ export class QualityChecker {
                 type: 'PLAUSIBILITY_TEMPORAL',
                 status: count > 0 ? 'FAIL' : 'PASS',
                 violations: count,
-                message: count > 0 ? `${count} records with end date before start date` : 'OK'
+                message: count > 0 ? `${count} records with visit_end_date before visit_start_date` : 'OK'
+            });
+        } else if (base === 'condition') {
+            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE condition_end_date < condition_start_date AND condition_end_date IS NOT NULL`);
+            const count = (res as any)[0].count;
+            results.push({
+                table,
+                column: 'condition_dates',
+                type: 'PLAUSIBILITY_TEMPORAL',
+                status: count > 0 ? 'FAIL' : 'PASS',
+                violations: count,
+                message: count > 0 ? `${count} records with condition_end_date before condition_start_date` : 'OK'
+            });
+            // Also plausibility: condition cannot start in the future relative to some bounds, but for now we stick to start <= end
+        } else if (base === 'drug_exposure') {
+            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE drug_exposure_end_date < drug_exposure_start_date AND drug_exposure_end_date IS NOT NULL`);
+            const count = (res as any)[0].count;
+            results.push({
+                table,
+                column: 'drug_exposure_dates',
+                type: 'PLAUSIBILITY_TEMPORAL',
+                status: count > 0 ? 'FAIL' : 'PASS',
+                violations: count,
+                message: count > 0 ? `${count} records with drug_exposure_end_date before drug_exposure_start_date` : 'OK'
             });
         }
         return results;

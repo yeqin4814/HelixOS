@@ -168,22 +168,24 @@ export class DeclarativeEngine {
     }
 
     private getStandardConceptColumn(tableName: string): string | null {
-        if (tableName === 'omop_person') return 'gender_concept_id';
-        if (tableName === 'omop_condition_occurrence') return 'condition_concept_id';
-        if (tableName === 'omop_drug_exposure') return 'drug_concept_id';
-        if (tableName === 'omop_measurement') return 'measurement_concept_id';
-        if (tableName === 'omop_observation') return 'observation_concept_id';
-        if (tableName === 'omop_procedure_occurrence') return 'procedure_concept_id';
+        const base = tableName.split('_synthea')[0].split('_staging')[0];
+        if (base === 'omop_person') return 'gender_concept_id';
+        if (base === 'omop_condition_occurrence') return 'condition_concept_id';
+        if (base === 'omop_drug_exposure') return 'drug_concept_id';
+        if (base === 'omop_measurement') return 'measurement_concept_id';
+        if (base === 'omop_observation') return 'observation_concept_id';
+        if (base === 'omop_procedure_occurrence') return 'procedure_concept_id';
         return null;
     }
 
     private getSourceValueColumn(tableName: string): string | null {
-        if (tableName === 'omop_person') return 'gender_source_value';
-        if (tableName === 'omop_condition_occurrence') return 'condition_source_value';
-        if (tableName === 'omop_drug_exposure') return 'drug_source_value';
-        if (tableName === 'omop_measurement') return 'measurement_source_value';
-        if (tableName === 'omop_observation') return 'observation_source_value';
-        if (tableName === 'omop_procedure_occurrence') return 'procedure_source_value';
+        const base = tableName.split('_synthea')[0].split('_staging')[0];
+        if (base === 'omop_person') return 'gender_source_value';
+        if (base === 'omop_condition_occurrence') return 'condition_source_value';
+        if (base === 'omop_drug_exposure') return 'drug_source_value';
+        if (base === 'omop_measurement') return 'measurement_source_value';
+        if (base === 'omop_observation') return 'observation_source_value';
+        if (base === 'omop_procedure_occurrence') return 'procedure_source_value';
         return null;
     }
 

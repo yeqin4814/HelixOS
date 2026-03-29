@@ -44,7 +44,7 @@ export class TerminologyBroker {
     }
 
     private getHeuristicMapping(code: string): number {
-        const mappings: Record<string, number> = {
+        const exactMappings: Record<string, number> = {
             'AF': 313217,    // Atrial Fibrillation (SNOMED: 49436004)
             'HTN': 320128,   // Essential hypertension (SNOMED: 59621000)
             'CAD': 317581,   // Coronary artery disease (SNOMED: 53741008)
@@ -54,7 +54,21 @@ export class TerminologyBroker {
             'M': 8507,
             'F': 8532
         };
-        return mappings[code] || 0;
+
+        if (exactMappings[code]) return exactMappings[code];
+
+        const lowerCode = code.toLowerCase();
+        if (lowerCode.includes('hypertension')) return 320128;
+        if (lowerCode.includes('bronchitis')) return 257083; // Acute bronchitis
+        if (lowerCode.includes('sinusitis')) return 253013; // Viral sinusitis
+        if (lowerCode.includes('laceration')) return 4053916; // Laceration
+        if (lowerCode.includes('fracture')) return 4058224; // Fracture
+        if (lowerCode.includes('sprain')) return 4118835; // Sprain
+        if (lowerCode.includes('obesity')) return 433736; // Obesity
+        if (lowerCode.includes('diabetes')) return 201820; // Type 2 DM
+        if (lowerCode.includes('covid')) return 37311061; // COVID-19
+
+        return 0;
     }
 }
 

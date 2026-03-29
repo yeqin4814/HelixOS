@@ -84,7 +84,7 @@ export function SynthesisLab({ activeCollection, isThinking, onSynthesize, onIng
 
   // --- Intelligent Graph Logic ---
   const graphResult = useMemo(() => {
-    if (!activeCollection || activeCollection.findings.length === 0) return { nodes: [], edges: [] };
+    if (!activeCollection || !activeCollection.findings || activeCollection.findings.length === 0) return { nodes: [], edges: [] };
 
     const nodes: GraphNode[] = [];
     const edges: GraphEdge[] = [];
@@ -172,7 +172,7 @@ export function SynthesisLab({ activeCollection, isThinking, onSynthesize, onIng
            {/* Dynamic Graph Workspace */}
             <div className="relative aspect-square w-full rounded-[2rem] bg-muted/20 border border-border overflow-hidden group/graph">
               
-              {!activeCollection || activeCollection.findings.length === 0 ? (
+              {!activeCollection || !activeCollection.findings || activeCollection.findings.length === 0 ? (
                 <div className="absolute inset-0 flex flex-col items-center justify-center space-y-4 opacity-30">
                     <div className="w-20 h-20 rounded-full border-2 border-dashed border-border animate-spin-slow" />
                     <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Initializing Neural Lattice...</p>
@@ -353,7 +353,7 @@ export function SynthesisLab({ activeCollection, isThinking, onSynthesize, onIng
                   </div>
                   
                   <div className="p-1 bg-muted/20 border border-border rounded-[2.5rem] overflow-hidden">
-                      {!activeCollection || activeCollection.findings.length === 0 ? (
+                      {!activeCollection || !activeCollection.findings || activeCollection.findings.length === 0 ? (
                         <div className="text-center py-12 px-6 space-y-4">
                             <div className="w-16 h-16 rounded-full bg-muted border border-border flex items-center justify-center mx-auto opacity-50">
                                 <Beaker className="w-6 h-6 text-muted-foreground/30" />
