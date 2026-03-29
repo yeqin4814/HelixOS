@@ -181,15 +181,22 @@ class GenomicDataRule implements IDQDRule {
   type = "PLAUSIBILITY_GENOMIC";
 
   async apply(table: string): Promise<CheckResult[]> {
-    const base = table.replace('omop_', '').split('_')[0];
-    if (base !== 'variant') return [];
+    const base = table.toUpperCase();
+    if (!base.includes('VARIANT') && !base.includes('GENOMIC')) return [];
 
-    const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE variant_allele_frequency < 0 OR variant_allele_frequency > 1`);
+    // Try finding VAF column (support standard name or short-form 'vaf')
+    const colsRes = await db.query(`PRAGMA table_info(${table})`);
+    const cols = (colsRes as any[]).map(c => c.name.toLowerCase());
+    const vafCol = cols.find(c => c === 'vaf' || c === 'variant_allele_frequency');
+
+    if (!vafCol) return [];
+
+    const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE ${vafCol} < 0 OR ${vafCol} > 1`);
     const count = (res as any)[0].count;
 
     return [{
       table,
-      column: 'variant_allele_frequency',
+      column: vafCol,
       type: this.type,
       status: count > 0 ? 'FAIL' : 'PASS',
       violations: count,
@@ -234,6 +241,15 @@ export class QualityChecker {
             warnings: results.filter(r => r.status === 'WARN').length,
             details: results
         };
+    }
+
+    /**
+     * Static helper for quick checks
+     */
+    static async check(table: string, columns: string[] = []): Promise<CheckResult[]> {
+        const checker = new QualityChecker();
+        const results = await checker.executeDQDRules([table]);
+        return results.details;
     }
 
     /**

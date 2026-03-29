@@ -312,6 +312,36 @@ export const AlignmentTab = ({
                                 </Button>
                             </div>
 
+                            {isProphesying && propheticMappings.length === 0 && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    {[1, 2, 3].map((i) => (
+                                        <div key={`prophecy-skeleton-${i}`} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[32px] p-6 shadow-sm overflow-hidden relative">
+                                            <div className="flex justify-between items-start mb-6">
+                                                <Skeleton className="h-5 w-24 rounded-full" />
+                                                <Skeleton className="h-7 w-7 rounded-lg" />
+                                            </div>
+                                            <div className="space-y-4">
+                                                <div className="space-y-2">
+                                                    <Skeleton className="h-3 w-16" />
+                                                    <Skeleton className="h-6 w-full rounded-lg" />
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
+                                                    <Skeleton className="h-2 w-2 rounded-full" />
+                                                    <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
+                                                </div>
+                                                <div className="space-y-3">
+                                                    <Skeleton className="h-3 w-24" />
+                                                    <Skeleton className="h-10 w-full rounded-xl" />
+                                                    <Skeleton className="h-8 w-full rounded-lg opacity-50" />
+                                                </div>
+                                            </div>
+                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer pointer-events-none" />
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
                             {propheticMappings.length > 0 ? (
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                     {propheticMappings.map((suggestion, idx) => (
@@ -740,11 +770,26 @@ export const AlignmentTab = ({
                                                                 disabled={isMapping[rowId]}
                                                                 onClick={() => runAutomatedMapping(rowId, term)}
                                                                 className={cn(
-                                                                    "text-xs font-bold uppercase tracking-wider h-10 px-5 rounded-[15px] transition-all",
-                                                                    isMapping[rowId] ? "animate-pulse" : isMapped ? "text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10" : "bg-slate-900 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0"
+                                                                    "text-xs font-bold uppercase tracking-wider h-10 px-5 rounded-[15px] transition-all relative overflow-hidden",
+                                                                    isMapping[rowId] ? "bg-slate-100 dark:bg-slate-800 text-slate-400" : isMapped ? "text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10" : "bg-slate-950 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0"
                                                                 )}
                                                             >
-                                                                {isMapping[rowId] ? "Analyzing..." : isMapped ? "Update" : "Map Concept"}
+                                                                {isMapping[rowId] ? (
+                                                                    <div className="flex items-center gap-2">
+                                                                        <div className="h-3 w-3 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
+                                                                        Analyzing...
+                                                                    </div>
+                                                                ) : isMapped ? "Update" : "Map Concept"}
+                                                                {isMapping[rowId] && (
+                                                                    <div className="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-500/20">
+                                                                        <motion.div 
+                                                                            initial={{ x: "-100%" }}
+                                                                            animate={{ x: "100%" }}
+                                                                            transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                                                                            className="h-full w-1/3 bg-indigo-500"
+                                                                        />
+                                                                    </div>
+                                                                )}
                                                             </Button>
                                                         </div>
                                                     </CardContent>

@@ -1,8 +1,9 @@
 'use server';
 
 import { SchemaVectorService } from "@/lib/vectors/schema-vector-service";
-import { generateText } from "ai";
+import { generateObject } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { z } from "zod";
 
 export interface MappingSuggestion {
   source_column: string;
@@ -14,7 +15,7 @@ export interface MappingSuggestion {
 
 /**
  * The Prophetic Mapping Service
- * Analyzes source columns and suggests OMOP targets with reasoning.
+ * Analyzes source columns and suggests OMOP targets with reasoning using structured output.
  */
 export async function generatePropheticMapping(
   source_columns: string[],
@@ -26,34 +27,38 @@ export async function generatePropheticMapping(
     // 1. RAG Retrieve relevant OMOP schema metadata
     const context = await SchemaVectorService.getContextForPrompt(col);
 
-    // 2. LLM Reason over the mapping
-    const { text } = await generateText({
-      model: openai('gpt-4o'),
-      system: `You are the OMOP Oracle. Your task is to map source clinical data columns to the OMOP v5.4 standard.
-               Use the provided SCHEMA CONTEXT to make accurate mappings.
-               Return a JSON-like reasoning for each column.`,
-      prompt: `Source Column: ${col}
-               Sample Data Summary: ${sample_data || 'No samples provided'}
-               
-               ${context}
-               
-               Suggest the best OMOP TABLE and COLUMN for this. If no match is plausible, suggest ignoring it.
-               Format: [TABLE] -> [COLUMN] (Confidence 0-1) | Reasoning: [Why]`
-    });
+    // 2. Generate Structured Suggestion via LLM
+    try {
+      const { object } = await generateObject({
+        model: openai('gpt-4o'),
+        schema: z.object({
+          target_table: z.string().describe("The OMOP v5.4 destination table"),
+          target_column: z.string().describe("The best matching target column"),
+          confidence: z.number().min(0).max(1).describe("Confidence score between 0 and 1"),
+          reasoning: z.string().describe("Brief clinical reasoning for why this mapping is correct based on the schema context")
+        }),
+        system: `You are the OMOP Oracle. Your task is to intelligently map source clinical data columns to the OMOP v5.4 standard.
+                 Use the provided SCHEMA CONTEXT and any genomic extension metadata.
+                 Ensure mappings align with clinical standards (SNOMED, LOINC, Genomic CDM).`,
+        prompt: `Source Column: "${col}"
+                 Sample Data Info: ${sample_data || 'No samples provided'}
+                 
+                 ${context}
+                 
+                 Identify the most appropriate OMOP-compliant destination. 
+                 If the source column is irrelevant, suggest table: "IGNORE" and column: "IGNORE".`
+      });
 
-    // 3. Parse LLM response (simplified for now, ideally use structured output)
-    // Extracting basic info via regex/simple parsing for demonstration
-    const match = text.match(/\[(.*?)\]\s*->\s*\[(.*?)\]\s*\(Confidence\s*(.*?)\)\s*\|\s*Reasoning:\s*(.*)/);
-    
-    if (match) {
       suggestions.push({
         source_column: col,
-        target_table: match[1],
-        target_column: match[2],
-        confidence: parseFloat(match[3]),
-        reasoning: match[4]
+        target_table: object.target_table,
+        target_column: object.target_column,
+        confidence: object.confidence,
+        reasoning: object.reasoning
       });
-    } else {
+    } catch (err: any) {
+      console.error(`[Prophetic Mapping] Failed for column ${col}:`, err.message);
+      
       // Fallback: Use the best search result from RAG directly
       const searchResults = await SchemaVectorService.search(col, 1);
       if (searchResults.length > 0 && searchResults[0].metadata.type === 'column') {
@@ -62,7 +67,7 @@ export async function generatePropheticMapping(
           target_table: searchResults[0].metadata.table,
           target_column: searchResults[0].metadata.name,
           confidence: Math.round(searchResults[0].score * 100) / 100,
-          reasoning: `Semantically similar to ${searchResults[0].metadata.description}`
+          reasoning: `Direct semantic match to standard column: ${searchResults[0].metadata.description}`
         });
       }
     }

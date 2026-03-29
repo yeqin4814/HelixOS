@@ -1,48 +1,46 @@
 {
-  "project": "Helix OS - Research Notebook Discovery Hub",
-  "branchName": "ralph/evidence-synthesis-hardening",
-  "description": "Hardening the Research Notebook's discovery pipeline with SOLID-based strategies and high-fidelity evidence card rendering.",
+  "project": "Helix OS - OMOP Oracle Suite",
+  "branchName": "feat/omop-oracle-oracle-suite-expansion",
+  "description": "Validation of the OMOP Oracle Suite including RAG Mapping & Genomic CDM rules.",
   "userStories": [
     {
       "id": "US-001",
-      "title": "SOLID Strategy Pattern Refactor",
-      "description": "As a developer, I want to refactor the discovery service to use the Strategy Pattern so that adding new evidence sources is frictionless (OCP).",
+      "title": "Verify RAG-Powered Mapping suggests valid JSON",
+      "description": "As a developer, I want to ensure the Prophetic Mapping engine returns valid, schema-compliant suggestions using structured output.",
       "acceptanceCriteria": [
-        "Consolidated search-pubmed, search-clinical-trials, and search-google-scholar into a DiscoveryService interface.",
-        "Implemented PubMedStrategy, ClinicalTrialsStrategy, and ScholarStrategy.",
+        "generatePropheticMapping returns objects matching the Zod schema",
+        "Confidence scores are correctly handled from search results",
         "Typecheck passes"
       ],
       "priority": 1,
-      "passes": true,
-      "notes": "Refactored into lib/agent/discovery-strategies.ts and wired into lib/actions/notebook-actions.ts."
+      "passes": false,
+      "notes": ""
     },
     {
       "id": "US-002",
-      "title": "Heuristic Parser for Discovery Cards",
-      "description": "As a clinical researcher, I want my synthesised search results to be broken down into individual, high-fidelity cards for granular review.",
+      "title": "Validate Genomic DQD Rule on Variant Table",
+      "description": "As a researcher, I want to ensure that VAF > 1.0 is correctly flagged in the VARIANT_OCCURRENCE table.",
       "acceptanceCriteria": [
-        "Regex-based parser correctly splits synthesized literature strings (e.g. 1. **Title** 2. **Title**).",
-        "Unique IDs are generated for each discovery card (pmid-, nct-, etc).",
-        "Discovery results render in a grid with category-specific icons (Book, Activity, Globe).",
-        "Typecheck passes"
+        "QualityChecker.check flags records with invalid VAF",
+        "CheckResult status is 'FAIL'",
+        "TypeCheck passes",
+        "Tests pass"
       ],
       "priority": 2,
-      "passes": true,
-      "notes": "Parser is integrated into individual strategies for source-specific handling."
+      "passes": false,
+      "notes": ""
     },
     {
       "id": "US-003",
-      "title": "Evidence Registry Verification (Discovery Mode)",
-      "description": "As a user, I want to enable Discovery mode and search for 'Oncology' to see live external signals correctly mapped to the UI.",
+      "title": "Decoupled Ingestion staging via IngestionService",
+      "description": "As a user, I want a centralized service to stage raw clinical data from CSV files.",
       "acceptanceCriteria": [
-        "Discovery Mode toggle in Research Notebook correctly switches input state and triggers external MCP tools.",
-        "External results section displays 'Global Intelligence Scan' header and individual evidence item cards.",
-        "Relevance match (%) is correctly calculated and displayed.",
-        "Verify in browser using dev-browser skill"
+        "IngestionService.stageTable creates staging table correctly",
+        "Typecheck passes"
       ],
       "priority": 3,
-      "passes": true,
-      "notes": "Verified in browser. 'Link to Canvas' logic is also fully wired and functioning."
+      "passes": false,
+      "notes": ""
     }
   ]
 }

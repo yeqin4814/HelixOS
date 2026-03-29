@@ -2,6 +2,7 @@ import { declarativeEngine } from "./lib/etl/declarative-engine.js";
 import { csvLoader } from "./lib/etl/csv-loader.js";
 import { db } from "./lib/db/index.js";
 import { ETLManifest } from "./lib/etl/manifest-schema.js";
+import { QualityChecker } from "./lib/etl/quality-checker.js";
 import path from "path";
 
 async function runPilotSyntheaIngestion() {
@@ -96,6 +97,35 @@ async function runPilotSyntheaIngestion() {
     const sample = await db.query("SELECT p.person_source_value, c.condition_source_value, c.condition_concept_id FROM omop_person_synthea p JOIN omop_condition_occurrence_synthea c ON p.person_id = c.person_id LIMIT 5");
     console.log(">>> DATA SAMPLE (OMOP V5.4):");
     console.table(sample);
+
+    // --- GENOMIC CDM TEST CASE ---
+    console.log("\n>>> TESTING GENOMIC CDM EXTENSION...");
+    await db.execute("DROP TABLE IF EXISTS VARIANT_OCCURRENCE");
+    await db.execute(`CREATE TABLE VARIANT_OCCURRENCE (
+        variant_occurrence_id INTEGER PRIMARY KEY,
+        person_id INTEGER,
+        variant_source_value TEXT,
+        vaf REAL
+    )`);
+
+    // Insert mock genomic data: one valid, one invalid (vaf > 1)
+    await db.execute("INSERT INTO VARIANT_OCCURRENCE (person_id, variant_source_value, vaf) VALUES (1, 'BRAF V600E', 0.45)");
+    await db.execute("INSERT INTO VARIANT_OCCURRENCE (person_id, variant_source_value, vaf) VALUES (2, 'KRAS G12D', 1.25)"); // Invalid
+
+    console.log(">>> RUNNING GENOMIC DQD CHECKS...");
+    const genomicQualityResults = await QualityChecker.check("VARIANT_OCCURRENCE", ["vaf"]);
+    console.table(genomicQualityResults.filter(r => r.status === 'FAIL').map(r => ({
+        column: r.column,
+        type: r.type,
+        status: r.status,
+        message: r.message
+    })));
+
+    if (genomicQualityResults.some(r => r.type === 'PLAUSIBILITY_GENOMIC' && r.status === 'FAIL')) {
+        console.log(">>> [SUCCESS] Genomic Data Rule correctly flagged invalid VAF.");
+    } else {
+        console.warn(">>> [FAIL] Genomic Data Rule missed invalid VAF.");
+    }
 }
 
 runPilotSyntheaIngestion().catch(console.error);

@@ -1,9 +1,10 @@
-import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck } from "lucide-react";
+import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck, Dna } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StepNavigation } from "./step-navigation";
+import { cn } from "@/lib/utils";
 
 interface ReviewTabProps {
     isLoadingQa: boolean;
@@ -154,10 +155,34 @@ export const ReviewTab = ({
                                                     </div>
                                                     <div className="flex justify-between items-center pt-2">
                                                         <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">Table Domain</span>
-                                                        <Badge className="text-xs font-bold tracking-wider px-3 py-1 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20 uppercase">
+                                                        <Badge className={cn(
+                                                            "text-xs font-bold tracking-wider px-3 py-1 rounded-lg shadow-lg uppercase",
+                                                            s.domain === 'Genomic' ? "bg-purple-600 text-white shadow-purple-600/20" : "bg-indigo-600 text-white shadow-indigo-600/20"
+                                                        )}>
                                                             {s.domain || (s.raw && s.raw.domain) || 'UNKNOWN'}
                                                         </Badge>
                                                     </div>
+
+                                                    {/* Genomic Metadata Expansion */}
+                                                    {(s.domain === 'Genomic' || s.variant_occurrence_id) && (
+                                                        <div className="mt-6 pt-6 border-t border-indigo-500/10 space-y-4">
+                                                            <div className="flex justify-between items-baseline">
+                                                                <span className="text-[10px] font-black text-purple-500 uppercase tracking-tighter">Variant Allele Freq (VAF)</span>
+                                                                <span className={cn(
+                                                                    "text-sm font-mono font-bold",
+                                                                    (s.vaf > 1.0 || s.vaf < 0) ? "text-red-500" : "text-purple-600 dark:text-purple-400"
+                                                                )}>
+                                                                    {s.vaf || '0.00'}
+                                                                </span>
+                                                            </div>
+                                                            <div className="flex justify-between items-baseline">
+                                                                <span className="text-[10px] font-black text-purple-500 uppercase tracking-tighter">HGVS Notation</span>
+                                                                <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
+                                                                    {s.hgvs_notation || 'n/a'}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </div>
                                         </div>
