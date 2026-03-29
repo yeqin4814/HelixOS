@@ -18,6 +18,7 @@ export const AI_OBJECT_TYPES: OntologyObjectType[] = [
     'AgentMemory',
     'ModelBenchmark',
     'AgenticLeaderboard',
+    'UnifiedBrain',
 ];
 
 // ─── Objects ───────────────────────────────────────────────────────────────────
@@ -29,6 +30,7 @@ export const AI_OBJECTS: OntologyObject[] = [
     { id: 'obj-1801', type: 'AgentMemory', name: 'Agent Interaction Memory', schemaRefs: ['sys_memory'] },
     { id: 'obj-3901', type: 'ModelBenchmark', name: 'Helix Clinical LLM Benchmark v1', schemaRefs: ['sys_model_metrics'] },
     { id: 'obj-4001', type: 'AgenticLeaderboard', name: 'Global RWD Research Leaderboard', schemaRefs: ['sys_agent_ranks'] },
+    { id: 'obj-5001', type: 'UnifiedBrain', name: 'Persistent Multi-Agent Memory Graph', schemaRefs: ['sys_brain'] },
 ];
 
 // ─── Actions ───────────────────────────────────────────────────────────────────
@@ -46,4 +48,7 @@ export const AI_ACTIONS: OntologyAction[] = [
     { id: 'action-query-model-guardrails', type: 'QueryModelGuardrails', description: 'Queries the clinical safety and privacy guardrails for a model.', boundObjectType: 'ModelBenchmark', requiredPermissions: ['read:ai_benchmarks'] },
     { id: 'action-get-model-leaderboard', type: 'GetModelLeaderboard', description: 'Fetches the current leaderboard of all registered AI models.', boundObjectType: 'AgenticLeaderboard', requiredPermissions: ['read:ai_benchmarks'] },
     { id: 'action-compare-models', type: 'CompareModelsByPerformance', description: 'Generates a side-by-side performance matrix for AI models.', boundObjectType: 'ModelBenchmark', requiredPermissions: ['read:ai_benchmarks'] },
+    { id: 'action-upsert-brain-node', type: 'UpsertBrainNode', description: 'Adds or updates a semantic node in the Unified Brain memory graph.', boundObjectType: 'UnifiedBrain', requiredPermissions: ['write:brain'] },
+    { id: 'action-search-brain', type: 'SearchBrainMemory', description: 'Returns relevant context from the persistent memory graph using semantic search.', boundObjectType: 'UnifiedBrain', requiredPermissions: ['read:brain'] },
+    { id: 'action-traverse-brain', type: 'TraverseBrainGraph', description: 'Explores semantic relationships within the Unified Brain to discover linked context.', boundObjectType: 'UnifiedBrain', requiredPermissions: ['read:brain'] },
 ];

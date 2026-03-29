@@ -3,7 +3,7 @@
 import { useProtocolStore } from "@/lib/stores/protocol-store"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
-import { BrainCircuit, Zap, CheckCircle2, ShieldAlert, ArrowUpRight, BarChart3, Database, Workflow } from "lucide-react"
+import { BrainCircuit, Zap, CheckCircle2, ShieldAlert, ArrowUpRight, BarChart3, Database, Workflow, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -26,6 +26,12 @@ export default function FlywheelDashboard() {
            <p className="text-slate-500 mt-1 uppercase text-[11px] font-bold tracking-[0.2em]">Protocol Engine × Evidence Center</p>
         </div>
         <div className="flex gap-2">
+           <Link href="/research-notebook">
+              <Button variant="outline" className="border-indigo-600/20 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/20 rounded-xl font-bold">
+                 <Sparkles className="h-4 w-4 mr-2" />
+                 Synthesize from Notebook
+              </Button>
+           </Link>
            <Link href="/protocol-engine/canvas">
               <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-xl font-bold">
                  Open Authoring Canvas

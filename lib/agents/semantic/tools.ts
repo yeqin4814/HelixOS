@@ -6,6 +6,7 @@ import { logger } from '../voltagent-config';
 import * as pubmed from '../tools/pubmed';
 import * as medicalMcp from '../tools/medical-mcp';
 import * as om from '../tools/open-metadata';
+import * as brain from '../tools/unified-brain';
 
 /**
  * Enterprise Agentic Semantic Layer (EASL) — Tools
@@ -376,3 +377,11 @@ export const searchMetadata: any = om.searchMetadata;
 export const getAssetDetails: any = om.getAssetDetails;
 export const getAssetLineage: any = om.getAssetLineage;
 export const searchMarketplaceAssets: any = om.searchMarketplaceAssets;
+
+// --- 11. Unified Brain (Persistent Memory Graph) ---
+
+export const upsertMemoryNode: any = brain.upsertMemoryNode;
+export const searchMemoryGraph: any = brain.searchMemoryGraph;
+export const createRelation: any = brain.createRelation;
+export const retrieveWithTraversal: any = brain.retrieveWithTraversal;
+export const getBrainStats: any = brain.getBrainStats;

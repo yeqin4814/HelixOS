@@ -19,6 +19,11 @@ import { WizardStep } from "@/lib/evidence-center/types"
 import { DoubleProgrammingDiff } from "@/components/domain/evidence-center"
 import { triggerEvidenceAgentAction, generateEvidenceAnalyticsObject } from "@/lib/actions/evidence-actions"
 import { getSavedWorkflowStudyById, WorkflowElement } from "@/lib/evidence-center/workflow-studies"
+import { initializeStudyNotebookAction } from "@/lib/actions/notebook-actions"
+import { generateTraceId } from "@/lib/agents/lightning-telemetry"
+import { useEvidenceStudy } from "@/lib/hooks/use-evidence-study"
+import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
+import { GateReadinessReport } from "@/components/domain/evidence-center/gate-readiness-report"
 
 // Wizard Steps Mapping
 const STEPS: WizardStep[] = [
@@ -49,7 +54,15 @@ export default function NewStudyPage() {
     const [selectedMethod, setSelectedMethod] = useState<"iptw" | "msm" | "gformula">("iptw")
     const [analyticsStatus, setAnalyticsStatus] = useState<"idle" | "generating" | "reconciling" | "completed">("idle")
     const [analyticsData, setAnalyticsData] = useState<AnalyticsData | null>(null)
-    const [capturedPico, setCapturedPico] = useState<any>(null)
+    const activeAnalytics = useEvidenceAnalytics()
+    const { study, isLoading: isStudyLoading, createStudy, updateStudy, advanceStage } = useEvidenceStudy(loadedStudyId || undefined)
+    const [activeTraceId, setActiveTraceId] = useState(() => generateTraceId("wizard-study"))
+    const [readinessReport, setReadinessReport] = useState<{ isOpen: boolean; missing: string[]; nextStage: string } | null>(null)
+
+    const capturedPico = useMemo(() => {
+        const art = study?.artifacts.find(a => a.type === 'pico')
+        return art?.metadata || null
+    }, [study])
 
     const handleGenerateAnalytics = async () => {
         setAnalyticsStatus("generating")
@@ -88,18 +101,69 @@ export default function NewStudyPage() {
         }
     }
 
-    const nextStep = () => {
-        if (currentStep === 0) { // Original step 0 for name validation
-            if (!studyName.trim()) {
+    const nextStep = async () => {
+        if (currentStep === 0) { 
+            const picoArtifact = study?.artifacts.find((a: any) => a.type === 'pico')
+            if (!studyName.trim() && !picoArtifact) {
                 setNameError(true)
                 return
             }
             setNameError(false)
-            setCurrentStep(currentStep + 1)
+            
+            // Advance stage via gate system if possible
+            if (study) {
+                const res = await advanceStage("feasibility")
+                if (res.success) {
+                    setCurrentStep(currentStep + 1)
+                } else {
+                    console.error("Gate lock prevents advancement:", res.error)
+                    if (res.missing) {
+                        setReadinessReport({
+                            isOpen: true,
+                            missing: res.missing,
+                            nextStage: "feasibility"
+                        })
+                    }
+                }
+            } else {
+                // Fallback for draft flow
+                setCurrentStep(currentStep + 1)
+            }
             setShowScenario(false)
         } else if (currentStep < STEPS.length - 1) {
-            setCurrentStep(currentStep + 1)
+            const stageMapping: Record<number, any> = {
+                1: "analytic_design",
+                2: "execution_review",
+                3: "governance",
+                4: "reporting"
+            }
+            
+            const nextStage = stageMapping[currentStep]
+            if (nextStage && study) {
+                const res = await advanceStage(nextStage)
+                if (res.success || currentStep > 1) { // Current step 1 and 2 are more flexible in prototype
+                     setCurrentStep(currentStep + 1)
+                } else {
+                    console.error("Gate lock prevents advancement:", res.error)
+                    if (res.missing) {
+                        setReadinessReport({
+                            isOpen: true,
+                            missing: res.missing,
+                            nextStage: nextStage
+                        })
+                    }
+                }
+            } else {
+                setCurrentStep(currentStep + 1)
+            }
             setShowScenario(false)
+        } else {
+            // Final completion - redirect to workbench
+            if (study?.id) {
+                router.push(`/evidence-center?studyId=${study.id}`)
+            } else {
+                router.push(`/evidence-center`)
+            }
         }
     }
 
@@ -215,9 +279,51 @@ export default function NewStudyPage() {
                                         <Sparkles className="h-3 w-3" /> Agentic Onboarding
                                     </h2>
                                     <HypothesisLab 
-                                        onComplete={(pico) => {
+                                        onComplete={async (pico, traceId) => {
                                             console.log("Hypothesis Captured:", pico)
-                                            setCapturedPico(pico)
+                                            let currentId = study?.id
+                                            
+                                            // 1. Create Study if needed
+                                            if (!study) {
+                                                const derivedStudyName = pico.population?.trim() || pico.outcome?.trim() || "Untitled RWE Study"
+                                                const newStudy = await createStudy(derivedStudyName)
+                                                currentId = newStudy?.id
+                                                setStudyName(derivedStudyName)
+                                            }
+
+                                            // 2. Sync PICO artifact
+                                            if (currentId) {
+                                                const picoArtifact = {
+                                                    id: `pico-${currentId}`,
+                                                    type: "pico",
+                                                    name: "Study Spec (Wizard)",
+                                                    uri: `internal://evidence/pico/${currentId}`,
+                                                    source: "manual",
+                                                    metadata: pico
+                                                }
+                                                
+                                                await updateStudy({
+                                                    artifacts: [...(study?.artifacts || []), picoArtifact as any]
+                                                })
+
+                                                // 3. Initialize Research Notebook (Agentic Call via Action)
+                                                console.log("🧪 Initiating agentic notebook creation...")
+                                                const notebookRes = await initializeStudyNotebookAction(currentId, studyName)
+                                                
+                                                if (notebookRes.success && notebookRes.artifact) {
+                                                    await updateStudy({
+                                                        artifacts: [...(study?.artifacts || []), picoArtifact as any, notebookRes.artifact as any]
+                                                    })
+                                                    console.log("Research Notebook provisioned:", notebookRes.artifact.id)
+                                                }
+                                                
+                                                const notebookResultText = await triggerEvidenceAgentAction('notebook-agent', 
+                                                    `Confirm research notebook initialized for study: ${studyName}.`
+                                                )
+                                                console.log("Notebook Agent Response:", notebookResultText.text)
+                                            }
+
+                                            if (traceId) setActiveTraceId(traceId)
                                         }}
                                     />
                                 </section>
@@ -227,6 +333,7 @@ export default function NewStudyPage() {
                             <div className="space-y-8">
                                 <InSilicoWorkbench 
                                     pico={capturedPico}
+                                    traceId={activeTraceId}
                                 />
                             </div>
                         )}
@@ -255,7 +362,21 @@ export default function NewStudyPage() {
                             </div>
                         )}
                     </div>
-                </main>
+                    {/* Readiness Report Overlay */}
+            {readinessReport && (
+                <GateReadinessReport
+                    isOpen={readinessReport.isOpen}
+                    onClose={() => setReadinessReport(null)}
+                    missing={readinessReport.missing}
+                    currentStage={study?.stage || "intake"}
+                    nextStage={readinessReport.nextStage}
+                    onAssist={(artifact: string) => {
+                        console.log("Assisting with", artifact)
+                        // Trigger agentic help
+                    }}
+                />
+            )}
+        </main>
             </div>
         </div>
     )

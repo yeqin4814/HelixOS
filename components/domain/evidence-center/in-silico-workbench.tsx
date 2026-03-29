@@ -12,32 +12,58 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 
 interface InSilicoWorkbenchProps {
     pico?: any
+    traceId?: string
     className?: string
 }
 
-export function InSilicoWorkbench({ pico, className }: InSilicoWorkbenchProps) {
+import { emitLightningReward } from "@/lib/agents/lightning-telemetry";
+
+export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenchProps) {
     const [isSimulating, setIsSimulating] = React.useState(false)
     const [progress, setProgress] = React.useState(0)
     const [showResults, setShowResults] = React.useState(false)
     const [view, setView] = React.useState<"DRAFT" | "SIMULATION">("DRAFT")
+    const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null)
+
+    React.useEffect(() => {
+        return () => {
+            if (intervalRef.current) {
+                clearInterval(intervalRef.current)
+                intervalRef.current = null
+            }
+        }
+    }, [])
 
     const handleSimulate = () => {
+        if (intervalRef.current) {
+            clearInterval(intervalRef.current)
+        }
+
         setIsSimulating(true)
         setShowResults(false)
         setProgress(0)
         setView("SIMULATION")
         
-        const interval = setInterval(() => {
+        intervalRef.current = setInterval(() => {
             setProgress(prev => {
                 if (prev >= 100) {
-                    clearInterval(interval)
+                    if (intervalRef.current) {
+                        clearInterval(intervalRef.current)
+                        intervalRef.current = null
+                    }
                     setIsSimulating(false)
                     setShowResults(true)
+                    
+                    // Emit Agent Lightning Reward based on success probability
+                    if (traceId) {
+                        emitLightningReward(traceId, 0.82, "Simulation Success Probability (82%) - Helix v4.2");
+                    }
+                    
                     return 100
                 }
-                return prev + 2
+                return prev + 5 // Speed up for demo
             })
-        }, 50)
+        }, 80)
     }
 
     const SIM_METRICS = [

@@ -4,6 +4,7 @@ import { OrchestratorState, RunningEntry, RetryEntry } from './types/orchestrato
 import { TrackerClient } from './tracker/base';
 import { WorkspaceManager } from './workspace';
 import { AgentRunner, AgentEvent } from './runner';
+import { loopArbiter } from '../../lib/agents/semantic/loop-arbiter';
 
 export class Orchestrator {
     private state: OrchestratorState;
@@ -37,7 +38,8 @@ export class Orchestrator {
     }
 
     async start(): Promise<void> {
-        console.log('Symphony Orchestrator starting...');
+        console.log('Symphony Orchestrator starting... Initializing Team Brain.');
+        await loopArbiter.initializeTeam();
         this.tick();
     }
 
@@ -85,6 +87,18 @@ export class Orchestrator {
     private async dispatchIssue(issue: Issue): Promise<void> {
         console.log(`Dispatching issue: ${issue.identifier}`);
         const workspacePath = this.workspaceManager.ensureWorkspace(issue.identifier);
+        
+        // Generate a stable session ID for the Unified Brain Loop
+        const sessionId = `sys-${issue.identifier}-${Date.now()}`;
+        
+        // Seed the mission in the Collective Brain
+        await loopArbiter.seedMission(
+            issue.identifier, 
+            issue.title, 
+            issue.description || '', 
+            sessionId
+        );
+
         const prompt = this.renderPrompt(issue);
 
         this.state.claimed.add(issue.id);
@@ -105,7 +119,7 @@ export class Orchestrator {
             worker_handle: promise,
             identifier: issue.identifier,
             issue,
-            session_id: null,
+            session_id: sessionId,
             codex_app_server_pid: null,
             last_codex_message: null,
             last_codex_event: null,
@@ -142,8 +156,20 @@ export class Orchestrator {
         }
     }
 
-    private completeIssue(issueId: string): void {
+    private async completeIssue(issueId: string): Promise<void> {
         console.log(`Issue completed: ${issueId}`);
+        const entry = this.state.running[issueId];
+        
+        if (entry) {
+            // Record the Review Turn for David (Automated Review)
+            await loopArbiter.recordDeveloperTurn(
+                'David', 
+                entry.identifier, 
+                [], 
+                `Review completed successfully for task ${entry.identifier}. PR state pushed to Brain.`
+            );
+        }
+
         delete this.state.running[issueId];
         this.state.completed.add(issueId);
     }

@@ -1,6 +1,7 @@
 import { db } from '../../db';
 import { athenaAdapter, AthenaCredentials } from '../athena';
 import { GroundedMappingResult } from './types';
+import { hallucinationOracle } from './hallucination-oracle';
 
 export class TerminologyService {
     /**
@@ -12,8 +13,34 @@ export class TerminologyService {
         athenaCreds: AthenaCredentials,
         domainId?: string
     ): Promise<GroundedMappingResult> {
-        // --- REINFORCEMENT LEARNING LOOP (Memory Layer) ---
+        // --- UNIFIED BRAIN SEMANTIC REINFORCEMENT ---
         try {
+            const { searchMemoryGraph } = require("../tools/unified-brain");
+            
+            // Search for previously established mappings related to this source value
+            const brainMatches = await searchMemoryGraph.execute({ 
+                query: `OMOP Mapping for ${sourceValue}`, 
+                topK: 1 
+            });
+
+            if (brainMatches && brainMatches.length > 0) {
+                const match = brainMatches[0];
+                if (match.score > 0.95 && match.metadata?.target_concept_id) {
+                    return {
+                        source_value: sourceValue,
+                        source_table: sourceContext,
+                        source_column: 'unified_brain_memory',
+                        proposed_concept_id: Number(match.metadata.target_concept_id),
+                        proposed_concept_name: match.metadata.target_concept_name || match.content,
+                        confidence_score: match.score,
+                        domain_id: match.metadata.domain_id || 'Observation',
+                        llm_rationale: `Retrieved from Unified Brain (Semantic Memory). Rationale: ${match.content}`,
+                        from_reinforcement: true
+                    };
+                }
+            }
+
+            // Fallback to Local SQL Memory (Legacy/Session Buffer)
             const historicalMappings = await db.query(
                 `SELECT target_concept_id, target_concept_name, themis_domain_routing, llm_rationale 
                  FROM concept_rationale 
@@ -25,23 +52,20 @@ export class TerminologyService {
 
             if (historicalMappings && historicalMappings.length > 0) {
                 const hist = historicalMappings[0] as any;
-                const conceptId = Number(hist.target_concept_id);
-                const conceptName = (hist.target_concept_name as string) || `OMOP Concept ${conceptId}`;
-
                 return {
                     source_value: sourceValue,
                     source_table: sourceContext,
                     source_column: 'historical_memory',
-                    proposed_concept_id: conceptId,
-                    proposed_concept_name: conceptName,
+                    proposed_concept_id: Number(hist.target_concept_id),
+                    proposed_concept_name: hist.target_concept_name || `OMOP Concept ${hist.target_concept_id}`,
                     confidence_score: 1.0, 
                     domain_id: hist.themis_domain_routing as string,
-                    llm_rationale: `Reinforced from historical User alignment: ${hist.llm_rationale}`,
+                    llm_rationale: `Reinforced from local SQLite alignment: ${hist.llm_rationale}`,
                     from_reinforcement: true
                 };
             }
         } catch (err) {
-            console.warn("[TerminologyService] Memory lookup bypassed:", err);
+            console.warn("[TerminologyService] Unified Brain lookup bypassed:", err);
         }
 
         // 1. Search Athena
@@ -112,7 +136,7 @@ export class TerminologyService {
         
         if (isNaN(confidence_score) || !isFinite(confidence_score)) confidence_score = 0.5;
 
-        return {
+        const result: GroundedMappingResult = {
             source_value: sourceValue,
             source_table: sourceContext,
             source_column: 'auto_discovered',
@@ -121,6 +145,23 @@ export class TerminologyService {
             confidence_score,
             domain_id: topMetadata?.domain || 'Observation',
             llm_rationale: mappingRationale
+        };
+
+        // --- HALLUCINATION PROOF ORACLE INTEGRITY CHECK ---
+        const audit = await hallucinationOracle.validate(result);
+        if (!audit.isValid) {
+            return {
+                ...result,
+                confidence_score: audit.integrityScore,
+                llm_rationale: `${result.llm_rationale} | [ORACLE REJECTION: ${audit.reason}]`,
+                error: audit.reason
+            };
+        }
+
+        return {
+            ...result,
+            confidence_score: audit.integrityScore,
+            llm_rationale: `${result.llm_rationale} | [ORACLE VERIFIED: ${audit.integrityScore.toFixed(2)}]`
         };
     }
 }

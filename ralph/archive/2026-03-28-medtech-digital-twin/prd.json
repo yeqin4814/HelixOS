@@ -1,0 +1,96 @@
+{
+  "project": "Helix OS - MedTech RWD Lab Phase 3",
+  "branchName": "ralph/medtech-digital-twin",
+  "description": "Integrating the Digital Twin Simulation Engine with RWD missions and real-time HIL telemetry feedback.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Centralized Mission State & Registry",
+      "description": "As a developer, I want a shared state for RWD Missions so that 'generating' a report accurately reflects in the Mission Stream UI.",
+      "acceptanceCriteria": [
+        "Create or refactor mission data into a shared React state or mock service (e.g. useMissions hook).",
+        "Implement 'addMission' and 'updateMissionStatus' actions.",
+        "Ensure MissionStream component consumes this shared state instead of hardcoded mock."
+      ],
+      "priority": 1,
+      "passes": true
+    },
+    {
+      "id": "US-002",
+      "title": "PMCF Auto-Stencil Engine Implementation",
+      "description": "As a MedTech user, I want the 'Generate EU MDR Stencil' button to simulate a document generation task and add it to the mission stream.",
+      "acceptanceCriteria": [
+        "Clicking 'Generate EU MDR Stencil' triggers a loading state in the PMCFStencil component.",
+        "After 3s simulation, a new 'PMCF Report Generation' mission appears in the MissionStream with status 'completed'."
+      ],
+      "priority": 2,
+      "passes": true
+    },
+    {
+      "id": "US-003",
+      "title": "Signal Drift Threshold & Compliance Alerting",
+      "description": "As a safety officer, I want to set signal drift thresholds that trigger UI-level compliance alerts.",
+      "acceptanceCriteria": [
+        "Add a 'Threshold' slider to the SignalFluxDisplay component (Range: 0-100%).",
+        "When real-time drift exceeds the threshold, the card border glows red."
+      ],
+      "priority": 3,
+      "passes": true
+    },
+    {
+      "id": "US-004",
+      "title": "Device Fleet Drilldown & Telemetry Focus",
+      "description": "As a fleet manager, I want to select a device from the fleet to view its specific signal history.",
+      "acceptanceCriteria": [
+        "Clicking a device row in DeviceFleet highlights the device and updates the SignalFluxDisplay title."
+      ],
+      "priority": 4,
+      "passes": true
+    },
+    {
+      "id": "US-005",
+      "title": "Digital Twin Variable selection (Cohort/Device)",
+      "description": "As a MedTech researcher, I want to select a specific cohort and device hardware model from the registry to configure the Digital Twin sandbox.",
+      "acceptanceCriteria": [
+        "Interactive selection mechanism for 'OMOP Cohort' and 'Hardware Twin' (UDI mapped).",
+        "Display selected cohort size (e.g. 14,202 Members) and Device type (MRI-SureScan).",
+        "Disable Run button until both variables are set."
+      ],
+      "priority": 1,
+      "passes": true
+    },
+    {
+      "id": "US-006",
+      "title": "Simulator-to-Mission Bridge",
+      "description": "As a researcher, I want my simulation runs to be logged in the Mission Stream so I can track longitudinal research sessions.",
+      "acceptanceCriteria": [
+        "In-progress simulation adds a 'Digital Twin HIL' mission to the mission stream.",
+        "Status changes to 'completed' when the simulation finishes."
+      ],
+      "priority": 2,
+      "passes": true
+    },
+    {
+      "id": "US-007",
+      "title": "HIL Telemetry Feed (Simulation Sync)",
+      "description": "As a hardware engineer, I want the Signal Flux display to 'react' to the digital twin simulation when it is running.",
+      "acceptanceCriteria": [
+        "SignalFluxDisplay shows a 'Simulation Mode' overlay when DigitalTwin is running.",
+        "Waveform pattern changes to represent the simulated physiological interaction."
+      ],
+      "priority": 3,
+      "passes": true
+    },
+    {
+      "id": "US-008",
+      "title": "Reliability Score Persistence",
+      "description": "As a regulatory officer, I want to save simulation results to my RWD study evidence folder.",
+      "acceptanceCriteria": [
+        "Option to 'Save to Study Evidence' appears after simulation finishes.",
+        "Triggers a 'Evidence Snapshot' mission in the stream."
+      ],
+      "priority": 4,
+      "passes": true
+    }
+  ]
+}

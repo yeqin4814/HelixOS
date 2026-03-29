@@ -201,15 +201,16 @@ export interface AnalyticModelConfig {
  * Unified Evidence Study Domain Model
  */
 
-export type EvidenceStudyOrigin = "wizard" | "protocol_engine_import";
+export type EvidenceStudyOrigin = "wizard" | "protocol_engine";
 export type EvidenceStudyStage = "intake" | "feasibility" | "analytic_design" | "execution_review" | "governance" | "reporting" | "completed";
 export type EvidenceStudyStageStatus = "not_started" | "in_progress" | "completed" | "blocked";
 
 export interface EvidenceStudyArtifact {
     id: string;
     type: string;
-    name: string;
-    uri: string;
+    title: string;
+    status: "draft" | "completed" | "archived";
+    updatedAt: string;
     source: "mock" | "generated" | "imported" | "pushed" | "manual";
     metadata?: Record<string, any>;
 }

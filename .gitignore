@@ -50,9 +50,12 @@ symphony/
 *.db*
 *.log
 
-workspaces/
-external_tools/
-symphony/
-*.db*
-*.log
-test-results/
+# Helix specific
+/data/
+/tmp/
+/dist/
+/.agent/
+/.vscode/
+.env.local
+node_modules/
+.next/

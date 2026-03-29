@@ -1,7 +1,7 @@
 "use client"
 
-import React from 'react';
-import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users, Settings2, FileText, Filter, Info, BarChart3, TrendingDown, Lock as LockIcon, Zap as ZapIcon } from "lucide-react";
+import React, { Suspense, lazy } from 'react';
+import { Activity, Binary, ArrowRight, ShieldCheck, Sparkles, Users, Settings2, FileText, Filter, Info, BarChart3, TrendingDown, Lock as LockIcon, Loader2, Zap as ZapIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
@@ -9,7 +9,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { StakeholderType, AnalyticModelConfig } from "@/lib/evidence-center/types";
 import { useCausalAnalysis, CausalAnalysisResult } from '@/lib/evidence-center/use-causal-analysis';
-import { AnalyticModelConfigurator } from './analytic-model-config';
+
+const AnalyticModelConfigurator = lazy(() => import('./analytic-model-config').then(mod => ({ default: mod.AnalyticModelConfigurator })));
 
 interface CausalInferenceEngineProps {
     onGenerateReport?: (results: any) => void;
@@ -419,7 +420,13 @@ export function CausalInferenceEngine({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                     >
-                        <AnalyticModelConfigurator onExecutionStart={handleStartExecution} />
+                        <Suspense fallback={
+                            <div className="flex items-center justify-center p-12">
+                                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                            </div>
+                        }>
+                            <AnalyticModelConfigurator onExecutionStart={handleStartExecution} />
+                        </Suspense>
                     </motion.div>
                 ) : (
                     <motion.div 

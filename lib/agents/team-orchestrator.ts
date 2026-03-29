@@ -16,6 +16,7 @@ export class TeamOrchestrator {
 
     public getSubAgents() {
         return [
+            { name: 'Interviewer', purpose: 'Socratic requirements gathering' },
             { name: 'Decomposer', purpose: 'Breaks directives into atomic tasks' },
             { name: 'Executor', purpose: 'Parallelized multi-agent execution' },
             { name: 'Synthesizer', purpose: 'Executive brief generation' }
@@ -24,17 +25,26 @@ export class TeamOrchestrator {
 
     /**
      * Executes a complex cross-agent directive using the TeamGraph.
+     * Incorporates an optional Socratic interview phase for ambiguous directives.
      */
-    public async executeComplexDirective(directive: string): Promise<any> {
-        logger.info(`[TEAM] INVOKING GRAPH -> Directive: ${directive}`);
+    public async executeComplexDirective(directive: string, options: { interview?: boolean } = {}): Promise<any> {
+        logger.info(`[TEAM] INVOKING GRAPH -> Directive: ${directive} (Interview: ${options.interview || false})`);
 
         try {
             // Initialize Middleware Context
             const ctx = createRunContext('team-agent', 'TEAM', directive);
             await runMiddlewareStage('beforeRun', pipeline, ctx);
 
+            // Phase 1: Ambiguity Check / Socratic Interview
+            if (options.interview) {
+                const { runInterviewLoop } = await import('./semantic/sub-agents');
+                // Logic to trigger the interviewerAgent loop before the main graph
+            }
+
             const { runTeamGraph } = await import('./orchestration/team-graph');
             const graphResult = (await runTeamGraph(directive)) as any;
+            
+            // ... (rest of the logic)
 
             // Trace intent for middleware
             ctx.intent = 'unknown'; // Intent discovery is part of the graph results

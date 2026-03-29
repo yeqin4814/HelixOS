@@ -16,12 +16,16 @@ export default function PicoEditor() {
     </div>
   )
 
+  const isObservational = activeProtocol.studyType === 'observational'
+  const picoType = isObservational ? 'PECO' : 'PICO'
+
   const segments = [
     { id: 'population', label: 'Population', placeholder: 'e.g. Patients with Type 2 Diabetes', color: 'bg-blue-500/10 text-blue-700' },
-    { id: 'intervention', label: 'Intervention', placeholder: 'e.g. SGLT2 Inhibitor therapy', color: 'bg-emerald-500/10 text-emerald-700' },
-    { id: 'comparison', label: 'Comparison', placeholder: 'e.g. Standard Metformin treatment', color: 'bg-amber-500/10 text-amber-700' },
+    { id: 'intervention', label: isObservational ? 'Exposure' : 'Intervention', placeholder: isObservational ? 'e.g. History of smoking' : 'e.g. SGLT2 Inhibitor therapy', color: 'bg-emerald-500/10 text-emerald-700' },
+    { id: 'comparison', label: isObservational ? 'Control' : 'Comparison', placeholder: 'e.g. Standard Metformin treatment', color: 'bg-amber-500/10 text-amber-700' },
     { id: 'outcome', label: 'Outcome', placeholder: 'e.g. Cardiovascular mortality risk at 5 years', color: 'bg-rose-500/10 text-rose-700' },
   ] as const
+
 
   return (
     <div className="space-y-6">

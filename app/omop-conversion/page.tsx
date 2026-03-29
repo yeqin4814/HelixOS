@@ -45,7 +45,8 @@ export default function OmopConverterPage() {
         mappings, setMappings, isMapping, isApproving,
         goldTransforms, isGeneratingGold, isExecutingGold, executionResults,
         runAutomatedMapping, runCartographerBatch, approveAndCommit,
-        generateGoldModels, executeGoldModels,
+        generateGoldModels, generateMultiSourceGoldModels, 
+        executeGoldModels, executeMultiSourceModels,
         batchProgress, isBatchRunning
     } = useOmopMapping(stagingTable);
 
@@ -240,11 +241,14 @@ export default function OmopConverterPage() {
                         {activeTab === 'transformations' && (
                             <TransformationsTab
                                 stats={stats}
+                                detectedTables={detectedTables}
                                 isGeneratingGold={isGeneratingGold}
                                 generateGoldModels={() => generateGoldModels(stats)}
+                                generateMultiSourceGoldModels={generateMultiSourceGoldModels}
                                 goldTransforms={goldTransforms}
                                 isExecutingGold={isExecutingGold}
                                 executeGoldModels={executeGoldModels}
+                                executeMultiSourceModels={executeMultiSourceModels}
                                 executionResults={executionResults}
                                 setActiveTab={setActiveTab}
                             />

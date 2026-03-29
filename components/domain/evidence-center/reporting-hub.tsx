@@ -179,43 +179,41 @@ export function ReportingHub({
 
                         {/* Sections */}
                         <div className="space-y-10">
-                            {report.sections.map((section) => (
-                                <motion.div
-                                    key={section.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    className={cn(
-                                        "space-y-6 transition-all",
-                                        activeSection === section.id ? "opacity-100" : "opacity-30 hover:opacity-100"
-                                    )}
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <h4 className="text-xl font-bold text-foreground tracking-tight uppercase">{section.title}</h4>
-                                        <div className="flex gap-2">
-                                            {section.citations.map((cite) => (
-                                                <span key={cite} className="text-[10px] font-mono bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full flex items-center gap-1 border border-indigo-100">
-                                                    <ShieldCheck className="h-2.5 w-2.5" />
-                                                    {cite}
-                                                </span>
-                                            ))}
+                            {report.sections
+                                .filter(section => activeSection === section.id)
+                                .map((section) => (
+                                    <motion.div
+                                        key={section.id}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        className="space-y-6"
+                                    >
+                                        <div className="flex items-center justify-between">
+                                            <h4 className="text-xl font-bold text-foreground tracking-tight uppercase">{section.title}</h4>
+                                            <div className="flex gap-2">
+                                                {section.citations.map((cite) => (
+                                                    <span key={cite} className="text-[10px] font-mono bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full flex items-center gap-1 border border-indigo-100">
+                                                        <ShieldCheck className="h-2.5 w-2.5" />
+                                                        {cite}
+                                                    </span>
+                                                ))}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p className="text-lg text-slate-700 font-medium leading-[1.8] tracking-tight text-justify selection:bg-indigo-500/10">
-                                        {section.content}
-                                    </p>
-                                    <div className="flex items-center gap-4 pt-4">
-                                        <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-600 transition-colors">
-                                            <MessageSquare className="h-3 w-3" />
-                                            Annotate
-                                        </button>
-                                        <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-600 transition-colors">
-                                            <Search className="h-3 w-3" />
-                                            Verify Citation
-                                        </button>
-                                    </div>
-                                </motion.div>
-                            ))}
+                                        <p className="text-lg text-slate-700 font-medium leading-[1.8] tracking-tight text-justify selection:bg-indigo-500/10">
+                                            {section.content}
+                                        </p>
+                                        <div className="flex items-center gap-4 pt-4">
+                                            <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-600 transition-colors">
+                                                <MessageSquare className="h-3 w-3" />
+                                                Annotate
+                                            </button>
+                                            <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-indigo-600 transition-colors">
+                                                <Search className="h-3 w-3" />
+                                                Verify Citation
+                                            </button>
+                                        </div>
+                                    </motion.div>
+                                ))}
                         </div>
                     </div>
                 </div>

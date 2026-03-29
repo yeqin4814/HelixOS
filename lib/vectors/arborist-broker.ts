@@ -17,34 +17,32 @@ export class ArboristBroker {
      * and enabling context-aware semantic search.
      */
     async indexConcepts(creds: AthenaCredentials, query: string, domainId?: string): Promise<number> {
-        logger.info(`[Arborist] Indexing concepts for query: "${query}" in domain: ${domainId || 'Any'}`);
+        logger.info(`[Arborist] Indexing concepts to Unified Brain for query: "${query}" in domain: ${domainId || 'Any'}`);
         
         const concepts = await athenaAdapter.search(creds, query, { domainId });
         if (concepts.length === 0) return 0;
 
-        const docs: VectorDocument[] = [];
-        
-        // Generate embeddings for the concept names as the primary search key
-        const names = concepts.map(c => c.name);
-        const embeddings = await EmbeddingBroker.generateBatch(names);
-
-        for (let i = 0; i < concepts.length; i++) {
-            const concept = concepts[i];
-            docs.push({
-                id: `athena-${concept.id}`,
-                vector: embeddings[i],
-                content: concept.name,
-                metadata: {
-                    ...concept.metadata,
-                    athena_id: concept.id,
-                    source: 'OHDSI Athena'
-                }
-            });
+        try {
+            const { upsertMemoryNode } = require("../agents/tools/unified-brain");
+            
+            for (const concept of concepts) {
+                await upsertMemoryNode.execute({
+                    content: `OMOP Concept: ${concept.name} (Athena ID: ${concept.id})`,
+                    type: 'ATHENA_CONCEPT',
+                    metadata: {
+                        ...concept.metadata,
+                        athena_id: concept.id,
+                        standard_concept: concept.metadata?.standardConcept,
+                        source: 'OHDSI Athena'
+                    }
+                }, {});
+            }
+            logger.info(`[Arborist] Successfully indexed ${concepts.length} concepts to Unified Brain.`);
+            return concepts.length;
+        } catch (error) {
+            logger.error(`[Arborist] Unified Brain indexing failed: ${error}`);
+            return 0;
         }
-
-        await this.vectorStore.upsert(docs);
-        logger.info(`[Arborist] Successfully indexed ${docs.length} concepts.`);
-        return docs.length;
     }
 
     /**
@@ -52,22 +50,31 @@ export class ArboristBroker {
      * Searches the vector store for semantically similar concepts.
      */
     async groundTerm(term: string, minScore: number = 0.8): Promise<any[]> {
-        logger.debug(`[Arborist] Grounding term: "${term}"`);
+        logger.debug(`[Arborist] Grounding term via Unified Brain: "${term}"`);
         
-        const results = await this.vectorStore.search({
-            query: term,
-            limit: 5,
-            minScore
-        });
+        try {
+            const { searchMemoryGraph } = require("../agents/tools/unified-brain");
+            const results = await searchMemoryGraph.execute({
+                query: term,
+                topK: 5
+            }, {});
 
-        return results.map(r => ({
-            concept_id: r.metadata.athena_id,
-            concept_name: r.content,
-            vocabulary: r.metadata.vocabulary,
-            domain: r.metadata.domain,
-            score: r.score,
-            rationale: `Semantic similarity match (score: ${r.score.toFixed(4)}) found in local vector memory.`
-        }));
+            if (!results || !Array.isArray(results)) return [];
+
+            return results
+                .filter((r: any) => r.score >= minScore)
+                .map((r: any) => ({
+                    concept_id: r.metadata?.athena_id,
+                    concept_name: r.content.replace(/^OMOP Concept: /, '').split(' (Athena ID:')[0],
+                    vocabulary: r.metadata?.vocabulary,
+                    domain: r.metadata?.domain,
+                    score: r.score,
+                    rationale: `Semantic discovery via Unified Brain (match score: ${r.score.toFixed(4)}). Node Type: ${r.type}`
+                }));
+        } catch (error) {
+            logger.error(`[Arborist] Unified Brain grounding fail: ${error}`);
+            return [];
+        }
     }
 
     /**

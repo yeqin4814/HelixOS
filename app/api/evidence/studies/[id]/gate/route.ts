@@ -5,12 +5,13 @@ import { EvidenceStudyStage } from "@/lib/evidence-center/types";
 
 const STAGE_ORDER: EvidenceStudyStage[] = ["intake", "feasibility", "analytic_design", "execution_review", "governance", "reporting", "completed"];
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const authResult = await requireRole(req, ["admin", "business_user", "operations_lead"]);
     if ("response" in authResult) return authResult.response;
 
     try {
-        const study = await getEvidenceStudyByIdFromDB(params.id);
+        const study = await getEvidenceStudyByIdFromDB(id);
         if (!study) return NextResponse.json({ error: "Study not found" }, { status: 404 });
 
         const { nextStage } = await req.json();

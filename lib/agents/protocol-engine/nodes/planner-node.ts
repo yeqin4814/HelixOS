@@ -23,6 +23,14 @@ export async function plannerNode(
       { id: '1', title: `Validate population: ${framework.population}` },
       { id: '2', title: `Benchmark intervention: ${framework.intervention}` }
     ],
+    methodsLog: [{
+      id: crypto.randomUUID(),
+      agent: 'Planner Agent',
+      action: 'Target Trial Emulation (TTE) Decomposition',
+      detail: `Decomposed draft into PICO framework: ${framework.studyName}. Defined 2 critical sub-tasks.`,
+      timestamp: new Date().toLocaleTimeString(),
+      type: 'thought'
+    }],
     status: 'researching'
   };
 }

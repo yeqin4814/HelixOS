@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp, Library, Notebook } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -37,7 +37,11 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         href: "/marketplace", 
         icon: Store, 
         hiddenFrom: ["operations_lead"], 
-        visibleTo: ["business_user", "medtech_user"],        section: "Discover",
+        visibleTo: ["business_user", "medtech_user", "scientist"],
+        section: "Discover",
+        sortOrder: {
+            scientist: 0
+        },
         items: [
             { name: "Datasets", href: "/marketplace/datasets", icon: Database },
             { name: "Products", href: "/marketplace/products", icon: Box },
@@ -48,7 +52,11 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         href: "/ai-model-registry", 
         icon: BrainCircuit, 
         hiddenFrom: ["operations_lead"], 
-        visibleTo: ["business_user", "medtech_user"],        section: "Discover"
+        visibleTo: ["business_user", "medtech_user", "scientist"],
+        section: "Discover",
+        sortOrder: {
+            scientist: 2
+        }
     },
 
     // --- Workspace Section ---
@@ -59,7 +67,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         visibleTo: ["scientist"], 
         section: "Workspace",
         sortOrder: {
-            scientist: 1
+            scientist: 0
         },
         items: [
             { name: "Canvas", href: "/protocol-engine", icon: BrainCircuit },
@@ -74,7 +82,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         visibleTo: ["scientist"], 
         section: "Workspace",
         sortOrder: {
-            scientist: 2
+            scientist: 1
         },
         items: [
             { name: "Studies", href: "/evidence-center/studies", icon: Layers },
@@ -161,17 +169,20 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "OMOP", 
         href: "/omop-conversion", 
         icon: ArrowRightLeft, 
-        visibleTo: ["operations_lead"], 
-        section: "Workspace" 
+        visibleTo: ["operations_lead", "scientist"], 
+        section: "Workspace",
+        sortOrder: {
+            scientist: 2
+        }
     },
     { 
-        name: "Research Lab", 
+        name: "Lab", 
         href: "/research-lab", 
         icon: Microscope, 
         visibleTo: ["scientist"], 
         section: "Workspace",
         sortOrder: {
-            scientist: 0
+            scientist: 3
         },
         items: [
             { 
@@ -214,6 +225,16 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
                 ]
             },
         ]
+    },
+    {
+        name: "Notebook",
+        href: "/research-notebook",
+        icon: Library,
+        visibleTo: ["scientist"],
+        section: "Discover",
+        sortOrder: {
+            scientist: 1
+        }
     },
 
     // --- MedTech Section ---

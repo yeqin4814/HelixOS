@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 import { getEvidenceStudyByIdFromDB, upsertEvidenceStudyInDB } from "@/lib/evidence-center/workflow-studies-db";
 import { requireRole } from "@/lib/api/route-security";
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const authResult = await requireRole(req, ["admin", "business_user", "operations_lead"]);
     if ("response" in authResult) return authResult.response;
 
     try {
-        const study = await getEvidenceStudyByIdFromDB(params.id);
+        const study = await getEvidenceStudyByIdFromDB(id);
         if (!study) return NextResponse.json({ error: "Study not found" }, { status: 404 });
 
         if (!study.pushback.eligible || !study.linkedProtocolId) {

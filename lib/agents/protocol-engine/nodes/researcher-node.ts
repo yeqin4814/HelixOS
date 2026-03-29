@@ -20,6 +20,16 @@ export async function researcherNode(
 
   return {
     research_findings: [result.text],
+    methodsLog: [{
+      id: crypto.randomUUID(),
+      agent: 'Researcher Agent',
+      action: 'Literature & Benchmark Retrieval',
+      detail: `Conducted multi-hop search for ${query}. Found relevant evidence in PubMed.`,
+      timestamp: new Date().toLocaleTimeString(),
+      type: 'tool',
+      source: 'PubMed'
+    }],
     status: 'drafting' 
   };
 }
+

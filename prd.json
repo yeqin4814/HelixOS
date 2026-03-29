@@ -1,65 +1,46 @@
 {
     "project": "HelixOS",
-    "branchName": "research-lab/molecule-lab-tdd",
-    "description": "TDD build of Molecule Lab with Activity Hub and simulation workflows",
+    "branchName": "feature/protocol-center-expansion",
+    "description": "Integrating Research Notebook Discovery missions with weighted relevance engine and one-step ingestion.",
     "userStories": [
         {
-            "id": "RL-001",
-            "title": "Molecule Simulation Service (TDD)",
-            "description": "As a Research Scientist, I want a reliable molecular simulation tool so that I can predict binding affinity and toxicity properties for potential leads.",
+            "id": "RN-001",
+            "title": "Weighted Research Discovery",
+            "description": "As a Research Scientist, I want a transparent discovery engine that weights findings by clinical impact, recency, and authority so that I can prioritize high-value evidence.",
             "acceptanceCriteria": [
-                "Implement simulateMolecule tool in lib/agents/tools/molecule-lab.ts",
-                "Tool returns affinity (kcal/mol), toxicity (probability), and solubility (mg/L)",
-                "Tests pass: lib/agents/tools/molecule-lab.test.ts",
-                "Typecheck passes"
-            ],
-            "priority": 1,
-            "passes": false,
-            "notes": ""
-        },
-        {
-            "id": "RL-002",
-            "title": "Activity Hub UI Component",
-            "description": "As a user, I want a persistent activity feed instead of toast notifications so that I can track simulation progress and history without popups.",
-            "acceptanceCriteria": [
-                "Create MoleculeActivityHub component in app/research-lab/molecule-lab/components/activity-hub.tsx",
-                "Component displays a list of events with icons (info, success, error, loading)",
-                "No 'useToast' hook used in MoleculeLab page",
-                "Verify in browser using dev-browser skill"
-            ],
-            "priority": 2,
-            "passes": false,
-            "notes": ""
-        },
-        {
-            "id": "RL-003",
-            "title": "Simulation Workflow Loop",
-            "description": "As a researcher, I want to trigger simulations from the UI and see progress in the Activity Hub.",
-            "acceptanceCriteria": [
-                "Hook 'Run Simulation' button to simulateMolecule tool (via an API or server action)",
-                "Activity Hub updates status during simulation (Simulating... -> Complete)",
-                "RADAR chart updates with results from simulation tool",
-                "Verify in browser using dev-browser skill",
-                "Tests pass"
-            ],
-            "priority": 3,
-            "passes": false,
-            "notes": ""
-        },
-        {
-            "id": "AH-001",
-            "title": "Agent Hardening & Concierge Migration",
-            "description": "As a platform architect, I want all agents to use persistent LangGraph architecture so that the system is resilient and governed.",
-            "acceptanceCriteria": [
-                "Refactor Marketplace and Registry agents to LangGraph StateGraph",
-                "Integrate with Nexus Sovereign Agent Mesh",
-                "Register Enterprise Blueprints in lib/agents/nexus-blueprints.ts",
-                "Apply standardized middleware pipeline for PII and Governance",
-                "SOLID Refactor: Decouple data services from graph nodes"
+                "Implement oracleSearch with weighted multi-factor scoring (30% Recency, 25% Authority, 35% Semantic, 10% Clinical)",
+                "UI displays weighted relevance bars with tooltips explaining the scoring breakdown",
+                "Scouter supports strategy selection (Helix Weighted, Impact-First, etc.)"
             ],
             "priority": 1,
             "passes": true,
-            "notes": "Completed initial refactor and registration."
+            "notes": "Weighted scoring and scouter selection implemented."
+        },
+        {
+            "id": "RN-002",
+            "title": "One-Step Evidence Capture",
+            "description": "As a researcher, I want to create a new collection and capture a finding in a single action to reduce research friction.",
+            "acceptanceCriteria": [
+                "FindingCard possesses a '+ Collection' trigger",
+                "System prompts for new collection name if none active, then persists finding immediately",
+                "UI updates optimistically to show the captured finding in the new collection"
+            ],
+            "priority": 2,
+            "passes": true,
+            "notes": "One-step workflow implemented in handleAddToCollection."
+        },
+        {
+            "id": "RN-003",
+            "title": "Deep Literature Detail Modal",
+            "description": "As a research scientist, I want to view full text abstracts and verification metadata for clinical trials and publications directly within the notebook interface.",
+            "acceptanceCriteria": [
+                "Clicking a FindingCard opens a high-fidelity modal with abstract/protocol content",
+                "Modal fetches full text dynamically using getMedicalSourceContent",
+                "Confidence metrics and relevance breakdown are visualized in the modal"
+            ],
+            "priority": 3,
+            "passes": true,
+            "notes": "Implemented with fetch-on-demand loading in the Detail Dialog."
         }
     ]
 }

@@ -30,9 +30,18 @@ export async function GET(req: NextRequest) {
         } else if (action === "transform") {
             const tableName = searchParams.get("table");
             if (!tableName) return NextResponse.json({ error: "Missing table" }, { status: 400 });
-
-            const transformations = await omopAdapter.generateGoldTransformations(tableName);
-            return NextResponse.json(transformations);
+            const table = searchParams.get('table');
+            const tableNames = searchParams.get('tables')?.split(',') || (table ? [table] : []);
+            
+            if (tableNames.length > 1) {
+                const multiManifest = await omopAdapter.generateMultiSourceTransformations(tableNames);
+                return NextResponse.json(multiManifest);
+            }
+            if (table) {
+                const manifest = await omopAdapter.generateGoldTransformations(table);
+                return NextResponse.json(manifest);
+            }
+            return NextResponse.json({ error: 'No table(s) specified' }, { status: 400 });
 
         } else if (action === "qa") {
             const tableName = searchParams.get("table");
@@ -66,6 +75,12 @@ export async function POST(req: NextRequest) {
             if (!tableName) return NextResponse.json({ error: "Missing required execution parameters" }, { status: 400 });
 
             const results = await omopAdapter.executeGoldTransformations(tableName);
+            return NextResponse.json(results);
+        } else if (body.action === 'multi-execute') {
+            const { tableNames } = body;
+            if (!tableNames || !Array.isArray(tableNames)) return NextResponse.json({ error: "Missing required table list" }, { status: 400 });
+
+            const results = await omopAdapter.executeMultiSourceTransformations(tableNames);
             return NextResponse.json(results);
         }
 

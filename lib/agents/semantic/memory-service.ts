@@ -59,8 +59,24 @@ export class MemoryService {
      * Semantic Search (currently basic SQL LIKE, but prepped for Vector)
      */
     public async searchKnowledge(query: string, tier: MemoryTier = 'LongTerm'): Promise<RetrievalResult[]> {
-        // Placeholder for Vector Search if LibSQL extensions are enabled
-        // For now, doing keyword matching as a fallback
+        // High-fidelity Semantic Vector Search via Unified Brain MCP
+        try {
+            const { searchMemoryGraph } = require("./tools/unified-brain");
+            const brainResults = await searchMemoryGraph.execute({ query, topK: 5 }, {});
+            
+            if (brainResults && Array.isArray(brainResults)) {
+                return brainResults.map((node: any) => ({
+                    content: node.content,
+                    source: `Unified Brain (${node.type})`,
+                    confidence: node.score || 0.9,
+                    provenance: `Node ID: ${node.id}`
+                }));
+            }
+        } catch (error) {
+            console.warn(`[MEMORY SERVICE] Unified Brain search failed, falling back to SQL: ${error}`);
+        }
+
+        // Fallback for keyword matching
         const rows = await db.query(
             `SELECT content, score, timestamp FROM memory_fragments 
              WHERE tier = ? AND content LIKE ?
@@ -70,8 +86,8 @@ export class MemoryService {
 
         return rows.map(row => ({
             content: row.content as string,
-            source: 'Hybrid',
-            confidence: (row.score as number) || 0.8,
+            source: 'Shared Metadata Store',
+            confidence: (row.score as number) || 0.7,
             provenance: `Memory Tier: ${tier}`
         }));
     }

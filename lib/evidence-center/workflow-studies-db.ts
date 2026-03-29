@@ -12,6 +12,38 @@ function objectiveToTitle(element: WorkflowElement, objective: string) {
     return text.length > 90 ? `${text.slice(0, 87)}...` : text;
 }
 
+export async function getWorkflowStudyByIdFromDB(id: string): Promise<SavedWorkflowStudy | null> {
+    try {
+        const rows = await db.query("SELECT * FROM workflow_studies WHERE id = ?", [id]);
+        if (rows.length === 0) return null;
+        const row = rows[0];
+        return {
+            id: row.id as string,
+            title: row.title as string,
+            status: row.status as SavedWorkflowStudy["status"],
+            phase: row.phase as string,
+            owner: row.owner as string,
+            population: row.population as string,
+            updatedAt: row.updated_at as string,
+            createdAt: row.created_at as string,
+            element: row.element as WorkflowElement,
+            stakeholderMode: row.stakeholder_mode as StakeholderType,
+            templateId: row.template_id as string,
+            templateName: row.template_name as string,
+            studyObjective: row.study_objective as string,
+            researchQuestion: row.research_question as string,
+            hypothesis: row.hypothesis as string,
+            detailA: row.detail_a as string,
+            detailB: row.detail_b as string,
+            lockStatus: row.lock_status as SavedWorkflowStudy["lockStatus"],
+            version: row.version as string,
+            digitalSignature: row.digital_signature as string,
+        };
+    } catch (e) {
+        return null;
+    }
+}
+
 export async function getWorkflowStudiesFromDB(): Promise<SavedWorkflowStudy[]> {
     const rows = await db.query("SELECT * FROM workflow_studies ORDER BY updated_at DESC");
     return rows.map(row => ({
@@ -107,6 +139,69 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput): P
         savedStudy.hypothesis, savedStudy.detailA, savedStudy.detailB, savedStudy.createdAt, savedStudy.updatedAt,
         savedStudy.lockStatus, savedStudy.version, savedStudy.digitalSignature
     ]);
+    
+    // --- Lifecycle Sync: Core Integration ---
+    try {
+        // Find or create the corresponding EvidenceStudy
+        const existingEvidence = await getEvidenceStudyByIdFromDB(savedStudy.id);
+        
+        let evidenceStudy: EvidenceStudy;
+        if (existingEvidence) {
+            evidenceStudy = existingEvidence;
+            evidenceStudy.title = savedStudy.title;
+        } else {
+            // New study creation flow from workflow
+            evidenceStudy = convertSavedWorkflowToEvidenceStudy(savedStudy);
+        }
+
+        // Add or Update PICO Artifact
+        const picoArtifactId = `pico-${savedStudy.id}`;
+        const picoArtifact = {
+            id: picoArtifactId,
+            type: "pico",
+            name: `PICO Spec: ${humanizeElement(input.element)}`,
+            uri: `internal://evidence/pico/${savedStudy.id}`,
+            source: "manual",
+            metadata: {
+                element: input.element,
+                objective: savedStudy.studyObjective,
+                question: savedStudy.researchQuestion,
+                hypothesis: savedStudy.hypothesis,
+                design: { a: savedStudy.detailA, b: savedStudy.detailB },
+                template: savedStudy.templateName
+            }
+        };
+
+        const existingPicoIdx = evidenceStudy.artifacts.findIndex(a => a.id === picoArtifactId || a.type === "pico");
+        if (existingPicoIdx >= 0) {
+            evidenceStudy.artifacts[existingPicoIdx] = picoArtifact as any;
+        } else {
+            evidenceStudy.artifacts.push(picoArtifact as any);
+        }
+
+        // Mark gate check 'pico' as completed if requirements met
+        if (evidenceStudy.gateChecks.intake) {
+            const hasObjective = savedStudy.studyObjective.length > 20;
+            const hasCriteria = savedStudy.detailA.length > 10;
+            
+            if (hasObjective && hasCriteria) {
+                if (!evidenceStudy.gateChecks.intake.completedChecks.includes("pico")) {
+                    evidenceStudy.gateChecks.intake.completedChecks.push("pico");
+                }
+                
+                // Auto-advance stage if Intake is fully cleared
+                const missing = evidenceStudy.gateChecks.intake.requiredArtifacts.filter(art => !evidenceStudy.gateChecks.intake!.completedChecks.includes(art));
+                if (missing.length === 0 && evidenceStudy.stage === "intake") {
+                    evidenceStudy.stage = "feasibility";
+                    evidenceStudy.stageStatus = "in_progress";
+                }
+            }
+        }
+
+        await upsertEvidenceStudyInDB(evidenceStudy);
+    } catch (e) {
+        console.error("[SYNC] Failed to synchronize EvidenceStudy with Workflow update:", e);
+    }
 
     return savedStudy;
 }

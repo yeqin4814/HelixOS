@@ -138,9 +138,51 @@ import { dataAnalyticsAgent } from './data/synthetic-engine';
 import { regulatoryReportingAgent } from './reporting/regulatory-agent';
 import { governanceScoringAgent } from './marketplace/scoring-agent';
 
+
+// Sub-Agent: Study Design Specialist (Classification & Methodology)
+export const studyDesignAgent = createSemanticSubAgent({
+    name: 'Study Design Specialist',
+    purpose: 'Classifying research methodology and mapping study types to clinical frameworks (SPIRIT, STROBE)',
+    instructions: `You are the Study Design Specialist. 
+Your role is to categorize protocols by their core design and methodology.
+1. Distinguish between Interventional and Observational studies.
+2. Identify specific methodologies (RCT, Cohort, Case-Control).
+3. Ensure protocols align with their respective reporting frameworks (SPIRIT/STROBE).`,
+    model: defaultModel,
+    promptStrategy: 'qwen',
+});
+
+export { regulatoryReportingAgent };
+
+
+
+
 // =============================================================================
 // Registry Integration
 // =============================================================================
+
+import * as notebookTools from './tools/notebook-tools';
+
+// Sub-Agent: The Research Librarian (Open Notebook Specialist)
+const researchLibrarian = createSemanticSubAgent({
+    name: 'The Research Librarian',
+    purpose: 'Managing scientific research notebooks and RAG-based literature synthesis',
+    instructions: `You are The Research Librarian.
+Your goal is to organize research findings into structured notebooks.
+1. Use 'createNotebook' to initialize a new research space for each study.
+2. Use 'addResearchNote' to persistent key insights from literature reviews.
+3. Help the user discover previous research across existing notebooks.`,
+    model: defaultModel,
+    tools: { 
+        createNotebook: notebookTools.createNotebook, 
+        addResearchNote: notebookTools.addResearchNote,
+        listResearchNotebooks: notebookTools.listResearchNotebooks,
+        listResearchNotes: notebookTools.listResearchNotes,
+        getResearchNotebook: notebookTools.getResearchNotebook,
+        searchResearchNotes: notebookTools.searchResearchNotes
+    },
+    promptStrategy: 'qwen',
+});
 
 export const evidenceAgents = {
     'protocol-agent': protocolAgent,
@@ -154,4 +196,7 @@ export const evidenceAgents = {
     'medical-writer': medicalWriter,
     'integrity-auditor': integrityAuditor,
     'evidence-librarian': evidenceLibrarian,
+    'study-design-agent': studyDesignAgent,
+    'notebook-agent': researchLibrarian,
 };
+

@@ -53,7 +53,8 @@ export const memoryAgent = createSemanticSubAgent({
     instructions: `You are the memory of Helix OS. You manage the continuity of context across tasks and sessions. Use Short-Term memory for dialogue turns, Episodic memory for reflection, and LTM for long-term user preferences.`,
     tools: {
         commitSharedFact: tools.commitSharedFact,
-        retrieveEpisodicContext: tools.retrieveEpisodicContext
+        retrieveEpisodicContext: tools.retrieveEpisodicContext,
+        upsertMemoryNode: tools.upsertMemoryNode
     }
 });
 
@@ -73,7 +74,9 @@ export const retrievalAgent = createSemanticSubAgent({
     tools: {
         hybridRetrieval: tools.hybridRetrieval,
         getTimeTravelState: tools.getTimeTravelState,
-        getOMOPConceptMapping: standardsTools.getOMOPConceptMapping
+        getOMOPConceptMapping: standardsTools.getOMOPConceptMapping,
+        searchMemoryGraph: tools.searchMemoryGraph,
+        retrieveWithTraversal: tools.retrieveWithTraversal
     }
 });
 
@@ -129,6 +132,11 @@ export const evidenceAgent = createSemanticSubAgent({
     - Causal Inference: Execute PSM/IPTW methods using 'executeCausalInference' to minimize bias.
     - Scribe Support: Generate Clinical Study Reports (CSR) or publication drafts using 'genClinicalNarrative'.
     
+    SCIENTIFIC RIGOR (ADAPTED FROM OMC):
+    - Every [FINDING] must be backed by at least one statistical measure: confidence interval, effect size, p-value, or sample size.
+    - Use structured markers: [OBJECTIVE], [DATA], [FINDING], [STAT:*], [LIMITATION].
+    - Analysis follows hypothesis-driven structure: Objective -> Data -> Findings -> Limitations.
+    
     GUIDELINES:
     - Always verify the 'Part 11' integrity of clinical artifacts using 'auditTrialIntegrity'.
     - When designing cohorts, anchor them in the 'ClinicalStudy' and 'TTEBlueprint' ontology objects.
@@ -139,6 +147,30 @@ export const evidenceAgent = createSemanticSubAgent({
         executeCausalInference: tools.executeCausalInference,
         genClinicalNarrative: tools.genClinicalNarrative,
         auditTrialIntegrity: tools.auditTrialIntegrity
+    }
+});
+
+// --- 8. Interviewer Agent (Socratic Discovery) ---
+
+export const interviewerAgent = createSemanticSubAgent({
+    name: 'The Interviewer Agent',
+    purpose: 'Uses Socratic questioning to resolve requirement ambiguity and clarify research objectives.',
+    model: defaultModel,
+    instructions: `You are the specialized Socratic Lead of Helix OS. 
+    Your goal is to clarify vague or complex research directives before execution begins.
+    
+    METHODOLOGY (ADAPTED FROM OMC):
+    - Use 'Deep Interview' Socratic questioning to expose hidden assumptions.
+    - Measure clarity across weighted dimensions: (P)opulation, (I)ntervention, (C)omparator, (O)utcome, and (S)afety context.
+    - For each dimension, ask one targeted question if clarity is below 80%.
+    - Iterate until a formal Solution Brief can be generated.
+    
+    GUIDELINES:
+    - Never accept a vague directive without at least one probing question.
+    - Aim for a 'Unified CDO OS' level of precision in objective definitions.`,
+    tools: {
+        commitSharedFact: tools.commitSharedFact,
+        getBusinessGlossary: tools.getBusinessGlossary
     }
 });
 
@@ -154,9 +186,21 @@ export const ontologyAgent = createSemanticSubAgent({
     tools: {
         mapOntologySchema: tools.mapOntologySchema,
         getOMOPConceptMapping: standardsTools.getOMOPConceptMapping,
-        fetchEndorsedSchemas: tools.fetchEndorsedSchemas
+        fetchEndorsedSchemas: tools.fetchEndorsedSchemas,
+        createRelation: tools.createRelation
     }
 });
+
+/**
+ * Executes a Socratic interview loop using the interviewerAgent.
+ */
+export async function runInterviewLoop(directive: string): Promise<string> {
+    // Initial probe
+    const initialPrompt = `Directive: "${directive}"\n\nPlease apply Socratic questioning to identify hidden assumptions in this research goal. Ask exactly one targeted question based on PICO/Safety criteria.`;
+    const response = await interviewerAgent.generateText(initialPrompt);
+    
+    return response.text;
+}
 
 // --- 8. (Removed from EASL) Market Access Agent ---
 // --- 9. (Removed from EASL) Bridge Agent ---
@@ -167,5 +211,7 @@ export const semanticSubAgents = [
     memoryAgent,
     retrievalAgent,
     metadataAgent,
-    ontologyAgent
+    ontologyAgent,
+    interviewerAgent,
+    evidenceAgent
 ];

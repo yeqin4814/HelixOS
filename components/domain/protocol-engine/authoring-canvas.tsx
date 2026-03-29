@@ -26,10 +26,14 @@ import {
     ShieldCheck,
     AlertCircle
 } from "lucide-react"
+import { cn } from "@/lib/utils"
+
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import AgentMethodsLog, { type MethodStep } from "./agent-methods-log"
 import { VersionHistory } from "./version-history"
+import { ProtocolDesignCard } from "./protocol-design-card"
+
 
 const mockSuggestions: AgentSuggestion[] = [
     { 
@@ -94,7 +98,9 @@ export default function AuthoringCanvas() {
         setNexusSandbox, 
         addAuditLog, 
         uploadProtocol,
-        createVersion
+        createVersion,
+        fetchProtocols,
+        saveProtocol
     } = useProtocolStore()
     const [showHarness, setShowHarness] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
@@ -102,20 +108,41 @@ export default function AuthoringCanvas() {
     const [isUploading, setIsUploading] = useState(false)
     const [activeTab, setActiveTab] = useState<'canvas' | 'history'>('canvas')
 
-    const handleLaunch = () => {
+    const handleLaunch = async () => {
         if (!activeProtocol) return
+        setIsUploading(true) // Re-use loading state if appropriate or simple state
 
-        const params = new URLSearchParams({
-            population: activeProtocol.pico.population,
-            intervention: activeProtocol.pico.intervention,
-            comparator: activeProtocol.pico.comparison,
-            outcome: activeProtocol.pico.outcome,
-            source: activeProtocol.title,
-            launch: 'true'
-        })
+        try {
+            const response = await fetch('/api/evidence/studies', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: activeProtocol.title,
+                    origin: 'protocol_engine',
+                    protocolId: activeProtocol.id,
+                    pico: {
+                        population: activeProtocol.pico.population,
+                        intervention: activeProtocol.pico.intervention,
+                        comparator: activeProtocol.pico.comparison,
+                        outcome: activeProtocol.pico.outcome
+                    }
+                })
+            })
 
-        router.push(`/evidence-center?${params.toString()}`)
+            const { study } = await response.json()
+            if (study?.id) {
+                router.push(`/evidence-center?studyId=${study.id}&source=protocol_engine&launch=true`)
+            }
+        } catch (error) {
+            console.error("Failed to import to Evidence Center:", error)
+        } finally {
+            setIsUploading(false)
+        }
     }
+
+    useEffect(() => {
+        fetchProtocols()
+    }, [fetchProtocols])
 
     const nexus = useMemo(() => new NexusProvider(), [])
 
@@ -157,9 +184,9 @@ export default function AuthoringCanvas() {
         setIsSaving(true)
         const rationale = prompt('Enter a rationale for this protocol snapshot:', 'Manual save point')
         if (rationale !== null) {
-            createVersion(rationale)
+            await createVersion(rationale)
         }
-        await new Promise(resolve => setTimeout(resolve, 800))
+        await saveProtocol()
         setIsSaving(false)
     }
 
@@ -238,13 +265,39 @@ export default function AuthoringCanvas() {
                                 onChange={(description) => updateProtocol({ description })}
                             />
 
+                            <ProtocolDesignCard 
+                                studyType={activeProtocol.studyType}
+                                methodology={activeProtocol.methodology}
+                                irbReviewLevel={activeProtocol.irbReviewLevel}
+                            />
+
+
                         <section className="space-y-6">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
                                     <Filter className="h-5 w-5 text-indigo-500" />
-                                    PICO Parameters
+                                    {activeProtocol.studyType === 'observational' ? 'PECO' : 'PICO'} Parameters
                                 </h3>
+
+                                {activeProtocol.qualityScore > 0 && (
+                                    <div className="flex items-center gap-4">
+                                        <div className="flex flex-col items-end">
+                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Quality Score</span>
+                                            <span className={cn(
+                                                "text-lg font-black",
+                                                activeProtocol.qualityScore >= 90 ? "text-emerald-500" : "text-amber-500"
+                                            )}>{activeProtocol.qualityScore}%</span>
+                                        </div>
+                                        {activeProtocol.refinementCount > 0 && (
+                                            <div className="flex flex-col items-end border-l border-slate-200 dark:border-slate-800 pl-4">
+                                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Iterations</span>
+                                                <span className="text-lg font-black text-indigo-500">{activeProtocol.refinementCount}</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
+
                             <PicoEditor />
                             <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/10 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-between group cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950/20 transition-all">
                                 <div className="flex items-center gap-3">
@@ -296,8 +349,10 @@ export default function AuthoringCanvas() {
             </div>
 
             <div className="w-80 h-full hidden xl:block shadow-2xl">
-                <AgentMethodsLog steps={mockMethodSteps} />
+                <AgentMethodsLog steps={(activeProtocol?.methodsLog?.length ?? 0) > 0 ? activeProtocol!.methodsLog : mockMethodSteps} />
             </div>
+
+
 
             {showHarness && (
                 <AgentHarness 

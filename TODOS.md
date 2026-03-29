@@ -10,6 +10,7 @@
 - [ ] **Clinical Fitness Engine**: Build the mathematical "Fit Score" algorithm evaluating dataset features against specific PICO criteria.
 - [ ] **Demographic Bias Gate**: Enforce mandatory sub-population distribution checks before a "Fit Score" can exceed 80%.
 - [ ] **Chaos Engineering for Clinical Data**: Create a framework that injects synthetic data errors/bias into digital twins to stress-test clinical models.
+- [x] **Unified Brain (Memory Graph) Integration**: Deployed persistent, relative memory and vector search across the EASL agent hierarchy (Memory, Retrieval, and Ontology Agents).
 
 ## 🧪 Advanced Research Workflow (Phased)
 - [x] **Phase 1: Shared Campaign Context** (Done)
@@ -30,6 +31,10 @@
   - [x] Create `Competitive Hub` (`app/research-lab/campaigns`) for market foresight and competitive stance.
   - [x] Add `Market Foresight` synthesis to `Insight Book`.
   - [x] Reorder Sidebar by lifecycle flow.
+- [x] **Phase 7: Persistent Multi-Agent Memory** (Done)
+  - [x] Integrate Unified Brain MCP server for semantic discovery.
+  - [x] Refactor `MemoryService` for high-fidelity vector retrieval.
+  - [x] Establish a shared memory graph for cross-agent coordination.
 
 ## Evidence Center Refinement
 - [ ] Refactor `StudyCanvas` into smaller components (SRP).

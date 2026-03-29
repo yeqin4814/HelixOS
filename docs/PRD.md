@@ -241,6 +241,10 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
 - **Automated Data Quality Management** (Sub-page):
   - Validation & Standardization Engine.
   - **"Fit Library"**: A use-case driven repository of datasets ranked by their fitness for specific business intents. Features a two-column interactive layout for searching use cases and viewing dynamically ranked data trust scores.
+- **Evidence Synthesis Hub (Research Notebook)** (Sub-page):
+  - **Agentic Discovery**: Autonomous retrieval of clinical evidence from PubMed, ClinicalTrials.gov, and internal repositories using the `DiscoveryDirector`.
+  - **Evidence Mapping**: Hierarchical organization of notes, search results, and protocol snippets by scientific pillar (PICO, endpoints, etc.).
+  - **Human-in-the-Loop Synthesis**: Reviewer-mode for verifying agent-suggested evidence before incorporation into study protocols.
 
 #### Quality Agent & Sub-Agents
 The Quality Agent orchestrates 5 specialized sub-agents for automated, intelligent data quality assurance.
@@ -718,12 +722,36 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 5. **Agent Coverage**: % of platform agents that surface content in briefings (target: 100%)
 
 
+### I. OMOP Conversion Hardening (Phase 2)
+The next generation of the Helix OS OMOP ETL pipeline focuses on "Clinical Integrity"—ensuring that converted data is not only technically valid but clinically trustworthy and reproducible.
+
+#### 1. Three-Stage Declarative Pipeline
+- **Landing (Source Isolation)**: Immutable storage of raw source data with automated metadata extraction.
+- **Transformation (Intermediate Staging)**: Manifest-driven mapping (YAML/JSON) for high-performance, auditable ETL execution.
+- **Standardization (CDM 5.4)**: Final enforcement of OHDSI conventions with automated stable ID generation.
+
+#### 2. Stable Identity & De-duplication
+- **Deterministic ID Mapping**: Implementation of the `StableIdMapper` to ensure that source entities (Patients, Providers) retain consistent OMOP IDs across incremental loads.
+- **Semantic De-duplication**: Context-aware merging of duplicate records using the `DeduplicationNode` to prevent inflated patient counts in RWE studies.
+
+#### 3. Data Quality Dashboard (DQD) Integration
+- **Automated Conformance Checks**: Real-time validation against **THEMIS** conventions (1000+ checks).
+- **Consistency Verification**: Cross-table logical checks (e.g., death date after birth date).
+- **Quality Badging**: Every OMOP dataset in the Marketplace receives a "DQD Certified" badge with a link to the full quality report.
+
+#### 4. Evidence Discovery Optimization
+- **Asynchronous Scout Missions**: Non-blocking background search for clinical evidence.
+- **Resilient Discovery**: Graceful degradation logic to ensure local search remains functional if external Medical APIs (NCBI/NIH) are unavailable.
+
+---
+
 ## 8. Reference Blueprints & Workflow Catalog (Automated Sync)
 
 This section is automatically updated with recent design blueprints and workflow documents from the repository.
 
 | Blueprint / Workflow | Title | Recent Sync Date | Summary |
 | :--- | :--- | :--- | :--- |
+| [omop-etl-hardening-plan.md](omop_etl_hardening_plan.md) | OMOP ETL Hardening & Evidence Center Optimization | 2026-03-28 | Strategy for hardening the OMOP conversion pipeline and optimizing the Evidence Center synthesis hub... |
 | [2026-03-18-vendor-metadata-integration-design.md](plans/2026-03-18-vendor-metadata-integration-design.md) | Design: Vendor & License Metadata Integration (Hybrid Reference Model) | 2026-03-19 | Helix OS needs to manage metadata for external data vendors (e.g., IQVIA, Clinivisa) who license multiple datasets to the platform. We need to support:... |
 | [prd-protocol-authoring-agentic-workflow.md](../tasks/prd-protocol-authoring-agentic-workflow.md) | PRD: Protocol Authoring Agentic Workflow (HelixOS Protocol Engine) | 2026-03-19 | The Protocol Authoring Agentic Workflow is an advanced AI system designed to move beyond simple generative prompting into an autonomous, iterative engineering process. It utilizes multiple specialized... |
 | [2026-03-03-jarvis-cdo-canvas-design.md](plans/2026-03-03-jarvis-cdo-canvas-design.md) | Design Document: JARVIS CDO Mission Control Canvas | 2026-03-16 | **Date**: 2026-03-03... |
@@ -735,4 +763,4 @@ This section is automatically updated with recent design blueprints and workflow
 | [multi-agent-system.md](architecture/multi-agent-system.md) | Helix OS Multi-Agent Architecture | 2026-03-16 | This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.... |
 | [prd-agentic-research-protocol.md](../tasks/prd-agentic-research-protocol.md) | PRD: Agentic Research Protocol Authoring (HelixOS APA) | 2026-03-16 | HelixOS Agentic Protocol Authoring (APA) is an enterprise-grade system designed for **Research Scientists** to automate and systematize the creation of scientific research protocols. The system focuse... |
 
-*Last synced: 3/20/2026, 7:56:24 AM*
+*Last synced: 3/28/2026, 12:20:00 PM*

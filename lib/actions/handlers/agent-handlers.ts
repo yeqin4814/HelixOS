@@ -17,6 +17,21 @@ export const agentHandlers: Record<string, ActionHandler> = {
             memories: memories.slice(0, 5)
         };
     },
+    'UpsertBrainNode': async (payload) => {
+        const { upsertMemoryNode } = require("../../agents/tools/unified-brain");
+        const result = await upsertMemoryNode.execute(payload, {});
+        return { success: true, message: "Node upserted to Unified Brain.", result };
+    },
+    'SearchBrainMemory': async (payload) => {
+        const { searchMemoryGraph } = require("../../agents/tools/unified-brain");
+        const results = await searchMemoryGraph.execute(payload, {});
+        return { success: true, message: "Brain search complete.", results };
+    },
+    'TraverseBrainGraph': async (payload) => {
+        const { retrieveWithTraversal } = require("../../agents/tools/unified-brain");
+        const results = await retrieveWithTraversal.execute(payload, {});
+        return { success: true, message: "Graph traversal complete.", results };
+    },
     'MapOntologySchema': async () => ({ success: true, message: "Ontology schema mapped." }),
     'ExecuteHybridRetrieval': async () => ({ success: true, message: "Hybrid retrieval executed." }),
     'ProposeCanvasNode': async (payload) => {

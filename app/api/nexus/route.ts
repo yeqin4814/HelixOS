@@ -17,10 +17,12 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "Missing endpoint" }, { status: 400 });
         }
 
+        const acceptHeader = req.headers.get('accept') || 'application/json';
         const config = {
             headers: {
                 'Authorization': NEXUS_API_KEY ? `Bearer ${NEXUS_API_KEY}` : '',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Accept': acceptHeader
             }
         };
 
@@ -52,9 +54,11 @@ export async function GET(req: NextRequest) {
     }
 
     try {
+        const acceptHeader = req.headers.get('accept') || 'application/json';
         const response = await axios.get(`${NEXUS_BASE_URL}${endpoint}`, {
             headers: {
                 'Authorization': NEXUS_API_KEY ? `Bearer ${NEXUS_API_KEY}` : '',
+                'Accept': acceptHeader
             }
         });
 

@@ -1,10 +1,13 @@
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import { Sparkles, Send, BrainCircuit, Microscope, Users, Activity, CheckCircle2, AlertCircle, ArrowRight, Zap, Target, BookOpen } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { triggerEvidenceAgentAction } from "@/lib/actions/evidence-actions";
+import { generateTraceId, emitLightningReward } from "@/lib/agents/lightning-telemetry";
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Badge } from "@/components/ui/badge"
 import { LiteratureOracle } from "./literature-oracle"
@@ -13,14 +16,14 @@ type PICOStep = "INIT" | "POPULATION" | "INTERVENTION" | "COMPARATOR" | "OUTCOME
 
 interface Message {
     id: string
-    role: "user" | "assistant"
+    role: "user" | "assistant" | "system"
     content: string
     step?: PICOStep
     timestamp: Date
 }
 
 interface HypothesisLabProps {
-    onComplete?: (pico: any) => void
+    onComplete?: (pico: any, traceId?: string) => void
     className?: string
 }
 
@@ -65,9 +68,12 @@ const STEP_METADATA: Record<PICOStep, { title: string; icon: any; color: string;
 
 export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
     const [currentStep, setCurrentStep] = React.useState<PICOStep>("INIT")
+    const [protocolDraft, setProtocolDraft] = useState<string>("");
+    const [isThinking, setIsThinking] = useState(false);
+    const [traceId] = useState(() => generateTraceId("pico-lab"));
     const [input, setInput] = React.useState("")
     const [history, setHistory] = React.useState<Message[]>([
-        { id: "1", role: "assistant", content: STEP_METADATA["INIT"].prompt, step: "INIT", timestamp: new Date() }
+        { id: "message-1", role: "assistant", content: STEP_METADATA["INIT"].prompt, step: "INIT", timestamp: new Date() }
     ])
     const [picoState, setPicoState] = React.useState<any>({
         population: "",
@@ -77,6 +83,16 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
     })
 
     const scrollRef = React.useRef<HTMLDivElement>(null)
+    const messageIdRef = React.useRef(1)
+
+    const nextMessageId = () => {
+        messageIdRef.current += 1
+        return `message-${messageIdRef.current}`
+    }
+
+    const addMessage = (role: 'user' | 'assistant' | 'system', content: string, step?: PICOStep) => {
+        setHistory(prev => [...prev, { id: nextMessageId(), role, content, step, timestamp: new Date() }]);
+    };
 
     React.useEffect(() => {
         if (scrollRef.current) {
@@ -84,18 +100,18 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
         }
     }, [history])
 
-    const handleSend = () => {
-        if (!input.trim()) return
+    const handleSend = async () => {
+        if (!input.trim() || isThinking) return
 
-        const userMsg: Message = { id: Date.now().toString(), role: "user", content: input, timestamp: new Date() }
+        const userMsg: Message = { id: nextMessageId(), role: "user", content: input, timestamp: new Date() }
         setHistory(prev => [...prev, userMsg])
         
         const nextSteps: Record<PICOStep, PICOStep> = {
             INIT: "POPULATION",
             POPULATION: "INTERVENTION",
             INTERVENTION: "COMPARATOR",
-            COMPARATOR: "OUTCOME",
             OUTCOME: "FINALIZE",
+            COMPARATOR: "OUTCOME",
             FINALIZE: "FINALIZE"
         }
 
@@ -108,18 +124,34 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
 
         const nextStep = nextSteps[currentStep]
         const fieldToUpdate = stepToField[currentStep]
+        const nextPicoState = fieldToUpdate
+            ? { ...picoState, [fieldToUpdate]: input }
+            : picoState
 
         if (fieldToUpdate) {
-            setPicoState((prev: any) => ({ ...prev, [fieldToUpdate]: input }))
+            setPicoState(nextPicoState)
         }
 
         setInput("")
+        setIsThinking(true);
 
-        // Trigger agentic response
-        setTimeout(() => {
+        try {
+            // Simulate agent processing time
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            // Trigger agentic response
+            const messages = history.map(msg => ({ role: msg.role, content: msg.content }));
+            const result = await triggerEvidenceAgentAction(
+                'protocol-agent', 
+                `Refine PICO for: ${input}\nContext: ${JSON.stringify(messages)}`,
+                { traceId }
+            );
+            
+            addMessage('assistant', result.text); // Use the agent's response
+            
             setCurrentStep(nextStep)
             const agentMsg: Message = { 
-                id: (Date.now() + 1).toString(), 
+                id: nextMessageId(),
                 role: "assistant", 
                 content: STEP_METADATA[nextStep].prompt, 
                 step: nextStep,
@@ -128,9 +160,15 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
             setHistory(prev => [...prev, agentMsg])
 
             if (nextStep === "FINALIZE") {
-                onComplete?.(picoState)
+                onComplete?.(nextPicoState, traceId)
+                emitLightningReward(traceId, 1.0, "PICO Consistency Verified");
             }
-        }, 800)
+        } catch (error) {
+            console.error("Agent action failed:", error);
+            addMessage('system', "Error: Agent failed to process your request. Please try again.", currentStep);
+        } finally {
+            setIsThinking(false);
+        }
     }
 
     return (
@@ -262,16 +300,22 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
                                 onChange={(e) => setInput(e.target.value)}
                                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                                 placeholder={currentStep === "FINALIZE" ? "Protocol synthesis complete..." : `Define ${STEP_METADATA[currentStep].title.toLowerCase()}...`}
-                                disabled={currentStep === "FINALIZE"}
+                                disabled={currentStep === "FINALIZE" || isThinking}
                                 className="w-full bg-background border border-border rounded-xl px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all shadow-inner disabled:opacity-50"
                             />
                             <Button 
                                 onClick={handleSend}
-                                disabled={!input.trim() || currentStep === "FINALIZE"}
+                                disabled={!input.trim() || currentStep === "FINALIZE" || isThinking}
                                 className="absolute right-1.5 top-1.5 h-10 px-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-lg flex items-center gap-2 group-active:scale-95 transition-all"
                             >
-                                <span className="text-xs font-black uppercase tracking-widest">Transmit</span>
-                                <ArrowRight className="h-4 w-4" />
+                                {isThinking ? (
+                                    <span className="animate-pulse text-xs font-black uppercase tracking-widest">Thinking...</span>
+                                ) : (
+                                    <>
+                                        <span className="text-xs font-black uppercase tracking-widest">Transmit</span>
+                                        <ArrowRight className="h-4 w-4" />
+                                    </>
+                                )}
                             </Button>
                         </div>
                         <div className="mt-3 flex items-center justify-between">

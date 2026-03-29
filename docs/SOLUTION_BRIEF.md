@@ -239,13 +239,25 @@ A dedicated registry for governing the lifecycle and ethics of enterprise AI mod
   - **Interactive Stream**: Tactical grid for managing high-risk governance events.
   - **Resolution Drilldown**: Precision tuning interface for manual policy overrides and risk assessment.
 
-#### G. Evidence Center
-- **Agentic RWE Lifecycle**: End-to-end orchestration from study design to scientific communication.
-- **Agentic OMOP Ingestion (NEW)**: A high-performance **Data Foundations Layer** that automates the transition from raw source data to standardized OMOP Gold Lakehouse:
-  - **Multi-Table ZIP Support**: Native ingestion of relational archives (e.g., Patient + Condition CSVs).
-  - **Cartographer (Schema Discovery)**: Autonomous mapping of source columns to OMOP CDM 5.4.
-  - **Arborist (Standardized Grounding)**: Hardened, decoupled RAG-driven alignment using Athena and UMLS, leveraging a centralized type-safety layer for consistent cross-service grounding.
-- **Analytics Execution**: Automated causal methods (IPTW/PSM) and Target Trial Emulation (TTE).
+#### G. Evidence Center & Protocol Engine
+- **Autonomous Protocol Engine**: A specialized "Scientific Intake" wizard that automates the generation of ICH-compliant study protocols:
+  - **PICO/PECO Automation**: Natural language extraction and validation of Population, Intervention, Comparator, and Outcome criteria with real-time consistency checks.
+  - **Digital Twin Simulation**: Evaluation of study designs against a repository of 100M+ patient-level clinical twins before actual data procurement.
+  - **TTE Implementation**: Native support for **Target Trial Emulation** frameworks, including automated eligibility/exclusion logic and causal estimand definition (ICH E9(R1)).
+- **Clinical Integrity Framework (CIF) / OMOP Ingestion**: A high-performance **Data Foundations Layer** that automates the transition from raw source data to a standardized **OMOP Gold Lakehouse** with zero-hallucination guarantees:
+  - **Hallucination-Proof Oracle**: A critical validation middleware that intercepts LLM-proposed mappings and verifies them against the **Unified Brain** knowledge-graph, enforcing "Gold Node" consistency and preventing semantic drift.
+  - **Cartographer (Autonomous Schema Discovery)**: AI-driven discovery and structural mapping of source EHR/Claims columns to OMOP CDM 5.4, providing probabilistic confidence scores for every transformation node.
+  - **Oncology Episode Agent**: Specialized clinical agent for extracting complex TNM staging, histology, and longitudinal biomarkers from unstructured pathology and surgery reports directly into the OMOP Oncology CDM.
+  - **Global Terminology Bridge**: Multi-hop graph traversal engine that resolves indirect mappings between hospital-specific codes and standard vocabularies (SNOMED, RxNorm, LOINC) with full provenance tracing.
+  - **Data Density Scoring (DDS)**: Quantitative assessment of cohort "Fitness-for-Purpose" based on longitudinal density and vocabulary completeness within the mapped lakehouse.
+- **Stage-Gated RWE Lifecycle**: A rigorous 6-phase clinical workflow that enforces artifact-based "Governance Gates" (Intake → Feasibility → Design → Review → Governance → Reporting).
+- **Targeted Feasibility Scoring**: Advanced **Fitness-for-Purpose (FfP)** scoring engine evaluating clinical, technical, and regulatory density for proposed cohorts.
+- **Research Notebook & Evidence Synthesis Hub**: A high-fidelity, agent-driven environment for aggregating, verifying, and synthesizing clinical evidence across the study lifecycle:
+    - **Discovery Engine**: Fuses local project knowledge with interactive, real-time access to global clinical databases (**PubMed**, **ClinicalTrials.gov**, and **Cochrane**) via the **EASL** layer.
+    - **Agentic Scout Missions**: Leverages the **Librarian Graph** for autonomous, multi-hop research to identify evidence clusters, gaps, and contradictions in the current evidence base.
+    - **Human-in-the-Loop (HITL) Verification**: A trust-centric workflow where researchers verify, reject, or refine agent-proposed insights with full provenance tracing and conflict resolution.
+    - **Semantic Import Pipeline**: Programmatic ingestion of external findings into the project-specific "Evidence Matrix," maintaining strict scientific terminology and audit trails.
+- **Analytics Execution**: Automated causal inference methods including Propensity Score Matching (PSM), Inverse Probability Treatment Weighting (IPTW), and Targeted Maximum Likelihood Estimation (TMLE).
 
 #### H. Contract, Compliance & Access Gateway
 A centralized command center for managing the "Legal & Trust Chain" of the data ecosystem.
@@ -290,8 +302,8 @@ Our agent team at Helix OS operates within a highly sophisticated, multi-layered
 
 ### 🧠 Agentic Capabilities (Skills)
 - **Causal Inference & RWE**: The Evidence Agent possesses the skill to design Target Trial Emulation (TTE) frameworks and coordinate causal estimands aligned with ICH E9(R1).
-- **Semantic Grounding**: The Semantic Agent (The Arborist) can automate the mapping of raw patient data to standardized ontologies like OMOP 5.4, CDISC, and SNOMED.
-- **Regulatory-Grade Writing**: The Medical Writer sub-agent can synthesize complex statistical outcomes into Part 11 compliant narratives and CSR sections.
+- **RL-Optimized Research Cycles (Agent Lightning)**: Integrated reinforcement learning loops that instrument the scientific research squad, capturing reasoning traces and automating the optimization of agentic study design workflows based on simulation rewards.
+- **Protocol Synthesis & IMRAD**: The Evidence Agent possess specialized skills to synthesize complex causal outcomes into Part 11 compliant narratives, automated IMRAD manuscripts, and conference-ready abstracts.
 - **Autonomous Discovery**: The Evidence Librarian uses iterative, multi-hop reasoning to navigate biomedical literature and identify state-of-the-art research.
 - **Policy-as-Code Enforcement**: Our Policy Agents (Sentinel, Codifier) can translate natural language PDFs into executable SQL validation rules and IAM triggers.
 - **Fitness-for-Purpose (FfP) Assessment**: The Feasibility Analyst can quantitatively score data source density and attrition for specific study designs.

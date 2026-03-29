@@ -71,7 +71,7 @@ export interface AgentCommitment {
 
 export interface RetrievalResult {
     content: string;
-    source: 'SQL' | 'Vector' | 'Hybrid';
+    source: string; // e.g. 'SQL', 'Vector', 'Unified Brain'
     confidence: number;
     provenance: string; // Lineage to table/document
 }

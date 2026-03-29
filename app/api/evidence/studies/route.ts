@@ -22,6 +22,31 @@ export async function POST(req: Request) {
     try {
         const body = await req.json();
         
+        // Handle Protocol Import
+        if (body.origin === 'protocol_engine' && body.protocolId) {
+            const newStudy = createDefaultEvidenceStudy(
+                `EV-IMP-${Date.now()}`,
+                body.title || "Imported Protocol",
+                "protocol_engine"
+            );
+            newStudy.linkedProtocolId = body.protocolId;
+            // Add PICO artifact if provided
+            if (body.pico) {
+                newStudy.artifacts.push({
+                    id: `art-${Date.now()}`,
+                    type: 'pico',
+                    title: 'Imported PICO Parameters',
+                    status: 'completed',
+                    updatedAt: new Date().toISOString(),
+                    source: 'imported',
+                    metadata: body.pico
+                });
+            }
+
+            const study = await upsertEvidenceStudyInDB(newStudy);
+            return NextResponse.json({ study });
+        }
+
         // Handle creating new study-wizard study
         if (body.title && !body.id) {
             const newStudy = createDefaultEvidenceStudy(`EV-${Date.now()}`, body.title, "wizard");

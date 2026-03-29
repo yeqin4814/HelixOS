@@ -303,11 +303,13 @@ export function PopulationStudyWorkflow({
     element = "population",
     onClose,
     onStepChange,
+    studyId,
 }: {
     stakeholderMode: StakeholderType
     element?: PicoElement
     onClose: (savedStudyId?: string) => void
     onStepChange?: (step: StepId) => void
+    studyId?: string
 }) {
     const config = elementConfig[element]
     const storageKey = storageKeyFor(element)
@@ -320,7 +322,7 @@ export function PopulationStudyWorkflow({
     }, [activeStep, onStepChange])
     const [draft, setDraft] = useState<StudyDraft>(defaultDraft)
     const [isDraftHydrated, setIsDraftHydrated] = useState(false)
-    const [currentStudyId, setCurrentStudyId] = useState<string | null>(null)
+    const [currentStudyId, setCurrentStudyId] = useState<string | null>(studyId || null)
     const [isAgentLoopRunning, setIsAgentLoopRunning] = useState(false)
     const [agentSuggestions, setAgentSuggestions] = useState<AgentSuggestion[]>([])
     const [applyMode, setApplyMode] = useState<ApplyMode>("append")
@@ -353,8 +355,10 @@ export function PopulationStudyWorkflow({
                 // Ignore malformed draft.
             }
         }
+        
+        // Hydrate study ID metadata
         const savedMetaRaw = localStorage.getItem(studyMetaKey)
-        if (savedMetaRaw) {
+        if (savedMetaRaw && !studyId) {
             try {
                 const parsed = JSON.parse(savedMetaRaw) as { studyId?: string }
                 if (parsed?.studyId) {
@@ -363,9 +367,39 @@ export function PopulationStudyWorkflow({
             } catch {
                 // Ignore malformed metadata.
             }
+        } else if (studyId) {
+            setCurrentStudyId(studyId)
         }
+
+        // --- NEW: API Hydration for Persistent State ---
+        const fetchRemoteDraft = async (id: string) => {
+            try {
+                const response = await fetch(`/api/evidence/studies/${id}/workflow`)
+                if (response.ok) {
+                    const { workflow } = await response.json()
+                    if (workflow) {
+                        setDraft({
+                            templateId: workflow.templateId || "",
+                            studyObjective: workflow.studyObjective || "",
+                            researchQuestion: workflow.researchQuestion || "",
+                            hypothesis: workflow.hypothesis || "",
+                            detailA: workflow.detailA || "",
+                            detailB: workflow.detailB || "" ,
+                            selectedSourceId: workflow.selectedSourceId || "",
+                        })
+                    }
+                }
+            } catch (error) {
+                console.error("[PopulationStudyWorkflow] Failed to sync remote state:", error)
+            }
+        }
+
+        if (studyId) {
+            fetchRemoteDraft(studyId)
+        }
+        
         setIsDraftHydrated(true)
-    }, [storageKey, studyMetaKey])
+    }, [storageKey, studyMetaKey, studyId])
 
     useEffect(() => {
         if (!isDraftHydrated) return

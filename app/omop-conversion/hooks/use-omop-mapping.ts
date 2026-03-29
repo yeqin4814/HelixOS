@@ -188,6 +188,23 @@ export const useOmopMapping = (stagingTable: string) => {
         }
     };
 
+    const generateMultiSourceGoldModels = async (tableNames: string[]) => {
+        setIsGeneratingGold(true);
+        try {
+            const res = await fetch(`/api/omop?action=transform&tables=${tableNames.join(',')}`);
+            if (res.ok) {
+                const data = await res.json();
+                setGoldTransforms(data);
+                return true;
+            }
+        } catch (err: any) {
+            console.error("Multi-source generation failed", err);
+            throw err;
+        } finally {
+            setIsGeneratingGold(false);
+        }
+    };
+
     const executeGoldModels = async () => {
         setIsExecutingGold(true);
         try {
@@ -209,6 +226,27 @@ export const useOmopMapping = (stagingTable: string) => {
         }
     };
 
+    const executeMultiSourceModels = async (tableNames: string[]) => {
+        setIsExecutingGold(true);
+        try {
+            const res = await fetch('/api/omop', {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: 'multi-execute', tableNames })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setExecutionResults(data);
+                return true;
+            }
+        } catch (err: any) {
+            console.error("Multi-source execution failed", err);
+            throw err;
+        } finally {
+            setIsExecutingGold(false);
+        }
+    };
+
     return {
         mappings,
         setMappings,
@@ -224,6 +262,8 @@ export const useOmopMapping = (stagingTable: string) => {
         runCartographerBatch,
         approveAndCommit,
         generateGoldModels,
-        executeGoldModels
+        generateMultiSourceGoldModels,
+        executeGoldModels,
+        executeMultiSourceModels
     };
 };

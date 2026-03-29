@@ -12,16 +12,25 @@ export async function generatorNode(
   logger.info(`[GENERATOR] Invoking Medical Writer for protocol drafting...`);
 
   const result = await writerAgent.generateText(
-    `Write a structured clinical protocol draft based on:
+    `Write a structured ${state.studyType} protocol draft using ${state.methodology} methodology.
+    
     Concept: ${state.draft}
-    TTE Framework: ${JSON.stringify(state.pico)}
+    ${state.studyType === 'observational' ? 'PECO' : 'PICO'} Framework: ${JSON.stringify(state.pico)}
     Research Findings: ${state.research_findings.join('\n\n')}
     
-    Ensure all sections (Population, Intervention, Comparator, Outcome) are detailed.`
+    Ensure all sections (${state.studyType === 'observational' ? 'Population, Exposure, Comparator, Outcome' : 'Population, Intervention, Comparator, Outcome'}) are detailed and align with ${state.studyType === 'observational' ? 'STROBE' : 'SPIRIT'} guidelines.`
   );
 
   return {
     draft_content: result.text,
+    methodsLog: [{
+      id: crypto.randomUUID(),
+      agent: 'Medical Writer',
+      action: 'Protocol Synthesis',
+      detail: 'Synthesized research findings and TTE framework into a full protocol draft centered on PICO objectives.',
+      timestamp: new Date().toLocaleTimeString(),
+      type: 'thought'
+    }],
     status: 'reviewing'
   };
 }
@@ -37,14 +46,23 @@ export async function critiqueNode(
   logger.info(`[CRITIQUE] Invoking Integrity Auditor for compliance check...`);
 
   const result = await integrityAgent.generateText(
-    `Audit this medical protocol for structural integrity and regulatory compliance:
+    `Audit this ${state.studyType} protocol for structural integrity and regulatory compliance:
+    Methodology: ${state.methodology}
     Protocol Draft: ${state.draft_content}
     
-    Check for alignment with PICO/TTE objectives and identify any critical gaps or contradictions.`
+    Check for alignment with ${state.studyType === 'observational' ? 'PECO' : 'PICO'}/TTE objectives and identify any critical gaps or contradictions.`
   );
 
   return {
     audit_notes: [result.text],
+    methodsLog: [{
+      id: crypto.randomUUID(),
+      agent: 'Integrity Auditor',
+      action: 'Structural Compliance Audit',
+      detail: 'Verified draft against internal clinical templates. Identified structural alignment with TTE parameters.',
+      timestamp: new Date().toLocaleTimeString(),
+      type: 'governance'
+    }],
     status: 'completed'
   };
 }

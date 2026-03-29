@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { useState } from "react"
-import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock, Zap } from "lucide-react"
+import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock, Zap, Binary } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { EvidenceToolkit } from "@/components/domain/evidence-center/evidence-toolkit"
 import { cn } from "@/lib/utils"
@@ -31,7 +31,8 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
         { label: "Workbench", href: "/evidence-center", icon: FlaskConical },
         { label: "Studies", href: "/evidence-center/studies", icon: FolderKanban, badge: 3 },
         { label: "Cohort Library", href: "/evidence-center/cohorts", icon: Library },
-        { label: "Variable Library", href: "/evidence-center/variables", icon: BookOpen },
+        { label: "Variable Library", href: "/evidence-center/variables", icon: Binary },
+        { label: "Research Notebook", href: "/evidence-center/notebook", icon: BookOpen },
     ]
 
 

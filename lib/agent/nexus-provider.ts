@@ -110,30 +110,142 @@ export class NexusProvider {
     }
 
     /**
+     * Call a generic MCP method (e.g. tools/list, resources/list).
+     */
+    async callMCPMethod(baseUrl: string, method: string, params: any = {}) {
+        logger.info(`[NexusProvider] Calling MCP Method: ${method} at ${baseUrl}`);
+        try {
+            const initResponse = await axios({
+                method: 'GET',
+                url: baseUrl,
+                headers: { 'Accept': 'text/event-stream' },
+                timeout: 5000,
+                validateStatus: null
+            }).catch(e => e.response || { headers: {} });
+
+            const sessionId = initResponse.headers['mcp-session-id'];
+            const postUrl = sessionId ? `${baseUrl}?sessionId=${sessionId}` : baseUrl;
+
+            const response = await axios({
+                method: 'POST',
+                url: postUrl,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json, text/event-stream',
+                    'mcp-session-id': sessionId
+                },
+                data: {
+                    jsonrpc: '2.0',
+                    method,
+                    params,
+                    id: Date.now()
+                }
+            });
+
+            // Handle SSE framing
+            if (typeof response.data === 'string') {
+                const dataMatch = response.data.match(/data:\s*(\{[\s\S]*\})/);
+                if (dataMatch) {
+                    try {
+                        return JSON.parse(dataMatch[1]);
+                    } catch (e) {}
+                }
+            }
+
+            return response.data;
+        } catch (error: any) {
+            logger.error(`[NexusProvider] MCP ${method} failed: ${error.message}`);
+            throw error;
+        }
+    }
+
+    /**
      * Call the Medical MCP server hosted on Nexus.
      * Provides access to authoritative medical data sources.
      */
     async callMedicalTool(toolName: string, args: any) {
-        logger.info(`[NexusProvider] Calling Medical MCP Tool: ${toolName}`);
+        return this.callMCPTool(process.env.MEDICAL_MCP_URL || "https://medical.clinivisa.com/mcp", toolName, args);
+    }
+
+    /**
+     * Call the Open Notebook MCP server hosted on Nexus.
+     * Provides access to project research and study-specific knowledge.
+     */
+    async callNotebookTool(toolName: string, args: any) {
+        return this.callMCPTool(process.env.OPEN_NOTEBOOK_MCP_URL || "https://notebook-mcp.clinivisa.com/mcp", toolName, args);
+    }
+
+    /**
+     * Generic MCP tool caller via HTTP/SSE.
+     * Manages a session-based workflow as per the MCP spec:
+     * 1. GET request to initialize session and get SSE endpoint.
+     * 2. POST request with the sessionId.
+     */
+    private async callMCPTool(baseUrl: string, toolName: string, args: any) {
+        logger.info(`[NexusProvider] Calling MCP Tool: ${toolName} at ${baseUrl}`);
+        
+        // Extract host for routing (mandatory for Nexus cluster vhosts)
+        let host = 'medical.clinivisa.com';
+        if (baseUrl.includes('notebook')) host = 'notebook-mcp.clinivisa.com';
+        
         try {
-            const baseUrl = process.env.MEDICAL_MCP_URL || "https://medical.clinivisa.com/mcp";
-            const response = await axios({
-                method: 'POST',
+            // First, get the session and SSE endpoint via GET
+            const initResponse = await axios({
+                method: 'GET',
                 url: baseUrl,
                 headers: { 
+                    'Accept': 'text/event-stream',
+                    'Host': host
+                },
+                timeout: 3000, 
+                validateStatus: (_) => true // Extract session headers even from 400/404 responses
+            }).catch(e => {
+                // If it really failed network-wise, return empty
+                return { headers: {} } as any;
+            });
+
+            const sessionId = initResponse.headers?.['mcp-session-id'] || 
+                              initResponse.headers?.['session-id'];
+            const postUrl = sessionId ? `${baseUrl}?sessionId=${sessionId}` : baseUrl;
+
+            const response = await axios({
+                method: 'POST',
+                url: postUrl,
+                headers: { 
                     'Content-Type': 'application/json',
-                    'Accept': 'application/json, text/event-stream'
+                    'Accept': 'application/json, text/event-stream',
+                    'mcp-session-id': sessionId,
+                    'Host': host
                 },
                 data: {
                     jsonrpc: '2.0',
                     method: 'tools/call',
-                    params: { name: toolName, arguments: args },
+                    params: { 
+                        name: toolName, 
+                        arguments: args || {} 
+                    },
                     id: Date.now()
                 }
             });
-            return response.data;
-        } catch (error) {
-            logger.error(`[NexusProvider] Medical Tool ${toolName} failed: ${error}`);
+
+            // Handle both plain JSON and SSE framing
+            let responseData = response.data;
+            if (typeof responseData === 'string') {
+                const dataMatch = responseData.match(/data:\s*(\{[\s\S]*\})/);
+                if (dataMatch) {
+                    try {
+                        responseData = JSON.parse(dataMatch[1]);
+                    } catch (e) {
+                        logger.error(`[NexusProvider] Failed to parse SSE JSON: ${dataMatch[1]}`);
+                    }
+                }
+            }
+
+            return responseData;
+        } catch (error: any) {
+            const status = error.response?.status;
+            const detail = error.response?.data ? JSON.stringify(error.response.data) : error.message;
+            logger.error(`[NexusProvider] MCP ${toolName} failed at ${baseUrl}: [${status}] ${detail}`);
             throw error;
         }
     }

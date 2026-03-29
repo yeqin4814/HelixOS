@@ -23,11 +23,13 @@ import { Button } from "@/components/ui/button"
 interface Props {
     data: FeasibilityCertificateData;
     onClose: () => void;
+    onConfirm?: () => void;
 }
 
 export const FeasibilityCertificate = memo(function FeasibilityCertificate({ 
     data, 
-    onClose 
+    onClose,
+    onConfirm
 }: Props) {
     const componentRef = useRef<HTMLDivElement>(null);
 
@@ -173,17 +175,30 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
                          )}
                     </div>
 
-                    {/* Footer: Signatures */}
-                    <div className="pt-20 border-t border-border flex items-end justify-between relative z-10">
+                    {/* Footer: Signatures & Confirmation */}
+                    <div className="pt-20 border-t border-border flex items-end justify-between relative z-10 flex-wrap gap-8">
                          <div className="space-y-2">
                              <div className="h-12 w-48 bg-muted/20 border-b border-muted-foreground/30 flex items-center justify-center italic text-lg font-light text-slate-500">
-                                Marketplace Concierge
+                                 Marketplace Concierge
                              </div>
                              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Helix OS Agent Signature</p>
                          </div>
-                         <div className="text-right space-y-1">
-                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Study Final Pass Score</p>
-                             <p className="text-3xl font-black text-primary">{data.ffpScore}%</p>
+                         
+                         <div className="flex items-center gap-12">
+                            <div className="text-right space-y-1">
+                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Study Final Pass Score</p>
+                                <p className="text-3xl font-black text-primary">{data.ffpScore}%</p>
+                            </div>
+
+                            {onConfirm && (
+                                <Button 
+                                    onClick={onConfirm}
+                                    className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl px-12 h-14 font-black uppercase tracking-widest shadow-xl shadow-emerald-500/20 gap-3 text-xs"
+                                >
+                                    Accept & Advance to {data.recommendation === 'Go' ? 'Analytic Design' : 'Next Stage'}
+                                    <Sparkles className="h-4 w-4" />
+                                </Button>
+                            )}
                          </div>
                     </div>
                 </motion.div>

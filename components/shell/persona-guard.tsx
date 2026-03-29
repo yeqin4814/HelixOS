@@ -99,7 +99,7 @@ function getRestrictedZoneName(requiredRole: PersonaGuardProps["requiredRole"], 
  */
 const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, readonly UserRole[]> = {
     admin: ["admin", "cdo", "medtech_user"],
-    operations_lead: ["operations_lead", "admin", "cdo"],
+    operations_lead: ["operations_lead", "admin", "cdo", "scientist"],
     business_user: ["business_user", "operations_lead", "admin", "cdo", "scientist", "medtech_user"],
     cdo: ["cdo"],
     scientist: ["scientist", "admin"],

@@ -26,7 +26,7 @@ export type OntologyObjectType =
     | 'GovernanceMetric' | 'PolicyGuard' | 'AuditTrail' | 'GovernanceAction'
     // AI / Platform
     | 'SearchIndex' | 'CatalogAsset' | 'OntologyGraph' | 'AgentMemory'
-    | 'ModelBenchmark' | 'AgenticLeaderboard'
+    | 'ModelBenchmark' | 'AgenticLeaderboard' | 'UnifiedBrain'
     // Aliases / legacy
     | 'BusinessMetric';
 
@@ -64,7 +64,8 @@ export type OntologyActionType =
     | 'DiscoverCatalogAsset' | 'TuneSearchIndex' | 'FederateExternalCatalog'
     | 'QueryAgentMemory' | 'MapOntologySchema' | 'ExecuteHybridRetrieval'
     | 'BenchmarkModel' | 'SelectOptimalAgent' | 'RecommendModelByObjective'
-    | 'QueryModelGuardrails' | 'GetModelLeaderboard' | 'CompareModelsByPerformance';
+    | 'QueryModelGuardrails' | 'GetModelLeaderboard' | 'CompareModelsByPerformance'
+    | 'UpsertBrainNode' | 'SearchBrainMemory' | 'TraverseBrainGraph';
 
 // ─── Structural Interfaces ─────────────────────────────────────────────────────
 

@@ -7,25 +7,48 @@ import { StepNavigation } from "./step-navigation";
 
 interface TransformationsTabProps {
     stats: any;
+    detectedTables?: string[];
     isGeneratingGold: boolean;
     generateGoldModels: () => void;
+    generateMultiSourceGoldModels?: (tables: string[]) => void;
     goldTransforms: any;
     isExecutingGold: boolean;
     executeGoldModels: () => void;
+    executeMultiSourceModels?: (tables: string[]) => void;
     executionResults: any;
     setActiveTab: (t: any) => void;
 }
 
 export const TransformationsTab = ({
     stats,
+    detectedTables = [],
     isGeneratingGold,
     generateGoldModels,
+    generateMultiSourceGoldModels,
     goldTransforms,
     isExecutingGold,
     executeGoldModels,
+    executeMultiSourceModels,
     executionResults,
     setActiveTab
 }: TransformationsTabProps) => {
+    const isMultiSource = detectedTables.length > 1;
+
+    const handleGenerate = () => {
+        if (isMultiSource && generateMultiSourceGoldModels) {
+            generateMultiSourceGoldModels(detectedTables);
+        } else {
+            generateGoldModels();
+        }
+    };
+
+    const handleExecute = () => {
+        if (isMultiSource && executeMultiSourceModels) {
+            executeMultiSourceModels(detectedTables);
+        } else {
+            executeGoldModels();
+        }
+    };
     return (
         <div className="flex flex-col h-full overflow-hidden bg-transparent">
             <div className="flex-1 p-10 overflow-y-auto no-scrollbar">
@@ -86,16 +109,17 @@ export const TransformationsTab = ({
                             <Button
                                 size="lg"
                                 className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-100 px-12 h-16 rounded-2xl font-black tracking-widest uppercase text-xs shadow-2xl shadow-slate-200 dark:shadow-none relative z-10 group-hover:translate-y-[-4px] transition-all duration-300"
-                                onClick={generateGoldModels}
+                                onClick={handleGenerate}
                                 disabled={isGeneratingGold}
                             >
                                 {isGeneratingGold ? (
                                     <>
-                                        <Bot className="mr-3 h-5 w-5 animate-spin" /> Fabricating Gold Projections...
+                                        <Bot className="mr-3 h-5 w-5 animate-spin" /> {isMultiSource ? 'Discovering Cross-Source Links...' : 'Fabricating Gold Projections...'}
                                     </>
                                 ) : (
                                     <>
-                                        <Target className="mr-3 h-5 w-5 text-indigo-500" /> Start Logic Generation
+                                        {isMultiSource ? <BrainCircuit className="mr-3 h-5 w-5 text-indigo-500" /> : <Target className="mr-3 h-5 w-5 text-indigo-500" />}
+                                        {isMultiSource ? 'Start Cross-Source Discovery' : 'Start Logic Generation'}
                                     </>
                                 )}
                             </Button>
@@ -150,7 +174,7 @@ export const TransformationsTab = ({
                                 <Button
                                     size="lg"
                                     className={`px-20 h-20 rounded-3xl font-black text-base uppercase tracking-widest transition-all duration-500 shadow-2xl relative group overflow-hidden ${executionResults ? 'bg-emerald-500 text-white shadow-emerald-200 dark:shadow-none' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-emerald-50 shadow-slate-200 dark:shadow-none'}`}
-                                    onClick={executeGoldModels}
+                                    onClick={handleExecute}
                                     disabled={isExecutingGold || !!executionResults}
                                 >
                                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
@@ -159,7 +183,7 @@ export const TransformationsTab = ({
                                             <div className="h-2 w-2 rounded-full bg-white animate-bounce" />
                                             <div className="h-2 w-2 rounded-full bg-white animate-bounce delay-75" />
                                             <div className="h-2 w-2 rounded-full bg-white animate-bounce delay-150" />
-                                            <span>Committing Projections</span>
+                                            <span>Committing Unified Projections</span>
                                         </div>
                                     ) : executionResults ? (
                                         <div className="flex items-center gap-4 scale-110">
@@ -168,8 +192,8 @@ export const TransformationsTab = ({
                                         </div>
                                     ) : (
                                         <div className="flex items-center gap-4">
-                                            <Target className="h-6 w-6 text-indigo-400" />
-                                            Commit to Gold Lakehouse
+                                            {isMultiSource ? <BrainCircuit className="h-6 w-6 text-indigo-400" /> : <Target className="h-6 w-6 text-indigo-400" />}
+                                            {isMultiSource ? 'Commit Multi-Source ETL' : 'Commit to Gold Lakehouse'}
                                         </div>
                                     )}
                                 </Button>

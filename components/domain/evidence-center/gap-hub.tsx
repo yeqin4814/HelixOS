@@ -5,38 +5,12 @@ import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { StakeholderType } from "@/lib/evidence-center/types";
-import { useEvidenceGaps, Gap } from '@/lib/evidence-center/use-evidence-gaps';
+import { useEvidenceGaps } from '@/lib/evidence-center/use-evidence-gaps';
+import { GapCard } from './gap-card';
 
 interface GapHubProps {
     stakeholderMode?: StakeholderType
     config?: any
-}
-
-/**
- * GapCard Component - Represents a single evidence gap. 
- * (SOLID: SRP)
- */
-function GapCard({ gap, id, remediated }: { gap: Gap, id: number, remediated: boolean }) {
-    return (
-        <div className="p-5 rounded-xl border border-border bg-card hover:border-amber-400 transition-all cursor-pointer group shadow-sm" data-testid={`gap-card-${id}`}>
-            <div className="flex justify-between items-start mb-3">
-                <div className="flex items-center gap-2">
-                    <div className={cn("px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border",
-                        gap.severity === "High" 
-                            ? "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20" 
-                            : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20")}>
-                        {gap.severity} Severity
-                    </div>
-                    <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider">{gap.domain}</span>
-                </div>
-                <span className="text-[10px] font-mono text-muted-foreground/20">#GAP-{(102 + id).toString()}</span>
-            </div>
-            <h3 className="font-bold text-foreground mb-1 group-hover:text-amber-600 transition-colors tracking-tight">{gap.title}</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-                {remediated && gap.title.includes("Taiwan") ? "REMEDIATION ACTIVE: Standardizing covariates..." : gap.impact}
-            </p>
-        </div>
-    );
 }
 
 export function GapHub({
@@ -54,7 +28,7 @@ export function GapHub({
                     ? "Identify and monitor data scarcity and population under-representation across prioritized RWE objectives."
                     : stakeholderMode === 'payer'
                         ? "Scan for evidence gaps affecting reimbursement thresholds and value-based clinical assessments."
-                        : "Detect evidence scarcity across patient cohorts to prioritize investigator-initiated research and gap remediation."
+                        : "Understand current prioritized evidence gaps at therapeutic area or indication level to shape your RWE strategy."
                 }
                 badge={config.objectiveTitle}
                 badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
@@ -72,8 +46,8 @@ export function GapHub({
                     </div>
 
                     <div className="space-y-3">
-                        {gaps.map((gap, i) => (
-                            <GapCard key={i} gap={gap} id={i} remediated={remediated} />
+                        {gaps.map((gap, index) => (
+                            <GapCard key={gap.title} gap={gap} gapNumber={102 + index} remediated={remediated} />
                         ))}
                     </div>
                 </div>

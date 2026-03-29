@@ -155,6 +155,30 @@ export class OmopConverterAdapter {
 
             if (statements.length > 0) {
                 await db.batch(statements);
+
+                // --- UNIFIED BRAIN SYNC ---
+                // Record the approved clinical knowledge into the persistent memory graph
+                try {
+                    const { upsertMemoryNode } = require("../agents/tools/unified-brain");
+                    for (const m of mappings) {
+                        await upsertMemoryNode.execute({
+                            content: `Approved OMOP Mapping: ${m.source_value} -> ${m.proposed_concept_name} (ID: ${m.proposed_concept_id}). Rationale: ${m.llm_rationale}`,
+                            type: 'OMOP_MAPPING',
+                            metadata: {
+                                source_value: m.source_value,
+                                target_concept_id: m.proposed_concept_id,
+                                target_concept_name: m.proposed_concept_name,
+                                domain_id: m.domain_id,
+                                confidence: m.confidence_score,
+                                approved_by: user,
+                                source: 'OMOP_HARDENING_ORACLE'
+                            }
+                        }, {});
+                    }
+                    console.info(`[OMOP SYNC] Synchronized ${mappings.length} mappings to Unified Brain.`);
+                } catch (brainErr) {
+                    console.warn("[OMOP SYNC] Unified Brain propagation failed:", brainErr);
+                }
             }
         } catch (err: any) {
             console.error('Failed to commit bulk mappings:', err);
@@ -246,7 +270,7 @@ export class OmopConverterAdapter {
      */
     async generateGoldTransformations(tableName: string): Promise<any> {
         // Run AI / Heuristic Schema Mapping to build declarative PyOMOP JSON mapping
-        const mappingJson = await this.generateSchemaMapping(tableName);
+        const mappingJson = await this.schema.generateSchemaMapping(tableName);
 
         const transformations = {
             agent_mapping: JSON.stringify(mappingJson, null, 2),
@@ -320,6 +344,27 @@ WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
     }
 
     /**
+     * Generates a unified multi-source manifest for preview in the UI.
+     */
+    async generateMultiSourceTransformations(tableNames: string[]): Promise<any> {
+        const manifest = await this.schema.generateMultiSourceManifest(tableNames);
+        
+        // Convert the manifest into a UI-friendly transforms format for the preview tab
+        const transforms = manifest.steps.map((step: any, idx: number) => ({
+            target_table: step.target_table,
+            sql_logic: `-- Unified ETL Projection [Source: ${step.source_table || 'Multi'}]
+-- Logic derived from AI-generated mapping manifest
+-- Ensures stable identity-by-design for ${step.target_table}
+-- Step: ${idx + 1} of ${manifest.steps.length}`
+        }));
+
+        return {
+            agent_mapping: JSON.stringify(manifest, null, 2),
+            transforms
+        };
+    }
+
+    /**
      * Data Movement Execution: Extracts rows from the staging table, maps them to OMOP gold logic, and locally persists them
      */
     /**
@@ -333,87 +378,88 @@ WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
         await this.provisionTargetSchema();
         
         const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+        
+        // 2. Build the Enterprise Manifest (Identity-by-Design)
+        const manifest = await this.schema.generateManifest(tableName);
         const mappingJson = await this.schema.generateSchemaMapping(tableName);
-        
-        // 2. Build the Enterprise Manifest (Declarative Contract)
-        const manifest = {
-            manifest_id: `omop_v5.4_${safeTableName}`,
-            source_table: safeTableName,
-            steps: [
-                {
-                    target_table: 'omop_condition_occurrence',
-                    domain_id: 'Condition',
-                    mappings: {
-                        condition_concept_id: '$TARGET_CONCEPT_ID',
-                        condition_source_value: '$SOURCE_VALUE',
-                        condition_start_date: mappingJson.date_column || 'date',
-                    }
-                },
-                {
-                    target_table: 'omop_measurement',
-                    domain_id: 'Measurement',
-                    mappings: {
-                        measurement_concept_id: '$TARGET_CONCEPT_ID',
-                        measurement_source_value: '$SOURCE_VALUE',
-                        measurement_date: mappingJson.date_column || 'date',
-                        value_as_number: mappingJson.measurement_value || 'value',
-                    }
-                },
-                {
-                    target_table: 'omop_drug_exposure',
-                    domain_id: 'Drug',
-                    mappings: {
-                        drug_concept_id: '$TARGET_CONCEPT_ID',
-                        drug_source_value: '$SOURCE_VALUE',
-                        drug_exposure_start_date: mappingJson.date_column || 'date',
-                    }
-                }
-            ],
-            options: { batch_size: 5000 }
-        };
 
-        // 3. Helix Hardening: Ensure referential integrity for persons via autonomous extraction
+        // 3. Helix Hardening: Smart Demographic Extraction (Pre-ETL Enrichment)
         const { demographicExtractor } = require('./omop/demographic-extractor');
-        const sourceRows = await db.query(`SELECT * FROM ${safeTableName}`);
+        const sourceRows = await db.query(`SELECT * FROM ${safeTableName} LIMIT 5000`); // Sample for enrichment
         
-        // Batch Extraction: Scan for persons and demographics
-        const personRecords = new Map<string, any>();
-        for (const row of sourceRows.slice(0, 1000) as any[]) {
+        const personEnrichment = new Map<string, any>();
+        for (const row of sourceRows as any[]) {
             const pValue = row[mappingJson.person_source_value];
-            if (!pValue || personRecords.has(pValue)) continue;
+            if (!pValue || personEnrichment.has(pValue)) continue;
 
-            const snippet = `Birth Year: ${row[mappingJson.birth_year_column] || 'Unknown'} | Gender: ${row[mappingJson.gender_column] || 'Unknown'} | Note: ${row.summary || row.history || ''}`;
+            const snippet = `Birth Year: ${row[mappingJson.birth_year_column] || 'Unknown'} | Gender: ${row[mappingJson.gender_column] || 'Unknown'}`;
             const demographics = await demographicExtractor.extractFromText(snippet);
             
-            personRecords.set(pValue, {
-                gender_id: demographics.gender_concept_id || 0,
-                yob: demographics.year_of_birth || 1980,
-                confidence: demographics.confidence
+            personEnrichment.set(pValue, {
+                gender_id: demographics.gender_concept_id || 8532,
+                yob: demographics.year_of_birth || 1980
             });
         }
         
-        const sourcePersons = [...new Set(sourceRows.map((s: any) => s[mappingJson.person_source_value]))].filter(Boolean);
-        if (sourcePersons.length > 0) {
-            const personBatch = sourcePersons.map(pValue => {
-                const enriched = personRecords.get(pValue as string) || { gender_id: 8532, yob: 1980 }; // Default Female 1980 if extraction fails
-                return {
-                    sql: `INSERT OR IGNORE INTO omop_person (person_source_value, gender_concept_id, year_of_birth, race_concept_id, ethnicity_concept_id) VALUES (?, ?, ?, ?, ?)`,
-                    args: [pValue, enriched.gender_id, enriched.yob, 0, 0]
-                };
-            });
-            await db.batch(personBatch);
-        }
-        
-        const persons = await db.query(`SELECT person_id, person_source_value FROM omop_person`);
-        const pMap = Object.fromEntries(persons.map(p => [p.person_source_value, p.person_id]));
-
-        // 4. Grounding High-Confidence Bypass (>98% Confidence)
-        const rationaleRows = await db.query(`SELECT source_code, target_concept_id, themis_domain_routing, confidence_score FROM concept_rationale WHERE hitl_status = 'APPROVED' OR confidence_score > 0.98`).catch(() => []);
+        // 4. Populate Knowledge Cache (Existing Grounded Concepts)
+        const rationaleRows = await db.query(`SELECT source_code, target_concept_id, themis_domain_routing, confidence_score FROM concept_rationale WHERE hitl_status = 'APPROVED' OR confidence_score > 0.95`).catch(() => []);
         const conceptMap = new Map();
         rationaleRows.forEach((r: any) => { conceptMap.set(r.source_code, { id: r.target_concept_id, domain: r.themis_domain_routing }); });
 
         // 5. Execute HTDE (High-Throughput Declarative Engine)
-        return declarativeEngine.executeManifest(manifest as any, conceptMap, pMap);
+        // Note: The manifest now handles person/visit identity linkage via $ID_LOOKUP
+        const executionResult = await declarativeEngine.executeManifest(manifest, conceptMap, {});
+        
+        // 6. Helix DQD: Run automated quality checks across the newly populated Gold tables
+        const { qualityChecker } = require('./omop/quality-checker');
+        const tablesToCheck = manifest.steps.map((s: any) => s.target_table);
+        const qualityReports = [];
+        
+        for (const table of tablesToCheck) {
+            const report = await qualityChecker.runTableChecks(table);
+            qualityReports.push(...report);
+        }
+
+        return { 
+            ...executionResult, 
+            quality_dashboard: qualityReports,
+            manifest_id: manifest.manifest_id,
+            timestamp: new Date().toISOString()
+        };
+    }
+
+    /**
+     * Enterprise Multi-Source Engine: Orchestrates a unified ETL across multiple source tables.
+     * Ideal for standardized datasets like Synthea or multi-source EHR extracts.
+     */
+    async executeMultiSourceTransformations(tableNames: string[]): Promise<any> {
+        const { declarativeEngine } = require('../etl/declarative-engine');
+        
+        // 1. Provision common OMOP schema
+        await this.provisionTargetSchema();
+        
+        // 2. Build Unified Cross-Source Manifest
+        const manifest = await this.schema.generateMultiSourceManifest(tableNames);
+        
+        // 3. Pre-fetch Clinical Knowledge
+        const rationaleRows = await db.query(`SELECT source_code, target_concept_id, themis_domain_routing FROM concept_rationale WHERE hitl_status = 'APPROVED' OR confidence_score > 0.9`).catch(() => []);
+        const conceptMap = new Map();
+        rationaleRows.forEach((r: any) => { conceptMap.set(r.source_code, { id: r.target_concept_id, domain: r.themis_domain_routing }); });
+
+        // 4. Run Multi-Source Pipeline
+        const executionResult = await declarativeEngine.executeManifest(manifest, conceptMap, {});
+
+        // 5. Automated Data Quality Check
+        const { qualityChecker } = require('./omop/quality-checker');
+        const report = await qualityChecker.runTableChecks('omop_person'); // Basic check
+
+        return {
+            ...executionResult,
+            quality_dashboard: report,
+            manifest_id: manifest.manifest_id,
+            sources_included: tableNames.length,
+            timestamp: new Date().toISOString()
+        };
     }
 
     /**

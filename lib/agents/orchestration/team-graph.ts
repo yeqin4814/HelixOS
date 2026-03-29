@@ -13,6 +13,10 @@ import crypto from 'crypto';
 export const TeamGraphState = Annotation.Root({
     ...HelixBaseState,
     directive: Annotation<string>(),
+    missionId: Annotation<string>({
+        reducer: (a, b) => b,
+        default: () => crypto.randomUUID(),
+    }),
     plan: Annotation<any[]>({
         reducer: (a, b) => b,
         default: () => [],
@@ -119,15 +123,45 @@ async function synthesizeNode(state: TeamGraphType) {
     };
 }
 
+async function collectFindingsNode(state: TeamGraphType) {
+    logger.info(`[TEAM-GRAPH] Persisting findings for mission: ${state.missionId}`);
+    
+    const { collectFindings } = await import('../tools/unified-brain');
+    
+    // Process all results looking for structured markers
+    for (const [key, value] of Object.entries(state.results as Record<string, any>)) {
+        const text = typeof value === 'string' ? value : (value?.text || '');
+        if (text.includes('[FINDING]') || text.includes('[OBJECTIVE]')) {
+            try {
+                if (collectFindings && typeof collectFindings.execute === 'function') {
+                    await collectFindings.execute({ text, missionId: state.missionId }, {} as any);
+                    logger.debug(`[TEAM-GRAPH] Successfully collected findings from step: ${key}`);
+                }
+            } catch (e) {
+                logger.error(`[TEAM-GRAPH] Automated findings collection failed for step ${key}: ${e}`);
+            }
+        }
+    }
+
+    return {
+        metrics: {
+            ...state.metrics,
+            findingsPersisted: true
+        }
+    };
+}
+
 // --- GRAPH COMPILATION ---
 
 const workflow = new StateGraph(TeamGraphState)
     .addNode("decompose", decomposeNode)
     .addNode("execute", executeNode)
+    .addNode("collect", collectFindingsNode)
     .addNode("synthesize", synthesizeNode)
     .addEdge(START, "decompose")
     .addEdge("decompose", "execute")
-    .addEdge("execute", "synthesize")
+    .addEdge("execute", "collect")
+    .addEdge("collect", "synthesize")
     .addEdge("synthesize", END);
 
 const checkpointer = new MemorySaver();

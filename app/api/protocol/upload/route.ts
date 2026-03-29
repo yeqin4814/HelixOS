@@ -69,7 +69,12 @@ export async function POST(req: NextRequest) {
 
         if (!text) throw new Error("Could not extract text from document.");
 
-        // 3. Agentic Protocol Orchestration (LangGraph)
+        // 3. Save File to Persistent Storage (Phase 4)
+        const { fileProvider } = await import("@/lib/storage/file-provider");
+        const protocolId = crypto.randomUUID(); // Temporary ID for storage bucket
+        const filePath = await fileProvider.saveFile(protocolId, file.name, Buffer.from(buffer));
+
+        // 4. Agentic Protocol Orchestration (LangGraph)
         const { ProtocolOrchestrator } = await import("@/lib/agents/protocol-engine/orchestrator");
         const orchestrator = new ProtocolOrchestrator();
         
@@ -80,14 +85,20 @@ export async function POST(req: NextRequest) {
         });
 
         return NextResponse.json({
-            title: "Analysis in progress...",
-            description: "Agentic protocol engine is refining this draft.",
+            id: protocolId,
+            title: state.title || file.name.replace('.docx', '').replace('.pdf', ''),
+            description: state.description || "Agentic protocol engine is refining this draft.",
             pico: state.pico,
             tasks,
             status,
+            methodsLog: state.methodsLog,
+            qualityScore: state.qualityScore,
+            refinementCount: state.refinementCount,
             extraction_method: method,
-            raw_preview: text.substring(0, 500)
+            raw_preview: text.substring(0, 500),
+            source_file_path: filePath
         });
+
 
     } catch (error: any) {
         console.error("[Protocol Upload API] Critical Error:", error);
