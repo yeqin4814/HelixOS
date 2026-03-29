@@ -73,7 +73,7 @@ export const useOmopMapping = (stagingTable: string) => {
         }
     };
 
-    const runCartographerBatch = async (sampleData: any[]) => {
+    const runConceptBatch = async (sampleData: any[]) => {
         console.log(`Starting Automap batch for ${sampleData?.length || 0} rows. Mode: ${stagingTable}`);
         if (!sampleData || sampleData.length === 0) {
             console.warn("No sample data available for batch mapping.");
@@ -247,6 +247,33 @@ export const useOmopMapping = (stagingTable: string) => {
         }
     };
 
+    const runProfiling = async (tableName: string) => {
+        try {
+            const res = await fetch(`/api/omop?action=profile&table=${tableName}`);
+            if (res.ok) {
+                const data = await res.json();
+                return data;
+            }
+        } catch (err) {
+            console.error("Profiling failed", err);
+        }
+        return null;
+    };
+
+    const saveSchemaMapping = async (tableName: string, mappings: any[]) => {
+        try {
+            const res = await fetch("/api/omop", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "save-schema", tableName, mappings })
+            });
+            return res.ok;
+        } catch (err) {
+            console.error("Save schema failed", err);
+            return false;
+        }
+    };
+
     return {
         mappings,
         setMappings,
@@ -259,11 +286,13 @@ export const useOmopMapping = (stagingTable: string) => {
         isExecutingGold,
         executionResults,
         runAutomatedMapping,
-        runCartographerBatch,
+        runConceptBatch,
         approveAndCommit,
         generateGoldModels,
         generateMultiSourceGoldModels,
         executeGoldModels,
-        executeMultiSourceModels
+        executeMultiSourceModels,
+        runProfiling,
+        saveSchemaMapping
     };
 };

@@ -37,7 +37,7 @@ export function NotebookShell({
                                 <Activity className="h-4 w-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-black uppercase tracking-tight italic leading-none">Research Center</h1>
+                                <h1 className="text-sm font-bold uppercase tracking-tight leading-none">Research Center</h1>
                                 <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Autonomous Knowledge Synthesis</p>
                             </div>
                         </div>

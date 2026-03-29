@@ -11,7 +11,8 @@ import {
     flagConflictAction,
     searchNotebookAction,
     exportNoteToCohortAction,
-    persistCohortAction
+    persistCohortAction,
+    brainstormHypothesisAction
 } from "@/lib/actions/notebook-actions"
 
 // Mock for demo if needed
@@ -168,6 +169,20 @@ export function useNotebook(notebookId: string) {
         }
     }
 
+    const handleBrainstorm = async (topic: string) => {
+        setIsScouting(true)
+        try {
+            await brainstormHypothesisAction(notebookId, topic)
+            await refresh()
+            return true
+        } catch (e) {
+            console.error(e)
+            return false
+        } finally {
+            setIsScouting(false)
+        }
+    }
+
     const handleExportToCohort = async (noteId: string) => {
         setIsScouting(true) // Reuse scouting state for loading
         try {
@@ -272,6 +287,7 @@ export function useNotebook(notebookId: string) {
         handleFlagConflict,
         handleAddNote,
         handleLinkToCanvas,
-        handleExportToCohort
+        handleExportToCohort,
+        handleBrainstorm
     }
 }

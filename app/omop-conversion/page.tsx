@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import {
-    Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3
+    Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3, Database
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,7 +29,7 @@ import { TransformationsTab } from "@/components/domain/agentic-dqm/transformati
 import { ReviewTab } from "@/components/domain/agentic-dqm/review-tab";
 
 export default function OmopConverterPage() {
-    const [activeTab, setActiveTab] = useState<'alignment' | 'transformations' | 'review'>('alignment');
+    const [activeTab, setActiveTab] = useState<'load' | 'map' | 'transform' | 'verify'>('load');
     const [lifecycleStage, setLifecycleStage] = useState('PROD');
     const [selectedAsset, setSelectedAsset] = useState('clinical_encounters_v3');
     const { showToast } = useToast();
@@ -46,10 +46,11 @@ export default function OmopConverterPage() {
     const {
         mappings, setMappings, isMapping, isApproving,
         goldTransforms, isGeneratingGold, isExecutingGold, executionResults,
-        runAutomatedMapping, runCartographerBatch, approveAndCommit,
+        runAutomatedMapping, runConceptBatch, approveAndCommit,
         generateGoldModels, generateMultiSourceGoldModels, 
         executeGoldModels, executeMultiSourceModels,
-        batchProgress, isBatchRunning
+        batchProgress, isBatchRunning,
+        runProfiling, saveSchemaMapping
     } = useOmopMapping(stagingTable);
 
     // 3. Agent Roundtable Logic
@@ -69,7 +70,7 @@ export default function OmopConverterPage() {
     const [isMediatorAlertOpen, setIsMediatorAlertOpen] = useState(false);
     const [conflictData, setConflictData] = useState<any>(null);
 
-    // Initial load - Empty per user request to ensure clean start
+    // Initial load
     useEffect(() => {
         // fetchStagingForTable('upld_sample_clinical_data');
     }, []);
@@ -80,8 +81,6 @@ export default function OmopConverterPage() {
             role: 'assistant',
             content: "Audit log sealed. Permanent record stored in the governance hub."
         });
-        // Removing toast per user request for subtle feedback
-        // showToast({ title: "Compliance record generated.", type: "success" });
     };
 
     const handleAthenaSelection = async (concept: any) => {
@@ -90,14 +89,6 @@ export default function OmopConverterPage() {
         
         const newMapping = {
             ...currentMapping,
-            original_suggestion: currentMapping?.is_manual
-                ? currentMapping.original_suggestion
-                : {
-                    matched_concept_name: currentMapping?.matched_concept_name,
-                    athena_id: currentMapping?.athena_id,
-                    domain_id: currentMapping?.domain_id,
-                    confidence: currentMapping?.confidence
-                },
             source_term: currentMapping?.source_term || athenaSearchQuery,
             source_value: currentMapping?.source_value || athenaSearchQuery,
             athena_id: concept.id,
@@ -106,10 +97,8 @@ export default function OmopConverterPage() {
             proposed_concept_name: concept.name || "Unknown Concept",
             domain_id: concept.domainId || concept.domain_id || concept.metadata?.domain || 'Observation',
             confidence: 1.0,
-            confidence_score: 1.0,
             is_manual: true,
             hitl_approved: true,
-            from_reinforcement: false,
             agent_insights: {
                 lex: "User manually overrode mapping with Athena Browser.",
                 provost: "Clinical feasibility verified by human operator.",
@@ -128,12 +117,6 @@ export default function OmopConverterPage() {
             });
             setIsAthenaBrowserOpen(false);
             setBrowsingRowId(null);
-        } else {
-            showToast({
-                title: "Mapping Failed",
-                description: "The database could not persist this choice. Check terminal logs.",
-                type: "error"
-            });
         }
     };
 
@@ -168,58 +151,68 @@ export default function OmopConverterPage() {
                 </PageHeader>
 
                 <div className="flex-1 flex overflow-hidden relative z-0">
-                    {/* Tab Navigation Vertical */}
-                    <div className="w-24 border-r border-slate-200/40 dark:border-slate-800/40 bg-white dark:bg-slate-950 flex flex-col items-center py-12 gap-12 shrink-0 z-10 transition-all">
+                    {/* Tab Navigation Vertical - 4 Step Pipeline */}
+                    <div className="w-24 border-r border-slate-200/40 dark:border-slate-800/40 bg-white dark:bg-slate-950 flex flex-col items-center py-12 gap-10 shrink-0 z-10 transition-all">
+                        {/* 1. LOAD */}
                         <button
-                            onClick={() => setActiveTab('alignment')}
-                            className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'alignment' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            onClick={() => setActiveTab('load')}
+                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'load' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'alignment' && (
-                                <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-2 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />
-                            )}
-                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'alignment' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <Sparkles className={`h-5 w-5 ${activeTab === 'alignment' ? 'animate-pulse' : ''}`} />
+                            {activeTab === 'load' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'load' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <Database className="h-5 w-5" />
                             </div>
-                            <span className={`text-xs font-bold uppercase tracking-wider ${activeTab === 'alignment' ? 'opacity-100' : 'opacity-60'}`}>Map</span>
+                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'load' ? 'opacity-100' : 'opacity-40'}`}>Load</span>
                         </button>
 
+                        {/* 2. MAP */}
                         <button
-                            onClick={() => setActiveTab('transformations')}
-                            className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'transformations' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            onClick={() => setActiveTab('map')}
+                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'map' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'transformations' && (
-                                <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-2 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />
-                            )}
-                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'transformations' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <Bot className={`h-5 w-5 ${activeTab === 'transformations' ? 'animate-pulse' : ''}`} />
+                            {activeTab === 'map' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'map' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <Sparkles className="h-5 w-5" />
                             </div>
-                            <span className={`text-xs font-bold uppercase tracking-wider ${activeTab === 'transformations' ? 'opacity-100' : 'opacity-60'}`}>Convert</span>
+                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'map' ? 'opacity-100' : 'opacity-40'}`}>Map</span>
                         </button>
 
+                        {/* 3. TRANSFORM */}
                         <button
-                            onClick={() => setActiveTab('review')}
-                            className={`flex flex-col items-center gap-2.5 group transition-all relative ${activeTab === 'review' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            onClick={() => setActiveTab('transform')}
+                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'transform' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'review' && (
-                                <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-2 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />
-                            )}
-                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'review' ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-200 dark:shadow-indigo-900/40 ring-4 ring-indigo-50 dark:ring-indigo-900/20' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <ShieldAlert className={`h-5 w-5 ${activeTab === 'review' ? 'animate-pulse' : ''}`} />
+                            {activeTab === 'transform' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'transform' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <Bot className="h-5 w-5" />
                             </div>
-                            <span className={`text-xs font-bold uppercase tracking-wider ${activeTab === 'review' ? 'opacity-100' : 'opacity-60'}`}>Verify</span>
+                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'transform' ? 'opacity-100' : 'opacity-40'}`}>Transform</span>
+                        </button>
+
+                        {/* 4. VERIFY */}
+                        <button
+                            onClick={() => setActiveTab('verify')}
+                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'verify' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                        >
+                            {activeTab === 'verify' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'verify' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <ShieldAlert className="h-5 w-5" />
+                            </div>
+                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'verify' ? 'opacity-100' : 'opacity-40'}`}>Verify</span>
                         </button>
                     </div>
 
                     {/* Active Viewport */}
                     <div className="flex-1 bg-white dark:bg-slate-950 overflow-hidden relative shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none">
-                        {activeTab === 'alignment' && (
+                        {(activeTab === 'load' || activeTab === 'map') && (
                             <AlignmentTab
+                                step={activeTab}
                                 stagingTable={stagingTable}
                                 setStagingTable={setStagingTable}
                                 stats={stats}
                                 isLoadingStats={isLoadingStats}
                                 handleFileUpload={(e) => handleFileUpload(e.target.files)}
-                                runCartographerBatch={() => runCartographerBatch(stats?.sampleData || [])}
+                                runConceptBatch={() => runConceptBatch(stats?.sampleData || [])}
                                 mappings={mappings}
                                 isMapping={isMapping}
                                 runAutomatedMapping={runAutomatedMapping}
@@ -242,10 +235,13 @@ export default function OmopConverterPage() {
                                 propheticMappings={propheticMappings}
                                 isProphesying={isProphesying}
                                 handleProphesy={handleProphesy}
+                                onRunProfiling={runProfiling}
+                                onSaveSchemaMapping={saveSchemaMapping}
+                                addMessage={addMessage}
                             />
                         )}
 
-                        {activeTab === 'transformations' && (
+                        {activeTab === 'transform' && (
                             <TransformationsTab
                                 stats={stats}
                                 detectedTables={detectedTables}
@@ -261,8 +257,9 @@ export default function OmopConverterPage() {
                             />
                         )}
 
-                        {activeTab === 'review' && (
+                        {activeTab === 'verify' && (
                             <ReviewTab
+                                stagingTable={stagingTable}
                                 isLoadingQa={isLoadingQa}
                                 qaSamples={qaSamples}
                                 fetchQASamples={() => fetchQASamples((conflict) => {

@@ -44,8 +44,8 @@ export function EvidenceCard({ note, isSelected, onClick }: CardProps) {
                     </div>
                     <div>
                         <h4 className={cn(
-                            "text-[10px] font-black uppercase tracking-widest transition-colors",
-                            isSelected ? "text-primary" : "text-slate-500 group-hover:text-slate-300"
+                            "text-[10px] font-bold uppercase tracking-widest transition-colors",
+                            isSelected ? "text-primary" : "text-slate-500 group-focus-within:text-slate-300"
                         )}>
                             {isAgent ? "Agent Inference Trace" : "Researcher Entry"}
                         </h4>
@@ -63,27 +63,27 @@ export function EvidenceCard({ note, isSelected, onClick }: CardProps) {
             {/* Content Preview - High Contrast */}
             <div className="space-y-2 z-10">
                 <h3 className={cn(
-                    "text-sm font-black text-slate-50 uppercase tracking-tight italic transition-colors leading-tight",
+                    "text-sm font-bold text-slate-50 uppercase tracking-tight transition-colors leading-tight",
                     isSelected && "text-primary"
                 )}>
                     {note.title}
                 </h3>
-                <p className="text-[11px] text-slate-400 font-medium italic line-clamp-2 leading-relaxed tracking-tight group-hover:text-slate-300 transition-colors">
+                <p className="text-[11px] text-slate-400 font-medium line-clamp-2 leading-relaxed tracking-tight group-hover:text-slate-300 transition-all">
                     {note.content}
                 </p>
             </div>
 
             {/* Metadata Footer */}
             <div className="flex items-center justify-between pt-4 border-t border-white/5 mt-auto opacity-40 group-hover:opacity-100 transition-all z-10">
-                <div className="flex items-center gap-3 text-[9px] font-bold text-slate-500 uppercase tracking-widest italic">
-                    <Clock className="h-3 w-3" />
-                    {new Date(note.createdAt).toLocaleDateString()}
-                </div>
-                {note.metadata?.confidence && (
-                    <div className="flex items-center gap-2 text-[9px] font-black text-primary uppercase tracking-widest">
-                        {note.metadata.confidence}% Match
+                    <div className="flex items-center gap-3 text-[9px] font-bold text-slate-500 uppercase tracking-widest">
+                        <Clock className="h-3 w-3" />
+                        {new Date(note.createdAt).toLocaleDateString()}
                     </div>
-                )}
+                    {note.metadata?.confidence && (
+                        <div className="flex items-center gap-2 text-[9px] font-bold text-primary uppercase tracking-widest">
+                            {note.metadata.confidence}% Match
+                        </div>
+                    )}
             </div>
 
             {/* Selection Glow - Absolute Contrast */}

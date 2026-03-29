@@ -4,7 +4,6 @@
 
 import { google } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 
 // --- Provider Registry (OCP) ---
 
@@ -36,8 +35,8 @@ const isProviderConfigured = (id: ProviderId): boolean => {
 };
 
 // Low-level provider definitions
-const googleProvider = google('gemini-1.5-flash');
-const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const getGoogleProvider = () => google('gemini-1.5-flash');
+const getOpenAIProvider = () => createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const DEFAULT_OLLAMA_REASONING_MODEL = 'nemotron-cascade-2';
 
@@ -45,10 +44,10 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
     let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
-    const clinivisa = createOpenAICompatible({
+    const clinivisa = createOpenAI({
         name: 'clinivisa',
         baseURL: activeBaseUrl,
-        headers: { Authorization: `Bearer ollama` }
+        apiKey: 'ollama', // Header placeholder for Clinivisa/Ollama
     });
 
     // Tiered model selection for Clinivisa
@@ -65,10 +64,13 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
 
 // Strategy Map for Models (DIP/OCP)
 const PROVIDER_STRATEGIES: Record<ProviderId, (tier: 'fast' | 'reasoning' | 'default') => any> = {
-    google: () => googleProvider, // Gemini 1.5 Flash is good for everything in this context
-    openai: (tier) => tier === 'reasoning' ? openai('gpt-4o') : openai('gpt-4o-mini'),
+    google: () => getGoogleProvider(), 
+    openai: (tier) => {
+        const openai = getOpenAIProvider();
+        return tier === 'reasoning' ? openai('gpt-4o') : openai('gpt-4o-mini');
+    },
     ollama: (tier) => getOllamaProvider(tier),
-    mock: () => googleProvider, // Fallback for demo
+    mock: () => getGoogleProvider(), 
 };
 
 /**
@@ -104,6 +106,32 @@ export const fallbackProvider = resolveFallbackProviderId();
 export const getModel = (tier: 'fast' | 'reasoning' | 'default' = 'default') => {
     const strategy = PROVIDER_STRATEGIES[provider] || PROVIDER_STRATEGIES.ollama;
     return strategy(tier);
+};
+
+/**
+ * Get an embedding model based on the configured provider
+ */
+export const getEmbeddingModel = () => {
+    if (provider === 'openai') {
+        const openaiInstance = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
+        return openaiInstance.embedding('text-embedding-3-small');
+    }
+
+    if (provider === 'google') {
+        return google.embedding('text-embedding-004');
+    }
+
+    // Default to Clinivisa/Ollama OpenAI-compatible embeddings
+    let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
+    if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
+
+    const clinivisa = createOpenAI({
+        name: 'clinivisa',
+        baseURL: activeBaseUrl,
+        apiKey: 'ollama', // Header placeholder
+    });
+
+    return clinivisa.embedding(process.env.OLLAMA_EMBEDDING_MODEL || 'nomic-embed-text:latest');
 };
 
 // =============================================================================
@@ -155,7 +183,7 @@ export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'defa
             temperature: agentDefaults.temperature,
             configuration: {
                 baseURL: activeBaseUrl,
-                apiKey: 'ollama', // Header placeholder
+                apiKey: 'ollama', // Header placeholder for Clinivisa/Ollama
             }
         });
     }
@@ -170,13 +198,13 @@ export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'defa
 // =============================================================================
 
 export const logger = {
-    info: (message: string) => {
+    info: (message: string, ...data: any[]) => {
         if (process.env.NODE_ENV !== 'production') {
-            console.log(`[AGENT INFO] ${message}`);
+            console.log(`[AGENT INFO] ${message}`, ...data);
         }
     },
-    warn: (message: string) => console.warn(`[AGENT WARN] ${message}`),
-    error: (message: string) => console.error(`[AGENT ERROR] ${message}`),
+    warn: (message: string, ...data: any[]) => console.warn(`[AGENT WARN] ${message}`, ...data),
+    error: (message: string, ...data: any[]) => console.error(`[AGENT ERROR] ${message}`, ...data),
     debug: (message: string) => {
         if (process.env.NODE_ENV !== 'production') {
             console.debug(`[AGENT DEBUG] ${message}`);

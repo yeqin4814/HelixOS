@@ -24,6 +24,20 @@ export class OmopConverterAdapter {
         return this.schema.getStagingSchemaDetails(tableName);
     }
 
+    /**
+     * WhiteRabbit Profiler: Performs deep data analysis (nulls, unique, distribution)
+     */
+    async profileSourceTable(tableName: string): Promise<any> {
+        const { declarativeEngine } = await import('../etl/declarative-engine');
+        const manifest = {
+            manifest_id: `profile_${tableName}`,
+            source_table: tableName,
+            stages: { profiling: { enabled: true } }
+        };
+        const results = await (declarativeEngine as any).execute(manifest, { source_table: tableName, force_profile: true });
+        return (results as any).profiling;
+    }
+
     async uploadStagingData(tableName: string, columns: string[], rows: any[][], isFirstChunk: boolean = true): Promise<void> {
         // Sanitize table name and columns to prevent injection
         const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
@@ -263,6 +277,10 @@ export class OmopConverterAdapter {
      */
     async generateSchemaMapping(tableName: string): Promise<Record<string, string>> {
         return this.schema.generateSchemaMapping(tableName);
+    }
+
+    async saveSchemaMapping(tableName: string, mappings: any[]): Promise<void> {
+        return this.schema.saveSchemaMapping(tableName, mappings);
     }
 
     /**

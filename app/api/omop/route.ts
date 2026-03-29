@@ -17,6 +17,13 @@ export async function GET(req: NextRequest) {
             const stats = await omopAdapter.getStagingSchemaDetails(tableName);
             return NextResponse.json(stats);
 
+        } else if (action === "profile") {
+            const tableName = searchParams.get("table");
+            if (!tableName) return NextResponse.json({ error: "Missing table" }, { status: 400 });
+
+            const profile = await omopAdapter.profileSourceTable(tableName);
+            return NextResponse.json(profile);
+
         } else if (action === "ground") {
             const query = searchParams.get("query");
             const context = searchParams.get("context") || "unknown";
@@ -82,6 +89,12 @@ export async function POST(req: NextRequest) {
 
             const results = await omopAdapter.executeMultiSourceTransformations(tableNames);
             return NextResponse.json(results);
+        } else if (body.action === 'save-schema') {
+            const { tableName, mappings } = body;
+            if (!tableName || !mappings) return NextResponse.json({ error: "Missing table or mapping data" }, { status: 400 });
+            
+            await omopAdapter.saveSchemaMapping(tableName, mappings);
+            return NextResponse.json({ success: true, message: "Schema mapping persisted to Unified Brain" });
         }
 
         const { mapping, user } = body;

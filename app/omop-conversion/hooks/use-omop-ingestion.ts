@@ -9,6 +9,7 @@ export interface OmopStats {
     columns: string[];
     sampleData: any[];
     tableName: string;
+    profiles?: any[]; // WhiteRabbit profiles
 }
 
 export const useOmopIngestion = () => {
@@ -95,12 +96,26 @@ export const useOmopIngestion = () => {
         setIsLoadingStats(true);
         setStagingTable(tName);
         try {
-            const res = await fetch(`/api/omop?action=stats&table=${tName}`);
-            if (res.ok) {
-                const data = await res.json();
-                setStats(data);
+            // Fetch basic stats
+            const resStats = await fetch(`/api/omop?action=stats&table=${tName}`);
+            if (resStats.ok) {
+                const statsData = await resStats.json();
+                
+                // Fetch deep profiles (WhiteRabbit style)
+                const resProfile = await fetch(`/api/omop?action=profile&table=${tName}`);
+                if (resProfile.ok) {
+                    const profileData = await resProfile.json();
+                    statsData.profiles = profileData.profiles;
+                }
+
+                setStats(statsData);
                 // Also ensure it's in detected tables if manually typed
                 setDetectedTables(prev => prev.includes(tName) ? prev : [...prev, tName]);
+                
+                // AUTO-TRIGGER: Prophesy semantic mapping as soon as data is ready
+                if (statsData.columns && statsData.columns.length > 0) {
+                    handleProphesy(statsData.columns, statsData.sampleData?.[0]);
+                }
             }
         } catch (err) {
             console.error("Failed to fetch mock staging", err);

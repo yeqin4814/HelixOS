@@ -9,7 +9,7 @@ export interface SearchPlan {
     topic: string;
     pillar: string;
     queries: {
-        engine: 'pubmed' | 'trials' | 'medical_mcp';
+        engine: 'pubmed' | 'trials' | 'medical_mcp' | 'brainstorm' | 'web';
         query: string;
         intent: string;
     }[];
@@ -211,6 +211,54 @@ export async function executeScoutMissionAction(notebookId: string, plan: Search
     } catch (error) {
         console.error("Scout execution failed:", error);
         return { success: false, error: error instanceof Error ? error.message : "Scout failed" };
+    }
+}
+
+/**
+ * Brainstorm Domain: Hypothesis Generation
+ */
+export async function brainstormHypothesisAction(notebookId: string, topic: string) {
+    const prompt = `You are a Senior Clinical Research Scientist.
+    Generate a set of 3 innovative, testable clinical hypotheses regarding: "${topic}"
+    
+    Each hypothesis must include:
+    1. Title (Professional, specific)
+    2. Mechanism/Rationale (Biologically or clinically plausible)
+    3. Testability (What data/cohort is needed)
+    4. Potential Impact (RWE value)
+    
+    Return as JSON: [{ "title": string, "rationale": string, "testability": string, "impact": string }]`;
+
+    try {
+        const { text } = await generateText({
+            model: reasoningModel,
+            prompt,
+        });
+
+        const jsonMatch = text.match(/\[[\s\S]*\]/);
+        if (!jsonMatch) throw new Error("Hypothesis generation failed");
+        
+        const hypotheses = JSON.parse(jsonMatch[0]);
+        const nexus = new NexusProvider({ mock: false });
+
+        // Save as a consolidated brain-storming note
+        await nexus.callNotebookTool('create_note', {
+            notebook_id: notebookId,
+            title: `BRAINSTORM: ${topic}`,
+            content: hypotheses.map((h: any) => `### ${h.title}\n**Rationale**: ${h.rationale}\n**Testability**: ${h.testability}\n**Impact**: ${h.impact}`).join("\n\n---\n\n"),
+            metadata: {
+                status: 'pending',
+                source: 'brainstorming-agent',
+                pillar: 'Rationale',
+                confidence: 85,
+                analyzed_at: new Date().toISOString()
+            }
+        });
+
+        return { success: true, hypotheses };
+    } catch (error) {
+        console.error("Brainstorm failed:", error);
+        return { success: false };
     }
 }
 

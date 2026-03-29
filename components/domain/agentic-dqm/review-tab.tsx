@@ -1,4 +1,4 @@
-import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck, Dna } from "lucide-react";
+import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck, Dna, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,6 +7,7 @@ import { StepNavigation } from "./step-navigation";
 import { cn } from "@/lib/utils";
 
 interface ReviewTabProps {
+    stagingTable: string;
     isLoadingQa: boolean;
     qaSamples: any[];
     fetchQASamples: () => void;
@@ -14,16 +15,19 @@ interface ReviewTabProps {
     toggleFlag: (idx: number) => void;
     logAuditTrail: () => void;
     setActiveTab: (t: any) => void;
+    showToast?: (opts: any) => void;
 }
 
 export const ReviewTab = ({
+    stagingTable,
     isLoadingQa,
     qaSamples,
     fetchQASamples,
     flaggedRows,
     toggleFlag,
     logAuditTrail,
-    setActiveTab
+    setActiveTab,
+    showToast
 }: ReviewTabProps) => {
     return (
         <div className="flex flex-col h-full overflow-hidden bg-transparent">
@@ -32,35 +36,36 @@ export const ReviewTab = ({
                     <header className="flex justify-between items-end gap-10">
                         <div className="space-y-4">
                             <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-amber-600/20">
-                                Verification Sequence: Step 03
+                                Verification Sequence: Step 04
                             </Badge>
                             <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">QA Review</h2>
                             <div className="flex items-center gap-4">
                                 <p className="text-sm text-slate-500 font-medium max-w-lg leading-relaxed italic">
                                     Performing statistical spot-checks on the Gold fabric. Examine randomized payloads to ensure referential integrity before final commit.
                                 </p>
-                                {qaSamples.length > 0 && (
-                                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                                        <Scale className="h-3.5 w-3.5" />
-                                        <span className="text-xs font-bold uppercase tracking-wider">Mediator Active</span>
-                                    </div>
-                                )}
                             </div>
                         </div>
-                        <Button
-                            className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-100 h-14 px-8 rounded-2xl font-black tracking-widest uppercase text-xs shadow-xl transition-all hover:translate-y-[-2px]"
-                            disabled={isLoadingQa}
-                            onClick={fetchQASamples}
-                        >
-                            {isLoadingQa ? (
-                                <div className="flex items-center gap-2">
-                                    <Bot className="h-4 w-4 animate-spin" />
-                                    <span>Sampling Gold Layer...</span>
-                                </div>
-                            ) : (
-                                "Refresh Sample Set"
-                            )}
-                        </Button>
+
+                        <div className="flex items-center gap-3">
+                            <Button 
+                                variant="outline" 
+                                size="sm" 
+                                onClick={logAuditTrail}
+                                className="h-10 px-6 rounded-xl border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm"
+                            >
+                                <ShieldCheck className="h-4 w-4 mr-2" />
+                                Export Audit Trail
+                            </Button>
+                            <Button 
+                                size="sm" 
+                                onClick={fetchQASamples}
+                                disabled={isLoadingQa}
+                                className="h-10 px-6 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-[10px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl"
+                            >
+                                <Activity className={`h-4 w-4 mr-2 ${isLoadingQa ? 'animate-spin' : ''}`} />
+                                {isLoadingQa ? "Sampling..." : "Run Consistency Scan"}
+                            </Button>
+                        </div>
                     </header>
 
                     <div className="space-y-8">
@@ -211,7 +216,7 @@ export const ReviewTab = ({
                                 </div>
                                 <div className="space-y-4">
                                     <h3 className="text-4xl font-black text-white font-heading tracking-tighter">Attest & Finalize Governance</h3>
-                                    <p className="text-slate-400 text-base max-w-xl mx-auto font-medium leading-relaxed italic">
+                                    <p className="text-slate-400 text-base max-w-xl mx-auto font-medium leading-relaxed">
                                         Confirming this action will sign the transformation manifest with your identity, seal the audit trail, and promote these projections to the production-ready Gold zone.
                                     </p>
                                 </div>
@@ -241,7 +246,15 @@ export const ReviewTab = ({
             </div>
             {/* Persistent Footer */}
             <div className="p-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
-                <StepNavigation onBack={() => setActiveTab('transformations')} showNext={false} showSave={false} />
+                <StepNavigation 
+                    onBack={() => setActiveTab('transform')} 
+                    onNext={() => {
+                        logAuditTrail();
+                        showToast?.({ title: "Clinical Commission Success", variant: "success" });
+                    }}
+                    nextLabel="Commission To Trust Store" 
+                    backLabel="Back to Transformations"
+                />
             </div>
         </div>
     );

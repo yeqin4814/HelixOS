@@ -65,8 +65,8 @@ export function ScoutMissionModal({
                             <BrainCircuit className="h-6 w-6" />
                         </div>
                         <div>
-                            <DialogTitle className="text-2xl font-black uppercase tracking-tight italic leading-none">Evidence Synthesis Mission: {pillar}</DialogTitle>
-                            <DialogDescription className="text-xs text-white/30 font-bold uppercase tracking-widest mt-2 flex items-center gap-2">
+                            <DialogTitle className="text-2xl font-bold uppercase tracking-tight leading-none">Evidence Synthesis Mission: {pillar}</DialogTitle>
+                            <DialogDescription className="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-2 flex items-center gap-2">
                                 <Activity className="h-3 w-3 text-[#00F2FF]" /> Multi-Hop Knowledge Synthesis Initializing
                             </DialogDescription>
                         </div>
@@ -93,12 +93,12 @@ export function ScoutMissionModal({
                             </div>
                         </div>
                          <div className="space-y-3">
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 ml-1">Research Objective</label>
+                            <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Research Objective</label>
                             <textarea
                                 value={goal}
                                 onChange={e => setGoal(e.target.value)}
                                 placeholder="Describe the clinical evidence or protocol rationale required..."
-                                className="w-full h-32 bg-white/[0.02] border border-white/[0.05] rounded-3xl p-6 text-sm font-medium focus:ring-1 focus:ring-[#00F2FF] outline-none resize-none italic placeholder:text-white/10 text-white/70"
+                                className="w-full h-32 bg-white/[0.02] border border-white/[0.05] rounded-3xl p-6 text-sm font-medium focus:ring-1 focus:ring-[#00F2FF] outline-none resize-none placeholder:text-white/10 text-white/70"
                             />
                         </div>
                     </div>
@@ -126,8 +126,8 @@ export function ScoutMissionModal({
                                                 <span className="text-[9px] font-mono text-white/20">AGENT_{i+1}</span>
                                                 <Badge variant="outline" className="bg-white/5 border-none text-[8px] font-black uppercase">{q.engine}</Badge>
                                             </div>
-                                            <p className="text-xs font-bold text-white italic tracking-tight">{q.query}</p>
-                                            <p className="text-[9px] text-white/30 italic font-medium truncate w-full">Intent: {q.intent}</p>
+                                            <p className="text-xs font-bold text-white tracking-tight">{q.query}</p>
+                                            <p className="text-[9px] text-white/30 font-medium truncate w-full">Intent: {q.intent}</p>
                                         </div>
                                     </motion.div>
                                 ))}
@@ -201,7 +201,7 @@ export function CreateNoteModal({
                             <FileText className="h-6 w-6" />
                         </div>
                         <div>
-                            <DialogTitle className="text-2xl font-black uppercase tracking-tight italic leading-none">Protocol Discovery</DialogTitle>
+                            <DialogTitle className="text-2xl font-bold uppercase tracking-tight leading-none">Protocol Discovery</DialogTitle>
                             <DialogDescription className="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-2 flex items-center gap-2">
                                 <Info className="h-3.5 w-3.5" /> Manual Evidence Capture & Rationale Logging
                             </DialogDescription>
@@ -224,7 +224,7 @@ export function CreateNoteModal({
                         <textarea
                             value={content}
                             onChange={e => setContent(e.target.value)}
-                            className="w-full h-64 bg-white/[0.02] border border-white/[0.05] rounded-3xl p-6 text-sm font-medium focus:ring-1 focus:ring-[#00F2FF]/40 outline-none resize-none italic placeholder:text-white/5 text-white/70 shadow-inner custom-scrollbar"
+                            className="w-full h-64 bg-white/[0.02] border border-white/[0.05] rounded-3xl p-6 text-sm font-medium focus:ring-1 focus:ring-[#00F2FF]/40 outline-none resize-none placeholder:text-white/5 text-white/70 shadow-inner custom-scrollbar"
                             placeholder="Detail your observations, rationale, or extracted results here..."
                         />
                     </div>
@@ -238,6 +238,69 @@ export function CreateNoteModal({
                     >
                         {isCreating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Database className="h-4 w-4 mr-2" />}
                         Commit to Research Library
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
+interface BrainstormModalProps {
+    open: boolean
+    onOpenChange: (open: boolean) => void
+    topic: string
+    setTopic: (topic: string) => void
+    isScouting: boolean
+    onBrainstorm: (topic: string) => void
+}
+
+export function BrainstormModal({
+    open,
+    onOpenChange,
+    topic,
+    setTopic,
+    isScouting,
+    onBrainstorm
+}: BrainstormModalProps) {
+    return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent className="max-w-2xl bg-[#0C0D13] border border-white/10 rounded-[2.5rem] p-10 text-white shadow-2xl overflow-hidden shadow-purple-900/10">
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-purple-500 via-indigo-600 to-transparent opacity-50" />
+                
+                <DialogHeader className="space-y-4">
+                    <div className="flex items-center gap-4">
+                        <div className="h-12 w-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 border border-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+                            <BrainCircuit className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <DialogTitle className="text-2xl font-bold uppercase tracking-tight leading-none">Clinical Hypothesis Lab</DialogTitle>
+                            <DialogDescription className="text-[10px] text-white/30 font-bold uppercase tracking-widest mt-2 flex items-center gap-2">
+                                <Activity className="h-3 w-3 text-purple-500" /> Generative Rationale Exploration Initialized
+                            </DialogDescription>
+                        </div>
+                    </div>
+                </DialogHeader>
+
+                <div className="space-y-8 py-8">
+                    <div className="space-y-3">
+                        <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Research Domain / Problem Statement</label>
+                        <textarea
+                            value={topic}
+                            onChange={e => setTopic(e.target.value)}
+                            placeholder="State the clinical gap or domain for hypothesis generation..."
+                            className="w-full h-40 bg-white/[0.02] border border-white/[0.05] rounded-3xl p-6 text-sm font-medium focus:ring-1 focus:ring-purple-500 outline-none resize-none placeholder:text-white/10 text-white/70 shadow-inner"
+                        />
+                    </div>
+                </div>
+
+                <DialogFooter className="mt-4 border-t border-white/[0.05] pt-10">
+                    <Button
+                        onClick={() => onBrainstorm(topic)}
+                        disabled={!topic || isScouting}
+                        className="w-full h-14 bg-white text-black hover:bg-white/90 rounded-2xl font-bold uppercase tracking-widest text-[10px] shadow-[0_0_30px_rgba(168,85,247,0.1)]"
+                    >
+                        {isScouting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Zap className="h-4 w-4 mr-2 text-purple-600" />}
+                        {isScouting ? "Synthesizing Hypotheses" : "Generate 3 Testable Hypotheses"}
                     </Button>
                 </DialogFooter>
             </DialogContent>

@@ -1,0 +1,27 @@
+flowchart TD
+    subgraph Enterprise["Enterprise Boundary"]
+        User["Research Scientist"]
+        
+        subgraph Middleware["Agentic Middleware Pipeline"]
+            Req[Request] --> PII[PII Shield]
+            PII --> Intent[Intent Engine]
+            Intent --> Gov[Governance Gate]
+            Gov --> Synthesize[Synthesize]
+        end
+        
+        subgraph Enclave["Secure Enclave (NeMo-Claw / Nexus)"]
+            EASL["Enterprise Agentic Semantic Layer (EASL)"]
+            UnifiedBrain[("Unified Brain\n(ContextPlus Memory)")]
+        end
+        
+        subgraph Sources["Verified Sources"]
+            MedMCP["Medical MCP (WHO, Cochrane)"]
+            RWD["Real-World Data (EHR/Claims)"]
+        end
+    end
+    
+    User -->|Natural Language| Req
+    Synthesize --> EASL
+    EASL <--> UnifiedBrain
+    EASL <--> MedMCP
+    EASL <--> RWD

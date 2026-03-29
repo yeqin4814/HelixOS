@@ -45,6 +45,13 @@ export const ETLManifestSchema = z.object({
             stable_id_mapping: z.boolean().default(true),
         }).optional(),
         
+        profiling: z.object({
+            enabled: z.boolean().default(true),
+            sample_size: z.number().optional(),
+            calculate_distinct: z.boolean().default(true),
+            calculate_nulls: z.boolean().default(true),
+        }).optional(),
+        
         standardization: z.object({
             terminology_source: z.enum(["OHDSI_CONCEPT", "UMLS", "LOCAL"]).default("OHDSI_CONCEPT"),
             auto_map_concepts: z.boolean().default(true),

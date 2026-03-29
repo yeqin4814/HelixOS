@@ -1,0 +1,13 @@
+flowchart LR
+    Raw[("Raw Source Data\n(EHR, Claims)")] --> Landing
+    
+    subgraph Pipeline["4-Stage OMOP ETL Engine"]
+        Landing["1. Landing Zone\n(Source Alignment)"]
+        Trans["2. Transformation\n(Cartographer AI)"]
+        Stand["3. Standardization\n(Global Terminology Bridge)"]
+        Valid["4. Validation\n(Quality Agent)"]
+        
+        Landing --> Trans --> Stand --> Valid
+    end
+    
+    Valid --> OMOP[("OMOP CDM 5.4 \n Data Foundation")]

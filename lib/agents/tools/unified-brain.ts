@@ -70,6 +70,51 @@ async function callMcpTool(name: string, args: any) {
     }
 }
 
+export const unifiedBrain = {
+    upsertMemoryNode: async (args: { id?: string; label: string; type: string; content?: string; properties?: Record<string, any>; metadata?: Record<string, any> }) => {
+        logger.info(`[UNIFIED BRAIN] Upserting node: ${args.label} (${args.type})`);
+        
+        // Map the LoopArbiter id/properties to the underlying MCP structure
+        const mcpArgs = {
+            type: args.type.toLowerCase(),
+            label: args.id || args.label, 
+            content: args.content || args.properties?.description || args.properties?.summary || `Node of type ${args.type}`,
+            metadata: { 
+                ...(args.properties || {}), 
+                ...(args.metadata || {}),
+                originalLabel: args.label,
+                originalType: args.type
+            }
+        };
+        
+        const resultString = await callMcpTool('upsert_memory_node', mcpArgs);
+        return JSON.parse(resultString);
+    },
+    
+    searchMemoryGraph: async (args: { query: string; topK?: number }) => {
+        logger.info(`[UNIFIED BRAIN] Searching graph for: ${args.query}`);
+        const resultString = await callMcpTool('search_memory_graph', args);
+        return JSON.parse(resultString);
+    },
+
+    createRelation: async (args: { sourceId: string; targetId: string; relation: string; weight?: number }) => {
+        logger.info(`[UNIFIED BRAIN] Creating relation: ${args.sourceId} -> ${args.targetId}`);
+        return await callMcpTool('create_relation', args);
+    },
+
+    retrieveWithTraversal: async (args: { startNodeId: string; depth?: number }) => {
+        logger.info(`[UNIFIED BRAIN] Traversing from: ${args.startNodeId}`);
+        const resultString = await callMcpTool('retrieve_with_traversal', args);
+        return JSON.parse(resultString);
+    },
+
+    getBrainStats: async () => {
+        const resultString = await callMcpTool('get_graph_stats', {});
+        return JSON.parse(resultString);
+    }
+};
+
+// Export individual tools (wrapped)
 export const upsertMemoryNode = tool({
     name: 'upsertMemoryNode',
     description: 'Creates or updates a node in the memory graph and generates its embedding for context retrieval.',
@@ -77,12 +122,10 @@ export const upsertMemoryNode = tool({
         type: z.enum(['concept', 'file', 'symbol', 'note']).describe('The category of knowledge'),
         label: z.string().describe('Unique identifier for the node (e.g. filename or concept name)'),
         content: z.string().describe('The actual knowledge content or summary'),
-        metadata: z.record(z.string()).optional().describe('Key-value pairs for filtering')
+        metadata: z.record(z.string(), z.string()).optional().describe('Key-value pairs for filtering')
     }),
     execute: async (args) => {
-        logger.info(`[UNIFIED BRAIN] Upserting node: ${args.label}`);
-        const resultString = await callMcpTool('upsert_memory_node', args);
-        return JSON.parse(resultString);
+        return await unifiedBrain.upsertMemoryNode(args as any);
     }
 });
 
@@ -94,24 +137,21 @@ export const searchMemoryGraph = tool({
         topK: z.number().optional().default(5).describe('Number of relevant nodes to return')
     }),
     execute: async (args) => {
-        logger.info(`[UNIFIED BRAIN] Searching graph for: ${args.query}`);
-        const resultString = await callMcpTool('search_memory_graph', args);
-        return JSON.parse(resultString);
+        return await unifiedBrain.searchMemoryGraph(args);
     }
 });
 
 export const createRelation = tool({
     name: 'createRelation',
-    description: 'Links two existing nodes with a relationship (e.g., depends_on, implements, references).',
+    description: 'Links two existing nodes with a relationship.',
     parameters: z.object({
         sourceId: z.string().describe('ID or Type:Label of the source node'),
         targetId: z.string().describe('ID or Type:Label of the target node'),
-        relation: z.enum(['relates_to', 'depends_on', 'implements', 'references', 'similar_to', 'contains']),
+        relation: z.enum(['relates_to', 'depends_on', 'implements', 'references', 'similar_to', 'contains', 'contains_turn', 'performed_by']),
         weight: z.number().min(0).max(1).optional().default(0.5).describe('Strength of the link')
     }),
     execute: async (args) => {
-        logger.info(`[UNIFIED BRAIN] Creating relation: ${args.sourceId} -> ${args.targetId}`);
-        return await callMcpTool('create_relation', args);
+        return await unifiedBrain.createRelation(args as any);
     }
 });
 
@@ -119,12 +159,11 @@ export const retrieveWithTraversal = tool({
     name: 'retrieveWithTraversal',
     description: 'Explore the graph neighborhood of a specific node to discover related context.',
     parameters: z.object({
-        startNodeId: z.string().describe('The ID or Type:Label to traverse from')
+        startNodeId: z.string().describe('The ID or Type:Label to traverse from'),
+        depth: z.number().optional().default(2)
     }),
     execute: async (args) => {
-        logger.info(`[UNIFIED BRAIN] Traversing from: ${args.startNodeId}`);
-        const resultString = await callMcpTool('retrieve_with_traversal', args);
-        return JSON.parse(resultString);
+        return await unifiedBrain.retrieveWithTraversal(args);
     }
 });
 
@@ -133,8 +172,7 @@ export const getBrainStats = tool({
     description: 'Monitoring tool returning counts of nodes, edges, and types in the memory graph.',
     parameters: z.object({}),
     execute: async () => {
-        const resultString = await callMcpTool('get_graph_stats', {});
-        return JSON.parse(resultString);
+        return await unifiedBrain.getBrainStats();
     }
 });
 

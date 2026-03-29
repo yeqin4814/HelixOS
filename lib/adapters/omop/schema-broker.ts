@@ -109,21 +109,42 @@ export class SchemaBroker {
         ]) || 'value';
 
         // --- 2. Persist this successful mapping to Unified Brain for future ETLs ---
-        try {
-            const { upsertMemoryNode } = require("../../agents/tools/unified-brain");
-            await upsertMemoryNode.execute({
-                content: `Schema Mapping Blueprint for ${tableName}: Found ${Object.keys(mapping).length} key relationships.`,
-                type: 'SCHEMA_MAPPING',
-                metadata: {
-                    source_table: tableName,
-                    mapping_json: JSON.stringify(mapping),
-                    columns: columns,
-                    source: 'SCHEMA_BROKER_AGENT'
-                }
-            }, {});
-        } catch (e) {}
-
         return mapping;
+    }
+
+    /**
+     * Persists manual schema mappings to the Unified Brain for future reference and propagation.
+     */
+    async saveSchemaMapping(tableName: string, mappings: any[]): Promise<void> {
+        // Convert MappingLink[] from UI to Record<string, string> semantic mapping
+        const mappingJson: Record<string, string> = {};
+        
+        // Simple heuristic to populate the expected semantic keys for the transformation engine
+        mappings.forEach(m => {
+            const targetCol = m.targetColumn.toLowerCase();
+            const sourceCol = m.sourceColumn;
+            
+            if (targetCol.includes('person_id') || targetCol.includes('patient_id')) mappingJson.person_source_value = sourceCol;
+            if (targetCol.includes('visit_id') || targetCol.includes('encounter_id')) mappingJson.visit_source_value = sourceCol;
+            if (targetCol.includes('date') || targetCol.includes('datetime')) mappingJson.date_column = sourceCol;
+            if (targetCol.includes('condition_source_value') || targetCol.includes('diagnosis_code')) mappingJson.condition_source_value = sourceCol;
+            if (targetCol.includes('measurement_source_value') || targetCol.includes('lab_code')) mappingJson.measurement_source_value = sourceCol;
+            if (targetCol.includes('value_as_number') || targetCol.includes('result')) mappingJson.measurement_value = sourceCol;
+        });
+
+        const { upsertMemoryNode } = require("../../agents/tools/unified-brain");
+        await upsertMemoryNode.execute({
+            content: `User-Approved Schema Mapping for ${tableName}: ${mappings.length} links established.`,
+            type: 'SCHEMA_MAPPING',
+            metadata: {
+                source_table: tableName,
+                mapping_json: JSON.stringify(mappingJson),
+                raw_mappings: JSON.stringify(mappings),
+                source: 'OPERATIONS_LEAD_HITL'
+            }
+        }, {});
+
+        console.info(`[SchemaBroker] Persisted manual mapping for ${tableName} to Unified Brain.`);
     }
 
     /**

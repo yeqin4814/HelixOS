@@ -43,7 +43,7 @@ export function NotebookInspector({
                     <div className="absolute inset-0 bg-primary/5 animate-pulse" />
                 </div>
                 <div className="space-y-3">
-                    <p className="text-[11px] font-black uppercase tracking-[0.4em] italic text-slate-500">Awaiting Context</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-slate-500">Awaiting Context</p>
                     <p className="text-[10px] font-medium text-slate-600 uppercase tracking-widest leading-relaxed max-w-[200px]">Select a vector to inspect its evidence integrity</p>
                 </div>
             </div>
@@ -65,7 +65,7 @@ export function NotebookInspector({
                             {isAgent ? <BrainCircuit className="h-6 w-6" /> : <Database className="h-6 w-6" />}
                         </div>
                         <div>
-                            <h2 className="text-xl font-black uppercase text-slate-50 leading-none tracking-tight italic shrink-0">{note.title}</h2>
+                            <h2 className="text-xl font-bold uppercase text-slate-50 leading-none tracking-tight shrink-0">{note.title}</h2>
                             <div className="flex items-center gap-2 mt-2">
                                 <Badge variant="outline" className="rounded-full bg-primary/10 text-primary border-primary/30 text-[9px] font-black uppercase tracking-widest px-3 py-0.5">
                                     {note.metadata?.pillar}
@@ -85,8 +85,8 @@ export function NotebookInspector({
             <ScrollArea className="flex-1">
                 <div className="p-10 space-y-12">
                     <section className="space-y-6">
-                        <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-[0.3em] italic">Evidence Content</h4>
-                        <div className="p-8 bg-slate-950/40 border border-white/5 rounded-3xl text-sm leading-relaxed text-slate-100 font-inter italic tracking-tight">
+                        <h4 className="text-[10px] font-bold uppercase text-slate-500 tracking-[0.3em]">Evidence Content</h4>
+                        <div className="p-8 bg-slate-950/40 border border-white/5 rounded-3xl text-sm leading-relaxed text-slate-100 font-inter tracking-tight">
                             {note.content}
                         </div>
                     </section>
@@ -98,10 +98,10 @@ export function NotebookInspector({
                                 {note.metadata.citations.map((cite: any, i: number) => (
                                     <div key={i} className="group p-6 bg-slate-950/40 border border-white/5 rounded-2xl hover:bg-slate-800 hover:border-primary/20 transition-all cursor-pointer">
                                         <div className="flex justify-between items-start gap-4">
-                                            <p className="text-xs font-black text-slate-100 uppercase tracking-tight italic group-hover:text-primary transition-colors leading-none">{cite.source}</p>
-                                            <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black uppercase tracking-widest px-2 py-0.5">VERIFIED</Badge>
+                                            <p className="text-xs font-bold text-slate-100 uppercase tracking-tight group-hover:text-primary transition-colors leading-none">{cite.source}</p>
+                                            <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-bold uppercase tracking-widest px-2 py-0.5">VERIFIED</Badge>
                                         </div>
-                                        <p className="text-[10px] text-slate-500 mt-3 font-mono leading-tight truncate italic transition-colors group-hover:text-slate-300">{cite.url}</p>
+                                        <p className="text-[10px] text-slate-500 mt-3 font-mono leading-tight truncate transition-colors group-hover:text-slate-300">{cite.url}</p>
                                     </div>
                                 ))}
                             </div>
@@ -135,12 +135,12 @@ export function NotebookInspector({
                     </Button>
                     <div className="flex items-center gap-6">
                         {note.metadata?.pico_mapping && (
-                            <Button variant="ghost" size="sm" onClick={() => handleExportToCohort(note.id)} className="text-[10px] font-black uppercase tracking-[0.15em] text-primary hover:text-primary group flex items-center gap-2 p-0 h-auto">
+                            <Button variant="ghost" size="sm" onClick={() => handleExportToCohort(note.id)} className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary hover:text-primary group flex items-center gap-2 p-0 h-auto">
                                 <Zap className="h-3 w-3 group-hover:animate-pulse" />
                                 Export to OMOP Cohort
                             </Button>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => handleReject(note.id)} className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-500 hover:text-destructive transition-all p-0 h-auto">
+                        <Button variant="ghost" size="sm" onClick={() => handleReject(note.id)} className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 hover:text-destructive transition-all p-0 h-auto">
                             Discard Trace
                         </Button>
                     </div>

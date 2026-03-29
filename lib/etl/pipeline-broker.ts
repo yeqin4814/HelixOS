@@ -19,8 +19,9 @@ export class PipelineBroker {
         // console.log(`[PipelineBroker DEBUG] sourceRows is array:`, Array.isArray(sourceRows), 'length:', sourceRows?.length);
         
         const result: ETLResult = {
-            success: true,
+            status: "Success",
             records_scanned: sourceRows?.length || 0,
+            records_processed: 0,
             tasks: []
         };
 
@@ -38,9 +39,11 @@ export class PipelineBroker {
             } catch (e: any) {
                 console.error(`[PipelineBroker ERROR] Task ${task.name} failed:`, e);
                 logger.error(`[PipelineBroker] Task ${task.name} failed: ${e.message}`);
-                result.success = false;
+                result.status = "Failure";
             }
         }
+
+        result.records_processed = result.tasks.reduce((sum: number, t: any) => sum + (t.records_inserted || 0), 0);
 
         return result;
     }

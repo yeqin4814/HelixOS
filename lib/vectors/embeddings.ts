@@ -1,20 +1,18 @@
 import { embed, embedMany } from 'ai';
-import { openai } from '@ai-sdk/openai';
-import { google } from '@ai-sdk/google';
+import { getEmbeddingModel } from '../agents/voltagent-config';
 
 /**
  * Enterprise Embedding Broker
  * Handles abstraction between different embedding models
  */
 export class EmbeddingBroker {
-    private static defaultModel = openai.embedding('text-embedding-3-small');
 
     /**
      * Generate a single embedding for a string
      */
     static async generate(text: string): Promise<number[]> {
         const { embedding } = await embed({
-            model: this.defaultModel,
+            model: getEmbeddingModel(),
             value: text,
         });
         return embedding;
@@ -25,7 +23,7 @@ export class EmbeddingBroker {
      */
     static async generateBatch(texts: string[]): Promise<number[][]> {
         const { embeddings } = await embedMany({
-            model: this.defaultModel,
+            model: getEmbeddingModel(),
             values: texts,
         });
         return embeddings;

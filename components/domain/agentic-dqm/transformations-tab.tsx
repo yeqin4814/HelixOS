@@ -58,7 +58,7 @@ export const TransformationsTab = ({
                             Orchestrator Sequence: Step 02
                         </Badge>
                         <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">OMOP Transformation Pipeline</h2>
-                        <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed italic">
+                        <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed">
                             Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
                         </p>
                     </header>

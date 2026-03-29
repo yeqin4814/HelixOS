@@ -26,4 +26,36 @@ export interface Note {
     metadata?: NoteMetadata
 }
 
-export type NotebookTab = "library" | "mapping" | "missions"
+export type NotebookTab = "library" | "mapping" | "missions" | "synthesis"
+
+export interface DiscoveryFinding {
+    id: string;
+    title: string;
+    description: string;
+    source: string;
+    type: 'evidence' | 'trials' | 'guideline' | 'brainstorm';
+    relevance?: number;
+    url?: string;
+    metadata?: Record<string, any>;
+}
+
+export interface MissionState {
+    id: string;
+    goal: string;
+    pillar: string;
+    status: 'proposing' | 'scouting' | 'synthesis' | 'finalized' | 'failed';
+    progress: number;
+    results: DiscoveryFinding[];
+    startedAt: string;
+    completedAt?: string;
+}
+
+export interface ResearchNotebookState {
+    notes: Note[];
+    missions: MissionState[];
+    activeMissionId?: string;
+    discoveryResults: {
+        internal: Note[];
+        external: DiscoveryFinding[];
+    };
+}
