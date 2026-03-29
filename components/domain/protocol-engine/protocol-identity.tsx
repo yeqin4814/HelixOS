@@ -12,7 +12,7 @@ export function ProtocolIdentity({ description, onChange }: ProtocolIdentityProp
         <section>
             <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-slate-800 dark:text-slate-100">
                 <FileText className="h-5 w-5 text-indigo-500" />
-                Protocol Identity
+                Protocol Title
             </h3>
             <div className="grid gap-6 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-all hover:shadow-md">
                 <div className="space-y-2">

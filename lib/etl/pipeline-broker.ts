@@ -1,13 +1,21 @@
-import { db } from '../db';
+import { IDatabase } from '../db/types';
 import { logger } from '../agents/voltagent-config';
 import { PipelineDefinition, TaskDefinition, ETLResult } from './types';
+import { TransformerRegistry } from './transformers';
 import * as yaml from 'yaml';
 import * as fs from 'fs';
 
+/**
+ * PipelineBroker: Coordinator for 4-stage declarative ETL pipelines.
+ * Adheres to SOLID: 
+ * - SRP: Orchestration only (delegates mapping and batching).
+ * - OCP: Extensible through TransformerRegistry.
+ * - DIP: Injects IDatabase dependency.
+ */
 export class PipelineBroker {
     private config: PipelineDefinition;
 
-    constructor(configPath: string) {
+    constructor(configPath: string, private readonly db: IDatabase) {
         const file = fs.readFileSync(configPath, 'utf8');
         this.config = yaml.parse(file);
     }
@@ -15,8 +23,7 @@ export class PipelineBroker {
     async execute(sourceTable: string, externalConceptMap: any, personMap: Record<string, number>): Promise<ETLResult> {
         logger.info(`[PipelineBroker] Starting execution: ${sourceTable} -> OMOP Gold`);
         
-        const sourceRows = await db.query(`SELECT * FROM ${sourceTable}`);
-        // console.log(`[PipelineBroker DEBUG] sourceRows is array:`, Array.isArray(sourceRows), 'length:', sourceRows?.length);
+        const sourceRows = await this.db.query(`SELECT * FROM ${sourceTable}`);
         
         const result: ETLResult = {
             status: "Success",
@@ -27,7 +34,6 @@ export class PipelineBroker {
 
         for (const task of this.config.tasks) {
             const taskStart = Date.now();
-            logger.info(`[PipelineBroker] Running Task: ${task.name}`);
             
             try {
                 const inserted = await this.executeTask(task, sourceRows, externalConceptMap, personMap);
@@ -37,28 +43,20 @@ export class PipelineBroker {
                     duration_ms: Date.now() - taskStart
                 });
             } catch (e: any) {
-                console.error(`[PipelineBroker ERROR] Task ${task.name} failed:`, e);
-                logger.error(`[PipelineBroker] Task ${task.name} failed: ${e.message}`);
+                logger.error(`[PipelineBroker ERROR] Task ${task.name} failed: ${e.message}`);
                 result.status = "Failure";
             }
         }
 
         result.records_processed = result.tasks.reduce((sum: number, t: any) => sum + (t.records_inserted || 0), 0);
-
         return result;
     }
 
     private async executeTask(task: TaskDefinition, sourceRows: any[], externalConceptMap: any, personMap: Record<string, number>): Promise<number> {
         let totalInserted = 0;
         const batchSize = this.config.batch_size || 5000;
+        const conceptMap = this.normalizeConceptMap(externalConceptMap);
         
-        const conceptMap = new Map<string, any>();
-        if (externalConceptMap && typeof externalConceptMap.forEach === 'function') {
-            externalConceptMap.forEach((v: any, k: string) => conceptMap.set(k, v));
-        } else if (externalConceptMap) {
-            Object.entries(externalConceptMap).forEach(([k, v]) => conceptMap.set(k, v));
-        }
-
         const chunks: any[][] = [];
         for (let i = 0; i < sourceRows.length; i += batchSize) {
             chunks.push(sourceRows.slice(i, i + batchSize));
@@ -66,8 +64,8 @@ export class PipelineBroker {
 
         const processChunk = async (chunk: any[]) => {
             const batchVals: any[][] = [];
-            for (const r of chunk) {
-                const sourceCode = this.getSourceValue(task, r);
+            for (const row of chunk) {
+                const sourceCode = this.getSourceValue(task, row);
                 if (!sourceCode) continue;
 
                 const mapInfo = conceptMap.get(sourceCode);
@@ -76,25 +74,18 @@ export class PipelineBroker {
                 }
 
                 const targetRow: any[] = [];
-                for (const m of task.mappings) {
+                for (const mapping of task.mappings) {
                     let val: any = null;
-                    if (m.constant !== undefined) {
-                        val = m.constant;
-                    } else if (m.source) {
-                        if (m.source === '$person_id') {
-                            val = personMap[r['patient_id']] || personMap[r['person_id']] || 0;
-                        } else if (m.source === '$mapped_concept_id') {
-                            val = mapInfo?.id || 0;
-                        } else if (m.source === '$internal_id') {
-                            val = r.internal_id;
-                        } else {
-                            val = r[m.source] || null;
-                        }
+                    if (mapping.constant !== undefined) {
+                        val = mapping.constant;
+                    } else if (mapping.source) {
+                        val = this.resolveSourceValue(mapping.source, row, mapInfo, personMap);
                     }
 
-                    if (m.transform === 'parse_float' && val !== null) {
-                        val = parseFloat(String(val)) || 0.0;
-                    }
+                    // Applying transformation via Strategy (OCP)
+                    const transformer = TransformerRegistry.resolve(mapping.transform);
+                    val = transformer.transform(val);
+                    
                     targetRow.push(val);
                 }
                 batchVals.push(targetRow);
@@ -109,15 +100,8 @@ export class PipelineBroker {
             
             for (const subBatch of batchResults) {
                 if (subBatch.length > 0) {
-                    const columns = task.mappings.map(m => m.target).join(', ');
-                    const placeholders = task.mappings.map(() => '?').join(', ');
-                    const rowsPerQuery = Math.floor(900 / task.mappings.length);
-                    for (let k = 0; k < subBatch.length; k += rowsPerQuery) {
-                        const finalBatch = subBatch.slice(k, k + rowsPerQuery);
-                        const finalPlaceholders = finalBatch.map(() => `(${placeholders})`).join(', ');
-                        await db.execute(`INSERT INTO ${task.target_table} (${columns}) VALUES ${finalPlaceholders}`, finalBatch.flat());
-                        totalInserted += finalBatch.length;
-                    }
+                    await this.persistBatch(task, subBatch);
+                    totalInserted += subBatch.length;
                 }
             }
         }
@@ -125,8 +109,39 @@ export class PipelineBroker {
         return totalInserted;
     }
 
+    private normalizeConceptMap(external: any): Map<string, any> {
+        const map = new Map<string, any>();
+        if (!external) return map;
+        
+        if (typeof external.forEach === 'function') {
+            external.forEach((v: any, k: string) => map.set(k, v));
+        } else {
+            Object.entries(external).forEach(([k, v]) => map.set(k, v));
+        }
+        return map;
+    }
+
+    private resolveSourceValue(source: string, row: any, mapInfo: any, personMap: Record<string, number>): any {
+        if (source === '$person_id') return personMap[row['patient_id']] || personMap[row['person_id']] || 0;
+        if (source === '$mapped_concept_id') return mapInfo?.id || 0;
+        if (source === '$internal_id') return row.internal_id;
+        return row[source] || null;
+    }
+
+    private async persistBatch(task: TaskDefinition, records: any[][]) {
+        const columns = task.mappings.map(m => m.target).join(', ');
+        const placeholders = task.mappings.map(() => '?').join(', ');
+        const maxPlaceholders = 900; // SQLite limit protection
+        const rowsPerQuery = Math.floor(maxPlaceholders / task.mappings.length);
+        
+        for (let k = 0; k < records.length; k += rowsPerQuery) {
+            const finalBatch = records.slice(k, k + rowsPerQuery);
+            const finalPlaceholders = finalBatch.map(() => `(${placeholders})`).join(', ');
+            await this.db.execute(`INSERT INTO ${task.target_table} (${columns}) VALUES ${finalPlaceholders}`, finalBatch.flat());
+        }
+    }
+
     private getSourceValue(task: TaskDefinition, row: any): string | null {
-        // Priority: find mapping that targets the primary domain source_value (e.g. condition_source_value, measurement_source_value)
         const primaryMapping = task.mappings.find(m => 
             m.target.includes('source_value') && 
             !m.target.includes('unit') && 
@@ -134,11 +149,6 @@ export class PipelineBroker {
             !m.target.includes('qualifier')
         );
         
-        if (primaryMapping?.source) {
-             return row[primaryMapping.source];
-        }
-        
-        // Fallback: search for common source columns
-        return row['lab_test'] || row['condition_name'] || row['source_code'] || null;
+        return primaryMapping?.source ? row[primaryMapping.source] : (row['lab_test'] || row['condition_name'] || row['source_code'] || null);
     }
 }

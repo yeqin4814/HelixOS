@@ -296,41 +296,83 @@ export class ProfilingEngine implements IEngineStage {
 }
 
 /**
- * Main Declarative Engine Composition
+ * Verification Engine stage: Wraps qualityChecker for consistency with IEngineStage
+ */
+export class VerificationEngine implements IEngineStage {
+    async execute(manifest: ETLManifest, context: ETLContext): Promise<ETLResult> {
+        logger.info(`[Verification] Executing automated DQD integrity scan`);
+        const targetTables = Object.keys(context.transformation?.table_metrics || {});
+        // If results from transformation stage are available in context or we derive them
+        return await qualityChecker.executeDQDRules(targetTables) as any;
+    }
+}
+
+/**
+ * Main Declarative Engine Composition (Refactored for SOLID)
  */
 export class DeclarativeEngine {
-    private idService = new IdService();
-    private landing = new LandingEngine();
-    private profiling = new ProfilingEngine();
-    private transformation: TransformationEngine;
-    private standardization = new StandardizationEngine();
+    private stages: Map<string, IEngineStage> = new Map();
+    private idService: IdService;
 
-    constructor() {
-        this.transformation = new TransformationEngine(this.idService);
+    constructor(customIdService?: IdService) {
+        this.idService = customIdService || new IdService();
+        this.initDefaultStages();
     }
 
+    private initDefaultStages() {
+        this.registerStage('landing', new LandingEngine());
+        this.registerStage('profiling', new ProfilingEngine());
+        this.registerStage('transformation', new TransformationEngine(this.idService));
+        this.registerStage('standardization', new StandardizationEngine());
+        this.registerStage('verification', new VerificationEngine());
+    }
+
+    /**
+     * Registers a new stage in the ETL pipeline (OCP compliance)
+     */
+    registerStage(name: string, stage: IEngineStage) {
+        this.stages.set(name, stage);
+        return this;
+    }
+
+    /**
+     * Executes the configured pipeline stages defined in the manifest
+     */
     async execute(manifest: ETLManifest, context: ETLContext = {}): Promise<any> {
         logger.info(`[HTDE] Starting multi-stage ingestion loop: ${manifest.manifest_id}`);
         const results: Record<string, any> = {};
+        const stageConfigs = manifest.stages || {};
+        
+        // Define the execution sequence based on standard order
+        const executionOrder = ['landing', 'profiling', 'transformation', 'standardization', 'verification'];
+        
+        for (const stageName of executionOrder) {
+            const hasExplicitConfig = (stageConfigs as any)[stageName];
+            const shouldRun = hasExplicitConfig || 
+                             (stageName === 'transformation' && manifest.steps) || 
+                             (stageName === 'profiling' && context.force_profile) ||
+                             (stageName === 'verification' && results.transformation);
 
-        if (manifest.stages?.landing) {
-            results.landing = await this.landing.execute(manifest, context);
+            if (shouldRun) {
+                const stage = this.stages.get(stageName);
+                if (stage) {
+                    try {
+                        const stageResult = await stage.execute(manifest, { ...context, ...results });
+                        results[stageName] = stageResult;
+
+                        // Circuit Breaker logic
+                        if (manifest.options?.circuit_breaker && stageResult.status === "Failure") {
+                            logger.warn(`[HTDE] Circuit breaker triggered by stage: ${stageName}`);
+                            break;
+                        }
+                    } catch (err: any) {
+                        logger.error(`[HTDE] Stage "${stageName}" failed critically: ${err.message}`);
+                        results[stageName] = { status: "Failure", error: err.message };
+                        if (manifest.options?.circuit_breaker) break;
+                    }
+                }
+            }
         }
-
-        if (manifest.stages?.profiling || context.force_profile) {
-            results.profiling = await this.profiling.execute(manifest, context);
-        }
-
-        if (manifest.stages?.transformation || manifest.steps) {
-            results.transformation = await this.transformation.execute(manifest, context);
-        }
-
-        if (manifest.stages?.standardization) {
-            results.standardization = await this.standardization.execute(manifest, context);
-        }
-
-        // Automated Data Quality Check (Stage 4)
-        results.validation = await qualityChecker.executeDQDRules(Object.keys(results.transformation?.table_metrics || {}));
 
         return results;
     }

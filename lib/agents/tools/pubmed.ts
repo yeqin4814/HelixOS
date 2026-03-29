@@ -69,19 +69,19 @@ export const fetchPubMedDetails = tool({
             const data = await response.json();
             
             const results = pmids.map(id => {
-                const doc = data.result[id];
-                if (!doc) return { pmid: id, error: 'Not found' };
+                const doc = data.result?.[id];
+                if (!doc) return { pmid: id, error: 'Not found in result set' };
                 
                 return {
                     pmid: id,
-                    title: doc.title,
+                    title: doc.title || 'Untitled Document',
                     pubDate: doc.pubdate,
                     journal: doc.fulljournalname,
                     authors: doc.authors?.map((a: any) => a.name) || [],
                     doi: doc.elocationid?.replace('doi: ', ''),
                     source: 'PubMed'
                 };
-            });
+            }).filter(r => !r.error);
 
             return {
                 papers: results,

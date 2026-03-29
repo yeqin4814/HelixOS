@@ -270,6 +270,7 @@ export default function OmopConverterPage() {
                                 toggleFlag={toggleFlag}
                                 logAuditTrail={logAuditTrail}
                                 setActiveTab={setActiveTab}
+                                executionResults={executionResults}
                             />
                         )}
 

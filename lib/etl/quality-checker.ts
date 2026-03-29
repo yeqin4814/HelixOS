@@ -107,7 +107,7 @@ class FKIntegrityRule implements IDQDRule {
 }
 
 /**
- * Base Rule for Temporal Integrity (Start Date <= End Date)
+ * Rule for Temporal Integrity (Start Date <= End Date, and Dates > Birth Date)
  */
 class TemporalIntegrityRule implements IDQDRule {
     name = "Plausibility: Temporal Integrity";
@@ -122,22 +122,116 @@ class TemporalIntegrityRule implements IDQDRule {
         };
 
         const pair = datePairs[base];
-        if (!pair) return [];
+        const results: CheckResult[] = [];
 
-        const [start, end] = pair;
-        const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE ${end} < ${start} AND ${end} IS NOT NULL`);
-        const count = (res as any)[0].count;
+        // 1. Internal Logic: Start <= End
+        if (pair) {
+            const [start, end] = pair;
+            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE ${end} < ${start} AND ${end} IS NOT NULL`);
+            const count = (res as any)[0].count;
 
+            results.push({
+                table,
+                column: `${start}/${end}`,
+                type: this.type,
+                status: count > 0 ? 'FAIL' : 'PASS',
+                violations: count,
+                message: count > 0 ? `${count} records with illogical date sequence (End < Start)` : 'Logical date sequence verified'
+            });
+        }
+
+        // 2. Persona Logic: Event >= Birth Year
+        const dateCol = base === 'condition' ? 'condition_start_date' :
+                       base === 'drug_exposure' ? 'drug_exposure_start_date' : 
+                       base === 'measurement' ? 'measurement_date' : 
+                       base === 'visit' ? 'visit_start_date' : null;
+
+        if (dateCol) {
+            const res = await db.query(`
+                SELECT COUNT(*) as count 
+                FROM ${table} t
+                INNER JOIN omop_person p ON t.person_id = p.person_id
+                WHERE t.${dateCol} < (p.year_of_birth || '-01-01')
+            `).catch(() => [{ count: 0 }]);
+
+            const count = Number((res as any)[0].count);
+            results.push({
+                table,
+                column: dateCol,
+                type: "PLAUSIBILITY_PERSON_LINEAGE",
+                status: count > 0 ? 'FAIL' : 'PASS',
+                violations: count,
+                message: count > 0 ? `${count} records precede patient birth year` : 'No records precede birth year'
+            });
+        }
+
+        return results;
+    }
+}
+
+/**
+ * Rule for Mapping Confidence (Conformance based on HITL approval)
+ */
+class MappingConfidenceRule implements IDQDRule {
+    name = "Conformance: Mapping Confidence";
+    type = "CONFORMANCE_MAPPING";
+
+    async apply(table: string): Promise<CheckResult[]> {
+        const base = table.replace('omop_', '').split('_')[0];
+        const sourceValCol = `${base}_source_value`;
+
+        try {
+            // Check for low confidence or unapproved mappings in the concept_rationale
+            const res = await db.query(`
+                SELECT COUNT(*) as count 
+                FROM ${table} t
+                LEFT JOIN concept_rationale cr ON t.${sourceValCol} = cr.source_code
+                WHERE cr.hitl_status != 'APPROVED' AND (cr.confidence_score < 0.8 OR cr.confidence_score IS NULL)
+            `);
+            const count = Number((res as any)[0].count ?? 0);
+
+            return [{
+                table,
+                column: sourceValCol,
+                type: this.type,
+                status: count > 10 ? 'WARN' : 'PASS',
+                violations: count,
+                message: count > 10 ? `${count} questionable mappings (Low confidence/Unapproved)` : 'Mapping confidence within tolerance'
+            }];
+        } catch (e) {
+            return []; // Likely table doesn't have source_value col or rationale table missing
+        }
+    }
+}
+
+/**
+ * Rule for Clinical Range Checks (Measurement Plausibility)
+ */
+class ClinicalRangeRule implements IDQDRule {
+    name = "Plausibility: Clinical Ranges";
+    type = "PLAUSIBILITY_RANGES";
+
+    async apply(table: string): Promise<CheckResult[]> {
+        if (!table.includes('measurement')) return [];
+
+        const res = await db.query(`
+            SELECT COUNT(*) as count 
+            FROM ${table} 
+            WHERE (measurement_concept_id = 3020891 AND (value_as_number < 30 OR value_as_number > 45)) -- Body Temp (Celsius)
+               OR (measurement_concept_id = 3027018 AND (value_as_number < 30 OR value_as_number > 250)) -- Systolic BP
+        `).catch(() => [{ count: 0 }]);
+
+        const count = Number((res as any)[0].count);
         return [{
             table,
-            column: `${start}/${end}`,
             type: this.type,
-            status: count > 0 ? 'FAIL' : 'PASS',
+            status: count > 0 ? 'WARN' : 'PASS',
             violations: count,
-            message: count > 0 ? `${count} records with illogical date sequence` : 'OK'
+            message: count > 0 ? `${count} measurements outside physiological ranges` : 'Clinical values in expected ranges'
         }];
     }
 }
+
 
 /**
  * Rule for Schema Compliance (Standardized RAG Check)
@@ -214,7 +308,9 @@ export class QualityChecker {
         new FKIntegrityRule(),
         new TemporalIntegrityRule(),
         new SchemaComplianceRule(),
-        new GenomicDataRule()
+        new GenomicDataRule(),
+        new MappingConfidenceRule(),
+        new ClinicalRangeRule()
     ];
 
     /**

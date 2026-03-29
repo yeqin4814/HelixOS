@@ -16,6 +16,7 @@ interface ReviewTabProps {
     logAuditTrail: () => void;
     setActiveTab: (t: any) => void;
     showToast?: (opts: any) => void;
+    executionResults?: any;
 }
 
 export const ReviewTab = ({
@@ -27,7 +28,8 @@ export const ReviewTab = ({
     toggleFlag,
     logAuditTrail,
     setActiveTab,
-    showToast
+    showToast,
+    executionResults
 }: ReviewTabProps) => {
     return (
         <div className="flex flex-col h-full overflow-hidden bg-transparent">
@@ -67,6 +69,73 @@ export const ReviewTab = ({
                             </Button>
                         </div>
                     </header>
+
+                    {executionResults?.verification && (
+                        <section className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+                            <Card className="border-2 border-slate-200/50 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl rounded-[2.5rem] overflow-hidden shadow-2xl shadow-indigo-500/5 transition-all hover:border-indigo-200 dark:hover:border-indigo-800">
+                                <CardHeader className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 bg-slate-50/40 dark:bg-slate-800/40">
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-4">
+                                            <div className="h-12 w-12 rounded-2xl bg-indigo-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                                                <Activity className="h-6 w-6" />
+                                            </div>
+                                            <div>
+                                                <CardTitle className="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">Automated Quality Overview</CardTitle>
+                                                <CardDescription className="text-xs font-medium text-slate-500 uppercase tracking-widest mt-1 italic">
+                                                    Real-time Data Quality Dashboard (DQD) — Verification Stage Result
+                                                </CardDescription>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <Badge variant="outline" className="px-3 py-1 bg-green-500/10 text-green-600 border-green-500/20 font-bold uppercase tracking-tighter text-[10px]">
+                                                {executionResults.verification.details.filter((r: any) => r.status === 'PASS').length} PASSED
+                                            </Badge>
+                                            <Badge variant="outline" className="px-3 py-1 bg-red-500/10 text-red-600 border-red-500/20 font-bold uppercase tracking-tighter text-[10px]">
+                                                {executionResults.verification.details.filter((r: any) => r.status === 'FAIL').length} FAILED
+                                            </Badge>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="p-0">
+                                    <div className="grid grid-cols-1 divide-y divide-slate-100 dark:divide-slate-800/50">
+                                        {executionResults.verification.details.map((check: any, i: number) => (
+                                            <div key={i} className="group p-6 flex items-center justify-between transition-all hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                                                <div className="flex items-center gap-6">
+                                                    <div className={cn(
+                                                        "h-8 w-8 rounded-full flex items-center justify-center transition-all",
+                                                        check.status === 'PASS' 
+                                                            ? "bg-green-100 dark:bg-green-500/10 text-green-600 dark:text-green-500 group-hover:scale-110" 
+                                                            : check.status === 'WARN'
+                                                            ? "bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-500 group-hover:scale-110"
+                                                            : "bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-500 group-hover:animate-pulse"
+                                                    )}>
+                                                        {check.status === 'PASS' ? <CheckCircle2 className="h-4 w-4" /> : <Info className="h-4 w-4" />}
+                                                    </div>
+                                                    <div>
+                                                        <p className="text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-tight">{check.name || check.type}</p>
+                                                        <div className="flex items-center gap-3 mt-1.5">
+                                                            <Badge variant="ghost" className="text-[10px] font-mono tracking-tighter bg-slate-100 dark:bg-slate-800/50 text-slate-500 uppercase px-1.5 h-4">
+                                                                {check.table}
+                                                            </Badge>
+                                                            <p className="text-xs font-medium text-slate-400 leading-none italic">{check.message}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {check.violations > 0 && (
+                                                    <Badge variant="outline" className={cn(
+                                                        "px-3 py-1 font-mono text-xs border-none shadow-sm",
+                                                        check.status === 'FAIL' ? "bg-red-600 text-white" : "bg-amber-500 text-white"
+                                                    )}>
+                                                        {check.violations} VIOLATIONS
+                                                    </Badge>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </section>
+                    )}
 
                     <div className="space-y-8">
                         {isLoadingQa ? (

@@ -18,7 +18,6 @@ async function callMcpTool(name: string, args: any) {
         headers: { 
             'Content-Type': 'application/json',
             'Accept': 'application/json, text/event-stream', // REQUIRED by this MCP implementation
-            'Host': 'medical.clinivisa.com'
         },
         body: JSON.stringify({
             jsonrpc: '2.0',
@@ -33,7 +32,8 @@ async function callMcpTool(name: string, args: any) {
 
     if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Medical MCP Error (${response.status}): ${errorText}`);
+        const shortError = errorText.length > 200 ? errorText.substring(0, 200) + '...' : errorText;
+        throw new Error(`Medical MCP Error (${response.status}): ${shortError}`);
     }
 
     const text = await response.text();

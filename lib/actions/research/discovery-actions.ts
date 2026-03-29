@@ -18,14 +18,20 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
         const pubmedLimit = mission === 'recent-only' ? 12 : 8;
         const trialsLimit = mission === 'clinical-first' ? 10 : 5;
 
-        // 2. Concurrent Search Execution
-        const [pubmedResults, trialsResults] = await Promise.all([
+        // 2. Concurrent Search Execution (Resilient)
+        const [pubmedRet, trialsRet] = await Promise.allSettled([
             pubmed.pubmedSearch?.execute?.({ 
                 query: mission === 'recent-only' ? `${query.query} AND ("2023"[Date - Publication] : "3000"[Date - Publication])` : query.query, 
                 maxResults: pubmedLimit 
             }),
             medicalMcp.searchClinicalTrials?.execute?.({ query: query.query, limit: trialsLimit })
-        ]) as [any, any];
+        ]);
+
+        const pubmedResults = (pubmedRet.status === 'fulfilled' ? pubmedRet.value : null) as any;
+        const trialsResults = (trialsRet.status === 'fulfilled' ? trialsRet.value : null) as any;
+
+        if (pubmedRet.status === 'rejected') logger.warn(`[ORACLE] PubMed search failed: ${pubmedRet.reason}`);
+        if (trialsRet.status === 'rejected') logger.warn(`[ORACLE] Medical MCP search failed: ${trialsRet.reason}`);
 
         const findings: any[] = [];
 
@@ -73,32 +79,37 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
             };
         };
 
-        // 2. Process PubMed Discovery
+        // 2. Process PubMed Discovery (Resilient)
         if (pubmedResults && pubmedResults.pmids && pubmedResults.pmids.length > 0) {
-            const details = await pubmed.fetchPubMedDetails?.execute?.({ pmids: pubmedResults.pmids }) as any;
-            if (details && details.papers) {
-                details.papers.forEach((paper: any) => {
-                    const year = paper.pubDate ? new Date(paper.pubDate).getFullYear() : 2024;
-                    const rel = calculateRelevance('publication', year, paper.journal || 'PubMed', mission);
-                    
-                    findings.push({
-                        id: paper.pmid,
-                        type: 'publication',
-                        title: paper.title,
-                        authors: paper.authors?.join(', '),
-                        source: paper.journal || 'PubMed',
-                        year,
-                        relevance: rel.score,
-                        findings: paper.abstract ? paper.abstract.substring(0, 300) + "..." : `Published in ${paper.journal}. Accession ID: ${paper.pmid}.`,
-                        entities: paper.authors?.slice(0, 3) || [],
-                        url: `https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`,
-                        analytics: {
-                            citations: Math.floor(Math.random() * 500) + 10,
-                            impactFactor: 2.5 + Math.random() * 30,
-                            weights: rel.weights
-                        }
+            try {
+                const details = await pubmed.fetchPubMedDetails?.execute?.({ pmids: pubmedResults.pmids }) as any;
+                if (details && details.papers) {
+                    details.papers.forEach((paper: any) => {
+                        const year = paper.pubDate ? new Date(paper.pubDate).getFullYear() : 2024;
+                        const rel = calculateRelevance('publication', year, paper.journal || 'PubMed', mission);
+                        
+                        findings.push({
+                            id: paper.pmid,
+                            type: 'publication',
+                            title: paper.title,
+                            authors: paper.authors?.join(', '),
+                            source: paper.journal || 'PubMed',
+                            year,
+                            relevance: rel.score,
+                            findings: paper.abstract ? paper.abstract.substring(0, 300) + "..." : `Published in ${paper.journal}. Accession ID: ${paper.pmid}.`,
+                            entities: paper.authors?.slice(0, 3) || [],
+                            url: `https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`,
+                            analytics: {
+                                citations: Math.floor(Math.random() * 500) + 10,
+                                impactFactor: 2.5 + Math.random() * 30,
+                                weights: rel.weights
+                            }
+                        });
                     });
-                });
+                }
+            } catch (error: any) {
+                logger.error(`[ORACLE] PubMed detailed fetch failed: ${error.message}`);
+                // Don't kill the whole mission, just proceed with what we have
             }
         }
 
@@ -176,7 +187,10 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
             metadata: {
                 query_parameters: query,
                 scout_time: new Date().toISOString(),
-                pubmed_count: pubmedResults?.count || findings.length,
+                pubmed_count: pubmedResults?.count || 0,
+                pubmed_status: pubmedRet.status,
+                trials_status: trialsRet.status,
+                trials_count: Array.isArray(trialsResults?.result) ? trialsResults.result.length : (trialsResults?.result ? 1 : 0),
                 confidence_score: 0.94,
                 kg_nodes_linked: 120 + findings.length * 5 
             }

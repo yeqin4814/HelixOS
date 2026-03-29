@@ -1,7 +1,7 @@
 import { db } from '../db';
 import { logger } from '../agents/voltagent-config';
 import { arboristBroker } from '../vectors/arborist-broker';
-import { PipelineBroker } from '../etl/pipeline-broker';
+
 import { athenaAdapter, AthenaCredentials } from './athena';
 import { TerminologyService } from './omop/terminology-service';
 import { SchemaBroker } from './omop/schema-broker';
@@ -425,23 +425,14 @@ WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
         rationaleRows.forEach((r: any) => { conceptMap.set(r.source_code, { id: r.target_concept_id, domain: r.themis_domain_routing }); });
 
         // 5. Execute HTDE (High-Throughput Declarative Engine)
-        // Note: The manifest now handles person/visit identity linkage via $ID_LOOKUP
+        // This now includes Landing, Profiling, Transformation, Standardization, and Verification (DQD)
         const executionResult = await declarativeEngine.executeManifest(manifest, conceptMap, {});
         
-        // 6. Helix DQD: Run automated quality checks across the newly populated Gold tables
-        const { qualityChecker } = require('./omop/quality-checker');
-        const tablesToCheck = manifest.steps.map((s: any) => s.target_table);
-        const qualityReports = [];
-        
-        for (const table of tablesToCheck) {
-            const report = await qualityChecker.runTableChecks(table);
-            qualityReports.push(...report);
-        }
-
         return { 
             ...executionResult, 
-            quality_dashboard: qualityReports,
             manifest_id: manifest.manifest_id,
+            tx_id: manifest.manifest_id, // Alias for UI consistency
+            quality_dashboard: executionResult.verification?.details || [], // For backward compatibility with legacy UI
             timestamp: new Date().toISOString()
         };
     }
@@ -464,17 +455,14 @@ WHERE cr.hitl_status = 'APPROVED' AND cr.themis_domain_routing = 'Measurement';
         const conceptMap = new Map();
         rationaleRows.forEach((r: any) => { conceptMap.set(r.source_code, { id: r.target_concept_id, domain: r.themis_domain_routing }); });
 
-        // 4. Run Multi-Source Pipeline
+        // 4. Run Multi-Source Pipeline (HTDE)
         const executionResult = await declarativeEngine.executeManifest(manifest, conceptMap, {});
-
-        // 5. Automated Data Quality Check
-        const { qualityChecker } = require('./omop/quality-checker');
-        const report = await qualityChecker.runTableChecks('omop_person'); // Basic check
 
         return {
             ...executionResult,
-            quality_dashboard: report,
             manifest_id: manifest.manifest_id,
+            tx_id: manifest.manifest_id,
+            quality_dashboard: executionResult.verification?.details || [],
             sources_included: tableNames.length,
             timestamp: new Date().toISOString()
         };

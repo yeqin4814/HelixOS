@@ -121,7 +121,7 @@ async function runStagedPipelineTest() {
     console.log(JSON.stringify(results.clinical, null, 2));
 
     // 4. Verify DQD Results
-    const validation = results.clinical.validation;
+    const validation = results.clinical.verification;
     console.log(">>> DQD VALIDATION REPORT:");
     console.table(validation.details);
 

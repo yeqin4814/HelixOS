@@ -40,7 +40,7 @@ export const ProtocolDesignCard: React.FC<ProtocolDesignCardProps> = ({
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-indigo-400" />
-            Study Metadata & Design
+            Study Type & Methodology
           </CardTitle>
           <Badge variant="outline" className={cn("text-[10px] uppercase font-bold", getReviewColor(irbReviewLevel))}>
             IRB: {irbReviewLevel.replace('_', ' ')}

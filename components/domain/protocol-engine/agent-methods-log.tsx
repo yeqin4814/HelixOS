@@ -35,7 +35,7 @@ export default function AgentMethodsLog({ steps }: AgentMethodsLogProps) {
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <BrainCircuit className="h-4 w-4 text-indigo-500" />
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Agent Methods Log</h3>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Agent Log</h3>
                 </div>
                 <div className="flex gap-1">
                     <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
