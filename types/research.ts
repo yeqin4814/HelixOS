@@ -1,3 +1,5 @@
+export type SearchStrategy = 'helix-weighted' | 'clinical-first' | 'impact-factor' | 'recent-only' | 'regulatory-first' | 'semantic-deep'
+
 export interface ResearchAnalytics {
   citations?: number
   impactFactor?: number

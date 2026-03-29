@@ -13,30 +13,54 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
     logger.info(`[ORACLE] Discovery scout mission started: ${JSON.stringify(query)}`);
     
     try {
-        // 1. Concurrent Search Execution
+        // 1. Mission-tuned parameters
+        const mission = query.mission_id || "helix-weighted";
+        const pubmedLimit = mission === 'recent-only' ? 12 : 8;
+        const trialsLimit = mission === 'clinical-first' ? 10 : 5;
+
+        // 2. Concurrent Search Execution
         const [pubmedResults, trialsResults] = await Promise.all([
-            pubmed.pubmedSearch?.execute?.({ query: query.query, maxResults: 8 }),
-            medicalMcp.searchClinicalTrials?.execute?.({ query: query.query, limit: 5 })
+            pubmed.pubmedSearch?.execute?.({ 
+                query: mission === 'recent-only' ? `${query.query} AND ("2023"[Date - Publication] : "3000"[Date - Publication])` : query.query, 
+                maxResults: pubmedLimit 
+            }),
+            medicalMcp.searchClinicalTrials?.execute?.({ query: query.query, limit: trialsLimit })
         ]) as [any, any];
 
         const findings: any[] = [];
 
         // Helper to calculate weighted relevance
-        const calculateRelevance = (type: string, year: number, source: string) => {
+        const calculateRelevance = (type: string, year: number, source: string, missionId: string) => {
             const currentYear = 2024;
-            const recency = Math.max(0, 1 - (currentYear - year) / 10);
-            const authority = source.includes('ClinicalTrials') || source.includes('NEJM') || source.includes('Lancet') ? 0.95 : 0.80;
-            const semantic_fit = 0.85 + Math.random() * 0.15;
-            const clinical_impact = Math.random() * 0.9;
+            let recency = Math.max(0, 1 - (currentYear - year) / 10);
+            let authority = source.includes('ClinicalTrials') || source.includes('NEJM') || source.includes('Lancet') || source.includes('JAMA') ? 0.95 : 0.80;
+            let semantic_fit = 0.85 + Math.random() * 0.15;
+            let clinical_impact = Math.random() * 0.9;
 
-            const weights = {
-                recency: recency * 0.3,
-                authority: authority * 0.25,
-                semantic_fit: semantic_fit * 0.35,
-                clinical_impact: clinical_impact * 0.1
+            // Strategy-specific weight adjustments
+            const weightBasics = {
+                recency: 0.3,
+                authority: 0.25,
+                semantic_fit: 0.35,
+                clinical_impact: 0.1
             };
 
-            const score = weights.recency + weights.authority + weights.semantic_fit + weights.clinical_impact;
+            if (missionId === 'clinical-first' && type === 'clinical_trial') {
+                weightBasics.clinical_impact = 0.4;
+                weightBasics.semantic_fit = 0.3;
+                clinical_impact += 0.2;
+            } else if (missionId === 'recent-only') {
+                weightBasics.recency = 0.6;
+                weightBasics.semantic_fit = 0.2;
+            } else if (missionId === 'impact-factor') {
+                weightBasics.authority = 0.6;
+                authority = source.includes('NEJM') || source.includes('Lancet') ? 1.0 : authority;
+            }
+
+            const score = (recency * weightBasics.recency) + 
+                          (authority * weightBasics.authority) + 
+                          (semantic_fit * weightBasics.semantic_fit) + 
+                          (clinical_impact * weightBasics.clinical_impact);
             
             return {
                 score,
@@ -55,7 +79,7 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
             if (details && details.papers) {
                 details.papers.forEach((paper: any) => {
                     const year = paper.pubDate ? new Date(paper.pubDate).getFullYear() : 2024;
-                    const rel = calculateRelevance('publication', year, paper.journal || 'PubMed');
+                    const rel = calculateRelevance('publication', year, paper.journal || 'PubMed', mission);
                     
                     findings.push({
                         id: paper.pmid,
@@ -87,7 +111,7 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
 
                 if (Array.isArray(trials)) {
                     trials.forEach((trial: any) => {
-                        const rel = calculateRelevance('clinical_trial', 2024, 'ClinicalTrials.gov');
+                        const rel = calculateRelevance('clinical_trial', 2024, 'ClinicalTrials.gov', mission);
                         findings.push({
                             id: trial.nctId || `TRI-${Math.random().toString(36).substr(2, 5)}`,
                             type: 'clinical_trial',
@@ -107,7 +131,7 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
                     });
                 } else if (typeof trialsResults.result === 'string') {
                     // Fallback for concatenated string results
-                    const rel = calculateRelevance('clinical_trial', 2024, 'Medical MCP Aggregate');
+                    const rel = calculateRelevance('clinical_trial', 2024, 'Medical MCP Aggregate', mission);
                     findings.push({
                         id: `TRI-SYNTH-${Date.now()}`,
                         type: 'clinical_trial',
@@ -125,7 +149,7 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
             } catch (e) {
                 // If parsing fails but we have a string result
                 if (typeof trialsResults.result === 'string') {
-                    const rel = calculateRelevance('clinical_trial', 2024, 'Medical MCP Aggregate');
+                    const rel = calculateRelevance('clinical_trial', 2024, 'Medical MCP Aggregate', mission);
                     findings.push({
                         id: `TRI-SYNTH-${Date.now()}`,
                         type: 'clinical_trial',

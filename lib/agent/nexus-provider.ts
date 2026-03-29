@@ -175,13 +175,43 @@ export class NexusProvider {
         return this.callMCPTool(process.env.OPEN_NOTEBOOK_MCP_URL || "https://notebook-mcp.clinivisa.com/mcp", toolName, args);
     }
 
-    /**
-     * Generic MCP tool caller via HTTP/SSE.
-     * Manages a session-based workflow as per the MCP spec:
-     * 1. GET request to initialize session and get SSE endpoint.
-     * 2. POST request with the sessionId.
-     */
     private async callMCPTool(baseUrl: string, toolName: string, args: any) {
+        if (this.mock) {
+            logger.info(`[NexusProvider] [MOCK] Calling MCP Tool: ${toolName}`);
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            // Mocked results for common tools
+            if (toolName === 'create_notebook') {
+                return JSON.stringify({
+                    success: true,
+                    data: { id: `nb_${Math.random().toString(36).substring(7)}`, name: args.name }
+                });
+            }
+            if (toolName === 'list_notebooks') {
+                return JSON.stringify({
+                    success: true,
+                    data: [
+                        { id: 'nb_demo_1', name: 'Cardiology Review', findings: [] },
+                        { id: 'nb_demo_2', name: 'Oncology Insights', findings: [] }
+                    ]
+                });
+            }
+            if (toolName === 'create_note') {
+                return JSON.stringify({
+                    success: true,
+                    data: { id: `nt_${Math.random().toString(36).substring(7)}`, title: args.title }
+                });
+            }
+            if (toolName === 'oracle_search') {
+              return JSON.stringify({
+                  success: true,
+                  findings: []
+              });
+            }
+            
+            return JSON.stringify({ success: true, data: {} });
+        }
+
         logger.info(`[NexusProvider] Calling MCP Tool: ${toolName} at ${baseUrl}`);
         
         // Extract host for routing (mandatory for Nexus cluster vhosts)
@@ -239,6 +269,17 @@ export class NexusProvider {
                         logger.error(`[NexusProvider] Failed to parse SSE JSON: ${dataMatch[1]}`);
                     }
                 }
+            }
+
+            if (responseData.error) {
+                logger.error(`[NexusProvider] MCP Tool ${toolName} returned error: ${JSON.stringify(responseData.error)}`);
+                throw new Error(responseData.error.message || 'MCP Tool Error');
+            }
+
+            // Extract the result text if it follows standard MCP tool output format
+            const text = responseData.result?.content?.[0]?.text;
+            if (typeof text === 'string') {
+                return text;
             }
 
             return responseData;

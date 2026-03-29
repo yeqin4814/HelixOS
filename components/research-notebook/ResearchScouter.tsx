@@ -26,6 +26,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Separator } from "@/components/ui/separator"
 
 interface ResearchScouterProps {
   onSearch: (query: string, focus: string) => void
@@ -37,18 +38,26 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
   const [activeFocus, setActiveFocus] = useState("multimodal")
 
   const strategies = [
-    { id: 'weighted', label: 'Helix Weighted', description: 'Balanced heuristic (Authority + Recency + Fit)', icon: <Sparkles className="w-3.5 h-3.5 text-primary" /> },
-    { id: 'impact', label: 'Impact Factor', description: 'Priority on high-citation major journals', icon: <Zap className="w-3.5 h-3.5 text-amber-500" /> },
-    { id: 'recency', label: 'Recent Only', description: 'Focus on 2023-2024 publications', icon: <Cpu className="w-3.5 h-3.5 text-blue-500" /> },
-    { id: 'clinical', label: 'Clinical First', description: 'Prioritize NCT results and trial registries', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> }
+    { id: 'helix-weighted', label: 'Helix Weighted', description: 'Balanced heuristic (Authority + Recency + Fit)', icon: <Sparkles className="w-3.5 h-3.5 text-primary" /> },
+    { id: 'impact-factor', label: 'Impact Factor', description: 'Priority on high-citation major journals', icon: <Zap className="w-3.5 h-3.5 text-amber-500" /> },
+    { id: 'recent-only', label: 'Recent Only', description: 'Focus on 2023-2024 publications', icon: <Cpu className="w-3.5 h-3.5 text-blue-500" /> },
+    { id: 'clinical-first', label: 'Clinical First', description: 'Prioritize NCT results and trial registries', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> }
   ]
 
-  const [activeStrategy, setActiveStrategy] = useState("weighted")
+  const themes = [
+    { id: 'multimodal', label: 'Multimodal (All)', icon: <Globe className="w-3.5 h-3.5" />, color: "text-blue-500" },
+    { id: 'genomics', label: 'Genomics & Omics', icon: <Dna className="w-3.5 h-3.5" />, color: "text-rose-500" },
+    { id: 'clintrials', label: 'Clinical Trials', icon: <FileSearch className="w-3.5 h-3.5" />, color: "text-amber-500" },
+    { id: 'dbsearch', label: 'Database Deep Search', icon: <Database className="w-3.5 h-3.5" />, color: "text-emerald-500" }
+  ]
+
+  const [activeStrategy, setActiveStrategy] = useState("helix-weighted")
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!query.trim()) return
-    onSearch(query, activeFocus)
+    // Combine Focus and Strategy for more context? Or keep them separate.
+    onSearch(query, activeStrategy)
   }
 
   return (

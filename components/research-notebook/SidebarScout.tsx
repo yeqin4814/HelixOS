@@ -13,7 +13,10 @@ import {
   PanelRightOpen,
   History,
   Settings2,
-  Radar
+  Radar,
+  Library,
+  FolderOpen,
+  Plus
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -25,7 +28,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { useState, useRef, useEffect } from "react"
+import { Badge } from "@/components/ui/badge"
+import { ResearchCollection } from "@/types/research"
 
 export interface Message {
   role: 'agent' | 'user'
@@ -40,6 +44,10 @@ interface SidebarScoutProps {
   onSendMessage: (msg: string) => void
   onToggleSidebar: () => void
   isOpen: boolean
+  collections: ResearchCollection[]
+  activeCollectionId: string | null
+  onSelectCollection: (id: string) => void
+  onNewCollection: () => void
 }
 
 export function SidebarScout({ 
@@ -47,210 +55,157 @@ export function SidebarScout({
   isThinking, 
   onSendMessage, 
   onToggleSidebar,
-  isOpen 
+  isOpen,
+  collections = [],
+  activeCollectionId,
+  onSelectCollection,
+  onNewCollection
 }: SidebarScoutProps) {
-  const [inputValue, setInputValue] = useState("")
-  const scrollRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
-    }
-  }, [messages, isThinking])
-
-  const handleSend = () => {
-    if (inputValue.trim() && !isThinking) {
-      onSendMessage(inputValue)
-      setInputValue("")
-    }
-  }
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleSend()
-    }
-  }
-
   return (
-    <motion.div
+    <motion.div 
       initial={false}
-      animate={{ 
-        width: isOpen ? 380 : 64,
-      }}
+      animate={{ width: isOpen ? 320 : 80 }}
       className={cn(
-        "relative h-[calc(100vh-8rem)] bg-background/80 border-l border-border backdrop-blur-3xl transition-all duration-500 overflow-hidden flex flex-col group/sidebar",
-        !isOpen && "items-center py-6"
+        "flex flex-col h-full bg-card/40 backdrop-blur-xl border-r border-border/50 transition-all duration-300 relative z-20 overflow-hidden",
+        !isOpen && "items-center"
       )}
     >
-      {/* Sidebar Header */}
-      <div className={cn(
-          "flex items-center justify-between px-5 pt-5 mb-5 shrink-0",
-          !isOpen && "flex-col gap-8 px-0"
-      )}>
+      {/* Header */}
+      <div className={cn("p-6 flex items-center justify-between", !isOpen && "flex-col gap-6 p-4")}>
         {isOpen ? (
           <div className="flex items-center gap-3">
-             <div className="relative">
-                <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-premium">
-                    <Radar className="w-5 h-5 text-white" />
-                </div>
-                {isThinking && (
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-background border-2 border-background flex items-center justify-center text-primary">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
-                  </div>
-                )}
+             <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+                <Radar className="w-5 h-5 text-white animate-pulse-slow" />
              </div>
              <div>
-                <h4 className="text-sm font-black uppercase tracking-[0.2em] text-foreground">Discovery Scout</h4>
-                <div className="flex items-center gap-1.5 text-[10px] text-primary font-bold tracking-widest">
-                    <div className={cn("w-1.5 h-1.5 rounded-full", isThinking ? "bg-primary animate-pulse" : "bg-emerald-500")} />
-                    {isThinking ? "PROBING GRAPHS" : "MISSION READY"}
-                </div>
+                <h4 className="text-xs font-black uppercase tracking-tighter text-foreground">Synthesis Scout</h4>
+                <p className="text-[9px] font-black uppercase tracking-widest text-primary/60">Helix AI Agentic Hub</p>
              </div>
           </div>
         ) : (
-          <div className="relative group/mini group-hover/sidebar:scale-110 transition-transform cursor-pointer" onClick={onToggleSidebar}>
-                <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center">
-                    <Radar className={cn("w-5 h-5", isThinking ? "text-primary animate-pulse" : "text-muted-foreground")} />
-                </div>
-                {isThinking && <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-primary rounded-full border-2 border-background" />}
+          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors">
+            <Radar className="w-5 h-5 text-primary" />
           </div>
         )}
-
         <Button 
           variant="ghost" 
           size="icon" 
           onClick={onToggleSidebar}
-          className={cn(
-            "h-8 w-8 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-all",
-            !isOpen && "mt-10"
-          )}
+          className="h-8 w-8 rounded-lg hover:bg-muted/50 text-muted-foreground transition-all"
         >
           {isOpen ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
         </Button>
       </div>
 
-      <Separator className="bg-border" />
-
-      {/* Main Chat Area */}
-      {isOpen && (
-        <>
-            <ScrollArea className="flex-1 px-5 py-6">
-                <div className="space-y-6">
-                    <AnimatePresence initial={false}>
-                        {messages.map((message, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                className={cn(
-                                    "flex flex-col max-w-[90%]",
-                                    message.role === 'user' ? "ml-auto" : "mr-auto"
-                                )}
-                            >
-                                <div className={cn(
-                                    "px-4 py-3 rounded-2xl text-sm leading-relaxed",
-                                    message.role === 'user' 
-                                        ? "bg-primary text-primary-foreground font-medium rounded-tr-none shadow-premium" 
-                                        : "bg-muted border border-border text-foreground rounded-tl-none shadow-sm"
-                                )}>
-                                    {message.content}
-                                </div>
-                                <span className="text-[10px] text-muted-foreground/50 mt-1 px-1 font-bold uppercase tracking-tighter">
-                                    {message.role === 'user' ? "Principal Investigator" : "Discovery Scout"}
-                                </span>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                    
-                    {isThinking && (
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="flex flex-col max-w-[90%] mr-auto"
-                        >
-                            <div className="px-4 py-4 rounded-2xl bg-muted/50 border border-dashed border-border text-primary rounded-tl-none flex items-center gap-3">
-                                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                                <div className="space-y-1">
-                                    <p className="text-[10px] font-black tracking-widest uppercase opacity-70">Linking Entities</p>
-                                    <div className="flex gap-1 h-1">
-                                         {[0, 1, 2].map(i => <div key={i} className="w-10 h-full bg-primary/20 rounded-full overflow-hidden relative">
-                                            <motion.div 
-                                                animate={{ left: ['-100%', '100%'] }} 
-                                                transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.3 }}
-                                                className="absolute top-0 w-full h-full bg-primary/50" 
-                                            />
-                                         </div>)}
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    )}
-                </div>
-                <div ref={scrollRef} />
-            </ScrollArea>
-
-            {/* Input Footer */}
-            <div className="p-5 shrink-0 bg-card/30 border-t border-border">
-                <div className="relative group">
-                    <div className="relative flex bg-background border border-border rounded-xl overflow-hidden focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10 transition-all shadow-premium">
-                        <textarea 
-                            rows={1}
-                            value={inputValue}
-                            onChange={(e) => setInputValue(e.target.value)}
-                            onKeyDown={handleKeyDown}
-                            placeholder="Re-rank findings based on..."
-                            className="flex-1 bg-transparent px-4 py-3 text-foreground text-sm outline-none resize-none placeholder:text-muted-foreground/40 font-medium"
-                        />
-                        <button 
-                            onClick={handleSend}
-                            disabled={!inputValue.trim() || isThinking}
-                            className={cn(
-                                "px-4 py-2 text-primary hover:text-primary/80 transition-all flex items-center justify-center shrink-0",
-                                (!inputValue.trim() || isThinking) && "opacity-30"
-                            )}
-                        >
-                            <Send className="w-5 h-5" />
-                        </button>
+      <ScrollArea className="flex-1 px-4">
+        <div className="space-y-8 pb-10">
+          {/* Active Collections Section */}
+          <div className="space-y-4">
+            {isOpen && (
+              <div className="flex items-center justify-between px-2">
+                <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Active Archives</h5>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-6 w-6 rounded-md hover:text-primary transition-all"
+                  onClick={onNewCollection}
+                >
+                  <Plus className="w-3 h-3 text-muted-foreground/40" />
+                </Button>
+              </div>
+            )}
+            
+            <div className="space-y-1.5">
+              {collections.map(collection => (
+                <button
+                  key={collection.id}
+                  onClick={() => onSelectCollection(collection.id)}
+                  className={cn(
+                    "w-full flex items-center gap-3 p-2.5 rounded-xl transition-all border border-transparent group",
+                    activeCollectionId === collection.id 
+                      ? "bg-primary/5 border-primary/20 text-primary" 
+                      : "hover:bg-muted/30 text-muted-foreground/60 hover:text-foreground"
+                  )}
+                >
+                  <div className={cn(
+                    "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
+                    activeCollectionId === collection.id ? "bg-primary text-white shadow-sm" : "bg-muted/50 group-hover:bg-muted"
+                  )}>
+                    <Library className="w-4 h-4" />
+                  </div>
+                  {isOpen && (
+                    <div className="flex-1 text-left min-w-0">
+                      <p className="text-xs font-bold truncate leading-tight">{collection.name}</p>
+                      <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mt-0.5">
+                        {(collection.findings || []).length} Assets
+                      </p>
                     </div>
+                  )}
+                </button>
+              ))}
+              
+              {collections.length === 0 && isOpen && (
+                <div className="p-8 text-center border border-dashed border-border/40 rounded-[2rem] bg-muted/5 mt-4">
+                  <FolderOpen className="w-6 h-6 text-muted-foreground/20 mx-auto mb-2" />
+                  <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">No collections active</p>
                 </div>
-                <div className="mt-3 flex items-center justify-between px-1">
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest">
-                        <Sparkles className="w-3 h-3 text-primary animate-pulse" /> RL Loop Active
-                    </div>
-                    <Button variant="ghost" size="sm" className="h-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-primary transition-colors">
-                        Clear Path
-                    </Button>
-                </div>
+              )}
             </div>
-        </>
-      )}
+          </div>
 
-      {/* Mini View Options */}
-      {!isOpen && (
-        <div className="flex flex-col gap-4 mt-auto pb-6">
-             <TooltipProvider>
-                <Tooltip delayDuration={0}>
-                  <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground hover:text-primary hover:bg-muted rounded-xl transition-all">
-                        <History className="w-5 h-5" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="right">Mission History</TooltipContent>
-                </Tooltip>
-             </TooltipProvider>
-             <TooltipProvider>
-                <Tooltip delayDuration={0}>
-                  <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground hover:text-primary hover:bg-muted rounded-xl transition-all">
-                        <Settings2 className="w-5 h-5" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="right">Scout Config</TooltipContent>
-                </Tooltip>
-             </TooltipProvider>
+          <Separator className="bg-border/20 mx-2" />
+
+          {/* Mission Chat Section */}
+          <div className="space-y-4">
+            {isOpen && (
+              <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 px-2">Agent Feed</h5>
+            )}
+            
+            <div className="space-y-4">
+              {messages.map((msg, i) => (
+                <div key={i} className={cn(
+                  "flex gap-3",
+                  msg.role === 'user' ? "flex-row-reverse" : "flex-row"
+                )}>
+                  <div className={cn(
+                    "w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm",
+                    msg.role === 'agent' ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
+                  )}>
+                    {msg.role === 'agent' ? <BrainCircuit className="w-4 h-4" /> : <Settings2 className="w-4 h-4" />}
+                  </div>
+                  {isOpen && (
+                    <div className={cn(
+                      "flex-1 p-3 rounded-[1.25rem] text-[11px] leading-relaxed font-medium transition-all group",
+                      msg.role === 'agent' 
+                        ? "bg-card border border-border/50 text-foreground" 
+                        : "bg-muted/40 text-muted-foreground/80"
+                    )}>
+                      {msg.content}
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {isThinking && (
+                <div className="flex gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  </div>
+                  {isOpen && (
+                    <div className="flex-1 bg-card/30 border border-border/20 p-3 rounded-[1.25rem]">
+                      <div className="flex gap-1.5 h-4 items-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '0ms' }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '150ms' }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '300ms' }} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      )}
+      </ScrollArea>
     </motion.div>
   )
 }
