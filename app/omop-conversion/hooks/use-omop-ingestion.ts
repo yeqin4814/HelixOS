@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import Papa from "papaparse";
 import JSZip from "jszip";
+import { IngestionService } from "@/lib/etl/ingestion-service";
+import { generatePropheticMapping, MappingSuggestion } from "../actions/prophesy-mapping";
 
 export interface OmopStats {
     rowCount: number;
@@ -14,85 +16,43 @@ export const useOmopIngestion = () => {
     const [stats, setStats] = useState<OmopStats | null>(null);
     const [detectedTables, setDetectedTables] = useState<string[]>([]);
     const [isLoadingStats, setIsLoadingStats] = useState(false);
+    const [uploadProgress, setUploadProgress] = useState<{ [fileName: string]: number }>({});
+    const [isUploading, setIsUploading] = useState(false);
+    const [propheticMappings, setPropheticMappings] = useState<MappingSuggestion[]>([]);
+    const [isProphesying, setIsProphesying] = useState(false);
 
-    const processCsvString = (csvText: string, fileName: string): Promise<string> => {
-        return new Promise((resolve, reject) => {
-            Papa.parse(csvText, {
-                header: true,
-                skipEmptyLines: true,
-                complete: async (results) => {
-                    const data = results.data as any[];
-                    if (data.length === 0) {
-                        reject(new Error("Empty or invalid format"));
-                        return;
-                    }
+    const processCsvString = async (csvText: string, fileName: string): Promise<string> => {
+        const cleanTableName = IngestionService.sanitizeTableName(fileName);
+        setIsUploading(true);
 
-                    const columns = Object.keys(data[0]);
-                    const initialRows = data.map(r => columns.map(c => r[c]));
-                    let cleanTableName = "upld_" + fileName.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase();
-
-                    // If mock file, respect the exact schema/table names for downstream agent test stability
-                    if (fileName.includes("sample_clinical_data")) {
-                        cleanTableName = "upld_sample_clinical_data";
-                    }
-
-                    try {
-                        const chunkSize = 10000;
-                        const firstChunk = initialRows.slice(0, Math.min(chunkSize, initialRows.length));
-
-                        // Push to backend
-                        const resFirst = await fetch('/api/omop', {
-                            method: 'POST',
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                                action: 'upload',
-                                tableName: cleanTableName,
-                                columns,
-                                rows: firstChunk,
-                                isFirstChunk: true
-                            })
-                        });
-                        if (!resFirst.ok) throw new Error(await resFirst.text());
-
-                        const sampleDataObjects = firstChunk.slice(0, 50).map((rowArray) => {
-                            const obj: Record<string, any> = {};
-                            columns.forEach((col, idx) => { obj[col] = rowArray[idx]; });
-                            return obj;
-                        });
-
-                        setStats({
-                            rowCount: initialRows.length,
-                            columns: columns,
-                            sampleData: sampleDataObjects,
-                            tableName: cleanTableName
-                        });
-                        setStagingTable(cleanTableName);
-
-                        // Async chunking the rest
-                        (async () => {
-                            for (let i = chunkSize; i < initialRows.length; i += chunkSize) {
-                                const chunk = initialRows.slice(i, i + chunkSize);
-                                await fetch('/api/omop', {
-                                    method: 'POST',
-                                    headers: { "Content-Type": "application/json" },
-                                    body: JSON.stringify({ action: 'upload', tableName: cleanTableName, columns, rows: chunk, isFirstChunk: false })
-                                });
-                            }
-                        })();
-
-                        resolve(cleanTableName);
-                    } catch (err: any) {
-                        reject(err);
-                    }
-                },
-                error: (err: any) => reject(new Error(err.message))
+        try {
+            await IngestionService.processAndUploadCsv(csvText, fileName, {
+                tableName: cleanTableName,
+                onProgress: (progress) => {
+                    setUploadProgress(prev => ({ ...prev, [fileName]: Math.min(100, progress) }));
+                }
             });
-        });
+
+            // Brief stabilization delay for UX, checking if all files in current batch are done
+            setTimeout(() => {
+                setUploadProgress(prev => {
+                    const values = Object.values(prev);
+                    if (values.every(v => v >= 100)) setIsUploading(false);
+                    return prev;
+                });
+            }, 1000);
+
+            return cleanTableName;
+        } catch (err: any) {
+            console.error("Ingestion failed:", err);
+            throw err;
+        }
     };
 
     const handleFileUpload = async (files: FileList | null): Promise<string | undefined> => {
         if (!files || files.length === 0) return;
 
+        setUploadProgress({});
         setIsLoadingStats(true);
         const collectedTables: string[] = [];
         let firstTableName = '';
@@ -149,6 +109,21 @@ export const useOmopIngestion = () => {
         }
     };
 
+    /**
+     * Run the OMOP Oracle to prophesy semantic mappings
+     */
+    const handleProphesy = useCallback(async (columns: string[], sampleData?: any) => {
+        setIsProphesying(true);
+        try {
+            const suggestions = await generatePropheticMapping(columns, JSON.stringify(sampleData));
+            setPropheticMappings(suggestions);
+        } catch (err) {
+            console.error("Oracle Prophesy failed", err);
+        } finally {
+            setIsProphesying(false);
+        }
+    }, []);
+
     return {
         stagingTable,
         setStagingTable,
@@ -157,6 +132,11 @@ export const useOmopIngestion = () => {
         setStats,
         isLoadingStats,
         handleFileUpload,
-        fetchStagingForTable
+        fetchStagingForTable,
+        uploadProgress,
+        isUploading,
+        propheticMappings,
+        isProphesying,
+        handleProphesy
     };
 };

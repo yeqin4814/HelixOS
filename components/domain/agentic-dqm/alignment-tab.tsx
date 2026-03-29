@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useToast } from "@/components/ui/toast";
-import { BrainCircuit, Upload, Bot, Database, Search, Check, ShieldAlert, ShieldCheck, Sparkles, Activity, Diamond, Zap, ArrowRight, Wand2, Table as TableIcon } from "lucide-react";
+import { BrainCircuit, Upload, CloudUpload, Bot, Database, Search, Check, ShieldAlert, ShieldCheck, Sparkles, Activity, Diamond, Zap, ArrowRight, Wand2, Table as TableIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
 import { DatasetAssetSelector } from "./dataset-asset-selector";
 import { LifecycleStageSelector } from "./lifecycle-stage-selector";
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MappingSuggestion } from "../../../app/omop-conversion/actions/prophesy-mapping";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 interface AlignmentTabProps {
@@ -39,6 +41,11 @@ interface AlignmentTabProps {
     lifecycleStage: string;
     setLifecycleStage: (stage: string) => void;
     detectedTables: string[];
+    isUploading?: boolean;
+    uploadProgress?: { [key: string]: number };
+    propheticMappings?: MappingSuggestion[];
+    isProphesying?: boolean;
+    handleProphesy?: (columns: string[], sampleData?: any) => void;
 }
 
 export const AlignmentTab = ({
@@ -64,7 +71,12 @@ export const AlignmentTab = ({
     setSelectedAsset,
     lifecycleStage,
     setLifecycleStage,
-    detectedTables
+    detectedTables,
+    isUploading = false,
+    uploadProgress = {},
+    propheticMappings = [],
+    isProphesying = false,
+    handleProphesy = () => {}
 }: AlignmentTabProps) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const samplesRef = useRef<HTMLDivElement>(null);
@@ -127,6 +139,18 @@ export const AlignmentTab = ({
         runCartographerBatch();
     };
 
+    const handlePropheticAsk = () => {
+        if (!stats?.columns) {
+            showToast({
+                title: "No Data Loaded",
+                description: "Load a dataset first to get clinical prophecies.",
+                type: "error"
+            });
+            return;
+        }
+        handleProphesy(stats.columns, stats.sampleData?.[0]);
+    };
+
     return (
         <div className="flex flex-col h-full overflow-hidden bg-slate-50 dark:bg-slate-950">
             <div className="flex flex-1 overflow-hidden">
@@ -153,6 +177,55 @@ export const AlignmentTab = ({
                     </div>
 
                     <AnimatePresence>
+                        {isUploading && (
+                            <motion.div 
+                                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                className="mb-12 p-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[40px] shadow-2xl relative overflow-hidden group"
+                            >
+                                <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none group-hover:scale-110 transition-transform duration-1000">
+                                    <CloudUpload className="h-32 w-32 text-indigo-600" />
+                                </div>
+                                <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-indigo-500/5 blur-[100px] rounded-full" />
+                                
+                                <div className="relative z-10">
+                                    <div className="flex justify-between items-center mb-8">
+                                        <div className="flex items-center gap-5">
+                                            <div className="h-14 w-14 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center border border-indigo-100 dark:border-indigo-800/50 shadow-sm">
+                                                <Upload className="h-7 w-7 text-indigo-600 dark:text-indigo-400 animate-bounce" />
+                                            </div>
+                                            <div className="space-y-0.5">
+                                                <h4 className="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Ingestion Active</h4>
+                                                <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">Streaming Datasets to Fabric...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="space-y-6">
+                                        {Object.entries(uploadProgress).map(([fileName, progress]) => (
+                                            <div key={fileName} className="space-y-3">
+                                                <div className="flex justify-between items-end gap-4">
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.15em] mb-1 truncate">{fileName}</div>
+                                                        <div className="relative h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/50 dark:border-slate-800/50 shadow-inner">
+                                                            <motion.div 
+                                                                initial={{ width: 0 }}
+                                                                animate={{ width: `${progress}%` }}
+                                                                className="h-full bg-gradient-to-r from-indigo-500 to-indigo-400 relative rounded-full"
+                                                            >
+                                                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
+                                                            </motion.div>
+                                                        </div>
+                                                    </div>
+                                                    <span className="text-xl font-mono font-bold text-slate-900 dark:text-white leading-none tracking-tighter w-14 text-right">{Math.round(progress)}%</span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </motion.div>
+                        )}
                         {isBatchRunning && (
                             <motion.div 
                                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -204,6 +277,115 @@ export const AlignmentTab = ({
                             </motion.div>
                         )}
                     </AnimatePresence>
+
+                    {/* Prophecy Section - Phase 2 Expansion */}
+                    {stats && !isBatchRunning && (
+                        <motion.div 
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="mb-12 mt-8"
+                        >
+                            <div className="flex justify-between items-center mb-6">
+                                <div>
+                                    <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 mb-1">
+                                        <BrainCircuit className="h-4 w-4" />
+                                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em]">Clinical Oracle</h3>
+                                    </div>
+                                    <h2 className="text-xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Mapping Guidance</h2>
+                                </div>
+                                <Button 
+                                    onClick={handlePropheticAsk}
+                                    disabled={isProphesying}
+                                    className="h-11 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-100 dark:shadow-indigo-900/20 group border-0 transition-all font-bold uppercase tracking-widest text-[10px]"
+                                >
+                                    {isProphesying ? (
+                                        <>
+                                            <div className="h-3 w-3 border-2 border-white/30 border-t-white rounded-full animate-spin mr-3" />
+                                            Consulting Oracle...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Wand2 className="h-3.5 w-3.5 mr-3 group-hover:rotate-12 transition-transform shadow-sm" />
+                                            Analyze with RAG
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
+
+                            {propheticMappings.length > 0 ? (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    {propheticMappings.map((suggestion, idx) => (
+                                        <motion.div
+                                            key={`prophecy-${idx}`}
+                                            initial={{ opacity: 0, scale: 0.95 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            transition={{ delay: idx * 0.05 }}
+                                            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[32px] p-6 shadow-sm hover:shadow-xl transition-all group overflow-hidden relative"
+                                        >
+                                            <div className="absolute -right-4 -top-4 opacity-5 group-hover:scale-110 group-hover:opacity-10 transition-all duration-700">
+                                                <BrainCircuit className="h-24 w-24 text-indigo-500" />
+                                            </div>
+                                            <div className="flex justify-between items-start mb-4 relative z-10">
+                                                <Badge className="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-800/50 uppercase tracking-widest text-[8px] px-3 py-1 font-black">
+                                                    Logic Sync {Math.round(suggestion.confidence * 100)}%
+                                                </Badge>
+                                                <div className="h-7 w-7 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center border border-emerald-100 dark:border-emerald-800/50">
+                                                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                                                </div>
+                                            </div>
+                                            <div className="space-y-4 relative z-10">
+                                                <div>
+                                                    <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                                                        <div className="h-1 w-1 rounded-full bg-slate-300" />
+                                                        Source Column
+                                                    </div>
+                                                    <code className="text-[11px] font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg border border-slate-200/50 dark:border-white/5">{suggestion.source_column}</code>
+                                                </div>
+                                                <div className="flex items-center gap-3">
+                                                    <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
+                                                    <ArrowRight className="h-2.5 w-2.5 text-slate-300" />
+                                                    <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
+                                                </div>
+                                                <div>
+                                                    <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                                                        <div className="h-1 w-1 rounded-full bg-indigo-500 shadow-[0_0_5px_rgba(99,102,241,0.5)]" />
+                                                        OMOP Destination
+                                                    </div>
+                                                    <div className="space-y-2">
+                                                        <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-xl border border-slate-100 dark:border-white/5">
+                                                            <span className="text-indigo-500">{suggestion.target_table}</span>
+                                                            <span className="text-slate-300">/</span>
+                                                            <span>{suggestion.target_column}</span>
+                                                        </div>
+                                                        <TooltipProvider>
+                                                            <Tooltip>
+                                                                <TooltipTrigger asChild>
+                                                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 cursor-help border-b border-dotted border-slate-200 dark:border-slate-800 pb-1 italic">
+                                                                        "{suggestion.reasoning}"
+                                                                    </p>
+                                                                </TooltipTrigger>
+                                                                <TooltipContent className="max-w-xs bg-slate-900 text-white rounded-2xl p-4 border-slate-800 shadow-2xl">
+                                                                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-2">Oracle Reasoning</div>
+                                                                    <p className="text-xs leading-relaxed font-medium">{suggestion.reasoning}</p>
+                                                                </TooltipContent>
+                                                            </Tooltip>
+                                                        </TooltipProvider>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="p-8 rounded-[36px] border-2 border-dashed border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center text-center bg-slate-50/50 dark:bg-indigo-950/10">
+                                    <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center mb-4 shadow-sm">
+                                        <Bot className="h-6 w-6 text-slate-300" />
+                                    </div>
+                                    <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">No predictions yet. Ask the Oracle for clinical guidance.</p>
+                                </div>
+                            )}
+                        </motion.div>
+                    )}
  
                     <div className="space-y-6">
                         <div className="grid grid-cols-3 gap-6">

@@ -1,57 +1,45 @@
 import { db } from "../db/index.js";
 import { logger } from "../agents/voltagent-config.js";
+import { SchemaVectorService } from "../vectors/schema-vector-service";
+
+export type CheckStatus = "PASS" | "FAIL" | "WARN";
+
+export interface CheckResult {
+    table: string;
+    column?: string;
+    type: string;
+    status: CheckStatus;
+    violations: number;
+    message: string;
+}
 
 /**
- * Data Quality Dashboard (DQD) Implementation for Helix OS
- * Provides automated integrity checks for OMOP-standardized datasets.
+ * Interface for a Data Quality Rule
  */
-export class QualityChecker {
-    /**
-     * Executes a set of plausibility and conformance checks.
-     */
-    async executeDQDRules(targetTables: string[]): Promise<any> {
-        const results: any[] = [];
-        logger.info(`[HTDE] Stage: Integrity Check (DQD)`);
+export interface IDQDRule {
+    name: string;
+    type: string;
+    apply(table: string): Promise<CheckResult[]>;
+}
 
-        for (const table of targetTables) {
-            // 1. Conformance: Check for mandatory columns that are NULL
-            const mandatoryRes = await this.checkMandatoryColumns(table);
-            results.push(...mandatoryRes);
+/**
+ * Base Rule for Conformance (Mandatory columns)
+ */
+class MandatoryColumnRule implements IDQDRule {
+    name = "Conformance: Mandatory Columns";
+    type = "CONFORMANCE_MANDATORY";
 
-            // 2. Conformance: Check for FK integrity (e.g., person_id must exist in person table)
-            const fkIntegrity = await this.checkFKIntegrity(table);
-            results.push(...fkIntegrity);
+    private rules: Record<string, string[]> = {
+        'person': ['person_id', 'gender_concept_id', 'year_of_birth'],
+        'condition': ['person_id', 'condition_concept_id', 'condition_start_date'],
+        'measurement': ['person_id', 'measurement_concept_id', 'measurement_date'],
+        'visit': ['person_id', 'visit_concept_id', 'visit_start_date']
+    };
 
-            // 3. Plausibility: Check for temporal integrity (e.g., start_date <= end_date)
-            const temporalIntegrity = await this.checkTemporalIntegrity(table);
-            results.push(...temporalIntegrity);
-        }
-
-        const summary = {
-            total_checks: results.length,
-            failures: results.filter(r => r.status === 'FAIL').length,
-            warnings: results.filter(r => r.status === 'WARN').length,
-            details: results
-        };
-
-        return summary;
-    }
-
-    private getBaseName(table: string): string {
-        return table.replace('omop_', '').split('_')[0];
-    }
-
-    private async checkMandatoryColumns(table: string): Promise<any[]> {
-        const base = this.getBaseName(table);
-        const rules: Record<string, string[]> = {
-            'person': ['person_id', 'gender_concept_id', 'year_of_birth'],
-            'condition': ['person_id', 'condition_concept_id', 'condition_start_date'],
-            'measurement': ['person_id', 'measurement_concept_id', 'measurement_date'],
-            'visit': ['person_id', 'visit_concept_id', 'visit_start_date']
-        };
-
-        const mandatory = rules[base] || [];
-        const results = [];
+    async apply(table: string): Promise<CheckResult[]> {
+        const base = table.replace('omop_', '').split('_')[0];
+        const mandatory = this.rules[base] || [];
+        const results: CheckResult[] = [];
 
         for (const col of mandatory) {
             const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE ${col} IS NULL OR ${col} = ''`);
@@ -59,7 +47,7 @@ export class QualityChecker {
             results.push({
                 table,
                 column: col,
-                type: 'CONFORMANCE_MANDATORY',
+                type: this.type,
                 status: count > 0 ? 'FAIL' : 'PASS',
                 violations: count,
                 message: count > 0 ? `${count} records missing mandatory column ${col}` : 'OK'
@@ -67,35 +55,38 @@ export class QualityChecker {
         }
         return results;
     }
+}
 
-    private async checkFKIntegrity(table: string): Promise<any[]> {
-        const base = this.getBaseName(table);
-        if (base === 'person') return []; // Root table
+/**
+ * Base Rule for Foreign Key Integrity
+ */
+class FKIntegrityRule implements IDQDRule {
+    name = "Conformance: FK Integrity";
+    type = "CONFORMANCE_FK_INTEGRITY";
 
-        const fkRules: Record<string, { col: string, fkBase: string, fkCol: string }[]> = {
-            'condition': [
-                { col: 'person_id', fkBase: 'person', fkCol: 'person_id' },
-                { col: 'visit_occurrence_id', fkBase: 'visit', fkCol: 'visit_occurrence_id' }
-            ],
-            'measurement': [
-                { col: 'person_id', fkBase: 'person', fkCol: 'person_id' }
-            ]
-        };
+    private fkRules: Record<string, { col: string, fkBase: string, fkCol: string }[]> = {
+        'condition': [
+            { col: 'person_id', fkBase: 'person', fkCol: 'person_id' },
+            { col: 'visit_occurrence_id', fkBase: 'visit', fkCol: 'visit_occurrence_id' }
+        ],
+        'measurement': [
+            { col: 'person_id', fkBase: 'person', fkCol: 'person_id' }
+        ]
+    };
 
-        const rules = fkRules[base] || [];
-        const results = [];
+    async apply(table: string): Promise<CheckResult[]> {
+        const base = table.replace('omop_', '').split('_')[0];
+        if (base === 'person') return [];
 
-        // Match table names with same suffix if possible
+        const rules = this.fkRules[base] || [];
+        const results: CheckResult[] = [];
         const suffix = table.replace('omop_' + base, '');
 
         for (const r of rules) {
             const fkTable = `omop_${r.fkBase}${suffix}`;
-            
-            // Check if fkTable actually exists before running
             const tableExists = await db.query(`SELECT name FROM sqlite_master WHERE type='table' AND name='${fkTable}'`);
             if ((tableExists as any[]).length === 0) continue;
 
-            // Check for orphaned records
             const res = await db.query(
                 `SELECT COUNT(*) as count FROM ${table} T ` +
                 `LEFT JOIN ${fkTable} F ON T.${r.col} = F.${r.fkCol} ` +
@@ -103,56 +94,153 @@ export class QualityChecker {
             );
             const count = (res as any)[0].count;
             results.push({
-                table: table,
+                table,
                 column: r.col,
-                type: 'CONFORMANCE_FK_INTEGRITY',
+                type: this.type,
                 status: count > 0 ? 'FAIL' : 'PASS',
                 violations: count,
-                message: count > 0 ? `${count} orphaned records (referencing non-existent ${fkTable})` : 'OK'
+                message: count > 0 ? `${count} orphaned records referencing ${fkTable}` : 'OK'
             });
         }
         return results;
     }
+}
 
-    private async checkTemporalIntegrity(table: string): Promise<any[]> {
-        const base = this.getBaseName(table);
-        const results = [];
-        if (base === 'visit') {
-            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE visit_end_date < visit_start_date AND visit_end_date IS NOT NULL`);
-            const count = (res as any)[0].count;
-            results.push({
+/**
+ * Base Rule for Temporal Integrity (Start Date <= End Date)
+ */
+class TemporalIntegrityRule implements IDQDRule {
+    name = "Plausibility: Temporal Integrity";
+    type = "PLAUSIBILITY_TEMPORAL";
+
+    async apply(table: string): Promise<CheckResult[]> {
+        const base = table.replace('omop_', '').split('_')[0];
+        const datePairs: Record<string, [string, string]> = {
+            'visit': ['visit_start_date', 'visit_end_date'],
+            'condition': ['condition_start_date', 'condition_end_date'],
+            'drug_exposure': ['drug_exposure_start_date', 'drug_exposure_end_date']
+        };
+
+        const pair = datePairs[base];
+        if (!pair) return [];
+
+        const [start, end] = pair;
+        const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE ${end} < ${start} AND ${end} IS NOT NULL`);
+        const count = (res as any)[0].count;
+
+        return [{
+            table,
+            column: `${start}/${end}`,
+            type: this.type,
+            status: count > 0 ? 'FAIL' : 'PASS',
+            violations: count,
+            message: count > 0 ? `${count} records with illogical date sequence` : 'OK'
+        }];
+    }
+}
+
+/**
+ * Rule for Schema Compliance (Standardized RAG Check)
+ */
+class SchemaComplianceRule implements IDQDRule {
+    name = "Conformance: Schema Compliance";
+    type = "CONFORMANCE_SCHEMA";
+
+    async apply(table: string): Promise<CheckResult[]> {
+        const base = table.replace('omop_', '').split('_')[0].toUpperCase();
+        
+        // Search for the table in the vectorized schema
+        const results = await SchemaVectorService.search(`The ${base} table`, 1);
+        const match = results.find(r => r.metadata.name === base);
+
+        if (!match) {
+            return [{
                 table,
-                column: 'visit_dates',
-                type: 'PLAUSIBILITY_TEMPORAL',
-                status: count > 0 ? 'FAIL' : 'PASS',
-                violations: count,
-                message: count > 0 ? `${count} records with visit_end_date before visit_start_date` : 'OK'
-            });
-        } else if (base === 'condition') {
-            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE condition_end_date < condition_start_date AND condition_end_date IS NOT NULL`);
-            const count = (res as any)[0].count;
-            results.push({
-                table,
-                column: 'condition_dates',
-                type: 'PLAUSIBILITY_TEMPORAL',
-                status: count > 0 ? 'FAIL' : 'PASS',
-                violations: count,
-                message: count > 0 ? `${count} records with condition_end_date before condition_start_date` : 'OK'
-            });
-            // Also plausibility: condition cannot start in the future relative to some bounds, but for now we stick to start <= end
-        } else if (base === 'drug_exposure') {
-            const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE drug_exposure_end_date < drug_exposure_start_date AND drug_exposure_end_date IS NOT NULL`);
-            const count = (res as any)[0].count;
-            results.push({
-                table,
-                column: 'drug_exposure_dates',
-                type: 'PLAUSIBILITY_TEMPORAL',
-                status: count > 0 ? 'FAIL' : 'PASS',
-                violations: count,
-                message: count > 0 ? `${count} records with drug_exposure_end_date before drug_exposure_start_date` : 'OK'
-            });
+                type: this.type,
+                status: 'WARN',
+                violations: 1,
+                message: `Table ${base} not found in standardized OMOP v5.4 schema.`
+            }];
         }
-        return results;
+
+        return [{
+            table,
+            type: this.type,
+            status: 'PASS',
+            violations: 0,
+            message: `Table matches OMOP standard: ${match.metadata.description}`
+        }];
+    }
+}
+
+/**
+ * Rule for Genomic Data Integrity (VAF Range)
+ */
+class GenomicDataRule implements IDQDRule {
+  name = "Plausibility: Genomic Invariants";
+  type = "PLAUSIBILITY_GENOMIC";
+
+  async apply(table: string): Promise<CheckResult[]> {
+    const base = table.replace('omop_', '').split('_')[0];
+    if (base !== 'variant') return [];
+
+    const res = await db.query(`SELECT COUNT(*) as count FROM ${table} WHERE variant_allele_frequency < 0 OR variant_allele_frequency > 1`);
+    const count = (res as any)[0].count;
+
+    return [{
+      table,
+      column: 'variant_allele_frequency',
+      type: this.type,
+      status: count > 0 ? 'FAIL' : 'PASS',
+      violations: count,
+      message: count > 0 ? `${count} records with invalid Variant Allele Frequency (>1.0 or <0.0)` : 'OK'
+    }];
+  }
+}
+
+/**
+ * Data Quality Dashboard (DQD) Engine for Helix OS
+ */
+export class QualityChecker {
+    private rules: IDQDRule[] = [
+        new MandatoryColumnRule(),
+        new FKIntegrityRule(),
+        new TemporalIntegrityRule(),
+        new SchemaComplianceRule(),
+        new GenomicDataRule()
+    ];
+
+    /**
+     * Executes the registered DQD rules against a set of tables.
+     */
+    async executeDQDRules(targetTables: string[]): Promise<any> {
+        const results: CheckResult[] = [];
+        logger.info(`[HTDE] Stage: Integrity Check (DQD) - Processing ${targetTables.length} tables`);
+
+        for (const table of targetTables) {
+            for (const rule of this.rules) {
+                try {
+                    const ruleResults = await rule.apply(table);
+                    results.push(...ruleResults);
+                } catch (err: any) {
+                    logger.error(`Rule ${rule.name} failed on table ${table}: ${err.message}`);
+                }
+            }
+        }
+
+        return {
+            total_checks: results.length,
+            failures: results.filter(r => r.status === 'FAIL').length,
+            warnings: results.filter(r => r.status === 'WARN').length,
+            details: results
+        };
+    }
+
+    /**
+     * Allows dynamic expansion of rules (e.g., from the UI/Agent)
+     */
+    registerRule(rule: IDQDRule) {
+        this.rules.push(rule);
     }
 }
 

@@ -37,7 +37,9 @@ export default function OmopConverterPage() {
     // 1. Ingestion Logic
     const {
         stagingTable, setStagingTable, stats, setStats, isLoadingStats,
-        handleFileUpload, fetchStagingForTable, detectedTables
+        handleFileUpload, fetchStagingForTable, detectedTables,
+        isUploading, uploadProgress,
+        propheticMappings, isProphesying, handleProphesy
     } = useOmopIngestion();
 
     // 2. Mapping Logic
@@ -235,6 +237,11 @@ export default function OmopConverterPage() {
                                 lifecycleStage={lifecycleStage}
                                 setLifecycleStage={setLifecycleStage}
                                 detectedTables={detectedTables}
+                                isUploading={isUploading}
+                                uploadProgress={uploadProgress}
+                                propheticMappings={propheticMappings}
+                                isProphesying={isProphesying}
+                                handleProphesy={handleProphesy}
                             />
                         )}
 
