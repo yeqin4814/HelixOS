@@ -61,6 +61,7 @@ async function runStagedPipelineTest() {
                         target_table: "omop_person",
                         target_id_column: "person_id",
                         pk_mapping_source: "patient_id",
+                        deduplicate: true,
                         mappings: {
                             gender_source_value: "gender",
                             year_of_birth: "$SOURCE_COL:birth_date",
@@ -71,6 +72,7 @@ async function runStagedPipelineTest() {
                         target_table: "omop_condition_occurrence",
                         target_id_column: "condition_occurrence_id",
                         pk_mapping_source: "internal_id",
+                        deduplicate: false,
                         domain_id: "Condition",
                         mappings: {
                             person_id: "$ID_LOOKUP(omop_person, patient_id)",

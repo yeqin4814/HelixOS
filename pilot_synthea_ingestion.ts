@@ -14,6 +14,8 @@ async function runPilotSyntheaIngestion() {
     await csvLoader.load(path.join(dataPath, "conditions.csv"), "staging_synthea_clinical");
 
     // 2. Clear OMOP Tables for fresh start
+    await db.execute("DELETE FROM omop_id_mapping WHERE target_table = 'omop_person_synthea' OR target_table = 'omop_condition_occurrence_synthea'");
+
     await db.execute("DROP TABLE IF EXISTS omop_person_synthea");
     await db.execute("CREATE TABLE omop_person_synthea (person_id INTEGER PRIMARY KEY, person_source_value TEXT, gender_source_value TEXT, gender_concept_id INTEGER, year_of_birth INTEGER, race_source_value TEXT, race_concept_id INTEGER, ethnicity_source_value TEXT, ethnicity_concept_id INTEGER, source_lineage_id INTEGER)");
     
@@ -33,9 +35,11 @@ async function runPilotSyntheaIngestion() {
             transformation: {
                 steps: [
                     {
+                        source_table: "staging_synthea_patients",
                         target_table: "omop_person_synthea",
                         target_id_column: "person_id",
                         pk_mapping_source: "Id", // Synthea column is 'Id'
+                        deduplicate: true,
                         mappings: {
                             gender_source_value: "GENDER",
                             year_of_birth: "$SOURCE_COL:BIRTHDATE", // Extraction from date string handled by engine
@@ -45,9 +49,10 @@ async function runPilotSyntheaIngestion() {
                         }
                     },
                     {
+                        source_table: "staging_synthea_clinical",
                         target_table: "omop_condition_occurrence_synthea",
                         target_id_column: "condition_occurrence_id",
-                        pk_mapping_source: "internal_id",
+                        deduplicate: false,
                         domain_id: "Condition",
                         mappings: {
                             person_id: "$ID_LOOKUP(omop_person_synthea, PATIENT)",
@@ -68,15 +73,14 @@ async function runPilotSyntheaIngestion() {
         },
         options: {
             batch_size: 5000,
+            parallelism: 4,
+            skip_duplicates: true,
             circuit_breaker: false
         }
     };
 
-    console.log(">>> TRANSFORMING PATIENTS...");
-    const resPatients = await declarativeEngine.execute(syntheaManifest, { source_table: "staging_synthea_patients" });
-    
-    console.log(">>> TRANSFORMING CLINICAL CONDITIONS...");
-    const resConditions = await declarativeEngine.execute(syntheaManifest, { source_table: "staging_synthea_clinical" });
+    console.log(">>> TRANSFORMING STAGED DATA...");
+    const resConditions = await declarativeEngine.execute(syntheaManifest);
 
     console.log(">>> FINAL DQD REPORT (Synthea Pilot):");
     console.table(resConditions.validation.details);

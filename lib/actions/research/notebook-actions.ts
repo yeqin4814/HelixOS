@@ -8,7 +8,7 @@ import { revalidatePath } from "next/cache";
  * Server Actions for Research Notebook (backed by Open Notebook MCP)
  */
 
-const nexus = new NexusProvider({ mock: false });
+const nexus = new NexusProvider({ mock: true });
 
 export async function createResearchNotebook(title: string, context?: string) {
     logger.info(`[RESEARCH] Creating notebook: ${title}`);

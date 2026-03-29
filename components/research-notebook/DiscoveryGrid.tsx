@@ -45,6 +45,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { FindingCard, ResearchCollection } from "@/types/research"
+import { EvidenceMetadata } from "./EvidenceMetadata"
 
 interface DiscoveryGridProps {
   results: FindingCard[]
@@ -180,45 +181,63 @@ export function DiscoveryGrid({
                     
                     <CardContent className="p-5">
                       <div className="flex justify-between items-start mb-4">
+                        <EvidenceMetadata finding={finding} variant="compact" />
                         <div className="flex gap-2">
-                          <Badge 
-                            variant="outline" 
-                            className={cn(
-                              "text-[10px] font-black uppercase tracking-widest h-5 px-1.5 rounded-md",
-                              finding.type === 'clinical_trial' ? "text-amber-400 border-amber-400/20 bg-amber-400/5" :
-                              finding.type === 'publication' ? "text-blue-400 border-blue-400/20 bg-blue-400/5" :
-                              finding.type === 'patent' ? "text-rose-400 border-rose-400/20 bg-rose-400/5" :
-                              "text-emerald-400 border-emerald-400/20 bg-emerald-400/5"
-                            )}
+                          <Button 
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onCollect(finding);
+                            }}
+                            variant="ghost" 
+                            size="icon" 
+                            className="w-8 h-8 rounded-full border border-border/40 hover:bg-primary/5 hover:text-primary transition-colors active:scale-90"
                           >
-                            {finding.type.replace('_', ' ')}
-                          </Badge>
+                             <Plus className="w-4 h-4" />
+                          </Button>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
+                              <Button variant="ghost" size="icon" className="w-8 h-8 rounded-full border border-border/40 hover:bg-primary/5 hover:text-primary transition-colors active:scale-90">
+                                <MoreVertical className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="bg-card/90 backdrop-blur-md rounded-2xl p-1.5 border-border/50">
+                                <DropdownMenuItem 
+                                    className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onToggleSelection(finding.id);
+                                    }}
+                                >
+                                    {selectedIds.includes(finding.id) ? 'Deselect Insight' : 'Select for Synthesis'}
+                                </DropdownMenuItem>
+                                <Separator className="bg-border/20 my-1.5" />
+                                {collections.map(c => (
+                                    <DropdownMenuItem 
+                                        key={c.id} 
+                                        className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            onCollect(finding, c.id);
+                                        }}
+                                    >
+                                        Add to {c.name}
+                                    </DropdownMenuItem>
+                                ))}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
                         </div>
-                        <Button 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onCollect(finding);
-                          }}
-                          variant="outline" 
-                          size="sm" 
-                          className="h-8 rounded-xl bg-background hover:bg-primary/5 text-[9px] font-black uppercase tracking-widest text-foreground hover:text-primary border border-border hover:border-primary/50 px-3 transition-all shadow-sm"
-                        >
-                          <Plus className="w-3.5 h-3.5 mr-1.5" /> + Collection
-                        </Button>
-                      </div>
-                      
-                      <h3 className="text-sm font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                        {finding.title}
-                      </h3>
-                      
-                      <div className="bg-muted/30 border border-border/50 rounded-xl p-3 mb-4">
-                        <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-3 font-medium">
-                          {finding.findings}
-                        </p>
                       </div>
 
+                      <h4 className="text-sm font-bold text-foreground line-clamp-2 leading-tight mb-3">
+                        {finding.title}
+                      </h4>
+                      
+                      <p className="text-[11px] font-medium text-muted-foreground/60 line-clamp-3 leading-relaxed mb-4">
+                        {finding.findings}
+                      </p>
+
                       <div className="flex flex-wrap gap-1.5 mb-4">
-                        {finding.entities.map(entity => (
+                        {finding.entities.slice(0, 3).map(entity => (
                           <span key={entity} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50">
                             {entity}
                           </span>
