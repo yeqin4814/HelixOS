@@ -1,9 +1,41 @@
 "use server"
 
 import { LocalDB } from "@/lib/db/local";
-import { ResearchCollection, FindingCard } from "@/types/research";
+import { NativeResearchNote, ResearchCollection, FindingCard, NativeNoteSourceType } from "@/types/research";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
+
+type NativeNoteRow = {
+    id: string;
+    collection_id: string;
+    title: string;
+    content: string;
+    source_type: NativeNoteSourceType;
+    source_label: string | null;
+    source_url: string | null;
+    file_name: string | null;
+    mime_type: string | null;
+    native_metadata: string | null;
+    created_at: string;
+    updated_at: string;
+};
+
+function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
+    return {
+        id: row.id,
+        collectionId: row.collection_id,
+        title: row.title,
+        content: row.content,
+        sourceType: row.source_type,
+        sourceLabel: row.source_label || undefined,
+        sourceUrl: row.source_url || undefined,
+        fileName: row.file_name || undefined,
+        mimeType: row.mime_type || undefined,
+        nativeMetadata: row.native_metadata ? JSON.parse(row.native_metadata) : undefined,
+        createdAt: new Date(row.created_at),
+        updatedAt: new Date(row.updated_at),
+    };
+}
 
 /**
  * Fetch all native research collections from the local SQLite database.
@@ -99,6 +131,132 @@ export async function addFindingToNativeCollection(collectionId: string, finding
         return { success: true, data: { ...finding, id } };
     } catch (error: any) {
         console.error("[DB] Failed to add finding to native collection:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function createNativeNote(
+    collectionId: string,
+    note: {
+        title: string;
+        content: string;
+        sourceType: NativeNoteSourceType;
+        sourceLabel?: string;
+        sourceUrl?: string;
+        fileName?: string;
+        mimeType?: string;
+        nativeMetadata?: Record<string, unknown>;
+    }
+) {
+    const db = new LocalDB();
+    const id = `note_${uuidv4().substring(0, 8)}`;
+
+    try {
+        await db.execute(
+            `INSERT INTO research_notes
+            (id, collection_id, title, content, source_type, source_label, source_url, file_name, mime_type, native_metadata)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+                id,
+                collectionId,
+                note.title,
+                note.content,
+                note.sourceType,
+                note.sourceLabel || null,
+                note.sourceUrl || null,
+                note.fileName || null,
+                note.mimeType || null,
+                note.nativeMetadata ? JSON.stringify(note.nativeMetadata) : null,
+            ]
+        );
+
+        await db.execute(
+            "UPDATE research_collections SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?",
+            [collectionId]
+        );
+
+        revalidatePath("/research-notebook");
+        return {
+            success: true,
+            data: {
+                id,
+                collectionId,
+                title: note.title,
+                content: note.content,
+                sourceType: note.sourceType,
+                sourceLabel: note.sourceLabel,
+                sourceUrl: note.sourceUrl,
+                fileName: note.fileName,
+                mimeType: note.mimeType,
+                nativeMetadata: note.nativeMetadata,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            } satisfies NativeResearchNote,
+        };
+    } catch (error: any) {
+        console.error("[DB] Failed to create native note:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function listNativeNotes(collectionId: string) {
+    const db = new LocalDB();
+
+    try {
+        const rows = await db.query(
+            "SELECT * FROM research_notes WHERE collection_id = ? ORDER BY created_at DESC",
+            [collectionId]
+        ) as NativeNoteRow[];
+
+        return { success: true, data: rows.map(mapNativeNote) };
+    } catch (error: any) {
+        console.error("[DB] Failed to list native notes:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function searchNativeNotes(collectionId: string, query: string) {
+    const db = new LocalDB();
+
+    try {
+        const rows = await db.query(
+            `SELECT * FROM research_notes
+             WHERE collection_id = ?
+             AND (title LIKE ? OR content LIKE ?)
+             ORDER BY created_at DESC`,
+            [collectionId, `%${query}%`, `%${query}%`]
+        ) as NativeNoteRow[];
+
+        return {
+            success: true,
+            data: {
+                notes: rows.map(mapNativeNote),
+                findings: [],
+            },
+        };
+    } catch (error: any) {
+        console.error("[DB] Failed to search native notes:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function getNativeNote(noteId: string) {
+    const db = new LocalDB();
+
+    try {
+        const rows = await db.query(
+            "SELECT * FROM research_notes WHERE id = ? LIMIT 1",
+            [noteId]
+        ) as NativeNoteRow[];
+
+        const row = rows[0];
+        if (!row) {
+            return { success: false, error: "Note not found" };
+        }
+
+        return { success: true, data: mapNativeNote(row) };
+    } catch (error: any) {
+        console.error("[DB] Failed to get native note:", error);
         return { success: false, error: error.message };
     }
 }

@@ -36,3 +36,20 @@ export interface ResearchCollection {
   findings: FindingCard[]
   createdAt: Date
 }
+
+export type NativeNoteSourceType = 'upload' | 'url' | 'manual'
+
+export interface NativeResearchNote {
+  id: string
+  collectionId: string
+  title: string
+  content: string
+  sourceType: NativeNoteSourceType
+  sourceLabel?: string
+  sourceUrl?: string
+  fileName?: string
+  mimeType?: string
+  nativeMetadata?: Record<string, unknown>
+  createdAt: Date
+  updatedAt: Date
+}
