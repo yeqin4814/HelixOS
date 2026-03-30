@@ -24,5 +24,22 @@ CREATE TABLE IF NOT EXISTS research_findings (
     FOREIGN KEY (collection_id) REFERENCES research_collections(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS research_notes (
+    id TEXT PRIMARY KEY,
+    collection_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    source_type TEXT NOT NULL,
+    source_label TEXT,
+    source_url TEXT,
+    file_name TEXT,
+    mime_type TEXT,
+    native_metadata TEXT,
+    created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    updated_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    FOREIGN KEY (collection_id) REFERENCES research_collections(id) ON DELETE CASCADE
+);
+
 -- Indexing for performance
 CREATE INDEX IF NOT EXISTS idx_findings_collection ON research_findings(collection_id);
+CREATE INDEX IF NOT EXISTS idx_notes_collection ON research_notes(collection_id);

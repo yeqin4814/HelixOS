@@ -8,7 +8,7 @@ describe("Native Research DB Initialization", () => {
         expect(result.success).toBe(true);
         
         const db = new LocalDB();
-        const tables = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('research_collections', 'research_findings')");
-        expect(tables.length).toBe(2);
+        const tables = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('research_collections', 'research_findings', 'research_notes')");
+        expect(tables.length).toBe(3);
     });
 });
