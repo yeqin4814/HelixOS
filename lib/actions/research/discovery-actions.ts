@@ -15,8 +15,11 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
     try {
         // 1. Mission-tuned parameters
         const mission = query.mission_id || "helix-weighted";
-        const pubmedLimit = mission === 'recent-only' ? 12 : 8;
-        const trialsLimit = mission === 'clinical-first' ? 10 : 5;
+        const metaLimit = query.metadata?.limit ? Number(query.metadata.limit) : undefined;
+        
+        // Boosted result limits for comprehensive scouting
+        const pubmedLimit = metaLimit || (mission === 'recent-only' ? 40 : 30);
+        const trialsLimit = metaLimit || (mission === 'clinical-first' ? 25 : 15);
 
         // 2. Concurrent Search Execution (Resilient)
         const [pubmedRet, trialsRet] = await Promise.allSettled([
@@ -183,7 +186,7 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
 
         return { 
             success: true, 
-            findings: findings.slice(0, 15), // Top 15 findings
+            findings: findings.slice(0, 40), // Increased to top 40 findings
             metadata: {
                 query_parameters: query,
                 scout_time: new Date().toISOString(),
