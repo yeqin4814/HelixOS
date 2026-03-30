@@ -19,7 +19,7 @@ export function useResearchCollections() {
     setIsLoading(true)
     try {
       const response = await listResearchNotebooksAction()
-      if (response.success && response.data) {
+      if (response.success && 'data' in response && response.data) {
         // Ensure every notebook has a clear 'id' even if it comes back as '_id'
         const datasets = response.data.map((nb: any) => ({
           ...nb,
@@ -51,7 +51,7 @@ export function useResearchCollections() {
         setIsCreating(true)
         try {
             const response = await createResearchNotebook(name)
-            if (response.success) {
+            if (response.success && 'data' in response) {
                 const data = response.data
                 // Support both 'id' and '_id' from the server
                 const newId = data.id || data._id

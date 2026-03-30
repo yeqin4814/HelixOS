@@ -12,6 +12,7 @@ import { insightsPlatformOrchestrator } from './insights/insights-orchestrator';
 import { marketplacePlatformOrchestrator } from './marketplace/marketplace-orchestrator';
 import { registryPlatformOrchestrator } from './registry/registry-orchestrator';
 import { generateTrustReport } from './trust-broker';
+import { SecurityMode } from './nexus-types';
 
 /**
  * Enterprise Blueprint: The Evidence Librarian (Hardened v2)
@@ -26,6 +27,7 @@ export const LIBRARIAN_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: { ...evidenceLibrarian }
 };
@@ -43,6 +45,7 @@ export const JARVIS_BLUEPRINT: AgentBlueprint = {
         allow_file_system: true,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.ULTRA_SECURE,
     },
     agent_config: {
         name: 'JARVIS',
@@ -66,6 +69,7 @@ export const REPORTING_BLUEPRINT: AgentBlueprint = {
         allow_file_system: true,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.ULTRA_SECURE,
     },
     agent_config: {
         name: 'Reporting Agent',
@@ -89,6 +93,7 @@ export const ACCESS_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.ULTRA_SECURE,
     },
     agent_config: { ...accessPlatformOrchestrator }
 };
@@ -106,6 +111,7 @@ export const QUALITY_BLUEPRINT: AgentBlueprint = {
         allow_file_system: true,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: { 
         name: 'Quality Agent',
@@ -126,6 +132,7 @@ export const KPI_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: { ...kpiPlatformOrchestrator }
 };
@@ -143,6 +150,7 @@ export const TEAM_BLUEPRINT: AgentBlueprint = {
         allow_file_system: true,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: teamOrchestrator
 };
@@ -160,6 +168,7 @@ export const SEARCH_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.FAST_DISCOVERY,
     },
     agent_config: searchPlatformOrchestrator
 };
@@ -177,6 +186,7 @@ export const INSIGHTS_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: insightsPlatformOrchestrator
 };
@@ -194,6 +204,7 @@ export const MARKETPLACE_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: marketplacePlatformOrchestrator
 };
@@ -211,6 +222,7 @@ export const REGISTRY_BLUEPRINT: AgentBlueprint = {
         allow_file_system: true,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.BALANCED,
     },
     agent_config: registryPlatformOrchestrator
 };
@@ -228,6 +240,7 @@ export const TRUST_BLUEPRINT: AgentBlueprint = {
         allow_file_system: false,
         audit_level: 'FULL',
         themis_compliance: true,
+        security_mode: SecurityMode.ULTRA_SECURE,
     },
     agent_config: {
         name: 'Trust Broker',

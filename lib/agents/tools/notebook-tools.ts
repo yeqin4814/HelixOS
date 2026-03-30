@@ -24,17 +24,13 @@ async function callNotebookMcp(name: string, args: any) {
     
     try {
         const result = await nexus.callNotebookTool(name, args);
-        
-        // FastMCP results are usually in result.content[0].text
-        if (result?.content?.[0]?.text) {
-            return result.content[0].text;
-        }
-        
-        if (result?.error) {
-            throw new Error(result.error.message || 'Unknown MCP error');
+        const parsed = JSON.parse(result);
+
+        if (parsed?.error) {
+            throw new Error(parsed.error.message || parsed.error || 'Unknown MCP error');
         }
 
-        return JSON.stringify(result);
+        return JSON.stringify(parsed?.data ?? parsed);
     } catch (error: any) {
         logger.error(`[NOTEBOOK MCP] Tool ${name} failed: ${error.message}`);
         throw error;

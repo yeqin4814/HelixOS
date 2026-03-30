@@ -5,7 +5,7 @@ import { logger } from "../../agents/voltagent-config";
 import { addResearchNoteAction } from "./notebook-actions";
 import { revalidatePath } from "next/cache";
 import mammoth from "mammoth";
-import pdf from "pdf-parse";
+import { PDFParse } from "pdf-parse";
 
 const nexus = new NexusProvider({ mock: false });
 
@@ -68,8 +68,13 @@ export async function ingestFileAction(notebookId: string, fileName: string, bas
             const result = await mammoth.extractRawText({ buffer });
             extractedText = result.value;
         } else if (extension === 'pdf') {
-            const data = await pdf(buffer);
-            extractedText = data.text;
+            const parser = new PDFParse({ data: buffer });
+            try {
+                const data = await parser.getText();
+                extractedText = data.text;
+            } finally {
+                await parser.destroy();
+            }
         } else {
             // Assume plain text if it's not a known binary format
             extractedText = buffer.toString('utf-8');
