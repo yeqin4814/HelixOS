@@ -2,8 +2,7 @@
 
 import { NexusProvider } from "../../agent/nexus-provider";
 import { logger } from "../../agents/voltagent-config";
-import { addResearchNoteAction } from "./notebook-actions";
-import { revalidatePath } from "next/cache";
+import { createNativeNote } from "./native-notebook-actions";
 import mammoth from "mammoth";
 import { PDFParse } from "pdf-parse";
 
@@ -16,6 +15,10 @@ export async function ingestUrlAction(notebookId: string, url: string) {
     logger.info(`[INGESTION] Processing URL: ${url} for notebook ${notebookId}`);
     
     try {
+        if (!notebookId) {
+            return { success: false, error: "No active collection selected." };
+        }
+
         let content = "";
         let title = "Web Resource";
 
@@ -42,9 +45,19 @@ export async function ingestUrlAction(notebookId: string, url: string) {
             }
         }
 
-        // Add to notebook as a note
-        const note = await addResearchNoteAction(notebookId, title, content, url);
-        revalidatePath('/research-notebook');
+        const note = await createNativeNote(notebookId, {
+            title,
+            content,
+            sourceType: "url",
+            sourceLabel: title,
+            sourceUrl: url,
+            nativeMetadata: {
+                source_url: url,
+            },
+        });
+        if (!note.success) {
+            return { success: false, error: note.error || "Failed to persist native note." };
+        }
         return { success: true, note };
 
     } catch (error: any) {
@@ -60,6 +73,10 @@ export async function ingestFileAction(notebookId: string, fileName: string, bas
     logger.info(`[INGESTION] Processing File: ${fileName} for notebook ${notebookId}`);
     
     try {
+        if (!notebookId) {
+            return { success: false, error: "No active collection selected." };
+        }
+
         let extractedText = "";
         const buffer = Buffer.from(base64Content, 'base64');
         const extension = fileName.split('.').pop()?.toLowerCase();
@@ -84,8 +101,16 @@ export async function ingestFileAction(notebookId: string, fileName: string, bas
             return { success: false, error: "Extraction failed or document is empty." };
         }
 
-        const note = await addResearchNoteAction(notebookId, `Document: ${fileName}`, extractedText);
-        revalidatePath('/research-notebook');
+        const note = await createNativeNote(notebookId, {
+            title: `Document: ${fileName}`,
+            content: extractedText,
+            sourceType: "upload",
+            fileName,
+            mimeType: extension === "pdf" ? "application/pdf" : extension === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "text/plain",
+        });
+        if (!note.success) {
+            return { success: false, error: note.error || "Failed to persist native note." };
+        }
         return { success: true, note };
     } catch (error: any) {
         logger.error(`[INGESTION] File Ingestion failed for ${fileName}: ${error.message}`);
