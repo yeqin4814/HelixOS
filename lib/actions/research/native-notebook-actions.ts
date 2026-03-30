@@ -215,27 +215,49 @@ export async function listNativeNotes(collectionId: string) {
     }
 }
 
-export async function searchNativeNotes(collectionId: string, query: string) {
+export async function searchNativeCollectionContent(collectionId: string, query: string) {
     const db = new LocalDB();
+    const likeQuery = `%${query}%`;
 
     try {
-        const rows = await db.query(
-            `SELECT * FROM research_notes
-             WHERE collection_id = ?
-             AND (title LIKE ? OR content LIKE ?)
-             ORDER BY created_at DESC`,
-            [collectionId, `%${query}%`, `%${query}%`]
-        ) as NativeNoteRow[];
+        const [noteRows, findingRows] = await Promise.all([
+            db.query(
+                `SELECT * FROM research_notes
+                 WHERE collection_id = ?
+                 AND (title LIKE ? OR content LIKE ?)
+                 ORDER BY created_at DESC`,
+                [collectionId, likeQuery, likeQuery]
+            ) as Promise<NativeNoteRow[]>,
+            db.query(
+                `SELECT * FROM research_findings
+                 WHERE collection_id = ?
+                 AND (title LIKE ? OR findings LIKE ?)
+                 ORDER BY created_at DESC`,
+                [collectionId, likeQuery, likeQuery]
+            ) as Promise<any[]>,
+        ]);
+
+        const findings: FindingCard[] = findingRows.map((row) => ({
+            id: row.id,
+            title: row.title,
+            type: row.type || "publication",
+            source: row.source || "Unknown",
+            year: row.year || undefined,
+            relevance: 1,
+            findings: row.findings || "",
+            entities: row.entities ? JSON.parse(row.entities) : [],
+            url: row.url || undefined,
+        }));
 
         return {
             success: true,
             data: {
-                notes: rows.map(mapNativeNote),
-                findings: [],
+                notes: noteRows.map(mapNativeNote),
+                findings,
             },
         };
     } catch (error: any) {
-        console.error("[DB] Failed to search native notes:", error);
+        console.error("[DB] Failed to search native collection content:", error);
         return { success: false, error: error.message };
     }
 }
