@@ -104,4 +104,14 @@ describe("Research ingestion actions", () => {
     expect(result.error).toContain("empty");
     expect(createNativeNoteMock).not.toHaveBeenCalled();
   });
+
+  it("fails cleanly when url ingestion resolves to empty content", async () => {
+    callNotebookToolMock.mockResolvedValue(JSON.stringify({ content: "   ", title: "Empty article" }));
+
+    const result = await ingestUrlAction("collection_1", "https://example.com/article");
+
+    expect(result.success).toBe(false);
+    expect(result.error).toContain("empty");
+    expect(createNativeNoteMock).not.toHaveBeenCalled();
+  });
 });

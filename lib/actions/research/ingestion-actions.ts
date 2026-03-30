@@ -45,6 +45,10 @@ export async function ingestUrlAction(notebookId: string, url: string) {
             }
         }
 
+        if (!content || content.trim().length === 0) {
+            return { success: false, error: "Extraction failed or document is empty." };
+        }
+
         const note = await createNativeNote(notebookId, {
             title,
             content,
