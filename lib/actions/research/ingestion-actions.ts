@@ -37,7 +37,7 @@ export async function ingestUrlAction(notebookId: string, url: string) {
                 const scrapeResult = await nexus.callNotebookTool('scrape_url', { url });
                 const data = JSON.parse(scrapeResult);
                 content = data.content;
-                title = data.title;
+                title = data.title || `Aggregated Resource: ${url.split('/').pop() || 'Discovery'}`;
             } catch (e) {
                 // Mock result for demonstration if tool is missing on remote host
                 content = `Aggregated content from ${url}. Identified key clinical endpoints and safety parameters for the specified therapy.`;
