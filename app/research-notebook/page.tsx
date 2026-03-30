@@ -190,7 +190,7 @@ export default function ResearchNotebookPage() {
                           onToggleSelection={toggleSelection}
                           onBulkCollect={handleBulkCollect}
                           onFeedback={handleFeedback}
-                          onCollect={async (f) => { await addFindingToCollection(f) }}
+                          onCollect={async (f, cid) => { await addFindingToCollection(f, cid) }}
                           onNewCollection={() => setIsCreatingInline(true)}
                           onFindingSelect={selectFinding}
                           forcedView={showGraph ? 'graph' : 'grid'}

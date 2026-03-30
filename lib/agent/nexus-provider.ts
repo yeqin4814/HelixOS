@@ -23,6 +23,15 @@ export class NexusProvider {
     private useProxy: boolean;
     private mock: boolean;
 
+    // Static mock storage for persistence across provider instances (simplified state)
+    private static mockState = {
+        notebooks: [
+            { id: 'nb_demo_1', name: 'Cardiology Review', findings: [] },
+            { id: 'nb_demo_2', name: 'Oncology Insights', findings: [] }
+        ],
+        notes: [] as any[]
+    };
+
     constructor(config?: { useProxy?: boolean, mock?: boolean }) {
         this.useProxy = config?.useProxy ?? true;
         this.mock = config?.mock ?? false;
@@ -175,67 +184,115 @@ export class NexusProvider {
         return this.callMCPTool(process.env.OPEN_NOTEBOOK_MCP_URL || "https://notebook-mcp.clinivisa.com/mcp", toolName, args);
     }
 
-    private async callMCPTool(baseUrl: string, toolName: string, args: any) {
+    private normalizeResponse(responseData: any): string {
+        // If it's already an error, return it
+        if (responseData.error) {
+            return JSON.stringify({
+                success: false,
+                error: typeof responseData.error === 'string' ? responseData.error : (responseData.error.message || 'Unknown MCP Error')
+            });
+        }
+
+        // Standard MCP tool result pattern
+        if (responseData.result && responseData.result.content) {
+            const text = responseData.result.content[0]?.text;
+            if (typeof text === 'string') {
+                try {
+                    // If the text itself is a JSON string of a result object, use its data
+                    const parsed = JSON.parse(text);
+                    if (parsed && typeof parsed === 'object') {
+                        return JSON.stringify({
+                            success: true,
+                            data: parsed.data || parsed.results || parsed,
+                            ...parsed
+                        });
+                    }
+                } catch (e) {
+                    // Not JSON text, just return as a data field
+                    return JSON.stringify({ success: true, data: text });
+                }
+            }
+            return JSON.stringify({ success: true, data: responseData.result.content });
+        }
+
+        // Generic result extraction
+        const result = responseData.result ?? responseData;
+        
+        // If it's already in our success/data format, return it stringified
+        if (result && typeof result === 'object' && ('success' in result || 'data' in result)) {
+            return JSON.stringify({
+                success: result.success ?? true,
+                data: result.data ?? result,
+                ...result
+            });
+        }
+
+        return JSON.stringify({
+            success: true,
+            data: result
+        });
+    }
+
+    private async callMCPTool(baseUrl: string, toolName: string, args: any): Promise<string> {
         if (this.mock) {
             logger.info(`[NexusProvider] [MOCK] Calling MCP Tool: ${toolName}`);
             await new Promise(resolve => setTimeout(resolve, 300));
+            // In mock mode, we manually return stringified normalized objects already
+            // but let's make it more robust.
 
-            // Mocked results for common tools
+            let mockResult: any = { success: true, data: {} };
+
             if (toolName === 'create_notebook') {
-                return JSON.stringify({
-                    success: true,
-                    data: { id: `nb_${Math.random().toString(36).substring(7)}`, name: args.name }
-                });
-            }
-            if (toolName === 'list_notebooks') {
-                return JSON.stringify({
-                    success: true,
-                    data: [
-                        { id: 'nb_demo_1', name: 'Cardiology Review', findings: [] },
-                        { id: 'nb_demo_2', name: 'Oncology Insights', findings: [] }
-                    ]
-                });
-            }
-            if (toolName === 'create_note') {
-                return JSON.stringify({
-                    success: true,
-                    data: { id: `nt_${Math.random().toString(36).substring(7)}`, title: args.title }
-                });
-            }
-            if (toolName === 'oracle_search') {
-              return JSON.stringify({
-                  success: true,
-                  findings: []
-              });
+                const newNotebook = { 
+                    id: `nb_${Math.random().toString(36).substring(7)}`, 
+                    name: args.title || 'Untitled',
+                    findings: [],
+                    createdAt: new Date()
+                };
+                NexusProvider.mockState.notebooks.push(newNotebook);
+                mockResult = { success: true, data: newNotebook };
+            } else if (toolName === 'list_notebooks') {
+                mockResult = { success: true, data: NexusProvider.mockState.notebooks };
+            } else if (toolName === 'get_notebook') {
+                const notebooks = (NexusProvider.mockState as any).notebooks;
+                const nb = notebooks.find((n: any) => n.id === args.notebook_id) || notebooks[0];
+                mockResult = { success: true, data: nb };
+            } else if (toolName === 'create_note') {
+                const newNote = { 
+                    id: `nt_${Math.random().toString(36).substring(7)}`, 
+                    title: args.title,
+                    content: args.content,
+                    notebook_id: args.notebook_id
+                };
+                NexusProvider.mockState.notes.push(newNote);
+                const notebooks = (NexusProvider.mockState as any).notebooks;
+                const nb = notebooks.find((n: any) => n.id === args.notebook_id);
+                if (nb) {
+                    if (!nb.findings) nb.findings = [];
+                    (nb as any).findings.push(newNote);
+                }
+                mockResult = { success: true, data: newNote };
+            } else if (toolName === 'oracle_search') {
+                mockResult = { success: true, findings: [] };
             }
             
-            return JSON.stringify({ success: true, data: {} });
+            return JSON.stringify(mockResult);
         }
 
         logger.info(`[NexusProvider] Calling MCP Tool: ${toolName} at ${baseUrl}`);
-        
-        // Extract host for routing (mandatory for Nexus cluster vhosts)
         let host = 'medical.clinivisa.com';
         if (baseUrl.includes('notebook')) host = 'notebook-mcp.clinivisa.com';
         
         try {
-            // First, get the session and SSE endpoint via GET
             const initResponse = await axios({
                 method: 'GET',
                 url: baseUrl,
-                headers: { 
-                    'Accept': 'text/event-stream',
-                    'Host': host
-                },
+                headers: { 'Accept': 'text/event-stream', 'Host': host },
                 timeout: 3000, 
-                validateStatus: (_) => true // Extract session headers even from 400/404 responses
-            }).catch(e => {
-                // If it really failed network-wise, return empty
-                return { headers: {} } as any;
-            });
+                validateStatus: (_) => true 
+            }).catch(() => ({ headers: {} } as any));
 
-            const sessionId = initResponse.headers?.['mcp-session-id'] || 
-                              initResponse.headers?.['session-id'];
+            const sessionId = initResponse.headers?.['mcp-session-id'] || initResponse.headers?.['session-id'];
             const postUrl = sessionId ? `${baseUrl}?sessionId=${sessionId}` : baseUrl;
 
             const response = await axios({
@@ -250,44 +307,29 @@ export class NexusProvider {
                 data: {
                     jsonrpc: '2.0',
                     method: 'tools/call',
-                    params: { 
-                        name: toolName, 
-                        arguments: args || {} 
-                    },
+                    params: { name: toolName, arguments: args || {} },
                     id: Date.now()
                 }
             });
 
-            // Handle both plain JSON and SSE framing
             let responseData = response.data;
             if (typeof responseData === 'string') {
                 const dataMatch = responseData.match(/data:\s*(\{[\s\S]*\})/);
                 if (dataMatch) {
-                    try {
-                        responseData = JSON.parse(dataMatch[1]);
-                    } catch (e) {
-                        logger.error(`[NexusProvider] Failed to parse SSE JSON: ${dataMatch[1]}`);
-                    }
+                    try { responseData = JSON.parse(dataMatch[1]); } catch (e) {}
                 }
             }
 
-            if (responseData.error) {
-                logger.error(`[NexusProvider] MCP Tool ${toolName} returned error: ${JSON.stringify(responseData.error)}`);
-                throw new Error(responseData.error.message || 'MCP Tool Error');
-            }
-
-            // Extract the result text if it follows standard MCP tool output format
-            const text = responseData.result?.content?.[0]?.text;
-            if (typeof text === 'string') {
-                return text;
-            }
-
-            return responseData;
+            return this.normalizeResponse(responseData);
         } catch (error: any) {
             const status = error.response?.status;
             const detail = error.response?.data ? JSON.stringify(error.response.data) : error.message;
             logger.error(`[NexusProvider] MCP ${toolName} failed at ${baseUrl}: [${status}] ${detail}`);
-            throw error;
+            return JSON.stringify({
+                success: false,
+                error: detail,
+                status
+            });
         }
     }
 }

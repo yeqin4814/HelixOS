@@ -2,7 +2,8 @@
 
 import { cn } from '@/lib/utils';
 import { SubAgent, getStatusIndicator } from '@/lib/agents/types';
-import { Play, MoreVertical, Activity } from 'lucide-react';
+import { Play, MoreVertical, Activity, Shield, Zap, Lock } from 'lucide-react';
+import { SecurityMode } from '@/lib/agents/nexus-types';
 
 /**
  * AgentStatusCard
@@ -31,6 +32,26 @@ export function AgentStatusCard({ agent, onTrigger, className }: AgentStatusCard
         error: 'bg-red-500',
         idle: 'bg-slate-500',
     };
+
+    const securityConfig: Record<string, { color: string, icon: any, label: string }> = {
+        [SecurityMode.FAST_DISCOVERY]: { 
+            color: 'bg-blue-500/20 border-blue-500/50 text-blue-400', 
+            icon: Zap, 
+            label: 'Fast Discovery' 
+        },
+        [SecurityMode.BALANCED]: { 
+            color: 'bg-purple-500/20 border-purple-500/50 text-purple-400', 
+            icon: Shield, 
+            label: 'Balanced' 
+        },
+        [SecurityMode.ULTRA_SECURE]: { 
+            color: 'bg-amber-500/20 border-amber-500/50 text-amber-400', 
+            icon: Lock, 
+            label: 'Ultra Secure' 
+        },
+    };
+
+    const security = agent.security_mode ? securityConfig[agent.security_mode] : securityConfig[SecurityMode.BALANCED];
 
     return (
         <div
@@ -68,6 +89,17 @@ export function AgentStatusCard({ agent, onTrigger, className }: AgentStatusCard
                     <p className="text-xs text-muted-foreground truncate">
                         {agent.role}
                     </p>
+                </div>
+            </div>
+
+            {/* Security Mode Badge */}
+            <div className="flex gap-2 mb-3">
+                <div className={cn(
+                    'inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] uppercase tracking-wider font-bold',
+                    security.color
+                )}>
+                    <security.icon className="h-3 w-3" />
+                    <span>{security.label}</span>
                 </div>
             </div>
 

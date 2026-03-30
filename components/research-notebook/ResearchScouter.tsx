@@ -65,10 +65,10 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
       <div className="flex items-center justify-between">
           <div className="space-y-1">
               <h2 className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> Biomedical Scout
+                  <Sparkles className="w-4 h-4 text-primary" /> Research Notebook
               </h2>
               <p className="text-[10px] font-bold uppercase tracking-tight text-muted-foreground/40">
-                  Global discovery across journals, trials, and omics databases
+                  Think bigger. Search faster.
               </p>
           </div>
           

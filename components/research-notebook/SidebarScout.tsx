@@ -78,8 +78,8 @@ export function SidebarScout({
                 <Radar className="w-5 h-5 text-white animate-pulse-slow" />
              </div>
              <div>
-                <h4 className="text-xs font-black uppercase tracking-tighter text-foreground">Synthesis Scout</h4>
-                <p className="text-[9px] font-black uppercase tracking-widest text-primary/60">Helix AI Agentic Hub</p>
+                <h4 className="text-xs font-black uppercase tracking-tighter text-foreground">Research Notebook</h4>
+                <p className="text-[9px] font-black uppercase tracking-widest text-primary/60">Think bigger. Search faster.</p>
              </div>
           </div>
         ) : (
@@ -103,7 +103,7 @@ export function SidebarScout({
           <div className="space-y-4">
             {isOpen && (
               <div className="flex items-center justify-between px-2">
-                <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Active Archives</h5>
+                <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">My Collections</h5>
                 <Button 
                   variant="ghost" 
                   size="icon" 

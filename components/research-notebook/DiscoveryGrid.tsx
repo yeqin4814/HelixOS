@@ -211,18 +211,37 @@ export function DiscoveryGrid({
                                     {selectedIds.includes(finding.id) ? 'Deselect Insight' : 'Select for Synthesis'}
                                 </DropdownMenuItem>
                                 <Separator className="bg-border/20 my-1.5" />
-                                {collections.map(c => (
+                                {collections.length > 0 ? (
+                                    collections.map(c => (
+                                        <DropdownMenuItem 
+                                            key={c.id} 
+                                            className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all ml-1"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                onCollect(finding, c.id);
+                                            }}
+                                        >
+                                            <FolderPlus className="w-3 h-3 mr-2 opacity-40" /> Add to {c.name}
+                                        </DropdownMenuItem>
+                                    ))
+                                ) : (
                                     <DropdownMenuItem 
-                                        key={c.id} 
-                                        className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            onCollect(finding, c.id);
-                                        }}
+                                        className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 italic"
+                                        disabled
                                     >
-                                        Add to {c.name}
+                                        No collections found
                                     </DropdownMenuItem>
-                                ))}
+                                )}
+                                <Separator className="bg-border/10 my-1.5" />
+                                <DropdownMenuItem 
+                                    className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 transition-all"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onNewCollection();
+                                    }}
+                                >
+                                    <Plus className="w-3 h-3 mr-2" /> Create New Collection
+                                </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
                         </div>

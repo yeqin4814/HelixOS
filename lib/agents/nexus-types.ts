@@ -1,6 +1,16 @@
 import { z } from 'zod';
 
 /**
+ * Security Mode for Nexus Policy
+ * Defines the trade-off between latency and clinical integrity.
+ */
+export enum SecurityMode {
+    FAST_DISCOVERY = 'FAST_DISCOVERY',
+    BALANCED = 'BALANCED',
+    ULTRA_SECURE = 'ULTRA_SECURE',
+}
+
+/**
  * Nexus Policy Schema (Landlock inspired)
  * Defines what an agent is ALLOWED to do in an enterprise sandbox.
  */
@@ -10,6 +20,7 @@ export const NexusPolicySchema = z.object({
     allow_file_system: z.boolean().default(false),
     audit_level: z.enum(['NONE', 'METADATA', 'FULL']).default('METADATA'),
     themis_compliance: z.boolean().default(true),
+    security_mode: z.nativeEnum(SecurityMode).default(SecurityMode.BALANCED),
 });
 
 /**

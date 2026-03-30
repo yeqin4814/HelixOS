@@ -7,6 +7,7 @@
  */
 
 import { type LanguageModel } from 'ai';
+import { SecurityMode } from './nexus-types';
 
 // ============================================================================
 // Core Agent Status Types
@@ -21,6 +22,7 @@ export interface AgentStatus {
     lastHeartbeat: Date;
     errorCount: number;
     version: string;
+    security_mode?: SecurityMode;
 }
 
 export interface SubAgent extends AgentStatus {
@@ -147,6 +149,7 @@ export const QUALITY_SUB_AGENTS: SubAgent[] = [
         lastHeartbeat: new Date(),
         errorCount: 0,
         version: '1.2.0',
+        security_mode: SecurityMode.FAST_DISCOVERY,
     },
     {
         id: 'auditor',
@@ -158,6 +161,7 @@ export const QUALITY_SUB_AGENTS: SubAgent[] = [
         lastHeartbeat: new Date(),
         errorCount: 0,
         version: '1.1.0',
+        security_mode: SecurityMode.BALANCED,
     },
     {
         id: 'investigator',
@@ -191,6 +195,7 @@ export const QUALITY_SUB_AGENTS: SubAgent[] = [
         lastHeartbeat: new Date(),
         errorCount: 0,
         version: '1.3.0',
+        security_mode: SecurityMode.ULTRA_SECURE,
     },
 ];
 
@@ -205,6 +210,7 @@ export const POLICY_SUB_AGENTS: SubAgent[] = [
         lastHeartbeat: new Date(),
         errorCount: 0,
         version: '1.0.1',
+        security_mode: SecurityMode.ULTRA_SECURE,
     },
     {
         id: 'codifier',
