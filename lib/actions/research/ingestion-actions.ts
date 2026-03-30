@@ -4,6 +4,8 @@ import { NexusProvider } from "../../agent/nexus-provider";
 import { logger } from "../../agents/voltagent-config";
 import { addResearchNoteAction } from "./notebook-actions";
 import { revalidatePath } from "next/cache";
+import mammoth from "mammoth";
+import pdf from "pdf-parse";
 
 const nexus = new NexusProvider({ mock: false });
 
@@ -52,20 +54,36 @@ export async function ingestUrlAction(notebookId: string, url: string) {
 }
 
 /**
- * File Ingestion: Processes PDFs/Word docs (Placeholder)
- * In production, this would use 'markitdown' on the server-side.
+ * File Ingestion: Processes PDFs/Word docs with text extraction.
  */
-export async function ingestFileAction(notebookId: string, fileName: string, fileContent: string) {
+export async function ingestFileAction(notebookId: string, fileName: string, base64Content: string) {
     logger.info(`[INGESTION] Processing File: ${fileName} for notebook ${notebookId}`);
     
     try {
-        // Here we'd typically trigger a markitdown process on the Nexus host.
-        // For the MVP, we assume the content is already extracted or passed in.
-        const note = await addResearchNoteAction(notebookId, `Document: ${fileName}`, fileContent);
+        let extractedText = "";
+        const buffer = Buffer.from(base64Content, 'base64');
+        const extension = fileName.split('.').pop()?.toLowerCase();
+
+        if (extension === 'docx') {
+            const result = await mammoth.extractRawText({ buffer });
+            extractedText = result.value;
+        } else if (extension === 'pdf') {
+            const data = await pdf(buffer);
+            extractedText = data.text;
+        } else {
+            // Assume plain text if it's not a known binary format
+            extractedText = buffer.toString('utf-8');
+        }
+
+        if (!extractedText || extractedText.trim().length === 0) {
+            return { success: false, error: "Extraction failed or document is empty." };
+        }
+
+        const note = await addResearchNoteAction(notebookId, `Document: ${fileName}`, extractedText);
         revalidatePath('/research-notebook');
         return { success: true, note };
     } catch (error: any) {
-        logger.error(`[INGESTION] File Ingestion failed: ${error.message}`);
-        return { success: false, error: error.message };
+        logger.error(`[INGESTION] File Ingestion failed for ${fileName}: ${error.message}`);
+        return { success: false, error: `Extraction error: ${error.message}` };
     }
 }

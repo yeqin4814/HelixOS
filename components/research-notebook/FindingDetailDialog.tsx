@@ -21,7 +21,7 @@ interface FindingDetailDialogProps {
   finding: FindingCard | null
   isOpen: boolean
   onClose: () => void
-  onCollect: (finding: FindingCard) => void
+  onCollect: (finding: FindingCard, collectionId?: string) => void
   isFetchingDetails: boolean
   fullContent: string | null
 }

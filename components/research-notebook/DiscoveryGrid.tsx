@@ -59,6 +59,7 @@ interface DiscoveryGridProps {
   onNewCollection: () => void
   onFindingSelect: (finding: FindingCard) => void
   forcedView?: 'grid' | 'graph'
+  compactView?: boolean
 }
 
 export function DiscoveryGrid({ 
@@ -72,7 +73,8 @@ export function DiscoveryGrid({
   collections,
   onNewCollection,
   onFindingSelect,
-  forcedView = 'grid'
+  forcedView = 'grid',
+  compactView = false
 }: DiscoveryGridProps) {
   // Use forcedView directly for rendering
   const showGraph = forcedView === 'graph'
@@ -145,7 +147,10 @@ export function DiscoveryGrid({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="grid grid-cols-1 xl:grid-cols-2 gap-4 pb-20"
+                className={cn(
+                    "grid gap-4 pb-20",
+                    compactView ? "grid-cols-1" : "grid-cols-1 xl:grid-cols-2"
+                )}
             >
               {results.map((finding, idx) => (
                 <motion.div
@@ -161,7 +166,8 @@ export function DiscoveryGrid({
                     className={cn(
                     "group relative overflow-hidden bg-card border-border hover:border-primary/40 transition-all duration-300 hover:shadow-premium",
                     finding.relevance > 0.95 && "ring-1 ring-primary/20 bg-background/50",
-                    selectedIds.includes(finding.id) && "ring-2 ring-primary border-primary/50 bg-primary/5"
+                    selectedIds.includes(finding.id) && "ring-2 ring-primary border-primary/50 bg-primary/5",
+                    compactView && "border-none shadow-none bg-transparent hover:bg-muted/30"
                   )}>
                     <AnimatePresence>
                         {selectedIds.includes(finding.id) && (
@@ -175,11 +181,11 @@ export function DiscoveryGrid({
                         )}
                     </AnimatePresence>
  
-                    {finding.relevance > 0.95 && (
+                    {finding.relevance > 0.95 && !compactView && (
                       <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 blur-[40px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
                     )}
                     
-                    <CardContent className="p-5">
+                    <CardContent className={cn("p-5", compactView && "p-3")}>
                       <div className="flex justify-between items-start mb-4">
                         <EvidenceMetadata finding={finding} variant="compact" />
                         <div className="flex gap-2">
@@ -194,74 +200,78 @@ export function DiscoveryGrid({
                           >
                              <Plus className="w-4 h-4" />
                           </Button>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                              <Button variant="ghost" size="icon" className="w-8 h-8 rounded-full border border-border/40 hover:bg-primary/5 hover:text-primary transition-colors active:scale-90">
-                                <MoreVertical className="w-4 h-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="bg-card/90 backdrop-blur-md rounded-2xl p-1.5 border-border/50">
-                                <DropdownMenuItem 
-                                    className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        onToggleSelection(finding.id);
-                                    }}
-                                >
-                                    {selectedIds.includes(finding.id) ? 'Deselect Insight' : 'Select for Synthesis'}
-                                </DropdownMenuItem>
-                                <Separator className="bg-border/20 my-1.5" />
-                                {collections.length > 0 ? (
-                                    collections.map(c => (
-                                        <DropdownMenuItem 
-                                            key={c.id} 
-                                            className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all ml-1"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                onCollect(finding, c.id);
-                                            }}
-                                        >
-                                            <FolderPlus className="w-3 h-3 mr-2 opacity-40" /> Add to {c.name}
-                                        </DropdownMenuItem>
-                                    ))
-                                ) : (
-                                    <DropdownMenuItem 
-                                        className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 italic"
-                                        disabled
-                                    >
-                                        No collections found
-                                    </DropdownMenuItem>
-                                )}
-                                <Separator className="bg-border/10 my-1.5" />
-                                <DropdownMenuItem 
-                                    className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 transition-all"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        onNewCollection();
-                                    }}
-                                >
-                                    <Plus className="w-3 h-3 mr-2" /> Create New Collection
-                                </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
+                          {!compactView && (
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                <Button variant="ghost" size="icon" className="w-8 h-8 rounded-full border border-border/40 hover:bg-primary/5 hover:text-primary transition-colors active:scale-90">
+                                  <MoreVertical className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end" className="bg-card/90 backdrop-blur-md rounded-2xl p-1.5 border-border/50">
+                                  <DropdownMenuItem 
+                                      className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50"
+                                      onClick={(e) => {
+                                          e.stopPropagation();
+                                          onToggleSelection(finding.id);
+                                      }}
+                                  >
+                                      {selectedIds.includes(finding.id) ? 'Deselect Insight' : 'Select for Synthesis'}
+                                  </DropdownMenuItem>
+                                  <Separator className="bg-border/20 my-1.5" />
+                                  {collections.length > 0 ? (
+                                      collections.map(c => (
+                                          <DropdownMenuItem 
+                                              key={c.id} 
+                                              className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all ml-1"
+                                              onClick={(e) => {
+                                                  e.stopPropagation();
+                                                  onCollect(finding, c.id);
+                                              }}
+                                          >
+                                              <FolderPlus className="w-3 h-3 mr-2 opacity-40" /> Add to {c.name}
+                                          </DropdownMenuItem>
+                                      ))
+                                  ) : (
+                                      <DropdownMenuItem 
+                                          className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 italic"
+                                          disabled
+                                      >
+                                          No collections found
+                                      </DropdownMenuItem>
+                                  )}
+                                  <Separator className="bg-border/10 my-1.5" />
+                                  <DropdownMenuItem 
+                                      className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 transition-all"
+                                      onClick={(e) => {
+                                          e.stopPropagation();
+                                          onNewCollection();
+                                      }}
+                                  >
+                                      <Plus className="w-3 h-3 mr-2" /> Create New Collection
+                                  </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          )}
                         </div>
                       </div>
 
-                      <h4 className="text-sm font-bold text-foreground line-clamp-2 leading-tight mb-3">
+                      <h4 className={cn("text-sm font-bold text-foreground line-clamp-2 leading-tight mb-3", compactView && "text-xs mb-2")}>
                         {finding.title}
                       </h4>
                       
-                      <p className="text-[11px] font-medium text-muted-foreground/60 line-clamp-3 leading-relaxed mb-4">
+                      <p className={cn("text-[11px] font-medium text-muted-foreground/60 line-clamp-3 leading-relaxed mb-4", compactView && "text-[10px] line-clamp-2 mb-2")}>
                         {finding.findings}
                       </p>
 
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {finding.entities.slice(0, 3).map(entity => (
-                          <span key={entity} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50">
-                            {entity}
-                          </span>
-                        ))}
-                      </div>
+                      {!compactView && (
+                        <div className="flex flex-wrap gap-1.5 mb-4">
+                          {finding.entities.slice(0, 3).map(entity => (
+                            <span key={entity} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50">
+                              {entity}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       <div className="flex flex-col gap-2 pt-3 border-t border-border/50">
                             <div className="flex items-center justify-between">

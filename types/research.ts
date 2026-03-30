@@ -32,6 +32,7 @@ export interface FindingCard {
 export interface ResearchCollection {
   id: string
   name: string
+  description?: string
   findings: FindingCard[]
   createdAt: Date
 }
