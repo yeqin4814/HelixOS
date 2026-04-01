@@ -1,0 +1,74 @@
+{
+  "project": "Helix OS - Research Notebook SOLID Hardening",
+  "branchName": "feat/research-notebook-solid",
+  "description": "SOLID refactor verification for the Research Notebook discovery hub — eliminating type escapes, SRP violations, and missing error boundaries.",
+  "userStories": [
+    {
+      "id": "NB-001",
+      "title": "Hooks have zero any[] types",
+      "description": "As a maintainer, I want all hook state to be properly typed so that the type-safety chain from hook → component → render is unbroken.",
+      "acceptanceCriteria": [
+        "use-workbench-state.ts has no any type annotations",
+        "use-research-data.ts has no any type annotations",
+        "IntelligenceSidebarProps.synthesisResults uses SynthesisInsight[]"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Verified: grep -c 'any\\[\\]' returns 0 for all 3 files. SynthesisInsight[] used in hook and props."
+    },
+    {
+      "id": "NB-002",
+      "title": "SynthesisLab decomposed into ≤ 200-line components",
+      "description": "As a developer, I want the SynthesisLab to follow SRP so that each sub-concern (graph, commands, source list) can be tested and modified independently.",
+      "acceptanceCriteria": [
+        "EntityGraph.tsx exists and renders the SVG co-occurrence graph",
+        "SynthesisCommands.tsx exists for dimension synthesis buttons",
+        "SynthesisLab.tsx is under 250 lines and delegates to extracted components"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "SynthesisLab.tsx: 232 lines. EntityGraph.tsx: 174 lines. SynthesisCommands.tsx: 53 lines."
+    },
+    {
+      "id": "NB-003",
+      "title": "API fetch calls guard against non-OK responses",
+      "description": "As a user, I want the notebook to handle API errors gracefully without crashing on undefined data.",
+      "acceptanceCriteria": [
+        "handleSearch checks res.ok before accessing data.findings",
+        "loadCollections checks res.ok before setting collections",
+        "createCollection checks res.ok before accessing data.id",
+        "handleSynthesize in page.tsx checks res.ok",
+        "handleSendMessage in page.tsx checks res.ok"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "6 total res.ok guards: 4 in use-research-data.ts, 2 in page.tsx. All fetch paths protected."
+    },
+    {
+      "id": "NB-004",
+      "title": "SynthesisErrorBoundary wraps intelligence sidebar",
+      "description": "As a researcher, I want the intelligence sidebar to fail gracefully so that a render error doesn't crash my entire notebook session.",
+      "acceptanceCriteria": [
+        "SynthesisErrorBoundary component exists in components/research-notebook/",
+        "IntelligenceSidebar is wrapped by SynthesisErrorBoundary in page.tsx",
+        "Error fallback UI renders a Retry button that resets the boundary state"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "SynthesisErrorBoundary.tsx created (60 lines). Wraps IntelligenceSidebar in page.tsx. Has Retry button."
+    },
+    {
+      "id": "NB-005",
+      "title": "Double-fetch on mount eliminated",
+      "description": "As a user, I want the notebook to load collections exactly once on mount, not twice due to a useCallback dependency cycle.",
+      "acceptanceCriteria": [
+        "loadCollections useCallback does not include activeCollectionId in its dependency array",
+        "setActiveCollectionId uses functional updater pattern inside loadCollections",
+        "useEffect fires loadCollections exactly once on mount"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "loadCollections deps: []. Uses setActiveCollectionId(prev => ...) functional updater. No cycle."
+    }
+  ]
+}

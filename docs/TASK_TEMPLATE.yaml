@@ -1,0 +1,29 @@
+# Task Definition (YAML format for the Control Tower)
+id: "TASK-XXX"
+title: "Task Title"
+priority: "P0/P1/P2"
+team: "Todd/Uno/David"
+status: "queued" # queued, researched, approved, active, complete
+parent_milestone: "Milestone Name"
+
+spec:
+  objective: "Clear statement of goal."
+  requirements:
+    - "Req 1"
+    - "Req 2"
+  dependencies:
+    - "Module/SDK Name"
+  success_criteria:
+    - "Criterion 1"
+    - "Criterion 2"
+
+quality_gate:
+  required_maturity: 9
+  required_prs: 92
+  required_coverage: 85
+  golden_dataset: "eval_datasets/golden/TASK-XXX.jsonl"
+
+assigned_to: null
+assigned_at: null
+completed_at: null
+ollie_review: null

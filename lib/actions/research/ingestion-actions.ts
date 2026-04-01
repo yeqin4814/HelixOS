@@ -16,7 +16,7 @@ export async function ingestUrlAction(notebookId: string, url: string) {
     
     try {
         if (!notebookId) {
-            return { success: false, error: "No active collection selected." };
+            return { success: false, error: "No active notebook selected." };
         }
 
         let content = "";
@@ -78,7 +78,7 @@ export async function ingestFileAction(notebookId: string, fileName: string, bas
     
     try {
         if (!notebookId) {
-            return { success: false, error: "No active collection selected." };
+            return { success: false, error: "No active notebook selected." };
         }
 
         let extractedText = "";

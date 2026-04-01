@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test';
 
 test('Marketplace Concierge Opens and Displays Results', async ({ page }) => {
+    // Increase timeout for this test since it involves LLM calls
+    test.setTimeout(60000);
+
+    await page.addInitScript(() => {
+        localStorage.setItem('helix_demo_role', 'business_user');
+        localStorage.setItem('helix_session_unlocked', 'true');
+    });
+
     // Navigate to Marketplace
     await page.goto('/marketplace');
     await expect(page).toHaveURL(/.*\/marketplace/);

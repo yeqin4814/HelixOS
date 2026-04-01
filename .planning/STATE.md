@@ -2,38 +2,55 @@
 project_name: "Research Notebook Expansion & Hardening"
 status: "Active"
 current_milestone: "Milestone 1: Evidence Synthesis Hub"
-current_phase: 0
-current_plan: 0
-total_plans: 0
+current_phase: 1
+current_plan: 1
+total_plans: 1
 completed_plans: 0
-completion_percentage: 0
+completion_percentage: 70
 active_blockers: 0
 pending_todos: 0
-history: []
-last_updated: "2026-03-31T11:31:00Z"
+history:
+  - "2026-03-31: Abandoned custom Ollie/Todd/Uno/David protocol in favor of GSD"
+  - "2026-03-31: Completed Phase 1 Wave 1 (component extraction) and Wave 2 (state centralization)"
+  - "2026-03-31: Created useWorkbenchState hook, TopicInitializeDialog, SynthesisErrorBoundary"
+  - "2026-03-31: Refactored page.tsx from 350 lines to 160 lines"
+last_updated: "2026-03-31T22:51:00Z"
 ---
 
 # Project State: Research Notebook Expansion
 
-## 🎯 Current Focus
-The project is currently in the **Initialization Phase**. The codebase has been mapped, the roadmap is defined, and the next step is to begin **Phase 1: Territory Hardening (SOLID Refactor)**.
+## Current Focus
+Executing **Phase 1: Territory Hardening (SOLID Refactor)** — Waves 1 and 2 are complete. Wave 3 (Error Boundaries + Verification) is in progress.
 
-## 📈 Summary Progress
-- **Milestone 1:** ⚪️ Initializing
-- **Phase 1:** ⚪️ Pending
+## Summary Progress
+- **Milestone 1:** 18% (Phase 1 at ~70%)
+- **Phase 1:** Wave 1 done, Wave 2 done, Wave 3 in progress
 
-## 🧠 Key Decisions
-- **Decision (2026-03-31):** Using brownfield codebase mapping as a foundation for expansion.
-- **Decision (2026-03-31):** Prototyping local file ingestion via `pdf-parse` and `mammoth` in Phase 2.
+## Completed Work (This Session)
+### Wave 1: Component Extraction (DONE)
+- [x] Created `components/research-notebook/layout/` directory
+- [x] Extracted `ResearchSidebar.tsx`
+- [x] Extracted `WorkbenchHeader.tsx` (updated to Discovery Hub design)
+- [x] Extracted `WorkbenchStage.tsx`
+- [x] Extracted `IntelligenceSidebar.tsx` (now SynthesisSidebar)
+- [x] Created `TopicInitializeDialog.tsx`
 
-## 🛑 Active Blockers
-- None.
+### Wave 2: State & Logic Centralization (DONE)
+- [x] Implemented `use-workbench-state.ts` hook
+- [x] Refactored `ResearchNotebookPage` to ~160 lines of orchestration
+- [x] Types verified against `@/types/research`
 
-## 📋 Technical Context
-- **Stack:** Next.js 16, SQLite, AI SDK, Turso.
-- **Core Architecture:** Native Local Persistence ("Territories").
-- **Current Mission:** Hardening the `ResearchNotebookPage` and extracting domain logic for scalability.
+### Wave 3: Hardening & Validation (IN PROGRESS)
+- [x] Created `SynthesisErrorBoundary.tsx`
+- [ ] Verify build compiles cleanly (lint errors to resolve)
+- [ ] Run regression test on discovery-to-collection flow
 
-## 🔄 Session Continuity
-- **Stopped at:** Initialization of Milestone 1.
-- **Next Step:** Begin Phase 1 discovery and planning.
+## Key Decisions
+- **Decision (2026-03-31):** Reverted from custom protocol to GSD/gstack approach.
+- **Decision (2026-03-31):** Using brownfield codebase mapping as foundation.
+
+## Active Blockers
+- Two hung test processes need manual termination.
+
+## Next Step
+Resolve remaining lint errors in `page.tsx`, then verify the build in the notebook-redesign worktree.

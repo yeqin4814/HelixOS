@@ -12,20 +12,21 @@ export const accessPlatformOrchestrator = {
     generateText: async (message: string, threadId: string = "default-access") => {
         logger.info(`[Access Orchestrator] INVOKING GRAPH -> Thread: ${threadId}`);
         
-        // Initialize Middleware Context
+        // Initialize Middleware Context (Non-blocking where possible)
         const ctx = createRunContext('access-agent', 'Access Agent', message);
         await runMiddlewareStage('beforeRun', pipeline, ctx);
 
         const { runAccessGraph } = await import('../orchestration/access-graph');
         const graphResult = (await runAccessGraph(message, threadId)) as any;
 
-        // Trace intent for middleware
+        // Populate context with results for auditing/telemetry
         ctx.intent = graphResult.intent;
-        await runMiddlewareStage('afterClassify', pipeline, ctx);
-
-        // Finalize context
         ctx.results = graphResult.results;
-        await runMiddlewareStage('afterRun', pipeline, ctx);
+
+        // FIRE-AND-FORGET: Non-blocking post-run middleware (Audit & Observability)
+        runMiddlewareStage('afterRun', pipeline, ctx).catch(err => {
+            logger.error(`[Access Orchestrator] Post-run middleware failed: ${err.message}`);
+        });
 
         logger.info(`[Access Orchestrator] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
         

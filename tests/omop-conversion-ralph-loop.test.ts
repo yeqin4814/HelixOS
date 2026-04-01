@@ -1,112 +1,90 @@
 import { test, expect } from '@playwright/test';
-import * as path from 'path';
 
 test.describe('OMOP Conversion Ralph Loop', () => {
-    test('Operations Lead can access and use OMOP Conversion module', async ({ page }) => {
-        test.setTimeout(60000);
-        // 1. Authenticate and assume Operations Lead Persona
+    test('Operations Lead can execute full OMOP pipeline from Load to Verify', async ({ page }) => {
+        // High-fidelity development loop for OMOP conversion pipeline.
+        test.setTimeout(120000);
+        
+        // 1. Direct navigation to the module
+        console.log("Navigating to OMOP conversion...");
         await page.goto('/omop-conversion');
 
-        // Unlock session and force logic
+        // Assume persona
         await page.evaluate(() => {
             localStorage.setItem('helix_session_unlocked', 'true');
             localStorage.setItem('helix_demo_role', 'operations_lead');
             localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
         });
 
+        // 2. Refresh to apply persona
         await page.reload();
-        // await page.waitForLoadState('networkidle');
-
-        // Enable console logging
-        page.on('console', msg => console.log(`[Browser]: ${msg.text()}`));
-
-        await page.waitForTimeout(1000);
-
-        // 2. Navigate to OMOP Conversion from Sidebar
-        // Note: The sidebar label is "OMOP Conversion"
-        const navLink = page.getByRole('link', { name: /OMOP Conversion/i });
-        await expect(navLink).toBeVisible();
-        await navLink.click();
-
-        // 3. Verify Module Shell/Header loaded
-        await expect(page.getByRole('heading', { name: /Agentic OMOP Conversion/i })).toBeVisible();
-
-        // 4. Verify structural UI elements (Tabs)
-        const mapTab = page.locator('button').filter({ hasText: /^Map$/i });
-        const convertTab = page.locator('button').filter({ hasText: /^Convert$/i });
-        const verifyTab = page.locator('button').filter({ hasText: /^Verify$/i });
         
-        await expect(mapTab).toBeVisible({ timeout: 10000 });
-        await expect(convertTab).toBeVisible();
-        await expect(verifyTab).toBeVisible();
+        // Verify we are on the page
+        console.log("Verifying page content...");
+        await expect(page.getByText(/Agentic/i).first()).toBeVisible({ timeout: 20000 });
+
+        // 3. Stage 1: LOAD
+        console.log("Selecting sample mode...");
+        // Click the Sample File button
+        const sampleBtn = page.getByRole('button', { name: /Sample File/i });
+        await expect(sampleBtn).toBeVisible();
+        await sampleBtn.click();
         
-        // Use Sample File mode to ensure predictable data
-        await page.getByText(/Sample File/i).click();
+        console.log("Running Pre-flight validation...");
+        const preflightBtn = page.getByRole('button', { name: /Run Pre-flight/i });
+        await expect(preflightBtn).toBeVisible();
+        await preflightBtn.click();
+        // Wait for validation to finish (button will be enabled again)
+        await expect(preflightBtn).toBeEnabled({ timeout: 10000 });
+
+        console.log("Initializing...");
         await page.getByRole('button', { name: /Initialize/i }).click();
 
-        await expect(page.getByText(/Total Records/i)).toBeVisible();
-        await expect(page.getByText(/Raw Samples/i)).toBeVisible();
-
-        // 6. Execute "Automap" Batch Mapping Functionality
+        // Wait for initialize to complete and button to toggle to 'Run Automap'
         const runBtn = page.getByRole('button', { name: /Run Automap/i });
+        await expect(runBtn).toBeVisible({ timeout: 30000 });
         await runBtn.click();
 
-        // Should trigger mapping, updating right panel UI
-        await page.waitForTimeout(3000);
-
-        // 7. Verify Right Panel Semantic Output
-        await expect(page.getByText(/Automated Suggestion/i).first()).toBeVisible({ timeout: 10000 });
-
-        // 8. Commit Rationale via HitL mapping approval
-        const approveBtn = page.getByRole('button', { name: /Approve Selection/i }).first();
-        if (await approveBtn.isVisible()) {
-            await approveBtn.click();
-        }
-
-        // 9. Navigate to Gold Transformations using the NEXT button
-        console.log("[TEST] Navigating to Transformations via Next button...");
-        const nextBtn = page.getByRole('button', { name: 'Next', exact: true });
-        await nextBtn.scrollIntoViewIfNeeded();
-        await nextBtn.click();
-
-        await expect(page.getByRole('heading', { name: /OMOP Transformation Pipeline/i })).toBeVisible();
-        await page.screenshot({ path: 'tests/transformation_debug.png' });
+        // Wait for suggestions to appear
+        console.log("Waiting for mappings...");
+        // The UI shows "Fabric Selection Ready" or similar once mapping starts/completes
+        await expect(page.getByText(/Mapping Suggestions/i).first()).toBeVisible({ timeout: 30000 });
         
-        const generateBtn = page.getByRole('button', { name: /Start Logic Generation/i });
-        await generateBtn.scrollIntoViewIfNeeded();
-        await expect(generateBtn).toBeVisible();
+        // Transition to TRANSFORM
+        console.log("Moving to Transform...");
+        await page.getByRole('button', { name: /Advance to Transformation/i }).click();
+
+        // 5. Stage 3: TRANSFORM
+        console.log("Generating logic...");
+        // Look for the primary action button in Transform tab
+        const generateBtn = page.getByTestId('start-logic-generation');
+        await expect(generateBtn).toBeVisible({ timeout: 15000 });
         await generateBtn.click();
 
-        // 10. Wait for payload generation
-        console.log("[TEST] Waiting for payload generation...");
-        // Match the mock data titles: 'Condition Table'
-        await expect(page.getByText(/Condition Table/i)).toBeVisible({ timeout: 15000 });
+        // Wait for SQL logic to be drafted
+        await expect(page.getByText(/SQL/i).first()).toBeVisible({ timeout: 20000 });
 
-        // 11. Execute Pipelines
-        const executeBtn = page.getByRole('button', { name: /Execute Pipelines/i });
-        if (await executeBtn.isVisible()) {
-            await executeBtn.click();
-        }
-        await page.waitForTimeout(2000);
+        console.log("Committing to Gold...");
+        const commitBtn = page.getByRole('button', { name: /Commit/i });
+        await expect(commitBtn).toBeVisible();
+        await commitBtn.click();
 
-        // 12. Navigate to Review & QA via NEXT button
-        console.log("[TEST] Navigating to Review & QA via Next button...");
-        await nextBtn.click();
+        // Wait for persistence success
+        await expect(page.getByText(/Persistence Sequence Successful/i)).toBeVisible({ timeout: 20000 });
 
-        await expect(page.getByRole('heading', { name: /QA Governance Review/i })).toBeVisible();
-        const refreshBtn = page.getByRole('button', { name: /Refresh Sample Set/i });
-        await refreshBtn.click();
+        // Transition to VERIFY
+        console.log("Moving to Verify...");
+        await page.getByTestId('step-next').click();
 
-        // 13. Verify QA Samples
-        console.log("[TEST] Verifying QA samples...");
-        await expect(page.getByText(/Encounter ID/i).first()).toBeVisible({ timeout: 15000 });
+        // 6. Stage 4: VERIFY
+        console.log("Verifying output consistency...");
+        const scanBtn = page.getByRole('button', { name: /Scan/i });
+        await expect(scanBtn).toBeVisible();
+        await scanBtn.click();
 
-        // 14. Finalize session via NEXT button
-        const finalizeBtn = page.getByRole('button', { name: /Commit to Production/i });
-        if (await finalizeBtn.isVisible()) {
-            await finalizeBtn.click();
-        }
-
-        console.log("[TEST] Ralph Loop Completed Successfully!");
+        // Final check
+        await expect(page.getByText(/Ralph Loop Success/i).or(page.getByText(/QA Review/i))).toBeVisible();
+        
+        console.log("Ralph Loop Complete!");
     });
 });

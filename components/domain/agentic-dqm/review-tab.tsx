@@ -1,10 +1,12 @@
-import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck, Dna, Activity } from "lucide-react";
+import { Search, Info, Flag, Scale, Target, CheckCircle2, Bot, ShieldCheck, Dna, Activity, Sparkles, Play } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StepNavigation } from "./step-navigation";
 import { cn } from "@/lib/utils";
+
 
 interface ReviewTabProps {
     stagingTable: string;
@@ -41,14 +43,8 @@ export const ReviewTab = ({
                                 Verification Sequence: Step 04
                             </Badge>
                             <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">QA Review</h2>
-                            <div className="flex items-center gap-4">
-                                <p className="text-sm text-slate-500 font-medium max-w-lg leading-relaxed italic">
-                                    Performing statistical spot-checks on the Gold fabric. Examine randomized payloads to ensure referential integrity before final commit.
-                                </p>
-                            </div>
                         </div>
-
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-4">
                             <Button 
                                 variant="outline" 
                                 size="sm" 
@@ -137,14 +133,19 @@ export const ReviewTab = ({
                         </section>
                     )}
 
-                    <div className="space-y-8">
+                    <div className="space-y-8" aria-live="polite">
                         {isLoadingQa ? (
-                            <div className="grid grid-cols-1 gap-6">
-                                {[1, 2, 3].map(i => (
-                                    <div key={i} className="h-48 w-full rounded-[2rem] bg-slate-100 dark:bg-slate-800 animate-pulse relative overflow-hidden">
-                                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 dark:via-slate-700/50 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
+                            <div className="flex flex-col items-center justify-center py-20 text-center">
+                                <div className="relative mb-12">
+                                    <PulseLoader active={true} />
+                                    <div className="relative z-10 h-28 w-28 rounded-[48px] bg-slate-50 dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-2xl shadow-indigo-500/5">
+                                        <Activity className="h-10 w-10 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
                                     </div>
-                                ))}
+                                </div>
+                                <h3 className="text-lg font-black uppercase tracking-tighter text-slate-900 dark:text-white mb-3">Synthesizing Validation Stream</h3>
+                                <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider leading-relaxed max-w-sm mx-auto">
+                                    Cross-referencing source data patterns with CDM V5.4.1 constraints. Detecting potential semantic drift and integrity violations.
+                                </p>
                             </div>
                         ) : qaSamples.length > 0 ? (
                             <div className="grid grid-cols-1 gap-8">
@@ -155,24 +156,25 @@ export const ReviewTab = ({
                                     >
                                         <div className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 flex justify-between items-center bg-slate-50/40 dark:bg-slate-800/40">
                                             <div className="flex items-center gap-5">
-                                                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-bold text-sm text-slate-800 dark:text-slate-200 shadow-sm">
+                                                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-bold text-sm text-slate-800 dark:text-slate-200 shadow-sm" aria-hidden="true">
                                                     #{idx + 1}
                                                 </div>
                                                 <div>
                                                     <div className="flex items-center gap-2">
-                                                        <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ENCOUNTER_ID || 'UNSPECIFIED'}</h3>
+                                                        <h4 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase">Encounter ID: {s.ENCOUNTER_ID || 'UNSPECIFIED'}</h4>
                                                         <Badge variant="ghost" className="text-xs font-mono tracking-tight bg-slate-200/50 dark:bg-slate-800 text-slate-500">P2024_Q1_SEG_0{idx + 1}</Badge>
                                                     </div>
-                                                    <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">Global Index Hash: 0x{((idx + 1) * 0xABCDEF).toString(16).substring(0, 8).toUpperCase()}</p>
+                                                    <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider underline decoration-dotted">Global Index Hash: 0x{((idx + 1) * 0xABCDEF).toString(16).substring(0, 8).toUpperCase()}</p>
                                                 </div>
                                             </div>
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
+                                                aria-label={flaggedRows[idx] ? "Remove flag from sample" : "Flag discrepancy for audit"}
                                                 className={`h-11 px-6 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${flaggedRows[idx] ? 'bg-amber-500 text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                                 onClick={() => toggleFlag(idx)}
                                             >
-                                                <Flag className={`h-4 w-4 mr-2 ${flaggedRows[idx] ? 'fill-white' : ''}`} />
+                                                <Flag className={`h-4 w-4 mr-2 ${flaggedRows[idx] ? 'fill-white' : ''}`} aria-hidden="true" />
                                                 {flaggedRows[idx] ? "Flagged for Re-Audit" : "Flag Discrepancy"}
                                             </Button>
                                         </div>
@@ -264,11 +266,22 @@ export const ReviewTab = ({
                                 ))}
                             </div>
                         ) : (
-                            <div className="h-[400px] border-4 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex flex-col items-center justify-center text-slate-400 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-700">
-                                <Scale className="h-20 w-20 mb-6 opacity-5 group-hover:scale-110 group-hover:opacity-10 transition-all duration-700" />
-                                <div className="text-center space-y-2">
-                                    <p className="text-lg font-black text-slate-400 dark:text-slate-600 tracking-tighter">No Active Sample Stream</p>
-                                    <p className="text-sm font-medium text-slate-400/80 italic">Initialize spot-check to verify the conversion artifacts.</p>
+                            <div className="h-[400px] border-4 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex flex-col items-center justify-center text-slate-400 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-700 relative overflow-hidden">
+                                {/* Ambient Background Nodes */}
+                                <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-40">
+                                    <FloatingNode delay={0} x="20%" y="30%" size={120} color="indigo" />
+                                    <FloatingNode delay={2} x="70%" y="60%" size={80} color="emerald" />
+                                    <FloatingNode delay={4} x="40%" y="80%" size={150} color="blue" />
+                                </div>
+
+                                <div className="relative z-10 text-center space-y-4">
+                                    <div className="h-20 w-20 rounded-3xl bg-slate-50 dark:bg-slate-900 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-700">
+                                        <Scale className="h-10 w-10 text-slate-300 dark:text-slate-700" />
+                                    </div>
+                                    <div>
+                                        <p className="text-lg font-black text-slate-400 dark:text-slate-600 tracking-tighter uppercase">No Active Sample Stream</p>
+                                        <p className="text-[10px] font-bold text-slate-400/80 uppercase tracking-widest mt-1">Initialize spot-check to verify the conversion artifacts.</p>
+                                    </div>
                                 </div>
                             </div>
                         )}
@@ -321,13 +334,63 @@ export const ReviewTab = ({
                         logAuditTrail();
                         showToast?.({ title: "Clinical Commission Success", variant: "success" });
                     }}
-                    nextLabel="Commission To Trust Store" 
+                    nextLabel="Finalize Ingestion" 
                     backLabel="Back to Transformations"
                 />
             </div>
         </div>
     );
 };
+
+const PulseLoader = ({ active }: { active: boolean }) => {
+    if (!active) return null;
+    return (
+        <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+                <motion.div
+                    key={i}
+                    initial={{ scale: 0.8, opacity: 0.5 }}
+                    animate={{ scale: 2.2, opacity: 0 }}
+                    transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        delay: i * 1,
+                        ease: "easeOut"
+                    }}
+                    className="absolute h-28 w-28 rounded-[48px] border-2 border-emerald-500/30"
+                />
+            ))}
+        </div>
+    );
+};
+
+const FloatingNode = ({ x, y, size, color, delay }: { x: string, y: string, size: number, color: string, delay: number }) => {
+    const colorClasses = {
+        indigo: "bg-indigo-500/10 border-indigo-500/20",
+        emerald: "bg-emerald-500/10 border-emerald-500/20",
+        blue: "bg-blue-500/10 border-blue-500/20"
+    }[color as 'indigo' | 'emerald' | 'blue'];
+
+    return (
+        <motion.div
+            aria-hidden="true"
+            initial={{ x, y }}
+            animate={{ 
+                y: ["-20px", "20px", "-20px"],
+                rotate: [0, 10, 0]
+            }}
+            transition={{
+                duration: 10 + Math.random() * 5,
+                repeat: Infinity,
+                delay,
+                ease: "easeInOut"
+            }}
+            style={{ width: size, height: size }}
+            className={cn("absolute rounded-full border blur-[1px]", colorClasses)}
+        />
+    );
+};
+
 
 const ShieldAlert = ({ className }: { className?: string }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m12 8 4 4" /><path d="m16 8-4 4" /></svg>

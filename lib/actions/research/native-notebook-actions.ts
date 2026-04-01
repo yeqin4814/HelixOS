@@ -1,13 +1,13 @@
 "use server"
 
 import { LocalDB } from "@/lib/db/local";
-import { NativeResearchNote, ResearchCollection, FindingCard, NativeNoteSourceType } from "@/types/research";
+import { NativeResearchNote, ResearchNotebook, FindingCard, NativeNoteSourceType } from "@/types/research";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
 
 type NativeNoteRow = {
     id: string;
-    collection_id: string;
+    notebook_id: string;
     title: string;
     content: string;
     source_type: NativeNoteSourceType;
@@ -23,7 +23,7 @@ type NativeNoteRow = {
 function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
     return {
         id: row.id,
-        collectionId: row.collection_id,
+        notebookId: row.notebook_id,
         title: row.title,
         content: row.content,
         sourceType: row.source_type,
@@ -38,15 +38,15 @@ function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
 }
 
 /**
- * Fetch all native research collections from the local SQLite database.
+ * Fetch all native research notebooks from the local SQLite database.
  */
-export async function listNativeCollections() {
+export async function listNativeNotebooks() {
     const db = new LocalDB();
     try {
-        const rows = await db.query("SELECT * FROM research_collections ORDER BY updated_at DESC") as any[];
+        const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as any[];
         
-        const collections: ResearchCollection[] = await Promise.all(rows.map(async (row) => {
-            const findingRows = await db.query("SELECT * FROM research_findings WHERE collection_id = ?", [row.id]) as any[];
+        const notebooks: ResearchNotebook[] = await Promise.all(rows.map(async (row) => {
+            const findingRows = await db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as any[];
             
             const findings: FindingCard[] = findingRows.map(f => ({
                 id: f.id,
@@ -57,63 +57,61 @@ export async function listNativeCollections() {
                 findings: f.findings || '',
                 entities: f.entities ? JSON.parse(f.entities) : [],
                 url: f.url,
-                relevance: 1 // Default relevance for manual collections
+                relevance: 1 // Default relevance for manual notebooks
             }));
 
             return {
                 id: row.id,
                 name: row.name,
-                description: row.description,
-                createdAt: new Date(row.created_at),
-                updatedAt: new Date(row.updated_at),
+                description: row.description || '',
                 findings: findings,
-                nativeMetadata: row.native_metadata ? JSON.parse(row.native_metadata) : {}
-            } as unknown as ResearchCollection; 
+                createdAt: new Date(row.created_at)
+            } as ResearchNotebook; 
         }));
         
-        return { success: true, data: collections };
+        return { success: true, data: notebooks };
     } catch (error: any) {
-        console.error("[DB] Failed to list native collections:", error);
+        console.error("[DB] Failed to list native notebooks:", error);
         return { success: false, error: error.message };
     }
 }
 
 /**
- * Create a new native research collection.
+ * Create a new native research notebook.
  */
-export async function createNativeCollection(name: string, description?: string) {
+export async function createNativeNotebook(name: string, description?: string) {
     const db = new LocalDB();
     const id = `col_${uuidv4().substring(0, 8)}`;
     
     try {
         await db.execute(
-            "INSERT INTO research_collections (id, name, description) VALUES (?, ?, ?)",
+            "INSERT INTO research_notebooks (id, name, description) VALUES (?, ?, ?)",
             [id, name, description || null]
         );
         
         revalidatePath("/research-notebook");
         return { success: true, data: { id, name, description, findings: [], createdAt: new Date() } };
     } catch (error: any) {
-        console.error("[DB] Failed to create native collection:", error);
+        console.error("[DB] Failed to create native notebook:", error);
         return { success: false, error: error.message };
     }
 }
 
 /**
- * Add a finding to a native research collection.
+ * Add a finding to a native research notebook.
  */
-export async function addFindingToNativeCollection(collectionId: string, finding: FindingCard) {
+export async function addFindingToNotebook(notebookId: string, finding: FindingCard) {
     const db = new LocalDB();
     const id = finding.id || `fnd_${uuidv4().substring(0, 8)}`;
     
     try {
         await db.execute(
             `INSERT INTO research_findings 
-            (id, collection_id, title, type, source, year, findings, entities, url) 
+            (id, notebook_id, title, type, source, year, findings, entities, url) 
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 id, 
-                collectionId, 
+                notebookId, 
                 finding.title, 
                 finding.type, 
                 finding.source || null, 
@@ -124,19 +122,19 @@ export async function addFindingToNativeCollection(collectionId: string, finding
             ]
         );
         
-        // Update collection timestamp
-        await db.execute("UPDATE research_collections SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [collectionId]);
+        // Update notebook timestamp
+        await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         
         revalidatePath("/research-notebook");
         return { success: true, data: { ...finding, id } };
     } catch (error: any) {
-        console.error("[DB] Failed to add finding to native collection:", error);
+        console.error("[DB] Failed to add finding to native notebook:", error);
         return { success: false, error: error.message };
     }
 }
 
 export async function createNativeNote(
-    collectionId: string,
+    notebookId: string,
     note: {
         title: string;
         content: string;
@@ -154,11 +152,11 @@ export async function createNativeNote(
     try {
         await db.execute(
             `INSERT INTO research_notes
-            (id, collection_id, title, content, source_type, source_label, source_url, file_name, mime_type, native_metadata)
+            (id, notebook_id, title, content, source_type, source_label, source_url, file_name, mime_type, native_metadata)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 id,
-                collectionId,
+                notebookId,
                 note.title,
                 note.content,
                 note.sourceType,
@@ -171,8 +169,8 @@ export async function createNativeNote(
         );
 
         await db.execute(
-            "UPDATE research_collections SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?",
-            [collectionId]
+            "UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?",
+            [notebookId]
         );
 
         revalidatePath("/research-notebook");
@@ -180,7 +178,7 @@ export async function createNativeNote(
             success: true,
             data: {
                 id,
-                collectionId,
+                notebookId,
                 title: note.title,
                 content: note.content,
                 sourceType: note.sourceType,
@@ -199,13 +197,13 @@ export async function createNativeNote(
     }
 }
 
-export async function listNativeNotes(collectionId: string) {
+export async function listNativeNotes(notebookId: string) {
     const db = new LocalDB();
 
     try {
         const rows = await db.query(
-            "SELECT * FROM research_notes WHERE collection_id = ? ORDER BY created_at DESC",
-            [collectionId]
+            "SELECT * FROM research_notes WHERE notebook_id = ? ORDER BY created_at DESC",
+            [notebookId]
         ) as NativeNoteRow[];
 
         return { success: true, data: rows.map(mapNativeNote) };
@@ -215,7 +213,7 @@ export async function listNativeNotes(collectionId: string) {
     }
 }
 
-export async function searchNativeCollectionContent(collectionId: string, query: string) {
+export async function searchNativeNotebookContent(notebookId: string, query: string) {
     const db = new LocalDB();
     const likeQuery = `%${query}%`;
 
@@ -223,17 +221,17 @@ export async function searchNativeCollectionContent(collectionId: string, query:
         const [noteRows, findingRows] = await Promise.all([
             db.query(
                 `SELECT * FROM research_notes
-                 WHERE collection_id = ?
+                 WHERE notebook_id = ?
                  AND (title LIKE ? OR content LIKE ?)
                  ORDER BY created_at DESC`,
-                [collectionId, likeQuery, likeQuery]
+                [notebookId, likeQuery, likeQuery]
             ) as Promise<NativeNoteRow[]>,
             db.query(
                 `SELECT * FROM research_findings
-                 WHERE collection_id = ?
+                 WHERE notebook_id = ?
                  AND (title LIKE ? OR findings LIKE ?)
                  ORDER BY created_at DESC`,
-                [collectionId, likeQuery, likeQuery]
+                [notebookId, likeQuery, likeQuery]
             ) as Promise<any[]>,
         ]);
 
@@ -257,7 +255,7 @@ export async function searchNativeCollectionContent(collectionId: string, query:
             },
         };
     } catch (error: any) {
-        console.error("[DB] Failed to search native collection content:", error);
+        console.error("[DB] Failed to search native notebook content:", error);
         return { success: false, error: error.message };
     }
 }

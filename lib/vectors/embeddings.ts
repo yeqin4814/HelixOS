@@ -11,11 +11,29 @@ export class EmbeddingBroker {
      * Generate a single embedding for a string
      */
     static async generate(text: string): Promise<number[]> {
-        const { embedding } = await embed({
-            model: getEmbeddingModel(),
-            value: text,
-        });
-        return embedding;
+        try {
+            const { embedding } = await embed({
+                model: getEmbeddingModel(),
+                value: text,
+            });
+            return embedding;
+        } catch (error: any) {
+            const isSafeMode = process.env.EMBEDDING_SAFE_MODE === 'true';
+            
+            // Enhanced Error Reporting for Service Outages
+            console.error('[EMBEDDING ERROR] Failed to generate embedding.');
+            if (error.name === 'AI_RetryError') {
+                console.error('  Cause: Provider service is unreachable or returned a malformed response after retries.');
+                console.error('  Check: LLM_PROVIDER and OLLAMA_BASE_URL in .env.local');
+            }
+            
+            if (isSafeMode) {
+                console.warn('[EMBEDDING WARN] Safe Mode active. Returning zero-vector fallback (length 1536).');
+                return new Array(1536).fill(0);
+            }
+            
+            throw error;
+        }
     }
 
     /**

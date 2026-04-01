@@ -8,7 +8,7 @@ import { HelixBaseState } from './helix-state';
 import crypto from 'crypto';
 
 /**
- * AccessGraphState (Hardened v3 - LangChain)
+ * AccessGraphState (Optimized for Latency)
  */
 export const AccessGraphState = Annotation.Root({
     ...HelixBaseState,
@@ -21,77 +21,70 @@ export const AccessGraphState = Annotation.Root({
 
 export type AccessGraphType = typeof AccessGraphState.State;
 
+// --- FAST UTILS ---
+
+/**
+ * Fast Regex Classifier for Access Intent
+ */
+function classifyAccessIntentFast(message: string): AccessGraphType['intent'] {
+    const text = message.toLowerCase();
+    if (text.includes('provision') || text.includes('grant') || text.includes('setup')) return 'provision';
+    if (text.includes('review') || text.includes('audit') || text.includes('check')) return 'review';
+    return 'request';
+}
+
 // --- NODE FUNCTIONS ---
 
 /**
- * Node 1: Intent Classification (Reasoning Node)
+ * Node 1: Fast Intent & Sub-Agent Dispatch
+ * Merges classification and action dispatch to save a graph hop.
  */
-async function classifyIntent(state: AccessGraphType) {
-    logger.info(`[AccessGraph] Classifying access intent using LangChain...`);
-    
+async function dispatchNode(state: AccessGraphType) {
     const lastMessage = state.messages[state.messages.length - 1];
-    const userPrompt = lastMessage?.content || "";
-
-    const model = getLangChainModel('fast');
-    if (!model) throw new Error("LangChain model initialization failed");
-
-    const response = await model.invoke([
-        new SystemMessage("You are the Helix OS Access Router. Classify intent as 'request', 'provision', or 'review'. Respond with ONLY the category."),
-        new HumanMessage(String(userPrompt))
-    ]);
-
-    const intentText = String(response.content).toLowerCase();
-    const intent: AccessGraphType['intent'] = intentText.includes('provision') ? 'provision' 
-                 : intentText.includes('review') ? 'review' 
-                 : 'request';
-
-    return { 
-        intent,
-        messages: [response]
-    };
-}
-
-/**
- * Node 2: Parallel Dispatch (Action Node)
- */
-async function dispatchActions(state: AccessGraphType) {
-    logger.info(`[AccessGraph] Dispatching specialized agents for: ${state.intent}`);
+    const userPrompt = String(lastMessage?.content || "");
+    
+    // 1. Fast Classification (Regex)
+    const intent = classifyAccessIntentFast(userPrompt);
+    logger.info(`[AccessGraph] Fast Classified intent: ${intent}`);
     
     const results: Record<string, any> = {};
     const securityAudit: string[] = [];
 
-    const lastMessage = state.messages.find(m => m instanceof HumanMessage);
-    const requestText = String(lastMessage?.content || "");
-    
-    if (state.intent === 'request') {
-        const res = await (gatekeeperAgent as any).generateText(requestText);
+    // 2. Direct Sub-Agent Execution
+    if (intent === 'request') {
+        const res = await (gatekeeperAgent as any).generateText(userPrompt);
         results.gatekeeper = res.state;
         securityAudit.push("Gatekeeper validated request integrity.");
-    } else if (state.intent === 'provision') {
-        const res = await (provisionerAgent as any).generateText(requestText);
+    } else if (intent === 'provision') {
+        const res = await (provisionerAgent as any).generateText(userPrompt);
         results.provisioner = res.state;
         securityAudit.push("Provisioner initiated identity mapping.");
-    } else if (state.intent === 'review') {
-        const res = await (reviewerAgent as any).generateText(requestText);
+    } else if (intent === 'review') {
+        const res = await (reviewerAgent as any).generateText(userPrompt);
         results.reviewer = res.state;
         securityAudit.push("Reviewer started access certification audit.");
     }
 
-    return { results, securityAudit };
+    return { 
+        intent,
+        results, 
+        securityAudit 
+    };
 }
 
 /**
- * Node 3: Policy Synthesis (Governance Node)
+ * Node 2: Fast Policy Synthesis (Fast Tier)
  */
-async function synthesis(state: AccessGraphType) {
-    logger.info(`[AccessGraph] Synthesizing final decision...`);
+async function fulfillNode(state: AccessGraphType) {
+    logger.info(`[AccessGraph] Fast synthesizing final decision...`);
     
-    const model = getLangChainModel('reasoning');
+    // Using 'fast' tier for synthesis summary
+    const model = getLangChainModel('fast');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const response = await model.invoke([
-        new SystemMessage("You are the Helix Access Supervisor."),
-        new HumanMessage(`Synthesize access decision for current state. Findings: ${JSON.stringify(state.results)}`)
+        new SystemMessage("You are the Helix Access Supervisor. Synthesize a concise final decision based on sub-agent findings."),
+        new HumanMessage(`Findings: ${JSON.stringify(state.results)}`)
     ]);
 
     return { 
@@ -104,13 +97,11 @@ async function synthesis(state: AccessGraphType) {
 // --- GRAPH COMPILATION ---
 
 const workflow = new StateGraph(AccessGraphState)
-    .addNode("classifyIntent", classifyIntent)
-    .addNode("dispatch", dispatchActions)
-    .addNode("synthesis", synthesis)
-    .addEdge(START, "classifyIntent")
-    .addEdge("classifyIntent", "dispatch")
-    .addEdge("dispatch", "synthesis")
-    .addEdge("synthesis", END);
+    .addNode("dispatch", dispatchNode)
+    .addNode("fulfill", fulfillNode)
+    .addEdge(START, "dispatch")
+    .addEdge("dispatch", "fulfill")
+    .addEdge("fulfill", END);
 
 const checkpointer = new MemorySaver();
 export const accessGraph = workflow.compile({ checkpointer });
@@ -127,15 +118,15 @@ export async function runAccessGraph(message: string, threadId: string = "defaul
 
     const result = await accessGraph.invoke(input, { configurable: { thread_id: threadId } });
     
-    await auditService.logAction({
+    // FIRE-AND-FORGET: Audit logging in background to avoid blocking response
+    auditService.logAction({
         requestorId: "SYSTEM",
         action: "ACCESS_GRAPH_EXECUTION",
         decisions: Object.keys(result.results).map(k => `${k}: ${JSON.stringify(result.results[k])}`),
         status: "COMPLETED",
         timing: 0,
-        metadata: { threadId }
-    } as any);
+        metadata: { threadId, intent: result.intent }
+    } as any).catch(err => logger.error("Failed to log audit in background", err));
 
     return result;
 }
-

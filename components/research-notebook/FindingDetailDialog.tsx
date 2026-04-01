@@ -21,7 +21,7 @@ interface FindingDetailDialogProps {
   finding: FindingCard | null
   isOpen: boolean
   onClose: () => void
-  onCollect: (finding: FindingCard, collectionId?: string) => void
+  onCollect: (finding: FindingCard, notebookId?: string) => void
   isFetchingDetails: boolean
   fullContent: string | null
 }
@@ -80,7 +80,7 @@ export function FindingDetailDialog({
                 onClick={() => onCollect(finding)}
                 className="bg-primary hover:bg-primary/90 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] px-8 h-12 shadow-md transition-all active:scale-95"
               >
-                <Plus className="w-4 h-4 mr-2" /> Unify into Collection
+                <Plus className="w-4 h-4 mr-2" /> Add to Notebook
               </Button>
               <Button variant="outline" className="rounded-2xl border-border text-muted-foreground hover:text-foreground font-black uppercase tracking-widest text-[10px] px-8 h-12 transition-all">
                 <Share2 className="w-4 h-4 mr-2" /> Export Brief

@@ -44,6 +44,13 @@ export async function runFitForPurposeCheck(
     // We utilize the Reasoning Model if available for complex judgment
     const model = reasoningModel || defaultModel;
 
+    const safeAssetProfile = {
+        ...assetProfile,
+        columns: assetProfile.columns?.slice(0, 50), // Truncate for prompt efficiency
+        sampleData: assetProfile.sampleData?.slice(0, 5),
+        metadata: { ...assetProfile.metadata, stats: undefined } // Remove nested stats if redundant
+    };
+
     const prompt = `
     You are The Use-Case Auditor, a strict Data Governance Judge.
     Your job is to determine if a data asset is "Fit for Purpose" for a specific user intent.
@@ -51,8 +58,8 @@ export async function runFitForPurposeCheck(
 
     User Intent: "${intent}"
 
-    Data Asset Profile:
-    ${JSON.stringify(assetProfile, null, 2)}
+    Data Asset Profile (Truncated):
+    ${JSON.stringify(safeAssetProfile, null, 2)}
 
     Evaluate:
     1. Timeliness: Is the data fresh enough for this intent?

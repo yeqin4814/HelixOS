@@ -29,7 +29,7 @@ export interface FindingCard {
   analytics?: ResearchAnalytics
 }
 
-export interface ResearchCollection {
+export interface ResearchNotebook {
   id: string
   name: string
   description?: string
@@ -41,7 +41,7 @@ export type NativeNoteSourceType = 'upload' | 'url' | 'manual'
 
 export interface NativeResearchNote {
   id: string
-  collectionId: string
+  notebookId: string
   title: string
   content: string
   sourceType: NativeNoteSourceType
@@ -52,4 +52,19 @@ export interface NativeResearchNote {
   nativeMetadata?: Record<string, unknown>
   createdAt: Date
   updatedAt: Date
+}
+
+export interface Message {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: Date
+}
+
+export interface SynthesisInsight {
+  id: string
+  title: string
+  insight: string
+  relevance?: number
+  evidenceIds?: string[]
 }

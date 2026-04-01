@@ -29,7 +29,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge"
-import { ResearchCollection } from "@/types/research"
+import { ResearchNotebook } from "@/types/research"
 
 export interface Message {
   role: 'agent' | 'user'
@@ -44,10 +44,10 @@ interface SidebarScoutProps {
   onSendMessage: (msg: string) => void
   onToggleSidebar: () => void
   isOpen: boolean
-  collections: ResearchCollection[]
-  activeCollectionId: string | null
-  onSelectCollection: (id: string) => void
-  onNewCollection: () => void
+  notebooks: ResearchNotebook[]
+  activeNotebookId: string | null
+  onSelectNotebook: (id: string) => void
+  onNewNotebook: () => void
   inlineMode?: boolean
 }
 
@@ -57,10 +57,10 @@ export function SidebarScout({
   onSendMessage, 
   onToggleSidebar,
   isOpen,
-  collections = [],
-  activeCollectionId,
-  onSelectCollection,
-  onNewCollection,
+  notebooks = [],
+  activeNotebookId,
+  onSelectNotebook,
+  onNewNotebook,
   inlineMode = false
 }: SidebarScoutProps) {
   return (
@@ -103,17 +103,17 @@ export function SidebarScout({
 
       <ScrollArea className="flex-1 px-4">
         <div className="space-y-8 pb-10 pt-6">
-          {/* Active Collections Section - Hidden in Inline Mode */}
+          {/* Active Notebooks Section - Hidden in Inline Mode */}
           {!inlineMode && (
             <div className="space-y-4">
               {isOpen && (
                 <div className="flex items-center justify-between px-2">
-                  <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">My Collections</h5>
+                  <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">My Notebooks</h5>
                   <Button 
                     variant="ghost" 
                     size="icon" 
                     className="h-6 w-6 rounded-md hover:text-primary transition-all"
-                    onClick={onNewCollection}
+                    onClick={onNewNotebook}
                   >
                     <Plus className="w-3 h-3 text-muted-foreground/40" />
                   </Button>
@@ -121,38 +121,38 @@ export function SidebarScout({
               )}
               
               <div className="space-y-1.5">
-                {collections.map(collection => (
+                {notebooks.map(notebook => (
                   <button
-                    key={collection.id}
-                    onClick={() => onSelectCollection(collection.id)}
+                    key={notebook.id}
+                    onClick={() => onSelectNotebook(notebook.id)}
                     className={cn(
                       "w-full flex items-center gap-3 p-2.5 rounded-xl transition-all border border-transparent group",
-                      activeCollectionId === collection.id 
+                      activeNotebookId === notebook.id 
                         ? "bg-primary/5 border-primary/20 text-primary" 
                         : "hover:bg-muted/30 text-muted-foreground/60 hover:text-foreground"
                     )}
                   >
                     <div className={cn(
                       "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
-                      activeCollectionId === collection.id ? "bg-primary text-white shadow-sm" : "bg-muted/50 group-hover:bg-muted"
+                      activeNotebookId === notebook.id ? "bg-primary text-white shadow-sm" : "bg-muted/50 group-hover:bg-muted"
                     )}>
                       <Library className="w-4 h-4" />
                     </div>
                     {isOpen && (
                       <div className="flex-1 text-left min-w-0">
-                        <p className="text-xs font-bold truncate leading-tight">{collection.name}</p>
+                        <p className="text-xs font-bold truncate leading-tight">{notebook.name}</p>
                         <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mt-0.5">
-                          {(collection.findings || []).length} Assets
+                          {(notebook.findings || []).length} Assets
                         </p>
                       </div>
                     )}
                   </button>
                 ))}
                 
-                {collections.length === 0 && isOpen && (
+                {notebooks.length === 0 && isOpen && (
                   <div className="p-8 text-center border border-dashed border-border/40 rounded-[2rem] bg-muted/5 mt-4">
                     <FolderOpen className="w-6 h-6 text-muted-foreground/20 mx-auto mb-2" />
-                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">No collections active</p>
+                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">No notebooks active</p>
                   </div>
                 )}
               </div>

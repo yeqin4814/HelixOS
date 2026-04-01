@@ -57,8 +57,9 @@ export const evaluateAccessIntentTool = tool({
         `;
 
         try {
+            const { defaultModel } = await import('../voltagent-config');
             const { text } = await generateText({
-                model: reasoningModel,
+                model: defaultModel,
                 prompt,
                 system: "You are the Helix OS Policy Auditor."
             });
