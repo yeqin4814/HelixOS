@@ -2,8 +2,9 @@
 
 import { NexusProvider } from "../../agent/nexus-provider";
 import { logger } from "../../agents/voltagent-config";
-import { addResearchNoteAction } from "./notebook-actions";
-import { revalidatePath } from "next/cache";
+import { createNativeNote } from "./native-notebook-actions";
+import mammoth from "mammoth";
+import { PDFParse } from "pdf-parse";
 
 const nexus = new NexusProvider({ mock: false });
 
@@ -14,6 +15,10 @@ export async function ingestUrlAction(notebookId: string, url: string) {
     logger.info(`[INGESTION] Processing URL: ${url} for notebook ${notebookId}`);
     
     try {
+        if (!notebookId) {
+            return { success: false, error: "No active notebook selected." };
+        }
+
         let content = "";
         let title = "Web Resource";
 
@@ -32,7 +37,7 @@ export async function ingestUrlAction(notebookId: string, url: string) {
                 const scrapeResult = await nexus.callNotebookTool('scrape_url', { url });
                 const data = JSON.parse(scrapeResult);
                 content = data.content;
-                title = data.title;
+                title = data.title || `Aggregated Resource: ${url.split('/').pop() || 'Discovery'}`;
             } catch (e) {
                 // Mock result for demonstration if tool is missing on remote host
                 content = `Aggregated content from ${url}. Identified key clinical endpoints and safety parameters for the specified therapy.`;
@@ -40,9 +45,23 @@ export async function ingestUrlAction(notebookId: string, url: string) {
             }
         }
 
-        // Add to notebook as a note
-        const note = await addResearchNoteAction(notebookId, title, content, url);
-        revalidatePath('/research-notebook');
+        if (!content || content.trim().length === 0) {
+            return { success: false, error: "Extraction failed or document is empty." };
+        }
+
+        const note = await createNativeNote(notebookId, {
+            title,
+            content,
+            sourceType: "url",
+            sourceLabel: title,
+            sourceUrl: url,
+            nativeMetadata: {
+                source_url: url,
+            },
+        });
+        if (!note.success) {
+            return { success: false, error: note.error || "Failed to persist native note." };
+        }
         return { success: true, note };
 
     } catch (error: any) {
@@ -52,20 +71,53 @@ export async function ingestUrlAction(notebookId: string, url: string) {
 }
 
 /**
- * File Ingestion: Processes PDFs/Word docs (Placeholder)
- * In production, this would use 'markitdown' on the server-side.
+ * File Ingestion: Processes PDFs/Word docs with text extraction.
  */
-export async function ingestFileAction(notebookId: string, fileName: string, fileContent: string) {
+export async function ingestFileAction(notebookId: string, fileName: string, base64Content: string) {
     logger.info(`[INGESTION] Processing File: ${fileName} for notebook ${notebookId}`);
     
     try {
-        // Here we'd typically trigger a markitdown process on the Nexus host.
-        // For the MVP, we assume the content is already extracted or passed in.
-        const note = await addResearchNoteAction(notebookId, `Document: ${fileName}`, fileContent);
-        revalidatePath('/research-notebook');
+        if (!notebookId) {
+            return { success: false, error: "No active notebook selected." };
+        }
+
+        let extractedText = "";
+        const buffer = Buffer.from(base64Content, 'base64');
+        const extension = fileName.split('.').pop()?.toLowerCase();
+
+        if (extension === 'docx') {
+            const result = await mammoth.extractRawText({ buffer });
+            extractedText = result.value;
+        } else if (extension === 'pdf') {
+            const parser = new PDFParse({ data: buffer });
+            try {
+                const data = await parser.getText();
+                extractedText = data.text;
+            } finally {
+                await parser.destroy();
+            }
+        } else {
+            // Assume plain text if it's not a known binary format
+            extractedText = buffer.toString('utf-8');
+        }
+
+        if (!extractedText || extractedText.trim().length === 0) {
+            return { success: false, error: "Extraction failed or document is empty." };
+        }
+
+        const note = await createNativeNote(notebookId, {
+            title: `Document: ${fileName}`,
+            content: extractedText,
+            sourceType: "upload",
+            fileName,
+            mimeType: extension === "pdf" ? "application/pdf" : extension === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "text/plain",
+        });
+        if (!note.success) {
+            return { success: false, error: note.error || "Failed to persist native note." };
+        }
         return { success: true, note };
     } catch (error: any) {
-        logger.error(`[INGESTION] File Ingestion failed: ${error.message}`);
-        return { success: false, error: error.message };
+        logger.error(`[INGESTION] File Ingestion failed for ${fileName}: ${error.message}`);
+        return { success: false, error: `Extraction error: ${error.message}` };
     }
 }

@@ -16,8 +16,9 @@ interface ModelConfig {
 }
 
 const DEFAULT_OLLAMA_BASE_URL = 'https://clinivisa.com/v1';
-const DEFAULT_OLLAMA_MODEL = 'nemotron-cascade-2';
+const DEFAULT_OLLAMA_MODEL = 'qwen3.5:9b';
 const DEFAULT_OLLAMA_FAST_MODEL = 'qwen3.5:9b';
+const DEFAULT_OLLAMA_REASONING_MODEL = 'nemotron-cascade-2:latest';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();
@@ -37,8 +38,6 @@ const isProviderConfigured = (id: ProviderId): boolean => {
 // Low-level provider definitions
 const getGoogleProvider = () => google('gemini-1.5-flash');
 const getOpenAIProvider = () => createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
-const DEFAULT_OLLAMA_REASONING_MODEL = 'nemotron-cascade-2';
 
 const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
     let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();

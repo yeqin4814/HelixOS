@@ -29,9 +29,42 @@ export interface FindingCard {
   analytics?: ResearchAnalytics
 }
 
-export interface ResearchCollection {
+export interface ResearchNotebook {
   id: string
   name: string
+  description?: string
   findings: FindingCard[]
   createdAt: Date
+}
+
+export type NativeNoteSourceType = 'upload' | 'url' | 'manual'
+
+export interface NativeResearchNote {
+  id: string
+  notebookId: string
+  title: string
+  content: string
+  sourceType: NativeNoteSourceType
+  sourceLabel?: string
+  sourceUrl?: string
+  fileName?: string
+  mimeType?: string
+  nativeMetadata?: Record<string, unknown>
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface Message {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: Date
+}
+
+export interface SynthesisInsight {
+  id: string
+  title: string
+  insight: string
+  relevance?: number
+  evidenceIds?: string[]
 }

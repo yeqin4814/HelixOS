@@ -16,14 +16,16 @@ export interface SearchPlan {
     expectedInsights: string[];
 }
 
+function parseNotebookToolResult(result: string) {
+    const parsed = JSON.parse(result);
+    return parsed?.data ?? parsed;
+}
+
 export async function listNotesAction(notebookId: string) {
     const nexus = new NexusProvider({ mock: false });
     try {
         const result = await nexus.callNotebookTool('list_notes', { notebook_id: notebookId });
-        if (result?.content?.[0]?.text) {
-            return JSON.parse(result.content[0].text);
-        }
-        return [];
+        return parseNotebookToolResult(result);
     } catch (e) {
         console.error("Failed to list notes:", e);
         return [];
@@ -49,10 +51,7 @@ export async function getNotebookAction(notebookId: string) {
     const nexus = new NexusProvider({ mock: false });
     try {
         const result = await nexus.callNotebookTool('get_notebook', { notebook_id: notebookId });
-        if (result?.content?.[0]?.text) {
-            return JSON.parse(result.content[0].text);
-        }
-        return null;
+        return parseNotebookToolResult(result);
     } catch (e) {
         console.error("Failed to get notebook:", e);
         return null;
@@ -68,7 +67,7 @@ export async function initializeStudyNotebookAction(studyId: string, studyTitle:
             description: `Collaborative research insight for Helix RWE Study ${studyId}`
         });
         
-        const notebook = JSON.parse(result.content[0].text);
+        const notebook = parseNotebookToolResult(result);
         const notebookId = notebook.id;
         
         // 2. Add as artifact to Study in DB
@@ -364,9 +363,8 @@ export async function exportNoteToCohortAction(notebookId: string, noteId: strin
     try {
         // 1. Fetch the specific note metadata
         const result = await nexus.callNotebookTool('get_note', { notebook_id: notebookId, note_id: noteId });
-        if (!result?.content?.[0]?.text) throw new Error("Note not found");
-        
-        const note = JSON.parse(result.content[0].text);
+        const note = parseNotebookToolResult(result);
+        if (!note) throw new Error("Note not found");
         const pico = note.metadata?.pico_mapping;
         
         if (!pico || (!pico.population && !pico.intervention)) {

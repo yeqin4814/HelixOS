@@ -50,6 +50,7 @@ export const StepNavigation = ({
             {showNext && onNext && (
                 <Button 
                     onClick={onNext} 
+                    data-testid="step-next"
                     className="bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 font-bold uppercase tracking-wider px-10 h-12 rounded-[20px] shadow-2xl hover:-translate-y-1 transition-all"
                 >
                     {nextLabel} <ArrowRight className="ml-3 h-4 w-4" />

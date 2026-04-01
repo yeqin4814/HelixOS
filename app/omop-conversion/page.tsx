@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import {
     Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3, Database
 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
@@ -12,6 +13,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { AthenaConceptSelector } from "@/components/domain/agentic-dqm/athena-concept-selector";
 import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
 import { LifecycleStageSelector } from "@/components/domain/agentic-dqm/lifecycle-stage-selector";
+
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,17 +24,70 @@ import { useAgentBoard } from "./hooks/use-agent-board";
 import { useOmopMapping } from "./hooks/use-omop-mapping";
 import { useOmopQA } from "./hooks/use-omop-qa";
 
+import { validateSourceSchema, SchemaValidationResult } from "@/lib/omop/schema-validator";
+
 // New Components
 import { AgentBoard } from "@/components/domain/agentic-dqm/agent-board";
 import { AlignmentTab } from "@/components/domain/agentic-dqm/alignment-tab";
 import { TransformationsTab } from "@/components/domain/agentic-dqm/transformations-tab";
 import { ReviewTab } from "@/components/domain/agentic-dqm/review-tab";
 
+// --- Components ---
+
+/**
+ * ConversionSparkline - Visualizes mapping momentum and data density.
+ */
+function ConversionSparkline({ density = 0.65 }: { density?: number }) {
+    return (
+        <div className="flex flex-col items-end">
+            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5 opacity-70">Conversion Momentum</div>
+            <div className="flex items-center gap-3">
+                <svg width="80" height="20" className="overflow-visible">
+                    <motion.path
+                        d="M 0 10 Q 10 2, 20 10 T 40 10 T 60 10 T 80 10"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        className="text-indigo-500/30"
+                    />
+                    <motion.path
+                        d="M 0 10 Q 10 2, 20 10 T 40 10 T 60 10 T 80 10"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        className="text-indigo-500"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: density }}
+                        transition={{ duration: 2, ease: "easeInOut" }}
+                    />
+                    <motion.circle
+                        cx={80 * density}
+                        cy="10"
+                        r="2.5"
+                        className="fill-indigo-500 shadow-[0_0_8px_rgba(79,70,229,0.8)]"
+                        animate={{ opacity: [0.4, 1, 0.4] }}
+                        transition={{ repeat: Infinity, duration: 2 }}
+                    />
+                </svg>
+                <div className="flex flex-col">
+                    <span className="text-[10px] font-black text-indigo-600 leading-none">{(density * 100).toFixed(0)}%</span>
+                    <span className="text-[8px] font-bold text-slate-400 uppercase tracking-tighter">Density</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+
 export default function OmopConverterPage() {
     const [activeTab, setActiveTab] = useState<'load' | 'map' | 'transform' | 'verify'>('load');
     const [lifecycleStage, setLifecycleStage] = useState('PROD');
     const [selectedAsset, setSelectedAsset] = useState('clinical_encounters_v3');
     const { showToast } = useToast();
+
+    // 0. Validation State
+    const [validationResult, setValidationResult] = useState<SchemaValidationResult | null>(null);
+    const [isValidating, setIsValidating] = useState(false);
 
     // 1. Ingestion Logic
     const {
@@ -41,6 +96,21 @@ export default function OmopConverterPage() {
         isUploading, uploadProgress,
         propheticMappings, isProphesying, handleProphesy
     } = useOmopIngestion();
+
+    const handleRunValidation = (columns: string[], sampleData: any[]) => {
+        setIsValidating(true);
+        const result = validateSourceSchema(columns, sampleData);
+        setValidationResult(result);
+        setIsValidating(false);
+        
+        if (result.errors.length > 0) {
+            showToast({
+                title: "Pre-flight Blockers Detected",
+                description: `${result.errors.length} critical issues must be resolved.`,
+                type: "error"
+            });
+        }
+    };
 
     // 2. Mapping Logic
     const {
@@ -120,6 +190,12 @@ export default function OmopConverterPage() {
         }
     };
 
+    // Calculate mapping density
+    const totalColumns = stats?.columns?.length || 0;
+    const mappedCount = Object.keys(mappings || {}).length;
+    const mappingDensity = totalColumns > 0 ? (mappedCount / totalColumns) : 0.65; // Fallback to 0.65 for visual demo
+
+
     return (
         <PersonaGuard requiredRole="operations_lead">
             <div className="flex flex-col h-screen bg-[#FDFDFF] dark:bg-slate-950 overflow-hidden relative">
@@ -135,72 +211,103 @@ export default function OmopConverterPage() {
                     badgeVariant="indigo"
                     icon={Sparkles}
                 >
-                    <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-8">
+                        <ConversionSparkline density={mappingDensity} />
+                        
                         <div className="flex flex-col items-end">
-                            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Compliance Status</div>
-                            <div className="flex items-center gap-1.5 bg-emerald-500/5 px-2 py-1 rounded-md border border-emerald-500/10">
-                                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5 opacity-70">Compliance Status</div>
+                            <div className="flex items-center gap-1.5 bg-emerald-500/5 px-2 py-1 rounded-md border border-emerald-500/10 shadow-sm">
+                                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                 <span className="text-[10px] font-black text-emerald-600 uppercase tracking-wider">HIPAA Protected</span>
                             </div>
                         </div>
-                        <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-inner">
-                            <Activity className="h-5 w-5 text-slate-400 animate-pulse" />
+                        <div className="h-10 w-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-sm group hover:border-indigo-300 dark:hover:border-indigo-800 transition-colors">
+                            <Activity className="h-5 w-5 text-slate-400 group-hover:text-indigo-500 transition-colors" />
                             <div className="absolute -top-1 -right-1 h-3 w-3 bg-indigo-500 rounded-full border-2 border-white dark:border-slate-950 shadow-sm" />
                         </div>
                     </div>
                 </PageHeader>
 
+
                 <div className="flex-1 flex overflow-hidden relative z-0">
                     {/* Tab Navigation Vertical - 4 Step Pipeline */}
-                    <div className="w-24 border-r border-slate-200/40 dark:border-slate-800/40 bg-white dark:bg-slate-950 flex flex-col items-center py-12 gap-10 shrink-0 z-10 transition-all">
+                    <div className="w-24 border-r border-slate-200/40 dark:border-slate-800/40 bg-white dark:bg-slate-950 flex flex-col items-center py-12 gap-10 shrink-0 z-10 transition-all relative">
+                        {/* Sentient Progress Indicator Background */}
+                        <div className="absolute inset-y-0 left-0 w-[2px] bg-slate-100 dark:bg-slate-900" />
+                        
                         {/* 1. LOAD */}
                         <button
                             onClick={() => setActiveTab('load')}
-                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'load' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            className={`flex flex-col items-center gap-2 group transition-all relative z-10 ${activeTab === 'load' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'load' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            {activeTab === 'load' && (
+                                <motion.div 
+                                    layoutId="active-pill"
+                                    className="absolute -left-6 top-1/2 -translate-y-1/2 h-10 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)] z-20"
+                                    transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+                                />
+                            )}
                             <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'load' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <Database className="h-5 w-5" />
+                                <Database className={`h-5 w-5 ${activeTab === 'load' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'load' ? 'opacity-100' : 'opacity-40'}`}>Load</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'load' ? 'opacity-100' : 'opacity-40 group-hover:opacity-60'}`}>Load</span>
                         </button>
 
                         {/* 2. MAP */}
                         <button
                             onClick={() => setActiveTab('map')}
-                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'map' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            className={`flex flex-col items-center gap-2 group transition-all relative z-10 ${activeTab === 'map' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'map' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            {activeTab === 'map' && (
+                                <motion.div 
+                                    layoutId="active-pill"
+                                    className="absolute -left-6 top-1/2 -translate-y-1/2 h-10 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)] z-20"
+                                    transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+                                />
+                            )}
                             <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'map' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <Sparkles className="h-5 w-5" />
+                                <Sparkles className={`h-5 w-5 ${activeTab === 'map' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'map' ? 'opacity-100' : 'opacity-40'}`}>Map</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'map' ? 'opacity-100' : 'opacity-40 group-hover:opacity-60'}`}>Map</span>
                         </button>
 
                         {/* 3. TRANSFORM */}
                         <button
                             onClick={() => setActiveTab('transform')}
-                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'transform' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            className={`flex flex-col items-center gap-2 group transition-all relative z-10 ${activeTab === 'transform' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'transform' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            {activeTab === 'transform' && (
+                                <motion.div 
+                                    layoutId="active-pill"
+                                    className="absolute -left-6 top-1/2 -translate-y-1/2 h-10 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)] z-20"
+                                    transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+                                />
+                            )}
                             <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'transform' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <Bot className="h-5 w-5" />
+                                <Bot className={`h-5 w-5 ${activeTab === 'transform' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'transform' ? 'opacity-100' : 'opacity-40'}`}>Transform</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'transform' ? 'opacity-100' : 'opacity-40 group-hover:opacity-60'}`}>Transform</span>
                         </button>
 
                         {/* 4. VERIFY */}
                         <button
                             onClick={() => setActiveTab('verify')}
-                            className={`flex flex-col items-center gap-2 group transition-all relative ${activeTab === 'verify' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                            className={`flex flex-col items-center gap-2 group transition-all relative z-10 ${activeTab === 'verify' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
                         >
-                            {activeTab === 'verify' && <div className="absolute -left-6 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)]" />}
+                            {activeTab === 'verify' && (
+                                <motion.div 
+                                    layoutId="active-pill"
+                                    className="absolute -left-6 top-1/2 -translate-y-1/2 h-10 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)] z-20"
+                                    transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+                                />
+                            )}
                             <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'verify' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
-                                <ShieldAlert className="h-5 w-5" />
+                                <ShieldAlert className={`h-5 w-5 ${activeTab === 'verify' ? 'animate-pulse' : ''}`} />
                             </div>
-                            <span className={`text-[10px] font-black uppercase tracking-wider ${activeTab === 'verify' ? 'opacity-100' : 'opacity-40'}`}>Verify</span>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'verify' ? 'opacity-100' : 'opacity-40 group-hover:opacity-60'}`}>Verify</span>
                         </button>
                     </div>
+
 
                     {/* Active Viewport */}
                     <div className="flex-1 bg-white dark:bg-slate-950 overflow-hidden relative shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none">
@@ -235,9 +342,11 @@ export default function OmopConverterPage() {
                                 propheticMappings={propheticMappings}
                                 isProphesying={isProphesying}
                                 handleProphesy={handleProphesy}
-                                onRunProfiling={runProfiling}
                                 onSaveSchemaMapping={saveSchemaMapping}
                                 addMessage={addMessage}
+                                validationResult={validationResult}
+                                isValidating={isValidating}
+                                onRunValidation={() => handleRunValidation(stats?.columns || [], stats?.sampleData || [])}
                             />
                         )}
 

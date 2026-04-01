@@ -15,17 +15,17 @@ export async function runAgenticDQM(request: AgenticDQMRequest): Promise<Agentic
 
     switch (request.type) {
         case 'INGESTION':
-            // 1. Run Sentinel (Hygiene) - Using Class-based Agent
-            const sentinelResult = await sentinelAgent.runCheck(request.payload.metadata);
-
-            // 2. If Clean/Warning, Run Semantic Architect (Context)
-            let semanticResult = null;
-            if (sentinelResult.status !== 'BLOCKED') {
-                semanticResult = await runSemanticMapping(
+            // 1. Run Sentinel (Hygiene) and Semantic Architect (Context) in Parallel
+            const [sentinelResult, semanticResultRaw] = await Promise.all([
+                sentinelAgent.runCheck(request.payload.metadata),
+                runSemanticMapping(
                     request.payload.metadata.tableName,
                     request.payload.metadata.columns
-                );
-            }
+                )
+            ]);
+
+            // 2. Clear semantic context if data is blocked for safety
+            const semanticResult = sentinelResult.status === 'BLOCKED' ? null : semanticResultRaw;
 
             return {
                 agent: 'Sentinel',
