@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Table as TableIcon, Database, ArrowRight, BrainCircuit, Info, ShieldCheck, Zap, BarChart3, Fingerprint, MousePointer2, Plus, X, Search, ChevronDown, ChevronUp, Layers, Layout, Maximize2, Minimize2, Bot, Sparkles, Eye } from 'lucide-react';
+import { Table as TableIcon, Database, ArrowRight, BrainCircuit, Info, ShieldCheck, Zap, BarChart3, Fingerprint, MousePointer2, Plus, X, Search, ChevronDown, ChevronUp, Layers, Layout, Maximize2, Minimize2, Bot, Sparkles, Eye, CheckCircle2 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
