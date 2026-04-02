@@ -120,7 +120,9 @@ export default function OmopConverterPage() {
         generateGoldModels, generateMultiSourceGoldModels, 
         executeGoldModels, executeMultiSourceModels,
         batchProgress, isBatchRunning,
-        runProfiling, saveSchemaMapping
+        runProfiling, saveSchemaMapping,
+        tableTargetMappings, setTableTargetMappings,
+        schemaMappings, setSchemaMappings
     } = useOmopMapping(stagingTable);
 
     // 3. Agent Roundtable Logic
@@ -343,6 +345,10 @@ export default function OmopConverterPage() {
                                 isProphesying={isProphesying}
                                 handleProphesy={handleProphesy}
                                 onSaveSchemaMapping={saveSchemaMapping}
+                                tableTargetMappings={tableTargetMappings} 
+                                setTableTargetMappings={setTableTargetMappings} 
+                                schemaMappings={schemaMappings} 
+                                setSchemaMappings={setSchemaMappings}
                                 addMessage={addMessage}
                                 validationResult={validationResult}
                                 isValidating={isValidating}

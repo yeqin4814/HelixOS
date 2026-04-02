@@ -1,7 +1,7 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Papa from "papaparse";
 import JSZip from "jszip";
-import { IngestionService } from "@/lib/etl/ingestion-service";
+import { IngestionClient } from "@/lib/etl/ingestion-client";
 import { generatePropheticMapping, MappingSuggestion } from "../actions/prophesy-mapping";
 
 export interface OmopStats {
@@ -22,14 +22,35 @@ export const useOmopIngestion = () => {
     const [propheticMappings, setPropheticMappings] = useState<MappingSuggestion[]>([]);
     const [isProphesying, setIsProphesying] = useState(false);
 
+    // --- RECOVERY LOGIC: Fetch existing tables on mount ---
+    useEffect(() => {
+        const discoverTables = async () => {
+            try {
+                const res = await fetch("/api/omop?action=list");
+                if (res.ok) {
+                    const tables = await res.json();
+                    setDetectedTables(prev => [...new Set([...prev, ...tables])]);
+                    
+                    // If we have a default/current table but no stats yet, fetch them
+                    if (stagingTable && !stats) {
+                        fetchStagingForTable(stagingTable);
+                    }
+                }
+            } catch (err) {
+                console.error("Discovery failed", err);
+            }
+        };
+        discoverTables();
+    }, []);
+
     const processCsvString = async (csvText: string, fileName: string): Promise<string> => {
-        const cleanTableName = IngestionService.sanitizeTableName(fileName);
+        const cleanTableName = IngestionClient.sanitizeTableName(fileName);
         setIsUploading(true);
 
         try {
-            await IngestionService.processAndUploadCsv(csvText, fileName, {
+            await IngestionClient.processAndUploadCsv(csvText, fileName, {
                 tableName: cleanTableName,
-                onProgress: (progress) => {
+                onProgress: (progress: number) => {
                     setUploadProgress(prev => ({ ...prev, [fileName]: Math.min(100, progress) }));
                 }
             });

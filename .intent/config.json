@@ -1,0 +1,64 @@
+{
+  "scripts": [
+    {
+      "name": "dev",
+      "command": "npm run dev",
+      "mode": "service",
+      "category": "dev"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "mode": "command",
+      "category": "build"
+    },
+    {
+      "name": "start",
+      "command": "npm run start",
+      "mode": "service",
+      "category": "dev"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "mode": "command",
+      "category": "lint"
+    },
+    {
+      "name": "test",
+      "command": "npm run test",
+      "mode": "command",
+      "category": "test"
+    },
+    {
+      "name": "db:sync",
+      "command": "npm run db:sync",
+      "mode": "command",
+      "category": "other"
+    },
+    {
+      "name": "db:sync:prod",
+      "command": "npm run db:sync:prod",
+      "mode": "command",
+      "category": "other"
+    },
+    {
+      "name": "prd:sync",
+      "command": "npm run prd:sync",
+      "mode": "command",
+      "category": "other"
+    },
+    {
+      "name": "deploy:prod",
+      "command": "npm run deploy:prod",
+      "mode": "command",
+      "category": "other"
+    },
+    {
+      "name": "symphony:start",
+      "command": "npm run symphony:start",
+      "mode": "command",
+      "category": "other"
+    }
+  ]
+}

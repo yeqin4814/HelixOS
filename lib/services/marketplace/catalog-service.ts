@@ -30,9 +30,6 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
           tier: "Gold" as DataTier,
           status: "Active",
           source: "OpenMetadata / HelixMarketplace",
-          offering: "Enterprise Dataset",
-          size: "N/A",
-          rows: "N/A",
           contract: {
             id: "OM-" + source.id.substring(0, 8),
             type: "Internal",
@@ -47,7 +44,11 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
             name: c.name,
             type: c.dataType,
             description: c.description
-          })) || []
+          })) || [],
+          standards: source.tags?.map((t: any) => t.name) || [],
+          offering: "Enterprise Dataset",
+          size: source.size || "N/A",
+          rows: source.rows || "N/A"
         };
       });
     }
@@ -77,7 +78,8 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
         steward: "Helix Research Team",
         tech: "Marketplace Agent"
       },
-      columns: d.schema || []
+      columns: d.schema || [],
+      standards: d.features || []
     }));
 
     const existingIds = new Set(omAssets.map(a => a.id));
@@ -111,7 +113,8 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
         steward: "Helix Research Team",
         tech: "Marketplace Agent"
       },
-      columns: d.schema || []
+      columns: d.schema || [],
+      standards: d.features || []
     }));
   } finally {
     console.timeEnd("MARKETPLACE_ASSETS_FETCH");
@@ -147,6 +150,7 @@ export async function fetchAssetDetails(id: string): Promise<AssetDetails | null
         tech: "Marketplace Agent"
       },
       columns: curated.schema || [],
+      standards: curated.features || [],
       vendorInfo: { name: curated.vendor, type: "Data Provider" } as any
     };
   }

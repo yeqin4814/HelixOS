@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
+import { MappingLink } from "@/lib/etl/types";
 
 export const useOmopMapping = (stagingTable: string) => {
     const [mappings, setMappings] = useState<Record<string, any>>({});
+    const [tableTargetMappings, setTableTargetMappings] = useState<Record<string, string>>({});
+    const [schemaMappings, setSchemaMappings] = useState<Record<string, MappingLink[]>>({});
+    
     const [isMapping, setIsMapping] = useState<Record<string, boolean>>({});
     const [isApproving, setIsApproving] = useState<Record<string, boolean>>({});
     const [goldTransforms, setGoldTransforms] = useState<any>(null);
@@ -11,7 +15,7 @@ export const useOmopMapping = (stagingTable: string) => {
     const [batchProgress, setBatchProgress] = useState(0);
     const [isBatchRunning, setIsBatchRunning] = useState(false);
 
-    // Reset state when staging table changes
+    // Reset concept mappings and transforms when staging table changes, but KEEP schema mappings
     useEffect(() => {
         setMappings({});
         setGoldTransforms(null);
@@ -260,7 +264,7 @@ export const useOmopMapping = (stagingTable: string) => {
         return null;
     };
 
-    const saveSchemaMapping = async (tableName: string, mappings: any[]) => {
+    const saveSchemaMapping = async (tableName: string, mappings: MappingLink[]) => {
         try {
             const res = await fetch("/api/omop", {
                 method: "POST",
@@ -277,6 +281,10 @@ export const useOmopMapping = (stagingTable: string) => {
     return {
         mappings,
         setMappings,
+        tableTargetMappings,
+        setTableTargetMappings,
+        schemaMappings,
+        setSchemaMappings,
         isMapping,
         isApproving,
         batchProgress,

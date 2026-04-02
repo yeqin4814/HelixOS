@@ -1,27 +1,38 @@
 import { db } from '../../db';
+import { sanitizeStagingTableName } from '../../etl/types';
 
 import { StagingStats } from './types';
 
 export class SchemaBroker {
     async getStagingSchemaDetails(tableName: string): Promise<StagingStats> {
-        const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+        const safeTableName = sanitizeStagingTableName(tableName);
         const existsRes = await db.query(`SELECT name FROM sqlite_master WHERE type='table' AND name=?`, [safeTableName]);
 
         if (existsRes.length === 0) throw new Error(`Staging table ${safeTableName} does not exist`);
 
-        const colsRes = await db.query(`PRAGMA table_info(${safeTableName})`);
+        const colsRes = await db.query(`PRAGMA table_info("${safeTableName}")`);
         const columns = colsRes.map((r: any) => r.name);
 
-        const countRes = await db.query(`SELECT COUNT(*) as count FROM ${safeTableName}`);
+        const countRes = await db.query(`SELECT COUNT(*) as count FROM "${safeTableName}"`);
         const rowCount = countRes.length > 0 ? Number(countRes[0].count) : 0;
 
-        const sampleRes = await db.query(`SELECT * FROM ${safeTableName} LIMIT 5`);
+        const sampleRes = await db.query(`SELECT * FROM "${safeTableName}" LIMIT 5`);
 
         return { tableName: safeTableName, rowCount, columns, sampleData: sampleRes };
     }
 
+    /**
+     * Discovers all staging tables currently resident in the database.
+     * Looks for tables with the 'upld_' prefix.
+     */
+    async listStagingTables(): Promise<string[]> {
+        const res = await db.query(`SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'upld_%'`);
+        return res.map((r: any) => r.name);
+    }
+
     async generateSchemaMapping(tableName: string): Promise<Record<string, string>> {
-        const colQuery = `PRAGMA table_info(${tableName})`;
+        const safeTableName = sanitizeStagingTableName(tableName);
+        const colQuery = `PRAGMA table_info("${safeTableName}")`;
         const colsRes = await db.query(colQuery);
         const columns = colsRes.map((r: any) => r.name.toLowerCase());
 

@@ -17,6 +17,10 @@ export async function GET(req: NextRequest) {
             const stats = await omopAdapter.getStagingSchemaDetails(tableName);
             return NextResponse.json(stats);
 
+        } else if (action === "list") {
+            const tables = await omopAdapter.listStagingTables();
+            return NextResponse.json(tables);
+
         } else if (action === "profile") {
             const tableName = searchParams.get("table");
             if (!tableName) return NextResponse.json({ error: "Missing table" }, { status: 400 });

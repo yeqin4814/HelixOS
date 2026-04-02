@@ -2,6 +2,7 @@ import { db } from "../db";
 import { logger } from "../agents/voltagent-config";
 import { StagingStats } from "../adapters/omop/types";
 import { ColumnProfile } from "./types";
+import { sanitizeStagingTableName, sanitizeColumnName } from "./utils";
 
 /**
  * IngestionService: Responsible for the "LOAD" stage of the OMOP pipeline.
@@ -47,8 +48,8 @@ export class IngestionService {
         isFirstChunk: boolean = true
     ): Promise<void> {
         // Sanitize table name and columns (Aesthetically clean & injection-safe)
-        const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
-        const safeColumns = columns.map(c => c.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase());
+        const safeTableName = sanitizeStagingTableName(tableName);
+        const safeColumns = columns.map(c => sanitizeColumnName(c));
 
         if (!safeTableName || safeColumns.length === 0) {
             throw new Error("[IngestionService] Invalid table name or columns");
@@ -56,15 +57,16 @@ export class IngestionService {
 
         if (isFirstChunk) {
             logger.info(`[IngestionService] Initializing staging table: ${safeTableName}`);
-            await db.execute(`DROP TABLE IF EXISTS ${safeTableName}`);
+            await db.execute(`DROP TABLE IF EXISTS "${safeTableName}"`);
 
             // Staging uses TEXT for all columns to ensure no loss of precision during initial load
             const createCols = safeColumns.map(c => `"${c}" TEXT`).join(', ');
-            await db.execute(`CREATE TABLE ${safeTableName} (
+            await db.execute(`CREATE TABLE "${safeTableName}" (
                 internal_id INTEGER PRIMARY KEY AUTOINCREMENT, 
                 ${createCols},
                 ingested_at DATETIME DEFAULT CURRENT_TIMESTAMP
             )`);
+            logger.info(`[IngestionService] Table "${safeTableName}" created successfully.`);
         }
 
         if (rows.length === 0) return;
@@ -83,7 +85,7 @@ export class IngestionService {
 
             const rowPlaceholders = `(${safeColumns.map(() => '?').join(', ')})`;
             const allPlaceholders = chunk.map(() => rowPlaceholders).join(', ');
-            const insertQuery = `INSERT INTO ${safeTableName} (${safeColumns.map(c => `"${c}"`).join(', ')}) VALUES ${allPlaceholders}`;
+            const insertQuery = `INSERT INTO "${safeTableName}" (${safeColumns.map(c => `"${c}"`).join(', ')}) VALUES ${allPlaceholders}`;
 
             // Flatten rows for sequential binding
             const args = chunk.flat();
@@ -95,12 +97,12 @@ export class IngestionService {
      * Retrieves basic stats and samples for UI preview.
      */
     async getStagingStats(tableName: string): Promise<StagingStats> {
-        const safeTableName = tableName.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+        const safeTableName = sanitizeStagingTableName(tableName);
         
-        const rowCountRes = await db.query(`SELECT COUNT(*) as count FROM ${safeTableName}`) as any[];
-        const sampleData = await db.query(`SELECT * FROM ${safeTableName} LIMIT 10`) as any[];
+        const rowCountRes = await db.query(`SELECT COUNT(*) as count FROM "${safeTableName}"`) as any[];
+        const sampleData = await db.query(`SELECT * FROM "${safeTableName}" LIMIT 10`) as any[];
         
-        const info = await db.query(`PRAGMA table_info(${safeTableName})`) as any[];
+        const info = await db.query(`PRAGMA table_info("${safeTableName}")`) as any[];
         const columns = info.map(c => c.name).filter(n => n !== 'internal_id' && n !== 'ingested_at');
 
         return {

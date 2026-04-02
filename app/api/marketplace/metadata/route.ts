@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   const index = searchParams.get('index') || 'table_search_index';
   
   // 1. Sanitize Search Query/Path (FAIR Security)
-  const sanitizedPath = path?.replace(/[^\w-.\/?=&]/gi, '');
+  const sanitizedPath = path?.replace(/[^\w-.\/?=:&*]/gi, '');
 
   console.time('OM_PROXY_LATENCY');
   
@@ -39,9 +39,15 @@ export async function GET(request: Request) {
     const accessToken = "accessToken" in auth ? auth.accessToken : ""
     
     // 3. Construct Target URL (Optimized for FAIR Discovery)
+    const omittedParams = ['path', 'index'];
+    const queryAppend = Array.from(searchParams.entries())
+      .filter(([key]) => !omittedParams.includes(key))
+      .map(([key, val]) => `${key}=${val}`)
+      .join('&');
+
     const targetUrl = sanitizedPath 
-      ? `${config.baseUrl}/${sanitizedPath.replace(/^\//, '')}`
-      : `${config.baseUrl}/search/query?q=fullyQualifiedName:HelixMarketplace.*&index=${index}&size=100`;
+      ? `${config.baseUrl}/${sanitizedPath.replace(/^\//, '')}${sanitizedPath.includes('?') ? '&' : '?'}${queryAppend}`
+      : `${config.baseUrl}/search/query?q=fullyQualifiedName:HelixMarketplace.*&index=${index}&${queryAppend}`;
 
     // 4. Proxied Execution with Timing
     const response = await fetch(targetUrl, {

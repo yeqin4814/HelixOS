@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Outfit, Figtree, Fira_Sans } from "next/font/google";
 import { SidebarProvider } from "@/components/shell/sidebar-context";
 import { SidebarShell } from "@/components/shell/sidebar-shell";
 import { ToastProvider } from "@/components/ui/toast";
@@ -20,6 +20,18 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
+
+const firaSans = Fira_Sans({
+  variable: "--font-fira-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+
 export const metadata: Metadata = {
   title: "Helix OS | ZS",
   description: "Enterprise Data & AI Operating System",
@@ -35,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${outfit.variable} antialiased`}
+        className={`${inter.variable} ${outfit.variable} ${figtree.variable} ${firaSans.variable} antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>

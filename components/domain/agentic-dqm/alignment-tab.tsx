@@ -18,7 +18,8 @@ import { DatasetAssetSelector } from "./dataset-asset-selector";
 import { LifecycleStageSelector } from "./lifecycle-stage-selector";
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 import { MappingSuggestion } from "../../../app/omop-conversion/actions/prophesy-mapping";
-import { SchemaVisualMapper, MappingLink } from "./schema-visual-mapper";
+import { SchemaVisualMapper } from "./schema-visual-mapper";
+import { MappingLink } from "@/lib/etl/types";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { SchemaValidationResult } from "../../../lib/omop/schema-validator";
 import { LayoutGrid, Map as MapIcon, BarChart4 } from "lucide-react";
@@ -59,9 +60,13 @@ interface AlignmentTabProps {
     onRunProfiling?: (tableName: string) => Promise<any>;
     onSaveSchemaMapping?: (tableName: string, mappings: any[]) => Promise<boolean>;
     addMessage?: (msg: any) => void;
+    onRunValidation: () => void;
     validationResult: SchemaValidationResult | null;
     isValidating: boolean;
-    onRunValidation: () => void;
+    tableTargetMappings: Record<string, string>;
+    setTableTargetMappings: (val: Record<string, string>) => void;
+    schemaMappings: Record<string, any[]>;
+    setSchemaMappings: (val: Record<string, any[]>) => void;
 }
 
 export const AlignmentTab = ({
@@ -97,9 +102,13 @@ export const AlignmentTab = ({
     onRunProfiling,
     onSaveSchemaMapping,
     addMessage,
+    onRunValidation,
     validationResult,
     isValidating,
-    onRunValidation
+    tableTargetMappings,
+    setTableTargetMappings,
+    schemaMappings,
+    setSchemaMappings
 }: AlignmentTabProps) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const samplesRef = useRef<HTMLDivElement>(null);
@@ -928,19 +937,38 @@ export const AlignmentTab = ({
 
                                 <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[50px] overflow-hidden shadow-2xl shadow-indigo-500/5 min-h-[700px]">
                                     <SchemaVisualMapper 
+                                        availableTables={detectedTables}
+                                        selectedTable={stagingTable}
+                                        onTableSelect={setStagingTable}
                                         sourceColumns={stats?.columns || []}
                                         profiles={stats?.profiles || []}
-                                        mappings={localMappings.map(m => ({
+                                        mappings={schemaMappings[stagingTable] || []}
+                                        propheticMappings={localMappings.map(m => ({
                                             sourceColumn: m.source_column,
                                             targetTable: m.target_table,
                                             targetColumn: m.target_column,
                                             confidence: m.confidence,
-                                            reasoning: m.reasoning
+                                            logic: m.reasoning
                                         }))}
                                         isProphesying={isProphesying}
                                         isProfiling={isProfiling}
                                         onRunProfiling={handleRunProfiling}
-                                        onMappingChange={handleSchemaMappingChange}
+                                        tableTargetMappings={tableTargetMappings}
+                                        setTableTargetMappings={setTableTargetMappings}
+                                        schemaMappings={schemaMappings}
+                                        setSchemaMappings={setSchemaMappings}
+                                        onSaveMapping={async (mapping) => {
+                                            if (onSaveSchemaMapping) {
+                                                const currentTable = stats?.tableName || stagingTable;
+                                                if (currentTable) {
+                                                    await onSaveSchemaMapping(currentTable, mapping);
+                                                    setSchemaMappings({
+                                                        ...schemaMappings,
+                                                        [currentTable]: mapping
+                                                    });
+                                                }
+                                            }
+                                        }}
                                     />
                                 </div>
                             </motion.div>

@@ -1,4 +1,5 @@
 import Papa from "papaparse";
+import { sanitizeStagingTableName } from "./types";
 
 export interface IngestionChunkOptions {
     tableName: string;
@@ -6,7 +7,7 @@ export interface IngestionChunkOptions {
     chunkSize?: number;
 }
 
-export class IngestionService {
+export class IngestionClient {
     static CHUNK_SIZE = 10000;
 
     /**
@@ -69,20 +70,16 @@ export class IngestionService {
                 isFirstChunk: isFirst
             })
         });
-        if (!res.ok) throw new Error(await res.text());
+        if (!res.ok) {
+            const errorText = await res.text();
+            throw new Error(`[IngestionClient] Failed to upload ${isFirst ? 'initial' : 'subsequent'} chunk for table "${tableName}": ${errorText}`);
+        }
     }
 
     /**
      * Sanitizes a filename into a safe database table name.
      */
     static sanitizeTableName(fileName: string): string {
-        // Special case for mock stability
-        if (fileName.includes("sample_clinical_data")) {
-            return "upld_sample_clinical_data";
-        }
-        return "upld_" + fileName
-            .replace(/\.[^/.]+$/, "") // remove extension
-            .replace(/[^a-zA-Z0-9_]/g, "_")
-            .toLowerCase();
+        return sanitizeStagingTableName(fileName);
     }
 }

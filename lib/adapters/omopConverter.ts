@@ -52,6 +52,13 @@ export class OmopConverterAdapter {
     }
 
     /**
+     * Lists all 'upld_' prefixed staging tables.
+     */
+    async listStagingTables(): Promise<string[]> {
+        return this.schema.listStagingTables();
+    }
+
+    /**
      * WhiteRabbit Profiler: Performs deep data analysis (nulls, unique, distribution)
      */
     async profileSourceTable(tableName: string): Promise<ColumnProfile[]> {

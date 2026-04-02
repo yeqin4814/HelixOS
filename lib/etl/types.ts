@@ -18,6 +18,14 @@ export interface TaskDefinition {
 
 export type MappingMode = 'auto_detected' | 'manual_override' | 'agentic_scout';
 
+export interface MappingLink {
+    sourceColumn: string;
+    targetTable: string;
+    targetColumn: string;
+    confidence: number;
+    logic: string;
+}
+
 export interface IEngineStage {
     execute(manifest: any, context: any): Promise<any>;
 }
@@ -100,4 +108,34 @@ export interface ConversionAudit {
     actor: 'system' | 'researcher' | 'agent';
     details: string;
     integrity_score?: number;
+}
+
+/**
+ * OMOP Metadata & Sanitization Helpers
+ * Centralized logic to enforce consistent 'upld_' prefixing and SQL-safe naming.
+ */
+
+export function sanitizeStagingTableName(name: string): string {
+    // 1. Remove file extension if present
+    let clean = name.replace(/\.[^/.]+$/, "");
+    
+    // 2. Remove existing 'upld_' prefix to avoid double-prefixing
+    if (clean.startsWith('upld_')) {
+        clean = clean.substring(5);
+    }
+    
+    // 3. Sanitize characters: everything that is not alphanumeric becomes an underscore
+    // (This matches the client-side logic to avoid multiple character sets)
+    clean = clean.replace(/[^a-zA-Z0-9]/g, "_")
+                 .replace(/_+/g, "_") // collapse multiple underscores
+                 .toLowerCase();
+                 
+    // 4. Enforce 'upld_' prefix
+    return `upld_${clean}`;
+}
+
+export function sanitizeColumnName(name: string): string {
+    return name.trim()
+               .replace(/[^a-zA-Z0-9_]/g, "_")
+               .toLowerCase();
 }
