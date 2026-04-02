@@ -16,7 +16,18 @@ export interface TaskDefinition {
     mappings: FieldMapping[];
 }
 
-export type MappingMode = 'auto_detected' | 'manual_override' | 'agentic_scout';
+export type MappingMode = 'auto_detected' | 'manual_override' | 'agentic_scout' | 'triple_lock';
+
+export type MappingStatus = 'draft' | 'conflict' | 'violation' | 'low_confidence' | 'verified';
+
+export interface MappingException {
+    type: 'DATA_TYPE_MISMATCH' | 'CONSENSUS_SPLIT' | 'DOMAIN_VIOLATION' | 'LOW_CONFIDENCE';
+    reason: string;
+    message?: string;
+    evidence?: string[];
+    severity: 'error' | 'warning';
+    suggestedFix?: string;
+}
 
 export interface MappingLink {
     sourceColumn: string;
@@ -24,6 +35,8 @@ export interface MappingLink {
     targetColumn: string;
     confidence: number;
     logic: string;
+    status: MappingStatus;
+    exception?: MappingException;
 }
 
 export interface IEngineStage {

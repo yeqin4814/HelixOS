@@ -3,7 +3,8 @@ import { useToast } from "@/components/ui/toast";
 import { 
     Database, FileText, Activity, Terminal, Code2, Sparkles, Send, Bot, ShieldCheck, 
     ArrowRightLeft, Layers, Filter, CheckCircle2, Zap, AlertTriangle, Info, Clock, ExternalLink,
-    ChevronRight, ChevronDown, Check, X, BrainCircuit, Upload, CloudUpload, Search, ArrowRight, Wand2, Table as TableIcon, ShieldAlert
+    ChevronRight, ChevronDown, Check, X, BrainCircuit, Upload, CloudUpload, Search, ArrowRight, Wand2, Table as TableIcon, ShieldAlert,
+    LayoutGrid, Map as MapIcon, BarChart4
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,11 +20,13 @@ import { LifecycleStageSelector } from "./lifecycle-stage-selector";
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 import { MappingSuggestion } from "../../../app/omop-conversion/actions/prophesy-mapping";
 import { SchemaVisualMapper } from "./schema-visual-mapper";
+import { ExceptionTriageSidebar } from "./exception-triage-sidebar";
 import { MappingLink } from "@/lib/etl/types";
+import { TripleLockEngine } from "@/lib/etl/triple-lock-engine";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { SchemaValidationResult } from "../../../lib/omop/schema-validator";
-import { LayoutGrid, Map as MapIcon, BarChart4 } from "lucide-react";
 import { useMouseSheen } from "@/lib/hooks/use-mouse-sheen";
+import { useAlignmentWorkspace } from "@/lib/hooks/use-alignment-workspace";
 
 
 
@@ -115,18 +118,33 @@ export const AlignmentTab = ({
     const [dataSourceMode, setDataSourceMode] = useState<'pipeline' | 'upload' | 'sample'>('pipeline');
     const [viewMode, setViewMode] = useState<'schema' | 'concept'>('schema');
     const [hasInitialized, setHasInitialized] = useState(false);
-    const [localMappings, setLocalMappings] = useState<MappingSuggestion[]>([]);
-    const [isProfiling, setIsProfiling] = useState(false);
-    const [isResearching, setIsResearching] = useState(false);
-    const [isBrainstorming, setIsBrainstorming] = useState(false);
+    
+    // Triple-Lock Mapping Workspace Hook
+    const {
+        localMappings,
+        validatedMappings,
+        setValidatedMappings,
+        isProfiling,
+        setIsProfiling,
+        isResearching,
+        isBrainstorming,
+        selectedException,
+        setSelectedException,
+        handleRunTripleLock,
+        handleSchemaMappingChange,
+        resolveException,
+        ignoreException,
+        handleRunResearch,
+        handleRunBrainstorm
+    } = useAlignmentWorkspace({
+        stagingTable,
+        stats,
+        propheticMappings: propheticMappings || [],
+        onSaveSchemaMapping
+    });
+
     const [isInitializing, setIsInitializing] = useState(false);
     const { showToast } = useToast();
-
-    useEffect(() => {
-        if (propheticMappings && propheticMappings.length > 0) {
-            setLocalMappings(propheticMappings);
-        }
-    }, [propheticMappings]);
 
     const handleRunProfiling = async () => {
         if (!stagingTable || !onRunProfiling) return;
@@ -135,7 +153,7 @@ export const AlignmentTab = ({
             const results = await onRunProfiling(stagingTable);
             if (results) {
                 showToast({
-                    title: "White Rabbit Profiling Complete",
+                    title: "Schema Profiling Complete",
                     description: `Deep analysis of ${stagingTable} finished. Found ${Object.keys(results).length} optimized heuristics.`,
                     type: "success"
                 });
@@ -144,81 +162,6 @@ export const AlignmentTab = ({
             showToast({ title: "Profiling failed", description: "Failed to connect to profiling engine.", type: "error" });
         } finally {
             setIsProfiling(false);
-        }
-    };
-
-    const handleRunResearch = () => {
-        setIsResearching(true);
-        setTimeout(() => {
-            setIsResearching(false);
-            showToast({
-                title: "Research Insights Synthesized",
-                description: "Found 3 clinical protocol references for these specific variables.",
-                type: "success"
-            });
-        }, 3000);
-    };
-
-    const handleRunBrainstorm = () => {
-        if (!addMessage) return;
-        setIsBrainstorming(true);
-        
-        // Helix Agent Roundtable: Trigger the discussion
-        addMessage({
-            agent: 'strategist',
-            role: 'assistant',
-            content: `Roundtable initiated: Optimizing ETL map for table "${stagingTable}". Analyzing source types against OMOP 5.4 standards.`
-        });
-
-        setTimeout(() => {
-            addMessage({
-                agent: 'lex',
-                role: 'assistant',
-                content: `Lexicographer input: Identifying the best target tables based on clinical context (Condition vs Observation).`
-            });
-        }, 1000);
-
-        setTimeout(() => {
-            addMessage({
-                agent: 'provost',
-                role: 'assistant',
-                content: `Provost input: Validating measurement units and ranges for proposed mappings. 14 high-confidence links identified.`
-            });
-            setIsBrainstorming(false);
-            showToast({
-                title: "Strategist Roundtable Complete",
-                description: "Optimized structural mapping for 14/22 fields based on OMOP 5.4 heuristics.",
-                type: "success"
-            });
-        }, 3500);
-    };
-
-    const handleSchemaMappingChange = async (newLinks: any[]) => {
-        // Update local state first for instant feedback
-        const suggestions: MappingSuggestion[] = newLinks.map(l => ({
-            source_column: l.sourceColumn,
-            target_table: l.targetTable,
-            target_column: l.targetColumn,
-            confidence: l.confidence || 1.0,
-            reasoning: l.reasoning
-        }));
-        setLocalMappings(suggestions);
-
-        if (stagingTable && onSaveSchemaMapping) {
-            const success = await onSaveSchemaMapping(stagingTable, suggestions);
-            if (success) {
-                showToast({
-                    title: "Schema Mapping Saved",
-                    description: "Helix OS has updated the semantic lineage for this dataset.",
-                    type: "success"
-                });
-            } else {
-                showToast({
-                    title: "Persistence Failed",
-                    description: "Check your connection to the Unified Brain.",
-                    type: "error"
-                });
-            }
         }
     };
 
@@ -345,7 +288,7 @@ export const AlignmentTab = ({
                                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
-                                className="mb-12 p-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[40px] shadow-2xl relative overflow-hidden group"
+                                className="mb-12 p-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg relative overflow-hidden group"
                             >
                                 <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none group-hover:scale-110 transition-transform duration-1000">
                                     <CloudUpload className="h-32 w-32 text-indigo-600" />
@@ -394,7 +337,7 @@ export const AlignmentTab = ({
                                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
-                                className="mb-12 p-10 bg-slate-900 dark:bg-indigo-600 rounded-[40px] shadow-2xl relative overflow-hidden group"
+                                className="mb-12 p-10 bg-slate-900 dark:bg-indigo-600 rounded-xl shadow-lg relative overflow-hidden group"
                             >
                                 <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-1000">
                                     <Bot className="h-32 w-32 text-white" />
@@ -473,7 +416,7 @@ export const AlignmentTab = ({
                         <motion.div 
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-white dark:bg-slate-900/50 p-10 rounded-[40px] border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/20 dark:shadow-none relative overflow-hidden group backdrop-blur-sm"
+                            className="bg-white dark:bg-slate-900/50 p-10 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/20 dark:shadow-none relative overflow-hidden group backdrop-blur-sm"
                         >
                             <div className="relative z-10 space-y-8">
                                 {dataSourceMode === 'pipeline' && (
@@ -650,17 +593,17 @@ export const AlignmentTab = ({
                                     animate={{ opacity: 1, y: 0 }}
                                     className="grid grid-cols-2 gap-8 mt-10"
                                 >
-                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
+                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
                                         <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
                                             <TableIcon className="h-3 w-3 text-indigo-500" aria-hidden="true" /> Total Records
                                         </div>
-                                        <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
+                                        <div className="text-4xl font-bold font-mono text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
                                     </div>
-                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-[35px] border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
+                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
                                         <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
                                             <Zap className="h-3 w-3 text-amber-500" aria-hidden="true" /> Detected Domains
                                         </div>
-                                        <div className="text-4xl font-bold text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
+                                        <div className="text-4xl font-bold font-mono text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
                                     </div>
                                 </motion.div>
                             ) : null}
@@ -714,7 +657,7 @@ export const AlignmentTab = ({
                                                 transition={{ delay: i * 0.05, type: "spring", damping: 20, stiffness: 100 }}
                                             >
                                                 <Card className={cn(
-                                                    "group relative border-[2.5px] shadow-none transition-all duration-500 rounded-[32px] overflow-hidden hover:shadow-[0_20px_50px_rgba(79,70,229,0.1)]",
+                                                    "group relative border-[2.5px] shadow-none transition-all duration-500 rounded-2xl overflow-hidden hover:shadow-[0_20px_50px_rgba(79,70,229,0.1)]",
                                                     isMapped 
                                                         ? "bg-white/80 dark:bg-slate-900/40 border-indigo-500/30" 
                                                         : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-indigo-400/30"
@@ -801,7 +744,7 @@ export const AlignmentTab = ({
                                 <Layers className="h-8 w-8 text-white" aria-hidden="true" />
                             </div>
                             <div>
-                                <h2 className="text-3xl font-black font-heading tracking-tight text-slate-900 dark:text-white uppercase leading-none mb-2">ETL Standardization Hub</h2>
+                                <h2 className="text-3xl font-black font-heading tracking-tight text-slate-900 dark:text-white uppercase leading-none mb-2">Schema & Concept Map</h2>
                                 <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">OMOP Transformation & Semantic Alignment Engine</p>
                             </div>
                         </div>
@@ -843,18 +786,18 @@ export const AlignmentTab = ({
                                 animate={{ opacity: 1, y: 0 }}
                                 className="space-y-8"
                             >
-                                <div className="flex justify-between items-center bg-slate-50/50 dark:bg-indigo-950/10 p-8 rounded-[40px] border border-slate-100 dark:border-indigo-900/20">
-                                    <div className="flex items-center gap-6">
-                                        <div className="h-14 w-14 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-xl shadow-indigo-200 dark:shadow-none">
-                                            <Wand2 className="h-7 w-7 text-white" aria-hidden="true" />
+                                <div className="flex justify-between items-center bg-white/50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 p-5 rounded-2xl shadow-sm backdrop-blur-xl">
+                                    <div className="flex items-center gap-5">
+                                        <div className="h-12 w-12 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-none">
+                                            <ShieldAlert className="h-6 w-6 text-white" aria-hidden="true" />
                                         </div>
                                         <div>
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white uppercase tracking-tight mb-1">Mapping Suggestions & Structural Studio</h3>
-                                            <p className="text-[11px] font-black text-slate-500 uppercase tracking-[0.1em]">White Rabbit Data Profiling • Rabbit-in-a-Hat ETL Mapping Blueprint</p>
+                                            <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight">Active Alignment Workspace</h3>
+                                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Clinical Schema & Concept Mapping Hub</p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-3">
-                                        <div className="flex items-center gap-2 mr-6 h-12 bg-white dark:bg-slate-900 px-4 rounded-2xl border border-slate-100 dark:border-slate-800">
+                                        <div className="flex items-center gap-2 mr-4 h-11 bg-white/40 dark:bg-slate-900 px-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
                                             <Button 
                                                 variant="ghost" 
                                                 size="sm" 
@@ -877,7 +820,7 @@ export const AlignmentTab = ({
                                                     "h-7 px-3 rounded-xl text-[9px] font-black uppercase tracking-widest gap-1.5 transition-all",
                                                     isBrainstorming ? "bg-amber-50 text-amber-600" : "hover:bg-slate-100 text-slate-400 hover:text-amber-600"
                                                 )}
-                                                onClick={handleRunBrainstorm}
+                                                onClick={() => handleRunBrainstorm(addMessage)}
                                                 disabled={isBrainstorming}
                                             >
                                                 <Sparkles className={cn("h-3 w-3", isBrainstorming && "animate-bounce")} aria-hidden="true" /> Strategies
@@ -890,14 +833,14 @@ export const AlignmentTab = ({
                                                     <TooltipTrigger asChild>
                                                         <Button 
                                                             variant="outline"
-                                                            aria-label="White Rabbit Report"
+                                                            aria-label="Profile Analysis"
                                                             className="h-12 w-12 p-0 rounded-2xl border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
-                                                            onClick={() => showToast({ title: "Profiling Report", description: "White Rabbit diagnostic export generated.", type: "success" })}
+                                                            onClick={() => showToast({ title: "Profile Analysis", description: "Schema profile and diagnostic data export generated.", type: "success" })}
                                                         >
                                                             <BarChart4 className="h-5 w-5" aria-hidden="true" />
                                                         </Button>
                                                     </TooltipTrigger>
-                                                    <TooltipContent><p className="text-[10px] font-bold uppercase tracking-widest">White Rabbit Report</p></TooltipContent>
+                                                    <TooltipContent><p className="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Profile Analysis</p></TooltipContent>
                                                 </Tooltip>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
@@ -905,71 +848,84 @@ export const AlignmentTab = ({
                                                             variant="outline"
                                                             aria-label="ETL Design Report"
                                                             className="h-12 w-12 p-0 rounded-2xl border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
-                                                            onClick={() => showToast({ title: "ETL Map Report", description: "Rabbit-in-a-Hat mapping specification export started.", type: "success" })}
+                                                            onClick={() => showToast({ title: "Alignment Manifest", description: "Mapping specification export (Alignment Manifest) has been initiated.", type: "success" })}
                                                         >
                                                             <FileText className="h-5 w-5" aria-hidden="true" />
                                                         </Button>
                                                     </TooltipTrigger>
-                                                    <TooltipContent><p className="text-[10px] font-bold uppercase tracking-widest">ETL Design Report</p></TooltipContent>
+                                                    <TooltipContent><p className="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Alignment Manifest</p></TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
                                         </div>
 
                                         <Button 
-                                            onClick={handlePropheticAsk}
-                                            disabled={isProphesying}
+                                            onClick={async () => {
+                                                if (localMappings.length === 0) {
+                                                    await handlePropheticAsk();
+                                                } else {
+                                                    await handleRunTripleLock();
+                                                }
+                                            }}
+                                            disabled={isProphesying || isProfiling}
                                             className="h-12 px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-100 dark:shadow-none transition-all font-bold uppercase tracking-widest text-[10px] ml-4"
                                         >
-                                            {isProphesying ? (
+                                            {isProphesying || isProfiling ? (
                                                 <>
                                                     <div className="h-3 w-3 border-2 border-white/30 border-t-white rounded-full animate-spin mr-3" aria-hidden="true" />
-                                                    Prophesying...
+                                                    {isProphesying ? "Prophesying..." : "Validating Triple-Lock..."}
                                                 </>
                                             ) : (
                                                 <>
-                                                    <Wand2 className="h-3.5 w-3.5 mr-3" aria-hidden="true" />
-                                                    Generate Alignment Suggestions
+                                                    <ShieldAlert className="h-3.5 w-3.5 mr-3" aria-hidden="true" />
+                                                    {localMappings.length === 0 ? "Generate Suggested Mapping" : "Verify with Triple-Lock"}
                                                 </>
                                             )}
                                         </Button>
                                     </div>
                                 </div>
 
-                                <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[50px] overflow-hidden shadow-2xl shadow-indigo-500/5 min-h-[700px]">
-                                    <SchemaVisualMapper 
-                                        availableTables={detectedTables}
-                                        selectedTable={stagingTable}
-                                        onTableSelect={setStagingTable}
-                                        sourceColumns={stats?.columns || []}
-                                        profiles={stats?.profiles || []}
-                                        mappings={schemaMappings[stagingTable] || []}
-                                        propheticMappings={localMappings.map(m => ({
-                                            sourceColumn: m.source_column,
-                                            targetTable: m.target_table,
-                                            targetColumn: m.target_column,
-                                            confidence: m.confidence,
-                                            logic: m.reasoning
-                                        }))}
-                                        isProphesying={isProphesying}
-                                        isProfiling={isProfiling}
-                                        onRunProfiling={handleRunProfiling}
-                                        tableTargetMappings={tableTargetMappings}
-                                        setTableTargetMappings={setTableTargetMappings}
-                                        schemaMappings={schemaMappings}
-                                        setSchemaMappings={setSchemaMappings}
-                                        onSaveMapping={async (mapping) => {
-                                            if (onSaveSchemaMapping) {
-                                                const currentTable = stats?.tableName || stagingTable;
-                                                if (currentTable) {
-                                                    await onSaveSchemaMapping(currentTable, mapping);
-                                                    setSchemaMappings({
-                                                        ...schemaMappings,
-                                                        [currentTable]: mapping
-                                                    });
-                                                }
-                                            }
-                                        }}
-                                    />
+                                <div className="flex gap-4 min-h-[750px]">
+                                    <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xl shadow-indigo-500/5 items-stretch h-full">
+                                        <SchemaVisualMapper 
+                                            availableTables={detectedTables}
+                                            selectedTable={stagingTable}
+                                            onTableSelect={setStagingTable}
+                                            sourceColumns={stats?.columns || []}
+                                            profiles={stats?.profiles || []}
+                                            mappings={validatedMappings}
+                                            propheticMappings={localMappings.map(m => ({
+                                                sourceColumn: m.source_column,
+                                                targetTable: m.target_table,
+                                                targetColumn: m.target_column,
+                                                confidence: m.confidence,
+                                                logic: m.reasoning,
+                                                status: 'draft'
+                                            }))}
+                                            onSaveMapping={async (newLinks: MappingLink[]) => {
+                                                setValidatedMappings(newLinks);
+                                                await handleSchemaMappingChange(newLinks);
+                                            }}
+                                            tableTargetMappings={tableTargetMappings}
+                                            setTableTargetMappings={setTableTargetMappings}
+                                            schemaMappings={schemaMappings}
+                                            setSchemaMappings={setSchemaMappings}
+                                        />
+                                    </div>
+                                    
+                                    {validatedMappings.some(m => m.status === 'violation' || m.status === 'conflict' || m.status === 'low_confidence') && (
+                                        <div className="w-[450px] shrink-0 h-full">
+                                            <ExceptionTriageSidebar 
+                                                exceptions={validatedMappings.filter(m => m.status === 'violation' || m.status === 'conflict' || m.status === 'low_confidence')}
+                                                onResolve={resolveException}
+                                                onIgnore={ignoreException}
+                                                selectedSource={selectedException?.sourceColumn}
+                                                onSelectSource={(source) => {
+                                                    const found = validatedMappings.find(m => m.sourceColumn === source);
+                                                    setSelectedException(found || null);
+                                                }}
+                                            />
+                                        </div>
+                                    )}
                                 </div>
                             </motion.div>
                         )}

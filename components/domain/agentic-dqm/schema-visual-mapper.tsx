@@ -124,7 +124,8 @@ export const SchemaVisualMapper = ({
             targetTable: targetTable,
             targetColumn: targetCol,
             confidence: 1.0, 
-            logic: `Researcher-verified alignment between ${source} and ${targetTable}.${targetCol}.`
+            logic: `Researcher-verified alignment between ${source} and ${targetTable}.${targetCol}.`,
+            status: 'verified'
         };
         
         if (onSaveMapping) {
@@ -146,7 +147,10 @@ export const SchemaVisualMapper = ({
         propheticMappings.forEach(pm => {
             const exists = newMappings.some(m => m.sourceColumn === pm.sourceColumn && m.targetColumn === pm.targetColumn && m.targetTable === pm.targetTable);
             if (!exists) {
-                newMappings.push(pm);
+                newMappings.push({
+                    ...pm,
+                    status: pm.status || 'draft'
+                });
             }
         });
         
@@ -252,17 +256,23 @@ export const SchemaVisualMapper = ({
                         const y2 = tRect.top + tRect.height / 2 - rect.top;
                         
                         const isActive = selectedSource === m.sourceColumn || hoveredMapping === m;
-                        const isVerified = m.confidence === 1.0;
+                        const isVerified = m.status === 'verified';
+                        const isConflict = m.status === 'conflict' || m.status === 'violation';
 
                         return (
                             <motion.path
                                 key={`line-${idx}`}
                                 d={`M ${x1} ${y1} C ${x1 + (x2 - x1) / 2} ${y1}, ${x1 + (x2 - x1) / 2} ${y2}, ${x2} ${y2}`}
-                                stroke={isActive ? "url(#mappingGradientActive)" : isVerified ? "rgba(16, 185, 129, 0.2)" : "url(#mappingGradient)"}
+                                stroke={isConflict ? "rgb(244, 63, 94)" : (isActive ? "url(#mappingGradientActive)" : (isVerified ? "rgba(16, 185, 129, 0.4)" : "url(#mappingGradient)"))}
                                 strokeWidth={isActive ? 3 : 1.5}
+                                strokeDasharray={isVerified ? "0" : "5 5"}
                                 fill="none"
                                 initial={{ pathLength: 0, opacity: 0 }}
-                                animate={{ pathLength: 1, opacity: isActive ? 1 : 0.4 }}
+                                animate={{ 
+                                    pathLength: 1, 
+                                    opacity: isActive ? 1 : 0.4,
+                                    strokeWidth: isActive ? 3 : 1.5
+                                }}
                                 transition={{ duration: 0.5, delay: idx * 0.02 }}
                             />
                         );
