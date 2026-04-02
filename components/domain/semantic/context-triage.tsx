@@ -55,7 +55,7 @@ export function ContextTriage() {
                         />
                     </div>
                     <div className="flex bg-slate-100 p-1 rounded-lg">
-                        {["All", "Collection", "Team", "Theme"].map((cat) => (
+                        {["All", "Notebook", "Team", "Theme"].map((cat) => (
                             <button
                                 key={cat}
                                 onClick={() => setFilter(cat)}
@@ -103,9 +103,9 @@ export function ContextTriage() {
                                 <div className="flex justify-between items-start mb-4 text-slate-900">
                                     <div className={cn(
                                         "p-2 rounded-xl text-white",
-                                        node.type === 'Collection' ? "bg-indigo-500" : node.type === 'Team' ? "bg-emerald-500" : "bg-amber-500"
+                                        node.type === 'Notebook' ? "bg-indigo-500" : node.type === 'Team' ? "bg-emerald-500" : "bg-amber-500"
                                     )}>
-                                        {node.type === 'Collection' ? <Layers className="h-5 w-5" /> : node.type === 'Team' ? <ShieldCheck className="h-5 w-5" /> : <Tag className="h-5 w-5" />}
+                                        {node.type === 'Notebook' ? <Layers className="h-5 w-5" /> : node.type === 'Team' ? <ShieldCheck className="h-5 w-5" /> : <Tag className="h-5 w-5" />}
                                     </div>
                                     <div className={cn(
                                         "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter",
