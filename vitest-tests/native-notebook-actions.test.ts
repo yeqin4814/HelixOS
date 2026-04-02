@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { initializeResearchDB } from "../lib/actions/research/init-db";
 import {
-  createNativeCollection,
+  createNativeNotebook,
   createNativeNote,
   getNativeNote,
   listNativeNotes,
@@ -16,10 +16,10 @@ describe("Native notebook actions", () => {
     await initializeResearchDB();
   });
 
-  it("creates and lists native notes for a collection", async () => {
-    const collection = await createNativeCollection("Pilot Collection");
+  it("creates and lists native notes for a notebook", async () => {
+    const collection = await createNativeNotebook("Pilot Notebook");
     expect(collection.success).toBe(true);
-    if (!collection.success) throw new Error(collection.error);
+    if (!collection.success || !collection.data) throw new Error(collection.error || "No data");
 
     const createResult = await createNativeNote(collection.data.id, {
       title: "Pilot note",
@@ -28,11 +28,11 @@ describe("Native notebook actions", () => {
       sourceLabel: "Workbench",
     });
     expect(createResult.success).toBe(true);
-    if (!createResult.success) throw new Error(createResult.error);
+    if (!createResult.success || !createResult.data) throw new Error(createResult.error || "No data");
 
     const listResult = await listNativeNotes(collection.data.id);
     expect(listResult.success).toBe(true);
-    if (!listResult.success) throw new Error(listResult.error);
+    if (!listResult.success || !listResult.data) throw new Error(listResult.error || "No data");
 
     expect(listResult.data).toHaveLength(1);
     expect(listResult.data[0].title).toBe("Pilot note");
@@ -41,9 +41,9 @@ describe("Native notebook actions", () => {
   });
 
   it("gets a native note by id", async () => {
-    const collection = await createNativeCollection("Pilot Collection");
+    const collection = await createNativeNotebook("Pilot Notebook");
     expect(collection.success).toBe(true);
-    if (!collection.success) throw new Error(collection.error);
+    if (!collection.success || !collection.data) throw new Error(collection.error || "No data");
 
     const createResult = await createNativeNote(collection.data.id, {
       title: "Detailed note",
@@ -53,11 +53,11 @@ describe("Native notebook actions", () => {
       mimeType: "application/pdf",
     });
     expect(createResult.success).toBe(true);
-    if (!createResult.success) throw new Error(createResult.error);
+    if (!createResult.success || !createResult.data) throw new Error(createResult.error || "No data");
 
     const getResult = await getNativeNote(createResult.data.id);
     expect(getResult.success).toBe(true);
-    if (!getResult.success) throw new Error(getResult.error);
+    if (!getResult.success || !getResult.data) throw new Error(getResult.error || "No data");
 
     expect(getResult.data.title).toBe("Detailed note");
     expect(getResult.data.fileName).toBe("study.pdf");

@@ -36,28 +36,25 @@ vi.mock('next/cache', () => ({
 describe('Research Notebook Audit', () => {
     it('should successfully create a research notebook', async () => {
         const result = await createResearchNotebook('Hardening Test');
-        if (result.success) {
-            expect(result.data.title).toBe('Hardening Test');
-        } else {
-            throw new Error(result.error);
+        if (!result.success || !result.data) {
+            throw new Error(result.error || 'Failed to create notebook');
         }
+        expect(result.data.title).toBe('Hardening Test');
     });
 
     it('should list research notebooks', async () => {
         const result = await listResearchNotebooksAction();
-        if (result.success) {
-            expect(result.data.length).toBeGreaterThan(0);
-        } else {
-            throw new Error(result.error);
+        if (!result.success || !result.data) {
+            throw new Error(result.error || 'Failed to list notebooks');
         }
+        expect(result.data.length).toBeGreaterThan(0);
     });
 
     it('should add a research note to a notebook', async () => {
         const result = await addResearchNoteAction('nb_123', 'Key Discovery', 'Mutation detected in BRCA1');
-        if (result.success) {
-            expect(result.data.data.title).toBe('Key Discovery');
-        } else {
-            throw new Error(result.error);
+        if (!result.success || !result.data) {
+            throw new Error(result.error || 'Failed to add note');
         }
+        expect(result.data.data.title).toBe('Key Discovery');
     });
 });

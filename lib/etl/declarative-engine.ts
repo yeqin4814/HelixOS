@@ -303,7 +303,24 @@ export class VerificationEngine implements IEngineStage {
         logger.info(`[Verification] Executing automated DQD integrity scan`);
         const targetTables = Object.keys(context.transformation?.table_metrics || {});
         // If results from transformation stage are available in context or we derive them
-        return await qualityChecker.executeDQDRules(targetTables) as any;
+        let rules: any[] = [];
+        try {
+            rules = await qualityChecker.executeDQDRules(targetTables) || [];
+        } catch (e: any) {
+            logger.error(`[HTDE] DQD rules execution failed: ${e}`);
+            return { status: "Failure", error: e.message } as any;
+        }
+        
+        if (!Array.isArray(rules)) {
+            logger.error(`[HTDE] QualityChecker returned non-array results: ${typeof rules}`);
+            rules = [];
+        }
+
+        const hasFailures = rules.some((r: any) => r.status === "FAIL");
+        return {
+            status: hasFailures ? "Failure" : "Success",
+            rules
+        } as any;
     }
 }
 
@@ -374,11 +391,27 @@ export class DeclarativeEngine {
             }
         }
 
-        return results;
+        // 4. Summarize results for backward compatibility and dashboarding
+        const totalGenerated = results.transformation?.records_generated || 0;
+        const totalMetrics = results.transformation?.table_metrics || {};
+        
+        // Final status is "Failure" if any stage reported "Failure" OR if any stage threw an error
+        const anyFailure = Object.values(results).some((r: any) => 
+            r.status === "Failure" || (Array.isArray(r) && r.some(rule => rule.status === "FAIL"))
+        );
+
+        return {
+            status: anyFailure ? "Failure" : "Success",
+            records_generated: totalGenerated,
+            table_metrics: totalMetrics,
+            stages: results // Keep detailed stage results
+        };
     }
 
     async executeManifest(manifest: ETLManifest, conceptMap: any, personMap: any): Promise<any> {
-        return this.execute(manifest, { conceptMap, personMap });
+        const res = await this.execute(manifest, { conceptMap, personMap });
+        console.log("[DEBUG] executeManifest returning:", JSON.stringify(res, null, 2));
+        return res;
     }
 }
 

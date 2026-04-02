@@ -66,7 +66,7 @@ describe("Evidence Study API Contracts", () => {
     it("should return 404 if study not found (GET /api/evidence/studies/[id])", async () => {
         (getEvidenceStudyByIdFromDB as any).mockResolvedValue(null);
         
-        const res = await GET_BY_ID(new Request("http://localhost"), { params: { id: "none" } });
+        const res = await GET_BY_ID(new Request("http://localhost"), { params: Promise.resolve({ id: "none" }) });
         expect(res.status).toBe(404);
     });
 
@@ -85,7 +85,7 @@ describe("Evidence Study API Contracts", () => {
             body: JSON.stringify({ nextStage: "feasibility" })
         });
         
-        const res = await POST_GATE(req, { params: { id: "1" } });
+        const res = await POST_GATE(req, { params: Promise.resolve({ id: "1" }) });
         const data = await res.json();
         
         expect(res.status).toBe(403);
@@ -110,7 +110,7 @@ describe("Evidence Study API Contracts", () => {
             body: JSON.stringify({ nextStage: "feasibility" })
         });
         
-        const res = await POST_GATE(req, { params: { id: "1" } });
+        const res = await POST_GATE(req, { params: Promise.resolve({ id: "1" }) });
         const data = await res.json();
         
         expect(res.status).toBe(200);

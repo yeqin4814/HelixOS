@@ -6,6 +6,9 @@
 - US-001: SOLID Strategy Pattern Refactor.
 - US-002: Heuristic Parser for Discovery Cards.
 - US-003: Evidence Registry Verification.
+- [x] April 1, 2:15 PM: Finalized SOLID hardening, fixed DB schema regressions, and verified UI with Pinchtab.
+- [x] All unit tests passing with sequential Vitest execution.
+- [x] UI snapshot captured and verified (research-notebook-ui.png).
 - Refactored `searchNotebookAction` in `lib/actions/notebook-actions.ts`.
 - Implemented `lib/agent/discovery-strategies.ts` with PubMed, Trials, and Scholar strategies.
 - Wired "Link to Canvas" functionality for discovery promotion.

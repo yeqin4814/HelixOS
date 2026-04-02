@@ -43,7 +43,7 @@ function parseNexusResponse(nexusResult: any, toolName: string): NotebookActionR
     }
 }
 
-export async function createResearchNotebook(title: string, context?: string) {
+export async function createResearchNotebook(title: string, context?: string): Promise<NotebookActionResult> {
     logger.info(`[RESEARCH] Creating notebook: ${title}`);
     try {
         const resultString = await nexus.callNotebookTool('create_notebook', { 
@@ -63,7 +63,7 @@ export async function createResearchNotebook(title: string, context?: string) {
     }
 }
 
-export async function addResearchNoteAction(notebookId: string, title: string, content: string, source_url?: string) {
+export async function addResearchNoteAction(notebookId: string, title: string, content: string, source_url?: string): Promise<NotebookActionResult> {
     logger.info(`[RESEARCH] Adding note to ${notebookId}: ${title}`);
     try {
         const resultString = await nexus.callNotebookTool('create_note', { 
@@ -85,7 +85,7 @@ export async function addResearchNoteAction(notebookId: string, title: string, c
     }
 }
 
-export async function searchResearchNotesAction(notebookId: string, query: string) {
+export async function searchResearchNotesAction(notebookId: string, query: string): Promise<NotebookActionResult> {
     logger.info(`[RESEARCH] Searching in ${notebookId}: ${query}`);
     try {
         const result = await nexus.callNotebookTool('search_notes', { 
@@ -99,17 +99,17 @@ export async function searchResearchNotesAction(notebookId: string, query: strin
     }
 }
 
-export async function listResearchNotebooksAction() {
+export async function listResearchNotebooksAction(): Promise<NotebookActionResult> {
     try {
         const result = await nexus.callNotebookTool('list_notebooks', {});
         return parseNexusResponse(result, 'list_notebooks');
     } catch (error: any) {
         logger.error(`[RESEARCH] List notebooks failed: ${error.message}`);
-        return { success: false, data: [], error: error.message };
+        return { success: false, error: error.message };
     }
 }
 
-export async function getResearchNotebookAction(notebookId: string) {
+export async function getResearchNotebookAction(notebookId: string): Promise<NotebookActionResult> {
     try {
         const result = await nexus.callNotebookTool('get_notebook', { notebook_id: notebookId });
         return parseNexusResponse(result, 'get_notebook');

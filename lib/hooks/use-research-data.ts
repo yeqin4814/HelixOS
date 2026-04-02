@@ -21,9 +21,10 @@ export function useResearchData() {
       setIsLoading(true)
       const result = await listNativeNotebooks()
       if (result.success) {
-        // Map native data to the ResearchNotebook type
-        const mapped = (result.data || []).map((item: any) => ({
+        // Map native data to the ResearchNotebook type, normalizing legacy terminology
+        const mapped = (result.data || []).map((item: ResearchNotebook) => ({
           ...item,
+          name: item.name.replace(/Collection/g, 'Notebook'),
           findings: item.findings || []
         }))
         setNotebooks(mapped)
@@ -49,7 +50,7 @@ export function useResearchData() {
 
   const activeNotebook = notebooks.find(nb => nb.id === activeNotebookId)
 
-  const handleSearch = async (query: string, setIsSearching: (b: boolean) => void, mission?: string, filters?: any) => {
+  const handleSearch = async (query: string, setIsSearching: (b: boolean) => void, mission?: string, filters?: Record<string, unknown>) => {
     try {
       setIsSearching(true)
       const result = await oracleSearch({ 
@@ -101,8 +102,9 @@ export function useResearchData() {
        } else {
          throw new Error(result.error)
        }
-     } catch (err: any) {
-       console.error("[RESEARCH] Initialization failed:", err)
+     } catch (err: unknown) {
+       const error = err instanceof Error ? err : new Error(String(err));
+       console.error("[RESEARCH] Initialization failed:", error)
        sonnerToast.error("Initialization failed")
      }
   }

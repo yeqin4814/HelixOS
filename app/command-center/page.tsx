@@ -10,11 +10,19 @@ import { AnimatedSection } from "@/components/ui/animated-section"
 import { UrgentActionsList } from "@/components/domain/command-center/urgent-actions-list"
 import { PersonaGuard } from "@/components/shell/persona-guard"
 
+import { PageHeader } from "@/components/ui/page-header"
+
 export default function CommandCenterPage() {
     return (
         <PersonaGuard requiredRole="admin">
             <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700 tabular-nums text-wrap-balance">
-                <div className="mb-2" /> {/* Layout spacing */}
+                <PageHeader 
+                    title="Command Center"
+                    description="Think Bigger, Search Faster — Global Operations Dashboard"
+                    icon={Activity}
+                    badge="Active Session"
+                    badgeVariant="indigo"
+                />
                 
                 {/* KPI Row */}
                 <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">

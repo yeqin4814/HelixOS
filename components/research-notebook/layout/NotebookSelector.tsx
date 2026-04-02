@@ -69,56 +69,69 @@ export function NotebookSelector({
         <DropdownMenuSeparator className="bg-border/40 my-1" />
         
         <div className="max-h-[300px] overflow-y-auto space-y-1">
-          {notebooks.map((nb) => (
-            <DropdownMenuItem
-              key={nb.id}
-              onClick={() => setActiveNotebookId(nb.id)}
-              className={cn(
-                "rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all",
-                activeNotebookId === nb.id 
-                  ? "bg-primary/10 text-primary" 
-                  : "hover:bg-muted/80 text-muted-foreground"
-              )}
-            >
-              <div className="flex items-center gap-3 overflow-hidden">
-                <NotebookIcon className={cn("w-4 h-4", activeNotebookId === nb.id ? "text-primary" : "text-muted-foreground/50")} />
-                <div className="flex flex-col min-w-0">
-                  <span className="text-[11px] font-black truncate">{nb.name}</span>
-                  <span className="text-[9px] font-medium opacity-60">
-                    {nb.findings?.length || 0} Evidence Nodes
-                  </span>
+          {notebooks.length > 0 ? (
+            <>
+              {notebooks.map((nb) => (
+                <DropdownMenuItem
+                  key={nb.id}
+                  onClick={() => setActiveNotebookId(nb.id)}
+                  className={cn(
+                    "rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all",
+                    activeNotebookId === nb.id 
+                      ? "bg-primary/10 text-primary" 
+                      : "hover:bg-muted/80 text-muted-foreground"
+                  )}
+                >
+                  <div className="flex items-center gap-3 overflow-hidden">
+                    <NotebookIcon className={cn("w-4 h-4", activeNotebookId === nb.id ? "text-primary" : "text-muted-foreground/50")} />
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-[11px] font-black truncate">{nb.name}</span>
+                      <span className="text-[9px] font-medium opacity-60">
+                        {nb.findings?.length || 0} Evidence Nodes
+                      </span>
+                    </div>
+                  </div>
+                  {activeNotebookId === nb.id && (
+                    <Check className="w-3.5 h-3.5 text-primary shrink-0" />
+                  )}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator className="bg-border/40 my-1" />
+              <DropdownMenuItem 
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNewNotebook()
+                }}
+                className="rounded-xl px-3 py-2.5 flex items-center gap-3 cursor-pointer bg-primary text-white hover:bg-primary/90 transition-all font-black uppercase tracking-widest text-[10px]"
+              >
+                <div className="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center">
+                  <Plus className="w-3.5 h-3.5" />
                 </div>
+                Create New Notebook
+              </DropdownMenuItem>
+            </>
+          ) : (
+            <div className="px-6 py-8 text-center space-y-4">
+              <div className="w-12 h-12 rounded-[1.25rem] bg-muted/40 flex items-center justify-center mx-auto border border-dashed border-border">
+                <FolderOpen className="w-6 h-6 text-muted-foreground/20" />
               </div>
-              {activeNotebookId === nb.id && (
-                <Check className="w-3.5 h-3.5 text-primary shrink-0" />
-              )}
-            </DropdownMenuItem>
-          ))}
-          
-          {notebooks.length === 0 && (
-            <div className="px-10 py-8 text-center space-y-2">
-              <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center mx-auto">
-                <FolderOpen className="w-5 h-5 text-muted-foreground/20" />
+              <div className="space-y-1">
+                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">No Notebooks Active</p>
+                <p className="text-[9px] font-medium text-muted-foreground/40 px-4">Initialize a new secure synthesis space to start collecting evidence.</p>
               </div>
-              <p className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">No Notebooks</p>
+              <Button 
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNewNotebook()
+                }}
+                className="w-full rounded-2xl h-11 bg-primary text-white hover:bg-primary/90 transition-all font-black uppercase tracking-widest text-[10px] gap-3"
+              >
+                <Plus className="w-4 h-4" />
+                Initialize First Notebook
+              </Button>
             </div>
           )}
         </div>
-        
-        <DropdownMenuSeparator className="bg-border/40 my-1" />
-        
-        <DropdownMenuItem 
-          onClick={(e) => {
-            e.preventDefault()
-            onNewNotebook()
-          }}
-          className="rounded-xl px-3 py-2.5 flex items-center gap-3 cursor-pointer bg-primary text-white hover:bg-primary/90 transition-all font-black uppercase tracking-widest text-[10px]"
-        >
-          <div className="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center">
-            <Plus className="w-3.5 h-3.5" />
-          </div>
-          Create New Notebook
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -11,7 +11,7 @@ export type EndorsementStatus = 'Certified' | 'Blessed' | 'Experimental' | 'Depr
 
 export interface ContextNode {
     id: string;
-    type: 'Collection' | 'Team' | 'Theme';
+    type: 'Notebook' | 'Team' | 'Theme';
     name: string;
     description: string;
     status: EndorsementStatus;

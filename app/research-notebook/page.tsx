@@ -2,10 +2,13 @@
 
 import { useState } from "react"
 import { useWorkbenchState } from "@/lib/hooks/use-workbench-state"
-import { useResearchData } from "@/lib/hooks/use-research-data"
 import { ModalsContainer } from "@/components/research-notebook/layout/ModalsContainer"
 import { SynthesisErrorBoundary } from "@/components/research-notebook/SynthesisErrorBoundary"
-import { Message, FindingCard } from "@/types/research"
+import { ResearchGraphProvider } from "@/context/research-graph-context"
+import { useResearchGraphActions } from "@/lib/hooks/use-research-graph-actions"
+import { synthesizeResearchRoundtable } from "@/lib/actions/research/synthesis-actions"
+import { analyzeResearchGaps, GapInsight } from "@/lib/agents/discovery/graph-synthesis"
+import { Message, SynthesisInsight } from "@/types/research"
 import { toast as sonnerToast } from "sonner"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
@@ -18,7 +21,7 @@ import { DiscoverTab } from "@/components/research-notebook/tabs/DiscoverTab"
 import { ReviewTab } from "@/components/research-notebook/tabs/ReviewTab"
 import { SynthesizeTab } from "@/components/research-notebook/tabs/SynthesizeTab"
 
-import { synthesizeResearchRoundtable } from "@/lib/actions/research/synthesis-actions"
+
 
 // Icons
 import {
@@ -26,10 +29,8 @@ import {
   FileStack,
   BrainCircuit,
   Sparkles,
-  ChevronRight,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 
 function createMessage(role: 'user' | 'assistant', content: string): Message {
   return {
@@ -49,6 +50,14 @@ const TABS: { id: WorkflowTab; label: string; icon: React.ReactNode; description
 ]
 
 export default function ResearchNotebookPage() {
+  return (
+    <ResearchGraphProvider>
+      <ResearchNotebookContent />
+    </ResearchGraphProvider>
+  )
+}
+
+function ResearchNotebookContent() {
   // 1. Workflow tab state
   const [activeTab, setActiveTab] = useState<WorkflowTab>('discover')
   
@@ -59,14 +68,15 @@ export default function ResearchNotebookPage() {
     activeNotebookId,
     setActiveNotebookId,
     activeNotebook,
+    edges, // The semantic relationships extracted in background
     results,
     handleSearch,
     addFindingToNotebook,
     createNotebook
-  } = useResearchData()
+  } = useResearchGraphActions() // Using the KG-enhanced hook
 
   // 3. Functional Handlers
-  const onSearch = async (query: string, focus?: string, filters?: any) => {
+  const onSearch = async (query: string, focus?: string, filters?: Record<string, unknown>) => {
     await handleSearch(query, workbench.setIsSearching, focus, filters)
   }
 
@@ -89,32 +99,54 @@ export default function ResearchNotebookPage() {
   }
 
   const handleSynthesize = async () => {
-    if (!activeNotebookId || workbench.isThinking) return
+    if (!activeNotebookId || workbench.isSearching || workbench.isThinking) return
     workbench.setIsThinking(true)
     
     try {
-      const result = await synthesizeResearchRoundtable(
+      // 1. Broad Narrative Meta-Synthesis
+      const roundtableTask = synthesizeResearchRoundtable(
         activeNotebookId, 
         activeNotebook?.findings || []
       )
+
+      // 2. High-Fidelity Graph Gap Analysis (GoAI)
+      const graphGapTask = analyzeResearchGaps(
+        activeNotebook?.findings || [],
+        edges // Using semantic links from the extraction agent
+      )
+
+      const [roundtableResult, graphGaps] = await Promise.all([roundtableTask, graphGapTask])
       
-      if (!result.success || !result.synthesis) {
-        throw new Error(result.error || "Synthesis failed")
+      if (!roundtableResult.success || !roundtableResult.synthesis) {
+        throw new Error(roundtableResult.error || "Synthesis failed")
       }
       
-      const synth = result.synthesis
-      workbench.setSynthesisResults([{
+      const synth = roundtableResult.synthesis
+      const initialResults: SynthesisInsight[] = [{
         id: synth.id,
         title: synth.title,
         insight: synth.content,
         relevance: 1.0,
         evidenceIds: activeNotebook?.findings?.map(f => f.id) || []
-      }]) 
+      }]
+
+      // 3. Merge emergent structural gaps
+      const gapResults: SynthesisInsight[] = graphGaps.map((gap: GapInsight) => ({
+        id: Math.random().toString(36).substring(7),
+        title: `[KT GAP] ${gap.title}`,
+        insight: gap.description,
+        relevance: gap.confidence,
+        evidenceIds: gap.evidenceIds
+      }))
+
+      workbench.setSynthesisResults([...initialResults, ...gapResults])
       
-      workbench.addMessage(createMessage('assistant', `I've synthesized ${activeNotebook?.findings?.length} evidence nodes. Summary: ${synth.summary}`))
-    } catch (err: any) {
-      console.error("[RESEARCH] Synthesis failed:", err)
-      sonnerToast.error("Meta-synthesis failed")
+      const feedback = `Synthesized ${activeNotebook?.findings?.length} findings. identified ${gapResults.length} structural connections/gaps.`
+      workbench.addMessage(createMessage('assistant', feedback))
+    } catch (err: unknown) {
+      const error = err instanceof Error ? err : new Error(String(err));
+      console.error("[RESEARCH] Enhanced Synthesis failed:", error)
+      sonnerToast.error("Synthesis pipeline failure")
     } finally {
       workbench.setIsThinking(false)
     }
@@ -148,7 +180,6 @@ export default function ResearchNotebookPage() {
 
   // Derived state
   const evidenceCount = activeNotebook?.findings?.length || 0
-  const tabIndex = TABS.findIndex(t => t.id === activeTab)
 
   return (
     <div className="flex flex-col h-screen w-full bg-background overflow-hidden text-foreground">
@@ -161,15 +192,19 @@ export default function ResearchNotebookPage() {
               <Sparkles className="w-4 h-4 text-white" />
             </div>
             <div>
-              <h1 className="text-[11px] font-black uppercase tracking-widest text-foreground">Research Notebook</h1>
-              <p className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-tight">Helix Science Hub</p>
+              <h1 className="text-3xl font-bold text-slate-100">
+                Research Notebook
+              </h1>
+              <p className="text-slate-500 mt-1 uppercase text-[11px] font-bold tracking-[0.2em]">
+                Think Bigger, Search Faster
+              </p>
             </div>
           </div>
         </div>
 
         {/* Center: Workflow Tabs — the core UX improvement */}
         <div className="flex items-center gap-1.5 bg-muted/40 p-1.5 rounded-2xl border border-border/40 backdrop-blur-md shadow-inner">
-          {TABS.map((tab, idx) => (
+          {TABS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as WorkflowTab)}

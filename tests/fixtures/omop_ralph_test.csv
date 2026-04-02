@@ -1,0 +1,5 @@
+patient_id,visit_date_utc,clinical_code,display_name,result_value,system_unit
+P-RALPH-01,2024-04-01 09:00:00,C34.1,Malignant neoplasm of upper lobe,0,
+P-RALPH-01,2024-04-01 09:30:00,2339-0,Glucose [Mass/volume] in Blood,115,mg/dL
+P-RALPH-02,2024-04-01 10:00:00,E11.9,Type 2 diabetes mellitus,0,
+P-RALPH-02,2024-04-01 10:00:00,VAF,BRCA1 Mutation VAF,0.45,percent

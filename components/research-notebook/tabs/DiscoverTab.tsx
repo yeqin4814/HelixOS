@@ -14,7 +14,7 @@ import { FileStack, ArrowRight, Upload, Globe } from "lucide-react"
 
 interface DiscoverTabProps {
   activeNotebook: ResearchNotebook | undefined
-  handleSearch: (query: string, focus?: string, filters?: any) => void
+  handleSearch: (query: string, focus?: string, filters?: Record<string, unknown>) => void
   isSearching: boolean
   results: FindingCard[]
   notebooks: ResearchNotebook[]

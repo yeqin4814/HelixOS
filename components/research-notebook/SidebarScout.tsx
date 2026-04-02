@@ -218,7 +218,9 @@ export function SidebarScout({
           <div className="relative group">
             <input 
               type="text"
-              placeholder="Ask Helix Research Scout..."
+              name="agent_chat"
+              aria-label="Agent Chat"
+              placeholder="Ask Helix Research Scout…"
               className="w-full bg-muted/40 border border-border/80 rounded-2xl h-14 pl-6 pr-14 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all placeholder:text-muted-foreground/30"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.currentTarget.value.trim()) {

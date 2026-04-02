@@ -1,7 +1,13 @@
 -- Migration: 001_research_notebook.sql
 -- Description: Create tables for native research notebooks and findings
 
-CREATE TABLE IF NOT EXISTS research_notebooks (
+-- DROP old tables if they exist (from previous versions)
+DROP TABLE IF EXISTS research_notes;
+DROP TABLE IF EXISTS research_findings;
+DROP TABLE IF EXISTS research_notebooks;
+DROP TABLE IF EXISTS research_collections;
+
+CREATE TABLE research_notebooks (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT,
@@ -10,7 +16,7 @@ CREATE TABLE IF NOT EXISTS research_notebooks (
     native_metadata TEXT -- JSON string for synthesis_goal, picon_config, etc.
 );
 
-CREATE TABLE IF NOT EXISTS research_findings (
+CREATE TABLE research_findings (
     id TEXT PRIMARY KEY,
     notebook_id TEXT NOT NULL,
     title TEXT NOT NULL,
@@ -24,7 +30,7 @@ CREATE TABLE IF NOT EXISTS research_findings (
     FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS research_notes (
+CREATE TABLE research_notes (
     id TEXT PRIMARY KEY,
     notebook_id TEXT NOT NULL,
     title TEXT NOT NULL,
@@ -38,7 +44,7 @@ CREATE TABLE IF NOT EXISTS research_notes (
     created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     updated_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
-);
+    );
 
 -- Indexing for performance
 CREATE INDEX IF NOT EXISTS idx_findings_notebook ON research_findings(notebook_id);

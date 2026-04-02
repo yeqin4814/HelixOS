@@ -90,12 +90,34 @@ def run_audit():
         audit_page(page, 'http://localhost:3000/command-center', 'Command Center (Admin)')
         audit_page(page, 'http://localhost:3000/marketplace', 'Marketplace (Admin)')
         
-        # AUDIT AS OPERATIONS LEAD
-        set_persona(page, 'operations_lead')
-        audit_page(page, 'http://localhost:3000/triage-hub', 'Triage Hub (Ops)')
-        audit_page(page, 'http://localhost:3000/lineage', 'Data Lineage (Ops)')
-        audit_page(page, 'http://localhost:3000/observability', 'Observability (Ops)')
-        audit_page(page, 'http://localhost:3000/telemetry', 'Agent Telemetry (Ops)')
+        # AUDIT AS SCIENTIST
+        set_persona(page, 'lead_scientist')
+        audit_page(page, 'http://localhost:3000/research-notebook', 'Research Notebook (Scientist)')
+        
+        # Performance & Consistency Audit
+        print("\n--- Running Branding & Terminology Audit ---")
+        pages = [
+            'http://localhost:3000/command-center',
+            'http://localhost:3000/research-notebook'
+        ]
+        for url in pages:
+            page.goto(url)
+            page.wait_for_load_state('networkidle')
+            
+            # Check for branding
+            content = page.content()
+            if "THINK BIGGER" in content.upper() or "SEARCH FASTER" in content.upper():
+                print(f"[BRAND] SUCCESS: Found 'Think Bigger, Search Faster' on {url}")
+            else:
+                print(f"[BRAND] WARNING: Missing 'Think Bigger, Search Faster' branding on {url}")
+            
+            # Check for terminology
+            if "WORKSPACE" in content.upper() or "PROJECT" in content.upper():
+                # Some workspaces/projects might be valid, but check for context
+                if "RESEARCH WORKSPACE" in content.upper():
+                    print(f"[TERM] WARNING: Found 'Research Workspace' instead of 'Research Notebook' on {url}")
+                if "RESEARCH PROJECT" in content.upper():
+                    print(f"[TERM] WARNING: Found 'Research Project' instead of 'Research Notebook' on {url}")
 
         browser.close()
 

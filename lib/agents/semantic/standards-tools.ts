@@ -79,7 +79,7 @@ export const fetchRegulatoryGuardrails = tool({
         const guardrails: any = {
             'Clinical': {
                 'Export': 'Data must be de-identified per HIPAA Safe Harbor; FDA 21 CFR Part 11 audit trail required.',
-                'Collection': 'Informed Consent Form (ICF) must be present in metadata before processing.'
+                'Notebook': 'Informed Consent Form (ICF) must be present in metadata before processing.'
             },
             'RWE': {
                 'Join': 'Intersection of claims and clinical data must use deterministic matching on USUBJID only.'

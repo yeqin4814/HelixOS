@@ -53,9 +53,11 @@
         "IntelligenceSidebar is wrapped by SynthesisErrorBoundary in page.tsx",
         "Error fallback UI renders a Retry button that resets the boundary state"
       ],
+      "status": "completed",
+      "completion_date": "2026-04-01",
       "priority": 2,
       "passes": true,
-      "notes": "SynthesisErrorBoundary.tsx created (60 lines). Wraps IntelligenceSidebar in page.tsx. Has Retry button."
+      "notes": "Hardened type safety in hooks and actions. Fixed DB schema regressions for native notebooks. Verified with sequential Vitest suite and Pinchtab UI testing."
     },
     {
       "id": "NB-005",

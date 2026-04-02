@@ -79,14 +79,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-          <div className="space-y-1">
-              <h2 className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> Research Notebook
-              </h2>
-              <p className="text-[10px] font-bold uppercase tracking-tight text-muted-foreground/60">
-                  Think bigger. Search faster.
-              </p>
-          </div>
+          <div /> {/* Spacer for branding removed to avoid duplication */}
           
           <div className="flex items-center gap-3">
               <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary px-3 h-6 text-[9px] font-black uppercase tracking-widest shadow-sm">
@@ -108,8 +101,10 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
               <Input 
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search research topics, biological pathways, clinical compounds..." 
-                className="flex-1 bg-transparent border-none focus-visible:ring-0 text-sm font-bold placeholder:text-muted-foreground/50 h-12"
+                name="research_query"
+                aria-label="Research Query"
+                placeholder="Search research topics, biological pathways, clinical compounds…" 
+                className="flex-1 bg-transparent border-none focus-visible:ring-0 text-sm font-bold placeholder:text-muted-foreground/50 h-14"
               />
               
               <div className="flex items-center gap-2 pr-2">

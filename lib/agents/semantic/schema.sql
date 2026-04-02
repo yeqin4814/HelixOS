@@ -8,7 +8,7 @@
 -- 1. Context Engineering Tier
 CREATE TABLE IF NOT EXISTS context_nodes (
     id TEXT PRIMARY KEY,
-    type TEXT CHECK(type IN ('Collection', 'Team', 'Theme')),
+    type TEXT CHECK(type IN ('Notebook', 'Team', 'Theme')),
     name TEXT NOT NULL,
     description TEXT,
     status TEXT CHECK(status IN ('Certified', 'Blessed', 'Experimental', 'Deprecated')),

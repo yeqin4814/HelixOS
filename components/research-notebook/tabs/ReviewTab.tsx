@@ -18,6 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 import { FindingCard, ResearchNotebook } from "@/types/research"
 import { DiscoveryGrid } from "../DiscoveryGrid"
+import { ResearchGraphView } from "../ResearchGraphView"
 
 interface ReviewTabProps {
   activeNotebook: ResearchNotebook | undefined
@@ -120,19 +121,7 @@ export function ReviewTab({
                     <Network className="w-3 h-3" /> Knowledge Topology
                   </div>
                   <div className="w-full h-full p-4">
-                    <DiscoveryGrid
-                      results={findings}
-                      notebooks={notebooks}
-                      isSearching={false}
-                      selectedIds={[]}
-                      onToggleSelection={() => {}}
-                      onBulkCollect={() => {}}
-                      onFeedback={() => {}}
-                      onCollect={async () => {}}
-                      onNewNotebook={() => {}}
-                      onFindingSelect={selectFinding}
-                      forcedView="graph"
-                    />
+                    <ResearchGraphView />
                   </div>
                 </motion.div>
               ) : (
