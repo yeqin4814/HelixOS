@@ -118,7 +118,7 @@ export function ResearchCanvas() {
             {/* Canvas Toolbar */}
             <div className="absolute top-6 left-6 right-6 z-10 flex items-center justify-between">
                 <div className="flex items-center gap-4 bg-background/80 backdrop-blur-md px-6 py-3 rounded-2xl border border-border shadow-lg">
-                    <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                     <input
                         value={planName}
                         onChange={(e) => setPlanName(e.target.value)}
@@ -176,7 +176,7 @@ export function ResearchCanvas() {
                 <div className="space-y-2">
                     <div className="flex items-center justify-between">
                         <span className="text-[10px] text-muted-foreground">Orchestrator</span>
-                        <span className="text-[10px] font-mono text-emerald-500">Idle</span>
+                        <span className="text-[10px] font-mono text-success">Idle</span>
                     </div>
                     <div className="flex items-center justify-between">
                         <span className="text-[10px] text-muted-foreground">Discovery Alpha</span>

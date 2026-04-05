@@ -112,13 +112,13 @@ export function MarketplaceConcierge({
                                         <div className={cn(
                                             "h-9 w-9 rounded-xl border flex items-center justify-center transition-colors shadow-inner",
                                             item.type === "Data Product" 
-                                                ? "bg-amber-500/10 border-amber-200 text-amber-600 group-hover:bg-amber-500 group-hover:text-white"
+                                                ? "bg-warning/10 border-amber-200 text-amber-600 group-hover:bg-warning group-hover:text-white"
                                                 : "bg-blue-500/10 border-blue-200 text-blue-600 group-hover:bg-blue-500 group-hover:text-white"
                                         )}>
                                             {item.type === "Data Product" ? <Sparkles className="h-5 w-5" /> : <Database className="h-5 w-5" />}
                                         </div>
                                         <div className="flex flex-col items-end">
-                                            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600">
+                                            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/10 border border-success/20 text-emerald-600">
                                                 <span className="text-[10px] font-bold">{item.matchScore}%</span>
                                                 <Activity className="h-2.5 w-2.5" />
                                             </div>

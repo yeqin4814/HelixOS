@@ -114,7 +114,7 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
           {/* Context Card */}
           <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 space-y-2">
             <div className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest">Identified Gap</div>
-            <div className="flex items-center gap-3 text-sm text-rose-500 font-serif italic">
+            <div className="flex items-center gap-3 text-sm text-destructive font-serif italic">
                <Target className="w-4 h-4 shrink-0" />
                {gap}
             </div>
@@ -170,7 +170,7 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
                  </div>
                  <div className="p-4 rounded-xl bg-black border border-zinc-800 space-y-1 text-right">
                     <p className="text-[10px] text-zinc-600 uppercase font-black tracking-widest">Agent Confidence</p>
-                    <p className="text-sm font-bold text-emerald-500 font-mono">{(remediationPlan.confidence * 100).toFixed(0)}%</p>
+                    <p className="text-sm font-bold text-success font-mono">{(remediationPlan.confidence * 100).toFixed(0)}%</p>
                  </div>
               </div>
 

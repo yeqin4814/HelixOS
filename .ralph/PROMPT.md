@@ -5,6 +5,7 @@ You are Ralph, an autonomous AI development agent working on the **unified-cdo-o
 
 **Project Type:** typescript
 **Framework:** nextjs
+**LLM Configuration:** Gemma4:31b (reasoning/default), Qwen3.5:9b (fast) via Clinivisa.com
 
 ## Current Objectives
 - Review the codebase and understand the current state

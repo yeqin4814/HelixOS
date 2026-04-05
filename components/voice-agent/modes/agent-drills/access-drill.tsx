@@ -29,18 +29,18 @@ export function AccessDrill({ data }: { data?: any }) {
             </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 flex flex-col gap-3">
+        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-3">
             <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Auto-Provisioning</span>
-                <Fingerprint className="h-4 w-4 text-emerald-500" />
+                <Fingerprint className="h-4 w-4 text-success" />
             </div>
             <div className="flex items-end gap-2">
                 <span className="text-2xl font-black text-emerald-600">89%</span>
-                <span className="text-[10px] text-emerald-500/50 font-bold mb-1 uppercase tracking-tight">Zero-touch fulfillment</span>
+                <span className="text-[10px] text-success/50 font-bold mb-1 uppercase tracking-tight">Zero-touch fulfillment</span>
             </div>
             <div className="flex gap-1">
                 {[1, 2, 3, 4, 5, 6, 7].map(i => (
-                    <div key={i} className={cn("h-1 w-full rounded-full", i > 6 ? "bg-emerald-500/20" : "bg-emerald-500")} />
+                    <div key={i} className={cn("h-1 w-full rounded-full", i > 6 ? "bg-success/20" : "bg-success")} />
                 ))}
             </div>
         </div>
@@ -72,7 +72,7 @@ export function AccessDrill({ data }: { data?: any }) {
                     <span className={cn(
                         "text-[8px] font-black uppercase px-1 rounded",
                         item.risk === 'critical' ? "bg-rose-500 text-white" :
-                        item.risk === 'high' ? "bg-amber-500/20 text-amber-600" :
+                        item.risk === 'high' ? "bg-warning/20 text-amber-600" :
                         "bg-slate-500/10 text-slate-500"
                     )}>
                         {item.risk}

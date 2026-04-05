@@ -1,10 +1,23 @@
 "use client"
 
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/ui/page-header"
-import { FileCheck } from "lucide-react"
+import { 
+  FileCheck, 
+  Lock, 
+  Unlock, 
+  Activity, 
+  History, 
+  ChevronRight,
+  Database,
+  ShieldCheck,
+  Zap,
+  Globe
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { StakeholderType } from "@/lib/evidence-center/types"
+import { Badge } from "@/components/ui/badge"
 
 interface GovernanceCenterProps {
   stakeholderMode?: StakeholderType;
@@ -15,11 +28,32 @@ export function GovernanceCenter({
   stakeholderMode = 'general',
   config = { objectiveTitle: 'General Research' }
 }: GovernanceCenterProps) {
+  const [studies] = useState([
+    {
+      id: "ONCO-TTE-001",
+      title: "Oncology Target Trial Emulation",
+      subtitle: "Metastatic NSCLC First-line Pembrolizumab",
+      status: "LOCKED",
+      hash: "0x8f2a...ae4b",
+      updated: "2H AGO",
+      compliance: 98
+    },
+    {
+      id: "CV-SAFE-042",
+      title: "Cardiovascular Safety Cluster",
+      subtitle: "DOAC vs. Warfarin in Renal Impairment",
+      status: "EDITABLE",
+      hash: "0xc12d...99d1",
+      updated: "5M AGO",
+      compliance: 85
+    }
+  ]);
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-10 pb-20">
       <PageHeader
-        title="Manage"
-        secondaryTitle="Studies"
+        title="Protocol"
+        secondaryTitle="Governance"
         description={stakeholderMode === 'regulator'
           ? "Standardize study lifecycle management, versioning, and regulatory audit-readiness across the evidence generation pipeline."
           : stakeholderMode === 'payer'
@@ -28,59 +62,106 @@ export function GovernanceCenter({
         }
         badge={config.objectiveTitle}
         badgeVariant={stakeholderMode === 'regulator' ? 'indigo' : stakeholderMode === 'payer' ? 'emerald' : stakeholderMode === 'hcp' ? 'violet' : 'default'}
-        icon={FileCheck}
+        icon={ShieldCheck}
         className="pb-0"
         size="compact"
       >
-        <Button 
-          onClick={() => {/* New study button logic */}}
-          className="shrink-0 h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2"
-        >
-          <FileCheck className="h-4 w-4" />
-          Create Study
-        </Button>
+        <div className="flex gap-3">
+          <Button 
+            variant="outline"
+            className="h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2 bg-white/5 border-white/10 hover:bg-white/10 transition-all"
+          >
+            <History className="h-4 w-4" />
+            Audit Ledger
+          </Button>
+          <Button 
+            onClick={() => {/* New study button logic */}}
+            className="h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2 shadow-premium bg-primary hover:bg-primary/90"
+          >
+            <Zap className="h-4 w-4 fill-current" />
+            Initiate Study
+          </Button>
+        </div>
       </PageHeader>
 
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Study Portfolio</h3>
-        <div className="space-y-3">
-          {/* Placeholder study cards */}
-          <div className="p-4 rounded-lg border border-border/50 bg-muted/50 hover:bg-muted/100 transition-colors cursor-pointer">
-            <div className="flex justify-between items-start mb-2">
-              <h4 className="text-base font-medium">Oncology TTE-001</h4>
-              <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">
-                Locked
-              </span>
-            </div>
-            <p className="text-sm">Target Trial Emulation in Metastatic NSCLC</p>
-            <div className="mt-2 flex items-center gap-2">
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => alert("Loading immutable study ledger and audit trail...")}
-              >
-                View Details
-              </Button>
+      <div className="space-y-6">
+        <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          <div className="flex items-center gap-4">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60 leading-none">Institutional Portfolio</h3>
+            <div className="h-4 w-px bg-white/10" />
+            <span className="text-[10px] font-bold text-primary tracking-widest selection:bg-primary/30 uppercase">{studies.length} ACTIVE LEDGER ENTRIES</span>
+          </div>
+          
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <Globe className="h-3 w-3 text-muted-foreground/40" />
+              <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">Global Sync: Stable</span>
             </div>
           </div>
-          <div className="p-4 rounded-lg border border-border/50 bg-muted/50 hover:bg-muted/100 transition-colors cursor-pointer">
-            <div className="flex justify-between items-start mb-2">
-              <h4 className="text-base font-medium">Cardiovascular Safety Study</h4>
-              <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600">
-                Editable
-              </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5">
+          {studies.map((study) => (
+            <div 
+              key={study.id}
+              className="group relative bg-[#0D0E15]/40 backdrop-blur-xl border border-white/5 rounded-3xl p-6 transition-all duration-500 hover:border-primary/40 hover:bg-[#0D0E15]/60 flex items-center gap-8 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 h-full w-1 bg-primary/20 group-hover:bg-primary transition-colors" />
+              
+              <div className="flex-1 space-y-4">
+                <div className="flex items-center gap-3">
+                  <Badge className={cn(
+                    "text-[8px] font-black px-2 py-0.5 rounded-full tracking-tighter transition-all",
+                    study.status === 'LOCKED' 
+                      ? "bg-success/10 text-success border border-success/20" 
+                      : "bg-warning/10 text-warning border border-warning/20"
+                  )}>
+                    {study.status}
+                  </Badge>
+                  <span className="text-[10px] font-mono text-muted-foreground/40 tracking-widest">MD5: {study.hash}</span>
+                  <div className="ml-auto flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                     <span className="text-[9px] font-black text-muted-foreground/30 uppercase tracking-widest">Last Auth: {study.updated}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xl font-black text-white tracking-tight uppercase group-hover:text-primary transition-colors leading-tight">{study.title}</h4>
+                  <p className="text-xs font-bold text-muted-foreground/60 tracking-wide mt-1">{study.subtitle}</p>
+                </div>
+
+                <div className="flex items-center gap-6 pt-2">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-white/[0.03] border border-white/5 rounded-xl">
+                    <Database className="h-3 w-3 text-muted-foreground/40" />
+                    <span className="text-[9px] font-black text-muted-foreground/60 uppercase tracking-widest">{study.id}</span>
+                  </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <div className="w-24 h-1.5 bg-white/5 rounded-full overflow-hidden">
+                      <div className="h-full bg-primary" style={{ width: `${study.compliance}%` }} />
+                    </div>
+                    <span className="text-[10px] font-black text-white/50 uppercase tracking-tighter">{study.compliance}% CERT</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <Button 
+                  variant="outline" 
+                  className="h-12 w-12 rounded-2xl bg-white/5 border-white/10 hover:bg-primary hover:border-primary p-0 transition-all group/btn shadow-inner"
+                >
+                  <ChevronRight className="h-5 w-5 text-white group-hover/btn:scale-125 transition-transform" />
+                </Button>
+                {study.status === 'EDITABLE' && (
+                  <Button 
+                    variant="ghost" 
+                    className="h-9 px-4 text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-success transition-colors"
+                  >
+                    Lock Registry
+                  </Button>
+                )}
+              </div>
             </div>
-            <p className="text-sm">Comparative effectiveness of novel anticoagulants</p>
-            <div className="mt-2 flex items-center gap-2">
-              <Button 
-                onClick={() => {/* Lock study logic */}}
-                size="sm"
-                variant="outline"
-              >
-                Lock Study
-              </Button>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

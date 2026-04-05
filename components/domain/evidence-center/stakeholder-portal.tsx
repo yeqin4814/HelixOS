@@ -90,7 +90,7 @@ const StakeholderCard = ({
                 <div className={cn(
                     "absolute -right-20 -top-20 w-64 h-64 blur-[100px] opacity-0 group-hover:opacity-20 transition-opacity duration-700",
                     themeColor === 'indigo' ? "bg-indigo-500" :
-                        themeColor === 'emerald' ? "bg-emerald-500" :
+                        themeColor === 'emerald' ? "bg-success" :
                             themeColor === 'violet' ? "bg-violet-500" : "bg-slate-500"
                 )} />
 

@@ -15,7 +15,7 @@ function ContractTypeBadge({ type }: { type: DataContract["type"] }) {
         color = "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
     } else if (type === "Volume") {
         icon = <Database className="h-3.5 w-3.5" />
-        color = "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+        color = "bg-success/10 text-emerald-600 dark:text-emerald-400 border-success/20"
     }
 
     return (
@@ -46,7 +46,7 @@ function AdherenceBar({ score }: { score: number }) {
                 <div
                     className={cn(
                         "h-full rounded-full transition-all duration-500",
-                        isDanger ? "bg-rose-500" : isWarning ? "bg-amber-500" : "bg-emerald-500"
+                        isDanger ? "bg-rose-500" : isWarning ? "bg-warning" : "bg-success"
                     )}
                     style={{ width: `${Math.max(0, Math.min(100, score))}%` }}
                 />

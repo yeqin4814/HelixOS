@@ -19,7 +19,7 @@ export function DataTwinMap() {
                 </div>
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/50 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
-                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                         99.8% Core Health
                     </div>
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/50 text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest">

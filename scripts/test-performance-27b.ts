@@ -1,38 +1,55 @@
 async function run() {
-    const url = 'https://clinivisa.com/v1/chat/completions';
+    const url = process.env.MODEL_URL || 'http://localhost:8000/v1/chat/completions';
+    const model = process.env.MODEL_ID || 'nvidia/Gemma-4-31B-IT-NVFP4';
     const startTime = Date.now();
     try {
+        console.log(`🚀 Starting Benchmark for ${model} at ${new Date().toISOString()}...`);
+        console.log(`📍 Endpoint: ${url}`);
+        
         const response = await fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ollama'
+                'Authorization': `Bearer ${process.env.API_KEY || 'vllm-secret'}`
             },
             body: JSON.stringify({
-                model: 'nemotron-cascade-2',
+                model: model,
                 messages: [{ role: 'user', content: 'Describe the future of patient-centric drug development in one paragraph.' }],
-                stream: false
+                stream: false,
+                max_tokens: 512
             })
         });
+        
         const durationMs = Date.now() - startTime;
         if (!response.ok) {
-            console.log(`HTTP Error: ${response.status}`);
+            const errorText = await response.text();
+            console.log(`❌ HTTP Error: ${response.status} - ${errorText}`);
             return;
         }
         const data: any = await response.json();
         const usage = data.usage || {};
         const content = data.choices?.[0]?.message?.content || "";
-
-        console.log("--- Performance Report ---");
-        console.log(`Model: nemotron-cascade-2`);
-        console.log(`Total Time: ${durationMs}ms`);
-        console.log(`Completion Tokens (inc. reasoning): ${usage.completion_tokens}`);
-        console.log(`Tokens/sec: ${(usage.completion_tokens / (durationMs / 1000)).toFixed(2)} t/s`);
-        console.log("--- Content ---");
-        console.log(content);
-        console.log("------------------------");
+        
+        // vLLM / OpenAI standard throughput
+        const completionTokens = usage.completion_tokens || 0;
+        const promptTokens = usage.prompt_tokens || 0;
+        const throughput = completionTokens / (durationMs / 1000);
+        
+        console.log("\n--- ⚡ Performance Report (Grace-Blackwell GB200) ---");
+        console.log(`Model:         ${model}`);
+        console.log(`Total Time:    ${(durationMs / 1000).toFixed(2)}s`);
+        console.log(`Tokens:        ${completionTokens} (Comp) / ${promptTokens} (Prompt)`);
+        console.log(`Throughput:    ${throughput.toFixed(2)} tokens/sec`);
+        
+        if (completionTokens > 0) {
+            console.log(`Efficiency:    ${(durationMs / completionTokens).toFixed(2)} ms/token`);
+        }
+        
+        console.log("\n--- 📝 Content Preview ---");
+        console.log(content.substring(0, 200) + "...");
+        console.log("--------------------------------------------------------\n");
     } catch (e) {
-        console.error("Test failed", e);
+        console.error("❌ Test failed:", e);
     }
 }
 run();

@@ -68,8 +68,8 @@ export function StatusHeader({ activeView, setActiveView }: StatusHeaderProps) {
 
                 <div className="flex items-center gap-3 text-muted-foreground">
                     <span className="text-xs">19:12:00</span>
-                    <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 gap-1.5">
-                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <Badge variant="outline" className="bg-success/10 text-emerald-600 border-success/20 gap-1.5">
+                        <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                         ONLINE
                     </Badge>
                     <button aria-label="Settings" className="p-1 rounded hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

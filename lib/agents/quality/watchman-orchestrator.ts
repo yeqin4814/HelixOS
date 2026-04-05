@@ -139,7 +139,7 @@ class WatchmanOrchestrator {
     /**
      * Executes the graph workflow
      */
-    public async execute(): Promise<WatchmanState> {
+    public async execute(options?: { skipSummary?: boolean }): Promise<WatchmanState> {
         this.state.status = 'processing';
 
         // 1. Run Freshness (Primary Guard)
@@ -156,8 +156,12 @@ class WatchmanOrchestrator {
             ]);
         }
 
-        // 2. Final Summarization (Final Node)
-        await this.summarizeNode();
+        // 2. Final Summarization (Final Node) - Optional for Graph embedding
+        if (!options?.skipSummary) {
+            await this.summarizeNode();
+        } else {
+            this.state.summary = "Watchman telemetry captured.";
+        }
 
         this.state.status = 'complete';
         return this.state;
@@ -171,8 +175,8 @@ class WatchmanOrchestrator {
 export const watchmanOrchestrator = {
     name: 'The Watchman (Refactored)',
     purpose: 'Graph-based surveillance of table metadata',
-    execute: async (tableName: string) => {
+    execute: async (tableName: string, options?: { skipSummary?: boolean }) => {
         const orchestrator = new WatchmanOrchestrator(tableName);
-        return orchestrator.execute();
+        return orchestrator.execute(options);
     }
 };

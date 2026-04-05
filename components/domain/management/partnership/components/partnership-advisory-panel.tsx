@@ -53,7 +53,7 @@ export function PartnershipAdvisoryPanel({
                                 <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Outreach & Engagement</span>
                                 <button
                                     onClick={() => onAIAction("OUTREACH", "Consolidate Outreach", selectedVendor.id, selectedVendor.name)}
-                                    className="w-full h-8 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all text-[10px] font-bold uppercase tracking-widest px-3 flex items-center justify-between"
+                                    className="w-full h-8 rounded-xl bg-success/10 text-emerald-400 border border-success/20 hover:bg-success/20 transition-all text-[10px] font-bold uppercase tracking-widest px-3 flex items-center justify-between"
                                 >
                                     <span>Consolidate Outreach</span>
                                     <ArrowUpRight className="h-3 w-3" />

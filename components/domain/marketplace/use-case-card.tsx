@@ -39,7 +39,7 @@ export const UseCaseCard = memo(function UseCaseCard({ useCase, onClick }: UseCa
                     </div>
                 </div>
                 {useCase.isExtracted && (
-                    <Badge variant="secondary" className="bg-amber-500/10 text-amber-500 border-amber-500/20 text-[9px] uppercase tracking-widest px-2 font-bold rounded-lg leading-none py-1">
+                    <Badge variant="secondary" className="bg-warning/10 text-warning border-warning/20 text-[9px] uppercase tracking-widest px-2 font-bold rounded-lg leading-none py-1">
                         Extracted
                     </Badge>
                 )}

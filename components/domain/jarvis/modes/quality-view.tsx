@@ -24,7 +24,7 @@ function QualityMeter({ label, title, score, trend, trendUp, icon: Icon }: Quali
                     <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">{label}</span>
                 </div>
                 <div className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-tighter",
-                    trendUp ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600"
+                    trendUp ? "bg-success/10 text-emerald-600" : "bg-rose-500/10 text-rose-600"
                 )}>
                     {trend}
                 </div>

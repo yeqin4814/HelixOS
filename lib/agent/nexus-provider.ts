@@ -9,7 +9,7 @@ import axios from 'axios';
 import { logger } from '../agents/voltagent-config';
 
 export interface NexusConfig {
-    baseUrl: string; // https://nexus.clinivisa.com
+    baseUrl: string; // http://100.102.193.58:8008/v1
     apiKey?: string;
 }
 
@@ -70,7 +70,7 @@ export class NexusProvider {
             return response.data;
         }
         // Direct call (if needed for some reason, e.g. server-side)
-        const baseUrl = process.env.NEXUS_BASE_URL || "https://nexus.clinivisa.com";
+        const baseUrl = process.env.NEXUS_BASE_URL || "http://100.102.193.58:8008/v1";
         const response = await axios({
             method,
             url: `${baseUrl}${endpoint}`,

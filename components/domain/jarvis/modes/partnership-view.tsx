@@ -21,13 +21,13 @@ function PartnershipStat({ label, title, description, growth, icon: Icon, delay 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay }}
-            className="p-5 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/5 relative group transition-all hover:border-emerald-500/30"
+            className="p-5 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/5 relative group transition-all hover:border-success/30"
         >
             <div className="flex items-center justify-between mb-3">
-                <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                <div className="h-8 w-8 rounded-lg bg-success/10 flex items-center justify-center border border-success/20">
                     <Icon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded tracking-tighter">
+                <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-success/10 px-2 py-0.5 rounded tracking-tighter">
                     {growth}
                 </span>
             </div>
@@ -100,8 +100,8 @@ export function PartnershipFooter() {
         <footer className="p-8 pb-24 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md">
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Global Exchange Watch</h3>
-                <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex items-center gap-4 group cursor-pointer hover:bg-emerald-500/10 transition-colors">
-                    <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                <div className="p-4 rounded-xl bg-success/5 border border-success/20 flex items-center gap-4 group cursor-pointer hover:bg-success/10 transition-colors">
+                    <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-success/10 flex items-center justify-center">
                         <Globe2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                     </div>
                     <div>
@@ -112,8 +112,8 @@ export function PartnershipFooter() {
             </div>
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Commercial Alignment</h3>
-                <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 flex items-center gap-4 group cursor-pointer hover:bg-amber-500/10 transition-colors">
-                    <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                <div className="p-4 rounded-xl bg-warning/5 border border-warning/20 flex items-center gap-4 group cursor-pointer hover:bg-warning/10 transition-colors">
+                    <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-warning/10 flex items-center justify-center">
                         <Star className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                     </div>
                     <div>

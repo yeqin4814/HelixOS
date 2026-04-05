@@ -73,7 +73,7 @@ export function SignalFluxDisplay() {
             <div className="flex items-center justify-between z-10">
                 <div className="flex items-center gap-6">
                     <div className={cn(
-                        "h-16 w-16 rounded-3xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700",
+                        "h-16 w-16 rounded-3xl bg-success/10 text-emerald-400 flex items-center justify-center border border-success/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700",
                         isSimulating && "animate-pulse"
                     )}>
                         <Activity className="h-8 w-8" />
@@ -82,8 +82,8 @@ export function SignalFluxDisplay() {
                         <div className="flex items-center gap-2">
                             <h3 className="text-sm font-black uppercase tracking-[0.25em] text-white">Signal Flux Display</h3>
                             {isSimulating && (
-                                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 animate-pulse">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/10 border border-success/20 animate-pulse">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-success" />
                                     <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest">HIL Sim Active</span>
                                 </div>
                             )}
@@ -178,7 +178,7 @@ export function SignalFluxDisplay() {
                     <div className="h-8 w-px bg-border/20" />
                     <div className="flex flex-col gap-1">
                         <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest leading-none">Lead Impendence</span>
-                        <span className="text-xl font-black text-amber-500 tabular-nums">420 Ω</span>
+                        <span className="text-xl font-black text-warning tabular-nums">420 Ω</span>
                     </div>
                     <div className="h-8 w-px bg-border/20" />
                     <div className="flex flex-col gap-1">

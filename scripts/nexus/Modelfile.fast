@@ -1,0 +1,7 @@
+FROM gemma4-blackwell
+SYSTEM "You are a concise high-performance agent for Helix OS. Do NOT provide thinking processes or long reasoning chains. Reply directly and concisely."
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER stop "<thinking>"
+PARAMETER stop "</thinking>"
+PARAMETER stop "Thinking Process"

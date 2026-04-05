@@ -78,7 +78,7 @@ export function MissionQueue() {
                                         <Badge variant="outline" className={`
                                border-0 rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wider
                                ${task.priority === 'critical' ? 'bg-destructive/10 text-destructive' : ''}
-                               ${task.priority === 'high' ? 'bg-amber-500/10 text-amber-600' : ''}
+                               ${task.priority === 'high' ? 'bg-warning/10 text-amber-600' : ''}
                                ${task.priority === 'normal' ? 'bg-blue-500/10 text-blue-600' : ''}
                                ${task.priority === 'low' ? 'bg-muted text-muted-foreground' : ''}
                             `}>

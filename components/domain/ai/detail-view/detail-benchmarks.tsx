@@ -26,7 +26,7 @@ export function ModelDetailBenchmarks({ model }: { model: AIModel }) {
                 <BenchmarkViz scores={displayScores} />
 
                 <div className="mt-8 pt-6 border-t border-border flex items-center justify-between">
-                    <div className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">
+                    <div className="text-[10px] font-bold text-success uppercase tracking-widest">
                         Optimal for: High-Complexity Reasoning
                     </div>
                 </div>

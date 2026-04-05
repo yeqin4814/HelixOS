@@ -20,11 +20,11 @@ interface QualityRule {
 const getStatusBadge = (status: QualityRule["status"]) => {
     switch (status) {
         case "Pass":
-            return <Badge className="bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 border-emerald-200 gap-1"><CheckCircle2 className="h-3 w-3" /> Pass</Badge>
+            return <Badge className="bg-success/15 text-emerald-700 hover:bg-success/25 border-emerald-200 gap-1"><CheckCircle2 className="h-3 w-3" /> Pass</Badge>
         case "Fail":
             return <Badge className="bg-destructive/15 text-destructive hover:bg-destructive/25 border-destructive/20 gap-1"><AlertTriangle className="h-3 w-3" /> Fail</Badge>
         case "Warning":
-            return <Badge className="bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 border-amber-200 gap-1"><AlertTriangle className="h-3 w-3" /> Warning</Badge>
+            return <Badge className="bg-warning/15 text-amber-700 hover:bg-warning/25 border-amber-200 gap-1"><AlertTriangle className="h-3 w-3" /> Warning</Badge>
         default:
             return null
     }

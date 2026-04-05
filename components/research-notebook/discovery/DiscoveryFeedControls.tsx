@@ -19,9 +19,9 @@ export function DiscoveryFeedControls({
   return (
     <div className="flex items-center justify-between px-2">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 px-4 py-2 bg-muted border border-border rounded-xl shadow-sm transition-all duration-300">
+        <div className="flex items-center gap-2 px-4 py-2 bg-muted/60 border border-border/60 rounded-xl shadow-sm transition-all duration-300 backdrop-blur-sm">
           <TrendingUp className="w-3 h-3 text-primary/60" />
-          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
+          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 font-fira">
             {resultsCount} SCOUT FINDINGS
           </span>
         </div>
@@ -32,10 +32,10 @@ export function DiscoveryFeedControls({
           <Button 
             size="sm" 
             onClick={onBulkCollect}
-            className="h-9 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white text-[10px] font-black uppercase tracking-widest shadow-premium active:scale-95 transition-all"
+            className="h-9 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white text-[10px] font-black uppercase tracking-widest shadow-premium active:scale-95 transition-all font-fira"
           >
             <PlusCircle className="w-3.5 h-3.5 mr-2" />
-            Injest Selected ({selectedCount})
+            Inject Selected ({selectedCount})
           </Button>
         </motion.div>
       )}

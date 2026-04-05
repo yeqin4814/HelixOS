@@ -44,7 +44,7 @@ export default function JarvisCanvasPage() {
                     <div className="flex flex-col">
                         <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Agent Latency</span>
                         <div className="flex items-center gap-2">
-                            <Cpu className="h-3 w-3 text-emerald-500" />
+                            <Cpu className="h-3 w-3 text-success" />
                             <span className="text-sm font-black text-foreground italic">14 <span className="text-[10px] text-muted-foreground not-italic">MS</span></span>
                         </div>
                     </div>
@@ -109,7 +109,7 @@ export default function JarvisCanvasPage() {
                                 <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">Enterprise Health</span>
                                 <div className="flex items-center gap-2 px-4 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                                     <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                    <span className="text-xs font-black text-emerald-500 uppercase tracking-tight italic">98.4% Optimal</span>
+                                    <span className="text-xs font-black text-success uppercase tracking-tight italic">98.4% Optimal</span>
                                 </div>
                             </div>
                         </div>

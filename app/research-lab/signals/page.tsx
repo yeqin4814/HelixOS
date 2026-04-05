@@ -50,7 +50,7 @@ export default function SignalWatchtowerPage() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-white/10 text-left">
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-rose-500/10 text-rose-500 shadow-sm">
+                        <div className="p-3 rounded-2xl bg-rose-500/10 text-destructive shadow-sm">
                             <Activity className="w-8 h-8" />
                         </div>
                         <div className="space-y-1">
@@ -87,7 +87,7 @@ export default function SignalWatchtowerPage() {
                     <div className="flex items-center justify-between px-2">
                         <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Live Safety Stream</h2>
                         <div className="flex items-center gap-4">
-                            <span className="flex items-center gap-1.5 text-[10px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full">
+                            <span className="flex items-center gap-1.5 text-[10px] font-black text-success uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full">
                                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                 Monitoring
                             </span>
@@ -113,16 +113,16 @@ export default function SignalWatchtowerPage() {
                                             <AlertCircle className="w-6 h-6" />
                                         </div>
                                         <div className="space-y-1">
-                                            <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight group-hover:text-rose-500 transition-colors leading-none">{signal.title}</h3>
+                                            <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight group-hover:text-destructive transition-colors leading-none">{signal.title}</h3>
                                             <div className="flex items-center gap-4">
-                                                <span className="text-[10px] font-black text-rose-500 uppercase tracking-widest bg-rose-500/10 px-2 py-0.5 rounded leading-none">{signal.drug}</span>
+                                                <span className="text-[10px] font-black text-destructive uppercase tracking-widest bg-rose-500/10 px-2 py-0.5 rounded leading-none">{signal.drug}</span>
                                                 <span className="text-[10px] font-bold text-slate-400 leading-none">{signal.events} Events detected</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-6 self-end md:self-center">
                                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">{signal.time}</span>
-                                        <button className="p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 group-hover:text-rose-500 group-hover:border-rose-500/30 transition-all">
+                                        <button className="p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 group-hover:text-destructive group-hover:border-rose-500/30 transition-all">
                                             <ArrowUpRight className="w-5 h-5" />
                                         </button>
                                     </div>
@@ -137,13 +137,13 @@ export default function SignalWatchtowerPage() {
                     <div className="p-10 rounded-[50px] bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-8 shadow-sm text-left">
                         <div className="space-y-2">
                             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3">
-                                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                                <ShieldCheck className="w-4 h-4 text-success" />
                                 Safety Agent Status
                             </h3>
                             <div className="pt-4 space-y-6">
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight italic">Global Scanning</span>
-                                    <span className="text-xs font-black text-emerald-500 uppercase tracking-widest">{isSweeping ? `${sweepProgress}%` : "In Sync"}</span>
+                                    <span className="text-xs font-black text-success uppercase tracking-widest">{isSweeping ? `${sweepProgress}%` : "In Sync"}</span>
                                 </div>
                                 <div className="h-3 w-full bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden ring-1 ring-slate-200 dark:ring-white/5">
                                     <motion.div 
@@ -171,7 +171,7 @@ export default function SignalWatchtowerPage() {
                         <div className="relative z-10 space-y-4">
                             <h3 className="text-xl font-black uppercase tracking-tighter leading-none italic">Need Expert <span className="text-white/40 not-italic font-medium">Review?</span></h3>
                             <p className="text-xs text-white/80 font-medium italic leading-relaxed">Escalate suspicious clusters to the Chief Medical Office with one click.</p>
-                            <button className="w-full py-4 rounded-[32px] bg-white text-rose-500 font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] active:scale-95 transition-all shadow-xl shadow-rose-900/20">
+                            <button className="w-full py-4 rounded-[32px] bg-white text-destructive font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] active:scale-95 transition-all shadow-xl shadow-rose-900/20">
                                 ESCALATE SIGNAL
                             </button>
                         </div>
@@ -180,14 +180,14 @@ export default function SignalWatchtowerPage() {
 
                     <div className="p-10 rounded-[50px] bg-slate-900 text-white space-y-8 shadow-2xl shadow-black/20 relative overflow-hidden group border border-white/5">
                         <div className="relative z-10 space-y-4 text-left">
-                            <h3 className="text-xl font-black tracking-tight leading-none italic uppercase tracking-tighter italic text-rose-500 font-black">Signal <span className="text-white">Intelligence</span></h3>
+                            <h3 className="text-xl font-black tracking-tight leading-none italic uppercase tracking-tighter italic text-destructive font-black">Signal <span className="text-white">Intelligence</span></h3>
                             <p className="text-[10px] text-white/60 font-medium leading-relaxed italic uppercase tracking-widest">Cross-referencing global telemetry with active program objectives.</p>
                             
                             <div className="pt-4 space-y-6">
                                <div className="p-4 rounded-3xl bg-white/5 border border-white/10 space-y-3">
                                   <div className="flex items-center justify-between">
                                      <span className="text-[9px] font-black text-white uppercase tracking-widest leading-none">Program Context</span>
-                                     <Badge variant="outline" className="bg-emerald-500/10 text-emerald-500 border-emerald-500/50 text-[8px] px-1.5 h-4">IN SYNC</Badge>
+                                     <Badge variant="outline" className="bg-emerald-500/10 text-success border-emerald-500/50 text-[8px] px-1.5 h-4">IN SYNC</Badge>
                                   </div>
                                   <div className="text-xs font-black text-rose-400 italic">
                                      {activeProgram?.targetProfile?.symbol || "HER2"} Correlation
@@ -200,7 +200,7 @@ export default function SignalWatchtowerPage() {
                                <div className="space-y-3">
                                   <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-white/40">Agent Recommendation</h4>
                                   <div className="flex gap-4 p-4 rounded-3xl bg-rose-500/10 border border-rose-500/20">
-                                     <Sparkles className="w-5 h-5 text-rose-500 shrink-0" />
+                                     <Sparkles className="w-5 h-5 text-destructive shrink-0" />
                                      <div className="space-y-1">
                                         <p className="text-[11px] font-black text-white italic uppercase tracking-tighter">Proactive Mitigation</p>
                                         <p className="text-[9px] text-white/60 font-medium leading-relaxed">

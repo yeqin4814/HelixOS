@@ -76,7 +76,7 @@ export function AgentSidebar() {
                                     <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center border border-border group-hover:bg-card">
                                         <Icon className={`h-4 w-4 ${colorClass}`} />
                                     </div>
-                                    <div className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500" />
+                                    <div className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-success" />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-1.5">

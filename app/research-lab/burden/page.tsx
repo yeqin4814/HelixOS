@@ -81,9 +81,9 @@ export default function BurdenMapPage() {
                          <div className="relative z-10 text-center space-y-8">
                             <div className="flex justify-center flex-wrap gap-4 max-w-lg mx-auto">
                                 {[
-                                    { name: "Distance to Site", score: showProjected ? "OPTIMAL" : "H-FRICTION", color: showProjected ? "text-emerald-500" : "text-rose-500" },
-                                    { name: "Visit Frequency", score: showProjected ? "LOW-FRICTION" : "MED-FRICTION", color: showProjected ? "text-teal-500" : "text-amber-500" },
-                                    { name: "Diversity Cap", score: "OPTIMAL", color: "text-emerald-500" },
+                                    { name: "Distance to Site", score: showProjected ? "OPTIMAL" : "H-FRICTION", color: showProjected ? "text-success" : "text-destructive" },
+                                    { name: "Visit Frequency", score: showProjected ? "LOW-FRICTION" : "MED-FRICTION", color: showProjected ? "text-teal-500" : "text-warning" },
+                                    { name: "Diversity Cap", score: "OPTIMAL", color: "text-success" },
                                 ].map((stat) => (
                                     <motion.div 
                                         key={stat.name} 
@@ -176,7 +176,7 @@ export default function BurdenMapPage() {
                            <div className="space-y-4">
                               <div className="flex items-center justify-between">
                                  <span className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-tighter italic">Demographic Parity</span>
-                                 <span className="text-xs font-black text-emerald-500 italic">0.82 Stable</span>
+                                 <span className="text-xs font-black text-success italic">0.82 Stable</span>
                               </div>
                               <div className="flex gap-1 h-3">
                                  {[1,1,1,1,1,1,1,1,0.5,0.2].map((v, i) => (

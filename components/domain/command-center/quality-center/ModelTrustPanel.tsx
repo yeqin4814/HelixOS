@@ -93,9 +93,9 @@ export function ModelTrustPanel() {
                             </div>
                             <div className="space-y-3 flex flex-col">
                                 <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Executive Recommendation</h4>
-                                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex-1 relative overflow-hidden group">
+                                <div className="p-4 rounded-xl bg-success/10 border border-success/20 flex-1 relative overflow-hidden group">
                                     <div className="absolute top-0 right-0 p-2 opacity-10">
-                                        <ShieldCheck className="h-12 w-12 text-emerald-500" />
+                                        <ShieldCheck className="h-12 w-12 text-success" />
                                     </div>
                                     <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium italic leading-relaxed relative z-10">
                                         {MOCK_TRUST_REPORT.agentRecommendation}
@@ -139,7 +139,7 @@ export function ModelTrustPanel() {
                                 <div className="text-right space-y-0.5">
                                     <Badge className={cn("text-[8px] h-4 px-1.5 font-bold uppercase",
                                         item.status === "FAILED" ? "bg-destructive/10 text-destructive border-transparent" :
-                                            item.status === "PASSED" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-transparent" :
+                                            item.status === "PASSED" ? "bg-success/10 text-emerald-600 dark:text-emerald-400 border-transparent" :
                                                 "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-transparent"
                                     )}>
                                         {item.status}

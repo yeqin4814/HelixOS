@@ -17,7 +17,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
     const getTierColor = (tier: string) => {
         switch (tier) {
             case "Platinum": return "from-purple-500/20 to-indigo-500/20 text-purple-400 border-purple-500/30"
-            case "Gold": return "from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30"
+            case "Gold": return "from-amber-500/20 to-orange-500/20 text-amber-400 border-warning/30"
             case "Silver": return "from-slate-400/20 to-slate-500/20 text-slate-400 border-slate-500/30"
             default: return "from-blue-500/20 to-cyan-500/20 text-blue-400 border-blue-500/30"
         }

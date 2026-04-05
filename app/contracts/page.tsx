@@ -80,7 +80,7 @@ export default function ContractsPage() {
                     className={cn(
                         "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
                         activeTab === "rtbf"
-                            ? "border-rose-500 text-rose-500"
+                            ? "border-rose-500 text-destructive"
                             : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
                     )}
                 >
@@ -95,7 +95,7 @@ export default function ContractsPage() {
                     className={cn(
                         "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
                         activeTab === "access"
-                            ? "border-amber-500 text-amber-500"
+                            ? "border-amber-500 text-warning"
                             : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
                     )}
                 >
@@ -110,7 +110,7 @@ export default function ContractsPage() {
                     className={cn(
                         "px-4 py-2 border-b-2 text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2",
                         activeTab === "audit"
-                            ? "border-emerald-500 text-emerald-500"
+                            ? "border-emerald-500 text-success"
                             : "border-transparent text-muted-foreground/60 hover:text-foreground hover:border-border"
                     )}
                 >

@@ -10,7 +10,10 @@ import {
     ChevronDown,
     BrainCircuit,
     Wrench,
-    CheckCircle2
+    CheckCircle2,
+    Lock,
+    Terminal,
+    Eye
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -31,35 +34,41 @@ interface AgentMethodsLogProps {
 
 export default function AgentMethodsLog({ steps }: AgentMethodsLogProps) {
     return (
-        <div className="flex flex-col h-full bg-slate-50/50 dark:bg-slate-950/20 border-l border-slate-200 dark:border-slate-800">
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <BrainCircuit className="h-4 w-4 text-indigo-500" />
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Agent Log</h3>
+        <div className="flex flex-col h-full bg-[#0A0B10] border-l border-white/5 shadow-2xl relative overflow-hidden">
+            {/* Header / Institutional Branding */}
+            <div className="p-6 border-b border-white/5 bg-[#0D0E15]/80 backdrop-blur-xl flex flex-col gap-1 relative z-10">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        <div className="h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-glow shadow-primary/10">
+                            <Terminal className="h-4 w-4 text-primary" />
+                        </div>
+                        <div>
+                            <h3 className="text-[11px] font-black text-white uppercase tracking-[0.2em]">Institutional Trace</h3>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 bg-success/10 px-2 py-0.5 rounded-lg border border-success/20">
+                        <div className="h-1 w-1 rounded-full bg-success animate-pulse" />
+                        <span className="text-[9px] font-black text-success uppercase tracking-widest">Live Kernel</span>
+                    </div>
                 </div>
-                <div className="flex gap-1">
-                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-medium text-slate-500 uppercase">Live Trace</span>
-                </div>
+                <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-2">Audit trail of autonomous agent handshakes and tool executions.</p>
             </div>
 
-            <ScrollArea className="flex-1">
-                <div className="p-4 space-y-4">
+            <ScrollArea className="flex-1 px-2">
+                <div className="p-4 space-y-8 relative py-8">
+                    {/* Continuous Timeline Line */}
+                    <div className="absolute left-[33px] top-6 bottom-6 w-[2px] bg-slate-800/50 rounded-full" />
+                    
                     {steps.map((step, idx) => (
-                        <div key={step.id} className="relative pl-6 pb-4 group">
-                            {/* Vertical Line */}
-                            {idx !== steps.length - 1 && (
-                                <div className="absolute left-[11px] top-6 bottom-0 w-[1px] bg-slate-200 dark:bg-slate-800" />
-                            )}
-                            
-                            {/* Icon Circle */}
+                        <div key={step.id} className="relative pl-10 group">
+                            {/* Icon Visual */}
                             <div className={cn(
-                                "absolute left-0 top-1 h-6 w-6 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-950 z-10",
-                                step.type === 'tool' && "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-400",
-                                step.type === 'thought' && "bg-amber-100 text-amber-600 dark:bg-amber-900/50 dark:text-amber-400",
-                                step.type === 'governance' && "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-400",
-                                step.type === 'error' && "bg-red-100 text-red-600 dark:bg-red-900/50 dark:text-red-400",
-                                step.type === 'result' && "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                "absolute left-[22px] top-0 h-6 w-6 rounded-lg flex items-center justify-center border border-white/5 transition-all duration-300 z-10 shadow-lg group-hover:scale-110",
+                                step.type === 'tool' && "bg-blue-600/20 text-blue-400 border-blue-500/30",
+                                step.type === 'thought' && "bg-amber-600/20 text-amber-400 border-warning/30",
+                                step.type === 'governance' && "bg-emerald-600/20 text-emerald-400 border-success/30",
+                                step.type === 'error' && "bg-rose-600/20 text-rose-400 border-rose-500/30",
+                                step.type === 'result' && "bg-slate-700/40 text-slate-300 border-slate-500/30"
                             )}>
                                 {step.type === 'tool' && <Wrench className="h-3 w-3" />}
                                 {step.type === 'thought' && <BrainCircuit className="h-3 w-3" />}
@@ -68,21 +77,37 @@ export default function AgentMethodsLog({ steps }: AgentMethodsLogProps) {
                                 {step.type === 'result' && <CheckCircle2 className="h-3 w-3" />}
                             </div>
 
-                            <div className="space-y-1">
+                            <div className="space-y-2">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">
-                                        {step.agent} • {step.timestamp}
-                                    </span>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-[9px] font-black text-primary uppercase tracking-widest underline decoration-primary/20 bg-primary/5 px-2 py-0.5 rounded-md">
+                                            {step.agent.split(' ')[0]}
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-600 uppercase tracking-wider">{step.timestamp}</span>
+                                    </div>
                                     {step.source && (
-                                        <a href="#" className="text-[10px] text-indigo-500 hover:underline flex items-center gap-0.5 font-bold">
-                                            Source <ExternalLink className="h-2 w-2" />
-                                        </a>
+                                        <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">{step.source}</span>
+                                            <Eye className="h-2.5 w-2.5 text-slate-500" />
+                                        </div>
                                     )}
                                 </div>
-                                <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">{step.action}</h4>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-mono bg-white/40 dark:bg-white/5 p-2 rounded-lg border border-slate-100 dark:border-white/5">
-                                    {step.detail}
-                                </p>
+                                
+                                <div className="space-y-1">
+                                    <h4 className="text-[11px] font-black text-slate-200 uppercase tracking-tight group-hover:text-primary transition-colors">{step.action}</h4>
+                                    <div className="relative group/expanded">
+                                        <p className="text-[10px] text-slate-400/80 leading-relaxed font-bold uppercase tracking-tight line-clamp-2 group-hover:line-clamp-none transition-all duration-500">
+                                            {step.detail}
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                {step.type === 'governance' && (
+                                    <div className="flex items-center gap-2 mt-2 bg-success/5 p-1.5 rounded-lg border border-success/10">
+                                        <Lock className="h-3 w-3 text-success" />
+                                        <span className="text-[8px] font-black text-success uppercase tracking-widest">Policy Anchored</span>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}

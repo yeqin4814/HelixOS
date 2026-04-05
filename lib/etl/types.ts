@@ -51,7 +51,8 @@ export interface ETLContext {
 }
 
 export interface ETLResult {
-    status: "Success" | "Failure" | "Skipped";
+    status: "Success" | "Failure" | "Skipped" | "In_Progress";
+    job_id?: string;
     error?: string;
     table?: string;
     records_processed?: number;
@@ -60,6 +61,8 @@ export interface ETLResult {
     table_metrics?: Record<string, number>;
     validation_status?: string;
     profiles?: ColumnProfile[];
+    performance_mode?: 'row_by_row' | 'vectorized';
+    execution_time_ms?: number;
     [key: string]: any;
 }
 
@@ -124,9 +127,27 @@ export interface ConversionAudit {
 }
 
 /**
- * OMOP Metadata & Sanitization Helpers
- * Centralized logic to enforce consistent 'upld_' prefixing and SQL-safe naming.
+ * Job & Monitoring Types for Large-Scale Execution
  */
+export type JobStatus = 'queued' | 'running' | 'completed' | 'failed' | 'paused';
+
+export interface ConversionJob {
+    id: string;
+    manifestId: string;
+    status: JobStatus;
+    progress: number; // 0-100
+    startTime: string;
+    endTime?: string;
+    totalRows: number;
+    processedRows: number;
+    error?: string;
+    chunks: Array<{
+        id: string;
+        status: JobStatus;
+        range: [number, number];
+        metrics: Record<string, number>;
+    }>;
+}
 
 export function sanitizeStagingTableName(name: string): string {
     // 1. Remove file extension if present

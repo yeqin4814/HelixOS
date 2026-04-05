@@ -18,12 +18,12 @@ export function MetricStream() {
                         <p className="text-[10px] text-muted-foreground uppercase tracking-[0.15em] font-bold opacity-70">Real-time Telemetry & Threshold Orchestration</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-3 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                <div className="flex items-center gap-3 px-3 py-1.5 rounded-full bg-success/10 border border-success/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                     <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
                     </span>
-                    <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">Live Stream</span>
+                    <span className="text-[9px] font-black text-success uppercase tracking-widest">Live Stream</span>
                 </div>
             </div>
 
@@ -44,23 +44,23 @@ function MetricCard({ event }: { event: MetricEvent }) {
         <div className={cn(
             "group flex flex-col p-5 rounded-2xl border transition-all duration-300 hover:scale-[1.01] cursor-pointer",
             isCritical ? "border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10 shadow-[0_0_20px_rgba(244,63,94,0.05)]" :
-                isWarning ? "border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]" :
+                isWarning ? "border-warning/30 bg-warning/5 hover:bg-warning/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]" :
                     "border-border/40 bg-card hover:bg-muted/30 shadow-sm"
         )}>
             <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-3">
                     {isCritical ? <AlertCircle className="h-4 w-4 text-rose-500 animate-pulse" /> :
-                        isWarning ? <AlertTriangle className="h-4 w-4 text-amber-500" /> :
+                        isWarning ? <AlertTriangle className="h-4 w-4 text-warning" /> :
                             <Info className="h-4 w-4 text-indigo-500" />}
-                    <h4 className={cn("text-sm font-bold tracking-tight", isCritical && "text-rose-500", isWarning && "text-amber-500")}>
+                    <h4 className={cn("text-sm font-bold tracking-tight", isCritical && "text-rose-500", isWarning && "text-warning")}>
                         {event.title}
                     </h4>
                 </div>
                 <Badge variant="outline" className={cn(
                     "text-[8px] uppercase tracking-widest font-black border-2",
                     event.status === "alerting" && "border-rose-500/50 text-rose-500 bg-rose-500/10 shadow-[0_0_10px_rgba(244,63,94,0.2)]",
-                    event.status === "monitoring" && "border-amber-500/50 text-amber-500 bg-amber-500/10",
-                    event.status === "resolved" && "border-emerald-500/50 text-emerald-500 bg-emerald-500/10",
+                    event.status === "monitoring" && "border-warning/50 text-warning bg-warning/10",
+                    event.status === "resolved" && "border-success/50 text-success bg-success/10",
                 )}>
                     {event.status}
                 </Badge>
@@ -69,7 +69,7 @@ function MetricCard({ event }: { event: MetricEvent }) {
             <div className="grid grid-cols-3 gap-3 mb-5">
                 <div className="bg-muted/30 rounded-xl p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm">
                     <p className="text-[9px] text-muted-foreground uppercase tracking-widest font-black mb-1.5 opacity-60">Metric</p>
-                    <p className={cn("text-xl font-black font-mono tracking-tighter", isCritical ? "text-rose-500" : isWarning ? "text-amber-500" : "text-foreground")}>
+                    <p className={cn("text-xl font-black font-mono tracking-tighter", isCritical ? "text-rose-500" : isWarning ? "text-warning" : "text-foreground")}>
                         {event.actualValue}
                     </p>
                 </div>

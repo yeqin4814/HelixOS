@@ -33,8 +33,8 @@ export function StandardsHealthSidebar() {
                                 <span className="text-[10px] font-bold text-muted-foreground uppercase">{metric.label}</span>
                                 <Badge variant="outline" className={cn(
                                     "text-[8px] h-4 px-1.5 font-bold uppercase",
-                                    metric.status === "Healthy" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" :
-                                        metric.status === "Warning" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20" :
+                                    metric.status === "Healthy" ? "bg-success/10 text-emerald-600 dark:text-emerald-400 border-success/20" :
+                                        metric.status === "Warning" ? "bg-warning/10 text-amber-600 dark:text-amber-400 border-warning/20" :
                                             "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
                                 )}>
                                     {metric.status}
@@ -68,7 +68,7 @@ export function StandardsHealthSidebar() {
                                 </span>
                                 <Badge className={cn(
                                     "text-[8px] h-3.5 px-1 font-bold",
-                                    item.status === "PASS" ? "bg-emerald-500 text-white" :
+                                    item.status === "PASS" ? "bg-success text-white" :
                                         item.status === "VERIFIED" ? "bg-blue-500 text-white" :
                                             "bg-destructive text-white"
                                 )}>

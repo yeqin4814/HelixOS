@@ -112,7 +112,7 @@ export default function RedTeamPage() {
     <div className="flex-1 flex flex-col p-8 bg-black text-zinc-100 overflow-y-auto min-h-screen">
       <div className="flex items-center justify-between mb-10">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-rose-500 font-mono text-sm tracking-tighter uppercase mb-1">
+          <div className="flex items-center gap-2 text-destructive font-mono text-sm tracking-tighter uppercase mb-1">
             <ScrollText className="w-4 h-4" />
             <span>Regulatory Red Team (Adversarial Adjudication)</span>
           </div>
@@ -149,7 +149,7 @@ export default function RedTeamPage() {
                 <div className="flex flex-col gap-2">
                    <div className="flex -space-x-3">
                     <div className="w-10 h-10 rounded-full bg-rose-950 border-2 border-zinc-900 flex items-center justify-center">
-                      <UserSquare2 className="w-5 h-5 text-rose-500" />
+                      <UserSquare2 className="w-5 h-5 text-destructive" />
                     </div>
                     <div className="w-10 h-10 rounded-full bg-cyan-950 border-2 border-zinc-900 flex items-center justify-center">
                       <UserSquare2 className="w-5 h-5 text-cyan-500" />
@@ -187,14 +187,14 @@ export default function RedTeamPage() {
               {isSimulating ? (
                 <div className="flex-1 flex flex-col items-center justify-center bg-black/40 rounded-2xl border border-zinc-800 m-4 p-8">
                   <div className="w-64 space-y-4 text-center">
-                    <p className="text-sm font-mono text-rose-500 animate-pulse">{steps[simulationStep]}</p>
+                    <p className="text-sm font-mono text-destructive animate-pulse">{steps[simulationStep]}</p>
                     <Progress value={(simulationStep + 1) * (100 / steps.length)} className="h-1 bg-zinc-900" indicatorClassName="bg-rose-600" />
                   </div>
                 </div>
               ) : showResults ? (
                 <div className="space-y-4 p-4 font-mono text-xs overflow-y-auto max-h-[500px]">
             <div className="flex gap-4 p-4 rounded-xl bg-rose-950/10 border border-rose-900/20">
-                    <span className="text-rose-500 font-bold">[Skeptic]</span>
+                    <span className="text-destructive font-bold">[Skeptic]</span>
                     <p className="text-zinc-400 leading-relaxed italic">
                       {currentDebate.skeptic}
                     </p>
@@ -205,7 +205,7 @@ export default function RedTeamPage() {
                       {currentDebate.advocate}
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 flex items-center justify-center gap-2 text-rose-500 animate-in fade-in zoom-in duration-500">
+                  <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 flex items-center justify-center gap-2 text-destructive animate-in fade-in zoom-in duration-500">
                     <AlertOctagon className="w-4 h-4" />
                     <span>{currentDebate.landmine}</span>
                   </div>
@@ -226,7 +226,7 @@ export default function RedTeamPage() {
               <Card className="bg-zinc-900/50 border-zinc-800">
                 <CardHeader>
                   <CardTitle className="text-sm flex items-center gap-2">
-                    <FileSearch className="w-4 h-4 text-rose-500" />
+                    <FileSearch className="w-4 h-4 text-destructive" />
                     Regulatory War-Map
                   </CardTitle>
                 </CardHeader>
@@ -267,14 +267,14 @@ export default function RedTeamPage() {
           <div className="space-y-6">
             <Card className="bg-zinc-900/50 border-zinc-800">
                 <CardHeader>
-                <CardTitle className="text-lg uppercase tracking-tighter italic">Readiness <span className="text-rose-500">Overview</span></CardTitle>
+                <CardTitle className="text-lg uppercase tracking-tighter italic">Readiness <span className="text-destructive">Overview</span></CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-8">
                 <div className="flex flex-col items-center">
                     <div className="relative w-40 h-40 flex items-center justify-center">
                     <svg className="w-full h-full -rotate-90">
                         <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-zinc-900" />
-                        <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" strokeDasharray="440" strokeDashoffset={440 - (440 * (showResults ? currentDebate.readiness : 0)) / 100} className="text-rose-500 transition-all duration-1000 ease-in-out shadow-[0_0_15px_rgba(244,63,94,0.3)]" />
+                        <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="8" fill="transparent" strokeDasharray="440" strokeDashoffset={440 - (440 * (showResults ? currentDebate.readiness : 0)) / 100} className="text-destructive transition-all duration-1000 ease-in-out shadow-[0_0_15px_rgba(244,63,94,0.3)]" />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-4xl font-mono font-bold tracking-tighter text-white">{showResults ? currentDebate.readiness : "--"}%</span>
@@ -294,7 +294,7 @@ export default function RedTeamPage() {
                         <div className="flex items-center gap-3">
                         <gap.icon className={cn(
                             "w-4 h-4",
-                            gap.level === 'Critical' ? 'text-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.3)]' : gap.level === 'Warning' ? 'text-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.3)]' : 'text-emerald-500'
+                            gap.level === 'Critical' ? 'text-destructive shadow-[0_0_8px_rgba(244,63,94,0.3)]' : gap.level === 'Warning' ? 'text-warning shadow-[0_0_8px_rgba(245,158,11,0.3)]' : 'text-success'
                         )} />
                         <span className="text-sm text-zinc-400 group-hover:text-zinc-100 transition-colors">{gap.title}</span>
                         </div>

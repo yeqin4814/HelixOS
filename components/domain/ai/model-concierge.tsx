@@ -59,7 +59,7 @@ const QualityDimension = ({ label, score }: { label: string; score: number }) =>
                 animate={{ width: `${score}%` }}
                 className={cn(
                     "h-full rounded-full",
-                    score > 90 ? "bg-emerald-500" : score > 75 ? "bg-amber-500" : "bg-red-500"
+                    score > 90 ? "bg-success" : score > 75 ? "bg-warning" : "bg-red-500"
                 )}
             />
         </div>
@@ -90,7 +90,7 @@ const AIModelCard = ({ model, index, onDeploy }: { model: any, index: number, on
                         <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{model.provider} • {model.type}</p>
                     </div>
                 </div>
-                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 border border-emerald-500/20 font-black text-xs tabular-nums">
+                <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center text-emerald-600 border border-success/20 font-black text-xs tabular-nums">
                     {fit}%
                 </div>
             </div>
@@ -225,7 +225,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                         <span className="text-[9px] font-bold uppercase tracking-widest opacity-80 text-muted-foreground">Concierge</span>
                                         <h2 className="text-xs font-bold tracking-tight text-foreground">Model Context Support</h2>
                                         <div className="flex items-center gap-2">
-                                            <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                            <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                                             <span className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest leading-none">Autonomous System Active</span>
                                         </div>
                                     </div>
@@ -323,7 +323,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                             </div>
 
                                             <div className="flex flex-col items-center mt-10 space-y-4">
-                                                <div className="px-6 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 font-bold uppercase tracking-widest text-[10px] flex items-center gap-2">
+                                                <div className="px-6 py-2 rounded-full bg-success/10 border border-success/20 text-emerald-600 font-bold uppercase tracking-widest text-[10px] flex items-center gap-2">
                                                     <ShieldCheck className="h-4 w-4" />
                                                     Live Reasoning Active
                                                 </div>
@@ -366,7 +366,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                                     <ArrowRight className="h-3 w-3" />
                                                                 </div>
                                                             </div>
-                                                            <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black text-emerald-600 tracking-widest">
+                                                            <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/20 text-[10px] font-black text-emerald-600 tracking-widest">
                                                                 <Activity className="h-3.5 w-3.5" />
                                                                 REAL-TIME RANKING
                                                             </div>
@@ -429,8 +429,8 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                         </div>
 
                                                         <div className="flex items-center gap-4 px-2">
-                                                            <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
-                                                                <Cpu className="h-6 w-6 text-emerald-500" />
+                                                            <div className="h-12 w-12 rounded-2xl bg-success/10 flex items-center justify-center">
+                                                                <Cpu className="h-6 w-6 text-success" />
                                                             </div>
                                                             <div>
                                                                 <h3 className="text-2xl font-black tracking-tight text-foreground">Developer Blueprint</h3>
@@ -442,8 +442,8 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                             <div className="px-8 py-4 bg-muted/40 border-b border-border flex items-center justify-between">
                                                                 <div className="flex items-center gap-2">
                                                                     <div className="h-2 w-2 rounded-full bg-red-500" />
-                                                                    <div className="h-2 w-2 rounded-full bg-amber-500" />
-                                                                    <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                                                                    <div className="h-2 w-2 rounded-full bg-warning" />
+                                                                    <div className="h-2 w-2 rounded-full bg-success" />
                                                                     <span className="ml-4 text-[11px] font-mono text-muted-foreground/40">{selectedModel.id}_deployment.ts</span>
                                                                 </div>
                                                                 <Button size="sm" variant="ghost" className="text-[10px] font-bold uppercase tracking-widest text-primary">Copy Snippet</Button>

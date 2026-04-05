@@ -12,7 +12,7 @@ export function QualityRemediationFeed() {
         <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl p-5 shadow-sm h-full flex flex-col">
             <div className="mb-5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                    <div className="h-9 w-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <div className="h-9 w-9 rounded-xl bg-warning/10 flex items-center justify-center text-amber-600 dark:text-amber-400 border border-warning/20">
                         <Sparkles className="h-5 w-5" />
                     </div>
                     <div>
@@ -38,7 +38,7 @@ export function QualityRemediationFeed() {
                             <div className="flex items-center gap-2">
                                 <div className={cn(
                                     "h-2 w-2 rounded-full",
-                                    item.severity === 'Critical' ? "bg-destructive animate-pulse" : "bg-amber-500"
+                                    item.severity === 'Critical' ? "bg-destructive animate-pulse" : "bg-warning"
                                 )} />
                                 <span className="text-[10px] font-black uppercase text-muted-foreground/60 tracking-tighter">{item.type}</span>
                             </div>
@@ -51,7 +51,7 @@ export function QualityRemediationFeed() {
                         </div>
 
                         <div className="mt-2 pt-2 border-t border-border flex items-center justify-between">
-                            <div className="flex items-center gap-1.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full uppercase tracking-tight border border-emerald-500/20">
+                            <div className="flex items-center gap-1.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-success/10 dark:bg-success/10 px-2 py-0.5 rounded-full uppercase tracking-tight border border-success/20">
                                 <Zap className="h-2.5 w-2.5" /> Auto-Fix Ready
                             </div>
                             <button className="flex items-center gap-1 text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest hover:gap-2 transition-all group/btn">

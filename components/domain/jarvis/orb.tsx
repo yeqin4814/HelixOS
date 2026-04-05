@@ -112,7 +112,7 @@ export function JarvisOrb({ isListening, isProcessing, isSpeaking, onClick }: Ja
                     J.A.R.V.I.S
                 </motion.span>
                 <div className="flex items-center gap-2">
-                    <div className={cn("h-1.5 w-1.5 rounded-full", isListening ? "bg-red-500 animate-pulse" : "bg-emerald-500")} />
+                    <div className={cn("h-1.5 w-1.5 rounded-full", isListening ? "bg-red-500 animate-pulse" : "bg-success")} />
                     <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest leading-none">
                         {isListening ? "Listening..." : "Standing By"}
                     </span>

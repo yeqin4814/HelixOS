@@ -67,7 +67,7 @@ export default function ScorecardPage() {
                                 <div className="flex flex-col gap-2">
                                     <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Total Value Delivered</span>
                                     <span className="text-4xl font-bold tracking-tight">$2.4M</span>
-                                    <span className="text-xs text-emerald-500 font-semibold flex items-center gap-1">
+                                    <span className="text-xs text-success font-semibold flex items-center gap-1">
                                         <TrendingUp className="h-3 w-3" />
                                         15.4% vs Last Quarter
                                     </span>
@@ -75,7 +75,7 @@ export default function ScorecardPage() {
                                 <div className="flex flex-col gap-2">
                                     <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Manual Hours Eliminated</span>
                                     <span className="text-4xl font-bold tracking-tight">1,240h</span>
-                                    <span className="text-xs text-emerald-500 font-semibold flex items-center gap-1">
+                                    <span className="text-xs text-success font-semibold flex items-center gap-1">
                                         <TrendingUp className="h-3 w-3" />
                                         8.2% vs Last Quarter
                                     </span>
@@ -83,7 +83,7 @@ export default function ScorecardPage() {
                                 <div className="flex flex-col gap-2">
                                     <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Risk-Adjusted ROI</span>
                                     <span className="text-4xl font-bold tracking-tight">4.2x</span>
-                                    <span className="text-xs text-emerald-500 font-semibold flex items-center gap-1">
+                                    <span className="text-xs text-success font-semibold flex items-center gap-1">
                                         <TrendingUp className="h-3 w-3" />
                                         6.1% vs Last Quarter
                                     </span>

@@ -16,15 +16,15 @@ interface ComplianceReportProps {
 export function ComplianceReport({ report, modelName }: ComplianceReportProps) {
     const getStatusIcon = () => {
         switch (report.status) {
-            case "Compliant": return <ShieldCheck className="h-6 w-6 text-emerald-500" />
-            case "Review Needed": return <ShieldQuestion className="h-6 w-6 text-amber-500" />
+            case "Compliant": return <ShieldCheck className="h-6 w-6 text-success" />
+            case "Review Needed": return <ShieldQuestion className="h-6 w-6 text-warning" />
             case "Non-Compliant": return <ShieldAlert className="h-6 w-6 text-destructive" />
         }
     }
 
     const getScoreColor = (score: number) => {
-        if (score >= 90) return "text-emerald-500"
-        if (score >= 70) return "text-amber-500"
+        if (score >= 90) return "text-success"
+        if (score >= 70) return "text-warning"
         return "text-destructive"
     }
 
@@ -43,8 +43,8 @@ export function ComplianceReport({ report, modelName }: ComplianceReportProps) {
                             Audited on {new Date(report.timestamp).toLocaleString()}
                         </p>
                         <Badge className={cn("mt-2",
-                            report.status === "Compliant" ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" :
-                                report.status === "Review Needed" ? "bg-amber-500/10 text-amber-600 border-amber-500/20" :
+                            report.status === "Compliant" ? "bg-success/10 text-emerald-600 border-success/20" :
+                                report.status === "Review Needed" ? "bg-warning/10 text-amber-600 border-warning/20" :
                                     "bg-destructive/10 text-destructive border-destructive/20"
                         )}>
                             {report.status}

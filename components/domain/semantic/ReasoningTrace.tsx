@@ -25,8 +25,8 @@ export const ReasoningTrace: React.FC<ReasoningTraceProps> = ({ toolCalls, agent
     const getIcon = (name: string) => {
         if (name.includes('Query') || name.includes('Data')) return <Database className="w-3.5 h-3.5 text-blue-500" />;
         if (name.includes('Execute') || name.includes('Market')) return <Activity className="w-3.5 h-3.5 text-primary" />;
-        if (name.includes('Provision') || name.includes('Policy') || name.includes('Guard')) return <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />;
-        return <Search className="w-3.5 h-3.5 text-amber-500" />;
+        if (name.includes('Provision') || name.includes('Policy') || name.includes('Guard')) return <ShieldCheck className="w-3.5 h-3.5 text-success" />;
+        return <Search className="w-3.5 h-3.5 text-warning" />;
     };
 
     return (

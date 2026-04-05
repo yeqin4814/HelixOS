@@ -94,7 +94,7 @@ export function IntegrityAuditor({ isSyncing }: { isSyncing: boolean }) {
                          </div>
                          <div className={cn(
                             "flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8px] font-black uppercase",
-                            block.status === 'Verified' ? "bg-emerald-500/10 text-emerald-500" : "bg-indigo-500/10 text-indigo-500 animate-pulse"
+                            block.status === 'Verified' ? "bg-emerald-500/10 text-success" : "bg-indigo-500/10 text-indigo-500 animate-pulse"
                          )}>
                             {block.status === 'Verified' ? <CheckCircle2 className="w-2.5 h-2.5" /> : <Activity className="w-2.5 h-2.5" />}
                             {block.status}
@@ -115,7 +115,7 @@ export function IntegrityAuditor({ isSyncing }: { isSyncing: boolean }) {
           <div className="pt-4 border-t border-white/5 mt-auto">
              <div className="flex items-center justify-between mb-4">
                 <span className="text-[9px] font-black text-zinc-600 uppercase tracking-widest">Global Evidence Score</span>
-                <span className="text-xs font-black text-emerald-500 italic">IMMUTABLE</span>
+                <span className="text-xs font-black text-success italic">IMMUTABLE</span>
              </div>
              <div className="flex items-center gap-1">
                 {[1,1,1,1,1,1,1,0.8,0.5].map((v, i) => (

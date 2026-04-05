@@ -7,7 +7,7 @@ export function AutomatedPlaybooks() {
         <div className="h-full flex flex-col pt-2">
             <div className="mb-6 px-4">
                 <h2 className="text-xl font-heading font-black tracking-tight text-slate-900 flex items-center gap-2">
-                    <PlayCircle className="h-5 w-5 text-emerald-500" />
+                    <PlayCircle className="h-5 w-5 text-success" />
                     Self-Healing Playbooks
                 </h2>
                 <p className="text-sm text-slate-500 font-medium">One-click automation routines for common incident recovery.</p>

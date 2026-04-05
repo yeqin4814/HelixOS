@@ -16,9 +16,9 @@ interface StudyCardProps {
 
 const statusConfig = {
     draft: { icon: Clock, color: "text-muted-foreground", bg: "bg-muted/30", label: "Protocol Draft" },
-    active: { icon: Activity, color: "text-emerald-600", bg: "bg-emerald-500/10", label: "Live Emulation" },
-    review: { icon: AlertCircle, color: "text-amber-600", bg: "bg-amber-500/10", label: "Peer Review" },
-    completed: { icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-500/10", label: "CSR Locked" },
+    active: { icon: Activity, color: "text-emerald-600", bg: "bg-success/10", label: "Live Emulation" },
+    review: { icon: AlertCircle, color: "text-amber-600", bg: "bg-warning/10", label: "Peer Review" },
+    completed: { icon: CheckCircle2, color: "text-emerald-600", bg: "bg-success/10", label: "CSR Locked" },
 } as const
 
 export function StudyCard({

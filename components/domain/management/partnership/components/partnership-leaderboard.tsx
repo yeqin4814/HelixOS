@@ -54,10 +54,10 @@ export function PartnershipLeaderboard({
                         <div className="flex items-start justify-between mb-4">
                             <div className="flex items-center gap-4">
                                 <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center border border-border shrink-0">
-                                    <Network className={cn("h-6 w-6", vendor.classification === 'Strategic Partner' ? "text-emerald-500" : "text-muted-foreground")} />
+                                    <Network className={cn("h-6 w-6", vendor.classification === 'Strategic Partner' ? "text-success" : "text-muted-foreground")} />
                                 </div>
                                 <div>
-                                    <h4 className="text-sm font-bold tracking-tight text-foreground flex items-center gap-2 mb-1">{vendor.name}{vendor.classification === 'Strategic Partner' && <Sparkles className="h-3 w-3 text-emerald-500 inline" />}</h4>
+                                    <h4 className="text-sm font-bold tracking-tight text-foreground flex items-center gap-2 mb-1">{vendor.name}{vendor.classification === 'Strategic Partner' && <Sparkles className="h-3 w-3 text-success inline" />}</h4>
                                     <div className="flex items-center gap-2 flex-wrap">
                                         <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase tracking-widest", CLASSIFICATION_COLORS[vendor.classification])}>
                                             {vendor.classification}

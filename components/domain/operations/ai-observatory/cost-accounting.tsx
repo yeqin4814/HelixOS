@@ -7,7 +7,7 @@ export function CostAccounting() {
         <div className="h-full flex flex-col pt-4 bg-transparent">
             <div className="mb-8 px-6">
                 <h2 className="text-xl font-heading font-black tracking-tight flex items-center gap-3">
-                    <CircleDollarSign className="h-6 w-6 text-amber-500 animate-[pulse_4s_infinite]" />
+                    <CircleDollarSign className="h-6 w-6 text-warning animate-[pulse_4s_infinite]" />
                     Compute & Token Accounting
                 </h2>
                 <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-widest opacity-70 mt-1">Real-time financial synthesis of LLM infrastructure utilization.</p>
@@ -16,11 +16,11 @@ export function CostAccounting() {
             <div className="grid grid-cols-12 gap-6 p-4 overflow-y-auto flex-1 min-h-0">
                 {/* Spend Overview */}
                 <div className="col-span-12 lg:col-span-4 space-y-4">
-                    <div className="p-7 border border-amber-500/20 bg-amber-500/5 rounded-3xl relative overflow-hidden backdrop-blur-xl group hover:border-amber-500/40 transition-all shadow-premium">
-                        <TrendingUp className="absolute right-[-15px] bottom-[-15px] h-32 w-32 text-amber-500/10 group-hover:scale-110 transition-transform" />
-                        <h3 className="text-[10px] font-black text-amber-500 uppercase tracking-[0.2em] mb-4 opacity-70">Total Monthly Spend</h3>
+                    <div className="p-7 border border-warning/20 bg-warning/5 rounded-3xl relative overflow-hidden backdrop-blur-xl group hover:border-warning/40 transition-all shadow-premium">
+                        <TrendingUp className="absolute right-[-15px] bottom-[-15px] h-32 w-32 text-warning/10 group-hover:scale-110 transition-transform" />
+                        <h3 className="text-[10px] font-black text-warning uppercase tracking-[0.2em] mb-4 opacity-70">Total Monthly Spend</h3>
                         <div className="text-5xl font-black font-mono text-foreground mb-2">$4,291<span className="text-xl text-muted-foreground/40">.40</span></div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-amber-500/60 bg-amber-500/10 w-fit px-3 py-1 rounded-full border border-amber-500/20">Projected: $6,100 (15% under budget)</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-warning/60 bg-warning/10 w-fit px-3 py-1 rounded-full border border-warning/20">Projected: $6,100 (15% under budget)</p>
                     </div>
                 </div>
 
@@ -87,9 +87,9 @@ function ModelRow({ name, provider, useCase, tokens, cost, percentage }: ModelRo
     return (
         <div className="grid grid-cols-12 gap-4 px-8 py-5 items-center hover:bg-muted/30 transition-all group cursor-default">
             <div className="col-span-4">
-                <div className="font-black text-foreground flex items-center gap-3 tracking-tight group-hover:text-amber-500 transition-colors">
-                    <div className="p-2 bg-muted/40 rounded-lg border border-border/30 group-hover:border-amber-500/30 transition-all">
-                        <DatabaseZap className="h-4 w-4 text-muted-foreground/40 group-hover:text-amber-500" />
+                <div className="font-black text-foreground flex items-center gap-3 tracking-tight group-hover:text-warning transition-colors">
+                    <div className="p-2 bg-muted/40 rounded-lg border border-border/30 group-hover:border-warning/30 transition-all">
+                        <DatabaseZap className="h-4 w-4 text-muted-foreground/40 group-hover:text-warning" />
                     </div>
                     {name}
                 </div>

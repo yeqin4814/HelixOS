@@ -38,7 +38,7 @@ export function ClinicalTrialVelocity() {
 
                             {/* Pulsing Hotspots */}
                             <div className="absolute top-1/4 left-1/3 h-4 w-4 bg-teal-500/40 rounded-full animate-ping" />
-                            <div className="absolute top-1/2 left-1/2 h-3 w-3 bg-amber-500/40 rounded-full animate-ping delay-700" />
+                            <div className="absolute top-1/2 left-1/2 h-3 w-3 bg-warning/40 rounded-full animate-ping delay-700" />
                             <div className="absolute top-1/3 left-3/4 h-5 w-5 bg-teal-500/40 rounded-full animate-ping delay-1000" />
 
                             {/* HUD Labels */}
@@ -63,7 +63,7 @@ export function ClinicalTrialVelocity() {
                             </div>
                             <div className="p-4 rounded-2xl bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 transition-all duration-700 hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm dark:shadow-none backdrop-blur-xl">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <Users2 className="h-3 w-3 text-emerald-600 dark:text-emerald-500" />
+                                    <Users2 className="h-3 w-3 text-emerald-600 dark:text-success" />
                                     <span className="text-[8px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Target Sites</span>
                                 </div>
                                 <div className="text-sm font-black text-slate-900 dark:text-white">412 ACTIVE</div>
@@ -77,16 +77,16 @@ export function ClinicalTrialVelocity() {
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="cursor-pointer hover:ring-2 hover:ring-amber-500/50 p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-500/5 border border-amber-100 dark:border-amber-500/20 flex flex-col gap-3 transition-all duration-700 shadow-sm dark:shadow-none"
+                        className="cursor-pointer hover:ring-2 hover:ring-amber-500/50 p-5 rounded-2xl bg-amber-50/50 dark:bg-warning/5 border border-amber-100 dark:border-warning/20 flex flex-col gap-3 transition-all duration-700 shadow-sm dark:shadow-none"
                     >
                         <div className="flex items-center gap-2">
-                            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-500" />
+                            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-warning" />
                             <span className="text-[9px] font-black uppercase tracking-widest text-amber-800 dark:text-amber-200">System Recommendation</span>
                         </div>
                         <p className="text-[10px] leading-relaxed text-slate-700 dark:text-slate-400 font-medium">
-                            Site <span className="text-amber-600 dark:text-amber-500 font-bold">London-04</span> is 15% behind recruitment targets.
+                            Site <span className="text-amber-600 dark:text-warning font-bold">London-04</span> is 15% behind recruitment targets.
                         </p>
-                        <button className="w-full py-2 bg-amber-600 dark:bg-amber-500 text-white dark:text-slate-950 font-black text-[9px] uppercase tracking-widest rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-sm">
+                        <button className="w-full py-2 bg-amber-600 dark:bg-warning text-white dark:text-slate-950 font-black text-[9px] uppercase tracking-widest rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-sm">
                             Draft Intervention Email
                         </button>
                     </motion.div>
@@ -109,8 +109,8 @@ export function ClinicalTrialVelocity() {
                         {[
                             { stat: "Total Regions", val: "14", color: "text-blue-500" },
                             { stat: "Active Sites", val: "248", color: "text-teal-500" },
-                            { stat: "Avg Delay", val: "3 days", color: "text-amber-500" },
-                            { stat: "Est. Revenue Impact", val: "+$14M", color: "text-emerald-500" },
+                            { stat: "Avg Delay", val: "3 days", color: "text-warning" },
+                            { stat: "Est. Revenue Impact", val: "+$14M", color: "text-success" },
                         ].map((s, i) => (
                             <div key={i} className="flex flex-col gap-1 p-3 border border-slate-100 dark:border-slate-800/50 rounded-xl bg-slate-50/50 dark:bg-slate-900/50">
                                 <span className="text-[10px] font-bold uppercase text-slate-500">{s.stat}</span>
@@ -132,7 +132,7 @@ export function ClinicalTrialVelocity() {
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50 text-slate-700 dark:text-slate-300">
                                 {[
                                     { region: "North America (US)", date: "Mar 1, 2026", status: "Launched", recruit: "104%", bg: "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300" },
-                                    { region: "EMEA-West (UK/DE/FR)", date: "Mar 15, 2026", status: "In Progress", recruit: "85%", bg: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300" },
+                                    { region: "EMEA-West (UK/DE/FR)", date: "Mar 15, 2026", status: "In Progress", recruit: "85%", bg: "bg-amber-100 text-amber-700 dark:bg-warning/20 dark:text-amber-300" },
                                     { region: "APAC (JP/AU)", date: "Apr 5, 2026", status: "Prep", recruit: "30%", bg: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300" },
                                     { region: "LATAM (BR/MX)", date: "May 20, 2026", status: "Planning", recruit: "0%", bg: "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300" },
                                 ].map((row, i) => (

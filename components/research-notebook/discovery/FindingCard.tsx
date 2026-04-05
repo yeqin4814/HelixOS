@@ -118,10 +118,10 @@ export function FindingCard({
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-card/90 backdrop-blur-md rounded-2xl p-1.5 border-border/50">
                       <DropdownMenuItem 
-                          className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50"
+                          className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 font-fira"
                           onClick={(e) => {
-                              e.stopPropagation();
-                              onToggleSelection(finding.id);
+                               e.stopPropagation();
+                               onToggleSelection(finding.id);
                           }}
                       >
                           {isSelected ? 'Deselect Insight' : 'Select for Synthesis'}
@@ -131,18 +131,18 @@ export function FindingCard({
                           notebooks.map(n => (
                               <DropdownMenuItem 
                                   key={n.id} 
-                                  className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all ml-1"
+                                  className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all ml-1 font-fira"
                                   onClick={(e) => {
                                       e.stopPropagation();
                                       onCollect(finding, n.id);
                                   }}
                               >
-                                  <FolderPlus className="w-3 h-3 mr-2 opacity-40" /> Add to {n.name}
+                                  <FolderPlus className="w-3 h-3 mr-2 opacity-40 text-primary" /> Add to {n.name}
                               </DropdownMenuItem>
                           ))
                       ) : (
                           <DropdownMenuItem 
-                              className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 italic"
+                              className="rounded-xl px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 font-fira"
                               disabled
                           >
                               No notebooks found
@@ -150,7 +150,7 @@ export function FindingCard({
                       )}
                       <Separator className="bg-border/10 my-1.5" />
                       <DropdownMenuItem 
-                          className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 transition-all"
+                          className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 transition-all font-fira"
                           onClick={(e) => {
                               e.stopPropagation();
                               onNewNotebook();
@@ -164,7 +164,7 @@ export function FindingCard({
             </div>
           </div>
 
-          <h4 className={cn("text-sm font-bold text-foreground line-clamp-2 leading-tight mb-3", compactView && "text-xs mb-2")}>
+          <h4 className={cn("text-sm font-bold text-foreground line-clamp-2 leading-tight mb-3 font-fira tracking-tight", compactView && "text-xs mb-2")}>
             {finding.title}
           </h4>
           
@@ -175,7 +175,7 @@ export function FindingCard({
           {!compactView && (
             <div className="flex flex-wrap gap-1.5 mb-4">
               {finding.entities.slice(0, 3).map(entity => (
-                <span key={entity} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50">
+                <span key={entity} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50 font-fira tracking-wider">
                   {entity}
                 </span>
               ))}

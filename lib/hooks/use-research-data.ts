@@ -109,6 +109,66 @@ export function useResearchData() {
      }
   }
 
+  const removeFinding = async (notebookId: string, findingId: string) => {
+    const { removeFindingFromNotebook } = await import("@/lib/actions/research/native-notebook-actions")
+    try {
+      const result = await removeFindingFromNotebook(notebookId, findingId)
+      if (result.success) {
+        await loadNotebooks()
+        return true
+      }
+      return false
+    } catch (err) {
+      console.error("[RESEARCH] Removal failed:", err)
+      return false
+    }
+  }
+
+  const removeNote = async (notebookId: string, noteId: string) => {
+    const { removeNativeNote } = await import("@/lib/actions/research/native-notebook-actions")
+    try {
+      const result = await removeNativeNote(notebookId, noteId)
+      if (result.success) {
+        await loadNotebooks()
+        return true
+      }
+      return false
+    } catch (err) {
+       console.error("[RESEARCH] Note removal failed:", err)
+       return false
+    }
+  }
+
+  const updateWikiSection = async (notebookId: string, section: any) => {
+    const { updateNotebookWikiSection } = await import("@/lib/actions/research/native-notebook-actions")
+    try {
+      const result = await updateNotebookWikiSection(notebookId, section)
+      if (result.success) {
+        await loadNotebooks()
+        return result.data
+      }
+      return null
+    } catch (err) {
+      console.error("[RESEARCH] Wiki update failed:", err)
+      return null
+    }
+  }
+
+  const deleteWikiSectionAction = async (notebookId: string, sectionId: string) => {
+    const { deleteWikiSection } = await import("@/lib/actions/research/native-notebook-actions")
+    try {
+      const result = await deleteWikiSection(notebookId, sectionId)
+      if (result.success) {
+        await loadNotebooks()
+        return true
+      }
+      return false
+    } catch (err) {
+      console.error("[RESEARCH] Wiki deletion failed:", err)
+      return false
+    }
+  }
+
   return {
     notebooks,
     activeNotebookId,
@@ -120,6 +180,10 @@ export function useResearchData() {
     loadNotebooks,
     handleSearch,
     addFindingToNotebook,
-    createNotebook
+    createNotebook,
+    removeFinding,
+    removeNote,
+    updateWikiSection,
+    deleteWikiSection: deleteWikiSectionAction
   }
 }

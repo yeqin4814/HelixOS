@@ -21,7 +21,7 @@ export function BusinessValueCard() {
                     <h3 className="font-heading font-extrabold text-sm uppercase tracking-[0.2em] text-muted-foreground/60">Business Impact</h3>
                     <p className="text-[10px] font-bold text-muted-foreground/40 mt-0.5">Value Realization Index…</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-emerald-500/5 text-emerald-600 border border-emerald-500/10 group-hover:bg-emerald-500 group-hover:text-white group-hover:glow-emerald transition-all">
+                <div className="p-2.5 rounded-xl bg-success/5 text-emerald-600 border border-success/10 group-hover:bg-success group-hover:text-white group-hover:glow-emerald transition-all">
                     <Star className="h-5 w-5" />
                 </div>
             </div>
@@ -36,7 +36,7 @@ export function BusinessValueCard() {
                         className="p-4 rounded-xl bg-background/30 border border-border/40 hover:bg-background/60 transition-all hover:scale-[1.02]"
                     >
                         <div className="flex items-center gap-3 mb-2">
-                            <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 border border-emerald-500/10">
+                            <div className="p-1.5 rounded-lg bg-success/10 text-emerald-600 border border-success/10">
                                 <metric.icon className="h-3.5 w-3.5" />
                             </div>
                             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">{metric.label}</span>

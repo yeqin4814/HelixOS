@@ -27,6 +27,7 @@ export interface FindingCard {
   nctId?: string
   status?: string
   analytics?: ResearchAnalytics
+  createdAt?: Date
 }
 
 export interface ResearchNotebook {
@@ -34,7 +35,18 @@ export interface ResearchNotebook {
   name: string
   description?: string
   findings: FindingCard[]
+  nativeNotes?: NativeResearchNote[]
+  wikiSections?: WikiSection[]
   createdAt: Date
+}
+
+export interface WikiSection {
+  id: string
+  title: string
+  content: string
+  sourceIds: string[]
+  agentId?: string
+  updatedAt: Date
 }
 
 export type NativeNoteSourceType = 'upload' | 'url' | 'manual'

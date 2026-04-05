@@ -8,18 +8,18 @@ export function QualityDrill({ data }: { data?: any }) {
   return (
     <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Trust Index</span>
           <span className="text-2xl font-black text-emerald-600">98.2%</span>
-          <div className="flex items-center gap-1 text-[10px] text-emerald-500 font-bold">
+          <div className="flex items-center gap-1 text-[10px] text-success font-bold">
             <ShieldCheck className="h-3 w-3" />
             +0.4% from yesterday
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-2xl bg-warning/5 border border-warning/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-600/60">Model Drift</span>
           <span className="text-2xl font-black text-amber-600">Low</span>
-          <div className="flex items-center gap-1 text-[10px] text-amber-500 font-bold">
+          <div className="flex items-center gap-1 text-[10px] text-warning font-bold">
             <Activity className="h-3 w-3" />
             Stable via Watchman
           </div>
@@ -37,7 +37,7 @@ export function QualityDrill({ data }: { data?: any }) {
       <div className="bg-card border border-border rounded-2xl overflow-hidden">
         <div className="px-5 py-3 bg-muted/30 border-b border-border flex items-center justify-between">
           <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Active Remediation Feed</span>
-          <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
         </div>
         <div className="divide-y divide-border/50">
           {[
@@ -49,8 +49,8 @@ export function QualityDrill({ data }: { data?: any }) {
               <span className={cn(
                 "px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
                 item.status === 'resolving' ? "bg-blue-500/10 text-blue-500" :
-                item.status === 'flagged' ? "bg-amber-500/10 text-amber-500" :
-                "bg-emerald-500/10 text-emerald-500"
+                item.status === 'flagged' ? "bg-warning/10 text-warning" :
+                "bg-success/10 text-success"
               )}>
                 {item.tag}
               </span>

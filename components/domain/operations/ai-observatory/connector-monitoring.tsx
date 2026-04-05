@@ -299,7 +299,7 @@ export function ConnectorMonitoring() {
                                 className={cn(
                                     "grid grid-cols-12 items-center p-6 rounded-3xl border transition-all group/row",
                                     c.status === "Offline" ? "bg-rose-500/5 border-rose-500/20" :
-                                        c.status === "Degraded" ? "bg-amber-500/5 border-amber-500/20" :
+                                        c.status === "Degraded" ? "bg-warning/5 border-warning/20" :
                                             "bg-card/40 border-border hover:bg-card/60 hover:border-primary/30 shadow-sm"
                                 )}
                             >
@@ -332,15 +332,15 @@ export function ConnectorMonitoring() {
                                 <div className="col-span-2 flex items-center gap-2">
                                     <div className={cn(
                                         "h-2 w-2 rounded-full",
-                                        c.status === "Online" ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" :
-                                            c.status === "Degraded" ? "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]" :
+                                        c.status === "Online" ? "bg-success animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" :
+                                            c.status === "Degraded" ? "bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]" :
                                                 c.status === "Syncing" ? "bg-indigo-500 animate-spin" :
                                                     "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]"
                                     )} />
                                     <span className={cn(
                                         "text-[10px] font-black uppercase tracking-widest",
-                                        c.status === "Online" ? "text-emerald-500" :
-                                            c.status === "Degraded" ? "text-amber-500" :
+                                        c.status === "Online" ? "text-success" :
+                                            c.status === "Degraded" ? "text-warning" :
                                                 c.status === "Syncing" ? "text-indigo-500" :
                                                     "text-rose-500"
                                     )}>
@@ -350,7 +350,7 @@ export function ConnectorMonitoring() {
 
                                 <div className="col-span-2 space-y-1">
                                     <div className="flex items-center gap-2">
-                                        <Zap className={cn("h-3 w-3", c.latency > 500 ? "text-amber-500" : "text-emerald-500")} />
+                                        <Zap className={cn("h-3 w-3", c.latency > 500 ? "text-warning" : "text-success")} />
                                         <span className="text-xs font-mono font-black">{c.latency > 0 ? `${c.latency}ms` : "N/A"}</span>
                                     </div>
                                     <div className="text-[9px] text-muted-foreground/60 uppercase font-black">Err: {c.errorRate}</div>
@@ -380,8 +380,8 @@ export function ConnectorMonitoring() {
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-card/80 glass backdrop-blur-2xl border border-border/50 rounded-[2rem] p-3 px-8 shadow-2xl flex items-center gap-8 z-30 ring-1 ring-white/10">
                 <div className="flex items-center gap-4 pr-8 border-r border-border/50">
                     <div className="flex -space-x-1.5">
-                        <div className="h-6 w-6 rounded-full bg-emerald-500 border-2 border-background flex items-center justify-center text-[10px] text-white">4</div>
-                        <div className="h-6 w-6 rounded-full bg-amber-500 border-2 border-background flex items-center justify-center text-[10px] text-white">1</div>
+                        <div className="h-6 w-6 rounded-full bg-success border-2 border-background flex items-center justify-center text-[10px] text-white">4</div>
+                        <div className="h-6 w-6 rounded-full bg-warning border-2 border-background flex items-center justify-center text-[10px] text-white">1</div>
                         <div className="h-6 w-6 rounded-full bg-rose-500 border-2 border-background flex items-center justify-center text-[10px] text-white">1</div>
                     </div>
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none">Global Connectivity Index</span>
@@ -406,9 +406,9 @@ export function ConnectorMonitoring() {
 function StatusSummaryCard({ label, value, icon: Icon, color, sub }: { label: string, value: string, icon: any, color: string, sub: string }) {
     const colors = {
         indigo: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
-        emerald: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
+        emerald: "text-success bg-success/10 border-success/20",
         rose: "text-rose-500 bg-rose-500/10 border-rose-500/20",
-        amber: "text-amber-500 bg-amber-500/10 border-amber-500/20",
+        amber: "text-warning bg-warning/10 border-warning/20",
     }
 
     return (
@@ -417,7 +417,7 @@ function StatusSummaryCard({ label, value, icon: Icon, color, sub }: { label: st
                 <div className={cn("p-2 rounded-xl border", colors[color as keyof typeof colors])}>
                     <Icon className="h-5 w-5" />
                 </div>
-                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.5)]" />
+                <div className="h-1.5 w-1.5 rounded-full bg-success shadow-[0_0_5px_rgba(16,185,129,0.5)]" />
             </div>
             <div className="space-y-1">
                 <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">{label}</div>

@@ -185,7 +185,7 @@ export const SchemaVisualMapper = ({
                                     className={cn(
                                         "rounded-full px-5 py-2 border-2 text-slate-600 dark:text-slate-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 transition-all",
                                         isProfiling 
-                                            ? "border-amber-500 bg-amber-500/10 text-amber-600 animate-pulse" 
+                                            ? "border-warning bg-warning/10 text-amber-600 animate-pulse" 
                                             : "border-slate-100 dark:border-slate-800 hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800"
                                     )}
                                     onClick={onRunProfiling}
@@ -215,7 +215,7 @@ export const SchemaVisualMapper = ({
                         AI Inspector
                     </button>
                     
-                    <Badge variant="outline" className="rounded-full px-4 py-1.5 border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 font-bold uppercase text-[9px] tracking-widest flex items-center gap-2">
+                    <Badge variant="outline" className="rounded-full px-4 py-1.5 border-success/20 bg-success/5 text-emerald-600 dark:text-emerald-400 font-bold uppercase text-[9px] tracking-widest flex items-center gap-2">
                         <ShieldCheck className="h-3 w-3" />
                         Validated
                     </Badge>
@@ -388,7 +388,7 @@ export const SchemaVisualMapper = ({
                                                                 isFieldSelected 
                                                                     ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30" 
                                                                     : isMapped 
-                                                                        ? "border-emerald-500/20 bg-emerald-500/5 hover:border-emerald-500/40"
+                                                                        ? "border-success/20 bg-success/5 hover:border-success/40"
                                                                         : "border-slate-50 dark:border-slate-800 bg-transparent hover:border-slate-200"
                                                             )}
                                                             ref={el => { if (el) sourceRefs.set(col, el); }}
@@ -398,7 +398,7 @@ export const SchemaVisualMapper = ({
                                                                 <div className="flex items-center gap-2">
                                                                     <div className={cn(
                                                                         "h-6 w-6 rounded-lg flex items-center justify-center text-[10px]",
-                                                                        isFieldSelected ? "bg-indigo-600 text-white" : isMapped ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                                                                        isFieldSelected ? "bg-indigo-600 text-white" : isMapped ? "bg-success text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-400"
                                                                     )}>
                                                                         {isMapped ? <ShieldCheck className="h-3 w-3" /> : <Fingerprint className="h-3 w-3" />}
                                                                     </div>
@@ -410,7 +410,7 @@ export const SchemaVisualMapper = ({
                                                                     </span>
                                                                 </div>
                                                                 {isMapped && (
-                                                                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                                                    <div className="h-1.5 w-1.5 rounded-full bg-success" />
                                                                 )}
                                                             </div>
                                                         </motion.div>
@@ -468,7 +468,7 @@ export const SchemaVisualMapper = ({
                                                 className={cn(
                                                     "flex items-center justify-between px-3 py-2 rounded-xl border transition-all",
                                                     m.confidence === 1 
-                                                        ? "bg-emerald-500/5 border-emerald-500/20 dark:border-emerald-500/10" 
+                                                        ? "bg-success/5 border-success/20 dark:border-success/10" 
                                                         : "bg-white dark:bg-slate-900 border-indigo-100 dark:border-indigo-900/40"
                                                 )}
                                             >
@@ -779,7 +779,7 @@ export const SchemaVisualMapper = ({
                                 animate={{ width: `${progressPercentage}%` }}
                                 className={cn(
                                     "h-full transition-colors duration-1000",
-                                    progressPercentage > 80 ? "bg-emerald-500" : "bg-indigo-600"
+                                    progressPercentage > 80 ? "bg-success" : "bg-indigo-600"
                                 )}
                             />
                         </div>

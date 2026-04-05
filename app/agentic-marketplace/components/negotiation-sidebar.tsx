@@ -99,7 +99,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                                 ) : req.status === "negotiated" ? (
                                     <Zap className="h-4 w-4 text-primary" />
                                 ) : (
-                                    <AlertCircle className="h-4 w-4 text-amber-500" />
+                                    <AlertCircle className="h-4 w-4 text-warning" />
                                 )}
                             </div>
                             <p className="text-[10px] text-muted-foreground font-medium italic relative z-10">

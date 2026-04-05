@@ -59,9 +59,9 @@ export function SystemActivityHub({ className }: { className?: string }) {
                       "absolute -left-2 top-0 w-4 h-4 rounded-full flex items-center justify-center bg-background border shadow-sm",
                       {
                         "text-blue-500 border-blue-200": activity.type === 'info',
-                        "text-emerald-500 border-emerald-200": activity.type === 'success',
+                        "text-success border-emerald-200": activity.type === 'success',
                         "text-rose-500 border-rose-200": activity.type === 'error',
-                        "text-amber-500 border-amber-200": activity.type === 'warning',
+                        "text-warning border-amber-200": activity.type === 'warning',
                         "text-indigo-500 border-indigo-200": activity.type === 'agent',
                       }
                     )}>

@@ -108,7 +108,7 @@ export function MemoryTrace() {
                                 <div className="flex flex-col items-center gap-1">
                                     <div className={cn(
                                         "p-3 rounded-2xl",
-                                        mem.tier === 'Shared' ? "bg-indigo-600 text-white" : mem.tier === 'Episodic' ? "bg-amber-500 text-white" : "bg-slate-600 text-white"
+                                        mem.tier === 'Shared' ? "bg-indigo-600 text-white" : mem.tier === 'Episodic' ? "bg-warning text-white" : "bg-slate-600 text-white"
                                     )}>
                                         <History className="h-6 w-6" />
                                     </div>

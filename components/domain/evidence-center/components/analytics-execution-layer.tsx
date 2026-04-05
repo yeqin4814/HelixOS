@@ -27,7 +27,7 @@ export function AnalyticsExecutionLayer({
     if (status === "completed") {
         return (
             <div className="flex flex-col items-center justify-center py-20 animate-in fade-in zoom-in duration-500">
-                <div className="h-20 w-20 rounded-full bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center text-emerald-600 mb-6 shadow-lg shadow-emerald-100">
+                <div className="h-20 w-20 rounded-full bg-emerald-50 border-2 border-success flex items-center justify-center text-emerald-600 mb-6 shadow-lg shadow-emerald-100">
                     <CheckCircle2 className="h-10 w-10" />
                 </div>
                 <h3 className="text-2xl font-bold text-[#1E293B]">Analytics Design Reconciled</h3>

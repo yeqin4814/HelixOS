@@ -22,8 +22,8 @@ interface ModelCardProps {
 const getRiskColor = (level: AIModel["riskLevel"]) => {
     switch (level) {
         case "High": return "bg-destructive/10 text-destructive border-destructive/20"
-        case "Medium": return "bg-amber-500/10 text-amber-600 border-amber-500/20"
-        case "Low": return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
+        case "Medium": return "bg-warning/10 text-amber-600 border-warning/20"
+        case "Low": return "bg-success/10 text-emerald-600 border-success/20"
         default: return "bg-muted text-muted-foreground"
     }
 }
@@ -31,13 +31,13 @@ const getRiskColor = (level: AIModel["riskLevel"]) => {
 export function ModelCard({ model, showObservability = false, onVerifyCompliance, onClick, isVerifying = false, index = 0 }: ModelCardProps & { index?: number }) {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
+            transition={{ duration: 0.6, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
             onClick={() => onClick?.(model)}
-            className="group relative rounded-xl glass p-5 transition-all hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 overflow-hidden cursor-pointer"
+            className="group relative rounded-3xl glass-premium p-6 transition-all duration-500 hover:shadow-premium hover:-translate-y-1.5 overflow-hidden cursor-pointer border-white/40 dark:border-white/10 active:scale-[0.98]"
         >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
             <div className="flex justify-between items-start mb-4">
                 <div className="flex items-center gap-3">
@@ -58,7 +58,7 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                                         <span key={idx} className={cn(
                                             "flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-tighter",
                                             ["CDISC", "SDTM", "ADaM"].includes(s)
-                                                ? "bg-amber-500/10 text-amber-600 border border-amber-500/20"
+                                                ? "bg-warning/10 text-amber-600 border border-warning/20"
                                                 : "bg-indigo-500/10 text-indigo-600 border border-indigo-500/20"
                                         )}>
                                             {["CDISC", "SDTM", "ADaM"].includes(s) && <Sparkles className="h-2 w-2" />}
@@ -84,8 +84,8 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                 <div className="bg-muted/30 p-2.5 rounded-lg border border-border/50 backdrop-blur-sm group/metric">
                     <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 block mb-1">Drift</span>
                     <div className="flex items-center gap-2">
-                        <Activity className={cn("h-3.5 w-3.5", model.driftScore > 5 ? "text-destructive" : "text-emerald-500")} />
-                        <span className={cn("text-base font-bold", model.driftScore > 5 ? "text-destructive" : "text-emerald-500")}>
+                        <Activity className={cn("h-3.5 w-3.5", model.driftScore > 5 ? "text-destructive" : "text-success")} />
+                        <span className={cn("text-base font-bold", model.driftScore > 5 ? "text-destructive" : "text-success")}>
                             {model.driftScore}%
                         </span>
                     </div>
@@ -95,7 +95,7 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                     <div className="flex items-center gap-1.5">
                         <span className={cn(
                             "h-1.5 w-1.5 rounded-full",
-                            model.status === "Production" ? "bg-emerald-500" : "bg-blue-500"
+                            model.status === "Production" ? "bg-success" : "bg-blue-500"
                         )} />
                         <span className="font-bold text-foreground text-[10px] uppercase">{model.status}</span>
                     </div>
@@ -120,7 +120,7 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
                                 <div className="flex items-center gap-2">
                                     <div className={cn(
                                         "h-1.5 w-1.5 rounded-full",
-                                        asset.status === "Active" ? "bg-emerald-500" : "bg-slate-400"
+                                        asset.status === "Active" ? "bg-success" : "bg-slate-400"
                                     )} />
                                     <span className="text-[10px] font-bold text-foreground/80 truncate max-w-[120px]">{asset.name}</span>
                                 </div>
@@ -133,7 +133,7 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
 
             <div className="flex items-center justify-between pt-3 border-t border-border/50">
                 <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-background border shadow-sm">
-                    <span className={cn("h-1.5 w-1.5 rounded-full", model.complianceStatus === "Compliant" ? "bg-emerald-500" : "bg-amber-500")} />
+                    <span className={cn("h-1.5 w-1.5 rounded-full", model.complianceStatus === "Compliant" ? "bg-success" : "bg-warning")} />
                     <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/80">{model.complianceStatus}</span>
                 </div>
                 <div className="flex gap-1.5">

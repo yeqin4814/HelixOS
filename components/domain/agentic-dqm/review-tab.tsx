@@ -39,7 +39,7 @@ export const ReviewTab = ({
                 <div className="max-w-5xl mx-auto space-y-16 py-10">
                     <header className="flex justify-between items-end gap-10">
                         <div className="space-y-4">
-                            <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-amber-500 text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-amber-600/20">
+                            <Badge variant="outline" className="px-4 py-1 bg-amber-600 dark:bg-warning text-white border-none font-bold uppercase tracking-wider text-xs shadow-lg shadow-amber-600/20">
                                 Verification Sequence: Step 04
                             </Badge>
                             <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">QA Review</h2>
@@ -102,7 +102,7 @@ export const ReviewTab = ({
                                                         check.status === 'PASS' 
                                                             ? "bg-green-100 dark:bg-green-500/10 text-green-600 dark:text-green-500 group-hover:scale-110" 
                                                             : check.status === 'WARN'
-                                                            ? "bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-500 group-hover:scale-110"
+                                                            ? "bg-amber-100 dark:bg-warning/10 text-amber-600 dark:text-warning group-hover:scale-110"
                                                             : "bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-500 group-hover:animate-pulse"
                                                     )}>
                                                         {check.status === 'PASS' ? <CheckCircle2 className="h-4 w-4" /> : <Info className="h-4 w-4" />}
@@ -120,7 +120,7 @@ export const ReviewTab = ({
                                                 {check.violations > 0 && (
                                                     <Badge variant="outline" className={cn(
                                                         "px-3 py-1 font-mono text-xs border-none shadow-sm",
-                                                        check.status === 'FAIL' ? "bg-red-600 text-white" : "bg-amber-500 text-white"
+                                                        check.status === 'FAIL' ? "bg-red-600 text-white" : "bg-warning text-white"
                                                     )}>
                                                         {check.violations} VIOLATIONS
                                                     </Badge>
@@ -139,7 +139,7 @@ export const ReviewTab = ({
                                 <div className="relative mb-12">
                                     <PulseLoader active={true} />
                                     <div className="relative z-10 h-28 w-28 rounded-[48px] bg-slate-50 dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-2xl shadow-indigo-500/5">
-                                        <Activity className="h-10 w-10 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
+                                        <Activity className="h-10 w-10 text-success dark:text-emerald-400" aria-hidden="true" />
                                     </div>
                                 </div>
                                 <h3 className="text-lg font-black uppercase tracking-tighter text-slate-900 dark:text-white mb-3">Synthesizing Validation Stream</h3>
@@ -152,7 +152,7 @@ export const ReviewTab = ({
                                 {qaSamples.map((s, idx) => (
                                     <div 
                                         key={idx} 
-                                        className={`group relative border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden ${flaggedRows[idx] ? 'border-amber-500 bg-amber-50/20 dark:bg-amber-500/5' : 'border-slate-200/60 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-200 dark:hover:border-indigo-800'}`}
+                                        className={`group relative border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden ${flaggedRows[idx] ? 'border-warning bg-amber-50/20 dark:bg-warning/5' : 'border-slate-200/60 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-200 dark:hover:border-indigo-800'}`}
                                     >
                                         <div className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 flex justify-between items-center bg-slate-50/40 dark:bg-slate-800/40">
                                             <div className="flex items-center gap-5">
@@ -171,7 +171,7 @@ export const ReviewTab = ({
                                                 variant="ghost"
                                                 size="sm"
                                                 aria-label={flaggedRows[idx] ? "Remove flag from sample" : "Flag discrepancy for audit"}
-                                                className={`h-11 px-6 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${flaggedRows[idx] ? 'bg-amber-500 text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                                                className={`h-11 px-6 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${flaggedRows[idx] ? 'bg-warning text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                                 onClick={() => toggleFlag(idx)}
                                             >
                                                 <Flag className={`h-4 w-4 mr-2 ${flaggedRows[idx] ? 'fill-white' : ''}`} aria-hidden="true" />
@@ -216,11 +216,11 @@ export const ReviewTab = ({
                                                     <div className="flex justify-between items-baseline">
                                                         <span className="text-xs font-bold text-indigo-600/70 dark:text-indigo-400/60 uppercase tracking-tight">OMOP Concept ID</span>
                                                         <div className="flex items-center gap-2">
-                                                            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                                                            <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                                                             <span className="text-sm font-mono font-bold text-indigo-900 dark:text-indigo-100 underline decoration-indigo-300 decoration-2 underline-offset-4">
                                                                 {s.target_concept_id || (s.raw && (s.raw.target_concept_id || s.raw.condition_concept_id)) || 'N/A'}
                                                             </span>
-                                                            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                                            <CheckCircle2 className="h-4 w-4 text-success" />
                                                         </div>
                                                     </div>
                                                     <div className="flex justify-between items-baseline">
@@ -307,7 +307,7 @@ export const ReviewTab = ({
                                     className="bg-white text-slate-900 hover:bg-emerald-50 hover:scale-105 active:scale-95 px-16 h-20 rounded-3xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl transition-all duration-300"
                                     onClick={logAuditTrail}
                                 >
-                                    <CheckCircle2 className="mr-4 h-6 w-6 text-emerald-500" />
+                                    <CheckCircle2 className="mr-4 h-6 w-6 text-success" />
                                     Sign & Promote to Production
                                 </Button>
                                 <div className="flex justify-center items-center gap-8 pt-4">
@@ -357,7 +357,7 @@ const PulseLoader = ({ active }: { active: boolean }) => {
                         delay: i * 1,
                         ease: "easeOut"
                     }}
-                    className="absolute h-28 w-28 rounded-[48px] border-2 border-emerald-500/30"
+                    className="absolute h-28 w-28 rounded-[48px] border-2 border-success/30"
                 />
             ))}
         </div>
@@ -367,7 +367,7 @@ const PulseLoader = ({ active }: { active: boolean }) => {
 const FloatingNode = ({ x, y, size, color, delay }: { x: string, y: string, size: number, color: string, delay: number }) => {
     const colorClasses = {
         indigo: "bg-indigo-500/10 border-indigo-500/20",
-        emerald: "bg-emerald-500/10 border-emerald-500/20",
+        emerald: "bg-success/10 border-success/20",
         blue: "bg-blue-500/10 border-blue-500/20"
     }[color as 'indigo' | 'emerald' | 'blue'];
 

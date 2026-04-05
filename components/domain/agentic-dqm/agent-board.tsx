@@ -39,13 +39,13 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                             <motion.div 
                                 animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
                                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                                className="absolute -top-1 -right-1 h-3 w-3 bg-emerald-500 rounded-full blur-[2px] border-2 border-slate-950 px-0" 
+                                className="absolute -top-1 -right-1 h-3 w-3 bg-success rounded-full blur-[2px] border-2 border-slate-950 px-0" 
                             />
                         </div>
                         <div>
                             <h2 className="text-sm font-black uppercase tracking-tighter text-white">Agent Roundtable</h2>
                             <div className="flex items-center gap-1.5 mt-0.5">
-                                <span className="h-1 w-1 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+                                <span className="h-1 w-1 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
                                 <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-widest">Sentient Sync Active</span>
                             </div>
                         </div>

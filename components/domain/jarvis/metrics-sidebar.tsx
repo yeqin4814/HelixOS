@@ -72,7 +72,7 @@ export function JarvisMetrics() {
                     value="98.2%"
                     subValue="All nodes active"
                     icon={<Activity className="h-4 w-4" />}
-                    color="text-emerald-500 bg-emerald-500/5 border-emerald-500/10"
+                    color="text-success bg-success/5 border-success/10"
                     progress={98}
                     delay={0.1}
                 />
@@ -82,7 +82,7 @@ export function JarvisMetrics() {
                     value="Low"
                     subValue="2 identified threats"
                     icon={<AlertTriangle className="h-4 w-4" />}
-                    color="text-amber-500 bg-amber-500/5 border-amber-500/10"
+                    color="text-warning bg-warning/5 border-warning/10"
                     progress={15}
                     delay={0.2}
                 />

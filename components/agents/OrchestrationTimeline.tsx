@@ -26,7 +26,7 @@ const statusIcons = {
 const statusColors = {
     pending: 'text-slate-400 border-slate-500/30',
     running: 'text-blue-400 border-blue-500/50 animate-pulse',
-    complete: 'text-emerald-400 border-emerald-500/50',
+    complete: 'text-emerald-400 border-success/50',
     failed: 'text-red-400 border-red-500/50',
 };
 

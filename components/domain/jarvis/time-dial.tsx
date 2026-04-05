@@ -21,7 +21,7 @@ export function TimeDial() {
                         <h4 className="text-xs font-black text-white uppercase tracking-tighter italic">Temporal Dial <span className="text-indigo-500">v1.2</span></h4>
                         <div className="flex items-center gap-2">
                             <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">HTAP STREAMING</span>
-                            <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+                            <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
                         </div>
                     </div>
                 </div>
@@ -86,8 +86,8 @@ export function TimeDial() {
             <div className="grid grid-cols-4 gap-4 pt-4 border-t border-white/5">
                 {[
                     { label: "EVENT SLICE", value: "2026-03-03 10:21", color: "text-slate-200", icon: History },
-                    { label: "BATCH STATUS", value: "FINALIZING", color: "text-amber-500", icon: Zap },
-                    { label: "LATENCY", value: "14ms", color: "text-emerald-500", icon: Activity },
+                    { label: "BATCH STATUS", value: "FINALIZING", color: "text-warning", icon: Zap },
+                    { label: "LATENCY", value: "14ms", color: "text-success", icon: Activity },
                     { label: "THROUGHPUT", value: "1.2M e/s", color: "text-indigo-400", icon: Binary }
                 ].map((item, i) => (
                     <div key={i} className="flex items-center gap-3 p-3 bg-white/5 rounded-2xl border border-white/5 group hover:bg-white/10 transition-all cursor-default">

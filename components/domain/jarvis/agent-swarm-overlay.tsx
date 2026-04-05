@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils"
 
 const AGENTS = [
     { name: "Context", status: "Active", icon: BrainCircuit, color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20" },
-    { name: "Notebook", status: "Active", icon: Binary, color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
+    { name: "Notebook", status: "Active", icon: Binary, color: "text-amber-400", bg: "bg-warning/10", border: "border-warning/20" },
     { name: "DataOps", status: "Sleep", icon: Activity, color: "text-slate-500", bg: "bg-white/5", border: "border-white/10" },
-    { name: "Partner", status: "Active", icon: Zap, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
+    { name: "Partner", status: "Active", icon: Zap, color: "text-emerald-400", bg: "bg-success/10", border: "border-success/20" },
 ]
 
 export function AgentSwarmOverlay() {
@@ -27,7 +27,7 @@ export function AgentSwarmOverlay() {
                     >
                         <agent.icon className="h-5 w-5" />
                         {agent.status === 'Active' && (
-                            <div className="absolute top-1 right-1 h-2 w-2 rounded-full bg-emerald-500 border border-black animate-pulse" />
+                            <div className="absolute top-1 right-1 h-2 w-2 rounded-full bg-success border border-black animate-pulse" />
                         )}
                     </div>
                 ))}

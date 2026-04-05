@@ -55,7 +55,7 @@ export function LeadOptimizerPanel({
                 <span className="text-[11px] font-bold text-white uppercase italic tracking-tighter">{m.name}</span>
                 <span className={cn(
                   "text-[9px] font-mono font-black",
-                  m.impact > 0 ? "text-emerald-500" : "text-rose-500"
+                  m.impact > 0 ? "text-success" : "text-destructive"
                 )}>{m.impact > 0 ? "+" : ""}{m.impact} kcal</span>
               </div>
               <div className="text-[9px] text-zinc-700 font-mono truncate">{m.smiles}</div>

@@ -58,7 +58,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
     if (isApproved) {
         return (
             <div className="flex flex-col items-center justify-center p-12 text-center bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-200 dark:border-emerald-900 rounded-xl">
-                <CheckCircle2 className="h-12 w-12 text-emerald-500 mb-4" />
+                <CheckCircle2 className="h-12 w-12 text-success mb-4" />
                 <h3 className="text-xl font-bold text-foreground">Full Access Granted</h3>
                 <p className="text-muted-foreground mt-2 max-w-md">
                     You have full, unmasked access to the original production dataset. The synthetic twin playground is bypassed. Switch back to the Overview tab or access the data directly in your workspace.
@@ -81,7 +81,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
 
                 <div className="grid grid-cols-3 gap-8 mb-8 text-sm">
                     <div className="flex flex-col items-center gap-2">
-                        <ShieldCheck className="h-5 w-5 text-emerald-500" />
+                        <ShieldCheck className="h-5 w-5 text-success" />
                         <span className="font-semibold">Zero Re-Identification Risk</span>
                         <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/60">Safe for local exploration</span>
                     </div>
@@ -91,7 +91,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                         <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/60">Identical schema & distributions</span>
                     </div>
                     <div className="flex flex-col items-center gap-2">
-                        <Bot className="h-5 w-5 text-amber-500" />
+                        <Bot className="h-5 w-5 text-warning" />
                         <span className="font-semibold">Instant Generation</span>
                         <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/60">Ready in seconds, not weeks</span>
                     </div>
@@ -214,13 +214,13 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                                         <div key={idx} className="flex items-center gap-2">
                                             <div className="w-full bg-muted rounded-full h-2 relative">
                                                 <div className="absolute top-0 left-0 h-2 bg-blue-500/80 rounded-full" style={{ width: `${metric.originalDistribution[idx] * 2}%` }}></div>
-                                                <div className="absolute top-0 left-0 h-2 bg-emerald-500 rounded-full mt-2" style={{ width: `${val * 2}%` }}></div>
+                                                <div className="absolute top-0 left-0 h-2 bg-success rounded-full mt-2" style={{ width: `${val * 2}%` }}></div>
                                             </div>
                                         </div>
                                     ))}
                                     <div className="flex gap-4 mt-4 justify-center">
                                         <div className="flex items-center gap-1 text-[10px] text-muted-foreground uppercase"><div className="w-2 h-2 bg-blue-500/80 rounded-full"></div> Original</div>
-                                        <div className="flex items-center gap-1 text-[10px] text-muted-foreground uppercase"><div className="w-2 h-2 bg-emerald-500 rounded-full"></div> Synthetic</div>
+                                        <div className="flex items-center gap-1 text-[10px] text-muted-foreground uppercase"><div className="w-2 h-2 bg-success rounded-full"></div> Synthetic</div>
                                     </div>
                                 </div>
                             </div>

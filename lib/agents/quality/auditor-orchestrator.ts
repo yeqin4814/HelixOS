@@ -29,7 +29,7 @@ class AuditorOrchestrator {
         };
     }
 
-    public async execute(): Promise<AuditorState> {
+    public async execute(options?: { skipSummary?: boolean }): Promise<AuditorState> {
         logger.info(`[Auditor Graph] Performing business rule audit for: ${this.state.context}`);
 
         // Execute validation tool
@@ -39,6 +39,11 @@ class AuditorOrchestrator {
         this.state.score = result.passRate;
         if (result.passRate < 100) {
             this.state.violations.push(`Detected ${result.failedCount} records violating BR-GENERIC.`);
+        }
+
+        if (options?.skipSummary) {
+            this.state.summary = "Audit complete (metrics captured).";
+            return this.state;
         }
 
         const prompt = `
@@ -65,9 +70,9 @@ class AuditorOrchestrator {
 export const auditorOrchestrator = {
     name: 'The Auditor',
     purpose: 'Enforcement of business constraints and KPI tracking',
-    generateText: async (message: string) => {
+    generateText: async (message: string, options?: { skipSummary?: boolean }) => {
         const orchestrator = new AuditorOrchestrator(message);
-        const state = await orchestrator.execute();
+        const state = await orchestrator.execute(options);
         return { text: state.summary, state };
     }
 };

@@ -18,6 +18,10 @@ interface TransformationsTabProps {
     executeMultiSourceModels?: (tables: string[]) => void;
     executionResults: any;
     setActiveTab: (t: any) => void;
+    isScalingMode?: boolean;
+    setIsScalingMode?: (s: boolean) => void;
+    jobStatus?: any;
+    jobId?: string | null;
 }
 
 export const TransformationsTab = ({
@@ -31,7 +35,11 @@ export const TransformationsTab = ({
     executeGoldModels,
     executeMultiSourceModels,
     executionResults,
-    setActiveTab
+    setActiveTab,
+    isScalingMode = false,
+    setIsScalingMode,
+    jobStatus,
+    jobId
 }: TransformationsTabProps) => {
     const isMultiSource = detectedTables.length > 1;
 
@@ -59,15 +67,28 @@ export const TransformationsTab = ({
                             Orchestrator Sequence: Step 02
                         </Badge>
                         <h2 className="text-2xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">OMOP Transformation Pipeline</h2>
-                        <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed">
-                            Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
-                        </p>
+                        <div className="flex flex-col items-center gap-4">
+                            <p className="text-sm text-slate-500 font-medium max-w-lg mx-auto leading-relaxed">
+                                Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
+                            </p>
+                            
+                            <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <span className={`text-[10px] font-bold uppercase tracking-widest px-2 ${!isScalingMode ? 'text-indigo-600' : 'text-slate-400'}`}>Standard Mode</span>
+                                <button 
+                                    onClick={() => setIsScalingMode?.(!isScalingMode)}
+                                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${isScalingMode ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-800'}`}
+                                >
+                                    <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${isScalingMode ? 'translate-x-4' : 'translate-x-0'}`} />
+                                </button>
+                                <span className={`text-[10px] font-bold uppercase tracking-widest px-2 ${isScalingMode ? 'text-indigo-600' : 'text-slate-400'}`}>Scaling Mode (1M+ Rows)</span>
+                            </div>
+                        </div>
                     </header>
 
                     <div className="grid grid-cols-3 gap-6">
                         <StatusHeaderCard 
                             active={true}
-                            icon={<Database className="h-4 w-4 text-emerald-500" aria-hidden="true" />}
+                            icon={<Database className="h-4 w-4 text-success" aria-hidden="true" />}
                             label="Source Payload"
                             value={stats?.tableName || '---'}
                             subValue="Staged for Transform"
@@ -81,7 +102,7 @@ export const TransformationsTab = ({
                         />
                         <StatusHeaderCard 
                             active={true}
-                            icon={<Shield className="h-4 w-4 text-amber-500" aria-hidden="true" />}
+                            icon={<Shield className="h-4 w-4 text-warning" aria-hidden="true" />}
                             label="Readiness"
                             value="DQM Ready"
                             subValue="Constraints Passed"
@@ -126,7 +147,7 @@ export const TransformationsTab = ({
                                     <div className="h-1.5 w-4 bg-indigo-500 rounded-full" aria-hidden="true" />
                                     Fabric Gold Logic <span className="text-slate-400 dark:text-slate-600 font-medium">/ drafts pending commit</span>
                                 </h3>
-                                <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-500/10 font-bold tracking-wider text-xs px-3 py-1 uppercase">Syntactically Correct</Badge>
+                                <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-success/10 font-bold tracking-wider text-xs px-3 py-1 uppercase">Syntactically Correct</Badge>
                             </div>
 
                             <div className="grid grid-cols-1 gap-6">
@@ -135,10 +156,14 @@ export const TransformationsTab = ({
                                 ))}
                             </div>
 
-                            <div className="pt-12 border-t border-slate-200/60 dark:border-slate-800/60 flex justify-center pb-10">
+                             <div className="pt-12 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col items-center gap-8 pb-10">
+                                {isExecutingGold && isScalingMode && jobStatus && (
+                                    <TransformationTerminal jobStatus={jobStatus} jobId={jobId} />
+                                )}
+
                                 <Button
                                     size="lg"
-                                    className={`px-20 h-20 rounded-3xl font-black text-base uppercase tracking-widest transition-all duration-500 shadow-2xl relative group overflow-hidden ${executionResults ? 'bg-emerald-500 text-white shadow-emerald-200 dark:shadow-none' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-emerald-50 shadow-slate-200 dark:shadow-none'}`}
+                                    className={`px-20 h-20 rounded-3xl font-black text-base uppercase tracking-widest transition-all duration-500 shadow-2xl relative group overflow-hidden ${executionResults ? 'bg-success text-white shadow-emerald-200 dark:shadow-none' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-emerald-50 shadow-slate-200 dark:shadow-none'}`}
                                     onClick={handleExecute}
                                     disabled={isExecutingGold || !!executionResults}
                                     aria-label={isMultiSource ? "Commit Multi-Source ETL" : "Commit to Gold Lakehouse"}
@@ -149,7 +174,9 @@ export const TransformationsTab = ({
                                             <div className="h-2 w-2 rounded-full bg-white animate-bounce" aria-hidden="true" />
                                             <div className="h-2 w-2 rounded-full bg-white animate-bounce delay-75" aria-hidden="true" />
                                             <div className="h-2 w-2 rounded-full bg-white animate-bounce delay-150" aria-hidden="true" />
-                                            <span>Committing Unified Projections</span>
+                                            <span>
+                                                {isScalingMode ? 'Vectorizing Large Dataset...' : 'Committing Unified Projections'}
+                                            </span>
                                         </div>
                                     ) : executionResults ? (
                                         <div className="flex items-center gap-4 scale-110">
@@ -159,14 +186,14 @@ export const TransformationsTab = ({
                                     ) : (
                                         <div className="flex items-center gap-4">
                                             {isMultiSource ? <BrainCircuit className="h-6 w-6 text-indigo-400" aria-hidden="true" /> : <Target className="h-6 w-6 text-indigo-400" aria-hidden="true" />}
-                                            {isMultiSource ? 'Commit Multi-Source ETL' : 'Commit to Gold Lakehouse'}
+                                            {isMultiSource ? 'Commit Multi-Source ETL' : isScalingMode ? 'Execute Scaling Mode Vectorization' : 'Commit to Gold Lakehouse'}
                                         </div>
                                     )}
                                 </Button>
                             </div>
 
                             {executionResults && (
-                                <div className="p-8 bg-emerald-500 dark:bg-emerald-600 rounded-[2.5rem] shadow-2xl shadow-emerald-200 dark:shadow-none animate-in zoom-in-95 duration-500 relative overflow-hidden">
+                                <div className="p-8 bg-success dark:bg-emerald-600 rounded-[2.5rem] shadow-2xl shadow-emerald-200 dark:shadow-none animate-in zoom-in-95 duration-500 relative overflow-hidden">
                                      <div className="absolute top-0 right-0 p-8 opacity-10" aria-hidden="true">
                                         <CheckCircle2 className="h-32 w-32 text-white" />
                                     </div>
@@ -269,5 +296,79 @@ const StatusHeaderCard = ({ icon, label, value, subValue }: StatusHeaderCardProp
                 </div>
             </div>
         </Card>
+    );
+};
+
+const TransformationTerminal = ({ jobStatus, jobId }: { jobStatus: any, jobId: string | null | undefined }) => {
+    return (
+        <div className="w-full max-w-2xl bg-black rounded-2xl border border-slate-800 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
+            <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                    <div className="flex gap-1.5">
+                        <div className="h-2.5 w-2.5 rounded-full bg-red-500/50" />
+                        <div className="h-2.5 w-2.5 rounded-full bg-warning/50" />
+                        <div className="h-2.5 w-2.5 rounded-full bg-success/50" />
+                    </div>
+                    <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest ml-2">Vectorized ETL Terminal</span>
+                </div>
+                <div className="flex items-center gap-3">
+                    <span className="text-[10px] font-mono text-indigo-400 font-bold uppercase tracking-tighter">Job ID: {jobId?.split('-')[0]}</span>
+                    <Badge variant="outline" className="text-[9px] font-bold text-success border-success/20 bg-success/5 px-1.5 py-0">LIVE</Badge>
+                </div>
+            </div>
+            <div className="p-4 font-mono text-[11px] space-y-3 max-h-[300px] overflow-y-auto thin-scrollbar bg-slate-950 text-left">
+                <div className="flex items-start gap-3">
+                    <span className="text-slate-600 shrink-0">12:04:22</span>
+                    <span className="text-success">[SYSTEM]</span>
+                    <span className="text-slate-300">Initializing Vectorized Execution Engine (Performance Mode: Vectorized)</span>
+                </div>
+                <div className="flex items-start gap-3">
+                    <span className="text-slate-600 shrink-0">12:04:23</span>
+                    <span className="text-indigo-400">[ORCHESTRATOR]</span>
+                    <span className="text-slate-300">Partitioning source dataset into {jobStatus?.chunks?.length || 'N'} logical boundary chunks...</span>
+                </div>
+                
+                {jobStatus?.chunks?.map((chunk: any, i: number) => (
+                    <div key={i} className="flex items-start gap-3 animate-in fade-in slide-in-from-left-2 duration-300">
+                        <span className="text-slate-600 shrink-0">CHUNK {i+1}</span>
+                        <span className={cn(
+                            "font-bold uppercase tracking-tighter",
+                            chunk.status === 'completed' ? 'text-success' : 
+                            chunk.status === 'failed' ? 'text-red-500' : 'text-warning animate-pulse'
+                        )}>[{chunk.status}]</span>
+                        <div className="flex-1 flex items-center justify-between gap-4">
+                            <span className="text-slate-400 truncate">Range: {chunk.start_id} - {chunk.end_id}</span>
+                            <span className="text-slate-500 whitespace-nowrap">{chunk.rows_processed || 0} rows</span>
+                        </div>
+                    </div>
+                ))}
+
+                {jobStatus?.status === 'completed' && (
+                    <div className="pt-2 mt-2 border-t border-slate-800">
+                        <div className="text-emerald-400 font-bold uppercase tracking-wider">Transformation Sequence Complete</div>
+                        <div className="text-slate-500 mt-1">Total Throughput: {((jobStatus?.results?.totalRows || 0) / (jobStatus?.results?.durationMs / 1000)).toFixed(0)} rows/sec</div>
+                    </div>
+                )}
+            </div>
+            
+            <div className="bg-slate-900/50 p-3 border-t border-slate-800 space-y-2">
+                <div className="flex justify-between text-[10px] items-end">
+                    <div className="flex flex-col">
+                        <span className="text-slate-500 font-bold uppercase tracking-widest">Global Progress</span>
+                        <span className="text-slate-300 font-mono">{jobStatus?.progress || 0}% Complete</span>
+                    </div>
+                    <div className="flex flex-col items-end">
+                        <span className="text-slate-500 font-bold uppercase tracking-widest">Active Threads</span>
+                        <span className="text-indigo-400 font-mono">Parallel Executor (v2.4)</span>
+                    </div>
+                </div>
+                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                    <div 
+                        className="h-full bg-indigo-500 transition-all duration-500 ease-out"
+                        style={{ width: `${jobStatus?.progress || 0}%` }}
+                    />
+                </div>
+            </div>
+        </div>
     );
 };

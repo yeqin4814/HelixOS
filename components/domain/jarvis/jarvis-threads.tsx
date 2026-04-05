@@ -67,8 +67,8 @@ export function JarvisThreads() {
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 rounded-full border border-emerald-500/20">
-                        <div className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse" />
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 bg-success/10 rounded-full border border-success/20">
+                        <div className="h-1 w-1 rounded-full bg-success animate-pulse" />
                         <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider">SYNCED</span>
                     </div>
                 </div>
@@ -114,8 +114,8 @@ export function JarvisThreads() {
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
-                                                    <CheckCircle2 className="h-3 w-3 text-emerald-500/70" />
-                                                    <span className="text-[8px] font-bold text-emerald-500/70 uppercase">OK</span>
+                                                    <CheckCircle2 className="h-3 w-3 text-success/70" />
+                                                    <span className="text-[8px] font-bold text-success/70 uppercase">OK</span>
                                                 </div>
                                             </div>
                                         ))}

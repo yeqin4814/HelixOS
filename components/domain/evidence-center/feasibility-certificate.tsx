@@ -34,9 +34,9 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
     const componentRef = useRef<HTMLDivElement>(null);
 
     const getStatusColor = (rec: typeof data.recommendation) => {
-        if (rec === "Go") return "text-emerald-600 bg-emerald-500/10 border-emerald-500/20";
+        if (rec === "Go") return "text-emerald-600 bg-success/10 border-success/20";
         if (rec === "No-Go") return "text-red-600 bg-red-500/10 border-red-500/20";
-        return "text-amber-600 bg-amber-500/10 border-amber-500/20";
+        return "text-amber-600 bg-warning/10 border-warning/20";
     }
 
     const getStatusIcon = (rec: typeof data.recommendation) => {
@@ -228,7 +228,7 @@ function ScoreBox({ icon, label, score }: { icon: React.ReactNode, label: string
                     animate={{ width: `${score}%` }}
                     className={cn(
                         "h-full",
-                        score >= 90 ? "bg-emerald-500" : score >= 70 ? "bg-amber-500" : "bg-red-500"
+                        score >= 90 ? "bg-success" : score >= 70 ? "bg-warning" : "bg-red-500"
                     )}
                 />
             </div>

@@ -14,7 +14,7 @@ export function KPIDrill({ data }: { data?: any }) {
           </div>
           <div className="flex items-end gap-2">
             <span className="text-3xl font-black text-foreground">1.4s</span>
-            <span className="text-[10px] font-bold text-emerald-500 mb-1 flex items-center">
+            <span className="text-[10px] font-bold text-success mb-1 flex items-center">
               <TrendingUp className="h-3 w-3 mr-0.5" />
               12% faster
             </span>
@@ -31,11 +31,11 @@ export function KPIDrill({ data }: { data?: any }) {
         <div className="p-5 rounded-2xl bg-card border border-border flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Batch Success Rate</span>
-            <div className="h-2 w-2 rounded-full bg-emerald-500" />
+            <div className="h-2 w-2 rounded-full bg-success" />
           </div>
           <div className="flex items-end gap-2">
             <span className="text-3xl font-black text-foreground">99.98%</span>
-            <span className="text-[10px] font-bold text-emerald-500 mb-1 flex items-center">
+            <span className="text-[10px] font-bold text-success mb-1 flex items-center">
               Target: 99.9%
             </span>
           </div>
@@ -43,7 +43,7 @@ export function KPIDrill({ data }: { data?: any }) {
             <motion.div 
               initial={{ width: 0 }}
               animate={{ width: "99.98%" }}
-              className="h-full bg-emerald-500 rounded-full"
+              className="h-full bg-success rounded-full"
             />
           </div>
         </div>

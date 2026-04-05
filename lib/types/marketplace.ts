@@ -44,7 +44,7 @@ export interface DataProduct {
     useCases: string[];
     sourceCount: number;
     certified: boolean;
-    accessStatus: "None" | "Requested" | "Approved" | "Active";
+    accessStatus: "None" | "Requested" | "Approved" | "Active" | "Draft" | "Published";
     lastUpdated?: string;
 }
 

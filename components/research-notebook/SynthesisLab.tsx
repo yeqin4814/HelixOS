@@ -69,8 +69,8 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
             />
             <div className="absolute top-4 right-4 flex flex-col items-end gap-1.5 pointer-events-none">
               <div className="flex items-center gap-2 bg-background/80 backdrop-blur-md px-3 py-1 rounded-lg border border-border shadow-premium">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[8px] font-black uppercase text-emerald-500 tracking-widest">Neural Link Active</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+                <span className="text-[8px] font-black uppercase text-success tracking-widest">Neural Link Active</span>
               </div>
             </div>
           </div>

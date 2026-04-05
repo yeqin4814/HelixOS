@@ -19,8 +19,8 @@ export function NeuralLogFeed() {
         <div className="md:col-span-2 lg:col-span-3 border border-slate-900 bg-[#0F1117] text-white rounded-3xl p-6 shadow-2xl relative overflow-hidden h-72 group">
             <div className="absolute top-0 right-0 p-4">
                 <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[9px] font-black tracking-widest uppercase text-emerald-500/80">
+                    <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
+                    <span className="text-[9px] font-black tracking-widest uppercase text-success/80">
                         Swarm Stream Live
                     </span>
                 </div>

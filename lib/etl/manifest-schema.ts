@@ -67,6 +67,7 @@ export const ETLManifestSchema = z.object({
         parallelism: z.number().default(4),
         skip_duplicates: z.boolean().default(true),
         circuit_breaker: z.boolean().default(true).describe("Stop pipeline if current stage fails"),
+        performance_mode: z.enum(['row_by_row', 'vectorized']).optional(),
     }).optional(),
 });
 

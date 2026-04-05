@@ -37,7 +37,7 @@ export function DoubleProgrammingDiff({
                     </p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <div className="px-3 py-1 bg-amber-500/10 text-amber-600 border border-amber-500/20 text-[10px] font-bold uppercase tracking-wider rounded-lg flex items-center gap-2 shadow-sm">
+                    <div className="px-3 py-1 bg-warning/10 text-amber-600 border border-warning/20 text-[10px] font-bold uppercase tracking-wider rounded-lg flex items-center gap-2 shadow-sm">
                         <AlertTriangle className="h-3 w-3" />
                         Awaiting Reconciliation
                     </div>
@@ -74,14 +74,14 @@ export function DoubleProgrammingDiff({
                 <div className="space-y-0 group">
                     <div className="flex items-center gap-2 px-6 py-3 bg-card/60 backdrop-blur-xl border-t border-x border-black/5 rounded-t-xl relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500/40 to-transparent" />
-                        <Code2 className="h-4 w-4 text-emerald-500" />
-                        <span className="text-[10px] font-bold text-foreground uppercase tracking-wider">Validation: <span className="text-emerald-500 font-mono">{validationScript.language}</span></span>
+                        <Code2 className="h-4 w-4 text-success" />
+                        <span className="text-[10px] font-bold text-foreground uppercase tracking-wider">Validation: <span className="text-success font-mono">{validationScript.language}</span></span>
                     </div>
                     <div className="p-6 rounded-b-xl bg-zinc-950 font-mono text-[13px] border-x border-b border-black/10 shadow-sm overflow-x-auto min-h-[300px] leading-relaxed relative">
-                        <div className="text-emerald-500/40 mb-4 text-[11px] border-b border-white/5 pb-3 font-medium uppercase tracking-wider">
+                        <div className="text-success/40 mb-4 text-[11px] border-b border-white/5 pb-3 font-medium uppercase tracking-wider">
                             # {validationScript.description}
                         </div>
-                        <pre className="text-zinc-100/90 whitespace-pre-wrap selection:bg-emerald-500/30">
+                        <pre className="text-zinc-100/90 whitespace-pre-wrap selection:bg-success/30">
                             {validationScript.code}
                         </pre>
                         <div className="absolute top-3 right-6 text-[8px] font-bold text-white/10 uppercase tracking-widest">Audit Engine v1.0</div>

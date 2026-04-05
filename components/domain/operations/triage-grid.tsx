@@ -18,7 +18,7 @@ function SeverityBadge({ severity }: { severity: TriageIncident["severity"] }) {
         case "Sev2":
             return (
                 <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200 text-[10px] font-bold uppercase tracking-wider">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-warning" />
                     Sev2
                 </div>
             )

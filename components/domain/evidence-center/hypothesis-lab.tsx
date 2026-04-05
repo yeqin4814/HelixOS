@@ -196,7 +196,7 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
                                     title={step}
                                     className={cn(
                                         "h-1.5 flex-1 rounded-full transition-all duration-500",
-                                        isActive ? "bg-indigo-500" : isCompleted ? "bg-emerald-500" : "bg-muted"
+                                        isActive ? "bg-indigo-500" : isCompleted ? "bg-success" : "bg-muted"
                                     )} 
                                 />
                             )
@@ -253,7 +253,7 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
                             <p className="text-xs font-bold text-foreground">Protocol Forge v2.4 (Beta)</p>
                         </div>
                     </div>
-                    <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[9px] font-black tracking-widest uppercase">
+                    <Badge variant="secondary" className="bg-success/10 text-emerald-600 border-success/20 text-[9px] font-black tracking-widest uppercase">
                         Secure Environment
                     </Badge>
                 </header>

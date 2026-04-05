@@ -21,9 +21,9 @@ const getRiskColor = (risk: string) => {
         case "High":
             return "bg-destructive/10 text-destructive border-destructive/20 hover:bg-destructive/15"
         case "Medium":
-            return "bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/15"
+            return "bg-warning/10 text-amber-600 border-warning/20 hover:bg-warning/15"
         case "Low":
-            return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 hover:bg-emerald-500/15"
+            return "bg-success/10 text-emerald-600 border-success/20 hover:bg-success/15"
         default:
             return "bg-muted text-muted-foreground"
     }

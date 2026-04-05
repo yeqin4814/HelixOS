@@ -61,6 +61,7 @@ Consistent typography communicates "Expertise" and "Precision":
 - **Labels/Ironmongery**: `text-[10px] font-black uppercase tracking-[0.15em] opacity-60`. Used for metadata, status headers, and small badges.
 - **Metric Values**: `font-mono font-black tracking-tight`. Always use high-contrast primary or semantic colors for data.
 - **Narratives**: `text-sm leading-relaxed text-muted-foreground`. Use `border-l-2 border-primary/20 pl-4` for emphasis blocks.
+- **Zero-Italic Policy**: Italics are **strictly prohibited** across all interface layers. Use **SemiBold (600)** or **ExtraBold (800)** weights paired with muted-foreground colors for secondary emphasis.
 
 ---
 

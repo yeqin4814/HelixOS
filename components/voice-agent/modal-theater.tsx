@@ -232,7 +232,7 @@ export function ModalTheater() {
                                 <div className="flex items-center gap-1.5">
                                     <div className={cn(
                                         "h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(20,184,166,0.5)]",
-                                        loading ? "bg-amber-500 animate-pulse shadow-amber-500/50" : "bg-teal-500"
+                                        loading ? "bg-warning animate-pulse shadow-amber-500/50" : "bg-teal-500"
                                     )} />
                                     <span className="text-[9px] font-bold text-teal-500/70 uppercase tracking-widest">
                                         {loading ? "Agent Swarm Syncing..." : "6 AGENTS ACTIVE"}

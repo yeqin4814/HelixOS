@@ -131,8 +131,8 @@ export function SemanticGraph() {
         switch (type) {
             case 'CONCEPT': return 'bg-purple-100 border-purple-500 text-purple-900 dark:bg-purple-900/30 dark:border-purple-400 dark:text-purple-100';
             case 'ASSET': return 'bg-blue-100 border-blue-500 text-blue-900 dark:bg-blue-900/30 dark:border-blue-400 dark:text-blue-100';
-            case 'POLICY': return 'bg-emerald-100 border-emerald-500 text-emerald-900 dark:bg-emerald-900/30 dark:border-emerald-400 dark:text-emerald-100';
-            case 'TAG': return 'bg-amber-100 border-amber-500 text-amber-900 dark:bg-amber-900/30 dark:border-amber-400 dark:text-amber-100';
+            case 'POLICY': return 'bg-emerald-100 border-success text-emerald-900 dark:bg-emerald-900/30 dark:border-emerald-400 dark:text-emerald-100';
+            case 'TAG': return 'bg-amber-100 border-warning text-amber-900 dark:bg-amber-900/30 dark:border-amber-400 dark:text-amber-100';
             default: return 'bg-slate-100 border-slate-500';
         }
     };
@@ -165,7 +165,7 @@ export function SemanticGraph() {
                 <div className="space-y-1 text-xs">
                     <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-500"></span> Semantic Model</div>
                     <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-blue-500"></span> Data Collection</div>
-                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-amber-500"></span> Workspace/Team</div>
+                    <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-warning"></span> Workspace/Team</div>
                     <div className="flex items-center gap-2"><div className="w-8 h-px bg-slate-400 border-t border-slate-400"></div> Semantic Link</div>
                 </div>
             </div>

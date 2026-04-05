@@ -10,8 +10,8 @@ export function CleansingQueue() {
         <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
             <div className="flex items-center justify-between p-6 border-b border-border/40 bg-muted/20">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                        <ListFilter className="h-5 w-5 text-emerald-500" />
+                    <div className="h-10 w-10 rounded-xl bg-success/10 flex items-center justify-center border border-success/20">
+                        <ListFilter className="h-5 w-5 text-success" />
                     </div>
                     <div>
                         <h3 className="text-base font-black font-heading tracking-tight">Automated Cleansing</h3>
@@ -26,7 +26,7 @@ export function CleansingQueue() {
                         <div key={task.id} className="p-5 hover:bg-muted/30 transition-all group">
                             <div className="flex items-start justify-between mb-3">
                                 <div className="space-y-1">
-                                    <h4 className="text-sm font-bold tracking-tight text-foreground group-hover:text-emerald-500 transition-colors">{task.pipeline}</h4>
+                                    <h4 className="text-sm font-bold tracking-tight text-foreground group-hover:text-success transition-colors">{task.pipeline}</h4>
                                     <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 font-mono">{task.ruleApplied}</p>
                                 </div>
                                 <TaskStatusBadge status={task.status} />
@@ -54,7 +54,7 @@ export function CleansingQueue() {
 function TaskStatusBadge({ status }: { status: CleansingTask["status"] }) {
     if (status === "completed") {
         return (
-            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-500 border-emerald-500/50 text-[8px] font-black uppercase tracking-widest gap-1.5 px-2 py-0.5 shadow-[0_0_10px_rgba(16,185,129,0.15)]">
+            <Badge variant="outline" className="bg-success/10 text-success border-success/50 text-[8px] font-black uppercase tracking-widest gap-1.5 px-2 py-0.5 shadow-[0_0_10px_rgba(16,185,129,0.15)]">
                 <CheckCircle2 className="h-2.5 w-2.5" /> Done
             </Badge>
         )

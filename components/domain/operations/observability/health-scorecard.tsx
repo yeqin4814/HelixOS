@@ -33,7 +33,7 @@ function ScorecardRow({ scorecard }: { scorecard: HealthScorecard }) {
                 <h4 className="text-sm font-bold text-foreground tracking-tight group-hover:text-fuchsia-500 transition-colors uppercase">{scorecard.pipelineName}</h4>
                 <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-muted/50 border border-border/30">
                     {scorecard.trend === "up" ? (
-                        <TrendingUp className="h-3 w-3 text-emerald-500" />
+                        <TrendingUp className="h-3 w-3 text-success" />
                     ) : scorecard.trend === "down" ? (
                         <TrendingDown className="h-3 w-3 text-rose-500" />
                     ) : (
@@ -48,8 +48,8 @@ function ScorecardRow({ scorecard }: { scorecard: HealthScorecard }) {
                     <div className="text-[9px] text-muted-foreground uppercase tracking-widest font-black mb-1 opacity-60">Health</div>
                     <div className={cn(
                         "text-base font-black font-mono tracking-tighter",
-                        scorecard.healthScore >= 98 ? "text-emerald-500" :
-                            scorecard.healthScore >= 95 ? "text-amber-500" : "text-rose-500"
+                        scorecard.healthScore >= 98 ? "text-success" :
+                            scorecard.healthScore >= 95 ? "text-warning" : "text-rose-500"
                     )}>
                         {scorecard.healthScore.toFixed(1)}%
                     </div>
@@ -69,8 +69,8 @@ function ScorecardRow({ scorecard }: { scorecard: HealthScorecard }) {
                 <div
                     className={cn(
                         "h-full rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(var(--primary),0.3)]",
-                        scorecard.healthScore >= 98 ? "bg-emerald-500" :
-                            scorecard.healthScore >= 95 ? "bg-amber-500" : "bg-rose-500"
+                        scorecard.healthScore >= 98 ? "bg-success" :
+                            scorecard.healthScore >= 95 ? "bg-warning" : "bg-rose-500"
                     )}
                     style={{ width: `${scorecard.healthScore}%` }}
                 />

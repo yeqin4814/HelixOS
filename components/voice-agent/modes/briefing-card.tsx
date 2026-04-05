@@ -17,7 +17,7 @@ const TYPE_CONFIG: Record<BriefingCard["type"], { icon: React.ElementType; color
 
 const PRIORITY_BADGE: Record<BriefingCard["priority"], { bg: string; text: string }> = {
     critical: { bg: "bg-red-500/10 border-red-500/30", text: "text-red-500" },
-    high: { bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-500" },
+    high: { bg: "bg-warning/10 border-warning/30", text: "text-warning" },
     medium: { bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-500" },
     low: { bg: "bg-muted/40 border-border", text: "text-muted-foreground" },
 }
@@ -35,12 +35,12 @@ import { type JarvisCard } from "@/lib/agents/jarvis-schema"
 
 const COLOR_MAP: Record<string, { bg: string; border: string; text: string; darkText: string }> = {
     red: { bg: "bg-red-500/10", border: "border-red-500/20", text: "text-red-600", darkText: "dark:text-red-400" },
-    amber: { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-600", darkText: "dark:text-amber-400" },
+    amber: { bg: "bg-warning/10", border: "border-warning/20", text: "text-amber-600", darkText: "dark:text-amber-400" },
     blue: { bg: "bg-blue-500/10", border: "border-blue-500/20", text: "text-blue-600", darkText: "dark:text-blue-400" },
     purple: { bg: "bg-purple-500/10", border: "border-purple-500/20", text: "text-purple-600", darkText: "dark:text-purple-400" },
     rose: { bg: "bg-rose-500/10", border: "border-rose-500/20", text: "text-rose-600", darkText: "dark:text-rose-400" },
     teal: { bg: "bg-teal-500/10", border: "border-teal-500/20", text: "text-teal-600", darkText: "dark:text-teal-400" },
-    emerald: { bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-600", darkText: "dark:text-emerald-400" },
+    emerald: { bg: "bg-success/10", border: "border-success/20", text: "text-emerald-600", darkText: "dark:text-emerald-400" },
     slate: { bg: "bg-slate-500/10", border: "border-slate-500/20", text: "text-slate-600", darkText: "dark:text-slate-400" },
 }
 

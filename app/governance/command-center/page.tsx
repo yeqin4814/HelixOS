@@ -86,7 +86,7 @@ export default function GovernanceCommandCenterPage() {
                 <footer className="h-16 px-12 border-t border-border/20 flex items-center justify-between text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">
                     <div className="flex items-center gap-8">
                         <div className="flex items-center gap-2">
-                            <Activity className="h-3 w-3 text-emerald-500" />
+                            <Activity className="h-3 w-3 text-success" />
                             EASL Sync: 14ms
                         </div>
                         <div className="flex items-center gap-2">

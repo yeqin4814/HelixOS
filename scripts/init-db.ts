@@ -192,6 +192,68 @@ async function initDb() {
         `)
         console.log("✅ protocol_artifacts table ready.")
 
+        // --- RESEARCH NOTEBOOK TABLES ---
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS research_notebooks (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                description TEXT,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+        `)
+        console.log("✅ research_notebooks table ready.")
+
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS research_findings (
+                id TEXT PRIMARY KEY,
+                notebook_id TEXT NOT NULL,
+                title TEXT NOT NULL,
+                type TEXT,
+                source TEXT,
+                year INTEGER,
+                findings TEXT,
+                entities TEXT,
+                url TEXT,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
+            )
+        `)
+        console.log("✅ research_findings table ready.")
+
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS research_notes (
+                id TEXT PRIMARY KEY,
+                notebook_id TEXT NOT NULL,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                source_type TEXT NOT NULL,
+                source_label TEXT,
+                source_url TEXT,
+                file_name TEXT,
+                mime_type TEXT,
+                native_metadata TEXT,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
+            )
+        `)
+        console.log("✅ research_notes table ready.")
+
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS research_wiki_sections (
+                id TEXT PRIMARY KEY,
+                notebook_id TEXT NOT NULL,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                source_ids TEXT,
+                agent_id TEXT,
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
+            )
+        `)
+        console.log("✅ research_wiki_sections table ready.")
+
         // ------------------------------
 
     } catch (error) {

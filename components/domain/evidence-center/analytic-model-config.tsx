@@ -69,8 +69,8 @@ function VariableSlot({
     const variantStyles = {
         primary: "border-primary/20 bg-primary/[0.02] text-primary",
         indigo: "border-indigo-500/20 bg-indigo-500/[0.02] text-indigo-700",
-        amber: "border-amber-500/20 bg-amber-500/[0.02] text-amber-700",
-        emerald: "border-emerald-500/20 bg-emerald-500/[0.02] text-emerald-700",
+        amber: "border-warning/20 bg-warning/[0.02] text-amber-700",
+        emerald: "border-success/20 bg-success/[0.02] text-emerald-700",
     };
 
     return (
@@ -80,8 +80,8 @@ function VariableSlot({
                     "p-1.5 rounded-lg",
                     variant === "primary" ? "bg-primary/10 text-primary" : 
                     variant === "indigo" ? "bg-indigo-500/10 text-indigo-600" :
-                    variant === "amber" ? "bg-amber-500/10 text-amber-600" :
-                    "bg-emerald-500/10 text-emerald-600"
+                    variant === "amber" ? "bg-warning/10 text-amber-600" :
+                    "bg-success/10 text-emerald-600"
                 )}>
                     {icon}
                 </div>
@@ -190,12 +190,12 @@ function CausalDAG({
                 <div className="flex flex-col items-center gap-3 relative">
                     <motion.div 
                         whileHover={{ scale: 1.1, rotate: -5 }}
-                        className="w-16 h-16 rounded-[24px] bg-slate-900 border-2 border-emerald-500 flex items-center justify-center text-emerald-500 font-black text-lg shadow-[0_0_35px_rgba(16,185,129,0.3)] z-10"
+                        className="w-16 h-16 rounded-[24px] bg-slate-900 border-2 border-success flex items-center justify-center text-success font-black text-lg shadow-[0_0_35px_rgba(16,185,129,0.3)] z-10"
                     >
                         Y
                     </motion.div>
                     <div className="text-center">
-                        <span className="text-[10px] font-black text-emerald-500 uppercase tracking-widest block">Outcome</span>
+                        <span className="text-[10px] font-black text-success uppercase tracking-widest block">Outcome</span>
                         <span className="text-[8px] font-bold text-muted-foreground/60 uppercase max-w-[80px] line-clamp-1">{outcome}</span>
                     </div>
                 </div>
@@ -203,8 +203,8 @@ function CausalDAG({
 
             {/* Identifiability Status Overlay */}
             <div className="absolute bottom-4 inset-x-0 flex justify-center items-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="flex items-center gap-2 px-3 py-1 bg-success/10 border border-success/20 rounded-full">
+                    <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
                     <span className="text-[8px] font-black text-emerald-400 uppercase tracking-widest">Identifiable</span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full">
@@ -272,7 +272,7 @@ export function AnalyticModelConfigurator({
                             </div>
                             <div className="pt-4 flex items-center gap-2">
                                  <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">{model.status}</span>
-                                 <div className="h-0.5 w-8 bg-emerald-500/30 rounded-full" />
+                                 <div className="h-0.5 w-8 bg-success/30 rounded-full" />
                             </div>
                         </motion.button>
                     ))}
@@ -293,12 +293,12 @@ export function AnalyticModelConfigurator({
                                 Structural Causal Model (DAG)
                             </h3>
                             <div className="flex items-center gap-4">
-                                <Badge className="bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 border-none px-3 py-1 cursor-help transition-all">
+                                <Badge className="bg-success/10 text-emerald-600 hover:bg-success/20 border-none px-3 py-1 cursor-help transition-all">
                                     <ShieldCheck className="h-3.5 w-3.5 mr-2" />
                                     <span className="text-[9px] font-black uppercase tracking-widest text-emerald-600">Identifiability Check: Active</span>
                                 </Badge>
                                 <div className="flex items-center gap-2">
-                                    <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                                    <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                                     <span className="text-[9px] font-black text-muted-foreground uppercase opacity-40 tracking-widest">Logic Synced</span>
                                 </div>
                             </div>
@@ -437,7 +437,7 @@ export function AnalyticModelConfigurator({
                                     parameters: [],
                                     status: "Ready"
                                 })}
-                                className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black h-12 rounded-2xl gap-3 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all text-xs uppercase"
+                                className="w-full bg-success hover:bg-emerald-600 text-white font-black h-12 rounded-2xl gap-3 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all text-xs uppercase"
                              >
                                 Execute Model Simulation
                                 <ArrowRight className="h-4 w-4" />

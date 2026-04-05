@@ -15,11 +15,13 @@ import {
     RefreshCcw,
     LayoutDashboard,
     Database,
-    Zap
+    Zap,
+    Activity
 } from "lucide-react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { KPICard } from "@/components/domain/kpi-card"
 
 // Data Observability Components
 import { MetricStream } from "@/components/domain/operations/observability/metric-stream"
@@ -46,6 +48,11 @@ export default function ObservabilityPage() {
     const [viewMode, setViewMode] = useState<ViewMode>("data")
     const [activeAITab, setActiveAITab] = useState<AITab>("traces")
     const { showToast } = useToast()
+
+    const perspectives = [
+        { id: "data", label: "Data Health", icon: Database },
+        { id: "ai", label: "AI Reasoning", icon: BrainCircuit },
+    ]
 
     const handleRefresh = () => {
         showToast({ 
@@ -74,31 +81,33 @@ export default function ObservabilityPage() {
             >
                 <div className="flex items-center gap-4">
                     {/* Perspective Switcher */}
-                    <div className="flex bg-black/5 dark:bg-white/5 p-1 rounded-xl border border-black/5 dark:border-white/5">
-                        <button
-                            onClick={() => setViewMode("data")}
-                            className={cn(
-                                "flex items-center gap-2 px-6 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
-                                viewMode === "data" 
-                                    ? "bg-background shadow-premium text-indigo-500 border border-indigo-500/20" 
-                                    : "text-muted-foreground hover:text-foreground"
-                            )}
-                        >
-                            <Database className="h-3 w-3" />
-                            Data Health
-                        </button>
-                        <button
-                            onClick={() => setViewMode("ai")}
-                            className={cn(
-                                "flex items-center gap-2 px-6 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
-                                viewMode === "ai" 
-                                    ? "bg-background shadow-premium text-violet-500 border border-violet-500/20" 
-                                    : "text-muted-foreground hover:text-foreground"
-                            )}
-                        >
-                            <BrainCircuit className="h-3 w-3" />
-                            AI Reasoning
-                        </button>
+                    <div className="flex justify-center mb-8">
+                        <nav className="inline-flex p-1.5 rounded-[1.5rem] glass-premium border-white/50 dark:border-white/10 shadow-premium">
+                            {perspectives.map((p) => (
+                                <button
+                                    key={p.id}
+                                    onClick={() => setViewMode(p.id as ViewMode)}
+                                    className={cn(
+                                        "relative px-8 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500 overflow-hidden",
+                                        viewMode === p.id 
+                                            ? "text-primary shadow-premium scale-[1.02] -translate-y-0.5" 
+                                            : "text-muted-foreground/60 hover:text-foreground hover:scale-105"
+                                    )}
+                                >
+                                    {viewMode === p.id && (
+                                        <motion.div
+                                            layoutId="perspective-pill"
+                                            className="absolute inset-0 bg-primary/10 dark:bg-primary/20"
+                                            transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
+                                        />
+                                    )}
+                                    <span className="relative z-10 flex items-center justify-center gap-2">
+                                        <p.icon className={cn("h-3.5 w-3.5", viewMode === p.id && "text-primary")} />
+                                        {p.label}
+                                    </span>
+                                </button>
+                            ))}
+                        </nav>
                     </div>
 
                     <Link href="/observability/nexus-benchmark">
@@ -114,6 +123,42 @@ export default function ObservabilityPage() {
                     </Button>
                 </div>
             </PageHeader>
+
+            {/* Global KPI Summary */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 mt-6">
+                <KPICard
+                    title="Active Sessions"
+                    value="1,284"
+                    trend="+12%"
+                    trendUp={true}
+                    icon={<Activity className="h-4 w-4" />}
+                    index={0}
+                />
+                <KPICard
+                    title="Mean Latency"
+                    value="42ms"
+                    trend="-18%"
+                    trendUp={true}
+                    icon={<Zap className="h-4 w-4" />}
+                    index={1}
+                />
+                <KPICard
+                    title="Throughput"
+                    value="8.4M"
+                    trend="+5%"
+                    trendUp={true}
+                    icon={<Database className="h-4 w-4" />}
+                    index={2}
+                />
+                <KPICard
+                    title="Anomalies"
+                    value="0"
+                    trend="0%"
+                    trendUp={true}
+                    icon={<ShieldAlert className="h-4 w-4" />}
+                    index={3}
+                />
+            </div>
 
             {/* Sub-Header Metrics & Tabs */}
             <div className="flex flex-col gap-6 mt-6 flex-1 min-h-0">
@@ -158,21 +203,6 @@ export default function ObservabilityPage() {
                             </div>
                         </div>
                     )}
-
-                    {/* Integrated Quick-Look Metrics */}
-                    <div className="flex gap-3">
-                        {viewMode === 'data' ? (
-                            <>
-                                <MiniMetric icon={AlertCircle} value="3" label="Breaches" color="rose" />
-                                <MiniMetric icon={CheckCircle2} value="98.4%" label="Health" color="emerald" />
-                            </>
-                        ) : (
-                            <>
-                                <MiniMetric icon={Terminal} value="12.4k" label="Traces" color="indigo" />
-                                <MiniMetric icon={ShieldAlert} value="3" label="Risk" color="rose" />
-                            </>
-                        )}
-                    </div>
                 </div>
 
                 {/* Main Workspace Transition Area */}
@@ -208,16 +238,18 @@ export default function ObservabilityPage() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.4, ease: "circOut" }}
-                                className="h-full overflow-hidden bg-card/40 border border-border rounded-2xl backdrop-blur-xl flex flex-col"
+                                className="h-[600px] rounded-[2.5rem] glass-premium p-1.5 border-white/50 dark:border-white/10 shadow-premium overflow-hidden transition-all duration-700"
                             >
-                                <div className="flex-1 overflow-hidden flex flex-col">
-                                    {activeAITab === "traces" && <TraceList />}
-                                    {activeAITab === "fleet" && <AgentFleetMap />}
-                                    {activeAITab === "connectors" && <ConnectorMonitoring />}
-                                    {activeAITab === "guardrails" && <SystemGuardrails />}
-                                    {activeAITab === "evals" && <EvaluationEngine />}
-                                    {activeAITab === "prompts" && <PromptOptimizer />}
-                                    {activeAITab === "cost" && <CostAccounting />}
+                                <div className="h-full overflow-hidden bg-card/20 rounded-[2.25rem] flex flex-col border border-white/20 dark:border-white/5">
+                                    <div className="flex-1 overflow-hidden flex flex-col">
+                                        {activeAITab === "traces" && <TraceList />}
+                                        {activeAITab === "fleet" && <AgentFleetMap />}
+                                        {activeAITab === "connectors" && <ConnectorMonitoring />}
+                                        {activeAITab === "guardrails" && <SystemGuardrails />}
+                                        {activeAITab === "evals" && <EvaluationEngine />}
+                                        {activeAITab === "prompts" && <PromptOptimizer />}
+                                        {activeAITab === "cost" && <CostAccounting />}
+                                    </div>
                                 </div>
                             </motion.div>
                         )}

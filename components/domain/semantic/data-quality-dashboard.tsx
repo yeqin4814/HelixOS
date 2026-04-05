@@ -27,10 +27,10 @@ interface Entity {
 
 const DIMENSION_CONFIG: Record<string, { icon: typeof ShieldCheck; color: string; bg: string }> = {
     COMPLETENESS: { icon: CheckCircle2, color: "text-blue-500", bg: "bg-blue-500/20" },
-    FRESHNESS: { icon: Clock, color: "text-emerald-500", bg: "bg-emerald-500/20" },
+    FRESHNESS: { icon: Clock, color: "text-success", bg: "bg-success/20" },
     VALIDITY: { icon: ShieldCheck, color: "text-purple-500", bg: "bg-purple-500/20" },
     UNIQUENESS: { icon: Activity, color: "text-cyan-500", bg: "bg-cyan-500/20" },
-    CONSISTENCY: { icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-500/20" },
+    CONSISTENCY: { icon: TrendingUp, color: "text-warning", bg: "bg-warning/20" },
     ACCURACY: { icon: CheckCircle2, color: "text-indigo-500", bg: "bg-indigo-500/20" },
 };
 
@@ -109,7 +109,7 @@ export function DataQualityDashboard() {
         return (
             <div className="h-full flex items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
-                    <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-10 h-10 border-4 border-success border-t-transparent rounded-full animate-spin"></div>
                     <p className="text-sm text-muted-foreground font-medium">Loading Data Quality Dashboard...</p>
                 </div>
             </div>
@@ -121,10 +121,10 @@ export function DataQualityDashboard() {
             {/* Summary Cards */}
             <div className="grid grid-cols-4 gap-4 mb-8">
                 {[
-                    { label: "Avg Quality Score", value: stats.avgScore, suffix: "/100", color: stats.avgScore >= 90 ? "text-emerald-500" : "text-amber-500" },
+                    { label: "Avg Quality Score", value: stats.avgScore, suffix: "/100", color: stats.avgScore >= 90 ? "text-success" : "text-warning" },
                     { label: "Total Rules", value: stats.total, suffix: "", color: "text-foreground" },
-                    { label: "Rules Passing", value: stats.passing, suffix: "", color: "text-emerald-500" },
-                    { label: "Rules Failing", value: stats.failing, suffix: "", color: stats.failing > 0 ? "text-red-500" : "text-emerald-500" },
+                    { label: "Rules Passing", value: stats.passing, suffix: "", color: "text-success" },
+                    { label: "Rules Failing", value: stats.failing, suffix: "", color: stats.failing > 0 ? "text-red-500" : "text-success" },
                 ].map((stat, i) => (
                     <motion.div
                         key={stat.label}
@@ -234,7 +234,7 @@ export function DataQualityDashboard() {
                                                     <span className="text-xs font-mono text-muted-foreground">≥ {rule.threshold}%</span>
                                                 </td>
                                                 <td className="px-4 py-3 text-center">
-                                                    <span className={`text-xs font-bold ${isPassing ? "text-emerald-500" : "text-red-500"
+                                                    <span className={`text-xs font-bold ${isPassing ? "text-success" : "text-red-500"
                                                         }`}>
                                                         {rule.currentScore !== undefined ? `${rule.currentScore}%` : "—"}
                                                     </span>
@@ -245,7 +245,7 @@ export function DataQualityDashboard() {
                                                             <AlertTriangle className="w-2.5 h-2.5" /> FAILING
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full bg-success/10 text-emerald-600 dark:text-emerald-400 border border-success/20">
                                                             <CheckCircle2 className="w-2.5 h-2.5" /> ACTIVE
                                                         </span>
                                                     )}

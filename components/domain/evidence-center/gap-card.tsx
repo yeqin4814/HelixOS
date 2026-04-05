@@ -16,7 +16,7 @@ export function GapCard({ gap, gapNumber, remediated }: GapCardProps) {
                     <div className={cn("px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border",
                         gap.severity === "High" 
                             ? "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20" 
-                            : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20")}>
+                            : "bg-warning/10 text-amber-600 dark:text-amber-400 border-warning/20")}>
                         {gap.severity} Severity
                     </div>
                     <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider">{gap.domain}</span>

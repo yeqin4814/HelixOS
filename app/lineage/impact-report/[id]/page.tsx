@@ -73,7 +73,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Critical Failures</div>
                     <div className="text-2xl font-black text-rose-600">{reportData.criticalImpacts}</div>
-                    <div className="mt-1 text-[10px] font-bold text-rose-500 uppercase tracking-tighter">Immediate Intervention Req.</div>
+                    <div className="mt-1 text-[10px] font-bold text-destructive uppercase tracking-tighter">Immediate Intervention Req.</div>
                 </div>
                 <div className={cn(
                     "rounded-2xl p-6 shadow-xl flex flex-col justify-between",
@@ -161,7 +161,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                                 </div>
                                 <div className="flex items-center gap-4 relative z-10">
                                     <div className="h-8 w-8 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] font-bold ring-4 ring-rose-50">3</div>
-                                    <span className="text-xs font-bold text-rose-500">Claims_Aggregator (BROKEN)</span>
+                                    <span className="text-xs font-bold text-destructive">Claims_Aggregator (BROKEN)</span>
                                 </div>
                                 <div className="flex items-center gap-4 relative z-10 opacity-50">
                                     <div className="h-8 w-8 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center text-[10px] font-bold">4</div>

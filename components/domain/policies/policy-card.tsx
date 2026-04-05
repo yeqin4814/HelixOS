@@ -14,7 +14,7 @@ interface PolicyCardProps {
 }
 
 const statusColors = {
-    "Automated": "bg-emerald-500",
+    "Automated": "bg-success",
     "Hybrid": "bg-yellow-500",
     "Manual": "bg-slate-400"
 }

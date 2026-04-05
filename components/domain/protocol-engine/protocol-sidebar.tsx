@@ -26,13 +26,13 @@ export default function ProtocolSidebar() {
   }
 
   return (
-    <div className="w-80 border-r border-border bg-white dark:bg-slate-950 flex flex-col h-full">
-      <div className="p-4 border-b border-border flex items-center justify-between bg-indigo-50/30 dark:bg-indigo-950/20">
-        <h2 className="text-sm font-bold flex items-center gap-2">
-          <BookOpen className="h-4 w-4 text-indigo-600" />
-          Protocols
+    <div className="w-80 border-r border-border bg-[#0D0E15] flex flex-col h-full shadow-2xl relative z-10">
+      <div className="p-5 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+        <h2 className="text-[10px] font-black flex items-center gap-2 uppercase tracking-[0.2em] text-muted-foreground/60">
+          <BookOpen className="h-4 w-4 text-primary" />
+          Master Protocols
         </h2>
-        <div className="flex gap-1">
+        <div className="flex gap-1.5">
           <div className="relative">
             <input
               type="file"
@@ -50,11 +50,11 @@ export default function ProtocolSidebar() {
               }}
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
             />
-            <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg hover:bg-indigo-100" aria-label="Upload Protocol">
-              <Upload className="h-4 w-4 text-indigo-600" />
+            <Button size="icon" variant="ghost" className="h-9 w-9 rounded-xl hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all" aria-label="Upload Protocol">
+              <Upload className="h-4 w-4" />
             </Button>
           </div>
-          <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg hover:bg-indigo-100" onClick={createNewProtocol} aria-label="New Protocol">
+          <Button size="icon" variant="ghost" className="h-9 w-9 rounded-xl hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all" onClick={createNewProtocol} aria-label="New Protocol">
             <Plus className="h-4 w-4" />
           </Button>
         </div>
@@ -63,8 +63,8 @@ export default function ProtocolSidebar() {
       <ScrollArea className="flex-1">
         <div className="p-2 space-y-2">
           {protocols.length === 0 ? (
-            <div className="px-4 py-8 text-center text-xs text-muted-foreground italic">
-              No protocols created yet.
+            <div className="px-6 py-12 text-center text-[10px] text-muted-foreground font-black uppercase tracking-widest leading-relaxed">
+              No Protocols Cataloged.<br/>Initialize "New Master" to Begin.
             </div>
           ) : (
             protocols.map((protocol) => (
@@ -72,23 +72,23 @@ export default function ProtocolSidebar() {
                 key={protocol.id}
                 onClick={() => setActiveProtocol(protocol)}
                 className={cn(
-                  "w-full flex flex-col gap-1 p-3 rounded-xl text-left transition-all group",
+                  "w-full flex flex-col gap-2 p-4 rounded-2xl text-left transition-all group relative overflow-hidden",
                   activeProtocol?.id === protocol.id
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
-                    : "hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-800"
+                    ? "bg-primary text-white shadow-premium shadow-primary/20 ring-1 ring-white/20"
+                    : "hover:bg-white/[0.03] text-slate-400 dark:text-slate-500 border border-transparent"
                 )}
               >
-                <div className="flex items-center justify-between w-full">
-                  <span className="text-xs font-bold truncate max-w-[150px]">{protocol.title}</span>
-                  <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between w-full relative z-10">
+                  <span className="text-[11px] font-black truncate max-w-[150px] uppercase tracking-tight">{protocol.title}</span>
+                  <div className="flex items-center gap-2">
                     {protocol.status === 'researching' && (
-                      <div className="h-2 w-2 rounded-full bg-blue-400 animate-pulse" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-primary-foreground animate-pulse" />
                     )}
                     <span className={cn(
-                      "text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-widest",
+                      "text-[9px] px-2 py-0.5 rounded-lg font-black uppercase tracking-widest",
                       activeProtocol?.id === protocol.id
                         ? "bg-white/20 text-white"
-                        : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+                        : "bg-primary/10 text-primary"
                     )}>
                       {protocol.status}
                     </span>
@@ -96,14 +96,14 @@ export default function ProtocolSidebar() {
                 </div>
                 
                 {activeProtocol?.id === protocol.id && protocol.tasks && protocol.tasks.length > 0 && (
-                  <div className="mt-2 space-y-1.5 p-2 rounded-lg bg-indigo-500/20 backdrop-blur-sm border border-white/10">
-                    <div className="text-[9px] font-bold text-indigo-100 uppercase tracking-tighter flex items-center gap-1">
-                      <BrainCircuit className="h-2.5 w-2.5" />
+                  <div className="mt-3 space-y-2 p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 relative z-10">
+                    <div className="text-[9px] font-black text-white/50 uppercase tracking-[0.2em] flex items-center gap-2">
+                      <BrainCircuit className="h-3 w-3 text-white" />
                       Refinement Tasks
                     </div>
                     {protocol.tasks.map(task => (
-                      <div key={task.id} className="flex items-center gap-2 text-[10px] text-white/90">
-                        <div className="h-1 w-1 rounded-full bg-indigo-300" />
+                      <div key={task.id} className="flex items-center gap-2 text-[10px] text-white font-medium">
+                        <div className="h-1 w-1 rounded-full bg-white/40" />
                         <span className="truncate">{task.title}</span>
                       </div>
                     ))}
@@ -122,36 +122,36 @@ export default function ProtocolSidebar() {
         </div>
       </ScrollArea>
 
-      <div className="p-4 border-t border-border mt-auto">
-        <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+      <div className="p-6 border-t border-white/5 bg-white/[0.01]">
+        <div className="p-4 rounded-[1.5rem] bg-white/[0.03] border border-white/5 space-y-4 shadow-inner">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[9px] font-black text-muted-foreground/60 uppercase tracking-[0.2em]">
               <LayoutDashboard className="h-3 w-3" />
-              Nexus Integration
+              Nexus Hub
             </div>
           </div>
           <Button 
             variant="outline" 
             size="sm" 
-            className="w-full justify-start gap-2 h-9 text-[11px] font-bold border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+            className="w-full justify-start gap-2 h-10 text-[11px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/10 rounded-xl"
             onClick={handleLaunchToNexus}
             disabled={!activeProtocol}
           >
-            <Rocket className="h-3.5 w-3.5" />
-            Launch to Evidence Center
+            <Rocket className="h-4 w-4" />
+            Launch Center
           </Button>
-          <div className="space-y-2 pt-1 border-t border-slate-200/50">
-            <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+          <div className="space-y-3 pt-3 border-t border-white/5">
+            <div className="flex items-center gap-2 text-[9px] font-black text-muted-foreground/60 uppercase tracking-[0.2em]">
               <Lock className="h-3 w-3" />
-              Decision Rights
+              Access Control
             </div>
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-slate-600 dark:text-slate-400">PICO Edit</span>
-              <span className="text-indigo-600 font-bold">Granted</span>
+            <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
+              <span className="text-muted-foreground/40">PICO Edit</span>
+              <span className="text-success shadow-[0_0_8px_rgba(16,185,129,0.2)]">Granted</span>
             </div>
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-slate-600 dark:text-slate-400">Lock Logic</span>
-              <span className="text-slate-400">Restricted</span>
+            <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
+              <span className="text-muted-foreground/40">Lock Logic</span>
+              <span className="text-warning">Restricted</span>
             </div>
           </div>
         </div>

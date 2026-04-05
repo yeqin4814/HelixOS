@@ -170,7 +170,7 @@ export default function NexusBenchmarkPage() {
                                             <div className="flex items-center gap-4">
                                                 <div className={cn(
                                                     "h-10 w-10 rounded-xl flex items-center justify-center",
-                                                    m.isSuccessful ? "bg-emerald-500/10 text-emerald-500" : "bg-rose-500/10 text-rose-500"
+                                                    m.isSuccessful ? "bg-emerald-500/10 text-success" : "bg-rose-500/10 text-destructive"
                                                 )}>
                                                     {m.isSuccessful ? <CheckCircle2 className="h-5 w-5" /> : <AlertCircle className="h-5 w-5" />}
                                                 </div>
@@ -184,7 +184,7 @@ export default function NexusBenchmarkPage() {
                                                     <div className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mb-1 leading-none">Latency</div>
                                                     <div className={cn(
                                                         "text-lg font-black font-mono tracking-tighter tabular-nums",
-                                                        m.provisionLatency > 1500 ? "text-rose-500" : m.provisionLatency > 800 ? "text-amber-500" : "text-emerald-500"
+                                                        m.provisionLatency > 1500 ? "text-destructive" : m.provisionLatency > 800 ? "text-warning" : "text-success"
                                                     )}>
                                                         {m.provisionLatency}ms
                                                     </div>
@@ -192,7 +192,7 @@ export default function NexusBenchmarkPage() {
                                                 <div className="text-right min-w-[60px]">
                                                     <Badge variant="outline" className={cn(
                                                         "text-[8px] font-black uppercase tracking-widest border-transparent bg-background/50",
-                                                        m.isSuccessful ? "text-emerald-500" : "text-rose-500"
+                                                        m.isSuccessful ? "text-success" : "text-destructive"
                                                     )}>
                                                         {m.isSuccessful ? "PASS" : "FAIL"}
                                                     </Badge>
@@ -268,9 +268,9 @@ export default function NexusBenchmarkPage() {
 
 function HUDCard({ title, value, icon: Icon, color, sub, children }: { title: string, value: string, icon: any, color: "emerald" | "amber" | "rose" | "indigo" | "violet", sub: string, children?: React.ReactNode }) {
     const colors = {
-        emerald: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
-        amber: "text-amber-500 bg-amber-500/10 border-amber-500/20",
-        rose: "text-rose-500 bg-rose-500/10 border-rose-500/20",
+        emerald: "text-success bg-emerald-500/10 border-emerald-500/20",
+        amber: "text-warning bg-amber-500/10 border-amber-500/20",
+        rose: "text-destructive bg-rose-500/10 border-rose-500/20",
         indigo: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
         violet: "text-violet-500 bg-violet-500/10 border-violet-500/20",
     }

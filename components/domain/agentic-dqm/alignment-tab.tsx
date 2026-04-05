@@ -550,7 +550,7 @@ export const AlignmentTab = ({
                                                 aria-label="Run Pre-flight Validation"
                                                 className="flex-1 h-14 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-bold uppercase tracking-widest text-[10px]"
                                             >
-                                                {isValidating ? <Activity className="h-4 w-4 mr-2 animate-spin" /> : <ShieldCheck className="h-4 w-4 mr-2 text-emerald-500" />}
+                                                {isValidating ? <Activity className="h-4 w-4 mr-2 animate-spin" /> : <ShieldCheck className="h-4 w-4 mr-2 text-success" />}
                                                 Run Pre-flight
                                             </Button>
                                         </div>
@@ -601,7 +601,7 @@ export const AlignmentTab = ({
                                     </div>
                                     <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
                                         <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
-                                            <Zap className="h-3 w-3 text-amber-500" aria-hidden="true" /> Detected Domains
+                                            <Zap className="h-3 w-3 text-warning" aria-hidden="true" /> Detected Domains
                                         </div>
                                         <div className="text-4xl font-bold font-mono text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">5</div>
                                     </div>
@@ -686,8 +686,8 @@ export const AlignmentTab = ({
                                                         </div>
                                                         <div className="flex items-center gap-4">
                                                             {isMapped && (
-                                                                <div className="flex items-center gap-2 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10">
-                                                                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                                                                <div className="flex items-center gap-2 bg-success/5 px-3 py-1 rounded-full border border-success/10">
+                                                                    <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" aria-hidden="true" />
                                                                     <span className="text-xs font-bold text-emerald-600 uppercase">Synchronized</span>
                                                                 </div>
                                                             )}
@@ -972,7 +972,7 @@ export const AlignmentTab = ({
                                 <div className="grid grid-cols-1 gap-12 max-w-5xl mx-auto">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-4">
-                                            <div className="h-1.5 w-1.5 rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)] animate-pulse" />
+                                            <div className="h-1.5 w-1.5 rounded-full bg-warning shadow-[0_0_10px_rgba(245,158,11,0.5)] animate-pulse" />
                                             <h2 className="text-xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Mapping Suggestions & Exceptions</h2>
                                             <Badge variant="outline" className="ml-2 text-[10px] font-black uppercase bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800 rounded-xl px-4 py-1 text-amber-600">6 Critical</Badge>
                                         </div>
@@ -993,7 +993,7 @@ export const AlignmentTab = ({
                                                 <Card className={cn(
                                                     "border-[2.5px] transition-all duration-700 rounded-[45px] overflow-hidden",
                                                     m.hitl_approved 
-                                                        ? "border-emerald-500/30 bg-white dark:bg-slate-900 shadow-2xl shadow-emerald-500/10" 
+                                                        ? "border-success/30 bg-white dark:bg-slate-900 shadow-2xl shadow-emerald-500/10" 
                                                         : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl shadow-slate-200/40 dark:shadow-none"
                                                 )}>
                                                     <CardHeader className="p-8 pb-4">
@@ -1095,7 +1095,7 @@ export const AlignmentTab = ({
                                                                 className={cn(
                                                                     "flex-1 font-black uppercase tracking-[0.1em] text-[11px] h-16 transition-all duration-300 rounded-[30px] shadow-2xl border-none",
                                                                     m.hitl_approved 
-                                                                        ? "bg-emerald-500 text-white shadow-emerald-500/20 hover:bg-emerald-600" 
+                                                                        ? "bg-success text-white shadow-emerald-500/20 hover:bg-emerald-600" 
                                                                         : "bg-slate-950 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-slate-900/10"
                                                                 )}
                                                                 disabled={isApproving[id] || (m.hitl_approved && !m.from_reinforcement)}
@@ -1111,7 +1111,7 @@ export const AlignmentTab = ({
                                                                 <motion.div 
                                                                     initial={{ opacity: 0, height: 0 }}
                                                                     animate={{ opacity: 1, height: 'auto' }}
-                                                                    className="mt-6 flex items-center justify-between text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 p-5 rounded-3xl border border-emerald-500/10 overflow-hidden"
+                                                                    className="mt-6 flex items-center justify-between text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-success/5 p-5 rounded-3xl border border-success/10 overflow-hidden"
                                                                 >
                                                                     <div className="flex items-center gap-3">
                                                                         <ShieldCheck className="h-5 w-5" />
@@ -1251,7 +1251,7 @@ const DetectedContextCard = ({ title, active, onClick }: DetectedContextCardProp
                             active ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400"
                         )}>
                             {active ? (
-                                <><Sparkles className="h-3 w-3 mr-1 text-emerald-500" /> Active Context</>
+                                <><Sparkles className="h-3 w-3 mr-1 text-success" /> Active Context</>
                             ) : (
                                 <><Layers className="h-3 w-3 mr-1" /> Staged Source</>
                             )}

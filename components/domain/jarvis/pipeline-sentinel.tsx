@@ -88,12 +88,12 @@ export function ComplianceSentinel() {
                     </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/5 border border-emerald-200 dark:border-emerald-500/20 flex items-center justify-between transition-colors duration-700">
+                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-success/5 border border-emerald-200 dark:border-success/20 flex items-center justify-between transition-colors duration-700">
                     <div className="flex items-center gap-3">
-                        <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
+                        <div className="h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
                         <span className="text-[10px] font-bold text-slate-900 dark:text-slate-200 uppercase tracking-widest">GDPR Audit</span>
                     </div>
-                    <span className="text-[9px] font-black text-emerald-600 dark:text-emerald-500 uppercase tracking-widest">Compliant</span>
+                    <span className="text-[9px] font-black text-emerald-600 dark:text-success uppercase tracking-widest">Compliant</span>
                 </div>
             </div>
         </div>

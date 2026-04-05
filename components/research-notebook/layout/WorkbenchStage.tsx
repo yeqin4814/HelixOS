@@ -58,7 +58,7 @@ export function WorkbenchStage({
                   {activeNotebook.findings?.length || 0} EVIDENCE NODES
                 </Badge>
               </div>
-              <p className="text-muted-foreground text-sm max-w-3xl leading-relaxed italic border-l-2 border-primary/20 pl-6 py-2">
+              <p className="text-muted-foreground text-sm max-w-3xl leading-relaxed border-l-2 border-primary/20 pl-6 py-2">
                 {activeNotebook.description || "Synthesizing multi-source evidence into a cohesive clinical strategy. Optimized for high-density analysis and therapeutic discovery."}
               </p>
             </div>

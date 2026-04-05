@@ -162,7 +162,7 @@ export function ResearchNotebookView({ notebookId, className, hideHeader = false
                                                             </div>
                                                             <div>
                                                                 <div className="flex items-center gap-3">
-                                                                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                                                    <div className="h-1.5 w-1.5 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                                                                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary/80">Mission Trace</h4>
                                                                     <span className="text-[9px] font-mono text-slate-700 bg-black/20 px-2 py-0.5 rounded border border-white/5">ID: {mission.id.substring(0, 8)}</span>
                                                                 </div>
@@ -232,8 +232,8 @@ export function ResearchNotebookView({ notebookId, className, hideHeader = false
                                                                             <div className={cn(
                                                                                 "h-16 w-16 rounded-2xl flex items-center justify-center shrink-0 border border-white/5",
                                                                                 finding.type === 'evidence' ? "bg-indigo-500/10 text-indigo-400" : 
-                                                                                finding.type === 'trials' ? "bg-emerald-500/10 text-emerald-400" :
-                                                                                "bg-amber-500/10 text-amber-400"
+                                                                                finding.type === 'trials' ? "bg-success/10 text-emerald-400" :
+                                                                                "bg-warning/10 text-amber-400"
                                                                             )}>
                                                                                 {finding.type === 'evidence' ? <BookOpen className="h-7 w-7" /> : 
                                                                                  finding.type === 'trials' ? <Activity className="h-7 w-7" /> :

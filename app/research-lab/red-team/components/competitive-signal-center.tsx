@@ -127,7 +127,7 @@ export function CompetitiveSignalCenter() {
                                 </div>
                                 <div className={cn(
                                     "flex flex-col items-center justify-center p-2 rounded-xl border tabular-nums",
-                                    signal.impact === 'High' ? "bg-rose-500/10 border-rose-500/20 text-rose-500" : "bg-amber-500/10 border-amber-500/20 text-amber-500"
+                                    signal.impact === 'High' ? "bg-rose-500/10 border-rose-500/20 text-destructive" : "bg-amber-500/10 border-amber-500/20 text-warning"
                                 )}>
                                     <span className="text-[8px] font-black uppercase tracking-widest">Impact</span>
                                     <span className="text-xs font-black">{signal.impact}</span>
@@ -170,7 +170,7 @@ export function CompetitiveSignalCenter() {
          <Card className="bg-zinc-900/50 border-zinc-800 p-4 flex flex-col items-center justify-center space-y-2">
             <Fingerprint className="w-5 h-5 text-zinc-600" />
             <div className="text-[8px] uppercase tracking-widest text-zinc-500 font-black">Auth Verified</div>
-            <div className="text-xs font-mono text-emerald-500/50">IDENTITY: RAD-TEAM-01</div>
+            <div className="text-xs font-mono text-success/50">IDENTITY: RAD-TEAM-01</div>
          </Card>
       </div>
     </div>

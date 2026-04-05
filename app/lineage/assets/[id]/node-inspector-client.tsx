@@ -155,7 +155,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
 
                     <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
                         <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 flex items-center gap-2">
-                            <AlertTriangle className="h-4 w-4 text-rose-500" />
+                            <AlertTriangle className="h-4 w-4 text-destructive" />
                             Recent Incidents
                         </h3>
                         <div className="space-y-3">

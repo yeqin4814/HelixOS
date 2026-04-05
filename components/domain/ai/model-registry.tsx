@@ -129,7 +129,7 @@ export function ModelRegistry() {
                             <Sparkles className="h-4 w-4" /> Concierge Support
                         </button>
                     )}
-                    <button className="h-10 px-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-500/10 transition-all flex items-center gap-2 font-black">
+                    <button className="h-10 px-4 rounded-xl border border-success/20 bg-success/5 text-emerald-600 text-[10px] font-bold uppercase tracking-widest hover:bg-success/10 transition-all flex items-center gap-2 font-black">
                         <Plus className="h-4 w-4" /> Register Model
                     </button>
                     <button className="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2">
@@ -218,7 +218,7 @@ export function ModelRegistry() {
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-1">
                                 <span className="text-[10px] text-muted-foreground font-bold uppercase">Today's Traffic</span>
-                                <p className="text-2xl font-bold font-heading">1.2M <span className="text-xs text-emerald-500">+12%</span></p>
+                                <p className="text-2xl font-bold font-heading">1.2M <span className="text-xs text-success">+12%</span></p>
                             </div>
                             <div className="space-y-1">
                                 <span className="text-[10px] text-muted-foreground font-bold uppercase">Avg. Latency</span>
@@ -280,7 +280,7 @@ export function ModelRegistry() {
                             </div>
 
                             <div className="mt-8 pt-8 border-t border-border flex items-center justify-between">
-                                <div className="flex items-center gap-2 text-emerald-500 text-xs font-bold">
+                                <div className="flex items-center gap-2 text-success text-xs font-bold">
                                     <TrendingUp className="h-4 w-4" />
                                     <span>Optimal for: Reasoning-Dense Tasks</span>
                                 </div>
@@ -313,15 +313,15 @@ export function ModelRegistry() {
                         <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
                             <div className="flex items-center justify-between">
                                 <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
-                                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                                <ShieldCheck className="h-4 w-4 text-success" />
                             </div>
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] text-muted-foreground font-medium">Clinical Safety</span>
-                                    <span className="text-[11px] font-bold text-emerald-500">{selectedModel.guardrails.clinicalSafety}%</span>
+                                    <span className="text-[11px] font-bold text-success">{selectedModel.guardrails.clinicalSafety}%</span>
                                 </div>
                                 <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${selectedModel.guardrails.clinicalSafety}%` }} />
+                                    <div className="h-full bg-success rounded-full" style={{ width: `${selectedModel.guardrails.clinicalSafety}%` }} />
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] text-muted-foreground font-medium">Bias Mitigation</span>
@@ -341,7 +341,7 @@ export function ModelRegistry() {
                             <div className="space-y-2">
                                 <div className="flex items-center gap-2">
                                     <span className="text-[10px] text-muted-foreground font-medium">Privacy:</span>
-                                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 text-[9px] font-bold uppercase border border-emerald-500/20">{selectedModel.guardrails.privacy}</span>
+                                    <span className="px-2 py-0.5 rounded bg-success/10 text-success text-[9px] font-bold uppercase border border-success/20">{selectedModel.guardrails.privacy}</span>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5 pt-1">
                                     {selectedModel.guardrails.compliance.map(cert => (

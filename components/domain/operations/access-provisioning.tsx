@@ -8,8 +8,8 @@ export function AccessProvisioning() {
         <div className="h-full flex flex-col pt-4">
             <div className="mb-6 px-4">
                 <h2 className="text-xl font-black font-heading tracking-tight flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-                        <Key className="h-6 w-6 text-amber-500" />
+                    <div className="p-2 rounded-xl bg-warning/10 border border-warning/20 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
+                        <Key className="h-6 w-6 text-warning" />
                     </div>
                     <span className="uppercase tracking-wider">Access Provisioning</span>
                 </h2>
@@ -48,7 +48,7 @@ function AccessRequestCard({ user, role, asset, reason, duration, riskLevel }: a
         <div className={cn(
             "flex flex-col rounded-2xl border backdrop-blur-md shadow-premium transition-all duration-300 p-6 group",
             isHighRisk 
-                ? 'bg-amber-500/5 border-amber-500/20 hover:bg-amber-500/10' 
+                ? 'bg-warning/5 border-warning/20 hover:bg-warning/10' 
                 : 'bg-card/40 border-border/50 hover:border-primary/30 hover:bg-card/60'
         )}>
             <div className="flex items-start justify-between mb-6">
@@ -57,7 +57,7 @@ function AccessRequestCard({ user, role, asset, reason, duration, riskLevel }: a
                     <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest">{role}</p>
                 </div>
                 {isHighRisk ? (
-                    <div className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[9px] font-black uppercase tracking-widest border border-amber-500/30 animate-pulse">High Risk</div>
+                    <div className="px-3 py-1 rounded-full bg-warning/10 text-amber-600 dark:text-amber-400 text-[9px] font-black uppercase tracking-widest border border-warning/30 animate-pulse">High Risk</div>
                 ) : (
                     <div className="px-3 py-1 rounded-full bg-muted text-muted-foreground/60 text-[9px] font-black uppercase tracking-widest border border-border/50">Low Risk</div>
                 )}
@@ -66,7 +66,7 @@ function AccessRequestCard({ user, role, asset, reason, duration, riskLevel }: a
             <div className="mb-6 bg-background/20 rounded-xl p-4 border border-border/30">
                 <div className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest mb-2">Requested Asset</div>
                 <div className="flex items-center gap-2 text-sm font-bold text-foreground/90 uppercase tracking-tight">
-                    <ShieldCheck className={cn("h-4 w-4", isHighRisk ? 'text-amber-500' : 'text-primary/40')} />
+                    <ShieldCheck className={cn("h-4 w-4", isHighRisk ? 'text-warning' : 'text-primary/40')} />
                     {asset}
                 </div>
             </div>

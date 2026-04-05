@@ -1,0 +1,35 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-blackwell
+    restart: always
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - CUDA_VISIBLE_DEVICES=0
+      - OLLAMA_NUM_PARALLEL=4
+      - OLLAMA_MAX_LOADED_MODELS=2
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_HOST=0.0.0.0:11434
+    ports:
+      - "11434:11434"
+    volumes:
+      - /home/qin/.ollama:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-clinivisa
+    network_mode: host
+    restart: always
+    user: "1000:1000"
+    volumes:
+      - /home/qin/.cloudflared:/home/qin/.cloudflared
+    command: tunnel run --token eyJhIjoiZjdjOTFkNDYyM2I5YjdlNjJmZDA0MWJlMGRjZTRiMzkiLCJ0IjoiNTg5YzZhYjQtMGY4Ny00ODY2LWE3MDctZmUwMTJmYTFhYzNkIiwicyI6Ill6TXpOV1U0TkRJdFlUaGpPUzAwWVRoakxUZzJZMll0WW1OaU1ERmhZbU13TWpobFpHVmhOV1k1TXpBdE1UZ3lNQzAwTVdZeExXRXpabVV0WWpRMU5HSmtNak14TmpnMyJ9
+    depends_on:
+      - ollama

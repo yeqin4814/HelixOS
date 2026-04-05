@@ -189,8 +189,8 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                 <FlaskConical className="h-40 w-40 -mr-12 -mt-12" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                                    <FlaskConical className="h-7 w-7 text-emerald-500" />
+                                <div className="h-14 w-14 rounded-2xl bg-success/10 flex items-center justify-center border border-success/20">
+                                    <FlaskConical className="h-7 w-7 text-success" />
                                 </div>
                                 <div className="space-y-3">
                                     <h3 className="text-2xl font-bold tracking-tight">Medical Evidence Center</h3>
@@ -200,7 +200,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                     </p>
                                 </div>
                             </div>
-                            <div className="pt-8 flex items-center text-emerald-500 font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowAccessRequest(true)}>
+                            <div className="pt-8 flex items-center text-success font-medium group-hover:gap-2 transition-all cursor-pointer" onClick={() => setShowAccessRequest(true)}>
                                 Audit Platform <ArrowRight className="ml-2 h-4 w-4" />
                             </div>
                         </motion.div>

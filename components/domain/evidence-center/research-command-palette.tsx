@@ -109,7 +109,7 @@ export function ResearchCommandPalette() {
                         <CommandShortcut>⌘I</CommandShortcut>
                     </CommandItem>
                     <CommandItem className="flex items-center gap-3 p-3">
-                        <FileText className="h-4 w-4 text-emerald-500" />
+                        <FileText className="h-4 w-4 text-success" />
                         <span className="font-medium">Draft CSR Section</span>
                     </CommandItem>
                 </CommandGroup>
@@ -123,7 +123,7 @@ export function ResearchCommandPalette() {
                                 <span className="font-medium">Synthetic MM Registry v2</span>
                             </CommandItem>
                             <CommandItem className="flex items-center gap-3 p-3">
-                                <Target className="h-4 w-4 text-amber-500" />
+                                <Target className="h-4 w-4 text-warning" />
                                 <span className="font-medium">GLP-1 Weight Loss Study</span>
                             </CommandItem>
                             <CommandItem className="flex items-center gap-3 p-3">

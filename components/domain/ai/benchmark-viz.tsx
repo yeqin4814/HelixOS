@@ -14,8 +14,8 @@ interface BenchmarkVizProps {
 export function BenchmarkViz({ scores }: BenchmarkVizProps) {
     const bars = [
         { label: 'Reasoning', value: scores.reasoning, color: 'bg-indigo-500' },
-        { label: 'Extraction', value: scores.extraction, color: 'bg-emerald-500' },
-        { label: 'Speed', value: scores.speed, color: 'bg-amber-500' }
+        { label: 'Extraction', value: scores.extraction, color: 'bg-success' },
+        { label: 'Speed', value: scores.speed, color: 'bg-warning' }
     ];
 
     return (

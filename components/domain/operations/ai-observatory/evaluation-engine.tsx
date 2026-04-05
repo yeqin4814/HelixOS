@@ -27,7 +27,7 @@ export function EvaluationEngine() {
         <div className="p-8 h-full overflow-y-auto no-scrollbar bg-transparent">
             <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-4">
-                    <div className="p-2.5 bg-emerald-500/10 text-emerald-500 rounded-xl border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                    <div className="p-2.5 bg-success/10 text-success rounded-xl border border-success/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                         <ShieldCheck className="h-6 w-6" />
                     </div>
                     <div>
@@ -55,12 +55,12 @@ export function EvaluationEngine() {
                             <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">{metric.name}</span>
                             <div className={cn(
                                 "h-2 w-2 rounded-full shadow-[0_0_8px_currentColor]",
-                                metric.status === "EXCELLENT" || metric.status === "LOW" ? "bg-emerald-500 text-emerald-500" : "bg-amber-500 text-amber-500"
+                                metric.status === "EXCELLENT" || metric.status === "LOW" ? "bg-success text-success" : "bg-warning text-warning"
                             )} />
                         </div>
                         <div className="flex items-baseline gap-2.5">
                             <div className="text-4xl font-black text-foreground font-mono tracking-tighter">{(metric.score * 100).toFixed(0)}%</div>
-                            <div className="text-[10px] font-black text-emerald-500 flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                            <div className="text-[10px] font-black text-success flex items-center gap-1 bg-success/10 px-2 py-0.5 rounded-md border border-success/20">
                                 <TrendingUp className="h-3 w-3" />
                                 {metric.trend}
                             </div>
@@ -96,11 +96,11 @@ export function EvaluationEngine() {
                                 </p>
                                 <div className="flex items-center gap-8">
                                     <div className="flex items-center gap-2.5">
-                                        <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                        <div className="h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                                         <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono">Faithfulness: 0.99</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
-                                        <div className="h-2 w-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+                                        <div className="h-2 w-2 rounded-full bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
                                         <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono">Hallucination: 0.04</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
@@ -110,7 +110,7 @@ export function EvaluationEngine() {
                                 </div>
                             </div>
                             <div className="flex flex-col gap-3">
-                                <Button variant="outline" size="sm" className="bg-emerald-500/10 text-emerald-500 rounded-xl text-[10px] font-black border-emerald-500/20 hover:bg-emerald-500/20 h-9 px-6 uppercase tracking-widest">APPROVE</Button>
+                                <Button variant="outline" size="sm" className="bg-success/10 text-success rounded-xl text-[10px] font-black border-success/20 hover:bg-success/20 h-9 px-6 uppercase tracking-widest">APPROVE</Button>
                                 <Button variant="outline" size="sm" className="bg-rose-500/10 text-rose-500 rounded-xl text-[10px] font-black border-rose-500/20 hover:bg-rose-500/20 h-9 px-6 uppercase tracking-widest">FLAG</Button>
                             </div>
                         </div>

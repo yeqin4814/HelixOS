@@ -213,7 +213,7 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
                     data-testid="graph-indicator"
                     className="bg-white/90 backdrop-blur px-3 py-1.5 rounded-xl border border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest shadow-sm flex items-center gap-2.5"
                 >
-                    <div className={cn("h-2 w-2 rounded-full transition-colors duration-500 shadow-sm", focusedAssetId ? "bg-indigo-500 animate-pulse" : "bg-emerald-500")} />
+                    <div className={cn("h-2 w-2 rounded-full transition-colors duration-500 shadow-sm", focusedAssetId ? "bg-indigo-500 animate-pulse" : "bg-success")} />
                     Graph: <span className="text-slate-900">{focusedAssetId || 'global'}</span>
                 </div>
 
@@ -269,14 +269,14 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                        <User className="h-4 w-4 text-emerald-500 mt-0.5" />
+                                        <User className="h-4 w-4 text-success mt-0.5" />
                                         <div>
                                             <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">Owner</p>
                                             <p className="text-xs font-bold text-slate-900 leading-none">{activeGraph.metadata[selectedNode.id]?.owner}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                        <Calendar className="h-4 w-4 text-amber-500 mt-0.5" />
+                                        <Calendar className="h-4 w-4 text-warning mt-0.5" />
                                         <div>
                                             <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">Last Run</p>
                                             <p className="text-xs font-bold text-slate-900 leading-none tabular-nums">{activeGraph.metadata[selectedNode.id]?.lastRun}</p>

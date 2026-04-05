@@ -24,10 +24,10 @@ export function WorkflowSteps({ steps }: { steps: any[] }) {
                 <div key={step.id} className="relative group/step">
                     <div className={cn(
                         "absolute -left-[21px] top-1.5 h-4 w-4 rounded-full border-2 bg-background flex items-center justify-center transition-all",
-                        step.status === 'completed' ? "border-emerald-500 scale-110 shadow-sm" : 
+                        step.status === 'completed' ? "border-success scale-110 shadow-sm" : 
                         step.status === 'in-progress' ? "border-primary animate-pulse" : "border-muted"
                     )}>
-                        {step.status === 'completed' && <div className="h-1.5 w-1.5 bg-emerald-500 rounded-full" />}
+                        {step.status === 'completed' && <div className="h-1.5 w-1.5 bg-success rounded-full" />}
                     </div>
                     <div className="space-y-0.5">
                         <span className={cn(

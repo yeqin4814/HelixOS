@@ -13,18 +13,18 @@ export function BrokerageDrill({ data }: { data?: any }) {
       
       {/* Brokerage Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-2xl bg-warning/5 border border-warning/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-600/60">Asset Liquidity</span>
           <span className="text-2xl font-black text-amber-600">84%</span>
-          <div className="flex items-center gap-1 text-[10px] text-amber-500 font-bold">
+          <div className="flex items-center gap-1 text-[10px] text-warning font-bold">
             <BarChart3 className="h-3 w-3" />
             Active fulfillment high
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Negotiation Velocity</span>
           <span className="text-2xl font-black text-emerald-600">1.2h</span>
-          <div className="flex items-center gap-1 text-[10px] text-emerald-500 font-bold">
+          <div className="flex items-center gap-1 text-[10px] text-success font-bold">
             <Handshake className="h-3 w-3" />
             -15% avg latency
           </div>
@@ -46,7 +46,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
                 <ShoppingCart className="h-3.5 w-3.5 text-muted-foreground/60" />
                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Pending Data Fulfillment</span>
             </div>
-            <span className="text-[9px] font-bold text-amber-500 uppercase tracking-widest">4 Active requests</span>
+            <span className="text-[9px] font-bold text-warning uppercase tracking-widest">4 Active requests</span>
         </div>
         
         <div className="divide-y divide-border/50">
@@ -64,7 +64,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
                 <div className="flex flex-col items-end">
                     <span className={cn(
                         "text-[8px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded",
-                        item.status === 'negotiating' ? "text-amber-500 bg-amber-500/10" :
+                        item.status === 'negotiating' ? "text-warning bg-warning/10" :
                         item.status === 'provisioning' ? "text-blue-500 bg-blue-500/10" :
                         "text-slate-500 bg-slate-500/10"
                     )}>
@@ -75,7 +75,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
                     </span>
                 </div>
                 <button className="h-8 w-8 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-all opacity-0 group-hover:opacity-100">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                 </button>
               </div>
             </div>
@@ -87,7 +87,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
         <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 px-1">Top Recommended Assets</h4>
         <div className="grid grid-cols-2 gap-2">
             {["Market Scan Pro", "EHR Direct Hub"].map((asset) => (
-                <div key={asset} className="p-3 rounded-xl border border-border bg-card flex items-center justify-between hover:border-amber-500/30 transition-all cursor-pointer group">
+                <div key={asset} className="p-3 rounded-xl border border-border bg-card flex items-center justify-between hover:border-warning/30 transition-all cursor-pointer group">
                     <span className="text-[11px] font-bold text-muted-foreground group-hover:text-foreground">{asset}</span>
                     <Search className="h-3 w-3 text-muted-foreground/30" />
                 </div>

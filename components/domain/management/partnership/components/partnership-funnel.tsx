@@ -105,10 +105,10 @@ export function PartnershipFunnel({
                                                         <div>
                                                             <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                                                                 <span>Partnership Readiness</span>
-                                                                <span className="text-emerald-500">{v.partnershipReadiness}%</span>
+                                                                <span className="text-success">{v.partnershipReadiness}%</span>
                                                             </div>
                                                             <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                                                                <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${v.partnershipReadiness}%` }} />
+                                                                <div className="h-full bg-success rounded-full" style={{ width: `${v.partnershipReadiness}%` }} />
                                                             </div>
                                                         </div>
                                                     </div>

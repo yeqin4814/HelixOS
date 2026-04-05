@@ -36,6 +36,6 @@ export const COMPETITORS = [
 export const QUICK_STATS = [
     { label: "Active Competitors", value: "32", detail: "+4 this month", icon: Users, color: "text-blue-500" },
     { label: "Market TAM", value: "$4.2B", detail: "8.2% CAGR", icon: Globe, color: "text-indigo-500" },
-    { label: "Efficacy Gap", value: "+12%", detail: "Vs Industry Standard", icon: Target, color: "text-emerald-500" },
+    { label: "Efficacy Gap", value: "+12%", detail: "Vs Industry Standard", icon: Target, color: "text-success" },
     { label: "Strategy Fragility", value: "Low", detail: "Resilient Positioning", icon: ShieldCheck, color: "text-orange-500" }
 ]

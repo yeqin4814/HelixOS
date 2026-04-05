@@ -128,9 +128,9 @@ export default function HomePage() {
                         {/* Quick Access Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             {[
-                                { label: "Active Jobs", value: "12", icon: Zap, color: "text-amber-500 bg-amber-500/10" },
+                                { label: "Active Jobs", value: "12", icon: Zap, color: "text-warning bg-amber-500/10" },
                                 { label: "Datasets", value: "156", icon: Database, color: "text-sky-500 bg-sky-500/10" },
-                                { label: "Pending ACLs", value: "3", icon: ShieldCheck, color: "text-emerald-500 bg-emerald-500/10" },
+                                { label: "Pending ACLs", value: "3", icon: ShieldCheck, color: "text-success bg-emerald-500/10" },
                                 { label: "ROI Saved", value: "$4.2M", icon: BarChart3, color: "text-indigo-500 bg-indigo-500/10" },
                             ].map((stat, i) => (
                                 <motion.div key={i} variants={item} className="p-4 rounded-xl glass border border-border/50 hover:shadow-xl hover:shadow-primary/5 transition-all">
@@ -191,7 +191,7 @@ export default function HomePage() {
                                 <div className="space-y-2">
                                     <div className="flex justify-between text-xs font-bold px-1">
                                         <span>Project Audits</span>
-                                        <span className="text-emerald-500">Safe</span>
+                                        <span className="text-success">Safe</span>
                                     </div>
                                     <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 flex items-center gap-3">
                                         <div className="h-8 w-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
@@ -232,7 +232,7 @@ export default function HomePage() {
                         <div className="grid gap-2">
                             {[
                                 { title: "Quality Leap 2026", sub: "Focus: Data Accuracy, Standards", color: "text-[#006A9E] bg-[#006A9E]/5" },
-                                { title: "Privacy First", sub: "Focus: Compliance, GDPR, SOC2", color: "text-emerald-500 bg-emerald-500/5" },
+                                { title: "Privacy First", sub: "Focus: Compliance, GDPR, SOC2", color: "text-success bg-emerald-500/5" },
                                 { title: "Interoperability Sprint", sub: "Focus: System & Cloud Integration", color: "text-indigo-500 bg-indigo-500/5" },
                             ].map((init, i) => (
                                 <div key={i} className="flex items-center gap-3 p-3 rounded-lg glass border border-border/50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
@@ -266,7 +266,7 @@ export default function HomePage() {
                                 name="Patient Journey Platform"
                                 icon={Activity}
                                 description="Real-time therapy line tracking"
-                                color="text-emerald-500"
+                                color="text-success"
                             />
                             <ToolCard
                                 name="Executive Dashboards"
@@ -308,7 +308,7 @@ function ProjectCard({ title, type, description, icon: Icon, active, completed, 
             <div>
                 <div className="flex items-center gap-2">
                     <h3 className="text-sm font-bold text-foreground group-hover:text-[#006A9E] transition-colors">{title}</h3>
-                    {completed && <CheckCircle2 className="h-3 w-3 text-emerald-500" />}
+                    {completed && <CheckCircle2 className="h-3 w-3 text-success" />}
                     {active && <div className="h-1.5 w-1.5 rounded-full bg-[#006A9E] animate-pulse" />}
                 </div>
                 <p className="text-[10px] text-muted-foreground/80 font-bold uppercase tracking-wider mt-0.5">{type}</p>

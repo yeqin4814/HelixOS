@@ -87,7 +87,7 @@ export function SourceSelector({ allSources, selectedIds, onToggle }: SourceSele
                                     </p>
                                 </div>
                                 {source.rank <= 3 && (
-                                    <Badge variant="outline" className="text-[9px] h-5 px-1.5 bg-amber-500/10 text-amber-600 border-amber-500/20 font-mono">
+                                    <Badge variant="outline" className="text-[9px] h-5 px-1.5 bg-warning/10 text-amber-600 border-warning/20 font-mono">
                                         #{source.rank}
                                     </Badge>
                                 )}

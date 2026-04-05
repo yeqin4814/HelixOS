@@ -347,7 +347,7 @@ export default function SnowflakeConnectorPage() {
                                     <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-4 w-full max-w-md">
                                         <div className={cn("h-20 w-20 rounded-full flex items-center justify-center", testResult.success ? "bg-emerald-50" : "bg-red-50")}>
                                             {testResult.success
-                                                ? <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+                                                ? <CheckCircle2 className="h-10 w-10 text-success" />
                                                 : <XCircle className="h-10 w-10 text-red-500" />
                                             }
                                         </div>
@@ -606,7 +606,7 @@ function TreeNode({
                     node.type === 'database' ? 'text-blue-500' :
                         node.type === 'schema' ? 'text-indigo-500' :
                             node.type === 'view' ? 'text-purple-500' :
-                                'text-emerald-500'
+                                'text-success'
                 )} />
                 <span className="font-semibold text-slate-700">{node.name}</span>
                 {node.type === 'table' && node.rows != null && (
@@ -637,7 +637,7 @@ function TreeNode({
                     <Columns3 className="h-3 w-3 text-slate-300 flex-shrink-0" />
                     <span className="font-mono text-slate-600">{col.name}</span>
                     <span className="ml-auto text-[10px] text-slate-400 font-mono">{col.type}</span>
-                    {col.nullable && <span className="text-[9px] text-amber-500 font-bold">NULLABLE</span>}
+                    {col.nullable && <span className="text-[9px] text-warning font-bold">NULLABLE</span>}
                 </div>
             ))}
         </div>

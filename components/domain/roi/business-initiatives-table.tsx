@@ -97,7 +97,7 @@ export function BusinessInitiativesTable() {
                                     <Badge variant="outline" className="border-blue-500/30 text-blue-600 bg-blue-500/10">Active</Badge>
                                 )}
                                 {initiative.status === "Completed" && (
-                                    <Badge variant="outline" className="border-emerald-500/30 text-emerald-600 bg-emerald-500/10">Completed</Badge>
+                                    <Badge variant="outline" className="border-success/30 text-emerald-600 bg-success/10">Completed</Badge>
                                 )}
                                 {initiative.status === "At Risk" && (
                                     <Badge variant="outline" className="border-rose-500/30 text-rose-600 bg-rose-500/10">At Risk</Badge>

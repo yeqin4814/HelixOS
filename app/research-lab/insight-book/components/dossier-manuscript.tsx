@@ -15,60 +15,60 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
     if (!activeProgram) return null
 
     return (
-        <Card className="bg-gradient-to-b from-zinc-900/50 to-black border-zinc-800 backdrop-blur-3xl overflow-hidden min-h-[900px] shadow-2xl rounded-[3rem] text-left">
-            <div className="p-16 space-y-16">
+        <Card className="bg-card/50 border-border backdrop-blur-3xl overflow-hidden min-h-[900px] shadow-2xl rounded-[2rem] text-left">
+            <div className="p-12 space-y-12">
                 {/* Title Section */}
-                <div className="space-y-6 text-center pb-12 border-b border-white/5 relative">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+                <div className="space-y-6 text-center pb-12 border-b border-border/40 relative">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
                     
-                    <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/50 text-[10px] uppercase font-black tracking-[0.3em] px-6 py-2 rounded-full">
+                    <Badge className="bg-primary/10 text-primary border-primary/20 text-[10px] uppercase font-bold tracking-widest px-6 py-2 rounded-full">
                         Internal Confidential | Research Dossier
                     </Badge>
-                    <h2 className="text-4xl font-serif text-white italic max-w-3xl mx-auto leading-tight">
+                    <h2 className="text-4xl font-bold text-foreground max-w-3xl mx-auto leading-tight">
                         Therapeutic Rationale for {activeProgram.candidateName} in {activeProgram.targetProfile?.tumorType || "Targeted Oncology"}
                     </h2>
-                    <div className="flex items-center justify-center gap-10 text-[10px] text-zinc-600 font-mono uppercase tracking-widest font-black italic">
+                    <div className="flex items-center justify-center gap-10 text-[10px] text-muted-foreground font-mono uppercase tracking-widest font-bold">
                         <div className="flex items-center gap-2">
-                            <span className="text-zinc-800 hover:text-emerald-500 transition-colors cursor-help group/id">Ref: {activeProgram.id.slice(0,8).toUpperCase()}</span>
+                            <span className="text-muted-foreground hover:text-primary transition-colors cursor-help">Ref: {activeProgram.id.slice(0,8).toUpperCase()}</span>
                         </div>
                         <span>Stage: {activeProgram.stage.toUpperCase()}</span>
-                        <div className="flex items-center gap-2 text-emerald-900 font-black">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <div className="flex items-center gap-2 text-success font-bold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
                             <span>Sync: {lastGenerated ? new Date(lastGenerated).toLocaleTimeString() : "Pending"}</span>
                         </div>
                     </div>
                 </div>
 
                 {/* Section 1: Molecular Architecture */}
-                <section className="space-y-10 group/section">
-                    <div className="flex items-center gap-4 text-emerald-400 text-[11px] font-black uppercase tracking-[0.4em] italic">
-                        <div className="w-8 h-8 rounded-xl bg-emerald-950/50 flex items-center justify-center border border-emerald-500/30 font-serif italic text-lg shadow-inner group-hover/section:scale-110 transition-transform">1</div>
+                <section className="space-y-8 group/section">
+                    <div className="flex items-center gap-4 text-primary text-[11px] font-bold uppercase tracking-wider">
+                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">1</div>
                         Molecular Design & Affinity
                     </div>
-                    <div className="grid grid-cols-2 gap-12">
+                    <div className="grid grid-cols-2 gap-10">
                         <div className="space-y-6">
-                            <p className="text-lg text-zinc-400 leading-relaxed font-serif italic">
-                                Candidate <span className="text-zinc-100 font-black border-b-2 border-emerald-600/30 group-hover:border-emerald-500 transition-colors uppercase tracking-widest cursor-default">{activeProgram.candidateName}</span> was optimized using decentralized quantum geometry solvers. 
+                            <p className="text-lg text-muted-foreground leading-relaxed font-medium">
+                                Candidate <span className="text-foreground font-bold border-b-2 border-primary/20 group-hover:border-primary transition-colors uppercase tracking-wider cursor-default">{activeProgram.candidateName}</span> was optimized using decentralized quantum geometry solvers. 
                                 Preliminary binding assays indicate a potent affinity profile.
                             </p>
-                            <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 hover:bg-black/60 transition-colors shadow-inner">
-                                <div className="flex justify-between text-[10px] text-zinc-600 uppercase font-black italic tracking-widest leading-none">
+                            <div className="p-6 rounded-[1.5rem] bg-accent/30 border border-border space-y-4 hover:bg-accent/50 transition-colors shadow-sm">
+                                <div className="flex justify-between text-[10px] text-muted-foreground uppercase font-bold tracking-widest leading-none">
                                     <span>Binding Affinity</span>
-                                    <span className="text-emerald-500">Target Score</span>
+                                    <span className="text-success">Target Score</span>
                                 </div>
                                 <div className="flex items-baseline gap-4">
-                                    <span className="text-4xl font-mono text-white italic font-black shadow-[0_0_20px_rgba(255,255,255,0.05)]">{activeProgram.bindingAffinity || "---"} <span className="text-xs text-zinc-600 not-italic uppercase ml-1">kcal/mol</span></span>
-                                    <Badge variant="outline" className="text-emerald-500 border-none px-0 font-black italic uppercase tracking-widest text-[10px]">↑ Optimized</Badge>
+                                    <span className="text-4xl font-mono text-foreground font-bold">{activeProgram.bindingAffinity || "---"} <span className="text-xs text-muted-foreground font-normal uppercase ml-1">kcal/mol</span></span>
+                                    <Badge variant="outline" className="text-success border-none px-0 font-bold uppercase tracking-widest text-[10px]">↑ Optimized</Badge>
                                 </div>
-                                <div className="text-[10px] font-mono text-zinc-800 line-clamp-1 italic truncate">
+                                <div className="text-[10px] font-mono text-muted-foreground truncate">
                                     SMILES: {activeProgram.smiles || "N/A"}
                                 </div>
                             </div>
                         </div>
-                        <div className="aspect-square rounded-[2rem] bg-black border border-white/5 flex items-center justify-center relative group overflow-hidden shadow-2xl">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                            <FlaskConical className="w-16 h-16 text-zinc-900 group-hover:text-emerald-800 transition-all duration-700 group-hover:rotate-12 group-hover:scale-110" />
-                            <div className="absolute inset-x-0 bottom-0 p-6 bg-zinc-950/90 backdrop-blur-xl border-t border-white/5 text-[9px] text-zinc-600 font-mono uppercase tracking-[0.2em] text-center font-black italic">
+                        <div className="aspect-square rounded-[1.5rem] bg-accent/20 border border-border flex items-center justify-center relative group overflow-hidden shadow-sm">
+                            <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <FlaskConical className="w-16 h-16 text-muted-foreground group-hover:text-primary transition-all duration-700 group-hover:rotate-6 group-hover:scale-110" />
+                            <div className="absolute inset-x-0 bottom-0 p-4 bg-background/80 backdrop-blur-md border-t border-border text-[9px] text-muted-foreground font-mono uppercase tracking-widest text-center font-bold">
                                 3D Lattice Projection: {activeProgram.candidateName}
                             </div>
                         </div>
@@ -76,35 +76,35 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                 </section>
 
                 {/* Section 2: Biomarker Sentinel Insights */}
-                <section className="space-y-10 group/section">
-                    <div className="flex items-center gap-4 text-cyan-400 text-[11px] font-black uppercase tracking-[0.4em] italic">
-                        <div className="w-8 h-8 rounded-xl bg-cyan-950/50 flex items-center justify-center border border-cyan-500/30 font-serif italic text-lg shadow-inner group-hover/section:scale-110 transition-transform">2</div>
+                <section className="space-y-8 group/section">
+                    <div className="flex items-center gap-4 text-primary text-[11px] font-bold uppercase tracking-wider">
+                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">2</div>
                         Genomic Differentiation & Target Alignment
                     </div>
-                    <div className="p-10 rounded-[3rem] bg-cyan-950/5 border border-cyan-500/20 space-y-8 backdrop-blur-sm relative overflow-hidden group hover:bg-cyan-950/10 transition-colors shadow-2xl shadow-cyan-950/10">
+                    <div className="p-8 rounded-[2rem] bg-accent/20 border border-border space-y-8 backdrop-blur-sm relative overflow-hidden group hover:bg-accent/30 transition-colors shadow-sm">
                         {activeProgram.targetProfile ? (
                             <>
                                 <div className="flex justify-between relative z-10">
                                     <div className="space-y-2">
-                                        <p className="text-[10px] text-cyan-600 font-black uppercase tracking-widest italic outline-none flex items-center gap-2">
-                                            <div className="w-1 h-1 rounded-full bg-cyan-500" />
+                                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest flex items-center gap-2">
+                                            <div className="w-1 h-1 rounded-full bg-primary" />
                                             Mapping Target
                                         </p>
-                                        <p className="text-3xl font-black text-white uppercase italic tracking-tighter group-active:scale-95 transition-transform">{activeProgram.targetProfile.symbol}</p>
+                                        <p className="text-3xl font-bold text-foreground uppercase tracking-tight">{activeProgram.targetProfile.symbol}</p>
                                     </div>
                                     <div className="text-right space-y-2">
-                                        <p className="text-[10px] text-cyan-600 font-black uppercase tracking-widest italic flex items-center justify-end gap-2">
+                                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest flex items-center justify-end gap-2">
                                             Mechanism
-                                            <div className="w-1 h-1 rounded-full bg-cyan-500" />
+                                            <div className="w-1 h-1 rounded-full bg-primary" />
                                         </p>
-                                        <p className="text-sm text-zinc-400 font-black italic tracking-widest uppercase">{activeProgram.targetProfile.mechanism}</p>
+                                        <p className="text-sm text-foreground font-bold tracking-wider uppercase">{activeProgram.targetProfile.mechanism}</p>
                                     </div>
                                 </div>
-                                <div className="space-y-4 pt-4 border-t border-cyan-500/10 relative z-10 text-left">
-                                    <p className="text-[10px] text-zinc-600 font-black uppercase tracking-[0.2em] italic">Companion Biomarkers</p>
+                                <div className="space-y-4 pt-4 border-t border-border relative z-10 text-left">
+                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Companion Biomarkers</p>
                                     <div className="flex flex-wrap gap-3">
                                         {activeProgram.biomarkers?.map((b: string) => (
-                                            <Badge key={b} variant="outline" className="bg-cyan-500/5 border-cyan-500/20 text-cyan-500 text-[10px] px-6 py-2 font-black italic uppercase tracking-widest rounded-xl hover:bg-cyan-500/10 transition-colors cursor-default">
+                                            <Badge key={b} variant="outline" className="bg-primary/5 border-primary/20 text-primary text-[10px] px-4 py-1.5 font-bold uppercase tracking-widest rounded-lg hover:bg-primary/10 transition-colors cursor-default">
                                                 {b}
                                             </Badge>
                                         ))}
@@ -112,56 +112,56 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                                 </div>
                             </>
                         ) : (
-                            <div className="py-10 text-center relative z-10 italic">
-                                <p className="text-sm text-zinc-700 font-serif uppercase tracking-[0.2em]">No biomarker data synced. Run Biomarker Sentinel to populate these insights.</p>
+                            <div className="py-10 text-center relative z-10">
+                                <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">No biomarker data synced. Run Biomarker Sentinel to populate these insights.</p>
                             </div>
                         )}
                     </div>
                 </section>
 
                 {/* Section 3: Risk & Safety Synthesis */}
-                <section className="space-y-10 group/section">
-                    <div className="flex items-center gap-4 text-amber-500 text-[11px] font-black uppercase tracking-[0.4em] italic">
-                        <div className="w-8 h-8 rounded-xl bg-amber-950/50 flex items-center justify-center border border-amber-500/30 font-serif italic text-lg shadow-inner group-hover/section:scale-110 transition-transform">3</div>
+                <section className="space-y-8 group/section">
+                    <div className="flex items-center gap-4 text-warning text-[11px] font-bold uppercase tracking-wider">
+                        <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">3</div>
                         Safety Oracle & Regulatory Prediction
                     </div>
-                    <div className="grid grid-cols-3 gap-8">
-                        <div className="p-8 rounded-[2.5rem] bg-zinc-950 border border-white/5 space-y-4 shadow-xl hover:-translate-y-1 transition-transform group/card">
-                            <p className="text-[9px] text-zinc-700 uppercase font-black italic tracking-widest">Liver Tox (AI)</p>
-                            <div className="text-2xl font-black text-white italic italic uppercase tracking-tighter">Low</div>
-                            <Progress value={20} className="h-1 bg-zinc-900 overflow-hidden" indicatorClassName="bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+                    <div className="grid grid-cols-3 gap-6">
+                        <div className="p-6 rounded-[1.5rem] bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">Liver Tox (AI)</p>
+                            <div className="text-2xl font-bold text-foreground uppercase tracking-tight">Low</div>
+                            <Progress value={20} className="h-1 bg-accent" indicatorClassName="bg-success" />
                         </div>
-                        <div className="p-8 rounded-[2.5rem] bg-zinc-950 border border-white/5 space-y-4 shadow-xl hover:-translate-y-1 transition-transform group/card">
-                            <p className="text-[9px] text-zinc-700 uppercase font-black italic tracking-widest">Cardiac (hERG)</p>
-                            <div className="text-2xl font-black text-white italic uppercase tracking-tighter italic">Medium</div>
-                            <Progress value={45} className="h-1 bg-zinc-900 overflow-hidden" indicatorClassName="bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
+                        <div className="p-6 rounded-[1.5rem] bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">Cardiac (hERG)</p>
+                            <div className="text-2xl font-bold text-foreground uppercase tracking-tight">Medium</div>
+                            <Progress value={45} className="h-1 bg-accent" indicatorClassName="bg-warning" />
                         </div>
-                        <div className="p-8 rounded-[2.5rem] bg-zinc-950 border border-white/5 space-y-4 shadow-xl hover:-translate-y-1 transition-transform group/card">
-                            <p className="text-[9px] text-zinc-700 uppercase font-black italic tracking-widest">ADME Predicted</p>
+                        <div className="p-6 rounded-[1.5rem] bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">ADME Predicted</p>
                             <div className="flex items-center justify-between">
-                                <div className="text-2xl font-black text-white italic uppercase tracking-tighter italic">Optimized</div>
-                                <ShieldCheck className="w-6 h-6 text-emerald-500 animate-pulse" />
+                                <div className="text-2xl font-bold text-foreground uppercase tracking-tight">Optimized</div>
+                                <ShieldCheck className="w-6 h-6 text-success animate-pulse" />
                             </div>
-                            <div className="h-1 w-full bg-emerald-500/10 rounded-full group-hover:bg-emerald-500/20 transition-colors" />
+                            <div className="h-1 w-full bg-success/20 rounded-full" />
                         </div>
                     </div>
                 </section>
 
                 {/* Section 4: Red Team Review */}
-                <section className="space-y-10 group/section">
-                    <div className="flex items-center gap-4 text-rose-500 text-[11px] font-black uppercase tracking-[0.4em] italic">
-                        <div className="w-8 h-8 rounded-xl bg-rose-950/50 flex items-center justify-center border border-rose-500/30 font-serif italic text-lg shadow-inner group-hover/section:scale-110 transition-transform">4</div>
+                <section className="space-y-8 group/section">
+                    <div className="flex items-center gap-4 text-destructive text-[11px] font-bold uppercase tracking-wider">
+                        <div className="w-8 h-8 rounded-lg bg-destructive/10 flex items-center justify-center border border-destructive/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">4</div>
                         Red Team Defense
                     </div>
-                    <div className="p-10 rounded-[3rem] border border-rose-500/10 bg-rose-500/5 space-y-6 hover:bg-rose-500/10 transition-colors shadow-2xl shadow-rose-950/20">
-                        <div className="flex items-start gap-8">
-                            <div className="w-14 h-14 rounded-2xl bg-rose-500 flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(244,63,94,0.3)]">
-                                <MessageSquare className="w-7 h-7 text-white" />
+                    <div className="p-8 rounded-[2rem] border border-destructive/10 bg-destructive/5 space-y-6 hover:bg-destructive/10 transition-colors shadow-sm">
+                        <div className="flex items-start gap-6">
+                            <div className="w-12 h-12 rounded-xl bg-destructive flex items-center justify-center shrink-0">
+                                <MessageSquare className="w-6 h-6 text-destructive-foreground" />
                             </div>
                             <div className="space-y-4">
-                                <p className="text-xl font-black text-white italic uppercase tracking-tighter">Adversarial Review Summary</p>
-                                <p className="text-lg text-zinc-500 leading-relaxed font-serif italic">
-                                    "The candidate shows a <span className="text-white">robust competitive moat</span> in the second-line setting. However, regulatory paths are narrowing due to standard-of-care updates. Evidence fragility is within acceptable tolerance for accelerated filing."
+                                <p className="text-xl font-bold text-foreground">Adversarial Review Summary</p>
+                                <p className="text-lg text-muted-foreground leading-relaxed font-medium">
+                                    "The candidate shows a <span className="text-foreground">robust competitive moat</span> in the second-line setting. However, regulatory paths are narrowing due to standard-of-care updates. Evidence fragility is within acceptable tolerance for accelerated filing."
                                 </p>
                             </div>
                         </div>
@@ -169,50 +169,50 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                 </section>
 
                 {/* Section 5: Market Foresight */}
-                <section className="space-y-10 group/section pb-16">
-                    <div className="flex items-center gap-4 text-orange-500 text-[11px] font-black uppercase tracking-[0.4em] italic">
-                        <div className="w-8 h-8 rounded-xl bg-orange-950/50 flex items-center justify-center border border-orange-500/30 font-serif italic text-lg shadow-inner group-hover/section:scale-110 transition-transform">5</div>
+                <section className="space-y-8 group/section pb-16">
+                    <div className="flex items-center gap-4 text-warning text-[11px] font-bold uppercase tracking-wider">
+                        <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">5</div>
                         Market Foresight
                     </div>
-                    <div className="p-10 rounded-[3rem] border border-orange-500/10 bg-orange-500/5 space-y-10 hover:bg-orange-500/10 transition-colors shadow-2xl relative overflow-hidden group/market text-left">
-                        <div className="absolute top-0 right-0 p-12 opacity-5 scale-150 rotate-12 group-hover/market:scale-110 transition-transform duration-1000">
-                             <TrendingUp className="w-64 h-64 text-orange-400" />
+                    <div className="p-8 rounded-[2.5rem] border border-warning/10 bg-warning/5 space-y-10 hover:bg-warning/10 transition-colors shadow-sm relative overflow-hidden group/market">
+                        <div className="absolute top-0 right-0 p-8 opacity-5 scale-150 rotate-12 group-hover/market:scale-110 transition-transform duration-1000">
+                             <TrendingUp className="w-48 h-48 text-warning" />
                         </div>
 
-                        <div className="grid grid-cols-2 gap-12 relative z-10">
+                        <div className="grid grid-cols-2 gap-10 relative z-10">
                             <div className="space-y-4">
-                                <p className="text-[10px] text-orange-600 font-black uppercase tracking-widest italic outline-none flex items-center gap-2">
-                                    <div className="w-1 h-1 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)]" />
+                                <p className="text-[10px] text-warning font-bold uppercase tracking-widest flex items-center gap-2">
+                                    <div className="w-1 h-1 rounded-full bg-warning" />
                                     Competitive Stance
                                 </p>
-                                <div className="p-10 rounded-[2.5rem] bg-orange-950/20 border border-orange-500/10 flex flex-col justify-center h-44 shadow-inner">
-                                    <div className="text-5xl font-black text-white italic tracking-tighter uppercase leading-none italic">Leader</div>
-                                    <p className="text-[10px] text-orange-800 font-black mt-2 uppercase tracking-widest leading-none">Global Tier 1 Index</p>
+                                <div className="p-8 rounded-[1.5rem] bg-warning/10 border border-warning/10 flex flex-col justify-center h-40">
+                                    <div className="text-5xl font-bold text-foreground uppercase leading-none">Leader</div>
+                                    <p className="text-[10px] text-muted-foreground font-bold mt-2 uppercase tracking-widest leading-none">Global Tier 1 Index</p>
                                 </div>
                             </div>
                             <div className="space-y-4">
-                                <p className="text-[10px] text-orange-600 font-black uppercase tracking-widest italic outline-none flex items-center justify-end gap-2">
+                                <p className="text-[10px] text-warning font-bold uppercase tracking-widest flex items-center justify-end gap-2">
                                     Market Opportunity
-                                    <div className="w-1 h-1 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)]" />
+                                    <div className="w-1 h-1 rounded-full bg-warning" />
                                 </p>
-                                <div className="p-10 rounded-[2.5rem] bg-zinc-950/80 border border-white/5 flex flex-col justify-center h-44 shadow-inner">
-                                    <div className="text-4xl font-black text-white italic tracking-tighter uppercase italic leading-none">$4.2B <span className="text-xs not-italic text-zinc-700 ml-2 font-mono">TAM</span></div>
+                                <div className="p-8 rounded-[1.5rem] bg-accent/30 border border-border flex flex-col justify-center h-40">
+                                    <div className="text-4xl font-bold text-foreground uppercase leading-none">$4.2B <span className="text-xs text-muted-foreground ml-2 font-mono">TAM</span></div>
                                     <div className="flex items-center gap-4 mt-6">
-                                        <div className="h-1 flex-1 bg-zinc-800 rounded-full overflow-hidden shadow-inner">
-                                            <div className="h-full w-[12%] bg-gradient-to-r from-emerald-600 to-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.5)] transition-all duration-1000 group-hover/market:w-[15%]" />
+                                        <div className="h-1 flex-1 bg-accent rounded-full overflow-hidden">
+                                            <div className="h-full w-[12%] bg-success transition-all duration-1000 group-hover/market:w-[15%]" />
                                         </div>
-                                        <span className="text-[11px] font-black text-emerald-500 font-mono italic tracking-widest leading-none">12% Share</span>
+                                        <span className="text-[11px] font-bold text-success font-mono tracking-widest leading-none">12% Share</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="bg-white/5 p-8 rounded-[2rem] border border-white/5 backdrop-blur-xl relative z-10 shadow-2xl">
+                        <div className="bg-background/80 p-8 rounded-[1.5rem] border border-border backdrop-blur-xl relative z-10 shadow-sm">
                             <div className="flex items-center gap-4 mb-4">
-                                <TrendingUp className="w-5 h-5 text-orange-500 group-hover:rotate-12 transition-transform" />
-                                <span className="text-[11px] font-black text-white uppercase tracking-[0.3em] font-black italic">Launch Orchestration Guidance</span>
+                                <TrendingUp className="w-5 h-5 text-warning group-hover:rotate-12 transition-transform" />
+                                <span className="text-[11px] font-bold text-foreground uppercase tracking-widest">Launch Orchestration Guidance</span>
                             </div>
-                            <p className="text-lg text-zinc-500 font-serif italic leading-relaxed group-hover:text-zinc-400 transition-colors">
-                                Strategic launch window identified for <span className="text-white">Q4 2026</span>. Prioritize <span className="text-orange-500 font-black uppercase tracking-widest italic cursor-help">geriatric cohort differentiation</span> for maximum payer leverage.
+                            <p className="text-lg text-muted-foreground font-medium leading-relaxed group-hover:text-foreground transition-colors">
+                                Strategic launch window identified for <span className="text-foreground">Q4 2026</span>. Prioritize <span className="text-warning font-bold uppercase tracking-widest cursor-help">geriatric cohort differentiation</span> for maximum payer leverage.
                             </p>
                         </div>
                     </div>

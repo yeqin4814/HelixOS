@@ -16,31 +16,31 @@ export default function InsightBookPage() {
 
   if (!activeProgram) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8 bg-black text-zinc-500 min-h-screen font-inter uppercase tracking-tighter italic">
-        <div className="w-32 h-32 rounded-[2.5rem] bg-zinc-900 flex items-center justify-center mb-10 shadow-2xl relative overflow-hidden group">
-          <BookOpen className="w-16 h-16 text-zinc-800 scale-150 group-hover:scale-100 transition-transform duration-700" />
-          <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="flex-1 flex flex-col items-center justify-center p-8 min-h-screen bg-background/50 backdrop-blur-sm">
+        <div className="w-32 h-32 rounded-[2.5rem] bg-card border border-border flex items-center justify-center mb-10 shadow-premium relative overflow-hidden group">
+          <BookOpen className="w-16 h-16 text-muted-foreground scale-110 group-hover:scale-100 transition-transform duration-700" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
-        <h2 className="text-3xl font-black text-zinc-100 mb-4 tracking-tight uppercase italic leading-none">No Active Program</h2>
-        <p className="text-sm max-w-sm text-center mb-10 text-zinc-600 font-black italic tracking-widest uppercase">
-          The Insight Book requires an active research program to synthesize living knowledge.
+        <h2 className="text-3xl font-bold text-foreground mb-4 tracking-tight leading-none">No Active Program</h2>
+        <p className="text-sm max-w-sm text-center mb-10 text-muted-foreground leading-relaxed">
+          The Insight Book requires an active research program to synthesize living knowledge. Start a program in the Research Lab to begin.
         </p>
-        <Button variant="outline" className="border-zinc-800 hover:bg-zinc-900 h-14 px-10 rounded-2xl text-xs font-black uppercase tracking-widest transition-all hover:-translate-y-1 active:scale-95">
-          Go to Dashboard
+        <Button variant="outline" className="h-12 px-8 rounded-xl text-xs font-semibold uppercase tracking-widest transition-all hover:shadow-lg active:scale-95">
+          Go to Lab Dashboard
         </Button>
       </div>
     )
   }
 
   return (
-    <div className="flex-1 flex flex-col p-12 bg-zinc-950 text-zinc-100 overflow-y-auto min-h-screen font-inter">
+    <div className="flex-1 flex flex-col p-8 lg:p-12 bg-background/50 backdrop-blur-md overflow-y-auto min-h-screen">
       <InsightBookHeader 
         isSynthesizing={isSynthesizing} 
         lastGenerated={lastGenerated} 
         onGenerate={handleGenerateManuscript} 
       />
 
-      <div className="grid grid-cols-12 gap-12">
+      <div className="grid grid-cols-12 gap-8 lg:gap-12 mt-8">
         <div className="col-span-12 lg:col-span-8">
            <DossierManuscript 
              activeProgram={activeProgram} 
@@ -48,7 +48,7 @@ export default function InsightBookPage() {
            />
         </div>
 
-        <div className="col-span-12 lg:col-span-4 space-y-12">
+        <div className="col-span-12 lg:col-span-4 space-y-8 lg:space-y-12">
            <SynthesisControls />
            <IntegrityAuditor isSyncing={isSynthesizing} />
         </div>

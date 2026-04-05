@@ -178,6 +178,6 @@ export const CLASSIFICATION_COLORS: Record<VendorClassification, string> = {
     "Vendor": "bg-slate-500/10 text-slate-500 border-slate-500/20",
     "Preferred Vendor": "bg-blue-500/10 text-blue-500 border-blue-500/20",
     "Premier Vendor": "bg-indigo-500/10 text-indigo-500 border-indigo-500/20",
-    "Emerging Partner": "bg-amber-500/10 text-amber-500 border-amber-500/20",
-    "Strategic Partner": "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+    "Emerging Partner": "bg-warning/10 text-warning border-warning/20",
+    "Strategic Partner": "bg-success/10 text-success border-success/20"
 };

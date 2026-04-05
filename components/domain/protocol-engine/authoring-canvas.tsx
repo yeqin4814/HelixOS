@@ -215,24 +215,34 @@ export default function AuthoringCanvas() {
 
     if (!activeProtocol) {
         return (
-            <div className="flex-1 flex flex-col items-center justify-center text-slate-500 gap-6 p-8 bg-slate-50/50 dark:bg-slate-950/20">
-                <div className="h-20 w-20 rounded-3xl bg-indigo-500/10 flex items-center justify-center shadow-inner">
-                    <FlaskConical className="h-10 w-10 text-indigo-600 animate-pulse" />
+            <div className="flex-1 flex flex-col items-center justify-center text-slate-500 gap-12 p-8 bg-slate-50 dark:bg-[#0A0B10] relative overflow-hidden">
+                {/* Background decorative elements */}
+                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
+                
+                <div className="h-32 w-32 rounded-[3rem] bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center shadow-2xl relative group overflow-hidden">
+                    <div className="absolute inset-0 bg-primary/10 animate-pulse opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="h-20 w-20 rounded-[2rem] bg-primary/10 flex items-center justify-center border border-primary/20">
+                        <FlaskConical className="h-10 w-10 text-primary z-10" />
+                    </div>
+                    <Sparkles className="h-5 w-5 text-primary absolute top-6 right-6 opacity-40 animate-bounce" />
                 </div>
-                <div className="text-center space-y-2 max-w-sm">
-                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-50">Scientific Intent</h2>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Create a new protocol to start the agentic PICO refinement flywheel.
+                
+                <div className="text-center space-y-4 max-w-md z-10">
+                    <h2 className="text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Scientific Intent Hub</h2>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest leading-relaxed opacity-80">
+                        Initialize a master protocol to commence the autonomous PICO refinement flywheel.
                     </p>
                 </div>
-                <div className="flex gap-4">
+                
+                <div className="flex gap-4 z-10 mt-4">
                     <Button 
                         size="lg" 
                         onClick={createNewProtocol} 
-                        className="bg-indigo-600 hover:bg-indigo-700 rounded-xl px-8 h-12 shadow-lg shadow-indigo-600/20"
+                        className="bg-primary hover:bg-primary/90 text-white rounded-2xl px-12 h-16 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[12px] group"
                     >
-                        <Plus className="h-5 w-5 mr-2" />
-                        New Protocol
+                        <Plus className="h-5 w-5 mr-3 group-hover:rotate-90 transition-transform" />
+                        Create Master Protocol
                     </Button>
                 </div>
             </div>
@@ -240,7 +250,7 @@ export default function AuthoringCanvas() {
     }
 
     return (
-        <div className="flex h-full overflow-hidden bg-slate-50 dark:bg-slate-950">
+        <div className="flex h-full overflow-hidden bg-slate-50 dark:bg-[#0A0B10]">
             <ProtocolSidebar />
             
             <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -259,7 +269,7 @@ export default function AuthoringCanvas() {
                     {activeTab === 'history' ? (
                         <VersionHistory />
                     ) : (
-                        <div className="max-w-5xl mx-auto space-y-12 p-8 pb-24">
+                        <div className="max-w-5xl mx-auto space-y-16 p-10 pb-32">
                             <ProtocolIdentity 
                                 description={activeProtocol.description || ""}
                                 onChange={(description) => updateProtocol({ description })}
@@ -272,26 +282,28 @@ export default function AuthoringCanvas() {
                             />
 
 
-                        <section className="space-y-6">
+                        <section className="space-y-8">
                             <div className="flex items-center justify-between">
-                                <h3 className="text-xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
-                                    <Filter className="h-5 w-5 text-indigo-500" />
-                                    {activeProtocol.studyType === 'observational' ? 'PECO' : 'PICO'} Parameters
+                                <h3 className="text-2xl font-black flex items-center gap-4 text-slate-800 dark:text-white uppercase tracking-tight">
+                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10">
+                                        <Filter className="h-6 w-6 text-primary" />
+                                    </div>
+                                    {activeProtocol.studyType === 'observational' ? 'PECO' : 'PICO'} HUB
                                 </h3>
 
                                 {activeProtocol.qualityScore > 0 && (
-                                    <div className="flex items-center gap-4">
+                                    <div className="flex items-center gap-8 bg-white dark:bg-white/5 p-3 px-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm backdrop-blur-md">
                                         <div className="flex flex-col items-end">
-                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Quality Score</span>
+                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Quality Index</span>
                                             <span className={cn(
-                                                "text-lg font-black",
-                                                activeProtocol.qualityScore >= 90 ? "text-emerald-500" : "text-amber-500"
+                                                "text-xl font-black tracking-tighter",
+                                                activeProtocol.qualityScore >= 90 ? "text-success" : "text-warning"
                                             )}>{activeProtocol.qualityScore}%</span>
                                         </div>
                                         {activeProtocol.refinementCount > 0 && (
-                                            <div className="flex flex-col items-end border-l border-slate-200 dark:border-slate-800 pl-4">
-                                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Iterations</span>
-                                                <span className="text-lg font-black text-indigo-500">{activeProtocol.refinementCount}</span>
+                                            <div className="flex flex-col items-end border-l border-slate-200 dark:border-white/10 pl-8">
+                                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Cycles</span>
+                                                <span className="text-xl font-black text-primary tracking-tighter">{activeProtocol.refinementCount}</span>
                                             </div>
                                         )}
                                     </div>
@@ -299,46 +311,64 @@ export default function AuthoringCanvas() {
                             </div>
 
                             <PicoEditor />
-                            <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/10 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-between group cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950/20 transition-all">
-                                <div className="flex items-center gap-3">
-                                    <div className="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400">
-                                        <LinkIcon className="h-4 w-4" />
+                            
+                            <div className="p-6 rounded-3xl bg-primary/[0.03] border border-primary/20 flex items-center justify-between group cursor-pointer hover:bg-primary/[0.06] transition-all shadow-sm backdrop-blur-sm">
+                                <div className="flex items-center gap-5">
+                                    <div className="h-12 w-12 rounded-2xl bg-white dark:bg-primary/20 text-primary flex items-center justify-center border border-primary/20 shadow-sm">
+                                        <LinkIcon className="h-6 w-6" />
                                     </div>
                                     <div>
-                                        <p className="text-sm font-bold text-slate-800 dark:text-slate-200">Knowledge Grounding</p>
-                                        <p className="text-xs text-slate-500 dark:text-slate-400">3 Sources Found</p>
+                                        <p className="text-sm font-black text-slate-800 dark:text-white uppercase tracking-tight">Knowledge Grounding</p>
+                                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">3 Institutional Sources Mapped to PICO Node</p>
                                     </div>
                                 </div>
-                                <ArrowRight className="h-4 w-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                                <div className="h-10 w-10 rounded-full bg-white dark:bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-slate-200 dark:border-white/10">
+                                    <ArrowRight className="h-5 w-5 text-primary" />
+                                </div>
                             </div>
                         </section>
 
-                        <section className="space-y-6">
-                            <h3 className="text-xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
-                                <Lock className="h-5 w-5 text-indigo-500" />
+                        <section className="space-y-8">
+                            <h3 className="text-2xl font-black flex items-center gap-4 text-slate-800 dark:text-white uppercase tracking-tight">
+                                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10">
+                                    <Lock className="h-6 w-6 text-primary" />
+                                </div>
                                 Methodological Lock
                             </h3>
                             
                             {activeProtocol.status === 'locked' ? (
-                                <div className="p-8 rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 flex flex-col items-center text-center gap-4">
-                                    <div className="h-12 w-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                                        <CheckCircle2 className="h-6 w-6" />
+                                <div className="p-12 rounded-[2.5rem] bg-success/5 border border-success/20 flex flex-col items-center text-center gap-8 shadow-premium backdrop-blur-xl relative overflow-hidden">
+                                    <div className="absolute top-0 right-0 p-8 opacity-10">
+                                        <ShieldCheck className="h-32 w-32 text-success" />
                                     </div>
-                                    <div>
-                                        <h4 className="text-lg font-bold text-emerald-900 dark:text-emerald-100 italic">Validated</h4>
-                                        <p className="text-sm text-emerald-700 dark:text-emerald-300 max-w-md mt-1">
-                                            The PICO parameters have been validated against the Helix Bio-Graph.
+                                    <div className="h-20 w-20 rounded-3xl bg-success/10 text-success flex items-center justify-center border border-success/20 shadow-lg group">
+                                        <CheckCircle2 className="h-10 w-10 animate-pulse" />
+                                    </div>
+                                    <div className="max-w-lg">
+                                        <h4 className="text-xl font-black text-success uppercase tracking-widest">Protocol Intelligence Validated</h4>
+                                        <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-4 leading-relaxed">
+                                            The parameters have been cross-checked against the Helix Bio-Graph. Methodological risks have been mitigated by the Sovereign Auditor.
                                         </p>
                                     </div>
+                                    <Button variant="outline" className="border-success/20 text-success hover:bg-success/5 rounded-2xl font-black uppercase text-[10px] tracking-widest h-10 px-6">
+                                        View Security Hash
+                                    </Button>
                                 </div>
                             ) : (
-                                <div className="p-8 rounded-2xl bg-slate-100 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 border-dashed flex flex-col items-center text-center gap-6">
+                                <div className="p-12 rounded-[2.5rem] bg-white/40 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 border-dashed flex flex-col items-center text-center gap-8 backdrop-blur-sm">
+                                    <div className="h-16 w-16 rounded-3xl bg-slate-100 dark:bg-white/5 flex items-center justify-center border border-slate-200 dark:border-white/10">
+                                        <ShieldCheck className="h-8 w-8 text-slate-300" />
+                                    </div>
+                                    <div className="max-w-xs">
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Awaiting Verification</p>
+                                        <p className="text-xs text-slate-500 mt-2 font-medium">Verify PICO consistency against institutional standards to enable execution pings.</p>
+                                    </div>
                                     <Button 
-                                        className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 px-8 py-6 h-auto rounded-xl gap-2 shadow-xl"
+                                        className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl gap-3 shadow-xl shadow-primary/20 font-black uppercase tracking-widest text-[11px]"
                                         onClick={() => setStatus('locked')}
                                     >
                                         <Search className="h-5 w-5" />
-                                        Validate & Lock PICO
+                                        Validate & Lock Design
                                     </Button>
                                 </div>
                             )}
@@ -348,7 +378,7 @@ export default function AuthoringCanvas() {
                 </main>
             </div>
 
-            <div className="w-80 h-full hidden xl:block shadow-2xl">
+            <div className="w-[380px] h-full hidden xl:block shadow-2xl border-l border-slate-200 dark:border-white/5 bg-white dark:bg-[#0A0B10]">
                 <AgentMethodsLog steps={(activeProtocol?.methodsLog?.length ?? 0) > 0 ? activeProtocol!.methodsLog : mockMethodSteps} />
             </div>
 

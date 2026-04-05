@@ -17,8 +17,8 @@ interface MetricCardProps {
 
 function MetricCard({ label, title, description, status, icon: Icon, delay = 0 }: MetricCardProps) {
     const statusStyles = {
-        compliant: "bg-emerald-50/50 dark:bg-emerald-500/5 border-emerald-100 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-500 shadow-sm dark:shadow-none",
-        warning: "bg-amber-50/50 dark:bg-amber-500/5 border-amber-100 dark:border-amber-500/20 text-amber-600 dark:text-amber-500 shadow-sm dark:shadow-none",
+        compliant: "bg-emerald-50/50 dark:bg-success/5 border-emerald-100 dark:border-success/20 text-emerald-600 dark:text-success shadow-sm dark:shadow-none",
+        warning: "bg-amber-50/50 dark:bg-warning/5 border-amber-100 dark:border-warning/20 text-amber-600 dark:text-warning shadow-sm dark:shadow-none",
         violation: "bg-rose-50/50 dark:bg-rose-500/5 border-rose-100 dark:border-rose-500/20 text-rose-600 dark:text-rose-500 shadow-sm dark:shadow-none"
     }
 

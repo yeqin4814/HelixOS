@@ -54,7 +54,7 @@ export function MoleculeViewport({
           <div className="w-full h-full flex items-center justify-center relative group min-h-[500px]">
             <MoleculeViewer3D moleculeName={selectedMolecule} />
             <div className="absolute top-4 left-6 z-10">
-              <Badge className="bg-emerald-500/10 border-emerald-500/50 text-emerald-500 text-[10px] font-black uppercase tracking-widest animate-in fade-in slide-in-from-left duration-1000">
+              <Badge className="bg-emerald-500/10 border-emerald-500/50 text-success text-[10px] font-black uppercase tracking-widest animate-in fade-in slide-in-from-left duration-1000">
                 3D Structure Optimized
               </Badge>
             </div>

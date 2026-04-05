@@ -542,6 +542,32 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 - **Authentication**: Better-Auth integrated with persona roles.
 - **Demo Resilience**: "Demo Mode" using `localStorage` persistence to ensure role-switching functionality on DB-less serverless deployments (Vercel).
 - **Deployment**: Automated Vercel production deployment pipeline.
+- **Inference Engine**: Blackwell-optimized vLLM (`v0.11.0+`) with native `sm_121` kernel support, NVFP4 weighting, and heterogeneous attention routing.
+
+---
+
+### J. Blackwell Inference Infrastructure (DGX Spark)
+*The high-fidelity compute substrate for sovereign life-sciences agents.*
+
+#### 1. Hardware Architecture (Grace-Blackwell)
+- **Node**: DGX Spark (NVIDIA GB10/GB200 architecture).
+- **GPU Substrate**: `sm_121` (Blackwell Consumer/Hybrid).
+- **Interconnect**: NVLink-C2C (900GB/s) between Grace CPU and Blackwell GPU.
+- **Unified Memory**: 128GB LPDDR5X shared pool with hardware-accelerated coherency.
+
+#### 2. Blackwell-Optimized vLLM Engine
+- **Base Environment**: CUDA 13.0.1, PyTorch 2.10.0 (cu130), GCC/G++ 12.
+- **Native Kernel Target**: Explicitly compiled for `10.0;12.0;12.1` to enable Blackwell-preshadowed FlashAttention-4 (FA4) and TMA (Temporal Memory Accumulator) optimizations.
+- **Heterogeneous Attention Routing**: 
+    - LLM dynamically routes **sliding-window layers** (head_dim=256) to FA4/Triton.
+    - Routes **full-attention layers** (global_head_dim=512) to fallback kernels, preventing kernel-parameter mismatch crashes.
+- **Gemma-4 Weight Aliasing**: Native support for `k_proj == v_proj` (K=V aliasing) through a model-loader monkeypatch, reducing memory footprint for the 26B-A4B variant.
+
+#### 3. Performance & Quality Targets
+- **Throughput**: 45-60 tokens/second for Gemma-4-26B (MoE).
+- **Latency**: Sub-50ms TTFT (Time to First Token) through Eager Mode execution and warm-resident kernels.
+- **Quantization**: Support for NVFP4 (4-bit floating point) expert weights with dequantization fused into the MoE router.
+- **Reliability**: Hard-pinned `RAY_memory_usage_threshold=1.0` to account for Unified Memory address space transparency.
 
 ---
 

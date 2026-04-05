@@ -15,10 +15,10 @@ export function InsightsPanel({ reasoning, risks }: InsightsPanelProps) {
     const getReasoningIcon = (text: string) => {
         const lower = text.toLowerCase();
         if (lower.includes('high') || lower.includes('correct') || lower.includes('fidelity') || lower.includes('verified') || lower.includes(' soc-2') || lower.includes('production-grade')) {
-            return <CheckCircle className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />;
+            return <CheckCircle className="h-3 w-3 text-success shrink-0 mt-0.5" />;
         }
         if (lower.includes('drift') || lower.includes('null') || lower.includes('variation') || lower.includes('noise') || lower.includes('skewed') || lower.includes('risk')) {
-            return <AlertTriangle className="h-3 w-3 text-amber-500 shrink-0 mt-0.5" />;
+            return <AlertTriangle className="h-3 w-3 text-warning shrink-0 mt-0.5" />;
         }
         return <Info className="h-3 w-3 text-blue-400 shrink-0 mt-0.5" />;
     };

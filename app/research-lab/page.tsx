@@ -84,7 +84,7 @@ const sections = [
                 description: "Regulatory precedent and program risk monitoring.",
                 href: "/research-lab/oracle",
                 icon: ShieldAlert,
-                color: "text-rose-500",
+                color: "text-destructive",
                 bg: "bg-rose-500/10",
                 border: "border-rose-500/20"
             }
@@ -108,7 +108,7 @@ const sections = [
                 description: "Nexus intelligence synthesis and scientific rationale.",
                 href: "/research-lab/insight-book",
                 icon: BookOpen,
-                color: "text-amber-500",
+                color: "text-warning",
                 bg: "bg-amber-500/10",
                 border: "border-amber-500/20"
             }
@@ -123,7 +123,7 @@ const sections = [
                 description: "Stress-testing protocols and program failure analysis.",
                 href: "/research-lab/red-team",
                 icon: Target,
-                color: "text-emerald-500",
+                color: "text-success",
                 bg: "bg-emerald-500/10",
                 border: "border-emerald-500/20"
             },
@@ -152,15 +152,15 @@ const sections = [
 export default function ResearchLabPage() {
     return (
         <div className="p-8 space-y-16 max-w-7xl mx-auto pb-24">
-            <header className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 text-xs font-bold uppercase tracking-widest">
-                    <Microscope className="w-3 h-3" />
+            <header className="space-y-6 relative z-10">
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em] shadow-sm">
+                    <Microscope className="w-3.5 h-3.5" />
                     Helix OS Intelligence Lifecycle
                 </div>
-                <h1 className="text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-600">Lab Nexus</span>
+                <h1 className="text-6xl font-black tracking-tighter text-foreground leading-[1.1]">
+                    Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-rose-500 animate-gradient">Lab Nexus</span>
                 </h1>
-                <p className="text-slate-500 dark:text-slate-400 max-w-3xl text-xl font-medium leading-relaxed">
+                <p className="text-muted-foreground max-w-3xl text-xl font-medium leading-relaxed opacity-80">
                     A unified ecosystem for data synthesis, clinical strategy, and market foresight. 
                     From target discovery to post-market surveillance.
                 </p>
@@ -169,46 +169,50 @@ export default function ResearchLabPage() {
             <div className="space-y-20">
                 {sections.map((section, sectionIdx) => (
                     <div key={section.title} className="space-y-8">
-                        <div className="flex items-end justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div className="space-y-1">
-                                <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
+                        <div className="flex items-end justify-between border-b border-border pb-6">
+                            <div className="space-y-2">
+                                <h2 className="text-3xl font-black text-foreground uppercase tracking-tighter italic">
                                     {section.title}
                                 </h2>
-                                <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">
+                                <p className="text-muted-foreground/60 text-[10px] font-black uppercase tracking-[0.2em]">
                                     {section.subtitle}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {section.modules.map((module, idx) => (
                                 <motion.div
                                     key={module.title}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: (sectionIdx * 0.2) + (idx * 0.1) }}
+                                    initial={{ opacity: 0, scale: 0.95, y: 30 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                                    transition={{ 
+                                        duration: 0.8, 
+                                        delay: (sectionIdx * 0.15) + (idx * 0.1),
+                                        ease: [0.23, 1, 0.32, 1]
+                                    }}
                                 >
                                     <Link href={module.href} className="group block h-full">
-                                        <div className={`p-8 rounded-[2rem] border ${module.border} ${module.bg} backdrop-blur-md transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-indigo-500/10 flex flex-col items-start gap-6 h-full relative overflow-hidden group-hover:border-white/40 dark:group-hover:border-white/20`}>
-                                            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 shadow-xl shadow-black/5 group-hover:scale-110 transition-transform duration-500">
+                                        <div className={`p-8 rounded-[2.5rem] glass-premium border-white/50 dark:border-white/10 transition-all duration-500 hover:scale-[1.03] hover:shadow-premium flex flex-col items-start gap-8 h-full relative overflow-hidden group-active:scale-95`}>
+                                            <div className="p-5 rounded-2xl bg-background shadow-premium group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 border border-border/50">
                                                 <module.icon className={`w-8 h-8 ${module.color}`} />
                                             </div>
                                             
-                                            <div className="space-y-2 relative z-10">
-                                                <h3 className="text-xl font-black text-slate-900 dark:text-white group-hover:bg-clip-text group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-purple-500 transition-colors uppercase tracking-tighter">
+                                            <div className="space-y-3 relative z-10">
+                                                <h3 className="text-2xl font-black text-foreground group-hover:text-primary transition-colors uppercase tracking-tight leading-none">
                                                     {module.title}
                                                 </h3>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-semibold pr-8 opacity-80 group-hover:opacity-100 transition-opacity">
+                                                <p className="text-sm text-muted-foreground leading-relaxed font-medium pr-6 opacity-70 group-hover:opacity-100 transition-opacity">
                                                     {module.description}
                                                 </p>
                                             </div>
 
-                                            <div className="mt-auto flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-900/40 dark:text-white/40 group-hover:text-indigo-500 group-hover:gap-3 transition-all duration-300">
-                                                Launch Module <ArrowRight className="w-3 h-3" />
+                                            <div className="mt-auto flex items-center gap-2.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 group-hover:text-primary group-hover:gap-4 transition-all duration-500">
+                                                Launch Module <ArrowRight className="w-3.5 h-3.5" />
                                             </div>
 
-                                            {/* Glow effect */}
-                                            <div className={`absolute -right-4 -top-4 w-24 h-24 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity ${module.bg}`} />
+                                            {/* Advanced Glow effect */}
+                                            <div className={`absolute -right-8 -top-8 w-32 h-32 rounded-full blur-[60px] opacity-0 group-hover:opacity-30 transition-opacity duration-700 ${module.bg}`} />
                                         </div>
                                     </Link>
                                 </motion.div>

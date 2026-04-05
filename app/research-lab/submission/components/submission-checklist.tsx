@@ -27,12 +27,12 @@ export function SubmissionChecklist({ onManage }: SubmissionChecklistProps) {
         <div className="p-10 rounded-[50px] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 space-y-10 shadow-sm backdrop-blur-sm">
             <div className="flex items-center justify-between">
                 <h2 className="text-lg font-black tracking-tight flex items-center gap-3 uppercase tracking-tighter italic">
-                    <ShieldCheck className="w-6 h-6 text-emerald-500" />
+                    <ShieldCheck className="w-6 h-6 text-success" />
                     Submission Integrity
                 </h2>
                 <div className="flex items-center gap-4">
                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Global Status</span>
-                    <span className="px-4 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-black uppercase tracking-widest shadow-sm ring-1 ring-emerald-500/20">Validated</span>
+                    <span className="px-4 py-1 rounded-full bg-emerald-500/10 text-success text-[10px] font-black uppercase tracking-widest shadow-sm ring-1 ring-emerald-500/20">Validated</span>
                 </div>
             </div>
 
@@ -46,7 +46,7 @@ export function SubmissionChecklist({ onManage }: SubmissionChecklistProps) {
                         className="p-8 rounded-[32px] border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 flex items-center justify-between group hover:border-purple-500/30 transition-all hover:-translate-y-1 shadow-sm"
                     >
                         <div className="flex items-center gap-8">
-                            <div className={`p-4 rounded-2xl ${item.status === "Complete" ? "bg-emerald-500/10 text-emerald-500" : item.status === "Drafting" ? "bg-purple-500/10 text-purple-500 animate-pulse" : "bg-slate-100 dark:bg-white/5 text-slate-400"}`}>
+                            <div className={`p-4 rounded-2xl ${item.status === "Complete" ? "bg-emerald-500/10 text-success" : item.status === "Drafting" ? "bg-purple-500/10 text-purple-500 animate-pulse" : "bg-slate-100 dark:bg-white/5 text-slate-400"}`}>
                                 {item.status === "Complete" ? <Check className="w-6 h-6" /> : <Sparkles className="w-6 h-6" />}
                             </div>
                             <div className="space-y-2 text-left">

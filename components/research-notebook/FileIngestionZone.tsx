@@ -94,13 +94,13 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
       <div className="flex items-center justify-between px-1">
         <div className="space-y-1">
           <h2 className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
-            <FileUp className="w-4 h-4 text-emerald-500" /> Evidence Ingestion
+            <FileUp className="w-4 h-4 text-success" /> Evidence Ingestion
           </h2>
           <p className="text-[10px] font-bold uppercase tracking-tight text-muted-foreground/40">
             Local PDF & DOCX Synthesis
           </p>
         </div>
-        <Badge variant="outline" className="bg-emerald-500/5 border-emerald-500/20 text-emerald-600 text-[9px] font-black uppercase tracking-widest px-3">
+        <Badge variant="outline" className="bg-success/5 border-success/20 text-emerald-600 text-[9px] font-black uppercase tracking-widest px-3">
           Native Extraction
         </Badge>
       </div>
@@ -112,7 +112,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
         onClick={() => fileInputRef.current?.click()}
         className={cn(
           "relative group cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all duration-300 overflow-hidden",
-          isDragging ? "border-emerald-500/50 bg-emerald-500/5" : "border-border/60 hover:border-emerald-500/30 hover:bg-emerald-500/3 shadow-premium backdrop-blur-xl",
+          isDragging ? "border-success/50 bg-success/5" : "border-border/60 hover:border-success/30 hover:bg-success/3 shadow-premium backdrop-blur-xl",
           isProcessing && "pointer-events-none opacity-80"
         )}
       >
@@ -127,17 +127,17 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
         <div className="flex flex-col items-center justify-center text-center space-y-4">
           <div className={cn(
             "w-16 h-16 rounded-3xl flex items-center justify-center transition-all duration-500",
-            isProcessing ? "bg-emerald-500/10 scale-90" : "bg-muted group-hover:bg-emerald-500/10 group-hover:scale-110 group-hover:rotate-3 shadow-lg"
+            isProcessing ? "bg-success/10 scale-90" : "bg-muted group-hover:bg-success/10 group-hover:scale-110 group-hover:rotate-3 shadow-lg"
           )}>
             {isProcessing ? (
-              <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
+              <Loader2 className="w-8 h-8 text-success animate-spin" />
             ) : (
-              <FileType className="w-8 h-8 text-muted-foreground group-hover:text-emerald-500 transition-colors" />
+              <FileType className="w-8 h-8 text-muted-foreground group-hover:text-success transition-colors" />
             )}
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-black uppercase tracking-wider text-foreground group-hover:text-emerald-500 transition-colors">
+            <p className="text-xs font-black uppercase tracking-wider text-foreground group-hover:text-success transition-colors">
               {isProcessing ? "Extracting Clinical Intelligence..." : "Drop Clinical Document"}
             </p>
             <p className="text-[10px] font-medium text-muted-foreground max-w-[200px] mx-auto">
@@ -147,8 +147,8 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
 
           {isProcessing && (
             <div className="w-full max-w-[240px] space-y-2">
-              <Progress value={progress} className="h-1 bg-emerald-500/10" indicatorClassName="bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
-              <p className="text-[9px] font-black uppercase tracking-widest text-emerald-500/60 animate-pulse">
+              <Progress value={progress} className="h-1 bg-success/10" indicatorClassName="bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+              <p className="text-[9px] font-black uppercase tracking-widest text-success/60 animate-pulse">
                 Running MarkItDown Engine...
               </p>
             </div>

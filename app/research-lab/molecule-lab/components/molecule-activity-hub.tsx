@@ -52,9 +52,9 @@ export function MoleculeActivityHub({ activities, className }: MoleculeActivityH
                       "absolute -left-1.5 top-0 w-3 h-3 rounded-full flex items-center justify-center bg-zinc-950 border border-zinc-800 ring-4 ring-zinc-950",
                       {
                         "text-blue-500 border-blue-900/50": activity.status === 'info',
-                        "text-emerald-500 border-emerald-900/50": activity.status === 'success',
-                        "text-rose-500 border-rose-900/50": activity.status === 'error',
-                        "text-amber-500 border-amber-900/50": activity.status === 'loading',
+                        "text-success border-emerald-900/50": activity.status === 'success',
+                        "text-destructive border-rose-900/50": activity.status === 'error',
+                        "text-warning border-amber-900/50": activity.status === 'loading',
                       }
                     )}>
                       {activity.status === 'loading' ? (

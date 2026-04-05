@@ -22,7 +22,7 @@ export function ModelDetailHeader({ model }: { model: AIModel }) {
                         <div className="flex items-center gap-1.5 bg-background border px-2 py-1 rounded-lg">
                             <span className={cn(
                                 "h-1.5 w-1.5 rounded-full",
-                                model.status === "Production" ? "bg-emerald-500" : "bg-blue-500"
+                                model.status === "Production" ? "bg-success" : "bg-blue-500"
                             )}></span>
                             <span className="text-[10px] font-bold uppercase tracking-wider">{model.status}</span>
                         </div>
@@ -37,8 +37,8 @@ export function ModelDetailHeader({ model }: { model: AIModel }) {
                 <Badge variant="outline" className={cn(
                     "gap-1.5 px-3 py-1.5 rounded-xl font-bold border",
                     model.complianceStatus === "Compliant"
-                        ? "border-emerald-500 text-emerald-600 bg-emerald-50"
-                        : "border-amber-500 text-amber-600 bg-amber-50"
+                        ? "border-success text-emerald-600 bg-emerald-50"
+                        : "border-warning text-amber-600 bg-amber-50"
                 )}>
                     <ShieldCheck className="h-4 w-4" />
                     {model.complianceStatus}

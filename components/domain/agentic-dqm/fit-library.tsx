@@ -181,16 +181,16 @@ export function FitLibrary() {
                                                             animate={{ width: `${ds.currentFitScore}%` }}
                                                             className={cn(
                                                                 "h-full rounded-full",
-                                                                ds.currentFitScore >= 85 ? "bg-emerald-500" :
-                                                                    ds.currentFitScore >= 70 ? "bg-amber-500" :
+                                                                ds.currentFitScore >= 85 ? "bg-success" :
+                                                                    ds.currentFitScore >= 70 ? "bg-warning" :
                                                                         "bg-rose-500"
                                                             )}
                                                         />
                                                     </div>
                                                     <span className={cn(
                                                         "text-2xl font-black tracking-tighter w-14",
-                                                        ds.currentFitScore >= 85 ? "text-emerald-500" :
-                                                            ds.currentFitScore >= 70 ? "text-amber-500" :
+                                                        ds.currentFitScore >= 85 ? "text-success" :
+                                                            ds.currentFitScore >= 70 ? "text-warning" :
                                                                 "text-rose-500"
                                                     )}>
                                                         {ds.currentFitScore}%

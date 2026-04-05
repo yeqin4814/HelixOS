@@ -18,9 +18,9 @@ interface Policy {
 const getStatusColor = (status: Policy["status"]) => {
     switch (status) {
         case "Active":
-            return "bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 border-emerald-200"
+            return "bg-success/15 text-emerald-700 hover:bg-success/25 border-emerald-200"
         case "Draft":
-            return "bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 border-amber-200"
+            return "bg-warning/15 text-amber-700 hover:bg-warning/25 border-amber-200"
         case "Archived":
             return "bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-200"
         default:

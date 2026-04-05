@@ -1,7 +1,7 @@
 "use server"
 
 import { LocalDB } from "@/lib/db/local";
-import { NativeResearchNote, ResearchNotebook, FindingCard, NativeNoteSourceType } from "@/types/research";
+import { NativeResearchNote, ResearchNotebook, FindingCard, NativeNoteSourceType, WikiSection } from "@/types/research";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
 
@@ -46,7 +46,11 @@ export async function listNativeNotebooks() {
         const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as any[];
         
         const notebooks: ResearchNotebook[] = await Promise.all(rows.map(async (row) => {
-            const findingRows = await db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as any[];
+            const [findingRows, noteRows, wikiRows] = await Promise.all([
+                db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as Promise<any[]>,
+                db.query("SELECT * FROM research_notes WHERE notebook_id = ?", [row.id]) as Promise<NativeNoteRow[]>,
+                db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [row.id]) as Promise<any[]>
+            ]);
             
             const findings: FindingCard[] = findingRows.map(f => ({
                 id: f.id,
@@ -65,6 +69,15 @@ export async function listNativeNotebooks() {
                 name: row.name,
                 description: row.description || '',
                 findings: findings,
+                nativeNotes: noteRows.map(mapNativeNote),
+                wikiSections: wikiRows.map(w => ({
+                    id: w.id,
+                    title: w.title,
+                    content: w.content,
+                    sourceIds: w.source_ids ? JSON.parse(w.source_ids) : [],
+                    agentId: w.agent_id || undefined,
+                    updatedAt: new Date(w.updated_at)
+                })),
                 createdAt: new Date(row.created_at)
             } as ResearchNotebook; 
         }));
@@ -277,6 +290,80 @@ export async function getNativeNote(noteId: string) {
         return { success: true, data: mapNativeNote(row) };
     } catch (error: any) {
         console.error("[DB] Failed to get native note:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function removeFindingFromNotebook(notebookId: string, findingId: string) {
+    const db = new LocalDB();
+    try {
+        await db.execute("DELETE FROM research_findings WHERE id = ? AND notebook_id = ?", [findingId, notebookId]);
+        await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
+        revalidatePath("/research-notebook");
+        return { success: true };
+    } catch (error: any) {
+        console.error("[DB] Failed to remove finding:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function removeNativeNote(notebookId: string, noteId: string) {
+    const db = new LocalDB();
+    try {
+        await db.execute("DELETE FROM research_notes WHERE id = ? AND notebook_id = ?", [noteId, notebookId]);
+        await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
+        revalidatePath("/research-notebook");
+        return { success: true };
+    } catch (error: any) {
+        console.error("[DB] Failed to remove note:", error);
+        return { success: false, error: error.message };
+    }
+}
+export async function updateNotebookWikiSection(
+    notebookId: string,
+    section: Partial<WikiSection> & { id?: string }
+) {
+    const db = new LocalDB();
+    const id = section.id || `wiki_${uuidv4().substring(0, 8)}`;
+    
+    try {
+        await db.execute(
+            `INSERT INTO research_wiki_sections (id, notebook_id, title, content, source_ids, agent_id)
+             VALUES (?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+             title = excluded.title,
+             content = excluded.content,
+             source_ids = excluded.source_ids,
+             agent_id = excluded.agent_id,
+             updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
+            [
+                id,
+                notebookId,
+                section.title || "Untitled Section",
+                section.content || "",
+                JSON.stringify(section.sourceIds || []),
+                section.agentId || null
+            ]
+        );
+        
+        await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
+        revalidatePath("/research-notebook");
+        return { success: true, data: { ...section, id } };
+    } catch (error: any) {
+        console.error("[DB] Failed to update wiki section:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+export async function deleteWikiSection(notebookId: string, sectionId: string) {
+    const db = new LocalDB();
+    try {
+        await db.execute("DELETE FROM research_wiki_sections WHERE id = ? AND notebook_id = ?", [sectionId, notebookId]);
+        await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
+        revalidatePath("/research-notebook");
+        return { success: true };
+    } catch (error: any) {
+        console.error("[DB] Failed to delete wiki section:", error);
         return { success: false, error: error.message };
     }
 }

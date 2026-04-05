@@ -59,7 +59,7 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
                     </div>
                     <span className={cn(
                         "text-[8px] font-bold uppercase tracking-[0.2em] rounded-lg px-2 py-1 border shadow-sm",
-                        asset.tier === "Gold" ? "bg-amber-500/10 text-amber-600 border-amber-500/20" : 
+                        asset.tier === "Gold" ? "bg-warning/10 text-amber-600 border-warning/20" : 
                         asset.tier === "Silver" ? "bg-slate-500/10 text-slate-600 border-slate-500/20" :
                         "bg-orange-500/10 text-orange-600 border-orange-500/20"
                     )}>
@@ -93,7 +93,7 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
                 
                 <div className="flex flex-wrap gap-1.5">
                     {overlapVariables.map((v, i) => (
-                        <div key={i} className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 text-[10px] font-bold border border-emerald-500/10">
+                        <div key={i} className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-success/10 text-emerald-700 text-[10px] font-bold border border-success/10">
                             <CheckCircle2 className="h-2.5 w-2.5" />
                             {v}
                         </div>
@@ -120,8 +120,8 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
 
             {/* Footer: Selection Area */}
             <div className="mt-auto pt-4 border-t border-border/40 flex items-center justify-between gap-3 relative z-10">
-                <div className="flex items-center gap-2 bg-emerald-500/5 px-2 py-1 rounded-lg border border-emerald-500/10">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                <div className="flex items-center gap-2 bg-success/5 px-2 py-1 rounded-lg border border-success/10">
+                    <ShieldCheck className="h-3.5 w-3.5 text-success" />
                     <span className="font-bold uppercase tracking-widest text-[8px] text-emerald-600">Fit for Study</span>
                 </div>
 

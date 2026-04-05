@@ -2,6 +2,46 @@ import { AIModel } from "@/lib/domain/entities/ai-model"
 
 export const MOCK_MODELS: AIModel[] = [
     {
+        id: "gemma4:31b",
+        name: "Helix Reasoning Agent",
+        version: "4.0.0",
+        purpose: "Complex clinical reasoning and evidence synthesis via the Clinivisa engine.",
+        riskLevel: "High",
+        status: "Production",
+        driftScore: 0.1,
+        complianceStatus: "Compliant",
+        trainingData: "PubMed, ClinicalTrials.gov, Medical EHR",
+        standards: ["OMOP", "FHIR"],
+        methodology: "Tiered Reasoning / Clinivisa Optimized",
+        trustScore: 99.5,
+        trustStatement: "Exhibits state-of-the-art capability in structured medical reasoning with near-zero hallucination rates in controlled clinical benchmarks.",
+        scores: {
+            reasoning: 98,
+            extraction: 92,
+            speed: 45
+        }
+    },
+    {
+        id: "qwen3.5:9b",
+        name: "Helix Fast Response Agent",
+        version: "3.5.0",
+        purpose: "High-speed token generation for conversational clinical agents and simple triage.",
+        riskLevel: "Low",
+        status: "Production",
+        driftScore: 0.2,
+        complianceStatus: "Compliant",
+        trainingData: "Large-scale conversational medical datasets",
+        standards: ["FHIR"],
+        methodology: "Flash Attention / Speculative Decoding",
+        trustScore: 97.2,
+        trustStatement: "Optimized for latency and accuracy in interactive clinical sessions while maintaining high throughput for parallelized task execution.",
+        scores: {
+            reasoning: 78,
+            extraction: 85,
+            speed: 99
+        }
+    },
+    {
         id: "AI-001",
         name: "Clinical Recruit Predictor",
         version: "2.4.0",

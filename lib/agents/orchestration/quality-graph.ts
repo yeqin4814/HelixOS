@@ -22,32 +22,29 @@ export type QualityGraphType = typeof QualityGraphState.State;
 // --- NODE FUNCTIONS ---
 
 /**
- * Node 1: Quality Intent Classification
+ * Node 1: Quality Intent Classification (FAST REGEX)
  */
 async function classifyIntent(state: QualityGraphType) {
-    logger.info(`[QualityGraph] Classifying intent using LangChain...`);
+    logger.info(`[QualityGraph] Classifying intent using Regex...`);
     
     // In V3, we extract the latest message content if available
     const lastMessage = state.messages[state.messages.length - 1];
-    const userPrompt = lastMessage?.content || "";
+    const userPrompt = String(lastMessage?.content || "").toLowerCase();
 
-    const model = getLangChainModel('fast');
-    if (!model) throw new Error("LangChain model initialization failed");
-
-    const response = await model.invoke([
-        new SystemMessage("You are the Helix OS Quality Router. Categories: audit, kpi, mitigate. Respond with ONLY the category name."),
-        new HumanMessage(String(userPrompt))
-    ]);
-
-    const intentText = String(response.content).toLowerCase();
-    const intent: QualityGraphType['intent'] = intentText.includes('audit') ? 'audit' 
-                 : intentText.includes('kpi') ? 'kpi'
-                 : intentText.includes('mitigate') ? 'mitigate'
-                 : 'unknown';
+    // High-speed Regex Routing
+    let intent: QualityGraphType['intent'] = 'unknown';
+    
+    if (userPrompt.match(/audit|compliance|rule|score|policy/i)) {
+        intent = 'audit';
+    } else if (userPrompt.match(/kpi|performance|metric|accuracy|rate/i)) {
+        intent = 'kpi';
+    } else if (userPrompt.match(/mitigate|fix|remediate|anomaly|drift/i)) {
+        intent = 'mitigate';
+    }
 
     return { 
         intent,
-        messages: [response] // Keep tracking the routing thought
+        auditTrail: [`Regex routed to: ${intent}`]
     };
 }
 
@@ -55,7 +52,7 @@ import { watchmanOrchestrator } from '../quality/watchman-orchestrator';
 import { auditorOrchestrator } from '../quality/auditor-orchestrator';
 
 /**
- * Node 2: Resource Gathering (Sub-Agent Integration)
+ * Node 2: Resource Gathering (PARALLEL SUB-AGENTS)
  */
 async function gatherEvidence(state: QualityGraphType) {
     logger.info(`[QualityGraph] Invoking specialized sub-orchestrators for intent: ${state.intent}`);
@@ -66,19 +63,28 @@ async function gatherEvidence(state: QualityGraphType) {
     const lastMessage = state.messages.find(m => m instanceof HumanMessage);
     const requestText = String(lastMessage?.content || "");
 
-    if (state.intent === 'kpi' || state.intent === 'audit') {
-        const auditRes = await (auditorOrchestrator as any).generateText(requestText);
-        results.audit = auditRes.state;
-        trails.push(`Auditor executed: Score ${auditRes.state.score}%`);
+    const tasks: Promise<void>[] = [];
+
+    // Parallel execution of structural and business rule agents
+    if (state.intent === 'kpi' || state.intent === 'audit' || state.intent === 'unknown') {
+        tasks.push((async () => {
+            const auditRes = await (auditorOrchestrator as any).generateText(requestText, { skipSummary: true });
+            results.audit = auditRes.state;
+            trails.push(`Auditor telemetry: Score ${auditRes.state.score}%`);
+        })());
     }
 
-    if (state.intent === 'mitigate' || state.intent === 'audit') {
-        // Find table name in request or default
-        const tableName = requestText.match(/table\s+['"]?(\w+)['"]?/i)?.[1] || 'PATIENT_CORE';
-        const watchmanRes = await watchmanOrchestrator.execute(tableName);
-        results.watchman = watchmanRes;
-        trails.push(`Watchman scanned ${tableName}: ${watchmanRes.status}`);
+    if (state.intent === 'mitigate' || state.intent === 'audit' || state.intent === 'unknown') {
+        tasks.push((async () => {
+            const tableName = requestText.match(/table\s+['"]?(\w+)['"]?/i)?.[1] || 'PATIENT_CORE';
+            const watchmanRes = await watchmanOrchestrator.execute(tableName, { skipSummary: true });
+            results.watchman = watchmanRes;
+            trails.push(`Watchman telemetry for ${tableName}: ${watchmanRes.status}`);
+        })());
     }
+
+    // Await all evidence gathering concurrently
+    await Promise.all(tasks);
 
     return { 
         results, 
@@ -87,17 +93,28 @@ async function gatherEvidence(state: QualityGraphType) {
 }
 
 /**
- * Node 3: Synthesis & Action
+ * Node 3: Synthesis & Action (REASONING TIER)
  */
 async function synthesis(state: QualityGraphType) {
-    logger.info(`[QualityGraph] Synthesizing quality response...`);
+    logger.info(`[QualityGraph] Synthesizing final quality assessment...`);
     
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
+    // Construct high-density context for reasoning model
+    const contextStr = JSON.stringify(state.results, null, 2);
+
     const response = await model.invoke([
-        new SystemMessage("You are an expert Helix Quality Analyst."),
-        new HumanMessage(`Context: ${JSON.stringify(state.results)}. Please summarize findings.`)
+        new SystemMessage(`
+            You are the Helix OS Quality Synthesis Agent.
+            Your goal is to provide a "Fit-for-Purpose" assessment based on the provided quality telemetry.
+            
+            STRUCTURE:
+            1. Unified Assessment (Single sentence summary)
+            2. Key Risks (Bullet points from Auditor/Watchman data)
+            3. Action Recommendation
+        `),
+        new HumanMessage(`QUALITY DATA: ${contextStr}`)
     ]);
 
     return { 

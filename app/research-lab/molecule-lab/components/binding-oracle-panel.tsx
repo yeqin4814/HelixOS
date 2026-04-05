@@ -21,7 +21,7 @@ export function BindingOraclePanel({ showResults, selectedMolecule, simulationRe
       <Card className="bg-zinc-900/30 border-zinc-800 backdrop-blur-md">
         <CardHeader>
           <CardTitle className="text-sm flex items-center gap-2 uppercase tracking-tighter italic">
-            <Zap className="w-4 h-4 text-amber-500" />
+            <Zap className="w-4 h-4 text-warning" />
             Binding Oracle
           </CardTitle>
         </CardHeader>
@@ -33,7 +33,7 @@ export function BindingOraclePanel({ showResults, selectedMolecule, simulationRe
             </div>
             <div className="flex justify-between items-center bg-zinc-950/50 p-3 rounded-xl border border-zinc-900">
               <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Affinity Delta</span>
-              <span className="text-lg font-mono font-black text-emerald-500 italic tracking-tighter">
+              <span className="text-lg font-mono font-black text-success italic tracking-tighter">
                 {showResults ? `${simulationResult?.affinity || MOLECULE_TEMPLATES[selectedMolecule]?.affinity || "..."} kcal/mol` : "--"}
               </span>
             </div>

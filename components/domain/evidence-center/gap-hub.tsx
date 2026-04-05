@@ -53,12 +53,12 @@ export function GapHub({
                 </div>
 
                 <div className="space-y-4">
-                    <div className="p-4 rounded-xl glass border border-amber-500/20 space-y-3 shadow-xl relative overflow-hidden">
+                    <div className="p-4 rounded-xl glass border border-warning/20 space-y-3 shadow-xl relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-4 opacity-5">
-                            <Layers className="h-12 w-12 text-amber-500" />
+                            <Layers className="h-12 w-12 text-warning" />
                         </div>
-                        <h3 className="text-[10px] font-black uppercase tracking-wider text-amber-500/80">Gap Intensity Map</h3>
-                        <div className="h-40 bg-white/20 dark:bg-amber-500/5 rounded-xl border border-amber-500/10 flex flex-col items-center justify-center gap-3 p-4 backdrop-blur-sm">
+                        <h3 className="text-[10px] font-black uppercase tracking-wider text-warning/80">Gap Intensity Map</h3>
+                        <div className="h-40 bg-white/20 dark:bg-warning/5 rounded-xl border border-warning/10 flex flex-col items-center justify-center gap-3 p-4 backdrop-blur-sm">
                             <div className="w-full flex justify-between items-center text-[10px] font-bold text-amber-600 uppercase tracking-wider">
                                 <span>Data Reliability</span>
                                 <span>{remediated ? 95 : 82}%</span>
@@ -67,10 +67,10 @@ export function GapHub({
                                 <motion.div
                                     initial={{ width: "82%" }}
                                     animate={{ width: remediated ? "95%" : "82%" }}
-                                    className="h-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.4)]"
+                                    className="h-full bg-warning shadow-[0_0_8px_rgba(245,158,11,0.4)]"
                                 />
                             </div>
-                            <div className="w-full h-px bg-amber-500/10" />
+                            <div className="w-full h-px bg-warning/10" />
                             <div className="w-full flex justify-between items-center text-[10px] font-bold text-amber-600 uppercase tracking-wider">
                                 <span>Pop representation</span>
                                 <span>{remediated ? 88 : 68}%</span>
@@ -79,7 +79,7 @@ export function GapHub({
                                 <motion.div
                                     initial={{ width: "68%" }}
                                     animate={{ width: remediated ? "88%" : "68%" }}
-                                    className="h-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.4)]"
+                                    className="h-full bg-warning shadow-[0_0_8px_rgba(245,158,11,0.4)]"
                                 />
                             </div>
                         </div>

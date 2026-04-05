@@ -81,7 +81,7 @@ export function ResearchSidebar({
             <Tabs value={mode} onValueChange={(v) => setMode(v as any)} className="w-full">
               <TabsList className="grid w-full grid-cols-2 h-9 bg-muted/50 p-1 rounded-xl mb-6">
                 <TabsTrigger value="scout" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-primary/10 data-[state=active]:text-primary">Global Scout</TabsTrigger>
-                <TabsTrigger value="upload" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-emerald-500/10 data-[state=active]:text-emerald-500">Local Files</TabsTrigger>
+                <TabsTrigger value="upload" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-success/10 data-[state=active]:text-success">Local Files</TabsTrigger>
               </TabsList>
               <TabsContent value="scout" className="mt-0 focus-visible:ring-0">
                 <ResearchScouter 
@@ -102,7 +102,7 @@ export function ResearchSidebar({
               <div className="flex items-center justify-between mb-6 px-2">
                  <h5 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Discovery Feed</h5>
                  {results.length > 0 && (
-                    <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest bg-emerald-500/5 text-emerald-600 border-emerald-500/20 px-3">
+                    <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest bg-success/5 text-emerald-600 border-success/20 px-3">
                       {results.length} Found
                     </Badge>
                  )}

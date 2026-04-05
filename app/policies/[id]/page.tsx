@@ -47,7 +47,7 @@ export default function PolicyDetailPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-500 uppercase tracking-widest">
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-success uppercase tracking-widest">
                         <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                         {policy.status}
                     </div>
@@ -135,7 +135,7 @@ export default function PolicyDetailPage() {
                         <div className="space-y-4">
                             <div className="flex items-center justify-between border-b border-border/50 pb-2">
                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Technical Enforcement</h3>
-                                <div className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-500 uppercase tracking-widest">
+                                <div className="flex items-center gap-1.5 text-[10px] font-bold text-success uppercase tracking-widest">
                                     <CheckCircle2 className="h-3 w-3" />
                                     Synchronized
                                 </div>

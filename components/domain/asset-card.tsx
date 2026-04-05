@@ -50,7 +50,7 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
                     </Badge>
                     <span className={cn(
                         "text-[9px] font-bold uppercase tracking-[0.2em] rounded-xl px-2.5 py-1.5 border shadow-sm text-data",
-                        (asset.tier || "Gold") === "Gold" ? "bg-amber-500/10 text-amber-600 border-amber-500/20" : 
+                        (asset.tier || "Gold") === "Gold" ? "bg-warning/10 text-amber-600 border-warning/20" : 
                         (asset.tier || "Gold") === "Silver" ? "bg-slate-500/10 text-slate-600 border-slate-500/20" :
                         "bg-orange-500/10 text-orange-600 border-orange-500/20"
                     )}>
@@ -87,8 +87,8 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
 
             <div className="pt-6 border-t border-border/30 dark:border-white/5 flex items-center justify-between gap-4 text-[11px] relative z-10">
                 <div className="flex items-center gap-5 overflow-hidden">
-                    <div className="flex items-center gap-2.5 bg-emerald-500/5 px-3 py-1.5 rounded-xl border border-emerald-500/10" title="Security Policy Check">
-                        <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                    <div className="flex items-center gap-2.5 bg-success/5 px-3 py-1.5 rounded-xl border border-success/10" title="Security Policy Check">
+                        <ShieldCheck className="h-4 w-4 text-success" />
                         <span className="font-bold uppercase tracking-widest text-[9px] text-emerald-600 text-data">Secure</span>
                     </div>
                     <div className="flex items-center gap-2.5 bg-muted/40 px-3 py-1.5 rounded-xl border border-border/50" title="Data Freshness">

@@ -17,9 +17,9 @@ interface MetadataVersion {
 }
 
 const CHANGE_TYPE_CONFIG: Record<string, { icon: typeof Plus; color: string; bg: string; label: string }> = {
-    CREATED: { icon: Plus, color: "text-emerald-500", bg: "bg-emerald-500", label: "Created" },
+    CREATED: { icon: Plus, color: "text-success", bg: "bg-success", label: "Created" },
     UPDATED: { icon: PenLine, color: "text-blue-500", bg: "bg-blue-500", label: "Updated" },
-    DEPRECATED: { icon: AlertTriangle, color: "text-amber-500", bg: "bg-amber-500", label: "Deprecated" },
+    DEPRECATED: { icon: AlertTriangle, color: "text-warning", bg: "bg-warning", label: "Deprecated" },
     DELETED: { icon: Trash2, color: "text-red-500", bg: "bg-red-500", label: "Deleted" },
 };
 

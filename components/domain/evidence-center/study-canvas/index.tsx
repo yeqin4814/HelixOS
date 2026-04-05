@@ -93,15 +93,15 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     <ArrowLeft className="h-6 w-6 text-white/60" />
                                 </Button>
                                 <div>
-                                    <h2 className="text-3xl font-black tracking-tight text-white capitalize italic">Designing {activeWorkflowElement}</h2>
-                                    <p className="text-[10px] text-[#00F2FF]/40 uppercase tracking-[0.3em] font-black mt-2">Target Trial Emulation • ICH-E9(R1)</p>
+                                    <h2 className="text-3xl font-black tracking-tight text-white capitalize">Designing {activeWorkflowElement}</h2>
+                                    <p className="text-[10px] text-primary/60 uppercase tracking-[0.3em] font-black mt-2">Target Trial Emulation • ICH-E9(R1)</p>
                                 </div>
                             </div>
                             
                             <Button 
                                 onClick={() => onLogicTerminalOpen?.(activeWorkflowElement)}
                                 variant="outline" 
-                                className="h-14 px-8 rounded-3xl font-black text-[10px] uppercase tracking-[0.2em] gap-4 border-[#00F2FF]/20 text-[#00F2FF]/60 bg-[#00F2FF]/5 hover:bg-[#00F2FF]/10 hover:text-[#00F2FF] shadow-[0_0_20px_rgba(0,242,255,0.05)] transition-all"
+                                className="h-14 px-8 rounded-3xl font-black text-[10px] uppercase tracking-[0.2em] gap-4 border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 hover:text-primary shadow-[0_0_20px_rgba(4,96,169,0.05)] transition-all"
                             >
                                 <Binary className="h-5 w-5" />
                                 Logic Library
@@ -110,7 +110,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
 
                         <div className="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-8 min-h-0">
                              <div className="rounded-[3rem] border border-white/[0.05] bg-white/[0.01] shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col relative group backdrop-blur-md">
-                                <div className="absolute inset-0 bg-gradient-to-br from-[#00F2FF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
+                                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
                                 <div className="flex-1 overflow-y-auto">
                                     <PopulationStudyWorkflow
                                         stakeholderMode={stakeholderMode}
@@ -176,8 +176,8 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                             ))}
                                             <div className="h-10 w-px bg-white/5 mx-4 shrink-0" />
                                             <div className="flex flex-col gap-1 pr-4 shrink-0">
-                                                <span className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20 italic">Global Sync</span>
-                                                <span className="text-[10px] font-mono text-[#00F2FF]/60 uppercase tracking-widest">{isAdvancing ? 'Orchestrating...' : 'Cloud Verified'}</span>
+                                                <span className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20">Global Sync</span>
+                                                <span className="text-[10px] font-mono text-primary/60 uppercase tracking-widest">{isAdvancing ? 'Orchestrating...' : 'Cloud Verified'}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -226,26 +226,26 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     <div className="rounded-[3rem] bg-gradient-to-br from-[#00F2FF]/20 to-transparent p-[2px] shadow-2xl overflow-hidden group">
                                         <div className="bg-[#0A0B10]/80 rounded-[2.9rem] p-10 flex flex-col lg:flex-row items-center justify-between gap-10 backdrop-blur-3xl transition-all group-hover:bg-[#0A0B10]/60">
                                             <div className="flex gap-8 items-center">
-                                                <div className="h-20 w-20 bg-[#00F2FF]/10 rounded-[2rem] flex items-center justify-center border border-[#00F2FF]/20 relative overflow-hidden group/icon">
-                                                    <div className="absolute inset-0 bg-[#00F2FF]/5 animate-pulse opacity-0 group-hover:opacity-100 transition-opacity" />
-                                                    <Sparkles className="h-10 w-10 text-[#00F2FF] z-10" />
+                                                <div className="h-20 w-20 bg-primary/10 rounded-[2rem] flex items-center justify-center border border-primary/20 relative overflow-hidden group/icon">
+                                                    <div className="absolute inset-0 bg-primary/5 animate-pulse opacity-0 group-hover:opacity-100 transition-opacity" />
+                                                    <Sparkles className="h-10 w-10 text-primary z-10" />
                                                 </div>
                                                 <div>
-                                                    <h3 className="text-2xl font-black italic tracking-tight text-white uppercase italic">Inference Engine Primed</h3>
-                                                    <p className="text-[10px] text-[#00F2FF]/40 uppercase tracking-[0.3em] font-black mt-2 italic">{study?.artifacts?.length || 0} Validated PICO Components Mapped</p>
+                                                    <h3 className="text-2xl font-black tracking-tight text-white uppercase">Inference Engine Primed</h3>
+                                                    <p className="text-[10px] text-primary/40 uppercase tracking-[0.3em] font-black mt-2">{study?.artifacts?.length || 0} Validated PICO Components Mapped</p>
                                                 </div>
                                             </div>
                                             <div className="flex flex-col sm:flex-row gap-6 shrink-0">
                                                 <Button 
                                                     onClick={onTranslate}
-                                                    className="h-16 px-10 rounded-2xl bg-[#00F2FF] text-[#0A0B10] font-black uppercase tracking-[0.1em] italic text-xs hover:bg-[#00F2FF]/90 hover:scale-[1.05] active:scale-95 transition-all shadow-[0_0_30px_rgba(0,242,255,0.3)] flex items-center gap-4"
+                                                    className="h-16 px-10 rounded-2xl bg-primary text-primary-foreground font-black uppercase tracking-[0.1em] text-xs hover:bg-primary/90 hover:scale-[1.05] active:scale-95 transition-all shadow-[0_0_30px_rgba(4,96,169,0.3)] flex items-center gap-4"
                                                 >
                                                     Emulate Target Trial
                                                     <Sparkles className="h-5 w-5" />
                                                 </Button>
                                                 <Button 
                                                     onClick={() => setShowCertificate(true)}
-                                                    className="h-16 px-10 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white/60 font-black uppercase tracking-[0.1em] italic text-xs hover:bg-white/[0.1] hover:text-white transition-all flex items-center gap-4"
+                                                    className="h-16 px-10 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white/60 font-black uppercase tracking-[0.1em] text-xs hover:bg-white/[0.1] hover:text-white transition-all flex items-center gap-4"
                                                     disabled={study?.stage === 'intake'}
                                                 >
                                                     Digital Certificate
@@ -270,7 +270,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                              <Button 
                                                 variant="ghost" 
                                                 onClick={() => setSidebarVisible(true)}
-                                                className="h-16 w-16 bg-[#00F2FF]/10 text-[#00F2FF] rounded-[2rem] hover:bg-[#00F2FF]/20 border border-[#00F2FF]/20 shadow-2xl"
+                                                className="h-16 w-16 bg-primary/10 text-primary rounded-[2rem] hover:bg-primary/20 border border-primary/20 shadow-2xl"
                                             >
                                                 <Sparkles className="h-6 w-6" />
                                             </Button>

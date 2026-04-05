@@ -171,7 +171,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                 {/* Knowledge Gaps Section */}
                                 <div className="space-y-3">
                                     <div className="flex items-center gap-2 px-1">
-                                        <Target className="h-3.5 w-3.5 text-amber-500" />
+                                        <Target className="h-3.5 w-3.5 text-warning" />
                                         <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Knowledge Gap Detection</h4>
                                     </div>
                                     <div className="grid gap-2">
@@ -187,7 +187,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                 {/* Suggested Directions Section */}
                                 <div className="space-y-3">
                                     <div className="flex items-center gap-2 px-1">
-                                        <Lightbulb className="h-3.5 w-3.5 text-emerald-500" />
+                                        <Lightbulb className="h-3.5 w-3.5 text-success" />
                                         <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Suggested Research Directions</h4>
                                     </div>
                                     <div className="grid gap-2">
@@ -225,9 +225,9 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                             <div className="flex items-start justify-between gap-3 mb-2">
                                                 <div className="flex items-center gap-2">
                                                     {b.recommended ? (
-                                                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                                                        <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                                                     ) : (
-                                                        <AlertCircle className="h-3.5 w-3.5 text-amber-500" />
+                                                        <AlertCircle className="h-3.5 w-3.5 text-warning" />
                                                     )}
                                                     <span className="text-[11px] font-bold text-foreground">{b.title}</span>
                                                 </div>

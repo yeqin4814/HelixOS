@@ -71,15 +71,15 @@ export const AttritionVisualizer = memo(function AttritionVisualizer({
 
                 {/* 3. Final Step Connector */}
                  <div className="flex justify-center h-4">
-                    <div className="w-px bg-emerald-500/20 shadow-sm" />
+                    <div className="w-px bg-success/20 shadow-sm" />
                  </div>
 
                  {/* 4. Final Output */}
-                 <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 p-6 shadow-premium relative overflow-hidden group">
+                 <div className="rounded-3xl border border-success/30 bg-success/5 p-6 shadow-premium relative overflow-hidden group">
                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex items-center justify-between relative z-10">
                         <div className="flex items-center gap-4">
-                             <div className="h-12 w-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                             <div className="h-12 w-12 rounded-2xl bg-success text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
                                 <Users className="h-6 w-6" />
                              </div>
                              <div>
@@ -124,14 +124,14 @@ function StepItem({
             className={cn(
                 "rounded-2xl border p-4 transition-all relative z-10",
                 isFirst ? "bg-muted/40 border-border/50" : 
-                isExclusion ? "bg-orange-500/[0.02] border-orange-500/10" : "bg-emerald-500/[0.02] border-emerald-500/10"
+                isExclusion ? "bg-orange-500/[0.02] border-orange-500/10" : "bg-success/[0.02] border-success/10"
             )}
         >
             <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
                     <div className={cn(
                         "mt-1 rounded-full h-2 w-2",
-                        isFirst ? "bg-muted-foreground" : isExclusion ? "bg-orange-500" : "bg-emerald-500"
+                        isFirst ? "bg-muted-foreground" : isExclusion ? "bg-orange-500" : "bg-success"
                     )} />
                     <div className="space-y-0.5">
                         <h4 className="font-bold text-xs text-foreground leading-none tracking-tight">{label}</h4>
@@ -161,7 +161,7 @@ function StepItem({
                     transition={{ duration: 1, ease: "easeOut" }}
                     className={cn(
                         "h-full rounded-full",
-                        isFirst ? "bg-muted-foreground/40" : isExclusion ? "bg-orange-500/60" : "bg-emerald-500/60"
+                        isFirst ? "bg-muted-foreground/40" : isExclusion ? "bg-orange-500/60" : "bg-success/60"
                     )}
                 />
             </div>

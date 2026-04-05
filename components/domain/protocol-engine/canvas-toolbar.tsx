@@ -2,7 +2,7 @@
 
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Save, Sparkles, Rocket } from "lucide-react"
+import { Save, Sparkles, Rocket, History, LayoutGrid, Terminal } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface CanvasToolbarProps {
@@ -27,67 +27,86 @@ export function CanvasToolbar({
     onTabChange
 }: CanvasToolbarProps) {
     return (
-        <header className="h-16 border-b border-border bg-white dark:bg-slate-900 px-6 flex items-center justify-between shadow-sm sticky top-0 z-10">
-            <div className="flex items-center gap-6 flex-1">
-                <Input 
-                    value={title}
-                    onChange={(e) => onTitleChange(e.target.value)}
-                    className="max-w-md border-none font-black text-lg focus-visible:ring-0 bg-transparent px-0"
-                    placeholder="Enter Protocol Title…"
-                    name="protocol-title"
-                    autoComplete="off"
-                />
+        <header className="h-20 border-b border-white/5 bg-[#0D0E15]/80 backdrop-blur-xl px-8 flex items-center justify-between shadow-2xl sticky top-0 z-10 transition-all duration-500">
+            <div className="flex items-center gap-10 flex-1">
+                <div className="flex items-center gap-4 group cursor-pointer">
+                    <div className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium group-hover:scale-110 transition-transform">
+                        <Terminal className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="flex flex-col">
+                        <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.3em]">Protocol Node</span>
+                        <Input 
+                            value={title}
+                            onChange={(e) => onTitleChange(e.target.value)}
+                            className="max-w-md border-none font-black text-lg focus-visible:ring-0 bg-transparent px-0 h-auto py-0 text-white placeholder:text-slate-800 uppercase tracking-tight"
+                            placeholder="Identify Protocol Master..."
+                            name="protocol-title"
+                            autoComplete="off"
+                        />
+                    </div>
+                </div>
                 
                 {/* Tab Switcher */}
-                <div className="flex items-center bg-slate-100 dark:bg-slate-800/50 p-1 rounded-xl border border-border/50 shadow-inner overflow-hidden">
+                <div className="flex items-center bg-white/[0.03] p-1.5 rounded-2xl border border-white/5 shadow-inner overflow-hidden">
                     <button 
                         onClick={() => onTabChange('canvas')}
                         className={cn(
-                            "px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest rounded-lg transition-all active:scale-95",
-                            activeTab === 'canvas' ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-sm" : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                            "px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all flex items-center gap-2.5 active:scale-95",
+                            activeTab === 'canvas' ? "bg-primary text-white shadow-premium" : "text-muted-foreground hover:text-white"
                         )}
                     >
+                        <LayoutGrid className="h-3.5 w-3.5" />
                         Authoring
                     </button>
                     <button 
                         onClick={() => onTabChange('history')}
                         className={cn(
-                            "px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest rounded-lg transition-all active:scale-95",
-                            activeTab === 'history' ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-sm" : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                            "px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all flex items-center gap-2.5 active:scale-95",
+                            activeTab === 'history' ? "bg-white/[0.05] text-primary shadow-inner" : "text-muted-foreground hover:text-white"
                         )}
                     >
-                        Version History
+                        <History className="h-3.5 w-3.5" />
+                        Audit Log
                     </button>
                 </div>
             </div>
             
-            <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" className="rounded-xl gap-2 font-bold px-4" onClick={onSave}>
+            <div className="flex items-center gap-3">
+                <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="rounded-2xl gap-3 font-black uppercase tracking-[0.2em] text-[10px] px-6 h-12 bg-white/[0.02] border-white/10 text-muted-foreground hover:bg-white/5 active:scale-[0.98] transition-all" 
+                    onClick={onSave}
+                >
                     <Save className="h-4 w-4" />
                     Snapshot
                 </Button>
                 <Button 
-                    size="sm" 
+                    size="lg" 
                     className={cn(
-                        "rounded-lg gap-2 shadow-lg transition-all",
-                        isReviewing ? "bg-amber-500 hover:bg-amber-600 shadow-amber-600/20" : "bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20"
+                        "rounded-2xl gap-3 shadow-premium transition-all h-12 px-8 font-black uppercase tracking-[0.2em] text-[10px] active:scale-[0.98]",
+                        isReviewing ? "bg-amber-600/20 text-warning border border-warning/30" : "bg-primary hover:bg-primary/90 text-white"
                     )}
                     onClick={onAgentReview}
                 >
                     <Sparkles className="h-4 w-4" />
-                    {isReviewing ? "Reviewing…" : "Agentic Review"}
+                    {isReviewing ? "Inspecting…" : "Agentic Review"}
                 </Button>
                 {onLaunch && (
                     <Button 
-                        size="sm" 
-                        onClick={onLaunch}
-                        className="rounded-lg gap-2 bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20 flex animate-in fade-in slide-in-from-right-2 duration-1000"
+                        size="lg" 
+                        onClick={handleLaunchInternal}
+                        className="rounded-2xl gap-3 bg-emerald-600 hover:bg-emerald-700 text-white shadow-premium shadow-emerald-500/20 h-12 px-8 font-black uppercase tracking-[0.2em] text-[10px] flex animate-in fade-in slide-in-from-right-2 duration-1000 active:scale-[0.98] transition-all"
                     >
                         <Rocket className="h-4 w-4" />
-                        Launch Study
+                        Launch Consensus
                     </Button>
                 )}
             </div>
         </header>
     )
+
+    function handleLaunchInternal() {
+        if (onLaunch) onLaunch()
+    }
 }

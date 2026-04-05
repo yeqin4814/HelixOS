@@ -49,7 +49,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                 </div>
                 <div className={cn(
                     "flex h-8 w-8 items-center justify-center rounded-lg ring-2 ring-background transition-all shadow-sm",
-                    isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-amber-500 text-white" : isCDO ? "bg-teal-500 text-white" : isScientist ? "bg-indigo-600 text-white" : isMedTechUser ? "bg-violet-600 text-white" : "bg-emerald-500 text-white"
+                    isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-warning text-white" : isCDO ? "bg-teal-500 text-white" : isScientist ? "bg-indigo-600 text-white" : isMedTechUser ? "bg-violet-600 text-white" : "bg-success text-white"
                 )}>
                     {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <User className="h-4 w-4" />}
                 </div>
@@ -82,9 +82,9 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                             onClick={() => toggleRole("operations_lead")}
                             className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-foreground"
                         >
-                            <Briefcase className="h-4 w-4 text-amber-500" />
+                            <Briefcase className="h-4 w-4 text-warning" />
                             <span className="flex-1 text-left font-medium">Operations Lead</span>
-                            {isOperationsLead && <Check className="h-4 w-4 text-amber-500" />}
+                            {isOperationsLead && <Check className="h-4 w-4 text-warning" />}
                         </button>
 
                         <button
@@ -93,9 +93,9 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                             onClick={() => toggleRole("business_user")}
                             className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-foreground"
                         >
-                            <Briefcase className="h-4 w-4 text-emerald-500" />
+                            <Briefcase className="h-4 w-4 text-success" />
                             <span className="flex-1 text-left font-medium">Business User</span>
-                            {!isAdmin && !isOperationsLead && !isCDO && <Check className="h-4 w-4 text-emerald-500" />}
+                            {!isAdmin && !isOperationsLead && !isCDO && <Check className="h-4 w-4 text-success" />}
                         </button>
 
                         <button

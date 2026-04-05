@@ -31,7 +31,7 @@ export function ModelDetailStrategy({ model }: { model: AIModel }) {
             {/* Applications */}
             <div className="space-y-4 pt-4 border-t border-dashed">
                 <h3 className="font-heading font-black text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                    <Network className="h-4 w-4 text-emerald-500" /> Embedded Applications
+                    <Network className="h-4 w-4 text-success" /> Embedded Applications
                 </h3>
                 <div className="flex flex-wrap gap-2">
                     {model.applications?.map((app, i) => (

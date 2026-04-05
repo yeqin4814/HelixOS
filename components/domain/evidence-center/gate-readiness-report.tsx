@@ -114,7 +114,7 @@ export function GateReadinessReport({
                                         className="p-4 rounded-2xl border border-border bg-muted/20 group flex items-center justify-between transition-colors hover:border-indigo-500/30"
                                     >
                                         <div className="flex items-center gap-4">
-                                            <div className="h-10 w-10 rounded-xl bg-background border border-border flex items-center justify-center text-muted-foreground/40 group-hover:text-amber-500 transition-colors">
+                                            <div className="h-10 w-10 rounded-xl bg-background border border-border flex items-center justify-center text-muted-foreground/40 group-hover:text-warning transition-colors">
                                                 <FileWarning className="h-5 w-5" />
                                             </div>
                                             <div>

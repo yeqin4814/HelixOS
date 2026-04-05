@@ -61,20 +61,20 @@ function GuardrailCard({ name, description, status, blockedCount, risk }: Guardr
     return (
         <div className={`p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden group hover:scale-[1.02] ${
             isWarning 
-                ? 'border-amber-500/30 bg-amber-500/5 shadow-[0_0_20px_rgba(245,158,11,0.05)]' 
+                ? 'border-warning/30 bg-warning/5 shadow-[0_0_20px_rgba(245,158,11,0.05)]' 
                 : 'border-border/50 bg-card/40 shadow-premium'
         }`}>
             {/* Status indicator line */}
-            <div className={`absolute top-0 left-0 w-1.5 h-full ${isWarning ? 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]' : 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]'}`} />
+            <div className={`absolute top-0 left-0 w-1.5 h-full ${isWarning ? 'bg-warning shadow-[0_0_10px_rgba(245,158,11,0.5)]' : 'bg-success shadow-[0_0_10px_rgba(16,185,129,0.5)]'}`} />
 
             <div className="flex items-start justify-between mb-4 pl-3">
                 <h3 className="font-black text-foreground tracking-tight text-sm uppercase">{name}</h3>
                 <div className="flex items-center gap-2">
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 bg-muted/50 border border-border/30 px-2 py-0.5 rounded-md">{risk}</span>
                     {isWarning ? (
-                        <ShieldAlert className="h-4 w-4 text-amber-500" />
+                        <ShieldAlert className="h-4 w-4 text-warning" />
                     ) : (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        <CheckCircle2 className="h-4 w-4 text-success" />
                     )}
                 </div>
             </div>

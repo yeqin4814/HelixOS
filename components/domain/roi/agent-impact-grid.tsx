@@ -22,9 +22,9 @@ const AGENT_IMPACTS = [
         value: "$850K",
         description: "Cost avoidance from blocking 14 malformed data loads before consumption.",
         icon: Activity,
-        color: "text-emerald-500",
-        bg: "bg-emerald-500/10",
-        borderColor: "border-emerald-500/20"
+        color: "text-success",
+        bg: "bg-success/10",
+        borderColor: "border-success/20"
     },
     {
         id: "gatekeeper",
@@ -44,9 +44,9 @@ const AGENT_IMPACTS = [
         value: "12 Incidents",
         description: "Proactive alerting on schema changes that violated GDPR masking rules.",
         icon: Shield,
-        color: "text-amber-500",
-        bg: "bg-amber-500/10",
-        borderColor: "border-amber-500/20"
+        color: "text-warning",
+        bg: "bg-warning/10",
+        borderColor: "border-warning/20"
     },
     {
         id: "shopper",

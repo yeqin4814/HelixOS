@@ -24,7 +24,7 @@ export function PartnershipSummaryCards({ vendors, pipelineCount, atRiskCount }:
                 </div>
                 <div className="flex items-baseline gap-2">
                     <span className="text-3xl font-heading font-black tracking-tight">{vendors.length}</span>
-                    <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-0.5"><TrendingUp className="h-3 w-3" /> 2 Strategic</span>
+                    <span className="text-[10px] font-bold text-success flex items-center gap-0.5"><TrendingUp className="h-3 w-3" /> 2 Strategic</span>
                 </div>
             </div>
 

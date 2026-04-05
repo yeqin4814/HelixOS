@@ -39,7 +39,7 @@ export function PageHeader({
             <div className="flex items-start gap-5">
                 {Icon && (
                     <div className={cn(
-                        "flex items-center justify-center rounded-2xl bg-primary text-primary-foreground border border-black/5 shadow-premium shrink-0 mt-1 transition-all hover:scale-105 duration-500",
+                        "flex items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground border border-black/10 shadow-[0_10px_25px_-5px_rgba(var(--primary-rgb),0.5)] shrink-0 mt-1 transition-all hover:scale-110 hover:shadow-[0_15px_35px_-5px_rgba(var(--primary-rgb),0.6)] duration-500 group-hover:rotate-3",
                         size === 'compact' ? "h-11 w-11" : "h-14 w-14"
                     )}>
                         <Icon className={cn(size === 'compact' ? "h-5 w-5" : "h-7 w-7")} aria-hidden="true" />

@@ -110,7 +110,7 @@ export function FindingDetailDialog({
 
               <section className="space-y-4 pt-4 border-t border-border/30">
                 <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 flex items-center gap-2">
-                  <div className="w-1 h-3 bg-emerald-500 rounded-full" />
+                  <div className="w-1 h-3 bg-success rounded-full" />
                   Evidence Anchors (Verified Meta-Data)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

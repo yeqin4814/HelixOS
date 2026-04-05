@@ -103,8 +103,8 @@ export function HelixCoPilot({
                     <div className={cn(
                         "h-8 w-8 rounded-lg flex items-center justify-center border shadow-inner",
                         activeMode.color === "indigo" ? "bg-indigo-500/20 border-indigo-500/30" : 
-                        activeMode.color === "emerald" ? "bg-emerald-500/20 border-emerald-500/30" : 
-                        activeMode.color === "amber" ? "bg-amber-500/20 border-amber-500/30" : "bg-slate-500/20 border-slate-500/30"
+                        activeMode.color === "emerald" ? "bg-success/20 border-success/30" : 
+                        activeMode.color === "amber" ? "bg-warning/20 border-warning/30" : "bg-slate-500/20 border-slate-500/30"
                     )}>
                         {activeMode.icon}
                     </div>
@@ -114,8 +114,8 @@ export function HelixCoPilot({
                             <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-full bg-background/50 border border-border shadow-sm">
                                 <div className={cn("h-1.5 w-1.5 rounded-full animate-pulse", 
                                     activeMode.color === "indigo" ? "bg-indigo-500" : 
-                                    activeMode.color === "emerald" ? "bg-emerald-500" : 
-                                    activeMode.color === "amber" ? "bg-amber-500" : "bg-slate-500"
+                                    activeMode.color === "emerald" ? "bg-success" : 
+                                    activeMode.color === "amber" ? "bg-warning" : "bg-slate-500"
                                 )} />
                                 <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-tighter">Live</span>
                             </div>
@@ -191,10 +191,10 @@ function ModelArchitectContent({ pico }: { pico: any }) {
     return (
         <div className="flex flex-col h-full overflow-y-auto">
             <div className="p-6 space-y-6">
-                <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 space-y-3 shadow-inner">
+                <div className="p-4 rounded-xl bg-warning/5 border border-warning/10 space-y-3 shadow-inner">
                     <div className="flex items-center gap-2">
-                        <Zap className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
-                        <h4 className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Logic Suggestions</h4>
+                        <Zap className="h-3.5 w-3.5 text-warning animate-pulse" />
+                        <h4 className="text-[10px] font-bold text-warning uppercase tracking-widest">Logic Suggestions</h4>
                     </div>
                     <ul className="space-y-2">
                         {[
@@ -204,7 +204,7 @@ function ModelArchitectContent({ pico }: { pico: any }) {
                             "Cox Proportional Hazards for time-to-event analysis"
                         ].map((suggestion, i) => (
                             <li key={i} className="flex gap-2 text-xs text-foreground/80 leading-relaxed group">
-                                <ChevronRight className="h-3 w-3 mt-1 text-amber-500/50 group-hover:text-amber-500 transition-colors shrink-0" />
+                                <ChevronRight className="h-3 w-3 mt-1 text-warning/50 group-hover:text-warning transition-colors shrink-0" />
                                 <span>{suggestion}</span>
                             </li>
                         ))}
@@ -214,11 +214,11 @@ function ModelArchitectContent({ pico }: { pico: any }) {
                 <div className="space-y-4">
                     <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 px-1 italic">PICO Verification</h3>
                     <div className="grid grid-cols-2 gap-3">
-                        <div className="p-3 rounded-lg bg-muted/30 border border-border group hover:border-amber-500/30 transition-all shadow-sm">
+                        <div className="p-3 rounded-lg bg-muted/30 border border-border group hover:border-warning/30 transition-all shadow-sm">
                             <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Population</span>
                             <p className="text-xs text-foreground font-medium truncate mt-0.5">{pico?.population || "Undefined"}</p>
                         </div>
-                        <div className="p-3 rounded-lg bg-muted/30 border border-border group hover:border-amber-500/30 transition-all shadow-sm">
+                        <div className="p-3 rounded-lg bg-muted/30 border border-border group hover:border-warning/30 transition-all shadow-sm">
                             <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Outcome</span>
                             <p className="text-xs text-foreground font-medium truncate mt-0.5">{pico?.outcome || "Undefined"}</p>
                         </div>
@@ -226,7 +226,7 @@ function ModelArchitectContent({ pico }: { pico: any }) {
                 </div>
 
                 <div className="pt-4">
-                    <Button className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-[10px] uppercase tracking-widest h-10 rounded-xl gap-2 shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all active:scale-95">
+                    <Button className="w-full bg-warning hover:bg-amber-600 text-slate-950 font-black text-[10px] uppercase tracking-widest h-10 rounded-xl gap-2 shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all active:scale-95">
                         <ArrowUpRight className="h-3.5 w-3.5" />
                         Generate Execution Script
                     </Button>

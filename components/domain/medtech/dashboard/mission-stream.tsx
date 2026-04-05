@@ -21,7 +21,7 @@ export function MissionStream() {
                 {missions.map((m, i) => (
                     <div key={m.id || i} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-border/20 group hover:bg-white/10 transition-all cursor-pointer">
                         <div className="flex items-center gap-3">
-                            <div className={cn("h-1.5 w-1.5 rounded-full shadow-[0_0_8px]", m.status === "completed" ? "bg-emerald-500 shadow-emerald-500/40" : "bg-primary shadow-primary/40 animate-pulse")} />
+                            <div className={cn("h-1.5 w-1.5 rounded-full shadow-[0_0_8px]", m.status === "completed" ? "bg-success shadow-emerald-500/40" : "bg-primary shadow-primary/40 animate-pulse")} />
                             <div>
                                 <p className="text-[10px] font-black text-foreground uppercase tracking-wider">{m.label}</p>
                                 <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mt-1">{m.type}</p>

@@ -128,7 +128,7 @@ export default function CodifiedPolicyPage() {
                             </div>
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 hidden md:flex">
                                 <div className={cn("h-1.5 w-1.5 rounded-full bg-emerald-500", !isValidating && "shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse")} />
-                                <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">
+                                <span className="text-[9px] font-bold text-success uppercase tracking-widest">
                                     {isValidating ? "Validating…" : "Live Sync"}
                                 </span>
                             </div>
@@ -234,7 +234,7 @@ export default function CodifiedPolicyPage() {
                                                 key="compliant"
                                                 initial={{ opacity: 0, scale: 0.95 }}
                                                 animate={{ opacity: 1, scale: 1 }}
-                                                className="flex flex-col items-center gap-2 text-emerald-500"
+                                                className="flex flex-col items-center gap-2 text-success"
                                             >
                                                 <CheckCircle2 className="h-6 w-6" />
                                                 <span className="font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">Decision: Compliant</span>

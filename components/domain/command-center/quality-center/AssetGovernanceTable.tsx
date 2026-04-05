@@ -78,7 +78,7 @@ export function AssetGovernanceTable() {
                                                     transition={{ duration: 1, delay: 0.2 }}
                                                     className={cn(
                                                         "h-full rounded-full",
-                                                        asset.score > 90 ? "bg-emerald-500" : asset.score > 80 ? "bg-blue-500" : "bg-amber-500"
+                                                        asset.score > 90 ? "bg-success" : asset.score > 80 ? "bg-blue-500" : "bg-warning"
                                                     )}
                                                 />
                                             </div>
@@ -88,15 +88,15 @@ export function AssetGovernanceTable() {
                                     <td className="p-4">
                                         <div className="flex items-center gap-2">
                                             {asset.status === 'Certified' ? (
-                                                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                                <CheckCircle2 className="h-4 w-4 text-success" />
                                             ) : asset.status === 'Degraded' ? (
-                                                <AlertCircle className="h-4 w-4 text-amber-500" />
+                                                <AlertCircle className="h-4 w-4 text-warning" />
                                             ) : (
                                                 <ShieldCheck className="h-4 w-4 text-blue-500" />
                                             )}
                                             <span className={cn(
                                                 "text-[11px] font-bold uppercase tracking-tight",
-                                                asset.status === 'Certified' ? "text-emerald-500" : asset.status === 'Degraded' ? "text-amber-500" : "text-blue-500"
+                                                asset.status === 'Certified' ? "text-success" : asset.status === 'Degraded' ? "text-warning" : "text-blue-500"
                                             )}>
                                                 {asset.status}
                                             </span>

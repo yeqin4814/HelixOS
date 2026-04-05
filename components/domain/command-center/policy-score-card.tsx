@@ -9,7 +9,7 @@ export function PolicyScoreCard() {
     const scores = [
         { label: "Dataset Compliance", value: 84, icon: ShieldCheck, color: "bg-primary" },
         { label: "Access Governance", value: 92, icon: Target, color: "bg-indigo-500" },
-        { label: "Pipeline Registry", value: 67, icon: Zap, color: "bg-amber-500" },
+        { label: "Pipeline Registry", value: 67, icon: Zap, color: "bg-warning" },
     ]
 
     return (

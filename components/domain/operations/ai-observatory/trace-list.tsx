@@ -109,7 +109,7 @@ export function TraceList() {
                                 <div className={cn(
                                     "px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-[0.2em] border",
                                     trace.status === "COMPLETED"
-                                        ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                        ? "bg-success/10 text-success border-success/20"
                                         : "bg-rose-500/10 text-rose-500 border-rose-500/20"
                                 )}>
                                     {trace.status}
@@ -122,7 +122,7 @@ export function TraceList() {
                                     {trace.duration}
                                 </span>
                                 <span className="flex items-center gap-1.5 text-[9px] font-black uppercase text-muted-foreground tracking-widest">
-                                    <Coins className="h-3 w-3 text-amber-500/60" />
+                                    <Coins className="h-3 w-3 text-warning/60" />
                                     {trace.totalTokens} tkn
                                 </span>
                                 <span className="flex items-center gap-1.5 text-[9px] font-black uppercase text-muted-foreground tracking-widest font-mono">
@@ -159,7 +159,7 @@ export function TraceList() {
                                     <h3 className="text-2xl font-black text-foreground tracking-tighter uppercase">
                                         Trace <span className="text-primary opacity-50">#</span>{selectedTrace.split("-")[1]}
                                     </h3>
-                                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                    <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                                 </div>
                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Root Analysis Terminal • Protocol V.2026.04</p>
                             </div>
@@ -194,8 +194,8 @@ export function TraceList() {
                                                 "h-12 w-1.5 rounded-full shadow-lg",
                                                 span.type === "LLM" ? "bg-violet-500 shadow-violet-500/20" :
                                                     span.type === "TOOL" ? "bg-blue-500 shadow-blue-500/20" :
-                                                        span.type === "DB" ? "bg-emerald-500 shadow-emerald-500/20" :
-                                                            "bg-amber-500 shadow-amber-500/20"
+                                                        span.type === "DB" ? "bg-success shadow-emerald-500/20" :
+                                                            "bg-warning shadow-amber-500/20"
                                             )} />
                                             <div>
                                                 <div className="flex items-center gap-3">
@@ -232,8 +232,8 @@ export function TraceList() {
                                 <div className="flex items-center justify-between mb-6">
                                     <div className="flex gap-1.5">
                                         <div className="h-2.5 w-2.5 rounded-full bg-rose-500/40" />
-                                        <div className="h-2.5 w-2.5 rounded-full bg-amber-500/40" />
-                                        <div className="h-2.5 w-2.5 rounded-full bg-emerald-500/40" />
+                                        <div className="h-2.5 w-2.5 rounded-full bg-warning/40" />
+                                        <div className="h-2.5 w-2.5 rounded-full bg-success/40" />
                                     </div>
                                     <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">System Manifest</span>
                                 </div>

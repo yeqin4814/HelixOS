@@ -100,7 +100,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                                 <p className="text-muted-foreground italic">"{pico?.population || "Cohort definition pending..."}"</p>
                                 <div className="mt-3 pt-3 border-t border-border/30 flex gap-2">
                                     <Badge variant="outline" className="text-[8px] uppercase tracking-tighter">ICD-10 M90</Badge>
-                                    <Badge variant="outline" className="text-[8px] uppercase tracking-tighter text-emerald-500 border-emerald-500/20">Validated</Badge>
+                                    <Badge variant="outline" className="text-[8px] uppercase tracking-tighter text-success border-success/20">Validated</Badge>
                                 </div>
                             </div>
                         </section>
@@ -222,7 +222,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                                                     <span className="text-2xl font-black text-foreground tabular-nums tracking-tighter">{metric.value}</span>
                                                     <Badge className={cn(
                                                         "text-[8px] font-black border-none",
-                                                        metric.status === "positive" ? "bg-emerald-500/10 text-emerald-400" : 
+                                                        metric.status === "positive" ? "bg-success/10 text-emerald-400" : 
                                                         metric.status === "safe" ? "bg-blue-500/10 text-blue-400" : 
                                                         "bg-muted text-muted-foreground"
                                                     )}>
@@ -250,7 +250,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                                                         <Button variant="outline" size="sm" className="h-7 text-[9px] font-black uppercase tracking-widest border-border text-muted-foreground rounded-lg">
                                                             Reject Changes
                                                         </Button>
-                                                        <Button size="sm" className="h-7 text-[9px] font-black uppercase tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-4">
+                                                        <Button size="sm" className="h-7 text-[9px] font-black uppercase tracking-widest bg-emerald-600 hover:bg-success text-white rounded-lg px-4">
                                                             Apply & Commit
                                                         </Button>
                                                     </div>

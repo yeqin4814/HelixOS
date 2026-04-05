@@ -82,9 +82,9 @@ const MOCK_SUB_STATUS: Record<string, { name: string; status: "active" | "idle" 
 }
 
 const STATUS_INDICATOR = {
-    active: { color: "bg-emerald-500", label: "Active", textColor: "text-emerald-500" },
+    active: { color: "bg-success", label: "Active", textColor: "text-success" },
     idle: { color: "bg-muted-foreground/30", label: "Idle", textColor: "text-muted-foreground" },
-    warning: { color: "bg-amber-500", label: "Warning", textColor: "text-amber-500" },
+    warning: { color: "bg-warning", label: "Warning", textColor: "text-warning" },
 }
 
 /** Agent Card for the roster view */
@@ -132,13 +132,13 @@ function AgentRosterCard({ agent, index }: { agent: PlatformAgent; index: number
             {/* Quick Status Bar */}
             <div className="flex items-center gap-4 mt-4 pt-3 border-t border-border/50">
                 <div className="flex items-center gap-1.5">
-                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <div className="h-1.5 w-1.5 rounded-full bg-success" />
                     <span className="text-[9px] font-bold text-muted-foreground">{activeCount} Active</span>
                 </div>
                 {warningCount > 0 && (
                     <div className="flex items-center gap-1.5">
-                        <div className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                        <span className="text-[9px] font-bold text-amber-500">{warningCount} Warning</span>
+                        <div className="h-1.5 w-1.5 rounded-full bg-warning" />
+                        <span className="text-[9px] font-bold text-warning">{warningCount} Warning</span>
                     </div>
                 )}
                 <div className="flex items-center gap-1.5 ml-auto">
@@ -188,7 +188,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
                 </div>
                 
                 <div className="flex flex-col items-end">
-                  <span className="text-[10px] font-black tracking-widest text-emerald-500 uppercase">Synchronized</span>
+                  <span className="text-[10px] font-black tracking-widest text-success uppercase">Synchronized</span>
                   <span className="text-[9px] text-muted-foreground/40 font-mono italic">Last sync: 12s ago</span>
                 </div>
             </div>

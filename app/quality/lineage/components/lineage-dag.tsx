@@ -61,7 +61,7 @@ export function LineageDAG({ nodes }: LineageDAGProps) {
                     isSource ? "border-red-500 bg-red-500/10" : "border-amber-500 bg-amber-500/10"
                 ),
                 text: isSource ? "text-red-700 dark:text-red-400 font-black" : "text-amber-700 dark:text-amber-400 font-bold",
-                icon: isSource ? "text-red-600 dark:text-red-500 animate-bounce" : "text-amber-600 dark:text-amber-500"
+                icon: isSource ? "text-red-600 dark:text-red-500 animate-bounce" : "text-amber-600 dark:text-warning"
             }
         }
 

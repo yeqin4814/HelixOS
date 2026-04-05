@@ -72,8 +72,8 @@ export function DeviceFleet() {
                                 <div className="flex items-center gap-3">
                                     <div className={cn(
                                         "h-8 w-8 rounded-lg flex items-center justify-center border",
-                                        device.status === 'online' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" :
-                                        device.status === 'warning' ? "bg-amber-500/10 border-amber-500/20 text-amber-500" :
+                                        device.status === 'online' ? "bg-success/10 border-success/20 text-success" :
+                                        device.status === 'warning' ? "bg-warning/10 border-warning/20 text-warning" :
                                         "bg-rose-500/10 border-rose-500/20 text-rose-500"
                                     )}>
                                         {device.type === 'Lead' ? <Activity className="h-4 w-4" /> : 
@@ -119,7 +119,7 @@ export function DeviceFleet() {
             <div className="p-4 bg-white/5 border-t border-white/5">
                 <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
                     <span>Active Telemetry Streams</span>
-                    <span className="text-emerald-500">84 Active / 2 Degraded</span>
+                    <span className="text-success">84 Active / 2 Degraded</span>
                 </div>
             </div>
         </Card>

@@ -9,18 +9,18 @@ export function ModelDetailData({ model }: { model: AIModel }) {
         <div className="space-y-6">
             <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
                 <h3 className="font-heading font-black text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                    <Database className="h-4 w-4 text-amber-500" /> Referenced Data Assets
+                    <Database className="h-4 w-4 text-warning" /> Referenced Data Assets
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
                     {model.datasets?.map((ds, i) => (
-                        <div key={i} className="flex items-center justify-between p-4 rounded-xl bg-amber-500/[0.03] border border-amber-500/10 hover:bg-amber-500/[0.05] transition-colors cursor-pointer group">
+                        <div key={i} className="flex items-center justify-between p-4 rounded-xl bg-warning/[0.03] border border-warning/10 hover:bg-warning/[0.05] transition-colors cursor-pointer group">
                             <div className="flex items-center gap-3">
                                 <div className="h-8 w-8 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600 border border-amber-200 shadow-sm">
                                     <Database className="h-4 w-4" />
                                 </div>
                                 <span className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">{ds}</span>
                             </div>
-                            <UIByBadge variant="outline" className="text-[9px] uppercase tracking-widest font-black text-muted-foreground/60 border-amber-500/20">Marketplace Asset</UIByBadge>
+                            <UIByBadge variant="outline" className="text-[9px] uppercase tracking-widest font-black text-muted-foreground/60 border-warning/20">Marketplace Asset</UIByBadge>
                         </div>
                     )) || <p className="text-sm text-muted-foreground">No explicit dataset linked to this model's FAIR registry yet.</p>}
                 </div>

@@ -46,12 +46,12 @@ export function EvidenceSidebar({
                         <Repeat className="h-4 w-4" />
                     </Button>
                 </div>
-                <h2 className="text-lg font-black text-foreground uppercase tracking-tight leading-none italic">
+                <h2 className="text-xl font-black text-foreground uppercase tracking-tight leading-none">
                     {stakeholderConfig?.label || "Evidence Center"}
                 </h2>
                 <div className="flex items-center gap-1.5 mt-2">
-                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter italic">Active Analytics Study</span>
+                    <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">Active Analytics Study</span>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@ export function EvidenceSidebar({
                 
                 {/* 1. PLAN PHASE */}
                 <div className="space-y-1.5">
-                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">I. Plan & Design</h3>
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2">I. Plan & Design</h3>
                     <TabLink
                         id="desk"
                         activeId={activeTab}
@@ -82,7 +82,7 @@ export function EvidenceSidebar({
 
                 {/* 2. TEST PHASE */}
                 <div className="space-y-1.5">
-                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">II. Test & Verify</h3>
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2">II. Test & Verify</h3>
                     <TabLink
                         id="sandbox"
                         activeId={activeTab}
@@ -96,7 +96,7 @@ export function EvidenceSidebar({
 
                 {/* 3. EXECUTE PHASE */}
                 <div className="space-y-1.5">
-                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">III. Execute & Valid.</h3>
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2">III. Execute & Valid.</h3>
                     <TabLink
                         id="causal"
                         activeId={activeTab}
@@ -110,7 +110,7 @@ export function EvidenceSidebar({
 
                 {/* 4. PACKAGE PHASE */}
                 <div className="space-y-1.5">
-                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2 italic">IV. Package & Trust</h3>
+                    <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2">IV. Package & Trust</h3>
                     <TabLink
                         id="governance"
                         activeId={activeTab}
@@ -142,15 +142,15 @@ export function EvidenceSidebar({
                         { name: "Scribe", role: "Documentation" }, 
                         { name: "Analyst", role: stakeholderConfig?.type === 'regulator' ? "Biostatistics" : "Research" }
                     ].map((agent) => (
-                        <div key={agent.name} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 group transition-all">
-                            <div className="h-8 w-8 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-[10px] font-black text-indigo-600 dark:text-indigo-400 border border-indigo-500/10">
+                        <div key={agent.name} className="flex items-center gap-3 p-2 rounded-xl hover:bg-muted/50 group transition-all">
+                            <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-[10px] font-black text-primary dark:text-primary-foreground border border-primary/10">
                                 {agent.name[0]}
                             </div>
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm font-bold truncate text-slate-900 dark:text-slate-100">{agent.name}</p>
                                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-tight">{agent.role}</p>
                             </div>
-                            <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/20" />
+                            <div className="h-2 w-2 rounded-full bg-success shadow-sm shadow-emerald-500/20" />
                         </div>
                     ))}
                 </div>
@@ -163,7 +163,7 @@ export function EvidenceSidebar({
                     <p className="text-xs text-muted-foreground mb-1">Active Cohort (Synthea)</p>
                     <p className="text-2xl font-bold">35,502</p>
                     <div className="flex items-center gap-2 mt-2">
-                        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                         <span className="text-xs text-muted-foreground">Real-time Verified</span>
                     </div>
                 </div>
@@ -184,8 +184,8 @@ function TabLink({ id, activeId, onClick, icon: Icon, label, color = "indigo", t
     const isActive = id === activeId
     const colorClasses = {
         indigo: isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-muted",
-        amber: isActive ? "bg-amber-500 text-white" : "text-muted-foreground hover:text-foreground hover:bg-muted",
-        emerald: isActive ? "bg-emerald-500 text-white" : "text-muted-foreground hover:text-foreground hover:bg-muted",
+        amber: isActive ? "bg-warning text-white" : "text-muted-foreground hover:text-foreground hover:bg-muted",
+        emerald: isActive ? "bg-success text-white" : "text-muted-foreground hover:text-foreground hover:bg-muted",
         violet: isActive ? "bg-violet-500 text-white" : "text-muted-foreground hover:text-foreground hover:bg-muted",
     }
 
@@ -194,7 +194,7 @@ function TabLink({ id, activeId, onClick, icon: Icon, label, color = "indigo", t
             data-testid={testId}
             onClick={onClick}
             className={cn(
-                "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all active:scale-[0.98] hover:scale-[1.01]",
+                "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all active:scale-[0.98] hover:scale-[1.01]",
                 colorClasses[color]
             )}
         >
@@ -215,7 +215,7 @@ function AgentItem({ name, role, testId }: { name: string, role: string, testId?
                 <div className="flex items-center gap-3">
                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{role}</span>
                     <div className="flex items-center gap-1.5 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 shadow-inner">
-                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)]" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-success shadow-[0_0_6px_rgba(16,185,129,0.7)]" />
                         <span className="text-[8px] font-black text-emerald-600 uppercase tracking-tighter">Live</span>
                     </div>
                 </div>

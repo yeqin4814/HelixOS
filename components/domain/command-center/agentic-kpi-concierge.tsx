@@ -234,7 +234,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                     <div>
                                                         <h3 className="text-xl font-black text-foreground tracking-tight">{result?.title}</h3>
                                                         <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                                            <CheckCircle2 className="h-3 w-3 text-emerald-500" /> Confidence: 98%
+                                                            <CheckCircle2 className="h-3 w-3 text-success" /> Confidence: 98%
                                                         </p>
                                                     </div>
                                                 </div>
@@ -251,7 +251,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                             <div className="flex items-center gap-2">
                                                                 <span className={cn(
                                                                     "text-2xl font-black tracking-tight",
-                                                                    metric.trend === "up" ? "text-emerald-500" : "text-destructive"
+                                                                    metric.trend === "up" ? "text-success" : "text-destructive"
                                                                 )}>{metric.value}</span>
                                                             </div>
                                                         </div>

@@ -31,7 +31,7 @@ export function PartnershipValueMetrics({ vendors, onAIAction }: PartnershipValu
                 <div className="col-span-12 lg:col-span-6 space-y-6">
                     <div className="p-8 rounded-3xl border border-border bg-muted/20 space-y-8">
                         <h3 className="text-sm font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                            <TrendingUp className="h-4 w-4 text-emerald-500" /> Ecosystem ROI Contribution
+                            <TrendingUp className="h-4 w-4 text-success" /> Ecosystem ROI Contribution
                         </h3>
                         
                         <div className="space-y-6">
@@ -46,7 +46,7 @@ export function PartnershipValueMetrics({ vendors, onAIAction }: PartnershipValu
                                         <p className="text-xs font-medium text-muted-foreground">{m.detail}</p>
                                     </div>
                                     <div className="text-right">
-                                        <p className={cn("text-xl font-black", m.trend === 'up' ? 'text-emerald-500' : 'text-blue-500')}>{m.value}</p>
+                                        <p className={cn("text-xl font-black", m.trend === 'up' ? 'text-success' : 'text-blue-500')}>{m.value}</p>
                                         <span className="text-[9px] font-bold uppercase tracking-widest opacity-40">Benchmark Met</span>
                                     </div>
                                 </div>
@@ -67,13 +67,13 @@ export function PartnershipValueMetrics({ vendors, onAIAction }: PartnershipValu
                                 <div key={v.id} className="space-y-2">
                                     <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
                                         <span className="text-slate-400">{v.name}</span>
-                                        <span className={cn(v.sla < 95 ? "text-orange-500" : "text-emerald-500")}>SLA: {v.sla}%</span>
+                                        <span className={cn(v.sla < 95 ? "text-orange-500" : "text-success")}>SLA: {v.sla}%</span>
                                     </div>
                                     <div className="h-full w-full bg-slate-800 rounded-full overflow-hidden h-2">
                                         <motion.div 
                                             initial={{ width: 0 }}
                                             animate={{ width: `${v.sla}%` }}
-                                            className={cn("h-full", v.sla < 95 ? "bg-orange-500" : "bg-emerald-500")}
+                                            className={cn("h-full", v.sla < 95 ? "bg-orange-500" : "bg-success")}
                                         />
                                     </div>
                                 </div>

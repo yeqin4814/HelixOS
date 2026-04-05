@@ -107,7 +107,7 @@ export function ScoutMissionModal({
                         <div className="bg-white/[0.02] border border-white/[0.05] rounded-[2rem] p-6 space-y-6">
                             <div className="flex items-center justify-between">
                                 <h4 className="text-[10px] font-black uppercase tracking-widest text-[#00F2FF]">Proposed Search Strategy</h4>
-                                <Badge variant="outline" className="bg-emerald-500/10 border-emerald-500/20 text-emerald-500 font-mono text-[9px]">Synthesis Engine v2.1</Badge>
+                                <Badge variant="outline" className="bg-success/10 border-success/20 text-success font-mono text-[9px]">Synthesis Engine v2.1</Badge>
                             </div>
                             <div className="space-y-3 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
                                 {proposedPlan.queries.map((q: any, i: number) => (

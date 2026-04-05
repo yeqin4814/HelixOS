@@ -4,31 +4,28 @@ import { ETLManifest, TransformationStep } from "./manifest-schema";
 import { terminologyBroker } from "./terminology-broker";
 import { qualityChecker } from "./QualityChecker";
 import { IEngineStage, ETLContext, ETLResult, ColumnProfile } from "./types";
+import { DatasetPartitioner } from "./partitioner";
 
 /**
  * ID Service: Responsible for ID stability and sequence management
  */
 export class IdService {
-    private idCache = new Map<string, number>();
-    private nextIdMap = new Map<string, number>();
+    private localCache = new Map<string, number>();
 
     async getNextId(tableName: string, targetIdColumn: string): Promise<number> {
-        if (!this.nextIdMap.has(tableName)) {
-            const res = await db.query(`SELECT MAX(${targetIdColumn}) as maxId FROM ${tableName}`) as any[];
-            const startId = (Number(res[0].maxId) || 0) + 1;
-            this.nextIdMap.set(tableName, startId);
-        }
-        const nextId = this.nextIdMap.get(tableName)!;
-        this.nextIdMap.set(tableName, nextId + 1);
-        return nextId;
+        // Query current MAX from the target table to ensure continuity
+        const res = await db.query(`SELECT MAX(${targetIdColumn}) as maxId FROM ${tableName}`) as any[];
+        const maxId = Number(res[0]?.maxId) || 0;
+        return maxId + 1;
     }
 
     async resolveStableId(targetTable: string, sourcePk: any, sourceTable: string): Promise<{ id: number; exists: boolean }> {
         const cacheKey = `${targetTable}:${sourcePk}`;
-        if (this.idCache.has(cacheKey)) {
-            return { id: this.idCache.get(cacheKey)!, exists: true };
+        if (this.localCache.has(cacheKey)) {
+            return { id: this.localCache.get(cacheKey)!, exists: true };
         }
 
+        // Query the durable registry
         const dbMapping = await db.query(
             `SELECT target_id FROM omop_id_mapping WHERE target_table = ? AND source_id = ?`,
             [targetTable, String(sourcePk)]
@@ -36,7 +33,7 @@ export class IdService {
 
         if (dbMapping.length > 0) {
             const id = Number(dbMapping[0].target_id);
-            this.idCache.set(cacheKey, id);
+            this.localCache.set(cacheKey, id);
             return { id, exists: true };
         }
 
@@ -45,11 +42,24 @@ export class IdService {
 
     async persistMapping(sourceTable: string, sourcePk: any, targetTable: string, targetId: number) {
         const cacheKey = `${targetTable}:${sourcePk}`;
-        this.idCache.set(cacheKey, targetId);
+        this.localCache.set(cacheKey, targetId);
+        
         return {
-            sql: `INSERT INTO omop_id_mapping (source_table, source_id, target_table, target_id, mapping_type) VALUES (?, ?, ?, ?, ?)`,
-            args: [sourceTable, String(sourcePk), targetTable, targetId, 'PRIMARY_KEY']
+            sql: `INSERT OR IGNORE INTO omop_id_mapping (target_table, source_table, source_id, target_id, mapping_type) VALUES (?, ?, ?, ?, ?)`,
+            args: [targetTable, sourceTable, String(sourcePk), targetId, targetTable]
         };
+    }
+
+    /**
+     * Bulk Resolve: Optimized for vectorized execution
+     */
+    async getBulkLookupSql(targetTable: string, sourceKeyColumn: string): Promise<string> {
+        return `
+            SELECT m.target_id 
+            FROM omop_id_mapping m 
+            WHERE m.target_table = '${targetTable}' 
+            AND m.source_id = CAST(${sourceKeyColumn} AS TEXT)
+        `;
     }
 }
 
@@ -137,8 +147,14 @@ export class TransformationEngine implements IEngineStage {
 
     async execute(manifest: ETLManifest, context: ETLContext): Promise<ETLResult> {
         const steps = manifest.stages?.transformation?.steps || manifest.steps || [];
-        logger.info(`[Transform] Executing structural mapping (${steps.length} steps)`);
+        const performanceMode = context.performance_mode || manifest.options?.performance_mode || (steps.length > 5 ? 'vectorized' : 'row_by_row');
         
+        logger.info(`[Transform] Executing structural mapping in ${performanceMode} mode (${steps.length} steps)`);
+        
+        if (performanceMode === 'vectorized') {
+            return this.executeParallelVectorized(manifest, context);
+        }
+
         const batchSize = manifest.options?.batch_size || 5000;
         const stableIdMapping = manifest.stages?.transformation?.stable_id_mapping !== false;
         const metrics: Record<string, number> = {};
@@ -193,8 +209,208 @@ export class TransformationEngine implements IEngineStage {
             status: "Success", 
             records_processed: totalRows, 
             records_generated: allInsertStatements.length, 
-            table_metrics: metrics 
+            table_metrics: metrics,
+            performance_mode: 'row_by_row'
         } as any;
+    }
+
+    /**
+     * Parallel Vectorized Execution: Shards table and processes chunks in parallel
+     */
+    private async executeParallelVectorized(manifest: ETLManifest, context: ETLContext): Promise<ETLResult> {
+        const startTime = Date.now();
+        const steps = manifest.stages?.transformation?.steps || manifest.steps || [];
+        const metrics: Record<string, number> = {};
+        const concurrency = manifest.options?.parallelism || 4;
+        const chunkSize = manifest.options?.batch_size || 50000;
+        let totalProcessed = 0;
+
+        for (const step of steps) {
+            const sourceTable = step.source_table || context.source_table || manifest.source_table;
+            if (!sourceTable) continue;
+
+            // 1. Partition the source table
+            const partitions = await DatasetPartitioner.partitionTable(sourceTable, step.pk_mapping_source || 'id', chunkSize);
+            logger.info(`[Parallel ETL] Sharded "${sourceTable}" into ${partitions.length} chunks for ${step.target_table}`);
+
+            // 2. Prepare target fields
+            const targetFields: string[] = [];
+            const selectFields: string[] = [];
+            
+            // We'll need a startId for the whole step to ensure globally unique sequence starting point
+            const startIdBase = await this.idService.getNextId(step.target_table, step.target_id_column || 'id');
+            
+            // 3. Process partitions with limited concurrency
+            let stepProcessed = 0;
+            const activeWorkers = [];
+            
+            // Determine field mappings once per step
+            const fields: { target: string, source: string, mapping: any }[] = [];
+            for (const [targetField, mapping] of Object.entries(step.mappings)) {
+                if (targetField === step.target_id_column) continue;
+                fields.push({ target: targetField, source: sourceTable, mapping });
+            }
+
+            for (let i = 0; i < partitions.length; i++) {
+                const partition = partitions[i];
+                // Offset ID for this partition based on cumulative record count
+                const partitionStartId = startIdBase + (i * chunkSize);
+
+                const worker = (async () => {
+                    const tFields: string[] = [];
+                    const sFields: string[] = [];
+
+                    if (step.target_id_column && step.pk_mapping_source) {
+                        tFields.push(step.target_id_column);
+                        sFields.push(`${partitionStartId} + (ROW_NUMBER() OVER ()) - 1`);
+                    }
+
+                    for (const f of fields) {
+                        tFields.push(f.target);
+                        const mapping = f.mapping;
+                        if (typeof mapping === 'string' && mapping.startsWith('$ID_LOOKUP(')) {
+                            const parts = mapping.replace('$ID_LOOKUP(', '').replace(')', '').split(', ');
+                            sFields.push(`(SELECT omop_id FROM omop_id_mapping WHERE source_type = '${parts[0]}' AND source_key = CAST(s.${parts[1]} AS TEXT) LIMIT 1)`);
+                        } else if (typeof mapping === 'string' && mapping.startsWith('$SOURCE_COL:')) {
+                            sFields.push(`s.${mapping.split(':')[1]}`);
+                        } else {
+                            sFields.push(`s.${mapping}`);
+                        }
+                    }
+
+                    // Vectorized Partition Insert
+                    const sql = `
+                        INSERT INTO ${step.target_table} (${tFields.join(', ')})
+                        SELECT ${sFields.join(', ')}
+                        FROM ${sourceTable} s
+                        WHERE s.${step.pk_mapping_source || 'id'} BETWEEN ${partition.start} AND ${partition.end}
+                        ${step.filter_logic ? `AND (${step.filter_logic})` : ''}
+                    `;
+                    await db.execute(sql);
+
+                    // Mapping Registry Persistence
+                    if (step.pk_mapping_source && step.target_id_column) {
+                        const mapSql = `
+                            INSERT OR IGNORE INTO omop_id_mapping (target_table, source_table, source_id, target_id, mapping_type)
+                            SELECT '${step.target_table}', '${sourceTable}', CAST(s.${step.pk_mapping_source} AS TEXT), ${partitionStartId} + (ROW_NUMBER() OVER ()) - 1, '${step.target_table}'
+                            FROM ${sourceTable} s
+                            WHERE s.${step.pk_mapping_source} BETWEEN ${partition.start} AND ${partition.end}
+                            ${step.filter_logic ? `AND (${step.filter_logic})` : ''}
+                        `;
+                        await db.execute(mapSql);
+                    }
+
+                    return partition.count;
+                })();
+
+                activeWorkers.push(worker);
+                if (activeWorkers.length >= concurrency) {
+                    const counts = await Promise.all(activeWorkers);
+                    stepProcessed += counts.reduce((a, b) => a + b, 0);
+                    activeWorkers.length = 0;
+                }
+            }
+
+            if (activeWorkers.length > 0) {
+                const counts = await Promise.all(activeWorkers);
+                stepProcessed += counts.reduce((a, b) => a + b, 0);
+            }
+
+            metrics[step.target_table] = stepProcessed;
+            totalProcessed += stepProcessed;
+        }
+
+        return {
+            status: "Success",
+            records_processed: totalProcessed,
+            records_generated: totalProcessed,
+            table_metrics: metrics,
+            performance_mode: 'vectorized',
+            execution_time_ms: Date.now() - startTime
+        } as any;
+    }
+
+    /**
+     * Set-Based Vectorized Execution: Generates INSERT INTO ... SELECT
+     */
+    private async executeVectorized(manifest: ETLManifest, context: ETLContext): Promise<ETLResult> {
+        const startTime = Date.now();
+        const steps = manifest.stages?.transformation?.steps || manifest.steps || [];
+        const metrics: Record<string, number> = {};
+        let totalProcessed = 0;
+
+        for (const step of steps) {
+            const sourceTable = step.source_table || context.source_table || manifest.source_table;
+            if (!sourceTable) continue;
+
+            // 1. Calculate next ID start (Sequence)
+            const startId = await this.idService.getNextId(step.target_table, step.target_id_column || 'id');
+            
+            // 2. Build the SELECT columns
+            const selectFields: string[] = [];
+            const targetFields: string[] = [];
+
+            // Add generated ID if needed
+            if (step.target_id_column && step.pk_mapping_source) {
+                targetFields.push(step.target_id_column);
+                selectFields.push(`${startId} + (ROW_NUMBER() OVER ()) - 1`);
+            }
+
+            for (const [targetField, mapping] of Object.entries(step.mappings)) {
+                if (targetField === step.target_id_column) continue;
+                targetFields.push(targetField);
+
+                if (typeof mapping === 'string' && mapping.startsWith('$ID_LOOKUP(')) {
+                    // Extract ID lookup components: $ID_LOOKUP(target_table, source_key_col)
+                    const parts = mapping.replace('$ID_LOOKUP(', '').replace(')', '').split(', ');
+                    const lookupTbl = parts[0];
+                    const lookupCol = parts[1];
+                    selectFields.push(`(SELECT omop_id FROM omop_id_mapping WHERE source_type = '${lookupTbl}' AND source_key = CAST(s.${lookupCol} AS TEXT) LIMIT 1)`);
+                } else if (typeof mapping === 'string' && mapping.startsWith('$SOURCE_COL:')) {
+                    selectFields.push(`s.${mapping.split(':')[1]}`);
+                } else {
+                    selectFields.push(`s.${mapping}`);
+                }
+            }
+
+            // 3. Handle ID Map Persistence in SQL
+            if (step.pk_mapping_source && step.target_id_column) {
+                const mapSql = `
+                    INSERT OR IGNORE INTO omop_id_mapping (source_type, source_key, omop_id)
+                    SELECT '${step.target_table}', CAST(${step.pk_mapping_source} AS TEXT), ${startId} + (ROW_NUMBER() OVER ()) - 1
+                    FROM ${sourceTable}
+                    ${step.filter_logic ? `WHERE ${step.filter_logic}` : ''}
+                `;
+                await db.execute(mapSql);
+            }
+
+            // 4. Final Vectorized Insert
+            const vectorizedSql = this.generateVectorizedSql(step, sourceTable, targetFields, selectFields);
+            await db.execute(vectorizedSql);
+            
+            // Metrics collection
+            const countRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable} ${step.filter_logic ? `WHERE ${step.filter_logic}` : ''}`) as any[];
+            metrics[step.target_table] = Number(countRes[0].count);
+            totalProcessed += metrics[step.target_table];
+        }
+
+        return {
+            status: "Success",
+            records_processed: totalProcessed,
+            records_generated: totalProcessed,
+            table_metrics: metrics,
+            performance_mode: 'vectorized',
+            execution_time_ms: Date.now() - startTime
+        } as any;
+    }
+
+    private generateVectorizedSql(step: any, sourceTable: string, targetFields: string[], selectFields: string[]): string {
+        return `
+            INSERT INTO ${step.target_table} (${targetFields.join(', ')})
+            SELECT ${selectFields.join(', ')}
+            FROM ${sourceTable} s
+            ${step.filter_logic ? `WHERE ${step.filter_logic}` : ''}
+        `;
     }
 }
 

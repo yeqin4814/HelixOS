@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -35,6 +36,11 @@
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
@@ -57,10 +63,8 @@
 
 :root {
   --radius: 1.25rem;
-  --background: #FDFDFF;
-  /* Ultra-clean off-white */
-  --foreground: #020617;
-  /* Slate 950 */
+  --background: #F8FAFC; /* Slate 50 - Deepened for better card definition */
+  --foreground: #020617; /* Slate 950 */
   --card: #FFFFFF;
   --card-foreground: #0F172A;
   --popover: #FFFFFF;
@@ -68,19 +72,25 @@
   --primary: #0460a9;
   /* Helix Blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #F8FAFC;
-  --secondary-foreground: #475569;
-  --muted: #F8FAFC;
-  --muted-foreground: #64748B;
-  --accent: #F1F5F9;
+  --secondary: #F1F5F9; /* Slate 100 */
+  --secondary-foreground: #334155; /* Slate 700 */
+  --muted: #F1F5F9;
+  --muted-foreground: #475569; /* Slate 600 - More accessible */
+  --accent: #E2E8F0; /* Slate 200 */
   --accent-foreground: #0460a9;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #F1F5F9;
-  /* Very subtle borders */
-  --input: #F1F5F9;
+  --border: #E2E8F0; /* Slate 200 - Reinforced visibility */
+  --input: #E2E8F0;
   --ring: #0460a9;
-  --discovery: #006A9E; /* Novartis Blue */
+  --success: #10B981; /* Emerald 500 */
+  --success-foreground: #FFFFFF;
+  --warning: #F59E0B; /* Amber 500 */
+  --warning-foreground: #FFFFFF;
+
+  --hub-bg: #F1F5F9; /* Slate 100 */
+  --hub-card: #FFFFFF;
+  --hub-border: rgba(15, 23, 42, 0.08); /* Slate 950/8% */
 }
 
 .dark {
@@ -101,10 +111,18 @@
   --accent-foreground: #FFFFFF;
   --destructive: #991B1B;
   --destructive-foreground: #F8FAFC;
+  --success: #059669;
+  --success-foreground: #F8FAFC;
+  --warning: #D97706;
+  --warning-foreground: #F8FAFC;
   --border: #1E293B;
   --input: #0F172A;
   --ring: #0e7ce2;
   --discovery: #0ea5e9; /* Brighter for dark mode */
+
+  --hub-bg: #020617;
+  --hub-card: #0F172A;
+  --hub-border: rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
@@ -122,25 +140,27 @@
 
 @layer utilities {
   .glass {
-    background-color: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.4);
+    background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.05), transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
     box-shadow: var(--shadow-premium);
   }
 
   .dark .glass {
     background-color: rgba(15, 23, 42, 0.7);
+    background-image: none;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(20px) saturate(180%);
   }
 
   .glass-premium {
-    background-color: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.5);
+    background-image: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), rgba(59, 130, 246, 0.05));
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
     box-shadow: var(--shadow-premium);
-    background-image: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent);
   }
 
   .dark .glass-premium {
@@ -262,6 +282,17 @@
       opacity: 0.85;
       transform: scale(0.995);
     }
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-gradient {
+    background-size: 200% auto;
+    animation: gradient 8s linear infinite;
   }
 
   @keyframes beam-scan {

@@ -65,7 +65,7 @@ function RTBFRow({ entityId, origin, deadline, confidence, status }: any) {
         <div className={cn(
             "grid grid-cols-12 gap-4 px-4 py-4 items-center rounded-2xl border transition-all duration-300 group hover:shadow-premium",
             isBlocked 
-                ? 'bg-amber-500/5 border-amber-500/20 hover:bg-amber-500/10' 
+                ? 'bg-warning/5 border-warning/20 hover:bg-warning/10' 
                 : 'bg-card/40 border-border/50 hover:border-primary/30 hover:bg-card/60'
         )}>
             <div className="col-span-3">
@@ -81,11 +81,11 @@ function RTBFRow({ entityId, origin, deadline, confidence, status }: any) {
                 <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between">
                         <span className="text-[9px] font-black text-muted-foreground/40 uppercase">Confidence</span>
-                        <span className={cn("text-[10px] font-black font-mono", confidence >= 95 ? 'text-emerald-500' : 'text-amber-500')}>{confidence}%</span>
+                        <span className={cn("text-[10px] font-black font-mono", confidence >= 95 ? 'text-success' : 'text-warning')}>{confidence}%</span>
                     </div>
                     <div className="h-1.5 bg-muted rounded-full overflow-hidden border border-border/20">
                         <div
-                            className={cn("h-full rounded-full transition-all duration-1000", confidence >= 95 ? 'bg-emerald-500' : 'bg-amber-500')}
+                            className={cn("h-full rounded-full transition-all duration-1000", confidence >= 95 ? 'bg-success' : 'bg-warning')}
                             style={{ width: `${confidence}%` }}
                         />
                     </div>
@@ -93,11 +93,11 @@ function RTBFRow({ entityId, origin, deadline, confidence, status }: any) {
             </div>
             <div className="col-span-2 flex justify-end items-center gap-3">
                 {isCompleted ? (
-                    <Badge variant="outline" className="text-[10px] font-black bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 gap-1.5 px-3 py-1 uppercase tracking-widest rounded-full">
+                    <Badge variant="outline" className="text-[10px] font-black bg-success/10 text-emerald-600 dark:text-emerald-400 border-success/30 gap-1.5 px-3 py-1 uppercase tracking-widest rounded-full">
                         <CheckCircle2 className="h-3 w-3" /> Purged
                     </Badge>
                 ) : isBlocked ? (
-                    <Badge variant="outline" className="text-[10px] font-black bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 gap-1.5 px-3 py-1 flex animate-pulse uppercase tracking-widest rounded-full">
+                    <Badge variant="outline" className="text-[10px] font-black bg-warning/10 text-amber-600 dark:text-amber-400 border-warning/30 gap-1.5 px-3 py-1 flex animate-pulse uppercase tracking-widest rounded-full">
                         <ShieldAlert className="h-3 w-3" /> Blocked
                     </Badge>
                 ) : (

@@ -79,7 +79,7 @@ export function LineageGrid() {
                 </div>
                 <div className="flex gap-2">
                     <button className="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-2">
-                        <Users className="h-4 w-4 text-amber-500" /> Pending Review
+                        <Users className="h-4 w-4 text-warning" /> Pending Review
                     </button>
                 </div>
             </div>

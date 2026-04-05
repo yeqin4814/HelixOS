@@ -45,7 +45,7 @@ export function NotebookShell({
                         <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
 
                         <div className="hidden sm:flex items-center gap-4">
-                            <Badge variant="outline" className="rounded-full bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black uppercase tracking-widest px-3 py-1 animate-pulse-subtle">
+                            <Badge variant="outline" className="rounded-full bg-success/10 text-success border-none text-[8px] font-black uppercase tracking-widest px-3 py-1 animate-pulse-subtle">
                                 Agents Active
                             </Badge>
                             <Badge variant="outline" className="rounded-full bg-indigo-500/10 text-indigo-400 border-none text-[8px] font-black uppercase tracking-widest px-3 py-1">

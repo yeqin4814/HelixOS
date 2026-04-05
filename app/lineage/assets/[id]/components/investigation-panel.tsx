@@ -47,7 +47,7 @@ export function InvestigationPanel({ incidentId, onClose }: InvestigationPanelPr
                             </div>
                         </div>
                         <div className="bg-rose-500/5 border border-rose-500/30 rounded-xl p-4">
-                            <div className="text-[9px] font-black text-rose-500 uppercase mb-3">Actual Inbound Stream</div>
+                            <div className="text-[9px] font-black text-destructive uppercase mb-3">Actual Inbound Stream</div>
                             <div className="space-y-2 font-mono text-[10px]">
                                 <div className="flex justify-between text-slate-300"><span>patient_guid</span> <span className="text-rose-400 font-bold">MISSING_KV</span></div>
                                 <div className="flex justify-between text-slate-300"><span>visit_date</span> <span className="text-indigo-400 italic">string</span></div>

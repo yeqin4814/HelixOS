@@ -63,12 +63,12 @@ export function DataEconomicsDashboard({ datasetId, isApproved }: { datasetId: s
                     <CardHeader className="pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
                             Total Query Volume
-                            <Activity className="h-4 w-4 text-emerald-500" />
+                            <Activity className="h-4 w-4 text-success" />
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold font-heading">890</div>
-                        <p className="text-xs text-emerald-500 flex items-center mt-1">
+                        <p className="text-xs text-success flex items-center mt-1">
                             <TrendingUp className="h-3 w-3 mr-1" /> +20% active consumers
                         </p>
                     </CardContent>

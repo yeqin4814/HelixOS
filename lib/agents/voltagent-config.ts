@@ -15,10 +15,10 @@ interface ModelConfig {
     reasoning: any;
 }
 
-const DEFAULT_OLLAMA_BASE_URL = 'https://clinivisa.com/v1';
-const DEFAULT_OLLAMA_MODEL = 'qwen3.5:9b';
-const DEFAULT_OLLAMA_FAST_MODEL = 'qwen3.5:9b';
-const DEFAULT_OLLAMA_REASONING_MODEL = 'nemotron-cascade-2:latest';
+const DEFAULT_OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; // Production Blackwell Gateway
+const DEFAULT_OLLAMA_MODEL = 'gemma4-blackwell';
+const DEFAULT_OLLAMA_FAST_MODEL = 'gemma4-blackwell';
+const DEFAULT_OLLAMA_REASONING_MODEL = 'gemma4-blackwell';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();
@@ -58,7 +58,12 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
         modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
     }
 
-    return clinivisa(modelName);
+    // @ts-ignore - Injecting tiered context for DGX Spark Blackwell GPU
+    return clinivisa(modelName, {
+        headers: {
+            'x-num-ctx': '65536', // sm_121 Blackwell high-context window
+        }
+    });
 };
 
 // Strategy Map for Models (DIP/OCP)
@@ -139,6 +144,7 @@ export const getEmbeddingModel = () => {
 
 export const defaultModel = getModel('default');
 export const reasoningModel = getModel('reasoning');
+export const powerfulModel = getModel('reasoning');
 export const fastModel = getModel('fast');
 export const largeContextModel = getModel('default');
 
@@ -175,11 +181,20 @@ export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'defa
         let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
         if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
         
-        const modelName = tier === 'fast' ? DEFAULT_OLLAMA_FAST_MODEL : DEFAULT_OLLAMA_MODEL;
+        let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
+        
+        if (tier === 'fast') {
+            modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
+        } else if (tier === 'reasoning') {
+            modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
+        }
 
         return new ChatOpenAI({
             modelName,
             temperature: agentDefaults.temperature,
+            modelKwargs: {
+                num_ctx: 65536, // High-fidelity 64k window for Sm_121
+            },
             configuration: {
                 baseURL: activeBaseUrl,
                 apiKey: 'ollama', // Header placeholder for Clinivisa/Ollama

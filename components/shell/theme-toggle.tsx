@@ -37,7 +37,7 @@ export function ThemeToggle() {
                         exit={{ y: -20, opacity: 0, rotate: -45 }}
                         transition={{ duration: 0.2, ease: "easeInOut" }}
                     >
-                        <Sun className="h-4 w-4 text-amber-500 fill-amber-500/10" />
+                        <Sun className="h-4 w-4 text-warning fill-amber-500/10" />
                     </motion.div>
                 )}
             </AnimatePresence>

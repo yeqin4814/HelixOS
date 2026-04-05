@@ -135,8 +135,16 @@ export default function EvidenceCenterPage() {
 
 
             <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-slate-950/20">
-                <main className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
-                    <div className="max-w-full mx-auto h-full space-y-6">
+                <main className="flex-1 overflow-auto p-8 lg:p-12">
+                    <div className="max-w-full mx-auto h-full space-y-8">
+                        <PageHeader
+                            title="Evidence"
+                            secondaryTitle="Center"
+                            description="Unified hub for clinical evidence synthesis, causal inference, and reporting."
+                            badge={config?.label || "Research Nexus"}
+                            badgeVariant="emerald"
+                            icon={BookOpen}
+                        />
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
                                 <StudyCanvas

@@ -122,7 +122,9 @@ export default function OmopConverterPage() {
         batchProgress, isBatchRunning,
         runProfiling, saveSchemaMapping,
         tableTargetMappings, setTableTargetMappings,
-        schemaMappings, setSchemaMappings
+        schemaMappings, setSchemaMappings,
+        isScalingMode, setIsScalingMode,
+        jobStatus, jobId
     } = useOmopMapping(stagingTable);
 
     // 3. Agent Roundtable Logic
@@ -218,14 +220,14 @@ export default function OmopConverterPage() {
                         
                         <div className="flex flex-col items-end">
                             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5 opacity-70">Compliance Status</div>
-                            <div className="flex items-center gap-1.5 bg-emerald-500/5 px-2 py-1 rounded-md border border-emerald-500/10 shadow-sm">
+                            <div className="flex items-center gap-1.5 bg-emerald-500/5 px-2 py-1 rounded-lg border border-emerald-500/10 shadow-sm">
                                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                <span className="text-[10px] font-black text-emerald-600 uppercase tracking-wider">HIPAA Protected</span>
+                                <span className="text-[10px] font-mono font-bold text-emerald-600 uppercase tracking-wider">HIPAA Protected</span>
                             </div>
                         </div>
                         <div className="h-10 w-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-sm group hover:border-indigo-300 dark:hover:border-indigo-800 transition-colors">
                             <Activity className="h-5 w-5 text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                            <div className="absolute -top-1 -right-1 h-3 w-3 bg-indigo-500 rounded-full border-2 border-white dark:border-slate-950 shadow-sm" />
+                            <div className="absolute -top-1 -right-1 h-2.5 w-2.5 bg-indigo-500 rounded-full border-2 border-white dark:border-slate-950 shadow-sm" />
                         </div>
                     </div>
                 </PageHeader>
@@ -369,6 +371,10 @@ export default function OmopConverterPage() {
                                 executeMultiSourceModels={executeMultiSourceModels}
                                 executionResults={executionResults}
                                 setActiveTab={setActiveTab}
+                                isScalingMode={isScalingMode}
+                                setIsScalingMode={setIsScalingMode}
+                                jobStatus={jobStatus}
+                                jobId={jobId}
                             />
                         )}
 
@@ -405,8 +411,8 @@ export default function OmopConverterPage() {
                                                 <div className="flex items-start gap-2">
                                                     <ShieldAlert className="h-4 w-4 text-red-600 mt-0.5" />
                                                     <div>
-                                                        <div className="text-xs font-bold text-red-700 uppercase tracking-wider">Ambiguity Cluster Detected</div>
-                                                        <p className="text-xs text-red-800 mt-1 italic font-medium leading-relaxed">
+                                                        <div className="text-[10px] font-mono font-bold text-red-700 uppercase tracking-widest leading-none">Ambiguity Cluster Detected</div>
+                                                        <p className="text-xs text-red-800 mt-1.5 italic font-medium leading-relaxed">
                                                             "Source value '{conflictData?.DIAGNOSIS_DESCRIPTION || conflictData?.diagnosis}' matches two highly valid SNOMED concepts (Active vs History)."
                                                         </p>
                                                     </div>

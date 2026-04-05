@@ -83,7 +83,7 @@ function ZenView({ onEnter }: { onEnter: () => void }) {
             </div>
             <h2 className="text-2xl font-black tracking-tight text-foreground uppercase italic mb-2">Operational Zen</h2>
             <p className="text-muted-foreground text-sm font-medium tracking-widest uppercase flex items-center gap-3">
-                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                <ShieldCheck className="h-4 w-4 text-success" />
                 Governance Swarm is Breathing
             </p>
             <span className="mt-8 text-[10px] font-black text-indigo-500/40 uppercase tracking-[0.5em] group-hover:opacity-100 opacity-0 transition-opacity">
@@ -118,7 +118,7 @@ function StreamView({ onSelect, onBack }: { onSelect: (ev: GovernanceEvent) => v
                         <div className="flex justify-between items-start mb-4">
                             <div className={cn(
                                 "p-3 rounded-2xl border",
-                                event.type === 'POLICY' ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-500" : "bg-emerald-500/10 border-emerald-500/20 text-emerald-500"
+                                event.type === 'POLICY' ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-500" : "bg-success/10 border-success/20 text-success"
                             )}>
                                 {event.type === 'POLICY' ? <Lock className="h-5 w-5" /> : <Database className="h-5 w-5" />}
                             </div>
@@ -239,7 +239,7 @@ function ResolutionDrilldown({ event, onBack, onCommit }: { event: GovernanceEve
                         <div className="space-y-4">
                             <div className="flex justify-between items-center">
                                 <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Temporal Buffer</label>
-                                <span className="text-xs font-black text-emerald-500 italic">{knobs.latency} HOURS</span>
+                                <span className="text-xs font-black text-success italic">{knobs.latency} HOURS</span>
                             </div>
                             <input
                                 type="range"
@@ -316,7 +316,7 @@ export function IntelligenceStream() {
                     <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Active Nodes</span>
                     <div className="flex gap-1">
                         {Array.from({ length: 12 }).map((_, i) => (
-                            <div key={i} className="h-1 w-4 bg-emerald-500/30 rounded-full" />
+                            <div key={i} className="h-1 w-4 bg-success/30 rounded-full" />
                         ))}
                     </div>
                 </div>

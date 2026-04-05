@@ -61,7 +61,7 @@ export function RelevanceBar({ finding }: RelevanceBarProps) {
                     </div>
                   </div>
                   <div className="pt-2 mt-2 border-t border-border/30">
-                    <p className="text-[8px] text-muted-foreground/60 italic leading-tight uppercase font-medium">
+                    <p className="text-[8px] text-muted-foreground/60 leading-tight uppercase font-medium">
                       Reinforced by RL agentic feedback loop at {new Date().toLocaleDateString()}
                     </p>
                   </div>

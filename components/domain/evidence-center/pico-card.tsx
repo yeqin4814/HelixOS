@@ -39,7 +39,7 @@ const colorMaps = {
         tagBg: 'bg-emerald-100',
         tagText: 'text-emerald-700',
         tagBorder: 'border-emerald-200',
-        accentBg: 'bg-emerald-500'
+        accentBg: 'bg-success'
     },
     'amber-600': {
         bg: 'bg-amber-50',
@@ -52,7 +52,7 @@ const colorMaps = {
         tagBg: 'bg-amber-100',
         tagText: 'text-amber-700',
         tagBorder: 'border-amber-200',
-        accentBg: 'bg-amber-500'
+        accentBg: 'bg-warning'
     },
     'violet-600': {
         bg: 'bg-violet-50',
@@ -127,8 +127,8 @@ export function PicoCard({
             {/* Status Pulse Bar */}
             <div className={cn(
                 "absolute top-0 left-0 h-1 transition-all duration-500",
-                status === 'cleared' ? "w-full bg-emerald-500 shadow-lg shadow-emerald-500/20" : 
-                status === 'in_progress' ? "w-1/2 bg-amber-500 animate-pulse" : 
+                status === 'cleared' ? "w-full bg-success shadow-lg shadow-emerald-500/20" : 
+                status === 'in_progress' ? "w-1/2 bg-warning animate-pulse" : 
                 "w-0 bg-slate-200"
             )} />
 

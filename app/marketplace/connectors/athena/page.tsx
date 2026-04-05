@@ -148,7 +148,7 @@ function ConnectionStep({ testing, testResult, creds, onRetry }: { testing: bool
                     <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-6 w-full max-w-lg">
                         <div className={cn("h-24 w-24 rounded-full flex items-center justify-center", testResult.success ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100")}>
                             {testResult.success
-                                ? <CheckCircle2 className="h-12 w-12 text-emerald-500" />
+                                ? <CheckCircle2 className="h-12 w-12 text-success" />
                                 : <XCircle className="h-12 w-12 text-red-500" />
                             }
                         </div>

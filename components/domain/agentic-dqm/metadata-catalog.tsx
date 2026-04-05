@@ -97,7 +97,7 @@ export function MetadataCatalog() {
                                 <span className="text-xs bg-muted px-2 py-0.5 rounded font-mono text-muted-foreground">
                                     {selectedEntity.apiName}
                                 </span>
-                                <span className="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 font-black uppercase tracking-widest">
+                                <span className="text-[10px] bg-success/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded border border-success/20 font-black uppercase tracking-widest">
                                     {selectedEntity.status}
                                 </span>
                                 <div className="flex items-center gap-1 bg-blue-600 text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest shadow-sm">

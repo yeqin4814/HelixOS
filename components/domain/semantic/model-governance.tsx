@@ -197,7 +197,7 @@ export function ModelGovernance() {
 
                                     <section className="bg-emerald-50/30 border border-emerald-100 rounded-2xl p-6">
                                         <div className="flex items-center gap-2 mb-4">
-                                            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                            <CheckCircle2 className="h-4 w-4 text-success" />
                                             <h5 className="text-xs font-black uppercase tracking-widest text-emerald-900 shadow-none">Semantic Lineage Impact</h5>
                                         </div>
                                         <p className="text-sm font-medium text-slate-600 leading-relaxed">

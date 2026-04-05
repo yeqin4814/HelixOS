@@ -52,7 +52,7 @@ export default function UseCasesPage() {
                     <div className="flex flex-col">
                         <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest opacity-60">Aggregate Volume</span>
                         <div className="flex items-center gap-2 mt-1">
-                            <TrendingUp className="h-4 w-4 text-emerald-500" />
+                            <TrendingUp className="h-4 w-4 text-success" />
                             <span className="text-2xl font-black text-foreground">{stats.totalVolume.toLocaleString()}</span>
                             <span className="text-[10px] text-muted-foreground font-medium">Projects</span>
                         </div>
@@ -61,7 +61,7 @@ export default function UseCasesPage() {
                     <div className="flex flex-col">
                         <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest opacity-60">Top Ranked</span>
                         <div className="flex items-center gap-2 mt-1">
-                            <Trophy className="h-4 w-4 text-amber-500" />
+                            <Trophy className="h-4 w-4 text-warning" />
                             <span className="text-2xl font-black text-foreground">{stats.topRanked}</span>
                             <span className="text-[10px] text-muted-foreground font-medium">Patterns</span>
                         </div>

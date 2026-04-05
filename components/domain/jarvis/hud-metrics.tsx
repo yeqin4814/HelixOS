@@ -23,7 +23,7 @@ function MetricUnit({ label, value, icon: Icon, trend, color }: MetricUnitProps)
             <div className="flex items-baseline gap-2">
                 <span className="text-sm font-black text-slate-900 dark:text-white tabular-nums">{value}</span>
                 {trend && (
-                    <span className="text-[8px] font-bold text-emerald-500 tabular-nums">{trend}</span>
+                    <span className="text-[8px] font-bold text-success tabular-nums">{trend}</span>
                 )}
             </div>
         </div>
@@ -43,7 +43,7 @@ export function HUDMetrics() {
                 value="$2.4M"
                 icon={ShieldAlert}
                 trend="+$400K"
-                color="text-emerald-500"
+                color="text-success"
             />
             <MetricUnit
                 label="Efficiency"

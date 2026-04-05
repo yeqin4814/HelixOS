@@ -68,17 +68,17 @@ export function SafetyDashboard() {
                 badgeVariant="indigo"
                 icon={ShieldCheck}
             >
-                <div className="grid grid-cols-2 gap-4">
-                    <div className="rounded-xl glass p-3 border border-white/10 shadow-sm bg-background/50 backdrop-blur-sm min-w-[120px]">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Enforcement</p>
-                        <div className="flex items-end gap-2 px-1">
-                            <span className="text-xl font-bold text-emerald-500">Active</span>
-                            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse mb-1.5" />
+                <div className="flex flex-wrap items-center gap-4">
+                    <div className="rounded-2xl glass-premium p-3 border-white/50 dark:border-white/10 shadow-sm min-w-[140px] transition-all hover:scale-105 cursor-default">
+                        <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.2em] px-1 mb-1">Enforcement</p>
+                        <div className="flex items-center gap-2 px-1">
+                            <span className="text-sm font-black text-success uppercase tracking-widest">Active</span>
+                            <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                         </div>
                     </div>
-                    <div className="rounded-xl glass p-3 border border-white/10 shadow-sm bg-background/50 backdrop-blur-sm min-w-[120px]">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Sensitivity</p>
-                        <span className="text-xl font-bold px-1 text-primary">High</span>
+                    <div className="rounded-2xl glass-premium p-3 border-white/50 dark:border-white/10 shadow-sm min-w-[140px] transition-all hover:scale-105 cursor-default">
+                        <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.2em] px-1 mb-1">Sensitivity</p>
+                        <span className="text-sm font-black px-1 text-primary uppercase tracking-widest">Ultra</span>
                     </div>
                 </div>
             </PageHeader>
@@ -101,13 +101,15 @@ export function SafetyDashboard() {
                     <div className="space-y-4">
                         <AnimatePresence mode="popLayout">
                             {logs.map((log, i) => (
-                                <motion.div
+                                    <motion.div
                                     key={log.id}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.05 }}
-                                    className="group relative flex items-center gap-6 p-6 rounded-2xl border border-border bg-card hover:bg-accent/5 transition-all duration-300 shadow-sm"
+                                    initial={{ opacity: 0, scale: 0.98, y: 10 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: i * 0.05, ease: [0.23, 1, 0.32, 1] }}
+                                    className="group relative flex items-center gap-6 p-6 rounded-[2rem] glass-premium border-white/40 dark:border-white/10 hover:shadow-premium hover:-translate-y-1 transition-all duration-500 cursor-pointer overflow-hidden"
                                 >
+                                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
                                     <div className="flex flex-col items-center">
                                         <div className={`h-12 w-12 rounded-full flex items-center justify-center border-2 ${log.status === 'VETOED' ? 'bg-destructive/10 border-destructive/20 text-destructive' :
                                             log.status === 'REVERTED' ? 'bg-yellow-500/10 border-yellow-500/20 text-yellow-500' :
@@ -138,7 +140,7 @@ export function SafetyDashboard() {
                                         </p>
                                     </div>
 
-                                    <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div className="flex items-center gap-2 relative z-10 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-500">
                                         {log.status === 'Veto Period' && (
                                             <button
                                                 onClick={() => handleVeto(log.id)}
@@ -177,7 +179,7 @@ export function SafetyDashboard() {
                             { name: "HIPAA PII Redaction", status: "Active", alerts: 0, icon: ShieldCheck },
                             { name: "Clinical Integrity Audit", status: "Warning", alerts: 2, icon: ShieldAlert },
                         ].map((policy, i) => (
-                            <div key={i} className="p-4 rounded-2xl border border-border bg-card shadow-sm hover:shadow-md transition-all">
+                            <div key={i} className="p-6 rounded-[2rem] glass-premium border-white/40 dark:border-white/10 shadow-sm hover:shadow-premium hover:-translate-y-1 transition-all duration-500 group/policy cursor-pointer">
                                 <div className="flex items-center justify-between mb-3">
                                     <div className="bg-muted p-2 rounded-xl">
                                         <policy.icon className={`h-4 w-4 ${policy.alerts > 0 ? 'text-yellow-500' : 'text-primary'}`} />

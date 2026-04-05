@@ -83,8 +83,8 @@ export function LifecycleSourceSelector({
 
     const getStatusIcon = (status: Source["status"], isActive: boolean) => {
         switch (status) {
-            case "healthy": return <CircleCheck className={cn("h-3 w-3", isActive ? "text-white" : "text-emerald-500")} />
-            case "warning": return <CircleAlert className={cn("h-3 w-3", isActive ? "text-white" : "text-amber-500")} />
+            case "healthy": return <CircleCheck className={cn("h-3 w-3", isActive ? "text-white" : "text-success")} />
+            case "warning": return <CircleAlert className={cn("h-3 w-3", isActive ? "text-white" : "text-warning")} />
             case "error": return <CircleX className={cn("h-3 w-3", isActive ? "text-white" : "text-rose-500")} />
         }
     }

@@ -10,6 +10,11 @@ These guardrails ensure the Helix OS remains a high-density, accessible, and pre
 - **Horizontal Alignment**: All main page content must respect the **48px baseline horizontal gutter** (`px-12`).
 - **Vertical Rhythm**: Use `space-y-6` or `space-y-8` for section spacing. Avoid excessive vertical gaps.
 - **Root Container**: Ensure all modules use a consistent `SidebarShell` layout.
+- **Global Layering & Z-Index**: 
+    - **Global Header**: Fixed at `z-[9000]` with `h-20` (80px).
+    - **Local Page Headers**: Must be offset to at least `top-24` (96px) if fixed/sticky to clear the global header.
+    - **Floating Elements**: Must use `z-[9001]+` if they need to appear over global navigation components.
+    - **Audit Protocol**: Every new page must be verified at `1280x800` and `1920x1080` to ensure local navigation handles are not obscured by the system header.
 
 ## 2. Component Usage
 
@@ -28,6 +33,7 @@ These guardrails ensure the Helix OS remains a high-density, accessible, and pre
 - **Loading States**: Use the `animate-beam` for active processing and `Skeleton` components for initial loads.
 - **Focus Rings**: All interactive elements MUST have visible focus rings for keyboard navigation.
 - **ARIA**: Use semantic HTML tags (`main`, `nav`, `section`) and ensure descriptive `aria-label` attributes on icon-only buttons.
+- **Typography Restrictions**: **NEVER use italics** in the Helix OS interface. Emphasis must be achieved through font-weight (Bold/ExtraBold), semantic color shifts (Secondary/Muted), or border accents (LUMEN logic). Italics are viewed as "non-authoritative" in the clinical/expert context.
 
 ## 4. Persona-Specific UX
 

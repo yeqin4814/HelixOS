@@ -12,22 +12,30 @@ export async function initializeResearchDB() {
     const db = new LocalDB();
     
     try {
-        console.log("[DB] Initializing Research Notebook tables...");
+        console.log("[DB] Initializing Research Notebook tables with migrations...");
         
-        const migrationPath = path.join(process.cwd(), "lib/db/migrations/001_research_notebook.sql");
-        const sql = fs.readFileSync(migrationPath, "utf8");
-        
-        // Split by statement (semicolon) - basic migration runner
-        const statements = sql
-            .split(";")
-            .map(s => s.trim())
-            .filter(s => s.length > 0);
+        const migrationsDir = path.join(process.cwd(), "lib/db/migrations");
+        const files = fs.readdirSync(migrationsDir)
+            .filter(f => f.endsWith(".sql"))
+            .sort();
             
-        for (const statement of statements) {
-            await db.execute(statement);
+        for (const file of files) {
+            console.log(`[DB] Applying migration: ${file}`);
+            const sql = fs.readFileSync(path.join(migrationsDir, file), "utf8");
+            
+            // Split by statement (semicolon) - basic migration runner
+            // Filter out comments starting with --
+            const statements = sql
+                .split(";")
+                .map(s => s.trim())
+                .filter(s => s.length > 0 && !s.startsWith("--"));
+                
+            for (const statement of statements) {
+                await db.execute(statement);
+            }
         }
         
-        console.log("[DB] Research Notebook tables initialized successfully.");
+        console.log("[DB] All migrations applied successfully.");
         return { success: true };
     } catch (error: any) {
         console.error("[DB] Failed to initialize Research Notebook tables:", error);

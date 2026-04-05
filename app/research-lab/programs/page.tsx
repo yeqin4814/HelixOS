@@ -41,9 +41,9 @@ export default function ProgramsPage() {
     switch (stage) {
       case "design": return "text-blue-500 bg-blue-500/10 border-blue-500/20"
       case "biomarkers": return "text-purple-500 bg-purple-500/10 border-purple-500/20 shadow-[0_0_10px_rgba(168,85,247,0.2)]"
-      case "safety": return "text-amber-500 bg-amber-500/10 border-amber-500/20"
-      case "strategy": return "text-rose-500 bg-rose-500/10 border-rose-500/20"
-      case "evidence": return "text-emerald-500 bg-emerald-500/10 border-emerald-500/20"
+      case "safety": return "text-warning bg-amber-500/10 border-amber-500/20"
+      case "strategy": return "text-destructive bg-rose-500/10 border-rose-500/20"
+      case "evidence": return "text-success bg-emerald-500/10 border-emerald-500/20"
       case "ready": return "text-cyan-500 bg-cyan-500/10 border-cyan-500/20 shadow-[0_0_10px_rgba(6,182,212,0.3)]"
       default: return "text-zinc-500 bg-zinc-500/10 border-zinc-500/20"
     }
@@ -118,7 +118,7 @@ export default function ProgramsPage() {
                   </Badge>
                   <div className="flex gap-2">
                     <Button 
-                      variant="ghost" size="icon" className="h-6 w-6 text-zinc-600 hover:text-rose-500"
+                      variant="ghost" size="icon" className="h-6 w-6 text-zinc-600 hover:text-destructive"
                       onClick={() => deleteProgram(program.id)}
                     >
                       <Trash2 className="w-3 h-3" />
@@ -174,7 +174,7 @@ export default function ProgramsPage() {
                       <div className="text-[10px] text-zinc-600 uppercase mb-1">Safety Score</div>
                       <div className={cn(
                         "text-lg font-mono",
-                        program.safetyScore && program.safetyScore < 50 ? "text-rose-500" : "text-zinc-100"
+                        program.safetyScore && program.safetyScore < 50 ? "text-destructive" : "text-zinc-100"
                       )}>
                         {program.safetyScore ? program.safetyScore : "---"}
                       </div>

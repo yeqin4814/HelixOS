@@ -36,7 +36,7 @@ export function ProvenanceView({ assetId, assetName, origin, lastAudit, integrit
                     </div>
                 </div>
                 <div className="text-right">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-[10px] font-bold uppercase tracking-widest">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 border border-success/20 text-emerald-600 text-[10px] font-bold uppercase tracking-widest">
                         <ShieldCheck className="h-3 w-3" />
                         Integrity: {(integrityScore * 100).toFixed(0)}%
                     </div>

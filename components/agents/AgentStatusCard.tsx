@@ -20,14 +20,14 @@ interface AgentStatusCardProps {
 
 export function AgentStatusCard({ agent, onTrigger, className }: AgentStatusCardProps) {
     const statusColors: Record<SubAgent['status'], string> = {
-        active: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400',
+        active: 'bg-success/20 border-success/50 text-emerald-400',
         degraded: 'bg-yellow-500/20 border-yellow-500/50 text-yellow-400',
         error: 'bg-red-500/20 border-red-500/50 text-red-400',
         idle: 'bg-slate-500/20 border-slate-500/50 text-slate-400',
     };
 
     const dotColors: Record<SubAgent['status'], string> = {
-        active: 'bg-emerald-500',
+        active: 'bg-success',
         degraded: 'bg-yellow-500',
         error: 'bg-red-500',
         idle: 'bg-slate-500',
@@ -45,7 +45,7 @@ export function AgentStatusCard({ agent, onTrigger, className }: AgentStatusCard
             label: 'Balanced' 
         },
         [SecurityMode.ULTRA_SECURE]: { 
-            color: 'bg-amber-500/20 border-amber-500/50 text-amber-400', 
+            color: 'bg-warning/20 border-warning/50 text-amber-400', 
             icon: Lock, 
             label: 'Ultra Secure' 
         },

@@ -60,7 +60,7 @@ export function SemanticDrill({ data }: { data?: any }) {
                 <Layers className="h-3.5 w-3.5 text-muted-foreground/60" />
                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Episodic → LongTerm Migration</span>
             </div>
-            <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">Active Consolidator</span>
+            <span className="text-[9px] font-bold text-success uppercase tracking-widest">Active Consolidator</span>
         </div>
         
         <div className="divide-y divide-border/50 max-h-[280px] overflow-y-auto">
@@ -77,7 +77,7 @@ export function SemanticDrill({ data }: { data?: any }) {
                   "px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
                   item.tier === 'LongTerm' ? "bg-purple-500/10 text-purple-600" :
                   item.tier === 'Episodic' ? "bg-cyan-500/10 text-cyan-600" :
-                  "bg-amber-500/10 text-amber-600 animate-pulse"
+                  "bg-warning/10 text-amber-600 animate-pulse"
                 )}>
                   {item.tier}
                 </span>

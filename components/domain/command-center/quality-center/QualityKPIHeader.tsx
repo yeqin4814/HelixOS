@@ -17,7 +17,7 @@ export function QualityKPIHeader() {
                 value="94.2"
                 trend="+2.1"
                 trendUp={true}
-                icon={<CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+                icon={<CheckCircle2 className="h-4 w-4 text-success" />}
             />
             <KPICard
                 title="Certified Assets"
@@ -36,7 +36,7 @@ export function QualityKPIHeader() {
                 value="128"
                 trend="+14"
                 trendUp={true}
-                icon={<Filter className="h-4 w-4 text-amber-500" />}
+                icon={<Filter className="h-4 w-4 text-warning" />}
             />
         </motion.div>
     )

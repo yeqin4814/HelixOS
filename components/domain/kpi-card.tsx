@@ -17,11 +17,11 @@ interface KPICardProps {
 export function KPICard({ title, value, trend, trendUp, icon, className, index = 0 }: KPICardProps) {
     return (
         <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: index * 0.1, ease: [0.23, 1, 0.32, 1] }}
             className={cn(
-                "group relative rounded-2xl glass p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden",
+                "group relative rounded-3xl glass-premium p-6 transition-all duration-500 hover:scale-[1.02] hover:shadow-premium border-white/40 dark:border-white/10 overflow-hidden cursor-pointer",
                 className
             )}
         >
@@ -48,7 +48,7 @@ export function KPICard({ title, value, trend, trendUp, icon, className, index =
                         className={cn(
                             "flex items-center text-[10px] font-bold px-2 py-1 rounded-lg border backdrop-blur-md",
                             trendUp
-                                ? "text-emerald-500 border-emerald-500/20 bg-emerald-500/5"
+                                ? "text-success border-success/20 bg-success/5"
                                 : "text-destructive border-destructive/20 bg-destructive/5"
                         )}
                     >

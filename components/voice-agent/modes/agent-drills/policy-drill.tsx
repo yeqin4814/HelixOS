@@ -17,7 +17,7 @@ export function PolicyDrill({ data }: { data?: any }) {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Enforcement Live</span>
         </div>
       </div>
@@ -26,8 +26,8 @@ export function PolicyDrill({ data }: { data?: any }) {
         {[
           { icon: EyeOff, label: "PII Masking", value: "Automatic", status: "Enabled", color: "text-blue-500" },
           { icon: Lock, label: "EHR Auth Flow", value: "Multi-Factor", status: "Active", color: "text-purple-500" },
-          { icon: CheckCircle2, label: "CDISC Compliance", value: "v1.7 Verified", status: "Passing", color: "text-emerald-500" },
-          { icon: AlertTriangle, label: "HIPAA Boundary", value: "Standard", status: "Monitoring", color: "text-amber-500" },
+          { icon: CheckCircle2, label: "CDISC Compliance", value: "v1.7 Verified", status: "Passing", color: "text-success" },
+          { icon: AlertTriangle, label: "HIPAA Boundary", value: "Standard", status: "Monitoring", color: "text-warning" },
         ].map((policy, i) => (
           <div key={i} className="p-4 rounded-2xl bg-card border border-border flex items-center gap-4 hover:shadow-md transition-all">
             <div className={cn("h-8 w-8 rounded-lg bg-muted flex items-center justify-center", policy.color)}>

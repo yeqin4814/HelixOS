@@ -173,7 +173,7 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
                 </div>
 
                 <div className="p-6 rounded-[32px] bg-emerald-500/5 border border-emerald-500/20 border-dashed space-y-3">
-                   <div className="flex items-center gap-2 text-emerald-500 text-[10px] font-black uppercase tracking-widest">
+                   <div className="flex items-center gap-2 text-success text-[10px] font-black uppercase tracking-widest">
                      <CheckCircle2 className="w-3.5 h-3.5" />
                      Agent Recommendation
                    </div>
@@ -231,7 +231,7 @@ function RiskItem({ risk, mitigation, severity }: { risk: string, mitigation: st
     <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-start gap-4 text-left group hover:bg-white/[0.04] transition-all">
       <div className={cn(
         "p-2 rounded-xl mt-0.5",
-        severity === 'high' ? "bg-rose-500/10 text-rose-500" : severity === 'medium' ? "bg-amber-500/10 text-amber-500" : "bg-emerald-500/10 text-emerald-500"
+        severity === 'high' ? "bg-rose-500/10 text-destructive" : severity === 'medium' ? "bg-amber-500/10 text-warning" : "bg-emerald-500/10 text-success"
       )}>
         <AlertCircle className="w-4 h-4" />
       </div>

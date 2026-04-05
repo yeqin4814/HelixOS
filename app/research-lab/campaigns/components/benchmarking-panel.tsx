@@ -34,7 +34,7 @@ export function BenchmarkingPanel() {
                                     </div>
                                 </div>
                                 <div className="text-right space-y-1">
-                                    <div className="flex items-center justify-end gap-2 text-sm font-black text-emerald-500 font-mono italic">
+                                    <div className="flex items-center justify-end gap-2 text-sm font-black text-success font-mono italic">
                                         {comp.trend === "up" ? <ArrowUp className="w-4 h-4" /> : comp.trend === "down" ? <ArrowDown className="w-4 h-4" /> : null}
                                         {comp.marketShare}
                                     </div>

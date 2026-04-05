@@ -48,7 +48,7 @@ export function DigitalTwinSimulator() {
         <Card className="bg-slate-950/40 border-border/40 p-8 flex flex-col h-full gap-8 shadow-2xl overflow-hidden relative group">
             <div className="flex items-center justify-between z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-3xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700">
+                    <div className="h-12 w-12 rounded-3xl bg-success/10 text-emerald-400 flex items-center justify-center border border-success/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700">
                         <Brain className="h-6 w-6" />
                     </div>
                     <div>
@@ -58,7 +58,7 @@ export function DigitalTwinSimulator() {
                 </div>
 
                 {state.result && (
-                    <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-2xl animate-in zoom-in-95 duration-500">
+                    <div className="flex items-center gap-2 bg-success/10 border border-success/20 px-4 py-2 rounded-2xl animate-in zoom-in-95 duration-500">
                         <div className="flex flex-col text-right">
                             <span className="text-[8px] font-black uppercase tracking-widest text-emerald-400">Survival Reliability Score</span>
                             <span className="text-xl font-black text-white">{state.result.toFixed(1)}%</span>
@@ -75,7 +75,7 @@ export function DigitalTwinSimulator() {
                     className={cn(
                         "p-5 rounded-2xl border transition-all cursor-pointer flex flex-col gap-4 group/item",
                         activeCohortId 
-                            ? "bg-white/5 border-emerald-500/40 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20" 
+                            ? "bg-white/5 border-success/40 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20" 
                             : "bg-slate-900/60 border-border/20 hover:bg-white/5 hover:border-border/40"
                     )}
                 >
@@ -83,7 +83,7 @@ export function DigitalTwinSimulator() {
                         <Users className={cn("h-4 w-4", activeCohortId ? "text-emerald-400" : "text-muted-foreground/40")} />
                         <span className={cn(
                             "text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 rounded-full",
-                            activeCohortId ? "bg-emerald-500/10 text-emerald-400" : "bg-muted text-muted-foreground/40"
+                            activeCohortId ? "bg-success/10 text-emerald-400" : "bg-muted text-muted-foreground/40"
                         )}>
                             {activeCohortId ? "Selected" : "Unset"}
                         </span>
@@ -101,7 +101,7 @@ export function DigitalTwinSimulator() {
                     className={cn(
                         "p-5 rounded-2xl border transition-all flex flex-col gap-4 group/item opacity-80",
                         activeDeviceId 
-                            ? "bg-white/5 border-emerald-500/40 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20" 
+                            ? "bg-white/5 border-success/40 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20" 
                             : "bg-slate-900/60 border-border/20"
                     )}
                 >
@@ -109,7 +109,7 @@ export function DigitalTwinSimulator() {
                         <Fingerprint className={cn("h-4 w-4", activeDeviceId ? "text-emerald-400" : "text-muted-foreground/40")} />
                         <span className={cn(
                             "text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 rounded-full",
-                            activeDeviceId ? "bg-emerald-500/10 text-emerald-400" : "bg-muted text-muted-foreground/40"
+                            activeDeviceId ? "bg-success/10 text-emerald-400" : "bg-muted text-muted-foreground/40"
                         )}>
                             {activeDeviceId ? "Dynamic Lead" : "Follows Fleet Select"}
                         </span>
@@ -129,12 +129,12 @@ export function DigitalTwinSimulator() {
                         <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-[0.3em] text-emerald-400/60 font-mono">
                             <span>Simulating anatomical interaction: {state.progress}%</span>
                             <div className="flex items-center gap-1.5">
-                                <span className={cn("h-1.5 w-1.5 rounded-full bg-emerald-500", state.progress > 30 ? "animate-pulse" : "opacity-20")} />
-                                <span className={cn("h-1.5 w-1.5 rounded-full bg-emerald-500", state.progress > 60 ? "animate-pulse" : "opacity-20")} />
-                                <span className={cn("h-1.5 w-1.5 rounded-full bg-emerald-500", state.progress > 90 ? "animate-pulse" : "opacity-20")} />
+                                <span className={cn("h-1.5 w-1.5 rounded-full bg-success", state.progress > 30 ? "animate-pulse" : "opacity-20")} />
+                                <span className={cn("h-1.5 w-1.5 rounded-full bg-success", state.progress > 60 ? "animate-pulse" : "opacity-20")} />
+                                <span className={cn("h-1.5 w-1.5 rounded-full bg-success", state.progress > 90 ? "animate-pulse" : "opacity-20")} />
                             </div>
                         </div>
-                        <div className="h-2 w-full bg-emerald-500/10 rounded-full overflow-hidden border border-emerald-500/10 p-[1px]">
+                        <div className="h-2 w-full bg-success/10 rounded-full overflow-hidden border border-success/10 p-[1px]">
                             <div 
                                 className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-300 relative shadow-[0_0_15px_rgba(16,185,129,0.3)] shadow-emerald-500/50"
                                 style={{ width: `${state.progress}%` }}
@@ -150,7 +150,7 @@ export function DigitalTwinSimulator() {
                         className={cn(
                             "w-full h-14 rounded-2xl flex items-center justify-center gap-4 transition-all duration-500 group/btn",
                             activeCohortId && activeDeviceId 
-                                ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-premium-emerald hover:shadow-2xl hover:scale-[1.01]" 
+                                ? "bg-emerald-600 hover:bg-success text-white shadow-premium-emerald hover:shadow-2xl hover:scale-[1.01]" 
                                 : "bg-slate-900 border border-border/20 text-muted-foreground/40 opacity-50"
                         )}
                     >
@@ -163,8 +163,8 @@ export function DigitalTwinSimulator() {
 
             {/* Background Aesthetic */}
             <div className="absolute top-0 right-0 p-8 flex items-center gap-2 opacity-5 pointer-events-none">
-                <BarChart3 className="h-32 w-32 text-emerald-500" />
-                <Binary className="h-32 w-32 text-emerald-500" />
+                <BarChart3 className="h-32 w-32 text-success" />
+                <Binary className="h-32 w-32 text-success" />
             </div>
             
             <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-emerald-500/[0.03] to-transparent pointer-events-none" />

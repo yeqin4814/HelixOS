@@ -14,6 +14,9 @@ export const useOmopMapping = (stagingTable: string) => {
     const [executionResults, setExecutionResults] = useState<any>(null);
     const [batchProgress, setBatchProgress] = useState(0);
     const [isBatchRunning, setIsBatchRunning] = useState(false);
+    const [isScalingMode, setIsScalingMode] = useState(false);
+    const [jobStatus, setJobStatus] = useState<any>(null);
+    const [jobId, setJobId] = useState<string | null>(null);
 
     // Reset concept mappings and transforms when staging table changes, but KEEP schema mappings
     useEffect(() => {
@@ -21,7 +24,39 @@ export const useOmopMapping = (stagingTable: string) => {
         setGoldTransforms(null);
         setExecutionResults(null);
         setBatchProgress(0);
+        setJobStatus(null);
+        setJobId(null);
     }, [stagingTable]);
+
+    // Background Job Polling
+    useEffect(() => {
+        if (!jobId || !isExecutingGold) return;
+
+        const poll = async () => {
+            try {
+                const res = await fetch(`/api/omop?action=job-status&jobId=${jobId}`);
+                if (res.ok) {
+                    const status = await res.json();
+                    setJobStatus(status);
+                    
+                    if (status.status === 'completed' || status.status === 'failed') {
+                        setIsExecutingGold(false);
+                        if (status.status === 'completed') {
+                            setExecutionResults({
+                                ...status,
+                                tx_id: jobId
+                            });
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error("Job polling failed", err);
+            }
+        };
+
+        const timer = setInterval(poll, 2000);
+        return () => clearInterval(timer);
+    }, [jobId, isExecutingGold]);
 
     const getClinicalTerm = (row: any) => {
         const keys = Object.keys(row);
@@ -215,18 +250,27 @@ export const useOmopMapping = (stagingTable: string) => {
             const res = await fetch('/api/omop', {
                 method: 'POST',
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ action: 'execute', tableName: stagingTable })
+                body: JSON.stringify({ 
+                    action: 'execute', 
+                    tableName: stagingTable,
+                    performance_mode: isScalingMode ? 'vectorized' : 'row_by_row'
+                })
             });
             if (res.ok) {
                 const data = await res.json();
-                setExecutionResults(data);
+                if (isScalingMode && data.jobId) {
+                    setJobId(data.jobId);
+                    setJobStatus({ status: 'pending', progress: 0 });
+                } else {
+                    setExecutionResults(data);
+                    setIsExecutingGold(false);
+                }
                 return true;
             }
         } catch (err: any) {
             console.error("Execution failed", err);
-            throw err;
-        } finally {
             setIsExecutingGold(false);
+            throw err;
         }
     };
 
@@ -301,6 +345,10 @@ export const useOmopMapping = (stagingTable: string) => {
         executeGoldModels,
         executeMultiSourceModels,
         runProfiling,
-        saveSchemaMapping
+        saveSchemaMapping,
+        isScalingMode,
+        setIsScalingMode,
+        jobStatus,
+        jobId
     };
 };

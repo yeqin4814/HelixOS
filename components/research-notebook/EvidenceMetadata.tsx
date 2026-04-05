@@ -59,7 +59,7 @@ export function EvidenceMetadata({ finding, variant = "compact" }: EvidenceMetad
               <p className="text-[7px] font-black uppercase text-muted-foreground/50">IF</p>
             </div>
             <div className="text-center">
-              <p className="text-[10px] font-bold text-emerald-500">{((finding.analytics?.confidence || 0.88) * 100).toFixed(0)}%</p>
+              <p className="text-[10px] font-bold text-success">{((finding.analytics?.confidence || 0.88) * 100).toFixed(0)}%</p>
               <p className="text-[7px] font-black uppercase text-muted-foreground/50">Conf.</p>
             </div>
           </div>

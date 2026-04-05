@@ -9,11 +9,9 @@ import { logger } from '../voltagent-config';
  * via the medical-mcp server hosted on the Nexus cluster.
  */
 
-const MEDICAL_MCP_BASE = process.env.MEDICAL_MCP_URL || 'https://medical.clinivisa.com/mcp';
-logger.info(`[MEDICAL MCP] Using base URL: ${MEDICAL_MCP_BASE}`);
-
 async function callMcpTool(name: string, args: any) {
-    const response = await fetch(MEDICAL_MCP_BASE, {
+    const medicalMcpBase = process.env.MEDICAL_MCP_URL || 'https://medical.clinivisa.com/mcp';
+    const response = await fetch(medicalMcpBase, {
         method: 'POST',
         headers: { 
             'Content-Type': 'application/json',

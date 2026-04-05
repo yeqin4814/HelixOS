@@ -63,9 +63,9 @@ const ScoreRenderer = ({ value, delay }: MetricRendererProps) => {
                     transition={{ type: "spring", stiffness: 50, damping: 15, delay }}
                     className={cn(
                         "h-full rounded-full",
-                        rating === "High" ? "bg-emerald-500" :
+                        rating === "High" ? "bg-success" :
                             rating === "Medium" ? "bg-blue-500" :
-                                "bg-amber-500"
+                                "bg-warning"
                     )}
                 />
             </div>
@@ -80,7 +80,7 @@ const TextRenderer = ({ value }: MetricRendererProps) => (
 const BadgeRenderer = ({ value, fieldKey }: MetricRendererProps & { fieldKey?: string }) => (
     <span className={cn(
         "transition-all duration-300",
-        fieldKey === "tier" && value === "Gold" ? "text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 inline-block font-bold text-xs" :
+        fieldKey === "tier" && value === "Gold" ? "text-amber-600 bg-warning/10 px-2 py-0.5 rounded border border-warning/20 inline-block font-bold text-xs" :
             fieldKey === "trustScore" && Number(value) >= 95 ? "text-emerald-600 font-bold" : ""
     )}>
         {fieldKey === "projectsUsed" ? `${value}+` : value}

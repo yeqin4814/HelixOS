@@ -51,7 +51,7 @@ export function VendorCard({ vendor, className }: VendorCardProps) {
                             <Badge variant={vendor.status === "Active" ? "default" : "secondary"} className="text-[9px] h-5.5 font-bold uppercase tracking-widest px-2.5 bg-discovery/10 text-discovery border-discovery/20 text-data">
                                 {vendor.status}
                             </Badge>
-                            <div className="flex items-center text-[10px] text-amber-500 font-bold text-data">
+                            <div className="flex items-center text-[10px] text-warning font-bold text-data">
                                 <Star className="h-3.5 w-3.5 fill-amber-500 mr-1.5" />
                                 {vendor.reviewScore.toFixed(1)}
                             </div>
@@ -77,7 +77,7 @@ export function VendorCard({ vendor, className }: VendorCardProps) {
                 <div className="space-y-1.5">
                     <span className="text-[10px] text-muted-foreground/50 uppercase font-bold tracking-[0.2em] text-data">Active Assets</span>
                     <div className="flex items-center gap-2.5 font-bold text-foreground tracking-tight">
-                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        <div className="h-1.5 w-1.5 rounded-full bg-success" />
                         {vendor.activeLicenses} Licensed
                     </div>
                 </div>
@@ -98,7 +98,7 @@ export function VendorCard({ vendor, className }: VendorCardProps) {
                 </div>
                 <div className="flex justify-between items-center bg-white/5 p-1 rounded-lg">
                     <span className="text-muted-foreground/70 font-bold uppercase tracking-widest text-[9px] text-data pl-2">Data Freshness</span>
-                    <span className="font-bold text-emerald-500 text-[10px] text-data bg-emerald-500/5 px-2 py-1 rounded-md border border-emerald-500/10">{vendor.sla.uptime}</span>
+                    <span className="font-bold text-success text-[10px] text-data bg-success/5 px-2 py-1 rounded-md border border-success/10">{vendor.sla.uptime}</span>
                 </div>
             </div>
 

@@ -95,7 +95,7 @@ export function BriefingView({ hideHeader = false }: { hideHeader?: boolean }) {
                     </div>
                     <div className="flex items-center gap-2">
                         {loading && cards.length > 0 && showStaleWarning && (
-                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 mr-2 animate-in fade-in slide-in-from-right-2">
+                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning/10 border border-warning/20 mr-2 animate-in fade-in slide-in-from-right-2">
                                 <Info className="h-3 w-3 text-amber-600" />
                                 <span className="text-[9px] font-black text-amber-600 uppercase tracking-widest">Slow Generation: Using Stale Intel</span>
                             </div>

@@ -110,12 +110,12 @@ export function AgentFleetMap() {
                 <div className="flex gap-8">
                     <div className="text-right">
                         <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">Active Threads</div>
-                        <div className="text-2xl font-black text-foreground tracking-tighter mt-1">1,240 <span className="text-[10px] text-emerald-500 font-bold ml-1 animate-pulse">LIVE</span></div>
+                        <div className="text-2xl font-black text-foreground tracking-tighter mt-1">1,240 <span className="text-[10px] text-success font-bold ml-1 animate-pulse">LIVE</span></div>
                     </div>
                     <div className="h-10 w-[1px] bg-border mx-2" />
                     <div className="text-right">
                         <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">Fleet Health</div>
-                        <div className="text-2xl font-black text-emerald-500 tracking-tighter mt-1 uppercase">Optimal</div>
+                        <div className="text-2xl font-black text-success tracking-tighter mt-1 uppercase">Optimal</div>
                     </div>
                 </div>
             </div>
@@ -153,8 +153,8 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
             {/* Background Accent */}
             <div className={cn(
                 "absolute -right-12 -top-12 w-48 h-48 rounded-full blur-[80px] opacity-10 transition-all duration-700 group-hover:opacity-20",
-                agent.color === "emerald" ? "bg-emerald-500" :
-                    agent.color === "amber" ? "bg-amber-500" :
+                agent.color === "emerald" ? "bg-success" :
+                    agent.color === "amber" ? "bg-warning" :
                         agent.color === "indigo" ? "bg-indigo-500" :
                             agent.color === "violet" ? "bg-violet-500" : "bg-slate-500"
             )} />
@@ -180,10 +180,10 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
                 <div className={cn(
                     "px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-[0.2em] border flex items-center gap-2 shadow-inner transition-all",
                     isOnline
-                        ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                        ? "bg-success/10 text-success border-success/20"
                         : "bg-muted text-muted-foreground border-border"
                 )}>
-                    {isOnline && <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]" />}
+                    {isOnline && <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]" />}
                     {agent.status}
                 </div>
             </div>
@@ -217,17 +217,17 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
                 <div className="space-y-6 text-right">
                     <div className="flex flex-col items-end">
                         <span className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
-                            <Activity className="h-3 w-3 text-emerald-500/60" /> Tasks/hr
+                            <Activity className="h-3 w-3 text-success/60" /> Tasks/hr
                         </span>
                         <span className="text-xs font-mono font-black text-foreground mt-2">{agent.tasks} <span className="text-[8px] text-muted-foreground">req</span></span>
                     </div>
                     <div className="flex flex-col items-end">
                         <span className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
-                            <Zap className="h-3 w-3 text-amber-500/60" /> Latency
+                            <Zap className="h-3 w-3 text-warning/60" /> Latency
                         </span>
                         <span className={cn(
                             "text-xs font-mono font-black mt-2",
-                            agent.latency > 500 ? "text-amber-500" : "text-emerald-500"
+                            agent.latency > 500 ? "text-warning" : "text-success"
                         )}>{agent.latency > 0 ? `${agent.latency}ms` : "---"}</span>
                     </div>
                 </div>

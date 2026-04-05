@@ -10,7 +10,7 @@ import { ContextTriage } from "@/components/domain/semantic/context-triage"
 import { ModelGovernance } from "@/components/domain/semantic/model-governance"
 import { MemoryTrace } from "@/components/domain/semantic/memory-trace"
 import { TriageIncident } from "@/lib/triage-data"
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Layers, Database, History } from "lucide-react"
 import { PersonaGuard } from "@/components/shell/persona-guard"
@@ -31,103 +31,82 @@ export default function TriageHubPage() {
                     badgeVariant="amber"
                     icon={Inbox}
                 >
-                    {/* Rollup Metrics */}
-                    <div className="flex gap-4">
-                        <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-100/50 rounded-xl p-3 px-4 flex items-center gap-4 shadow-sm transition-all hover:bg-rose-100/50">
-                            <div className="p-2 bg-rose-100 dark:bg-rose-900 rounded-lg text-rose-600 dark:text-rose-400">
-                                <ShieldAlert className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <div className="text-2xl font-black text-rose-950 dark:text-rose-100 font-mono leading-none">2</div>
-                                <div className="text-[10px] font-bold uppercase tracking-widest text-rose-600/80 mt-1.5">Sev1 Open</div>
-                            </div>
+                {/* Rollup Metrics */}
+                <div className="flex gap-4">
+                    <div className="glass rounded-[2rem] p-4 px-6 flex items-center gap-5 shadow-premium border-rose-500/10 dark:border-rose-400/10 transition-all hover:bg-rose-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-500">
+                        <div className="p-3 bg-rose-500/10 dark:bg-rose-400/10 rounded-2xl text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform duration-500">
+                            <ShieldAlert className="h-6 w-6" />
                         </div>
-                        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100/50 rounded-xl p-3 px-4 flex items-center gap-4 shadow-sm transition-all hover:bg-amber-100/50">
-                            <div className="p-2 bg-amber-100 dark:bg-amber-900 rounded-lg text-amber-600 dark:text-amber-400">
-                                <Clock className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <div className="text-2xl font-black text-amber-950 dark:text-amber-100 font-mono leading-none">5</div>
-                                <div className="text-[10px] font-bold uppercase tracking-widest text-amber-600/80 mt-1.5">SLA At Risk</div>
-                            </div>
-                        </div>
-                        <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100/50 rounded-xl p-3 px-4 flex items-center gap-4 shadow-sm transition-all hover:bg-emerald-100/50">
-                            <div className="p-2 bg-emerald-100 dark:bg-emerald-900 rounded-lg text-emerald-600 dark:text-emerald-400">
-                                <CheckCircle2 className="h-5 w-5" />
-                            </div>
-                            <div>
-                                <div className="text-2xl font-black text-emerald-950 dark:text-emerald-100 font-mono leading-none">12</div>
-                                <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-600/80 mt-1.5">Resolved (24h)</div>
-                            </div>
+                        <div>
+                            <div className="text-3xl font-black text-rose-600 dark:text-rose-400 font-fira leading-none tracking-tighter">2</div>
+                            <div className="text-[9px] font-black uppercase tracking-[0.2em] text-rose-600/60 mt-2 font-fira">Sev1 Open</div>
                         </div>
                     </div>
+                    <div className="glass rounded-[2rem] p-4 px-6 flex items-center gap-5 shadow-premium border-amber-500/10 dark:border-amber-400/10 transition-all hover:bg-amber-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-700">
+                        <div className="p-3 bg-amber-500/10 dark:bg-amber-400/10 rounded-2xl text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-500">
+                            <Clock className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <div className="text-3xl font-black text-amber-600 dark:text-amber-400 font-fira leading-none tracking-tighter">5</div>
+                            <div className="text-[9px] font-black uppercase tracking-[0.2em] text-amber-600/60 mt-2 font-fira">SLA At Risk</div>
+                        </div>
+                    </div>
+                    <div className="glass rounded-[2rem] p-4 px-6 flex items-center gap-5 shadow-premium border-emerald-500/10 dark:border-emerald-400/10 transition-all hover:bg-emerald-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-1000">
+                        <div className="p-3 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-2xl text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-500">
+                            <CheckCircle2 className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-fira leading-none tracking-tighter">12</div>
+                            <div className="text-[9px] font-black uppercase tracking-[0.2em] text-emerald-600/60 mt-2 font-fira">Resolved (24h)</div>
+                        </div>
+                    </div>
+                </div>
                 </PageHeader>
 
                 {/* Tab Navigation */}
-                <div className="flex items-center gap-2 mb-4 border-b border-border pb-px" role="tablist">
-                    <button
-                        role="tab"
-                        aria-label="Active Incidents (Sev1/Sev2/Sev3)"
-                        aria-selected={activeTab === "incidents"}
-                        onClick={() => setActiveTab("incidents")}
-                        className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "incidents" ? "border-amber-500 text-amber-600 dark:text-amber-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
-                    >
-                        <AlertTriangle className="h-4 w-4" />
-                        <h2 className="text-sm">Active Incidents (Sev1/Sev2/Sev3)</h2>
-                    </button>
-                    <button
-                        role="tab"
-                        aria-label="Exception Console"
-                        aria-selected={activeTab === "exceptions"}
-                        onClick={() => setActiveTab("exceptions")}
-                        className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "exceptions" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
-                    >
-                        <FileWarning className="h-4 w-4" />
-                        Exception Console
-                    </button>
-                    <button
-                        role="tab"
-                        aria-label="Automated Playbooks"
-                        aria-selected={activeTab === "playbooks"}
-                        onClick={() => setActiveTab("playbooks")}
-                        className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "playbooks" ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
-                    >
-                        <PlayCircle className="h-4 w-4" />
-                        Automated Playbooks
-                    </button>
-
-                    <div className="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-2" />
-
-                    <button
-                        role="tab"
-                        aria-label="Context Engineering"
-                        aria-selected={activeTab === "semantic-context"}
-                        onClick={() => setActiveTab("semantic-context")}
-                        className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-context" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
-                    >
-                        <Layers className="h-4 w-4" />
-                        Context Hub
-                    </button>
-                    <button
-                        role="tab"
-                        aria-label="Model Governance"
-                        aria-selected={activeTab === "semantic-models"}
-                        onClick={() => setActiveTab("semantic-models")}
-                        className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-models" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
-                    >
-                        <Database className="h-4 w-4" />
-                        Model Governance
-                    </button>
-                    <button
-                        role="tab"
-                        aria-label="Memory Trace"
-                        aria-selected={activeTab === "semantic-memory"}
-                        onClick={() => setActiveTab("semantic-memory")}
-                        className={cn("px-4 py-2 border-b-2 text-sm font-bold transition-all flex items-center gap-2", activeTab === "semantic-memory" ? "border-indigo-500 text-indigo-600 dark:text-indigo-400" : "border-transparent text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600")}
-                    >
-                        <History className="h-4 w-4" />
-                        Memory Trace
-                    </button>
+                <div className="flex items-center gap-1.5 bg-muted/20 p-1.5 rounded-2xl border border-border/30 w-fit mb-6 ml-6">
+                    {(["incidents", "exceptions", "playbooks", "semantic-context", "semantic-models", "semantic-memory"] as const).map((tab) => {
+                        const isActive = activeTab === tab
+                        const label = tab === "incidents" ? "Active Incidents" : 
+                                      tab === "exceptions" ? "Exceptions" : 
+                                      tab === "playbooks" ? "Playbooks" : 
+                                      tab === "semantic-context" ? "Context Hub" : 
+                                      tab === "semantic-models" ? "Model Gov" : "Memory Trace"
+                        const icon = tab === "incidents" ? <AlertTriangle className="h-3.5 w-3.5" /> : 
+                                     tab === "exceptions" ? <FileWarning className="h-3.5 w-3.5" /> : 
+                                     tab === "playbooks" ? <PlayCircle className="h-3.5 w-3.5" /> : 
+                                     tab === "semantic-context" ? <Layers className="h-3.5 w-3.5" /> : 
+                                     tab === "semantic-models" ? <Database className="h-3.5 w-3.5" /> : <History className="h-3.5 w-3.5" />
+                        
+                        return (
+                            <button
+                                key={tab}
+                                role="tab"
+                                aria-selected={isActive}
+                                onClick={() => setActiveTab(tab)}
+                                className={cn(
+                                    "relative px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-fira group overflow-hidden",
+                                    isActive 
+                                        ? "text-primary dark:text-white" 
+                                        : "text-muted-foreground/60 hover:text-muted-foreground"
+                                )}
+                            >
+                                {isActive && (
+                                    <motion.div
+                                        layoutId="activeTriageTab"
+                                        className="absolute inset-0 bg-background dark:bg-primary shadow-premium rounded-xl z-0"
+                                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                    />
+                                )}
+                                <span className="relative z-10 flex items-center gap-2.5">
+                                    <div className={cn("transition-transform duration-300 group-hover:scale-110", isActive && "scale-110")}>
+                                        {icon}
+                                    </div>
+                                    {label}
+                                </span>
+                            </button>
+                        )
+                    })}
                 </div>
 
                 {/* Main Workspace (Grid + Split Pane) */}

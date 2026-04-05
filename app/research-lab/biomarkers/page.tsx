@@ -89,19 +89,19 @@ export default function BiomarkerExplorerPage() {
   }
 
   return (
-    <div className="flex-1 space-y-6 p-8 pt-6 min-h-screen bg-black text-white overflow-y-auto">
+    <div className="flex-1 space-y-8 p-8 pt-6 min-h-screen bg-background text-foreground overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between space-y-2">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent italic">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-muted-foreground bg-clip-text text-transparent uppercase">
               Biomarker Sentinel
             </h2>
-            <p className="text-zinc-400">
+            <p className="text-muted-foreground text-sm font-medium">
               Living knowledge mapping for target-tumor-outcome differentiation.
             </p>
           </div>
-          <div className="flex items-center space-x-2">
-            <Badge variant="outline" className="bg-cyan-950/20 text-cyan-400 border-cyan-800 animate-pulse">
+          <div className="flex items-center">
+            <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-bold px-4 py-1.5 uppercase tracking-widest text-[10px]">
               Nexus Live
             </Badge>
           </div>
@@ -109,10 +109,10 @@ export default function BiomarkerExplorerPage() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
           {/* Search & Landscape Panel */}
-          <Card className="col-span-3 bg-zinc-950/50 border-zinc-900 backdrop-blur-sm">
+          <Card className="col-span-3 glass-premium border-border/50">
             <CardHeader>
-              <CardTitle className="text-zinc-100 flex items-center gap-2">
-                <Search className="w-4 h-4 text-cyan-500" />
+              <CardTitle className="text-foreground flex items-center gap-2">
+                <Search className="w-4 h-4 text-primary" />
                 Target Landscape
               </CardTitle>
               <CardDescription className="text-zinc-500">
@@ -169,7 +169,7 @@ export default function BiomarkerExplorerPage() {
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
                 <CardTitle className="text-zinc-100 flex items-center gap-2">
-                  <Dna className="w-4 h-4 text-rose-500" />
+                  <Dna className="w-4 h-4 text-destructive" />
                   Differentiation Profile
                 </CardTitle>
                 <CardDescription className="text-zinc-500">
@@ -225,7 +225,7 @@ export default function BiomarkerExplorerPage() {
                           <tr>
                             <td className="p-3 text-zinc-300">MoA Invalidation</td>
                             <td className="p-3 text-zinc-100 font-bold">High (0.84)</td>
-                            <td className="p-3"><Badge className="bg-amber-500/10 text-amber-500 border-amber-500/50 text-[10px]">Moderate</Badge></td>
+                            <td className="p-3"><Badge className="bg-amber-500/10 text-warning border-amber-500/50 text-[10px]">Moderate</Badge></td>
                           </tr>
                           <tr>
                             <td className="p-3 text-zinc-300">Biomarker Strat.</td>
@@ -274,19 +274,19 @@ export default function BiomarkerExplorerPage() {
           </Card>
         </div>
 
-        {/* Genomic Divergence Matrix */}
+          {/* Genomic Divergence Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-           <Card className="col-span-2 bg-zinc-950/50 border-zinc-900 overflow-hidden relative group">
+           <Card className="col-span-2 glass-premium border-border/50 overflow-hidden relative group">
               <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                 <Dna className="w-32 h-32 text-cyan-500" />
+                 <Dna className="w-32 h-32 text-primary" />
               </div>
-              <CardHeader className="border-b border-zinc-900/50 pb-4">
+              <CardHeader className="border-b border-border/10 pb-6">
                  <div className="flex items-center justify-between">
                     <div className="space-y-1 text-left">
-                       <h3 className="text-sm font-black uppercase tracking-tighter italic text-cyan-400">Genomic Divergence Map</h3>
-                       <p className="text-[10px] text-zinc-500 font-medium italic">Identifying regulatory white spaces and orphan indication opportunities.</p>
+                       <h3 className="text-sm font-extrabold uppercase tracking-widest text-primary">Genomic Divergence Map</h3>
+                       <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-tight">Identifying regulatory white spaces and orphan indication opportunities.</p>
                     </div>
-                    <Button variant="outline" className="h-8 text-[10px] border-zinc-800 bg-zinc-900/50 rounded-lg uppercase tracking-widest font-black">
+                    <Button variant="outline" className="h-8 text-[10px] border-border/50 bg-background/50 rounded-lg uppercase tracking-widest font-bold">
                        Scan Global Registries
                     </Button>
                  </div>
@@ -303,45 +303,45 @@ export default function BiomarkerExplorerPage() {
                              <div className="flex justify-between items-start">
                                 <span className={cn(
                                    "px-2 py-0.5 rounded text-[8px] font-black uppercase",
-                                   item.competition === 'Low' ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"
+                                   item.competition === 'Low' ? "bg-success/10 text-success" : "bg-warning/10 text-warning"
                                 )}>
                                    Comp: {item.competition}
                                 </span>
-                                <span className="text-[9px] font-mono text-cyan-500 font-black italic">{item.scarcity} Scarcity</span>
+                                <span className="text-[9px] font-mono text-primary font-extrabold tracking-tighter">{item.scarcity} Scarcity</span>
                              </div>
                              <div className="space-y-1">
-                                <h4 className="text-xs font-black text-white uppercase italic tracking-tighter">{item.tumor}</h4>
-                                <p className="text-[9px] text-zinc-600 font-bold uppercase tracking-widest leading-none">Market Demand: {item.demand}</p>
+                                <h4 className="text-xs font-bold text-foreground uppercase tracking-tight">{item.tumor}</h4>
+                                <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest leading-none">Market Demand: {item.demand}</p>
                              </div>
-                             <Button size="sm" className="w-full h-8 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 group-hover/item:text-cyan-400 group-hover/item:bg-cyan-950/20 text-[9px] font-black uppercase tracking-widest rounded-lg border border-transparent group-hover/item:border-cyan-500/30">
+                             <Button size="sm" className="w-full h-8 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 group-hover/item:text-primary group-hover/item:bg-primary/10 text-[9px] font-black uppercase tracking-widest rounded-lg border border-transparent group-hover/item:border-primary/30">
                                 Pivot to {item.tumor.split(' ')[0]}
                              </Button>
                           </div>
-                          <div className="absolute -bottom-6 -right-6 w-16 h-16 bg-cyan-500/5 rounded-full blur-2xl group-hover/item:scale-150 transition-transform" />
+                          <div className="absolute -bottom-6 -right-6 w-16 h-16 bg-primary/5 rounded-full blur-2xl group-hover/item:scale-150 transition-transform" />
                        </div>
                     ))}
                  </div>
               </CardContent>
            </Card>
 
-           <Card className="bg-zinc-950/50 border-zinc-900 p-8 flex flex-col justify-between group overflow-hidden relative">
+            <Card className="glass-premium border-border/50 p-8 flex flex-col justify-between group overflow-hidden relative">
               <div className="space-y-6 relative z-10">
-                 <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center border border-rose-500/20 mb-4">
-                    <Activity className="w-6 h-6 text-rose-500" />
+                 <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center border border-destructive/20 mb-4">
+                    <Activity className="w-6 h-6 text-destructive" />
                  </div>
                  <div className="space-y-2 text-left">
-                    <h3 className="text-lg font-black uppercase tracking-tighter italic text-white flex items-center gap-2">
+                    <h3 className="text-lg font-extrabold uppercase tracking-tight text-foreground flex items-center gap-2">
                        Indication Moat
-                       <Badge variant="outline" className="bg-rose-500/10 text-rose-500 border-rose-500/30 text-[9px]">Strong</Badge>
+                       <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/30 text-[9px] font-bold">Strong</Badge>
                     </h3>
-                    <p className="text-xs text-zinc-500 font-medium italic leading-relaxed">
-                       Current candidate shows <span className="text-white font-bold">88% target alignment</span> in orphan cohorts with &lt; 5 competitors globally.
+                    <p className="text-xs text-muted-foreground font-medium leading-relaxed">
+                       Current candidate shows <span className="text-foreground font-bold">88% target alignment</span> in orphan cohorts with &lt; 5 competitors globally.
                     </p>
                  </div>
-                 <div className="p-4 rounded-xl bg-black border border-zinc-900 space-y-4">
+                 <div className="p-4 rounded-xl bg-background border border-border/50 space-y-4">
                     <div className="flex justify-between items-center">
-                       <span className="text-[10px] text-zinc-600 font-black uppercase tracking-widest text-left">Priority Score</span>
-                       <span className="text-xl font-mono font-black text-rose-500 italic tracking-tighter">0.94</span>
+                       <span className="text-[10px] text-muted-foreground font-extrabold uppercase tracking-widest text-left">Priority Score</span>
+                       <span className="text-xl font-mono font-extrabold text-destructive tracking-tighter">0.94</span>
                     </div>
                     <div className="flex gap-1 h-1.5">
                        {[1,1,1,1,1,1,1,1,1,0].map((v, i) => (
@@ -353,10 +353,10 @@ export default function BiomarkerExplorerPage() {
                     </div>
                  </div>
               </div>
-              <Button className="w-full bg-rose-600/10 hover:bg-rose-600/20 text-rose-500 border border-rose-500/40 font-black text-[10px] uppercase tracking-widest h-12 rounded-xl mt-8 relative z-10">
+              <Button className="w-full bg-rose-600/10 hover:bg-rose-600/20 text-destructive border border-rose-500/40 font-black text-[10px] uppercase tracking-widest h-12 rounded-xl mt-8 relative z-10">
                  Generate Differentiation Strategy
               </Button>
-              <Activity className="absolute -bottom-10 -right-10 w-32 h-32 text-rose-500/5 group-hover:scale-125 transition-transform duration-1000" />
+              <Activity className="absolute -bottom-10 -right-10 w-32 h-32 text-destructive/5 group-hover:scale-125 transition-transform duration-1000" />
            </Card>
         </div>
 
@@ -364,8 +364,8 @@ export default function BiomarkerExplorerPage() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             { title: "Indication Burden", icon: Database, value: "124.5k Patients", color: "text-blue-500" },
-            { title: "HEOR Confidence", icon: ShieldCheck, value: "High (0.88)", color: "text-emerald-500" },
-            { title: "Market Ghosting", icon: FlaskConical, value: "3 Active Trials", color: "text-amber-500" },
+            { title: "HEOR Confidence", icon: ShieldCheck, value: "High (0.88)", color: "text-success" },
+            { title: "Market Ghosting", icon: FlaskConical, value: "3 Active Trials", color: "text-warning" },
           ].map((stat) => (
             <div key={stat.title} className="p-4 rounded-xl bg-zinc-950/50 border border-zinc-900 flex items-center gap-4">
               <div className="w-10 h-10 rounded-lg bg-zinc-900 flex items-center justify-center">

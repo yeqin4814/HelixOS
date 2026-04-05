@@ -4,8 +4,9 @@ import { useState } from "react"
 import { useProtocolStore } from "@/lib/stores/protocol-store"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Search, FlaskConical, Globe, BookOpen, Link as LinkIcon, Check, Plus, ExternalLink, Sparkles, Loader2, AlertCircle, Clock, Filter, Save } from "lucide-react"
+import { Search, FlaskConical, Globe, BookOpen, Link as LinkIcon, Check, Plus, ExternalLink, Sparkles, Loader2, AlertCircle, Clock, Filter, Save, Bot } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface SearchResult {
@@ -84,144 +85,161 @@ export default function ResearchDiscovery() {
   const isGrounded = (url: string) => activeProtocol?.groundingLinks.includes(url)
 
   return (
-    <div className="max-w-6xl mx-auto p-8 space-y-8">
+    <div className="max-w-6xl mx-auto p-12 space-y-12">
       {/* Search Bar Section */}
-      <div className="space-y-4">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Discovery Hub</h1>
-        <p className="text-slate-500 dark:text-slate-400 max-w-2xl">
-          Retrieve evidence from the Bio-Graph and external clinical repositories to ground your protocol in existing knowledge.
-        </p>
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-black text-white uppercase tracking-tighter">Discovery Hub</h1>
+          <p className="text-[11px] font-black text-muted-foreground/40 uppercase tracking-[0.3em] max-w-2xl">
+            Sovereign Intelligence Bridge to PubMed, Cochrane, and Internal Bio-Graph Repositories
+          </p>
+        </div>
         
-        <div className="flex gap-2 max-w-3xl">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-5 w-5 text-slate-400" />
-            <Input 
-              placeholder="Search PubMed, Cochrane, or Internal Bio-Graph..." 
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="pl-10 h-12 rounded-xl border-slate-200 dark:border-slate-800 focus-visible:ring-indigo-500"
-              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-            />
+        <div className="flex gap-3 max-w-4xl relative group">
+          <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-emerald-500/20 rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+          <div className="relative flex-1 flex gap-3">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-4 h-5 w-5 text-muted-foreground/40" />
+              <Input 
+                placeholder="Search High-Fidelity Clinical Records..." 
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="pl-12 h-14 rounded-2xl bg-white/[0.03] border-white/5 focus-visible:ring-primary text-base font-medium tracking-tight shadow-inner"
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              />
+            </div>
+            <Button 
+              size="lg" 
+              className="bg-primary hover:bg-primary/90 text-white rounded-2xl px-10 h-14 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-xs gap-3 group/btn"
+              onClick={handleSearch}
+              disabled={isSearching}
+            >
+              {isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 group-hover/btn:scale-110 transition-transform" />}
+              {isSearching ? "Synthesizing..." : "Initiate Search"}
+            </Button>
           </div>
-          <Button 
-            size="lg" 
-            className="bg-indigo-600 hover:bg-indigo-700 rounded-xl px-8 h-12 shadow-lg shadow-indigo-600/20"
-            onClick={handleSearch}
-            disabled={isSearching}
-          >
-            {isSearching ? "Searching..." : "Search"}
-          </Button>
         </div>
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="md:col-span-2 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-500">
-               {results.length > 0 ? `${results.length} Evidence Matches` : 'Recent Discoveries'}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+        <div className="lg:col-span-3 space-y-8">
+          <div className="flex items-center justify-between border-b border-white/5 pb-4">
+            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60 flex items-center gap-3">
+               <Globe className="h-3 w-3 text-primary" />
+               {results.length > 0 ? `${results.length} Evidence Streams Identified` : 'Staged Discoveries'}
             </h2>
+            {results.length > 0 && <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />}
           </div>
+
           {isSearching && (
-            <div className="flex flex-col items-center justify-center py-12 gap-4">
-              <Loader2 className="size-8 text-indigo-500 animate-spin" />
-              <p className="text-sm text-slate-400">The Evidence Librarian is searching global registries...</p>
+            <div className="flex flex-col items-center justify-center py-24 gap-6">
+              <div className="relative">
+                <div className="h-20 w-20 rounded-full border-2 border-primary/10 animate-ping absolute" />
+                <Loader2 className="size-10 text-primary animate-spin" />
+              </div>
+              <p className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.3em]">The Evidence Librarian is searching global registries...</p>
             </div>
           )}
 
           {isAnalyzing && (
-            <div className="mb-6 flex items-center justify-center gap-3 p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl animate-pulse">
-               <Loader2 className="size-4 text-indigo-500 animate-spin" />
-               <p className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">The Librarian is ranking & selecting optimized evidence...</p>
+            <div className="mb-8 flex items-center justify-center gap-4 p-4 bg-primary/5 border border-primary/10 rounded-2xl shadow-inner animate-pulse">
+               <Loader2 className="size-4 text-primary animate-spin" />
+               <p className="text-[9px] font-black text-primary uppercase tracking-[0.3em]">Librarian performing RAG-enhanced semantic ranking...</p>
             </div>
           )}
 
           {librarianReasoning && !isAnalyzing && !isSearching && (
-            <Card className="mb-6 border-indigo-500/30 bg-indigo-500/5 backdrop-blur-sm overflow-hidden animate-in fade-in slide-in-from-top-4 duration-700">
-              <div className="flex gap-4 p-5">
+            <div className="mb-10 p-8 rounded-3xl bg-white/[0.02] border border-white/5 shadow-premium relative overflow-hidden group/librarian">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover/librarian:opacity-10 transition-opacity">
+                <Sparkles className="w-40 h-40" />
+              </div>
+              <div className="flex gap-6 relative z-10">
                 <div className="flex-shrink-0">
-                  <div className="size-10 rounded-full bg-indigo-600 flex items-center justify-center ring-4 ring-indigo-500/20">
-                    <BookOpen className="size-5 text-white" />
+                  <div className="size-14 rounded-2xl bg-primary flex items-center justify-center shadow-premium ring-4 ring-primary/10">
+                    <BookOpen className="size-6 text-white" />
                   </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-indigo-400 mb-1 flex items-center gap-2">
-                    <Sparkles className="size-3" />
-                    The Evidence Librarian's Selection
+                <div className="space-y-4">
+                  <h3 className="text-[10px] font-black text-primary uppercase tracking-[0.3em] flex items-center gap-2">
+                    Librarian's Strategic Synthesis
                   </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed italic">
-                    "{librarianReasoning}"
+                  <p className="text-xl font-medium text-slate-100 leading-snug tracking-tight">
+                    {librarianReasoning}
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
           )}
 
-          <div className="space-y-4">
+          <div className="space-y-6">
             {results.length > 0 ? (
               results.map((result) => (
-                <Card key={result.id} className="border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-md transition-all group">
-                  <div className="p-5 flex gap-4">
+                <Card key={result.id} className="bg-white/[0.02] border-white/5 overflow-hidden hover:bg-white/[0.04] transition-all group/card rounded-[2rem] shadow-lg">
+                  <div className="p-8 flex gap-8">
                      <div className={cn(
-                        "h-12 w-12 rounded-xl flex items-center justify-center shrink-0",
-                        result.type === 'internal' ? "bg-indigo-500/10 text-indigo-600" : "bg-emerald-500/10 text-emerald-600"
+                        "h-16 w-16 rounded-2xl flex items-center justify-center shrink-0 shadow-inner border border-white/5",
+                        result.type === 'internal' ? "bg-primary/10 text-primary" : "bg-success/10 text-success"
                      )}>
-                        {result.type === 'internal' ? <FlaskConical className="h-6 w-6" /> : <Globe className="h-6 w-6" />}
+                        {result.type === 'internal' ? <FlaskConical className="h-8 w-8" /> : <Globe className="h-8 w-8" />}
                      </div>
-                     <div className="flex-1 space-y-2">
-                        <div className="flex items-center justify-between gap-4">
-                          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight">
-                            {result.title}
-                          </h3>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                             <div className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                                {result.source}
-                             </div>
-                              {result.tier && (
-                                <div className="bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded text-[10px] font-bold">
-                                   {result.tier}
+                     <div className="flex-1 space-y-4">
+                        <div className="flex items-start justify-between gap-6">
+                          <div className="space-y-1">
+                            <h3 className="text-lg font-black text-white leading-tight uppercase tracking-tight group-hover/card:text-primary transition-colors">
+                              {result.title}
+                            </h3>
+                            <div className="flex items-center gap-3">
+                               <Badge variant="outline" className="px-2 py-0.5 rounded-lg border-white/10 font-black text-[9px] uppercase tracking-widest text-muted-foreground/60">
+                                  {result.source}
+                               </Badge>
+                                {result.tier && (
+                                  <Badge className="bg-warning/10 text-warning border-warning/20 px-2 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest">
+                                     {result.tier}
+                                  </Badge>
+                                )}
+                                <div className="text-[10px] font-black text-primary/60 uppercase tracking-widest">
+                                   {Math.round(result.relevance * 100)}% Identity Match
                                 </div>
-                              )}
-                              <div className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded text-[10px] font-bold">
-                                 {Math.round(result.relevance * 100)}% Match
-                              </div>
+                            </div>
                           </div>
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl">
+                        <p className="text-sm text-slate-400 leading-relaxed font-medium tracking-tight">
                           {result.snippet}
                         </p>
-                        <div className="flex items-center gap-4 pt-2">
-                          <a href={result.url} target="_blank" rel="noreferrer" className="text-[11px] font-bold text-indigo-600 flex items-center gap-1 hover:underline">
-                             View Source <ExternalLink className="h-3 w-3" />
+                        <div className="flex items-center gap-6 pt-2">
+                          <a href={result.url} target="_blank" rel="noreferrer" className="text-[10px] font-black uppercase tracking-[0.2em] text-primary flex items-center gap-2 hover:opacity-80 transition-opacity">
+                             View Evidence Stream <ExternalLink className="h-3 w-3" />
                           </a>
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
+                          <div className="h-4 w-px bg-white/5" />
+                          <button 
                             className={cn(
-                                "h-7 rounded-lg text-[11px] font-bold gap-1.5 transition-all",
+                                "text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-2 transition-all group/btn",
                                 isGrounded(result.url) 
-                                    ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-700" 
-                                    : "text-indigo-600 hover:bg-indigo-50"
+                                    ? "text-success" 
+                                    : "text-muted-foreground/60 hover:text-white"
                             )}
                             onClick={() => isGrounded(result.url) ? removeGroundingLink(result.url) : addGroundingLink(result.url)}
                           >
                              {isGrounded(result.url) ? (
-                                <><Check className="h-3.5 w-3.5" /> Grounded</>
+                                <><Check className="h-4 w-4 bg-success/20 rounded p-0.5 group-hover/btn:scale-110 transition-transform" /> Grounded to Protocol</>
                              ) : (
-                                <><Plus className="h-3.5 w-3.5" /> Ground to Protocol</>
+                                <><Plus className="h-4 w-4 bg-white/5 rounded p-0.5 group-hover/btn:scale-110 transition-transform" /> Ground to Protocol</>
                              )}
-                          </Button>
+                          </button>
                         </div>
                      </div>
                   </div>
                 </Card>
               ))
             ) : (
-                <div className="py-20 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col items-center justify-center text-center gap-4">
-                    <BookOpen className="h-10 w-10 text-slate-300" />
-                    <div className="space-y-1">
-                        <p className="text-sm font-bold text-slate-600 dark:text-slate-400">No results yet</p>
-                        <p className="text-xs text-slate-400">Search for therapeutic areas, drug classes, or mortality outcomes.</p>
+                <div className="py-32 border-2 border-dashed border-white/5 rounded-[3rem] flex flex-col items-center justify-center text-center gap-6 bg-white/[0.01]">
+                    <div className="h-20 w-20 rounded-3xl bg-white/[0.03] flex items-center justify-center shadow-inner">
+                      <BookOpen className="h-10 w-10 text-muted-foreground/20" />
+                    </div>
+                    <div className="space-y-2">
+                        <p className="text-sm font-black text-white uppercase tracking-[0.2em]">Record Matrix Empty</p>
+                        <p className="text-[10px] text-muted-foreground/40 uppercase tracking-widest max-w-xs">Awaiting therapeutic area or drug class input for evidence extraction.</p>
                     </div>
                 </div>
             )}
@@ -229,57 +247,58 @@ export default function ResearchDiscovery() {
         </div>
 
         {/* Filters/Aider Sidebar */}
-        <div className="space-y-6">
-          <Card className="border-indigo-500/20 bg-indigo-500/[0.02] overflow-hidden">
-            <CardHeader className="pb-3 border-b border-indigo-500/10">
-              <CardTitle className="text-sm font-bold flex items-center gap-2 text-indigo-700 dark:text-indigo-400">
+        <div className="space-y-8">
+          <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 shadow-premium space-y-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[4rem]" />
+            <div className="space-y-3 relative z-10">
+              <h3 className="text-[10px] font-black text-primary uppercase tracking-[0.3em] flex items-center gap-2">
                 <Sparkles className="h-4 w-4" />
-                Discovery Guide
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 space-y-4">
-               <div className="space-y-2">
-                 <p className="text-[11px] font-bold text-indigo-600/60 uppercase tracking-widest">Active Context</p>
-                 <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900/50">
-                   <p className="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">
-                     {activeProtocol?.title || "No Active Protocol"}
-                   </p>
-                   <p className="text-[10px] text-slate-500 mt-1">
-                     Grounding status: {activeProtocol?.groundingLinks.length || 0} links established
-                   </p>
-                 </div>
-               </div>
-               
-                <div className="space-y-2">
-                  <p className="text-[11px] font-bold text-indigo-600/60 uppercase tracking-widest">Agentic Librarian</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                     "I've synthesized 12 papers from PubMed and cross-referenced 3 ongoing Phase III trials on ClinicalTrials.gov. Would you like to see the recruitment density map?"
-                  </p>
-                  <Button size="sm" className="w-full text-xs font-bold rounded-lg mt-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
-                     Ask Evidence Librarian
-                  </Button>
-                </div>
-            </CardContent>
-          </Card>
+                Strategic Context
+              </h3>
+              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/5 shadow-inner space-y-1">
+                <p className="text-xs font-black text-white uppercase tracking-tight truncate">
+                  {activeProtocol?.title || "No Active Protocol"}
+                </p>
+                <p className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">
+                  {activeProtocol?.groundingLinks.length || 0} Grounding Links
+                </p>
+              </div>
+            </div>
+             
+            <div className="space-y-4 relative z-10">
+              <h3 className="text-[10px] font-black text-success uppercase tracking-[0.3em] flex items-center gap-2">
+                <Bot className="h-4 w-4" />
+                Librarian Insight
+              </h3>
+              <p className="text-[11px] text-slate-400 leading-relaxed font-medium tracking-tight">
+                 "Standing by to initiate deep mapping of recruitment density across identified paper subsets. Shall I prioritize internal Bio-Graph synthesis?"
+              </p>
+              <Button size="sm" className="w-full h-11 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl bg-white/[0.05] border border-white/5 hover:bg-white/[0.08] text-primary">
+                 Nexus Dialogue
+              </Button>
+            </div>
+          </div>
 
-          <div className="space-y-3">
-             <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1 tracking-wider">Enterprise MCP Connectivity</h3>
-             <div className="grid gap-2">
+          <div className="space-y-4">
+             <h3 className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.4em] pl-2">Node Connectivity</h3>
+             <div className="space-y-2">
                 {[
                   { name: 'PubMed Enterprise', status: 'Online', type: 'mcp' },
-                  { name: 'MedicalMCP Connector', status: 'Online', type: 'mcp' },
-                  { name: 'Helix Bio-Graph', status: 'Online', type: 'internal' },
-                  { name: 'Cochrane Library', status: 'Online', type: 'external' }
+                  { name: 'MedicalMCP Protocol', status: 'Online', type: 'mcp' },
+                  { name: 'Helix Bio-Graph Layer', status: 'Online', type: 'internal' },
+                  { name: 'Cochrane Registry', status: 'Online', type: 'external' }
                 ].map(source => (
-                  <div key={source.name} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                      {source.type === 'mcp' && <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />}
+                  <div key={source.name} className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors group">
+                    <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest flex items-center gap-3">
+                      <div className={cn(
+                        "h-2 w-2 rounded-full shadow-sm",
+                        source.status === 'Online' ? "bg-primary animate-pulse" : "bg-muted-foreground/20"
+                      )} />
                       {source.name}
                     </span>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{source.status}</span>
-                      <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/20" />
-                    </div>
+                    <Badge variant="ghost" className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                      {source.type}
+                    </Badge>
                   </div>
                 ))}
              </div>

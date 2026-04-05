@@ -61,8 +61,8 @@ export function IntelligenceSidebar({
                       <div className="flex items-center justify-between px-2">
                         <h4 className="text-[10px] font-black uppercase tracking-widest text-primary/60">Emergent Insights</h4>
                         <div className="flex items-center gap-2">
-                           <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
-                           <span className="text-[8px] font-black uppercase tracking-tighter text-emerald-500/80">Active Reasoning</span>
+                           <div className="w-1 h-1 rounded-full bg-success animate-pulse" />
+                           <span className="text-[8px] font-black uppercase tracking-tighter text-success/80">Active Reasoning</span>
                         </div>
                       </div>
                       
@@ -86,7 +86,7 @@ export function IntelligenceSidebar({
                               {insight.insight}
                            </p>
                            <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between">
-                              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 italic">Confidence Score: {(insight.relevance ?? 0.94).toFixed(2)}</span>
+                              <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40">Confidence Score: {(insight.relevance ?? 0.94).toFixed(2)}</span>
                               <Button variant="ghost" size="sm" className="h-7 text-[8px] font-black uppercase p-0 px-3 rounded-lg text-primary hover:bg-primary/5">
                                  Integrate Evidence <ArrowRight className="ml-1 w-3 h-3" />
                               </Button>

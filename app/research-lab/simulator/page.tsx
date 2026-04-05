@@ -112,7 +112,7 @@ export default function SimulatorPage() {
                                     <div className="flex items-center gap-6">
                                         <div className={cn(
                                             "p-5 rounded-3xl transition-all",
-                                            sim.status === "Running" ? "bg-indigo-500 text-white animate-pulse" : "bg-emerald-500/10 text-emerald-500 shadow-sm shadow-emerald-500/20"
+                                            sim.status === "Running" ? "bg-indigo-500 text-white animate-pulse" : "bg-emerald-500/10 text-success shadow-sm shadow-emerald-500/20"
                                         )}>
                                             <TestTube2 className="w-8 h-8" />
                                         </div>
@@ -199,7 +199,7 @@ export default function SimulatorPage() {
                                 { name: "Regulatory-V1", tasks: "Cross-referencing FDA 2.5", health: "Healthy" },
                             ].map((agent) => (
                                 <div key={agent.name} className="flex items-start gap-4 p-5 rounded-[32px] bg-slate-50 dark:bg-black/20 border border-slate-100 dark:border-white/5 group">
-                                    <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-500 shadow-sm shadow-emerald-500/20">
+                                    <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-success shadow-sm shadow-emerald-500/20">
                                         <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                                     </div>
                                     <div className="space-y-1 text-left">

@@ -33,7 +33,7 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
                 </div>
                 <div className="flex flex-col items-end gap-2">
                     <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
-                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-success" />
                         <span className="text-[10px] font-bold uppercase tracking-wider">Doubly Robust (PSM + IPTW)</span>
                     </div>
                     <span className="text-[10px] font-mono text-muted-foreground/60 uppercase">Model: Cox-PH Survival v.2.4</span>
@@ -52,9 +52,9 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
                 </div>
 
                 <div className="w-full relative flex items-center justify-center">
-                    <div className="absolute left-[20%] right-[35%] h-[2px] bg-emerald-500/40 rounded-full" />
-                    <div className="absolute left-[20%] h-3 w-[2px] bg-emerald-500/60 rounded-full" />
-                    <div className="absolute right-[35%] h-3 w-[2px] bg-emerald-500/60 rounded-full" />
+                    <div className="absolute left-[20%] right-[35%] h-[2px] bg-success/40 rounded-full" />
+                    <div className="absolute left-[20%] h-3 w-[2px] bg-success/60 rounded-full" />
+                    <div className="absolute right-[35%] h-3 w-[2px] bg-success/60 rounded-full" />
 
                     <motion.div
                         whileHover={{ scale: 1.2 }}
@@ -78,7 +78,7 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
                 <div className="text-center space-y-1">
                     <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">Hazard Ratio</div>
                     <div className="text-3xl font-black text-foreground tracking-tighter tabular-nums">{hr}</div>
-                    <div className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full inline-block">
+                    <div className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-success/10 px-2 py-0.5 rounded-full inline-block">
                         {hr < 0.8 ? 'Significant' : 'Modest'}
                     </div>
                 </div>
@@ -116,7 +116,7 @@ function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-6 rounded-3xl bg-card border border-border shadow-sm relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                    <Binary className="h-12 w-12 text-emerald-500" />
+                    <Binary className="h-12 w-12 text-success" />
                 </div>
                 <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4 flex items-center gap-2">
                     <ShieldCheck className="h-3 w-3" />
@@ -124,7 +124,7 @@ function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null 
                 </div>
                 <div className="flex items-baseline gap-2">
                     <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">0.984</div>
-                    <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full">Optimal</span>
+                    <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-success/10 px-2 py-0.5 rounded-full">Optimal</span>
                 </div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 font-bold uppercase opacity-60">Post-PSM/IPTW weights indicate excellent covariate overlap. Common support &gt;90%.</p>
             </div>
@@ -139,7 +139,7 @@ function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null 
                 <div className="flex items-baseline gap-3">
                     <div className="text-4xl font-black text-foreground tracking-tighter tabular-nums">{nFinal.toLocaleString()}</div>
                     <div className="flex flex-col">
-                        <span className={cn("text-[10px] font-black", attrition > 20 ? "text-red-500" : "text-emerald-500")}>{attrition}% loss</span>
+                        <span className={cn("text-[10px] font-black", attrition > 20 ? "text-red-500" : "text-success")}>{attrition}% loss</span>
                         <span className="text-[8px] font-black text-muted-foreground/60 uppercase tracking-tighter">Threshold &lt; 20%</span>
                     </div>
                 </div>
@@ -208,7 +208,7 @@ function SubgroupAnalysis() {
                         <div className="col-span-1 flex justify-end">
                             <Badge className={cn(
                                 "text-[8px] font-black uppercase px-1 py-0 border-none",
-                                group.hr < 0.7 ? "bg-emerald-500/10 text-emerald-600" : "bg-indigo-500/10 text-indigo-600"
+                                group.hr < 0.7 ? "bg-success/10 text-emerald-600" : "bg-indigo-500/10 text-indigo-600"
                             )}>
                                 {group.hr < 1.0 ? 'Prot.' : 'Risk'}
                             </Badge>
@@ -272,7 +272,7 @@ function CausalAssuranceRegistry() {
 
             <div className="pt-6 border-t border-white/10 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-3 text-[9px] font-black text-indigo-400/80 uppercase tracking-widest">
-                    <ShieldCheck className="h-3 w-3 text-emerald-500" />
+                    <ShieldCheck className="h-3 w-3 text-success" />
                     Last Policy Audit: 2026-03-21T19:25:00
                 </div>
                 <Button variant="link" className="text-[10px] font-black text-white p-0 uppercase tracking-[0.2em] h-auto italic hover:no-underline hover:text-indigo-300">
@@ -465,7 +465,7 @@ export function CausalInferenceEngine({
                                                     initial={{ width: 0 }}
                                                     animate={{ width: `${92 + (i * 2)}%` }}
                                                     transition={{ duration: 1, delay: i * 0.1 }}
-                                                    className="h-full bg-emerald-500"
+                                                    className="h-full bg-success"
                                                 />
                                             </div>
                                         </div>
@@ -481,7 +481,7 @@ export function CausalInferenceEngine({
                             {/* EASL Interpretation Card */}
                             <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 space-y-4 relative overflow-hidden shadow-sm">
                                 <div className="absolute -right-4 -top-4">
-                                    <Activity className="h-16 w-16 text-amber-500/10" />
+                                    <Activity className="h-16 w-16 text-warning/10" />
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <div className="p-1.5 bg-amber-200/50 rounded-lg">

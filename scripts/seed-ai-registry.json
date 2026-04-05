@@ -1,5 +1,87 @@
 [
   {
+    "id": "gemma4:31b",
+    "name": "Helix Reasoning Agent",
+    "displayName": "Helix Reasoning Agent (Gemma 4)",
+    "description": "Complex clinical reasoning and evidence synthesis via the Clinivisa engine.",
+    "algorithm": "Transformer / Mixture of Experts",
+    "mlFeatures": [],
+    "owner": {
+      "id": "team-001",
+      "type": "team",
+      "name": "clinivisa-rd",
+      "displayName": "Clinivisa R&D"
+    },
+    "tags": [
+      {
+        "tagFQN": "Classification.Tier.Gold",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      },
+      {
+        "tagFQN": "Standard.OMOP",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      }
+    ],
+    "version": "4.0.0",
+    "usageSummary": {
+      "curr": {
+        "driftScore": 0.1,
+        "trustScore": 99.5
+      }
+    },
+    "extension": {
+      "riskLevel": "High",
+      "status": "Production",
+      "complianceStatus": "Compliant",
+      "trainingData": "PubMed, ClinicalTrials.gov"
+    }
+  },
+  {
+    "id": "qwen3.5:9b",
+    "name": "Helix Fast Agent",
+    "displayName": "Helix Fast Response Agent (Qwen 3.5)",
+    "description": "High-speed token generation for conversational clinical agents.",
+    "algorithm": "Transformer / Flash Attention",
+    "mlFeatures": [],
+    "owner": {
+      "id": "team-001",
+      "type": "team",
+      "name": "clinivisa-rd",
+      "displayName": "Clinivisa R&D"
+    },
+    "tags": [
+      {
+        "tagFQN": "Classification.Tier.Silver",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      },
+      {
+        "tagFQN": "Standard.FHIR",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
+      }
+    ],
+    "version": "3.5.0",
+    "usageSummary": {
+      "curr": {
+        "driftScore": 0.2,
+        "trustScore": 97.2
+      }
+    },
+    "extension": {
+      "riskLevel": "Low",
+      "status": "Production",
+      "complianceStatus": "Compliant",
+      "trainingData": "Medical Conversations"
+    }
+  },
+  {
     "id": "AI-011",
     "name": "AlphaFold 3",
     "displayName": "AlphaFold 3 (DeepMind)",

@@ -19,8 +19,8 @@ interface AgentApprovalGateProps {
 }
 
 const RISK_COLORS: Record<string, { bg: string; text: string; border: string; icon: string }> = {
-    low: { bg: 'bg-emerald-500/10', text: 'text-emerald-600', border: 'border-emerald-500/20', icon: 'text-emerald-500' },
-    medium: { bg: 'bg-amber-500/10', text: 'text-amber-600', border: 'border-amber-500/20', icon: 'text-amber-500' },
+    low: { bg: 'bg-success/10', text: 'text-emerald-600', border: 'border-success/20', icon: 'text-success' },
+    medium: { bg: 'bg-warning/10', text: 'text-amber-600', border: 'border-warning/20', icon: 'text-warning' },
     high: { bg: 'bg-orange-500/10', text: 'text-orange-600', border: 'border-orange-500/20', icon: 'text-orange-500' },
     critical: { bg: 'bg-red-500/10', text: 'text-red-600', border: 'border-red-500/20', icon: 'text-red-500' },
 }
@@ -141,10 +141,10 @@ export function AgentApprovalGate({
                                         <div key={trace.id} className="flex items-center gap-2 text-[10px]">
                                             <div className={cn(
                                                 "h-1.5 w-1.5 rounded-full flex-shrink-0",
-                                                trace.status === 'completed' ? 'bg-emerald-500' :
+                                                trace.status === 'completed' ? 'bg-success' :
                                                     trace.status === 'running' ? 'bg-blue-500 animate-pulse' :
                                                         trace.status === 'failed' ? 'bg-red-500' :
-                                                            trace.status === 'approval_required' ? 'bg-amber-500 animate-pulse' :
+                                                            trace.status === 'approval_required' ? 'bg-warning animate-pulse' :
                                                                 'bg-muted-foreground'
                                             )} />
                                             <span className="text-muted-foreground font-medium">{trace.message}</span>

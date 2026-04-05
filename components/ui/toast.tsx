@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                         )}
                     >
                         <div className="mt-0.5" aria-hidden="true">
-                            {toast.type === "success" && <CheckCircle2 className="h-5 w-5 text-emerald-500" />}
+                            {toast.type === "success" && <CheckCircle2 className="h-5 w-5 text-success" />}
                             {toast.type === "error" && <AlertCircle className="h-5 w-5 text-destructive" />}
                             {toast.type === "info" && <Info className="h-5 w-5 text-blue-500" />}
                         </div>

@@ -47,12 +47,12 @@ export function ReviewTab({
       <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-6">
           <div className="space-y-0.5">
-            <h2 className="text-lg font-black tracking-tight">
+            <h2 className="text-lg font-black tracking-tight font-fira">
               {activeNotebook?.name || "No Notebook"}
             </h2>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-3 h-3 text-primary/60" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 font-fira">
                 Notebook Evidence Repository
               </span>
             </div>
@@ -95,7 +95,7 @@ export function ReviewTab({
           <Button
             onClick={onNavigateToSynthesize}
             disabled={findings.length === 0}
-            className="rounded-xl h-10 px-6 bg-primary text-white text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
+            className="rounded-xl h-10 px-6 bg-primary text-white text-[11px] font-black uppercase tracking-[0.15em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
           >
             <BrainCircuit className="w-4 h-4 mr-2" /> Synthesize
             <ArrowRight className="w-3.5 h-3.5 ml-2" />
@@ -114,10 +114,10 @@ export function ReviewTab({
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="h-[600px] w-full bg-card/50 border border-border/80 rounded-[3rem] overflow-hidden shadow-premium backdrop-blur-sm relative"
+                  className="h-[600px] w-full bg-card/50 border border-border/80 rounded-xl overflow-hidden shadow-premium backdrop-blur-sm relative"
                 >
                   {/* Graph overlay label */}
-                  <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-background/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-border/50 text-[10px] font-black uppercase tracking-widest text-primary shadow-sm">
+                  <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-background/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-border/50 text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm font-fira">
                     <Network className="w-3 h-3" /> Knowledge Topology
                   </div>
                   <div className="w-full h-full p-4">
@@ -138,7 +138,7 @@ export function ReviewTab({
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: idx * 0.03 }}
-                      className="group bg-card border border-border/60 rounded-[2rem] p-8 hover:border-primary/40 hover:bg-muted/5 transition-all cursor-pointer relative overflow-hidden shadow-sm hover:shadow-premium active:scale-[0.99]"
+                      className="group bg-card border border-border/60 rounded-2xl p-6 hover:border-primary/40 hover:bg-muted/5 transition-all cursor-pointer relative overflow-hidden shadow-sm hover:shadow-premium active:scale-[0.99]"
                       onClick={() => selectFinding(f)}
                     >
                       {f.relevance > 0.9 && (
@@ -150,12 +150,16 @@ export function ReviewTab({
                           <FlaskConical className="w-4 h-4 text-primary" />
                         </div>
                         <div className="space-y-0.5">
-                          <h5 className="text-[10px] font-black uppercase tracking-widest text-primary/60">{f.type || 'Finding'}</h5>
-                          <p className="text-[9px] font-mono text-muted-foreground/60 uppercase font-black">{f.source} • {f.year || '2024'}</p>
+                          <h5 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/60 font-fira">
+                            {f.type || 'Finding'}
+                          </h5>
+                          <p className="text-[9px] font-black uppercase tracking-[0.1em] text-muted-foreground/60 font-fira">
+                            {f.source} • {f.year || '2024'}
+                          </p>
                         </div>
                       </div>
 
-                      <h4 className="font-black text-base mb-3 group-hover:text-primary transition-colors leading-tight">{f.title}</h4>
+                      <h4 className="font-black text-base mb-3 group-hover:text-primary transition-colors leading-tight font-fira">{f.title}</h4>
                       <p className="text-[12px] text-muted-foreground/60 line-clamp-3 leading-relaxed font-medium mb-4">
                         {f.findings}
                       </p>
@@ -169,7 +173,7 @@ export function ReviewTab({
                       </div>
 
                       <div className="pt-4 border-t border-border/50 flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 font-fira">
                           <div className="w-2 h-2 rounded-full bg-primary" />
                           <span className="text-[10px] font-black text-primary uppercase">{Math.round(f.relevance * 100)}% Match</span>
                         </div>
@@ -182,10 +186,10 @@ export function ReviewTab({
             </AnimatePresence>
           ) : (
             /* Empty state */
-            <div className="flex flex-col items-center justify-center py-32 border-2 border-dashed border-border/50 rounded-[3rem] bg-muted/5 space-y-8">
+            <div className="flex flex-col items-center justify-center py-32 border-2 border-dashed border-border/50 rounded-xl bg-muted/5 space-y-8">
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/20 blur-[60px] rounded-full animate-pulse" />
-                <div className="relative p-10 bg-background rounded-[2.5rem] border border-border shadow-xl">
+                <div className="relative p-10 bg-background rounded-xl border border-border shadow-xl">
                   <Layers className="w-12 h-12 text-muted-foreground/20" />
                 </div>
               </div>

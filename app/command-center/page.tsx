@@ -9,13 +9,15 @@ import { BusinessValueCard } from "@/components/domain/command-center/business-v
 import { AnimatedSection } from "@/components/ui/animated-section"
 import { UrgentActionsList } from "@/components/domain/command-center/urgent-actions-list"
 import { PersonaGuard } from "@/components/shell/persona-guard"
+
 export default function CommandCenterPage() {
     return (
         <PersonaGuard requiredRole="admin">
-            <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700 tabular-nums text-wrap-balance">
+            <div className="flex flex-col gap-8 w-full animate-in fade-in duration-700 tabular-nums text-wrap-balance">
+
                 {/* KPI Row */}
-                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-                    <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={<CheckCircle2 className="h-4 w-4 text-primary" />} />
+                <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 pt-4">
+                    <KPICard index={0} title="Quality Score" value="87%" trend="+2.4%" trendUp={true} icon={<CheckCircle2 className="h-4 w-4" />} />
                     <KPICard index={1} title="Risk Assets" value="12" trend="-3" trendUp={true} icon={<AlertTriangle className="h-4 w-4" />} />
                     <KPICard index={2} title="SLA Compliance" value="99.2%" trend="+0.5%" trendUp={true} icon={<CheckCircle2 className="h-4 w-4" />} />
                     <KPICard index={3} title="Value Built" value="$4.2M" trend="+12%" trendUp={true} icon={<DollarSign className="h-4 w-4" />} />
@@ -27,11 +29,11 @@ export default function CommandCenterPage() {
                     <AnimatedSection
                         delay={0.1}
                         animation="fade-up"
-                        className="xl:col-span-4 h-[440px] rounded-3xl bg-card border border-border p-6 shadow-sm overflow-hidden"
+                        className="xl:col-span-4 h-[440px] rounded-[2.5rem] glass-premium p-8 shadow-premium overflow-hidden border-white/40 dark:border-white/10"
                     >
                         <div className="flex items-center justify-between mb-4">
-                            <h3 className="font-heading font-black text-xs tracking-[0.2em] uppercase text-muted-foreground/60 italic text-wrap-balance">Risk Distribution Topology</h3>
-                            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted/40 border border-border text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                            <h3 className="font-heading font-black text-[10px] tracking-[0.2em] uppercase text-primary/60 italic text-wrap-balance">Risk Distribution Topology</h3>
+                            <div className="flex items-center gap-2 px-3 py-1 rounded-full glass-premium border-white/50 text-[9px] font-black uppercase tracking-widest text-primary shadow-sm">
                                 Visual Matrix
                             </div>
                         </div>
@@ -44,7 +46,7 @@ export default function CommandCenterPage() {
                     <AnimatedSection
                         delay={0.2}
                         animation="fade-left"
-                        className="xl:col-span-3 h-[440px] rounded-3xl bg-card border border-border p-6 shadow-sm flex flex-col overflow-hidden"
+                        className="xl:col-span-3 h-[440px] rounded-[2.5rem] glass-premium p-8 shadow-premium flex flex-col overflow-hidden border-white/40 dark:border-white/10"
                     >
                         <UrgentActionsList />
                     </AnimatedSection>

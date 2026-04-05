@@ -144,8 +144,8 @@ function CohortCard({ cohort, onClick }: { cohort: Cohort, onClick: () => void }
             <div className="flex items-center justify-between mb-4">
                 <Badge variant="outline" className={cn(
                     "rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest border-transparent",
-                    cohort.status === "Certified" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" :
-                    cohort.status === "Review" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" :
+                    cohort.status === "Certified" ? "bg-success/10 text-emerald-600 dark:text-emerald-400" :
+                    cohort.status === "Review" ? "bg-warning/10 text-amber-600 dark:text-amber-400" :
                     "bg-muted text-muted-foreground"
                 )}>
                     {cohort.status === "Certified" && <Shield className="h-3 w-3 mr-1" />}

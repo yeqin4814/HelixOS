@@ -94,7 +94,7 @@ export function SubAgentPanel({
                     <div className="flex items-center gap-2 text-xs">
                         {statusCounts.active > 0 && (
                             <span className="flex items-center gap-1 text-emerald-400">
-                                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                                <span className="h-2 w-2 rounded-full bg-success" />
                                 {statusCounts.active} Active
                             </span>
                         )}

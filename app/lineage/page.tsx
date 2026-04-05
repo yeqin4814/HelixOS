@@ -51,14 +51,15 @@ export default function LineagePage() {
     return (
         <div className="flex h-[calc(100vh-4rem)] bg-background">
             {/* Left Sidebar: Mode Selection & Quick Info */}
-            <aside className="w-80 border-r border-border bg-card flex flex-col shrink-0">
+            <aside className="w-80 glass-premium border-r border-white/50 dark:border-white/10 flex flex-col shrink-0 relative z-30 shadow-premium">
                 <PageHeader
                     title="Lineage"
                     secondaryTitle="Engine"
                     description="End-to-end RWD pedigree tracking, transformation audit trails, and automated root-cause analysis."
-                    badge="Operations Hub"
+                    badge="Operations"
                     badgeVariant="indigo"
                     icon={Network}
+                    size="compact"
                 />
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-2">
@@ -108,27 +109,25 @@ export default function LineagePage() {
                                     setIsPanelVisible(true)
                                 }}
                                 className={cn(
-                                    "w-full text-left p-4 rounded-2xl transition-[background-color,border-color,color,box-shadow,transform] duration-200 border group relative",
+                                    "w-full text-left p-4 rounded-2xl transition-all duration-300 border relative group overflow-hidden",
                                     mode === m.id
-                                        ? "bg-indigo-600 border-indigo-600 text-white shadow-xl shadow-indigo-600/20 scale-[1.02] z-10"
-                                        : "bg-card border-transparent hover:border-border text-muted-foreground hover:bg-muted"
+                                        ? "bg-primary text-primary-foreground shadow-premium scale-[1.02] border-white/20"
+                                        : "bg-transparent border-transparent hover:bg-primary/5 text-muted-foreground hover:text-foreground"
                                 )}
                             >
-                                <div className="flex items-center justify-between mb-1">
-                                    <m.icon className={cn("h-5 w-5", mode === m.id ? "text-white" : "text-indigo-500")} />
+                                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <div className="flex items-center justify-between mb-1 relative z-10">
+                                    <m.icon className={cn("h-5 w-5 transition-transform group-hover:scale-110", mode === m.id ? "text-white" : "text-primary")} />
                                     {m.badge && (
-                                        <Badge variant="destructive" className="h-5 min-w-[20px] px-1 font-bold text-[10px]">
+                                        <Badge variant="destructive" className="h-5 min-w-[20px] px-1 font-black text-[10px] shadow-sm">
                                             {m.badge}
                                         </Badge>
                                     )}
                                 </div>
-                                <div className="font-bold text-sm leading-tight">{m.label}</div>
-                                <div className={cn("text-[10px] opacity-70 leading-tight mt-1", mode === m.id ? "text-indigo-100" : "text-muted-foreground")}>
+                                <div className="font-bold text-sm leading-tight relative z-10">{m.label}</div>
+                                <div className={cn("text-[10px] opacity-70 leading-tight mt-1 relative z-10 font-medium", mode === m.id ? "text-white/80" : "text-muted-foreground")}>
                                     {m.desc}
                                 </div>
-                                {mode === m.id && (
-                                    <div className="absolute top-1/2 -right-1 h-3 w-3 bg-indigo-600 rotate-45 transform -translate-y-1/2 rounded-sm" />
-                                )}
                             </button>
                         ))}
                     </div>
@@ -194,47 +193,39 @@ export default function LineagePage() {
             {/* Main Area: Workspace & Overlays */}
             <div className="flex-1 flex flex-col relative overflow-hidden min-w-0">
                 {/* Workspace Header */}
-                <div className="min-h-16 border-b border-border bg-background/80 backdrop-blur-md flex flex-wrap items-center justify-between px-8 py-2 shrink-0 z-20 gap-4">
-                    <div className="flex flex-wrap items-center gap-4 min-w-0">
-                        <Badge variant="outline" className="text-[10px] font-bold tracking-widest uppercase py-1 border-border shrink-0">
-                            Mode: {mode}
-                        </Badge>
-                        <Separator orientation="vertical" className="h-4 hidden sm:block" />
-                        <div className="flex flex-wrap items-center gap-4 px-2">
-                            <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-muted transition-colors">
-                                <div className="p-1.5 bg-indigo-50 rounded-md">
-                                    <Activity className="h-3 w-3 text-indigo-500" />
+                <div className="min-h-16 glass-premium border-b border-white/50 dark:border-white/10 shadow-premium flex flex-wrap items-center justify-between px-8 py-2 shrink-0 z-20 gap-4">
+                    <div className="flex flex-wrap items-center gap-6 min-w-0">
+                        <div className="flex items-center gap-2">
+                            <Badge variant="outline" className="text-[10px] font-black tracking-[0.2em] uppercase py-1 px-3 border-white/40 dark:border-white/10 shadow-sm shrink-0">
+                                PHASE: {mode}
+                            </Badge>
+                        </div>
+                        <Separator orientation="vertical" className="h-4 hidden sm:block opacity-20" />
+                        <div className="flex flex-wrap items-center gap-6">
+                            <div className="flex items-center gap-3 transition-transform hover:scale-105 cursor-default">
+                                <div className="p-1.5 rounded-xl bg-primary/5 text-primary shadow-sm border border-primary/10">
+                                    <Activity className="h-3.5 w-3.5" />
                                 </div>
                                 <div className="flex flex-col">
-                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-tighter leading-none mb-1">Active Agents</span>
-                                    <span className="text-xs font-black text-foreground tabular-nums leading-none">12</span>
+                                    <span className="text-[9px] font-black text-primary/40 uppercase tracking-widest leading-none mb-1.5">Nodes</span>
+                                    <span className="text-sm font-black text-foreground tabular-nums leading-none tracking-tight">12</span>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-muted transition-colors">
-                                <div className="p-1.5 bg-emerald-50 rounded-md">
-                                    <ShieldCheck className="h-3 w-3 text-emerald-500" />
+                            <div className="flex items-center gap-3 transition-transform hover:scale-105 cursor-default">
+                                <div className="p-1.5 rounded-xl bg-emerald-500/5 text-success shadow-sm border border-emerald-500/10">
+                                    <ShieldCheck className="h-3.5 w-3.5" />
                                 </div>
                                 <div className="flex flex-col">
-                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-tighter leading-none mb-1">Auto-Resolved</span>
-                                    <span className="text-xs font-black text-foreground tabular-nums leading-none">84%</span>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-3 group px-2 py-1 rounded-lg hover:bg-muted transition-colors">
-                                <div className="p-1.5 bg-rose-50 rounded-md">
-                                    <AlertTriangle className="h-3 w-3 text-rose-500" />
-                                </div>
-                                <div className="flex flex-col">
-                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-tighter leading-none mb-1">Anomalies</span>
-                                    <span className="text-xs font-black text-rose-600 tabular-nums leading-none">3</span>
+                                    <span className="text-[9px] font-black text-success/40 uppercase tracking-widest leading-none mb-1.5">Clean</span>
+                                    <span className="text-sm font-black text-foreground tabular-nums leading-none tracking-tight">84%</span>
                                 </div>
                             </div>
                         </div>
-                        <Separator orientation="vertical" className="h-4" />
-                        <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground">
-                            <History className="h-4 w-4" />
-                            Showing Real-time Flow
+                        <Separator orientation="vertical" className="h-4 hidden lg:block opacity-20" />
+                        <div className="hidden lg:flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+                            <History className="h-3.5 w-3.5" />
+                            Live Flow
                         </div>
                     </div>
                     <div className="flex items-center gap-3">

@@ -70,14 +70,14 @@ export function TeamDrill({ data }: { data?: any }) {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 flex flex-col gap-3">
+        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Success Rate</span>
-            <GitMerge className="h-3.5 w-3.5 text-emerald-500" />
+            <GitMerge className="h-3.5 w-3.5 text-success" />
           </div>
           <div className="flex flex-col">
             <span className="text-2xl font-black text-emerald-600">{hasData ? '100%' : '94.2%'}</span>
-            <span className="text-[10px] text-emerald-500/70 font-bold uppercase tracking-tight">System Integrity</span>
+            <span className="text-[10px] text-success/70 font-bold uppercase tracking-tight">System Integrity</span>
           </div>
         </div>
       </div>
@@ -108,7 +108,7 @@ export function TeamDrill({ data }: { data?: any }) {
                         "px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-widest",
                         status === 'processing' || status === 'running' || status === 'success' ? "bg-indigo-500/10 text-indigo-600" :
                         status === 'blocked' || status === 'failed' ? "bg-rose-500/10 text-rose-600 animate-pulse" :
-                        "bg-emerald-500/10 text-emerald-600 text-transparent" // Emerald for mock finished
+                        "bg-success/10 text-emerald-600 text-transparent" // Emerald for mock finished
                     )}>
                       {status === 'success' ? 'Completed' : status}
                     </span>

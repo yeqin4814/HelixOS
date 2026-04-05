@@ -103,7 +103,7 @@ export function ContextTriage() {
                                 <div className="flex justify-between items-start mb-4 text-slate-900">
                                     <div className={cn(
                                         "p-2 rounded-xl text-white",
-                                        node.type === 'Notebook' ? "bg-indigo-500" : node.type === 'Team' ? "bg-emerald-500" : "bg-amber-500"
+                                        node.type === 'Notebook' ? "bg-indigo-500" : node.type === 'Team' ? "bg-success" : "bg-warning"
                                     )}>
                                         {node.type === 'Notebook' ? <Layers className="h-5 w-5" /> : node.type === 'Team' ? <ShieldCheck className="h-5 w-5" /> : <Tag className="h-5 w-5" />}
                                     </div>

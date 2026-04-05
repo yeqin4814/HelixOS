@@ -113,7 +113,7 @@ export default function PoliciesPage() {
                 </div>
                 <div className="space-y-1 border-l border-primary/10 pl-4">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Automated Rules</p>
-                    <p className="text-xl font-heading font-bold text-emerald-500">22</p>
+                    <p className="text-xl font-heading font-bold text-success">22</p>
                 </div>
                 <div className="space-y-1 border-l border-primary/10 pl-4">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Pending Review</p>

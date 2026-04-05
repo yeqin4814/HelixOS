@@ -11,10 +11,10 @@ export function TrustIndexHeatmap() {
     const assetClasses = Array.from(new Set(MOCK_HEATMAP_DATA.map(d => d.class)))
 
     const getScoreColor = (score: number) => {
-        if (score >= 95) return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+        if (score >= 95) return "bg-success/10 text-emerald-600 dark:text-emerald-400 border-success/20"
         if (score >= 90) return "bg-emerald-400/10 text-emerald-600 dark:text-emerald-300 border-emerald-400/20"
         if (score >= 85) return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
-        return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+        return "bg-warning/10 text-amber-600 dark:text-amber-400 border-warning/20"
     }
 
     return (
@@ -67,7 +67,7 @@ export function TrustIndexHeatmap() {
             <div className="mt-8 pt-4 border-t border-border flex items-center justify-between">
                 <div className="flex gap-4">
                     <div className="flex items-center gap-1.5">
-                        <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                        <div className="h-2 w-2 rounded-full bg-success" />
                         <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tight">Optimal (90+)</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -75,7 +75,7 @@ export function TrustIndexHeatmap() {
                         <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tight">Stable (85+)</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                        <div className="h-2 w-2 rounded-full bg-amber-500" />
+                        <div className="h-2 w-2 rounded-full bg-warning" />
                         <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tight">Warning (&lt;85)</span>
                     </div>
                 </div>

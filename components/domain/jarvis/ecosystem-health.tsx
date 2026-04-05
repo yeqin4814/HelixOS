@@ -144,7 +144,7 @@ export function EcosystemHealth() {
                                 <div className="flex items-center justify-between mb-1">
                                     <span className="text-sm font-black dark:text-white">{node.load} Load</span>
                                     <span className={cn("text-[10px] px-2 py-0.5 rounded-full font-bold uppercase",
-                                        node.status === "Degraded" ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400" : "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-400"
+                                        node.status === "Degraded" ? "bg-amber-100 text-amber-700 dark:bg-warning/20 dark:text-amber-400" : "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-400"
                                     )}>
                                         {node.status}
                                     </span>

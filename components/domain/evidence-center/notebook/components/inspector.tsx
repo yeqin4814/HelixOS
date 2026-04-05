@@ -99,7 +99,7 @@ export function NotebookInspector({
                                     <div key={i} className="group p-6 bg-slate-950/40 border border-white/5 rounded-2xl hover:bg-slate-800 hover:border-primary/20 transition-all cursor-pointer">
                                         <div className="flex justify-between items-start gap-4">
                                             <p className="text-xs font-bold text-slate-100 uppercase tracking-tight group-hover:text-primary transition-colors leading-none">{cite.source}</p>
-                                            <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-bold uppercase tracking-widest px-2 py-0.5">VERIFIED</Badge>
+                                            <Badge className="bg-success/10 text-success border-none text-[8px] font-bold uppercase tracking-widest px-2 py-0.5">VERIFIED</Badge>
                                         </div>
                                         <p className="text-[10px] text-slate-500 mt-3 font-mono leading-tight truncate transition-colors group-hover:text-slate-300">{cite.url}</p>
                                     </div>

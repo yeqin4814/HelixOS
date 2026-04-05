@@ -50,16 +50,16 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
 
   const strategies = [
     { id: 'helix-weighted', label: 'Helix Weighted', description: 'Balanced heuristic (Authority + Recency + Fit)', icon: <Sparkles className="w-3.5 h-3.5 text-primary" /> },
-    { id: 'impact-factor', label: 'Impact Factor', description: 'Priority on high-citation major journals', icon: <Zap className="w-3.5 h-3.5 text-amber-500" /> },
+    { id: 'impact-factor', label: 'Impact Factor', description: 'Priority on high-citation major journals', icon: <Zap className="w-3.5 h-3.5 text-warning" /> },
     { id: 'recent-only', label: 'Recent Only', description: 'Focus on 2023-2024 publications', icon: <Cpu className="w-3.5 h-3.5 text-blue-500" /> },
-    { id: 'clinical-first', label: 'Clinical First', description: 'Prioritize NCT results and trial registries', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> }
+    { id: 'clinical-first', label: 'Clinical First', description: 'Prioritize NCT results and trial registries', icon: <ShieldCheck className="w-3.5 h-3.5 text-success" /> }
   ]
 
   const themes = [
     { id: 'multimodal', label: 'Multimodal (All)', icon: <Globe className="w-3.5 h-3.5" />, color: "text-blue-500" },
     { id: 'genomics', label: 'Genomics & Omics', icon: <Dna className="w-3.5 h-3.5" />, color: "text-rose-500" },
-    { id: 'clintrials', label: 'Clinical Trials', icon: <FileSearch className="w-3.5 h-3.5" />, color: "text-amber-500" },
-    { id: 'dbsearch', label: 'Database Deep Search', icon: <Database className="w-3.5 h-3.5" />, color: "text-emerald-500" }
+    { id: 'clintrials', label: 'Clinical Trials', icon: <FileSearch className="w-3.5 h-3.5" />, color: "text-warning" },
+    { id: 'dbsearch', label: 'Database Deep Search', icon: <Database className="w-3.5 h-3.5" />, color: "text-success" }
   ]
 
   const [activeStrategy, setActiveStrategy] = useState("helix-weighted")
@@ -85,7 +85,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
               <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary px-3 h-6 text-[9px] font-black uppercase tracking-widest shadow-sm">
                 Focus: {themes.find(t => t.id === activeFocus)?.label.toUpperCase()}
               </Badge>
-              <Badge variant="outline" className="bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-3 h-6 text-[9px] font-black uppercase tracking-widest shadow-sm truncate max-w-[180px]">
+              <Badge variant="outline" className="bg-success/5 border-success/20 text-emerald-600 dark:text-emerald-400 px-3 h-6 text-[9px] font-black uppercase tracking-widest shadow-sm truncate max-w-[180px]">
                 Method: {strategies.find(s => s.id === activeStrategy)?.label.split(' ')[0].toUpperCase()}
               </Badge>
           </div>
@@ -245,7 +245,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
                       <div className="space-y-3 md:border-l md:border-border/40 md:pl-6">
                            <div className="flex items-center justify-between px-1">
                                <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 flex items-center gap-1.5">
-                                   <Calendar className="w-3 h-3 text-emerald-500" /> Time Horizon
+                                   <Calendar className="w-3 h-3 text-success" /> Time Horizon
                                </label>
                            </div>
                            <div className="flex flex-wrap gap-1.5">
@@ -260,7 +260,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
                                      onClick={() => setTimeHorizon(f.id)}
                                      className={cn(
                                          "px-3 py-1.5 rounded-lg border text-[8px] font-black uppercase tracking-widest transition-all",
-                                         timeHorizon === f.id ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/30" : "bg-transparent text-muted-foreground/40 border-transparent hover:border-border/60 hover:text-muted-foreground/60"
+                                         timeHorizon === f.id ? "bg-success/10 text-emerald-600 border-success/30" : "bg-transparent text-muted-foreground/40 border-transparent hover:border-border/60 hover:text-muted-foreground/60"
                                      )}
                                    >
                                        {f.label}

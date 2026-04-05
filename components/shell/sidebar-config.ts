@@ -179,10 +179,11 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Lab", 
         href: "/research-lab", 
         icon: Microscope, 
-        visibleTo: ["scientist"], 
+        visibleTo: ["scientist", "admin", "operations_lead"], 
         section: "Workspace",
         sortOrder: {
-            scientist: 3
+            scientist: 3,
+            operations_lead: 3
         },
         items: [
             { 
@@ -206,12 +207,17 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
                 ]
             },
             { 
+                name: "Insight Book", 
+                icon: BookOpen, 
+                href: "/research-lab/insight-book" 
+            },
+            { 
                 name: "Market Dynamics", 
                 href: "/research-lab/campaigns", 
                 icon: TrendingUp,
                 items: [
                     { name: "Competitive Hub", icon: TrendingUp, href: "/research-lab/campaigns" },
-                    { name: "Insight Book", icon: BookOpen, href: "/research-lab/insight-book" },
+                    { name: "Sector Pulse", icon: Activity, href: "/research-lab/signals" },
                 ]
             },
             { 

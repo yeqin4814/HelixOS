@@ -3,7 +3,7 @@
  */
 
 import { z } from 'zod';
-import { defaultModel, fastModel, logger } from '../voltagent-config';
+import { defaultModel, fastModel, reasoningModel, logger } from '../voltagent-config';
 import { accessRequestTool, evaluateAccessIntentTool } from './tools';
 import { createSemanticSubAgent } from '../semantic-agent-base';
 
@@ -16,7 +16,7 @@ export const gatekeeperAgent = createSemanticSubAgent({
     purpose: 'Initial request intake and policy validation',
     instructions: `You are The Gatekeeper for Helix OS.
 Analyze access evaluation results and confirm if the request should be APPROVED, REJECTED, or ESCALATED.`,
-    model: defaultModel,
+    model: reasoningModel,
     tools: { evaluateAccessIntentTool }
 });
 

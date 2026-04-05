@@ -152,7 +152,7 @@ function VariableCard({ variable, onClick }: { variable: Variable, onClick: () =
                 <Badge variant="outline" className={cn(
                     "rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest border-transparent",
                     variable.status === "Standardized" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" :
-                    variable.status === "Validated" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" :
+                    variable.status === "Validated" ? "bg-success/10 text-emerald-600 dark:text-emerald-400" :
                     "bg-muted text-muted-foreground"
                 )}>
                     {variable.status === "Standardized" && <Shield className="h-3 w-3 mr-1" />}

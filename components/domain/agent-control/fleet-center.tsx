@@ -74,7 +74,7 @@ export function FleetCenter() {
                         Health: 98%
                     </Button>
                     <Button variant="outline" size="sm" className="h-7 text-[9px] font-bold uppercase tracking-widest bg-card">
-                        <ShieldCheck className="h-3 w-3 mr-2 text-emerald-500" />
+                        <ShieldCheck className="h-3 w-3 mr-2 text-success" />
                         Guardrails: Active
                     </Button>
                 </div>
@@ -90,8 +90,8 @@ export function FleetCenter() {
             <div className="border border-border rounded-2xl bg-black/90 text-white p-6 overflow-hidden shadow-2xl relative">
                 <div className="absolute top-0 right-0 p-4">
                     <div className="flex items-center gap-2">
-                        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-[10px] font-black tracking-widest uppercase text-emerald-500/80">Syncing...</span>
+                        <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
+                        <span className="text-[10px] font-black tracking-widest uppercase text-success/80">Syncing...</span>
                     </div>
                 </div>
 
@@ -150,7 +150,7 @@ function FleetAgentCard({ agent }: { agent: AgentFleetMetadata }) {
     return (
         <div className={cn(
             "bg-card border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/30 group flex flex-col h-full",
-            agent.status === 'warning' && "border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/20 animate-pulse-subtle"
+            agent.status === 'warning' && "border-warning/50 shadow-[0_0_15px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/20 animate-pulse-subtle"
         )}>
             {/* Card Header */}
             <div className="p-5 border-b border-border bg-muted/10 relative overflow-hidden">
@@ -174,8 +174,8 @@ function FleetAgentCard({ agent }: { agent: AgentFleetMetadata }) {
                 </div>
 
                 {/* Status bar */}
-                <div className="absolute bottom-0 left-0 h-1 bg-emerald-500/30 w-full">
-                    <div className="h-full bg-emerald-500 w-[85%] animate-pulse" />
+                <div className="absolute bottom-0 left-0 h-1 bg-success/30 w-full">
+                    <div className="h-full bg-success w-[85%] animate-pulse" />
                 </div>
             </div>
 

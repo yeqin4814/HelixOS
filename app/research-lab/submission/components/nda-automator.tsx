@@ -150,7 +150,7 @@ The benefit-risk ratio is determined to be highly favorable, supported by the **
                 <div className="p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
                     <div className="flex items-center justify-between text-[10px] uppercase font-bold tracking-tighter text-zinc-500">
                         <span>Confidence</span>
-                        <span className="text-emerald-500">98.2%</span>
+                        <span className="text-success">98.2%</span>
                     </div>
                     <Progress value={98.2} className="h-1 bg-black" indicatorClassName="bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                 </div>

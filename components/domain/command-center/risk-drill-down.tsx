@@ -78,7 +78,7 @@ export function RiskDrillDown({ isOpen, onClose, region, domain, risk }: RiskDri
 
                             <div className={cn(
                                 "p-4 rounded-2xl border text-right min-w-[140px]",
-                                risk === "High" ? "bg-destructive/5 border-destructive/20" : "bg-amber-500/5 border-amber-500/20"
+                                risk === "High" ? "bg-destructive/5 border-destructive/20" : "bg-warning/5 border-warning/20"
                             )}>
                                 <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Risk Level</div>
                                 <div className={cn(

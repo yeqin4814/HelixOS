@@ -136,8 +136,8 @@ export default function ProtocolsHistoryPage() {
                                                 <span className="text-2xl font-black text-slate-900 dark:text-white leading-none tracking-tighter uppercase">{v.id}</span>
                                                 <span className={cn(
                                                     "px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest",
-                                                    v.color === "emerald" ? "bg-emerald-500/10 text-emerald-500 shadow-sm shadow-emerald-500/20" : 
-                                                    v.color === "amber" ? "bg-amber-500/10 text-amber-500 shadow-sm shadow-amber-500/20" : 
+                                                    v.color === "emerald" ? "bg-emerald-500/10 text-success shadow-sm shadow-emerald-500/20" : 
+                                                    v.color === "amber" ? "bg-amber-500/10 text-warning shadow-sm shadow-amber-500/20" : 
                                                     "bg-slate-100 dark:bg-white/5 text-slate-400"
                                                 )}>
                                                     {v.status}
@@ -154,7 +154,7 @@ export default function ProtocolsHistoryPage() {
                                                 <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
                                                     <Calendar className="w-3 h-3 text-indigo-400" /> {v.date}
                                                 </div>
-                                                <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase tracking-widest">
+                                                <div className="flex items-center gap-2 text-[10px] font-black text-success uppercase tracking-widest">
                                                     <ShieldCheck className="w-3 h-3" /> {v.compliance}
                                                 </div>
                                             </div>
@@ -188,14 +188,14 @@ export default function ProtocolsHistoryPage() {
                     <div className="p-8 rounded-[40px] bg-slate-900 border border-slate-200 dark:border-white/10 space-y-8 relative overflow-hidden group">
                         <div className="relative z-10 space-y-6 text-left">
                             <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                                <FileCheck className="w-4 h-4 text-emerald-500" />
+                                <FileCheck className="w-4 h-4 text-success" />
                                 Policy Compliance
                             </h3>
                             <div className="p-6 rounded-3xl bg-black/40 border border-white/5 space-y-6">
                                 <div className="space-y-2">
                                     <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-slate-500">
                                         <span>PX-349 Status</span>
-                                        <span className="text-emerald-500">Locked</span>
+                                        <span className="text-success">Locked</span>
                                     </div>
                                     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                                         <div className="h-full bg-emerald-500 rounded-full w-full shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
@@ -244,7 +244,7 @@ export default function ProtocolsHistoryPage() {
                                     </div>
                                     <div className={cn(
                                         "text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest",
-                                        rev.status === "Approved" ? "text-emerald-500 bg-emerald-500/10" : "text-slate-400 bg-slate-100 dark:bg-white/5"
+                                        rev.status === "Approved" ? "text-success bg-emerald-500/10" : "text-slate-400 bg-slate-100 dark:bg-white/5"
                                     )}>
                                         {rev.status}
                                     </div>

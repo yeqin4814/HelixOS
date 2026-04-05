@@ -67,9 +67,9 @@ WHERE standard_deviation IS NULL;
                 <div className="p-6 bg-slate-950 text-slate-300 font-mono text-xs leading-relaxed space-y-4 shadow-inner min-h-[300px]">
                     {/* Step 0: Analyzing */}
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-                        {step === 0 ? <Loader2 className="h-4 w-4 text-amber-500 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+                        {step === 0 ? <Loader2 className="h-4 w-4 text-warning animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-success" />}
                         <div>
-                            <span className="text-amber-500 font-bold">[1/3] ANALYZING REPOSITORY</span>
+                            <span className="text-warning font-bold">[1/3] ANALYZING REPOSITORY</span>
                             <div className="text-slate-500 dark:text-slate-400 dark:text-slate-500">Scanning dbt blocks & snowflake schemas for \`{asset}\`...</div>
                             {step === 0 && <div className="text-slate-600 dark:text-slate-400 dark:text-slate-500 animate-pulse mt-1">Connecting to Github REST API...</div>}
                         </div>
@@ -78,7 +78,7 @@ WHERE standard_deviation IS NULL;
                     {/* Step 1: Synthesizing Patch */}
                     {step >= 1 && (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-                            {step === 1 ? <Loader2 className="h-4 w-4 text-primary animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+                            {step === 1 ? <Loader2 className="h-4 w-4 text-primary animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-success" />}
                             <div className="flex-1">
                                 <span className="text-primary font-bold">[2/3] SYNTHESIZING SQL PATCH</span>
                                 <div className="text-slate-500 dark:text-slate-400 dark:text-slate-500">Generating constraint validation & median imputation logic...</div>
@@ -94,7 +94,7 @@ WHERE standard_deviation IS NULL;
                     {/* Step 2: Push PR */}
                     {step >= 2 && (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-                            {step === 2 ? <Loader2 className="h-4 w-4 text-fuchsia-500 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+                            {step === 2 ? <Loader2 className="h-4 w-4 text-fuchsia-500 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-success" />}
                             <div>
                                 <span className="text-fuchsia-500 font-bold">[3/3] COMMITTING TO REPOSITORY</span>
                                 <div className="text-slate-500 dark:text-slate-400 dark:text-slate-500">Opening Pull Request against main branch...</div>

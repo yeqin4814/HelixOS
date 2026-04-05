@@ -41,14 +41,14 @@ const StrategicPillarNode = ({ data, selected }: { data: any, selected: boolean 
                 "relative p-1 rounded-[40px] bg-gradient-to-b backdrop-blur-3xl border transition-all duration-700 w-[350px]",
                 "from-white/10 to-transparent dark:from-white/5",
                 selected ? "border-indigo-500 shadow-[0_0_50px_rgba(99,102,241,0.3)]" : "border-border/40 shadow-2xl",
-                isSim ? "border-amber-500/50 shadow-[0_0_60px_rgba(245,158,11,0.3)]" : ""
+                isSim ? "border-warning/50 shadow-[0_0_60px_rgba(245,158,11,0.3)]" : ""
             )}
         >
             <div className="bg-card/80 dark:bg-black/40 rounded-[38px] p-6 h-full border border-border/20 dark:border-white/5 overflow-hidden relative">
                 {/* Background Aura */}
                 <div className={cn(
                     "absolute top-0 right-0 w-32 h-32 blur-[60px] -mr-10 -mt-10 rounded-full transition-colors duration-1000",
-                    isSim ? "bg-amber-500/20" : "bg-indigo-500/10"
+                    isSim ? "bg-warning/20" : "bg-indigo-500/10"
                 )} />
 
                 <div className="flex justify-between items-start mb-6">
@@ -60,7 +60,7 @@ const StrategicPillarNode = ({ data, selected }: { data: any, selected: boolean 
                     </div>
                     <div className={cn(
                         "p-3 rounded-2xl border transition-colors",
-                        isSim ? "bg-amber-500/10 border-amber-500/30 text-amber-500" : "bg-accent/10 border-border/40 text-indigo-500 dark:text-indigo-400"
+                        isSim ? "bg-warning/10 border-warning/30 text-warning" : "bg-accent/10 border-border/40 text-indigo-500 dark:text-indigo-400"
                     )}>
                         <TrendingUp className="h-5 w-5" />
                     </div>
@@ -73,7 +73,7 @@ const StrategicPillarNode = ({ data, selected }: { data: any, selected: boolean 
                         </span>
                         <span className={cn(
                             "text-2xl font-black italic transition-colors",
-                            isSim ? "text-amber-500" : "text-emerald-500"
+                            isSim ? "text-warning" : "text-success"
                         )}>
                             +{isSim ? (data.value + 2.8).toFixed(1) : data.value}%
                         </span>
@@ -137,9 +137,9 @@ const TacticalPodNode = ({ data, selected }: { data: any, selected: boolean }) =
             {/* Hexagonal Masking Effect with Clips */}
             <div className={cn(
                 "absolute inset-0 bg-card/80 dark:bg-black/60 backdrop-blur-xl border-2 transition-all duration-300 overflow-hidden",
-                isCertified ? "border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.1)]" : "border-border/40 dark:border-white/10",
-                isWarning ? "border-amber-500/40" : "",
-                isTactic ? "border-amber-500/60 border-dashed animate-[pulse_2s_infinite] bg-amber-500/5 shadow-[0_0_30px_rgba(245,158,11,0.2)]" : "",
+                isCertified ? "border-success/30 shadow-[0_0_20px_rgba(16,185,129,0.1)]" : "border-border/40 dark:border-white/10",
+                isWarning ? "border-warning/40" : "",
+                isTactic ? "border-warning/60 border-dashed animate-[pulse_2s_infinite] bg-warning/5 shadow-[0_0_30px_rgba(245,158,11,0.2)]" : "",
                 "rounded-[18px] rotate-0 group-hover:bg-card dark:group-hover:bg-black/80"
             )}>
                 {/* Agentic Pulse Background */}
@@ -152,7 +152,7 @@ const TacticalPodNode = ({ data, selected }: { data: any, selected: boolean }) =
                     <div className="flex items-center gap-3">
                         <div className={cn(
                             "p-2 rounded-lg",
-                            isCertified ? "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400" : (isTactic ? "bg-amber-500/20 text-amber-600 dark:text-amber-400" : "bg-accent/10 dark:bg-white/5 text-muted-foreground")
+                            isCertified ? "bg-success/10 text-success dark:text-emerald-400" : (isTactic ? "bg-warning/20 text-amber-600 dark:text-amber-400" : "bg-accent/10 dark:bg-white/5 text-muted-foreground")
                         )}>
                             {isTactic ? <Zap className="h-4 w-4" /> : <Database className="h-4 w-4" />}
                         </div>
@@ -161,7 +161,7 @@ const TacticalPodNode = ({ data, selected }: { data: any, selected: boolean }) =
                             <div className="flex items-center gap-1">
                                 <span className={cn(
                                     "text-[7px] font-bold uppercase tracking-widest",
-                                    isCertified ? "text-emerald-500" : (isTactic ? "text-amber-500 animate-pulse" : "text-muted-foreground")
+                                    isCertified ? "text-success" : (isTactic ? "text-warning animate-pulse" : "text-muted-foreground")
                                 )}>
                                     {isTactic ? 'Proposed Tactic' : data.status}
                                 </span>
@@ -171,7 +171,7 @@ const TacticalPodNode = ({ data, selected }: { data: any, selected: boolean }) =
 
                     <div className="flex items-center justify-between">
                         {isTactic ? (
-                            <span className="text-[8px] font-black text-amber-500/60 tracking-widest uppercase animate-bounce">Drag to Pillar</span>
+                            <span className="text-[8px] font-black text-warning/60 tracking-widest uppercase animate-bounce">Drag to Pillar</span>
                         ) : (
                             <>
                                 <div className="flex gap-1">
@@ -211,7 +211,7 @@ const AgentMoteNode = ({ data }: { data: any }) => {
                         <h3 className="text-xs font-black text-foreground leading-none mb-1 uppercase tracking-tight">{data.label}</h3>
                         <div className="flex items-center gap-2">
                             <span className="text-[9px] font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest">Autonomous Syncing</span>
-                            <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                         </div>
                     </div>
                 </div>
@@ -227,11 +227,11 @@ const MetricNode = ({ data }: { data: any }) => {
             <div className="flex flex-col gap-1">
                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{data.label}</span>
                 <div className="flex items-end gap-2">
-                    <span className={cn("text-2xl font-black italic uppercase text-emerald-500 dark:text-emerald-400")}>{data.value}</span>
+                    <span className={cn("text-2xl font-black italic uppercase text-success dark:text-emerald-400")}>{data.value}</span>
                     <span className="text-[10px] font-bold text-muted-foreground mb-1">{data.unit}</span>
                 </div>
                 <div className="h-1 w-full bg-muted shadow-inner rounded-full mt-2 overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${data.progress}%` }} />
+                    <div className="h-full bg-success rounded-full" style={{ width: `${data.progress}%` }} />
                 </div>
             </div>
         </div>
@@ -383,11 +383,11 @@ export function SpatialCanvas({ persona = 'CDO' }: { persona?: 'CDO' | 'GOV' | '
                         initial={{ y: -50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: -50, opacity: 0 }}
-                        className="absolute top-32 left-1/2 -translate-x-1/2 z-[60] bg-amber-500/10 backdrop-blur-3xl px-6 py-2 rounded-full border border-amber-500/30 flex items-center gap-4 shadow-xl"
+                        className="absolute top-32 left-1/2 -translate-x-1/2 z-[60] bg-warning/10 backdrop-blur-3xl px-6 py-2 rounded-full border border-warning/30 flex items-center gap-4 shadow-xl"
                     >
-                        <AlertCircle className="h-4 w-4 text-amber-500 dark:text-amber-400 animate-pulse" />
+                        <AlertCircle className="h-4 w-4 text-warning dark:text-amber-400 animate-pulse" />
                         <span className="text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-[0.3em]">Simulation Active: Projected ROI Yield</span>
-                        <div className="h-4 w-px bg-amber-500/20" />
+                        <div className="h-4 w-px bg-warning/20" />
                         <button
                             onClick={() => setIsSimulationMode(false)}
                             className="text-[10px] font-black text-foreground px-3 py-1 bg-accent/20 rounded-lg hover:bg-accent/30 uppercase tracking-widest transition-colors"

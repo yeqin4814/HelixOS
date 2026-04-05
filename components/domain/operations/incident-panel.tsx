@@ -108,7 +108,7 @@ export function IncidentPanel({ incident, onClose }: IncidentPanelProps) {
 
             {/* Sticky Footer Actions */}
             <div className="p-4 border-t border-slate-200 bg-white flex gap-2">
-                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-500 text-white rounded-xl font-bold text-sm shadow-sm hover:bg-emerald-600 transition-colors">
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-success text-white rounded-xl font-bold text-sm shadow-sm hover:bg-emerald-600 transition-colors">
                     <Check className="h-4 w-4" /> Resolve
                 </button>
                 <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm shadow-sm hover:bg-slate-200 transition-colors">

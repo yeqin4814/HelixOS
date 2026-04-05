@@ -76,13 +76,13 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                     <CardHeader className="p-4 pb-2">
                         <CardTitle className="text-[10px] uppercase tracking-widest text-muted-foreground flex items-center justify-between">
                             Model Trust Score
-                            <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 transition-transform group-hover:scale-110" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-success transition-transform group-hover:scale-110" />
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
                         <div className="text-3xl font-black text-foreground">{report.aggregateScore}%</div>
                         <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
-                            <TrendingUp className="h-3 w-3 text-emerald-500" />
+                            <TrendingUp className="h-3 w-3 text-success" />
                             +2.4% from last audit
                         </p>
                     </CardContent>
@@ -105,7 +105,7 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                     <CardHeader className="p-4 pb-2">
                         <CardTitle className="text-[10px] uppercase tracking-widest text-muted-foreground flex items-center justify-between">
                             High Risk Escalations
-                            <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
+                            <ShieldAlert className="h-3.5 w-3.5 text-warning" />
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
@@ -179,9 +179,9 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                                 </div>
                                 <div className="space-y-3 flex flex-col">
                                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Audit Recommendation</h4>
-                                    <div className="p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/10 flex-1 relative overflow-hidden group">
+                                    <div className="p-4 rounded-lg bg-success/5 border border-success/10 flex-1 relative overflow-hidden group">
                                         <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
-                                            <ShieldCheck className="h-12 w-12 text-emerald-500" />
+                                            <ShieldCheck className="h-12 w-12 text-success" />
                                         </div>
                                         <p className="text-[11px] text-emerald-800 font-medium italic leading-relaxed relative z-10">
                                             {report.agentRecommendation}
@@ -226,8 +226,8 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
                                     <div className="text-right space-y-0.5">
                                         <Badge className={cn("text-[9px] h-4 px-1.5 font-bold",
                                             item.status === "FAILED" ? "bg-destructive/10 text-destructive border-transparent" :
-                                                item.status === "PENDING" ? "bg-amber-500/10 text-amber-600 border-transparent" :
-                                                    "bg-emerald-500/10 text-emerald-600 border-transparent"
+                                                item.status === "PENDING" ? "bg-warning/10 text-amber-600 border-transparent" :
+                                                    "bg-success/10 text-emerald-600 border-transparent"
                                         )}>
                                             {item.status}
                                         </Badge>

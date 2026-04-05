@@ -42,7 +42,7 @@ export function UrgentActionsList() {
                         <div className={cn(
                             "mt-1 rotate-45 h-2 w-2 rounded-[2px]",
                             issue.sev === "Sev1" ? "bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]" :
-                                issue.sev === "Sev2" ? "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]" : "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"
+                                issue.sev === "Sev2" ? "bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]" : "bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]"
                         )} />
                         <div className="flex-1">
                             <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
