@@ -28,19 +28,19 @@ export class MarketplaceService {
         logger.info(`[MARKETPLACE SERVICE] Searching assets: ${query}`);
         const lowerQuery = `%${query.toLowerCase()}%`;
         
-        const result = await this.client.execute({
-            sql: "SELECT * FROM marketplace_assets WHERE title LIKE ? OR description LIKE ? OR type LIKE ?",
-            args: [lowerQuery, lowerQuery, lowerQuery]
-        });
+        const result = await this.client.execute(
+            "SELECT * FROM marketplace_assets WHERE title LIKE ? OR description LIKE ? OR type LIKE ?",
+            [lowerQuery, lowerQuery, lowerQuery]
+        );
 
         return result.rows.map(row => ({
             id: String(row.id),
             title: String(row.title),
             vendor: String(row.vendor),
-            type: String(row.type),
+            type: String(row.type) as MarketplaceAsset['type'],
             description: String(row.description),
             price: Number(row.price),
-            status: String(row.status),
+            status: String(row.status) as MarketplaceAsset['status'],
             qualityScore: Number(row.quality_score)
         }));
     }
@@ -55,11 +55,11 @@ export class MarketplaceService {
             title: String(row.title),
             domain: String(row.domain),
             description: String(row.description),
-            tier: String(row.tier),
+            tier: String(row.tier) as DataProduct['tier'],
             useCases: JSON.parse(String(row.use_cases || '[]')),
             sourceCount: Number(row.source_count),
             certified: Boolean(row.certified),
-            accessStatus: String(row.access_status),
+            accessStatus: String(row.access_status) as DataProduct['accessStatus'],
             lastUpdated: String(row.last_updated)
         }));
     }
@@ -82,10 +82,10 @@ export class MarketplaceService {
             lastUpdated: new Date().toISOString().split('T')[0]
         };
 
-        await this.client.execute({
-            sql: `INSERT INTO data_products (id, title, domain, description, tier, use_cases, source_count, certified, access_status, last_updated) 
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: [
+        await this.client.execute(
+            `INSERT INTO data_products (id, title, domain, description, tier, use_cases, source_count, certified, access_status, last_updated) 
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
                 product.id,
                 product.title,
                 product.domain,
@@ -95,9 +95,9 @@ export class MarketplaceService {
                 product.sourceCount,
                 product.certified ? 1 : 0,
                 product.accessStatus,
-                product.lastUpdated
+                product.lastUpdated || null
             ]
-        });
+        );
 
         logger.info(`[MARKETPLACE SERVICE] Persistence Success: ${product.title} (${product.id})`);
         return product;

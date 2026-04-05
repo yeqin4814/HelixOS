@@ -33,6 +33,7 @@ export interface MarketplaceAsset {
     description: string;
     price: number;
     status: 'Available' | 'Licensed' | 'Pending';
+    qualityScore?: number;
 }
 
 export interface DataProduct {
