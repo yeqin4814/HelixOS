@@ -25,7 +25,7 @@ export async function generateTrustReport(models: any[]): Promise<TrustReport> {
         await runMiddlewareStage('beforeRun', pipeline, ctx);
 
         const { runTrustGraph } = await import('./orchestration/trust-graph');
-        const graphResult = (await runTrustGraph(models)) as any;
+        const graphResult = (await runTrustGraph(JSON.stringify(models))) as any;
 
         // Trace intent for middleware
         ctx.intent = 'unknown'; // Narrative synthesis

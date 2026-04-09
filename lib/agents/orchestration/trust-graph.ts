@@ -2,9 +2,9 @@ import { StateGraph, END, START, MemorySaver, Annotation } from "@langchain/lang
 import { BaseMessage, HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
 import { z } from 'zod';
 import { getLangChainModel, logger } from '../voltagent-config';
-import { type TrustReport } from '../types';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';
+import { invokeStructuredModel } from './inference-utils';
 import crypto from 'crypto';
 
 /**
@@ -12,94 +12,105 @@ import crypto from 'crypto';
  */
 export const TrustGraphState = Annotation.Root({
     ...HelixBaseState,
-    models: Annotation<any[]>({
-        reducer: (a, b) => b,
-        default: () => [],
-    }),
-    status: Annotation<'processing' | 'completed' | 'failed'>(),
+    intent: Annotation<'compliance' | 'risk' | 'governance' | 'unknown'>(),
 });
 
 export type TrustGraphType = typeof TrustGraphState.State;
 
 // --- NODE FUNCTIONS ---
 
-export async function calculateNode(state: TrustGraphType) {
-    logger.info(`[TRUST-GRAPH] Calculating aggregate trust for ${state.models.length} models`);
+async function routeNode(state: TrustGraphType) {
+    logger.info(`[TRUST-GRAPH] Routing Blackwell trust request...`);
+    
+    const lastMessage = state.messages[state.messages.length - 1];
+    const userPrompt = lastMessage?.content || "";
 
-    const totalModels = state.models.length;
-    const compliantCount = state.models.filter(m => m.complianceStatus === "Compliant").length;
-    const nonCompliantCount = state.models.filter(m => m.complianceStatus === "Non-Compliant").length;
-    const activeRisks = state.models.filter(m => m.riskLevel === "High").length;
-    const aggregateScore = totalModels > 0 ? Math.round((compliantCount / totalModels) * 100) : 100;
+    const model = getLangChainModel('fast');
+    if (!model) throw new Error("LangChain model initialization failed");
 
-    const results: TrustReport = {
-        aggregateScore,
-        compliantCount,
-        nonCompliantCount,
-        activeRisks,
-        summary: "", 
-        topComplianceGaps: [],
-        agentRecommendation: ""
+    const schema = z.object({
+        intent: z.enum(['compliance', 'risk', 'governance', 'unknown'])
+    });
+
+    const { result, errors } = await invokeStructuredModel(
+        model,
+        [new HumanMessage(String(userPrompt))],
+        schema,
+        {
+            component: "TrustGraph:Router",
+            systemMessage: "You are the Helix Blackwell Trust Router. Classify intent into compliance, risk, governance, or unknown.",
+            fallbackValue: { intent: 'unknown' }
+        }
+    );
+
+    return { 
+        intent: result.intent,
+        errors: errors,
+        messages: [new AIMessage({ content: `Concierge: Analyzing ${result.intent} trust framework.` })]
     };
-
-    return { results };
 }
 
 async function synthesizeNode(state: TrustGraphType) {
-    logger.info(`[TRUST-GRAPH] Synthesizing trust report using LangChain...`);
+    logger.info(`[TRUST-GRAPH] Synthesizing trust score...`);
     
     const model = getLangChainModel('default');
     if (!model) throw new Error("LangChain model initialization failed");
 
-    const structuredModel = model.withStructuredOutput(z.object({
-        summary: z.string(),
-        topComplianceGaps: z.array(z.object({ area: z.string(), gap: z.string() })),
-        agentRecommendation: z.string()
-    }));
+    const schema = z.object({
+        trustScore: z.number().min(0).max(100),
+        verdict: z.string(),
+        flags: z.array(z.string())
+    });
 
-    const response = await structuredModel.invoke([
-        new SystemMessage("You are the Helix Trust Broker. Synthesize a Trust Report for the CDO."),
-        new HumanMessage(`Stats: ${JSON.stringify(state.results)}. Models: ${JSON.stringify(state.models)}`)
-    ]);
+    const { result, errors } = await invokeStructuredModel(
+        model,
+        [
+            new SystemMessage(`You are the Helix Blackwell Trust Advisor.`),
+            new HumanMessage(`Evaluate trust for: ${state.messages[0]?.content}`)
+        ],
+        schema,
+        {
+            component: "TrustGraph:Synthesis",
+            fallbackValue: { trustScore: 0, verdict: "Trust assessment failed", flags: ["Inference Failure"] }
+        }
+    );
 
     return {
-        results: {
-            ...state.results,
-            ...response
-        },
-        messages: [new AIMessage({ content: response.summary })],
-        status: 'completed' as const
+        results: result,
+        finalResponse: `Trust Score: ${result.trustScore}. Verdict: ${result.verdict}`,
+        errors: errors,
+        messages: [new AIMessage({ content: result.verdict })]
     };
 }
 
 // --- GRAPH COMPILATION ---
 
 const workflow = new StateGraph(TrustGraphState)
-    .addNode("calculate", calculateNode)
+    .addNode("router", routeNode)
     .addNode("synthesize", synthesizeNode)
-    .addEdge(START, "calculate")
-    .addEdge("calculate", "synthesize")
+    .addEdge(START, "router")
+    .addEdge("router", "synthesize")
     .addEdge("synthesize", END);
 
 const checkpointer = new MemorySaver();
 export const trustGraph = workflow.compile({ checkpointer });
 
-export async function runTrustGraph(models: any[], threadId: string = "default-trust") {
+export async function runTrustGraph(message: string, threadId: string = "default-trust") {
     const input = {
-        messages: [],
+        messages: [new HumanMessage(message)],
         requestId: crypto.randomUUID(),
-        models,
-        results: {}, // Initial empty results will be populated by calculateNode
+        intent: 'unknown' as const,
+        results: {},
         auditTrail: [],
-        status: 'processing' as const
-    };
+        finalResponse: ""
+    } as any;
 
     const result = await trustGraph.invoke(input, { configurable: { thread_id: threadId } });
     
     await auditService.logAction({
         requestorId: "SYSTEM",
         action: "TRUST_GRAPH_EXECUTION",
-        decisions: [`Score: ${result.results.aggregateScore}`],
+        decisions: [result.intent, result.finalResponse],
         status: "COMPLETED",
         timing: 0,
         metadata: { threadId }
@@ -107,4 +118,3 @@ export async function runTrustGraph(models: any[], threadId: string = "default-t
 
     return result;
 }
-

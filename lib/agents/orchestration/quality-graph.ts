@@ -1,11 +1,13 @@
 import { StateGraph, END, START, MemorySaver, Annotation } from "@langchain/langgraph";
 import { BaseMessage, HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
 import { z } from 'zod';
-import { getLangChainModel, logger, voltOpsConfig } from '../voltagent-config';
+import { getLangChainModel, logger } from '../voltagent-config';
 import { auditService } from '../semantic/audit-service';
 import { HelixBaseState } from './helix-state';
+import { invokeStructuredModel } from './inference-utils';
+import { watchmanOrchestrator } from '../quality/watchman-orchestrator';
+import { auditorOrchestrator } from '../quality/auditor-orchestrator';
 import crypto from 'crypto';
-
 
 /**
  * QualityGraphState (Hardened v3 - LangChain)
@@ -14,8 +16,6 @@ export const QualityGraphState = Annotation.Root({
     ...HelixBaseState,
     intent: Annotation<'audit' | 'kpi' | 'mitigate' | 'unknown'>(),
 });
-
-
 
 export type QualityGraphType = typeof QualityGraphState.State;
 
@@ -27,11 +27,9 @@ export type QualityGraphType = typeof QualityGraphState.State;
 async function classifyIntent(state: QualityGraphType) {
     logger.info(`[QualityGraph] Classifying intent using Regex...`);
     
-    // In V3, we extract the latest message content if available
     const lastMessage = state.messages[state.messages.length - 1];
     const userPrompt = String(lastMessage?.content || "").toLowerCase();
 
-    // High-speed Regex Routing
     let intent: QualityGraphType['intent'] = 'unknown';
     
     if (userPrompt.match(/audit|compliance|rule|score|policy/i)) {
@@ -48,9 +46,6 @@ async function classifyIntent(state: QualityGraphType) {
     };
 }
 
-import { watchmanOrchestrator } from '../quality/watchman-orchestrator';
-import { auditorOrchestrator } from '../quality/auditor-orchestrator';
-
 /**
  * Node 2: Resource Gathering (PARALLEL SUB-AGENTS)
  */
@@ -59,13 +54,11 @@ async function gatherEvidence(state: QualityGraphType) {
     const results: Record<string, any> = {};
     const trails: string[] = [];
     
-    // Find request textual content for sub-agents
     const lastMessage = state.messages.find(m => m instanceof HumanMessage);
     const requestText = String(lastMessage?.content || "");
 
     const tasks: Promise<void>[] = [];
 
-    // Parallel execution of structural and business rule agents
     if (state.intent === 'kpi' || state.intent === 'audit' || state.intent === 'unknown') {
         tasks.push((async () => {
             const auditRes = await (auditorOrchestrator as any).generateText(requestText, { skipSummary: true });
@@ -83,7 +76,6 @@ async function gatherEvidence(state: QualityGraphType) {
         })());
     }
 
-    // Await all evidence gathering concurrently
     await Promise.all(tasks);
 
     return { 
@@ -95,32 +87,36 @@ async function gatherEvidence(state: QualityGraphType) {
 /**
  * Node 3: Synthesis & Action (REASONING TIER)
  */
-async function synthesis(state: QualityGraphType) {
-    logger.info(`[QualityGraph] Synthesizing final quality assessment...`);
+async function synthesisNode(state: QualityGraphType) {
+    logger.info(`[QUALITY-GRAPH] Synthesizing Blackwell quality report...`);
     
+    const contextStr = state.messages.map(m => m.content).join("\n").substring(0, 3000); 
+
     const model = getLangChainModel('reasoning');
-    if (!model) throw new Error("LangChain model initialization failed");
+    if (!model) throw new Error("Reasoning model initialization failed");
 
-    // Construct high-density context for reasoning model
-    const contextStr = JSON.stringify(state.results, null, 2);
+    const schema = z.object({
+        score: z.number().min(0).max(100),
+        status: z.enum(['pass', 'warn', 'fail']),
+        findings: z.array(z.string()),
+        recommendation: z.string()
+    });
 
-    const response = await model.invoke([
-        new SystemMessage(`
-            You are the Helix OS Quality Synthesis Agent.
-            Your goal is to provide a "Fit-for-Purpose" assessment based on the provided quality telemetry.
-            
-            STRUCTURE:
-            1. Unified Assessment (Single sentence summary)
-            2. Key Risks (Bullet points from Auditor/Watchman data)
-            3. Action Recommendation
-        `),
-        new HumanMessage(`QUALITY DATA: ${contextStr}`)
-    ]);
+    const { result, errors } = await invokeStructuredModel(
+        model,
+        [new HumanMessage(`Analyze this clinical throughput data and provide a quality assessment:\n${contextStr}`)],
+        schema,
+        {
+            component: "QualityGraph:Synthesis",
+            systemMessage: "You are the Helix Blackwell Quality Auditor. Provide an evidence-based quality score and findings. Be concise.",
+            fallbackValue: { score: 0, status: 'fail', findings: ['Inference failure during synthesis'], recommendation: 'Retry assessment' }
+        }
+    );
 
     return { 
-        finalResponse: String(response.content) || "Quality assessment complete.",
-        messages: [response],
-        auditTrail: ["Final synthesis complete."]
+        assessment: result,
+        errors: errors,
+        messages: [new AIMessage({ content: `Quality Audit: Score ${result.score} [${result.status}]. ${result.recommendation}` })]
     };
 }
 
@@ -129,7 +125,7 @@ async function synthesis(state: QualityGraphType) {
 const workflow = new StateGraph(QualityGraphState)
     .addNode("classifyIntent", classifyIntent)
     .addNode("gatherEvidence", gatherEvidence)
-    .addNode("synthesis", synthesis)
+    .addNode("synthesis", synthesisNode)
     .addEdge(START, "classifyIntent")
     .addEdge("classifyIntent", "gatherEvidence")
     .addEdge("gatherEvidence", "synthesis")
@@ -145,21 +141,18 @@ export async function runQualityGraph(message: string, threadId: string = "defau
         intent: 'unknown' as const,
         results: {},
         auditTrail: []
-    };
+    } as any;
 
     const result = await qualityGraph.invoke(input, { configurable: { thread_id: threadId } });
     
-    // Optional: Log to audit service
     await auditService.logAction({
         requestorId: "SYSTEM",
         action: "QUALITY_GRAPH_EXECUTION",
-        decisions: Object.keys(result.results).map(k => `${k}: ${JSON.stringify(result.results[k])}`),
+        decisions: Object.keys(result.results || {}).map(k => `${k}: ${JSON.stringify(result.results[k])}`),
         status: "COMPLETED",
-        timing: 0, // Placeholder
+        timing: 0,
         metadata: { threadId }
     } as any);
 
     return result;
 }
-
-

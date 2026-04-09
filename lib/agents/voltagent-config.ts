@@ -16,9 +16,10 @@ interface ModelConfig {
 }
 
 const DEFAULT_OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; // Production Blackwell Gateway
-const DEFAULT_OLLAMA_MODEL = 'gemma4-blackwell';
-const DEFAULT_OLLAMA_FAST_MODEL = 'gemma4-blackwell';
-const DEFAULT_OLLAMA_REASONING_MODEL = 'gemma4-blackwell';
+const DEFAULT_OLLAMA_TURBO_URL = 'https://ollama.clinivisa.com/turbo/v1'; // TurboQuant Sidecar
+const DEFAULT_OLLAMA_MODEL = 'gemma-4:latest';
+const DEFAULT_OLLAMA_FAST_MODEL = 'gemma-4:latest';
+const DEFAULT_OLLAMA_REASONING_MODEL = 'qwen3.5-opus:27b';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();
@@ -41,6 +42,20 @@ const getOpenAIProvider = () => createOpenAI({ apiKey: process.env.OPENAI_API_KE
 
 const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
     let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
+    
+    // Tiered model selection and URL routing
+    let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
+
+    if (tier === 'fast') {
+        modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
+    } else if (tier === 'reasoning') {
+        modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
+        // Route to TurboQuant sidecar if enabled for reasoning
+        if (process.env.OLLAMA_TURBO_ENABLED === 'true') {
+            activeBaseUrl = (process.env.OLLAMA_TURBO_URL || DEFAULT_OLLAMA_TURBO_URL).trim();
+        }
+    }
+
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
     const clinivisa = createOpenAI({
@@ -49,32 +64,18 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
         apiKey: 'ollama', // Header placeholder for Clinivisa/Ollama
     });
 
-    // Tiered model selection for Clinivisa
-    let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
-
-    if (tier === 'fast') {
-        modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
-    } else if (tier === 'reasoning') {
-        modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
-    }
-
-    // @ts-ignore - Injecting tiered context for DGX Spark Blackwell GPU
-    return clinivisa(modelName, {
-        headers: {
-            'x-num-ctx': '65536', // sm_121 Blackwell high-context window
-        }
-    });
+    return clinivisa(modelName);
 };
 
 // Strategy Map for Models (DIP/OCP)
 const PROVIDER_STRATEGIES: Record<ProviderId, (tier: 'fast' | 'reasoning' | 'default') => any> = {
-    google: () => getGoogleProvider(), 
+    google: () => getGoogleProvider(),
     openai: (tier) => {
         const openai = getOpenAIProvider();
         return tier === 'reasoning' ? openai('gpt-4o') : openai('gpt-4o-mini');
     },
     ollama: (tier) => getOllamaProvider(tier),
-    mock: () => getGoogleProvider(), 
+    mock: () => getGoogleProvider(),
 };
 
 /**
@@ -104,13 +105,112 @@ const resolveProviderId = (): ProviderId => {
 export const provider = resolveProviderId();
 export const fallbackProvider = resolveFallbackProviderId();
 
+import { getLangfuse, flushLangfuse, isLangfuseConfigured, getLangChainHandler } from './observability/langfuse-bridge';
+
 /**
- * Initialize the selected provider with tier support
+ * Initialize the selected provider with tier support and optional instrumentation.
  */
 export const getModel = (tier: 'fast' | 'reasoning' | 'default' = 'default') => {
     const strategy = PROVIDER_STRATEGIES[provider] || PROVIDER_STRATEGIES.ollama;
     return strategy(tier);
 };
+
+/**
+ * Global wrapper for generateText that adds Langfuse tracing and reasoning capture.
+ * Captures: input, output, token usage, reasoning chains, model ID, duration.
+ */
+import { generateText as originalGenerateText, streamText as originalStreamText } from 'ai';
+
+const TRACE_TRUNCATE = 2000;
+
+export const instrumentedGenerateText = async (args: any) => {
+    const lf = getLangfuse();
+    const trace = lf.trace({
+        name: args.taskName || 'agent-gen',
+        sessionId: args.sessionId,
+        metadata: { environment: process.env.NODE_ENV },
+    });
+
+    const generation = trace.generation({
+        name: args.taskName || 'llm-call',
+        input: JSON.stringify(args.prompt || args.messages || '').slice(0, TRACE_TRUNCATE),
+        model: args.model?.modelId || 'unknown',
+    });
+
+    const startTime = Date.now();
+
+    try {
+        const result = await originalGenerateText(args);
+
+        // Extract reasoning (Thought)
+        const reasoning = (result as any).reasoning || result.text.match(/<thought>([\s\S]*?)<\/thought>/)?.[1];
+
+        generation.end({
+            output: result.text.slice(0, TRACE_TRUNCATE),
+            usage: result.usage ? {
+                input: result.usage.inputTokens,
+                output: result.usage.outputTokens,
+            } : undefined,
+            metadata: {
+                reasoning: reasoning?.slice(0, 500),
+                modelId: (result as any).modelId,
+                durationMs: Date.now() - startTime,
+            }
+        });
+
+        return result;
+    } catch (error: any) {
+        generation.end({
+            output: error.message,
+            metadata: { error: true, durationMs: Date.now() - startTime }
+        });
+        throw error;
+    }
+};
+
+/**
+ * Global wrapper for streamText that adds Langfuse tracing.
+ * Traces the streaming call as a generation event; captures usage on stream completion.
+ */
+export const instrumentedStreamText = (args: any) => {
+    const lf = getLangfuse();
+    const trace = lf.trace({
+        name: args.taskName || 'agent-stream',
+        sessionId: args.sessionId,
+        metadata: { environment: process.env.NODE_ENV },
+    });
+
+    const generation = trace.generation({
+        name: args.taskName || 'stream-call',
+        input: JSON.stringify(args.prompt || args.messages || '').slice(0, TRACE_TRUNCATE),
+        model: args.model?.modelId || 'unknown',
+    });
+
+    const startTime = Date.now();
+
+    // Inject onFinish callback to capture usage after streaming completes
+    const originalOnFinish = args.onFinish;
+    const instrumentedArgs = {
+        ...args,
+        onFinish: (event: any) => {
+            generation.end({
+                output: '(streamed)',
+                usage: event?.usage ? {
+                    input: event.usage.inputTokens,
+                    output: event.usage.outputTokens,
+                } : undefined,
+                metadata: {
+                    durationMs: Date.now() - startTime,
+                },
+            });
+            // Call original onFinish if user provided one
+            originalOnFinish?.(event);
+        },
+    };
+
+    return originalStreamText(instrumentedArgs);
+};
+
 
 /**
  * Get an embedding model based on the configured provider
@@ -175,30 +275,36 @@ export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'defa
             apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
         });
     }
-    
+
     // Default to OpenAI-compatible for Ollama/Clinivisa
     if (provider === 'ollama') {
         let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
         if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
-        
+
         let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
-        
+
         if (tier === 'fast') {
             modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
         } else if (tier === 'reasoning') {
             modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
         }
 
+        const handler = getLangChainHandler();
+        const callbacks = handler ? [handler] : [];
+
+        logger.info(`[BLACKWELL-INF] Model Init: ${modelName} @ ${activeBaseUrl}`);
+
         return new ChatOpenAI({
             modelName,
             temperature: agentDefaults.temperature,
             modelKwargs: {
-                num_ctx: 65536, // High-fidelity 64k window for Sm_121
+                num_ctx: 65536,
             },
             configuration: {
                 baseURL: activeBaseUrl,
-                apiKey: 'ollama', // Header placeholder for Clinivisa/Ollama
-            }
+                apiKey: 'ollama',
+            },
+            callbacks
         });
     }
 

@@ -110,6 +110,7 @@ export class ProtocolOrchestrator {
       messages: [],
       results: {},
       auditTrail: [],
+      errors: [],
       status: 'planning',
       finalResponse: '',
       // Expansion Fields

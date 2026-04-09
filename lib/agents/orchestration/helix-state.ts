@@ -15,6 +15,10 @@ export const HelixBaseState = {
         reducer: (a, b) => ({ ...a, ...b }),
         default: () => ({}),
     }),
+    errors: Annotation<any[]>({
+        reducer: (a, b) => a.concat(b),
+        default: () => [],
+    }),
     auditTrail: Annotation<string[]>({
         reducer: (a, b) => a.concat(b),
         default: () => [],

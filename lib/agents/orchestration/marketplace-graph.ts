@@ -30,51 +30,53 @@ export type MarketplaceGraphType = typeof MarketplaceGraphState.State;
 
 /**
  * routerNode: Uses LLM to decide which tools to call or if it can answer directly.
- * Optimized for Blackwell with native tool-calling.
+ * Optimized for Blackwell - uses FAST Tier for classification to avoid 400 tool-calling errors.
  */
 async function routerNode(state: MarketplaceGraphType) {
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('fast'); // Use gemma4:latest for fast routing
     if (!model) throw new Error("Model initialization failed");
 
-    // Bind tools to the model
-    const tools = marketplaceTools.map(t => ({
-        type: "function",
-        function: {
-            name: t.name,
-            description: t.description,
-            parameters: (t.parameters as any)._def ? (t.parameters as any)._def : t.parameters // Handle Zod or plain JSON
-        }
-    }));
-
-    // For LangChain ChatOpenAI, we use bindTools
-    const modelWithTools = (model as any).bindTools(marketplaceTools.map(t => ({
-        name: t.name,
-        description: t.description,
-        schema: t.parameters
-    })));
+    const toolsList = marketplaceTools.map(t => `- ${t.name}: ${t.description}`).join('\n');
 
     const messages = [
-        new SystemMessage(`You are the Helix Marketplace Agent, a professional data concierge. 
-        Your goal is to help users discover raw data assets, manage data products, and ensure data quality/governance.
+        new SystemMessage(`You are the Helix Marketplace Router. 
+        Analyze the user's data request and specify which tool to use.
         
-        Available capabilities:
-        - Search for raw assets (search_assets)
-        - List published data products (list_data_products)
-        - Create a new data product by packaging assets (create_data_product)
-        - Get data quality reports (get_data_quality_report)
-        - View data product lineage (get_lineage)
+        Available tools:
+        ${toolsList}
         
-        Guideline:
-        - If the user wants to "build" or "create" a data product, search for relevant assets first if they aren't provided.
-        - Be concise and professional.`),
+        Output EXACTLY one tool name from the list above, or "NONE" if you can answer directly.
+        No explanation. Just the name.`),
         new HumanMessage(state.request),
         ...state.messages
     ];
 
-    const response = await modelWithTools.invoke(messages);
+    const response = await model.invoke(messages);
+    const selection = String(response.content).trim();
     
+    // Inject tool calls manually into the message if a tool was selected
+    const tool = marketplaceTools.find(t => selection.includes(t.name));
+    
+    if (tool) {
+        logger.info(`[MarketplaceGraph] Manual Route -> ${tool.name}`);
+        // Create a mock AIMessage with tool_calls for the next node
+        const aiMessage = new AIMessage({
+            content: "",
+            tool_calls: [{
+                name: tool.name,
+                args: { query: state.request }, // Simple heuristic for query-based tools
+                id: crypto.randomUUID()
+            }]
+        });
+        return {
+            messages: [aiMessage],
+            intent: tool.name
+        };
+    }
+
     return {
-        messages: [response]
+        messages: [response],
+        intent: 'direct_answer'
     };
 }
 

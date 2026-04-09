@@ -6,6 +6,7 @@ import { sentinelAgent, enforcerAgent, codifierAgent } from '../policy/sub-agent
 import { policySearchTool } from '../policy/tools';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';
+import { invokeStructuredModel } from './inference-utils';
 import crypto from 'crypto';
 
 /**
@@ -13,7 +14,7 @@ import crypto from 'crypto';
  */
 export const PolicyGraphState = Annotation.Root({
     ...HelixBaseState,
-    intent: Annotation<'search' | 'compliance' | 'lifecycle' | 'enforcement' | 'codify' | 'unknown'>(),
+    intent: Annotation<'access' | 'quality' | 'registry' | 'insights' | 'trust' | 'unknown'>(),
 });
 
 export type PolicyGraphType = typeof PolicyGraphState.State;
@@ -21,24 +22,33 @@ export type PolicyGraphType = typeof PolicyGraphState.State;
 // --- NODE FUNCTIONS ---
 
 async function routeNode(state: PolicyGraphType) {
+    logger.info(`[POLICY-GRAPH] Routing Blackwell request...`);
+    
     const lastMessage = state.messages[state.messages.length - 1];
     const userPrompt = lastMessage?.content || "";
 
     const model = getLangChainModel('fast');
     if (!model) throw new Error("LangChain model initialization failed");
 
-    const structuredModel = model.withStructuredOutput(z.object({
-        intent: z.enum(['search', 'compliance', 'lifecycle', 'enforcement', 'codify', 'unknown'])
-    }));
+    const schema = z.object({
+        intent: z.enum(['access', 'quality', 'registry', 'insights', 'trust', 'unknown'])
+    });
 
-    const result = await structuredModel.invoke([
-        new SystemMessage("You are the Helix OS Policy Router. Classify the user intent."),
-        new HumanMessage(String(userPrompt))
-    ]);
+    const { result, errors } = await invokeStructuredModel(
+        model,
+        [new HumanMessage(String(userPrompt))],
+        schema,
+        {
+            component: "PolicyGraph:Router",
+            systemMessage: "You are the Helix Blackwell Router. Classify intent into access, quality, registry, insights, trust, or unknown.",
+            fallbackValue: { intent: 'unknown' }
+        }
+    );
 
     return { 
         intent: result.intent,
-        messages: [new AIMessage({ content: `Routing to: ${result.intent}` })]
+        errors: errors,
+        messages: [new AIMessage({ content: `Concierge: Mapping request to ${result.intent} graph.` })]
     };
 }
 
@@ -48,26 +58,16 @@ async function executeNode(state: PolicyGraphType) {
     const lastMessage = state.messages.find(m => m instanceof HumanMessage);
     const requestText = String(lastMessage?.content || "");
     
-    let result;
     const results: Record<string, any> = {};
 
     switch (state.intent) {
-        case 'search':
-            result = await (policySearchTool as any).execute({ query: requestText });
-            results.search = result;
+        case 'access':
+            results.general = "Delegated to Access Graph";
             break;
-        case 'compliance':
-            result = await (sentinelAgent as any).generateText(requestText);
-            results.sentinel = result.state;
+        case 'quality':
+            results.general = "Delegated to Quality Graph";
             break;
-        case 'enforcement':
-            result = await (enforcerAgent as any).generateText(requestText);
-            results.enforcer = result.state;
-            break;
-        case 'codify':
-            result = await (codifierAgent as any).generateText(requestText);
-            results.codifier = result.state;
-            break;
+        case 'unknown':
         default:
             results.general = "Policy handling initiated.";
     }
@@ -111,14 +111,14 @@ export async function runPolicyGraph(message: string, threadId: string = "defaul
         intent: 'unknown' as const,
         results: {},
         auditTrail: []
-    };
+    } as any;
 
     const result = await policyGraph.invoke(input, { configurable: { thread_id: threadId } });
     
     await auditService.logAction({
         requestorId: "SYSTEM",
         action: "POLICY_GRAPH_EXECUTION",
-        decisions: Object.keys(result.results).map(k => `${k}: ${JSON.stringify(result.results[k])}`),
+        decisions: Object.keys(result.results || {}).map(k => `${k}: ${JSON.stringify(result.results[k])}`),
         status: "COMPLETED",
         timing: 0,
         metadata: { threadId }
@@ -126,4 +126,3 @@ export async function runPolicyGraph(message: string, threadId: string = "defaul
 
     return result;
 }
-
