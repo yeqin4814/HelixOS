@@ -6,20 +6,19 @@ import ResizableDivider from './ResizableDivider'
 import NotebookSidebar from './NotebookSidebar'
 import TabBar from './TabBar'
 import AgentPanel from './AgentPanel'
-import { DiscoverTab } from '../tabs/DiscoverTab'
-import { ReviewTab } from '../tabs/ReviewTab'
-import { SynthesizeTab } from '../tabs/SynthesizeTab'
 
 interface ResearchWorkspaceProps {
   activeNotebookId: string | null
   notebooks: Array<{ id: string; name: string }>
   onNotebookSelect: (notebookId: string) => void
+  children?: React.ReactNode
 }
 
 export default function ResearchWorkspace({
   activeNotebookId,
   notebooks,
   onNotebookSelect,
+  children,
 }: ResearchWorkspaceProps) {
   const { state, isHydrated, updateColumnWidths, updateCollapseState, setActiveTab } =
     useLayoutState()
@@ -61,19 +60,6 @@ export default function ResearchWorkspace({
     updateCollapseState('right', collapsed)
   }
 
-  // Render the appropriate tab content based on activeTab
-  const renderCenterTabContent = () => {
-    switch (activeTab) {
-      case 'review':
-        return <ReviewTab notebookId={activeNotebookId} />
-      case 'synthesize':
-        return <SynthesizeTab notebookId={activeNotebookId} />
-      case 'discover':
-      default:
-        return <DiscoverTab notebookId={activeNotebookId} />
-    }
-  }
-
   return (
     <main className="flex h-full w-full overflow-hidden bg-background">
       {/* Left Sidebar */}
@@ -99,7 +85,7 @@ export default function ResearchWorkspace({
       {/* Center Workspace */}
       <div className="flex flex-1 flex-col min-w-[400px] overflow-hidden">
         <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
-        <div className="flex-1 overflow-auto">{renderCenterTabContent()}</div>
+        <div className="flex-1 overflow-auto">{children}</div>
       </div>
 
       {/* Right Divider - only show if right sidebar is not collapsed */}
