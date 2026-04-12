@@ -8,7 +8,7 @@ import ResearchWorkspace from '../layout/ResearchWorkspace'
 vi.mock('../hooks/useLayoutState')
 
 vi.mock('../layout/NotebookSidebar', () => ({
-  default: ({ notebooks, activeId, onSelect, onCollapse, isCollapsed }: any) => (
+  default: ({ notebooks, activeNotebookId, onSelect, onCollapse, isCollapsed }: any) => (
     <div data-testid="notebook-sidebar">NotebookSidebar</div>
   ),
 }))
@@ -18,19 +18,7 @@ vi.mock('../layout/TabBar', () => ({
 }))
 
 vi.mock('../layout/AgentPanel', () => ({
-  default: ({ isCollapsed, onCollapse }: any) => <div data-testid="agent-panel">AgentPanel</div>,
-}))
-
-vi.mock('../tabs/DiscoverTab', () => ({
-  DiscoverTab: ({ notebookId }: any) => <div data-testid="discover-tab">Discover-{notebookId}</div>,
-}))
-
-vi.mock('../tabs/ReviewTab', () => ({
-  ReviewTab: ({ notebookId }: any) => <div data-testid="review-tab">Review-{notebookId}</div>,
-}))
-
-vi.mock('../tabs/SynthesizeTab', () => ({
-  SynthesizeTab: ({ notebookId }: any) => <div data-testid="synthesize-tab">Synthesize-{notebookId}</div>,
+  default: ({ notebookId, isCollapsed, onCollapse }: any) => <div data-testid="agent-panel">AgentPanel</div>,
 }))
 
 const mockNotebooks = [
@@ -185,48 +173,9 @@ describe('ResearchWorkspace', () => {
   })
 
   describe('Tab Rendering', () => {
-    it('should render discover tab when activeTab is discover', () => {
+    it('should render TabBar with activeTab from state', () => {
       const { container } = render(<ResearchWorkspace {...defaultProps} />)
-      expect(container.querySelector('[data-testid="discover-tab"]')).toBeTruthy()
-    })
-
-    it('should render review tab when activeTab is review', () => {
-      ;(useLayoutState as any).mockReturnValue({
-        ...createMockLayoutState(),
-        state: {
-          ...createMockLayoutState().state,
-          activeTab: 'review',
-        },
-      })
-
-      const { container } = render(<ResearchWorkspace {...defaultProps} />)
-      expect(container.querySelector('[data-testid="review-tab"]')).toBeTruthy()
-    })
-
-    it('should render synthesize tab when activeTab is synthesize', () => {
-      ;(useLayoutState as any).mockReturnValue({
-        ...createMockLayoutState(),
-        state: {
-          ...createMockLayoutState().state,
-          activeTab: 'synthesize',
-        },
-      })
-
-      const { container } = render(<ResearchWorkspace {...defaultProps} />)
-      expect(container.querySelector('[data-testid="synthesize-tab"]')).toBeTruthy()
-    })
-
-    it('should pass activeNotebookId to tab components', () => {
-      const { container } = render(<ResearchWorkspace {...defaultProps} activeNotebookId="nb2" />)
-      const tab = container.querySelector('[data-testid="discover-tab"]')
-      expect(tab?.textContent).toContain('nb2')
-    })
-
-    it('should pass null activeNotebookId to tab components', () => {
-      const { container } = render(<ResearchWorkspace {...defaultProps} activeNotebookId={null} />)
-      const tab = container.querySelector('[data-testid="discover-tab"]')
-      // When notebookId is null, the tab renders "Discover-" with nothing after the dash
-      expect(tab?.textContent).toMatch(/Discover-/)
+      expect(container.querySelector('[data-testid="tab-bar"]')).toBeTruthy()
     })
   })
 

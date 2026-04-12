@@ -7,6 +7,7 @@ import NotebookSidebar from './NotebookSidebar'
 import TabBar from './TabBar'
 import AgentPanel from './AgentPanel'
 
+
 interface ResearchWorkspaceProps {
   activeNotebookId: string | null
   notebooks: Array<{ id: string; name: string }>
@@ -66,7 +67,7 @@ export default function ResearchWorkspace({
       <div style={{ width: `${leftWidth}px` }} className="flex flex-col border-r border-border/50">
         <NotebookSidebar
           notebooks={notebooks}
-          activeId={activeNotebookId}
+          activeNotebookId={activeNotebookId}
           onSelect={onNotebookSelect}
           onCollapse={handleLeftSidebarCollapse}
           isCollapsed={collapseStates.left}
@@ -85,7 +86,9 @@ export default function ResearchWorkspace({
       {/* Center Workspace */}
       <div className="flex flex-1 flex-col min-w-[400px] overflow-hidden">
         <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
-        <div className="flex-1 overflow-auto">{children}</div>
+        <div className="flex-1 overflow-auto">
+          {children}
+        </div>
       </div>
 
       {/* Right Divider - only show if right sidebar is not collapsed */}
@@ -102,7 +105,11 @@ export default function ResearchWorkspace({
       {/* Right Sidebar */}
       {rightWidth > 0 && (
         <div style={{ width: `${rightWidth}px` }} className="flex flex-col border-l border-border/50">
-          <AgentPanel onCollapse={handleRightSidebarCollapse} isCollapsed={collapseStates.right} />
+          <AgentPanel 
+            notebookId={activeNotebookId} 
+            onCollapse={handleRightSidebarCollapse} 
+            isCollapsed={collapseStates.right} 
+          />
         </div>
       )}
     </main>

@@ -3,7 +3,7 @@
 import React from 'react'
 
 interface TabBarProps {
-  activeTab: 'discover' | 'review' | 'synthesize'
+  activeTab: string
   onTabChange: (tab: 'discover' | 'review' | 'synthesize') => void
 }
 
