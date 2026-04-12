@@ -59,6 +59,8 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.08), 0 5px 20px -5px rgba(0, 0, 0, 0.04);
   --shadow-glow: 0 0 30px -10px var(--primary);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.4);
 }
 
 :root {
@@ -139,6 +141,18 @@
 }
 
 @layer utilities {
+  .text-label {
+    @apply text-xs font-medium text-muted-foreground;
+  }
+
+  .interactive-row {
+    @apply px-3 py-2 rounded transition-colors hover:bg-muted/30 cursor-pointer;
+  }
+
+  .card-compact {
+    @apply p-3 rounded border border-border/30;
+  }
+
   .glass {
     background-color: rgba(255, 255, 255, 0.4);
     background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.05), transparent);
@@ -159,7 +173,7 @@
     background-color: rgba(255, 255, 255, 0.5);
     background-image: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), rgba(59, 130, 246, 0.05));
     backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(15, 23, 42, 0.1);
     box-shadow: var(--shadow-premium);
   }
 
@@ -168,6 +182,28 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .glass-violet {
+    background: rgba(139, 92, 246, 0.03);
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .dark .glass-violet {
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+  }
+
+  .glass-rose {
+    background: rgba(244, 63, 94, 0.03);
+    border: 1px solid rgba(244, 63, 94, 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .dark .glass-rose {
+    background: rgba(244, 63, 94, 0.05);
+    border: 1px solid rgba(244, 63, 94, 0.2);
   }
 
   .grid-discovery {

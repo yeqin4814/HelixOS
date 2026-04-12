@@ -94,7 +94,7 @@ export function FindingCard({
           <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none opacity-40" />
         )}
         
-        <CardContent className={cn("p-5", compactView && "p-3")}>
+        <CardContent className={cn("p-3", compactView && "p-2")}>
           <div className="flex justify-between items-start mb-4">
             <EvidenceMetadata finding={finding} variant="compact" />
             <div className="flex gap-2">
