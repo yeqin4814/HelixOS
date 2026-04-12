@@ -14,7 +14,6 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 import { FindingCard, ResearchNotebook } from "@/types/research"
 import { DiscoveryGrid } from "../DiscoveryGrid"
@@ -42,7 +41,7 @@ export function ReviewTab({
   const findings = activeNotebook?.findings || []
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="flex flex-col">
       {/* Header Bar */}
       <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-6">
@@ -104,8 +103,8 @@ export function ReviewTab({
       </div>
 
       {/* Content */}
-      <ScrollArea className="flex-1">
-        <div className="max-w-6xl mx-auto px-8 py-8">
+      <div className="px-8 py-8">
+        <div className="max-w-6xl mx-auto">
           {activeNotebook && findings.length > 0 ? (
             <AnimatePresence mode="wait">
               {workbenchView === 'graph' ? (
@@ -209,7 +208,7 @@ export function ReviewTab({
             </div>
           )}
         </div>
-      </ScrollArea>
+      </div>
     </div>
   )
 }

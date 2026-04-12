@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ResearchScouter } from "../ResearchScouter"
@@ -46,7 +45,7 @@ export function DiscoverTab({
 }: DiscoverTabProps) {
   // Results — full width scrollable grid
   return (
-    <div className="h-full flex flex-col">
+    <div className="flex flex-col">
       {/* Unified Hub — prominent and versatile */}
       <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-10">
         <UnifiedIngestionHub 
@@ -58,8 +57,8 @@ export function DiscoverTab({
       </div>
 
       {/* Results — full width scrollable grid */}
-      <ScrollArea className="flex-1 overflow-y-auto">
-        <div className="max-w-7xl mx-auto px-8 py-8">
+      <div className="px-8 py-8">
+        <div className="max-w-7xl mx-auto">
           {!activeNotebook && (
             <div className="mb-6 p-8 rounded-xl bg-primary/5 border border-primary/20 text-primary text-[11px] font-black uppercase tracking-[0.2em] text-center flex flex-col items-center gap-4 group hover:bg-primary/10 transition-all duration-500 font-fira">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -68,25 +67,8 @@ export function DiscoverTab({
               <p>Select or create a notebook from the header to begin scouting evidence.</p>
             </div>
           )}
-          <DiscoveryGrid
-            results={results}
-            notebooks={notebooks}
-            isSearching={isSearching}
-            selectedIds={selectedIds}
-            onToggleSelection={toggleSelection}
-            onBulkCollect={handleBulkCollect}
-            onFeedback={(id, pos) => sonnerToast.info(pos ? "Prioritized content" : "Minimized content")}
-            onCollect={async (f, nid) => {
-              if (nid) await addFinding(nid, f)
-              else if (activeNotebook?.id) await addFinding(activeNotebook.id, f)
-              else setIsNewNotebookDialogOpen(true)
-            }}
-            onNewNotebook={() => setIsNewNotebookDialogOpen(true)}
-            onFindingSelect={selectFinding}
-            forcedView="grid"
-          />
         </div>
-      </ScrollArea>
+      </div>
     </div>
   )
 }
