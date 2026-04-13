@@ -127,3 +127,11 @@ export interface CochraneResult {
   outcomes: string[]
   url: string
 }
+
+export interface DiscoverySearchResults {
+  pubmed: PubMedResult[]
+  clinicalTrials: ClinicalTrialResult[]
+  cochrane: CochraneResult[]
+  totalResults: number
+  searchTime: number // milliseconds
+}

@@ -27,6 +27,9 @@ import { Separator } from "@/components/ui/separator"
 import { Progress } from "@/components/ui/progress"
 import { toast as sonnerToast } from "sonner"
 import { ingestFileAction, ingestUrlAction } from "@/lib/actions/research/ingestion-actions"
+import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
+import { DiscoverySearchResults } from "@/types/research"
+import { DiscoveryGrid } from "./DiscoveryGrid"
 
 interface UnifiedIngestionHubProps {
   notebookId: string | undefined
@@ -35,7 +38,7 @@ interface UnifiedIngestionHubProps {
   onIngestionComplete?: () => void
 }
 
-type IngestionType = 'scout' | 'upload' | 'url'
+type IngestionType = 'scout' | 'upload' | 'url' | 'search'
 
 export function UnifiedIngestionHub({ 
   notebookId, 
@@ -49,6 +52,9 @@ export function UnifiedIngestionHub({
   const [isProcessing, setIsProcessing] = useState(false)
   const [progress, setProgress] = useState(0)
   const [showFilters, setShowFilters] = useState(false)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [isPerformingSearch, setIsPerformingSearch] = useState(false)
+  const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Scout Filters (from ResearchScouter)
@@ -126,11 +132,28 @@ export function UnifiedIngestionHub({
     }
   }
 
+  const handleDiscoverySearch = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!searchQuery.trim()) return
+    
+    setIsPerformingSearch(true)
+    try {
+      const results = await orchestrateDiscoverySearch(searchQuery)
+      setSearchResults(results)
+      sonnerToast.success(`Found ${results.totalResults} results across sources`)
+    } catch (err) {
+      sonnerToast.error("Search failed. Please try again.")
+      setSearchResults(null)
+    } finally {
+      setIsPerformingSearch(false)
+    }
+  }
+
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6">
       {/* Mode Selectors */}
       <div className="flex items-center justify-center gap-2">
-        {(['scout', 'upload', 'url'] as const).map((type) => (
+        {(['scout', 'upload', 'url', 'search'] as const).map((type) => (
           <button
             key={type}
             onClick={() => setActiveType(type)}
@@ -145,6 +168,7 @@ export function UnifiedIngestionHub({
               {type === 'scout' && <Globe className="w-3.5 h-3.5" />}
               {type === 'upload' && <Upload className="w-3.5 h-3.5" />}
               {type === 'url' && <LinkIcon className="w-3.5 h-3.5" />}
+              {type === 'search' && <Search className="w-3.5 h-3.5" />}
               {type}
             </span>
           </button>
@@ -257,6 +281,112 @@ export function UnifiedIngestionHub({
                       <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-tight">PDF, DOCX up to 50MB</p>
                     </div>
                   </div>
+              </motion.div>
+            )}
+
+            {activeType === 'search' && (
+              <motion.div
+                key="search"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4 }}
+                className="space-y-4"
+              >
+                <form onSubmit={handleDiscoverySearch} className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <div className="pt-2 pl-2">
+                      <Search className={cn("w-6 h-6 transition-colors duration-500", isPerformingSearch ? "text-primary animate-pulse" : "text-muted-foreground/30")} />
+                    </div>
+                    <textarea
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="What are the latest RCTs on diabetes management in adults?"
+                      className="flex-1 bg-transparent border border-border/20 rounded-2xl focus-visible:ring-2 focus-visible:ring-primary text-base font-medium placeholder:text-muted-foreground/30 p-4 min-h-[120px] resize-none focus-visible:border-primary transition-colors"
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <Button 
+                      type="submit" 
+                      disabled={isPerformingSearch || !searchQuery.trim()}
+                      className="px-8 h-12 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
+                    >
+                      {isPerformingSearch ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Search className="w-4 h-4 mr-2" />}
+                      {isPerformingSearch ? 'Searching...' : 'Search across sources'}
+                    </Button>
+                  </div>
+                </form>
+
+                {/* Search Results Summary */}
+                {searchResults && (
+                  <div className="mt-6 space-y-4">
+                    <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4">
+                      <p className="text-xs font-black uppercase tracking-widest text-foreground/60">
+                        Results: <span className="text-primary">PubMed: {searchResults.pubmed.length}</span> | <span className="text-primary">ClinicalTrials: {searchResults.clinicalTrials.length}</span> | <span className="text-primary">Cochrane: {searchResults.cochrane.length}</span>
+                      </p>
+                      <p className="text-[10px] text-muted-foreground/50 mt-2">
+                        Searched in {searchResults.searchTime}ms
+                      </p>
+                    </div>
+
+                    {/* Results Grid */}
+                    {searchResults.totalResults > 0 && (
+                      <div className="mt-6">
+                        <DiscoveryGrid
+                          results={[
+                            ...searchResults.pubmed.map(r => ({
+                              id: r.pmid,
+                              type: 'publication' as const,
+                              title: r.title,
+                              authors: r.authors.join(', '),
+                              source: r.journal,
+                              year: r.publicationYear,
+                              relevance: 0.8,
+                              findings: r.abstract,
+                              entities: [],
+                              url: r.url,
+                            })),
+                            ...searchResults.clinicalTrials.map(r => ({
+                              id: r.nctId,
+                              type: 'clinical_trial' as const,
+                              title: r.title,
+                              source: 'ClinicalTrials.gov',
+                              year: new Date(r.startDate).getFullYear(),
+                              relevance: 0.75,
+                              findings: `${r.studyType} - ${r.status}`,
+                              entities: r.conditions,
+                              url: r.url,
+                              nctId: r.nctId,
+                              status: r.status,
+                            })),
+                            ...searchResults.cochrane.map(r => ({
+                              id: r.cochID,
+                              type: 'publication' as const,
+                              title: r.title,
+                              authors: r.authors.join(', '),
+                              source: 'Cochrane',
+                              year: r.publicationYear,
+                              relevance: 0.85,
+                              findings: r.abstract,
+                              entities: r.outcomes,
+                              url: r.url,
+                            })),
+                          ]}
+                          selectedIds={[]}
+                          onToggleSelection={() => {}}
+                          onBulkCollect={() => {}}
+                          isSearching={false}
+                          onFeedback={() => {}}
+                          onCollect={async () => {}}
+                          notebooks={[]}
+                          onNewNotebook={() => {}}
+                          onFindingSelect={() => {}}
+                          compactView={true}
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
               </motion.div>
             )}
           </AnimatePresence>

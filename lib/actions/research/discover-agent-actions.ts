@@ -1,6 +1,9 @@
 'use server'
 
-import { SearchParams } from '@/types/research'
+import { SearchParams, DiscoverySearchResults } from '@/types/research'
+import { searchPubMed } from './sources/pubmed-search'
+import { searchClinicalTrials } from './sources/clinical-trials-search'
+import { searchCochrane } from './sources/cochrane-search'
 
 /**
  * Parses natural language queries into structured SearchParams using Ollama's gemma4:31b model.
@@ -155,5 +158,47 @@ function fallbackKeywordExtraction(query: string): SearchParams {
     population: 'any',
     timeHorizon: 'any',
     studyDesign: 'any'
+  }
+}
+
+/**
+ * Orchestrates a discovery search across all three sources (PubMed, ClinicalTrials, Cochrane).
+ * This function serves as the unified entry point for the conversational search interface.
+ * 
+ * @param query - Natural language search query from the user
+ * @returns Promise<DiscoverySearchResults> - Combined results from all three sources
+ * 
+ * @example
+ * const results = await orchestrateDiscoverySearch('What are the latest RCTs on diabetes management in adults?')
+ * // Returns results from PubMed, ClinicalTrials.gov, and Cochrane Collaboration
+ */
+export async function orchestrateDiscoverySearch(
+  query: string
+): Promise<DiscoverySearchResults> {
+  try {
+    // 1. Parse query intent to extract structured search parameters
+    const params = await parseIntentWithAgent(query)
+    
+    // 2. Run all searches in parallel for efficiency
+    const startTime = Date.now()
+    const [pubmed, clinicalTrials, cochrane] = await Promise.all([
+      searchPubMed(params),
+      searchClinicalTrials(params),
+      searchCochrane(params),
+    ])
+    const searchTime = Date.now() - startTime
+    
+    // 3. Return combined results with source labels
+    return {
+      pubmed,
+      clinicalTrials,
+      cochrane,
+      totalResults: pubmed.length + clinicalTrials.length + cochrane.length,
+      searchTime,
+    }
+  } catch (error) {
+    // Log error for debugging but propagate to caller for handling
+    console.error('Discovery search error:', error)
+    throw error
   }
 }
