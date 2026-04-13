@@ -213,3 +213,40 @@ export interface SavedSearch {
   createdAt: Date
   updatedAt: Date
 }
+
+export interface SynthesisSummary {
+  id?: string
+  title: string
+  summary: string // Main summary statement (1-2 sentences)
+  focus?: 'Effectiveness' | 'Safety' | 'Implementation' | 'Cost' | 'Epidemiology' | 'General'
+  keyThemes: string[] // 3-5 main themes
+  evidenceQuality: {
+    overall: 'High' | 'Moderate' | 'Low' | 'Mixed'
+    byTheme: Record<string, string>
+  }
+  knowledgeGaps: string[] // Identified gaps
+  futureResearch: string[] // Recommendations for future research
+  recommendations: string[] // Practical recommendations
+  sourceCounts: {
+    pubmed: number
+    clinicalTrials: number
+    cochrane: number
+  }
+  generatedAt: Date
+  updatedAt?: Date
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+  timestamp: Date
+}
+
+export interface AgentChatSession {
+  id: string
+  notebookId: string
+  synthesis: SynthesisSummary
+  messages: ChatMessage[]
+  createdAt: Date
+  updatedAt: Date
+}
