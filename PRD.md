@@ -46,7 +46,7 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Agent Oversight**: Real-time status and cost monitoring for all platform agents and their sub-agents.
 - **Mission Queue**: Transparent visibility into automated background governance tasks.
 - **Agent Orchestration**: Coordination layer managing agent dependencies and task routing using the **Qwen-Agent Framework** for robust instruction following and long-context reasoning.
-- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`nemotron-cascade-2`, `qwen3.5:9b`).
+- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`gemma-4`, `qwen3.5-opus:27b`).
 
 #### Hierarchical Multi-Agent Architecture
 Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.
@@ -542,7 +542,7 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 - **Authentication**: Better-Auth integrated with persona roles.
 - **Demo Resilience**: "Demo Mode" using `localStorage` persistence to ensure role-switching functionality on DB-less serverless deployments (Vercel).
 - **Deployment**: Automated Vercel production deployment pipeline.
-- **Inference Engine**: Blackwell-optimized vLLM (`v0.11.0+`) with native `sm_121` kernel support, NVFP4 weighting, and heterogeneous attention routing.
+- **Inference Engine**: Blackwell-optimized **Ollama** (`v0.5.0+`) with native `sm_121` kernel support, NVFP4 weighting, and heterogeneous attention routing.
 
 ---
 
@@ -555,13 +555,13 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 - **Interconnect**: NVLink-C2C (900GB/s) between Grace CPU and Blackwell GPU.
 - **Unified Memory**: 128GB LPDDR5X shared pool with hardware-accelerated coherency.
 
-#### 2. Blackwell-Optimized vLLM Engine
-- **Base Environment**: CUDA 13.0.1, PyTorch 2.10.0 (cu130), GCC/G++ 12.
-- **Native Kernel Target**: Explicitly compiled for `10.0;12.0;12.1` to enable Blackwell-preshadowed FlashAttention-4 (FA4) and TMA (Temporal Memory Accumulator) optimizations.
+#### 2. Blackwell-Optimized Ollama Engine
+- **Base Environment**: CUDA 12.6, Ollama Docker (NVIDIA L4/Blackwell optimized).
+- **Native Kernel Target**: Explicitly configured for `12.0` architecture to enable Blackwell-specific FlashAttention-2 and Unified Memory optimizations.
 - **Heterogeneous Attention Routing**: 
-    - LLM dynamically routes **sliding-window layers** (head_dim=256) to FA4/Triton.
-    - Routes **full-attention layers** (global_head_dim=512) to fallback kernels, preventing kernel-parameter mismatch crashes.
-- **Gemma-4 Weight Aliasing**: Native support for `k_proj == v_proj` (K=V aliasing) through a model-loader monkeypatch, reducing memory footprint for the 26B-A4B variant.
+    - Ollama dynamically manages memory across the 128GB Unified Pool.
+    - Optimized for **Gemma-4** and **Qwen-3.5-Opus** weights.
+- **Model Quantization**: Support for `q4_k_m` and `q5_k_m` GGUF variants, providing 45-60 tok/s on DGX Spark.
 
 #### 3. Performance & Quality Targets
 - **Throughput**: 45-60 tokens/second for Gemma-4-26B (MoE).
@@ -765,6 +765,60 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 
 - **Objective**: Transform raw clinical and real-world data into regulatory-grade evidence, virtualizing the clinical trial lifecycle to accelerate market access.
 - **Core Functional Modules**:
+
+#### 0. Research Notebook (Evidence Discovery & Synthesis)
+*Orchestrated by the **Evidence Agent** (Researcher, Scenario Architect) and **Semantic Agent** (Retrieval, Knowledge Engineering).*
+
+**Purpose**: Centralized workspace for scientists to discover, ingest, review, and synthesize research evidence from multiple sources (PubMed, ClinicalTrials.gov, Cochrane Library, internal documents, custom URLs) into regulatory-grade supporting evidence.
+
+**Key Features**:
+- **Obsidian-Inspired Three-Column Layout**: Left sidebar (notebook navigation) | Center workspace (Discover/Review/Synthesize tabs) | Right panel (AI synthesis agent)
+- **Discover Tab** (Evidence Ingestion):
+  - **FR 0.1 Conversational Search**: Natural language research queries powered by gemma4:31b Agent (via ollama.clinivisa.com) that interprets intent and simultaneously searches PubMed, ClinicalTrials.gov, and Cochrane Library
+  - **FR 0.2 Intent Parsing**: Agent automatically extracts search parameters (evidence level, population type, study design, time horizon) from conversational queries (e.g., "Show me RCTs of metformin for diabetes in adults since 2020")
+  - **FR 0.3 Multi-Source Integration**: Parallel search across:
+    - **PubMed API**: Journal articles, reviews, and meta-analyses with PMID, authors, abstract, journal metadata
+    - **ClinicalTrials.gov API**: Registered clinical trials with NCT#, status, phase, condition, primary outcome, enrollment data
+    - **Cochrane Library**: Systematic reviews and meta-analyses with DOI, publication date, and evidence summaries
+  - **FR 0.4 Smart Document Upload**: PDF/DOCX/TXT ingestion with intelligent text extraction, structural detection (headings, tables, figures), optional AI enhancement for PICO element extraction
+  - **FR 0.5 Flexible URL Ingestion**: Support any URL (DOI, PubMed links, ClinicalTrials URLs, institutional pages, arbitrary web pages) with metadata extraction
+  - **FR 0.6 Source-Specific Card Formatting**: 
+    - PubMed cards: Title, Authors, Year, PMID, Abstract preview, Evidence level badge
+    - ClinicalTrials cards: Title, NCT#, Status, Phase, Condition, Primary Outcome, Enrollment
+    - Cochrane cards: Review title, Summary, DOI, Publication date
+    - URL/Document cards: Title, Domain/Filename, Content preview, Fetch/Upload date
+  - **FR 0.7 Deduplication**: Automatic detection of duplicate PMIDs, NCT#s, DOIs to prevent redundant collection
+  - **FR 0.8 Add-to-Notebook**: One-click collection of findings into selected notebook with dropdown notebook selection, automatic deduplication check
+- **Review Tab** (Evidence Evaluation):
+  - **FR 0.9 Native Note Taking**: Create structured notes on collected findings with markdown support, PICO element tagging, evidence level assessment
+  - **FR 0.10 Evidence Annotation**: Highlight key passages, link to source citations, flag contradictions or gaps
+  - **FR 0.11 Knowledge Graph Linking**: Automatically identify and link related findings across the notebook (e.g., same drug, condition, or study design)
+- **Synthesize Tab** (Evidence Integration):
+  - **FR 0.12 Synthesis Agent**: Right-side conversational AI assistant (powered by Evidence Agent sub-agents) for hypothesis generation, study design optimization, and evidence gap identification
+  - **FR 0.13 Regulatory Evidence Summary**: Auto-generate executive summaries of collected evidence aligned to eCTD Module 2.5 (Clinical Overview) templates
+  - **FR 0.14 Contradiction Detection**: Automated scanning for conflicting results across collected evidence with flagging for resolution
+  - **FR 0.15 PICO Matrix**: Tabular view of all findings mapped against Population/Intervention/Comparison/Outcome criteria
+- **Notebook Persistence & Sharing**:
+  - **FR 0.16 Multi-Notebook Support**: Create and manage multiple research notebooks for different studies, indications, or research questions
+  - **FR 0.17 Collaboration**: Share notebooks with team members with role-based access (Viewer, Editor, Curator)
+  - **FR 0.18 Version History**: Track changes to notebook content with rollback capability
+  - **FR 0.19 Search History**: Maintain user's search history per notebook for quick re-execution of past queries
+
+**Technology**:
+- **Search Orchestration**: `ResearchDiscoverAgent` server action leveraging `gemma4:31b` for intent parsing
+- **Multi-Source APIs**: PubMed (NLM), ClinicalTrials.gov (AACT), Cochrane (scrape/API)
+- **Document Processing**: Hybrid extraction (smart layout detection) + optional Claude-based PICO parsing
+- **Storage**: SQLite tables for ingestion sources, segments, native notes, with full-text search index
+- **UI**: React components with Obsidian-inspired layout, Framer Motion animations, TailwindCSS styling
+
+**Success Metrics**:
+1. **Evidence Ingestion Rate**: Number of findings collected per research session (target: 50+ unique findings per session)
+2. **Search Efficiency**: Time from research question to collected evidence (target: <5 minutes for typical query)
+3. **Search Accuracy**: % of returned results matching user's research intent (target: >85% relevance)
+4. **Collaboration Index**: % of research notebooks with 2+ team members (target: 30%+)
+5. **Evidence Reuse**: % of findings re-used across multiple studies (target: 20%+ of total findings)
+
+---
 
 #### 1. Cohort Simulator (Digital Twin Arm)
 *Orchestrated by the **Scenario Architect** (Evidence Sub-agent).*
