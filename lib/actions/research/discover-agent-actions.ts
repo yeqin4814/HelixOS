@@ -203,7 +203,11 @@ function fallbackKeywordExtraction(query: string): SearchParams {
  * // Returns results from PubMed, ClinicalTrials.gov, and Cochrane Collaboration
  */
 export async function orchestrateDiscoverySearch(
-  query: string
+  query: string,
+  options?: {
+    meshTerms?: any[]
+    meshLogic?: 'AND' | 'OR'
+  }
 ): Promise<DiscoverySearchResults> {
   // Validate input
   const validation = validateSearchQuery(query)
@@ -215,7 +219,13 @@ export async function orchestrateDiscoverySearch(
     // 1. Parse query intent to extract structured search parameters
     const params = await parseIntentWithAgent(query)
     
-    // 2. Run all searches in parallel with timeout protection and error handling
+    // 2. Apply MeSH filters if provided
+    if (options?.meshTerms && options.meshTerms.length > 0) {
+      params.meshTerms = options.meshTerms
+      params.meshLogic = options.meshLogic || 'AND'
+    }
+    
+    // 3. Run all searches in parallel with timeout protection and error handling
     const startTime = Date.now()
     
     // Use Promise.allSettled to handle partial failures

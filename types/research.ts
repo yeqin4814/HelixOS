@@ -81,12 +81,20 @@ export interface SynthesisInsight {
   evidenceIds?: string[]
 }
 
+export interface MeshTerm {
+  id: string              // e.g., "D000001"
+  preferredLabel: string  // e.g., "Calcimycin"
+  scopeNote?: string      // Definition/description
+}
+
 export interface SearchParams {
   searchTerms: string[]
   evidenceLevel: string // "RCT" | "meta-analysis" | "observational" | "any"
   population: string    // "adults" | "children" | "elderly" | "any"
   timeHorizon: string   // "last 5 years" | "last 1 year" | "any"
   studyDesign: string   // "randomized controlled trial" | "observational" | "any"
+  meshTerms?: MeshTerm[] // NEW: MeSH filters
+  meshLogic?: 'AND' | 'OR' // NEW: How to combine MeSH terms (default: AND)
 }
 
 export interface PubMedResult {

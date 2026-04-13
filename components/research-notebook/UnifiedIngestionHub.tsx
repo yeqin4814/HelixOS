@@ -17,7 +17,8 @@ import {
   Microscope,
   Calendar,
   ChevronDown,
-  X
+  X,
+  Settings
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -28,8 +29,9 @@ import { Progress } from "@/components/ui/progress"
 import { toast as sonnerToast } from "sonner"
 import { ingestFileAction, ingestUrlAction } from "@/lib/actions/research/ingestion-actions"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
-import { DiscoverySearchResults } from "@/types/research"
+import { DiscoverySearchResults, MeshTerm } from "@/types/research"
 import { DiscoveryGrid } from "./DiscoveryGrid"
+import { MeshTermSelector } from "./filters/MeshTermSelector"
 
 interface UnifiedIngestionHubProps {
   notebookId: string | undefined
@@ -55,6 +57,9 @@ export function UnifiedIngestionHub({
   const [searchQuery, setSearchQuery] = useState("")
   const [isPerformingSearch, setIsPerformingSearch] = useState(false)
   const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
+  const [showAdvancedSearch, setShowAdvancedSearch] = useState(false)
+  const [meshTerms, setMeshTerms] = useState<MeshTerm[]>([])
+  const [meshLogic, setMeshLogic] = useState<'AND' | 'OR'>('AND')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Scout Filters (from ResearchScouter)
@@ -138,7 +143,10 @@ export function UnifiedIngestionHub({
     
     setIsPerformingSearch(true)
     try {
-      const results = await orchestrateDiscoverySearch(searchQuery)
+      const results = await orchestrateDiscoverySearch(searchQuery, {
+        meshTerms: meshTerms.length > 0 ? meshTerms : undefined,
+        meshLogic: meshTerms.length > 0 ? meshLogic : undefined
+      })
       setSearchResults(results)
       sonnerToast.success(`Found ${results.totalResults} results across sources`)
     } catch (err) {
@@ -305,6 +313,47 @@ export function UnifiedIngestionHub({
                       className="flex-1 bg-transparent border border-border/20 rounded-2xl focus-visible:ring-2 focus-visible:ring-primary text-base font-medium placeholder:text-muted-foreground/30 p-4 min-h-[120px] resize-none focus-visible:border-primary transition-colors"
                     />
                   </div>
+
+                  {/* Advanced Search Toggle */}
+                  <div className="flex items-center gap-2 px-4">
+                    <button
+                      type="button"
+                      onClick={() => setShowAdvancedSearch(!showAdvancedSearch)}
+                      className={cn(
+                        "flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all",
+                        showAdvancedSearch
+                          ? "bg-primary/10 text-primary"
+                          : "text-muted-foreground/50 hover:bg-muted/30"
+                      )}
+                    >
+                      <Settings className="w-4 h-4" />
+                      Advanced Search
+                    </button>
+                  </div>
+
+                  {/* Advanced Search Options */}
+                  {showAdvancedSearch && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="bg-muted/20 border border-border/20 rounded-2xl p-4 space-y-3"
+                    >
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mb-3">
+                          MeSH Term Filters
+                        </p>
+                        <MeshTermSelector
+                          selectedTerms={meshTerms}
+                          onTermsChange={setMeshTerms}
+                          logic={meshLogic}
+                          onLogicChange={setMeshLogic}
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+
                   <div className="flex justify-end">
                     <Button 
                       type="submit" 

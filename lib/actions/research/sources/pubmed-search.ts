@@ -52,6 +52,15 @@ export async function searchPubMed(params: SearchParams): Promise<PubMedResult[]
 function buildPubMedQuery(params: SearchParams): string {
   let query = params.searchTerms.join(' AND ')
   
+  // Add MeSH term filters if provided
+  if (params.meshTerms && params.meshTerms.length > 0) {
+    const meshLogic = params.meshLogic || 'AND'
+    const meshFilters = params.meshTerms
+      .map(term => `(${term.preferredLabel}[MeSH Terms])`)
+      .join(` ${meshLogic} `)
+    query += ` AND (${meshFilters})`
+  }
+  
   // Add evidence level filter using MeSH terms
   if (params.evidenceLevel === 'RCT') {
     query += ' AND ("Randomized Controlled Trial"[Publication Type] OR "RCT"[All Fields])'
