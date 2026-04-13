@@ -100,3 +100,18 @@ export interface PubMedResult {
   url: string
   evidenceLevel: string // inferred from keywords
 }
+
+export interface ClinicalTrialResult {
+  nctId: string
+  title: string
+  status: string // "Recruiting" | "Completed" | "Not yet recruiting" | etc.
+  phase: string // "Phase 1" | "Phase 2" | "Phase 3" | "Phase 4" | "Not Applicable"
+  studyType: string // "Interventional" | "Observational" | "Expanded Access"
+  conditions: string[]
+  interventions: string[]
+  startDate: string // YYYY-MM-DD
+  completionDate?: string // YYYY-MM-DD or null
+  enrollmentCount: number
+  url: string
+  locations: string[]
+}

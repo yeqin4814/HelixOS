@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { parseIntentWithAgent } from '@/lib/actions/research/discover-agent-actions';
 import { searchPubMed } from '@/lib/actions/research/sources/pubmed-search';
-import { SearchParams, PubMedResult } from '@/types/research';
+import { searchClinicalTrials } from '@/lib/actions/research/sources/clinical-trials-search';
+import { SearchParams, PubMedResult, ClinicalTrialResult } from '@/types/research';
 
 // Mock the fetch function globally
 global.fetch = vi.fn();
@@ -371,5 +372,281 @@ describe('searchPubMed', () => {
 
     expect(results.length).toBeGreaterThan(0);
     expect(results[0].evidenceLevel).toBe('meta-analysis');
+  });
+});
+
+describe('searchClinicalTrials', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('should search ClinicalTrials.gov with diabetes Phase 3 trials and return valid ClinicalTrialResult array', async () => {
+    // Mock the ClinicalTrials.gov AACT API response (JSON)
+    const mockApiResponse = {
+      studies: [
+        {
+          protocolSection: {
+            identificationModule: {
+              nctId: 'NCT04123456',
+              officialTitle: 'A Randomized Trial of Insulin Therapy in Type 2 Diabetes',
+              organization: {
+                fullName: 'National Institute of Diabetes'
+              }
+            },
+            statusModule: {
+              overallStatus: 'Recruiting',
+              startDateStruct: {
+                date: '2020-01-15'
+              },
+              completionDateStruct: {
+                date: '2024-12-31'
+              },
+              phases: ['PHASE3']
+            },
+            descriptionModule: {
+              briefSummary: 'Testing new insulin therapy approach for type 2 diabetes management'
+            },
+            designModule: {
+              studyType: 'Interventional',
+              enrollmentInfo: {
+                count: 500
+              }
+            },
+            conditionsModule: {
+              conditions: ['Type 2 Diabetes', 'Diabetes Mellitus']
+            },
+            armsInterventionsModule: {
+              interventions: [
+                {
+                  name: 'Insulin Glargine'
+                },
+                {
+                  name: 'Standard Care'
+                }
+              ]
+            },
+            locationsModule: {
+              locations: [
+                {
+                  city: 'Boston',
+                  state: 'MA',
+                  country: 'United States'
+                },
+                {
+                  city: 'San Francisco',
+                  state: 'CA',
+                  country: 'United States'
+                }
+              ]
+            }
+          }
+        },
+        {
+          protocolSection: {
+            identificationModule: {
+              nctId: 'NCT04234567',
+              officialTitle: 'Metformin Extended Release for Diabetes Management',
+              organization: {
+                fullName: 'Clinical Research Center'
+              }
+            },
+            statusModule: {
+              overallStatus: 'Recruiting',
+              startDateStruct: {
+                date: '2021-06-01'
+              },
+              completionDateStruct: {
+                date: '2025-06-30'
+              },
+              phases: ['PHASE3']
+            },
+            descriptionModule: {
+              briefSummary: 'Evaluating efficacy of extended release metformin in diabetes'
+            },
+            designModule: {
+              studyType: 'Interventional',
+              enrollmentInfo: {
+                count: 300
+              }
+            },
+            conditionsModule: {
+              conditions: ['Diabetes Mellitus, Type 2']
+            },
+            armsInterventionsModule: {
+              interventions: [
+                {
+                  name: 'Metformin XR'
+                }
+              ]
+            },
+            locationsModule: {
+              locations: [
+                {
+                  city: 'New York',
+                  state: 'NY',
+                  country: 'United States'
+                }
+              ]
+            }
+          }
+        }
+      ]
+    };
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce(mockApiResponse)
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes management'],
+      evidenceLevel: 'Phase 3',
+      population: 'adults',
+      timeHorizon: 'last 5 years',
+      studyDesign: 'Interventional'
+    };
+
+    const results = await searchClinicalTrials(searchParams);
+
+    expect(results).toBeInstanceOf(Array);
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.length).toBeLessThanOrEqual(20);
+
+    // Validate first result structure
+    const firstResult = results[0] as ClinicalTrialResult;
+    expect(firstResult).toHaveProperty('nctId');
+    expect(firstResult).toHaveProperty('title');
+    expect(firstResult).toHaveProperty('status');
+    expect(firstResult).toHaveProperty('phase');
+    expect(firstResult).toHaveProperty('studyType');
+    expect(firstResult).toHaveProperty('conditions');
+    expect(firstResult).toHaveProperty('interventions');
+    expect(firstResult).toHaveProperty('startDate');
+    expect(firstResult).toHaveProperty('completionDate');
+    expect(firstResult).toHaveProperty('enrollmentCount');
+    expect(firstResult).toHaveProperty('url');
+    expect(firstResult).toHaveProperty('locations');
+
+    // Validate data types
+    expect(typeof firstResult.nctId).toBe('string');
+    expect(typeof firstResult.title).toBe('string');
+    expect(typeof firstResult.status).toBe('string');
+    expect(typeof firstResult.phase).toBe('string');
+    expect(typeof firstResult.studyType).toBe('string');
+    expect(Array.isArray(firstResult.conditions)).toBe(true);
+    expect(Array.isArray(firstResult.interventions)).toBe(true);
+    expect(typeof firstResult.startDate).toBe('string');
+    expect(typeof firstResult.enrollmentCount).toBe('number');
+    expect(typeof firstResult.url).toBe('string');
+    expect(Array.isArray(firstResult.locations)).toBe(true);
+
+    // Validate content
+    expect(firstResult.nctId).toBe('NCT04123456');
+    expect(firstResult.title).toBe('A Randomized Trial of Insulin Therapy in Type 2 Diabetes');
+    expect(firstResult.status).toBe('Recruiting');
+    expect(firstResult.phase).toBe('PHASE3');
+    expect(firstResult.studyType).toBe('Interventional');
+    expect(firstResult.conditions.length).toBeGreaterThan(0);
+    expect(firstResult.conditions[0]).toBe('Type 2 Diabetes');
+    expect(firstResult.enrollmentCount).toBe(500);
+    expect(firstResult.url).toContain('NCT04123456');
+    expect(firstResult.locations.length).toBeGreaterThan(0);
+  });
+
+  it('should handle ClinicalTrials.gov API errors gracefully by returning empty array', async () => {
+    (global.fetch as any).mockRejectedValueOnce(new Error('Network error'));
+
+    const searchParams: SearchParams = {
+      searchTerms: ['invalid query'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchClinicalTrials(searchParams);
+
+    expect(results).toBeInstanceOf(Array);
+    expect(results.length).toBe(0);
+  });
+
+  it('should construct correct query with phase filter from evidenceLevel', async () => {
+    const mockApiResponse = {
+      studies: []
+    };
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce(mockApiResponse)
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes'],
+      evidenceLevel: 'Phase 2',
+      population: 'elderly',
+      timeHorizon: 'last 1 year',
+      studyDesign: 'Observational'
+    };
+
+    const results = await searchClinicalTrials(searchParams);
+
+    expect(results).toBeInstanceOf(Array);
+    expect(global.fetch).toHaveBeenCalled();
+    
+    // Verify the URL called contains the base endpoint
+    const callArgs = (global.fetch as any).mock.calls[0][0] as string;
+    expect(callArgs).toContain('https://clinicaltrials.gov/api/v2/studies');
+    expect(callArgs).toContain('query=diabetes');
+    expect(callArgs).toContain('filter.studyPhase=PHASE2');
+    expect(callArgs).toContain('filter.ageGroup=OLDER_ADULT');
+    expect(callArgs).toContain('filter.studyType=OBSERVATIONAL');
+  });
+
+  it('should limit results to 20 per search', async () => {
+    // Create mock response with many studies
+    const mockStudies = Array.from({ length: 50 }, (_, i) => ({
+      protocolSection: {
+        identificationModule: {
+          nctId: `NCT${String(i).padStart(8, '0')}`,
+          officialTitle: `Trial ${i}`,
+          organization: { fullName: 'Research Org' }
+        },
+        statusModule: {
+          overallStatus: 'Recruiting',
+          startDateStruct: { date: '2023-01-01' },
+          completionDateStruct: { date: '2025-01-01' },
+          phases: ['PHASE3']
+        },
+        descriptionModule: { briefSummary: 'Test trial' },
+        designModule: {
+          studyType: 'Interventional',
+          enrollmentInfo: { count: 100 }
+        },
+        conditionsModule: { conditions: ['Test Condition'] },
+        armsInterventionsModule: { interventions: [{ name: 'Test Intervention' }] },
+        locationsModule: { locations: [{ city: 'Test City', state: 'TS', country: 'Test' }] }
+      }
+    }));
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce({ studies: mockStudies })
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['test'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchClinicalTrials(searchParams);
+
+    expect(results.length).toBeLessThanOrEqual(20);
   });
 });
