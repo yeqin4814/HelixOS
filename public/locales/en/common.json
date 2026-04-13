@@ -1,0 +1,17 @@
+{
+  "search": "Search",
+  "searchAcrossSources": "Search across sources",
+  "addToNotebook": "Add to notebook",
+  "advancedSearch": "Advanced search",
+  "meshTerms": "MeSH Terms",
+  "loading": "Loading...",
+  "uiLanguage": "UI Language",
+  "searchLanguage": "Search Language",
+  "cancel": "Cancel",
+  "save": "Save",
+  "close": "Close",
+  "refresh": "Refresh",
+  "error": "Error",
+  "noResults": "No results found",
+  "tryAgain": "Try again"
+}

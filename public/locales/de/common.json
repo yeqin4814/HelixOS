@@ -1,0 +1,17 @@
+{
+  "search": "Suchen",
+  "searchAcrossSources": "In allen Quellen suchen",
+  "addToNotebook": "Zum Notizbuch hinzufügen",
+  "advancedSearch": "Erweiterte Suche",
+  "meshTerms": "MeSH-Begriffe",
+  "loading": "Wird geladen...",
+  "uiLanguage": "Oberflächensprache",
+  "searchLanguage": "Suchsprache",
+  "cancel": "Abbrechen",
+  "save": "Speichern",
+  "close": "Schließen",
+  "refresh": "Aktualisieren",
+  "error": "Fehler",
+  "noResults": "Keine Ergebnisse gefunden",
+  "tryAgain": "Erneut versuchen"
+}

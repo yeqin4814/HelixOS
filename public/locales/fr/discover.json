@@ -1,0 +1,19 @@
+{
+  "pubmedResults": "Résultats PubMed",
+  "clinicalTrialsResults": "Résultats des Essais Cliniques",
+  "cochraneResults": "Résultats Cochrane",
+  "title": "Titre",
+  "authors": "Auteurs",
+  "journal": "Revue",
+  "publicationDate": "Date de Publication",
+  "source": "Source",
+  "abstract": "Résumé",
+  "status": "Statut",
+  "phase": "Phase",
+  "enrollmentCount": "Nombre de Participants",
+  "condition": "Condition",
+  "intervention": "Intervention",
+  "location": "Lieu",
+  "filterResults": "Filtrer les Résultats",
+  "relevance": "Pertinence"
+}

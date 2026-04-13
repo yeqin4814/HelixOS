@@ -1,5 +1,22 @@
 export type SearchStrategy = 'helix-weighted' | 'clinical-first' | 'impact-factor' | 'recent-only' | 'regulatory-first' | 'semantic-deep'
 
+export type SupportedLanguage = 'en' | 'es' | 'fr' | 'de' | 'zh' | 'ja'
+
+export const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
+  en: 'English',
+  es: 'Español',
+  fr: 'Français',
+  de: 'Deutsch',
+  zh: '中文',
+  ja: '日本語',
+}
+
+export interface TranslationParams {
+  sourceLanguage: SupportedLanguage
+  targetLanguage: SupportedLanguage
+  query: string
+}
+
 export interface ResearchAnalytics {
   citations?: number
   impactFactor?: number

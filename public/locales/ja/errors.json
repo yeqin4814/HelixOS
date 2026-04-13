@@ -1,0 +1,9 @@
+{
+  "errorOccurred": "エラーが発生しました",
+  "tryRefreshing": "ページを更新してみてください",
+  "translationFailed": "翻訳に失敗しました",
+  "invalidQuery": "無効な検索クエリ",
+  "networkError": "ネットワークエラー",
+  "apiError": "APIエラー",
+  "notFound": "見つかりません"
+}

@@ -1,11 +1,12 @@
 'use server'
 
-import { SearchParams, DiscoverySearchResults } from '@/types/research'
+import { SearchParams, DiscoverySearchResults, SupportedLanguage } from '@/types/research'
 import { searchPubMed } from './sources/pubmed-search'
 import { searchClinicalTrials } from './sources/clinical-trials-search'
 import { searchCochrane } from './sources/cochrane-search'
 import { validateSearchQuery } from './validation'
 import { DiscoveryError, handleApiError } from './error-handler'
+import { translateQuery } from '@/lib/i18n/language-service'
 
 // Timeout for API calls (30 seconds)
 const API_TIMEOUT_MS = 30000
@@ -194,19 +195,22 @@ function fallbackKeywordExtraction(query: string): SearchParams {
  * Orchestrates a discovery search across all three sources (PubMed, ClinicalTrials, Cochrane).
  * This function serves as the unified entry point for the conversational search interface.
  * Handles partial failures gracefully - if one source fails, others still complete.
+ * Supports multi-language search with automatic query translation.
  * 
  * @param query - Natural language search query from the user
+ * @param options - Search options including meshTerms, meshLogic, and searchLanguage
  * @returns Promise<DiscoverySearchResults> - Combined results from all three sources
  * 
  * @example
- * const results = await orchestrateDiscoverySearch('What are the latest RCTs on diabetes management in adults?')
- * // Returns results from PubMed, ClinicalTrials.gov, and Cochrane Collaboration
+ * const results = await orchestrateDiscoverySearch('What are the latest RCTs on diabetes management in adults?', { searchLanguage: 'es' })
+ * // Translates query to English for API calls, returns results with original language query
  */
 export async function orchestrateDiscoverySearch(
   query: string,
   options?: {
     meshTerms?: any[]
     meshLogic?: 'AND' | 'OR'
+    searchLanguage?: SupportedLanguage
   }
 ): Promise<DiscoverySearchResults> {
   // Validate input
@@ -216,16 +220,29 @@ export async function orchestrateDiscoverySearch(
   }
 
   try {
-    // 1. Parse query intent to extract structured search parameters
-    const params = await parseIntentWithAgent(query)
+    let searchQuery = query
     
-    // 2. Apply MeSH filters if provided
+    // 1. Translate query if not in English
+    if (options?.searchLanguage && options.searchLanguage !== 'en') {
+      try {
+        searchQuery = await translateQuery(query, options.searchLanguage, 'en')
+      } catch (error) {
+        console.warn('Query translation failed, using original query:', error)
+        // Fallback to original query on translation error
+        searchQuery = query
+      }
+    }
+    
+    // 2. Parse query intent to extract structured search parameters
+    const params = await parseIntentWithAgent(searchQuery)
+    
+    // 3. Apply MeSH filters if provided
     if (options?.meshTerms && options.meshTerms.length > 0) {
       params.meshTerms = options.meshTerms
       params.meshLogic = options.meshLogic || 'AND'
     }
     
-    // 3. Run all searches in parallel with timeout protection and error handling
+    // 4. Run all searches in parallel with timeout protection and error handling
     const startTime = Date.now()
     
     // Use Promise.allSettled to handle partial failures
@@ -237,7 +254,7 @@ export async function orchestrateDiscoverySearch(
     
     const searchTime = Date.now() - startTime
     
-    // 3. Extract results and track failed sources
+    // 5. Extract results and track failed sources
     const pubmed = results[0].status === 'fulfilled' ? results[0].value : []
     const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value : []
     const cochrane = results[2].status === 'fulfilled' ? results[2].value : []
@@ -256,12 +273,12 @@ export async function orchestrateDiscoverySearch(
       console.error('Cochrane search failed:', results[2].reason)
     }
     
-    // 4. Check if all sources failed
+    // 6. Check if all sources failed
     if (failedSources.length === 3) {
       throw new Error('All search sources failed. Please try again.')
     }
     
-    // 5. Return combined results with failure information
+    // 7. Return combined results with failure information
     return {
       pubmed,
       clinicalTrials,
