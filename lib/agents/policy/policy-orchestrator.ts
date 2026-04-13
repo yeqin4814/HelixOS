@@ -20,21 +20,22 @@ export const policyPlatformOrchestrator: any = {
             const ctx = createRunContext('policy-agent', 'POLICY', message);
             await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-            const { runPolicyGraph } = await import('../orchestration/policy-graph');
-            const graphResult = (await runPolicyGraph(message)) as any;
+            const { policyWorkflow } = await import('../mastra-pilot/orchestration/policy-workflow');
+            const run = await policyWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { query: message } });
 
             // Trace intent for middleware
-            ctx.intent = graphResult.intent as any;
+            ctx.intent = graphResult.results?.['policy-router']?.output?.intent || 'unknown';
             await runMiddlewareStage('afterClassify', pipeline, ctx);
 
             // Finalize context
-            ctx.results = graphResult.results;
+            ctx.results = graphResult.results?.['policy-execute']?.output?.results || {};
             await runMiddlewareStage('afterRun', pipeline, ctx);
 
-            logger.info(`[POLICY] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
+            logger.info(`[POLICY] MASTRA COMPLETED -> Intent: ${ctx.intent}`);
 
             return {
-                text: graphResult.finalResponse,
+                text: graphResult.results?.['policy-synthesis']?.output?.brief || 'Policy check completed.',
                 state: graphResult
             };
 

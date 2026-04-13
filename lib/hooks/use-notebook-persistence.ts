@@ -7,7 +7,7 @@ import {
   listNativeNotebooks, 
   createNativeNotebook, 
   addFindingToNotebook as addNativeFindingToNotebook,
-  addNoteToNotebook,
+  createNativeNote,
   removeFindingFromNotebook,
   removeNativeNote,
   updateNotebookWikiSection,
@@ -166,7 +166,7 @@ export function useNotebookPersistence() {
 
   const addNote = async (notebookId: string, content: any) => {
     try {
-      const result = await addNoteToNotebook(notebookId, content)
+      const result = await createNativeNote(notebookId, content)
       if (result.success) {
         sonnerToast.success(`Note integrated into notebook`)
         await loadNotebooks()

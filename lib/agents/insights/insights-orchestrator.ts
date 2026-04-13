@@ -19,21 +19,22 @@ export const insightsPlatformOrchestrator: any = {
             const ctx = createRunContext('insights-agent', 'INSIGHTS', message);
             await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-            const { runInsightsGraph } = await import('../orchestration/insights-graph');
-            const graphResult = (await runInsightsGraph(message)) as any;
+            const { insightsWorkflow } = await import('../mastra-pilot/orchestration/insights-workflow');
+            const run = await insightsWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { query: message } });
 
             // Trace intent for middleware
-            ctx.intent = graphResult.intent as any;
+            ctx.intent = graphResult.results?.['insights-router']?.output?.intent || 'unknown';
             await runMiddlewareStage('afterClassify', pipeline, ctx);
 
             // Finalize context
-            ctx.results = graphResult.results;
+            ctx.results = graphResult.results?.['insights-generate']?.output || {};
             await runMiddlewareStage('afterRun', pipeline, ctx);
 
-            logger.info(`[INSIGHTS] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
+            logger.info(`[INSIGHTS] MASTRA COMPLETED -> Intent: ${ctx.intent}`);
 
             return {
-                text: graphResult.finalResponse,
+                text: graphResult.results?.['insights-generate']?.output?.narrative || 'Insights generated.',
                 state: graphResult
             };
 

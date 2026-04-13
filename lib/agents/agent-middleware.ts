@@ -259,8 +259,16 @@ export const governanceGateMiddleware: AgentMiddleware = {
 // Pipeline Runner
 // =============================================================================
 
+import { langfuseGuardrailMiddleware } from './observability/langfuse-guardrail-middleware';
+
 export function createAgentPipeline(...middlewares: AgentMiddleware[]): AgentMiddleware[] {
-    return [reasoningTraceMiddleware, inputGuardrailMiddleware, governanceGateMiddleware, ...middlewares];
+    return [
+        reasoningTraceMiddleware,
+        inputGuardrailMiddleware,
+        governanceGateMiddleware,
+        langfuseGuardrailMiddleware,
+        ...middlewares
+    ];
 }
 
 export function createRunContext(agentId: string, agentName: string, request: string): AgentRunContext {

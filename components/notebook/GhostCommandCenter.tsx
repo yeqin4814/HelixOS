@@ -56,59 +56,55 @@ export function GhostCommandCenter({
   const [pinningId, setPinningId] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    const ids = new Set<string>()
-    activeFindings?.forEach(f => {
-       if (f.id) ids.add(String(f.id))
-       if (f.sourceId) ids.add(String(f.sourceId))
-       if (f.title) ids.add(f.title.toLowerCase().trim())
-    })
-    setPinnedIds(ids)
-  }, [activeFindings])
+   useEffect(() => {
+     const ids = new Set<string>()
+     activeFindings?.forEach(f => {
+        if (f.id) ids.add(String(f.id))
+        if (f.title) ids.add(f.title.toLowerCase().trim())
+     })
+     setPinnedIds(ids)
+   }, [activeFindings])
 
   const isPinned = (f: FindingCard) => {
     if (!f) return false;
     
-    // Check by ID and SourceID in our unified pinned set
+    // Check by ID in our unified pinned set
     if (f.id && pinnedIds.has(String(f.id))) return true;
-    if (f.sourceId && pinnedIds.has(String(f.sourceId))) return true;
     if (f.title && pinnedIds.has(f.title.toLowerCase().trim())) return true;
     
     return false
   }
 
-  const handlePin = async (f: FindingCard) => {
-    setPinningId(f.id)
-    
-    console.log("[SECOND-BRAIN] handlePin triggered for finding:", f.title);
-    
-    // Add to local set immediately for snappy UI responsiveness
-    setPinnedIds(prev => {
-        const next = new Set(prev)
-        next.add(String(f.id))
-        if (f.sourceId) next.add(String(f.sourceId))
-        if (f.title) next.add(f.title.toLowerCase().trim())
-        return next
-    })
+   const handlePin = async (f: FindingCard) => {
+     setPinningId(f.id)
+     
+     console.log("[SECOND-BRAIN] handlePin triggered for finding:", f.title);
+     
+     // Add to local set immediately for snappy UI responsiveness
+     setPinnedIds(prev => {
+         const next = new Set(prev)
+         next.add(String(f.id))
+         if (f.title) next.add(f.title.toLowerCase().trim())
+         return next
+     })
 
-    try {
-      console.log("[SECOND-BRAIN] calling onAddFinding...");
-      await onAddFinding(f);
-      console.log("[SECOND-BRAIN] onAddFinding completed successfully");
-    } catch (err) {
-      console.error("[SECOND-BRAIN] Pinning failed:", err)
-      // Rollback local state on failure
-      setPinnedIds(prev => {
-        const next = new Set(prev);
-        next.delete(String(f.id));
-        if (f.sourceId) next.delete(String(f.sourceId));
-        if (f.title) next.delete(f.title.toLowerCase().trim());
-        return next;
-      });
-    } finally {
-      setPinningId(null)
-    }
-  }
+     try {
+       console.log("[SECOND-BRAIN] calling onAddFinding...");
+       await onAddFinding(f);
+       console.log("[SECOND-BRAIN] onAddFinding completed successfully");
+     } catch (err) {
+       console.error("[SECOND-BRAIN] Pinning failed:", err)
+       // Rollback local state on failure
+       setPinnedIds(prev => {
+         const next = new Set(prev);
+         next.delete(String(f.id));
+         if (f.title) next.delete(f.title.toLowerCase().trim());
+         return next;
+       });
+     } finally {
+       setPinningId(null)
+     }
+   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

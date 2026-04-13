@@ -69,27 +69,25 @@ export function UnifiedIngestionHub({
   const [pinnedIds, setPinnedIds] = useState<Set<string>>(new Set())
   const [pinningId, setPinningId] = useState<string | null>(null)
 
-  // Sync pinned state from props whenever activeFindings change
-  useEffect(() => {
-    const ids = new Set<string>()
-    activeFindings?.forEach(f => {
-       if (f.id) ids.add(String(f.id))
-       if (f.sourceId) ids.add(String(f.sourceId))
-       if (f.title) ids.add(f.title.toLowerCase().trim())
-    })
-    setPinnedIds(ids)
-  }, [activeFindings])
+   // Sync pinned state from props whenever activeFindings change
+   useEffect(() => {
+     const ids = new Set<string>()
+     activeFindings?.forEach(f => {
+        if (f.id) ids.add(String(f.id))
+        if (f.title) ids.add(f.title.toLowerCase().trim())
+     })
+     setPinnedIds(ids)
+   }, [activeFindings])
 
-  const isPinned = (f: FindingCard) => {
-    if (!f) return false;
-    
-    // Check by ID and SourceID in our unified pinned set
-    if (f.id && pinnedIds.has(String(f.id))) return true;
-    if (f.sourceId && pinnedIds.has(String(f.sourceId))) return true;
-    if (f.title && pinnedIds.has(f.title.toLowerCase().trim())) return true;
-    
-    return false
-  }
+   const isPinned = (f: FindingCard) => {
+     if (!f) return false;
+     
+     // Check by ID in our unified pinned set
+     if (f.id && pinnedIds.has(String(f.id))) return true;
+     if (f.title && pinnedIds.has(f.title.toLowerCase().trim())) return true;
+     
+     return false
+   }
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -104,14 +102,13 @@ export function UnifiedIngestionHub({
     }
     console.log("[SECOND-BRAIN] handlePin (Hub) triggered for finding:", f.title);
     
-    // Add to local set immediately for snappy UI responsiveness
-    setPinnedIds(prev => {
-        const next = new Set(prev)
-        next.add(String(f.id))
-        if (f.sourceId) next.add(String(f.sourceId))
-        if (f.title) next.add(f.title.toLowerCase().trim())
-        return next
-    })
+     // Add to local set immediately for snappy UI responsiveness
+     setPinnedIds(prev => {
+         const next = new Set(prev)
+         next.add(String(f.id))
+         if (f.title) next.add(f.title.toLowerCase().trim())
+         return next
+     })
 
     try {
       console.log("[SECOND-BRAIN] calling onAddFinding (Hub)...");
@@ -119,14 +116,13 @@ export function UnifiedIngestionHub({
       console.log("[SECOND-BRAIN] onAddFinding (Hub) completed successfully");
     } catch (err) {
       console.error("[SECOND-BRAIN] Ingestion hub pinning failed:", err)
-      // Rollback local state
-      setPinnedIds(prev => {
-        const next = new Set(prev);
-        next.delete(String(f.id));
-        if (f.sourceId) next.delete(String(f.sourceId));
-        if (f.title) next.delete(f.title.toLowerCase().trim());
-        return next;
-      });
+       // Rollback local state
+       setPinnedIds(prev => {
+         const next = new Set(prev);
+         next.delete(String(f.id));
+         if (f.title) next.delete(f.title.toLowerCase().trim());
+         return next;
+       });
     } finally {
       setPinningId(null)
     }

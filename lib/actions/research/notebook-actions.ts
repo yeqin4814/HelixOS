@@ -138,47 +138,31 @@ export async function addDiscoveryResultToNotebook(
             return { success: false, error: 'Discovery result not found' };
         }
 
-        // Calculate checksum for deduplication
-        const checksum = crypto.createHash('sha256').update(result.title).digest('hex');
+        // Import the correct function to add to notebook
+        const { addFindingToNotebook } = await import('./native-notebook-actions');
+        
+        // Convert discovery result to FindingCard format
+        const finding: any = {
+            id: documentId,
+            title: result.title || `${source} Result ${documentId}`,
+            type: source === 'pubmed' ? 'publication' : 'trial',
+            source: source,
+            findings: result.abstract || result.summary || result.content || '',
+            authors: Array.isArray(result.authors) ? result.authors : (result.authors ? [result.authors] : []),
+            year: result.publicationYear || result.year || new Date().getFullYear(),
+            journal: result.journal || '',
+            url: result.url || '',
+            entities: result.entities || [],
+        };
 
-        // Check for existing segment in same notebook
-        const existing = await db.query(
-            `SELECT id FROM research_ingestion_segments 
-             WHERE notebookId = ? AND discoveryChecksum = ?`,
-            [notebookId, checksum]
-        );
-
-        if (existing && existing.length > 0) {
-            return { success: false, error: 'This result already exists in this notebook' };
+        // Use the native function which properly updates research_findings table
+        const nativeResult = await addFindingToNotebook(notebookId, finding);
+        
+        if (nativeResult.success) {
+            return { success: true, segmentId: nativeResult.data?.id };
+        } else {
+            return { success: false, error: nativeResult.error };
         }
-
-        // Create segment in database
-        const segmentId = crypto.randomUUID();
-        const now = new Date();
-
-        await db.execute(
-            `INSERT INTO research_ingestion_segments 
-             (id, notebookId, discoverySource, discoveryId, discoveryChecksum, content, metadata, createdAt, updatedAt)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            [
-                segmentId,
-                notebookId,
-                source,
-                documentId,
-                checksum,
-                JSON.stringify(result),
-                JSON.stringify({
-                    title: result.title,
-                    authors: result.authors || result.author,
-                    journal: result.journal,
-                    url: result.url,
-                }),
-                now.toISOString(),
-                now.toISOString(),
-            ]
-        );
-
-        return { success: true, segmentId };
     } catch (error: any) {
         logger.error('Failed to add discovery result to notebook:', error);
         return { success: false, error: error.message || 'Failed to save discovery result' };

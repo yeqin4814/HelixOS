@@ -41,26 +41,30 @@ export class TeamOrchestrator {
                 // Logic to trigger the interviewerAgent loop before the main graph
             }
 
-            const { runTeamGraph } = await import('./orchestration/team-graph');
-            const graphResult = (await runTeamGraph(directive)) as any;
-            
-            // ... (rest of the logic)
+            const { teamWorkflow } = await import('./mastra-pilot/orchestration/team-workflow');
+            const run = await teamWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { directive } });
 
-            // Trace intent for middleware
-            ctx.intent = 'unknown'; // Intent discovery is part of the graph results
+            const results = graphResult.results?.['execute-tasks']?.output?.results || {};
+            const plan = graphResult.results?.['decompose']?.output?.plan || [];
+            const summary = graphResult.results?.['synthesize-brief']?.output?.summary || '';
+            const metrics = graphResult.results?.['execute-tasks']?.output?.metrics || {};
+
+            // Trace intent for middleware (usually part of decomposition)
+            ctx.intent = 'complex-orchestration';
             await runMiddlewareStage('afterClassify', pipeline, ctx);
 
             // Finalize context
-            ctx.results = graphResult.results;
+            ctx.results = results;
             await runMiddlewareStage('afterRun', pipeline, ctx);
 
-            logger.info(`[TEAM] GRAPH COMPLETED -> Summary generated.`);
+            logger.info(`[TEAM] MASTRA WORKFLOW COMPLETED -> Summary generated.`);
 
             return {
-                plan: graphResult.plan,
-                results: graphResult.results,
-                summary: graphResult.summary,
-                metrics: graphResult.metrics
+                plan,
+                results,
+                summary,
+                metrics
             };
 
         } catch (error) {

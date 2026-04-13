@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react"
 import { toast } from "sonner"
 import { ResearchNotebook, GraphData } from "@/types/research"
-import { fetchNotebookGraph } from "@/lib/actions/research/native-notebook-actions"
+import { loadNotebookGraph } from "@/lib/actions/notebook-kg"
 import { discoverLatentRelationships } from "@/lib/actions/research/wiki-actions"
 
 interface UseNotebookViewProps {
@@ -23,9 +23,9 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
     if (nextMode === 'GRAPH' && activeNotebook) {
       setIsLoadingGraph(true)
       try {
-        const result = await fetchNotebookGraph(activeNotebook.id)
-        if (result.success && result.data) {
-          setGraphData(result.data as GraphData)
+        const result = await loadNotebookGraph()
+        if (result && result.nodes && result.links) {
+          setGraphData(result as GraphData)
         } else {
           toast.error("Failed to load map data")
         }
@@ -48,9 +48,9 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
         toast.success(`Discovered ${res.connections} hidden semantic links!`)
         // Refresh graph if in graph mode
         if (viewMode === 'GRAPH') {
-          const gRes = await fetchNotebookGraph(activeNotebook.id)
-          if (gRes.success && gRes.data) {
-            setGraphData(gRes.data as GraphData)
+          const gRes = await loadNotebookGraph()
+          if (gRes && gRes.nodes && gRes.links) {
+            setGraphData(gRes as GraphData)
           }
         }
       } else {

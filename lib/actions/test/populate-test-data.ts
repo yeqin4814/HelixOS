@@ -6,7 +6,7 @@
 
 import { 
   createNativeNotebook, 
-  addNoteToNotebook
+  createNativeNote
 } from "@/lib/actions/research/native-notebook-actions"
 
 export async function populateTestNotebookData() {
@@ -23,7 +23,9 @@ export async function populateTestNotebookData() {
     if (!notebookId1) throw new Error("Failed to create notebook")
     
     // Add sample notes to first notebook
-    await addNoteToNotebook(notebookId1, `# CRISPR Literature Review
+    await createNativeNote(notebookId1, {
+      title: "CRISPR Literature Review",
+      content: `# CRISPR Literature Review
 
 ## Key Papers Identified
 - Lin et al. (2023) on off-target mitigation
@@ -33,7 +35,9 @@ export async function populateTestNotebookData() {
 ## Research Gaps
 - Long-term immunogenicity data
 - Multiplex editing safety
-- In vivo validation in large animals`)
+- In vivo validation in large animals`,
+      sourceType: "manual"
+    })
     
     // Create second test notebook
     const nb2 = await createNativeNotebook(
@@ -47,7 +51,9 @@ export async function populateTestNotebookData() {
     if (!notebookId2) throw new Error("Failed to create second notebook")
     
     // Add sample notes to second notebook
-    await addNoteToNotebook(notebookId2, `# Biomarker Discovery Workflow
+    await createNativeNote(notebookId2, {
+      title: "Biomarker Discovery Workflow",
+      content: `# Biomarker Discovery Workflow
 
 ## Phase 1: Data Integration
 - Multi-omics harmonization
@@ -62,7 +68,9 @@ export async function populateTestNotebookData() {
 ## Phase 3: Clinical Validation
 - Independent test cohorts
 - ROC/AUC analysis
-- Cost-effectiveness assessment`)
+- Cost-effectiveness assessment`,
+      sourceType: "manual"
+    })
     
     return {
       success: true,

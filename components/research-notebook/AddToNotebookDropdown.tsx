@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { ChevronDown } from "lucide-react"
 import { toast } from "sonner"
+import { listNativeNotebooks } from "@/lib/actions/research/native-notebook-actions"
 
 interface AddToNotebookDropdownProps {
   documentId: string
@@ -30,11 +31,16 @@ export function AddToNotebookDropdown({
 
       setIsLoading(true)
       try {
-        // Fetch notebooks from API
-        const response = await fetch("/api/notebooks")
-        if (response.ok) {
-          const data = await response.json()
-          setNotebooks(data.notebooks || [])
+        // Fetch notebooks using server action
+        const result = await listNativeNotebooks()
+        if (result.success && result.data) {
+          const notebookOptions = result.data.map((nb) => ({
+            id: nb.id,
+            name: nb.name
+          }))
+          setNotebooks(notebookOptions)
+        } else {
+          toast.error(result.error || "Failed to load notebooks")
         }
       } catch (error) {
         console.error("Error loading notebooks:", error)

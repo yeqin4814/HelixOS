@@ -48,23 +48,23 @@ export function FindingReviewModal({
     }
   }, [isOpen])
 
-  const fetchFullContent = async () => {
-    if (!finding) return
-    setIsLoadingContent(true)
-    setHasScouted(true)
-    try {
-        const type = finding.type === 'publication' ? 'pubmed' : 'trial'
-        const res = await getNotebookSourceContent(finding.id, type)
-        if (res.success) {
-            setFullContent(res.content)
-            setIsFullArticle(res.isFullText || false)
-        }
-    } catch (err) {
-        console.error("Failed to fetch full article", err)
-    } finally {
-        setIsLoadingContent(false)
-    }
-  }
+   const fetchFullContent = async () => {
+     if (!finding) return
+     setIsLoadingContent(true)
+     setHasScouted(true)
+     try {
+         const type = finding.type === 'publication' ? 'pubmed' : 'trial'
+         const res = await getNotebookSourceContent(finding.id, type)
+         if (res.success) {
+             setFullContent(res.content)
+             setIsFullArticle((res as any).isFullText || false)
+         }
+     } catch (err) {
+         console.error("Failed to fetch full article", err)
+     } finally {
+         setIsLoadingContent(false)
+     }
+   }
 
   if (!finding) return null
 

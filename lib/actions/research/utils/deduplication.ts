@@ -1,5 +1,3 @@
-'use server'
-
 /**
  * Normalizes a title for comparison: lowercase, trim, and remove common stop words.
  */

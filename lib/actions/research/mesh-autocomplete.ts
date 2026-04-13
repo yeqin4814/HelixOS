@@ -1,5 +1,3 @@
-'use server'
-
 import { MeshTerm } from '@/types/research'
 
 // In-memory cache with TTL

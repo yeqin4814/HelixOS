@@ -16,16 +16,26 @@ export const qualityPlatformOrchestrator = {
     version: '2.0.0-GRAPH',
     getSubAgents: () => [watchmanOrchestrator, auditorOrchestrator, investigatorOrchestrator, diagnosticianAgent, governorAgent],
     generateText: async (message: string, threadId: string = "default-quality") => {
-        logger.info(`[Quality Orchestrator] INVOKING GRAPH -> Thread: ${threadId}`);
-        const { runQualityGraph } = await import('../orchestration/quality-graph');
-        const state = await runQualityGraph(message, threadId);
+        logger.info(`[Quality Orchestrator] INVOKING MASTRA -> Thread: ${threadId}`);
+        const { qualityWorkflow } = await import('../mastra-pilot/orchestration/quality-workflow');
+        const run = await qualityWorkflow.createRun();
+        const state: any = await run.start({ inputData: { query: message } });
+        
+        // Map Mastra results back to expected Helix response
+        const assessment = state.results?.['quality-synthesis']?.output;
+        
         return {
-            text: state.finalResponse,
-            state: state // Providing full state for telemetry/dashboard
+            text: assessment?.recommendation || 'Quality assessment complete.',
+            state: { 
+                ...state, 
+                finalResponse: assessment?.recommendation,
+                assessment 
+            }
         };
     },
     execute: async (request: string, threadId: string = "default-quality") => {
-        const { runQualityGraph } = await import('../orchestration/quality-graph');
-        return await runQualityGraph(request, threadId);
+        const { qualityWorkflow } = await import('../mastra-pilot/orchestration/quality-workflow');
+        const run = await qualityWorkflow.createRun();
+        return await run.start({ inputData: { query: request } });
     }
 };

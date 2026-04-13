@@ -48,9 +48,11 @@ function ResearchNotebookContent() {
       const summaries = research.activeNotebook.wikiSections?.map(s => s.title) || []
       const brief = await omegaIdeate(summaries)
       
-      await research.addNoteToNotebook(research.activeNotebookId, {
+      const { createNativeNote } = await import("@/lib/actions/research/native-notebook-actions")
+      await createNativeNote(research.activeNotebookId, {
         title: "Strategic Brief: " + new Date().toLocaleDateString(),
-        content: brief
+        content: brief,
+        sourceType: "manual"
       })
       
       toast.success("Strategic Ideation Ingested")
@@ -71,7 +73,9 @@ function ResearchNotebookContent() {
         onSelectNotebook={research.setActiveNotebookId}
         onNewNotebook={() => workbench.setIsNewNotebookDialogOpen(true)}
         onSearch={async (query: string) => {
-          await research.handleSearch(query)
+          await research.handleSearch(query, (loading) => {
+            workbench.setIsThinking(loading)
+          })
         }}
         onSynthesize={onSynthesize}
         onIdeate={onIdeate}
@@ -79,28 +83,33 @@ function ResearchNotebookContent() {
            if (!research.activeNotebookId) return
            const lines = content.split('\n')
            const title = lines[0].replace(/^#\s+/, '') || 'New Note'
-           await research.addNoteToNotebook(research.activeNotebookId, { title, content })
+           const { createNativeNote } = await import("@/lib/actions/research/native-notebook-actions")
+           await createNativeNote(research.activeNotebookId, { title, content, sourceType: "manual" })
+           await research.loadNotebooks()
         }}
-        onUpdateSection={async (section) => {
-           await research.updateWikiSection(section)
-        }}
-         onDeleteSection={async (id) => {
-            if (Array.isArray(id)) {
-              for (const sectionId of id) {
-                await research.deleteWikiSection(sectionId)
-              }
-            } else {
-              await research.deleteWikiSection(id)
-            }
+         onUpdateSection={async (section) => {
+            if (!research.activeNotebookId) return
+            await research.updateWikiSection(research.activeNotebookId, section)
          }}
-        onRemoveSource={async (id, type) => {
-           if (type === 'finding') await research.removeFinding(id)
-           else await research.removeNote(id)
-        }}
-        isThinking={workbench.isThinking}
-        isSearching={research.isLoading}
-        searchResults={research.results}
-        graphData={{ nodes: graph.nodes, links: graph.edges }}
+          onDeleteSection={async (id) => {
+             if (!research.activeNotebookId) return
+             if (Array.isArray(id)) {
+               for (const sectionId of id) {
+                 await research.deleteWikiSection(research.activeNotebookId, sectionId)
+               }
+             } else {
+               await research.deleteWikiSection(research.activeNotebookId, id)
+             }
+          }}
+         onRemoveSource={async (id, type) => {
+            if (!research.activeNotebookId) return
+            if (type === 'finding') await research.removeFinding(research.activeNotebookId, id)
+            else await research.removeNote(research.activeNotebookId, id)
+         }}
+         isThinking={workbench.isThinking}
+         isSearching={research.isLoading}
+         searchResults={research.results}
+         graphData={{ nodes: [], links: graph.edges || [] }}
       />
 
       <ModalsContainer

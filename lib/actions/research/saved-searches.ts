@@ -120,7 +120,7 @@ export async function applySavedSearch(id: string): Promise<TrialFilters> {
       throw new Error('Saved search not found')
     }
 
-    return JSON.parse(results[0].filters)
+    return JSON.parse(results[0].filters as string)
   } catch (error) {
     console.error('Error applying saved search:', error)
     throw error

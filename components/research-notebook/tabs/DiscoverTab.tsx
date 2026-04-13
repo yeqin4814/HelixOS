@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useCallback } from "react"
+import { useRouter } from "next/navigation"
 import { UnifiedIngestionHub } from "../UnifiedIngestionHub"
 import { SourceSpecificDiscoveryGrid } from "../SourceSpecificDiscoveryGrid"
 import { orchestrateDiscoverySearch, parseIntentWithAgent } from "@/lib/actions/research/discover-agent-actions"
@@ -22,6 +23,7 @@ interface DiscoverTabProps {
 }
 
 export function DiscoverTab({ notebookId }: DiscoverTabProps) {
+  const router = useRouter()
   const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -55,21 +57,33 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
   }, [])
 
   const handleAddToNotebook = useCallback(
-    async (documentId: string, source: 'pubmed' | 'clinical-trials' | 'cochrane', targetNotebookId: string) => {
+    (documentId: string, source: string, targetNotebookId?: string) => {
+      console.log('[DISCOVER_TAB] Add to notebook clicked', { documentId, source, targetNotebookId })
       if (!targetNotebookId) {
+        console.log('[DISCOVER_TAB] No notebook selected')
         sonnerToast.error('Please select a notebook first')
         return
       }
 
-      try {
-        await addDiscoveryResultToNotebook(documentId, source, targetNotebookId)
-        sonnerToast.success(`Added to notebook`)
-      } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Failed to add to notebook'
-        sonnerToast.error(errorMessage)
-      }
+      // Fire and forget - handle async operation without blocking
+      addDiscoveryResultToNotebook(documentId, source as 'pubmed' | 'clinical-trials' | 'cochrane', targetNotebookId)
+        .then((result) => {
+          console.log('[DISCOVER_TAB] Add result:', result)
+          if (result.success) {
+            sonnerToast.success(`Added to notebook`)
+            // Refresh the page to show the newly added item
+            router.refresh()
+          } else {
+            sonnerToast.error(result.error || 'Failed to add to notebook')
+          }
+        })
+        .catch((err) => {
+          console.error('[DISCOVER_TAB] Add error:', err)
+          const errorMessage = err instanceof Error ? err.message : 'Failed to add to notebook'
+          sonnerToast.error(errorMessage)
+        })
     },
-    []
+    [router]
   )
 
   const handleRetry = useCallback(() => {

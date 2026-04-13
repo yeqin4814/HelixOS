@@ -43,26 +43,32 @@ Your goal is to provide optionality in study design.
 // Dynamic import handled inside generateText
 
 /**
- * Enhanced Sub-Agent: The Evidence Librarian (LangGraph.js Powered)
+ * Enhanced Sub-Agent: The Evidence Librarian (Mastra Powered)
  */
 export const evidenceLibrarian = {
     name: 'The Evidence Librarian',
-    purpose: 'Biomedical literature and clinical trial discovery via LangGraph.js stateful reasoning.',
+    purpose: 'Biomedical literature and clinical trial discovery via Mastra production workflows.',
     instructions: `You are The Evidence Librarian. 
 Your role is to discover and synthesize medical evidence using iterative multi-hop searches across PubMed and ClinicalTrials.gov.`,
     generateText: async (request: string, options?: { threadId?: string }) => {
         const threadId = options?.threadId || `lib-${Date.now().toString(36)}`;
-        logger.info(`[Librarian Graph Integration] Running task: ${request.substring(0, 50)}... (Thread: ${threadId})`);
+        logger.info(`[Librarian Mastra Integration] Running task: ${request.substring(0, 50)}... (Thread: ${threadId})`);
         
-        const { runLibrarianGraph } = await import('./discovery/librarian-graph');
-        const result = await runLibrarianGraph(request, threadId);
+        const { librarianWorkflow } = await import('./mastra-pilot/librarian-workflow');
+        const run = await librarianWorkflow.createRun();
+        const result: any = await run.start({ inputData: { query: request } });
         
+        const synthesis = result.results?.['synthesizer']?.output?.synthesis || 'No synthesis generated.';
+        const literatureCount = result.results?.['pubmed-search']?.output?.results?.length || 0;
+        const trialsCount = result.results?.['trials-search']?.output?.results?.length || 0;
+
         return {
-            text: result.text,
+            text: synthesis,
             state: { 
-                ...result.state, 
-                engine: ' LangGraph.js ', 
-                persistence: ' MemorySaver ',
+                literatureCount,
+                trialsCount,
+                engine: ' Mastra Workflow ', 
+                persistence: ' Turso/LibSQL ',
                 threadId 
             }
         };

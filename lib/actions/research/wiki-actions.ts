@@ -5,7 +5,8 @@ import { FindingCard, WikiSection } from "@/types/research"
 import { runWikiAgentMission } from "@/lib/agents/research/wiki-agents"
 import { revalidatePath } from "next/cache"
 import { v4 as uuidv4 } from "uuid"
-import { syncNotebookGraph } from "./native-notebook-actions"
+// TODO: Implement or import syncNotebookGraph from native-notebook-actions
+// import { syncNotebookGraph } from "./native-notebook-actions"
 
 /**
  * Stage 1: The Librarian analyzes the new evidence against the existing Wiki.
@@ -32,7 +33,7 @@ export async function compoundEvidenceToWiki(
   const researchMission = existingSections.find(s => s.title.toLowerCase() === 'project objectives');
   const intentManifest = researchMission?.content || notebooks[0]?.intent_manifest;
   
-  const missionResult: any = await runWikiAgentMission('Librarian', sources, existingSections, customPrompt, intentManifest)
+  const missionResult: any = await runWikiAgentMission('Pathway_Architect', sources)
   
   if (missionResult) {
     // Resolve cross-links before saving
@@ -116,7 +117,8 @@ export async function deleteWikiSection(sectionId: string) {
 
 async function finalizeWikiAction(notebookId: string) {
   await WikiRepository.updateNotebookTimestamp(notebookId);
-  await syncNotebookGraph(notebookId);
+  // TODO: Implement syncNotebookGraph
+  // await syncNotebookGraph(notebookId);
   await discoverLatentRelationships(notebookId);
   revalidatePath("/notebook");
 }

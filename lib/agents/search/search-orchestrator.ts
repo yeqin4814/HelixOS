@@ -23,21 +23,22 @@ export const searchPlatformOrchestrator: any = {
             const ctx = createRunContext('search-agent', 'SEARCH', message);
             await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-            const { runSearchGraph } = await import('../orchestration/search-graph');
-            const graphResult = (await runSearchGraph(message)) as any;
+            const { searchWorkflow } = await import('../mastra-pilot/orchestration/search-workflow');
+            const run = await searchWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { query: message } });
 
             // Trace intent for middleware
-            ctx.intent = graphResult.intent === 'discovery' ? 'discovery' : (graphResult.intent === 'recommendation' ? 'recommendation' : 'unknown');
+            ctx.intent = graphResult.results?.['search-router']?.output?.intent || 'unknown';
             await runMiddlewareStage('afterClassify', pipeline, ctx);
 
             // Finalize context
-            ctx.results = graphResult.results;
+            ctx.results = graphResult.results?.['search-dispatch']?.output?.results || {};
             await runMiddlewareStage('afterRun', pipeline, ctx);
 
-            logger.info(`[SEARCH] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
+            logger.info(`[SEARCH] MASTRA COMPLETED -> Intent: ${ctx.intent}`);
 
             return {
-                text: graphResult.finalResponse,
+                text: graphResult.results?.['search-synthesis']?.output?.brief || 'Search complete.',
                 state: graphResult
             };
 

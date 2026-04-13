@@ -64,6 +64,37 @@ export interface WikiSection {
   sourceIds: string[]
   agentId?: string
   updatedAt: Date
+  sectionType?: 'SUMMARY' | 'PROFILE' | 'SOP' | 'INSIGHT'
+  confidenceScore?: number
+  uncertaintyNotes?: string
+  metadata?: {
+    confidence: number
+    lastUpdated: string
+    sourcesCount: number
+  }
+  linkedSectionIds?: string[]
+}
+
+export interface GraphNode {
+  id: string
+  type: 'FINDING' | 'SECTION'
+  label: string
+  val?: number
+  color?: string
+}
+
+export interface GraphEdge {
+  id: string
+  source: string
+  target: string
+  type: 'CONTAINS' | 'REFERENCES' | 'SIMILAR' | 'EVIDENCE_FOR' | 'SEMANTIC_LATENT'
+  weight?: number
+  metadata?: any
+}
+
+export interface GraphData {
+  nodes: GraphNode[]
+  links: GraphEdge[]
 }
 
 export type NativeNoteSourceType = 'upload' | 'url' | 'manual'

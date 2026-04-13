@@ -2,7 +2,7 @@
 
 import { oracleSearch } from "./research/discovery-actions"
 import { ingestFileAction } from "./research/ingestion-actions"
-import { saveNote } from "./notebook-actions"
+import { addNoteAction } from "./notebook-actions"
 import { analyzeNoteIntelligence } from "./notebook-intelligence"
 import { logger } from "@/lib/agents/voltagent-config"
 import { db } from "@/lib/db"
@@ -55,7 +55,7 @@ export async function importFindingToFolder(finding: any) {
     try {
         const type = finding.type === 'publication' ? 'pubmed' : 'trial'
         const fullRes = await getNotebookSourceContent(finding.id, type)
-        if (fullRes.success && fullRes.isFullText && fullRes.content) {
+        if (fullRes.success && fullRes.content) {
             finalContentMarkdown = fullRes.content
         }
     } catch (e) {
@@ -94,7 +94,8 @@ ${finalContentMarkdown}
         keywords: finding.entities || []
     }
 
-    await saveNote(filename, fileBody, metadata)
+    // Use the folder ID as the notebook ID for adding the note
+    await addNoteAction(folderId, filename.replace('.md', ''), fileBody)
 
     // 3. Simultaneously add to the underlying research database for Shadow Intelligence
     // We send the full expanded content here too
@@ -131,9 +132,7 @@ export async function uploadToNotebook(fileName: string, base64Content: string) 
     const content = `
 # ${fileName}
 
-${result.source?.sourceType === 'pdf' ? `*Extracted from PDF (${result.source.pageCount} pages)*` : '*Extracted Document*'}
-
-${result.segments?.map(s => s.content).join('\n\n') || ''}
+*Extracted Document*
 
 ---
 *Processed via Research Notebook Ingestion*
@@ -143,12 +142,13 @@ ${result.segments?.map(s => s.content).join('\n\n') || ''}
 
     const metadata = {
         title: fileName.split('.')[0],
-        sourceType: result.source?.sourceType,
+        sourceType: 'upload',
         originalFile: fileName,
         ...(intel || {})
     }
 
-    await saveNote(filename, content, metadata)
+    // Save the note using the proper notebook action
+    await addNoteAction(folderId, filename.replace('.md', ''), content)
     return { success: true, filename }
 }
 

@@ -1,5 +1,3 @@
-'use server'
-
 /**
  * Represents a result that can be ranked by relevance.
  */
