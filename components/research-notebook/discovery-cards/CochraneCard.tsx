@@ -3,12 +3,14 @@
 import React, { useState } from "react"
 import { CochraneResult } from "@/types/research"
 import { AddToNotebookDropdown } from "../AddToNotebookDropdown"
+import { CochraneEvidenceSummary } from "./CochraneEvidenceSummary"
 import { cn } from "@/lib/utils"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
 
 interface CochraneCardProps {
   result: CochraneResult
   onAddToNotebook: (documentId: string, notebook?: string) => void
+  onExportSummary?: (result: CochraneResult, format: 'markdown' | 'plaintext' | 'pdf') => void | Promise<void>
 }
 
 const STUDY_TYPE_COLORS: Record<string, string> = {
@@ -18,8 +20,9 @@ const STUDY_TYPE_COLORS: Record<string, string> = {
   "Plain Language Summary": "bg-cyan-50 text-cyan-700",
 }
 
-export function CochraneCard({ result, onAddToNotebook }: CochraneCardProps) {
+export function CochraneCard({ result, onAddToNotebook, onExportSummary }: CochraneCardProps) {
   const [showDropdown, setShowDropdown] = useState(false)
+  const [showEvidenceSummary, setShowEvidenceSummary] = useState(false)
 
   // Truncate abstract to 200 characters
   const truncatedAbstract = result.abstract.length > 200 
@@ -37,6 +40,12 @@ export function CochraneCard({ result, onAddToNotebook }: CochraneCardProps) {
   const handleDropdownAdd = (notebookId: string) => {
     onAddToNotebook(result.cochID, notebookId)
     setShowDropdown(false)
+  }
+
+  const handleExportSummary = async (resultToExport: CochraneResult, format: 'markdown' | 'plaintext' | 'pdf') => {
+    if (onExportSummary) {
+      await onExportSummary(resultToExport, format)
+    }
   }
 
   return (
@@ -98,8 +107,37 @@ export function CochraneCard({ result, onAddToNotebook }: CochraneCardProps) {
         )}
       </p>
 
+      {/* Evidence Summary Section */}
+      {result.evidenceSummary && (
+        <div className="mb-4">
+          <button
+            onClick={() => setShowEvidenceSummary(!showEvidenceSummary)}
+            className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 mb-2"
+          >
+            {showEvidenceSummary ? (
+              <>
+                <ChevronUp className="w-4 h-4" />
+                Hide Evidence Summary
+              </>
+            ) : (
+              <>
+                <ChevronDown className="w-4 h-4" />
+                View Evidence Summary
+              </>
+            )}
+          </button>
+          
+          {showEvidenceSummary && (
+            <CochraneEvidenceSummary
+              result={result}
+              onExport={handleExportSummary}
+            />
+          )}
+        </div>
+      )}
+
       {/* Actions */}
-      <div className="flex gap-2">
+      <div className="flex gap-2 flex-wrap">
         {showDropdown ? (
           <AddToNotebookDropdown
             documentId={result.cochID}
@@ -129,3 +167,4 @@ export function CochraneCard({ result, onAddToNotebook }: CochraneCardProps) {
     </div>
   )
 }
+

@@ -124,6 +124,22 @@ export interface ClinicalTrialResult {
   locations: string[]
 }
 
+export interface EvidenceSummary {
+  gradeRating?: 'High' | 'Moderate' | 'Low' | 'Very Low'
+  mainFindings: string[]
+  numStudies: number
+  numParticipants?: number
+  riskOfBias?: 'Low' | 'Moderate' | 'High' | 'Unclear'
+  conclusion: string
+  limitations?: string[]
+}
+
+export interface ExportMetadata {
+  exportedAt: Date
+  exportFormat: 'markdown' | 'plaintext' | 'pdf'
+  originalSource: 'pubmed' | 'clinical-trials' | 'cochrane'
+}
+
 export interface CochraneResult {
   cochID: string
   title: string
@@ -134,6 +150,7 @@ export interface CochraneResult {
   studyType: string // "Systematic Review" | "Rapid Review" | "Protocol" | "Plain Language Summary"
   outcomes: string[]
   url: string
+  evidenceSummary?: EvidenceSummary
 }
 
 export interface DiscoverySearchResults {
