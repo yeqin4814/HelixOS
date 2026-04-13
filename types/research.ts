@@ -15,6 +15,7 @@ export interface ResearchAnalytics {
 
 export interface FindingCard {
   id: string
+  sourceId?: string
   type: 'publication' | 'clinical_trial' | 'patent' | 'grant' | 'dataset'
   title: string
   authors?: string
@@ -37,6 +38,8 @@ export interface ResearchNotebook {
   findings: FindingCard[]
   nativeNotes?: NativeResearchNote[]
   wikiSections?: WikiSection[]
+  intentManifest?: string
+  graphData?: GraphData
   createdAt: Date
 }
 
@@ -46,7 +49,38 @@ export interface WikiSection {
   content: string
   sourceIds: string[]
   agentId?: string
+  sectionType?: 'SUMMARY' | 'PROFILE' | 'SOP' | 'INSIGHT'
+  confidenceScore?: number
+  uncertaintyNotes?: string
+  metadata?: {
+    confidence: number
+    lastUpdated: string
+    sourcesCount: number
+  }
   updatedAt: Date
+  linkedSectionIds?: string[]
+}
+
+export interface GraphEdge {
+    id: string;
+    source: string; // source node ID
+    target: string; // target node ID
+    type: 'CONTAINS' | 'REFERENCES' | 'SIMILAR' | 'EVIDENCE_FOR' | 'SEMANTIC_LATENT';
+    weight?: number;
+    metadata?: any;
+}
+
+export interface GraphNode {
+    id: string;
+    type: 'FINDING' | 'SECTION';
+    label: string;
+    val?: number; // size for visualization
+    color?: string;
+}
+
+export interface GraphData {
+    nodes: GraphNode[];
+    links: GraphEdge[];
 }
 
 export type NativeNoteSourceType = 'upload' | 'url' | 'manual'
@@ -79,4 +113,12 @@ export interface SynthesisInsight {
   insight: string
   relevance?: number
   evidenceIds?: string[]
+}
+
+export interface SearchParams {
+  searchTerms: string[]
+  evidenceLevel: string // "RCT" | "meta-analysis" | "observational" | "any"
+  population: string    // "adults" | "children" | "elderly" | "any"
+  timeHorizon: string   // "last 5 years" | "last 1 year" | "any"
+  studyDesign: string   // "randomized controlled trial" | "observational" | "any"
 }
