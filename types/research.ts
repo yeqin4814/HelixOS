@@ -134,6 +134,7 @@ export interface DiscoverySearchResults {
   cochrane: CochraneResult[]
   totalResults: number
   searchTime: number // milliseconds
+  failedSources?: string[] // List of sources that failed (e.g., ['pubmed', 'clinical-trials'])
 }
 
 export interface Notebook {

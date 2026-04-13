@@ -4,6 +4,26 @@ import { SearchParams, DiscoverySearchResults } from '@/types/research'
 import { searchPubMed } from './sources/pubmed-search'
 import { searchClinicalTrials } from './sources/clinical-trials-search'
 import { searchCochrane } from './sources/cochrane-search'
+import { validateSearchQuery } from './validation'
+import { DiscoveryError, handleApiError } from './error-handler'
+
+// Timeout for API calls (30 seconds)
+const API_TIMEOUT_MS = 30000
+
+/**
+ * Wraps a promise with a timeout
+ */
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) =>
+      setTimeout(
+        () => reject(new Error(`${label} timed out after ${ms}ms`)),
+        ms
+      )
+    ),
+  ])
+}
 
 /**
  * Parses natural language queries into structured SearchParams using Ollama's gemma4:31b model.
@@ -26,8 +46,12 @@ import { searchCochrane } from './sources/cochrane-search'
  */
 export async function parseIntentWithAgent(query: string): Promise<SearchParams> {
   try {
-    // Call Ollama endpoint with gemma4:31b model
-    const response = await callOllamaForParsing(query)
+    // Call Ollama endpoint with gemma4:31b model with timeout protection
+    const response = await withTimeout(
+      callOllamaForParsing(query),
+      API_TIMEOUT_MS,
+      'Ollama parsing'
+    )
     
     // Parse the response into SearchParams
     const searchParams = parseOllamaResponse(response)
@@ -35,6 +59,7 @@ export async function parseIntentWithAgent(query: string): Promise<SearchParams>
     return searchParams
   } catch (error) {
     // Fallback to simple keyword extraction on error
+    console.warn('Ollama parsing failed, using keyword extraction fallback:', error)
     return fallbackKeywordExtraction(query)
   }
 }
@@ -57,40 +82,44 @@ You must respond ONLY with valid JSON (no markdown, no explanation). The JSON mu
 Extract the most relevant values from the user query. If a field is not mentioned, use "any".
 Search terms should be 1-3 key medical/research concepts from the query.`
 
-  const response = await fetch('https://ollama.clinivisa.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: 'gemma4:31b',
-      messages: [
-        {
-          role: 'system',
-          content: systemPrompt
-        },
-        {
-          role: 'user',
-          content: query
-        }
-      ],
-      temperature: 0.3,
-      max_tokens: 500,
-      stream: false
+  try {
+    const response = await fetch('https://ollama.clinivisa.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'gemma4:31b',
+        messages: [
+          {
+            role: 'system',
+            content: systemPrompt
+          },
+          {
+            role: 'user',
+            content: query
+          }
+        ],
+        temperature: 0.3,
+        max_tokens: 500,
+        stream: false
+      })
     })
-  })
 
-  if (!response.ok) {
-    throw new Error(`Ollama API error: ${response.statusText}`)
+    if (!response.ok) {
+      throw new Error(`Ollama API error: ${response.statusText}`)
+    }
+
+    const data = await response.json() as any
+    
+    if (!data.choices || !data.choices[0]) {
+      throw new Error('Invalid Ollama response structure')
+    }
+
+    return data.choices[0].message.content
+  } catch (error) {
+    throw handleApiError(error, 'ollama', 'parsing')
   }
-
-  const data = await response.json() as any
-  
-  if (!data.choices || !data.choices[0]) {
-    throw new Error('Invalid Ollama response structure')
-  }
-
-  return data.choices[0].message.content
 }
 
 /**
@@ -164,6 +193,7 @@ function fallbackKeywordExtraction(query: string): SearchParams {
 /**
  * Orchestrates a discovery search across all three sources (PubMed, ClinicalTrials, Cochrane).
  * This function serves as the unified entry point for the conversational search interface.
+ * Handles partial failures gracefully - if one source fails, others still complete.
  * 
  * @param query - Natural language search query from the user
  * @returns Promise<DiscoverySearchResults> - Combined results from all three sources
@@ -175,30 +205,65 @@ function fallbackKeywordExtraction(query: string): SearchParams {
 export async function orchestrateDiscoverySearch(
   query: string
 ): Promise<DiscoverySearchResults> {
+  // Validate input
+  const validation = validateSearchQuery(query)
+  if (!validation.valid) {
+    throw new Error(validation.error || 'Invalid search query')
+  }
+
   try {
     // 1. Parse query intent to extract structured search parameters
     const params = await parseIntentWithAgent(query)
     
-    // 2. Run all searches in parallel for efficiency
+    // 2. Run all searches in parallel with timeout protection and error handling
     const startTime = Date.now()
-    const [pubmed, clinicalTrials, cochrane] = await Promise.all([
-      searchPubMed(params),
-      searchClinicalTrials(params),
-      searchCochrane(params),
+    
+    // Use Promise.allSettled to handle partial failures
+    const results = await Promise.allSettled([
+      withTimeout(searchPubMed(params), API_TIMEOUT_MS, 'PubMed search'),
+      withTimeout(searchClinicalTrials(params), API_TIMEOUT_MS, 'ClinicalTrials search'),
+      withTimeout(searchCochrane(params), API_TIMEOUT_MS, 'Cochrane search'),
     ])
+    
     const searchTime = Date.now() - startTime
     
-    // 3. Return combined results with source labels
+    // 3. Extract results and track failed sources
+    const pubmed = results[0].status === 'fulfilled' ? results[0].value : []
+    const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value : []
+    const cochrane = results[2].status === 'fulfilled' ? results[2].value : []
+    
+    const failedSources: string[] = []
+    if (results[0].status === 'rejected') {
+      failedSources.push('pubmed')
+      console.error('PubMed search failed:', results[0].reason)
+    }
+    if (results[1].status === 'rejected') {
+      failedSources.push('clinical-trials')
+      console.error('ClinicalTrials search failed:', results[1].reason)
+    }
+    if (results[2].status === 'rejected') {
+      failedSources.push('cochrane')
+      console.error('Cochrane search failed:', results[2].reason)
+    }
+    
+    // 4. Check if all sources failed
+    if (failedSources.length === 3) {
+      throw new Error('All search sources failed. Please try again.')
+    }
+    
+    // 5. Return combined results with failure information
     return {
       pubmed,
       clinicalTrials,
       cochrane,
       totalResults: pubmed.length + clinicalTrials.length + cochrane.length,
       searchTime,
+      failedSources: failedSources.length > 0 ? failedSources : undefined,
     }
   } catch (error) {
-    // Log error for debugging but propagate to caller for handling
-    console.error('Discovery search error:', error)
-    throw error
+    // Log error for debugging
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+    console.error('Discovery search error:', errorMessage)
+    throw new Error(errorMessage)
   }
 }
