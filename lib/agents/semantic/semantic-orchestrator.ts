@@ -20,21 +20,22 @@ export const semanticPlatformOrchestrator: any = {
             const ctx = createRunContext('semantic-agent', 'SEMANTIC', message);
             await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-            const { runSemanticGraph } = await import('../orchestration/semantic-graph');
-            const graphResult = (await runSemanticGraph(message)) as any;
+            const { semanticWorkflow } = await import('../mastra-pilot/orchestration/semantic-workflow');
+            const run = await semanticWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { query: message } });
 
             // Trace intent for middleware
             ctx.intent = 'modeling'; // Core semantic modeling
             await runMiddlewareStage('afterClassify', pipeline, ctx);
 
             // Finalize context
-            ctx.results = graphResult.results;
+            ctx.results = graphResult.results?.['semantic-executor']?.output?.results || {};
             await runMiddlewareStage('afterRun', pipeline, ctx);
 
-            logger.info(`[SEMANTIC] GRAPH COMPLETED -> Plan: ${JSON.stringify(graphResult.plan)}`);
+            logger.info(`[SEMANTIC] MASTRA COMPLETED -> Plan: ${JSON.stringify(graphResult.results?.['semantic-planner']?.output)}`);
 
             return {
-                text: graphResult.finalResponse,
+                text: graphResult.results?.['semantic-synthesis']?.output?.summary || 'Semantic synthesis completed.',
                 state: graphResult
             };
 

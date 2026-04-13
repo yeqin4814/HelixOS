@@ -19,21 +19,22 @@ export const registryPlatformOrchestrator: any = {
             const ctx = createRunContext('registry-agent', 'REGISTRY', message);
             await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-            const { runRegistryGraph } = await import('../orchestration/registry-graph');
-            const graphResult = (await runRegistryGraph(message)) as any;
+            const { registryWorkflow } = await import('../mastra-pilot/orchestration/registry-workflow');
+            const run = await registryWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { query: message } });
 
             // Trace intent for middleware
-            ctx.intent = graphResult.intent as any;
+            ctx.intent = graphResult.results?.['registry-router']?.output?.intent || 'unknown';
             await runMiddlewareStage('afterClassify', pipeline, ctx);
 
             // Finalize context
-            ctx.results = graphResult.benchmarks;
+            ctx.results = graphResult.results?.['registry-execute']?.output?.results || {};
             await runMiddlewareStage('afterRun', pipeline, ctx);
 
-            logger.info(`[REGISTRY] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
+            logger.info(`[REGISTRY] MASTRA COMPLETED -> Intent: ${ctx.intent}`);
 
             return {
-                text: graphResult.finalResponse,
+                text: graphResult.results?.['registry-synthesis']?.output?.brief || 'Registry search completed.',
                 state: graphResult
             };
 

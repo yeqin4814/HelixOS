@@ -18,20 +18,19 @@ export class JarvisOrchestrator extends AbstractOrchestrator<JarvisResponse> {
    * Implementation of the JARVIS graph execution loop.
    */
   protected async performWork(ctx: AgentRunContext, threadId: string): Promise<JarvisResponse> {
-    const { runJarvisGraph } = await import('./orchestration/jarvis-graph');
-    
-    // Execute the Multi-Agent Graph
-    const graphResult = (await runJarvisGraph(ctx.request, threadId)) as any;
+    const { jarvisWorkflow } = await import('./mastra-pilot/orchestration/jarvis-workflow');
+    const run = await jarvisWorkflow.createRun();
+    const graphResult: any = await run.start({ inputData: { query: ctx.request } });
 
-    // Enrich context with intermediate graph results (Finding F3)
-    ctx.intent = graphResult.intent;
+    // Enrich context with intermediate results
+    ctx.intent = graphResult.results?.['jarvis-router']?.output?.intent || 'unknown';
     
     // Lifecycle Hook: afterClassify (Internal Trace)
     await runMiddlewareStage('afterClassify', this.pipeline, ctx);
     
-    ctx.results = graphResult.agentResponses;
+    ctx.results = graphResult.results?.['jarvis-dispatch']?.output?.responses || {};
 
-    return graphResult.finalResponse!;
+    return graphResult.results?.['jarvis-synthesis']?.output as JarvisResponse;
   }
 
   /**

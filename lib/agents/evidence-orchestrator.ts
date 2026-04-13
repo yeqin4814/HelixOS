@@ -60,17 +60,16 @@ export class EvidenceOrchestrator extends AbstractOrchestrator<any> {
         };
     }
 
-    const { runEvidenceGraph } = await import('./orchestration/evidence-graph');
-    
-    // Execute the Multi-Agent Evidence Graph
-    const graphResult = (await runEvidenceGraph(ctx.request, threadId)) as any;
+    const { evidenceWorkflow } = await import('../mastra-pilot/orchestration/evidence-workflow');
+    const run = await evidenceWorkflow.createRun();
+    const graphResult: any = await run.start({ inputData: { query: ctx.request } });
 
     // Update context for middleware/telemetry
-    ctx.intent = graphResult.intent as any;
-    ctx.results = graphResult.results;
+    ctx.intent = graphResult.results?.['evidence-classifier']?.output?.intent || 'unknown';
+    ctx.results = graphResult.results?.['evidence-dispatch']?.output?.results || {};
 
     return {
-        text: graphResult.finalResponse,
+        text: graphResult.results?.['evidence-synthesis']?.output?.response || "Procurement completed.",
         state: graphResult,
         traces: ctx.traces,
         governance: ctx.governance,

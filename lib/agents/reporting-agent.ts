@@ -39,20 +39,27 @@ export async function generateCSRDraft(
         const ctx = createRunContext('reporting-agent', 'REPORTING', `CSR Generation for ${studyId}`);
         await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-        const { runReportingGraph } = await import('./orchestration/reporting-graph');
-        const graphResult = (await runReportingGraph(studyId, studyTitle, results)) as any;
+        const { reportingWorkflow } = await import('./mastra-pilot/orchestration/reporting-workflow');
+        const run = await reportingWorkflow.createRun();
+        const graphResult: any = await run.start({ inputData: { studyId, studyTitle, results } });
 
         // Trace intent for middleware
         ctx.intent = 'storytelling';
         await runMiddlewareStage('afterClassify', pipeline, ctx);
 
         // Finalize context
-        ctx.results = { sections: graphResult.sections };
+        ctx.results = { sections: graphResult.results?.['csr-drafting']?.output?.sections };
         await runMiddlewareStage('afterRun', pipeline, ctx);
 
-        logger.info(`[REPORTING] GRAPH COMPLETED -> Status: ${graphResult.status}`);
+        const status = graphResult.results?.['csr-signing']?.output?.finalStatus || 'unknown';
+        logger.info(`[REPORTING] MASTRA COMPLETED -> Status: ${status}`);
 
-        return graphResult;
+        return {
+            ...graphResult.results?.['csr-drafting']?.output,
+            complianceScore: graphResult.results?.['csr-audit']?.output?.complianceScore,
+            signature: graphResult.results?.['csr-signing']?.output?.signature,
+            status
+        };
 
     } catch (error) {
         logger.error(`[REPORTING] Graph execution failed: ${error}`);

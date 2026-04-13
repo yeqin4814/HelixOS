@@ -30,18 +30,19 @@ export const marketplacePlatformOrchestrator: any = {
                 return { text: reason, state: { error: true, blocked: true } };
             }
 
-            const { runMarketplaceGraph } = await import('../orchestration/marketplace-graph');
-            const graphResult = (await runMarketplaceGraph(message)) as any;
+            const { marketplaceWorkflow } = await import('../mastra-pilot/orchestration/marketplace-workflow');
+            const run = await marketplaceWorkflow.createRun();
+            const graphResult: any = await run.start({ inputData: { query: message } });
 
-            logger.info(`[MARKETPLACE] GRAPH COMPLETED -> Intent: ${graphResult.intent} (${Date.now() - startMs}ms)`);
+            logger.info(`[MARKETPLACE] MASTRA COMPLETED -> Intent: ${graphResult.results?.['market-router']?.output?.toolName} (${Date.now() - startMs}ms)`);
 
             // Fire-and-forget post-run middleware (non-blocking)
-            ctx.intent = graphResult.intent as any;
-            ctx.results = graphResult.scores;
+            ctx.intent = graphResult.results?.['market-router']?.output?.toolName as any;
+            ctx.results = graphResult.results?.['tool-executor']?.output?.results || {};
             runMiddlewareStage('afterRun', pipeline, ctx).catch(() => {});
 
             return {
-                text: graphResult.finalResponse,
+                text: graphResult.results?.['market-synthesis']?.output?.response || 'Procurement completed.',
                 state: graphResult
             };
 

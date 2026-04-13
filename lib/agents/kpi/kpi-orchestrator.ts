@@ -16,21 +16,22 @@ export const kpiPlatformOrchestrator = {
         const ctx = createRunContext('kpi-agent', 'KPI Agent', message);
         await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-        const { runKPIGraph } = await import('../orchestration/kpi-graph');
-        const graphResult = (await runKPIGraph(message, threadId)) as any;
+        const { kpiWorkflow } = await import('../mastra-pilot/orchestration/kpi-workflow');
+        const run = await kpiWorkflow.createRun();
+        const graphResult: any = await run.start({ inputData: { query: message } });
 
         // Trace intent for middleware
-        ctx.intent = graphResult.intent;
+        ctx.intent = graphResult.results?.['kpi-router']?.output?.intent || 'unknown';
         await runMiddlewareStage('afterClassify', pipeline, ctx);
 
         // Finalize context
-        ctx.results = graphResult.results;
+        ctx.results = graphResult.results?.['kpi-execute']?.output?.results || {};
         await runMiddlewareStage('afterRun', pipeline, ctx);
 
-        logger.info(`[KPI Orchestrator] GRAPH COMPLETED -> Intent: ${graphResult.intent}`);
+        logger.info(`[KPI Orchestrator] MASTRA COMPLETED -> Intent: ${ctx.intent}`);
         
         return { 
-            text: graphResult.finalResponse || "KPI analysis complete.", 
+            text: graphResult.results?.['kpi-synthesis']?.output?.brief || "KPI analysis complete.", 
             state: graphResult 
         };
     }
