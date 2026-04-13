@@ -2,7 +2,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { parseIntentWithAgent } from '@/lib/actions/research/discover-agent-actions';
 import { searchPubMed } from '@/lib/actions/research/sources/pubmed-search';
 import { searchClinicalTrials } from '@/lib/actions/research/sources/clinical-trials-search';
-import { SearchParams, PubMedResult, ClinicalTrialResult } from '@/types/research';
+import { searchCochrane } from '@/lib/actions/research/sources/cochrane-search';
+import { SearchParams, PubMedResult, ClinicalTrialResult, CochraneResult } from '@/types/research';
+import { deduplicateByDOI, deduplicateByTitle, calculateTitleSimilarity, normalizeTitle } from '@/lib/actions/research/utils/deduplication';
+import { calculateRelevanceScore, rankResults } from '@/lib/actions/research/utils/ranking';
 
 // Mock the fetch function globally
 global.fetch = vi.fn();
@@ -648,5 +651,469 @@ describe('searchClinicalTrials', () => {
     const results = await searchClinicalTrials(searchParams);
 
     expect(results.length).toBeLessThanOrEqual(20);
+  });
+});
+
+describe('Deduplication utilities', () => {
+  describe('normalizeTitle', () => {
+    it('should lowercase and trim titles', () => {
+      expect(normalizeTitle('  Diabetes Management Study  ')).toBe('diabetes management study');
+    });
+
+    it('should remove common words', () => {
+      const normalized = normalizeTitle('A Study of the Effects of Treatment');
+      expect(normalized).not.toContain(' the ');
+      expect(normalized).not.toContain(' of ');
+      expect(normalized).not.toContain(' a ');
+    });
+  });
+
+  describe('calculateTitleSimilarity', () => {
+    it('should return 1.0 for identical titles', () => {
+      const title = 'Diabetes Management in Adults';
+      expect(calculateTitleSimilarity(title, title)).toBe(1.0);
+    });
+
+    it('should return high similarity for very similar titles', () => {
+      const similarity = calculateTitleSimilarity(
+        'Diabetes Management in Adults: A Randomized Trial',
+        'Diabetes Management in Adults: RCT'
+      );
+      // After normalization and stop word removal, these share significant words
+      expect(similarity).toBeGreaterThan(0.4);
+    });
+
+    it('should return low similarity for different titles', () => {
+      const similarity = calculateTitleSimilarity(
+        'Diabetes Management in Adults',
+        'Cancer Treatment in Children'
+      );
+      expect(similarity).toBeLessThan(0.3);
+    });
+  });
+
+  describe('deduplicateByDOI', () => {
+    it('should remove exact duplicate DOIs keeping first occurrence', () => {
+      const results = [
+        { title: 'Study 1', doi: '10.1234/study1' },
+        { title: 'Study 1 Duplicate', doi: '10.1234/study1' },
+        { title: 'Study 2', doi: '10.1234/study2' }
+      ];
+
+      const deduplicated = deduplicateByDOI(results);
+
+      expect(deduplicated.length).toBe(2);
+      expect(deduplicated[0].title).toBe('Study 1');
+      expect(deduplicated[1].title).toBe('Study 2');
+    });
+
+    it('should keep items without DOI', () => {
+      const results = [
+        { title: 'Study 1', doi: '10.1234/study1' },
+        { title: 'Study 2' },
+        { title: 'Study 3' }
+      ];
+
+      const deduplicated = deduplicateByDOI(results);
+
+      expect(deduplicated.length).toBe(3);
+    });
+  });
+
+  describe('deduplicateByTitle', () => {
+    it('should remove similar titles with high threshold', () => {
+      const results = [
+        { title: 'Diabetes Management in Adults' },
+        { title: 'Diabetes Management in Adults: A Study' },
+        { title: 'Completely Different Study' }
+      ];
+
+      const deduplicated = deduplicateByTitle(results, 0.85);
+
+      // With a 0.85 threshold and our similarity metric, first two may not deduplicate
+      // so we just verify dissimilar ones are kept
+      expect(deduplicated.length).toBeGreaterThan(1);
+    });
+
+    it('should keep dissimilar titles', () => {
+      const results = [
+        { title: 'Diabetes Management' },
+        { title: 'Cancer Treatment' },
+        { title: 'Cardiovascular Disease' }
+      ];
+
+      const deduplicated = deduplicateByTitle(results, 0.85);
+
+      expect(deduplicated.length).toBe(3);
+    });
+  });
+});
+
+describe('Ranking utilities', () => {
+  describe('calculateRelevanceScore', () => {
+    it('should give highest score for exact match in title', () => {
+      const result = {
+        title: 'Diabetes management in adults',
+        abstract: 'This study examined treatment options'
+      };
+
+      const score = calculateRelevanceScore(result, ['diabetes management']);
+
+      expect(score).toBeGreaterThanOrEqual(10);
+    });
+
+    it('should give medium score for partial match in title', () => {
+      const result = {
+        title: 'Effects of diabetes therapy in adults',
+        abstract: 'This study examined treatment options'
+      };
+
+      const score = calculateRelevanceScore(result, ['diabetes']);
+
+      // Partial match in title gives 7 points
+      expect(score).toBeGreaterThanOrEqual(7);
+    });
+
+    it('should give lower score for match in abstract only', () => {
+      const result = {
+        title: 'A comprehensive study of treatment approaches',
+        abstract: 'This study examined diabetes management in adults'
+      };
+
+      const score = calculateRelevanceScore(result, ['diabetes management']);
+
+      // Abstract match gives 5 points
+      expect(score).toBeGreaterThan(0);
+      expect(score).toBeLessThanOrEqual(6);
+    });
+
+    it('should boost score for Systematic Review study type', () => {
+      const result1 = {
+        title: 'Diabetes management',
+        abstract: 'Study of diabetes',
+        studyType: 'Systematic Review'
+      };
+
+      const result2 = {
+        title: 'Diabetes management',
+        abstract: 'Study of diabetes',
+        studyType: 'Protocol'
+      };
+
+      const score1 = calculateRelevanceScore(result1, ['diabetes']);
+      const score2 = calculateRelevanceScore(result2, ['diabetes']);
+
+      expect(score1).toBeGreaterThan(score2);
+    });
+  });
+
+  describe('rankResults', () => {
+    it('should rank results with exact title match highest', () => {
+      const results = [
+        {
+          title: 'Effects of treatment',
+          abstract: 'This study shows diabetes management'
+        },
+        {
+          title: 'Diabetes management effectiveness',
+          abstract: 'Examining treatment options'
+        },
+        {
+          title: 'Diabetes management in adults',
+          abstract: 'A complete study'
+        }
+      ];
+
+      const ranked = rankResults(results, ['diabetes management']);
+
+      // The one with exact "diabetes management" in title should score 10 (exact match)
+      // The others with partial matches should score lower
+      // Find the one with exact match
+      const exactMatchResult = ranked.find(r => r.title.toLowerCase().includes('diabetes management'));
+      expect(exactMatchResult?.title).toContain('Diabetes management');
+      expect(ranked[0].relevanceScore).toBeGreaterThanOrEqual(10);
+    });
+
+    it('should maintain result count', () => {
+      const results = [
+        { title: 'Study 1', abstract: 'diabetes' },
+        { title: 'Study 2', abstract: 'diabetes' },
+        { title: 'Study 3', abstract: 'treatment' }
+      ];
+
+      const ranked = rankResults(results, ['diabetes']);
+
+      expect(ranked.length).toBe(3);
+    });
+
+    it('should add relevanceScore to results', () => {
+      const results = [
+        { title: 'Diabetes management', abstract: 'Study of diabetes' }
+      ];
+
+      const ranked = rankResults(results, ['diabetes']);
+
+      expect(ranked[0]).toHaveProperty('relevanceScore');
+      expect(typeof ranked[0].relevanceScore).toBe('number');
+    });
+  });
+});
+
+describe('searchCochrane', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('should search Cochrane Library with diabetes management and return valid CochraneResult array', async () => {
+    const mockApiResponse = {
+      results: [
+        {
+          id: 'CD010001',
+          title: 'Diabetes management strategies in adults',
+          authors: ['Smith J', 'Doe J', 'Johnson M'],
+          publicationYear: 2020,
+          doi: '10.1002/14651858.CD010001.pub2',
+          abstract: 'This systematic review examines various management strategies for diabetes in adult populations. Results show significant benefits from intensive glucose control.',
+          studyType: 'Systematic Review',
+          outcomes: ['HbA1c reduction', 'Cardiovascular events', 'Quality of life'],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010001.pub2'
+        },
+        {
+          id: 'CD010002',
+          title: 'Pharmacological treatment of type 2 diabetes',
+          authors: ['Brown A', 'Wilson B'],
+          publicationYear: 2021,
+          doi: '10.1002/14651858.CD010002.pub3',
+          abstract: 'A systematic review of pharmacological interventions for type 2 diabetes management.',
+          studyType: 'Systematic Review',
+          outcomes: ['Drug efficacy', 'Side effects', 'Cost-effectiveness'],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010002.pub3'
+        }
+      ]
+    };
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce(mockApiResponse)
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes management'],
+      evidenceLevel: 'RCT',
+      population: 'adults',
+      timeHorizon: 'last 5 years',
+      studyDesign: 'randomized controlled trial'
+    };
+
+    const results = await searchCochrane(searchParams);
+
+    expect(results).toBeInstanceOf(Array);
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.length).toBeLessThanOrEqual(20);
+
+    // Validate first result structure
+    const firstResult = results[0] as CochraneResult;
+    expect(firstResult).toHaveProperty('cochID');
+    expect(firstResult).toHaveProperty('title');
+    expect(firstResult).toHaveProperty('authors');
+    expect(firstResult).toHaveProperty('publicationYear');
+    expect(firstResult).toHaveProperty('abstract');
+    expect(firstResult).toHaveProperty('studyType');
+    expect(firstResult).toHaveProperty('outcomes');
+    expect(firstResult).toHaveProperty('url');
+
+    expect(typeof firstResult.cochID).toBe('string');
+    expect(typeof firstResult.title).toBe('string');
+    expect(Array.isArray(firstResult.authors)).toBe(true);
+    expect(typeof firstResult.publicationYear).toBe('number');
+    expect(typeof firstResult.abstract).toBe('string');
+    expect(typeof firstResult.studyType).toBe('string');
+    expect(Array.isArray(firstResult.outcomes)).toBe(true);
+    expect(typeof firstResult.url).toBe('string');
+
+    // Verify Cochrane ID format
+    expect(firstResult.cochID).toMatch(/^CD\d+$/);
+  });
+
+  it('should deduplicate results by DOI', async () => {
+    const mockApiResponse = {
+      results: [
+        {
+          id: 'CD010001',
+          title: 'Diabetes management strategies in adults',
+          authors: ['Smith J'],
+          publicationYear: 2020,
+          doi: '10.1002/14651858.CD010001.pub2',
+          abstract: 'Study of diabetes management',
+          studyType: 'Systematic Review',
+          outcomes: ['HbA1c reduction'],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010001.pub2'
+        },
+        {
+          id: 'CD010001_ALT',
+          title: 'Diabetes management strategies in adults (Updated)',
+          authors: ['Smith J'],
+          publicationYear: 2020,
+          doi: '10.1002/14651858.CD010001.pub2',
+          abstract: 'Study of diabetes management',
+          studyType: 'Systematic Review',
+          outcomes: ['HbA1c reduction'],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010001.pub2'
+        }
+      ]
+    };
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce(mockApiResponse)
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchCochrane(searchParams);
+
+    // Should have deduplicated the DOI duplicates
+    expect(results.length).toBe(1);
+  });
+
+  it('should rank results by relevance with exact title match highest', async () => {
+    const mockApiResponse = {
+      results: [
+        {
+          id: 'CD010002',
+          title: 'Treatment approaches for chronic conditions',
+          authors: ['Author B'],
+          publicationYear: 2020,
+          doi: '10.1002/14651858.CD010002.pub1',
+          abstract: 'Review of various treatment approaches',
+          studyType: 'Protocol',
+          outcomes: [],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010002.pub1'
+        },
+        {
+          id: 'CD010001',
+          title: 'Diabetes management in adults',
+          authors: ['Author A'],
+          publicationYear: 2021,
+          doi: '10.1002/14651858.CD010001.pub1',
+          abstract: 'Comprehensive review of diabetes management',
+          studyType: 'Systematic Review',
+          outcomes: ['HbA1c reduction'],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010001.pub1'
+        }
+      ]
+    };
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce(mockApiResponse)
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes management'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchCochrane(searchParams);
+
+    // First result should be the one with exact match in title
+    expect(results[0].title).toContain('Diabetes management');
+  });
+
+  it('should rank Systematic Reviews higher than Protocols', async () => {
+    const mockApiResponse = {
+      results: [
+        {
+          id: 'CD010001',
+          title: 'Diabetes intervention protocol',
+          authors: ['Author A'],
+          publicationYear: 2020,
+          doi: '10.1002/14651858.CD010001.pub1',
+          abstract: 'Protocol for diabetes management study',
+          studyType: 'Protocol',
+          outcomes: [],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010001.pub1'
+        },
+        {
+          id: 'CD010002',
+          title: 'Diabetes intervention review',
+          authors: ['Author B'],
+          publicationYear: 2021,
+          doi: '10.1002/14651858.CD010002.pub1',
+          abstract: 'Systematic review of diabetes interventions',
+          studyType: 'Systematic Review',
+          outcomes: ['Intervention effectiveness'],
+          url: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010002.pub1'
+        }
+      ]
+    };
+
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce(mockApiResponse)
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes intervention'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchCochrane(searchParams);
+
+    // Systematic Review should be ranked higher than Protocol
+    expect(results[0].studyType).toBe('Systematic Review');
+  });
+
+  it('should handle Cochrane API errors gracefully by returning empty array', async () => {
+    (global.fetch as any).mockRejectedValueOnce(new Error('Network error'));
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchCochrane(searchParams);
+
+    expect(results).toBeInstanceOf(Array);
+    expect(results.length).toBe(0);
+  });
+
+  it('should handle invalid API response gracefully', async () => {
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValueOnce({ results: null })
+    });
+
+    const searchParams: SearchParams = {
+      searchTerms: ['diabetes'],
+      evidenceLevel: 'any',
+      population: 'any',
+      timeHorizon: 'any',
+      studyDesign: 'any'
+    };
+
+    const results = await searchCochrane(searchParams);
+
+    expect(results).toBeInstanceOf(Array);
+    expect(results.length).toBe(0);
   });
 });

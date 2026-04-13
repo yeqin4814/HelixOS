@@ -115,3 +115,15 @@ export interface ClinicalTrialResult {
   url: string
   locations: string[]
 }
+
+export interface CochraneResult {
+  cochID: string
+  title: string
+  authors: string[]
+  publicationYear: number
+  doi?: string
+  abstract: string
+  studyType: string // "Systematic Review" | "Rapid Review" | "Protocol" | "Plain Language Summary"
+  outcomes: string[]
+  url: string
+}
