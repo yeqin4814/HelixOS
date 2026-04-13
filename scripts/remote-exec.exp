@@ -1,0 +1,20 @@
+#!/usr/bin/expect -f
+set timeout 300
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+set cmd [lindex $argv 0]
+
+# Use -tt to force tty allocation for sudo
+spawn ssh -tt $user@$host $cmd
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    "password for qin:" {
+        send "$password\r"
+        exp_continue
+    }
+    eof
+}

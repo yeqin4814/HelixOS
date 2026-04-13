@@ -1,0 +1,19 @@
+{
+  "pubmedResults": "PubMed结果",
+  "clinicalTrialsResults": "临床试验结果",
+  "cochraneResults": "Cochrane结果",
+  "title": "标题",
+  "authors": "作者",
+  "journal": "期刊",
+  "publicationDate": "发表日期",
+  "source": "来源",
+  "abstract": "摘要",
+  "status": "状态",
+  "phase": "阶段",
+  "enrollmentCount": "入选人数",
+  "condition": "疾病",
+  "intervention": "干预",
+  "location": "地点",
+  "filterResults": "过滤结果",
+  "relevance": "相关性"
+}

@@ -1,0 +1,42 @@
+#!/usr/bin/expect -f
+
+set timeout 300
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+
+# 1. Upload Dockerfile.spark
+spawn scp scripts/nexus/Dockerfile.spark $user@$host:~/Dockerfile.spark
+expect {
+    "password:" { send "$pass\r"; exp_continue }
+    eof
+}
+
+# 2. Upload docker-compose.spark.yml
+spawn scp scripts/nexus/docker-compose.spark.yml $user@$host:~/docker-compose.spark.yml
+expect {
+    "password:" { send "$pass\r"; exp_continue }
+    eof
+}
+
+# 3. Connect and Execute Deployment
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+
+send "echo '🚀 Starting Blackwell-Native llama.cpp Build...'\r"
+send "docker compose -f ~/docker-compose.spark.yml up -d --build\r"
+expect {
+    "Successfully built" { exp_continue }
+    "Successfully tagged" { exp_continue }
+    "Started" { exp_continue }
+    "$ "
+}
+
+send "echo '✅ Deployment Complete. Verifying Health...'\r"
+send "sleep 10 && curl -s http://localhost:8080/health\r"
+expect "$ "
+
+send "exit\r"
+expect eof

@@ -1,92 +1,141 @@
 "use client"
 
-import { useState } from "react"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ResearchScouter } from "../ResearchScouter"
-import { FileIngestionZone } from "../FileIngestionZone"
+import { useState, useCallback } from "react"
 import { UnifiedIngestionHub } from "../UnifiedIngestionHub"
-import { DiscoveryGrid } from "../DiscoveryGrid"
-import { FindingCard, ResearchNotebook } from "@/types/research"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { SourceSpecificDiscoveryGrid } from "../SourceSpecificDiscoveryGrid"
+import { orchestrateDiscoverySearch, parseIntentWithAgent } from "@/lib/actions/research/discover-agent-actions"
+import { addDiscoveryResultToNotebook } from "@/lib/actions/research/notebook-actions"
+import { DiscoverySearchResults } from "@/types/research"
 import { toast as sonnerToast } from "sonner"
-import { FileStack, ArrowRight, Upload, Globe } from "lucide-react"
+import { FileStack } from "lucide-react"
+import { ErrorBoundary } from "../ErrorBoundary"
+import { 
+  EmptyState, 
+  LoadingState, 
+  ErrorState, 
+  NoResultsState, 
+  PartialResultsWarning 
+} from "../fallback/DiscoveryStates"
 
 interface DiscoverTabProps {
-  activeNotebook: ResearchNotebook | undefined
-  handleSearch: (query: string, focus?: string, filters?: Record<string, unknown>) => void
-  isSearching: boolean
-  results: FindingCard[]
-  notebooks: ResearchNotebook[]
-  selectedIds: string[]
-  toggleSelection: (id: string) => void
-  handleBulkCollect: () => void
-  addFinding: (notebookId: string, f: FindingCard) => Promise<boolean>
-  setIsNewNotebookDialogOpen: (open: boolean) => void
-  selectFinding: (f: FindingCard) => void
-  onNavigateToReview: () => void
-  onRefresh: () => void
+  notebookId?: string
 }
 
-export function DiscoverTab({
-  activeNotebook,
-  handleSearch,
-  isSearching,
-  results,
-  notebooks,
-  selectedIds,
-  toggleSelection,
-  handleBulkCollect,
-  addFinding,
-  setIsNewNotebookDialogOpen,
-  selectFinding,
-  onNavigateToReview,
-  onRefresh
-}: DiscoverTabProps) {
-  // Results — full width scrollable grid
-  return (
-    <div className="h-full flex flex-col">
-      {/* Unified Hub — prominent and versatile */}
-      <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-10">
-        <UnifiedIngestionHub 
-          notebookId={activeNotebook?.id}
-          onSearch={handleSearch}
-          isSearching={isSearching}
-          onIngestionComplete={onRefresh}
-        />
-      </div>
+export function DiscoverTab({ notebookId }: DiscoverTabProps) {
+  const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [currentMode, setCurrentMode] = useState<'scout' | 'upload' | 'url' | 'search'>('search')
+  const [lastQuery, setLastQuery] = useState<string>('')
 
-      {/* Results — full width scrollable grid */}
-      <ScrollArea className="flex-1 overflow-y-auto">
-        <div className="max-w-7xl mx-auto px-8 py-8">
-          {!activeNotebook && (
-            <div className="mb-6 p-8 rounded-xl bg-primary/5 border border-primary/20 text-primary text-[11px] font-black uppercase tracking-[0.2em] text-center flex flex-col items-center gap-4 group hover:bg-primary/10 transition-all duration-500 font-fira">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <FileStack className="w-5 h-5" />
-              </div>
-              <p>Select or create a notebook from the header to begin scouting evidence.</p>
-            </div>
-          )}
-          <DiscoveryGrid
-            results={results}
-            notebooks={notebooks}
-            isSearching={isSearching}
-            selectedIds={selectedIds}
-            onToggleSelection={toggleSelection}
-            onBulkCollect={handleBulkCollect}
-            onFeedback={(id, pos) => sonnerToast.info(pos ? "Prioritized content" : "Minimized content")}
-            onCollect={async (f, nid) => {
-              if (nid) await addFinding(nid, f)
-              else if (activeNotebook?.id) await addFinding(activeNotebook.id, f)
-              else setIsNewNotebookDialogOpen(true)
+  const handleSearch = useCallback(async (query: string) => {
+    if (!query.trim()) return
+
+    try {
+      setIsLoading(true)
+      setError(null)
+      setLastQuery(query)
+      const results = await orchestrateDiscoverySearch(query)
+      setSearchResults(results)
+      
+      // Show partial failure warning if some sources failed
+      if (results.failedSources && results.failedSources.length > 0) {
+        sonnerToast.warning(
+          `Search completed with partial results. ${results.failedSources.join(', ')} temporarily unavailable.`
+        )
+      }
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Search failed. Please try again.'
+      setError(errorMessage)
+      setSearchResults(null)
+      sonnerToast.error(errorMessage)
+    } finally {
+      setIsLoading(false)
+    }
+  }, [])
+
+  const handleAddToNotebook = useCallback(
+    async (documentId: string, source: 'pubmed' | 'clinical-trials' | 'cochrane', targetNotebookId: string) => {
+      if (!targetNotebookId) {
+        sonnerToast.error('Please select a notebook first')
+        return
+      }
+
+      try {
+        await addDiscoveryResultToNotebook(documentId, source, targetNotebookId)
+        sonnerToast.success(`Added to notebook`)
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to add to notebook'
+        sonnerToast.error(errorMessage)
+      }
+    },
+    []
+  )
+
+  const handleRetry = useCallback(() => {
+    if (lastQuery) {
+      handleSearch(lastQuery)
+    }
+  }, [lastQuery, handleSearch])
+
+  return (
+    <ErrorBoundary>
+      <div className="flex-1 flex flex-col h-full bg-white">
+        {/* Unified Hub — prominent and versatile */}
+        <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-10">
+          <UnifiedIngestionHub 
+            notebookId={notebookId}
+            onSearch={handleSearch}
+            isSearching={isLoading}
+            onIngestionComplete={() => {
+              // Refresh could trigger here if needed
             }}
-            onNewNotebook={() => setIsNewNotebookDialogOpen(true)}
-            onFindingSelect={selectFinding}
-            forcedView="grid"
           />
         </div>
-      </ScrollArea>
-    </div>
+
+        {/* Results area */}
+        <div className="flex-1 overflow-auto px-8 py-8">
+          <div className="max-w-7xl mx-auto">
+            {/* Error state */}
+            {error && (
+              <ErrorState error={error} onRetry={handleRetry} />
+            )}
+
+            {/* Loading state */}
+            {isLoading && (
+              <LoadingState />
+            )}
+
+            {/* Empty state - no results yet */}
+            {!notebookId && !error && !isLoading && !searchResults && (
+              <div className="mb-6 p-8 rounded-xl bg-primary/5 border border-primary/20 text-primary text-[11px] font-black uppercase tracking-[0.2em] text-center flex flex-col items-center gap-4 group hover:bg-primary/10 transition-all duration-500 font-fira">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <FileStack className="w-5 h-5" />
+                </div>
+                <p>Select or create a notebook from the header to begin scouting evidence.</p>
+              </div>
+            )}
+
+            {/* Show empty state when no results (after search) */}
+            {!isLoading && !error && searchResults && searchResults.totalResults === 0 && (
+              <NoResultsState query={lastQuery} />
+            )}
+
+            {/* Show partial results warning if some sources failed */}
+            {!isLoading && !error && searchResults && searchResults.failedSources && searchResults.failedSources.length > 0 && (
+              <PartialResultsWarning failedSources={searchResults.failedSources} />
+            )}
+
+            {/* Results grid */}
+            {!isLoading && !error && searchResults && searchResults.totalResults > 0 && (
+              <SourceSpecificDiscoveryGrid
+                results={searchResults}
+                onAddToNotebook={handleAddToNotebook}
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </ErrorBoundary>
   )
 }

@@ -1,0 +1,26 @@
+[Unit]
+Description=Llama-Server Native (Blackwell sm_121)
+After=network.target nvidia-persistenced.service
+
+[Service]
+Type=simple
+User=qin
+Group=qin
+WorkingDirectory=/home/qin/llama-native
+Environment="CUDA_VISIBLE_DEVICES=0"
+ExecStart=/home/qin/llama-native/build/bin/llama-server \
+  --model /home/qin/models/gemma-4-26B-A4B-it-Q4_K_M.gguf \
+  --host 0.0.0.0 \
+  --port 8080 \
+  --n-gpu-layers 999 \
+  --ctx-size 128000 \
+  --flash-attn auto \
+  --threads 20 \
+  --parallel 4 \
+  --metrics \
+  --cont-batching
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

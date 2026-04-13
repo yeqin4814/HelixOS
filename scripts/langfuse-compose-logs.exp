@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cd /home/qin/langfuse\r"
+send "sudo docker-compose logs --tail 50\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "exit\r"
+expect eof

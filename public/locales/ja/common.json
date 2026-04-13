@@ -1,0 +1,17 @@
+{
+  "search": "検索",
+  "searchAcrossSources": "全ソースを検索",
+  "addToNotebook": "ノートに追加",
+  "advancedSearch": "詳細検索",
+  "meshTerms": "MeSH用語",
+  "loading": "読み込み中...",
+  "uiLanguage": "UIの言語",
+  "searchLanguage": "検索言語",
+  "cancel": "キャンセル",
+  "save": "保存",
+  "close": "閉じる",
+  "refresh": "更新",
+  "error": "エラー",
+  "noResults": "結果が見つかりません",
+  "tryAgain": "もう一度試す"
+}

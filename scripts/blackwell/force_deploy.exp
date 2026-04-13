@@ -1,0 +1,19 @@
+#!/usr/bin/expect -f
+set timeout 1200
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+send "sed -i 's/runtime-ubuntu22.04/devel-ubuntu22.04/g' scripts/blackwell/deploy-turboquant.sh\r"
+expect "$ "
+send "bash scripts/blackwell/deploy-turboquant.sh\r"
+expect "$ "
+send "docker inspect llama-cpp-turboquant-31b --format '{{.Config.Image}}'\r"
+expect "$ "
+send "docker logs -f llama-cpp-turboquant-31b --tail 20\r"
+# Wait a bit for logs, then exit
+sleep 10
+send "\x03"
+expect "$ "
+send "exit\r"
+expect eof

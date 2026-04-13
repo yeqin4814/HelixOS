@@ -1,0 +1,17 @@
+{
+  "search": "搜索",
+  "searchAcrossSources": "跨来源搜索",
+  "addToNotebook": "添加到笔记本",
+  "advancedSearch": "高级搜索",
+  "meshTerms": "MeSH术语",
+  "loading": "加载中...",
+  "uiLanguage": "用户界面语言",
+  "searchLanguage": "搜索语言",
+  "cancel": "取消",
+  "save": "保存",
+  "close": "关闭",
+  "refresh": "刷新",
+  "error": "错误",
+  "noResults": "未找到结果",
+  "tryAgain": "重试"
+}

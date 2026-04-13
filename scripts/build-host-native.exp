@@ -1,0 +1,29 @@
+#!/usr/bin/expect -f
+
+set timeout 1800
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+
+send "rm -rf llama-native\r"
+send "git clone https://github.com/ggml-org/llama.cpp.git llama-native\r"
+expect "$ "
+send "cd llama-native && mkdir build && cd build\r"
+expect "/build$ "
+send "cmake .. -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=121 -DLLAMA_CURL=OFF\r"
+expect "/build$ "
+send "make -j128\r"
+expect {
+    "100%" { exp_continue }
+    "/build$ "
+}
+
+send "ls -l bin/llama-server\r"
+expect "/build$ "
+send "exit\r"
+expect eof

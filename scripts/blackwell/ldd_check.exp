@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+send "ldd dist/llama-server\r"
+expect "$ "
+send "ls -l dist/\r"
+expect "$ "
+send "exit\r"
+expect eof

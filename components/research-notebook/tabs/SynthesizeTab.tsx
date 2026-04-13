@@ -12,7 +12,6 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -67,7 +66,7 @@ export function SynthesizeTab({
   const evidenceCount = activeNotebook?.findings?.length || 0
 
   return (
-    <div className="h-full flex">
+    <div className="flex">
       {/* Left: Synthesis Results (60%) */}
       <div className="flex-[3] border-r border-border flex flex-col">
         {/* Header */}
@@ -102,18 +101,16 @@ export function SynthesizeTab({
         </div>
 
         {/* Results Content */}
-        <ScrollArea className="flex-1">
-          <div className="px-8 pb-32">
-            <WikiSurface 
-              notebook={activeNotebook}
-              onAddSection={() => setIsAddDialogOpen(true)}
-              onEditSection={(section) => handleUpdateWikiSection(activeNotebookId!, section)}
-              onDeleteSection={(sectionId) => handleDeleteWikiSection(sectionId)}
-              onAgentAction={(agentId) => handleWikiAgentAction(agentId)}
-              isThinking={isThinking}
-            />
-          </div>
-        </ScrollArea>
+        <div className="px-8 pb-32">
+          <WikiSurface 
+            notebook={activeNotebook}
+            onAddSection={() => setIsAddDialogOpen(true)}
+            onEditSection={(section) => handleUpdateWikiSection(activeNotebookId!, section)}
+            onDeleteSection={(sectionId) => handleDeleteWikiSection(sectionId)}
+            onAgentAction={(agentId) => handleWikiAgentAction(agentId)}
+            isThinking={isThinking}
+          />
+        </div>
       </div>
 
       {/* Right: Intelligence Chat (40%) */}
@@ -128,16 +125,14 @@ export function SynthesizeTab({
           </div>
         </div>
 
-        <ScrollArea className="flex-1">
-          <div className="p-6 pb-32">
-            <AgentChat
-              messages={messages}
-              onSendMessage={handleSendMessage}
-              context={activeNotebook?.name}
-              disabled={!activeNotebookId}
-            />
-          </div>
-        </ScrollArea>
+        <div className="p-6 pb-32">
+          <AgentChat
+            messages={messages}
+            onSendMessage={handleSendMessage}
+            context={activeNotebook?.name}
+            disabled={!activeNotebookId}
+          />
+        </div>
       </div>
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
         <DialogContent className="sm:max-w-[600px] bg-background border-border/60 shadow-2xl rounded-3xl">

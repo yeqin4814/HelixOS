@@ -1,0 +1,81 @@
+import { db } from "@/lib/db"
+import { WikiSection, GraphEdge } from "@/types/research"
+import { v4 as uuidv4 } from "uuid"
+
+/**
+ * WikiRepository handles all database persistence for the Research Wiki.
+ * Implements Dependency Inversion by isolating DB logic from Business/AI logic.
+ */
+export const WikiRepository = {
+  async getNotebookManifest(notebookId: string) {
+    return await db.query("SELECT intent_manifest FROM research_notebooks WHERE id = ?", [notebookId]) as any[];
+  },
+
+  async getWikiSections(notebookId: string): Promise<WikiSection[]> {
+    return await db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [notebookId]) as any[];
+  },
+
+  async getFindings(notebookId: string) {
+    return await db.query("SELECT id, title, findings FROM research_findings WHERE notebook_id = ?", [notebookId]) as any[];
+  },
+
+  async updateSection(notebookId: string, sectionId: string, data: Partial<WikiSection>) {
+    return await db.execute(
+      `UPDATE research_wiki_sections 
+       SET title = ?, content = ?, source_ids = ?, agent_id = ?, 
+           synthesis_type = ?, confidence_score = ?, uncertainty_notes = ?,
+           updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+       WHERE id = ? AND notebook_id = ?`,
+      [
+        data.title,
+        data.content,
+        JSON.stringify(data.sourceIds),
+        data.agentId,
+        data.sectionType || 'SUMMARY',
+        data.confidenceScore || 100,
+        data.uncertaintyNotes || null,
+        sectionId,
+        notebookId
+      ]
+    );
+  },
+
+  async createSection(notebookId: string, data: Partial<WikiSection>) {
+    const id = data.id || `wiki_${uuidv4().substring(0, 8)}`;
+    await db.execute(
+      `INSERT INTO research_wiki_sections (
+          id, notebook_id, title, content, source_ids, agent_id, 
+          synthesis_type, confidence_score, uncertainty_notes
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        id,
+        notebookId,
+        data.title,
+        data.content,
+        JSON.stringify(data.sourceIds),
+        data.agentId,
+        data.sectionType || 'SUMMARY',
+        data.confidenceScore || 100,
+        data.uncertaintyNotes || null
+      ]
+    );
+    return id;
+  },
+
+  async deleteSection(sectionId: string) {
+    return await db.execute("DELETE FROM research_wiki_sections WHERE id = ?", [sectionId]);
+  },
+
+  async updateNotebookTimestamp(notebookId: string) {
+    return await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
+  },
+
+  async createGraphEdge(notebookId: string, edge: Partial<GraphEdge>) {
+    const edgeId = edge.id || `edge_${uuidv4().substring(0, 8)}`;
+    return await db.execute(
+      `INSERT OR IGNORE INTO research_graph_edges (id, notebook_id, source_id, target_id, type, weight)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [edgeId, notebookId, edge.source, edge.target, edge.type, edge.weight || 0.8]
+    );
+  }
+};

@@ -1,0 +1,11 @@
+{
+  "id": "nb_b9f9d80f",
+  "name": "Diabetes and Obesity",
+  "description": null,
+  "intent": "## Objective\nNo specific objective defined yet.\n\n## Grounding Status\nWaiting for initial scout missions to discover relevant clinical evidence.",
+  "lastSync": "2026-04-08T03:12:21.046Z",
+  "stats": {
+    "sources": 12,
+    "sections": 1
+  }
+}

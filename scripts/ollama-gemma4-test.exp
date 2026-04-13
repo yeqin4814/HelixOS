@@ -1,0 +1,21 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cat << 'MOE' > Modelfile.gemma4\r"
+send "FROM /home/qin/models/gemma-4-31b.gguf\r"
+send "PARAMETER num_ctx 32768\r"
+send "PARAMETER num_gpu 999\r"
+send "MOE\r"
+expect "$ "
+send "ollama create gemma-4-31b-it -f Modelfile.gemma4\r"
+expect {
+    "success" { exp_continue }
+    "$ "
+}
+send "exit\r"
+expect eof

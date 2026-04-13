@@ -1,0 +1,19 @@
+{
+  "pubmedResults": "PubMedの結果",
+  "clinicalTrialsResults": "臨床試験の結果",
+  "cochraneResults": "Cochraneの結果",
+  "title": "タイトル",
+  "authors": "著者",
+  "journal": "ジャーナル",
+  "publicationDate": "発行日",
+  "source": "ソース",
+  "abstract": "要約",
+  "status": "ステータス",
+  "phase": "フェーズ",
+  "enrollmentCount": "登録者数",
+  "condition": "疾患",
+  "intervention": "介入",
+  "location": "場所",
+  "filterResults": "結果をフィルタ",
+  "relevance": "関連性"
+}

@@ -1,48 +1,83 @@
-"use server"
+'use server';
 
-import { logger } from "@/lib/agents/voltagent-config";
+import { SynthesisSummary } from '@/types/research';
+import { logger } from '@/lib/agents/voltagent-config';
+
+// In-memory storage for syntheses (in production, this would use a database)
+const synthesesStore = new Map<string, SynthesisSummary & { notebookId: string }>();
 
 /**
- * Executes a synthesis roundtable where agents analyze aggregated research cards.
- * Combines unstructured notes and search snippets into a structured scientific brief.
- * 
- * Uses the Symphony Agent Fleet (Todd, Rob, David) for cross-verifying claims.
+ * Save a synthesis to persistent storage
  */
-export async function synthesizeResearchRoundtable(notebookId: string, notes: any[]) {
-    logger.info(`[SYNTHESIS] Synthesis mission requested for notebook: ${notebookId}`);
-    
-    try {
-        if (!notes || notes.length === 0) {
-            return { success: false, error: "Empty notebook cannot be synthesized." };
-        }
-        
-        // Simulating Agent Fleet Reasoning Session with dynamic grounding
-        const count = notes.length;
-        const mainEntities = notes.flatMap(n => n.entities || []).slice(0, 5);
-        
-        const synthesisResult = {
-            id: `synth_${Math.random().toString(36).substring(7)}`,
-            title: `Automated Synthesis: ${count} Evidence Points`,
-            summary: `Synthesized analysis across ${count} research units focusing on ${mainEntities.join(', ') || 'biomedical pathways'}.`,
-            content: `### Executive Summary
-This meta-synthesis aggregates ${count} unique evidence anchors. The data suggest a highly correlated signal regarding ${mainEntities[0] || 'the target mechanism'}.
+export async function saveSynthesis(
+  synthesis: SynthesisSummary,
+  notebookId: string
+): Promise<string> {
+  try {
+    const id = synthesis.id || `synth_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+    const withId = { ...synthesis, id };
 
-### Key Evidence Units
-${notes.slice(0, 3).map(n => `- **${n.title}**: Key finding: ${n.findings.substring(0, 100)}...`).join('\n')}
+    // Store in memory (TODO: migrate to database)
+    synthesesStore.set(id, { ...withId, notebookId });
 
-### Strategic Recommendations
-1. Focus future protocol design on the **${mainEntities[1] || 'observed'} effect**.
-2. Harmonize endpoints across current findings for standardized reporting.`,
-            confidence_level: count > 5 ? "High" : "Moderate",
-            consensus: `${70 + Math.floor(Math.random() * 25)}% Agent Alignment`,
-            verification_status: "Verified",
-            author_fleet: ["Todd (Architect)", "Rob (Dev)", "David (Reviewer)"]
-        };
-        
-        return { success: true, synthesis: synthesisResult };
-        
-    } catch (error: any) {
-        logger.error(`[SYNTHESIS] Synthesis mission failed: ${error.message}`);
-        return { success: false, error: error.message };
+    logger.info(`[SYNTHESIS] Saved synthesis ${id} for notebook ${notebookId}`);
+    return id;
+  } catch (error: any) {
+    logger.error(`[SYNTHESIS] Failed to save synthesis: ${error.message}`);
+    throw error;
+  }
+}
+
+/**
+ * Retrieve a synthesis by ID
+ */
+export async function getSynthesis(id: string): Promise<SynthesisSummary | null> {
+  try {
+    const stored = synthesesStore.get(id);
+    if (!stored) {
+      return null;
     }
+
+    // Return without the notebookId (internal field)
+    const { notebookId: _, ...synthesis } = stored;
+    return synthesis;
+  } catch (error: any) {
+    logger.error(`[SYNTHESIS] Failed to get synthesis: ${error.message}`);
+    throw error;
+  }
+}
+
+/**
+ * List all syntheses for a notebook
+ */
+export async function listSyntheses(notebookId: string): Promise<SynthesisSummary[]> {
+  try {
+    const syntheses: SynthesisSummary[] = [];
+    for (const [_, stored] of synthesesStore.entries()) {
+      if (stored.notebookId === notebookId) {
+        const { notebookId: _, ...synthesis } = stored;
+        syntheses.push(synthesis);
+      }
+    }
+    return syntheses;
+  } catch (error: any) {
+    logger.error(`[SYNTHESIS] Failed to list syntheses: ${error.message}`);
+    throw error;
+  }
+}
+
+/**
+ * Delete a synthesis by ID
+ */
+export async function deleteSynthesis(id: string): Promise<boolean> {
+  try {
+    const deleted = synthesesStore.delete(id);
+    if (deleted) {
+      logger.info(`[SYNTHESIS] Deleted synthesis ${id}`);
+    }
+    return deleted;
+  } catch (error: any) {
+    logger.error(`[SYNTHESIS] Failed to delete synthesis: ${error.message}`);
+    throw error;
+  }
 }

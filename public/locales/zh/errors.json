@@ -1,0 +1,9 @@
+{
+  "errorOccurred": "发生错误",
+  "tryRefreshing": "尝试刷新页面",
+  "translationFailed": "翻译失败",
+  "invalidQuery": "无效的搜索查询",
+  "networkError": "网络错误",
+  "apiError": "API错误",
+  "notFound": "未找到"
+}

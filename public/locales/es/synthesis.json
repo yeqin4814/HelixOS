@@ -1,0 +1,13 @@
+{
+  "synthesisTitle": "Síntesis",
+  "keyThemes": "Temas Clave",
+  "evidenceQuality": "Calidad de la Evidencia",
+  "recommendations": "Recomendaciones",
+  "knowledgeGaps": "Brechas de Conocimiento",
+  "futureResearch": "Investigación Futura",
+  "summary": "Resumen",
+  "high": "Alta",
+  "moderate": "Moderada",
+  "low": "Baja",
+  "mixed": "Mixta"
+}

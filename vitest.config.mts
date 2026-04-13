@@ -18,5 +18,6 @@ export default defineConfig({
         ],
         // Only include unit tests in components, lib, etc.
         include: ['**/*.test.{ts,tsx}'],
+        setupFiles: ['./vitest.setup.ts'],
     },
 })

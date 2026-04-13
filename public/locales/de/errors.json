@@ -1,0 +1,9 @@
+{
+  "errorOccurred": "Ein Fehler ist aufgetreten",
+  "tryRefreshing": "Versuchen Sie, die Seite zu aktualisieren",
+  "translationFailed": "Übersetzung fehlgeschlagen",
+  "invalidQuery": "Ungültige Suchabfrage",
+  "networkError": "Netzwerkfehler",
+  "apiError": "API-Fehler",
+  "notFound": "Nicht gefunden"
+}

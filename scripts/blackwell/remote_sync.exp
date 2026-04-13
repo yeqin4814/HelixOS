@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn scp -o StrictHostKeyChecking=no scripts/blackwell/deploy-turboquant.sh qin@100.102.193.58:~/scripts/blackwell/deploy-turboquant.sh
+expect "password: "
+send "ye85512\r"
+expect eof
+
+spawn scp -o StrictHostKeyChecking=no scripts/verify-agents-blackwell.ts qin@100.102.193.58:~/scripts/verify-agents-blackwell.ts
+expect "password: "
+send "ye85512\r"
+expect eof
+
+spawn scp -o StrictHostKeyChecking=no lib/agents/voltagent-config.ts qin@100.102.193.58:~/lib/agents/voltagent-config.ts
+expect "password: "
+send "ye85512\r"
+expect eof

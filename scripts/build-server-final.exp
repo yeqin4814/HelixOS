@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "tmux kill-session -t build-server || true\r"
+send "tmux new-session -d -s build-server\r"
+send "tmux send-keys -t build-server \"cd llama-native && export CC=gcc-14 CXX=g++-14 CUDAHOSTCXX=g++-14 && cmake --build build --config Release -j20 --target llama-server\" C-m\r"
+expect "$ "
+send "exit\r"
+expect eof

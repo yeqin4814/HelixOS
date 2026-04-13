@@ -1,0 +1,25 @@
+model_list:
+  - model_name: gemma-4-31b
+    litellm_params:
+      model: openai/gemma-4-31b
+      api_base: http://127.0.0.1:8080/v1
+      api_key: sk-blackwell-native
+  - model_name: gemma-4:latest
+    litellm_params:
+      model: openai/gemma-4-31b
+      api_base: http://127.0.0.1:8080/v1
+      api_key: sk-blackwell-native
+  - model_name: mradermacher/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF:Q4_K_M
+    litellm_params:
+      model: openai/mradermacher/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF:Q4_K_M
+      api_base: http://127.0.0.1:8082/v1
+      api_key: sk-blackwell-native
+  - model_name: qwen3.5-opus:27b
+    litellm_params:
+      model: openai/mradermacher/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF:Q4_K_M
+      api_base: http://127.0.0.1:8082/v1
+      api_key: sk-blackwell-native
+
+litellm_settings:
+  drop_params: true
+  set_verbose: true

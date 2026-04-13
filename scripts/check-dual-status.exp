@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "echo --- DOWNLOAD --- && tmux capture-pane -t download-gemma -p\r"
+send "echo --- BUILD --- && tmux capture-pane -t build-llama -p\r"
+expect "$ "
+send "exit\r"
+expect eof

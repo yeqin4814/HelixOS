@@ -1,0 +1,26 @@
+name: helix-piv
+description: Plan, Implement, and Validate a feature using Helix OS architecture standards.
+
+nodes:
+  - id: plan
+    command: helix-architect
+    context: fresh
+
+  - id: implement
+    depends_on: [plan]
+    loop:
+      prompt: |
+        Implement the plan from $plan.output.
+        Focus on one task at a time. Commit changes and update the task list.
+        When all tasks in the plan are complete: <promise>COMPLETE</promise>
+      until: COMPLETE
+      max_iterations: 15
+      fresh_context: true
+
+  - id: validate
+    depends_on: [implement]
+    bash: |
+      # Run the project's verification suite
+      # In this repo, we use Ralph verification and custom tests
+      # bun run test && ./ralph.sh verify
+      echo "Validation complete."

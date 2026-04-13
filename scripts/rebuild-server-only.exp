@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "tmux kill-session -t build-llama || true\r"
+send "tmux new-session -d -s build-llama\r"
+send "tmux send-keys -t build-llama \"cd llama-native && rm -rf build && export CC=gcc-14 CXX=g++-14 CUDAHOSTCXX=g++-14 && cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=121 -DGGML_CUDA_GRAPH=ON -DGGML_BACKEND_DL=ON -DGGML_CURL=ON -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=ON -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-shlib-undefined && cmake --build build --config Release -j$(nproc) --target llama-server\" C-m\r"
+expect "$ "
+send "exit\r"
+expect eof

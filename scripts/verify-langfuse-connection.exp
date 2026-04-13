@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "sudo docker logs langfuse-langfuse-server-1 2>&1 | grep -i \"redis\" | tail -n 20\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "exit\r"
+expect eof

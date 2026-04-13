@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "ls -lh models/gemma4/gemma-4-31B-it-Q4_K_M.gguf\r"
+send "mv models/gemma4/gemma-4-31B-it-Q4_K_M.gguf models/gemma-4-31b.gguf || find models/gemma4 -name \"*.gguf\" -exec mv {} models/gemma-4-31b.gguf \\;\r"
+expect "$ "
+send "ls -lh models/gemma-4-31b.gguf\r"
+expect "$ "
+send "exit\r"
+expect eof

@@ -1,0 +1,22 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+set timeout 300
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+# Wait for build to finish
+sleep 30
+send "ls -lh llama-native/build/bin/llama-server\r"
+expect "llama-server"
+puts "Build Complete!"
+# Launch the server in tmux
+send "tmux kill-session -t llama-native || true\r"
+send "tmux new-session -d -s llama-native\r"
+send "tmux send-keys -t llama-native \"cd llama-native && ./build/bin/llama-server --model ../models/gemma-4-31b.gguf --host 0.0.0.0 --port 8080 --n-gpu-layers 999 --ctx-size 128000 --flash-attn auto --threads 20 --parallel 4 --metrics --cont-batching\" C-m\r"
+expect "$ "
+puts "Server Launched!"
+send "exit\r"
+expect eof

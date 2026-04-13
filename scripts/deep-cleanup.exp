@@ -1,0 +1,26 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+# Identify models and volumes
+send "sudo docker images | grep ollama\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "sudo docker volume ls | grep ollama\r"
+expect "$ "
+# Remove images
+send "sudo docker rmi -f \$(sudo docker images -q ollama/ollama) || true\r"
+expect "$ "
+# Delete model storage
+send "sudo rm -rf /root/.ollama ~/.ollama\r"
+expect "$ "
+# Prune docker to be sure
+send "sudo docker system prune -af --volumes\r"
+expect "$ "
+send "exit\r"
+expect eof

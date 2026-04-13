@@ -1,0 +1,9 @@
+{
+  "errorOccurred": "An error occurred",
+  "tryRefreshing": "Try refreshing the page",
+  "translationFailed": "Translation failed",
+  "invalidQuery": "Invalid search query",
+  "networkError": "Network error",
+  "apiError": "API error",
+  "notFound": "Not found"
+}

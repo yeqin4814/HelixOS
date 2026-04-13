@@ -1,0 +1,26 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+set timeout 60
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cd llama-native\r"
+send "export CC=gcc-14 CXX=g++-14 CUDAHOSTCXX=g++-14\r"
+send "cmake --build build --config Release -j$(nproc) --target llama-server\r"
+expect {
+    "Building" { 
+        puts "Build started..." 
+        exec sleep 10
+        send "\x03" 
+    }
+    timeout { 
+        puts "Build didn't start in time." 
+        exit 1
+    }
+}
+expect "$ "
+send "exit\r"
+expect eof

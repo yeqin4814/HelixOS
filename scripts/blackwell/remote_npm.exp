@@ -1,0 +1,11 @@
+#!/usr/bin/expect -f
+set timeout 1200
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Attempt to install missing node dependencies for the benchmark
+send "npm install zod dotenv ai @anthropic-ai/sdk @openai/openai\r"
+expect "$ "
+send "exit\r"
+expect eof

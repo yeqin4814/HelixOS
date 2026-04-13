@@ -1,0 +1,19 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cd /home/qin/langfuse\r"
+send "sed -i '/CLICKHOUSE_URL=/a \      - CLICKHOUSE_MIGRATION_URL=clickhouse://langfuse-clickhouse:9000/langfuse' docker-compose.yml\r"
+expect "$ "
+send "sudo docker compose up -d\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "sudo docker restart langfuse-langfuse-server-1\r"
+expect "$ "
+send "exit\r"
+expect eof

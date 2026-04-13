@@ -3,6 +3,9 @@
 import { NexusProvider } from "@/lib/agent/nexus-provider";
 import { logger } from "@/lib/agents/voltagent-config";
 import { revalidatePath } from "next/cache";
+import { db } from "@/lib/db";
+import { Notebook, ResearchIngestionSegment } from "@/types/research";
+import crypto from "crypto";
 
 /**
  * Server Actions for Research Notebook (backed by Open Notebook MCP)
@@ -116,5 +119,160 @@ export async function getResearchNotebookAction(notebookId: string): Promise<Not
     } catch (error: any) {
         console.error('Notebook action failure:', { tool: 'get_notebook', args: { notebookId }, error: error.message })
         return { success: false, error: error.message || 'Operation failed' }
+    }
+}
+
+/**
+ * Add a discovery result (PubMed, Clinical Trials, or Cochrane) to a notebook
+ * Persists the result to the database with deduplication
+ */
+export async function addDiscoveryResultToNotebook(
+    documentId: string,
+    source: "pubmed" | "clinical-trials" | "cochrane",
+    notebookId: string
+): Promise<{ success: boolean; segmentId?: string; error?: string }> {
+    try {
+        // Fetch the discovery result from cache or API
+        const result = await getDiscoveryResult(source, documentId);
+        if (!result) {
+            return { success: false, error: 'Discovery result not found' };
+        }
+
+        // Calculate checksum for deduplication
+        const checksum = crypto.createHash('sha256').update(result.title).digest('hex');
+
+        // Check for existing segment in same notebook
+        const existing = await db.query(
+            `SELECT id FROM research_ingestion_segments 
+             WHERE notebookId = ? AND discoveryChecksum = ?`,
+            [notebookId, checksum]
+        );
+
+        if (existing && existing.length > 0) {
+            return { success: false, error: 'This result already exists in this notebook' };
+        }
+
+        // Create segment in database
+        const segmentId = crypto.randomUUID();
+        const now = new Date();
+
+        await db.execute(
+            `INSERT INTO research_ingestion_segments 
+             (id, notebookId, discoverySource, discoveryId, discoveryChecksum, content, metadata, createdAt, updatedAt)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+                segmentId,
+                notebookId,
+                source,
+                documentId,
+                checksum,
+                JSON.stringify(result),
+                JSON.stringify({
+                    title: result.title,
+                    authors: result.authors || result.author,
+                    journal: result.journal,
+                    url: result.url,
+                }),
+                now.toISOString(),
+                now.toISOString(),
+            ]
+        );
+
+        return { success: true, segmentId };
+    } catch (error: any) {
+        logger.error('Failed to add discovery result to notebook:', error);
+        return { success: false, error: error.message || 'Failed to save discovery result' };
+    }
+}
+
+/**
+ * Fetch a discovery result by source and ID
+ * This is a helper function that retrieves cached results
+ */
+async function getDiscoveryResult(
+    source: "pubmed" | "clinical-trials" | "cochrane",
+    documentId: string
+): Promise<any> {
+    try {
+        // In a real implementation, this would fetch from cache or API
+        // For now, query from research_ingestion_segments if it exists
+        const segments = await db.query(
+            `SELECT content FROM research_ingestion_segments 
+             WHERE discoveryId = ? AND discoverySource = ? LIMIT 1`,
+            [documentId, source]
+        );
+
+        if (segments.length > 0) {
+            return JSON.parse(segments[0].content as string);
+        }
+
+        // Fallback: return minimal result
+        return {
+            title: documentId,
+            authors: [],
+            journal: '',
+            url: '',
+            [source === 'pubmed' ? 'pmid' : source === 'clinical-trials' ? 'nctId' : 'cochID']: documentId,
+        };
+    } catch (error: any) {
+        logger.error('Failed to fetch discovery result:', error);
+        throw error;
+    }
+}
+
+/**
+ * Get all notebooks for the current user
+ */
+export async function getNotebooks(): Promise<Notebook[]> {
+    try {
+        const notebooks = await db.query(
+            `SELECT id, name, description, createdAt, updatedAt,
+                    (SELECT COUNT(*) FROM research_ingestion_segments WHERE notebookId = research_notebooks.id) as documentCount
+             FROM research_notebooks
+             ORDER BY updatedAt DESC`
+        );
+
+        return notebooks.map(nb => ({
+            id: nb.id as string,
+            name: nb.name as string,
+            description: nb.description as string | undefined,
+            createdAt: new Date(nb.createdAt as string),
+            updatedAt: new Date(nb.updatedAt as string),
+            documentCount: (nb.documentCount as number) || 0,
+        }));
+    } catch (error: any) {
+        logger.error('Failed to fetch notebooks:', error);
+        return [];
+    }
+}
+
+/**
+ * Create a new notebook
+ */
+export async function createNotebook(
+    name: string,
+    description?: string
+): Promise<Notebook> {
+    try {
+        const id = crypto.randomUUID();
+        const now = new Date();
+
+        await db.execute(
+            `INSERT INTO research_notebooks (id, name, description, createdAt, updatedAt)
+             VALUES (?, ?, ?, ?, ?)`,
+            [id, name, description || null, now.toISOString(), now.toISOString()]
+        );
+
+        return {
+            id,
+            name,
+            description,
+            createdAt: now,
+            updatedAt: now,
+            documentCount: 0,
+        };
+    } catch (error: any) {
+        logger.error('Failed to create notebook:', error);
+        throw error;
     }
 }

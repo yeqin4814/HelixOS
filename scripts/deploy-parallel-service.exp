@@ -1,0 +1,44 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "sudo tee /etc/systemd/system/llama-server.service << 'UNIT'
+\[Unit\]
+Description=Llama-Server Native (Blackwell sm_121)
+After=network.target nvidia-persistenced.service
+
+\[Service\]
+Type=simple
+User=qin
+Group=qin
+WorkingDirectory=/home/qin/llama-native
+Environment=\"CUDA_VISIBLE_DEVICES=0\"
+ExecStart=/home/qin/llama-native/build/bin/llama-server \\
+  --model /home/qin/models/gemma-4-26B-A4B-it-Q4_K_M.gguf \\
+  --host 0.0.0.0 \\
+  --port 11434 \\
+  --n-gpu-layers 999 \\
+  --ctx-size 524288 \\
+  --parallel 4 \\
+  --flash-attn auto \\
+  --threads 20 \\
+  --metrics \\
+  --cont-batching
+Restart=always
+RestartSec=5
+
+\[Install\]
+WantedBy=multi-user.target
+UNIT\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "sudo systemctl daemon-reload\r"
+send "sudo systemctl restart llama-server\r"
+expect "$ "
+send "exit\r"
+expect eof

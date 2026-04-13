@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-browser": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "5c5a628975926b92b9b1bfeb554f16386483123138389b13c1cba77d69cbe120"
+    },
+    "archon": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "290fda156c0f7fee7d68d9644e127123d1e2ef2926b1bc5aef6a2673cd613f9e"
+    },
+    "archon-dev": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "47e8b8de73096751f7aad2cbe80679e4b299d1cb596a22a8d42d08b790eba8af"
+    },
+    "docker-extend": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "ce3f24c0ea1b9fcd0aa41088d67a3ad8a872adb98ff42a07032e5c2771202594"
+    },
+    "playwright-cli": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "7075ab30f588019197a2f1518bb4c9d33d69d33352af079b5f9c60303ad3886e"
+    },
+    "release": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "2a3ee68c7541c0788113857016607e0728cba07696e8a27eeac5be064c8d8c9a"
+    },
+    "remotion-best-practices": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "9851afb52e1b892c43b2af973bda1776ce01fedfdfe704e0cfd70069a3a9c300"
+    },
+    "replicate-issue": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "872ad182bcac7de01f99d5a2749de86e68d796e32ffcaa4f3d93425bff2a1148"
+    },
+    "rulecheck": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "9ba0f12ed4d348f25a6b7d545fd524a71c0612e215b6a286cacebc0dc504e651"
+    },
+    "save-task-list": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "e2d3a688f5d148e006fe5c80b258c96146c72bb2e341136b7b6068624879ba66"
+    },
+    "test-release": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "50a9c7283b61e2f8fdcf9af9a29209adbbf1bf281f13195598b1d7ba5de7571a"
+    },
+    "triage": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "cac36389be65a401388a4d27306cef791edea33663fb3941e28aa1fd8264f76d"
+    },
+    "validate-ui": {
+      "source": "coleam00/archon",
+      "sourceType": "github",
+      "computedHash": "0235690134f03bc3262462a6137a45cf6f7b07be5a5d446f73338c6442fd84a0"
+    }
+  }
+}

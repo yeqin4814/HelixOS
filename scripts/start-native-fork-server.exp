@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "tmux kill-session -t llama-spark || true\r"
+send "tmux new-session -d -s llama-spark\r"
+send "tmux send-keys -t llama-spark \"cd llama-native-fork/build && ./bin/llama-server -m /home/qin/.ollama/models/blobs/sha256-4c27e0f5b5adf02ac956c7322bd2ee7636fe3f45a8512c9aba5385242cb6e09a --host 0.0.0.0 --port 8080 --n-gpu-layers 999 --ctx-size 16384 --batch-size 512 --threads 128\" C-m\r"
+expect "$ "
+send "exit\r"
+expect eof

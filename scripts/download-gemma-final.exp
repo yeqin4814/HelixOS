@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "python3 -m venv hf-venv && ./hf-venv/bin/pip install huggingface_hub\r"
+expect "$ "
+send "./hf-venv/bin/huggingface-cli download ggml-org/gemma-4-31B-it-GGUF gemma-4-31B-it-Q4_K_M.gguf --local-dir models/gemma4\r"
+expect {
+    "100%" { exp_continue }
+    "$ "
+}
+send "exit\r"
+expect eof
