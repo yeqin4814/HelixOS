@@ -32,9 +32,16 @@ export const EvidencePlatformStateSchema = z.object({
 
 export type EvidencePlatformState = z.infer<typeof EvidencePlatformStateSchema>;
 
-export class EvidenceOrchestrator extends AbstractOrchestrator<any> {
-  protected readonly agentId = 'evidence-agent';
-  public readonly agentName = 'Evidence Agent';
+import { MastraOrchestrator } from './core/mastra-orchestrator';
+import { type AgentRunContext } from './agent-middleware';
+import { logger } from './voltagent-config';
+import { registerEvidenceAgent } from './platform-agents';
+import { evidenceWorkflow } from './mastra-pilot/orchestration/evidence-workflow';
+
+export class EvidenceOrchestrator extends MastraOrchestrator {
+  constructor() {
+    super(evidenceWorkflow, 'evidence-agent', 'Evidence Agent');
+  }
 
   public getSubAgents() {
     return [
@@ -44,37 +51,6 @@ export class EvidenceOrchestrator extends AbstractOrchestrator<any> {
         { name: 'The Medical Writer', purpose: 'Regulatory-grade clinical narrative generation' },
         { name: 'The Integrity Auditor', purpose: 'Part 11 compliance and immutable audit trails' }
     ];
-  }
-
-  /**
-   * Implementation of the Evidence Platform Graph execution.
-   */
-  protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-    // Check if middleware blocked the request (e.g. guardrails)
-    if (isBlocked(ctx)) {
-        return {
-            text: getBlockReason(ctx) || 'Request blocked by guardrails.',
-            state: { finalResponse: getBlockReason(ctx), telemetry: { startTime: ctx.startTime, endTime: Date.now(), tokenUsage: 0 } },
-            traces: ctx.traces,
-            governance: ctx.governance,
-        };
-    }
-
-    const { evidenceWorkflow } = await import('../mastra-pilot/orchestration/evidence-workflow');
-    const run = await evidenceWorkflow.createRun();
-    const graphResult: any = await run.start({ inputData: { query: ctx.request } });
-
-    // Update context for middleware/telemetry
-    ctx.intent = graphResult.results?.['evidence-classifier']?.output?.intent || 'unknown';
-    ctx.results = graphResult.results?.['evidence-dispatch']?.output?.results || {};
-
-    return {
-        text: graphResult.results?.['evidence-synthesis']?.output?.response || "Procurement completed.",
-        state: graphResult,
-        traces: ctx.traces,
-        governance: ctx.governance,
-        threadId
-    };
   }
 
   /**

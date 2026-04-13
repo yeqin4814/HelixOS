@@ -5,32 +5,23 @@
  * Connects to the Graph Engine to generate structured UI cards.
  */
 
-import { AbstractOrchestrator } from './core/abstract-orchestrator';
-import { type AgentRunContext, runMiddlewareStage } from './agent-middleware';
+import { MastraOrchestrator } from './core/mastra-orchestrator';
+import { type AgentRunContext } from './agent-middleware';
 import { type JarvisResponse } from './jarvis-schema';
 import { logger } from './voltagent-config';
+import { jarvisWorkflow } from './mastra-pilot/orchestration/jarvis-workflow';
 
-export class JarvisOrchestrator extends AbstractOrchestrator<JarvisResponse> {
-  protected readonly agentId = 'jarvis-agent';
-  public readonly agentName = 'JARVIS';
+export class JarvisOrchestrator extends MastraOrchestrator {
+  constructor() {
+    super(jarvisWorkflow, 'jarvis-agent', 'JARVIS');
+  }
 
   /**
-   * Implementation of the JARVIS graph execution loop.
+   * Overriding extractTextResponse to handle Jarvis's complex UI card structure.
    */
   protected async performWork(ctx: AgentRunContext, threadId: string): Promise<JarvisResponse> {
-    const { jarvisWorkflow } = await import('./mastra-pilot/orchestration/jarvis-workflow');
-    const run = await jarvisWorkflow.createRun();
-    const graphResult: any = await run.start({ inputData: { query: ctx.request } });
-
-    // Enrich context with intermediate results
-    ctx.intent = graphResult.results?.['jarvis-router']?.output?.intent || 'unknown';
-    
-    // Lifecycle Hook: afterClassify (Internal Trace)
-    await runMiddlewareStage('afterClassify', this.pipeline, ctx);
-    
-    ctx.results = graphResult.results?.['jarvis-dispatch']?.output?.responses || {};
-
-    return graphResult.results?.['jarvis-synthesis']?.output as JarvisResponse;
+    const result = await super.performWork(ctx, threadId);
+    return result.state.results?.['jarvis-synthesis']?.output as JarvisResponse;
   }
 
   /**

@@ -1,55 +1,27 @@
-import { logger } from '../voltagent-config';
-import { createAgentPipeline, runMiddlewareStage, createRunContext } from '../agent-middleware';
+import { MastraOrchestrator } from '../core/mastra-orchestrator';
+import { policyWorkflow } from '../mastra-pilot/orchestration/policy-workflow';
 import { sentinelAgent, enforcerAgent, codifierAgent } from './sub-agents';
 
-const pipeline = createAgentPipeline();
-
-/**
- * Platform Adapter for Policy Engine
- */
-export const policyPlatformOrchestrator: any = {
-    name: 'Policy Agent',
-    purpose: 'Manages policy lifecycle, compliance monitoring, and automated enforcement',
-    version: '1.2.0',
-    getSubAgents: () => [sentinelAgent, enforcerAgent, codifierAgent],
-    generateText: async (message: string) => {
-        logger.info(`[POLICY] INVOKING GRAPH -> Request: ${message}`);
-
-        try {
-            // Initialize Middleware Context
-            const ctx = createRunContext('policy-agent', 'POLICY', message);
-            await runMiddlewareStage('beforeRun', pipeline, ctx);
-
-            const { policyWorkflow } = await import('../mastra-pilot/orchestration/policy-workflow');
-            const run = await policyWorkflow.createRun();
-            const graphResult: any = await run.start({ inputData: { query: message } });
-
-            // Trace intent for middleware
-            ctx.intent = graphResult.results?.['policy-router']?.output?.intent || 'unknown';
-            await runMiddlewareStage('afterClassify', pipeline, ctx);
-
-            // Finalize context
-            ctx.results = graphResult.results?.['policy-execute']?.output?.results || {};
-            await runMiddlewareStage('afterRun', pipeline, ctx);
-
-            logger.info(`[POLICY] MASTRA COMPLETED -> Intent: ${ctx.intent}`);
-
-            return {
-                text: graphResult.results?.['policy-synthesis']?.output?.brief || 'Policy check completed.',
-                state: graphResult
-            };
-
-        } catch (error) {
-            logger.error(`[POLICY] Graph execution failed: ${error}`);
-            return {
-                text: `Policy check failed: ${error}`,
-                state: { error: true }
-            };
-        }
-    },
-    execute: async (request: string) => {
-        const { runPolicyGraph } = await import('../orchestration/policy-graph');
-        return runPolicyGraph(request);
+class PolicyOrchestrator extends MastraOrchestrator {
+    constructor() {
+        super(policyWorkflow, 'policy-agent', 'Policy Agent');
     }
+
+    public getSubAgents() {
+        return [sentinelAgent, enforcerAgent, codifierAgent];
+    }
+
+    public readonly purpose = 'Manages policy lifecycle, compliance monitoring, and automated enforcement';
+    public readonly version = '1.2.0-MASTRA';
+}
+
+const orchestrator = new PolicyOrchestrator();
+
+export const policyPlatformOrchestrator: any = {
+    name: orchestrator.agentName,
+    purpose: orchestrator.purpose,
+    version: orchestrator.version,
+    getSubAgents: () => orchestrator.getSubAgents(),
+    generateText: (message: string, options: { threadId?: string } = {}) => 
+        orchestrator.execute(message, options.threadId)
 };
-;
