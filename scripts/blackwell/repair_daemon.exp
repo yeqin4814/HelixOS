@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set timeout 60
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Fix the broken daemon.json
+send "cat << 'EOF' | sudo tee /etc/docker/daemon.json\n{\n    \"default-runtime\": \"nvidia\",\n    \"runtimes\": {\n        \"nvidia\": {\n            \"path\": \"nvidia-container-runtime\",\n            \"args\": \[\]\n        }\n    }\n}\nEOF\n"
+expect "$ "
+send "sudo systemctl restart docker\r"
+expect "$ "
+send "docker ps\r"
+expect "$ "
+send "exit\r"
+expect eof

@@ -1,0 +1,20 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "sudo docker logs --tail 200 langfuse-langfuse-server-1\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+# Also check postgres logs
+send "sudo docker logs --tail 50 langfuse-langfuse-db-1\r"
+expect "$ "
+# Also check clickhouse logs
+send "sudo docker logs --tail 50 langfuse-langfuse-clickhouse-1\r"
+expect "$ "
+send "exit\r"
+expect eof

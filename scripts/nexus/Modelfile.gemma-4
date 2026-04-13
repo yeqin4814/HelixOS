@@ -1,0 +1,17 @@
+# --- Gemma-4 Blackwell Optimization ---
+FROM gemma4:latest
+SYSTEM "You are a high-fidelity CDO Intelligence Agent. Respond concisely, ensuring accuracy. No internal thought logs."
+
+# Blackwell (GB200) Tuning
+PARAMETER num_gpu 999
+PARAMETER num_ctx 32768
+PARAMETER num_batch 512
+PARAMETER num_thread 16
+PARAMETER temperature 0.1
+PARAMETER top_p 0.95
+PARAMETER repeat_penalty 1.1
+
+# Stopping tokens to prevent hallucinated thought blocks
+PARAMETER stop "<thinking>"
+PARAMETER stop "</thinking>"
+PARAMETER stop "Thinking Process:"

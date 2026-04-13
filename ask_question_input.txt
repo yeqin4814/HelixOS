@@ -1,0 +1,5 @@
+I have a few clarifying questions regarding the consolidation:
+
+1. **Second Brain vs. Research Notebook**: In the GhostBrainInterface, would you like me to strictly change "Second Brain" to "Research Notebook" everywhere, or should I preserve "Second Brain" as a premium branding element in some areas of the UI?
+2. **Consolidation Strategy**: Are you okay with me replacing the simpler logic currently at `/notebook` with the high-fidelity "Obsidian" interface logic (after rebranding it)?
+3. **Component Relocation**: I propose moving the high-fidelity components from `components/research-notebook/` to the cleaner `components/notebook/` directory to unify the codebase. Does that sound correct to you?

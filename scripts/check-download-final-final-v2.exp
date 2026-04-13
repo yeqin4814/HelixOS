@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "tmux capture-pane -t download-gemma -p\r"
+expect "$ "
+send "ls -lh models/gemma4/gemma-4-31B-it-Q4_K_M.gguf || find models/gemma4 -name \"*.gguf\"\r"
+expect "$ "
+send "exit\r"
+expect eof

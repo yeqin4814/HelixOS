@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Simplified port binding check to avoid TCL variable expansion issues
+send "docker inspect litellm-blackwell-proxy | grep -A 10 \"PortBindings\"\r"
+expect "$ "
+# Check container env for the internal port
+send "docker inspect litellm-blackwell-proxy | grep -A 5 \"Env\"\r"
+expect "$ "
+send "exit\r"
+expect eof

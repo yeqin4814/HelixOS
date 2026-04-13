@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "sudo docker stop ollama-blackwell && sudo docker rm ollama-blackwell\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "sudo kill -9 48492 49240 62700\r"
+expect "$ "
+send "exit\r"
+expect eof

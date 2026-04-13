@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Read LiteLLM configuration
+send "cat /home/qin/litellm-proxy/litellm_config.yaml\r"
+expect "$ "
+# Read Cloudflared configuration
+send "cat /home/qin/.cloudflared/config.yml\r"
+expect "$ "
+send "exit\r"
+expect eof

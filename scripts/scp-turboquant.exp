@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set timeout 60
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+set local_file "scripts/blackwell/deploy-turboquant.sh"
+set remote_file "deploy-turboquant.sh"
+
+spawn scp $local_file $user@$host:~/$remote_file
+expect {
+    "password:" {
+        send "$password\r"
+    }
+}
+expect eof

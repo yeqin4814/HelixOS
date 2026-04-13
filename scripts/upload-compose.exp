@@ -1,0 +1,22 @@
+#!/usr/bin/expect -f
+set timeout 10
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+
+# Read local file
+set fp [open "/Users/nan/Documents/Projects/unified-cdo-os/scripts/nexus/docker-compose.vllm.yml" r]
+set file_content [read $fp]
+close $fp
+
+spawn ssh $user@$host "cat > ~/docker-compose.vllm.yml"
+expect {
+    "password:" {
+        send "$password\r"
+    }
+}
+# Send file content
+send "$file_content\r"
+# Send EOF (Ctrl+D)
+send "\x04"
+expect eof

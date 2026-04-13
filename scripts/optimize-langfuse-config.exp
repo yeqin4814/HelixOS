@@ -1,0 +1,26 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cd /home/qin/langfuse\r"
+# Backup the config
+send "cp docker-compose.yml docker-compose.yml.bak\r"
+# Update the config using sed (this is a bit risky but we have a backup)
+# We will inject the new env vars into the langfuse-server environment section
+send "sed -i '/REDIS_URL=/a \      - LANGFUSE_ENABLE_REDIS=true\\n      - REDIS_HOST=langfuse-redis\\n      - REDIS_PORT=6379\\n      - REDIS_AUTH=langfuse-redis-password' docker-compose.yml\r"
+expect "$ "
+# Increase memory limits for the server
+send "sed -i '/image: langfuse\\/langfuse:latest/a \    deploy:\\n      resources:\\n        limits:\\n          memory: 4G' docker-compose.yml\r"
+expect "$ "
+send "sudo docker compose up -d\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "sudo docker restart langfuse-langfuse-server-1\r"
+expect "$ "
+send "exit\r"
+expect eof

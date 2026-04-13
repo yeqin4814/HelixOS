@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+set timeout 10
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+
+spawn ssh $user@$host "curl -s http://localhost:6333/health"
+expect {
+    "password:" {
+        send "$password\r"
+    }
+}
+expect eof

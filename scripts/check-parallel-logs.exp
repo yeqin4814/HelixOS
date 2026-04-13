@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "sudo docker logs --tail 20 langfuse-langfuse-server-1\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "tmux capture-pane -t llama-native -p\r"
+expect "$ "
+send "exit\r"
+expect eof

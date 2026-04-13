@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "which llama-server\r"
+send "find /usr -name llama-server 2>/dev/null\r"
+send "find /home/qin -name llama-server 2>/dev/null\r"
+expect "$ "
+send "exit\r"
+expect eof

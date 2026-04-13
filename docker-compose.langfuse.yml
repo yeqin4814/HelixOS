@@ -1,0 +1,64 @@
+version: '3.5'
+
+services:
+  langfuse-db:
+    image: postgres:16
+    restart: always
+    environment:
+      - POSTGRES_USER=langfuse
+      - POSTGRES_PASSWORD=langfuse-password
+      - POSTGRES_DB=langfuse
+    volumes:
+      - langfuse_db_data:/var/lib/postgresql/data
+    networks:
+      - langfuse-net
+
+  langfuse-clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    restart: always
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+    networks:
+      - langfuse-net
+
+  langfuse-server:
+    image: langfuse/langfuse:latest
+    depends_on:
+      - langfuse-db
+      - langfuse-clickhouse
+    restart: always
+    ports:
+      - "3030:3000" # Expose Langfuse on 3030 to avoid 3000 conflicts
+    environment:
+      - DATABASE_URL=postgresql://langfuse:langfuse-password@langfuse-db:5432/langfuse
+      - CLICKHOUSE_URL=http://langfuse-clickhouse:8123
+      - NEXTAUTH_SECRET=generate-a-strong-secret-here
+      - NEXTAUTH_URL=https://clinivisa.com # Final public URL
+      - LANGFUSE_INIT_ORG_NAME=HelixOS
+      - LANGFUSE_INIT_PROJECT_NAME=helix-os-dev
+      - LANGFUSE_INIT_USER_EMAIL=admin@clinivisa.com
+      - LANGFUSE_INIT_USER_PASSWORD=admin-password-set-me
+      - LANGFUSE_CSP_UNSAFE_EVAL=true # Required for some self-hosted features
+    networks:
+      - langfuse-net
+
+networks:
+  langfuse-net:
+    driver: bridge
+
+volumes:
+  langfuse_db_data:
+  langfuse_clickhouse_data:
+
+# --- Cloudflare Tunnel Setup ---
+# To serve via clinivisa.com:
+# 1. Run: cloudflared tunnel route dns <TUNNEL_ID> clinivisa.com
+# 2. Add config to your tunnel's yaml:
+#    ingress:
+#      - hostname: clinivisa.com
+#        service: http://localhost:3030
+#      - service: http_status:404

@@ -1,0 +1,159 @@
+'use server'
+
+import { SearchParams } from '@/types/research'
+
+/**
+ * Parses natural language queries into structured SearchParams using Ollama's gemma4:31b model.
+ * This function acts as the ResearchDiscoverAgent's intent parser, extracting medical research
+ * search parameters from user queries.
+ * 
+ * @param query - Natural language search query from the user
+ * @returns Promise<SearchParams> - Structured search parameters with extracted intent
+ * 
+ * @example
+ * const params = await parseIntentWithAgent('What are the latest RCTs on diabetes management in adults?')
+ * // Returns:
+ * // {
+ * //   searchTerms: ['diabetes management', 'RCT'],
+ * //   evidenceLevel: 'RCT',
+ * //   population: 'adults',
+ * //   timeHorizon: 'last 5 years',
+ * //   studyDesign: 'randomized controlled trial'
+ * // }
+ */
+export async function parseIntentWithAgent(query: string): Promise<SearchParams> {
+  try {
+    // Call Ollama endpoint with gemma4:31b model
+    const response = await callOllamaForParsing(query)
+    
+    // Parse the response into SearchParams
+    const searchParams = parseOllamaResponse(response)
+    
+    return searchParams
+  } catch (error) {
+    // Fallback to simple keyword extraction on error
+    return fallbackKeywordExtraction(query)
+  }
+}
+
+/**
+ * Calls the Ollama API endpoint to parse the query using gemma4:31b.
+ */
+async function callOllamaForParsing(query: string): Promise<string> {
+  const systemPrompt = `You are a medical research query parser. Your task is to extract search intent from natural language queries.
+    
+You must respond ONLY with valid JSON (no markdown, no explanation). The JSON must have this exact structure:
+{
+  "searchTerms": ["term1", "term2"],
+  "evidenceLevel": "RCT|meta-analysis|observational|any",
+  "population": "adults|children|elderly|any",
+  "timeHorizon": "last 5 years|last 1 year|any",
+  "studyDesign": "randomized controlled trial|observational|any"
+}
+
+Extract the most relevant values from the user query. If a field is not mentioned, use "any".
+Search terms should be 1-3 key medical/research concepts from the query.`
+
+  const response = await fetch('https://ollama.clinivisa.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      model: 'gemma4:31b',
+      messages: [
+        {
+          role: 'system',
+          content: systemPrompt
+        },
+        {
+          role: 'user',
+          content: query
+        }
+      ],
+      temperature: 0.3,
+      max_tokens: 500,
+      stream: false
+    })
+  })
+
+  if (!response.ok) {
+    throw new Error(`Ollama API error: ${response.statusText}`)
+  }
+
+  const data = await response.json() as any
+  
+  if (!data.choices || !data.choices[0]) {
+    throw new Error('Invalid Ollama response structure')
+  }
+
+  return data.choices[0].message.content
+}
+
+/**
+ * Parses the Ollama response and validates it against SearchParams interface.
+ */
+function parseOllamaResponse(content: string): SearchParams {
+  try {
+    const parsed = JSON.parse(content)
+    
+    // Validate required fields
+    if (!parsed.searchTerms || !Array.isArray(parsed.searchTerms)) {
+      throw new Error('Invalid searchTerms field')
+    }
+    
+    if (!parsed.evidenceLevel || typeof parsed.evidenceLevel !== 'string') {
+      throw new Error('Invalid evidenceLevel field')
+    }
+    
+    if (!parsed.population || typeof parsed.population !== 'string') {
+      throw new Error('Invalid population field')
+    }
+    
+    if (!parsed.timeHorizon || typeof parsed.timeHorizon !== 'string') {
+      throw new Error('Invalid timeHorizon field')
+    }
+    
+    if (!parsed.studyDesign || typeof parsed.studyDesign !== 'string') {
+      throw new Error('Invalid studyDesign field')
+    }
+
+    return {
+      searchTerms: parsed.searchTerms,
+      evidenceLevel: parsed.evidenceLevel,
+      population: parsed.population,
+      timeHorizon: parsed.timeHorizon,
+      studyDesign: parsed.studyDesign
+    }
+  } catch (error) {
+    throw new Error(`Failed to parse Ollama response: ${error instanceof Error ? error.message : 'Unknown error'}`)
+  }
+}
+
+/**
+ * Fallback function to extract keywords from query when API fails.
+ * Uses simple keyword extraction from the first few words.
+ */
+function fallbackKeywordExtraction(query: string): SearchParams {
+  // Extract keywords by splitting and filtering common words
+  const commonWords = new Set([
+    'what', 'are', 'the', 'on', 'in', 'is', 'of', 'a', 'an', 'and', 'or', 'but', 'for', 'to', 'from',
+    'latest', 'recent', 'current', 'studies', 'study', 'research', 'about', 'regarding', 'concerning'
+  ])
+
+  const words = query.toLowerCase().split(/\s+/).filter(word => {
+    const cleaned = word.replace(/[?.,!]/g, '').trim()
+    return cleaned && cleaned.length > 2 && !commonWords.has(cleaned)
+  })
+
+  // Use first 2-3 unique words as search terms
+  const searchTerms = words.slice(0, 3)
+
+  return {
+    searchTerms: searchTerms.length > 0 ? searchTerms : ['research'],
+    evidenceLevel: 'any',
+    population: 'any',
+    timeHorizon: 'any',
+    studyDesign: 'any'
+  }
+}

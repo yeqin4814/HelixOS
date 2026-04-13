@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+set timeout 60
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+
+spawn ssh $user@$host "find ~ -maxdepth 2 -name \"docker-compose*.yml\""
+expect "password:"
+send "$password\r"
+expect eof

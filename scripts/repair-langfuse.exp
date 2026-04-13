@@ -1,0 +1,137 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cd /home/qin/langfuse\r"
+send "sudo tee /home/qin/langfuse/docker-compose.yml << 'CONFIG'
+version: '3'
+
+services:
+  langfuse-db:
+    image: postgres:16
+    restart: always
+    environment:
+      - POSTGRES_USER=langfuse
+      - POSTGRES_PASSWORD=langfuse-password
+      - POSTGRES_DB=langfuse
+    volumes:
+      - langfuse_db_data:/var/lib/postgresql/data
+    networks:
+      - langfuse-net
+
+  langfuse-clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    restart: always
+    environment:
+      - CLICKHOUSE_USER=langfuse
+      - CLICKHOUSE_PASSWORD=langfuse-ch-password
+      - CLICKHOUSE_DB=langfuse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+    networks:
+      - langfuse-net
+
+  langfuse-redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass langfuse-redis-password
+    restart: always
+    networks:
+      - langfuse-net
+
+  langfuse-minio:
+    image: minio/minio:latest
+    restart: always
+    command: server /data --console-address \":9001\"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadminpassword
+    volumes:
+      - langfuse_minio_data:/data
+    networks:
+      - langfuse-net
+
+  langfuse-minio-create-bucket:
+    image: minio/mc:latest
+    depends_on:
+      - langfuse-minio
+    entrypoint: >
+      /bin/sh -c \"
+      until (/usr/bin/mc alias set myminio http://langfuse-minio:9000 minioadmin minioadminpassword) do echo '...waiting...' && sleep 1; done;
+      /usr/bin/mc mb myminio/langfuse;
+      exit 0;
+      \"
+    networks:
+      - langfuse-net
+
+  langfuse-server:
+    image: langfuse/langfuse:latest
+    restart: always
+    depends_on:
+      - langfuse-db
+      - langfuse-clickhouse
+      - langfuse-redis
+      - langfuse-minio
+    ports:
+      - \"3030:3000\"
+    environment:
+      - DATABASE_URL=postgresql://langfuse:langfuse-password@langfuse-db:5432/langfuse
+      - CLICKHOUSE_MIGRATION_URL=clickhouse://langfuse-clickhouse:9000/langfuse
+      - CLICKHOUSE_USER=langfuse
+      - CLICKHOUSE_PASSWORD=langfuse-ch-password
+      - CLICKHOUSE_DB=langfuse
+      - CLICKHOUSE_CLUSTER_ENABLED=false
+      - REDIS_URL=redis://:langfuse-redis-password@langfuse-redis:6379
+      - REDIS_HOST=langfuse-redis
+      - REDIS_PORT=6379
+      - REDIS_AUTH=langfuse-redis-password
+      - LANGFUSE_ENABLE_REDIS=true
+      - LANGFUSE_S3_EVENT_UPLOAD_BUCKET=langfuse
+      - LANGFUSE_S3_EVENT_UPLOAD_PREFIX=events
+      - LANGFUSE_S3_EVENT_UPLOAD_REGION=us-east-1
+      - LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT=http://langfuse-minio:9000
+      - LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID=minioadmin
+      - LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY=minioadminpassword
+      - LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE=true
+      - NEXTAUTH_SECRET=ai-agent-secret-1775588303
+      - NEXTAUTH_URL=https://langfuse.clinivisa.com
+      - ENCRYPTION_SALT=ai-agent-salt-helix-os-development-key-2026
+      - SALT=ai-agent-salt-helix-os-development-key-2026
+      - HOSTNAME=0.0.0.0
+      - LANGFUSE_INIT_ORG_NAME=HelixOS
+      - LANGFUSE_INIT_PROJECT_NAME=helix-os-dev
+      - LANGFUSE_INIT_USER_EMAIL=admin@clinivisa.com
+      - LANGFUSE_INIT_USER_PASSWORD=Clinivisa2026!
+      - LANGFUSE_CSP_UNSAFE_EVAL=true
+    networks:
+      - langfuse-net
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+networks:
+  langfuse-net:
+    driver: bridge
+
+volumes:
+  langfuse_db_data:
+  langfuse_clickhouse_data:
+  langfuse_minio_data:
+CONFIG\r"
+expect "password"
+send "$pass\r"
+expect "$ "
+send "sudo docker compose up -d --remove-orphans\r"
+expect "$ "
+send "sudo docker restart langfuse-langfuse-server-1\r"
+expect "$ "
+send "exit\r"
+expect eof

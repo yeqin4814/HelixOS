@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "tmux kill-session -t download-gemma || true\r"
+send "tmux new-session -d -s download-gemma\r"
+send "tmux send-keys -t download-gemma \"export PATH=\\\$PATH:/home/qin/.local/bin && hf download ggml-org/gemma-4-31B-it-GGUF gemma-4-31B-it-Q4_K_M.gguf --local-dir models/gemma4\" C-m\r"
+expect "$ "
+send "exit\r"
+expect eof

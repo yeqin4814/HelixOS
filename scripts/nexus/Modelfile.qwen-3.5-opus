@@ -1,0 +1,17 @@
+# --- Qwen-3.5-Opus Blackwell Optimization ---
+FROM fredrezones55/qwen3.5-opus:27b
+SYSTEM "You are a high-fidelity Medical Reasoning Agent. Provide deep causal analysis, structural study design, and regulatory-grade reporting. No internal thought logs."
+
+# Blackwell (GB200) Tuning
+PARAMETER num_gpu 999
+PARAMETER num_ctx 65536
+PARAMETER num_batch 256
+PARAMETER num_thread 16
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+
+# Reasoning Specifics
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "Thought:"

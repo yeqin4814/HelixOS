@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+set timeout 600
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+send "mkdir -p lib/agents/access lib/agents/marketplace lib/agents/kpi lib/agents/quality scripts/blackwell\r"
+expect "$ "
+send "exit\r"
+expect eof

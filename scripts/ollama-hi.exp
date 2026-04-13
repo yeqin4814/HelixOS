@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "ollama run gemma-4:latest \"hi\"\r"
+expect {
+    "Hi" { puts "Responded!" }
+    timeout { puts "Timed out!" }
+}
+send "exit\r"
+expect eof

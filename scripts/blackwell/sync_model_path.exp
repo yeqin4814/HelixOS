@@ -1,0 +1,20 @@
+#!/usr/bin/expect -f
+set timeout 1200
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Correct the model path to the actual file found on disk
+send "sed -i 's|/models/gemma-4-31B-it-NVFP4-turbo.gguf|/models/gemma4/gemma-4-31B-it-Q4_K_M.gguf|g' scripts/blackwell/deploy-turboquant.sh\r"
+expect "$ "
+send "bash scripts/blackwell/deploy-turboquant.sh\r"
+expect "$ "
+send "docker ps -f name=llama-cpp-turboquant-31b\r"
+expect "$ "
+send "docker logs -f llama-cpp-turboquant-31b --tail 50\r"
+# Give it some time to load the model
+sleep 15
+send "\x03"
+expect "$ "
+send "exit\r"
+expect eof

@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "curl -s -X POST -H \"Content-Type: application/json\" -d '{\"prompt\": \"Instruct: Hello! What is your name? Output:\", \"n_predict\": 128}' http://localhost:8080/completion\r"
+expect "$ "
+send "exit\r"
+expect eof

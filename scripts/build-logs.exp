@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+
+set timeout 600
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+
+send "docker compose -f ~/docker-compose.spark.yml build\r"
+# Wait and capture everything
+expect eof

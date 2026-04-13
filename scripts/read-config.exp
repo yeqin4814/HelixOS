@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cat /home/qin/.ollama/models/blobs/sha256-8368ab6829a60ec11eedbdd312578e5c6e2a11ed8f6b7f5f771210c3e2775975\r"
+expect "$ "
+send "exit\r"
+expect eof

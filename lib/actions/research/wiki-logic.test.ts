@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest'
+import { resolveWikiLinks, evaluateLatentRelation } from './wiki-actions'
+
+describe('Research Wiki Logic Units', () => {
+  describe('resolveWikiLinks', () => {
+    it('should wrap existing titles in double brackets', async () => {
+      const content = 'This study involves GLP-1 and Tirzepatide in clinical trials.'
+      const titles = ['GLP-1', 'Tirzepatide']
+      const result = await resolveWikiLinks(content, titles)
+      expect(result).toBe('This study involves [[GLP-1]] and [[Tirzepatide]] in clinical trials.')
+    })
+
+    it('should prioritize longer titles to avoid partial matches (Greedy Match)', async () => {
+      const content = 'We are studying Gene Therapy for specific conditions.'
+      const titles = ['Gene', 'Gene Therapy']
+      const result = await resolveWikiLinks(content, titles)
+      expect(result).toBe('We are studying [[Gene Therapy]] for specific conditions.')
+    })
+
+    it('should be case-insensitive', async () => {
+      const content = 'glp-1 is effective.'
+      const titles = ['GLP-1']
+      const result = await resolveWikiLinks(content, titles)
+      expect(result).toBe('[[GLP-1]] is effective.')
+    })
+
+    it('should not wrap already wrapped titles', async () => {
+      const content = 'Already linked [[GLP-1]].'
+      const titles = ['GLP-1']
+      const result = await resolveWikiLinks(content, titles)
+      expect(result).toBe('Already linked [[GLP-1]].')
+    })
+  })
+
+  describe('evaluateLatentRelation', () => {
+    it('should return true if they share 2+ bolded entities', () => {
+      const s1 = { 
+        title: 'Section A', 
+        content: 'Focuses on **Metformin** and **Diabetes Type 2** outcomes.' 
+      }
+      const s2 = { 
+        title: 'Section B', 
+        content: 'Longitudinal study of **Metformin** in **Diabetes Type 2** patients.' 
+      }
+      expect(evaluateLatentRelation(s1, s2)).toBe(true)
+    })
+
+    it('should return true if one section mentions the other\'s title', () => {
+      const s1 = { title: 'BRCA1 Mutations', content: 'Discussion on genetic markers.' }
+      const s2 = { title: 'Cancer Risk', content: 'Relates to BRCA1 Mutations research.' }
+      expect(evaluateLatentRelation(s1, s2)).toBe(true)
+    })
+
+    it('should return false if there is no detectable semantic overlap', () => {
+      const s1 = { title: 'Cardiology', content: 'Heart health data.' }
+      const s2 = { title: 'Botany', content: 'Plant biology study.' }
+      expect(evaluateLatentRelation(s1, s2)).toBe(false)
+    })
+  })
+})

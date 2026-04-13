@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+set timeout 10
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+
+spawn ssh $user@$host "docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' && curl -s localhost:11434/api/tags"
+expect {
+    "password:" {
+        send "$password\r"
+    }
+    timeout {
+        send_user "Connection timed out\n"
+        exit 1
+    }
+}
+expect eof

@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "cd llama-native/build && ./bin/llama-server --help | grep flash\r"
+expect "$ "
+send "exit\r"
+expect eof

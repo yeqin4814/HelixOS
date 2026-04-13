@@ -80,3 +80,23 @@ export interface SynthesisInsight {
   relevance?: number
   evidenceIds?: string[]
 }
+
+export interface SearchParams {
+  searchTerms: string[]
+  evidenceLevel: string // "RCT" | "meta-analysis" | "observational" | "any"
+  population: string    // "adults" | "children" | "elderly" | "any"
+  timeHorizon: string   // "last 5 years" | "last 1 year" | "any"
+  studyDesign: string   // "randomized controlled trial" | "observational" | "any"
+}
+
+export interface PubMedResult {
+  pmid: string
+  title: string
+  authors: string[]
+  journal: string
+  publicationYear: number
+  abstract: string
+  doi?: string
+  url: string
+  evidenceLevel: string // inferred from keywords
+}

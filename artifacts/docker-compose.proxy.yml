@@ -1,0 +1,11 @@
+services:
+  litellm-proxy:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: litellm-blackwell-proxy
+    network_mode: host
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml
+    environment:
+      - LITELLM_LOG=DEBUG
+    command: [ "--config", "/app/config.yaml", "--port", "11434", "--num_workers", "8" ]
+    restart: always

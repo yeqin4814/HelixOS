@@ -1,0 +1,19 @@
+#!/usr/bin/expect -f
+set timeout 120
+spawn scp -o StrictHostKeyChecking=no scripts/blackwell/helix_benchmark.sh qin@100.102.193.58:~/helix_benchmark.sh
+expect "password: "
+send "ye85512\r"
+expect eof
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Explicitly install bc if missing for math calculations
+send "sudo apt-get install -y bc\r"
+expect "password for qin:"
+send "ye85512\r"
+expect "$ "
+send "bash ~/helix_benchmark.sh\r"
+expect "$ "
+send "exit\r"
+expect eof

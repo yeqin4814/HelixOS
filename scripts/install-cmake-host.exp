@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set host "100.102.193.58"
+set user "qin"
+set pass "ye85512"
+spawn ssh $user@$host
+expect "password:"
+send "$pass\r"
+expect "$ "
+send "sudo apt update && sudo apt install -y cmake g++ build-essential\r"
+expect "password for qin:"
+send "$pass\r"
+expect "$ "
+send "exit\r"
+expect eof

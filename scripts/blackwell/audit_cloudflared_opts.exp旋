@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
+expect "password: "
+send "ye85512\r"
+expect "$ "
+# Re-examine the full config.yml for originRequest tunables
+send "cat /home/qin/.cloudflared/config.yml\r"
+expect "$ "
+# Check if there are any other cloudflared configs (e.g. env vars in docker)
+send "docker inspect cloudflared-clinivisa --format '{{.Config.Env}}'\r"
+expect "$ "
+send "exit\r"
+expect eof

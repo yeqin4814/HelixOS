@@ -1,0 +1,18 @@
+#!/usr/bin/expect -f
+set timeout 60
+set host "100.102.193.58"
+set user "qin"
+set password "ye85512"
+
+spawn ssh $user@$host "bash ~/optimize-ollama-dgx.sh"
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    "password for qin:" {
+        send "$password\r"
+        exp_continue
+    }
+}
+expect eof
