@@ -1,6 +1,13 @@
 'use server'
 
-import { SearchParams, ClinicalTrialResult } from '@/types/research'
+import { SearchParams, ClinicalTrialResult, TrialFilters } from '@/types/research'
+
+/**
+ * Extended SearchParams with advanced filters
+ */
+interface ExtendedSearchParams extends SearchParams {
+  advancedFilters?: TrialFilters
+}
 
 /**
  * Searches ClinicalTrials.gov using the AACT (Aggregate Analysis of ClinicalTrials.gov) API.
@@ -20,7 +27,7 @@ import { SearchParams, ClinicalTrialResult } from '@/types/research'
  *   studyDesign: 'Interventional'
  * })
  */
-export async function searchClinicalTrials(params: SearchParams): Promise<ClinicalTrialResult[]> {
+export async function searchClinicalTrials(params: ExtendedSearchParams): Promise<ClinicalTrialResult[]> {
   try {
     // Build query parameters
     const queryParams = buildClinicalTrialsQuery(params)
@@ -73,7 +80,7 @@ export async function searchClinicalTrials(params: SearchParams): Promise<Clinic
 /**
  * Builds query parameters for ClinicalTrials.gov AACT API from SearchParams.
  */
-function buildClinicalTrialsQuery(params: SearchParams): Record<string, string | undefined> {
+function buildClinicalTrialsQuery(params: ExtendedSearchParams): Record<string, string | undefined> {
   const queryParams: Record<string, string | undefined> = {
     pageSize: '20',
     format: 'json'
@@ -84,6 +91,71 @@ function buildClinicalTrialsQuery(params: SearchParams): Record<string, string |
     queryParams.query = params.searchTerms.join(' ')
   }
 
+  // Use advanced filters if provided
+  if (params.advancedFilters) {
+    const advFilters = params.advancedFilters
+
+    // Phase filter from advanced filters
+    if (advFilters.phases && advFilters.phases.length > 0) {
+      const phaseMappings = advFilters.phases.map((p) => mapPhaseToQuery(p))
+      if (phaseMappings.length > 0) {
+        queryParams['filter.studyPhase'] = phaseMappings.join(',')
+      }
+    }
+
+    // Status filter from advanced filters
+    if (advFilters.statuses && advFilters.statuses.length > 0) {
+      const statusMappings = advFilters.statuses.map((s) => mapStatusToQuery(s))
+      if (statusMappings.length > 0) {
+        queryParams['filter.overallStatus'] = statusMappings.join(',')
+      }
+    }
+
+    // Study type filter from advanced filters
+    if (advFilters.studyTypes && advFilters.studyTypes.length > 0) {
+      const typeMappings = advFilters.studyTypes.map((t) => mapStudyTypeToQuery(t))
+      if (typeMappings.length > 0) {
+        queryParams['filter.studyType'] = typeMappings.join(',')
+      }
+    }
+
+    // Age group from advanced filters
+    if (advFilters.ageGroup && advFilters.ageGroup !== 'All') {
+      const ageMapping = mapAgeGroupToQuery(advFilters.ageGroup)
+      if (ageMapping) {
+        queryParams['filter.ageGroup'] = ageMapping
+      }
+    }
+
+    // Gender filter from advanced filters
+    if (advFilters.gender && advFilters.gender !== 'All') {
+      queryParams['filter.gender'] = mapGenderToQuery(advFilters.gender)
+    }
+
+    // Location filter from advanced filters
+    if (advFilters.location) {
+      queryParams['filter.location'] = advFilters.location
+    }
+
+    // Sponsor filter from advanced filters
+    if (advFilters.sponsor) {
+      queryParams['filter.sponsor'] = advFilters.sponsor
+    }
+
+    // Date range filter from advanced filters
+    if (advFilters.dateRange) {
+      if (advFilters.dateRange.start) {
+        queryParams['filter.startDate.min'] = advFilters.dateRange.start.toISOString().split('T')[0]
+      }
+      if (advFilters.dateRange.end) {
+        queryParams['filter.startDate.max'] = advFilters.dateRange.end.toISOString().split('T')[0]
+      }
+    }
+
+    return queryParams
+  }
+
+  // Fallback to legacy filter logic
   // Filter by study phase based on evidenceLevel
   if (params.evidenceLevel && params.evidenceLevel !== 'any') {
     const phases = mapEvidenceLevelToPhases(params.evidenceLevel)
@@ -111,6 +183,83 @@ function buildClinicalTrialsQuery(params: SearchParams): Record<string, string |
   }
 
   return queryParams
+}
+
+/**
+ * Maps TrialFilter phase to API query format
+ */
+function mapPhaseToQuery(phase: string): string {
+  switch (phase) {
+    case 'Phase 1':
+      return 'PHASE1'
+    case 'Phase 2':
+      return 'PHASE2'
+    case 'Phase 3':
+      return 'PHASE3'
+    case 'Phase 4':
+      return 'PHASE4'
+    case 'Not Applicable':
+      return 'NOT_APPLICABLE'
+    default:
+      return phase
+  }
+}
+
+/**
+ * Maps TrialFilter status to API query format
+ */
+function mapStatusToQuery(status: string): string {
+  switch (status) {
+    case 'Recruiting':
+      return 'RECRUITING'
+    case 'Completed':
+      return 'COMPLETED'
+    case 'Withdrawn':
+      return 'WITHDRAWN'
+    case 'Not yet recruiting':
+      return 'NOT_YET_RECRUITING'
+    default:
+      return status.toUpperCase()
+  }
+}
+
+/**
+ * Maps TrialFilter study type to API query format
+ */
+function mapStudyTypeToQuery(type: string): string {
+  switch (type) {
+    case 'Interventional':
+      return 'INTERVENTIONAL'
+    case 'Observational':
+      return 'OBSERVATIONAL'
+    case 'Expanded Access':
+      return 'EXPANDED_ACCESS'
+    default:
+      return type.toUpperCase()
+  }
+}
+
+/**
+ * Maps TrialFilter age group to API query format
+ */
+function mapAgeGroupToQuery(ageGroup: string): string {
+  switch (ageGroup) {
+    case 'Adult':
+      return 'ADULT'
+    case 'Child':
+      return 'CHILD'
+    case 'Older Adult':
+      return 'OLDER_ADULT'
+    default:
+      return ageGroup.toUpperCase()
+  }
+}
+
+/**
+ * Maps TrialFilter gender to API query format
+ */
+function mapGenderToQuery(gender: string): string {
+  return gender.toUpperCase()
 }
 
 /**

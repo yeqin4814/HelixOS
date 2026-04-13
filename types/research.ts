@@ -171,3 +171,28 @@ export interface ResearchIngestionSegment {
   createdAt: Date
   updatedAt: Date
 }
+
+export interface TrialFilters {
+  phases?: ('Phase 1' | 'Phase 2' | 'Phase 3' | 'Phase 4' | 'Not Applicable')[]
+  statuses?: ('Recruiting' | 'Completed' | 'Withdrawn' | 'Not yet recruiting')[]
+  studyTypes?: ('Interventional' | 'Observational' | 'Expanded Access')[]
+  ageGroup?: 'All' | 'Adult' | 'Child' | 'Older Adult'
+  gender?: 'All' | 'Male' | 'Female' | 'Other'
+  location?: string
+  sponsor?: string
+  dateRange?: {
+    start: Date
+    end: Date
+  }
+}
+
+export interface SavedSearch {
+  id: string
+  name: string
+  description?: string
+  source: 'pubmed' | 'clinical-trials' | 'cochrane'
+  filters: Record<string, any>
+  resultCount?: number
+  createdAt: Date
+  updatedAt: Date
+}
