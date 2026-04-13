@@ -135,3 +135,30 @@ export interface DiscoverySearchResults {
   totalResults: number
   searchTime: number // milliseconds
 }
+
+export interface Notebook {
+  id: string
+  name: string
+  description?: string
+  createdAt: Date
+  updatedAt: Date
+  documentCount: number
+}
+
+export interface ResearchIngestionSegment {
+  id: string
+  notebookId: string
+  sourceId?: string
+  content: string
+  metadata: {
+    title: string
+    authors?: string[]
+    journal?: string
+    url?: string
+  }
+  discoverySource?: "pubmed" | "clinical-trials" | "cochrane"
+  discoveryId?: string
+  discoveryChecksum?: string
+  createdAt: Date
+  updatedAt: Date
+}
