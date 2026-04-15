@@ -83,5 +83,7 @@ export async function deleteSynthesis(id: string): Promise<boolean> {
   }
 }
 
-export { calculateFindingConfidence, detectSupersession } from "./research-scoring";
+// Utility functions removed from "use server" re-export.
+// Import directly from ./research-scoring instead.
+
 

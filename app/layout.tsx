@@ -5,9 +5,9 @@ import { SidebarShell } from "@/components/shell/sidebar-shell";
 import { ToastProvider } from "@/components/ui/toast";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-context";
-// import { ResearchCommandPalette } from "@/components/domain/evidence-center/research-command-palette";
+import { ResearchCommandPalette } from "@/components/domain/evidence-center/research-command-palette";
 import { MarketplaceProvider } from "@/components/domain/marketplace/marketplace-context";
-// import { BackgroundWarmer } from "@/components/domain/operations/background-warmer";
+import { BackgroundWarmer } from "@/components/domain/operations/background-warmer";
 import "./globals.css";
 
 const inter = Inter({
@@ -58,8 +58,8 @@ export default function RootLayout({
                   <ProgramProvider>
                     <SidebarShell>
                       {children}
-                      {/* <ResearchCommandPalette /> */}
-                      {/* <BackgroundWarmer /> */}
+                      <ResearchCommandPalette />
+                      <BackgroundWarmer />
                     </SidebarShell>
                   </ProgramProvider>
                 </ToastProvider>

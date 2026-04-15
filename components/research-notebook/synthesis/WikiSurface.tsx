@@ -30,10 +30,10 @@ export function WikiSurface({
     <TooltipProvider>
       <div className="flex flex-col gap-10 pb-40">
         {/* Floating Intelligence Palette — fixed top relative to container */}
-        <div className="sticky top-0 z-20 py-6 border-b border-border/60 bg-background/60 backdrop-blur-xl -mx-8 px-8 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <h2 className="text-xl font-black tracking-tight font-fira text-foreground">Synthesis Workspace</h2>
-            <div className="flex items-center gap-2 border-l border-border pl-6 h-6">
+        <div className="sticky top-0 z-20 py-8 border-b border-border/20 bg-background/80 backdrop-blur-2xl -mx-8 px-8 flex items-center justify-between transition-all duration-300">
+          <div className="flex items-center gap-8">
+            <h2 className="text-2xl font-black tracking-tighter font-fira text-foreground/90">Synthesis Workspace</h2>
+            <div className="flex items-center gap-4 border-l border-border/20 pl-8 h-8">
               {/* Specialized Modules */}
               {[
                 { id: 'Pathway_Architect', icon: Network, label: 'Pathway Architect', color: 'text-indigo-500' },
@@ -94,24 +94,24 @@ export function WikiSurface({
               ))}
             </AnimatePresence>
           ) : (
-            <div className="py-24 flex flex-col items-center justify-center text-center space-y-8">
+            <div className="py-32 flex flex-col items-center justify-center text-center space-y-10">
               <div className="relative group">
-                <div className="absolute inset-0 bg-primary/20 blur-[60px] rounded-full animate-pulse group-hover:bg-primary/30 transition-all" />
-                <div className="relative w-24 h-24 bg-card border border-border/60 rounded-3xl flex items-center justify-center shadow-xl">
-                  <BrainCircuit className="w-10 h-10 text-primary/40 group-hover:scale-110 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-primary/10 blur-[80px] rounded-full animate-pulse group-hover:bg-primary/20 transition-all duration-1000" />
+                <div className="relative w-28 h-28 bg-card/50 backdrop-blur-xl border border-border/40 rounded-[2.5rem] flex items-center justify-center shadow-premium group-hover:shadow-premium-xl transition-all duration-500">
+                  <BrainCircuit className="w-12 h-12 text-primary/30 group-hover:text-primary/60 group-hover:scale-110 transition-all duration-700" />
                 </div>
               </div>
-              <div className="space-y-3 max-w-sm">
-                <h3 className="text-2xl font-black tracking-tight text-foreground/90 font-fira">Initialize Living Wiki</h3>
-                <p className="text-sm text-muted-foreground/50 leading-relaxed font-medium">
+              <div className="space-y-4 max-w-sm">
+                <h3 className="text-3xl font-black tracking-tighter text-foreground/90 font-fira">Initialize Living Wiki</h3>
+                <p className="text-sm text-foreground/40 leading-relaxed font-medium">
                   Your research findings are ready for synthesis. Trigger a specialized module or create your first section to begin building your knowledge base.
                 </p>
               </div>
               
               {isThinking && (
-                <div className="flex items-center gap-3 px-6 py-3 rounded-2xl bg-primary/5 border border-primary/10">
-                  <Loader2 className="w-4 h-4 text-primary animate-spin" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-primary font-fira">Agent Fleet Mobilizing...</span>
+                <div className="flex items-center gap-4 px-8 py-4 rounded-2xl bg-primary/5 border border-primary/10 shadow-premium">
+                  <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-primary font-fira">Agent Fleet Mobilizing...</span>
                 </div>
               )}
             </div>
