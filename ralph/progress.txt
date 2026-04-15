@@ -1,9 +1,15 @@
 # Ralph Progress Log - Research Notebook Intelligence Hardening
 
-## [PENDING]
+## [DONE]
 - US-001: Eliminate duplicated trial fallback block in discovery-actions.ts
 - US-002: Decompose oracleSearch into focused helper functions
 - US-003: Consolidate dual NexusProvider instances into singleton
 - US-004: Extract retention decay and confidence scoring into research-scoring.ts
 - US-005: Replace hardcoded year and magic numbers in discovery-actions.ts
 - US-006: Add supersession badge to FindingCard component
+
+## [SUMMARY]
+- Codebase is now SOLID-compliant with SRP and OCP improvements.
+- Extracted domain logic to pure function module `research-scoring.ts`.
+- Simplified `oracleSearch` orchestration.
+- Verified type safety for all new/refactored paths.

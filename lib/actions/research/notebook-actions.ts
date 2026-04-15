@@ -1,20 +1,13 @@
 "use server"
 
-import { NexusProvider } from "@/lib/agent/nexus-provider";
+import { nexus } from "@/lib/agent/nexus-provider";
 import { logger } from "@/lib/agents/voltagent-config";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { Notebook, ResearchIngestionSegment } from "@/types/research";
 import crypto from "crypto";
 import { detectSupersession } from "./synthesis-actions";
-
-/**
- * Server Actions for Research Notebook (backed by Open Notebook MCP)
- */
-
-const nexus = new NexusProvider({ 
-    mock: process.env.NODE_ENV === 'development' && !process.env.OPEN_NOTEBOOK_MCP_URL 
-});
+import { applyRetentionDecay } from "./research-scoring";
 
 export type NotebookActionResult = 
     | { success: true; data: any; error?: never | null }
@@ -134,29 +127,7 @@ export async function getResearchNotebookAction(notebookId: string): Promise<Not
         
         // Apply Retention Curve / Decay Logic (Wiki v2 pattern)
         if (parsed.success && parsed.data?.findings) {
-            parsed.data.findings = parsed.data.findings.map((f: any) => {
-                const ingestedAt = f.analytics?.ingested_at ? new Date(f.analytics.ingested_at) : new Date(f.year, 0);
-                const ageDays = (Date.now() - ingestedAt.getTime()) / (1000 * 60 * 60 * 24);
-                
-                // Decay confidence by 2% for every 30 days of inactivity
-                const decayPerMonth = 0.02;
-                const decayFactor = ageDays / 30 * decayPerMonth;
-                const baseConfidence = f.analytics?.confidence || f.relevance || 0.8;
-                
-                return {
-                    ...f,
-                    analytics: {
-                        ...f.analytics,
-                        confidence: Math.max(0.1, baseConfidence - decayFactor),
-                        age_days: Math.floor(ageDays)
-                    }
-                };
-            });
-            
-            // Re-sort by decayed confidence
-            parsed.data.findings.sort((a: any, b: any) => 
-                (b.analytics?.confidence || 0) - (a.analytics?.confidence || 0)
-            );
+            parsed.data.findings = applyRetentionDecay(parsed.data.findings);
         }
 
         return parsed;

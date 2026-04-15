@@ -68,8 +68,18 @@ export function FindingCard({
         "group relative overflow-hidden bg-card border-border hover:border-primary/40 transition-all duration-500 hover:shadow-premium-lg z-0",
         finding.relevance > 0.95 && "ring-1 ring-primary/20 bg-background/50",
         isSelected && "ring-2 ring-primary border-primary/50 bg-primary/5",
-        compactView && "border-none shadow-none bg-transparent hover:bg-muted/30"
+        compactView && "border-none shadow-none bg-transparent hover:bg-muted/30",
+        finding.analytics?.superseded_by && "opacity-60 grayscale"
       )}>
+        {/* Superseded Badge */}
+        {finding.analytics?.superseded_by && (
+          <div className="absolute top-2 left-2 z-30 px-2 py-0.5 bg-destructive/10 border border-destructive/20 rounded-md shadow-sm backdrop-blur-sm animate-pulse">
+            <span className="text-[8px] font-black uppercase tracking-widest text-destructive font-fira">
+              Superseded
+            </span>
+          </div>
+        )}
+
         {/* Interactive Glass Sheen */}
         <div 
           className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"

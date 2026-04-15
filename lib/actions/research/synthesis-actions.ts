@@ -2,6 +2,7 @@
 
 import { SynthesisSummary } from '@/types/research';
 import { logger } from '@/lib/agents/voltagent-config';
+import { calculateFindingConfidence, detectSupersession } from "./research-scoring";
 
 // In-memory storage for syntheses (in production, this would use a database)
 const synthesesStore = new Map<string, SynthesisSummary & { notebookId: string }>();
@@ -82,27 +83,5 @@ export async function deleteSynthesis(id: string): Promise<boolean> {
   }
 }
 
-/**
- * Calculates a confidence score for a finding based on weighted discovery metrics.
- */
-export function calculateFindingConfidence(analytics: any): number {
-    if (!analytics || !analytics.weights) return 0.5;
-    const { weights } = analytics;
-    const score = (weights.recency * 0.3) + (weights.authority * 0.4) + (weights.semantic_fit * 0.3);
-    return Math.min(Math.max(score, 0), 1);
-}
+export { calculateFindingConfidence, detectSupersession } from "./research-scoring";
 
-/**
- * Detects if a new finding contradicts or updates an existing finding.
- */
-export function detectSupersession(newFinding: any, existingFindings: any[]): string | undefined {
-    const matchingEntity = existingFindings.find(e => 
-        e.entities.some((ent: string) => newFinding.entities.includes(ent)) &&
-        e.title.toLowerCase().includes(newFinding.title.toLowerCase().split(' ')[0])
-    );
-
-    if (matchingEntity && (newFinding.year || 0) > (matchingEntity.year || 0)) {
-        return matchingEntity.id;
-    }
-    return undefined;
-}
