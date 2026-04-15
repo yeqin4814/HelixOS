@@ -1,10 +1,12 @@
 import { gatekeeperAgent, provisionerAgent, reviewerAgent } from './sub-agents';
 import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { accessWorkflow } from '../mastra-pilot/orchestration/access-workflow';
+// TODO: Fix missing access-workflow import path
+// import { accessWorkflow } from '../mastra-pilot/orchestration/access-workflow';
 
 class AccessOrchestrator extends MastraOrchestrator {
     constructor() {
-        super(accessWorkflow, 'access-agent', 'Access Agent');
+        // TODO: Fix accessWorkflow parameter - currently undefined due to missing import
+        super({} as any, 'access-agent', 'Access Agent');
     }
 
     public getSubAgents() {

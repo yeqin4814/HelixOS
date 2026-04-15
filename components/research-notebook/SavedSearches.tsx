@@ -44,41 +44,41 @@ export function SavedSearches({ source, onSelectSearch }: SavedSearchesProps) {
 
   if (loading) {
     return (
-      <div className="p-4 border border-gray-200 rounded-lg">
-        <h3 className="font-medium mb-3">Saved Searches</h3>
-        <div className="text-gray-500 text-sm">Loading...</div>
+      <div className="p-6 border border-border/50 rounded-2xl bg-muted/5">
+        <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-4 font-fira">Saved Repositories</h3>
+        <div className="text-muted-foreground/40 text-[11px] font-medium italic">Syncing archival data...</div>
       </div>
     )
   }
 
   return (
-    <div className="p-4 border border-gray-200 rounded-lg bg-white">
-      <h3 className="font-medium mb-3 text-sm">Saved Searches</h3>
-      {error && <div className="text-red-600 text-sm mb-2">{error}</div>}
+    <div className="p-6 border border-border/60 rounded-2xl bg-card shadow-sm">
+      <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-4 font-fira">Saved Repositories</h3>
+      {error && <div className="text-destructive text-[11px] font-bold mb-3 p-2 bg-destructive/10 rounded-lg">{error}</div>}
       {searches.length === 0 ? (
-        <p className="text-gray-500 text-sm">No saved searches yet</p>
+        <p className="text-muted-foreground/40 text-[11px] font-medium leading-relaxed italic">No historical searches found in this node.</p>
       ) : (
-        <ul className="space-y-2">
+        <ul className="space-y-3">
           {searches.map((search) => (
             <li
               key={search.id}
-              className="flex items-center justify-between p-2 bg-gray-50 rounded hover:bg-gray-100 transition-colors"
+              className="flex items-center justify-between p-3 bg-muted/20 border border-border/40 rounded-xl hover:bg-primary/5 hover:border-primary/20 transition-all group"
             >
               <button
                 onClick={() => onSelectSearch(search)}
                 className="text-left flex-1 cursor-pointer"
               >
-                <div className="font-medium text-sm">{search.name}</div>
+                <div className="font-bold text-[13px] text-foreground group-hover:text-primary transition-colors">{search.name}</div>
                 {search.description && (
-                  <div className="text-xs text-gray-500">{search.description}</div>
+                  <div className="text-[11px] text-muted-foreground/60 leading-tight mt-0.5">{search.description}</div>
                 )}
                 {search.resultCount !== undefined && (
-                  <div className="text-xs text-gray-500">{search.resultCount} results</div>
+                  <div className="text-[10px] uppercase font-black tracking-widest text-primary/40 mt-1 font-fira">{search.resultCount} Entires</div>
                 )}
               </button>
               <button
                 onClick={() => handleDelete(search.id)}
-                className="px-2 py-1 text-red-600 hover:bg-red-50 rounded text-xs font-medium ml-2"
+                className="px-2.5 py-1.5 text-destructive/60 hover:text-destructive hover:bg-destructive/10 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ml-3 font-fira"
               >
                 Delete
               </button>

@@ -94,7 +94,7 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
 
   return (
     <ErrorBoundary>
-      <div className="flex-1 flex flex-col h-full bg-white">
+      <div className="flex-1 flex flex-col h-full bg-background">
         {/* Unified Hub — prominent and versatile */}
         <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-10">
           <UnifiedIngestionHub 

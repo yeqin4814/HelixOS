@@ -70,38 +70,47 @@ export function AddToNotebookDropdown({
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-medium transition-colors flex items-center gap-1"
+        className="w-full py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-2"
       >
         <span>Add to Notebook</span>
-        <ChevronDown className="w-4 h-4" />
+        <ChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
-          {isLoading ? (
-            <div className="px-3 py-2 text-sm text-gray-600">Loading notebooks...</div>
-          ) : notebooks.length === 0 ? (
-            <div className="px-3 py-2 text-sm text-gray-600">No notebooks yet</div>
-          ) : (
-            <>
-              {notebooks.map((notebook) => (
-                <button
-                  key={notebook.id}
-                  onClick={() => handleSelectNotebook(notebook.id, notebook.name)}
-                  className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 border-b border-gray-100 last:border-b-0"
-                >
-                  {notebook.name}
-                </button>
-              ))}
-            </>
-          )}
+        <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-card border border-border/60 rounded-xl shadow-premium z-50 overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="p-1.5 space-y-1">
+            {isLoading ? (
+              <div className="px-3 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center font-fira">
+                Syncing Notebooks...
+              </div>
+            ) : notebooks.length === 0 ? (
+              <div className="px-3 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center font-fira">
+                No active repositories
+              </div>
+            ) : (
+              <div className="max-h-[200px] overflow-y-auto">
+                {notebooks.map((notebook) => (
+                  <button
+                    key={notebook.id}
+                    onClick={() => handleSelectNotebook(notebook.id, notebook.name)}
+                    className="w-full text-left px-3 py-2.5 text-[11px] font-bold text-foreground hover:bg-primary/10 hover:text-primary rounded-lg transition-colors flex items-center justify-between group"
+                  >
+                    <span>{notebook.name}</span>
+                    <div className="size-1.5 rounded-full bg-primary/20 group-hover:bg-primary transition-colors" />
+                  </button>
+                ))}
+              </div>
+            )}
 
-          <button
-            onClick={handleCreateNew}
-            className="w-full text-left px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 font-medium"
-          >
-            + Create new notebook
-          </button>
+            <div className="pt-1 mt-1 border-t border-border/30">
+              <button
+                onClick={handleCreateNew}
+                className="w-full text-left px-3 py-2.5 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/10 rounded-lg transition-colors font-fira"
+              >
+                + Initialize New Repo
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
