@@ -2,6 +2,7 @@
 
 import { SynthesisSummary } from '@/types/research';
 import { logger } from '@/lib/agents/voltagent-config';
+import { calculateFindingConfidence, detectSupersession } from "./research-scoring";
 
 // In-memory storage for syntheses (in production, this would use a database)
 const synthesesStore = new Map<string, SynthesisSummary & { notebookId: string }>();
@@ -81,3 +82,6 @@ export async function deleteSynthesis(id: string): Promise<boolean> {
     throw error;
   }
 }
+
+export { calculateFindingConfidence, detectSupersession } from "./research-scoring";
+

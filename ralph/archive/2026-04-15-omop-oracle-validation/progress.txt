@@ -1,0 +1,39 @@
+# Ralph Progress Log - Evidence Synthesis Hardening
+
+## [DONE]
+- Archiving previous MedTech Digital Twin mission.
+- Initializing the Research Notebook Discovery PRD.
+- US-001: SOLID Strategy Pattern Refactor.
+- US-002: Heuristic Parser for Discovery Cards.
+- US-003: Evidence Registry Verification.
+- [x] April 1, 2:15 PM: Finalized SOLID hardening, fixed DB schema regressions, and verified UI with Pinchtab.
+- [x] All unit tests passing with sequential Vitest execution.
+- [x] UI snapshot captured and verified (research-notebook-ui.png).
+- Refactored `searchNotebookAction` in `lib/actions/notebook-actions.ts`.
+- Implemented `lib/agent/discovery-strategies.ts` with PubMed, Trials, and Scholar strategies.
+- Wired "Link to Canvas" functionality for discovery promotion.
+- Verified bit-perfect 10/10 UI/UX quality in browser.
+
+## [SOLID HARDENING - 2026-03-31]
+- NB-001: Eliminated all `any[]` type escapes (use-workbench-state.ts, IntelligenceSidebar.tsx).
+- NB-002: Decomposed SynthesisLab (449→232 lines) into EntityGraph + SynthesisCommands.
+- NB-003: Added `res.ok` guards to all 6 API fetch paths across hooks and page.tsx.
+- NB-004: Created SynthesisErrorBoundary wrapping IntelligenceSidebar.
+- NB-005: Fixed double-fetch-on-mount bug (useCallback dep cycle in loadCollections).
+- Extracted `createMessage()` helper to DRY up Message construction in page.tsx.
+- Fixed hardcoded confidence score (0.94) to use `insight.relevance` from data.
+
+## [UX AUDIT FIXES - 2026-04-01]
+- P0: Fixed badge overflow — METHOD badge now shows first word only with truncate/max-w-[180px].
+- P0: Bumped trending insight tags from text-[8px] to text-[11px] for WCAG readability.
+- P1: Fixed 12 low-contrast text instances (/40 → /60 minimum) across 4 layout components.
+- P2: Replaced native <select> with styled DropdownMenu in WorkbenchHeader (territory picker).
+- P2: Bumped tab trigger text from text-[10px] to text-[11px] for readability.
+- P2: Bumped view toggle text from text-[9px] to text-[10px].
+- P3: Replaced "0ms persistence" jargon with "instant local persistence" in empty state.
+- All fixes verified in browser — tsc clean, no regressions.
+
+## [CONCLUDED]
+- Mission successful. Discovery Hub in Research Notebook is fully functional and scalable.
+- SOLID hardening complete. All 5 Ralph stories verified passing.
+- UX audit complete. 8 accessibility/design issues resolved.

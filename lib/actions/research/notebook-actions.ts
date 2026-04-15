@@ -1,19 +1,13 @@
 "use server"
 
-import { NexusProvider } from "@/lib/agent/nexus-provider";
+import { nexus } from "@/lib/agent/nexus-provider";
 import { logger } from "@/lib/agents/voltagent-config";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { Notebook, ResearchIngestionSegment } from "@/types/research";
 import crypto from "crypto";
-
-/**
- * Server Actions for Research Notebook (backed by Open Notebook MCP)
- */
-
-const nexus = new NexusProvider({ 
-    mock: process.env.NODE_ENV === 'development' && !process.env.OPEN_NOTEBOOK_MCP_URL 
-});
+import { detectSupersession } from "./synthesis-actions";
+import { applyRetentionDecay } from "./research-scoring";
 
 export type NotebookActionResult = 
     | { success: true; data: any; error?: never | null }
@@ -69,11 +63,25 @@ export async function createResearchNotebook(title: string, context?: string): P
 export async function addResearchNoteAction(notebookId: string, title: string, content: string, source_url?: string): Promise<NotebookActionResult> {
     logger.info(`[RESEARCH] Adding note to ${notebookId}: ${title}`);
     try {
+        // 1. Fetch existing state to check for contradictions (supersession detection)
+        const existingData = await getResearchNotebookAction(notebookId);
+        const existingFindings = existingData.success ? (existingData.data?.findings || []) : [];
+        const supersededId = detectSupersession(
+            { title, content, entities: [], year: new Date().getFullYear() }, 
+            existingFindings
+        );
+
+        // 2. Create the note with lifecycle metadata
         const resultString = await nexus.callNotebookTool('create_note', { 
             notebook_id: notebookId, 
             title, 
             content,
-            metadata: { source_url }
+            metadata: { 
+                source_url,
+                superseded_id: supersededId,
+                ingested_at: new Date().toISOString(),
+                audit_reason: "Manual addition via Scout UI"
+            }
         });
         const result = parseNexusResponse(resultString, 'create_note');
         
@@ -115,10 +123,42 @@ export async function listResearchNotebooksAction(): Promise<NotebookActionResul
 export async function getResearchNotebookAction(notebookId: string): Promise<NotebookActionResult> {
     try {
         const result = await nexus.callNotebookTool('get_notebook', { notebook_id: notebookId });
-        return parseNexusResponse(result, 'get_notebook');
+        const parsed = parseNexusResponse(result, 'get_notebook');
+        
+        // Apply Retention Curve / Decay Logic (Wiki v2 pattern)
+        if (parsed.success && parsed.data?.findings) {
+            parsed.data.findings = applyRetentionDecay(parsed.data.findings);
+        }
+
+        return parsed;
     } catch (error: any) {
         console.error('Notebook action failure:', { tool: 'get_notebook', args: { notebookId }, error: error.message })
         return { success: false, error: error.message || 'Operation failed' }
+    }
+}
+
+/**
+ * Crystallize a discovery mission into a permanent notebook digest.
+ * Takes the current mission query and findings, synthesizes a summary, and persists it.
+ */
+export async function crystallizeMissionAction(notebookId: string, missionQuery: string, findings: any[]) {
+    logger.info(`[RESEARCH] Crystallizing mission: "${missionQuery}" → ${notebookId} (${findings.length} findings)`);
+    try {
+        const digest = {
+            title: `Mission Digest: ${missionQuery}`,
+            content: findings.slice(0, 10).map(f => `• [${f.type}] ${f.title} (${f.source}, ${f.year}) — Confidence: ${Math.round((f.analytics?.confidence || f.relevance) * 100)}%`).join('\n'),
+            metadata: {
+                mission_query: missionQuery,
+                finding_count: findings.length,
+                crystallized_at: new Date().toISOString(),
+                top_entities: [...new Set(findings.flatMap((f: any) => f.entities || []))].slice(0, 10)
+            }
+        };
+
+        return await addResearchNoteAction(notebookId, digest.title, digest.content);
+    } catch (error: any) {
+        logger.error(`[RESEARCH] Crystallization failed: ${error.message}`);
+        return { success: false, error: error.message };
     }
 }
 

@@ -1,0 +1,46 @@
+{
+  "project": "Helix OS - OMOP Oracle Suite",
+  "branchName": "feat/omop-oracle-oracle-suite-expansion",
+  "description": "Validation of the OMOP Oracle Suite including RAG Mapping & Genomic CDM rules.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Verify RAG-Powered Mapping suggests valid JSON",
+      "description": "As a developer, I want to ensure the Prophetic Mapping engine returns valid, schema-compliant suggestions using structured output.",
+      "acceptanceCriteria": [
+        "generatePropheticMapping returns objects matching the Zod schema",
+        "Confidence scores are correctly handled from search results",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Validate Genomic DQD Rule on Variant Table",
+      "description": "As a researcher, I want to ensure that VAF > 1.0 is correctly flagged in the VARIANT_OCCURRENCE table.",
+      "acceptanceCriteria": [
+        "QualityChecker.check flags records with invalid VAF",
+        "CheckResult status is 'FAIL'",
+        "TypeCheck passes",
+        "Tests pass"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Decoupled Ingestion staging via IngestionService",
+      "description": "As a user, I want a centralized service to stage raw clinical data from CSV files.",
+      "acceptanceCriteria": [
+        "IngestionService.stageTable creates staging table correctly",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
