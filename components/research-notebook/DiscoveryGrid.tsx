@@ -21,6 +21,7 @@ interface DiscoveryGridProps {
   notebooks: ResearchNotebook[]
   onNewNotebook: () => void
   onFindingSelect: (finding: FindingCardType) => void
+  onCrystallize?: () => void
   forcedView?: 'grid' | 'graph'
   compactView?: boolean
 }
@@ -35,6 +36,7 @@ export function DiscoveryGrid({
   notebooks,
   onNewNotebook,
   onFindingSelect,
+  onCrystallize,
   forcedView = 'grid',
   compactView = false
 }: DiscoveryGridProps) {
@@ -54,6 +56,7 @@ export function DiscoveryGrid({
         resultsCount={results.length}
         selectedCount={selectedIds.length}
         onBulkCollect={onBulkCollect}
+        onCrystallize={onCrystallize}
       />
 
       <AnimatePresence mode="wait">

@@ -22,6 +22,8 @@ export interface ResearchAnalytics {
   impactFactor?: number
   methodology?: string
   confidence?: number
+  confirmations?: number
+  superseded_by?: string
   weights: {
     recency: number
     authority: number

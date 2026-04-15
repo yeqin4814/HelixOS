@@ -184,6 +184,78 @@ export class NexusProvider {
         return this.callMCPTool(process.env.OPEN_NOTEBOOK_MCP_URL || "https://notebook-mcp.clinivisa.com/mcp", toolName, args);
     }
 
+    /**
+     * Executes the "Triple Retrieval Pattern" (BM25 + Vector + Knowledge Graph).
+     * Follows the blueprint from LLM Wiki v2 for high-fidelity discovery.
+     */
+    async tripleSearch(query: string, limit: number = 10) {
+        logger.info(`[NexusProvider] Executing Triple Search: ${query}`);
+        
+        try {
+            // 1. Concurrent Search Execution across three distinct retrieval streams
+            const [vectorRes, keywordRes, graphRes] = await Promise.all([
+                this.callNotebookTool('vector_search', { query, limit }),
+                this.callNotebookTool('keyword_search', { query, limit }),
+                this.callNotebookTool('graph_search', { query, limit })
+            ]);
+
+            // 2. Parse results (handling text/JSON variety from MCP)
+            const parse = (res: any) => {
+                try {
+                    const parsed = typeof res === 'string' ? JSON.parse(res) : res;
+                    return parsed.findings || parsed.data?.findings || [];
+                } catch (e) {
+                    return [];
+                }
+            };
+
+            const vectorFindings = parse(vectorRes);
+            const keywordFindings = parse(keywordRes);
+            const graphFindings = parse(graphRes);
+
+            // 3. Reciprocal Rank Fusion (RRF) for weighted consensus
+            return this.fuseResults([vectorFindings, keywordFindings, graphFindings]);
+            
+        } catch (error) {
+            logger.error(`[NexusProvider] Triple Search failed: ${error}`);
+            // Fallback to basic oracle search if triple search fails
+            const fallback = await this.callNotebookTool('oracle_search', { query, limit });
+            try {
+                const parsed = typeof fallback === 'string' ? JSON.parse(fallback) : fallback;
+                return parsed.findings || parsed.data?.findings || [];
+            } catch (e) {
+                return [];
+            }
+        }
+    }
+
+    /**
+     * Reciprocal Rank Fusion (RRF) Algorithm
+     * Combines multiple ranked lists into a single score.
+     */
+    private fuseResults(resultSets: any[][], k = 60) {
+        const scores: Record<string, number> = {};
+        const items: Record<string, any> = {};
+
+        resultSets.forEach((set) => {
+            set.forEach((item, rank) => {
+                const id = item.id;
+                if (!id) return;
+                items[id] = item;
+                // RRF Score: Sum( 1 / (k + rank) )
+                scores[id] = (scores[id] || 0) + (1 / (k + rank + 1));
+            });
+        });
+
+        return Object.values(items)
+            .map(item => ({ 
+                ...item, 
+                relevance: (item.relevance || 0.5) * 0.7 + (scores[item.id] || 0) * 0.3,
+                rrfScore: scores[item.id] 
+            }))
+            .sort((a, b) => b.rrfScore - a.rrfScore);
+    }
+
     private normalizeResponse(responseData: any): string {
         // If it's already an error, return it
         if (responseData.error) {
@@ -272,7 +344,7 @@ export class NexusProvider {
                     (nb as any).findings.push(newNote);
                 }
                 mockResult = { success: true, data: newNote };
-            } else if (toolName === 'oracle_search') {
+            } else if (toolName === 'oracle_search' || toolName === 'vector_search' || toolName === 'keyword_search' || toolName === 'graph_search') {
                 mockResult = { success: true, findings: [] };
             }
             
@@ -333,3 +405,8 @@ export class NexusProvider {
         }
     }
 }
+
+/** Singleton instance for server-side use (e.g. discovery-actions) */
+export const nexus = new NexusProvider({
+    mock: process.env.NODE_ENV === 'development' && !process.env.OPEN_NOTEBOOK_MCP_URL
+});

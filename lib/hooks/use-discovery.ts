@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react"
 import { FindingCard, SearchStrategy } from "@/types/research"
 import { oracleSearch, getMedicalSourceContent } from "@/lib/actions/research/discovery-actions"
+import { crystallizeMissionAction } from "@/lib/actions/research/notebook-actions"
 import { toast } from "sonner"
 
 export function useDiscovery() {
@@ -13,11 +14,13 @@ export function useDiscovery() {
   const [selectedFinding, setSelectedFinding] = useState<FindingCard | null>(null)
   const [isFetchingDetails, setIsFetchingDetails] = useState(false)
   const [fullContent, setFullContent] = useState<string | null>(null)
+  const [lastQuery, setLastQuery] = useState<string>("")
 
   const handleSearch = useCallback(async (query: string, strategyId?: string) => {
     setIsSearching(true)
     const strategy = strategyId as SearchStrategy || activeStrategy
     try {
+      setLastQuery(query)
       const response = await oracleSearch({ query, mission_id: strategy })
       if (response.success && response.findings) {
         setResults(response.findings)
@@ -30,6 +33,18 @@ export function useDiscovery() {
       setIsSearching(false)
     }
   }, [activeStrategy])
+
+  const handleCrystallize = useCallback(async (notebookId: string) => {
+    if (!lastQuery || results.length === 0) return
+    
+    const promise = crystallizeMissionAction(notebookId, lastQuery, results)
+    
+    toast.promise(promise, {
+      loading: 'Crystallizing mission into permanent record...',
+      success: 'Mission distilled. Added permanent digest to notebook.',
+      error: 'Failed to crystallize mission.'
+    })
+  }, [lastQuery, results])
 
   const toggleSelection = useCallback((id: string) => {
     setSelectedIds(prev => 
@@ -72,6 +87,7 @@ export function useDiscovery() {
     isFetchingDetails,
     fullContent,
     handleSearch,
+    handleCrystallize,
     toggleSelection,
     selectFinding,
     closeFindingDetail

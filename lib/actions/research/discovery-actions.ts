@@ -3,11 +3,12 @@
 import { logger } from "@/lib/agents/voltagent-config";
 import * as pubmed from "@/lib/agents/tools/pubmed";
 import * as medicalMcp from "@/lib/agents/tools/medical-mcp";
+import { nexus } from "@/lib/agent/nexus-provider";
 
 /**
- * Searches the Evidence Oracle for clinical literature (PubMed, ClinicalTrials).
+ * Searches the Evidence Oracle for clinical literature (PubMed, ClinicalTrials) AND Internal Notebook insights.
  * 
- * Uses the Medical MCP and PubMed MCP to scout for real-time discovery results.
+ * Uses the Medical MCP, PubMed MCP, and Internal Triple-Search (BM25+Vector+Graph).
  */
 export async function oracleSearch(query: { query: string, mission_id?: string, metadata?: any }) {
     logger.info(`[ORACLE] Discovery scout mission started: ${JSON.stringify(query)}`);
@@ -21,22 +22,25 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
         const pubmedLimit = metaLimit || (mission === 'recent-only' ? 40 : 30);
         const trialsLimit = metaLimit || (mission === 'clinical-first' ? 25 : 15);
 
-        // 2. Concurrent Search Execution (Resilient)
-        const [pubmedRet, trialsRet] = await Promise.allSettled([
+        // 2. Concurrent Search Execution (Resilient + Internal Triple-Search)
+        const [pubmedRet, trialsRet, internalRet] = await Promise.allSettled([
             pubmed.pubmedSearch?.execute?.({ 
                 query: mission === 'recent-only' ? `${query.query} AND ("2023"[Date - Publication] : "3000"[Date - Publication])` : query.query, 
                 maxResults: pubmedLimit 
             }),
-            medicalMcp.searchClinicalTrials?.execute?.({ query: query.query, limit: trialsLimit })
+            medicalMcp.searchClinicalTrials?.execute?.({ query: query.query, limit: trialsLimit }),
+            nexus.tripleSearch(query.query, 5) // Internal Knowledge Base Phase 3
         ]);
 
         const pubmedResults = (pubmedRet.status === 'fulfilled' ? pubmedRet.value : null) as any;
         const trialsResults = (trialsRet.status === 'fulfilled' ? trialsRet.value : null) as any;
+        const internalResults = (internalRet.status === 'fulfilled' ? internalRet.value : []) as any[];
 
         if (pubmedRet.status === 'rejected') logger.warn(`[ORACLE] PubMed search failed: ${pubmedRet.reason}`);
         if (trialsRet.status === 'rejected') logger.warn(`[ORACLE] Medical MCP search failed: ${trialsRet.reason}`);
+        if (internalRet.status === 'rejected') logger.warn(`[ORACLE] Internal triple-search failed: ${(internalRet as PromiseRejectedResult).reason}`);
 
-        const findings: any[] = [];
+        const findings: any[] = [...(internalResults || [])];
 
         // Helper to calculate weighted relevance
         const calculateRelevance = (type: string, year: number, source: string, missionId: string) => {
@@ -193,7 +197,9 @@ export async function oracleSearch(query: { query: string, mission_id?: string, 
                 pubmed_count: pubmedResults?.count || 0,
                 pubmed_status: pubmedRet.status,
                 trials_status: trialsRet.status,
+                internal_status: internalRet.status,
                 trials_count: Array.isArray(trialsResults?.result) ? trialsResults.result.length : (trialsResults?.result ? 1 : 0),
+                internal_count: internalResults?.length || 0,
                 confidence_score: 0.94,
                 kg_nodes_linked: 120 + findings.length * 5 
             }

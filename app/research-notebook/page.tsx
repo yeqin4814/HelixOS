@@ -53,11 +53,6 @@ export default function ResearchNotebookPage() {
       return null;
     }
 
-    const handleNavigateTabs = (tab: string) => {
-      // This would need to be implemented with useLayoutState setter
-      // For now, we'll use default navigation
-    };
-
     switch (activeTab) {
       case 'discover':
         return <DiscoverTab notebookId={activeNotebookId || undefined} />;
@@ -104,4 +99,3 @@ export default function ResearchNotebookPage() {
     </ResearchWorkspace>
   );
 }
-
