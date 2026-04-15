@@ -106,7 +106,7 @@ export function CochraneCard({ result, onAddToNotebook, onExportSummary }: Cochr
         <p className="text-[13px] text-muted-foreground/80 leading-relaxed font-medium">
           {truncatedAbstract}
           {hasMoreContent && (
-            <span className="text-muted-foreground/40">...</span>
+            <span className="text-primary hover:underline cursor-pointer ml-1">Read more</span>
           )}
         </p>
       </div>
@@ -164,7 +164,7 @@ export function CochraneCard({ result, onAddToNotebook, onExportSummary }: Cochr
               rel="noopener noreferrer"
               className="w-full py-3 border border-border/60 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/10 text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 font-fira"
             >
-              <span>View Source</span>
+              <span>View on Cochrane Library</span>
               <ExternalLink className="size-3" />
             </a>
           </>

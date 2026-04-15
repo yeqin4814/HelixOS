@@ -149,7 +149,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCa
               rel="noopener noreferrer"
               className="w-full py-3 border border-border/60 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/10 text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 font-fira"
             >
-              <span>View Source</span>
+              <span>View on ClinicalTrials.gov</span>
               <ExternalLink className="size-3" />
             </a>
           </>

@@ -17,14 +17,15 @@ Unlike traditional data platforms that focus on raw table accessibility, Helix O
 
 Helix OS is structured into four distinct layers that define how users interact with and govern data assets.
 
-### Layer 1: Human Interface (The "Single Pane of Glass")
-Persona-based dashboards providing a unified experience across all governance modules. 
-- **Ops Mode**: High-contrast, executive-level "Command Center".
-- **Discovery Mode**: Commercial/Blue branded "Data Marketplace".
-- **Insights Mode**: "Decision Board" workspace for analysts.
+### Layer 1: Human Interface (The "Liquid Glass" Experience)
+Persona-based dashboards providing a unified high-fidelity experience across all modules. 
+- **Ops Mode**: High-contrast, executive-level "Liquid Glass" Command Center.
+- **Discovery Mode**: Commercial/Blue branded "Marketplace" with premium glassmorphism.
+- **Insights Mode**: "Decision Board" workspace for analysts with emerald/slate glass tokens.
+- **Research Mode**: Deep purple/indigo palette with high-precision scientific visualizations.
 
 ### Layer 2: Agentic Intelligence (The "Brain")
-A hierarchical multi-agent ecosystem powered by **VoltAgent**. This layer orchestrates specialized sub-agents to manage data health, access, and compliance autonomously.
+A hierarchical multi-agent ecosystem powered by the **Mastra-based Orchestration Pipeline**. This layer uses standardized `AbstractOrchestrator` shims to manage a fleet of 11 platform agents and 30+ specialized sub-agents.
 
 ### Layer 3: Semantic Middleware (The "Context")
 The platform's knowledge base, containing:
@@ -46,39 +47,38 @@ Bi-directional connectors to underlying enterprise infrastructure, managed via t
 Helix OS utilizes a dual-engine architecture to balance ultra-fast UX with regulatory-grade deep reasoning.
 
 ### 3.1 Orchestration Frameworks
-- **VoltAgent**: Primary real-time orchestrator for EASL and Platform Agents. Handles sub-agent planning and multi-tool execution.
-- **Mastra**: Deep Analysis engine for background asynchronous workflows (e.g., Parallel Compliance + ROI simulations).
+- **Mastra Orchestrator**: The primary reasoning engine for both real-time interactions and deep-analysis workflows. It provides a unified middleware pipeline (Guardrails -> Dispatch -> Synthesis) for all agents.
+- **Agentic Middleware Pipeline**: Every execution passes through Input Guardrails (PII Shield), Governance Gates (Approval Workflows), and Reasoning Trace Emitters for live UI step-streaming.
 
 ### 3.2 Decision Flow: "Intent-to-Asset"
 ```mermaid
 sequenceDiagram
-    participant U as User (JARVIS/Marketplace)
-    participant S as Semantic Orchestrator
+    participant U as User (JARVIS/Notebook)
+    participant O as Mastra Orchestrator
     participant H as Heuristic Bypass (<50ms)
-    participant V as VoltAgent (Planning)
-    participant M as Mastra (Deep Analysis)
-    participant A as Domain Agents
+    participant G as Input Guardrails
+    participant M as Agentic Middleware
+    participant A as Domain Specialists
 
-    U->>S: Natural Language Input
-    S->>H: Check Heuristic Cache
-    alt Match Found
-        H-->>U: Instant Results (Level 1)
-    else No Match
-        H->>V: Dynamic Planning
-        V->>A: Tool Execution
-        A-->>U: Federated Results
+    U->>O: Natural Language Intent
+    O->>G: Input Guardrail Check (PII/Scope)
+    G->>H: Check Heuristic Cache
+    alt Cache Hit
+        H-->>U: Instant Results (L1)
+    else Cache Miss
+        H->>M: Execution Workflow
+        M->>A: Specialist Tool Calling
+        A-->>U: Synthesized Response (L2)
     end
     
-    S->>M: Trigger Background Workflow
-    M->>M: Parallel ROI + Compliance Analysis
-    M->>U: Stream Deep Reasoning (Level 2)
+    M->>M: Emit Discovery Traces (Live)
 ```
 
 ### 3.3 Platform Agent Summary
 
 ```mermaid
 graph TD
-    User[User Interface] --> Orchestrator[Agent Orchestrator]
+    User[User Interface] --> Orchestrator[Mastra Orchestrator]
     
     Orchestrator --> Policy[Policy Agent]
     Orchestrator --> Quality[Quality Agent]
@@ -87,13 +87,17 @@ graph TD
     Orchestrator --> Search[Search Agent]
     Orchestrator --> Semantic[Semantic Agent]
     Orchestrator --> Evidence[Evidence Agent]
+    Orchestrator --> Insights[Insights Agent]
+    Orchestrator --> Marketplace[Marketplace Agent]
+    Orchestrator --> Registry[Registry Agent]
+    Orchestrator --> Team[Team Orchestrator]
 
-    subgraph "VoltAgent Platform Domain"
-        Policy --- Sentinel --- Codifier --- Enforcer
-        Quality --- Watchman --- Auditor --- Investigator
-        Access --- Gatekeeper --- Provisioner --- Reviewer
-        Semantic --- Lead --- Modeling --- Ontology --- Context --- Retrieval
-        Evidence --- Researcher --- Scenario --- Feasibility --- Writer --- Auditor
+    subgraph "Domain Specialist Fleet"
+        Policy --- Sentinel --- Codifier
+        Quality --- Watchman --- Auditor
+        Access --- Gatekeeper --- Provisioner
+        Evidence --- Researcher --- Designer --- Analyst --- Supervisor --- Scribe
+        Team --- Decomposer --- Executor --- Synthesizer
     end
 ```
 
@@ -113,11 +117,12 @@ graph TD
 
 ## 4. Persona Experience Modes
 
-| Mode | Target User | Aesthetic | Primary Objective |
+| Mode | Target User | Aesthetic (Liquid Glass) | Primary Objective |
 | :--- | :--- | :--- | :--- |
-| **Ops Mode** | CDO / Leadership | High-Contrast Dark | Risk heatmaps, KPI overviews, and issue triage. |
-| **Discovery Mode** | Business User | Novartis Blue | Finding "Gold" standard datasets and requesting access. |
-| **Insights Mode** | Data Analyst | Emerald / Slate | Parameterized simulation using "Insight Stencils". |
+| **Ops Mode** | CDO / Leadership | High-Contrast (Dark Mode) | Risk heatmaps and global signals. |
+| **Discovery Mode** | Business User | Novartis Blue (Glass) | Asset discovery and procurement. |
+| **Insights Mode** | Data Analyst | Emerald / Slate (Glass) | Parameterized simulation boards. |
+| **Research Mode** | Scientist | Deep Purple / Indigo | Evidence synthesis and protocol optimization. |
 
 ---
 
@@ -134,11 +139,11 @@ Helix OS delivers its functionality through six integrated centers:
 ---
 
 ## 6. Core Tech Stack
-- **Framework**: Next.js 14+ (App Router).
-- **Styling**: Tailwind CSS v4 featuring the "Modern Data Command" design system.
-- **Intelligence**: Dual-framework (VoltAgent + Mastra) with Heuristic Bypass.
-- **Governance**: Integrated better-auth with Persona-Guard.
-- **Data Layer**: Hybrid SQLite (Local) and LibSQL (Turso Remote) with WAL persistence.
+- **Framework**: Next.js 14+ (App Router) with high-fidelity React Server Components.
+- **Styling**: Tailwind CSS v4 featuring the **Liquid Glass Design System** (Glassmorphism, Vibrant Gradients, 3D Layers).
+- **Intelligence**: Unified Mastra Orchestration with Blackwell-optimized inference.
+- **Hardware**: DGX Spark (NVIDIA Blackwell sm_121) with Ollama v0.5.0+.
+- **Data Layer**: Turso (LibSQL) with WAL persistence and hierarchical OMOP mappings.
 
 ---
 

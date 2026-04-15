@@ -75,7 +75,7 @@ export function PubMedCard({ result, onAddToNotebook }: PubMedCardProps) {
         <p className="text-[13px] text-muted-foreground/80 leading-relaxed font-medium">
           {truncatedAbstract}
           {hasMoreContent && (
-            <span className="text-muted-foreground/40">...</span>
+            <span className="text-primary hover:underline cursor-pointer ml-1">Read more</span>
           )}
         </p>
       </div>
@@ -98,7 +98,7 @@ export function PubMedCard({ result, onAddToNotebook }: PubMedCardProps) {
           rel="noopener noreferrer" 
           className="text-[10px] font-black uppercase tracking-widest text-primary/60 hover:text-primary transition-colors font-fira"
         >
-          View Source
+          View on PubMed
         </a>
       </div>
 

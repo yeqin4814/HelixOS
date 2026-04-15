@@ -3,7 +3,7 @@
 This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.
 
 ## 1. Core Architecture Strategy
-Helix OS leverages the **Microsoft Agent Framework (RC)** for **Graph-based Orchestration**. The system is built on a "Supervisor/Router" pattern where **Platform-Level Agents** act as intelligent orchestrators, managing domain-specific sub-agents through deterministic execution graphs and shared state. This approach ensures high reliability, traceability, and enterprise-grade scalability.
+Helix OS leverages the **Mastra Orchestration Framework** for **Workflow-based Orchestration**. The system is built on a "Specialized Shim" pattern where **Platform-Level Agents** inherit from a standardized `AbstractOrchestrator`, managing domain-specific sub-agents through asynchronous execution graphs (Workflows) and shared state.
 
 ### Orchestration Principles
 - **State-Centric**: Every execution maintains a unified `AgentState` for full traceability.
@@ -14,7 +14,7 @@ Helix OS leverages the **Microsoft Agent Framework (RC)** for **Graph-based Orch
 ### High-Level Diagram
 ```mermaid
 graph TD
-    User[User / Mission Control] -- Intent --> Router[Platform Router]
+    User[User / Mission Control] -- Intent --> Router[Mastra Orchestrator]
     
     Router -- Dispatch --> Policy[Policy Orchestrator]
     Router -- Dispatch --> Quality[Quality Orchestrator]
@@ -23,44 +23,34 @@ graph TD
     Router -- Dispatch --> Search[Search Orchestrator]
     Router -- Dispatch --> Insights[Insights Orchestrator]
     Router -- Dispatch --> Evidence[Evidence Orchestrator]
+    Router -- Dispatch --> Marketplace[Marketplace Orchestrator]
+    Router -- Dispatch --> Registry[Registry Orchestrator]
+    Router -- Dispatch --> Semantic[Semantic Orchestrator]
+    Router -- Dispatch --> Team[Team Orchestrator]
 
     subgraph "Governance Domain"
         Policy --> Sentinel
         Policy --> Codifier
-        Policy --> Enforcer
-        Policy --> Arbiter
-        Policy --> Steward
     end
 
     subgraph "Quality Domain"
         Quality --> Watchman
         Quality --> Auditor
         Quality --> Investigator
-        Quality --> Diagnostician
-        Quality --> Governor
-    end
-
-    subgraph "Access Domain"
-        Access --> Gatekeeper
-        Access --> Provisioner
-        Access --> Reviewer
-        Access --> AuditorAccess[Access Auditor]
-        Access --> Revoker
     end
 
     subgraph "Evidence Domain"
-        Evidence --> Protocol[Protocol & SAP]
-        Evidence --> Causal[Causal Inference]
-        Evidence --> Synthetic[Data & Synthetic]
-        Evidence --> Regulatory[Regulatory Reporting]
-        Evidence --> Governance[Governance Scoring]
+        Evidence --> Researcher
+        Evidence --> Designer
+        Evidence --> AnalystEv[Analyst]
+        Evidence --> Supervisor
+        Evidence --> Scribe
     end
 
-    subgraph "Agentic DQM Domain"
-        DQM[Agentic DQM] --> Sentinel
-        DQM --> Semantic[Semantic Architect]
-        DQM --> UseCase[Use-Case Auditor]
-        DQM --> Broker[Insight Broker]
+    subgraph "Team Orchestration"
+        Team --> Decomposer
+        Team --> Executor
+        Team --> Synthesizer
     end
 ```
 
@@ -68,13 +58,17 @@ graph TD
 
 | Agent | Domain | Orchestration Role | Responsibilities |
 |-------|--------|------|------------------|
-| **Policy Agent** | Governance | *Supervisor* | Lifecycle management of data policies, compliance rules, and automated enforcement. |
-| **Quality Agent** | Data Quality | *Supervisor* | Real-time monitoring, anomaly detection, root cause analysis, and remediation. |
-| **Access Agent** | Identity | *Supervisor* | Access request validation, provisioning, certification, and revocation. |
-| **KPI Agent** | BI/Metrics | *Supervisor* | Computing governance metrics, forecasting trends, and generating executive reports. |
-| **Search Agent** | Discovery | *Supervisor* | Indexing assets, semantic search, and cross-catalog federation. |
-| **Insights Agent**| Analytics | *Supervisor* | Self-service business intelligence, scenario simulation, and visualization. |
-| **Evidence Agent**| Research | *Supervisor* | Orchestration of RWE studies, causal inference, and regulatory reporting. |
+| **Policy Agent** | Governance | *Supervisor* | Lifecycle management of data policies and compliance. |
+| **Quality Agent** | Data Quality | *Supervisor* | Real-time monitoring and anomaly remediation. |
+| **Access Agent** | Identity | *Supervisor* | Access request validation and JIT provisioning. |
+| **KPI Agent** | BI/Metrics | *Supervisor* | Computing governance metrics and ROI signals. |
+| **Search Agent** | Discovery | *Supervisor* | Indexing assets and cross-catalog federation. |
+| **Insights Agent**| Analytics | *Supervisor* | Scenario simulation and visualization stencils. |
+| **Evidence Agent**| Research | *Supervisor* | RWE studies (TTE) and regulatory synthesis. |
+| **Marketplace Agent**| Procurement| *Supervisor* | Automated data brokerage and negotiation. |
+| **Registry Agent**| AI Management| *Supervisor* | Model lifecycle and benchmark orchestration. |
+| **Semantic Agent**| Infrastructure| *Lead Agent* | Cognitive substrate and EASL orchestration. |
+| **Team Orchestrator**| Coordination| *Executive* | Chief of Staff for multi-agent workflows. |
 
 ---
 
@@ -150,11 +144,11 @@ graph TD
 
 | Sub-Agent | Role | Key Capabilities |
 |-----------|------|------------------|
-| **Protocol & SAP Agent** | **Study Design** | • **The Researcher**: Defines TTE frameworks, inclusion/exclusion criteria, and causal estimands.<br>• **The Scenario Architect**: Generates 5+ protocol scenarios (feasilbility vs rigor). |
-| **Causal Inference Agent**| **Statistical Execution**| • **Double Programming**: Generates parallel R (One-Step/WeightIt) and Python (CausalLib) scripts.<br>• **Methods**: Automates IPTW, MSM, and G-Formula execution.<br>• **Sensitivity**: Runs E-value and tipping point analysis. |
-| **Data & Synthetic Agent**| **Privacy & Emulation**| • **Synthetic Data**: Generates high-fidelity synthetic patient cohorts (OMOP/CDISC).<br>• **Digital Twins**: Deploys valid external control arms.<br>• **Privacy**: Ensures zero-PHI leakage with statistical preservation. |
-| **Regulatory Reporting Agent**| **Submission** | • **CSR Drafting**: Auto-drafts ICH-E3 compliant clinical study reports.<br>• **Safety**: Generates narratives for adverse events.<br>• **Summarization**: Executive briefs for CDO/CMO review. |
-| **Governance Scoring Agent**| **Marketplace** | • **Fit-for-Purpose**: Scores data assets against specific research use cases.<br>• **Quality**: Evaluates metadata completeness and accuracy.<br>• **Transparency**: Provides reasoning for suitability scores. |
+| **The Researcher** | **Scout Missions** | • **Evidence Discovery**: Autonomous search across PubMed/Cochrane.<br>• **Gap Identification**: Identifies clusters and contradictions in knowledge base. |
+| **The Designer** | **Study Design** | • **TTE Framework**: Designs Target Trial Emulation protocols.<br>• **Estimands**: Defines causal estimands aligned with ICH E9(R1). |
+| **The Analyst** | **Statistical Execution**| • **Causal Inference**: Executes PSM, IPTW, and MSM workflows.<br>• **OMOP Ingestion**: Maps raw source data to Gold Lakehouse schemas. |
+| **The Supervisor** | **Verification** | • **Guardrails**: Enforces Part 11 compliance and reproducibility.<br>• **Rigor Score**: Calculates scientific rigor of proposed designs. |
+| **The Scribe** | **Synthesis** | • **CSR Generation**: Auto-drafts ICH-E3 compliant study reports.<br>• **Synthesis Hub**: Aggregates multi-source evidence into supported narratives. |
 
 ### H. Agentic DQM Agents (Advanced Governance)
 *Orchestrates semantic quality, fit-for-purpose assessment, and human-AI negotiation.*

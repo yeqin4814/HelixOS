@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react"
 import { ChevronDown } from "lucide-react"
 import { toast } from "sonner"
 import { listNativeNotebooks } from "@/lib/actions/research/native-notebook-actions"
+import { cn } from "@/lib/utils"
 
 interface AddToNotebookDropdownProps {
   documentId: string
