@@ -1,46 +1,95 @@
 {
-  "project": "Helix OS - OMOP Oracle Suite",
-  "branchName": "feat/omop-oracle-oracle-suite-expansion",
-  "description": "Validation of the OMOP Oracle Suite including RAG Mapping & Genomic CDM rules.",
+  "project": "Helix OS - Research Notebook Intelligence Hardening",
+  "branchName": "ralph/research-intelligence-hardening",
+  "description": "SOLID hardening of the merged research notebook intelligence core. Addresses code smells CS-1 through CS-7 from the SOLID review: duplicated code, long methods, dual NexusProvider instances, and mixed responsibilities.",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Verify RAG-Powered Mapping suggests valid JSON",
-      "description": "As a developer, I want to ensure the Prophetic Mapping engine returns valid, schema-compliant suggestions using structured output.",
+      "title": "Eliminate duplicated trial fallback block in discovery-actions.ts",
+      "description": "As a developer, I want to remove the duplicated clinical trial fallback block so that future changes only need to be made in one place.",
       "acceptanceCriteria": [
-        "generatePropheticMapping returns objects matching the Zod schema",
-        "Confidence scores are correctly handled from search results",
+        "Extract helper function processClinicalTrialFallback(query, trialsResults, mission) in discovery-actions.ts",
+        "Lines 150-184 in discovery-actions.ts replaced with single function call",
+        "Identical behavior: string trial results still produce a synthesized finding card",
         "Typecheck passes"
       ],
       "priority": 1,
       "passes": false,
-      "notes": ""
+      "notes": "CS-2 from SOLID review. P0 priority. ~15 lines removed."
     },
     {
       "id": "US-002",
-      "title": "Validate Genomic DQD Rule on Variant Table",
-      "description": "As a researcher, I want to ensure that VAF > 1.0 is correctly flagged in the VARIANT_OCCURRENCE table.",
+      "title": "Decompose oracleSearch into focused helper functions",
+      "description": "As a developer, I want oracleSearch broken into composable helpers so each processing stage is independently testable.",
       "acceptanceCriteria": [
-        "QualityChecker.check flags records with invalid VAF",
-        "CheckResult status is 'FAIL'",
-        "TypeCheck passes",
+        "Extract processPubMedResults(pubmedResults, mission) returning FindingCard[]",
+        "Extract processClinicalTrialResults(trialsResults, query, mission) returning FindingCard[]",
+        "oracleSearch body references extracted helpers and stays under 60 lines",
+        "Typecheck passes",
         "Tests pass"
       ],
       "priority": 2,
       "passes": false,
-      "notes": ""
+      "notes": "CS-4 from SOLID review. Depends on US-001 being done first."
     },
     {
       "id": "US-003",
-      "title": "Decoupled Ingestion staging via IngestionService",
-      "description": "As a user, I want a centralized service to stage raw clinical data from CSV files.",
+      "title": "Consolidate dual NexusProvider instances into singleton",
+      "description": "As a developer, I want a single NexusProvider instance to avoid divergent mock state between notebook-actions and discovery-actions.",
       "acceptanceCriteria": [
-        "IngestionService.stageTable creates staging table correctly",
+        "notebook-actions.ts imports nexus singleton from @/lib/agent/nexus-provider instead of creating its own",
+        "Remove local const nexus = new NexusProvider(...) from notebook-actions.ts",
+        "Remove import of NexusProvider class from notebook-actions.ts (only import nexus)",
         "Typecheck passes"
       ],
       "priority": 3,
       "passes": false,
-      "notes": ""
+      "notes": "CS-6 from SOLID review. Simple import change."
+    },
+    {
+      "id": "US-004",
+      "title": "Extract retention decay and confidence scoring into research-scoring.ts",
+      "description": "As a developer, I want decay curve logic and confidence scoring in a dedicated pure-function module so they can be unit tested independently.",
+      "acceptanceCriteria": [
+        "Create lib/actions/research/research-scoring.ts with applyRetentionDecay(findings) and calculateFindingConfidence(analytics)",
+        "Move calculateFindingConfidence from synthesis-actions.ts to research-scoring.ts",
+        "Move decay curve logic (L136-159) from getResearchNotebookAction to applyRetentionDecay in research-scoring.ts",
+        "getResearchNotebookAction calls applyRetentionDecay(parsed.data.findings) instead of inline logic",
+        "synthesis-actions.ts re-exports calculateFindingConfidence from research-scoring.ts for backward compatibility",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "CS-7 from SOLID review. Creates a testable domain module."
+    },
+    {
+      "id": "US-005",
+      "title": "Replace hardcoded year and magic numbers in discovery-actions.ts",
+      "description": "As a developer, I want configurable values instead of magic numbers so the codebase stays accurate over time.",
+      "acceptanceCriteria": [
+        "Replace currentYear = 2024 with new Date().getFullYear()",
+        "Extract strategy weight profiles into a STRATEGY_WEIGHTS constant map",
+        "calculateRelevance uses STRATEGY_WEIGHTS[missionId] lookup instead of if/else chain",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "CS-3 from SOLID review. Addresses OCP violation in weight configuration."
+    },
+    {
+      "id": "US-006",
+      "title": "Add supersession badge to FindingCard component",
+      "description": "As a user, I want to see a visual indicator when a finding has been superseded by newer evidence.",
+      "acceptanceCriteria": [
+        "FindingCard shows 'Superseded' Badge when finding.analytics?.superseded_by is set",
+        "Superseded cards have reduced opacity (opacity-60) and grayscale filter",
+        "Badge uses destructive variant with animate-pulse",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "Visual feature that was in the old inline DiscoveryGrid but lost during refactor to component-based architecture."
     }
   ]
 }
