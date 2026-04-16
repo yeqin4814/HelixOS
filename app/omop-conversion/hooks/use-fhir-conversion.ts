@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { FHIRMappingEngine, FHIRMappingSuggestion } from "@/lib/omop/fhir-mapping-engine";
+import { FHIRMappingEngine, FHIRMappingSuggestion, IFHIRMappingProvider } from "@/lib/omop/fhir-mapping-engine";
 
 export interface FHIRMappingState {
     suggestions: FHIRMappingSuggestion[];
@@ -17,13 +17,15 @@ export function useFhirConversion(provider: IFHIRMappingProvider = new FHIRMappi
         isAnalyzing: false,
         hasResults: false,
         bundle: null,
-        certificate: null
+        certificate: null,
+        sourceType: null,
+        activeAssetId: null
     });
 
     const analyzeSource = useCallback(async (files: FileList | null) => {
         if (!files || files.length === 0) return;
 
-        setState(prev => ({ ...prev, isAnalyzing: true }));
+        setState(prev => ({ ...prev, isAnalyzing: true, sourceType: 'upload', activeAssetId: null }));
 
         // Simulate file parsing and schema detection
         setTimeout(() => {
@@ -42,10 +44,40 @@ export function useFhirConversion(provider: IFHIRMappingProvider = new FHIRMappi
                 isAnalyzing: false,
                 hasResults: true,
                 bundle,
-                certificate
+                certificate,
+                sourceType: 'upload',
+                activeAssetId: null
             });
         }, 1500);
     }, []);
+
+    const analyzeWarehouseAsset = useCallback(async (assetId: string) => {
+        setState(prev => ({ ...prev, isAnalyzing: true, sourceType: 'warehouse', activeAssetId: assetId }));
+
+        // Simulate fetching schema and data from Golden Warehouse
+        setTimeout(() => {
+            const mockTables = ['PERSON', 'OBSERVATION', 'MEASUREMENT'];
+            const mockColumns = {
+                'PERSON': ['person_id', 'birth_datetime', 'gender_concept_id', 'location_id'],
+                'OBSERVATION': ['observation_id', 'person_id', 'observation_concept_id', 'value_as_number'],
+                'MEASUREMENT': ['measurement_id', 'person_id', 'measurement_concept_id', 'value_as_number', 'unit_concept_id']
+            };
+
+            const suggestions = provider.suggestMappings(mockTables, mockColumns);
+            const bundle = provider.generateBundleTemplate(suggestions);
+            const certificate = provider.generateLineageCertificate(suggestions, `Golden Warehouse: ${assetId}`);
+
+            setState({
+                suggestions,
+                isAnalyzing: false,
+                hasResults: true,
+                bundle,
+                certificate,
+                sourceType: 'warehouse',
+                activeAssetId: assetId
+            });
+        }, 1200);
+    }, [provider]);
 
     const updateMapping = (index: number, updates: Partial<FHIRMappingSuggestion>) => {
         setState(prev => {
@@ -85,6 +117,7 @@ export function useFhirConversion(provider: IFHIRMappingProvider = new FHIRMappi
     return {
         ...state,
         analyzeSource,
+        analyzeWarehouseAsset,
         updateMapping,
         downloadReport,
         clearWorkspace

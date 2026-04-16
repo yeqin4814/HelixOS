@@ -88,7 +88,8 @@ function buildClinicalTrialsQuery(params: ExtendedSearchParams): Record<string, 
 
   // Add search terms - search condition/keyword fields
   if (params.searchTerms && params.searchTerms.length > 0) {
-    queryParams.query = params.searchTerms.join(' ')
+    // v2 API uses query.term instead of query
+    queryParams['query.term'] = params.searchTerms.join(' ')
   }
 
   // Use advanced filters if provided

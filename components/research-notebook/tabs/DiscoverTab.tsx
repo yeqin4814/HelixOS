@@ -120,13 +120,44 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
               <LoadingState />
             )}
 
-            {/* Empty state - no results yet */}
+            {/* Ready to Search state */}
+            {notebookId && !error && !isLoading && !searchResults && (
+              <EmptyState />
+            )}
+
+            {/* Notebook required state */}
             {!notebookId && !error && !isLoading && !searchResults && (
-              <div className="mb-6 p-8 rounded-xl bg-primary/5 border border-primary/20 text-primary text-[11px] font-black uppercase tracking-[0.2em] text-center flex flex-col items-center gap-4 group hover:bg-primary/10 transition-all duration-500 font-fira">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <FileStack className="w-5 h-5" />
+              <div className="relative group overflow-hidden rounded-3xl border border-white/20 bg-white/5 backdrop-blur-2xl p-12 text-center flex flex-col items-center gap-6 transition-all duration-700 hover:shadow-[0_0_50px_-12px_rgba(var(--primary-rgb),0.3)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                
+                <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center relative z-10 group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 ease-out">
+                  <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                  <FileStack className="w-10 h-10 text-primary relative z-10" />
                 </div>
-                <p>Select or create a notebook from the header to begin scouting evidence.</p>
+                
+                <div className="space-y-3 relative z-10">
+                  <h3 className="text-2xl font-black uppercase tracking-[0.3em] text-primary/80 font-fira">
+                    Notebook Required
+                  </h3>
+                  <p className="text-muted-foreground/60 max-w-sm text-sm leading-relaxed">
+                    Select or create a notebook from the header to initialize your Blackwell-optimized discovery engine.
+                  </p>
+                </div>
+
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/30 to-transparent my-2" />
+                
+                <div className="flex gap-4 items-center relative z-10">
+                  <div className="flex -space-x-2">
+                    {[1, 2, 3].map(i => (
+                      <div key={i} className="w-8 h-8 rounded-full bg-primary/10 border-2 border-background flex items-center justify-center">
+                        <div className="w-1 h-1 rounded-full bg-primary/40 animate-pulse" style={{ animationDelay: `${i * 200}ms` }} />
+                      </div>
+                    ))}
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/40 leading-none">
+                    Discovery Mesh Ready
+                  </span>
+                </div>
               </div>
             )}
 

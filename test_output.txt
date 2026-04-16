@@ -1,0 +1,80 @@
+
+ RUN  v4.0.18 /Users/nan/Documents/Projects/unified-cdo-os
+
+ ❯ components/research-notebook/__tests__/discovery-cards.test.tsx (39 tests | 8 failed) 197ms
+     ✓ renders title in bold 63ms
+     ✓ displays authors in gray text 3ms
+     ✓ displays journal and year 2ms
+     ✓ displays evidence level badge 1ms
+     ✓ truncates abstract to 200 characters with Read more link 2ms
+     ✓ renders Add to Notebook button 6ms
+     × calls onAddToNotebook when Add button is clicked 17ms
+     ✓ renders title in bold 5ms
+     ✓ displays status badge with color coding 2ms
+     ✓ displays phase badge 2ms
+     ✓ displays study type badge 1ms
+     ✓ displays conditions list 1ms
+     ✓ displays interventions list 1ms
+     ✓ displays enrollment count 1ms
+     ✓ displays locations 2ms
+     ✓ renders Add to Notebook button 5ms
+     ✓ renders external link to ClinicalTrials.gov 10ms
+     × calls onAddToNotebook when Add button is clicked 9ms
+     ✓ renders title in bold 3ms
+     ✓ displays study type badge 1ms
+     ✓ displays authors in gray text 1ms
+     ✓ displays publication year 1ms
+     ✓ displays outcomes list 1ms
+     ✓ displays DOI 1ms
+     ✓ truncates abstract to 200 characters with Read more link 1ms
+     ✓ renders Add to Notebook button 3ms
+     ✓ renders external link to Cochrane Library 9ms
+     × calls onAddToNotebook when Add button is clicked 8ms
+     × renders dropdown trigger button 0ms
+     × opens dropdown menu when button is clicked 0ms
+     × displays notebook options in dropdown 0ms
+     × calls onAdd callback when notebook is selected 0ms
+     ✓ routes PubMed results to PubMedCard component 3ms
+     ✓ routes ClinicalTrials results to ClinicalTrialsCard component 3ms
+     ✓ routes Cochrane results to CochraneCard component 3ms
+     ✓ displays grid with responsive columns 3ms
+     × passes onAddToNotebook callback to card components 14ms
+     ✓ shows empty state when no results 0ms
+     ✓ displays section headers for each source type 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > PubMedCard > calls onAddToNotebook when Add button is clicked
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > ClinicalTrialsCard > calls onAddToNotebook when Add button is clicked
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > CochraneCard > calls onAddToNotebook when Add button is clicked
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > renders dropdown trigger button
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > opens dropdown menu when button is clicked
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > displays notebook options in dropdown
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > calls onAdd callback when notebook is selected
+ FAIL  components/research-notebook/__tests__/discovery-cards.test.tsx > SourceSpecificDiscoveryGrid with source-specific routing > passes onAddToNotebook callback to card components
+ReferenceError: cn is not defined
+ ❯ AddToNotebookDropdown components/research-notebook/AddToNotebookDropdown.tsx:76:33
+     74|       >
+     75|         <span>Add to Notebook</span>
+     76|         <ChevronDown className={cn("size-3.5 transition-transform", is…
+       |                                 ^
+     77|       </button>
+     78| 
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:16583:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 31 passed (39)
+   Start at  10:21:50
+   Duration  845ms (transform 93ms, setup 93ms, import 149ms, tests 197ms, environment 317ms)
+
