@@ -9,6 +9,8 @@ export interface FHIRMappingState {
     hasResults: boolean;
     bundle: any | null;
     certificate: any | null;
+    sourceType: 'upload' | 'warehouse' | null;
+    activeAssetId: string | null;
 }
 
 export function useFhirConversion(provider: IFHIRMappingProvider = new FHIRMappingEngine()) {
