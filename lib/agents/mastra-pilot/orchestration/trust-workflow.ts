@@ -12,7 +12,7 @@ const routeStep = createStep({
     id: 'trust-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['compliance', 'risk', 'governance', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Trust Request: "${input.query}". Classify intent: compliance, risk, governance, or unknown.`,
             output: 'object',
@@ -33,7 +33,7 @@ const assessStep = createStep({
         verdict: z.string(),
         flags: z.array(z.string())
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await defaultModel.generate({
             prompt: `You are the Helix Blackwell Trust Advisor. 
             Evaluate trust for intent: ${input.intent}. 

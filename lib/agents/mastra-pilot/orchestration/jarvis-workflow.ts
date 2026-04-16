@@ -17,7 +17,7 @@ const routeStep = createStep({
         intent: z.enum(['briefing', 'action', 'query', 'unknown']),
         agents: z.array(z.string())
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `CDO Command: "${input.query}". Identify intent and target agents (quality, access, kpi, policy, search, insights, team).`,
             output: 'object',
@@ -35,7 +35,7 @@ const dispatchStep = createStep({
     id: 'jarvis-dispatch',
     inputSchema: z.object({ query: z.string(), agents: z.array(z.string()) }),
     outputSchema: z.object({ responses: z.record(z.string(), z.any()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const responses: Record<string, any> = {};
         
         const tasks = input.agents.map(async (id: string) => {
@@ -61,7 +61,7 @@ const synthesisStep = createStep({
     id: 'jarvis-synthesis',
     inputSchema: z.object({ query: z.string(), responses: z.any() }),
     outputSchema: JarvisResponseSchema,
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await defaultModel.generate({
             prompt: `${JARVIS_SYSTEM_PROMPT}\n\nUSER REQUEST: "${input.query}"\nAGENT DATA: ${JSON.stringify(input.responses)}\n\nSynthesize into an executive briefing.`,
             output: 'object',

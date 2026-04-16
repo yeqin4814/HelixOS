@@ -29,7 +29,7 @@ const decomposeStep = createStep({
             dependsOn: z.array(z.string()).optional()
         }))
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await teamPlannerAgent.generate(`Decompose this directive: "${input.directive}". 
         Return a JSON structure with "steps" matching the schema.`, {
             output: 'object',
@@ -50,7 +50,7 @@ const executeStep = createStep({
     id: 'execute-tasks',
     inputSchema: z.object({ plan: z.array(z.any()) }),
     outputSchema: z.object({ results: z.record(z.any()), metrics: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const startTime = Date.now();
         const { platformAgents } = await import('@/lib/agents/platform-agents');
         
@@ -96,7 +96,7 @@ const synthesizeStep = createStep({
     id: 'synthesize-brief',
     inputSchema: z.object({ directive: z.string(), results: z.record(z.any()) }),
     outputSchema: z.object({ summary: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Directive: ${input.directive}\nResults: ${JSON.stringify(input.results)}\n\nSynthesize an executive summary of the mission outcomes.`
         });

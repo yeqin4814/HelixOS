@@ -16,7 +16,7 @@ const routerStep = createStep({
         toolName: z.string(),
         shouldCall: z.boolean()
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const toolsList = marketplaceTools.map(t => `- ${t.name}`).join('\n');
         const result = await fastModel.generate({
             prompt: `Marketplace Request: "${input.query}". 
@@ -41,7 +41,7 @@ const toolExecutorStep = createStep({
     id: 'tool-executor',
     inputSchema: z.object({ query: z.string(), toolName: z.string(), enabled: z.boolean() }),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (!input.enabled) return { results: null };
         
         const tool = marketplaceTools.find(t => t.name === input.toolName);
@@ -58,7 +58,7 @@ const synthesisStep = createStep({
     id: 'market-synthesis',
     inputSchema: z.object({ query: z.string(), toolResults: z.any() }),
     outputSchema: z.object({ response: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Marketplace Query: ${input.query}\nRetrieved Data: ${JSON.stringify(input.toolResults)}\n\nAct as the Marketplace Concierge and provide a final fulfillment summary.`
         });

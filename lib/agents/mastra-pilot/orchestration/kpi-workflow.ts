@@ -13,7 +13,7 @@ const routeStep = createStep({
     id: 'kpi-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['query', 'forecast', 'alert', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `KPI Request: "${input.query}". Classify intent: query (metrics lookup), forecast (prediction), alert (threshold monitoring), or unknown.`,
             output: 'object',
@@ -30,7 +30,7 @@ const executeStep = createStep({
     id: 'kpi-execute',
     inputSchema: z.object({ query: z.string(), intent: z.string() }),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         let results: any = {};
         
         try {
@@ -57,7 +57,7 @@ const synthesisStep = createStep({
     id: 'kpi-synthesis',
     inputSchema: z.object({ query: z.string(), results: z.any() }),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Analytical Query: ${input.query}\nResults: ${JSON.stringify(input.results)}\n\nProvide an executive analytical summary.`
         });

@@ -12,7 +12,7 @@ const routeStep = createStep({
     id: 'registry-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['search', 'benchmark', 'certification', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Registry Request: "${input.query}". Classify intent: search (finding models), benchmark (performance test), certification (compliance check), or unknown.`,
             output: 'object',
@@ -29,7 +29,7 @@ const executeStep = createStep({
     id: 'registry-execute',
     inputSchema: z.object({ query: z.string(), intent: z.string() }),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         // Logic to simulate registry operations
         return { 
             status: "Operation successful",
@@ -45,7 +45,7 @@ const synthesisStep = createStep({
     id: 'registry-synthesis',
     inputSchema: z.object({ query: z.string(), results: z.any() }),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Registry Query: ${input.query}\nResults: ${JSON.stringify(input.results)}\n\nProvide a concise registry insight.`
         });

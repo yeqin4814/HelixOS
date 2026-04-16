@@ -13,7 +13,7 @@ const classifyStep = createStep({
     id: 'evidence-classifier',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['design', 'analytics', 'reporting', 'scoring', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Evidence Request: "${input.query}". Classify intent: design, analytics, reporting, scoring, or unknown.`,
             output: 'object',
@@ -30,7 +30,7 @@ const dispatchStep = createStep({
     id: 'evidence-dispatch',
     inputSchema: z.object({ query: z.string(), intent: z.string() }),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         let results: any = {};
         if (input.intent === 'design') {
             const [tte, scenarios] = await Promise.all([
@@ -50,7 +50,7 @@ const synthesisStep = createStep({
     id: 'evidence-synthesis',
     inputSchema: z.object({ query: z.string(), results: z.any() }),
     outputSchema: z.object({ response: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await reasoningModel.generate({
             prompt: `You are the Enterprise Evidence Analyst. 
             Request: ${input.query}

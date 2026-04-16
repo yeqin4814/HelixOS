@@ -13,7 +13,7 @@ const routeStep = createStep({
     id: 'search-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['discovery', 'recommendation', 'performance', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Query: "${input.query}". Classify search intent: discovery (finding new data), recommendation (finding related items), performance (indexing/speed), or unknown.`,
             output: 'object',
@@ -30,7 +30,7 @@ const dispatchStep = createStep({
     id: 'search-dispatch',
     inputSchema: z.object({ query: z.string(), intent: z.string() }),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         let results: any = {};
         
         try {
@@ -57,7 +57,7 @@ const synthesisStep = createStep({
     id: 'search-synthesis',
     inputSchema: z.object({ query: z.string(), results: z.any() }),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Search Query: ${input.query}\nResults: ${JSON.stringify(input.results)}\n\nProvide a concise search insight.`
         });

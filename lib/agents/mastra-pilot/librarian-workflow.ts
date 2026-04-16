@@ -32,7 +32,7 @@ const plannerStep = createStep({
     id: 'planner',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ paths: z.array(z.string()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         logger.info(`[Mastra Librarian] Planning: ${input.query}`);
         const result = await discoveryPlannerAgent.generate(`Query: "${input.query}".`);
         const text = result.text.toLowerCase();
@@ -49,7 +49,7 @@ const pubmedStep = createStep({
     id: 'pubmed-search',
     inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
     outputSchema: z.object({ results: z.array(z.any()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (!input.enabled) return { results: [] };
         return { results: await semanticTools.pubmedSearch.execute({ query: input.query }) || [] };
     }
@@ -59,7 +59,7 @@ const trialsStep = createStep({
     id: 'trials-search',
     inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
     outputSchema: z.object({ results: z.array(z.any()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (!input.enabled) return { results: [] };
         return { results: await semanticTools.searchClinicalTrials.execute({ query: input.query }) || [] };
     }
@@ -69,7 +69,7 @@ const mcpStep = createStep({
     id: 'mcp-deep-research',
     inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
     outputSchema: z.object({ report: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (!input.enabled) return { report: '' };
         const result = await medicalMcp.medicalSearch.execute({ query: input.query }) as { result: string };
         return { report: result.report || result.result || 'No report generated.' };
@@ -85,7 +85,7 @@ const synthesizerStep = createStep({
         report: z.string()
     }),
     outputSchema: z.object({ synthesis: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         // DIP: Synthesis logic is isolated and depends on the schema, not the transport
         const { text } = await defaultModel.generate({
             prompt: `Synthesize medical evidence for: "${input.query}"

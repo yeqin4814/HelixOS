@@ -12,7 +12,7 @@ const routeStep = createStep({
     id: 'access-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['identity', 'role', 'oncology', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Access Request: "${input.query}". Classify intent: identity (user check), role (permission check), oncology (special clinical access), or unknown.`,
             output: 'object',
@@ -33,7 +33,7 @@ const fulfillStep = createStep({
         reason: z.string(),
         scope: z.array(z.string())
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await defaultModel.generate({
             prompt: `You are the Helix Blackwell Access Controller. 
             Evaluate access for intent: ${input.intent}. 

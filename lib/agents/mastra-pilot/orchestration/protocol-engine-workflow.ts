@@ -24,7 +24,7 @@ const decisionStep = createStep({
         methodology: z.string(),
         rationale: z.string()
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await studyDesignAgent.generateText(`
             Analyze the following draft and classify study type and methodology based on clinical research standards.
             Draft: ${input.draft.substring(0, 2000)}
@@ -45,7 +45,7 @@ const plannerStep = createStep({
     id: 'protocol-planner',
     inputSchema: z.object({ draft: z.string(), studyType: z.string() }),
     outputSchema: z.object({ pico: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await tteFrameworkTool.execute({ concept: input.draft });
         return { pico: result };
     }
@@ -56,7 +56,7 @@ const researcherStep = createStep({
     id: 'protocol-researcher',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ findings: z.array(z.string()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await (evidenceLibrarian as any).search({ query: input.query });
         return { findings: result.results || [] };
     }
@@ -73,7 +73,7 @@ const generatorStep = createStep({
         findings: z.array(z.string())
     }),
     outputSchema: z.object({ content: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await medicalWriter.generateText(`
             Write a ${input.studyType} protocol using ${input.methodology}.
             Concept: ${input.draft}
@@ -89,7 +89,7 @@ const critiqueStep = createStep({
     id: 'protocol-critique',
     inputSchema: z.object({ content: z.string(), studyType: z.string() }),
     outputSchema: z.object({ notes: z.array(z.string()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await integrityAuditor.generateText(`Audit this ${input.studyType} protocol draft: ${input.content}`);
         return { notes: [result.text] };
     }

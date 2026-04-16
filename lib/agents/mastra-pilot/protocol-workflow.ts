@@ -21,7 +21,7 @@ const librarianStep = createStep({
         literature: z.array(z.any()),
         trials: z.array(z.any())
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         logger.info(`[Protocol Workflow] Step 1: Discovery for ${input.concept}`);
         
         // Execute the Librarian Workflow
@@ -44,7 +44,7 @@ const researcherStep = createStep({
         literature: z.array(z.any()) 
     }),
     outputSchema: z.object({ framework: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         logger.info(`[Protocol Workflow] Step 2: TTE Framework`);
         const enrichedConcept = `${input.concept}. RECENT EVIDENCE: ${JSON.stringify(input.literature.slice(0, 3))}`;
         const framework = await agents.tteFrameworkTool.execute({ concept: enrichedConcept });
@@ -57,7 +57,7 @@ const architectStep = createStep({
     id: 'architect-scenarios',
     inputSchema: z.object({ framework: z.any() }),
     outputSchema: z.object({ scenarios: z.array(z.any()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         logger.info(`[Protocol Workflow] Step 3: Scenario Optionality`);
         const scenarios = await agents.scenarioTool.execute(input.framework);
         return { scenarios: scenarios || [] };

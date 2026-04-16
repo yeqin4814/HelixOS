@@ -21,7 +21,7 @@ const draftStep = createStep({
             status: z.string()
         }))
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await defaultModel.generate({
             prompt: `Generate a Clinical Study Report (CSR) draft for Study: ${input.studyTitle} (${input.studyId}). Results: ${JSON.stringify(input.results)}`,
             output: 'object',
@@ -49,7 +49,7 @@ const auditStep = createStep({
         complianceScore: z.number(),
         status: z.enum(['signing', 're-drafting'])
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await reasoningModel.generate({
             prompt: `Audit the following CSR Draft for regulatory compliance and citation accuracy: ${JSON.stringify(input.sections)}`,
             output: 'object',
@@ -68,7 +68,7 @@ const signStep = createStep({
     id: 'csr-signing',
     inputSchema: z.object({ studyId: z.string(), status: z.string() }),
     outputSchema: z.object({ signature: z.string(), finalStatus: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (input.status !== 'signing') return { signature: '', finalStatus: 'failed' };
         
         const signature = `SIG-${input.studyId.substring(0, 8)}-${Date.now()}`;

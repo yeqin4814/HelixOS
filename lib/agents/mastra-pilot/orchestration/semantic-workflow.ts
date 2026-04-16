@@ -19,7 +19,7 @@ const planStep = createStep({
         })),
         rationale: z.string()
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await reasoningModel.generate({
             prompt: `Decompose into EASL tasks: "${input.query}"`,
             output: 'object',
@@ -40,7 +40,7 @@ const executionStep = createStep({
     id: 'semantic-executor',
     inputSchema: z.object({ tasks: z.any() }),
     outputSchema: z.object({ results: z.record(z.string(), z.string()) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const tasks = input.tasks.slice(0, 2);
         const results: Record<string, string> = {};
         
@@ -63,7 +63,7 @@ const synthesisStep = createStep({
     id: 'semantic-synthesis',
     inputSchema: z.object({ query: z.string(), results: z.any() }),
     outputSchema: z.object({ summary: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Query: ${input.query}. Results: ${JSON.stringify(input.results)}. Provide a concise < 25 word synthesis.`
         });

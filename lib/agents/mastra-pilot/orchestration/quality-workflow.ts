@@ -14,7 +14,7 @@ const classifyStep = createStep({
     id: 'classify-intent',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['audit', 'kpi', 'mitigate', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const query = input.query.toLowerCase();
         let intent: 'audit' | 'kpi' | 'mitigate' | 'unknown' = 'unknown';
 
@@ -35,7 +35,7 @@ const auditorStep = createStep({
     id: 'run-auditor',
     inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
     outputSchema: z.object({ result: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (!input.enabled) return { result: null };
         const auditRes = await (auditorOrchestrator as any).generateText(input.query, { skipSummary: true });
         return { result: auditRes.state };
@@ -47,7 +47,7 @@ const watchmanStep = createStep({
     id: 'run-watchman',
     inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
     outputSchema: z.object({ result: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         if (!input.enabled) return { result: null };
         const tableName = input.query.match(/table\s+['"]?(\w+)['"]?/i)?.[1] || 'PATIENT_CORE';
         const result = await watchmanOrchestrator.execute(tableName, { skipSummary: true });
@@ -69,7 +69,7 @@ const synthesisStep = createStep({
         findings: z.array(z.string()),
         recommendation: z.string()
     }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await reasoningModel.generate({
             prompt: `You are the Helix Blackwell Quality Auditor.
             Analyze this clinical quality data:

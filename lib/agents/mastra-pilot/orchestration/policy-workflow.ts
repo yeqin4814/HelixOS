@@ -12,7 +12,7 @@ const routeStep = createStep({
     id: 'policy-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['access', 'quality', 'registry', 'insights', 'trust', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Policy Request: "${input.query}". Classify intent: access, quality, registry, insights, trust, or unknown.`,
             output: 'object',
@@ -29,7 +29,7 @@ const executeStep = createStep({
     id: 'policy-execute',
     inputSchema: z.object({ query: z.string(), intent: z.string() }),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         // Logic to simulate or delegate policy enforcement
         const results: any = { status: 'analyzing', intent: input.intent };
         
@@ -50,7 +50,7 @@ const synthesisStep = createStep({
     id: 'policy-synthesis',
     inputSchema: z.object({ query: z.string(), results: z.any() }),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Policy Intent: ${input.results.intent}\nResults: ${JSON.stringify(input.results)}\n\nProvide the final policy synthesis.`
         });

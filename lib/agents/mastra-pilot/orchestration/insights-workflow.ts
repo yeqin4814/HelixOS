@@ -12,7 +12,7 @@ const routeStep = createStep({
     id: 'insights-router',
     inputSchema: z.object({ query: z.string() }),
     outputSchema: z.object({ intent: z.enum(['concierge', 'simulator', 'artist', 'storyteller', 'unknown']) }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const result = await fastModel.generate({
             prompt: `Insights Request: "${input.query}". Classify intent: concierge, simulator (what-if), artist (creative), storyteller (narrative), or unknown.`,
             output: 'object',
@@ -29,7 +29,7 @@ const generateStep = createStep({
     id: 'insights-generate',
     inputSchema: z.object({ query: z.string(), intent: z.string() }),
     outputSchema: z.object({ narrative: z.string() }),
-    execute: async ({ input }) => {
+    execute: async ({ inputData: input }) => {
         const { text } = await defaultModel.generate({
             prompt: `Context: Blackwell Platform Insights\nIntent: ${input.intent}\nQuery: ${input.query}\n\nDeliver a high-fidelity strategic insight narrative.`
         });
