@@ -28,20 +28,25 @@ const routeStep = createStep({
 // 2. Step: KPI Execution (Dispatch)
 const executeStep = createStep({
     id: 'kpi-execute',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('kpi-router');
+        const intent = router?.intent || 'unknown';
+        const query = init?.query || '';
+
         let results: any = {};
         
         try {
-            if (input.intent === 'query') {
-                const res = await (calculatorAgent as any).generateText(input.query);
+            if (intent === 'query') {
+                const res = await (calculatorAgent as any).generateText(query);
                 results = { calculator: res.state };
-            } else if (input.intent === 'forecast') {
-                const res = await (forecasterAgent as any).generateText(input.query);
+            } else if (intent === 'forecast') {
+                const res = await (forecasterAgent as any).generateText(query);
                 results = { forecaster: res.state };
-            } else if (input.intent === 'alert') {
-                const res = await (alerterAgent as any).generateText(input.query);
+            } else if (intent === 'alert') {
+                const res = await (alerterAgent as any).generateText(query);
                 results = { alerter: res.state };
             }
         } catch (e) {
@@ -55,11 +60,14 @@ const executeStep = createStep({
 // 3. Step: KPI Synthesis
 const synthesisStep = createStep({
     id: 'kpi-synthesis',
-    inputSchema: z.object({ query: z.string(), results: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const execution = getStepResult<{ results: any }>('kpi-execute');
+
         const { text } = await defaultModel.generate({
-            prompt: `Analytical Query: ${input.query}\nResults: ${JSON.stringify(input.results)}\n\nProvide an executive analytical summary.`
+            prompt: `Analytical Query: ${init?.query}\nResults: ${JSON.stringify(execution?.results)}\n\nProvide an executive analytical summary.`
         });
         return { brief: text };
     }
@@ -75,17 +83,7 @@ export const kpiWorkflow = createWorkflow({
         brief: z.string()
     })
 })
-    .step(routeStep)
-    .step(executeStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'kpi-router', path: 'intent' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            results: { stepId: 'kpi-execute', path: 'results' }
-        }
-    })
+    .then(routeStep)
+    .then(executeStep)
+    .then(synthesisStep)
     .commit();

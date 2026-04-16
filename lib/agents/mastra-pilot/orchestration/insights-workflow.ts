@@ -27,11 +27,14 @@ const routeStep = createStep({
 // 2. Step: Insights Generation
 const generateStep = createStep({
     id: 'insights-generate',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ narrative: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('insights-router');
+
         const { text } = await defaultModel.generate({
-            prompt: `Context: Blackwell Platform Insights\nIntent: ${input.intent}\nQuery: ${input.query}\n\nDeliver a high-fidelity strategic insight narrative.`
+            prompt: `Context: Blackwell Platform Insights\nIntent: ${router?.intent}\nQuery: ${init?.query}\n\nDeliver a high-fidelity strategic insight narrative.`
         });
         return { narrative: text };
     }
@@ -46,11 +49,6 @@ export const insightsWorkflow = createWorkflow({
         narrative: z.string()
     })
 })
-    .step(routeStep)
-    .step(generateStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'insights-router', path: 'intent' }
-        }
-    })
+    .then(routeStep)
+    .then(generateStep)
     .commit();

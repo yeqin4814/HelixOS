@@ -43,10 +43,11 @@ const decisionStep = createStep({
 // 2. Step: TTE Planning (PICO/PECO)
 const plannerStep = createStep({
     id: 'protocol-planner',
-    inputSchema: z.object({ draft: z.string(), studyType: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ pico: z.any() }),
-    execute: async ({ inputData: input }) => {
-        const result = await tteFrameworkTool.execute({ concept: input.draft });
+    execute: async ({ getInitData }) => {
+        const init = getInitData<{ draft: string }>();
+        const result = await tteFrameworkTool.execute({ concept: init?.draft });
         return { pico: result };
     }
 });
@@ -54,10 +55,11 @@ const plannerStep = createStep({
 // 3. Step: Literature Search (Researcher)
 const researcherStep = createStep({
     id: 'protocol-researcher',
-    inputSchema: z.object({ query: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ findings: z.array(z.string()) }),
-    execute: async ({ inputData: input }) => {
-        const result = await (evidenceLibrarian as any).search({ query: input.query });
+    execute: async ({ getInitData }) => {
+        const init = getInitData<{ draft: string }>();
+        const result = await (evidenceLibrarian as any).search({ query: init?.draft });
         return { findings: result.results || [] };
     }
 });
@@ -65,20 +67,19 @@ const researcherStep = createStep({
 // 4. Step: Protocol Drafting (Generator)
 const generatorStep = createStep({
     id: 'protocol-generator',
-    inputSchema: z.object({ 
-        draft: z.string(), 
-        studyType: z.string(), 
-        methodology: z.string(), 
-        pico: z.any(),
-        findings: z.array(z.string())
-    }),
+    inputSchema: z.any(),
     outputSchema: z.object({ content: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ draft: string }>();
+        const decision = getStepResult<{ studyType: string, methodology: string }>('protocol-decision');
+        const planner = getStepResult<{ pico: any }>('protocol-planner');
+        const researcher = getStepResult<{ findings: string[] }>('protocol-researcher');
+
         const result = await medicalWriter.generateText(`
-            Write a ${input.studyType} protocol using ${input.methodology}.
-            Concept: ${input.draft}
-            Framework: ${JSON.stringify(input.pico)}
-            Findings: ${input.findings.join('\n\n')}
+            Write a ${decision?.studyType} protocol using ${decision?.methodology}.
+            Concept: ${init?.draft}
+            Framework: ${JSON.stringify(planner?.pico)}
+            Findings: ${researcher?.findings?.join('\n\n')}
         `);
         return { content: result.text };
     }
@@ -87,10 +88,13 @@ const generatorStep = createStep({
 // 5. Step: Compliance Audit (Critique)
 const critiqueStep = createStep({
     id: 'protocol-critique',
-    inputSchema: z.object({ content: z.string(), studyType: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ notes: z.array(z.string()) }),
-    execute: async ({ inputData: input }) => {
-        const result = await integrityAuditor.generateText(`Audit this ${input.studyType} protocol draft: ${input.content}`);
+    execute: async ({ getStepResult }) => {
+        const decision = getStepResult<{ studyType: string }>('protocol-decision');
+        const generator = getStepResult<{ content: string }>('protocol-generator');
+
+        const result = await integrityAuditor.generateText(`Audit this ${decision?.studyType} protocol draft: ${generator?.content}`);
         return { notes: [result.text] };
     }
 });
@@ -106,31 +110,9 @@ export const protocolEngineWorkflow = createWorkflow({
         auditNotes: z.array(z.string())
     })
 })
-    .step(decisionStep)
-    .step(plannerStep, {
-        variables: {
-            draft: { stepId: 'INIT', path: 'draft' },
-            studyType: { stepId: 'protocol-decision', path: 'studyType' }
-        }
-    })
-    .step(researcherStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'draft' }
-        }
-    })
-    .step(generatorStep, {
-        variables: {
-            draft: { stepId: 'INIT', path: 'draft' },
-            studyType: { stepId: 'protocol-decision', path: 'studyType' },
-            methodology: { stepId: 'protocol-decision', path: 'methodology' },
-            pico: { stepId: 'protocol-planner', path: 'pico' },
-            findings: { stepId: 'protocol-researcher', path: 'findings' }
-        }
-    })
-    .step(critiqueStep, {
-        variables: {
-            content: { stepId: 'protocol-generator', path: 'content' },
-            studyType: { stepId: 'protocol-decision', path: 'studyType' }
-        }
-    })
+    .then(decisionStep)
+    .then(plannerStep)
+    .then(researcherStep)
+    .then(generatorStep)
+    .then(critiqueStep)
     .commit();

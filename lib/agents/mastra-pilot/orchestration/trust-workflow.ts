@@ -27,17 +27,20 @@ const routeStep = createStep({
 // 2. Step: Trust Assessment
 const assessStep = createStep({
     id: 'trust-assessment',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ 
         trustScore: z.number().min(0).max(100),
         verdict: z.string(),
         flags: z.array(z.string())
     }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('trust-router');
+
         const result = await defaultModel.generate({
             prompt: `You are the Helix Blackwell Trust Advisor. 
-            Evaluate trust for intent: ${input.intent}. 
-            Metadata: ${input.query}`,
+            Evaluate trust for intent: ${router?.intent}. 
+            Metadata: ${init?.query}`,
             output: 'object',
             schema: z.object({
                 trustScore: z.number().min(0).max(100),
@@ -59,11 +62,6 @@ export const trustWorkflow = createWorkflow({
         verdict: z.string()
     })
 })
-    .step(routeStep)
-    .step(assessStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'trust-router', path: 'intent' }
-        }
-    })
+    .then(routeStep)
+    .then(assessStep)
     .commit();

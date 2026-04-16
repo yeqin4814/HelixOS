@@ -27,15 +27,18 @@ const routeStep = createStep({
 // 2. Step: Policy Execution (Domain Logic)
 const executeStep = createStep({
     id: 'policy-execute',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ inputData: input }) => {
-        // Logic to simulate or delegate policy enforcement
-        const results: any = { status: 'analyzing', intent: input.intent };
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('policy-router');
+
+        const intent = router?.intent || 'unknown';
+        const results: any = { status: 'analyzing', intent };
         
-        if (input.intent === 'access') {
+        if (intent === 'access') {
             results.governance = 'Delegated to Access Governance';
-        } else if (input.intent === 'quality') {
+        } else if (intent === 'quality') {
             results.governance = 'Delegated to Quality Compliance';
         } else {
             results.governance = 'Policy enforcement initiated.';
@@ -48,11 +51,13 @@ const executeStep = createStep({
 // 3. Step: Policy Synthesis
 const synthesisStep = createStep({
     id: 'policy-synthesis',
-    inputSchema: z.object({ query: z.string(), results: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getStepResult }) => {
+        const execution = getStepResult<{ results: any }>('policy-execute');
+
         const { text } = await defaultModel.generate({
-            prompt: `Policy Intent: ${input.results.intent}\nResults: ${JSON.stringify(input.results)}\n\nProvide the final policy synthesis.`
+            prompt: `Policy Intent: ${execution?.results?.intent}\nResults: ${JSON.stringify(execution?.results)}\n\nProvide the final policy synthesis.`
         });
         return { brief: text };
     }
@@ -68,17 +73,7 @@ export const policyWorkflow = createWorkflow({
         brief: z.string()
     })
 })
-    .step(routeStep)
-    .step(executeStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'policy-router', path: 'intent' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            results: { stepId: 'policy-execute', path: 'results' }
-        }
-    })
+    .then(routeStep)
+    .then(executeStep)
+    .then(synthesisStep)
     .commit();

@@ -47,58 +47,68 @@ const plannerStep = createStep({
 
 const pubmedStep = createStep({
     id: 'pubmed-search',
-    inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.array(z.any()) }),
-    execute: async ({ inputData: input }) => {
-        if (!input.enabled) return { results: [] };
-        return { results: await semanticTools.pubmedSearch.execute({ query: input.query }) || [] };
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const planner = getStepResult<{ paths: string[] }>('planner');
+        const enabled = planner?.paths?.includes('pubmed');
+        if (!enabled || !semanticTools.pubmedSearch) return { results: [] };
+        return { results: await (semanticTools.pubmedSearch as any).execute({ query: init.query }) || [] };
     }
 });
 
 const trialsStep = createStep({
     id: 'trials-search',
-    inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.array(z.any()) }),
-    execute: async ({ inputData: input }) => {
-        if (!input.enabled) return { results: [] };
-        return { results: await semanticTools.searchClinicalTrials.execute({ query: input.query }) || [] };
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const planner = getStepResult<{ paths: string[] }>('planner');
+        const enabled = planner?.paths?.includes('trials');
+        if (!enabled || !semanticTools.searchClinicalTrials) return { results: [] };
+        return { results: await (semanticTools.searchClinicalTrials as any).execute({ query: init.query }) || [] };
     }
 });
 
 const mcpStep = createStep({
     id: 'mcp-deep-research',
-    inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ report: z.string() }),
-    execute: async ({ inputData: input }) => {
-        if (!input.enabled) return { report: '' };
-        const result = await medicalMcp.medicalSearch.execute({ query: input.query }) as { result: string };
-        return { report: result.report || result.result || 'No report generated.' };
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const planner = getStepResult<{ paths: string[] }>('planner');
+        const enabled = planner?.paths?.includes('medical_mcp');
+        if (!enabled || !medicalMcp.medicalSearch) return { report: '' };
+        const result = await (medicalMcp.medicalSearch as any).execute({ query: init.query });
+        return { report: result?.report || result?.result || 'No report generated.' };
     }
 });
 
 const synthesizerStep = createStep({
     id: 'synthesizer',
-    inputSchema: z.object({ 
-        query: z.string(),
-        literature: z.array(z.any()),
-        trials: z.array(z.any()),
-        report: z.string()
-    }),
-    outputSchema: z.object({ synthesis: z.string() }),
-    execute: async ({ inputData: input }) => {
-        // DIP: Synthesis logic is isolated and depends on the schema, not the transport
+    inputSchema: z.any(),
+    outputSchema: z.object({ synthesis: z.string(), literatureCount: z.number(), trialsCount: z.number() }),
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const pubmed = getStepResult<{ results: any[] }>('pubmed-search');
+        const trials = getStepResult<{ results: any[] }>('trials-search');
+        const mcp = getStepResult<{ report: string }>('mcp-deep-research');
+
         const { text } = await defaultModel.generate({
-            prompt: `Synthesize medical evidence for: "${input.query}"
+            prompt: `Synthesize medical evidence for: "${init.query}"
             
-            Papers: ${input.literature.length} discovered.
-            Trials: ${input.trials.length} discovered.
-            Deep Assets: ${input.report ? 'Available' : 'None'}.
-            
-            Context: ${JSON.stringify(input.literature.slice(0, 3))}
+            Papers: ${pubmed?.results?.length || 0} discovered.
+            Trials: ${trials?.results?.length || 0} discovered.
+            Deep Assets: ${mcp?.report ? 'Available' : 'None'}.
             
             Provide a Study Design Blueprint.`
         });
-        return { synthesis: text };
+        return { 
+            synthesis: text,
+            literatureCount: pubmed?.results?.length || 0,
+            trialsCount: trials?.results?.length || 0
+        };
     }
 });
 
@@ -112,29 +122,7 @@ export const librarianWorkflow = createWorkflow({
         trialsCount: z.number()
     })
 })
-    .step(plannerStep)
-    .parallel([pubmedStep, trialsStep, mcpStep], {
-        variables: {
-            'pubmed-search': { 
-                query: { stepId: 'INIT', path: 'query' },
-                enabled: { stepId: 'planner', path: 'paths', transform: (p: string[]) => p.includes('pubmed') }
-            },
-            'trials-search': { 
-                query: { stepId: 'INIT', path: 'query' },
-                enabled: { stepId: 'planner', path: 'paths', transform: (p: string[]) => p.includes('trials') }
-            },
-            'mcp-deep-research': { 
-                query: { stepId: 'INIT', path: 'query' },
-                enabled: { stepId: 'planner', path: 'paths', transform: (p: string[]) => p.includes('medical_mcp') }
-            }
-        }
-    })
-    .step(synthesizerStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            literature: { stepId: 'pubmed-search', path: 'results' },
-            trials: { stepId: 'trials-search', path: 'results' },
-            report: { stepId: 'mcp-deep-research', path: 'report' }
-        }
-    })
+    .then(plannerStep)
+    .parallel([pubmedStep, trialsStep, mcpStep])
+    .then(synthesizerStep)
     .commit();

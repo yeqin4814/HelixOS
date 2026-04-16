@@ -39,16 +39,19 @@ const routerStep = createStep({
 // 2. Step: Tool Executor
 const toolExecutorStep = createStep({
     id: 'tool-executor',
-    inputSchema: z.object({ query: z.string(), toolName: z.string(), enabled: z.boolean() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ inputData: input }) => {
-        if (!input.enabled) return { results: null };
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ toolName: string, shouldCall: boolean }>('market-router');
+
+        if (!router?.shouldCall) return { results: null };
         
-        const tool = marketplaceTools.find(t => t.name === input.toolName);
+        const tool = marketplaceTools.find(t => t.name === router.toolName);
         if (!tool) return { results: null };
         
         logger.info(`[Mastra Market] Executing tool: ${tool.name}`);
-        const results = await tool.execute({ query: input.query });
+        const results = await tool.execute({ query: init?.query });
         return { results };
     }
 });
@@ -56,11 +59,14 @@ const toolExecutorStep = createStep({
 // 3. Step: Fulfiller (Synthesis)
 const synthesisStep = createStep({
     id: 'market-synthesis',
-    inputSchema: z.object({ query: z.string(), toolResults: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ response: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const execution = getStepResult<{ results: any }>('tool-executor');
+
         const { text } = await defaultModel.generate({
-            prompt: `Marketplace Query: ${input.query}\nRetrieved Data: ${JSON.stringify(input.toolResults)}\n\nAct as the Marketplace Concierge and provide a final fulfillment summary.`
+            prompt: `Marketplace Query: ${init?.query}\nRetrieved Data: ${JSON.stringify(execution?.results)}\n\nAct as the Marketplace Concierge and provide a final fulfillment summary.`
         });
         return { response: text };
     }
@@ -75,18 +81,7 @@ export const marketplaceWorkflow = createWorkflow({
         fulfillment: z.string()
     })
 })
-    .step(routerStep)
-    .step(toolExecutorStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            toolName: { stepId: 'market-router', path: 'toolName' },
-            enabled: { stepId: 'market-router', path: 'shouldCall' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            toolResults: { stepId: 'tool-executor', path: 'results' }
-        }
-    })
+    .then(routerStep)
+    .then(toolExecutorStep)
+    .then(synthesisStep)
     .commit();

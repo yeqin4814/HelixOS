@@ -28,14 +28,19 @@ const classifyStep = createStep({
 // 2. Step: Execution Dispatch
 const dispatchStep = createStep({
     id: 'evidence-dispatch',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('evidence-classifier');
+        const intent = router?.intent || 'unknown';
+        const query = init?.query || '';
+
         let results: any = {};
-        if (input.intent === 'design') {
+        if (intent === 'design') {
             const [tte, scenarios] = await Promise.all([
-                (tteFrameworkTool as any).execute({ concept: input.query }),
-                (scenarioTool as any).execute({ concept: input.query })
+                (tteFrameworkTool as any).execute({ concept: query }),
+                (scenarioTool as any).execute({ concept: query })
             ]);
             results = { design: { tte, scenarios } };
         } else {
@@ -48,13 +53,16 @@ const dispatchStep = createStep({
 // 3. Step: Analyst Synthesis
 const synthesisStep = createStep({
     id: 'evidence-synthesis',
-    inputSchema: z.object({ query: z.string(), results: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ response: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const execution = getStepResult<{ results: any }>('evidence-dispatch');
+
         const { text } = await reasoningModel.generate({
             prompt: `You are the Enterprise Evidence Analyst. 
-            Request: ${input.query}
-            Results: ${JSON.stringify(input.results)}
+            Request: ${init?.query}
+            Results: ${JSON.stringify(execution?.results)}
             Synthesize the final analytical response.`
         });
         return { response: text };
@@ -71,17 +79,7 @@ export const evidenceWorkflow = createWorkflow({
         response: z.string()
     })
 })
-    .step(classifyStep)
-    .step(dispatchStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'evidence-classifier', path: 'intent' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            results: { stepId: 'evidence-dispatch', path: 'results' }
-        }
-    })
+    .then(classifyStep)
+    .then(dispatchStep)
+    .then(synthesisStep)
     .commit();

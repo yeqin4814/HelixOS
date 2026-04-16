@@ -27,17 +27,20 @@ const routeStep = createStep({
 // 2. Step: Policy Fulfillment
 const fulfillStep = createStep({
     id: 'access-fulfillment',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ 
         granted: z.boolean(),
         reason: z.string(),
         scope: z.array(z.string())
     }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('access-router');
+
         const result = await defaultModel.generate({
             prompt: `You are the Helix Blackwell Access Controller. 
-            Evaluate access for intent: ${input.intent}. 
-            Source Request: ${input.query}`,
+            Evaluate access for intent: ${router?.intent}. 
+            Source Request: ${init?.query}`,
             output: 'object',
             schema: z.object({
                 granted: z.boolean(),
@@ -59,11 +62,6 @@ export const accessWorkflow = createWorkflow({
         reason: z.string()
     })
 })
-    .step(routeStep)
-    .step(fulfillStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'access-router', path: 'intent' }
-        }
-    })
+    .then(routeStep)
+    .then(fulfillStep)
     .commit();

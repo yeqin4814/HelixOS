@@ -28,9 +28,9 @@ const librarianStep = createStep({
         const run = await librarianWorkflow.createRun();
         const result = await run.start({ inputData: { query: input.concept } });
         
-        const synthesis = result.results?.['synthesizer']?.output?.synthesis || 'No synthesis generated.';
-        const literature = result.results?.['pubmed-search']?.output?.results || [];
-        const trials = result.results?.['trials-search']?.output?.results || [];
+        const synthesis = (result.steps as any)?.['synthesizer']?.output?.synthesis || 'No synthesis generated.';
+        const literature = (result.steps as any)?.['pubmed-search']?.output?.results || [];
+        const trials = (result.steps as any)?.['trials-search']?.output?.results || [];
 
         return { synthesis, literature, trials };
     }
@@ -39,14 +39,14 @@ const librarianStep = createStep({
 // 2. Step: Researcher (TTE Framework)
 const researcherStep = createStep({
     id: 'researcher-tte',
-    inputSchema: z.object({ 
-        concept: z.string(),
-        literature: z.array(z.any()) 
-    }),
+    inputSchema: z.any(),
     outputSchema: z.object({ framework: z.any() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ concept: string }>();
+        const librarian = getStepResult<{ literature: any[] }>('librarian-evidence');
+
         logger.info(`[Protocol Workflow] Step 2: TTE Framework`);
-        const enrichedConcept = `${input.concept}. RECENT EVIDENCE: ${JSON.stringify(input.literature.slice(0, 3))}`;
+        const enrichedConcept = `${init?.concept}. RECENT EVIDENCE: ${JSON.stringify(librarian?.literature?.slice(0, 3))}`;
         const framework = await agents.tteFrameworkTool.execute({ concept: enrichedConcept });
         return { framework };
     }
@@ -55,11 +55,13 @@ const researcherStep = createStep({
 // 3. Step: Architect (Scenario Architect)
 const architectStep = createStep({
     id: 'architect-scenarios',
-    inputSchema: z.object({ framework: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ scenarios: z.array(z.any()) }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getStepResult }) => {
+        const researcher = getStepResult<{ framework: any }>('researcher-tte');
+
         logger.info(`[Protocol Workflow] Step 3: Scenario Optionality`);
-        const scenarios = await agents.scenarioTool.execute(input.framework);
+        const scenarios = await agents.scenarioTool.execute(researcher?.framework);
         return { scenarios: scenarios || [] };
     }
 });
@@ -74,22 +76,12 @@ export const protocolWorkflow = createWorkflow({
         summary: z.string()
     })
 })
-    .step(librarianStep)
-    .step(researcherStep, {
-        variables: {
-            concept: { stepId: 'INIT', path: 'concept' },
-            literature: { stepId: 'librarian-evidence', path: 'literature' }
-        }
-    })
-    .step(architectStep, {
-        variables: {
-            framework: { stepId: 'researcher-tte', path: 'framework' }
-        }
-    })
+    .then(librarianStep)
+    .then(researcherStep)
+    .then(architectStep)
     .commit();
 
 // 5. Update Mastra Registry
-// We append these to the main mastra instance if needed, or create a specific one
 export const protocolMastra = new Mastra({
     workflows: {
         protocolOrchestrator: protocolWorkflow,

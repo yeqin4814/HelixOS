@@ -43,15 +43,16 @@ const draftStep = createStep({
 // 2. Step: Compliance Audit
 const auditStep = createStep({
     id: 'csr-audit',
-    inputSchema: z.object({ sections: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ 
         feedback: z.string(),
         complianceScore: z.number(),
         status: z.enum(['signing', 're-drafting'])
     }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getStepResult }) => {
+        const draft = getStepResult<{ sections: any }>('csr-drafting');
         const result = await reasoningModel.generate({
-            prompt: `Audit the following CSR Draft for regulatory compliance and citation accuracy: ${JSON.stringify(input.sections)}`,
+            prompt: `Audit the following CSR Draft for regulatory compliance and citation accuracy: ${JSON.stringify(draft?.sections)}`,
             output: 'object',
             schema: z.object({
                 feedback: z.string(),
@@ -66,12 +67,15 @@ const auditStep = createStep({
 // 3. Step: Digital Signing
 const signStep = createStep({
     id: 'csr-signing',
-    inputSchema: z.object({ studyId: z.string(), status: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ signature: z.string(), finalStatus: z.string() }),
-    execute: async ({ inputData: input }) => {
-        if (input.status !== 'signing') return { signature: '', finalStatus: 'failed' };
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ studyId: string }>();
+        const audit = getStepResult<{ status: string }>('csr-audit');
         
-        const signature = `SIG-${input.studyId.substring(0, 8)}-${Date.now()}`;
+        if (audit?.status !== 'signing') return { signature: '', finalStatus: 'failed' };
+        
+        const signature = `SIG-${init?.studyId?.substring(0, 8)}-${Date.now()}`;
         return { signature, finalStatus: 'completed' };
     }
 });
@@ -92,16 +96,7 @@ export const reportingWorkflow = createWorkflow({
         status: z.string()
     })
 })
-    .step(draftStep)
-    .step(auditStep, {
-        variables: {
-            sections: { stepId: 'csr-drafting', path: 'sections' }
-        }
-    })
-    .step(signStep, {
-        variables: {
-            studyId: { stepId: 'INIT', path: 'studyId' },
-            status: { stepId: 'csr-audit', path: 'status' }
-        }
-    })
+    .then(draftStep)
+    .then(auditStep)
+    .then(signStep)
     .commit();

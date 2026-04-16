@@ -30,8 +30,10 @@ const decomposeStep = createStep({
         }))
     }),
     execute: async ({ inputData: input }) => {
-        const result = await teamPlannerAgent.generate(`Decompose this directive: "${input.directive}". 
-        Return a JSON structure with "steps" matching the schema.`, {
+        const result = await reasoningModel.generate({
+            prompt: `You are the Team Orchestrator. Decompose directives into parallelizable agent tasks.
+            Decompose this directive: "${input.directive}". 
+            Return a JSON structure with "steps" matching the schema.`,
             output: 'object',
             schema: z.object({
                 steps: z.array(z.object({
@@ -48,14 +50,17 @@ const decomposeStep = createStep({
 
 const executeStep = createStep({
     id: 'execute-tasks',
-    inputSchema: z.object({ plan: z.array(z.any()) }),
-    outputSchema: z.object({ results: z.record(z.any()), metrics: z.any() }),
-    execute: async ({ inputData: input }) => {
+    inputSchema: z.any(),
+    outputSchema: z.object({ results: z.record(z.string(), z.any()), metrics: z.any() }),
+    execute: async ({ getStepResult }) => {
+        const decomp = getStepResult<{ plan: any[] }>('decompose');
+        const plan = decomp?.plan || [];
+        
         const startTime = Date.now();
         const { platformAgents } = await import('@/lib/agents/platform-agents');
         
-        const independentTasks = input.plan.filter((s: any) => !s.dependsOn || s.dependsOn.length === 0);
-        const dependentTasks = input.plan.filter((s: any) => s.dependsOn && s.dependsOn.length > 0);
+        const independentTasks = plan.filter((s: any) => !s.dependsOn || s.dependsOn.length === 0);
+        const dependentTasks = plan.filter((s: any) => s.dependsOn && s.dependsOn.length > 0);
         
         const execResults: Record<string, any> = {};
 
@@ -87,18 +92,21 @@ const executeStep = createStep({
 
         return { 
             results: execResults,
-            metrics: { latency: Date.now() - startTime, stepCount: input.plan.length }
+            metrics: { latency: Date.now() - startTime, stepCount: plan.length }
         };
     }
 });
 
 const synthesizeStep = createStep({
     id: 'synthesize-brief',
-    inputSchema: z.object({ directive: z.string(), results: z.record(z.any()) }),
+    inputSchema: z.any(),
     outputSchema: z.object({ summary: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ directive: string }>();
+        const execution = getStepResult<{ results: any }>('execute-tasks');
+
         const { text } = await defaultModel.generate({
-            prompt: `Directive: ${input.directive}\nResults: ${JSON.stringify(input.results)}\n\nSynthesize an executive summary of the mission outcomes.`
+            prompt: `Directive: ${init?.directive}\nResults: ${JSON.stringify(execution?.results)}\n\nSynthesize an executive summary of the mission outcomes.`
         });
         return { summary: text };
     }
@@ -110,21 +118,12 @@ export const teamWorkflow = createWorkflow({
     inputSchema: z.object({ directive: z.string() }),
     outputSchema: z.object({
         plan: z.array(z.any()),
-        results: z.record(z.any()),
+        results: z.record(z.string(), z.any()),
         summary: z.string(),
         metrics: z.any()
     })
 })
-    .step(decomposeStep)
-    .step(executeStep, {
-        variables: {
-            plan: { stepId: 'decompose', path: 'plan' }
-        }
-    })
-    .step(synthesizeStep, {
-        variables: {
-            directive: { stepId: 'INIT', path: 'directive' },
-            results: { stepId: 'execute-tasks', path: 'results' }
-        }
-    })
+    .then(decomposeStep)
+    .then(executeStep)
+    .then(synthesizeStep)
     .commit();

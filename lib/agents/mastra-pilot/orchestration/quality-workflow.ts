@@ -33,11 +33,14 @@ const classifyStep = createStep({
 // 2. Step: Auditor Execution
 const auditorStep = createStep({
     id: 'run-auditor',
-    inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ result: z.any() }),
-    execute: async ({ inputData: input }) => {
-        if (!input.enabled) return { result: null };
-        const auditRes = await (auditorOrchestrator as any).generateText(input.query, { skipSummary: true });
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const classify = getStepResult<{ intent: string }>('classify-intent');
+        const enabled = classify?.intent === 'audit' || classify?.intent === 'kpi' || classify?.intent === 'unknown';
+        if (!enabled) return { result: null };
+        const auditRes = await (auditorOrchestrator as any).generateText(init.query, { skipSummary: true });
         return { result: auditRes.state };
     }
 });
@@ -45,11 +48,14 @@ const auditorStep = createStep({
 // 3. Step: Watchman Execution
 const watchmanStep = createStep({
     id: 'run-watchman',
-    inputSchema: z.object({ query: z.string(), enabled: z.boolean() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ result: z.any() }),
-    execute: async ({ inputData: input }) => {
-        if (!input.enabled) return { result: null };
-        const tableName = input.query.match(/table\s+['"]?(\w+)['"]?/i)?.[1] || 'PATIENT_CORE';
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const classify = getStepResult<{ intent: string }>('classify-intent');
+        const enabled = classify?.intent === 'audit' || classify?.intent === 'mitigate' || classify?.intent === 'unknown';
+        if (!enabled) return { result: null };
+        const tableName = init.query.match(/table\s+['"]?(\w+)['"]?/i)?.[1] || 'PATIENT_CORE';
         const result = await watchmanOrchestrator.execute(tableName, { skipSummary: true });
         return { result };
     }
@@ -58,24 +64,24 @@ const watchmanStep = createStep({
 // 4. Step: Synthesis (Reasoning LLM)
 const synthesisStep = createStep({
     id: 'quality-synthesis',
-    inputSchema: z.object({ 
-        query: z.string(),
-        auditResults: z.any(),
-        watchmanResults: z.any()
-    }),
+    inputSchema: z.any(),
     outputSchema: z.object({
         score: z.number(),
         status: z.string(),
         findings: z.array(z.string()),
         recommendation: z.string()
     }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const audit = getStepResult<{ result: any }>('run-auditor');
+        const watchman = getStepResult<{ result: any }>('run-watchman');
+
         const result = await reasoningModel.generate({
             prompt: `You are the Helix Blackwell Quality Auditor.
             Analyze this clinical quality data:
-            Query: ${input.query}
-            Auditor Results: ${JSON.stringify(input.auditResults)}
-            Watchman Results: ${JSON.stringify(input.watchmanResults)}
+            Query: ${init.query}
+            Auditor Results: ${JSON.stringify(audit?.result)}
+            Watchman Results: ${JSON.stringify(watchman?.result)}
             
             Return an evidence-based quality assessment with score (0-100), status, findings, and recommendation.`,
             output: 'object',
@@ -102,24 +108,7 @@ export const qualityWorkflow = createWorkflow({
         recommendation: z.string()
     })
 })
-    .step(classifyStep)
-    .parallel([auditorStep, watchmanStep], {
-        variables: {
-            'run-auditor': {
-                query: { stepId: 'INIT', path: 'query' },
-                enabled: { stepId: 'classify-intent', path: 'intent', transform: (i) => i === 'audit' || i === 'kpi' || i === 'unknown' }
-            },
-            'run-watchman': {
-                query: { stepId: 'INIT', path: 'query' },
-                enabled: { stepId: 'classify-intent', path: 'intent', transform: (i) => i === 'audit' || i === 'mitigate' || i === 'unknown' }
-            }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            auditResults: { stepId: 'run-auditor', path: 'result' },
-            watchmanResults: { stepId: 'run-watchman', path: 'result' }
-        }
-    })
+    .then(classifyStep)
+    .parallel([auditorStep, watchmanStep])
+    .then(synthesisStep)
     .commit();

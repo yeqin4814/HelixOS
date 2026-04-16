@@ -38,10 +38,11 @@ const planStep = createStep({
 // 2. Step: Semantic Execution
 const executionStep = createStep({
     id: 'semantic-executor',
-    inputSchema: z.object({ tasks: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.record(z.string(), z.string()) }),
-    execute: async ({ inputData: input }) => {
-        const tasks = input.tasks.slice(0, 2);
+    execute: async ({ getStepResult }) => {
+        const plan = getStepResult<{ tasks: any[] }>('semantic-planner');
+        const tasks = plan?.tasks?.slice(0, 2) || [];
         const results: Record<string, string> = {};
         
         await Promise.all(tasks.map(async (task: any) => {
@@ -61,11 +62,14 @@ const executionStep = createStep({
 // 3. Step: Semantic Synthesis
 const synthesisStep = createStep({
     id: 'semantic-synthesis',
-    inputSchema: z.object({ query: z.string(), results: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ summary: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const execution = getStepResult<{ results: any }>('semantic-executor');
+
         const result = await fastModel.generate({
-            prompt: `Query: ${input.query}. Results: ${JSON.stringify(input.results)}. Provide a concise < 25 word synthesis.`
+            prompt: `Query: ${init?.query}. Results: ${JSON.stringify(execution?.results)}. Provide a concise < 25 word synthesis.`
         });
         return { summary: result.text };
     }
@@ -81,16 +85,7 @@ export const semanticWorkflow = createWorkflow({
         summary: z.string()
     })
 })
-    .step(planStep)
-    .step(executionStep, {
-        variables: {
-            tasks: { stepId: 'semantic-planner', path: 'tasks' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            results: { stepId: 'semantic-executor', path: 'results' }
-        }
-    })
+    .then(planStep)
+    .then(executionStep)
+    .then(synthesisStep)
     .commit();

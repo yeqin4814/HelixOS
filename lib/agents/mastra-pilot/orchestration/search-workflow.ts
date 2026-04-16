@@ -28,20 +28,25 @@ const routeStep = createStep({
 // 2. Step: Dispatch (Domain Execution)
 const dispatchStep = createStep({
     id: 'search-dispatch',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const router = getStepResult<{ intent: string }>('search-router');
+        const intent = router?.intent || 'unknown';
+        const query = init?.query || '';
+
         let results: any = {};
         
         try {
-            if (input.intent === 'discovery') {
-                const res = await (crawlerAgent as any).generateText(input.query);
+            if (intent === 'discovery') {
+                const res = await (crawlerAgent as any).generateText(query);
                 results = { crawler: res.state };
-            } else if (input.intent === 'recommendation') {
-                const res = await (semanticistAgent as any).generateText(input.query);
+            } else if (intent === 'recommendation') {
+                const res = await (semanticistAgent as any).generateText(query);
                 results = { semanticist: res.state };
-            } else if (input.intent === 'performance') {
-                const res = await (indexerAgent as any).generateText(input.query);
+            } else if (intent === 'performance') {
+                const res = await (indexerAgent as any).generateText(query);
                 results = { indexer: res.state };
             }
         } catch (e) {
@@ -55,11 +60,14 @@ const dispatchStep = createStep({
 // 3. Step: Synthesis
 const synthesisStep = createStep({
     id: 'search-synthesis',
-    inputSchema: z.object({ query: z.string(), results: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const execution = getStepResult<{ results: any }>('search-dispatch');
+
         const { text } = await defaultModel.generate({
-            prompt: `Search Query: ${input.query}\nResults: ${JSON.stringify(input.results)}\n\nProvide a concise search insight.`
+            prompt: `Search Query: ${init?.query}\nResults: ${JSON.stringify(execution?.results)}\n\nProvide a concise search insight.`
         });
         return { brief: text };
     }
@@ -75,17 +83,7 @@ export const searchWorkflow = createWorkflow({
         brief: z.string()
     })
 })
-    .step(routeStep)
-    .step(dispatchStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'search-router', path: 'intent' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            results: { stepId: 'search-dispatch', path: 'results' }
-        }
-    })
+    .then(routeStep)
+    .then(dispatchStep)
+    .then(synthesisStep)
     .commit();

@@ -1,4 +1,4 @@
-import { protocolWorkflow } from '../mastra-pilot/protocol-workflow';
+import { protocolWorkflow } from './mastra-pilot/protocol-workflow';
 import { logger } from './voltagent-config';
 
 /**
@@ -19,13 +19,13 @@ export async function runProtocolOrchestrator(concept: string) {
     logger.info(`[Protocol Orchestrator] Starting Mastra execution for: ${concept}`);
     
     // Create and start a Mastra Run
-    const run = await protocolWorkflow.createRun();
+    const run = await (protocolWorkflow as any).createRun();
     const result: any = await run.start({ inputData: { concept } });
     
     // Extract results from steps
-    const framework = result.results?.['researcher-tte']?.output?.framework;
-    const scenarios = result.results?.['architect-scenarios']?.output?.scenarios || [];
-    const literature = result.results?.['librarian-evidence']?.output?.literature || [];
+    const framework = result.steps?.['researcher-tte']?.output?.framework;
+    const scenarios = result.steps?.['architect-scenarios']?.output?.scenarios || [];
+    const literature = result.steps?.['librarian-evidence']?.output?.literature || [];
 
     // Map back to the legacy state shape for compatibility
     const finalState = {

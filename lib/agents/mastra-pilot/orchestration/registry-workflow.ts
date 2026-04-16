@@ -27,15 +27,19 @@ const routeStep = createStep({
 // 2. Step: Registry Execution
 const executeStep = createStep({
     id: 'registry-execute',
-    inputSchema: z.object({ query: z.string(), intent: z.string() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ results: z.any() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getStepResult }) => {
+        const router = getStepResult<{ intent: string }>('registry-router');
+        
         // Logic to simulate registry operations
         return { 
-            status: "Operation successful",
-            intent: input.intent,
-            count: 4,
-            models: ['gemma-4', 'qwen-3.5', 'llama-3-8b', 'mistral-large']
+            results: {
+                status: "Operation successful",
+                intent: router?.intent || 'unknown',
+                count: 4,
+                models: ['gemma-4', 'qwen-3.5', 'llama-3-8b', 'mistral-large']
+            }
         };
     }
 });
@@ -43,11 +47,14 @@ const executeStep = createStep({
 // 3. Step: Synthesis
 const synthesisStep = createStep({
     id: 'registry-synthesis',
-    inputSchema: z.object({ query: z.string(), results: z.any() }),
+    inputSchema: z.any(),
     outputSchema: z.object({ brief: z.string() }),
-    execute: async ({ inputData: input }) => {
+    execute: async ({ getInitData, getStepResult }) => {
+        const init = getInitData<{ query: string }>();
+        const execution = getStepResult<{ results: any }>('registry-execute');
+
         const { text } = await defaultModel.generate({
-            prompt: `Registry Query: ${input.query}\nResults: ${JSON.stringify(input.results)}\n\nProvide a concise registry insight.`
+            prompt: `Registry Query: ${init?.query}\nResults: ${JSON.stringify(execution?.results)}\n\nProvide a concise registry insight.`
         });
         return { brief: text };
     }
@@ -63,17 +70,7 @@ export const registryWorkflow = createWorkflow({
         brief: z.string()
     })
 })
-    .step(routeStep)
-    .step(executeStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            intent: { stepId: 'registry-router', path: 'intent' }
-        }
-    })
-    .step(synthesisStep, {
-        variables: {
-            query: { stepId: 'INIT', path: 'query' },
-            results: { stepId: 'registry-execute', path: 'results' }
-        }
-    })
+    .then(routeStep)
+    .then(executeStep)
+    .then(synthesisStep)
     .commit();
