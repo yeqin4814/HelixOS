@@ -6,40 +6,49 @@ import { DiscoverTab } from '@/components/research-notebook/tabs/DiscoverTab';
 import { ReviewTab } from '@/components/research-notebook/tabs/ReviewTab';
 import { SynthesizeTab } from '@/components/research-notebook/tabs/SynthesizeTab';
 import { useLayoutState } from '@/components/research-notebook/hooks/useLayoutState';
-import { listNativeNotebooks } from '@/lib/actions/research/native-notebook-actions';
+import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
 import { ResearchNotebook } from '@/types/research';
+import { NewNotebookDialog } from '@/components/notebook/NewNotebookDialog';
 
 export default function ResearchNotebookPage() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
   const [notebooks, setNotebooks] = useState<ResearchNotebook[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isNewNotebookDialogOpen, setIsNewNotebookDialogOpen] = useState(false);
   const [workbenchView, setWorkbenchView] = useState<'grid' | 'graph'>('grid');
   const { state, isHydrated } = useLayoutState();
 
-  // Fetch notebooks on mount
-  useEffect(() => {
-    const fetchNotebooks = async () => {
-      setIsLoading(true);
-      try {
-        const result = await listNativeNotebooks();
-        if (result.success && result.data) {
-          setNotebooks(result.data);
-          // Set first notebook as default
-          if (result.data.length > 0 && !activeNotebookId) {
-            setActiveNotebookId(result.data[0].id);
-          }
+  const fetchNotebooks = async () => {
+    setIsLoading(true);
+    try {
+      const result = await listNativeNotebooks();
+      if (result.success && result.data) {
+        setNotebooks(result.data);
+        if (result.data.length > 0 && !activeNotebookId) {
+          setActiveNotebookId(result.data[0].id);
         }
-      } catch (error) {
-        console.error('Failed to fetch notebooks:', error);
-      } finally {
-        setIsLoading(false);
       }
-    };
-
+    } catch (error) {
+      console.error('Failed to fetch notebooks:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  useEffect(() => {
     fetchNotebooks();
   }, []);
 
-  // Get current active tab from layout state
+  const handleCreateNotebook = async (name: string, description: string) => {
+    try {
+      const result = await createNativeNotebook(name, description);
+      if (result.success && result.data) {
+        await fetchNotebooks();
+        setActiveNotebookId(result.data.id);
+        setIsNewNotebookDialogOpen(false);
+      }
+    } catch (error) {
+      console.error('Failed to create notebook:', error);
+    }
+  };
   const activeTab = state.activeTab;
 
   // Get the active notebook object
@@ -90,12 +99,21 @@ export default function ResearchNotebookPage() {
   }, [activeTab, activeNotebookId, activeNotebook, notebooks, isHydrated, isLoading, workbenchView]);
 
   return (
-    <ResearchWorkspace
-      activeNotebookId={activeNotebookId}
-      notebooks={notebooks}
-      onNotebookSelect={setActiveNotebookId}
-    >
-      {tabContent}
-    </ResearchWorkspace>
+    <>
+      <ResearchWorkspace
+        activeNotebookId={activeNotebookId}
+        notebooks={notebooks}
+        onNotebookSelect={setActiveNotebookId}
+        onNewNotebook={() => setIsNewNotebookDialogOpen(true)}
+      >
+        {tabContent}
+      </ResearchWorkspace>
+
+      <NewNotebookDialog
+        open={isNewNotebookDialogOpen}
+        onOpenChange={setIsNewNotebookDialogOpen}
+        onCreate={handleCreateNotebook}
+      />
+    </>
   );
 }

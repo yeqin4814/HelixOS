@@ -1,4 +1,5 @@
-import { SupportedLanguage } from '@/types/research'
+import type { SupportedLanguage } from '@/types/research'
+export type { SupportedLanguage }
 
 const translationCache = new Map<string, string>()
 

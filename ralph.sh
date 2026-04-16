@@ -9,6 +9,9 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
+# Ensure homebrew paths are available
+export PATH=$PATH:/opt/homebrew/bin:/usr/local/bin
+
 echo -e "${BLUE}🚀 INITIALIZING RALPH MISSION: AI Observability Governance${NC}"
 echo "----------------------------------------------------------"
 
@@ -30,7 +33,7 @@ fi
 echo -e "${YELLOW}[3/4] Running Playwright Verification Loop...${NC}"
 # Use a specific test that exists and is relevant
 if [ -f "tests/ralph-loop.test.ts" ]; then
-    npx playwright test tests/ralph-loop.test.ts --project=chromium
+    npx playwright test tests/ralph-loop.test.ts tests/research-notebook-verification.test.ts --project=chromium
     if [ $? -eq 0 ]; then
         echo -e "${GREEN}✅ Verification loop successful.${NC}"
     else

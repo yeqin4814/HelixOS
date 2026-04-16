@@ -206,6 +206,7 @@ export function UnifiedIngestionHub({
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search clinical registries, pathways, or research nodes…"
                     className="flex-1 bg-transparent border-none focus-visible:ring-0 text-lg font-bold placeholder:text-muted-foreground/20 h-16 transition-all font-fira"
+                    data-testid="scout-search-input"
                   />
                   <div className="flex items-center gap-3 pr-4">
                     <button
@@ -223,6 +224,7 @@ export function UnifiedIngestionHub({
                       type="submit" 
                       disabled={isSearching || !query}
                       className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
+                      data-testid="scout-submit-button"
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}
                       Scout

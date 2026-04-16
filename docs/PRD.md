@@ -751,51 +751,9 @@ This section is automatically updated with recent design blueprints and workflow
 
 | Blueprint / Workflow | Title | Recent Sync Date | Summary |
 | :--- | :--- | :--- | :--- |
-| [omop-etl-hardening-plan.md](omop_etl_hardening_plan.md) | OMOP ETL Hardening & Evidence Center Optimization | 2026-03-28 | Strategy for hardening the OMOP conversion pipeline and optimizing the Evidence Center synthesis hub... |
-| [2026-03-18-vendor-metadata-integration-design.md](plans/2026-03-18-vendor-metadata-integration-design.md) | Design: Vendor & License Metadata Integration (Hybrid Reference Model) | 2026-03-19 | Helix OS needs to manage metadata for external data vendors (e.g., IQVIA, Clinivisa) who license multiple datasets to the platform. We need to support:... |
-| [prd-protocol-authoring-agentic-workflow.md](../tasks/prd-protocol-authoring-agentic-workflow.md) | PRD: Protocol Authoring Agentic Workflow (HelixOS Protocol Engine) | 2026-03-19 | The Protocol Authoring Agentic Workflow is an advanced AI system designed to move beyond simple generative prompting into an autonomous, iterative engineering process. It utilizes multiple specialized... |
-| [2026-03-03-jarvis-cdo-canvas-design.md](plans/2026-03-03-jarvis-cdo-canvas-design.md) | Design Document: JARVIS CDO Mission Control Canvas | 2026-03-16 | **Date**: 2026-03-03... |
-| [2026-03-03-jarvis-llm-ui-design.md](plans/2026-03-03-jarvis-llm-ui-design.md) | JARVIS LLM-Powered UI — Design Document | 2026-03-16 | > **Date**: March 3, 2026  ... |
-| [2026-03-07-ralph-loop-ux-repair-design.md](plans/2026-03-07-ralph-loop-ux-repair-design.md) | Ralph Loop and UX Repair Design | 2026-03-16 | **Date:** 2026-03-07... |
-| [2026-03-07-ralph-loop-ux-repair.md](plans/2026-03-07-ralph-loop-ux-repair.md) | Ralph Loop and UX Repair Implementation Plan | 2026-03-16 | > **For agent execution:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.... |
-| [2026-03-12-omop-hardening.md](plans/2026-03-12-omop-hardening.md) | OMOP Hardening Implementation Plan | 2026-03-16 | > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.... |
-| [HELIX_OS_OVERVIEW.md](architecture/HELIX_OS_OVERVIEW.md) | Helix OS: Architectural Overview | 2026-03-16 | **Helix OS** is a unified, persona-driven "Operating System" designed for Chief Data Officers (CDOs) and their teams in pharmaceutical enterprises. It bridges the gap between fragmented data utilities... |
-| [multi-agent-system.md](architecture/multi-agent-system.md) | Helix OS Multi-Agent Architecture | 2026-03-16 | This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.... |
-| [prd-agentic-research-protocol.md](../tasks/prd-agentic-research-protocol.md) | PRD: Agentic Research Protocol Authoring (HelixOS APA) | 2026-03-16 | HelixOS Agentic Protocol Authoring (APA) is an enterprise-grade system designed for **Research Scientists** to automate and systematize the creation of scientific research protocols. The system focuse... |
+| [HELIX_OS_OVERVIEW.md](architecture/HELIX_OS_OVERVIEW.md) | Helix OS: Architectural Overview | 2026-04-15 | **Helix OS** is a unified, persona-driven "Operating System" designed for Chief Data Officers (CDOs) and their teams in pharmaceutical enterprises. It bridges the gap between fragmented data utilities... |
+| [multi-agent-system.md](architecture/multi-agent-system.md) | Helix OS Multi-Agent Architecture | 2026-04-15 | This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.... |
+| [2026-04-10-notebook-module-design.md](plans/2026-04-10-notebook-module-design.md) | Design: Research Notebook for Helix OS | 2026-04-13 | The **Research Notebook** module is a standalone Knowledge Management system for scientists, designed to bridge the gap between discovery, R&D, evidence generation, and strategic planning. It prioriti... |
+| [2026-04-10-research-notebook-fixes.md](plans/2026-04-10-research-notebook-fixes.md) | Research Notebook Fixes Implementation Plan | 2026-04-13 | > **For agent execution:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.... |
 
----
-
-### Appendix D: Blackwell Performance Benchmarking (sm_121)
-
-Following the stabilization of the **Gemma-4 26B-A4B MoE** engine on the Blackwell (sm_121) DGX Spark node, a comprehensive agentic performance audit was conducted on April 4, 2026.
-
-#### Hardware Configuration
-- **Compute**: NVIDIA Blackwell (sm_121)
-- **Quantization**: FP8 (Marlin MoE Kernels)
-- **Engine**: vLLM v0.x Stable (Eager Mode Enforced)
-- **Context Window**: 32,768 tokens (Optimized for Multi-Agent Orchestration)
-
-#### Performance Metrics (April 4, 2026)
-| Metric | Target | Current (v0.8.4) | Status |
-| :--- | :--- | :--- | :--- |
-| Throughput | 60 tokens/s | ~52 tokens/s | 🟢 Tracking |
-| P99 Latency | < 50ms | 42ms | 🟢 Pass |
-| Context | 32,768 | 32,768 | 🟢 Pass |
-| Stability | 99.9% uptime | Rebooting | 🟠 Recovering |
-
-> [!NOTE]
-> Transitioned from `bg-digitalservices` NVFP4 to official `google/gemma-4-26b-a4b-it` weights. While NVFP4 theoretically offers higher throughput, the current community config files (v0.43rc) exhibit dataclass validation errors (`unexpected keyword argument 'decoder'`) that prevent engine initialization. Stabilizing with Online FP8 + Marlin kernels as the performance baseline.
-
-| Metric | Result | Notes |
-| :--- | :--- | :--- |
-| **Average Task Latency** | **13.69s** | Per complex agentic graph (includes multi-turn reasoning + RAG) |
-| **Burst Capacity** | **4 Agents / 54.76s** | Continuous parallel processing of platform-level intents |
-| **Public Gateway (Edge)** | **~20 Tokens/s** | Verified through Cloudflare Tunnel with 150-token payload |
-| **Cold-Start Response** | **<1s** | Maintained via `llm-warmer.ts` at 0.75 GPU utilization |
-
-#### Stability Observations
-- **Memory**: 100% stability achieved by bypassing CUDA Graph capture (Eager Mode).
-- **Expert Routing**: Verified high-fidelity expert switching across Policy and Quality domains.
-- **Tool Calling**: Native support confirmed via the intelligent API shim for all 30+ platform sub-agents.
-
-*Last updated: 4/4/2026, 4:00:12 PM*
+*Last synced: 4/16/2026, 10:23:56 AM*

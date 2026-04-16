@@ -12,6 +12,7 @@ interface ResearchWorkspaceProps {
   activeNotebookId: string | null
   notebooks: Array<{ id: string; name: string }>
   onNotebookSelect: (notebookId: string) => void
+  onNewNotebook?: () => void
   children?: React.ReactNode
 }
 
@@ -19,6 +20,7 @@ export default function ResearchWorkspace({
   activeNotebookId,
   notebooks,
   onNotebookSelect,
+  onNewNotebook,
   children,
 }: ResearchWorkspaceProps) {
   const { state, isHydrated, updateColumnWidths, updateCollapseState, setActiveTab } =
@@ -69,6 +71,7 @@ export default function ResearchWorkspace({
           notebooks={notebooks}
           activeNotebookId={activeNotebookId}
           onSelect={onNotebookSelect}
+          onNewNotebook={onNewNotebook}
           onCollapse={handleLeftSidebarCollapse}
           isCollapsed={collapseStates.left}
         />
