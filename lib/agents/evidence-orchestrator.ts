@@ -16,6 +16,8 @@ import {
 } from './agent-middleware';
 import { logger } from './voltagent-config';
 import { registerEvidenceAgent } from './platform-agents';
+import { evidenceWorkflow } from './mastra-pilot/orchestration/evidence-workflow';
+import { MastraOrchestrator } from './core/mastra-orchestrator';
 
 export const EvidencePlatformStateSchema = z.object({
     requestId: z.string(),
@@ -31,12 +33,6 @@ export const EvidencePlatformStateSchema = z.object({
 });
 
 export type EvidencePlatformState = z.infer<typeof EvidencePlatformStateSchema>;
-
-import { MastraOrchestrator } from './core/mastra-orchestrator';
-import { type AgentRunContext } from './agent-middleware';
-import { logger } from './voltagent-config';
-import { registerEvidenceAgent } from './platform-agents';
-import { evidenceWorkflow } from './mastra-pilot/orchestration/evidence-workflow';
 
 export class EvidenceOrchestrator extends MastraOrchestrator {
   constructor() {

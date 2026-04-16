@@ -100,7 +100,7 @@ export class ProtocolOrchestrator {
   async process(params: { draft: string; threadId: string }) {
     logger.info(`[ORCHESTRATOR] Starting Mastra Protocol Engine for: ${params.threadId}`);
 
-    const { protocolEngineWorkflow } = await import('../../mastra-pilot/orchestration/protocol-engine-workflow');
+    const { protocolEngineWorkflow } = await import('../mastra-pilot/orchestration/protocol-engine-workflow');
     const run = await protocolEngineWorkflow.createRun();
     const result: any = await run.start({ inputData: { draft: params.draft } });
 
