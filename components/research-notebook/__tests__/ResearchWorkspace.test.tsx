@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { useLayoutState } from '../hooks/useLayoutState'
-import ResearchWorkspace from '../layout/ResearchWorkspace'
+import { ResearchWorkspace } from '../layout/ResearchWorkspace'
 
 // Mock the useLayoutState hook and child components
 vi.mock('../hooks/useLayoutState')

@@ -1,22 +1,22 @@
 'use client'
 
-import React, { useMemo } from 'react'
-import { useLayoutState } from '../hooks/useLayoutState'
+import React from 'react'
+import { useResearchLayout } from '../context/ResearchLayoutContext'
 import ResizableDivider from './ResizableDivider'
 import NotebookSidebar from './NotebookSidebar'
 import TabBar from './TabBar'
 import AgentPanel from './AgentPanel'
-
+import { ResearchNotebook } from '@/types/research'
 
 interface ResearchWorkspaceProps {
-  activeNotebookId: string | null
-  notebooks: Array<{ id: string; name: string }>
+  activeNotebookId?: string | null
+  notebooks: ResearchNotebook[]
   onNotebookSelect: (notebookId: string) => void
   onNewNotebook?: () => void
   children?: React.ReactNode
 }
 
-export default function ResearchWorkspace({
+export function ResearchWorkspace({
   activeNotebookId,
   notebooks,
   onNotebookSelect,
@@ -24,7 +24,7 @@ export default function ResearchWorkspace({
   children,
 }: ResearchWorkspaceProps) {
   const { state, isHydrated, updateColumnWidths, updateCollapseState, setActiveTab } =
-    useLayoutState()
+    useResearchLayout()
 
   // Don't render until hydrated to prevent hydration mismatch
   if (!isHydrated) {
@@ -69,7 +69,7 @@ export default function ResearchWorkspace({
       <div style={{ width: `${leftWidth}px` }} className="flex flex-col border-r border-border/50">
         <NotebookSidebar
           notebooks={notebooks}
-          activeNotebookId={activeNotebookId}
+          activeNotebookId={activeNotebookId ?? null}
           onSelect={onNotebookSelect}
           onNewNotebook={onNewNotebook}
           onCollapse={handleLeftSidebarCollapse}
@@ -106,7 +106,7 @@ export default function ResearchWorkspace({
       )}
 
       {/* Right Sidebar */}
-      {rightWidth > 0 && (
+      {rightWidth > 0 && activeNotebookId && (
         <div style={{ width: `${rightWidth}px` }} className="flex flex-col border-l border-border/50">
           <AgentPanel 
             notebookId={activeNotebookId} 

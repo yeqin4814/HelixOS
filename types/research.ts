@@ -204,6 +204,7 @@ export interface CochraneResult {
 }
 
 export interface DiscoverySearchResults {
+  results: FindingCard[]
   pubmed: PubMedResult[]
   clinicalTrials: ClinicalTrialResult[]
   cochrane: CochraneResult[]

@@ -102,7 +102,11 @@ export async function createNativeNotebook(name: string, description?: string) {
             [id, name, description || null]
         );
         
-        revalidatePath("/research-notebook");
+        try {
+            revalidatePath("/research-notebook");
+        } catch (revalidateError) {
+            console.warn("[DB] Cache revalidation failed (expected in certain environments):", revalidateError);
+        }
         return { success: true, data: { id, name, description, findings: [], createdAt: new Date() } };
     } catch (error: any) {
         console.error("[DB] Failed to create native notebook:", error);
@@ -138,7 +142,11 @@ export async function addFindingToNotebook(notebookId: string, finding: FindingC
         // Update notebook timestamp
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         
-        revalidatePath("/research-notebook");
+        try {
+            revalidatePath("/research-notebook");
+        } catch (e) {
+            console.warn("[DB] Revalidate failed:", e);
+        }
         return { success: true, data: { ...finding, id } };
     } catch (error: any) {
         console.error("[DB] Failed to add finding to native notebook:", error);

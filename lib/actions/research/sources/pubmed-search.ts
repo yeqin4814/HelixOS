@@ -123,10 +123,12 @@ async function searchForPMIDs(query: string): Promise<string[]> {
   url.searchParams.append('db', 'pubmed')
   url.searchParams.append('term', query)
   url.searchParams.append('retmax', '20')
-  url.searchParams.append('rettype', 'json')
   url.searchParams.append('usehistory', 'y')
   
   const response = await fetch(url.toString())
+  if (!response.ok) {
+    throw new Error(`PubMed Search API error: ${response.statusText}`)
+  }
   const xmlText = await response.text()
   
   // Parse XML response

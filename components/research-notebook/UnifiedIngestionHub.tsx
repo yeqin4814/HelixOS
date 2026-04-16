@@ -35,7 +35,7 @@ import { MeshTermSelector } from "./filters/MeshTermSelector"
 
 interface UnifiedIngestionHubProps {
   notebookId: string | undefined
-  onSearch: (query: string, focus: string, filters?: any) => void
+  onSearch: (query: string, strategy?: any, filters?: any) => void
   isSearching: boolean
   onIngestionComplete?: () => void
 }
@@ -249,7 +249,8 @@ export function UnifiedIngestionHub({
                   <Input 
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
-                    placeholder="Paste DOI, PubMed URL, or ClinicalTrial.gov link…"
+                    placeholder={notebookId ? "Paste DOI, PubMed URL, or ClinicalTrial.gov link…" : "Initialize workspace to enable URL ingestion…"}
+                    disabled={!notebookId}
                     className="flex-1 bg-transparent border-none focus-visible:ring-0 text-lg font-bold placeholder:text-muted-foreground/20 h-16 font-fira"
                   />
                   <div className="pr-4">
@@ -272,8 +273,11 @@ export function UnifiedIngestionHub({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="flex items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-[2rem] hover:border-success/30 hover:bg-success/5 transition-all cursor-pointer group/upload"
-                onClick={() => fileInputRef.current?.click()}
+                className={cn(
+                  "flex items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-[2rem] transition-all cursor-pointer group/upload",
+                  notebookId ? "hover:border-success/30 hover:bg-success/5" : "opacity-50 cursor-not-allowed"
+                )}
+                onClick={() => notebookId && fileInputRef.current?.click()}
               >
                   <input 
                     type="file" 
@@ -283,12 +287,22 @@ export function UnifiedIngestionHub({
                     accept=".pdf,.docx,.txt"
                   />
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center group-hover/upload:bg-success/10 transition-colors">
-                      <FileUp className="w-6 h-6 text-muted-foreground/40 group-hover/upload:text-success" />
+                    <div className={cn(
+                      "w-12 h-12 rounded-2xl bg-muted flex items-center justify-center transition-colors",
+                      notebookId && "group-hover/upload:bg-success/10"
+                    )}>
+                      <FileUp className={cn(
+                        "w-6 h-6 text-muted-foreground/40",
+                        notebookId && "group-hover/upload:text-success"
+                      )} />
                     </div>
                     <div className="text-center">
-                      <p className="text-[11px] font-black uppercase tracking-widest text-foreground group-hover/upload:text-success transition-colors font-fira">Drop Clinical Protocols</p>
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-tight">PDF, DOCX up to 50MB</p>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-foreground font-fira">
+                        {notebookId ? "Drop Clinical Protocols" : "Workspace Required"}
+                      </p>
+                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-tight">
+                        {notebookId ? "PDF, DOCX up to 50MB" : "Initialize a notebook to enable uploads"}
+                      </p>
                     </div>
                   </div>
               </motion.div>

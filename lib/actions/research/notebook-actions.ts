@@ -87,7 +87,11 @@ export async function addResearchNoteAction(notebookId: string, title: string, c
         if (!result.success) {
             logger.warn(`[RESEARCH] Add note failed for ${notebookId}: ${result.error || 'Unknown error'}`);
         }
-        revalidatePath(`/research-notebook/${notebookId}`);
+        try {
+            revalidatePath(`/research-notebook/${notebookId}`);
+        } catch (e) {
+            console.warn("[RESEARCH] Revalidate failed:", e);
+        }
         return result;
     } catch (error: any) {
         logger.error(`[RESEARCH] Add note exception: ${error.message}`);

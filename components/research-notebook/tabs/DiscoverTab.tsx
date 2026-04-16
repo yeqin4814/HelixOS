@@ -4,12 +4,13 @@ import { useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { UnifiedIngestionHub } from "../UnifiedIngestionHub"
 import { SourceSpecificDiscoveryGrid } from "../SourceSpecificDiscoveryGrid"
-import { orchestrateDiscoverySearch, parseIntentWithAgent } from "@/lib/actions/research/discover-agent-actions"
+import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
 import { addDiscoveryResultToNotebook } from "@/lib/actions/research/notebook-actions"
 import { DiscoverySearchResults } from "@/types/research"
 import { toast as sonnerToast } from "sonner"
-import { FileStack } from "lucide-react"
+import { FileStack, Plus } from "lucide-react"
 import { ErrorBoundary } from "../ErrorBoundary"
+import { Button } from "@/components/ui/button"
 import { 
   EmptyState, 
   LoadingState, 
@@ -20,24 +21,37 @@ import {
 
 interface DiscoverTabProps {
   notebookId?: string
+  onNewNotebook?: () => void
 }
 
-export function DiscoverTab({ notebookId }: DiscoverTabProps) {
+export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   const router = useRouter()
   const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [currentMode, setCurrentMode] = useState<'scout' | 'upload' | 'url' | 'search'>('search')
-  const [lastQuery, setLastQuery] = useState<string>('')
+  const [lastSearch, setLastSearch] = useState<{
+    query: string;
+    strategy?: any;
+    filters?: any;
+  } | null>(null)
 
-  const handleSearch = useCallback(async (query: string) => {
+  const handleSearch = useCallback(async (
+    query: string, 
+    strategy?: 'weighted' | 'clinical' | 'evidence' | 'standard',
+    filters?: { evidenceLevel?: string; population?: string; timeHorizon?: string }
+  ) => {
     if (!query.trim()) return
 
     try {
       setIsLoading(true)
       setError(null)
-      setLastQuery(query)
-      const results = await orchestrateDiscoverySearch(query)
+      setLastSearch({ query, strategy, filters })
+      
+      const results = await orchestrateDiscoverySearch(query, {
+        strategy: strategy || 'standard',
+        filters: filters
+      })
+      
       setSearchResults(results)
       
       // Show partial failure warning if some sources failed
@@ -71,7 +85,6 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
           console.log('[DISCOVER_TAB] Add result:', result)
           if (result.success) {
             sonnerToast.success(`Added to notebook`)
-            // Refresh the page to show the newly added item
             router.refresh()
           } else {
             sonnerToast.error(result.error || 'Failed to add to notebook')
@@ -87,10 +100,10 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
   )
 
   const handleRetry = useCallback(() => {
-    if (lastQuery) {
-      handleSearch(lastQuery)
+    if (lastSearch) {
+      handleSearch(lastSearch.query, lastSearch.strategy, lastSearch.filters)
     }
-  }, [lastQuery, handleSearch])
+  }, [lastSearch, handleSearch])
 
   return (
     <ErrorBoundary>
@@ -137,12 +150,21 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
                 
                 <div className="space-y-3 relative z-10">
                   <h3 className="text-2xl font-black uppercase tracking-[0.3em] text-primary/80 font-fira">
-                    Notebook Required
+                    Workspace Inactive
                   </h3>
                   <p className="text-muted-foreground/60 max-w-sm text-sm leading-relaxed">
-                    Select or create a notebook from the header to initialize your Blackwell-optimized discovery engine.
+                    Initialize a Blackwell-optimized notebook to orchestrate your discovery agents and persist ingested evidence.
                   </p>
                 </div>
+
+                <Button 
+                  onClick={() => onNewNotebook?.()}
+                  className="relative z-10 px-8 h-12 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95 group"
+                  data-testid="empty-state-create-notebook"
+                >
+                  <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform duration-500" />
+                  Initialize Workspace
+                </Button>
 
                 <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/30 to-transparent my-2" />
                 
@@ -163,7 +185,7 @@ export function DiscoverTab({ notebookId }: DiscoverTabProps) {
 
             {/* Show empty state when no results (after search) */}
             {!isLoading && !error && searchResults && searchResults.totalResults === 0 && (
-              <NoResultsState query={lastQuery} />
+              <NoResultsState query={lastSearch?.query || ''} />
             )}
 
             {/* Show partial results warning if some sources failed */}

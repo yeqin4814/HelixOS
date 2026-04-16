@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import React from 'react'
 import { useLayoutState } from '../hooks/useLayoutState'
 import { loadLayoutState, saveLayoutState, STORAGE_KEYS, DEFAULT_LAYOUT } from '../utils/layoutStorage'
-import ResearchWorkspace from '../layout/ResearchWorkspace'
+import { ResearchWorkspace } from '../layout/ResearchWorkspace'
 
 vi.mock('../hooks/useLayoutState')
 vi.mock('../utils/layoutStorage')

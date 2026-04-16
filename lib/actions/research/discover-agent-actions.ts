@@ -171,12 +171,12 @@ function fallbackKeywordExtraction(query: string): SearchParams {
   // Extract keywords by splitting and filtering common words
   const commonWords = new Set([
     'what', 'are', 'the', 'on', 'in', 'is', 'of', 'a', 'an', 'and', 'or', 'but', 'for', 'to', 'from',
-    'latest', 'recent', 'current', 'studies', 'study', 'research', 'about', 'regarding', 'concerning'
+    'latest', 'recent', 'current', 'studies', 'study', 'research', 'about', 'regarding', 'concerning',
+    'rct', 'rcts', 'trials', 'trial', 'evidence', 'level', 'results', 'finding', 'findings', 'how', 'many'
   ])
 
-  const words = query.toLowerCase().split(/\s+/).filter(word => {
-    const cleaned = word.replace(/[?.,!]/g, '').trim()
-    return cleaned && cleaned.length > 2 && !commonWords.has(cleaned)
+  const words = query.toLowerCase().split(/\s+/).map(word => word.replace(/[?.,!]/g, '').trim()).filter(word => {
+    return word && word.length > 2 && !commonWords.has(word)
   })
 
   // Use first 2-3 unique words as search terms
@@ -211,6 +211,12 @@ export async function orchestrateDiscoverySearch(
     meshTerms?: any[]
     meshLogic?: 'AND' | 'OR'
     searchLanguage?: SupportedLanguage
+    strategy?: 'weighted' | 'clinical' | 'evidence' | 'standard'
+    filters?: {
+      evidenceLevel?: string
+      population?: string
+      timeHorizon?: string
+    }
   }
 ): Promise<DiscoverySearchResults> {
   // Validate input
@@ -236,13 +242,39 @@ export async function orchestrateDiscoverySearch(
     // 2. Parse query intent to extract structured search parameters
     const params = await parseIntentWithAgent(searchQuery)
     
-    // 3. Apply MeSH filters if provided
+    // 3. Apply overrides from UI filters and strategies
+    if (options?.filters) {
+      if (options.filters.evidenceLevel && options.filters.evidenceLevel !== 'any') {
+        params.evidenceLevel = options.filters.evidenceLevel
+      }
+      if (options.filters.population && options.filters.population !== 'any') {
+        params.population = options.filters.population
+      }
+      if (options.filters.timeHorizon && options.filters.timeHorizon !== 'any') {
+        params.timeHorizon = options.filters.timeHorizon
+      }
+    }
+
+    // Apply strategy-based overrides
+    if (options?.strategy) {
+      if (options.strategy === 'clinical') {
+        params.studyDesign = 'clinical study'
+        params.evidenceLevel = params.evidenceLevel === 'any' ? 'observational' : params.evidenceLevel
+      } else if (options.strategy === 'evidence') {
+        params.evidenceLevel = 'meta-analysis'
+      } else if (options.strategy === 'weighted') {
+        // Weighted/Scout might prioritize recent and high-level evidence
+        params.timeHorizon = params.timeHorizon === 'any' ? 'last 5 years' : params.timeHorizon
+      }
+    }
+
+    // 4. Apply MeSH filters if provided
     if (options?.meshTerms && options.meshTerms.length > 0) {
       params.meshTerms = options.meshTerms
       params.meshLogic = options.meshLogic || 'AND'
     }
     
-    // 4. Run all searches in parallel with timeout protection and error handling
+    // 5. Run all searches in parallel with timeout protection and error handling
     const startTime = Date.now()
     
     // Use Promise.allSettled to handle partial failures
@@ -278,12 +310,52 @@ export async function orchestrateDiscoverySearch(
       throw new Error('All search sources failed. Please try again.')
     }
     
-    // 7. Return combined results with failure information
+    // 7. Combine and map results to FindingCard
+    const combinedResults: FindingCard[] = [
+      ...pubmed.map(p => ({
+        id: p.pmid,
+        type: 'publication' as const,
+        title: p.title,
+        authors: p.authors.join(', '),
+        source: p.journal,
+        year: p.publicationYear,
+        relevance: 1, // Default relevance
+        findings: p.abstract.substring(0, 300) + '...',
+        entities: [],
+        url: p.url
+      })),
+      ...clinicalTrials.map(t => ({
+        id: t.nctId,
+        type: 'clinical_trial' as const,
+        title: t.title,
+        source: 'ClinicalTrials.gov',
+        status: t.status,
+        relevance: 1,
+        findings: `Status: ${t.status}. Type: ${t.studyType}. Phase: ${t.phase}.`,
+        entities: t.conditions,
+        url: t.url
+      })),
+      ...cochrane.map(c => ({
+        id: c.cochID,
+        type: 'publication' as const,
+        title: c.title,
+        authors: c.authors.join(', '),
+        source: 'Cochrane Library',
+        year: c.publicationYear,
+        relevance: 1,
+        findings: c.abstract.substring(0, 300) + '...',
+        entities: [],
+        url: c.url
+      }))
+    ]
+    
+    // 8. Return combined results with failure information
     return {
+      results: combinedResults,
       pubmed,
       clinicalTrials,
       cochrane,
-      totalResults: pubmed.length + clinicalTrials.length + cochrane.length,
+      totalResults: combinedResults.length,
       searchTime,
       failedSources: failedSources.length > 0 ? failedSources : undefined,
     }
