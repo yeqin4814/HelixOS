@@ -112,7 +112,9 @@ export function useFhirConversion(provider: IFHIRMappingProvider = new FHIRMappi
             isAnalyzing: false,
             hasResults: false,
             bundle: null,
-            certificate: null
+            certificate: null,
+            sourceType: null,
+            activeAssetId: null
         });
     };
 
