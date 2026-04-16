@@ -1,6 +1,6 @@
 import { AbstractOrchestrator } from './core/abstract-orchestrator';
 import { AgentRunContext } from './agent-middleware';
-import { mastra } from '@/lib/mastra-pilot/broker-workflow';
+import { mastra } from '@/lib/agents/mastra-pilot/broker-workflow';
 
 /**
  * MastraOrchestrator (Phase 5: Unification)

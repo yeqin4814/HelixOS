@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { CochraneResult } from "@/types/research"
 import { Copy } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 interface CochraneEvidenceSummaryProps {
   result: CochraneResult
