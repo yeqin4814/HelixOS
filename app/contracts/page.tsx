@@ -8,13 +8,16 @@ import { AccessProvisioning } from "@/components/domain/operations/access-provis
 import { ImmutableAuditLog } from "@/components/domain/operations/immutable-audit-log"
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/ui/page-header"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 export default function ContractsPage() {
     const [activeTab, setActiveTab] = useState<"contracts" | "rtbf" | "access" | "audit">("contracts")
+    const feedback = useFeedback()
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] p-8">
+            <InlineStatus feedback={feedback.feedback} />
             <PageHeader
                 title="Data"
                 secondaryTitle="Contract"

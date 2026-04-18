@@ -1,5 +1,7 @@
 "use server";
 
+export const maxDuration = 60; // 60s timeout for complex discovery graphs
+
 import { NexusProvider } from "../agent/nexus-provider";
 import { runLibrarianGraph } from "../agents/discovery/librarian-graph";
 import { generateText } from "ai";
@@ -181,7 +183,7 @@ export async function executeScoutMissionAction(notebookId: string, plan: Search
         Return JSON: { "pico": { "population": string, "intervention": string, "comparator": string, "outcome": string }, "confidence": number }`;
         
         const { text: metaStr } = await generateText({
-            model: fastModel,
+            model: reasoningModel,
             prompt: synthesisPrompt,
         });
 

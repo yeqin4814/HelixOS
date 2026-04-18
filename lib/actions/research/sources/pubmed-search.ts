@@ -2,6 +2,8 @@
 
 import { parseStringPromise } from 'xml2js'
 import { SearchParams, PubMedResult } from '@/types/research'
+import { SearchResult } from '@/lib/actions/research/search-result'
+import { handleApiError } from '@/lib/actions/research/error-handler'
 
 /**
  * Searches PubMed using the NCBI E-utilities API.
@@ -21,7 +23,7 @@ import { SearchParams, PubMedResult } from '@/types/research'
  *   studyDesign: 'randomized controlled trial'
  * })
  */
-export async function searchPubMed(params: SearchParams): Promise<PubMedResult[]> {
+export async function searchPubMed(params: SearchParams): Promise<SearchResult<PubMedResult>> {
   try {
     // Construct the search query
     const query = buildPubMedQuery(params)
@@ -30,7 +32,7 @@ export async function searchPubMed(params: SearchParams): Promise<PubMedResult[]
     const pmids = await searchForPMIDs(query)
     
     if (pmids.length === 0) {
-      return []
+      return { data: [], errors: [], partial: false }
     }
     
     // Limit to 20 results
@@ -39,10 +41,10 @@ export async function searchPubMed(params: SearchParams): Promise<PubMedResult[]
     // Step 2: Fetch full records using efetch
     const results = await fetchFullRecords(limitedPmids, params)
     
-    return results
+    return { data: results, errors: [], partial: false }
   } catch (error) {
-    console.error('Error in searchPubMed:', error)
-    return []
+    const discoveryError = handleApiError(error, 'pubmed', 'search')
+    return { data: [], errors: [discoveryError], partial: false }
   }
 }
 
@@ -206,8 +208,12 @@ function parseArticleToResult(article: any, params: SearchParams): PubMedResult 
     const pubDate = articleData.ArticleDate?.[0] || articleData.Journal?.[0]?.JournalIssue?.[0]?.PubDate?.[0] || {}
     const publicationYear = parseInt(pubDate.Year?.[0] || new Date().getFullYear().toString(), 10)
     
-    // Extract abstract
-    const abstract = articleData.Abstract?.[0]?.AbstractText?.[0]?._ || articleData.Abstract?.[0]?.AbstractText?.[0] || ''
+    // Extract abstract (handle structured abstracts)
+    const abstractTextElements = articleData.Abstract?.[0]?.AbstractText || []
+    const abstract = abstractTextElements
+      .map((el: any) => typeof el === 'string' ? el : (el._ || el?.[0] || ''))
+      .join(' ')
+      || ''
     
     // Extract DOI
     const doi = medlineCitation.Article?.[0]?.ELocationID?.find((el: any) => el.$.EIdType === 'doi')?._

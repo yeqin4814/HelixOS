@@ -1,12 +1,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { useProgram } from "@/context/program-context"
 import { TARGET_INSIGHTS } from "../constants/biomarker-data"
 
 export function useBiomarkers() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const { activeProgram, updateProgram } = useProgram()
     const [searchQuery, setSearchQuery] = useState("")
     const [selectedTarget, setSelectedTarget] = useState<any>(null)
@@ -25,11 +25,7 @@ export function useBiomarkers() {
 
     const handleSyncToProgram = () => {
         if (!activeProgram) {
-            showToast({
-                title: "No Active Program",
-                description: "Please select a program from the dashboard first.",
-                type: "error"
-            })
+            feedback.setError("No Active Program: Please select a program from the dashboard first.")
             return
         }
 
@@ -49,11 +45,7 @@ export function useBiomarkers() {
                 lastSyncAt: Date.now()
             })
             
-            showToast({
-                title: "Nexus Sync Complete",
-                description: `Target ${selectedTarget.target} synced to Program: ${activeProgram.name}`,
-                type: "success"
-            })
+            feedback.setSuccess(`Nexus Sync Complete: Target ${selectedTarget.target} synced to Program: ${activeProgram.name}`)
             setIsSyncing(false)
         }, 1200)
     }

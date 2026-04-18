@@ -1,10 +1,10 @@
 [
   {
-    "id": "gemma4:31b",
-    "name": "Helix Reasoning Agent",
-    "displayName": "Helix Reasoning Agent (Gemma 4)",
-    "description": "Complex clinical reasoning and evidence synthesis via the Clinivisa engine.",
-    "algorithm": "Transformer / Mixture of Experts",
+    "id": "gemma-4:latest",
+    "name": "Helix Legacy Reasoner",
+    "displayName": "Helix Legacy Reasoner (Fallback)",
+    "description": "High-speed secondary reasoning and redundancy fallback for the primary Blackwell mesh.",
+    "algorithm": "Transformer / TurboQuant SM_121",
     "mlFeatures": [],
     "owner": {
       "id": "team-001",
@@ -30,22 +30,23 @@
     "usageSummary": {
       "curr": {
         "driftScore": 0.1,
-        "trustScore": 99.5
+        "trustScore": 99.1
       }
     },
     "extension": {
-      "riskLevel": "High",
-      "status": "Production",
+      "riskLevel": "Medium",
+      "status": "Fallback",
       "complianceStatus": "Compliant",
-      "trainingData": "PubMed, ClinicalTrials.gov"
+      "trainingData": "PubMed, ClinicalTrials.gov, Regulatory Guidelines"
     }
   },
+
   {
-    "id": "qwen3.5:9b",
-    "name": "Helix Fast Agent",
-    "displayName": "Helix Fast Response Agent (Qwen 3.5)",
-    "description": "High-speed token generation for conversational clinical agents.",
-    "algorithm": "Transformer / Flash Attention",
+    "id": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M",
+    "name": "Helix Reasoning Agent (Premium)",
+    "displayName": "Helix Advanced Reasoning (Qwen 3.6 35B)",
+    "description": "State-of-the-art medical reasoning engine optimized for Blackwell DGX. High-fidelity causal analysis and regulatory-grade reporting.",
+    "algorithm": "Transformer / GGUF Q4_K_M",
     "mlFeatures": [],
     "owner": {
       "id": "team-001",
@@ -55,7 +56,7 @@
     },
     "tags": [
       {
-        "tagFQN": "Classification.Tier.Silver",
+        "tagFQN": "Classification.Tier.Platinum",
         "labelType": "Manual",
         "state": "Confirmed",
         "source": "Tag"
@@ -65,20 +66,26 @@
         "labelType": "Manual",
         "state": "Confirmed",
         "source": "Tag"
+      },
+      {
+        "tagFQN": "Standard.OMOP",
+        "labelType": "Manual",
+        "state": "Confirmed",
+        "source": "Tag"
       }
     ],
-    "version": "3.5.0",
+    "version": "3.6.0",
     "usageSummary": {
       "curr": {
-        "driftScore": 0.2,
-        "trustScore": 97.2
+        "driftScore": 0.02,
+        "trustScore": 99.8
       }
     },
     "extension": {
-      "riskLevel": "Low",
+      "riskLevel": "High",
       "status": "Production",
       "complianceStatus": "Compliant",
-      "trainingData": "Medical Conversations"
+      "trainingData": "Medical Journals, Clinical Trials, Regulatory Archives"
     }
   },
   {

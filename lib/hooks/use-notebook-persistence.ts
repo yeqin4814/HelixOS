@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react"
 import { FindingCard, ResearchNotebook } from "@/types/research"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { 
   listNativeNotebooks, 
   createNativeNotebook, 
@@ -22,6 +22,7 @@ export function useNotebookPersistence() {
   const [notebooks, setNotebooks] = useState<ResearchNotebook[]>([])
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null)
   const [isSyncing, setIsSyncing] = useState(false)
+  const feedback = useFeedback()
 
   const loadNotebooks = useCallback(async () => {
     try {
@@ -47,7 +48,7 @@ export function useNotebookPersistence() {
       }
     } catch (err: any) {
       console.error("[DEPOSITORY] Load notebooks failed:", err)
-      sonnerToast.error("Failed to load notebooks")
+      feedback.setError("Failed to load notebooks")
     } finally {
       setIsSyncing(false)
     }
@@ -66,17 +67,17 @@ export function useNotebookPersistence() {
       console.log("[SECOND-BRAIN] Persistence: Server Result:", result);
       
       if (result.success) {
-        sonnerToast.success(`Integrated into Second Brain`)
+        feedback.setSuccess(`Integrated into Second Brain`)
         console.log("[SECOND-BRAIN] Persistence: Refreshing list...");
         await loadNotebooks()
         return true
       }
       console.error("[SECOND-BRAIN] Persistence: Failure in Server Action:", result.error);
-      sonnerToast.error(result.error || "Integration failed")
+      feedback.setError(result.error || "Integration failed")
       return false
     } catch (err: any) {
       console.error("[SECOND-BRAIN] Persistence: Critical error:", err)
-      sonnerToast.error("Second Brain integration failed")
+      feedback.setError("Second Brain integration failed")
       return false
     }
   }
@@ -91,14 +92,14 @@ export function useNotebookPersistence() {
         const newId = result.data?.id
         if (newId) {
           setActiveNotebookId(newId)
-          sonnerToast.success(`Notebook initialized: ${name}`)
+          feedback.setSuccess(`Notebook initialized: ${name}`)
         }
       } else {
         throw new Error(result.error)
       }
     } catch (err: any) {
       console.error("[DEPOSITORY] Initialization failed:", err)
-      sonnerToast.error("Initialization failed")
+      feedback.setError("Initialization failed")
     } finally {
       setIsSyncing(false)
     }
@@ -168,15 +169,15 @@ export function useNotebookPersistence() {
     try {
       const result = await createNativeNote(notebookId, content)
       if (result.success) {
-        sonnerToast.success(`Note integrated into notebook`)
+        feedback.setSuccess(`Note integrated into notebook`)
         await loadNotebooks()
         return true
       }
-      sonnerToast.error(result.error || "Note integration failed")
+      feedback.setError(result.error || "Note integration failed")
       return false
     } catch (err: any) {
       console.error("[DEPOSITORY] Note integration failed:", err)
-      sonnerToast.error("Note integration failed")
+      feedback.setError("Note integration failed")
       return false
     }
   }

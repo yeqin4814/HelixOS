@@ -23,7 +23,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { TechnicalRule } from "@/lib/domain/policies/mock-codified"
 import { useCodifiedPolicy } from "@/lib/hooks/use-codified-policy"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 
 export default function CodifiedPolicyPage() {
     const {

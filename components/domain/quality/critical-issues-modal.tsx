@@ -5,7 +5,8 @@ import { createPortal } from "react-dom"
 import { X, AlertTriangle, Calendar, AlertCircle, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { cn } from "@/lib/utils"
 
 import { CriticalIssue } from "@/lib/types/quality"
@@ -17,7 +18,7 @@ interface CriticalIssuesModalProps {
 }
 
 export function CriticalIssuesModal({ isOpen, onClose, issues }: CriticalIssuesModalProps) {
-    const { showToast } = useToast()
+    const { feedback, setLoading, setSuccess, setError } = useFeedback()
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
@@ -66,7 +67,7 @@ export function CriticalIssuesModal({ isOpen, onClose, issues }: CriticalIssuesM
                                     <div className="flex-1 space-y-1">
                                         <div className="font-medium text-sm text-foreground flex items-center justify-between">
                                             <span>{issue.description}</span>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => showToast({ title: "Issue Details", description: `Opening details for ${issue.id}...`, type: "info" })}>
+                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setLoading(`Opening details for ${issue.id}...`)}>
                                                 <ArrowRight className="h-3 w-3" />
                                             </Button>
                                         </div>
@@ -88,16 +89,19 @@ export function CriticalIssuesModal({ isOpen, onClose, issues }: CriticalIssuesM
                 </div>
 
                 {/* Footer */}
-                <div className="p-4 border-t border-border bg-muted/20 flex-shrink-0 flex justify-end gap-2">
+                <div className="p-4 border-t border-border bg-muted/20 flex-shrink-0 flex flex-col gap-2">
+                    <InlineStatus feedback={feedback} />
+                    <div className="flex justify-end gap-2">
                     <Button variant="outline" onClick={onClose}>
                         Close
                     </Button>
                     <Button className="bg-destructive hover:bg-destructive/90 text-destructive-foreground" onClick={() => {
-                        showToast({ title: "Issue Tracker", description: "Redirecting to Jira/ServiceNow...", type: "info" })
+                        setLoading("Redirecting to Jira/ServiceNow...")
                         onClose()
                     }}>
                         View All in Issue Tracker
                     </Button>
+                    </div>
                 </div>
             </div>
         </div>,

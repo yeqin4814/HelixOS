@@ -17,7 +17,8 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { PageHeader } from "@/components/ui/page-header"
 
 interface Variable {
@@ -175,7 +176,7 @@ function VariableRow({ variable, onCopy, onViewCode }: { variable: Variable, onC
 }
 
 export default function VariableLibraryPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [searchQuery, setSearchQuery] = useState("")
     const [categoryFilter, setCategoryFilter] = useState<string>("all")
 
@@ -198,10 +199,11 @@ export default function VariableLibraryPage() {
                     icon={BookOpen}
                     size="compact"
                 >
-                    <Button className="gap-2" onClick={() => showToast({ title: "New Variable", description: "Opening variable creation workspace...", type: "info" })}>
+                    <Button className="gap-2" onClick={() => feedback.setLoading("Opening variable creation workspace...")}>
                         <Plus className="h-4 w-4" />
                         New Variable
                     </Button>
+                    <InlineStatus feedback={feedback.feedback} />
                 </PageHeader>
 
                 {/* Filters */}
@@ -255,8 +257,8 @@ export default function VariableLibraryPage() {
                         <VariableRow
                             key={variable.id}
                             variable={variable}
-                            onCopy={() => showToast({ title: "Copied", description: `${variable.id} copied to clipboard.`, type: "success" })}
-                            onViewCode={() => showToast({ title: "Code Implementation", description: `Loading logic for ${variable.name}...`, type: "info" })}
+                            onCopy={() => feedback.setSuccess(`Copied: ${variable.id} copied to clipboard.`)}
+                            onViewCode={() => feedback.setLoading(`Code Implementation: Loading logic for ${variable.name}...`)}
                         />
                     ))}
 

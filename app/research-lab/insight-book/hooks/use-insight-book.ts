@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 
 export function useInsightBook() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [isSynthesizing, setIsSynthesizing] = useState(false)
     const [lastGenerated, setLastGenerated] = useState<number | null>(null)
 
@@ -12,11 +12,7 @@ export function useInsightBook() {
         setIsSynthesizing(true)
         setTimeout(() => {
             setLastGenerated(Date.now())
-            showToast({
-                title: "Dossier Synthesized",
-                description: "Scientific Rationale has been updated with the latest Nexus insights.",
-                type: "success"
-            })
+            feedback.setSuccess("Dossier Synthesized: Scientific Rationale has been updated with the latest Nexus insights.")
             setIsSynthesizing(false)
         }, 2000)
     }

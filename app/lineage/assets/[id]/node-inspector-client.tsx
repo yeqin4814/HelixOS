@@ -1,7 +1,8 @@
 "use client"
 
 import { Badge } from "@/components/ui/badge"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -23,7 +24,7 @@ interface NodeInspectorClientProps {
 }
 
 export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const router = useRouter()
     
     const isMockAsset = id === "1"
@@ -56,7 +57,8 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                 </Link>
                 <div className="flex gap-2">
                     <Button variant="outline" className="rounded-xl font-bold text-xs h-9 px-4" onClick={() => router.push(`/marketplace/assets/${asset.id}`)}>View in Marketplace</Button>
-                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-xl font-bold text-xs h-9 px-4 shadow-lg shadow-indigo-200" onClick={() => showToast({ title: "Audit Triggered", description: `Initiating Semantic Agent for ${asset.name}`, type: "success" })}>Trigger Audit</Button>
+                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-xl font-bold text-xs h-9 px-4 shadow-lg shadow-indigo-200" onClick={() => feedback.setSuccess(`Audit Triggered: Initiating Semantic Agent for ${asset.name}`)}>Trigger Audit</Button>
+                    <InlineStatus feedback={feedback.feedback} />
                 </div>
             </div>
 
@@ -242,7 +244,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                                 I have detected a recurring schema drift pattern from the upstream EMR feed.
                                 Recommended action: **Update transformation parser v2.1**.
                             </p>
-                            <Button className="w-full bg-white text-indigo-900 hover:bg-slate-100 font-bold rounded-xl text-xs h-10" onClick={() => showToast({ title: "Ancestry Scan Initiated", description: "Crawling depth level 3 upstream dependencies...", type: "info" })}>
+                            <Button className="w-full bg-white text-indigo-900 hover:bg-slate-100 font-bold rounded-xl text-xs h-10" onClick={() => feedback.setLoading("Ancestry Scan Initiated: Crawling depth level 3 upstream dependencies...")}>
                                 Run Full Ancestry Check
                             </Button>
                         </div>

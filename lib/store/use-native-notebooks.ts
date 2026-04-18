@@ -7,7 +7,7 @@ import {
     createNativeNotebook, 
     addFindingToNotebook 
 } from "@/lib/actions/research/native-notebook-actions"
-import { toast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 
 interface NativeNotebooksState {
     notebooks: ResearchNotebook[]
@@ -55,11 +55,11 @@ export const useNativeNotebooks = create<NativeNotebooksState>((set, get) => ({
                 activeNotebookId: newNb.id,
                 isLoading: false
             }))
-            toast.success(`Created notebook: ${name}`)
+            // feedback handled by consuming component
             return newNb.id
         } else {
             set({ isLoading: false, error: res.error || "Failed to create notebook" })
-            toast.error("Failed to create notebook")
+            // feedback handled by consuming component
             return null
         }
     },
@@ -74,10 +74,10 @@ export const useNativeNotebooks = create<NativeNotebooksState>((set, get) => ({
                         : nb
                 )
             }))
-            toast.success("Added to notebook")
+            // feedback handled by consuming component
             return true
         } else {
-            toast.error("Failed to add finding")
+            // feedback handled by consuming component
             return false
         }
     },

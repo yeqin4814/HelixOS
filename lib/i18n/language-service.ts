@@ -23,7 +23,7 @@ export async function translateQuery(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'gemma4:31b',
+        model: 'gemma-4:latest',
         messages: [
           {
             role: 'system',

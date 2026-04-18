@@ -177,8 +177,8 @@ const synthesizerNode = async (state: typeof LibrarianState.State) => {
     `;
 
     const { text } = await generateText({
-        model: defaultModel,
-        system: "Synthesize medical evidence into a TTE-ready study design blueprint.",
+        model: reasoningModel,
+        system: "You are the Helix Evidence Synthesizer. Your goal is to synthesize multi-source medical evidence into a TTE-ready study design blueprint. Be precise, avoid hallucinations, and highlight conflicting signals.",
         prompt: `Research Question: "${state.query}"\n\nContext:\n${context}\n\nKey takeaways:`,
     });
 

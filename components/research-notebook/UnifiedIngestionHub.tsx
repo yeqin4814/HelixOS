@@ -26,7 +26,8 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Progress } from "@/components/ui/progress"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { ingestFileAction, ingestUrlAction } from "@/lib/actions/research/ingestion-actions"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
 import { DiscoverySearchResults, MeshTerm } from "@/types/research"
@@ -61,6 +62,7 @@ export function UnifiedIngestionHub({
   const [meshTerms, setMeshTerms] = useState<MeshTerm[]>([])
   const [meshLogic, setMeshLogic] = useState<'AND' | 'OR'>('AND')
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const feedback = useFeedback()
 
   // Scout Filters (from ResearchScouter)
   const [activeStrategy, setActiveStrategy] = useState("helix-weighted")
@@ -90,14 +92,14 @@ export function UnifiedIngestionHub({
       const res = await ingestUrlAction(notebookId, url)
       setProgress(100)
       if (res.success) {
-        sonnerToast.success("URL ingested into notebook context")
+        feedback.setSuccess("URL ingested into notebook context")
         setUrl("")
         onIngestionComplete?.()
       } else {
-        sonnerToast.error(res.error || "Failed to ingest URL")
+        feedback.setError(res.error || "Failed to ingest URL")
       }
     } catch (err) {
-      sonnerToast.error("Direct ingestion failure")
+      feedback.setError("Direct ingestion failure")
     } finally {
       setTimeout(() => {
         setIsProcessing(false)
@@ -108,7 +110,7 @@ export function UnifiedIngestionHub({
 
   const handleFile = async (file: File) => {
     if (!notebookId) {
-      sonnerToast.error("Initialize a notebook first")
+      feedback.setError("Initialize a notebook first")
       return
     }
     
@@ -122,17 +124,17 @@ export function UnifiedIngestionHub({
         const res = await ingestFileAction(notebookId, file.name, base64)
         setProgress(100)
         if (res.success) {
-          sonnerToast.success(`Integrated ${file.name}`)
+          feedback.setSuccess(`Integrated ${file.name}`)
           onIngestionComplete?.()
         } else {
-          sonnerToast.error(res.error || "Extraction failed")
+          feedback.setError(res.error || "Extraction failed")
         }
         setIsProcessing(false)
         setProgress(0)
       }
       reader.readAsDataURL(file)
     } catch (err) {
-      sonnerToast.error("Local file extraction failed")
+      feedback.setError("Local file extraction failed")
       setIsProcessing(false)
     }
   }
@@ -148,9 +150,9 @@ export function UnifiedIngestionHub({
         meshLogic: meshTerms.length > 0 ? meshLogic : undefined
       })
       setSearchResults(results)
-      sonnerToast.success(`Found ${results.totalResults} results across sources`)
+      feedback.setSuccess(`Found ${results.totalResults} results across sources`)
     } catch (err) {
-      sonnerToast.error("Search failed. Please try again.")
+      feedback.setError("Search failed. Please try again.")
       setSearchResults(null)
     } finally {
       setIsPerformingSearch(false)
@@ -159,6 +161,7 @@ export function UnifiedIngestionHub({
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6">
+      <InlineStatus feedback={feedback.feedback} />
       {/* Mode Selectors */}
       <div className="flex items-center justify-center gap-2">
         {(['scout', 'upload', 'url', 'search'] as const).map((type) => (

@@ -4,7 +4,8 @@ import { VendorCard } from "@/components/domain/marketplace/vendor-card"
 import { Input } from "@/components/ui/input"
 import { Search, Filter, Building2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { PageHeader } from "@/components/ui/page-header"
 import { motion, AnimatePresence } from "framer-motion"
 
@@ -108,7 +109,7 @@ const MOCK_VENDORS = [
 ]
 
 export default function VendorsPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -186,10 +187,11 @@ export default function VendorsPage() {
                 <Button 
                     variant="secondary" 
                     className="h-11 px-8 rounded-xl font-bold uppercase tracking-[0.15em] text-[10px] text-data hover:bg-discovery hover:text-white transition-all duration-300"
-                    onClick={() => showToast({ title: "Vendor Onboarding", description: "Navigating to Legal/Procurement concierge…", type: "info" })}
+                    onClick={() => feedback.setLoading("Navigating to Legal/Procurement concierge…")}
                 >
                     Request New Vendor
                 </Button>
+                <InlineStatus state={feedback.state} />
             </motion.div>
         </div>
     )

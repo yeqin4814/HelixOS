@@ -1,6 +1,8 @@
 'use server'
 
 import { SearchParams, ClinicalTrialResult, TrialFilters } from '@/types/research'
+import { SearchResult } from '@/lib/actions/research/search-result'
+import { handleApiError } from '@/lib/actions/research/error-handler'
 
 /**
  * Extended SearchParams with advanced filters
@@ -27,7 +29,7 @@ interface ExtendedSearchParams extends SearchParams {
  *   studyDesign: 'Interventional'
  * })
  */
-export async function searchClinicalTrials(params: ExtendedSearchParams): Promise<ClinicalTrialResult[]> {
+export async function searchClinicalTrials(params: ExtendedSearchParams): Promise<SearchResult<ClinicalTrialResult>> {
   try {
     // Build query parameters
     const queryParams = buildClinicalTrialsQuery(params)
@@ -45,8 +47,9 @@ export async function searchClinicalTrials(params: ExtendedSearchParams): Promis
     const response = await fetch(url.toString())
 
     if (!response.ok) {
-      console.error('ClinicalTrials.gov API error:', response.statusText)
-      return []
+      const apiError = new Error(`ClinicalTrials.gov API error: ${response.statusText}`)
+      const discoveryError = handleApiError(apiError, 'clinical-trials', 'search')
+      return { data: [], errors: [discoveryError], partial: false }
     }
 
     const data = await response.json()
@@ -70,10 +73,10 @@ export async function searchClinicalTrials(params: ExtendedSearchParams): Promis
       }
     }
 
-    return results
+    return { data: results, errors: [], partial: false }
   } catch (error) {
-    console.error('Error in searchClinicalTrials:', error)
-    return []
+    const discoveryError = handleApiError(error, 'clinical-trials', 'search')
+    return { data: [], errors: [discoveryError], partial: false }
   }
 }
 

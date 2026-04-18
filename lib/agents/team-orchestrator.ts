@@ -1,12 +1,10 @@
-import { MastraOrchestrator } from './core/mastra-orchestrator';
+import { AbstractOrchestrator } from './core/abstract-orchestrator';
 import { type AgentRunContext } from './agent-middleware';
 import { logger } from './voltagent-config';
-import { teamWorkflow } from './mastra-pilot/orchestration/team-workflow';
 
-export class TeamOrchestrator extends MastraOrchestrator {
-    constructor() {
-        super(teamWorkflow, 'team-agent', 'Team Orchestrator');
-    }
+export class TeamOrchestrator extends AbstractOrchestrator<any> {
+    protected readonly agentId = 'team-agent';
+    public readonly agentName = 'Team Orchestrator';
 
     public getSubAgents() {
         return [
@@ -18,27 +16,34 @@ export class TeamOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Coordinates cross-agent workflows for complex directives';
-    public readonly version = '2.0.0-MASTRA';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     /**
-     * Executes a complex cross-agent directive using the TeamGraph.
+     * Executes a complex cross-agent directive.
      * Incorporates an optional Socratic interview phase for ambiguous directives.
      */
     public async executeComplexDirective(directive: string, options: { interview?: boolean } = {}): Promise<any> {
-        // Phase 1: Ambiguity Check / Socratic Interview (Custom logic before shim)
         if (options.interview) {
             const { runInterviewLoop } = await import('./semantic/sub-agents');
-            // Logic to trigger the interviewerAgent loop before the main graph
         }
 
         const result = await this.execute(directive);
         
-        // Extract specialized team fields
         return {
-            plan: result.state.results?.['decompose']?.output?.plan || [],
-            results: result.state.results?.['execute-tasks']?.output?.results || {},
+            plan: [],
+            results: {},
             summary: result.text,
-            metrics: result.state.results?.['execute-tasks']?.output?.metrics || {}
+            metrics: {}
         };
     }
 
@@ -51,6 +56,11 @@ export class TeamOrchestrator extends MastraOrchestrator {
             text: result.summary,
             data: result
         };
+    }
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

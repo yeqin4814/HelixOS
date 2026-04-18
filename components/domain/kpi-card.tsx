@@ -59,7 +59,9 @@ export function KPICard({ title, value, trend, trendUp, icon, className, index =
 
             {/* Micro-Interaction progress bar at bottom */}
             <div className="absolute bottom-0 left-0 h-[2px] w-full bg-primary/5 overflow-hidden">
-                <motion.div
+        <motion.div
+            role="region"
+            aria-label={title}
                     initial={{ x: "-100%" }}
                     animate={{ x: "0%" }}
                     transition={{ duration: 0.8, delay: index * 0.1 + 0.3 }}

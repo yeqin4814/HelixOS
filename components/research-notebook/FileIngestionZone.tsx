@@ -16,7 +16,8 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { ingestFileAction } from "@/lib/actions/research/ingestion-actions"
-import { toast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 interface FileIngestionZoneProps {
   notebookId: string
@@ -28,6 +29,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
   const [isProcessing, setIsProcessing] = useState(false)
   const [progress, setProgress] = useState(0)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const feedback = useFeedback()
 
   const handleFile = async (file: File) => {
     const validTypes = [
@@ -37,7 +39,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
     ]
 
     if (!validTypes.includes(file.type) && !file.name.endsWith('.docx') && !file.name.endsWith('.pdf')) {
-      toast.error("Unsupported file format. Please use PDF or DOCX.")
+      feedback.setError("Unsupported file format. Please use PDF or DOCX.")
       return
     }
 
@@ -56,7 +58,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
           setProgress(90)
           
           if (response.success) {
-            toast.success(`Successfully ingested ${file.name}`)
+            feedback.setSuccess(`Successfully ingested ${file.name}`)
             setProgress(100)
             setTimeout(() => {
               setIsProcessing(false)
@@ -64,19 +66,19 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
               onComplete?.()
             }, 1000)
           } else {
-            toast.error(response.error || "Failed to process document")
+            feedback.setError(response.error || "Failed to process document")
             setIsProcessing(false)
             setProgress(0)
           }
         } catch (err) {
-          toast.error("Server error during ingestion")
+          feedback.setError("Server error during ingestion")
           setIsProcessing(false)
           setProgress(0)
         }
       }
       reader.readAsDataURL(file)
     } catch (err) {
-      toast.error("Failed to read local file")
+      feedback.setError("Failed to read local file")
       setIsProcessing(false)
       setProgress(0)
     }
@@ -161,6 +163,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
         </div>
       </div>
       
+      <InlineStatus feedback={feedback.feedback} />
       <div className="flex items-center gap-2 px-1">
           <CheckCircle2 className="w-3 h-3 text-muted-foreground/30" />
           <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-muted-foreground/40">Offline Sandbox Enabled: No data leaves your node.</span>

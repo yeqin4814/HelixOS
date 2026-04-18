@@ -1,0 +1,17 @@
+{
+  "name": "@helix/jarvis",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@helix/ui": "workspace:*",
+    "@helix/plugins": "workspace:*",
+    "three": "^0.183.2",
+    "@react-three/fiber": "^9.5.0",
+    "@react-three/drei": "^10.7.7"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "next": "^16"
+  }
+}

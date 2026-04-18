@@ -7,7 +7,8 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/components/ui/toast";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
 import { PersonaGuard } from "@/components/shell/persona-guard";
 import { PageHeader } from "@/components/ui/page-header";
 import { AthenaConceptSelector } from "@/components/domain/agentic-dqm/athena-concept-selector";
@@ -84,7 +85,7 @@ export default function OmopConverterPage() {
     const [activeTab, setActiveTab] = useState<'load' | 'map' | 'transform' | 'verify' | 'fhir'>('load');
     const [lifecycleStage, setLifecycleStage] = useState('PROD');
     const [selectedAsset, setSelectedAsset] = useState('clinical_encounters_v3');
-    const { showToast } = useToast();
+    const feedback = useFeedback();
 
     // 0. Validation State
     const [validationResult, setValidationResult] = useState<SchemaValidationResult | null>(null);
@@ -105,11 +106,7 @@ export default function OmopConverterPage() {
         setIsValidating(false);
         
         if (result.errors.length > 0) {
-            showToast({
-                title: "Pre-flight Blockers Detected",
-                description: `${result.errors.length} critical issues must be resolved.`,
-                type: "error"
-            });
+            feedback.setError(`Pre-flight Blockers Detected: ${result.errors.length} critical issues must be resolved.`);
         }
     };
 
@@ -185,11 +182,7 @@ export default function OmopConverterPage() {
         const success = await approveAndCommit(browsingRowId, newMapping);
         
         if (success) {
-            showToast({
-                title: "Mapping Overridden",
-                description: `Successfully mapped to ${concept.name} (${concept.id}).`,
-                type: "success"
-            });
+            feedback.setSuccess(`Mapping Overridden: Successfully mapped to ${concept.name} (${concept.id}).`);
             setIsAthenaBrowserOpen(false);
             setBrowsingRowId(null);
         }
@@ -208,6 +201,7 @@ export default function OmopConverterPage() {
                 <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-50" />
 
                 {/* Global Context Header */}
+                <InlineStatus feedback={feedback.feedback} />
                 <PageHeader
                     title="Agentic"
                     secondaryTitle="OMOP Converter"

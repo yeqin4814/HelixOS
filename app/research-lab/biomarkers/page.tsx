@@ -24,7 +24,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -39,7 +40,7 @@ const TARGET_INSIGHTS = [
 ]
 
 export default function BiomarkerExplorerPage() {
-  const { showToast } = useToast()
+  const feedback = useFeedback()
   const { activeProgram, updateProgram } = useProgram()
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedTarget, setSelectedTarget] = useState<any>(null)
@@ -55,11 +56,7 @@ export default function BiomarkerExplorerPage() {
 
   const handleSyncToProgram = () => {
     if (!activeProgram) {
-      showToast({
-        title: "No Active Program",
-        description: "Please select a program from the dashboard first.",
-        type: "error"
-      })
+      feedback.setError("No Active Program: Please select a program from the dashboard first.")
       return
     }
 
@@ -79,11 +76,7 @@ export default function BiomarkerExplorerPage() {
         lastSyncAt: Date.now()
       })
       
-      showToast({
-        title: "Nexus Sync Complete",
-        description: `Target ${selectedTarget.target} synced to Program: ${activeProgram.name}`,
-        type: "success"
-      })
+      feedback.setSuccess(`Nexus Sync Complete: Target ${selectedTarget.target} synced to Program: ${activeProgram.name}`)
       setIsSyncing(false)
     }, 1200)
   }
@@ -250,7 +243,8 @@ export default function BiomarkerExplorerPage() {
                         <Zap className="w-4 h-4" />
                       )}
                       Sync Target Insights to Program
-                    </Button>
+                     </Button>
+                    <InlineStatus state={feedback.state} />
                     <Link href="/research-lab/oracle" className="block">
                       <Button variant="outline" className="w-full border-zinc-800 bg-transparent hover:bg-zinc-900 text-zinc-400 text-xs py-2 gap-2 h-10">
                         Continue to Safety Oracle

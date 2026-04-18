@@ -7,7 +7,8 @@ import { SourceSpecificDiscoveryGrid } from "../SourceSpecificDiscoveryGrid"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
 import { addDiscoveryResultToNotebook } from "@/lib/actions/research/notebook-actions"
 import { DiscoverySearchResults } from "@/types/research"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { FileStack, Plus } from "lucide-react"
 import { ErrorBoundary } from "../ErrorBoundary"
 import { Button } from "@/components/ui/button"
@@ -26,6 +27,7 @@ interface DiscoverTabProps {
 
 export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   const router = useRouter()
+  const feedback = useFeedback()
   const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -56,7 +58,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
       
       // Show partial failure warning if some sources failed
       if (results.failedSources && results.failedSources.length > 0) {
-        sonnerToast.warning(
+        feedback.setError(
           `Search completed with partial results. ${results.failedSources.join(', ')} temporarily unavailable.`
         )
       }
@@ -64,7 +66,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
       const errorMessage = err instanceof Error ? err.message : 'Search failed. Please try again.'
       setError(errorMessage)
       setSearchResults(null)
-      sonnerToast.error(errorMessage)
+      feedback.setError(errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -75,7 +77,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
       console.log('[DISCOVER_TAB] Add to notebook clicked', { documentId, source, targetNotebookId })
       if (!targetNotebookId) {
         console.log('[DISCOVER_TAB] No notebook selected')
-        sonnerToast.error('Please select a notebook first')
+        feedback.setError('Please select a notebook first')
         return
       }
 
@@ -84,16 +86,16 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
         .then((result) => {
           console.log('[DISCOVER_TAB] Add result:', result)
           if (result.success) {
-            sonnerToast.success(`Added to notebook`)
+            feedback.setSuccess(`Added to notebook`)
             router.refresh()
           } else {
-            sonnerToast.error(result.error || 'Failed to add to notebook')
+            feedback.setError(result.error || 'Failed to add to notebook')
           }
         })
         .catch((err) => {
           console.error('[DISCOVER_TAB] Add error:', err)
           const errorMessage = err instanceof Error ? err.message : 'Failed to add to notebook'
-          sonnerToast.error(errorMessage)
+          feedback.setError(errorMessage)
         })
     },
     [router]
@@ -108,6 +110,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   return (
     <ErrorBoundary>
       <div className="flex-1 flex flex-col h-full bg-background">
+        <InlineStatus feedback={feedback.feedback} />
         {/* Unified Hub — prominent and versatile */}
         <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-10">
           <UnifiedIngestionHub 

@@ -108,7 +108,7 @@ User: I need oncology patient segmentation in EU headquarter nodes.`}
                                 <span className="text-sm font-black font-mono text-orange-400 leading-none">82% Accurate</span>
                             </div>
                             <div className="h-2 w-full bg-muted/40 rounded-full overflow-hidden border border-border/10">
-                                <div className="h-full w-[82%] bg-orange-500 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.4)] transition-all duration-1000" />
+                                <div role="progressbar" aria-valuenow={82} aria-valuemin={0} aria-valuemax={100} aria-label="Variant A accuracy" className="h-full w-[82%] bg-orange-500 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.4)] transition-all duration-1000" />
                             </div>
                         </div>
                     </div>
@@ -138,7 +138,7 @@ User: I need oncology patient segmentation in EU headquarter nodes.`}
                                 <span className="text-sm font-black font-mono text-primary leading-none">94% Accurate</span>
                             </div>
                             <div className="h-2 w-full bg-muted/40 rounded-full overflow-hidden border border-border/10">
-                                <div className="h-full w-[94%] bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary),0.5)] transition-all duration-1000" />
+                                <div role="progressbar" aria-valuenow={94} aria-valuemin={0} aria-valuemax={100} aria-label="Variant B accuracy" className="h-full w-[94%] bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary),0.5)] transition-all duration-1000" />
                             </div>
                         </div>
                     </div>

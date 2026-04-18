@@ -1,32 +1,35 @@
 /**
  * JARVIS Orchestrator — LLM-driven CDO command interface
  *
- * Implements the AbstractOrchestrator and Graph Orchestration patterns.
- * Connects to the Graph Engine to generate structured UI cards.
+ * Implements the AbstractOrchestrator pattern.
+ * Pending migration from Mastra to LangGraph.
  */
 
-import { MastraOrchestrator } from './core/mastra-orchestrator';
+import { AbstractOrchestrator } from './core/abstract-orchestrator';
 import { type AgentRunContext } from './agent-middleware';
 import { type JarvisResponse } from './jarvis-schema';
 import { logger } from './voltagent-config';
-import { jarvisWorkflow } from './mastra-pilot/orchestration/jarvis-workflow';
 
-export class JarvisOrchestrator extends MastraOrchestrator {
-  constructor() {
-    super(jarvisWorkflow, 'jarvis-agent', 'JARVIS');
-  }
+export class JarvisOrchestrator extends AbstractOrchestrator<JarvisResponse> {
+  protected readonly agentId = 'jarvis-agent';
+  public readonly agentName = 'JARVIS';
 
-  /**
-   * Overriding extractTextResponse to handle Jarvis's complex UI card structure.
-   */
   protected async performWork(ctx: AgentRunContext, threadId: string): Promise<JarvisResponse> {
-    const result = await super.performWork(ctx, threadId);
-    return result.state.results?.['jarvis-synthesis']?.output as JarvisResponse;
+    logger.info(`[JARVIS] Pending LangGraph migration — returning stub response`);
+    return {
+      cards: [{
+        type: 'alert',
+        priority: 'medium',
+        agentId: 'jarvis',
+        title: 'JARVIS Migration Notice',
+        body: 'JARVIS is pending migration to LangGraph. Workflow execution is temporarily unavailable.',
+        actionLabel: 'Retry',
+      }],
+      summary: 'JARVIS is pending migration to LangGraph.',
+      suggestedFollowUps: ['Show agent health', 'Run diagnostics'],
+    };
   }
 
-  /**
-   * Structured error handling returning valid UI cards even during failures.
-   */
   protected handleError(error: any, ctx: AgentRunContext): JarvisResponse {
     logger.error(`[JARVIS] Graph execution failed: ${error}`);
     return {

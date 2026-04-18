@@ -1,0 +1,11 @@
+{
+  "name": "@helix/suite-business",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@helix/insights": "workspace:*",
+    "@helix/marketplace": "workspace:*",
+    "@helix/canvas": "workspace:*"
+  }
+}

@@ -4,7 +4,7 @@ import { useState, useCallback } from "react"
 import { FindingCard, SearchStrategy } from "@/types/research"
 import { oracleSearch, getMedicalSourceContent } from "@/lib/actions/research/discovery-actions"
 import { crystallizeMissionAction } from "@/lib/actions/research/notebook-actions"
-import { toast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 
 export function useDiscovery() {
   const [results, setResults] = useState<FindingCard[]>([])
@@ -15,6 +15,7 @@ export function useDiscovery() {
   const [isFetchingDetails, setIsFetchingDetails] = useState(false)
   const [fullContent, setFullContent] = useState<string | null>(null)
   const [lastQuery, setLastQuery] = useState<string>("")
+  const feedback = useFeedback()
 
   const handleSearch = useCallback(async (query: string, strategyId?: string) => {
     setIsSearching(true)
@@ -25,10 +26,10 @@ export function useDiscovery() {
       if (response.success && response.findings) {
         setResults(response.findings)
         setActiveStrategy(strategy)
-        toast.info(`Scout mission complete. Discovered ${response.findings.length} findings.`)
+        feedback.setSuccess(`Scout mission complete. Discovered ${response.findings.length} findings.`)
       }
     } catch (error) {
-      toast.error("Scout mission failed. Could not retrieve evidence.")
+      feedback.setError("Scout mission failed. Could not retrieve evidence.")
     } finally {
       setIsSearching(false)
     }
@@ -39,11 +40,14 @@ export function useDiscovery() {
     
     const promise = crystallizeMissionAction(notebookId, lastQuery, results)
     
-    toast.promise(promise, {
-      loading: 'Crystallizing mission into permanent record...',
-      success: 'Mission distilled. Added permanent digest to notebook.',
-      error: 'Failed to crystallize mission.'
-    })
+    feedback.setLoading('Crystallizing mission into permanent record...')
+    
+    try {
+      await promise
+      feedback.setSuccess('Mission distilled. Added permanent digest to notebook.')
+    } catch {
+      feedback.setError('Failed to crystallize mission.')
+    }
   }, [lastQuery, results])
 
   const toggleSelection = useCallback((id: string) => {

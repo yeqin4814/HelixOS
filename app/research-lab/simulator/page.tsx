@@ -3,7 +3,8 @@
 import { useState } from "react"
 import { Binary, Play, ArrowRight, Settings, Plus, Sparkles, Database, TestTube2, Workflow, History, Loader2, BookOpen } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 
@@ -16,7 +17,7 @@ const INITIAL_SIMULATIONS = [
 import { FeasibilityAnalyst } from "./feasibility-analyst"
 
 export default function SimulatorPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const { activeProgram, updateProgram } = useProgram()
     const [sims, setSims] = useState(INITIAL_SIMULATIONS)
     const [isScaling, setIsScaling] = useState(false)
@@ -27,11 +28,7 @@ export default function SimulatorPage() {
         setIsPublishing(true)
         setTimeout(() => {
             updateProgram(activeProgram.id, { stage: "ready" })
-            showToast({
-                title: "Evidence Synthesized",
-                description: "Simulation data published to the Insight Book.",
-                type: "success"
-            })
+            feedback.setSuccess("Evidence Synthesized: Simulation data published to the Insight Book.")
             setIsPublishing(false)
         }, 1500)
     }
@@ -46,20 +43,12 @@ export default function SimulatorPage() {
             created: "Just now"
         }
         setSims([newSim, ...sims])
-        showToast({
-            title: "Simulation Initialized",
-            description: "Provisioning L40S cluster for trial arm synthesis.",
-            type: "success"
-        })
+        feedback.setSuccess("Simulation Initialized: Provisioning L40S cluster for trial arm synthesis.")
     }
 
     const handleScale = () => {
         setIsScaling(true)
-        showToast({
-            title: "Cluster Scaling",
-            description: "Adding 4 nodes to the inference pool.",
-            type: "info"
-        })
+        feedback.setLoading("Cluster Scaling: Adding 4 nodes to the inference pool.")
         setTimeout(() => setIsScaling(false), 3000)
     }
 

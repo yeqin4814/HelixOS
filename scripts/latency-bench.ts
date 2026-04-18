@@ -108,7 +108,7 @@ async function benchmarkModel(modelId: string, prompt: string = "Say OK.") {
 }
 
 async function run() {
-    const clinicalModels = ["qwen3.5:9b", "gemma4:31b"];
+    const clinicalModels = ["qwen3.5:9b", "gemma4:31b", "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M"];
     const results = [];
 
     for (const model of clinicalModels) {

@@ -2,10 +2,12 @@ import { z } from 'zod';
 import { BaseMessage, SystemMessage, HumanMessage } from '@langchain/core/messages';
 import { SystemErrorSchema } from './error-schemas';
 import { logger } from '../voltagent-config';
+import { withTimeout } from './timeout-utils';
 
 export interface InferenceOptions {
     component: string;
     maxRetries?: number;
+    timeoutMs?: number;
     systemMessage?: string;
     fallbackValue: any;
 }
@@ -21,6 +23,7 @@ export async function invokeStructuredModel<T>(
     options: InferenceOptions
 ): Promise<{ result: T; errors: any[] }> {
     const maxRetries = options.maxRetries ?? 2;
+    const timeoutMs = options.timeoutMs ?? 60_000;
     let attempts = 0;
     const finalErrors: any[] = [];
     let result: T = options.fallbackValue;
@@ -43,11 +46,16 @@ export async function invokeStructuredModel<T>(
                 formattedMessages.unshift(new SystemMessage(`${options.systemMessage} Respond in raw JSON ONLY.`));
             }
 
-            result = await structuredModel.invoke(formattedMessages);
+            result = await withTimeout(
+                structuredModel.invoke(formattedMessages),
+                timeoutMs,
+                options.component
+            );
             break; // Success
         } catch (error) {
             attempts++;
             const errorMessage = error instanceof Error ? error.message : String(error);
+            const isTimeout = (error as any)?.code === 'BLACKWELL_INFERENCE_TIMEOUT' || errorMessage.toLowerCase().includes('timeout');
             
             logger.warn(`[INFERENCE-RETRY] ${options.component} - Attempt ${attempts} failed: ${errorMessage}`);
             
@@ -55,7 +63,7 @@ export async function invokeStructuredModel<T>(
                 message: errorMessage,
                 component: options.component,
                 retryCount: attempts,
-                code: errorMessage.includes('timeout') ? 'BLACKWELL_INFERENCE_TIMEOUT' : 'LLM_STRUCTURED_ERROR'
+                code: isTimeout ? 'BLACKWELL_INFERENCE_TIMEOUT' : 'LLM_STRUCTURED_ERROR'
             });
             
             finalErrors.push(sysError);

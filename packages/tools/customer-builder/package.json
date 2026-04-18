@@ -1,0 +1,20 @@
+{
+  "name": "@helix/customer-builder",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "bin": {
+    "helix-build": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@helix/plugins": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

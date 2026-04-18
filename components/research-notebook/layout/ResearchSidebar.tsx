@@ -16,7 +16,8 @@ import { ResearchScouter } from "../ResearchScouter"
 import { FileIngestionZone } from "../FileIngestionZone"
 import { DiscoveryGrid } from "../DiscoveryGrid"
 import { FindingCard, ResearchNotebook } from "@/types/research"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 interface ResearchSidebarProps {
   isOpen: boolean
@@ -53,6 +54,7 @@ export function ResearchSidebar({
   setIsNewNotebookDialogOpen,
   selectFinding
 }: ResearchSidebarProps) {
+  const feedback = useFeedback()
   return (
     <AnimatePresence mode="popLayout">
       {isOpen ? (
@@ -114,7 +116,7 @@ export function ResearchSidebar({
                 selectedIds={selectedIds}
                 onToggleSelection={toggleSelection}
                 onBulkCollect={handleBulkCollect}
-                onFeedback={(id, pos) => sonnerToast.info(pos ? "Prioritized content" : "Minimized content")}
+                onFeedback={(id, pos) => feedback.setSuccess(pos ? "Prioritized content" : "Minimized content")}
                 onCollect={async (f, cid) => { 
                   if (cid) await addFinding(cid, f)
                   else if (activeNotebook?.id) await addFinding(activeNotebook.id, f)
@@ -126,6 +128,7 @@ export function ResearchSidebar({
                 compactView={true}
               />
             </div>
+            <InlineStatus feedback={feedback.feedback} />
           </ScrollArea>
         </motion.div>
       ) : (

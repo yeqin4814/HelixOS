@@ -14,6 +14,7 @@
  */
 
 import { GuardrailRule, AgentTrace, ToolCall } from './types';
+import { TraceContext, createTraceContext } from './observability/trace-context';
 
 // =============================================================================
 // Core Types
@@ -43,6 +44,13 @@ export interface GovernanceDecision {
     decision?: 'approved' | 'rejected' | 'modified';
 }
 
+export interface MiddlewareError {
+    middleware: string;
+    stage: string;
+    error: string;
+    timestamp: number;
+}
+
 export interface AgentRunContext {
     requestId: string;
     agentId: string;
@@ -53,6 +61,8 @@ export interface AgentRunContext {
     traces: TraceStep[];
     governance?: GovernanceDecision;
     guardrailViolations: GuardrailViolation[];
+    errors: MiddlewareError[];
+    traceContext?: TraceContext;
     startTime: number;
     endTime?: number;
 }
@@ -70,6 +80,8 @@ export interface AgentRunResult {
     context: AgentRunContext;
     blocked: boolean;
     blockReason?: string;
+    degraded?: boolean;
+    degradedReason?: string;
 }
 
 // =============================================================================
@@ -279,6 +291,8 @@ export function createRunContext(agentId: string, agentName: string, request: st
         request,
         traces: [],
         guardrailViolations: [],
+        errors: [],
+        traceContext: createTraceContext({ agentId, agentName }),
         results: {},
         startTime: Date.now(),
     };
@@ -292,7 +306,25 @@ export async function runMiddlewareStage(
     for (const mw of pipeline) {
         const hook = mw[stage];
         if (typeof hook === 'function') {
-            await (hook as (ctx: AgentRunContext) => Promise<void>)(context);
+            try {
+                await (hook as (ctx: AgentRunContext) => Promise<void>)(context);
+            } catch (err) {
+                const message = err instanceof Error ? err.message : String(err);
+                context.traces.push({
+                    id: `trace-${Date.now()}-mw-error`,
+                    agent: context.agentName,
+                    stage: 'guardrail',
+                    status: 'failed',
+                    message: `Middleware "${mw.name}" failed at ${String(stage)}: ${message}`,
+                    timestamp: Date.now(),
+                });
+                context.errors.push({
+                    middleware: mw.name,
+                    stage: String(stage),
+                    error: message,
+                    timestamp: Date.now(),
+                });
+            }
         }
     }
 }

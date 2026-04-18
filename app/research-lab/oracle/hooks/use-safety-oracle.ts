@@ -1,12 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { useProgram } from "@/context/program-context"
 import { SAFETY_SAMPLES } from "../constants/safety-samples"
 
 export function useSafetyOracle() {
-  const { showToast } = useToast()
+  const feedback = useFeedback()
   const { activeProgram, updateProgram } = useProgram()
   
   const [isAnalyzing, setIsAnalyzing] = useState(false)
@@ -47,11 +47,7 @@ export function useSafetyOracle() {
         })
       }
 
-      showToast({
-        title: "Analysis Complete",
-        type: "success",
-        description: `Retrieved ${matchKey ? "Historical Data" : "Predictive Results"} for target structure. Program synced.`,
-      })
+      feedback.setSuccess(`Analysis Complete: Retrieved ${matchKey ? "Historical Data" : "Predictive Results"} for target structure. Program synced.`)
     }, 2500)
   }
 

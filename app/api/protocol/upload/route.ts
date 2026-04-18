@@ -1,19 +1,66 @@
 import { NextRequest, NextResponse } from "next/server";
-import { execSync } from "child_process";
+import { spawn } from "child_process";
 import fs from "fs";
 import path from "path";
 import os from "os";
+import crypto from "crypto";
+import { requireAuthenticated } from "@/lib/api/route-security";
+
+const ALLOWED_EXTENSIONS = new Set([".pdf", ".docx", ".doc", ".txt"]);
+
+function getValidatedExtension(filename: string): string | null {
+    const ext = path.extname(filename).toLowerCase();
+    return ALLOWED_EXTENSIONS.has(ext) ? ext : null;
+}
+
+function runPythonExtractor(scriptPath: string, filePath: string): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const proc = spawn("python3", [scriptPath, filePath]);
+        let stdout = "";
+        let stderr = "";
+
+        const timeout = setTimeout(() => {
+            proc.kill();
+            reject(new Error("Python extraction timed out after 30s"));
+        }, 30_000);
+
+        proc.stdout.on("data", (data: Buffer) => { stdout += data.toString(); });
+        proc.stderr.on("data", (data: Buffer) => { stderr += data.toString(); });
+
+        proc.on("close", (code: number) => {
+            clearTimeout(timeout);
+            if (code === 0) {
+                resolve(stdout);
+            } else {
+                reject(new Error(`Python extraction failed (exit ${code}): ${stderr}`));
+            }
+        });
+    });
+}
 
 export async function POST(req: NextRequest) {
     console.log("[Protocol Upload API] Starting hybrid extraction (Remote Docling + Local Fallback)...");
     let tempFilePath: string | null = null;
     
     try {
+        // Auth check
+        const authResult = await requireAuthenticated(req);
+        if ("response" in authResult) return authResult.response;
+
         const formData = await req.formData();
         const file = formData.get("file") as File;
 
         if (!file) {
             return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
+        }
+
+        // Validate file extension
+        const ext = getValidatedExtension(file.name);
+        if (!ext) {
+            return NextResponse.json(
+                { error: `Invalid file extension. Allowed: ${[...ALLOWED_EXTENSIONS].join(", ")}` },
+                { status: 400 }
+            );
         }
 
         const buffer = await file.arrayBuffer();
@@ -32,7 +79,6 @@ export async function POST(req: NextRequest) {
                 method: "POST",
                 body: remoteFormData,
                 headers: {
-                    // Include any required keys here if needed
                     "Authorization": "Bearer ollama" 
                 }
             });
@@ -51,12 +97,14 @@ export async function POST(req: NextRequest) {
 
         // 2. Fallback to Local Python Bridge if Remote failed
         if (!text) {
-            tempFilePath = path.join(os.tmpdir(), `protocol-${Date.now()}-${file.name}`);
+            // Use random filename to prevent path injection
+            const safeFilename = `protocol-${crypto.randomUUID()}${ext}`;
+            tempFilePath = path.join(os.tmpdir(), safeFilename);
             fs.writeFileSync(tempFilePath, Buffer.from(buffer));
             const scriptPath = path.join(process.cwd(), "scripts", "extract_protocol.py");
             
             try {
-                const result = execSync(`python3 "${scriptPath}" "${tempFilePath}"`, { encoding: "utf8" });
+                const result = await runPythonExtractor(scriptPath, tempFilePath);
                 const pythonOutput = JSON.parse(result);
                 text = pythonOutput.content;
                 method = pythonOutput.method;
@@ -71,7 +119,7 @@ export async function POST(req: NextRequest) {
 
         // 3. Save File to Persistent Storage (Phase 4)
         const { fileProvider } = await import("@/lib/storage/file-provider");
-        const protocolId = crypto.randomUUID(); // Temporary ID for storage bucket
+        const protocolId = crypto.randomUUID();
         const filePath = await fileProvider.saveFile(protocolId, file.name, Buffer.from(buffer));
 
         // 4. Agentic Protocol Orchestration (LangGraph)
@@ -104,7 +152,6 @@ export async function POST(req: NextRequest) {
         console.error("[Protocol Upload API] Critical Error:", error);
         return NextResponse.json({ 
             error: error.message || "Failed to process protocol document",
-            details: error.stack 
         }, { status: 500 });
     }
  finally {

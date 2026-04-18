@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useCallback } from "react"
-import { toast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { ResearchNotebook, GraphData } from "@/types/research"
 import { loadNotebookGraph } from "@/lib/actions/notebook-kg"
 import { discoverLatentRelationships } from "@/lib/actions/research/wiki-actions"
@@ -15,6 +15,7 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
   const [viewMode, setViewMode] = useState<'WIKI' | 'GRAPH'>('WIKI')
   const [graphData, setGraphData] = useState<GraphData | null>(null)
   const [isLoadingGraph, setIsLoadingGraph] = useState(false)
+  const feedback = useFeedback()
 
   const handleModeToggle = useCallback(async () => {
     const nextMode = viewMode === 'WIKI' ? 'GRAPH' : 'WIKI'
@@ -27,11 +28,11 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
         if (result && result.nodes && result.links) {
           setGraphData(result as GraphData)
         } else {
-          toast.error("Failed to load map data")
+          feedback.setError("Failed to load map data")
         }
       } catch (err) {
         console.error("[NOTEBOOK-VIEW] Fetch Graph Error:", err)
-        toast.error("Graph Engine Offline")
+        feedback.setError("Graph Engine Offline")
       } finally {
         setIsLoadingGraph(false)
       }
@@ -41,11 +42,11 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
   const handleLatentDiscovery = useCallback(async () => {
     if (!activeNotebook || isThinking) return
     
-    toast.info("Graph-Mason: Scouting latent relationships...")
+    feedback.setLoading("Graph-Mason: Scouting latent relationships...")
     try {
       const res = await discoverLatentRelationships(activeNotebook.id)
       if (res.success && res.connections > 0) {
-        toast.success(`Discovered ${res.connections} hidden semantic links!`)
+        feedback.setSuccess(`Discovered ${res.connections} hidden semantic links!`)
         // Refresh graph if in graph mode
         if (viewMode === 'GRAPH') {
           const gRes = await loadNotebookGraph()
@@ -54,11 +55,11 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
           }
         }
       } else {
-        toast.info("No new latent links discovered in this cycle.")
+        feedback.setSuccess("No new latent links discovered in this cycle.")
       }
     } catch (err) {
       console.error("[NOTEBOOK-VIEW] Latent Discovery Error:", err)
-      toast.error("Latent discovery failed")
+      feedback.setError("Latent discovery failed")
     }
   }, [activeNotebook, isThinking, viewMode])
 

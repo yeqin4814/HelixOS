@@ -49,9 +49,9 @@ function MetricCard({ event }: { event: MetricEvent }) {
         )}>
             <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-3">
-                    {isCritical ? <AlertCircle className="h-4 w-4 text-rose-500 animate-pulse" /> :
-                        isWarning ? <AlertTriangle className="h-4 w-4 text-warning" /> :
-                            <Info className="h-4 w-4 text-indigo-500" />}
+                    {isCritical ? <AlertCircle className="h-4 w-4 text-rose-500 animate-pulse" aria-label="Critical severity" /> :
+                        isWarning ? <AlertTriangle className="h-4 w-4 text-warning" aria-label="Warning severity" /> :
+                            <Info className="h-4 w-4 text-indigo-500" aria-label="Info severity" />}
                     <h4 className={cn("text-sm font-bold tracking-tight", isCritical && "text-rose-500", isWarning && "text-warning")}>
                         {event.title}
                     </h4>

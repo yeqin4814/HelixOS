@@ -5,13 +5,14 @@ import { searchAgentService, DiscoveryGap } from "@/lib/services/search-agent"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Search, ShieldAlert, Tag, CheckCircle2, Database, ArrowRight } from "lucide-react"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function DiscoveryGapList() {
     const [gaps, setGaps] = useState<DiscoveryGap[]>([])
     const [isScanning, setIsScanning] = useState(false)
-    const { showToast } = useToast()
+    const feedback = useFeedback()
 
     const scanForGaps = async () => {
         setIsScanning(true)
@@ -20,22 +21,14 @@ export function DiscoveryGapList() {
             const result = await searchAgentService.identifyGovernanceGaps({}, {})
             setGaps(result)
             setIsScanning(false)
-            showToast({
-                title: "Scan Complete",
-                description: `Found ${result.length} ungoverned assets in external clusters.`,
-                type: "success"
-            })
+            feedback.setSuccess(`Found ${result.length} ungoverned assets in external clusters.`)
         }, 1500)
     }
 
     const autoTagAsset = async (gapId: string, assetName: string, tags: string[]) => {
         const result = await searchAgentService.proactiveTagging(gapId, tags)
         if (result.success) {
-            showToast({
-                title: "Asset Governed",
-                description: `Successfully tagged ${assetName} in Collibra.`,
-                type: "success"
-            })
+            feedback.setSuccess(`Successfully tagged ${assetName} in Collibra.`)
             setGaps(prev => prev.filter(g => g.id !== gapId))
         }
     }
@@ -43,6 +36,7 @@ export function DiscoveryGapList() {
     return (
         <div className="h-full flex flex-col p-8 tabular-nums">
             <div className="flex justify-between items-center mb-8">
+                <InlineStatus feedback={feedback.feedback} />
                 <div>
                     <h2 className="text-2xl font-heading font-black tracking-tight mb-2">Proactive Discovery Gap</h2>
                     <p className="text-sm text-muted-foreground">

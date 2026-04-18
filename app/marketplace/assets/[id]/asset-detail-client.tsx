@@ -7,7 +7,8 @@ import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ArrowLeft, Share2, Printer, ShieldCheck, ExternalLink, AlertCircle } from "lucide-react"
 import Link from "next/link"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { fetchAssetDetails } from "@/lib/services/marketplace-om"
 import { AssetDetails } from "@/lib/domain/asset-types"
 
@@ -18,7 +19,7 @@ interface AssetDetailClientProps {
 export function AssetDetailClient({ id }: AssetDetailClientProps) {
     const [asset, setAsset] = useState<AssetDetails | null>(null)
     const [loading, setLoading] = useState(true)
-    const { showToast } = useToast()
+    const feedback = useFeedback()
 
     useEffect(() => {
         async function loadAsset() {
@@ -76,11 +77,12 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
                 <div className="flex gap-2">
                     <Button variant="ghost" size="icon" onClick={() => {
                         navigator.clipboard.writeText(window.location.href);
-                        showToast({ title: "Link Copied", description: "Asset URL copied to clipboard.", type: "success" })
+                        feedback.setSuccess("Asset URL copied to clipboard.")
                     }}><Share2 className="h-4 w-4" /></Button>
                     <Button variant="ghost" size="icon" onClick={() => window.print()}><Printer className="h-4 w-4" /></Button>
-                    <Button variant="default" className="bg-amber-600 hover:bg-amber-700 text-white" onClick={() => showToast({ title: "Access Requested", description: "Your request has been routed to the Data Owner.", type: "success" })}>Request Access</Button>
+                    <Button variant="default" className="bg-amber-600 hover:bg-amber-700 text-white" onClick={() => feedback.setSuccess("Your request has been routed to the Data Owner.")}>Request Access</Button>
                 </div>
+                <InlineStatus state={feedback.state} />
             </div>
 
             <div className="bg-card glass border border-border rounded-xl p-8 shadow-sm">

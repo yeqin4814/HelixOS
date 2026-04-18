@@ -3,6 +3,8 @@
 import { SearchParams, CochraneResult } from '@/types/research'
 import { deduplicateByDOI, deduplicateByTitle } from '@/lib/actions/research/utils/deduplication'
 import { rankResults } from '@/lib/actions/research/utils/ranking'
+import { SearchResult } from '@/lib/actions/research/search-result'
+import { handleApiError } from '@/lib/actions/research/error-handler'
 
 /**
  * Searches the Cochrane Library using the public API.
@@ -25,7 +27,7 @@ import { rankResults } from '@/lib/actions/research/utils/ranking'
  *   studyDesign: 'randomized controlled trial'
  * })
  */
-export async function searchCochrane(params: SearchParams): Promise<CochraneResult[]> {
+export async function searchCochrane(params: SearchParams): Promise<SearchResult<CochraneResult>> {
   try {
     // Construct the search query
     const query = buildCochraneQuery(params)
@@ -34,7 +36,7 @@ export async function searchCochrane(params: SearchParams): Promise<CochraneResu
     const results = await fetchCochraneResults(query)
 
     if (!results || results.length === 0) {
-      return []
+      return { data: [], errors: [], partial: false }
     }
 
     // Parse results into CochraneResult objects
@@ -50,10 +52,10 @@ export async function searchCochrane(params: SearchParams): Promise<CochraneResu
     const ranked = rankResults(deduplicated, params.searchTerms)
 
     // Limit to top 20 results
-    return ranked.slice(0, 20)
+    return { data: ranked.slice(0, 20), errors: [], partial: false }
   } catch (error) {
-    console.error('Error in searchCochrane:', error)
-    return []
+    const discoveryError = handleApiError(error, 'cochrane', 'search')
+    return { data: [], errors: [discoveryError], partial: false }
   }
 }
 

@@ -56,9 +56,9 @@ export function EvaluationEngine() {
                             <div className={cn(
                                 "h-2 w-2 rounded-full shadow-[0_0_8px_currentColor]",
                                 metric.status === "EXCELLENT" || metric.status === "LOW" ? "bg-success text-success" : "bg-warning text-warning"
-                            )} />
+                            )} aria-label={`Status: ${metric.status}`} />
                         </div>
-                        <div className="flex items-baseline gap-2.5">
+                        <div className="flex items-baseline gap-2.5" role="progressbar" aria-valuenow={Math.round(metric.score * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={`${metric.name}: ${Math.round(metric.score * 100)}%`}>
                             <div className="text-4xl font-black text-foreground font-mono tracking-tighter">{(metric.score * 100).toFixed(0)}%</div>
                             <div className="text-[10px] font-black text-success flex items-center gap-1 bg-success/10 px-2 py-0.5 rounded-md border border-success/20">
                                 <TrendingUp className="h-3 w-3" />
@@ -67,7 +67,7 @@ export function EvaluationEngine() {
                         </div>
                         <p className="text-[10px] text-muted-foreground/70 font-bold mt-5 leading-relaxed line-clamp-2 uppercase tracking-tight">{metric.desc}</p>
 
-                        <div className="absolute -bottom-4 -right-4 opacity-[0.05] group-hover:scale-125 group-hover:opacity-[0.08] transition-all group-hover:rotate-12">
+                        <div className="relative -mr-4 -mb-4 opacity-[0.05] group-hover:scale-125 group-hover:opacity-[0.08] transition-all group-hover:rotate-12">
                             <Gauge className="h-32 w-32 text-foreground" />
                         </div>
                     </div>
@@ -94,17 +94,17 @@ export function EvaluationEngine() {
                                 <p className="text-sm text-muted-foreground/80 font-medium mb-6 leading-relaxed italic border-l-2 border-primary/20 pl-4 py-1">
                                     "The agent correctly identified the risk profile but assigned a slightly divergent severity score compared to the verified golden dataset."
                                 </p>
-                                <div className="flex items-center gap-8">
+                                    <div className="flex items-center gap-8">
                                     <div className="flex items-center gap-2.5">
-                                        <div className="h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                        <div className="h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.5)]" aria-label="Faithfulness: good" />
                                         <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono">Faithfulness: 0.99</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
-                                        <div className="h-2 w-2 rounded-full bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+                                        <div className="h-2 w-2 rounded-full bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]" aria-label="Hallucination: warning" />
                                         <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono">Hallucination: 0.04</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
-                                        <div className="h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]" />
+                                        <div className="h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]" aria-label="Critique: Low Precision" />
                                         <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest font-mono text-rose-500/80">Critique: Low Precision</span>
                                     </div>
                                 </div>

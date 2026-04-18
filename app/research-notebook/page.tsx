@@ -5,7 +5,8 @@ import { ResearchWorkspace } from '@/components/research-notebook/layout/Researc
 import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
 import { ResearchNotebook } from '@/types/research';
 import { NewNotebookDialog } from '@/components/research-notebook/NewNotebookDialog';
-import { toast as sonnerToast } from 'sonner';
+import { useFeedback } from '@/lib/hooks/use-feedback';
+import { InlineStatus } from '@/components/ui/inline-status';
 import { ResearchLayoutProvider, useResearchLayout } from '@/components/research-notebook/context/ResearchLayoutContext';
 
 // Import tabs
@@ -20,6 +21,7 @@ function ResearchNotebookContent() {
   const [isNewNotebookDialogOpen, setIsNewNotebookDialogOpen] = useState(false);
   
   const { state, isHydrated, setActiveTab } = useResearchLayout();
+  const feedback = useFeedback();
 
   const fetchNotebooks = useCallback(async () => {
     setIsLoading(true);
@@ -49,16 +51,16 @@ function ResearchNotebookContent() {
     try {
       const result = await createNativeNotebook(name, description);
       if (result.success && result.data) {
-        sonnerToast.success('Notebook initialized');
+        feedback.setSuccess('Notebook initialized');
         setIsNewNotebookDialogOpen(false);
         await fetchNotebooks();
         setActiveNotebookId(result.data.id);
       } else {
-        sonnerToast.error(result.error || 'Failed to create notebook');
+        feedback.setError(result.error || 'Failed to create notebook');
       }
     } catch (error) {
       console.error('Failed to create notebook:', error);
-      sonnerToast.error('An unexpected error occurred');
+      feedback.setError('An unexpected error occurred');
     }
   };
 
@@ -117,6 +119,7 @@ function ResearchNotebookContent() {
 
   return (
     <>
+      <InlineStatus feedback={feedback.feedback} />
       <ResearchWorkspace
         activeNotebookId={activeNotebookId || undefined}
         notebooks={notebooks}

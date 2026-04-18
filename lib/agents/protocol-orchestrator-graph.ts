@@ -1,48 +1,33 @@
-import { protocolWorkflow } from './mastra-pilot/protocol-workflow';
 import { logger } from './voltagent-config';
 
 /**
- * Protocol Orchestrator (Mastra Refactor)
+ * Protocol Orchestrator — Pending LangGraph Migration
  * 
- * This module was previously a LangGraph.js implementation.
- * It has been consolidated into the Mastra Workflow engine for:
- * 1. Superior telemetry via Mastra native spans.
- * 2. Better infrastructure alignment with DGX-Spark/Blackwell nodes.
- * 3. Simplified state management for linear evidence-to-protocol DAGs.
+ * Previously used Mastra Workflow engine. Now returns stub responses
+ * while awaiting LangGraph implementation.
  */
 
 /**
  * Integration helper
- * Maintains the same signature as the legacy LangGraph implementation.
+ * Maintains the same signature as the legacy implementation.
  */
 export async function runProtocolOrchestrator(concept: string) {
-    logger.info(`[Protocol Orchestrator] Starting Mastra execution for: ${concept}`);
+    logger.info(`[Protocol Orchestrator] Pending LangGraph migration for: ${concept}`);
     
-    // Create and start a Mastra Run
-    const run = await (protocolWorkflow as any).createRun();
-    const result: any = await run.start({ inputData: { concept } });
-    
-    // Extract results from steps
-    const framework = result.steps?.['researcher-tte']?.output?.framework;
-    const scenarios = result.steps?.['architect-scenarios']?.output?.scenarios || [];
-    const literature = result.steps?.['librarian-evidence']?.output?.literature || [];
-
-    // Map back to the legacy state shape for compatibility
     const finalState = {
         concept,
-        literature,
-        tteFramework: framework,
-        scenarios,
-        status: 'completed',
-        mastraRunId: run.runId // Bonus metadata
+        literature: [],
+        tteFramework: null,
+        scenarios: [],
+        status: 'pending-migration',
     };
 
     return {
         finalState,
-        summary: `Discovered ${literature.length} papers, defined ${framework?.studyName || 'N/A'}, and generated ${scenarios.length} scenarios.`,
-        runId: run.runId
+        summary: `Protocol orchestrator is pending migration to LangGraph. Concept: ${concept}`,
+        runId: `stub-${Date.now()}`
     };
 }
 
-// Export the workflow itself for advanced usage
-export { protocolWorkflow as protocolOrchestratorWorkflow };
+// Stub export for backward compatibility
+export const protocolOrchestratorWorkflow = null;

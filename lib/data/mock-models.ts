@@ -2,43 +2,44 @@ import { AIModel } from "@/lib/domain/entities/ai-model"
 
 export const MOCK_MODELS: AIModel[] = [
     {
-        id: "gemma4:31b",
-        name: "Helix Reasoning Agent",
+        id: "gemma-4:latest",
+        name: "Helix Legacy Reasoner",
         version: "4.0.0",
-        purpose: "Complex clinical reasoning and evidence synthesis via the Clinivisa engine.",
-        riskLevel: "High",
-        status: "Production",
+        purpose: "High-speed secondary reasoning and redundancy fallback for the primary Blackwell mesh.",
+        riskLevel: "Medium",
+        status: "Fallback",
         driftScore: 0.1,
         complianceStatus: "Compliant",
         trainingData: "PubMed, ClinicalTrials.gov, Medical EHR",
         standards: ["OMOP", "FHIR"],
-        methodology: "Tiered Reasoning / Clinivisa Optimized",
+        methodology: "Transformer / TurboQuant SM_121",
         trustScore: 99.5,
-        trustStatement: "Exhibits state-of-the-art capability in structured medical reasoning with near-zero hallucination rates in controlled clinical benchmarks.",
+        trustStatement: "Maintained as a high-availability fallback to ensure operational continuity during primary mesh recalibration.",
         scores: {
-            reasoning: 98,
-            extraction: 92,
-            speed: 45
+            reasoning: 92,
+            extraction: 90,
+            speed: 85
         }
     },
+
     {
-        id: "qwen3.5:9b",
-        name: "Helix Fast Response Agent",
-        version: "3.5.0",
-        purpose: "High-speed token generation for conversational clinical agents and simple triage.",
-        riskLevel: "Low",
+        id: "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M",
+        name: "Helix Advanced Reasoning Agent",
+        version: "3.6.0",
+        purpose: "High-fidelity strategic reasoning and regulatory-grade evidence synthesis.",
+        riskLevel: "High",
         status: "Production",
-        driftScore: 0.2,
+        driftScore: 0.05,
         complianceStatus: "Compliant",
-        trainingData: "Large-scale conversational medical datasets",
-        standards: ["FHIR"],
-        methodology: "Flash Attention / Speculative Decoding",
-        trustScore: 97.2,
-        trustStatement: "Optimized for latency and accuracy in interactive clinical sessions while maintaining high throughput for parallelized task execution.",
+        trainingData: "PubMed, ClinicalTrials.gov, Regulatory Guideline corpus",
+        standards: ["OMOP", "FHIR", "CDISC"],
+        methodology: "Qwen 2.5/3.6 Architecture / Blackwell Optimized",
+        trustScore: 99.8,
+        trustStatement: "Demonstrates exceptional performance in multi-step clinical logic and synthetic trial design with audit-ready traceability.",
         scores: {
-            reasoning: 78,
-            extraction: 85,
-            speed: 99
+            reasoning: 99,
+            extraction: 95,
+            speed: 60
         }
     },
     {
@@ -119,77 +120,6 @@ export const MOCK_MODELS: AIModel[] = [
         trustStatement: "Supply chain resilience is maximized; no critical routing failures or logistics bottlenecks detected in recent stress-testing cycles."
     },
     {
-        id: "AI-005",
-        name: "Marketing Content Gen (LLM)",
-        version: "1.0.0",
-        purpose: "Brand-safe content generation for healthcare professional outreach.",
-        riskLevel: "Medium",
-        status: "Production",
-        driftScore: 6.4,
-        complianceStatus: "Review Needed",
-        trainingData: "Approved Copy, Product Manuals",
-        liveAssets: [
-            { id: "ast-004", name: "CMS Integration", type: "Output", status: "Active", lastAccessed: "10m ago" }
-        ]
-    },
-    {
-        id: "AI-006",
-        name: "R&D Document Summarizer",
-        version: "2.1.0",
-        purpose: "Automated synthesis of internal research papers and patent filings.",
-        riskLevel: "Low",
-        status: "Production",
-        driftScore: 0.2,
-        complianceStatus: "Compliant",
-        trainingData: "Internal Knowledge Base",
-        standards: ["FHIR"]
-    },
-    {
-        id: "AI-007",
-        name: "DMPK Prediction Engine",
-        version: "3.5.1",
-        purpose: "Metabolic clearance and drug-drug interaction risk assessment.",
-        riskLevel: "High",
-        status: "Staging",
-        driftScore: 12.5,
-        complianceStatus: "Non-Compliant",
-        trainingData: "In-vitro assays, clinical PK"
-    },
-    {
-        id: "AI-008",
-        name: "Bio-Imaging Classifier",
-        version: "1.1.2",
-        purpose: "Cell morphology and phenotype analysis for high-content screening.",
-        riskLevel: "Medium",
-        status: "Development",
-        driftScore: 2.1,
-        complianceStatus: "Compliant",
-        trainingData: "Microscopy Images (HCS)"
-    },
-    {
-        id: "AI-009",
-        name: "Inventory Demand Forecaster",
-        version: "0.9.5",
-        purpose: "Regional demand sensing for specialized therapeutics.",
-        riskLevel: "Low",
-        status: "Staging",
-        driftScore: 0.4,
-        complianceStatus: "Compliant",
-        trainingData: "Regional Sales, Stock History"
-    },
-    {
-        id: "AI-010",
-        name: "Evo 2",
-        version: "1.0.0",
-        purpose: "Genomics foundation model trained on 1M+ genomes for sequence design and variant prediction.",
-        riskLevel: "High",
-        status: "Production",
-        driftScore: 0.1,
-        complianceStatus: "Compliant",
-        trainingData: "100k+ bacterial and viral genomes",
-        standards: ["FASTQ", "BAM"]
-    },
-    {
         id: "AI-011",
         name: "AlphaFold 3",
         version: "3.0.0",
@@ -212,28 +142,6 @@ export const MOCK_MODELS: AIModel[] = [
         trustStatement: "Predictions maintain near-experimental resolution; the system continues to lead globally in automated structure-guided lead discovery benchmarks."
     },
     {
-        id: "AI-012",
-        name: "DNABERT-2",
-        version: "2.1.0",
-        purpose: "Transformer-based nucleotide representation for promoter and splice site identification.",
-        riskLevel: "Low",
-        status: "Staging",
-        driftScore: 1.5,
-        complianceStatus: "Compliant",
-        trainingData: "Multispecies Reference Genomes"
-    },
-    {
-        id: "AI-013",
-        name: "DeepVariant",
-        version: "1.6.0",
-        purpose: "CNN-based variant caller for high-performance germline and somatic mutation discovery.",
-        riskLevel: "High",
-        status: "Production",
-        driftScore: 0.3,
-        complianceStatus: "Compliant",
-        trainingData: "Genome in a Bottle (GIAB)"
-    },
-    {
         id: "AI-014",
         name: "Unlearn (TwinGen)",
         version: "4.2.0",
@@ -244,39 +152,5 @@ export const MOCK_MODELS: AIModel[] = [
         complianceStatus: "Compliant",
         trainingData: "De-identified Clinical Trial Data (CDISC)",
         standards: ["CDISC", "SDTM"]
-    },
-    {
-        id: "AI-015",
-        name: "Molformer",
-        version: "2.5.1",
-        purpose: "Large-scale molecular transformer for ADMET property prediction and lead optimization.",
-        riskLevel: "Medium",
-        status: "Development",
-        driftScore: 4.2,
-        complianceStatus: "Review Needed",
-        trainingData: "ZINC, ChEMBL"
-    },
-    {
-        id: "AI-016",
-        name: "Lunit INSIGHT",
-        version: "5.0.0",
-        purpose: "DL-based chest X-ray and mammography triage for early cancer detection.",
-        riskLevel: "High",
-        status: "Staging",
-        driftScore: 1.1,
-        complianceStatus: "Compliant",
-        trainingData: "Curated Medical Imaging Repositories",
-        standards: ["DICOM"]
-    },
-    {
-        id: "AI-017",
-        name: "Enformer",
-        version: "1.1.0",
-        purpose: "Predicting gene expression and chromatin states from primary DNA sequence.",
-        riskLevel: "Medium",
-        status: "Production",
-        driftScore: 0.9,
-        complianceStatus: "Compliant",
-        trainingData: "ENCODE, Roadmap Epigenomics"
     }
 ]

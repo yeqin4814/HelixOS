@@ -11,7 +11,8 @@ import { motion } from "framer-motion"
 import { FileDown, Sparkles, Layers } from "lucide-react"
 import { ComparisonSourceSchema } from "@/lib/validations/marketplace"
 import { PageHeader } from "@/components/ui/page-header"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import {
     Select,
     SelectContent,
@@ -25,7 +26,7 @@ import {
  * Orchestrates components by injecting dependencies (config, sources).
  */
 export default function DataComparisonPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [selectedUseCase, setSelectedUseCase] = useState("General")
     const [isDataValid, setIsDataValid] = useState(true)
 
@@ -125,14 +126,15 @@ export default function DataComparisonPage() {
                                     &quot;Fit-for-Purpose&quot; scores are dynamically calculated by the Governance AI Agent based on metadata completeness, historical validation samples, and coverage analysis.
                                 </p>
                                 <div className="flex gap-4">
-                                    <Button variant="outline" className="shadow-sm gap-2" onClick={() => showToast({ title: "Export Started", description: "Generating comparison PDF...", type: "info" })}>
+                                    <Button variant="outline" className="shadow-sm gap-2" onClick={() => feedback.setLoading("Generating comparison PDF...")}>
                                         <FileDown className="h-4 w-4" />
                                         Export Comparison PDF
                                     </Button>
-                                    <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2" onClick={() => showToast({ title: "Access Requested", description: "Your request for the selected sources has been submitted.", type: "success" })}>
+                                    <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2" onClick={() => feedback.setSuccess("Your request for the selected sources has been submitted.")}>
                                         <Sparkles className="h-4 w-4" />
                                         Request Access for Selection
                                     </Button>
+                                    <InlineStatus state={feedback.state} />
                                 </div>
                             </motion.div>
                         </div>

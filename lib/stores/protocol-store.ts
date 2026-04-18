@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { StoreError, classifyStoreError } from './store-error'
 
 export interface PICO {
   population: string
@@ -49,9 +50,11 @@ interface ProtocolStore {
   activeProtocol: ProtocolState | null
   protocols: ProtocolState[]
   isLoading: boolean
-  error: string | null
+  error: StoreError | null
+  saveStatus: 'idle' | 'saving' | 'saved' | 'error'
   
   // Actions
+  clearError: () => void
   fetchProtocols: () => Promise<void>
   setActiveProtocol: (protocol: ProtocolState | null) => void
   updateProtocol: (updates: Partial<ProtocolState>) => void
@@ -88,6 +91,9 @@ export const useProtocolStore = create<ProtocolStore>()(
       protocols: [],
       isLoading: false,
       error: null,
+      saveStatus: 'idle',
+
+      clearError: () => set({ error: null }),
 
       fetchProtocols: async () => {
         set({ isLoading: true });
@@ -124,7 +130,7 @@ export const useProtocolStore = create<ProtocolStore>()(
 
           set({ protocols: mappedProtocols, isLoading: false });
         } catch (error: any) {
-          set({ error: error.message, isLoading: false });
+          set({ error: classifyStoreError(error, 'fetch'), isLoading: false });
         }
       },
 
@@ -185,6 +191,8 @@ export const useProtocolStore = create<ProtocolStore>()(
         const { activeProtocol, protocols } = get()
         if (!activeProtocol) return
 
+        set({ saveStatus: 'saving', error: null })
+
         try {
           const response = await fetch(`/api/protocols/${activeProtocol.id}`, {
             method: 'PUT',
@@ -198,12 +206,12 @@ export const useProtocolStore = create<ProtocolStore>()(
           if (index > -1) {
             const newProtocols = [...protocols]
             newProtocols[index] = activeProtocol
-            set({ protocols: newProtocols })
+            set({ protocols: newProtocols, saveStatus: 'saved' })
           } else {
-            set({ protocols: [...protocols, activeProtocol] })
+            set({ protocols: [...protocols, activeProtocol], saveStatus: 'saved' })
           }
         } catch (error) {
-          console.error("Save error:", error);
+          set({ error: classifyStoreError(error, 'save'), saveStatus: 'error' });
         }
       },
 
@@ -217,7 +225,7 @@ export const useProtocolStore = create<ProtocolStore>()(
             activeProtocol: state.activeProtocol?.id === id ? null : state.activeProtocol
           }));
         } catch (error) {
-          console.error("Delete error:", error);
+          set({ error: classifyStoreError(error, 'delete') });
         }
       },
 
@@ -260,7 +268,7 @@ export const useProtocolStore = create<ProtocolStore>()(
             } : null
           }));
         } catch (error) {
-          console.error("Version error:", error);
+          set({ error: classifyStoreError(error, 'version') });
         }
       },
 

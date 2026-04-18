@@ -12,7 +12,8 @@ import { ComplianceReport } from "@/components/domain/compliance-report"
 import { TrustedAIDashboard as ManagementDashboard } from "@/components/domain/trusted-ai-dashboard"
 import { useAuth } from "@/components/auth-context"
 import { useUnifiedAIModels } from "@/hooks/use-unified-ai-models"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ModelConcierge } from "@/components/domain/ai/model-concierge"
 import { ModelDetailView } from "@/components/domain/ai/model-detail-view"
@@ -34,7 +35,7 @@ import { ObjectiveSelector } from "@/components/domain/ai/objective-selector"
 export default function AIRegistryPage() {
     const { isAdmin } = useAuth()
     const [showObservability, setShowObservability] = React.useState(false)
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [verifyingId, setVerifyingId] = React.useState<string | null>(null)
     const [isVerifying, setIsVerifying] = React.useState(false)
     const [auditResult, setAuditResult] = React.useState<ComplianceAuditResult | null>(null)
@@ -82,18 +83,10 @@ export default function AIRegistryPage() {
             const result = await verifyModelComplianceAction(model)
             setAuditResult(result)
             setIsAuditOpen(true)
-            showToast({
-                type: "success",
-                title: "Compliance Audit Complete",
-                description: `Successfully audited ${model.name}.`
-            })
+            feedback.setSuccess(`Compliance Audit Complete: Successfully audited ${model.name}.`)
         } catch (error) {
             console.error("Verification failed:", error)
-            showToast({
-                type: "error",
-                title: "Audit Failed",
-                description: `Could not complete compliance audit for ${model.name}. Please try again.`
-            })
+            feedback.setError(`Audit Failed: Could not complete compliance audit for ${model.name}. Please try again.`)
         } finally {
             setIsVerifying(false)
             setVerifyingId(null)
@@ -102,6 +95,7 @@ export default function AIRegistryPage() {
 
     return (
         <div className="w-full space-y-6 pt-4">
+            <InlineStatus feedback={feedback.feedback} />
             <div className="w-full">
                 <PageHeader
                     title="AI Model"
@@ -377,11 +371,7 @@ export default function AIRegistryPage() {
                 onModelsFound={(foundModels) => {
                     setHighlightedModelIds(foundModels.map(m => m.id))
                     // setIsConciergeOpen(false) // Removed to allow users to see RESULTS in modal
-                    showToast({
-                        type: "success",
-                        title: "Concierge Strategy Applied",
-                        description: `Found ${foundModels.length} models matching your R&D objective.`
-                    })
+                    feedback.setSuccess(`Concierge Strategy Applied: Found ${foundModels.length} models matching your R&D objective.`)
                 }}
             />
         </div>

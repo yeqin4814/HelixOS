@@ -59,3 +59,17 @@ symphony/
 .env.local
 node_modules/
 .next/
+
+# Non-essential artifacts (planning, pitches, slides)
+slides/
+scratch/
+scripts/blackwell/
+scripts/nexus/
+MEGA_PLAN_REVIEW.md
+TODOS.md
+HELIX_OS_OVERVIEW.md
+ANTIGRAVITY.md
+docs/pitches/
+docs/superpowers/
+helix-pptx/
+pnpm-lock.yaml

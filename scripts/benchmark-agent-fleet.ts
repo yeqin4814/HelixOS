@@ -23,7 +23,7 @@ import { kpiPlatformOrchestrator } from '../lib/agents/kpi/kpi-orchestrator';
 /**
  * HELIX AGENT FLEET BENCHMARK - BLACKWELL REASONING ENGINE
  * -------------------------------------------------------
- * Targets: Gemma-4 (26B MoE) & Qwen-3.5-Opus (27B)
+ * Targets: Gemma-4 (26B MoE) & Qwen-3.6-35B (unsloth)
  */
 
 interface BenchResult {
@@ -81,7 +81,7 @@ async function runFleetBenchmark() {
     console.log('🚀 HELIX AGENT FLEET PERFORMANCE AUDIT (BLACKWELL)');
     console.log(`📡 ENDPOINT: ${process.env.OLLAMA_BASE_URL}`);
     console.log(`🤖 FAST TIER: ${process.env.OLLAMA_FAST_MODEL || 'gemma-4'}`);
-    console.log(`🧠 RESONING TIER: ${process.env.OLLAMA_REASONING_MODEL || 'qwen3.5-opus:27b'}`);
+    console.log(`🧠 RESONING TIER: ${process.env.OLLAMA_REASONING_MODEL || 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M'}`);
     console.log('========================================================');
 
     const fleet = [

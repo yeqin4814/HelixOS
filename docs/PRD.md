@@ -751,9 +751,9 @@ This section is automatically updated with recent design blueprints and workflow
 
 | Blueprint / Workflow | Title | Recent Sync Date | Summary |
 | :--- | :--- | :--- | :--- |
-| [HELIX_OS_OVERVIEW.md](architecture/HELIX_OS_OVERVIEW.md) | Helix OS: Architectural Overview | 2026-04-15 | **Helix OS** is a unified, persona-driven "Operating System" designed for Chief Data Officers (CDOs) and their teams in pharmaceutical enterprises. It bridges the gap between fragmented data utilities... |
+| [HELIX_OS_OVERVIEW.md](architecture/HELIX_OS_OVERVIEW.md) | Helix OS: Architectural Overview | 2026-04-17 | **Helix OS** is a unified, persona-driven "Operating System" designed for Chief Data Officers (CDOs) and their teams in pharmaceutical enterprises. It bridges the gap between fragmented data utilities... |
 | [multi-agent-system.md](architecture/multi-agent-system.md) | Helix OS Multi-Agent Architecture | 2026-04-15 | This document defines the hierarchical multi-agent system architecture for Helix OS. It serves as the single source of truth for agent roles, sub-agent responsibilities, and orchestration logic.... |
 | [2026-04-10-notebook-module-design.md](plans/2026-04-10-notebook-module-design.md) | Design: Research Notebook for Helix OS | 2026-04-13 | The **Research Notebook** module is a standalone Knowledge Management system for scientists, designed to bridge the gap between discovery, R&D, evidence generation, and strategic planning. It prioriti... |
 | [2026-04-10-research-notebook-fixes.md](plans/2026-04-10-research-notebook-fixes.md) | Research Notebook Fixes Implementation Plan | 2026-04-13 | > **For agent execution:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.... |
 
-*Last synced: 4/16/2026, 10:23:56 AM*
+*Last synced: 4/17/2026, 8:09:21 PM*

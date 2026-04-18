@@ -3,6 +3,7 @@
  *
  * Implements the AbstractOrchestrator pattern to ensure consistent telemetry,
  * middleware execution, and context-awareness during study design.
+ * Pending migration from Mastra to LangGraph.
  */
 
 import { z } from 'zod';
@@ -16,8 +17,6 @@ import {
 } from './agent-middleware';
 import { logger } from './voltagent-config';
 import { registerEvidenceAgent } from './platform-agents';
-import { evidenceWorkflow } from './mastra-pilot/orchestration/evidence-workflow';
-import { MastraOrchestrator } from './core/mastra-orchestrator';
 
 export const EvidencePlatformStateSchema = z.object({
     requestId: z.string(),
@@ -34,10 +33,9 @@ export const EvidencePlatformStateSchema = z.object({
 
 export type EvidencePlatformState = z.infer<typeof EvidencePlatformStateSchema>;
 
-export class EvidenceOrchestrator extends MastraOrchestrator {
-  constructor() {
-    super(evidenceWorkflow, 'evidence-agent', 'Evidence Agent');
-  }
+export class EvidenceOrchestrator extends AbstractOrchestrator<any> {
+  protected readonly agentId = 'evidence-agent';
+  public readonly agentName = 'Evidence Agent';
 
   public getSubAgents() {
     return [
@@ -49,9 +47,16 @@ export class EvidenceOrchestrator extends MastraOrchestrator {
     ];
   }
 
-  /**
-   * Specialized error handling for evidence generation.
-   */
+  protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+    logger.info(`[Evidence Orchestrator] Pending LangGraph migration — returning stub response`);
+    return {
+        text: "Evidence Agent is pending migration to LangGraph.",
+        state: {},
+        traces: ctx.traces,
+        threadId,
+    };
+  }
+
   protected handleError(error: any, ctx: AgentRunContext): any {
     logger.error(`[Evidence Orchestrator] Execution failed: ${error}`);
     return {
@@ -72,7 +77,7 @@ const orchestrator = new EvidenceOrchestrator();
 export const evidencePlatformOrchestrator = {
     name: orchestrator.agentName,
     purpose: 'Orchestration of RWE studies, causal inference, and regulatory reporting',
-    version: '2.0.0-GRAPH',
+    version: '3.0.0-LANGGRAPH',
     getSubAgents: () => orchestrator.getSubAgents(),
     generateText: async (message: string, options: { threadId?: string } = {}) => {
         return orchestrator.execute(message, options.threadId);

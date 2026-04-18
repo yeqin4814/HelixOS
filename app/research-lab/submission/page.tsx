@@ -1,7 +1,8 @@
 "use client"
 
 import { useProgram } from "@/context/program-context"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { NDAAutomator } from "./components/nda-automator"
 import { useSubmission } from "./hooks/use-submission"
 import { SubmissionHeader } from "./components/submission-header"
@@ -10,7 +11,7 @@ import { RegulatoryFeed } from "./components/regulatory-feed"
 
 export default function SubmissionPage() {
     const { activeProgram } = useProgram()
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const {
         isRefreshing,
         isAutopilotActive,
@@ -33,11 +34,7 @@ export default function SubmissionPage() {
                             if (item.module === "Module 2.5") {
                                 setActiveAutomator(item.title)
                             } else {
-                                showToast({ 
-                                    title: "Module Locked", 
-                                    description: "Currently only Module 2.5 is available for agentic drafting.", 
-                                    type: "info" 
-                                })
+                                feedback.setLoading("Module Locked: Currently only Module 2.5 is available for agentic drafting.")
                             }
                         }}
                     />

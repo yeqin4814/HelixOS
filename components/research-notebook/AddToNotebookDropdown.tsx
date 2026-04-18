@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react"
 import { ChevronDown } from "lucide-react"
-import { toast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { listNativeNotebooks } from "@/lib/actions/research/native-notebook-actions"
 import { cn } from "@/lib/utils"
 
@@ -25,6 +26,7 @@ export function AddToNotebookDropdown({
   const [isOpen, setIsOpen] = useState(false)
   const [notebooks, setNotebooks] = useState<NotebookOption[]>([])
   const [isLoading, setIsLoading] = useState(false)
+  const feedback = useFeedback()
 
   useEffect(() => {
     const loadNotebooks = async () => {
@@ -41,11 +43,11 @@ export function AddToNotebookDropdown({
           }))
           setNotebooks(notebookOptions)
         } else {
-          toast.error(result.error || "Failed to load notebooks")
+          feedback.setError(result.error || "Failed to load notebooks")
         }
       } catch (error) {
         console.error("Error loading notebooks:", error)
-        toast.error("Failed to load notebooks")
+        feedback.setError("Failed to load notebooks")
       } finally {
         setIsLoading(false)
       }
@@ -57,13 +59,13 @@ export function AddToNotebookDropdown({
   const handleSelectNotebook = (notebookId: string, notebookName: string) => {
     onAdd(notebookId)
     setIsOpen(false)
-    toast.success(`Added to "${notebookName}"`)
+    feedback.setSuccess(`Added to "${notebookName}"`)
   }
 
   const handleCreateNew = () => {
     // This could trigger a dialog to create a new notebook
     // For now, we'll just show a toast
-    toast.error("Create new notebook not yet implemented")
+    feedback.setError("Create new notebook not yet implemented")
     setIsOpen(false)
   }
 
@@ -114,6 +116,7 @@ export function AddToNotebookDropdown({
           </div>
         </div>
       )}
+      <InlineStatus feedback={feedback.feedback} />
     </div>
   )
 }

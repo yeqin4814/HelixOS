@@ -1,17 +1,32 @@
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { searchWorkflow } from '../mastra-pilot/orchestration/search-workflow';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { logger } from '../voltagent-config';
 
-class SearchOrchestrator extends MastraOrchestrator {
-    constructor() {
-        super(searchWorkflow, 'search-agent', 'Search Agent');
-    }
+class SearchOrchestrator extends AbstractOrchestrator<any> {
+    protected readonly agentId = 'search-agent';
+    public readonly agentName = 'Search Agent';
 
     public getSubAgents() {
         return [];
     }
 
     public readonly purpose = 'Enables asset discovery, semantic search, and cross-catalog federation';
-    public readonly version = '1.2.0-MASTRA';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
+    }
 }
 
 const orchestrator = new SearchOrchestrator();

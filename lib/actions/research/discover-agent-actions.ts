@@ -1,6 +1,6 @@
 'use server'
 
-import { SearchParams, DiscoverySearchResults, SupportedLanguage } from '@/types/research'
+import { SearchParams, DiscoverySearchResults, SupportedLanguage, FindingCard } from '@/types/research'
 import { searchPubMed } from './sources/pubmed-search'
 import { searchClinicalTrials } from './sources/clinical-trials-search'
 import { searchCochrane } from './sources/cochrane-search'
@@ -90,7 +90,7 @@ Search terms should be 1-3 key medical/research concepts from the query.`
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'gemma4:31b',
+        model: 'gemma-4:latest',
         messages: [
           {
             role: 'system',
@@ -128,7 +128,10 @@ Search terms should be 1-3 key medical/research concepts from the query.`
  */
 function parseOllamaResponse(content: string): SearchParams {
   try {
-    const parsed = JSON.parse(content)
+    // Clean potential markdown or extra characters from the Ollama response using greedy brace match
+    const jsonMatch = content.match(/\{[\s\S]*\}/)
+    if (!jsonMatch) throw new Error("Could not find JSON object in Ollama response")
+    const parsed = JSON.parse(jsonMatch[0])
     
     // Validate required fields
     if (!parsed.searchTerms || !Array.isArray(parsed.searchTerms)) {
@@ -287,22 +290,28 @@ export async function orchestrateDiscoverySearch(
     const searchTime = Date.now() - startTime
     
     // 5. Extract results and track failed sources
-    const pubmed = results[0].status === 'fulfilled' ? results[0].value : []
-    const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value : []
-    const cochrane = results[2].status === 'fulfilled' ? results[2].value : []
+    const pubmed = results[0].status === 'fulfilled' ? results[0].value.data : []
+    const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value.data : []
+    const cochrane = results[2].status === 'fulfilled' ? results[2].value.data : []
     
     const failedSources: string[] = []
     if (results[0].status === 'rejected') {
       failedSources.push('pubmed')
       console.error('PubMed search failed:', results[0].reason)
+    } else if (results[0].value.errors.length > 0) {
+      failedSources.push('pubmed')
     }
     if (results[1].status === 'rejected') {
       failedSources.push('clinical-trials')
       console.error('ClinicalTrials search failed:', results[1].reason)
+    } else if (results[1].value.errors.length > 0) {
+      failedSources.push('clinical-trials')
     }
     if (results[2].status === 'rejected') {
       failedSources.push('cochrane')
       console.error('Cochrane search failed:', results[2].reason)
+    } else if (results[2].value.errors.length > 0) {
+      failedSources.push('cochrane')
     }
     
     // 6. Check if all sources failed
@@ -311,7 +320,7 @@ export async function orchestrateDiscoverySearch(
     }
     
     // 7. Combine and map results to FindingCard
-    const combinedResults: FindingCard[] = [
+    const rawResults = [
       ...pubmed.map(p => ({
         id: p.pmid,
         type: 'publication' as const,
@@ -320,7 +329,7 @@ export async function orchestrateDiscoverySearch(
         source: p.journal,
         year: p.publicationYear,
         relevance: 1, // Default relevance
-        findings: p.abstract.substring(0, 300) + '...',
+        findings: String(p.abstract || '').substring(0, 300) + '...',
         entities: [],
         url: p.url
       })),
@@ -343,11 +352,21 @@ export async function orchestrateDiscoverySearch(
         source: 'Cochrane Library',
         year: c.publicationYear,
         relevance: 1,
-        findings: c.abstract.substring(0, 300) + '...',
+        findings: String(c.abstract || '').substring(0, 300) + '...',
         entities: [],
         url: c.url
       }))
     ]
+
+    // Deduplicate by ID
+    const seenIds = new Set<string>()
+    const combinedResults: FindingCard[] = []
+    for (const res of rawResults) {
+        if (!seenIds.has(res.id)) {
+            seenIds.add(res.id)
+            combinedResults.push(res)
+        }
+    }
     
     // 8. Return combined results with failure information
     return {

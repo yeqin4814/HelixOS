@@ -8,7 +8,8 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
 import dynamic from "next/dynamic"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { Loader2 } from "lucide-react"
 
 import { DataEconomicsDashboard } from "@/components/domain/marketplace/data-economics-dashboard"
@@ -31,7 +32,7 @@ export default function DatasetDetailPage() {
     const [asset, setAsset] = useState<AssetDetails | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const { isAssetApproved } = useMarketplace()
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [isRequestOpen, setIsRequestOpen] = useState(false)
 
     useEffect(() => {
@@ -76,8 +77,9 @@ export default function DatasetDetailPage() {
                     Back to Datasets
                 </Link>
                 <div className="flex gap-2">
-                    <Button variant="ghost" size="icon" onClick={() => showToast({ title: "Link Copied", description: "Asset URL copied to clipboard.", type: "success" })}><Share2 className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" onClick={() => showToast({ title: "Print Layout Generated", description: "Preparing asset details for printing...", type: "info" })}><Printer className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => feedback.setSuccess("Asset URL copied to clipboard.")}><Share2 className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => feedback.setLoading("Preparing asset details for printing...")}><Printer className="h-4 w-4" /></Button>
+                    <InlineStatus state={feedback.state} />
 
                     {isApproved ? (
                         <Button variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 cursor-default">
@@ -166,7 +168,7 @@ export default function DatasetDetailPage() {
                                     <div>
                                         <span className="text-muted-foreground block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Source Vendor</span>
                                         <button
-                                            onClick={() => asset.vendorInfo && showToast({ title: "Vendor Contact", description: `Contact ${asset.vendorInfo.contact} for procurement queries.`, type: "info" })}
+                                            onClick={() => asset.vendorInfo && feedback.setLoading(`Contact ${asset.vendorInfo.contact} for procurement queries.`)}
                                             className="flex items-center gap-1.5 font-bold text-primary hover:underline transition-all"
                                         >
                                             {asset.source}

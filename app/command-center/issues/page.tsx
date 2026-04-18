@@ -8,13 +8,14 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 import { MOCK_INCIDENTS } from "@/lib/data/mock-incidents"
 import { Incident } from "@/lib/types/incident"
 
 export default function IssuesPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [incidents, setIncidents] = useState<Incident[]>(MOCK_INCIDENTS)
     const [isDispatching, setIsDispatching] = useState(false)
 
@@ -30,16 +31,13 @@ export default function IssuesPage() {
         setIsDispatching(true)
         setTimeout(() => {
             setIsDispatching(false)
-            showToast({
-                title: "Alerts Dispatched",
-                description: `SMS and Slack notifications sent to ${activeSev1?.domain} compliance stewards.`,
-                type: "success"
-            })
+            feedback.setSuccess(`Alerts Dispatched: SMS and Slack notifications sent to ${activeSev1?.domain} compliance stewards.`)
         }, 1500)
     }
 
     return (
         <div className="flex flex-col gap-8">
+            <InlineStatus feedback={feedback.feedback} />
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <KPICard
                     title="Sev1 Incidents"

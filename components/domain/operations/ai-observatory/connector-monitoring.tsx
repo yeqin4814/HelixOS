@@ -16,10 +16,12 @@ import {
     ChevronRight,
     Settings2,
     Lock,
-    Command
+    Command,
+    type LucideIcon
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { motion, AnimatePresence } from "framer-motion"
@@ -162,14 +164,10 @@ const INITIAL_CONNECTORS: ConnectorItem[] = [
 
 export function ConnectorMonitoring() {
     const [connectors, setConnectors] = useState<ConnectorItem[]>(INITIAL_CONNECTORS)
-    const { showToast } = useToast()
+    const { feedback, setSuccess, setError, setLoading } = useFeedback()
 
     const resolveIssue = async (id: string, name: string) => {
-        showToast({
-            title: "Issue Resolution Initiated",
-            description: `Recalibrating ${name} connection and clearing local state buffers...`,
-            type: "success"
-        })
+        setLoading(`Recalibrating ${name} connection…`)
 
         setConnectors(prev => prev.map(c => {
             if (c.id === id) {
@@ -194,11 +192,7 @@ export function ConnectorMonitoring() {
                         }
                         return c
                     }))
-                    showToast({
-                        title: "Connectivity Restored",
-                        description: `${name} is back to nominal performance.`,
-                        type: "success"
-                    })
+                    setSuccess(`${name} is back to nominal performance.`)
                     return;
                 }
             } catch (error) {
@@ -214,11 +208,7 @@ export function ConnectorMonitoring() {
                 }
                 return c
             }))
-            showToast({
-                title: "Connectivity Restored",
-                description: `${name} is back to nominal performance.`,
-                type: "success"
-            })
+            setSuccess(`${name} is back to nominal performance.`)
         }, 3000)
     }
 
@@ -233,7 +223,8 @@ export function ConnectorMonitoring() {
                     </h2>
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60 italic">MCP Runtimes, Upstream APIs, and Enterprise Data Bridges</p>
                 </div>
-                <div className="flex gap-4">
+                <div className="flex items-center gap-4">
+                    <InlineStatus feedback={feedback} />
                     <Button variant="outline" className="h-10 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 bg-background/20 backdrop-blur-xl border-border/50">
                         <ShieldAlert className="h-3.5 w-3.5 text-rose-500" />
                         Circuit Breakers
@@ -329,14 +320,14 @@ export function ConnectorMonitoring() {
                                     </Badge>
                                 </div>
 
-                                <div className="col-span-2 flex items-center gap-2">
+                                <div className="col-span-2 flex items-center gap-2" aria-label={`Status: ${c.status}`}>
                                     <div className={cn(
                                         "h-2 w-2 rounded-full",
                                         c.status === "Online" ? "bg-success animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" :
                                             c.status === "Degraded" ? "bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]" :
                                                 c.status === "Syncing" ? "bg-indigo-500 animate-spin" :
                                                     "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]"
-                                    )} />
+                                    )} aria-hidden="true" />
                                     <span className={cn(
                                         "text-[10px] font-black uppercase tracking-widest",
                                         c.status === "Online" ? "text-success" :
@@ -403,7 +394,7 @@ export function ConnectorMonitoring() {
     )
 }
 
-function StatusSummaryCard({ label, value, icon: Icon, color, sub }: { label: string, value: string, icon: any, color: string, sub: string }) {
+function StatusSummaryCard({ label, value, icon: Icon, color, sub }: { label: string, value: string, icon: LucideIcon, color: string, sub: string }) {
     const colors = {
         indigo: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
         emerald: "text-success bg-success/10 border-success/20",

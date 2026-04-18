@@ -6,12 +6,13 @@ import { PolicyCard } from "@/components/domain/policies/policy-card"
 import { MOCK_POLICIES } from "@/lib/domain/policies/mock"
 import { PageHeader } from "@/components/ui/page-header"
 import { ShieldCheck, Filter, Download, X, Plus, Activity, Search } from "lucide-react"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 export default function PoliciesPage() {
     const searchParams = useSearchParams()
     const router = useRouter()
-    const { showToast } = useToast()
+    const { feedback, setLoading, setSuccess, setError } = useFeedback()
 
     const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -81,22 +82,14 @@ export default function PoliciesPage() {
                         </button>
                     )}
                     <button
-                        onClick={() => showToast({
-                            title: "Organization Sort",
-                            description: "Policy sorting updated to 'Newest First'.",
-                            type: "info"
-                        })}
+                        onClick={() => setSuccess("Policy sorting updated to 'Newest First'.")}
                         className="h-9 px-4 rounded-xl border border-border bg-card text-xs font-black flex items-center gap-2 hover:bg-accent transition-all active:scale-95"
                     >
                         <Filter className="h-3.5 w-3.5" />
                         Sort: Newest
                     </button>
                     <button
-                        onClick={() => showToast({
-                            title: "Audit Export",
-                            description: "Generating Immutable Policy Audit Log (PDF). Your download will start shortly.",
-                            type: "success"
-                        })}
+                        onClick={() => setSuccess("Generating Immutable Policy Audit Log (PDF). Your download will start shortly.")}
                         className="h-9 px-4 rounded-xl bg-primary text-primary-foreground text-xs font-black flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-95"
                     >
                         <Download className="h-3.5 w-3.5" />
@@ -104,6 +97,8 @@ export default function PoliciesPage() {
                     </button>
                 </div>
             </PageHeader>
+
+            <InlineStatus feedback={feedback} />
 
             {/* Statistics Bar */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-xl bg-primary/[0.03] border border-primary/10 transition-all duration-500 hover:bg-primary/[0.05]">
@@ -148,11 +143,7 @@ export default function PoliciesPage() {
                 {/* Add New Placeholder only when not filtered */}
                 {!activeCategory && !activeStatus && !searchQuery && (
                     <button
-                        onClick={() => showToast({
-                            title: "Policy Workbench",
-                            description: "Opening Policy Proposal wizard...",
-                            type: "info"
-                        })}
+                        onClick={() => setLoading("Opening Policy Proposal wizard...")}
                         className="flex flex-col items-center justify-center p-8 rounded-xl border-2 border-dashed border-border bg-card/30 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all group min-h-[180px]"
                     >
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">

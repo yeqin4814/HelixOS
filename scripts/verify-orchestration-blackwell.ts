@@ -4,9 +4,9 @@ dotenv.config();
 // --- BLACKWELL ENGINE OVERRIDES ---
 process.env.LLM_PROVIDER = 'ollama';
 process.env.OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; 
-process.env.OLLAMA_MODEL = 'qwen3.5-opus:27b';
+process.env.OLLAMA_MODEL = 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M';
 process.env.OLLAMA_FAST_MODEL = 'gemma-4:latest';
-process.env.OLLAMA_REASONING_MODEL = 'qwen3.5-opus:27b';
+process.env.OLLAMA_REASONING_MODEL = 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M';
 process.env.NODE_ENV = 'production';
 
 import { runPolicyGraph } from '../lib/agents/orchestration/policy-graph';

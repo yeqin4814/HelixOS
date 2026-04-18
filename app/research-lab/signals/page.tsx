@@ -3,12 +3,13 @@
 import { useState } from "react"
 import { Activity, ShieldCheck, Zap, AlertCircle, ArrowUpRight, History, Loader2, Database, Link as IconsLink, Sparkles } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { useProgram } from "@/context/program-context"
 import { Badge } from "@/components/ui/badge"
 
 export default function SignalWatchtowerPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const { activeProgram } = useProgram()
     const [isSweeping, setIsSweeping] = useState(false)
     const [sweepProgress, setSweepProgress] = useState(0)
@@ -21,22 +22,14 @@ export default function SignalWatchtowerPage() {
     const handleExecuteSweep = () => {
         setIsSweeping(true)
         setSweepProgress(0)
-        showToast({
-            title: "Safety Sweep Initiated",
-            description: "Agents are scanning global repositories for AE clusters.",
-            type: "info"
-        })
+        feedback.setLoading("Safety Sweep Initiated: Agents are scanning global repositories for AE clusters.")
 
         const interval = setInterval(() => {
             setSweepProgress(prev => {
                 if (prev >= 100) {
                     clearInterval(interval)
                     setIsSweeping(false)
-                    showToast({
-                        title: "Sweep Complete",
-                        description: "No high-criticality signals detected in last 24h.",
-                        type: "success"
-                    })
+                    feedback.setSuccess("Sweep Complete: No high-criticality signals detected in last 24h.")
                     return 100
                 }
                 return prev + 2
@@ -61,7 +54,7 @@ export default function SignalWatchtowerPage() {
                 </div>
                 <div className="flex items-center gap-3">
                     <button 
-                        onClick={() => showToast({ title: "Signal History", description: "Fetching previous safety alerts...", type: "info" })}
+                        onClick={() => feedback.setLoading("Signal History: Fetching previous safety alerts...")}
                         className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest transition-all hover:bg-slate-200 dark:hover:bg-white/10 text-slate-900 dark:text-white"
                     >
                         <History className="w-4 h-4" />
@@ -211,7 +204,7 @@ export default function SignalWatchtowerPage() {
                                </div>
 
                                <button 
-                                  onClick={() => showToast({ title: "Intelligence Deep-Dive", description: "Generating cross-indication toxicity correlation report...", type: "info" })}
+                                  onClick={() => feedback.setLoading("Intelligence Deep-Dive: Generating cross-indication toxicity correlation report...")}
                                   className="w-full py-4 rounded-[32px] bg-white text-slate-900 font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] active:scale-95 transition-all"
                                >
                                   CORRELATE MOA DRIFT

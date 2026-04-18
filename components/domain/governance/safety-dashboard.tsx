@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react"
 import { Shield, ShieldAlert, ShieldCheck, History, RotateCcw, Ban, Sparkles, Activity } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { PageHeader } from "@/components/ui/page-header"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { getAuditTrailAction, vetoAction, revertAction } from "@/lib/actions/governance-actions"
 
 interface AuditLog {
@@ -18,7 +19,7 @@ interface AuditLog {
 
 export function SafetyDashboard() {
     const [logs, setLogs] = useState<AuditLog[]>([])
-    const { showToast } = useToast()
+    const { feedback, setLoading, setSuccess, setError } = useFeedback()
 
     useEffect(() => {
         const fetchLogs = async () => {
@@ -36,11 +37,7 @@ export function SafetyDashboard() {
             setLogs(prev => prev.map(log =>
                 log.id === actionId ? { ...log, status: "VETOED" } : log
             ))
-            showToast({
-                title: "Action Vetoed",
-                description: `Agentic action ${actionId} has been blocked.`,
-                type: "info"
-            })
+            setSuccess(`Agentic action ${actionId} has been blocked.`)
         }
     }
 
@@ -50,16 +47,13 @@ export function SafetyDashboard() {
             setLogs(prev => prev.map(log =>
                 log.id === actionId ? { ...log, status: "REVERTED" } : log
             ))
-            showToast({
-                title: "Action Reverted",
-                description: `Rollback triggered for action ${actionId}.`,
-                type: "info"
-            })
+            setSuccess(`Rollback triggered for action ${actionId}.`)
         }
     }
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <InlineStatus feedback={feedback} />
             <PageHeader
                 title="Helix"
                 secondaryTitle="Shield"

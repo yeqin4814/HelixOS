@@ -3,7 +3,8 @@ import { useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { useToast } from "@/components/ui/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { PlayCircle, AlertTriangle, CheckCircle2 } from "lucide-react"
 
 interface QualityRule {
@@ -31,7 +32,7 @@ const getStatusBadge = (status: QualityRule["status"]) => {
 }
 
 export function QualityRuleList({ rules }: { rules: QualityRule[] }) {
-    const { showToast } = useToast()
+    const { feedback, setLoading, setSuccess, setError } = useFeedback()
     const [runningRuleId, setRunningRuleId] = useState<string | null>(null)
 
     const handleRun = (id: string) => {
@@ -41,17 +42,18 @@ export function QualityRuleList({ rules }: { rules: QualityRule[] }) {
 
     return (
         <div className="flex flex-col gap-4">
+            <InlineStatus feedback={feedback} />
             <div className="flex justify-between items-center pb-2">
                 <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => showToast({ title: "Scheduler", description: "Opening DAG scheduling config...", type: "info" })}>Schedule Run</Button>
-                    <Button size="sm" onClick={() => showToast({ title: "New Rule", description: "Opening rule editor...", type: "info" })}>New Rule</Button>
+                    <Button variant="outline" size="sm" onClick={() => setLoading("Opening DAG scheduling config...")}>Schedule Run</Button>
+                    <Button size="sm" onClick={() => setLoading("Opening rule editor...")}>New Rule</Button>
                 </div>
             </div>
             <div className="divide-y divide-border border-t border-border">
                 {rules.length === 0 ? (
                     <div className="p-8 text-center text-muted-foreground">
                         <p>No quality rules configured.</p>
-                        <Button variant="link" className="mt-2" onClick={() => showToast({ title: "New Rule", description: "Opening rule editor...", type: "info" })}>Create your first rule</Button>
+                        <Button variant="link" className="mt-2" onClick={() => setLoading("Opening rule editor...")}>Create your first rule</Button>
                     </div>
                 ) : (
                     rules.map((rule) => (
