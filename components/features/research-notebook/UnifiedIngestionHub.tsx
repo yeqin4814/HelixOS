@@ -18,10 +18,12 @@ import {
   Calendar,
   ChevronDown,
   X,
-  Settings
+  Settings,
+  Rocket
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
+import { ScoutSidepanel } from "./ScoutSidepanel"
 import { Input } from "@/components/atomic/input"
 import { Badge } from "@/components/atomic/badge"
 import { Separator } from "@/components/atomic/separator"
@@ -59,6 +61,7 @@ export function UnifiedIngestionHub({
   const [isPerformingSearch, setIsPerformingSearch] = useState(false)
   const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
   const [showAdvancedSearch, setShowAdvancedSearch] = useState(false)
+  const [isScoutPanelOpen, setIsScoutPanelOpen] = useState(false)
   const [meshTerms, setMeshTerms] = useState<MeshTerm[]>([])
   const [meshLogic, setMeshLogic] = useState<'AND' | 'OR'>('AND')
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -231,6 +234,15 @@ export function UnifiedIngestionHub({
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}
                       Scout
+                    </Button>
+                    <Separator orientation="vertical" className="h-10 bg-border/20" />
+                    <Button 
+                      type="button"
+                      onClick={() => setIsScoutPanelOpen(true)}
+                      className="px-8 h-14 rounded-[1.5rem] bg-foreground text-background font-black uppercase tracking-widest text-[9px] hover:scale-105 active:scale-95 transition-all shadow-premium whitespace-nowrap"
+                    >
+                      <Rocket className="w-4 h-4 mr-2 text-primary animate-pulse" />
+                      Deep Scout
                     </Button>
                   </div>
                 </form>
@@ -551,6 +563,10 @@ export function UnifiedIngestionHub({
            Warning: Select a workspace to persist ingested evidence
         </p>
       )}
+      <ScoutSidepanel 
+        isOpen={isScoutPanelOpen} 
+        onClose={() => setIsScoutPanelOpen(false)} 
+      />
     </div>
   )
 }
