@@ -2,7 +2,9 @@
   "name": "unified-cdo-os",
   "version": "1.0.7",
   "private": true,
+  "packageManager": "npm@11.6.2",
   "workspaces": [
+
     "packages/core/*",
     "packages/domains/*",
     "packages/suites/*",

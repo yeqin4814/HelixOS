@@ -2,26 +2,19 @@ import { describe, it, expect, vi } from 'vitest';
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel - Move BEFORE importing to avoid initialization issues
-vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
+vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) => {
     const actual = await importOriginal<any>();
     return {
         ...actual,
         getLangChainModel: vi.fn().mockReturnValue({
             invoke: vi.fn().mockResolvedValue(new AIMessage({ content: 'Jarvis Synthesis' })),
             withStructuredOutput: vi.fn().mockReturnValue({
-                invoke: vi.fn().mockImplementation((input: any) => {
-                    const prompt = Array.isArray(input) ? String(input[input.length - 1].content) : String(input);
-                    if (prompt.includes('AGENT DATA')) {
-                         return {
-                            summary: 'Jarvis Summary',
-                            cards: [{ id: 'card-1', title: 'Critical Alert', content: 'Oncology study access issue.' }],
-                            suggestedFollowUps: ['Audit Oncology Study']
-                        };
-                    }
-                    return {
-                        intent: 'action',
-                        agents: ['quality', 'search']
-                    };
+                invoke: vi.fn().mockResolvedValue({
+                    intent: 'action',
+                    agents: ['quality', 'search'],
+                    summary: 'Jarvis Summary',
+                    cards: [{ id: 'card-1', title: 'Critical Alert', content: 'Oncology study access issue.' }],
+                    suggestedFollowUps: ['Audit Oncology Study']
                 })
             })
         }),
@@ -34,11 +27,11 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
     };
 });
 
-vi.mock('../lib/agents/semantic/audit-service', () => ({
+vi.mock('@/packages/core/agents/src/semantic/audit-service', () => ({
     auditService: { logAction: vi.fn().mockResolvedValue({}) }
 }));
 
-vi.mock('../lib/agents/platform-agents', () => ({
+vi.mock('@/packages/core/agents/src/platform-agents', () => ({
     platformAgents: {
         'quality-agent': { generateText: vi.fn().mockResolvedValue('Quality OK') },
         'policy-agent': { generateText: vi.fn().mockResolvedValue('Policy OK') },
@@ -50,19 +43,16 @@ vi.mock('../lib/agents/platform-agents', () => ({
     }
 }));
 
-import { JarvisGraphState, runJarvisGraph } from "@/lib/agents/jarvis/jarvis-graph";
+import { JarvisOrchestrator } from "@/packages/core/agents/src/jarvis-orchestrator";
 
-describe('JarvisGraph (Hardened v3)', () => {
-    it('should initialize with JarvisGraphState properties', async () => {
-        expect(JarvisGraphState).toBeDefined();
-    });
-
+describe('JarvisOrchestrator (Hardened v3)', () => {
     it('should complete the jarvis command workflow for a request', async () => {
-        const result = await runJarvisGraph("Audit oncology study and verify accessibility", "test-thread-jarvis");
+        const orchestrator = new JarvisOrchestrator();
+        const result = await orchestrator.execute("Audit oncology study and verify accessibility", "test-thread-jarvis");
         
-        expect(result.intent).toBe('action');
-        expect(result.agentResponses).toBeDefined();
-        expect(result.finalResponse).toBeDefined();
-        expect(result.finalResponse.summary).toBe('Jarvis Summary');
+        expect(result.summary).toBe('Jarvis Summary');
+        expect(result.cards).toBeDefined();
+        expect(result.cards.length).toBeGreaterThan(0);
     }, 30000);
 });
+

@@ -1,6 +1,14 @@
 // @helix/agents — barrel export
 // Auto-generated
 
+export * from './core/abstract-orchestrator';
+export * from './core/graph-orchestrator';
+export * from './orchestration/jarvis-graph';
+export * from './orchestration/quality-graph';
+export * from './orchestration/reporting-graph';
+export * from './orchestration/evidence-graph';
+export * from './orchestration/helix-state';
+
 export * from './access-agent';
 export * from './agent-middleware';
 export * from './codifier';
@@ -30,3 +38,4 @@ export * from './types';
 export * from './voltagent-client';
 export * from './voltagent-config';
 export * from './watchman';
+

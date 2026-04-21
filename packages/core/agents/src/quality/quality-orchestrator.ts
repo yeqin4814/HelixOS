@@ -1,35 +1,54 @@
-import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
+import { logger } from '../voltagent-config';
+import { qualityGraph, type QualityGraphType } from '../orchestration/quality-graph';
 import { watchmanOrchestrator } from './watchman-orchestrator';
 import { auditorOrchestrator } from './auditor-orchestrator';
 import { investigatorOrchestrator } from './investigator-orchestrator';
 import { diagnosticianAgent, governorAgent } from './sub-agents';
-import { logger } from '../voltagent-config';
 
-class QualityOrchestrator extends AbstractOrchestrator<any> {
+class QualityOrchestrator extends GraphOrchestrator<QualityGraphType, any> {
     protected readonly agentId = 'quality-agent';
     public readonly agentName = 'Quality Agent';
+
+    constructor() {
+        super(qualityGraph);
+    }
 
     public getSubAgents() {
         return [watchmanOrchestrator, auditorOrchestrator, investigatorOrchestrator, diagnosticianAgent, governorAgent];
     }
 
     public readonly purpose = 'Orchestrates data quality monitoring, validation, anomaly detection, and reporting';
-    public readonly version = '3.0.0-LANGGRAPH';
+    public readonly version = '3.1.0-GRAPH-HARDENED';
 
-    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+    protected mapContextToState(ctx: AgentRunContext): QualityGraphType {
         return {
-            text: `${this.agentName} is pending migration to LangGraph.`,
-            state: {},
-            traces: ctx.traces,
-            threadId,
+            messages: [],
+            requestId: ctx.runId,
+            intent: 'unknown',
+            results: {},
+            auditTrail: []
+        } as any;
+    }
+
+    protected mapStateToResult(state: QualityGraphType, ctx: AgentRunContext): any {
+        return {
+            text: state.assessment?.recommendation || "Quality assessment complete.",
+            assessment: state.assessment,
+            results: state.results,
+            auditTrail: state.auditTrail,
+            threadId: ctx.runId
         };
     }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
         logger.error(`[${this.agentName}] Failed: ${error}`);
-        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
+        return { 
+            text: `${this.agentName} encountered an error during graph execution.`, 
+            error: error.message,
+            status: 'fail'
+        };
     }
 }
 
@@ -43,3 +62,4 @@ export const qualityPlatformOrchestrator = {
     generateText: (message: string, options: { threadId?: string } = {}) => 
         orchestrator.execute(message, options.threadId)
 };
+

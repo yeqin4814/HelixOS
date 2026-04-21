@@ -1,32 +1,39 @@
-/**
- * JARVIS Orchestrator — LLM-driven CDO command interface
- *
- * Implements the AbstractOrchestrator pattern.
- * Pending migration from Mastra to LangGraph.
- */
-
-import { AbstractOrchestrator } from './core/abstract-orchestrator';
+import { GraphOrchestrator } from './core/graph-orchestrator';
 import { type AgentRunContext } from './agent-middleware';
 import { type JarvisResponse } from './jarvis-schema';
 import { logger } from './voltagent-config';
+import { jarvisGraph, type JarvisGraphType } from './orchestration/jarvis-graph';
 
-export class JarvisOrchestrator extends AbstractOrchestrator<JarvisResponse> {
+export class JarvisOrchestrator extends GraphOrchestrator<JarvisGraphType, JarvisResponse> {
   protected readonly agentId = 'jarvis-agent';
   public readonly agentName = 'JARVIS';
 
-  protected async performWork(ctx: AgentRunContext, threadId: string): Promise<JarvisResponse> {
-    logger.info(`[JARVIS] Pending LangGraph migration — returning stub response`);
+  constructor() {
+    super(jarvisGraph);
+  }
+
+  protected mapContextToState(ctx: AgentRunContext): JarvisGraphType {
     return {
-      cards: [{
-        type: 'alert',
-        priority: 'medium',
-        agentId: 'jarvis',
-        title: 'JARVIS Migration Notice',
-        body: 'JARVIS is pending migration to LangGraph. Workflow execution is temporarily unavailable.',
-        actionLabel: 'Retry',
-      }],
-      summary: 'JARVIS is pending migration to LangGraph.',
-      suggestedFollowUps: ['Show agent health', 'Run diagnostics'],
+      request: ctx.request,
+      threadId: ctx.runId, // Use runId as default thread mapping
+      intent: 'unknown',
+      agentResponses: {},
+      cards: [],
+      summary: '',
+      suggestedFollowUps: [],
+    } as any;
+  }
+
+  protected mapStateToResult(state: JarvisGraphType, ctx: AgentRunContext): JarvisResponse {
+    if (state.finalResponse) {
+      return state.finalResponse;
+    }
+
+    // Fallback if graph completes without a final synthesis
+    return {
+      cards: state.cards || [],
+      summary: state.summary || 'Task completed without detailed summary.',
+      suggestedFollowUps: state.suggestedFollowUps || [],
     };
   }
 
@@ -66,3 +73,4 @@ export async function generateDailyBriefing(): Promise<JarvisResponse> {
         "briefing-thread"
     );
 }
+
