@@ -32,7 +32,7 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
     };
 });
 
-import { TeamGraphState, runTeamGraph } from "@/packages/core/agents/src/team/team-graph-v2";
+import { TeamGraphState, runTeamGraph } from "@/packages/core/agents/src/orchestration/team-graph";
 
 
 vi.mock('../lib/agents/semantic/audit-service', () => ({

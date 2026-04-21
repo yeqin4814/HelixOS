@@ -3,9 +3,9 @@
 import React, { useState, useEffect } from "react"
 import { Shield, ShieldAlert, ShieldCheck, History, RotateCcw, Ban, Sparkles, Activity } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { getAuditTrailAction, vetoAction, revertAction } from "@/lib/actions/governance-actions"
 
 interface AuditLog {

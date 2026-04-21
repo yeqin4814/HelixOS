@@ -216,9 +216,11 @@ export const instrumentedStreamText = (args: any) => {
  * Get an embedding model based on the configured provider
  */
 export const getEmbeddingModel = () => {
+    const embeddingModel = process.env.OLLAMA_EMBEDDING_MODEL || 'nomic-embed-text:latest';
+
     if (provider === 'openai') {
         const openaiInstance = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
-        return openaiInstance.embedding('text-embedding-3-small');
+        return openaiInstance.embedding(process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small');
     }
 
     if (provider === 'google') {
@@ -235,7 +237,8 @@ export const getEmbeddingModel = () => {
         apiKey: 'ollama', // Header placeholder
     });
 
-    return clinivisa.embedding(process.env.OLLAMA_EMBEDDING_MODEL || 'nomic-embed-text:latest');
+    logger.info(`[EMBEDDING] Initializing with model: ${embeddingModel} @ ${activeBaseUrl}`);
+    return clinivisa.embedding(embeddingModel);
 };
 
 // =============================================================================

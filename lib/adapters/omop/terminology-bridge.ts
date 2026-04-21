@@ -1,4 +1,4 @@
-import { logger } from '../../agents/voltagent-config';
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 /**
  * Global Terminology Bridge (CIF Component)

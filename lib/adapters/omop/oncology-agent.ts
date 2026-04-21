@@ -1,5 +1,5 @@
-import { logger } from '../../agents/voltagent-config';
-import { modelingAgent } from '../../agents/semantic/sub-agents';
+import { logger } from "@/packages/core/agents/src/voltagent-config";
+import { modelingAgent } from "@/packages/core/agents/src/semantic/sub-agents";
 import { hallucinationOracle } from './hallucination-oracle';
 
 /**

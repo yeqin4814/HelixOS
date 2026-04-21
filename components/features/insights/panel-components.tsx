@@ -1,24 +1,31 @@
 
 import React from 'react';
 import { Send, ListFilter, CheckCircle2, FileDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/atomic/button";
 import { useFeedback } from "@/lib/hooks/use-feedback";
-import { InlineStatus } from "@/components/ui/inline-status";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Stencil } from "@/lib/insights-data";
+import { InlineStatus } from "@/components/atomic/inline-status";
+import { Label } from "@/components/atomic/label";
+import { Input } from "@/components/atomic/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/atomic/select";
+import { type Stencil } from "@/lib/data/insights-data";
 import { cn } from "@/lib/utils";
+
+interface WorkflowStep {
+    id: string;
+    status: 'completed' | 'in-progress' | 'pending';
+    label: string;
+    description: string;
+}
 
 interface ChatHistoryProps {
     history: { 
         role: 'user' | 'assistant'; 
         content: string;
-        workflow?: { id: string; status: 'completed' | 'in-progress' | 'pending'; label: string; description: string }[];
+        workflow?: WorkflowStep[];
     }[];
 }
 
-export function WorkflowSteps({ steps }: { steps: any[] }) {
+export function WorkflowSteps({ steps }: { steps: WorkflowStep[] }) {
     return (
         <div className="mt-4 border-l-2 border-primary/20 ml-2 pl-4 space-y-4 py-1">
             {steps.map((step) => (
@@ -70,8 +77,8 @@ export function ChatHistory({ history }: ChatHistoryProps) {
 
 interface ParameterEditorProps {
     stencil: Stencil;
-    parameters: Record<string, any>;
-    onParameterChange: (id: string, value: any) => void;
+    parameters: Record<string, string | number | boolean>;
+    onParameterChange: (id: string, value: string | number | boolean) => void;
 }
 
 export function ParameterEditor({ stencil, parameters, onParameterChange }: ParameterEditorProps) {
@@ -83,7 +90,7 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
             </div>
 
             <div className="space-y-4 p-5 rounded-xl bg-muted/30 border border-border">
-                {stencil.parameters.map((param) => (
+                {stencil.parameters.map((param: Stencil['parameters'][number]) => (
                     <div key={param.id} className="space-y-2 transition-all">
                         <Label htmlFor={param.id} className="text-[10px] font-bold text-foreground uppercase tracking-tight ml-1 flex items-center justify-between">
                             {param.label}
@@ -100,7 +107,7 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent className="rounded-lg border-border">
-                                    {param.options?.map((opt) => (
+                                    {param.options?.map((opt: { label: string; value: string }) => (
                                         <SelectItem key={opt.value} value={opt.value} className="text-xs font-medium">
                                             {opt.label}
                                         </SelectItem>
@@ -113,7 +120,7 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                                     type="range"
                                     id={param.id}
                                     className="w-full h-2 bg-black/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary"
-                                    value={parameters[param.id] ?? param.defaultValue}
+                                    value={parameters[param.id] as number ?? param.defaultValue as number}
                                     onChange={(e) => onParameterChange(param.id, parseInt(e.target.value))}
                                     min={0}
                                     max={100}
@@ -122,7 +129,7 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                         ) : (
                             <Input
                                 id={param.id}
-                                value={(parameters[param.id] ?? param.defaultValue) as string}
+                                value={(parameters[param.id] ?? param.defaultValue) as string | number}
                                 onChange={(e) => onParameterChange(param.id, e.target.value)}
                                 className="h-9 bg-background border-border text-xs font-semibold shadow-sm rounded-lg focus:ring-2 focus:ring-primary/10 transition-all"
                             />

@@ -17,7 +17,7 @@ import { FileIngestionZone } from "../FileIngestionZone"
 import { DiscoveryGrid } from "../DiscoveryGrid"
 import { FindingCard, ResearchNotebook } from "@/types/research"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 interface ResearchSidebarProps {
   isOpen: boolean

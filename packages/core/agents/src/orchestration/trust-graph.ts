@@ -13,6 +13,7 @@ import crypto from 'crypto';
 export const TrustGraphState = Annotation.Root({
     ...HelixBaseState,
     intent: Annotation<'compliance' | 'risk' | 'governance' | 'unknown'>(),
+    status: Annotation<string>(),
 });
 
 export type TrustGraphType = typeof TrustGraphState.State;
@@ -78,6 +79,7 @@ async function synthesizeNode(state: TrustGraphType) {
     return {
         results: result,
         finalResponse: `Trust Score: ${result.trustScore}. Verdict: ${result.verdict}`,
+        status: 'completed',
         errors: errors,
         messages: [new AIMessage({ content: result.verdict })]
     };
@@ -95,9 +97,10 @@ const workflow = new StateGraph(TrustGraphState)
 const checkpointer = new MemorySaver();
 export const trustGraph = workflow.compile({ checkpointer });
 
-export async function runTrustGraph(message: string, threadId: string = "default-trust") {
+export async function runTrustGraph(message: string | any[], threadId: string = "default-trust") {
+    const prompt = typeof message === 'string' ? message : JSON.stringify(message);
     const input = {
-        messages: [new HumanMessage(message)],
+        messages: [new HumanMessage(prompt)],
         requestId: crypto.randomUUID(),
         intent: 'unknown' as const,
         results: {},

@@ -19,9 +19,9 @@ import {
     Command,
     type LucideIcon
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/atomic/badge"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
 import { motion, AnimatePresence } from "framer-motion"

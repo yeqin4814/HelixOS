@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Binary, Play, ArrowRight, Settings, Plus, Sparkles, Database, TestTube2, Workflow, History, Loader2, BookOpen } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 

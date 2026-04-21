@@ -1,5 +1,5 @@
 import { db } from "../db/index";
-import { logger } from "../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 export interface PartitionRange {
     start: number;

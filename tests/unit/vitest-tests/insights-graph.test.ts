@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { InsightsGraphState, runInsightsGraph } from "@/packages/core/agents/src/insights/insights-graph";
+import { InsightsGraphState, runInsightsGraph } from "@/packages/core/agents/src/orchestration/insights-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel

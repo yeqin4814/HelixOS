@@ -8,7 +8,7 @@ import { ChatHistory, ParameterEditor, ConciergeFooter } from "./panel-component
 import { cn } from "@/lib/utils";
 import { dispatchSemanticAction } from "@/lib/actions/semantic-actions";
 import { useFeedback } from "@/lib/hooks/use-feedback";
-import { InlineStatus } from "@/components/ui/inline-status";
+import { InlineStatus } from "@/components/atomic/inline-status";
 
 interface Message {
     role: 'user' | 'assistant';

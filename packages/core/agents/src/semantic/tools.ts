@@ -1,7 +1,7 @@
 import { tool } from 'ai';
 import { z } from 'zod';
 import * as data from './data';
-import { dispatchSemanticAction } from '../../actions/semantic-actions';
+import { dispatchSemanticAction } from '@/lib/actions/semantic-actions';
 import { logger } from '../voltagent-config';
 import * as pubmed from '../tools/pubmed';
 import * as medicalMcp from '../tools/medical-mcp';

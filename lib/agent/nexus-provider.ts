@@ -6,7 +6,7 @@
  */
 
 import axios from 'axios';
-import { logger } from '../agents/voltagent-config';
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 export interface NexusConfig {
     baseUrl: string; // http://100.102.193.58:8008/v1

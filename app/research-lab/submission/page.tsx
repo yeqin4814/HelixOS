@@ -2,7 +2,7 @@
 
 import { useProgram } from "@/context/program-context"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { NDAAutomator } from "./components/nda-automator"
 import { useSubmission } from "./hooks/use-submission"
 import { SubmissionHeader } from "./components/submission-header"

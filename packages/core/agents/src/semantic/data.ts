@@ -1,4 +1,4 @@
-import { db } from "../../db";
+import { db } from "@/lib/db";
 import { heartbeatAggregator } from "./heartbeat-aggregator";
 import {
     ContextNode,
@@ -13,7 +13,7 @@ import {
     BusinessGlossaryTerm,
     DataQualityRule,
     ClassificationTag
-} from "../../../lib/domain/semantic-types";
+} from "@/lib/domain/semantic-types";
 
 /**
  * EASL Data Access Layer

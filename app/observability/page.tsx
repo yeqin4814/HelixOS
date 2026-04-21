@@ -38,10 +38,10 @@ import { CostAccounting } from "@/components/features/operations/ai-observatory/
 import { AgentFleetMap } from "@/components/features/operations/ai-observatory/agent-fleet-map"
 import { ConnectorMonitoring } from "@/components/features/operations/ai-observatory/connector-monitoring"
 
-import { PageHeader } from "@/components/ui/page-header"
-import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/atomic/page-header"
+import { Button } from "@/components/atomic/button"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 type ViewMode = "data" | "ai"
 type AITab = "traces" | "fleet" | "connectors" | "guardrails" | "evals" | "prompts" | "cost"

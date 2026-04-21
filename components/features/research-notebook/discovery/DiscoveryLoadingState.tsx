@@ -2,8 +2,8 @@
 
 import React from "react"
 import { motion } from "framer-motion"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Card, CardContent } from "@/components/ui/card"
+import { Skeleton } from "@/components/atomic/skeleton"
+import { Card, CardContent } from "@/components/atomic/card"
 
 export function DiscoveryLoadingState() {
   return (

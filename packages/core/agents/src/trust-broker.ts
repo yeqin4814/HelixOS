@@ -24,22 +24,21 @@ export async function generateTrustReport(models: any[]): Promise<TrustReport> {
         const ctx = createRunContext('trust-agent', 'TRUST', `Trust Report for ${models.length} models`);
         await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-        const { trustWorkflow } = await import('./mastra-pilot/orchestration/trust-workflow');
-        const run = await trustWorkflow.createRun();
-        const graphResult: any = await run.start({ inputData: { query: JSON.stringify(models) } });
+        const { runTrustGraph } = await import('./orchestration/trust-graph');
+        const graphResult = await runTrustGraph(models, ctx.requestId);
 
         // Trace intent for middleware
         ctx.intent = 'unknown'; // Narrative synthesis
         await runMiddlewareStage('afterClassify', pipeline, ctx);
 
         // Finalize context
-        const results = graphResult.results?.['trust-assessment']?.output || {};
+        const results = graphResult.results || {};
         ctx.results = { report: results };
         await runMiddlewareStage('afterRun', pipeline, ctx);
 
-        logger.info(`[TRUST] MASTRA COMPLETED -> Score: ${results.trustScore}`);
+        logger.info(`[TRUST] GRAPH COMPLETED -> Score: ${results.trustScore}`);
 
-        return results;
+        return results as TrustReport;
 
     } catch (error) {
         logger.error(`[TRUST] Graph execution failed: ${error}`);

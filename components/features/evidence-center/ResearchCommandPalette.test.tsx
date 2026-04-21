@@ -9,7 +9,7 @@ vi.mock('@/lib/actions/search-actions', () => ({
 }))
 
 // Mock UI components that might interfere with testing-library
-vi.mock('@/components/ui/command', () => ({
+vi.mock('@/components/atomic/command', () => ({
   CommandDialog: ({ children, open }: any) => open ? <div data-testid="command-dialog">{children}</div> : null,
   CommandInput: () => <input data-testid="command-input" />,
   CommandList: ({ children }: any) => <div>{children}</div>,

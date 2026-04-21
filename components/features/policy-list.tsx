@@ -1,9 +1,9 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { MoreHorizontal, PlayCircle, Edit3, ShieldAlert } from "lucide-react"
 
 interface Policy {

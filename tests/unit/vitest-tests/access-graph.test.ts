@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { AccessGraphState, runAccessGraph } from "@/packages/core/agents/src/access/access-graph";
+import { AccessGraphState, runAccessGraph } from "@/packages/core/agents/src/orchestration/access-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel

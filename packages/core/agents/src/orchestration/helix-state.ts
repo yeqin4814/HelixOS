@@ -23,7 +23,7 @@ export const HelixBaseState = {
         reducer: (a, b) => a.concat(b),
         default: () => [],
     }),
-    finalResponse: Annotation<string>(),
+    finalResponse: Annotation<any>(),
 };
 
 

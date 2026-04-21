@@ -1,4 +1,4 @@
-import { marketplaceService } from '../../services/marketplace-service';
+import { marketplaceService } from '@/lib/services/marketplace-service';
 import { z } from 'zod';
 
 export const marketplaceTools = [

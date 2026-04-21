@@ -1,5 +1,5 @@
 import { IDatabase } from '../db/types';
-import { logger } from '../agents/voltagent-config';
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { PipelineDefinition, TaskDefinition, ETLResult } from './types';
 import { TransformerRegistry } from './transformers';
 import * as yaml from 'yaml';

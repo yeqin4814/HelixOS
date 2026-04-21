@@ -1,5 +1,5 @@
 import { embed, embedMany } from 'ai';
-import { getEmbeddingModel } from '../agents/voltagent-config';
+import { getEmbeddingModel } from "@/packages/core/agents/src/voltagent-config";
 
 /**
  * Enterprise Embedding Broker

@@ -3,10 +3,10 @@
 import { VendorCard } from "@/components/features/marketplace/vendor-card"
 import { Input } from "@/components/atomic/input"
 import { Search, Filter, Building2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
-import { PageHeader } from "@/components/ui/page-header"
+import { InlineStatus } from "@/components/atomic/inline-status"
+import { PageHeader } from "@/components/atomic/page-header"
 import { motion, AnimatePresence } from "framer-motion"
 
 const MOCK_VENDORS = [
@@ -191,7 +191,7 @@ export default function VendorsPage() {
                 >
                     Request New Vendor
                 </Button>
-                <InlineStatus state={feedback.state} />
+                <InlineStatus feedback={feedback.feedback} />
             </motion.div>
         </div>
     )

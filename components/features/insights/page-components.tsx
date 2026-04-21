@@ -1,18 +1,18 @@
 
 import React from 'react';
 import { Sparkles, LayoutGrid, Plus } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/atomic/badge";
+import { Button } from "@/components/atomic/button";
 import { useFeedback } from "@/lib/hooks/use-feedback";
-import { InlineStatus } from "@/components/ui/inline-status";
-import { FunctionalZone, Stencil } from "@/lib/insights-data";
-import { InsightResult } from "@/lib/insights-results";
+import { InlineStatus } from "@/components/atomic/inline-status";
+import { FunctionalZone, Stencil } from "@/lib/data/insights-data";
+import { InsightResult } from "@/lib/data/insights-results";
 import { cn } from "@/lib/utils";
 import { ZoneCard } from "./zone-card";
 import { StencilCard } from "./stencil-card";
 import { InsightCard } from "./insight-card";
 
-export function InsightsHero() {
+export function WorkflowSteps({ steps }: { steps: { id: string; status: string; label: string; description: string }[] }) {
     return (
         <div className="text-center space-y-4 mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider mb-2">

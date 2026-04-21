@@ -41,7 +41,7 @@ export class SchemaBroker {
         // --- 1. Load Structural Knowledge from Unified Brain ---
         const structuralMemory: Record<string, string> = {};
         try {
-            const { searchMemoryGraph } = require("../../agents/tools/unified-brain");
+            const { searchMemoryGraph } = require("@/packages/core/agents/src/tools/unified-brain");
             
             for (const col of columns) {
                 // Search for the semantic purpose of this specific column name
@@ -143,7 +143,7 @@ export class SchemaBroker {
             if (targetCol.includes('value_as_number') || targetCol.includes('result')) mappingJson.measurement_value = sourceCol;
         });
 
-        const { upsertMemoryNode } = require("../../agents/tools/unified-brain");
+        const { upsertMemoryNode } = require("@/packages/core/agents/src/tools/unified-brain");
         await upsertMemoryNode.execute({
             content: `User-Approved Schema Mapping for ${tableName}: ${mappings.length} links established.`,
             type: 'SCHEMA_MAPPING',

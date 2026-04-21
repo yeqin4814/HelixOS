@@ -1,18 +1,18 @@
 "use client"
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { ResearchWorkspace } from '@/components/research-notebook/layout/ResearchWorkspace';
+import { ResearchWorkspace } from '@/components/features/research-notebook/layout/ResearchWorkspace';
 import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
 import { ResearchNotebook } from '@/types/research';
-import { NewNotebookDialog } from '@/components/research-notebook/NewNotebookDialog';
+import { NewNotebookDialog } from '@/components/features/research-notebook/NewNotebookDialog';
 import { useFeedback } from '@/lib/hooks/use-feedback';
-import { InlineStatus } from '@/components/ui/inline-status';
-import { ResearchLayoutProvider, useResearchLayout } from '@/components/research-notebook/context/ResearchLayoutContext';
+import { InlineStatus } from '@/components/atomic/inline-status';
+import { ResearchLayoutProvider, useResearchLayout } from '@/components/features/research-notebook/context/ResearchLayoutContext';
 
 // Import tabs
-import { DiscoverTab } from '@/components/research-notebook/tabs/DiscoverTab';
-import { ReviewTab } from '@/components/research-notebook/tabs/ReviewTab';
-import { SynthesizeTab } from '@/components/research-notebook/tabs/SynthesizeTab';
+import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
+import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
+import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
 
 function ResearchNotebookContent() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);

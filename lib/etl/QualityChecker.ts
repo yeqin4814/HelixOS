@@ -1,5 +1,5 @@
 import { db } from "../db/index";
-import { logger } from "../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { SchemaVectorService } from "../vectors/schema-vector-service";
 import { sanitizeStagingTableName, sanitizeColumnName } from "./types";
 

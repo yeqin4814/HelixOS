@@ -1,4 +1,4 @@
-import { logger, reasoningModel } from '../agents/voltagent-config';
+import { logger, reasoningModel } from "@/packages/core/agents/src/voltagent-config";
 import { generateText } from 'ai';
 
 /**

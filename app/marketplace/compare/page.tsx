@@ -10,9 +10,9 @@ import { Button } from "@/components/atomic/button"
 import { motion } from "framer-motion"
 import { FileDown, Sparkles, Layers } from "lucide-react"
 import { ComparisonSourceSchema } from "@/lib/validations/marketplace"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import {
     Select,
     SelectContent,
@@ -134,7 +134,7 @@ export default function DataComparisonPage() {
                                         <Sparkles className="h-4 w-4" />
                                         Request Access for Selection
                                     </Button>
-                                    <InlineStatus state={feedback.state} />
+                                    <InlineStatus feedback={feedback.feedback} />
                                 </div>
                             </motion.div>
                         </div>

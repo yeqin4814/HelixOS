@@ -18,8 +18,8 @@ import {
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
-import { PageHeader } from "@/components/ui/page-header"
+import { InlineStatus } from "@/components/atomic/inline-status"
+import { PageHeader } from "@/components/atomic/page-header"
 
 interface Variable {
     id: string

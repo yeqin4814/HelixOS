@@ -9,7 +9,7 @@ import { useEffect, useState } from "react"
 import { useMarketplace } from "@/components/features/marketplace/marketplace-context"
 import dynamic from "next/dynamic"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { Loader2 } from "lucide-react"
 
 import { DataEconomicsDashboard } from "@/components/features/marketplace/data-economics-dashboard"
@@ -79,7 +79,7 @@ export default function DatasetDetailPage() {
                 <div className="flex gap-2">
                     <Button variant="ghost" size="icon" onClick={() => feedback.setSuccess("Asset URL copied to clipboard.")}><Share2 className="h-4 w-4" /></Button>
                     <Button variant="ghost" size="icon" onClick={() => feedback.setLoading("Preparing asset details for printing...")}><Printer className="h-4 w-4" /></Button>
-                    <InlineStatus state={feedback.state} />
+                    <InlineStatus feedback={feedback.feedback} />
 
                     {isApproved ? (
                         <Button variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 cursor-default">

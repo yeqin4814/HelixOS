@@ -8,7 +8,7 @@ export const agentHandlers: Record<string, ActionHandler> = {
             tier: z.enum(['LongTerm', 'Episodic', 'Semantic']).default('Episodic')
         });
         const { agentId, tier } = schema.parse(payload);
-        const { getMemories } = require("../../agents/semantic/data");
+        const { getMemories } = require("@/packages/core/agents/src/semantic/data");
         const memories = await getMemories(tier, agentId);
 
         return {
@@ -18,17 +18,17 @@ export const agentHandlers: Record<string, ActionHandler> = {
         };
     },
     'UpsertBrainNode': async (payload) => {
-        const { upsertMemoryNode } = require("../../agents/tools/unified-brain");
+        const { upsertMemoryNode } = require("@/packages/core/agents/src/tools/unified-brain");
         const result = await upsertMemoryNode.execute(payload, {});
         return { success: true, message: "Node upserted to Unified Brain.", result };
     },
     'SearchBrainMemory': async (payload) => {
-        const { searchMemoryGraph } = require("../../agents/tools/unified-brain");
+        const { searchMemoryGraph } = require("@/packages/core/agents/src/tools/unified-brain");
         const results = await searchMemoryGraph.execute(payload, {});
         return { success: true, message: "Brain search complete.", results };
     },
     'TraverseBrainGraph': async (payload) => {
-        const { retrieveWithTraversal } = require("../../agents/tools/unified-brain");
+        const { retrieveWithTraversal } = require("@/packages/core/agents/src/tools/unified-brain");
         const results = await retrieveWithTraversal.execute(payload, {});
         return { success: true, message: "Graph traversal complete.", results };
     },

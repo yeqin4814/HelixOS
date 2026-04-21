@@ -44,7 +44,7 @@ vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) =>
     };
 });
 
-import { ReportingStateAnnotation, runReportingGraph } from "@/packages/core/agents/src/reporting/reporting-graph";
+import { ReportingStateAnnotation, runReportingGraph } from "@/packages/core/agents/src/orchestration/reporting-graph";
 
 
 vi.mock('../lib/agents/semantic/audit-service', () => ({

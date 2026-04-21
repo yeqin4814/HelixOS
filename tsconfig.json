@@ -22,7 +22,8 @@
     "paths": {
       "@/*": ["./*"],
       "@/hooks/*": ["./lib/hooks/*"],
-      "@/context/*": ["./lib/context/*"]
+      "@/context/*": ["./lib/context/*"],
+      "@helix/plugins": ["./packages/core/plugins/src"]
     }
   },
   "include": [
@@ -33,5 +34,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", ".worktrees", "scripts", "vitest-tests", "skills", "**/__tests__/**"]
+  "exclude": ["node_modules", ".worktrees", "scripts", "skills", "**/__tests__/**"]
 }

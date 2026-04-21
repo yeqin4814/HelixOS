@@ -24,7 +24,7 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
     };
 });
 
-import { SemanticGraphState, runSemanticGraph } from "@/packages/core/agents/src/semantic/semantic-graph";
+import { SemanticGraphState, runSemanticGraph } from "@/packages/core/agents/src/orchestration/semantic-graph";
 
 
 vi.mock('../lib/agents/semantic/audit-service', () => ({

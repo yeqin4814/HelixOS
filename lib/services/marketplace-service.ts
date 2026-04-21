@@ -1,6 +1,6 @@
 import { createClient } from "@libsql/client"
 import { MarketplaceAsset, DataProduct } from "@/lib/types/marketplace"
-import { logger } from '../agents/voltagent-config'
+import { logger } from "@/packages/core/agents/src/voltagent-config"
 
 export interface DataQualityReport {
     score: number;

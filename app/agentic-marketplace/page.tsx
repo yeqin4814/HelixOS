@@ -26,7 +26,7 @@ import { Button } from "@/components/atomic/button"
 import { PageHeader } from "@/components/atomic/page-header"
 import { cn } from "@/lib/utils"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 type PageMode = "discovery" | "management"
 
@@ -78,9 +78,19 @@ export default function AgenticMarketplacePage() {
         }
     }
 
+    const openPreview = (assetTitle: string) => {
+        setSelectedAsset(assetTitle)
+        setIsPreviewOpen(true)
+    }
+
+    const openNegotiation = (assetTitle: string) => {
+        setSelectedAsset(assetTitle)
+        setIsNegotiationOpen(true)
+    }
+
     return (
         <div className="flex flex-col min-h-screen bg-background p-6 gap-6 overflow-hidden">
-            <InlineStatus state={feedback.state} />
+            <InlineStatus feedback={feedback.feedback} />
             {/* Top Navigation Mode Bar */}
             <div className="flex items-center justify-center">
                 <div className="flex items-center gap-1 p-1 bg-muted/30 border border-border/50 rounded-2xl glass">

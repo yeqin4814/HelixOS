@@ -1,5 +1,5 @@
 import { db } from '../../db';
-import { logger } from '../../agents/voltagent-config';
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { GroundedMappingResult } from './types';
 
 /**
@@ -28,7 +28,7 @@ export class HallucinationOracle {
         }
 
         try {
-            const { searchMemoryGraph } = require("../../agents/tools/unified-brain");
+            const { searchMemoryGraph } = require("@/packages/core/agents/src/tools/unified-brain");
 
             const brainMatches = await searchMemoryGraph.execute({
                 query: `OMOP Concept ID: ${mapping.proposed_concept_id}`,

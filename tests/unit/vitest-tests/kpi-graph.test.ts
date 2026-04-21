@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { KPIGraphState, runKPIGraph } from "@/packages/core/agents/src/kpi/kpi-graph";
+import { KPIGraphState, runKPIGraph } from "@/packages/core/agents/src/orchestration/kpi-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel

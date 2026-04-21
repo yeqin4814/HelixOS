@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
 import { ThemeToggle } from "./theme-toggle"
 import { PersonaSwitcher } from "./persona-switcher"
-import { RadiantPromptInput } from "@/components/ui/radiant-prompt-input"
+import { RadiantPromptInput } from "@/components/atomic/radiant-prompt-input"
 
 export function Header() {
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()

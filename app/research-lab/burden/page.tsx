@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Network, Map, Globe, Filter, Compass, Plus, Sparkles, MapPin, Gauge, HeartPulse, History, ArrowRight, Loader2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { useProgram } from "@/context/program-context"
 import { Badge } from "@/components/atomic/badge"
 
@@ -62,7 +62,7 @@ export default function BurdenMapPage() {
                         Optimization Sweep
                     </button>
                 </div>
-                <InlineStatus state={feedback.state} />
+                <InlineStatus feedback={feedback.feedback} />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">

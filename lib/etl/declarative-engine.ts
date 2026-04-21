@@ -1,5 +1,5 @@
 import { db } from "../db/index";
-import { logger } from "../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { ETLManifest, TransformationStep } from "./manifest-schema";
 import { terminologyBroker } from "./terminology-broker";
 import { qualityChecker } from "./QualityChecker";

@@ -1,6 +1,6 @@
 "use server"
 
-import { isLangfuseConfigured } from "../agents/observability/langfuse-bridge";
+import { isLangfuseConfigured } from "@/packages/core/agents/src/observability/langfuse-bridge";
 import { fetchLangfuse } from "./observability-helpers";
 
 export async function getTracesAction(limit = 20) {

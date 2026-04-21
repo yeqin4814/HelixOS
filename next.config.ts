@@ -21,7 +21,10 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  turbopack: {}
+  turbopack: {
+    root: './'
+  }
+
 };
 
 export default nextConfig;

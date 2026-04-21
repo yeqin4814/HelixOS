@@ -7,7 +7,7 @@ import { MOCK_POLICIES } from "@/lib/domain/policies/mock"
 import { PageHeader } from "@/components/atomic/page-header"
 import { ShieldCheck, Filter, Download, X, Plus, Activity, Search } from "lucide-react"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 export default function PoliciesPage() {
     const searchParams = useSearchParams()

@@ -1,10 +1,10 @@
 import { useState } from "react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
+import { Checkbox } from "@/components/atomic/checkbox"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { PlayCircle, AlertTriangle, CheckCircle2 } from "lucide-react"
 
 interface QualityRule {

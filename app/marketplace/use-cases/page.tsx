@@ -10,7 +10,7 @@ import { Search, Filter, Library, Trophy, BarChart3, TrendingUp } from "lucide-r
 import { MOCK_USE_CASES, CATEGORY_METADATA } from "@/lib/marketplace/use-case-data"
 import { cn } from "@/lib/utils"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 export default function UseCasesPage() {
     const feedback = useFeedback()
@@ -145,7 +145,7 @@ export default function UseCasesPage() {
                             <Button size="sm" variant="outline" className="relative z-10 w-full text-[10px] font-bold h-9 border-border dark:border-white/10 rounded-xl bg-background/50 backdrop-blur-sm group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all active:scale-95 shadow-sm" onClick={() => feedback.setLoading("Opening the use case pattern submission form...")}>
                                 Propose Use Case
                             </Button>
-                            <InlineStatus state={feedback.state} />
+                            <InlineStatus feedback={feedback.feedback} />
                         </div>
                     </div>
                 </aside>

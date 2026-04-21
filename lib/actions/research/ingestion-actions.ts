@@ -1,7 +1,7 @@
 "use server"
 
 import { NexusProvider } from "../../agent/nexus-provider";
-import { logger } from "../../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { createNativeNote } from "./native-notebook-actions";
 import mammoth from "mammoth";
 import { PDFParse } from "pdf-parse";

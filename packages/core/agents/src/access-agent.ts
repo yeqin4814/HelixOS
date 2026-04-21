@@ -1,5 +1,5 @@
-import { IEvaluatorService, EvaluationResult } from "../domain/ports/evaluator-service";
-import { AccessRequestEntity } from "../domain/entities/access-request";
+import { IEvaluatorService, EvaluationResult } from "@/lib/domain/ports/evaluator-service";
+import { AccessRequestEntity } from "@/lib/domain/entities/access-request";
 
 export interface AccessRequest {
     userId?: string;

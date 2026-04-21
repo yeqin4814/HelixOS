@@ -1,5 +1,5 @@
 import { db } from "../db";
-import { logger } from "../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { GroundedMappingResult } from "../adapters/omop/types";
 import { TerminologyService } from "../adapters/omop/terminology-service";
 import { AthenaCredentials } from "../adapters/athena";

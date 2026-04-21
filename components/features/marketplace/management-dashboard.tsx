@@ -25,7 +25,7 @@ import {
 import { cn } from "@/lib/utils"
 import { DataProduct } from "@/lib/types/marketplace"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 const stats = [
     { label: "Data Products", value: "12", sub: "+2 this month", icon: Layers, color: "text-blue-500", bg: "bg-blue-500/10" },
@@ -101,7 +101,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
-            <InlineStatus state={feedback.state} />
+            <InlineStatus feedback={feedback.feedback} />
             {/* Header / Stats Overlay */}
             <div className="flex flex-col xl:flex-row items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-5">

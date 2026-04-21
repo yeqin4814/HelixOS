@@ -1,6 +1,6 @@
 import { AIModel } from "@/lib/domain/entities/ai-model";
 // @ts-ignore
-import curatedModels from "../../../scripts/seed-ai-registry.json";
+import curatedModels from "../../../scripts/db/seed/seed-ai-registry.json";
 
 export async function fetchAIModels(filter?: { riskLevel?: string, status?: string }): Promise<AIModel[]> {
     try {

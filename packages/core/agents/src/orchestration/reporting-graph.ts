@@ -22,11 +22,15 @@ export const ReportingGraphState = Annotation.Root({
     complianceScore: Annotation<number>(),
     signature: Annotation<string>(),
     status: Annotation<'drafting' | 'auditing' | 'signing' | 'completed' | 'failed'>(),
+    draft: Annotation<any>(),
+    signing: Annotation<any>(),
     auditFeedback: Annotation<string[]>({
         reducer: (a, b) => [...a, ...b],
         default: () => [],
     }),
 });
+
+export const ReportingStateAnnotation = ReportingGraphState;
 
 export type ReportingGraphType = typeof ReportingGraphState.State;
 
@@ -55,7 +59,8 @@ async function draftNode(state: ReportingGraphType) {
 
     return {
         abstract: result.abstract,
-        sections: result.sections.map(s => ({ ...s, status: 'draft' })),
+        sections: result.sections.map((s: any) => ({ ...s, status: 'draft' })),
+        draft: result,
         status: 'auditing' as const
     };
 }
@@ -88,7 +93,8 @@ async function signNode(state: ReportingGraphType) {
 
     return {
         signature,
-        status: 'completed' as const
+        status: 'completed' as const,
+        signing: { signature, finalStatus: 'completed' }
     };
 }
 

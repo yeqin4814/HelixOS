@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { ChevronDown } from "lucide-react"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { listNativeNotebooks } from "@/lib/actions/research/native-notebook-actions"
 import { cn } from "@/lib/utils"
 

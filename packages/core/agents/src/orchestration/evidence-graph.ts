@@ -5,7 +5,7 @@ import { getLangChainModel, logger } from '../voltagent-config';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';
 import { tteFrameworkTool, scenarioTool } from '../evidence-agents';
-import { getOntologyContextByDomain } from '../../semantic-registry';
+import { getOntologyContextByDomain } from '@/lib/semantic-registry';
 import crypto from 'crypto';
 
 /**

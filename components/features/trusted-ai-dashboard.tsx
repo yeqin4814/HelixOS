@@ -16,14 +16,14 @@ import {
     History,
     Activity
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Separator } from "@/components/ui/separator"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card"
+import { Progress } from "@/components/atomic/progress"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
+import { Skeleton } from "@/components/atomic/skeleton"
+import { Separator } from "@/components/atomic/separator"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { cn } from "@/lib/utils"
 
 interface TrustedAIDashboardProps {

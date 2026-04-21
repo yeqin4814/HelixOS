@@ -1,5 +1,5 @@
 import { heartbeatAggregator } from "./heartbeat-aggregator";
-import { OperationalAuditLog } from "../../domain/semantic-types";
+import { OperationalAuditLog } from "@/lib/domain/semantic-types";
 import crypto from "crypto";
 
 /**

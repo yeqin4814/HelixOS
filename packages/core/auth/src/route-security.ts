@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { authService as defaultAuthService } from "./auth-service";
-import { AppRole, IAuthService, SessionUser } from "./types";
+import { authService as defaultAuthService } from "../../api/src/auth-service";
+import { AppRole, IAuthService, SessionUser } from "../../api/src/types";
 
 // Bypass auth for demo environments
 const DEV_BYPASS = process.env.NODE_ENV !== "production";

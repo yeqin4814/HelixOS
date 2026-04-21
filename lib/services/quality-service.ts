@@ -7,7 +7,7 @@ import {
     VolumeCheckInputSchema,
     SchemaCheckInputSchema,
     ValidationRuleInputSchema
-} from '../agents/tools/quality-tools';
+} from "@/packages/core/agents/src/tools/quality-tools";
 import { z } from 'zod';
 
 /**

@@ -2,7 +2,7 @@
 
 import React, { Component, ErrorInfo, ReactNode } from "react"
 import { AlertCircle, RotateCcw } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "./button"
 import { cn } from "@/lib/utils"
 
 interface ErrorBoundaryProps {

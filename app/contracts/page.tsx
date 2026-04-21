@@ -7,9 +7,9 @@ import { RightToBeForgottenQueue } from "@/components/features/operations/rtbf-q
 import { AccessProvisioning } from "@/components/features/operations/access-provisioning"
 import { ImmutableAuditLog } from "@/components/features/operations/immutable-audit-log"
 import { cn } from "@/lib/utils"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 export default function ContractsPage() {
     const [activeTab, setActiveTab] = useState<"contracts" | "rtbf" | "access" | "audit">("contracts")

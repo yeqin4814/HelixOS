@@ -1,8 +1,8 @@
-import { db } from "../db";
+import { db } from "@/lib/db";
 import { saveEntityDefinition, saveFieldDefinition } from "./semantic/data";
 import { searchPlatformOrchestrator } from "./search/search-orchestrator";
 import { logger } from "./voltagent-config";
-import { FieldDefinition } from "../domain/semantic-types";
+import { FieldDefinition } from "@/lib/domain/semantic-types";
 
 /**
  * SchemaDiscoveryService (The Crawler Loop)

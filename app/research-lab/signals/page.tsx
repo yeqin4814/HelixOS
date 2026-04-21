@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Activity, ShieldCheck, Zap, AlertCircle, ArrowUpRight, History, Loader2, Database, Link as IconsLink, Sparkles } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { useProgram } from "@/context/program-context"
 import { Badge } from "@/components/atomic/badge"
 

@@ -19,13 +19,13 @@ import {
   BarChart4,
   ScrollText
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
+import { Button } from "@/components/atomic/button"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card"
+import { Input } from "@/components/atomic/input"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -244,7 +244,7 @@ export default function BiomarkerExplorerPage() {
                       )}
                       Sync Target Insights to Program
                      </Button>
-                    <InlineStatus state={feedback.state} />
+                    <InlineStatus feedback={feedback.feedback} />
                     <Link href="/research-lab/oracle" className="block">
                       <Button variant="outline" className="w-full border-zinc-800 bg-transparent hover:bg-zinc-900 text-zinc-400 text-xs py-2 gap-2 h-10">
                         Continue to Safety Oracle

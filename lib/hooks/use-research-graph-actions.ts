@@ -2,7 +2,7 @@ import { useCallback } from "react"
 import { useResearchGraph } from "@/context/research-graph-context"
 import { useResearchData } from "./use-research-data"
 import { FindingCard } from "@/types/research"
-import { extractRelationships } from "../agents/discovery/kg-extractor"
+import { extractRelationships } from "@/packages/core/agents/src/discovery/kg-extractor"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 
 /**

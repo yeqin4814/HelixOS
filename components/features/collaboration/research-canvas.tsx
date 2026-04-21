@@ -18,7 +18,7 @@ import { Sparkles, Save, Share2, Plus, BrainCircuit, Activity } from 'lucide-rea
 import { motion, AnimatePresence } from 'framer-motion';
 import { proposeCanvasNodeAction, autoExpandPlanAction } from '@/lib/actions/canvas-actions';
 import { useFeedback } from '@/lib/hooks/use-feedback';
-import { InlineStatus } from '@/components/ui/inline-status';
+import { InlineStatus } from '@/components/atomic/inline-status';
 
 // --- Custom Node Types ---
 

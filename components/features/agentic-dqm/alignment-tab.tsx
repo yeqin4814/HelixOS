@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useFeedback } from "@/lib/hooks/use-feedback";
-import { InlineStatus } from "@/components/ui/inline-status";
+import { InlineStatus } from "@/components/atomic/inline-status";
 import { 
     Database, FileText, Activity, Terminal, Code2, Sparkles, Send, Bot, ShieldCheck, 
     ArrowRightLeft, Layers, Filter, CheckCircle2, Zap, AlertTriangle, Info, Clock, ExternalLink,

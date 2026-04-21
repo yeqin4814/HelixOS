@@ -8,10 +8,10 @@ import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agen
 import { addDiscoveryResultToNotebook } from "@/lib/actions/research/notebook-actions"
 import { DiscoverySearchResults } from "@/types/research"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { FileStack, Plus } from "lucide-react"
 import { ErrorBoundary } from "../ErrorBoundary"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { 
   EmptyState, 
   LoadingState, 

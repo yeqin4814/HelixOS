@@ -53,6 +53,7 @@ export interface MiddlewareError {
 
 export interface AgentRunContext {
     requestId: string;
+    runId?: string; // Legacy/Mastra compatibility alias
     agentId: string;
     agentName: string;
     request: string;
@@ -284,8 +285,10 @@ export function createAgentPipeline(...middlewares: AgentMiddleware[]): AgentMid
 }
 
 export function createRunContext(agentId: string, agentName: string, request: string): AgentRunContext {
+    const reqId = crypto.randomUUID();
     return {
-        requestId: crypto.randomUUID(),
+        requestId: reqId,
+        runId: reqId,
         agentId,
         agentName,
         request,

@@ -17,7 +17,7 @@ import { Progress } from "@/components/atomic/progress"
 import { Badge } from "@/components/atomic/badge"
 import { ingestFileAction } from "@/lib/actions/research/ingestion-actions"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 
 interface FileIngestionZoneProps {
   notebookId: string

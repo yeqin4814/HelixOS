@@ -1,7 +1,7 @@
 import { AssetDetails, DataTier } from "@/lib/domain/asset-types";
 import { Domain } from "@/lib/domain/marketplace/domain";
 // @ts-ignore
-import curatedDatasets from "../../../scripts/seed-marketplace-catalogue.json";
+import curatedDatasets from "../../../scripts/db/seed/seed-marketplace-catalogue.json";
 import { MOCK_MODELS } from "@/lib/data/mock-models";
 
 export async function searchEnterpriseCatalog(query: string): Promise<AssetDetails[]> {

@@ -1,6 +1,6 @@
 
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react'
-import { Header } from '@/components/shell/header'
+import { Header } from './header'
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { useAuth } from '@/components/auth-context'
 
@@ -17,14 +17,14 @@ vi.mock('next/navigation', () => ({
 }))
 
 // Mock SidebarProvider context
-vi.mock('@/components/shell/sidebar-context', () => ({
+vi.mock('./sidebar-context', () => ({
     useSidebar: vi.fn(() => ({
         isCollapsed: false,
         setIsCollapsed: vi.fn(),
         toggleSidebar: vi.fn(),
         isMobile: false,
     })),
-    SidebarProvider: ({ children }: any) => children
+    SidebarProvider: ({ children }: { children: React.ReactNode }) => children
 }))
 
 // Mock Utils

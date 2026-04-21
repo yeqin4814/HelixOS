@@ -13,12 +13,12 @@ import { TrustedAIDashboard as ManagementDashboard } from "@/components/features
 import { useAuth } from "@/components/auth-context"
 import { useUnifiedAIModels } from "@/hooks/use-unified-ai-models"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ModelConcierge } from "@/components/domain/ai/model-concierge"
-import { ModelDetailView } from "@/components/domain/ai/model-detail-view"
-import { ModelDetailBenchmarks } from "@/components/domain/ai/detail-view/detail-benchmarks"
-import { Progress } from "@/components/ui/progress"
+import { InlineStatus } from "@/components/atomic/inline-status"
+import { Skeleton } from "@/components/atomic/skeleton"
+import { ModelConcierge } from "@/components/features/ai/model-concierge"
+import { ModelDetailView } from "@/components/features/ai/model-detail-view"
+import { ModelDetailBenchmarks } from "@/components/features/ai/detail-view/detail-benchmarks"
+import { Progress } from "@/components/atomic/progress"
 import {
     Dialog,
     DialogContent,

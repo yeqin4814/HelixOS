@@ -1,5 +1,5 @@
 import { db } from "../db";
-import { logger } from "../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 /**
  * LineageService: Responsible for "TRACE" and "AUDIT" stages of the OMOP pipeline.

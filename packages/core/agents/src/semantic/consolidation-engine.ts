@@ -1,7 +1,7 @@
 import { generateText, LanguageModel } from 'ai';
 import { fastModel, logger } from '../voltagent-config';
 import { memoryService } from './memory-service';
-import { MemoryFragment } from '../../domain/semantic-types';
+import { MemoryFragment } from '@/lib/domain/semantic-types';
 
 /**
  * MemoryConsolidationEngine — The "Distillation" layer.

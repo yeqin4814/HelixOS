@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { useFeedback } from "@/lib/hooks/use-feedback";
-import { InlineStatus } from "@/components/ui/inline-status";
-import { SemanticGraph } from "@/components/domain/agentic-dqm/semantic-graph";
-import { MetadataCatalog } from "@/components/domain/agentic-dqm/metadata-catalog";
-import { BusinessGlossary } from "@/components/domain/semantic/business-glossary";
-import { DataQualityDashboard } from "@/components/domain/semantic/data-quality-dashboard";
-import { DiscoveryGapList } from "@/components/domain/semantic/discovery-gap-list";
-import { StandardsHealthSidebar } from "@/components/domain/semantic/standards-health-sidebar";
-import { Button } from "@/components/ui/button";
+import { InlineStatus } from "@/components/atomic/inline-status";
+import { SemanticGraph } from "@/components/features/agentic-dqm/semantic-graph";
+import { MetadataCatalog } from "@/components/features/agentic-dqm/metadata-catalog";
+import { BusinessGlossary } from "@/components/features/semantic/business-glossary";
+import { DataQualityDashboard } from "@/components/features/semantic/data-quality-dashboard";
+import { DiscoveryGapList } from "@/components/features/semantic/discovery-gap-list";
+import { StandardsHealthSidebar } from "@/components/features/semantic/standards-health-sidebar";
+import { Button } from "@/components/atomic/button";
 import { Share2, Layers, Database, BookOpen, ShieldCheck, Search } from "lucide-react";
 import { AnimatedSection } from "@/components/atomic/animated-section";
 

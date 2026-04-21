@@ -25,7 +25,7 @@ import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecy
 import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 
 import { useFeedback } from "@/lib/hooks/use-feedback";
-import { InlineStatus } from "@/components/ui/inline-status";
+import { InlineStatus } from "@/components/atomic/inline-status";
 
 import { Badge } from "@/components/atomic/badge";
 import { PageHeader } from "@/components/atomic/page-header"

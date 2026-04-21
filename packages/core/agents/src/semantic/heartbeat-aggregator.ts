@@ -1,5 +1,5 @@
-import { db } from "../../db";
-import { MemoryFragment, OperationalAuditLog } from "../../domain/semantic-types";
+import { db } from "@/lib/db";
+import { MemoryFragment, OperationalAuditLog } from "@/lib/domain/semantic-types";
 
 /**
  * HeartbeatAggregator — Batches high-frequency agent writes to SQLite.

@@ -8,7 +8,7 @@ import Link from "next/link"
 import { Button } from "@/components/atomic/button"
 import { AgenticConciergeModal } from "./components/agentic-concierge-modal"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import {
     Search,
     Layers,
@@ -139,7 +139,7 @@ export default function MarketplacePage() {
                     badgeVariant="emerald"
                     icon={ShoppingCart}
                 />
-                <InlineStatus state={feedback.state} />
+                <InlineStatus feedback={feedback.feedback} />
 
                 {/* Hero Search & Concierge */}
                 <div className="relative">

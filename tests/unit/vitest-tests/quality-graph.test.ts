@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { QualityStateAnnotation, runQualityGraph } from "@/packages/core/agents/src/quality/quality-graph";
+import { QualityStateAnnotation, runQualityGraph } from "@/packages/core/agents/src/orchestration/quality-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel to avoid external API calls

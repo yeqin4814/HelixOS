@@ -6,7 +6,7 @@
 import { athenaAdapter, AthenaCredentials } from '../adapters/athena';
 import { getVectorStore, VectorDocument } from './index';
 import { EmbeddingBroker } from './embeddings';
-import { logger } from '../agents/voltagent-config';
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 export class ArboristBroker {
     private vectorStore = getVectorStore();
@@ -23,7 +23,7 @@ export class ArboristBroker {
         if (concepts.length === 0) return 0;
 
         try {
-            const { upsertMemoryNode } = require("../agents/tools/unified-brain");
+            const { upsertMemoryNode } = require("@/packages/core/agents/src/tools/unified-brain");
             
             for (const concept of concepts) {
                 await upsertMemoryNode.execute({
@@ -53,7 +53,7 @@ export class ArboristBroker {
         logger.debug(`[Arborist] Grounding term via Unified Brain: "${term}"`);
         
         try {
-            const { searchMemoryGraph } = require("../agents/tools/unified-brain");
+            const { searchMemoryGraph } = require("@/packages/core/agents/src/tools/unified-brain");
             const results = await searchMemoryGraph.execute({
                 query: term,
                 topK: 5

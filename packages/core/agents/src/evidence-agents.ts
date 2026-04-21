@@ -52,23 +52,17 @@ export const evidenceLibrarian = {
 Your role is to discover and synthesize medical evidence using iterative multi-hop searches across PubMed and ClinicalTrials.gov.`,
     generateText: async (request: string, options?: { threadId?: string }) => {
         const threadId = options?.threadId || `lib-${Date.now().toString(36)}`;
-        logger.info(`[Librarian Mastra Integration] Running task: ${request.substring(0, 50)}... (Thread: ${threadId})`);
+        logger.info(`[Librarian Graph Integration] Running task: ${request.substring(0, 50)}... (Thread: ${threadId})`);
         
-        const { librarianWorkflow } = await import('./mastra-pilot/librarian-workflow');
-        const run = await librarianWorkflow.createRun();
-        const result: any = await run.start({ inputData: { query: request } });
+        const { runLibrarianGraph } = await import('./discovery/librarian-graph');
+        const result = await runLibrarianGraph(request, threadId);
         
-        const synthesis = result.results?.['synthesizer']?.output?.synthesis || 'No synthesis generated.';
-        const literatureCount = result.results?.['pubmed-search']?.output?.results?.length || 0;
-        const trialsCount = result.results?.['trials-search']?.output?.results?.length || 0;
-
         return {
-            text: synthesis,
+            text: result.text,
             state: { 
-                literatureCount,
-                trialsCount,
-                engine: ' Mastra Workflow ', 
-                persistence: ' Turso/LibSQL ',
+                ...result.state,
+                engine: ' LangGraph.js ', 
+                persistence: ' SQLite Saver ',
                 threadId 
             }
         };

@@ -7,7 +7,7 @@ export const MOCK_MODELS: AIModel[] = [
         version: "4.0.0",
         purpose: "High-speed secondary reasoning and redundancy fallback for the primary Blackwell mesh.",
         riskLevel: "Medium",
-        status: "Fallback",
+        status: "Development",
         driftScore: 0.1,
         complianceStatus: "Compliant",
         trainingData: "PubMed, ClinicalTrials.gov, Medical EHR",

@@ -1,6 +1,6 @@
 import { generateObject } from 'ai';
 import { z } from 'zod';
-import { fastModel, logger } from '../../agents/voltagent-config';
+import { fastModel, logger } from "@/packages/core/agents/src/voltagent-config";
 
 /**
  * Autonomous Demographic Extraction Results

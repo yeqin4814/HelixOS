@@ -13,6 +13,10 @@ import crypto from 'crypto';
 export const RegistryGraphState = Annotation.Root({
     ...HelixBaseState,
     intent: Annotation<'search' | 'benchmark' | 'certification' | 'unknown'>(),
+    models: Annotation<any[]>({
+        reducer: (a, b) => b,
+        default: () => [],
+    }),
 });
 
 export type RegistryGraphType = typeof RegistryGraphState.State;
@@ -56,6 +60,7 @@ async function executeNode(state: RegistryGraphType) {
     logger.info(`[REGISTRY-GRAPH] Executing registry search for ${state.intent}...`);
     return {
         results: { status: "Registry search successful" },
+        models: [{ id: 'mock-1', name: 'Mock Model' }],
         finalResponse: `Registry ${state.intent} executed successfully.`,
         messages: [new AIMessage({ content: "Found 4 matching high-throughput models." })]
     };

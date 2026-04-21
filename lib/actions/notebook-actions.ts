@@ -1,11 +1,9 @@
 "use server";
 
-export const maxDuration = 60; // 60s timeout for complex discovery graphs
-
 import { NexusProvider } from "../agent/nexus-provider";
-import { runLibrarianGraph } from "../agents/evidence/librarian-graph";
+import { runLibrarianGraph } from "@/packages/core/agents/src/discovery/librarian-graph";
 import { generateText } from "ai";
-import { reasoningModel, fastModel } from "../agents/voltagent-config";
+import { reasoningModel, fastModel } from "@/packages/core/agents/src/voltagent-config";
 
 export interface SearchPlan {
     topic: string;

@@ -15,7 +15,11 @@ import crypto from 'crypto';
 export const QualityGraphState = Annotation.Root({
     ...HelixBaseState,
     intent: Annotation<'audit' | 'kpi' | 'mitigate' | 'unknown'>(),
+    assessment: Annotation<any>(),
+    auditResults: Annotation<any>(),
 });
+
+export const QualityStateAnnotation = QualityGraphState;
 
 export type QualityGraphType = typeof QualityGraphState.State;
 
@@ -115,6 +119,8 @@ async function synthesisNode(state: QualityGraphType) {
 
     return { 
         assessment: result,
+        finalResponse: result,
+        auditResults: result,
         errors: errors,
         messages: [new AIMessage({ content: `Quality Audit: Score ${result.score} [${result.status}]. ${result.recommendation}` })]
     };

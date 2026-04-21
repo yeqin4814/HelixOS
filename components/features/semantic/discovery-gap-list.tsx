@@ -6,7 +6,7 @@ import { Badge } from "@/components/atomic/badge"
 import { Button } from "@/components/atomic/button"
 import { Search, ShieldAlert, Tag, CheckCircle2, Database, ArrowRight } from "lucide-react"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function DiscoveryGapList() {

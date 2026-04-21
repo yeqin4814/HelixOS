@@ -1,5 +1,5 @@
 import { IPartnershipPort, PartnershipActionInput } from "../../domain/ports/partnership-port";
-import { vendorPartnershipOrchestrator } from "../../agents/partnerships/partnership-orchestrator";
+import { vendorPartnershipOrchestrator } from "@/packages/core/agents/src/partnerships/partnership-orchestrator";
 
 /**
  * Agent Partnership Adapter (Hexagonal Architecture)

@@ -2,7 +2,7 @@
 
 import { SchemaVectorService } from "@/lib/vectors/schema-vector-service";
 import { generateObject } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { defaultModel } from "@/packages/core/agents/src/voltagent-config";
 import { z } from "zod";
 
 export interface MappingSuggestion {
@@ -30,7 +30,7 @@ export async function generatePropheticMapping(
     // 2. Generate Structured Suggestion via LLM
     try {
       const { object } = await generateObject({
-        model: openai('gpt-4o'),
+        model: defaultModel,
         schema: z.object({
           target_table: z.string().describe("The OMOP v5.4 destination table"),
           target_column: z.string().describe("The best matching target column"),

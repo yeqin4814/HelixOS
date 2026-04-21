@@ -10,7 +10,7 @@ import { Badge } from "@/components/atomic/badge"
 import { Separator } from "@/components/atomic/separator"
 import { useRouter } from "next/navigation"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import Link from "next/link"
 import { PageHeader } from "@/components/atomic/page-header"
 

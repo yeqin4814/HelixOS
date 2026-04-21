@@ -1,5 +1,5 @@
-import { db } from "../../db";
-import { MemoryFragment, MemoryTier, RetrievalResult } from "../../domain/semantic-types";
+import { db } from "@/lib/db";
+import { MemoryFragment, MemoryTier, RetrievalResult } from "@/lib/domain/semantic-types";
 import { heartbeatAggregator } from "./heartbeat-aggregator";
 
 /**

@@ -1,5 +1,5 @@
 import { generateText, type LanguageModel } from 'ai';
-import { getOntologyContextByDomain } from '../semantic-registry';
+import { getOntologyContextByDomain } from '@/lib/semantic-registry';
 import { logger } from './voltagent-config';
 
 import { PromptStrategy, SemanticSubAgentConfig, AgentResponse } from './types';

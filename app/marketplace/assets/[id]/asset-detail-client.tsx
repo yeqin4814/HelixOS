@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/atomic/skeleton"
 import { ArrowLeft, Share2, Printer, ShieldCheck, ExternalLink, AlertCircle } from "lucide-react"
 import Link from "next/link"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { fetchAssetDetails } from "@/lib/services/marketplace-om"
 import { AssetDetails } from "@/lib/domain/asset-types"
 
@@ -82,7 +82,7 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
                     <Button variant="ghost" size="icon" onClick={() => window.print()}><Printer className="h-4 w-4" /></Button>
                     <Button variant="default" className="bg-amber-600 hover:bg-amber-700 text-white" onClick={() => feedback.setSuccess("Your request has been routed to the Data Owner.")}>Request Access</Button>
                 </div>
-                <InlineStatus state={feedback.state} />
+                <InlineStatus feedback={feedback.feedback} />
             </div>
 
             <div className="bg-card glass border border-border rounded-xl p-8 shadow-sm">

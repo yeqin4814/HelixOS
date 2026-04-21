@@ -1,5 +1,5 @@
 import { db } from "../db";
-import { logger } from "../agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { StagingStats } from "../adapters/omop/types";
 import { ColumnProfile } from "./types";
 import { sanitizeStagingTableName, sanitizeColumnName } from "./utils";

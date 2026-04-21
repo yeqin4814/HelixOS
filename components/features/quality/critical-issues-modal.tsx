@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { X, AlertTriangle, Calendar, AlertCircle, ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
 import { useFeedback } from "@/lib/hooks/use-feedback"
-import { InlineStatus } from "@/components/ui/inline-status"
+import { InlineStatus } from "@/components/atomic/inline-status"
 import { cn } from "@/lib/utils"
 
 import { CriticalIssue } from "@/lib/types/quality"

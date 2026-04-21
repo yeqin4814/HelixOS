@@ -8,15 +8,15 @@ import {
     LayoutGrid, List, FileText, BadgeCheck
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/atomic/button";
+import { Badge } from "@/components/atomic/badge";
+import { Progress } from "@/components/atomic/progress";
+import { ScrollArea } from "@/components/atomic/scroll-area";
 import { 
     Table, TableBody, TableCell, TableHead, TableHeader, TableRow 
-} from "@/components/ui/table";
+} from "@/components/atomic/table";
 import { useFhirConversion } from "@/app/omop-conversion/hooks/use-fhir-conversion";
-import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
+import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-asset-selector";
 import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 
 

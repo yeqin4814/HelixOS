@@ -9,7 +9,6 @@ export * from './orchestration/reporting-graph';
 export * from './orchestration/evidence-graph';
 export * from './orchestration/helix-state';
 
-export * from './access-agent';
 export * from './agent-middleware';
 export * from './codifier';
 export * from './evidence-agents';

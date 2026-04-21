@@ -14,19 +14,19 @@ import {
     Zap,
     TrendingUp
 } from "lucide-react"
-import { HelixCore } from "@/components/domain/jarvis/helix-core"
-import { ThemeToggle } from "@/components/domain/jarvis/theme-toggle"
-import { HUDMetrics } from "@/components/domain/jarvis/hud-metrics"
-import { PersonaSwitcher } from "@/components/shell/persona-switcher"
-import { CDOTheaterProvider, useCDOTheater } from "@/components/voice-agent/voice-agent-context"
-import { ModalTheater } from "@/components/voice-agent/modal-theater"
+import { HelixCore } from "@/components/features/jarvis/helix-core"
+import { ThemeToggle } from "@/components/features/jarvis/theme-toggle"
+import { HUDMetrics } from "@/components/features/jarvis/hud-metrics"
+import { PersonaSwitcher } from "@/components/layout/persona-switcher"
+import { CDOTheaterProvider, useCDOTheater } from "@/components/features/voice-agent/voice-agent-context"
+import { ModalTheater } from "@/components/features/voice-agent/modal-theater"
 import { cn } from "@/lib/utils"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 import { 
     ExecutiveLeftSidebar, 
     ExecutiveRightSidebar, 
     ExecutiveFooter 
-} from "@/components/domain/jarvis/modes/executive-view"
+} from "@/components/features/jarvis/modes/executive-view"
 
 type ExecutiveTab = "STRATEGY" | "MARKET" | "GEOPOLITICAL" | "WAR_GAME"
 
@@ -48,7 +48,7 @@ function ExecutiveWarRoomInner() {
                 if (isOpen) {
                     closeTheater()
                 } else {
-                    openTheater("strategy_briefing")
+                    openTheater("briefing")
                 }
             }
         }
@@ -154,7 +154,7 @@ function ExecutiveWarRoomInner() {
                                 <HelixCore
                                     isProcessing={loading}
                                     isTheaterOpen={isOpen}
-                                    onActivate={() => isOpen ? closeTheater() : openTheater("strategy_briefing")}
+                                    onActivate={() => isOpen ? closeTheater() : openTheater("briefing")}
                                 />
                             </div>
 
