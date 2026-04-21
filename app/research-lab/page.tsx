@@ -22,6 +22,9 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"
+import { useState } from "react"
+import { ScoutSidepanel } from "@/components/features/research-notebook/ScoutSidepanel"
+import { Button } from "@/components/atomic/button"
 
 const sections = [
     {
@@ -150,6 +153,8 @@ const sections = [
 ]
 
 export default function ResearchLabPage() {
+    const [isScoutOpen, setIsScoutOpen] = useState(false)
+
     return (
         <div className="p-8 space-y-16 max-w-7xl mx-auto pb-24">
             <header className="space-y-6 relative z-10">
@@ -157,14 +162,27 @@ export default function ResearchLabPage() {
                     <Microscope className="w-3.5 h-3.5" />
                     Helix OS Intelligence Lifecycle
                 </div>
-                <h1 className="text-6xl font-black tracking-tighter text-foreground leading-[1.1]">
-                    Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-rose-500 animate-gradient">Lab Nexus</span>
-                </h1>
-                <p className="text-muted-foreground max-w-3xl text-xl font-medium leading-relaxed opacity-80">
-                    A unified ecosystem for data synthesis, clinical strategy, and market foresight. 
-                    From target discovery to post-market surveillance.
-                </p>
+                <div className="flex items-center justify-between gap-8">
+                    <div className="space-y-6">
+                        <h1 className="text-6xl font-black tracking-tighter text-foreground leading-[1.1]">
+                            Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-rose-500 animate-gradient">Lab Nexus</span>
+                        </h1>
+                        <p className="text-muted-foreground max-w-3xl text-xl font-medium leading-relaxed opacity-80">
+                            A unified ecosystem for data synthesis, clinical strategy, and market foresight. 
+                            From target discovery to post-market surveillance.
+                        </p>
+                    </div>
+                    <Button 
+                        onClick={() => setIsScoutOpen(true)}
+                        className="group h-20 px-10 rounded-[2.5rem] bg-foreground text-background font-black uppercase tracking-[0.3em] text-[10px] hover:scale-105 active:scale-95 transition-all shadow-premium"
+                    >
+                        <Sparkles className="w-4 h-4 mr-3 text-primary animate-pulse" />
+                        Initiate Scout
+                    </Button>
+                </div>
             </header>
+
+            <ScoutSidepanel isOpen={isScoutOpen} onClose={() => setIsScoutOpen(false)} />
 
             <div className="space-y-20">
                 {sections.map((section, sectionIdx) => (
