@@ -1,8 +1,8 @@
 "use server"
 
-import { logger } from "@/lib/agents/voltagent-config";
-import * as pubmed from "@/lib/agents/tools/pubmed";
-import * as medicalMcp from "@/lib/agents/tools/medical-mcp";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
+import * as pubmed from "@/packages/core/agents/src/tools/pubmed";
+import * as medicalMcp from "@/packages/core/agents/src/tools/medical-mcp";
 import { nexus } from "@/lib/agent/nexus-provider";
 
 /**

@@ -18,7 +18,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { DatasetAssetSelector } from "./dataset-asset-selector";
 import { LifecycleStageSelector } from "./lifecycle-stage-selector";
-import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 import { MappingSuggestion } from "../../../app/omop-conversion/actions/prophesy-mapping";
 import { SchemaVisualMapper } from "./schema-visual-mapper";
 import { ExceptionTriageSidebar } from "./exception-triage-sidebar";

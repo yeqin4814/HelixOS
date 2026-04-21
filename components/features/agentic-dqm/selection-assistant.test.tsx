@@ -1,10 +1,10 @@
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { SelectionAssistant } from './selection-assistant';
-import * as actions from '@/lib/agents/agentic-dqm/actions';
+import * as actions from '@/packages/core/agents/src/agentic-dqm/actions';
 
 // Mock the server action
-vi.mock('@/lib/agents/agentic-dqm/actions', () => ({
+vi.mock('@/packages/core/agents/src/agentic-dqm/actions', () => ({
     runAgenticDQMAction: vi.fn(),
 }));
 

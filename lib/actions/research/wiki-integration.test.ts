@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { compoundEvidenceToWiki, discoverLatentRelationships } from './wiki-actions'
 import { WikiRepository } from './wiki-repository'
-import * as WikiAgents from '@/lib/agents/research/wiki-agents'
+import * as WikiAgents from '@/packages/core/agents/src/research/wiki-agents'
 
 // Mock dependencies
 vi.mock('./wiki-repository')
-vi.mock('@/lib/agents/research/wiki-agents')
+vi.mock('@/packages/core/agents/src/research/wiki-agents')
 vi.mock('./native-notebook-actions', () => ({
   syncNotebookGraph: vi.fn()
 }))

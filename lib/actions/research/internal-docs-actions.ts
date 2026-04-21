@@ -4,7 +4,7 @@
 
 import { internalDocRepository } from "@/lib/services/internal-docs/internal-doc-repository"
 import { InternalDocInputSchema, DocumentCategory } from "@/lib/services/internal-docs/types"
-import { logger } from "@/lib/agents/voltagent-config"
+import { logger } from "@/packages/core/agents/src/voltagent-config"
 import { z } from "zod"
 
 /**

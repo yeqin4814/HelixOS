@@ -4,8 +4,8 @@ import {
     TrustReportResult,
 } from "@/lib/domain/ports/model-auditor-port";
 import { AIModelProps } from "@/lib/domain/entities/ai-model";
-import { auditModelCompliance } from "@/lib/agents/model-auditor";
-import { generateTrustReport } from "@/lib/agents/trust-broker";
+import { auditModelCompliance } from "@/packages/core/agents/src/model-auditor";
+import { generateTrustReport } from "@/packages/core/agents/src/trust-broker";
 
 /**
  * AgentModelAuditorAdapter

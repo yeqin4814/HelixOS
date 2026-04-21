@@ -2,7 +2,7 @@
 
 import { WikiRepository } from "./wiki-repository"
 import { FindingCard, WikiSection } from "@/types/research"
-import { runWikiAgentMission } from "@/lib/agents/research/wiki-agents"
+import { runWikiAgentMission } from "@/packages/core/agents/src/research/wiki-agents"
 import { revalidatePath } from "next/cache"
 import { v4 as uuidv4 } from "uuid"
 // TODO: Implement or import syncNotebookGraph from native-notebook-actions

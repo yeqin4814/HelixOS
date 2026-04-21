@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card";
 import { Progress } from "@/components/atomic/progress";
-import { AssessmentResult } from "@/lib/agents/agentic-dqm/types";
+import { AssessmentResult } from "@/packages/core/agents/src/agentic-dqm/types";
 
 interface DimensionMetricsProps {
     dimensionScores: AssessmentResult['dimensionScores'];

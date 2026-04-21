@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { withTimeout, TimeoutError } from '@/lib/agents/orchestration/timeout-utils';
-import { invokeStructuredModel } from '@/lib/agents/orchestration/inference-utils';
+import { withTimeout, TimeoutError } from '@/packages/core/agents/src/orchestration/timeout-utils';
+import { invokeStructuredModel } from '@/packages/core/agents/src/orchestration/inference-utils';
 import { z } from 'zod';
 import { HumanMessage } from '@langchain/core/messages';
 

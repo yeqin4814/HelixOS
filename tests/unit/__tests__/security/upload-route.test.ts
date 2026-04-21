@@ -42,7 +42,7 @@ vi.mock("@/lib/storage/file-provider", () => ({
 }));
 
 // Mock orchestrator
-vi.mock("@/lib/agents/protocol-engine/orchestrator", () => ({
+vi.mock("@/packages/core/agents/src/protocol-engine/orchestrator", () => ({
   ProtocolOrchestrator: class {
     process = vi.fn().mockResolvedValue({
       state: { title: "Test Protocol", description: "desc", pico: {}, methodsLog: [], qualityScore: 80, refinementCount: 1 },

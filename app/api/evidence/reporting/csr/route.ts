@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { regulatoryDraftingTool } from "@/lib/agents/reporting/regulatory-agent";
+import { regulatoryDraftingTool } from "@/packages/core/agents/src/reporting/regulatory-agent";
 import { requireRole } from "@/lib/api/route-security";
 import { generateText } from "ai";
-import { reasoningModel } from "@/lib/agents/voltagent-config";
+import { reasoningModel } from "@/packages/core/agents/src/voltagent-config";
 
 export async function POST(req: Request) {
     const authResult = await requireRole(req, ["admin", "business_user", "operations_lead"]);

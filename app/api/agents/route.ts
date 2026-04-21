@@ -6,9 +6,9 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadata } from '@/lib/agents/platform-agents';
-import { evidencePlatformOrchestrator } from '@/lib/agents/evidence-orchestrator';
-import { AgentStatusLevel } from '@/lib/agents/types';
+import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadata } from '@/packages/core/agents/src/platform-agents';
+import { evidencePlatformOrchestrator } from '@/packages/core/agents/src/evidence-orchestrator';
+import { AgentStatusLevel } from '@/packages/core/agents/src/types';
 import { Agent } from '@voltagent/core';
 import { z } from "zod";
 import { requireAuthenticated, validateJson } from "@/lib/api/route-security";

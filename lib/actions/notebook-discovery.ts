@@ -4,7 +4,7 @@ import { oracleSearch } from "./research/discovery-actions"
 import { ingestFileAction } from "./research/ingestion-actions"
 import { addNoteAction } from "./notebook-actions"
 import { analyzeNoteIntelligence } from "./notebook-intelligence"
-import { logger } from "@/lib/agents/voltagent-config"
+import { logger } from "@/packages/core/agents/src/voltagent-config"
 import { db } from "@/lib/db"
 import { addFindingToNotebook } from "./research/native-notebook-actions"
 

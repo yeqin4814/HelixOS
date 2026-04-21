@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { SearchGraphState, runSearchGraph } from "@/lib/agents/search/search-graph";
+import { SearchGraphState, runSearchGraph } from "@/packages/core/agents/src/search/search-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel

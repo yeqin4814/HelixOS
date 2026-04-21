@@ -1,5 +1,5 @@
 import { generateText } from "ai";
-import { defaultModel, provider, providerInfo } from "@/lib/agents/voltagent-config";
+import { defaultModel, provider, providerInfo } from "@/packages/core/agents/src/voltagent-config";
 
 async function testClinivisaConnection() {
     console.log("=== Clinivisa Connectivity Test ===");

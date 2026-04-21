@@ -1,6 +1,6 @@
 import { ProtocolNodeResponse, ProtocolState } from "../types";
-import { logger } from "@/lib/agents/voltagent-config";
-import { studyDesignAgent } from "@/lib/agents/evidence-agents";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
+import { studyDesignAgent } from "@/packages/core/agents/src/evidence-agents";
 
 /**
  * Node: Decision Tree Agent

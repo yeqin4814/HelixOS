@@ -1,5 +1,5 @@
 import { generateText } from 'ai';
-import {  getModel  } from "@/lib/agents/voltagent-config";
+import {  getModel  } from "@/packages/core/agents/src/voltagent-config";
 
 async function runBenchmark() {
     console.log("🚀 Starting Blackwell sm_121 LLM Performance Benchmark\n");

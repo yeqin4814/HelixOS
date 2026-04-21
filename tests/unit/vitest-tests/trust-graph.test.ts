@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { TrustGraphState, runTrustGraph } from "@/lib/agents/trust/trust-graph";
+import { TrustGraphState, runTrustGraph } from "@/packages/core/agents/src/trust/trust-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel

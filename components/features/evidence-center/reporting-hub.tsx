@@ -22,7 +22,7 @@ import {
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
-import { CSRDraft, ReportSection } from "@/lib/agents/reporting-agent"
+import { CSRDraft, ReportSection } from "@/packages/core/agents/src/reporting-agent"
 import { StakeholderType } from "@/lib/evidence-center/types"
 
 interface ReportingHubProps {

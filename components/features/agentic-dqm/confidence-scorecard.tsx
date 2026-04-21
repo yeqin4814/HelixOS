@@ -1,6 +1,6 @@
 "use client";
 
-import { AssessmentResult } from "@/lib/agents/agentic-dqm/types";
+import { AssessmentResult } from "@/packages/core/agents/src/agentic-dqm/types";
 import { ScoreCircle } from "./score-circle";
 import { DimensionMetrics } from "./dimension-metrics";
 import { InsightsPanel } from "./insights-panel";

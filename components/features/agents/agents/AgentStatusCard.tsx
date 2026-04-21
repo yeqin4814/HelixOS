@@ -1,9 +1,9 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { SubAgent, getStatusIndicator } from '@/lib/agents/types';
+import { SubAgent, getStatusIndicator } from '@/packages/core/agents/src/types';
 import { Play, MoreVertical, Activity, Shield, Zap, Lock } from 'lucide-react';
-import { SecurityMode } from '@/lib/agents/nexus-types';
+import { SecurityMode } from '@/packages/core/agents/src/nexus-types';
 
 /**
  * AgentStatusCard

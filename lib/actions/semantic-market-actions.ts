@@ -1,6 +1,6 @@
 "use server"
 
-import { semanticPlatformOrchestrator } from "@/lib/agents/semantic/semantic-orchestrator";
+import { semanticPlatformOrchestrator } from "@/packages/core/agents/src/semantic/semantic-orchestrator";
 
 /**
  * Server Action for Marketplace Semantic Concierge

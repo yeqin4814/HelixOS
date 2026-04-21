@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getMemories, commitMemoryFragment } from '@/lib/agents/semantic/data';
+import { getMemories, commitMemoryFragment } from '@/packages/core/agents/src/semantic/data';
 import { MemoryFragment } from '@/lib/domain/semantic-types';
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 

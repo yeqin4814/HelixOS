@@ -3,7 +3,7 @@
 import { InternalDocStore } from './internal-doc-store'
 import { FullTextSearchEngine } from './full-text-search'
 import { InternalDoc, DocumentSearchFilters, DocumentCategory } from './types'
-import { logger } from '@/lib/agents/voltagent-config'
+import { logger } from '@/packages/core/agents/src/voltagent-config'
 import { randomUUID } from 'crypto'
 import Database from 'better-sqlite3'
 

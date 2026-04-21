@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
         const filePath = await fileProvider.saveFile(protocolId, file.name, Buffer.from(buffer));
 
         // 4. Agentic Protocol Orchestration (LangGraph)
-        const { ProtocolOrchestrator } = await import("@/lib/agents/protocol-engine/orchestrator");
+        const { ProtocolOrchestrator } = await import("@/packages/core/agents/src/protocol-engine/orchestrator");
         const orchestrator = new ProtocolOrchestrator();
         
         console.log(`[Protocol Upload API] Starting agentic orchestration...`);

@@ -5,7 +5,7 @@
 
 import { arboristBroker } from "@/lib/vectors/arborist-broker";
 import { localVectorStore } from "@/lib/vectors/memory-store";
-import { logger } from "@/lib/agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 async function diagnoseArborist() {
     console.log("--- Starting Arborist Scaffolding Diagnostic ---");

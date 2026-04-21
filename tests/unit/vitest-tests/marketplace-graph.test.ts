@@ -28,7 +28,7 @@ vi.mock('../lib/services/marketplace-service', () => ({
 }));
 
 
-import { MarketplaceGraphState, runMarketplaceGraph } from "@/lib/agents/marketplace/marketplace-graph";
+import { MarketplaceGraphState, runMarketplaceGraph } from "@/packages/core/agents/src/marketplace/marketplace-graph";
 
 vi.mock('../lib/agents/semantic/audit-service', () => ({
     auditService: { logAction: vi.fn().mockResolvedValue({}) }

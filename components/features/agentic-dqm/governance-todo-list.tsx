@@ -3,7 +3,7 @@
 import { CheckCircle2, Circle, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/atomic/button";
 import { Badge } from "@/components/atomic/badge";
-import { MOCK_TASKS, MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MOCK_TASKS, MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 import { cn } from "@/lib/utils";
 
 interface GovernanceTodoListProps {

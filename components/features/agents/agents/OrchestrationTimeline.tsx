@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { TaskQueueItem } from '@/lib/agents/types';
+import { TaskQueueItem } from '@/packages/core/agents/src/types';
 import { Clock, CheckCircle2, XCircle, Loader2, ArrowRight } from 'lucide-react';
 
 /**

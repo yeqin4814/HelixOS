@@ -15,7 +15,7 @@ vi.mock("@/lib/api/route-security", async () => {
     };
 });
 
-vi.mock("@/lib/agents/platform-agents", () => {
+vi.mock("@/packages/core/agents/src/platform-agents", () => {
     const agent = {
         name: "Protocol Agent",
         purpose: "Protocol generation",
@@ -36,7 +36,7 @@ vi.mock("@/lib/agents/platform-agents", () => {
     };
 });
 
-vi.mock("@/lib/agents/evidence-agents", () => ({
+vi.mock("@/packages/core/agents/src/evidence-agents", () => ({
     evidenceAgents: {},
 }));
 

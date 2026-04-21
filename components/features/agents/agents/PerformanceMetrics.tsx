@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { PerformanceMetric } from '@/lib/agents/types';
+import { PerformanceMetric } from '@/packages/core/agents/src/types';
 import { Gauge, Zap, AlertOctagon, DollarSign, TrendingUp, TrendingDown } from 'lucide-react';
 
 /**

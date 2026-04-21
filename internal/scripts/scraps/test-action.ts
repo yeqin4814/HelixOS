@@ -1,6 +1,6 @@
 import { config } from 'dotenv';
 config({ path: '.env.local' });
-import { accessPlatformOrchestrator } from "@/lib/agents/access/access-orchestrator";
+import { accessPlatformOrchestrator } from "@/packages/core/agents/src/access/access-orchestrator";
 
 async function run() {
     console.log("Starting...");

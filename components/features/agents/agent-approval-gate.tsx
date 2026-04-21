@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ShieldCheck, AlertTriangle, X, Check, Ban, Edit3, Clock, Shield } from 'lucide-react'
 import { Button } from '@/components/atomic/button'
 import { cn } from '@/lib/utils'
-import type { GovernanceDecision, TraceStep } from '@/lib/agents/agent-middleware'
+import type { GovernanceDecision, TraceStep } from '@/packages/core/agents/src/agent-middleware'
 
 interface AgentApprovalGateProps {
     isOpen: boolean

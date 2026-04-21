@@ -1,7 +1,7 @@
 
 import { useState } from "react";
-import { runAgenticDQMAction } from "@/lib/agents/agentic-dqm/actions";
-import { MOCK_INGESTION_PAYLOAD } from "@/lib/agents/agentic-dqm/data/mocks";
+import { runAgenticDQMAction } from "@/packages/core/agents/src/agentic-dqm/actions";
+import { MOCK_INGESTION_PAYLOAD } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 
 export function useSentinel() {
     const [isSentinelRunning, setIsSentinelRunning] = useState(false);

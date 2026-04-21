@@ -10,8 +10,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { requireAuthenticated, validateJson } from '@/lib/api/route-security'
-import { processJarvisDirective, generateDailyBriefing } from '@/lib/agents/jarvis/orchestrator'
-import { provider } from '@/lib/agents/voltagent-config'
+import { processJarvisDirective, generateDailyBriefing, provider } from '@/packages/core/agents/src'
+
 
 const directiveSchema = z.object({
     message: z.string().min(1, 'Message is required'),

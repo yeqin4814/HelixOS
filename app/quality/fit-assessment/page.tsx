@@ -13,7 +13,7 @@ const ConfidenceScorecard = dynamic(() => import('@/components/features/agentic-
     loading: () => <div className="h-64 w-full bg-background/50 animate-pulse rounded-xl" />
 })
 
-import { AssessmentResult, toScore, toDatasetId } from "@/lib/agents/agentic-dqm/types";
+import { AssessmentResult, toScore, toDatasetId } from "@/packages/core/agents/src/agentic-dqm/types";
 import { calculateFitScore, type RiskLevel } from "@/lib/domain/quality/fit-score-service";
 import { Button } from "@/components/atomic/button";
 import { Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle, ShieldAlert, LayoutDashboard, Target, Database } from "lucide-react";
@@ -22,7 +22,7 @@ import Link from "next/link";
 import { useSentinel } from "@/hooks/use-sentinel";
 import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-asset-selector";
 import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecycle-stage-selector";
-import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 
 import { useFeedback } from "@/lib/hooks/use-feedback";
 import { InlineStatus } from "@/components/ui/inline-status";

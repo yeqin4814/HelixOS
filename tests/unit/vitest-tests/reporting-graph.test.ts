@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel - Move BEFORE importing reporting-graph to avoid initialization issues
-vi.mock('@/lib/agents/voltagent-config', async (importOriginal) => {
+vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) => {
     const actual = await importOriginal<any>();
     return {
         ...actual,
@@ -44,7 +44,7 @@ vi.mock('@/lib/agents/voltagent-config', async (importOriginal) => {
     };
 });
 
-import { ReportingStateAnnotation, runReportingGraph } from "@/lib/agents/reporting/reporting-graph";
+import { ReportingStateAnnotation, runReportingGraph } from "@/packages/core/agents/src/reporting/reporting-graph";
 
 
 vi.mock('../lib/agents/semantic/audit-service', () => ({

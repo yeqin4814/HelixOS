@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react"
 import { useJarvisAPI } from "./use-jarvis-api"
 import { useSpeechSynthesis } from "./use-speech-synthesis"
-import { detectIntent, getGreetingResponse } from "@/lib/agents/jarvis-intents"
+import { detectIntent, getGreetingResponse } from "@/packages/core/agents/src/jarvis-intents"
 import type { BriefingCard } from "./context-router"
 
 /**

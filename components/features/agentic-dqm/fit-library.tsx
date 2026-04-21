@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MOCK_USE_CASES } from "@/lib/marketplace/use-case-data";
-import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function FitLibrary() {

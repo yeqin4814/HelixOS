@@ -1,5 +1,5 @@
 import { db } from "@/lib/db"
-import { assessAccessRisk, AccessRequest } from "@/lib/agents/gatekeeper"
+import { assessAccessRisk, AccessRequest } from "@/packages/core/agents/src/gatekeeper"
 import { z } from "zod"
 import { requireRole, validateJson } from "@/lib/api/route-security"
 

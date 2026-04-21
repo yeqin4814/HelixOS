@@ -6,7 +6,7 @@ import {
     TaskQueueItem,
     GuardrailRule,
     PerformanceMetric
-} from "@/lib/agents/types"
+} from "@/packages/core/agents/src/types"
 
 // Re-using mock data for consistency (in a real app, this would be fetched)
 const MOCK_TASKS: TaskQueueItem[] = [

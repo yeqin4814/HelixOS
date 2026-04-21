@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { ReconciledLogicBundle } from "@/lib/evidence-center/logic-generator"
-import { CSRDraft } from "@/lib/agents/reporting-agent"
+import { CSRDraft } from "@/packages/core/agents/src/reporting-agent"
 
 export function useEvidenceAnalytics() {
     const [isExecuting, setIsExecuting] = useState(false)

@@ -2,7 +2,7 @@
 
 import Database from 'better-sqlite3'
 import { InternalDoc, DocumentCategory } from './types'
-import { logger } from '@/lib/agents/voltagent-config'
+import { logger } from '@/packages/core/agents/src/voltagent-config'
 
 /**
  * SQLite-based persistence layer for internal documentation.

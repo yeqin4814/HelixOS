@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { InsightResult, InsightMetric } from "@/lib/data/insights-results";
 import { localVectorStore } from "@/lib/vectors/memory-store";
 import { EmbeddingBroker } from "@/lib/vectors/embeddings";
-import { logger } from "@/lib/agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 
 export async function getInsightsResultsFromDB(): Promise<InsightResult[]> {

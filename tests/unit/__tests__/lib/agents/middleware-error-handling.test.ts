@@ -5,7 +5,7 @@ import {
     AgentMiddleware,
     AgentRunContext,
     MiddlewareError,
-} from '@/lib/agents/agent-middleware';
+} from '@/packages/core/agents/src/agent-middleware';
 
 function makeContext(): AgentRunContext {
     return createRunContext('test-agent', 'TestAgent', 'hello');

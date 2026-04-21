@@ -12,7 +12,7 @@ vi.mock('@/lib/db', () => ({
 }))
 
 // Mock the logger
-vi.mock('@/lib/agents/voltagent-config', () => ({
+vi.mock('@/packages/core/agents/src/voltagent-config', () => ({
   logger: {
     info: vi.fn(),
     error: vi.fn(),

@@ -3,7 +3,7 @@
 import { IResearchSource, ResearchSourceMetadata, SearchFilters } from '../types'
 import { FindingCard } from '@/types/research'
 import { internalDocRepository } from '@/lib/services/internal-docs/internal-doc-repository'
-import { logger } from '@/lib/agents/voltagent-config'
+import { logger } from '@/packages/core/agents/src/voltagent-config'
 
 /**
  * Internal documentation research source.

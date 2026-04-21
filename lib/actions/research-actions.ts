@@ -1,6 +1,6 @@
 "use server"
 
-import { simulateMolecule } from '@/lib/agents/tools/molecule-lab';
+import { simulateMolecule } from '@/packages/core/agents/src/tools/molecule-lab';
 
 export async function runMoleculeSimulation(smiles: string) {
     try {

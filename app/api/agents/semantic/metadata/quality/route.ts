@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchDataQualityRules, saveDataQualityRule } from '@/lib/agents/semantic/data';
+import { fetchDataQualityRules, saveDataQualityRule } from '@/packages/core/agents/src/semantic/data';
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 export async function GET(request: Request) {

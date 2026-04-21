@@ -15,7 +15,7 @@ import { AthenaConceptSelector } from "@/components/domain/agentic-dqm/athena-co
 import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
 import { LifecycleStageSelector } from "@/components/domain/agentic-dqm/lifecycle-stage-selector";
 
-import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card";
 

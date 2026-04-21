@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { SubAgent } from '@/lib/agents/types';
+import { SubAgent } from '@/packages/core/agents/src/types';
 import { AgentStatusCard } from './AgentStatusCard';
 
 /**

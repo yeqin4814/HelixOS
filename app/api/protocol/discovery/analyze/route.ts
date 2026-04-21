@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { logger, fastModel } from '@/lib/agents/voltagent-config';
+import { logger, fastModel } from '@/packages/core/agents/src/voltagent-config';
 import { generateText } from 'ai';
 
 export async function POST(req: NextRequest) {

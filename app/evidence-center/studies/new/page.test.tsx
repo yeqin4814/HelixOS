@@ -23,7 +23,7 @@ vi.mock("@/lib/evidence-center/workflow-studies", () => ({
     getSavedWorkflowStudyById: vi.fn(),
 }))
 
-vi.mock("@/lib/agents/lightning-telemetry", () => ({
+vi.mock("@/packages/core/agents/src/lightning-telemetry", () => ({
     generateTraceId: () => "trace-123",
 }))
 

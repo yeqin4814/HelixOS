@@ -7,7 +7,7 @@ import {
     TaskQueueItem,
     GuardrailRule,
     PerformanceMetric
-} from '@/lib/agents/types';
+} from '@/packages/core/agents/src/types';
 import { AgentStatusGrid } from './AgentStatusGrid';
 import { OrchestrationTimeline } from './OrchestrationTimeline';
 import { GuardrailsDashboard } from './GuardrailsDashboard';

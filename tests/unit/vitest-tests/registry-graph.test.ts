@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { RegistryGraphState, runRegistryGraph } from "@/lib/agents/registry/registry-graph";
+import { RegistryGraphState, runRegistryGraph } from "@/packages/core/agents/src/registry/registry-graph";
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel

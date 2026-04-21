@@ -4,8 +4,8 @@ import {
   AgentErrorEmitter,
   classifyAgentError,
   agentErrorEmitter,
-} from '@/lib/agents/observability/agent-error-emitter';
-import type { AgentRunResult } from '@/lib/agents/agent-middleware';
+} from '@/packages/core/agents/src/observability/agent-error-emitter';
+import type { AgentRunResult } from '@/packages/core/agents/src/agent-middleware';
 
 // =============================================================================
 // classifyAgentError

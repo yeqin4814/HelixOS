@@ -2,7 +2,7 @@
 
 import { createProtocol } from "../protocol";
 import { createEvidenceStudy } from "../evidence-actions";
-import { logger } from "@/lib/agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { revalidatePath } from "next/cache";
 import { CochraneResult, ResearchIngestionSegment } from "@/types/research";
 import { generateMarkdownSummary, generatePlaintextSummary } from "@/lib/services/export-service";

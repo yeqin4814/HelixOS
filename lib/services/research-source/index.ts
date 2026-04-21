@@ -10,7 +10,7 @@ export { type TrustLevel } from './types'
 // export { ResearchSourceRegistry, researchSourceRegistry } from './source-registry'
 
 // Import logger
-import { logger } from '@/lib/agents/voltagent-config'
+import { logger } from '@/packages/core/agents/src/voltagent-config'
 
 /**
  * Initialize all research sources and register them with the global registry.

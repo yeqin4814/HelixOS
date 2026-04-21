@@ -1,7 +1,7 @@
 'use server';
 
 import { SynthesisSummary } from '@/types/research';
-import { logger } from '@/lib/agents/voltagent-config';
+import { logger } from '@/packages/core/agents/src/voltagent-config';
 import { calculateFindingConfidence, detectSupersession } from "./research-scoring";
 
 // In-memory storage for syntheses (in production, this would use a database)

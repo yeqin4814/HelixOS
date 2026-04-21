@@ -31,7 +31,7 @@ const AGENT_ICON: Record<string, React.ElementType> = {
     semantic: Layers,
 }
 
-import { type JarvisCard } from "@/lib/agents/jarvis-schema"
+import { type JarvisCard } from "@/packages/core/agents/src/jarvis-schema"
 
 const COLOR_MAP: Record<string, { bg: string; border: string; text: string; darkText: string }> = {
     red: { bg: "bg-red-500/10", border: "border-red-500/20", text: "text-red-600", darkText: "dark:text-red-400" },

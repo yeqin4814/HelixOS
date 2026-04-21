@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { GuardrailRule } from '@/lib/agents/types';
+import { GuardrailRule } from '@/packages/core/agents/src/types';
 import { Shield, ShieldAlert, ShieldCheck, AlertTriangle, ToggleLeft, ToggleRight } from 'lucide-react';
 
 /**

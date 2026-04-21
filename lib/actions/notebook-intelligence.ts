@@ -1,6 +1,6 @@
 "use server"
 
-import { defaultModel, reasoningModel, instrumentedGenerateText } from '@/lib/agents/voltagent-config'
+import { defaultModel, reasoningModel, instrumentedGenerateText } from '@/packages/core/agents/src/voltagent-config'
 import { z } from 'zod'
 
 const DiscoveryCardSchema = z.object({

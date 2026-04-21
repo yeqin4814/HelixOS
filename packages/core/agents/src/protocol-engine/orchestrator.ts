@@ -1,4 +1,4 @@
-import { logger } from "@/lib/agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { StateGraph, END } from "@langchain/langgraph";
 import { 
   evidenceLibrarian, 
@@ -6,7 +6,7 @@ import {
   integrityAuditor,
   tteFrameworkTool,
   regulatoryReportingAgent
-} from "@/lib/agents/evidence-agents";
+} from "@/packages/core/agents/src/evidence-agents";
 
 import { 
   ProtocolAnnotation, 

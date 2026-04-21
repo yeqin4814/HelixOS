@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { generateText } from "ai";
-import { reasoningModel, logger } from "@/lib/agents/voltagent-config";
+import { reasoningModel, logger } from "@/packages/core/agents/src/voltagent-config";
 import { requireRole } from "@/lib/api/route-security";
 
 export async function POST(req: Request) {

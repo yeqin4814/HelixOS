@@ -6,7 +6,7 @@ import {
     TaskQueueItem,
     GuardrailRule,
     PerformanceMetric
-} from "@/lib/agents/types"
+} from "@/packages/core/agents/src/types"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 

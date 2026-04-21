@@ -3,7 +3,7 @@
 
 import { FindingCard, WikiSection } from "@/types/research"
 import { generateText } from "ai"
-import { fastModel, powerfulModel } from "@/lib/agents/voltagent-config"
+import { fastModel, powerfulModel } from "@/packages/core/agents/src/voltagent-config"
 
 export type AgentModuleId = 'Pathway_Architect' | 'Trial_Forecaster' | 'Trend_Scouter' | 'Gap_Explorer'
 

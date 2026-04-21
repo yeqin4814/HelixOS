@@ -1,6 +1,6 @@
 "use server"
 
-import { searchPlatformOrchestrator } from "@/lib/agents/search/search-orchestrator";
+import { searchPlatformOrchestrator } from "@/packages/core/agents/src/search/search-orchestrator";
 
 /**
  * Server Action for Global Search

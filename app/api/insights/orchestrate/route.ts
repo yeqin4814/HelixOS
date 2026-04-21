@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { InsightsOrchestrator } from "@/lib/agents/insights/insights-orchestrator";
+import { InsightsOrchestrator } from "@/packages/core/agents/src/insights/insights-orchestrator";
 import { requireRole } from "@/lib/api/route-security";
 
 export async function POST(req: Request) {

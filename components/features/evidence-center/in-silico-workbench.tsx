@@ -16,7 +16,7 @@ interface InSilicoWorkbenchProps {
     className?: string
 }
 
-import { emitLightningReward } from "@/lib/agents/lightning-telemetry";
+import { emitLightningReward } from "@/packages/core/agents/src/lightning-telemetry";
 
 export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenchProps) {
     const [isSimulating, setIsSimulating] = React.useState(false)

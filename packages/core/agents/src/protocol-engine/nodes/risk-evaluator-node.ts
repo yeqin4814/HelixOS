@@ -1,6 +1,6 @@
 import { ProtocolNodeResponse, ProtocolState } from "../types";
-import { logger } from "@/lib/agents/voltagent-config";
-import { regulatoryReportingAgent } from "@/lib/agents/evidence-agents";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
+import { regulatoryReportingAgent } from "@/packages/core/agents/src/evidence-agents";
 
 /**
  * Risk Evaluator Node: Determines the depth of IRB review required.

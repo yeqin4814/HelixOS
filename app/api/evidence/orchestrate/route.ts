@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { evidencePlatformOrchestrator } from "@/lib/agents/evidence-orchestrator";
+import { evidencePlatformOrchestrator } from "@/packages/core/agents/src/evidence-orchestrator";
 import { requireRole } from "@/lib/api/route-security";
 
 export async function POST(req: Request) {

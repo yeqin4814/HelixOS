@@ -1,4 +1,4 @@
-import { logger } from "@/lib/agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 import type { ProtocolState, ProtocolNodeResponse, ProtocolTool } from "../types";
 
 /**

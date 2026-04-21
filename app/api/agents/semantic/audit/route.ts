@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchAuditLogs, logEASLAction } from '@/lib/agents/semantic/data';
+import { fetchAuditLogs, logEASLAction } from '@/packages/core/agents/src/semantic/data';
 import { OperationalAuditLog } from '@/lib/domain/semantic-types';
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 

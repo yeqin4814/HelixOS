@@ -5,7 +5,7 @@
 
 import { omopAdapter } from "@/lib/adapters/omopConverter";
 import { db } from "@/lib/db";
-import { logger } from "@/lib/agents/voltagent-config";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 async function testLineage() {
     console.log("--- Starting OMOP Lineage Explorer Test ---");

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { SemanticOrchestrator } from "@/lib/agents/semantic/semantic-orchestrator";
-import { semanticSubAgents } from "@/lib/agents/semantic/sub-agents";
+import { SemanticOrchestrator } from "@/packages/core/agents/src/semantic/semantic-orchestrator";
+import { semanticSubAgents } from "@/packages/core/agents/src/semantic/sub-agents";
 
 // Partial mock for 'ai' package
 vi.mock('ai', async (importOriginal) => {

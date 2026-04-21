@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { getModel, fastModel, reasoningModel, defaultModel } from "@/lib/agents/voltagent-config";
+import { getModel, fastModel, reasoningModel, defaultModel } from "@/packages/core/agents/src/voltagent-config";
 import { fetchAIModels } from "@/lib/services/marketplace/model-service";
 
 // Mock the environment

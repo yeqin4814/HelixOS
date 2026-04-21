@@ -6,9 +6,8 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadata } from '@/lib/agents/platform-agents';
-import { evidenceAgents } from '@/lib/agents/evidence-agents';
-import { SubAgent } from '@/lib/agents/types';
+import { platformAgents, PlatformAgentId, getAgentMetadata as getPlatformMetadata, evidenceAgents, type SubAgent } from '@/packages/core/agents/src';
+
 import { Agent } from '@voltagent/core';
 import { z } from "zod";
 import { requireAuthenticated, validateJson } from "@/lib/api/route-security";

@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card";
 import { Badge } from "@/components/atomic/badge";
 import { cn } from "@/lib/utils";
-import { Score } from "@/lib/agents/agentic-dqm/types";
+import { Score } from "@/packages/core/agents/src/agentic-dqm/types";
 import { motion } from "framer-motion";
 
 interface ScoreCircleProps {

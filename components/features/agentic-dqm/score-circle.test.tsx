@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { ScoreCircle } from './score-circle';
-import { toScore } from '@/lib/agents/agentic-dqm/types';
+import { toScore } from '@/packages/core/agents/src/agentic-dqm/types';
 
 describe('ScoreCircle', () => {
     it('renders the target score', () => {

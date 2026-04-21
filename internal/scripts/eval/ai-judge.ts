@@ -1,5 +1,5 @@
 import { generateText } from "ai";
-import { reasoningModel } from "@/lib/agents/voltagent-config";
+import { reasoningModel } from "@/packages/core/agents/src/voltagent-config";
 
 /**
  * AI judge for evaluating LLM outputs.

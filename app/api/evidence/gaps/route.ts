@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { gapAnalysisTool } from "@/lib/agents/evidence-agents";
+import { gapAnalysisTool } from "@/packages/core/agents/src/evidence-agents";
 import { requireRole } from "@/lib/api/route-security";
 
 export async function POST(req: Request) {

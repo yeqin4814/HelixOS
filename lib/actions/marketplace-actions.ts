@@ -1,6 +1,6 @@
 "use server"
 
-import { marketplacePlatformOrchestrator } from "@/lib/agents/marketplace/marketplace-orchestrator";
+import { marketplacePlatformOrchestrator } from "@/packages/core/agents/src/marketplace/marketplace-orchestrator";
 
 /**
  * Server Action for Marketplace Concierge (Graph-based)

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/table";
 import { useFhirConversion } from "@/app/omop-conversion/hooks/use-fhir-conversion";
 import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
-import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
+import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
 
 
 

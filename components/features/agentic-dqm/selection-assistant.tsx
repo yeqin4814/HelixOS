@@ -8,8 +8,8 @@ import { Input } from "@/components/atomic/input";
 import { Button } from "@/components/atomic/button";
 import { Send, Bot, Cpu, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { runAgenticDQMAction as runAgenticDQM } from "@/lib/agents/agentic-dqm/actions";
-import { AssessmentResult, toScore, toDatasetId, AgenticDQMResponse } from "@/lib/agents/agentic-dqm/types";
+import { runAgenticDQMAction as runAgenticDQM } from "@/packages/core/agents/src/agentic-dqm/actions";
+import { AssessmentResult, toScore, toDatasetId, AgenticDQMResponse } from "@/packages/core/agents/src/agentic-dqm/types";
 
 interface Message {
     role: 'user' | 'assistant';

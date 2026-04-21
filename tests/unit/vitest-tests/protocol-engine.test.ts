@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { ProtocolOrchestrator } from '@/lib/agents/protocol-engine/orchestrator';
+import { ProtocolOrchestrator } from '@/packages/core/agents/src/protocol-engine/orchestrator';
 import dotenv from 'dotenv';
 import path from 'path';
 
@@ -8,7 +8,7 @@ dotenv.config({ path: path.resolve(__dirname, '../.env.local') });
 
 import { vi } from 'vitest';
 
-vi.mock('@/lib/agents/voltagent-config', () => {
+vi.mock('@/packages/core/agents/src/voltagent-config', () => {
   return {
     getLangChainModel: vi.fn(),
     defaultModel: {},
@@ -23,7 +23,7 @@ vi.mock('@/lib/agents/voltagent-config', () => {
   };
 });
 
-vi.mock('@/lib/agents/evidence-agents', () => {
+vi.mock('@/packages/core/agents/src/evidence-agents', () => {
   return {
     evidenceLibrarian: {
       generateText: vi.fn().mockResolvedValue({ 

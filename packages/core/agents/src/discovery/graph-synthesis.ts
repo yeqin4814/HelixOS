@@ -3,7 +3,7 @@
 import { FindingCard } from "@/types/research"
 import { KnowledgeRelationship, ResearchGraph } from "@/types/research-kg"
 import { generateText } from "ai"
-import { fastModel } from "@/lib/agents/voltagent-config"
+import { fastModel } from "@/packages/core/agents/src/voltagent-config"
 
 export interface GapInsight {
   type: 'contradiction' | 'missing_link' | 'critique_cluster' | 'opportunity'

@@ -1,5 +1,5 @@
 import { evaluateAccessRequestAction } from "@/lib/actions/access-actions";
-import { AccessRequest } from "@/lib/agents/access-agent";
+import { AccessRequest } from "@/packages/core/agents/src/access-agent";
 
 async function run() {
     const req: AccessRequest = {

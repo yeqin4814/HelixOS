@@ -13,7 +13,7 @@ vi.mock("framer-motion", () => ({
 
 const emitLightningReward = vi.fn()
 
-vi.mock("@/lib/agents/lightning-telemetry", () => ({
+vi.mock("@/packages/core/agents/src/lightning-telemetry", () => ({
     emitLightningReward: (...args: unknown[]) => emitLightningReward(...args),
 }))
 

@@ -22,7 +22,7 @@ vi.mock("@/lib/actions/evidence-actions", () => ({
     triggerEvidenceAgentAction: (...args: unknown[]) => triggerEvidenceAgentAction(...args),
 }))
 
-vi.mock("@/lib/agents/lightning-telemetry", () => ({
+vi.mock("@/packages/core/agents/src/lightning-telemetry", () => ({
     generateTraceId: () => "trace-123",
     emitLightningReward: (...args: unknown[]) => emitLightningReward(...args),
 }))

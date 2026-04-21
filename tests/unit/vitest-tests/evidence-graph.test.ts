@@ -21,7 +21,7 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
     };
 });
 
-import { EvidenceGraphState, runEvidenceGraph } from "@/lib/agents/evidence/evidence-graph";
+import { EvidenceGraphState, runEvidenceGraph } from "@/packages/core/agents/src/evidence/evidence-graph";
 
 
 vi.mock('../lib/agents/semantic/audit-service', () => ({

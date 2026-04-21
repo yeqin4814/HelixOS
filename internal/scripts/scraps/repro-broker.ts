@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config({ path: '.env.local' });
-import {  runAgenticDQM  } from "@/lib/agents/agentic-dqm/agentic-dqm-agent";
+import {  runAgenticDQM  } from "@/packages/core/agents/src/agentic-dqm/agentic-dqm-agent";
 
 async function test() {
     console.log("Testing AgenticDQM (Broker -> Auditor Loop)...");

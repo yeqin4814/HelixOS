@@ -3,7 +3,7 @@ import {
   sanitizePromptInput,
   detectInjection,
   INJECTION_PATTERNS,
-} from '@/lib/agents/security/prompt-sanitizer'
+} from '@/packages/core/agents/src/security/prompt-sanitizer'
 
 describe('prompt-sanitizer', () => {
   describe('sanitizePromptInput', () => {

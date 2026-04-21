@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchGlossaryTerms, saveGlossaryTerm } from '@/lib/agents/semantic/data';
+import { fetchGlossaryTerms, saveGlossaryTerm } from '@/packages/core/agents/src/semantic/data';
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 export async function GET(request: Request) {

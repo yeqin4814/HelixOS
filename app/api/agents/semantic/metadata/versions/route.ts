@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchMetadataVersions } from '@/lib/agents/semantic/data';
+import { fetchMetadataVersions } from '@/packages/core/agents/src/semantic/data';
 import { requireAuthenticated } from '@/lib/api/route-security';
 
 export async function GET(request: Request) {

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchSemanticModels, saveSemanticModel } from '@/lib/agents/semantic/data';
+import { fetchSemanticModels, saveSemanticModel } from '@/packages/core/agents/src/semantic/data';
 import { SemanticModel } from '@/lib/domain/semantic-types';
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 

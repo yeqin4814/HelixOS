@@ -17,7 +17,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "@/components/atomic/popover"
-import { DQMAssessmentAsset } from "@/lib/agents/agentic-dqm/types"
+import { DQMAssessmentAsset } from "@/packages/core/agents/src/agentic-dqm/types"
 
 interface DatasetAssetSelectorProps {
     onSelectDataset: (datasetId: string) => void

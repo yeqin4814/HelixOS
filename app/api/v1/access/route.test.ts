@@ -15,7 +15,7 @@ vi.mock("@/lib/api/route-security", async () => {
     };
 });
 
-vi.mock("@/lib/agents/gatekeeper", () => ({
+vi.mock("@/packages/core/agents/src/gatekeeper", () => ({
     assessAccessRisk: assessAccessRiskMock,
 }));
 

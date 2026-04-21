@@ -11,7 +11,7 @@ import { ModelMessage as CoreMessage } from "ai"
 import { Card } from "@/components/atomic/card"
 import { Badge } from "@/components/atomic/badge"
 import { ReasoningTrace } from "../semantic/ReasoningTrace"
-import type { QualityKPIs, ProcessGap } from "@/lib/agents/quality-agent"
+import type { QualityKPIs, ProcessGap } from "@/packages/core/agents/src/quality-agent"
 import { cn } from "@/lib/utils"
 
 // --- Typed chat message (eliminates `as any` casts) ---

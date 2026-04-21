@@ -1,0 +1,1 @@
+{"version":3,"file":"session-lock-context.d.ts","sourceRoot":"","sources":["session-lock-context.tsx"],"names":[],"mappings":"AAEA,OAAO,EAAkD,SAAS,EAAE,MAAM,OAAO,CAAA;AAIjF,UAAU,sBAAsB;IAC5B,QAAQ,EAAE,OAAO,CAAA;IACjB,MAAM,EAAE,MAAM,IAAI,CAAA;CACrB;AAID,wBAAgB,mBAAmB,CAAC,EAAE,QAAQ,EAAE,EAAE;IAAE,QAAQ,EAAE,SAAS,CAAA;CAAE,kDAiCxE;AAED,wBAAgB,cAAc,2BAM7B"}

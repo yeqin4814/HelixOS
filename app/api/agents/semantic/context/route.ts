@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchContextNodes, saveContextNode } from '@/lib/agents/semantic/data';
+import { fetchContextNodes, saveContextNode } from '@/packages/core/agents/src/semantic/data';
 import { ContextNode } from '@/lib/domain/semantic-types';
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
