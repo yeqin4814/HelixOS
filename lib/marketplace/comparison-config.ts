@@ -1,5 +1,5 @@
 import { TrendingUp, Database, Users } from "lucide-react"
-import { ComparisonCategory } from "@/components/domain/marketplace/comparison-grid"
+import { ComparisonCategory } from "@/components/features/marketplace/comparison-grid"
 
 export const MARKETPLACE_COMPARISON_CONFIG: ComparisonCategory[] = [
     {

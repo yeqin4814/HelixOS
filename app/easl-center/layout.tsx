@@ -1,7 +1,7 @@
 "use client"
 
-import { PersonaGuard } from "@/components/shell/persona-guard"
-import { PageHeader } from "@/components/ui/page-header"
+import { PersonaGuard } from "@/components/layout/persona-guard"
+import { PageHeader } from "@/components/atomic/page-header"
 import { Layers } from "lucide-react"
 
 export default function EASLCenterLayout({

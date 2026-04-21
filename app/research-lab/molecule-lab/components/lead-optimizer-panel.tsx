@@ -2,9 +2,9 @@
 
 import React from "react"
 import { Sparkles } from "lucide-react"
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
+import { Card } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
+import { Progress } from "@/components/atomic/progress"
 import { cn } from "@/lib/utils"
 
 interface LeadOptimizerPanelProps {

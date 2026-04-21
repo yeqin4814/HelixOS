@@ -1,35 +1,35 @@
 "use client"
 
 import React from "react"
-import { ModelCard, AIModel } from "@/components/domain/model-card"
-import { FacetedFilter } from "@/components/domain/faceted-filter"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+import { ModelCard, AIModel } from "@/components/features/model-card"
+import { FacetedFilter } from "@/components/features/faceted-filter"
+import { Input } from "@/components/atomic/input"
+import { Button } from "@/components/atomic/button"
 import { Search, Plus, Filter, Activity, Loader2, ShieldCheck, ShieldAlert, Sparkles, LayoutDashboard, BrainCircuit } from "lucide-react"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { verifyModelComplianceAction, generateTrustReportAction, ComplianceAuditResult } from "@/lib/actions/model-actions"
-import { ComplianceReport } from "@/components/domain/compliance-report"
-import { TrustedAIDashboard as ManagementDashboard } from "@/components/domain/trusted-ai-dashboard"
+import { ComplianceReport } from "@/components/features/compliance-report"
+import { TrustedAIDashboard as ManagementDashboard } from "@/components/features/trusted-ai-dashboard"
 import { useAuth } from "@/components/auth-context"
 import { useUnifiedAIModels } from "@/hooks/use-unified-ai-models"
-import { useToast } from "@/components/ui/toast"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ModelConcierge } from "@/components/domain/ai/model-concierge"
-import { ModelDetailView } from "@/components/domain/ai/model-detail-view"
-import { ModelDetailBenchmarks } from "@/components/domain/ai/detail-view/detail-benchmarks"
-import { Progress } from "@/components/ui/progress"
+import { useToast } from "@/components/atomic/toast"
+import { Skeleton } from "@/components/atomic/skeleton"
+import { ModelConcierge } from "@/components/features/ai/model-concierge"
+import { ModelDetailView } from "@/components/features/ai/model-detail-view"
+import { ModelDetailBenchmarks } from "@/components/features/ai/detail-view/detail-benchmarks"
+import { Progress } from "@/components/atomic/progress"
 import {
     Dialog,
     DialogContent,
     DialogHeader,
     DialogTitle,
     DialogDescription,
-} from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
+} from "@/components/atomic/dialog"
+import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
 
 
-import { ObjectiveSelector } from "@/components/domain/ai/objective-selector"
+import { ObjectiveSelector } from "@/components/features/ai/objective-selector"
 
 export default function AIRegistryPage() {
     const { isAdmin } = useAuth()

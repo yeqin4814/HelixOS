@@ -24,11 +24,11 @@ import {
   DialogTrigger,
   DialogDescription,
   DialogFooter
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
-import { useToast } from "@/components/ui/toast"
+} from "@/components/atomic/dialog"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
+import { useToast } from "@/components/atomic/toast"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 

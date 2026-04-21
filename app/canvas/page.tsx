@@ -1,4 +1,4 @@
-import { ResearchCanvas } from "@/components/domain/collaboration/research-canvas"
+import { ResearchCanvas } from "@/components/features/collaboration/research-canvas"
 
 export default function CanvasPage() {
     return (

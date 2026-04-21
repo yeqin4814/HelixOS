@@ -1,6 +1,6 @@
 "use client"
 
-import { IntelligenceStream } from "@/components/domain/governance/intelligence-stream"
+import { IntelligenceStream } from "@/components/features/governance/intelligence-stream"
 import { ShieldCheck, Lock, Activity, Search, Sun, Moon, Sparkles, AlertCircle, Database } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"

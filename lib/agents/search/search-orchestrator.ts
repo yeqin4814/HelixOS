@@ -1,9 +1,26 @@
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { searchWorkflow } from '../mastra-pilot/orchestration/search-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { searchGraph, type SearchState } from './search-graph';
 
-class SearchOrchestrator extends MastraOrchestrator {
+class SearchOrchestrator extends GraphOrchestrator<SearchState, any> {
+    protected readonly agentId = 'search-agent';
+    public readonly agentName = 'Search Agent';
+
     constructor() {
-        super(searchWorkflow, 'search-agent', 'Search Agent');
+        super(searchGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): SearchState {
+        return {
+            query: ctx.request,
+            intent: 'unknown',
+            results: null,
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: SearchState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -11,7 +28,11 @@ class SearchOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Enables asset discovery, semantic search, and cross-catalog federation';
-    public readonly version = '1.2.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new SearchOrchestrator();

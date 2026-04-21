@@ -1,7 +1,7 @@
 "use client"
 
-import { ResearchNotebookView } from "@/components/domain/evidence-center/notebook"
-import { PageHeader } from "@/components/ui/page-header"
+import { ResearchNotebookView } from "@/components/features/evidence-center/notebook"
+import { PageHeader } from "@/components/atomic/page-header"
 import { BookOpen } from "lucide-react"
 
 export default function ResearchNotebookPage() {

@@ -1,13 +1,13 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import { Skeleton } from "@/components/ui/skeleton"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
+import { Separator } from "@/components/atomic/separator"
+import { Skeleton } from "@/components/atomic/skeleton"
 import { ArrowLeft, Share2, Printer, ShieldCheck, ExternalLink, AlertCircle } from "lucide-react"
 import Link from "next/link"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { fetchAssetDetails } from "@/lib/services/marketplace-om"
 import { AssetDetails } from "@/lib/domain/asset-types"
 

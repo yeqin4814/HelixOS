@@ -1,14 +1,14 @@
 "use client"
 
 import React from "react"
-import { KPICard } from "@/components/domain/kpi-card"
-import { RiskHeatmap } from "@/components/domain/risk-heatmap"
+import { KPICard } from "@/components/features/kpi-card"
+import { RiskHeatmap } from "@/components/features/risk-heatmap"
 import { AlertTriangle, CheckCircle2, DollarSign } from "lucide-react"
-import { PolicyScoreCard } from "@/components/domain/command-center/policy-score-card"
-import { BusinessValueCard } from "@/components/domain/command-center/business-value-card"
-import { AnimatedSection } from "@/components/ui/animated-section"
-import { UrgentActionsList } from "@/components/domain/command-center/urgent-actions-list"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { PolicyScoreCard } from "@/components/features/command-center/policy-score-card"
+import { BusinessValueCard } from "@/components/features/command-center/business-value-card"
+import { AnimatedSection } from "@/components/atomic/animated-section"
+import { UrgentActionsList } from "@/components/features/command-center/urgent-actions-list"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 
 export default function CommandCenterPage() {
     return (

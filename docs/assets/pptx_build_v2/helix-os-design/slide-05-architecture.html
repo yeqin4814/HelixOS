@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+  width: 720pt; height: 405pt;
+  background-image: url('bg-arch.png');
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.accent {
+  width: 100%; height: 3pt;
+  background: #3b82f6;
+}
+h1 {
+  font-size: 20pt; font-weight: 700;
+  color: #f8fafc; margin: 18pt 0 12pt 36pt;
+}
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+  margin: 0 36pt;
+}
+.layer {
+  display: flex;
+  border-radius: 4pt;
+  overflow: hidden;
+}
+.layer-label {
+  width: 140pt;
+  background: rgba(59, 130, 246, 0.2);
+  border-right: 3pt solid #3b82f6;
+  padding: 10pt 12pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.layer-label h3 {
+  font-size: 10pt; font-weight: 700;
+  color: #93c5fd; margin: 0 0 2pt 0;
+}
+.layer-label p {
+  font-size: 7pt; color: #64748b; margin: 0;
+}
+.layer-content {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.7);
+  padding: 10pt 14pt;
+}
+.layer-content p {
+  font-size: 9pt; color: #cbd5e1;
+  margin: 0; line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="accent"></div>
+<h1>Four-Layer Architecture</h1>
+<div class="layers">
+  <div class="layer">
+    <div class="layer-label">
+      <h3>Layer 1: Interface</h3>
+      <p>Single Pane of Glass</p>
+    </div>
+    <div class="layer-content">
+      <p><span style="color: #93c5fd; font-weight: bold;">Persona-driven dashboards</span> providing a unified experience. <span style="color: #93c5fd;">Ops Mode</span> (high-contrast CDO Command Center), <span style="color: #93c5fd;">Discovery Mode</span> (Data Marketplace), and <span style="color: #93c5fd;">Insights Mode</span> (Decision Board for analysts).</p>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="layer-label">
+      <h3>Layer 2: Agentic Brain</h3>
+      <p>Multi-Agent Intelligence</p>
+    </div>
+    <div class="layer-content">
+      <p><span style="color: #93c5fd; font-weight: bold;">Hierarchical multi-agent ecosystem</span> powered by VoltAgent + Mastra. Dual-engine: VoltAgent for real-time orchestration (&lt;50ms heuristic bypass), Mastra for deep background analysis (parallel ROI + compliance simulations).</p>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="layer-label">
+      <h3>Layer 3: Middleware</h3>
+      <p>Semantic Context</p>
+    </div>
+    <div class="layer-content">
+      <p><span style="color: #93c5fd; font-weight: bold;">Enterprise Agentic Semantic Layer (EASL)</span> with Policy-as-Code, business metadata mapping, and use-case registry. Decomposed into bounded contexts: Clinical, Commercial, AI, and Governance ontologies.</p>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="layer-label">
+      <h3>Layer 4: Utility</h3>
+      <p>Integration Grip</p>
+    </div>
+    <div class="layer-content">
+      <p><span style="color: #93c5fd; font-weight: bold;">Bi-directional connectors</span> via Helix Connector SDK. Snowflake, Databricks, BigQuery (SQL Adapters), Alation/Collibra (catalog sync), ServiceNow/Veeva (GRC), Okta/Azure AD (IAM), and LLM providers (Gemini, OpenAI, Anthropic).</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

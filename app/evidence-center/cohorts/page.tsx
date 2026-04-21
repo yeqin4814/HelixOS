@@ -15,9 +15,9 @@ import {
     Star,
     Filter
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { useActivityStore } from "@/lib/stores/activity-store"
 
 interface Cohort {

@@ -1,0 +1,85 @@
+"use client"
+
+import React from "react"
+import { cn } from "@/lib/utils"
+import { MOCK_HEATMAP_DATA } from "@/lib/data/quality-data"
+import { motion } from "framer-motion"
+import { Info } from "lucide-react"
+
+export function TrustIndexHeatmap() {
+    const domains = Array.from(new Set(MOCK_HEATMAP_DATA.map(d => d.domain)))
+    const assetClasses = Array.from(new Set(MOCK_HEATMAP_DATA.map(d => d.class)))
+
+    const getScoreColor = (score: number) => {
+        if (score >= 95) return "bg-success/10 text-emerald-600 dark:text-emerald-400 border-success/20"
+        if (score >= 90) return "bg-emerald-400/10 text-emerald-600 dark:text-emerald-300 border-emerald-400/20"
+        if (score >= 85) return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+        return "bg-warning/10 text-amber-600 dark:text-amber-400 border-warning/20"
+    }
+
+    return (
+        <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl p-6 shadow-sm h-full flex flex-col">
+            <div className="mb-6 flex items-center justify-between">
+                <div>
+                    <h3 className="font-heading font-bold text-foreground">Trust Index Heatmap</h3>
+                    <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-widest mt-0.5">Global Reliability Density</p>
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted text-muted-foreground text-[10px] font-bold border border-border/50">
+                    <Info className="h-3 w-3" />
+                    Last Real-time Sync 2m ago
+                </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-4 flex-1">
+                {/* Class Headers */}
+                <div className="col-span-1" />
+                {assetClasses.slice(0, 3).map(assetClass => (
+                    <div key={assetClass} className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 pb-2 border-b border-border">
+                        {assetClass}
+                    </div>
+                ))}
+
+                {/* Rows */}
+                {domains.map(domain => (
+                    <React.Fragment key={domain}>
+                        <div className="flex items-center text-xs font-bold text-muted-foreground">{domain}</div>
+                        {assetClasses.slice(0, 3).map(assetClass => {
+                            const data = MOCK_HEATMAP_DATA.find(d => d.domain === domain && d.class === assetClass)
+                            return (
+                                <motion.div
+                                    key={`${domain}-${assetClass}`}
+                                    initial={{ scale: 0.9, opacity: 0 }}
+                                    animate={{ scale: 1, opacity: 1 }}
+                                    whileHover={{ scale: 1.05, translateY: -2 }}
+                                    className={cn(
+                                        "flex flex-col items-center justify-center p-3 rounded-xl border transition-all cursor-pointer shadow-sm",
+                                        getScoreColor(data?.score || 0)
+                                    )}
+                                >
+                                    <span className="text-sm font-black font-mono">{data?.score}%</span>
+                                </motion.div>
+                            )
+                        })}
+                    </React.Fragment>
+                ))}
+            </div>
+
+            <div className="mt-8 pt-4 border-t border-border flex items-center justify-between">
+                <div className="flex gap-4">
+                    <div className="flex items-center gap-1.5">
+                        <div className="h-2 w-2 rounded-full bg-success" />
+                        <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tight">Optimal (90+)</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                        <div className="h-2 w-2 rounded-full bg-blue-500" />
+                        <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tight">Stable (85+)</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                        <div className="h-2 w-2 rounded-full bg-warning" />
+                        <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-tight">Warning (&lt;85)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}

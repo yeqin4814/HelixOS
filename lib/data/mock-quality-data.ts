@@ -112,3 +112,91 @@ export const MOCK_RULES: QualityRule[] = [
         threshold: 100
     }
 ]
+
+export interface Remediation {
+    id: string
+    assetName: string
+    type: string
+    severity: "Critical" | "High" | "Medium"
+    suggestedFix: string
+    timestamp: string
+}
+
+export const MOCK_REMEDIATIONS: Remediation[] = [
+    {
+        id: "REM-001",
+        assetName: "fact_patient_visits",
+        type: "Schema Alignment",
+        severity: "Critical",
+        suggestedFix: "Auto-cast patient_id to string and re-run ingestion.",
+        timestamp: "5m ago"
+    },
+    {
+        id: "REM-002",
+        assetName: "dim_drug_catalog",
+        type: "PII Leakage",
+        severity: "High",
+        suggestedFix: "Mask column 'physician_note' and rotate encryption keys.",
+        timestamp: "18m ago"
+    },
+    {
+        id: "REM-003",
+        assetName: "agg_region_revenue",
+        type: "Drift Correlation",
+        severity: "Medium",
+        suggestedFix: "Align fiscal calendar mapping with global master data.",
+        timestamp: "1h ago"
+    }
+]
+
+export interface CertifiedAsset {
+    id: string
+    name: string
+    domain: string
+    score: number
+    status: 'Certified' | 'Degraded' | 'Pending'
+    lastValidated: string
+}
+
+export const MOCK_CERTIFIED_ASSETS: CertifiedAsset[] = [
+    {
+        id: "ASSET-01",
+        name: "Oncology Master Lab Feed",
+        domain: "R&D",
+        score: 98,
+        status: "Certified",
+        lastValidated: "18m ago"
+    },
+    {
+        id: "ASSET-02",
+        name: "Claims Global Normalizer",
+        domain: "Commercial",
+        score: 84,
+        status: "Degraded",
+        lastValidated: "4h ago"
+    },
+    {
+        id: "ASSET-03",
+        name: "HCP Affiliation Graph",
+        domain: "Sales",
+        score: 100,
+        status: "Certified",
+        lastValidated: "2m ago"
+    }
+]
+
+export const MOCK_HEATMAP_DATA = [
+    { domain: "R&D", class: "Clinical", score: 98 },
+    { domain: "R&D", class: "Safety", score: 92 },
+    { domain: "R&D", class: "Real World", score: 87 },
+    { domain: "Commercial", class: "Clinical", score: 100 },
+    { domain: "Commercial", class: "Safety", score: 95 },
+    { domain: "Commercial", class: "Real World", score: 94 },
+    { domain: "Medical", class: "Clinical", score: 89 },
+    { domain: "Medical", class: "Safety", score: 82 },
+    { domain: "Medical", class: "Real World", score: 96 },
+    { domain: "Supply Chain", class: "Clinical", score: 94 },
+    { domain: "Supply Chain", class: "Safety", score: 91 },
+    { domain: "Supply Chain", class: "Real World", score: 99 }
+]
+

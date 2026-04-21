@@ -1,10 +1,27 @@
 import { calculatorAgent, forecasterAgent, alerterAgent } from './sub-agents';
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { kpiWorkflow } from '../mastra-pilot/orchestration/kpi-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { kpiGraph, type KPIState } from './kpi-graph';
 
-class KPIOrchestrator extends MastraOrchestrator {
+class KPIOrchestrator extends GraphOrchestrator<KPIState, any> {
+    protected readonly agentId = 'kpi-agent';
+    public readonly agentName = 'KPI Agent';
+
     constructor() {
-        super(kpiWorkflow, 'kpi-agent', 'KPI Agent');
+        super(kpiGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): KPIState {
+        return {
+            query: ctx.request,
+            intent: 'unknown',
+            results: null,
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: KPIState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -12,7 +29,11 @@ class KPIOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Tracks governance metrics, generates reports, and provides insights';
-    public readonly version = '2.0.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new KPIOrchestrator();

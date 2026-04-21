@@ -2,10 +2,10 @@
 
 import React from "react"
 import { FlaskConical, Search, Info } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/atomic/card"
+import { Input } from "@/components/atomic/input"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
 
 interface StructuralInputProps {

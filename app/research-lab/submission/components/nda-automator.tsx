@@ -15,9 +15,9 @@ import {
   Bot,
   Loader2
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
 import { cn } from "@/lib/utils"
 import { useProgram } from "@/context/program-context"
 

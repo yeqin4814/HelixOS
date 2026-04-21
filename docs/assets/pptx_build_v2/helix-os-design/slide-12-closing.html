@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+  width: 720pt; height: 405pt;
+  background-image: url('bg-closing.png');
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.top-accent {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 4pt;
+  background: #00d4ff;
+}
+h1 {
+  font-size: 32pt; font-weight: 700;
+  color: #ffffff; margin: 0 0 20pt 0;
+  text-align: center;
+}
+.stats {
+  display: flex;
+  gap: 30pt;
+  margin-bottom: 20pt;
+}
+.stat {
+  text-align: center;
+}
+.stat p.val {
+  font-size: 28pt; font-weight: 700;
+  color: #00d4ff; margin: 0;
+}
+.stat p.lbl {
+  font-size: 9pt; color: #94a3b8;
+  margin: 4pt 0 0 0;
+}
+.tech-row {
+  display: flex;
+  gap: 8pt;
+  margin-bottom: 20pt;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tech-pill {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1pt solid rgba(0, 212, 255, 0.2);
+  border-radius: 12pt;
+  padding: 5pt 12pt;
+}
+.tech-pill p {
+  font-size: 9pt; color: #94a3b8; margin: 0;
+}
+p.tagline {
+  font-size: 14pt; color: #94a3b8;
+  text-align: center; margin: 0;
+}
+</style>
+</head>
+<body>
+<div class="top-accent"></div>
+<h1>Helix <span style="color: #00d4ff;">OS</span></h1>
+<div class="stats">
+  <div class="stat">
+    <p class="val">50%</p>
+    <p class="lbl">Manual Tasks Offloaded</p>
+  </div>
+  <div class="stat">
+    <p class="val">100%</p>
+    <p class="lbl">Audit Coverage</p>
+  </div>
+  <div class="stat">
+    <p class="val">11</p>
+    <p class="lbl">Autonomous Agents</p>
+  </div>
+  <div class="stat">
+    <p class="val">100M+</p>
+    <p class="lbl">Patient Digital Twins</p>
+  </div>
+</div>
+<div class="tech-row">
+  <div class="tech-pill"><p>Next.js 14</p></div>
+  <div class="tech-pill"><p>VoltAgent</p></div>
+  <div class="tech-pill"><p>LangGraph.js</p></div>
+  <div class="tech-pill"><p>Mastra</p></div>
+  <div class="tech-pill"><p>NeMo-Claw</p></div>
+  <div class="tech-pill"><p>OMOP CDM</p></div>
+  <div class="tech-pill"><p>Tailwind v4</p></div>
+  <div class="tech-pill"><p>Vercel AI SDK</p></div>
+</div>
+<p class="tagline">The Operating System for <span style="color: #00d4ff; font-weight: bold;">Data-Driven Pharmaceutical Enterprises</span></p>
+</body>
+</html>

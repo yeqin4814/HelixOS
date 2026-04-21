@@ -3,9 +3,9 @@
 import { useState } from "react"
 import { createPortal } from "react-dom"
 import { X, Lock, ArrowRight, ShieldCheck } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Button } from "@/components/atomic/button"
+import { Input } from "@/components/atomic/input"
+import { Label } from "@/components/atomic/label"
 
 interface PasswordChallengeModalProps {
     isOpen: boolean

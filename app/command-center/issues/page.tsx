@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect } from "react"
 import Link from "next/link"
-import { KPICard } from "@/components/domain/kpi-card"
+import { KPICard } from "@/components/features/kpi-card"
 import { AlertCircle, AlertTriangle, MessageSquare, CornerUpRight, Bell } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
-import { Button } from "@/components/ui/button"
-import { useToast } from "@/components/ui/toast"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
+import { Button } from "@/components/atomic/button"
+import { useToast } from "@/components/atomic/toast"
 
 import { MOCK_INCIDENTS } from "@/lib/data/mock-incidents"
 import { Incident } from "@/lib/types/incident"

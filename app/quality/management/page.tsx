@@ -1,6 +1,6 @@
 "use client"
 
-import { Card } from "@/components/ui/card"
+import { Card } from "@/components/atomic/card"
 import { Settings2, BookOpen, ShieldCheck } from "lucide-react"
 
 export default function QualityManagementPage() {

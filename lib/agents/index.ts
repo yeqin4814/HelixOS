@@ -24,16 +24,16 @@
 
 // --- CORE FRAMEWORK ---
 export { voltOpsConfig, logger, defaultModel, reasoningModel, fastModel, getModel } from './voltagent-config';
-export type { AgentMiddleware, AgentRunContext } from './agent-middleware';
-export { createAgentPipeline, runMiddlewareStage, createRunContext } from './agent-middleware';
+export type { AgentMiddleware, AgentRunContext } from "./agent-middleware";
+export { createAgentPipeline, runMiddlewareStage, createRunContext } from "./agent-middleware";
 export { invokeModelPrompt } from './model-invoke';
 
 // --- ORCHESTRATORS (Bounded Context Entry Points) ---
-export { processJarvisDirective, generateDailyBriefing } from './jarvis-orchestrator';
+export { processJarvisDirective, generateDailyBriefing } from './jarvis/orchestrator';
 export { evidencePlatformOrchestrator } from './evidence-orchestrator';
 export { vendorPartnershipOrchestrator } from './partnerships/partnership-orchestrator';
-export { TeamOrchestrator } from './team-orchestrator';
-export { mastraOrchestrator } from './mastra-orchestrator';
+export { TeamOrchestrator } from './team/orchestrator';
+export { mastraOrchestrator, deepAnalysisOrchestrator } from "./core/deep-analysis-orchestrator";
 
 // --- SPECIALISTS (Domain-specific Sub-agents) ---
 export { evidenceLibrarian, protocolAgent, feasibilityAnalyst, medicalWriter, integrityAuditor, evidenceAgents } from './evidence-agents';

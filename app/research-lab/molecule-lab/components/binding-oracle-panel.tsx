@@ -3,10 +3,10 @@
 import React from "react"
 import Link from "next/link"
 import { Zap, Dna, ArrowRight, History, ChevronRight, Cpu } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
+import { Progress } from "@/components/atomic/progress"
+import { Badge } from "@/components/atomic/badge"
 import { MOLECULE_TEMPLATES } from "../constants/molecule-templates"
 
 interface BindingOraclePanelProps {

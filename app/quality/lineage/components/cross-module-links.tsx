@@ -1,7 +1,7 @@
 "use client"
 
 import { Shield } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
 
 interface CrossModuleLink {

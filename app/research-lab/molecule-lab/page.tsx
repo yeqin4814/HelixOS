@@ -1,8 +1,8 @@
 "use client"
 
 import { FlaskConical, Settings2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
+import { Button } from "@/components/atomic/button"
+import { Progress } from "@/components/atomic/progress"
 
 import { useMoleculeLab } from "./hooks/use-molecule-lab"
 import { ComputationPanel } from "./components/computation-panel"

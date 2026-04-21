@@ -2,13 +2,13 @@
 
 import { useState } from "react"
 import { Link as LinkIcon, ShieldAlert, FileJson2, Activity, UserX, Key, FileDigit, Trash2, ShieldCheck, Filter, Download, X, Plus } from "lucide-react"
-import { ContractGrid } from "@/components/domain/operations/contract-grid"
-import { RightToBeForgottenQueue } from "@/components/domain/operations/rtbf-queue"
-import { AccessProvisioning } from "@/components/domain/operations/access-provisioning"
-import { ImmutableAuditLog } from "@/components/domain/operations/immutable-audit-log"
+import { ContractGrid } from "@/components/features/operations/contract-grid"
+import { RightToBeForgottenQueue } from "@/components/features/operations/rtbf-queue"
+import { AccessProvisioning } from "@/components/features/operations/access-provisioning"
+import { ImmutableAuditLog } from "@/components/features/operations/immutable-audit-log"
 import { cn } from "@/lib/utils"
-import { PageHeader } from "@/components/ui/page-header"
-import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/atomic/page-header"
+import { useToast } from "@/components/atomic/toast"
 
 export default function ContractsPage() {
     const [activeTab, setActiveTab] = useState<"contracts" | "rtbf" | "access" | "audit">("contracts")

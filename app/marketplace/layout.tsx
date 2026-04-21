@@ -1,6 +1,6 @@
 
-import { MarketplaceNav } from "@/components/domain/marketplace/marketplace-nav"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { MarketplaceNav } from "@/components/features/marketplace/marketplace-nav"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 
 export default function MarketplaceLayout({
     children,

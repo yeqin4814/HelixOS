@@ -1,9 +1,9 @@
 "use client"
 
-import { SpatialCanvasWrapper } from "@/components/domain/jarvis/spatial-canvas"
-import { JarvisThreads } from "@/components/domain/jarvis/jarvis-threads"
-import { TimeDial } from "@/components/domain/jarvis/time-dial"
-import { AgentSwarmOverlay } from "@/components/domain/jarvis/agent-swarm-overlay"
+import { SpatialCanvasWrapper } from "@/components/features/jarvis/spatial-canvas"
+import { JarvisThreads } from "@/components/features/jarvis/jarvis-threads"
+import { TimeDial } from "@/components/features/jarvis/time-dial"
+import { AgentSwarmOverlay } from "@/components/features/jarvis/agent-swarm-overlay"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { Sparkles, Activity, Clock, Database, Radio, Cpu, Sun, Moon } from "lucide-react"

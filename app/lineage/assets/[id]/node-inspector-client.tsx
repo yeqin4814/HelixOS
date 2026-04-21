@@ -1,10 +1,10 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
-import { useToast } from "@/components/ui/toast"
+import { Badge } from "@/components/atomic/badge"
+import { useToast } from "@/components/atomic/toast"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
+import { Button } from "@/components/atomic/button"
+import { Separator } from "@/components/atomic/separator"
 import {
     ArrowLeft,
     Network,

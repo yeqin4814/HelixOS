@@ -1,19 +1,19 @@
 "use client"
 
 import React from 'react'
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { SignalFluxDisplay } from "@/components/domain/medtech/signal-flux-display"
-import { DigitalTwinSimulator } from "@/components/domain/medtech/digital-twin-simulator"
-import { DeviceFleet } from "@/components/domain/medtech/device-fleet"
-import { PMCFStencil } from "@/components/domain/medtech/dashboard/pmcf-stencil"
-import { ComplianceMonitor } from "@/components/domain/medtech/dashboard/compliance-monitor"
-import { MissionStream } from "@/components/domain/medtech/dashboard/mission-stream"
+import { Card } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
+import { SignalFluxDisplay } from "@/components/features/medtech/signal-flux-display"
+import { DigitalTwinSimulator } from "@/components/features/medtech/digital-twin-simulator"
+import { DeviceFleet } from "@/components/features/medtech/device-fleet"
+import { PMCFStencil } from "@/components/features/medtech/dashboard/pmcf-stencil"
+import { ComplianceMonitor } from "@/components/features/medtech/dashboard/compliance-monitor"
+import { MissionStream } from "@/components/features/medtech/dashboard/mission-stream"
 import { Microscope, Zap, Plus, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 
 export default function MedTechEvidencePage() {
     return (

@@ -1,9 +1,9 @@
 "use client"
 
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { Activity } from "lucide-react"
-import { QualityNav } from "@/components/domain/quality/quality-nav"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { QualityNav } from "@/components/features/quality/quality-nav"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 
 export default function QualityLayout({
     children,

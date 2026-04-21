@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { useProgram } from "@/context/program-context"
 import { runMoleculeSimulation } from "@/lib/actions/research-actions"
 import { MOLECULE_TEMPLATES } from "../constants/molecule-templates"

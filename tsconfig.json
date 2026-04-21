@@ -20,7 +20,9 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/hooks/*": ["./lib/hooks/*"],
+      "@/context/*": ["./lib/context/*"]
     }
   },
   "include": [

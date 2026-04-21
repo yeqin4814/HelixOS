@@ -1,15 +1,15 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { FacetedFilter } from "@/components/domain/faceted-filter"
-import { UseCaseCard } from "@/components/domain/marketplace/use-case-card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
+import { FacetedFilter } from "@/components/features/faceted-filter"
+import { UseCaseCard } from "@/components/features/marketplace/use-case-card"
+import { Button } from "@/components/atomic/button"
+import { Input } from "@/components/atomic/input"
+import { Separator } from "@/components/atomic/separator"
 import { Search, Filter, Library, Trophy, BarChart3, TrendingUp } from "lucide-react"
 import { MOCK_USE_CASES, CATEGORY_METADATA } from "@/lib/marketplace/use-case-data"
 import { cn } from "@/lib/utils"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 
 export default function UseCasesPage() {
     const { showToast } = useToast()

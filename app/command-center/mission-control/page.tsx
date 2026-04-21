@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { MissionControlPanel } from "@/components/domain/command-center/mission-control-panel"
+import { MissionControlPanel } from "@/components/features/command-center/mission-control-panel"
 
 export default function MissionControlPage() {
     return (

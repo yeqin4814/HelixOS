@@ -3,9 +3,9 @@
 import { useState } from "react"
 import { Activity, ShieldCheck, Zap, AlertCircle, ArrowUpRight, History, Loader2, Database, Link as IconsLink, Sparkles } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { useProgram } from "@/context/program-context"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/atomic/badge"
 
 export default function SignalWatchtowerPage() {
     const { showToast } = useToast()

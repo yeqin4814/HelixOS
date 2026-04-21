@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { DataSourceComparison } from "@/lib/comparison-data"
+import { DataSourceComparison } from "@/lib/data/comparison-data"
 import { SourceId } from "@/lib/domain/comparison-values"
 
 export function useSourceSelection(allSources: DataSourceComparison[], initialLimit = 3) {

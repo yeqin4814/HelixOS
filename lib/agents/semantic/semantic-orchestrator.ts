@@ -1,10 +1,28 @@
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { semanticWorkflow } from '../mastra-pilot/orchestration/semantic-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { semanticGraph, type SemanticState } from './semantic-graph';
 import { semanticSubAgents } from './sub-agents';
 
-class SemanticOrchestrator extends MastraOrchestrator {
+class SemanticOrchestrator extends GraphOrchestrator<SemanticState, any> {
+    protected readonly agentId = 'semantic-agent';
+    public readonly agentName = 'Semantic Agent';
+
     constructor() {
-        super(semanticWorkflow, 'semantic-agent', 'Semantic Agent');
+        super(semanticGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): SemanticState {
+        return {
+            query: ctx.request,
+            tasks: [],
+            rationale: '',
+            results: {},
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: SemanticState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -12,7 +30,11 @@ class SemanticOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Unified cognitive substrate and regulatory memory';
-    public readonly version = '2.1.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new SemanticOrchestrator();

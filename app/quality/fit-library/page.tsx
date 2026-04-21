@@ -1,6 +1,6 @@
 "use client";
 
-import { FitLibrary } from "@/components/domain/agentic-dqm/fit-library";
+import { FitLibrary } from "@/components/features/agentic-dqm/fit-library";
 
 export default function FitLibraryPage() {
     return (

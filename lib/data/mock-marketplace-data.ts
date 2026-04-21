@@ -90,3 +90,14 @@ export const MOCK_PRODUCTS: DataProduct[] = [
         accessStatus: "None"
     }
 ]
+
+export const MOCK_DATASETS = MOCK_PRODUCTS.map(p => ({
+    id: p.id,
+    name: p.title,
+    domain: p.domain,
+    description: p.description,
+    quality_score: 95,
+    status: "active",
+    owner: "System",
+    created_at: new Date().toISOString()
+}))

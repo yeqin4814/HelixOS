@@ -1,4 +1,4 @@
-import { SafetyDashboard } from "@/components/domain/governance/safety-dashboard"
+import { SafetyDashboard } from "@/components/features/governance/safety-dashboard"
 
 export default function GovernancePage() {
     return (

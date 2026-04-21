@@ -1,7 +1,7 @@
 "use client"
 
-import { MissionsProvider } from "@/components/domain/medtech/dashboard/missions-context"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { MissionsProvider } from "@/components/features/medtech/dashboard/missions-context"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 
 export default function MedTechEvidenceLayout({ children }: { children: React.ReactNode }) {
     return (

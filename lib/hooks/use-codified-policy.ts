@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { MOCK_CODIFIED_RULES, TechnicalRule } from "@/lib/domain/policies/mock-codified"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 
 export function useCodifiedPolicy() {
     const { showToast } = useToast()

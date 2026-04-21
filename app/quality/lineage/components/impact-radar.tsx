@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/atomic/badge"
 import { Radar, AlertTriangle } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { type BlastRadiusScenario } from "../lineage-data"

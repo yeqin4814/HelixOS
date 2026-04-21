@@ -17,11 +17,11 @@ import {
   Clock,
   ExternalLink
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
-import { useToast } from "@/components/ui/toast"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
+import { useToast } from "@/components/atomic/toast"
 import { cn } from "@/lib/utils"
 
 import { useProgram } from "@/context/program-context"

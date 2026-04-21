@@ -17,11 +17,11 @@ import {
   ScrollText
 } from "lucide-react"
 import { useProgram, Program } from "@/context/program-context"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
+import { Input } from "@/components/atomic/input"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 

@@ -1,148 +1,140 @@
-export type MetricSeverity = "critical" | "warning" | "info"
-
 export interface MetricEvent {
-    id: string
-    timestamp: string
-    title: string
-    pipeline: string
-    severity: MetricSeverity
-    metricName: string
-    actualValue: string
-    thresholdValue: string
-    status: "alerting" | "resolved" | "monitoring"
-}
-
-export interface CleansingTask {
-    id: string
-    pipeline: string
-    ruleApplied: string
-    rowsAffected: number
-    status: "completed" | "processing" | "failed"
-    timeOfExecution: string
-}
-
-export interface HealthScorecard {
-    id: string
-    pipelineName: string
-    healthScore: number // 0-100
-    uptime: number // 0-100
-    rowsProcessed: string
-    trend: "up" | "down" | "flat"
+    id: string;
+    title: string;
+    severity: "critical" | "warning" | "info";
+    status: "alerting" | "monitoring" | "resolved";
+    actualValue: string;
+    thresholdValue: string;
+    pipeline: string;
+    timestamp: string;
+    description?: string;
 }
 
 export const METRIC_EVENTS: MetricEvent[] = [
     {
-        id: "EVT-8921",
-        timestamp: "Just now",
-        title: "Null Value Spike Detected",
-        pipeline: "Customer 360 - Gold",
+        id: "OBS-001",
+        title: "Clinical Feed Latency Spike",
         severity: "critical",
-        metricName: "Null Rate (email_addr)",
-        actualValue: "18.4%",
-        thresholdValue: "< 5.0%",
-        status: "alerting"
+        status: "alerting",
+        actualValue: "18.4m",
+        thresholdValue: "< 5m",
+        pipeline: "EMR-Ingest-Onc",
+        timestamp: "42s ago",
+        description: "Delayed processing of patient records from North-East clinic cluster."
     },
     {
-        id: "EVT-8920",
-        timestamp: "5 mins ago",
-        title: "Latency Degradation identified",
-        pipeline: "Realtime Clickstream",
+        id: "OBS-002",
+        title: "Model Drift Score High",
         severity: "warning",
-        metricName: "P99 Processing Time",
-        actualValue: "4.2s",
-        thresholdValue: "< 2.0s",
-        status: "monitoring"
+        status: "monitoring",
+        actualValue: "0.14",
+        thresholdValue: "< 0.10",
+        pipeline: "Recruit-AI-v4",
+        timestamp: "12m ago",
+        description: "Statistical drift detected in patient outcome prediction distribution."
     },
     {
-        id: "EVT-8919",
-        timestamp: "12 mins ago",
-        title: "Data Type Mismatch Blocked",
-        pipeline: "ERP Finance Sync",
+        id: "OBS-003",
+        title: "Schema Compliance Warning",
         severity: "info",
-        metricName: "Schema Validation Drop Rate",
-        actualValue: "0.2%",
-        thresholdValue: "< 1.0%",
-        status: "resolved"
+        status: "resolved",
+        actualValue: "99.2%",
+        thresholdValue: "100%",
+        pipeline: "Claims-IQVIA-S3",
+        timestamp: "45m ago",
+        description: "Minor schema deviation in non-critical field 'ProviderSuffix' detected and auto-mapped."
     },
     {
-        id: "EVT-8918",
-        timestamp: "1 hr ago",
-        title: "Duplicate Record Anomalies",
-        pipeline: "Salesforce CRM Ingestion",
+        id: "OBS-004",
+        title: "API Throughput Limit Near",
         severity: "warning",
-        metricName: "Duplication Density",
-        actualValue: "2.1%",
-        thresholdValue: "< 0.5%",
-        status: "alerting"
+        status: "monitoring",
+        actualValue: "8.2k rps",
+        thresholdValue: "10k rps",
+        pipeline: "Discovery-Nexus-MCP",
+        timestamp: "3m ago",
+        description: "Approaching rate limit for the primary research knowledge graph API."
     }
-]
+];
+
+
+export interface CleansingTask {
+    id: string;
+    pipeline: string;
+    ruleApplied: string;
+    status: "pending" | "processing" | "completed" | "failed";
+    rowsAffected: number;
+    timeOfExecution: string;
+}
 
 export const CLEANSING_TASKS: CleansingTask[] = [
     {
-        id: "CLN-001",
-        pipeline: "Vendor Address Normalization",
-        ruleApplied: "Regex Format / ZipCode Standardize",
-        rowsAffected: 14205,
-        status: "completed",
-        timeOfExecution: "2 mins ago"
-    },
-    {
-        id: "CLN-002",
-        pipeline: "CRM Deduplication",
-        ruleApplied: "Fuzzy Match (Jaro-Winkler) > 0.92",
-        rowsAffected: 894,
+        id: "CLE-01",
+        pipeline: "EMR_ONCOLOGY_L1",
+        ruleApplied: "Fuzzy Provider Mapping",
         status: "processing",
-        timeOfExecution: "In Progress"
+        rowsAffected: 14205,
+        timeOfExecution: "2m ago"
     },
     {
-        id: "CLN-003",
-        pipeline: "IoT Sensor Data Streams",
-        ruleApplied: "Outlier Imputation (Z-Score > 3)",
-        rowsAffected: 12,
-        status: "failed",
-        timeOfExecution: "15 mins ago"
+        id: "CLE-02",
+        pipeline: "CLAIMS_V3_CLEANSE",
+        ruleApplied: "ICD-10 Validator",
+        status: "pending",
+        rowsAffected: 89000,
+        timeOfExecution: "Pending"
     },
     {
-        id: "CLN-004",
-        pipeline: "Patient Records De-identification",
-        ruleApplied: "PII Masking (SSN, MRN)",
-        rowsAffected: 45000,
+        id: "CLE-03",
+        pipeline: "PATIENT_CONSENT_SYNC",
+        ruleApplied: "Duplicate Resolver",
         status: "completed",
-        timeOfExecution: "1 hr ago"
+        rowsAffected: 452,
+        timeOfExecution: "1h ago"
     }
-]
+];
+
+export interface HealthScorecard {
+    id: string;
+    asset: string;
+    pipelineName: string;
+    healthScore: number;
+    trend: "up" | "down" | "stable";
+    type: "Dataset" | "Pipeline" | "Model";
+    uptime: string;
+    rowsProcessed: string;
+}
 
 export const HEALTH_SCORECARDS: HealthScorecard[] = [
     {
-        id: "HSC-001",
-        pipelineName: "Customer 360 Master",
-        healthScore: 98.4,
-        uptime: 99.9,
-        rowsProcessed: "1.2B",
-        trend: "up"
+        id: "HSC-01",
+        asset: "Clinical Trial Core",
+        pipelineName: "CORE_INGESTION_v2",
+        healthScore: 98,
+        trend: "up",
+        type: "Dataset",
+        uptime: "99.98%",
+        rowsProcessed: "1.2M"
     },
     {
-        id: "HSC-002",
-        pipelineName: "Financial Transactions Ledger",
-        healthScore: 99.9,
-        uptime: 100,
-        rowsProcessed: "850M",
-        trend: "flat"
+        id: "HSC-02",
+        asset: "Claims Daily ETL",
+        pipelineName: "CLAIMS_TRANSFORM_L2",
+        healthScore: 84,
+        trend: "down",
+        type: "Pipeline",
+        uptime: "94.5%",
+        rowsProcessed: "12B"
     },
     {
-        id: "HSC-003",
-        pipelineName: "Marketing Clickstream",
-        healthScore: 84.2,
-        uptime: 98.2,
-        rowsProcessed: "4.5B",
-        trend: "down"
-    },
-    {
-        id: "HSC-004",
-        pipelineName: "HR Workday Export",
-        healthScore: 92.1,
-        uptime: 99.5,
-        rowsProcessed: "150K",
-        trend: "up"
+        id: "HSC-03",
+        asset: "Oncology Predictor",
+        pipelineName: "MODEL_INFERENCE_v4",
+        healthScore: 92,
+        trend: "stable",
+        type: "Model",
+        uptime: "100%",
+        rowsProcessed: "450k"
     }
-]
+];
+

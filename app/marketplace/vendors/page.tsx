@@ -1,11 +1,11 @@
 "use client"
 
-import { VendorCard } from "@/components/domain/marketplace/vendor-card"
-import { Input } from "@/components/ui/input"
+import { VendorCard } from "@/components/features/marketplace/vendor-card"
+import { Input } from "@/components/atomic/input"
 import { Search, Filter, Building2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useToast } from "@/components/ui/toast"
-import { PageHeader } from "@/components/ui/page-header"
+import { Button } from "@/components/atomic/button"
+import { useToast } from "@/components/atomic/toast"
+import { PageHeader } from "@/components/atomic/page-header"
 import { motion, AnimatePresence } from "framer-motion"
 
 const MOCK_VENDORS = [

@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useToast } from "@/components/ui/toast";
-import { SemanticGraph } from "@/components/domain/agentic-dqm/semantic-graph";
-import { MetadataCatalog } from "@/components/domain/agentic-dqm/metadata-catalog";
-import { BusinessGlossary } from "@/components/domain/semantic/business-glossary";
-import { DataQualityDashboard } from "@/components/domain/semantic/data-quality-dashboard";
-import { DiscoveryGapList } from "@/components/domain/semantic/discovery-gap-list";
-import { StandardsHealthSidebar } from "@/components/domain/semantic/standards-health-sidebar";
-import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/atomic/toast";
+import { SemanticGraph } from "@/components/features/agentic-dqm/semantic-graph";
+import { MetadataCatalog } from "@/components/features/agentic-dqm/metadata-catalog";
+import { BusinessGlossary } from "@/components/features/semantic/business-glossary";
+import { DataQualityDashboard } from "@/components/features/semantic/data-quality-dashboard";
+import { DiscoveryGapList } from "@/components/features/semantic/discovery-gap-list";
+import { StandardsHealthSidebar } from "@/components/features/semantic/standards-health-sidebar";
+import { Button } from "@/components/atomic/button";
 import { Share2, Layers, Database, BookOpen, ShieldCheck, Search } from "lucide-react";
-import { AnimatedSection } from "@/components/ui/animated-section";
+import { AnimatedSection } from "@/components/atomic/animated-section";
 
 type ViewMode = 'GRAPH' | 'METADATA' | 'GLOSSARY' | 'QUALITY' | 'DISCOVERY';
 

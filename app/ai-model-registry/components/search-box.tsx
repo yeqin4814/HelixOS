@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { Search } from "lucide-react"
-import { Input } from "@/components/ui/input"
+import { Input } from "@/components/atomic/input"
 import { ModelSearchOverlay } from "./model-search-overlay"
 
 export function RegistrySearchBox({ onSelect }: { onSelect: (model: any) => void }) {

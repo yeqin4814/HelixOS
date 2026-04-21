@@ -1,6 +1,6 @@
 "use client"
 
-import { LandingPage } from "@/components/landing/landing-page"
+import { LandingPage } from "@/components/features/landing/landing-page"
 import { useSessionLock } from "@/components/auth/session-lock-context"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"

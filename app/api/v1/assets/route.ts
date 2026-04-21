@@ -1,5 +1,5 @@
 import { db } from "@/lib/db"
-import { MOCK_DATASETS } from "@/lib/marketplace-data"
+import { MOCK_DATASETS } from "@/lib/data/marketplace-data"
 
 export async function GET() {
     try {

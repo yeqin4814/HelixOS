@@ -1,95 +1,68 @@
-export type IncidentSeverity = "Sev1" | "Sev2" | "Sev3" | "Info"
-export type IncidentStatus = "Open" | "Acknowledged" | "Resolved"
-export type AgentSource = "Watchman" | "Sentinel" | "Auditor" | "Broker"
-
 export interface TriageIncident {
-    id: string
-    title: string
-    description: string
-    severity: IncidentSeverity
-    status: IncidentStatus
-    source: AgentSource
-    timestamp: string
-    impactedAssetId: string
-    impactedAssetName: string
-    metricName: string
-    metricValue: string
-    metricThreshold: string
-    lineageNodeId?: string
+    id: string;
+    title: string;
+    severity: "Sev1" | "Sev2" | "Sev3" | "Info";
+    status: "Open" | "Acknowledged" | "Resolved";
+    source: "Watchman" | "Sentinel" | "Auditor" | "Broker";
+    impactedAssetName: string;
+    timestamp: string;
+    description?: string;
+    rootCause?: string;
+    recommendation?: string;
+    // Operational Metrics
+    metricName?: string;
+    metricValue?: string;
+    metricThreshold?: string;
+    lineageNodeId?: string;
 }
 
 export const MOCK_INCIDENTS: TriageIncident[] = [
     {
-        id: "INC-2026-001",
-        title: "Sudden Volume Drop Detected",
-        description: "The daily batch ingestion for the Global Sales Dashboard fell below the expected 30-day moving average.",
+        id: "TC-901",
+        title: "Clinical Sample Attrition Deviation",
         severity: "Sev1",
         status: "Open",
         source: "Watchman",
-        timestamp: "5 mins ago",
-        impactedAssetId: "asset-192",
-        impactedAssetName: "Global Sales Aggregation",
-        metricName: "Row Count",
-        metricValue: "450,210",
-        metricThreshold: "> 1,200,000",
-        lineageNodeId: "node-sales-raw"
+        impactedAssetName: "Oncology Trial Feed v4",
+        timestamp: "2m ago",
+        description: "Significant drop in sample volume detected from Eastern European sites.",
+        rootCause: "Network interruption at regional data gateway.",
+        recommendation: "Activate failover VPN and re-trigger micro-batch ingestion.",
+        metricName: "Daily Record Volume",
+        metricValue: "1.2k",
+        metricThreshold: "> 4.5k",
+        lineageNodeId: "src-1"
     },
     {
-        id: "INC-2026-002",
-        title: "Potential PII Exposure (Schema Drift)",
-        description: "A new column 'patient_social_security' was detected in the raw clinical trials feed without proper masking tags.",
-        severity: "Sev1",
-        status: "Open",
-        source: "Sentinel",
-        timestamp: "12 mins ago",
-        impactedAssetId: "asset-405",
-        impactedAssetName: "Raw Clinical Feed (T45)",
-        metricName: "Schema Enforcement",
-        metricValue: "Failed (1 New Column)",
-        metricThreshold: "Rigid Mode",
-        lineageNodeId: "node-clinical-raw"
-    },
-    {
-        id: "INC-2026-003",
-        title: "Freshness SLA Danger",
-        description: "The upstream CRM data has not refreshed in 4 hours. The downstream executive dashboard SLA is at risk.",
+        id: "TC-902",
+        title: "HCP Marketing Segmentation Bias",
         severity: "Sev2",
         status: "Acknowledged",
-        source: "Auditor",
-        timestamp: "45 mins ago",
-        impactedAssetId: "asset-99",
-        impactedAssetName: "CRM Sync Job",
-        metricName: "Time since last sync",
-        metricValue: "4h 12m",
-        metricThreshold: "< 2h 0m",
-        lineageNodeId: "node-crm-sync"
+        source: "Sentinel",
+        impactedAssetName: "HCP Engagement Model",
+        timestamp: "45m ago",
+        description: "Demographic bias detected in automated email outreach segmentation.",
+        rootCause: "Training data drift in professional specialty weights.",
+        recommendation: "Re-apply fairness constraints and trigger model fallback to v2.4.",
+        metricName: "Fairness Index",
+        metricValue: "0.82",
+        metricThreshold: "> 0.95",
+        lineageNodeId: "mod-1"
     },
     {
-        id: "INC-2026-004",
-        title: "Broker Access Escalation",
-        description: "User requested raw financial data (Tier 1 Sensitive). Broker Agent autoimmune policy forces human review.",
+        id: "TC-903",
+        title: "Durable Goods Supply Chain Lag",
         severity: "Sev3",
-        status: "Open",
-        source: "Broker",
-        timestamp: "2 hours ago",
-        impactedAssetId: "asset-12",
-        impactedAssetName: "Q3 Financials (Raw)",
-        metricName: "Approval Confidence",
-        metricValue: "45%",
-        metricThreshold: "> 90% for Auto-Approve"
-    },
-    {
-        id: "INC-2026-005",
-        title: "High Null Concentration",
-        description: "Null values in 'zip_code' column exceeded 15% in the latest marketing append.",
-        severity: "Sev2",
         status: "Resolved",
-        source: "Watchman",
-        timestamp: "1 day ago",
-        impactedAssetId: "asset-801",
-        impactedAssetName: "Marketing Demographics",
-        metricName: "Null Percentage",
-        metricValue: "18.5%",
-        metricThreshold: "< 5%"
+        source: "Auditor",
+        impactedAssetName: "Global Supply Forecast",
+        timestamp: "5h ago",
+        description: "Minor latency in receiving APAC shipping telemetry.",
+        rootCause: "Cloud provider regional outage (Japan East).",
+        recommendation: "Increase cache TTL for shipping schedules until resolution.",
+        metricName: "Feed Latency",
+        metricValue: "185ms",
+        metricThreshold: "< 50ms",
+        lineageNodeId: "src-2"
     }
-]
+];

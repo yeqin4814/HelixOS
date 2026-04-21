@@ -18,11 +18,11 @@ import {
     Sparkles
 } from "lucide-react"
 
-import { PersonaGuard } from "@/components/shell/persona-guard"
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
-import { PageHeader } from "@/components/ui/page-header"
-import { Button } from "@/components/ui/button"
-import { AgenticKPIConciergeModal } from "@/components/domain/command-center/agentic-kpi-concierge"
+import { PersonaGuard } from "@/components/layout/persona-guard"
+import { useMarketplace } from "@/components/features/marketplace/marketplace-context"
+import { PageHeader } from "@/components/atomic/page-header"
+import { Button } from "@/components/atomic/button"
+import { AgenticKPIConciergeModal } from "@/components/features/command-center/agentic-kpi-concierge"
 
 export default function CommandCenterLayout({
     children,

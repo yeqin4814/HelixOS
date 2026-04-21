@@ -13,17 +13,17 @@ import {
     Lock,
     CheckCircle2,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { WizardStep } from "@/lib/evidence-center/types"
-import { DoubleProgrammingDiff } from "@/components/domain/evidence-center"
+import { DoubleProgrammingDiff } from "@/components/features/evidence-center"
 import { triggerEvidenceAgentAction, generateEvidenceAnalyticsObject } from "@/lib/actions/evidence-actions"
 import { getSavedWorkflowStudyById, WorkflowElement } from "@/lib/evidence-center/workflow-studies"
 import { initializeStudyNotebookAction } from "@/lib/actions/notebook-actions"
 import { generateTraceId } from "@/lib/agents/lightning-telemetry"
 import { useEvidenceStudy } from "@/lib/hooks/use-evidence-study"
 import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
-import { GateReadinessReport } from "@/components/domain/evidence-center/gate-readiness-report"
+import { GateReadinessReport } from "@/components/features/evidence-center/gate-readiness-report"
 
 // Wizard Steps Mapping
 const STEPS: WizardStep[] = [
@@ -382,10 +382,10 @@ export default function NewStudyPage() {
     )
 }
 
-import { ScenarioContent } from "@/components/domain/evidence-center/components/scenario-content"
-import { StudyDesignContent } from "@/components/domain/evidence-center/components/study-design-content"
-import { AnalyticsExecutionLayer } from "@/components/domain/evidence-center/components/analytics-execution-layer"
-import { DataLayerContent } from "@/components/domain/evidence-center/components/data-layer-content"
-import { GovernanceLayerContent, ReportingLayerContent } from "@/components/domain/evidence-center/components/governance-reporting-layer"
-import { HypothesisLab } from "@/components/domain/evidence-center/hypothesis-lab"
-import { InSilicoWorkbench } from "@/components/domain/evidence-center/in-silico-workbench"
+import { ScenarioContent } from "@/components/features/evidence-center/components/scenario-content"
+import { StudyDesignContent } from "@/components/features/evidence-center/components/study-design-content"
+import { AnalyticsExecutionLayer } from "@/components/features/evidence-center/components/analytics-execution-layer"
+import { DataLayerContent } from "@/components/features/evidence-center/components/data-layer-content"
+import { GovernanceLayerContent, ReportingLayerContent } from "@/components/features/evidence-center/components/governance-reporting-layer"
+import { HypothesisLab } from "@/components/features/evidence-center/hypothesis-lab"
+import { InSilicoWorkbench } from "@/components/features/evidence-center/in-silico-workbench"

@@ -1,52 +1,40 @@
-export interface SyntheticMetric {
-    column: string;
-    originalDistribution: number[];
-    syntheticDistribution: number[];
-    fidelityScore: number;
-}
-
-export interface SyntheticDataRecord {
-    id: string;
-    [key: string]: string | number;
-}
-
-export const MOCK_SYNTHETIC_DATA: {
-    datasetId: string;
-    fidelityScore: number;
-    privacyScore: number;
-    metrics: SyntheticMetric[];
-    records: SyntheticDataRecord[];
-} = {
-    datasetId: "ds-oncology-01",
-    fidelityScore: 98.4,
-    privacyScore: 99.9, // 100% means zero re-identification risk
+/**
+ * MOCK_SYNTHETIC_DATA — High-fidelity synthetic patient data fixtures.
+ * Used for the Marketplace Synthetic Twin Playground.
+ */
+export const MOCK_SYNTHETIC_DATA = {
+    fidelityScore: 96.4,
+    privacyScore: 99.9,
+    records: [
+        { id: "1", patient_id: "SYN-PA-9021", age: 45, tumor_size: 2.1, treatment_duration: 120, outcome: "Responder" },
+        { id: "2", patient_id: "SYN-PA-1102", age: 62, tumor_size: 4.8, treatment_duration: 90, outcome: "Non-Responder" },
+        { id: "3", patient_id: "SYN-PA-4423", age: 54, tumor_size: 1.5, treatment_duration: 210, outcome: "Partial Responder" },
+        { id: "4", patient_id: "SYN-PA-0091", age: 39, tumor_size: 3.2, treatment_duration: 150, outcome: "Responder" },
+        { id: "5", patient_id: "SYN-PA-5561", age: 71, tumor_size: 5.1, treatment_duration: 60, outcome: "Non-Responder" },
+        { id: "6", patient_id: "SYN-PA-1283", age: 58, tumor_size: 2.9, treatment_duration: 180, outcome: "Responder" },
+        { id: "7", patient_id: "SYN-PA-3321", age: 49, tumor_size: 3.5, treatment_duration: 110, outcome: "Partial Responder" },
+        { id: "8", patient_id: "SYN-PA-7712", age: 65, tumor_size: 1.2, treatment_duration: 240, outcome: "Responder" },
+        { id: "9", patient_id: "SYN-PA-1002", age: 41, tumor_size: 4.2, treatment_duration: 45, outcome: "Non-Responder" },
+        { id: "10", patient_id: "SYN-PA-9931", age: 52, tumor_size: 2.4, treatment_duration: 155, outcome: "Responder" },
+    ],
     metrics: [
         {
             column: "age",
-            originalDistribution: [12, 15, 25, 30, 18], // Simplified for a generic chart
-            syntheticDistribution: [11, 16, 24, 29, 20],
-            fidelityScore: 97.2
+            fidelityScore: 98.2,
+            syntheticDistribution: [10, 20, 40, 20, 10],
+            originalDistribution: [11, 19, 42, 18, 10]
         },
         {
             column: "tumor_size",
-            originalDistribution: [5, 22, 45, 18, 10],
-            syntheticDistribution: [6, 21, 46, 17, 10],
-            fidelityScore: 98.8
+            fidelityScore: 94.5,
+            syntheticDistribution: [15, 25, 30, 20, 10],
+            originalDistribution: [14, 26, 31, 19, 10]
         },
         {
-            column: "treatment_duration",
-            originalDistribution: [30, 40, 20, 5, 5],
-            syntheticDistribution: [29, 42, 19, 6, 4],
-            fidelityScore: 99.1
+            column: "outcome",
+            fidelityScore: 97.1,
+            syntheticDistribution: [40, 30, 30],
+            originalDistribution: [39, 31, 30]
         }
-    ],
-    records: [
-        { id: "synth-001", patient_id: "SYN-A89F", age: 54, tumor_size: 2.4, treatment_duration: 120, outcome: "Responder" },
-        { id: "synth-002", patient_id: "SYN-B21D", age: 62, tumor_size: 1.8, treatment_duration: 90, outcome: "Partial Responder" },
-        { id: "synth-003", patient_id: "SYN-C77E", age: 41, tumor_size: 4.1, treatment_duration: 180, outcome: "Non-Responder" },
-        { id: "synth-004", patient_id: "SYN-D33A", age: 68, tumor_size: 3.2, treatment_duration: 60, outcome: "Responder" },
-        { id: "synth-005", patient_id: "SYN-E99B", age: 55, tumor_size: 2.1, treatment_duration: 150, outcome: "Partial Responder" },
-        { id: "synth-006", patient_id: "SYN-F11C", age: 71, tumor_size: 5.5, treatment_duration: 45, outcome: "Non-Responder" },
-        { id: "synth-007", patient_id: "SYN-G44F", age: 48, tumor_size: 1.5, treatment_duration: 210, outcome: "Responder" },
     ]
-}
+};

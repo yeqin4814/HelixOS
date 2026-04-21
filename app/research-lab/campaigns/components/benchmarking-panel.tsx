@@ -2,8 +2,8 @@
 
 import React from "react"
 import { Zap, ArrowUp, ArrowDown } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/atomic/card"
+import { Progress } from "@/components/atomic/progress"
 import { COMPETITORS } from "../constants/competitors"
 
 export function BenchmarkingPanel() {

@@ -1,6 +1,6 @@
 "use client"
 
-import { SubAgentPanel } from "@/components/agents"
+import { SubAgentPanel } from "@/components/features/agents/agents"
 import {
     QUALITY_SUB_AGENTS,
     TaskQueueItem,

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+  width: 720pt; height: 405pt;
+  background-image: url('bg-problem.png');
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.top-bar {
+  width: 100%; height: 3pt;
+  background: #ef4444;
+}
+h1 {
+  font-size: 22pt; font-weight: 700;
+  color: #f8fafc; margin: 24pt 0 4pt 36pt;
+}
+p.subtitle {
+  font-size: 11pt; color: #94a3b8;
+  margin: 0 0 16pt 36pt;
+}
+.cards {
+  display: flex;
+  gap: 12pt;
+  margin: 0 36pt;
+}
+.card {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.85);
+  border-left: 3pt solid #ef4444;
+  border-radius: 4pt;
+  padding: 12pt 14pt;
+}
+.card h3 {
+  font-size: 11pt; font-weight: 700;
+  color: #f8fafc; margin: 0 0 6pt 0;
+}
+.card p {
+  font-size: 9pt; color: #94a3b8;
+  margin: 0; line-height: 1.5;
+}
+.stat-row {
+  display: flex;
+  gap: 12pt;
+  margin: 16pt 36pt 0 36pt;
+}
+.stat-box {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 4pt;
+  padding: 10pt;
+  text-align: center;
+}
+.stat-box p.num {
+  font-size: 20pt; font-weight: 700;
+  color: #ef4444; margin: 0 0 2pt 0;
+}
+.stat-box p.label {
+  font-size: 8pt; color: #94a3b8; margin: 0;
+}
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<h1>The Challenge: <span style="color: #ef4444;">Governance Fatigue</span></h1>
+<p class="subtitle">Pharma data teams are overwhelmed by fragmented, manual governance processes</p>
+<div class="cards">
+  <div class="card">
+    <h3>Fragmented Tooling</h3>
+    <p>Quality monitoring in one tool, catalog in another, policy buried in PDFs. No unified view across the data estate.</p>
+  </div>
+  <div class="card">
+    <h3>Passive Metadata</h3>
+    <p>Data catalogs become stale the moment they are updated. No active, living governance layer.</p>
+  </div>
+  <div class="card">
+    <h3>Manual Governance</h3>
+    <p>Teams endlessly chase data owners for approvals, descriptions, and compliance sign-offs.</p>
+  </div>
+</div>
+<div class="stat-row">
+  <div class="stat-box">
+    <p class="num">70%</p>
+    <p class="label">Time on manual stewardship</p>
+  </div>
+  <div class="stat-box">
+    <p class="num">3-6 wks</p>
+    <p class="label">Average data access cycle</p>
+  </div>
+  <div class="stat-box">
+    <p class="num">5+</p>
+    <p class="label">Siloed governance tools</p>
+  </div>
+  <div class="stat-box">
+    <p class="num">0%</p>
+    <p class="label">Proactive risk detection</p>
+  </div>
+</div>
+</body>
+</html>

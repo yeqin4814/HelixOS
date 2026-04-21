@@ -3,9 +3,9 @@
 import { useState } from "react"
 import { Network, Map, Globe, Filter, Compass, Plus, Sparkles, MapPin, Gauge, HeartPulse, History, ArrowRight, Loader2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { useProgram } from "@/context/program-context"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/atomic/badge"
 
 export default function BurdenMapPage() {
     const { showToast } = useToast()

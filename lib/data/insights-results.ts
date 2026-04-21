@@ -1,92 +1,77 @@
-
-export type ResultStatus = 'active' | 'review' | 'completed';
-
 export interface InsightMetric {
     label: string;
     value: string;
-    trend?: 'up' | 'down' | 'stable';
+    trend: 'up' | 'down' | 'stable';
+    change?: string;
 }
 
 export interface InsightResult {
     id: string;
     stencilId: string;
     title: string;
-    status: ResultStatus;
     headline: string;
     summary: string;
-    metrics: InsightMetric[];
-    nextActions: string[];
+    status: 'active' | 'review' | 'archived' | 'completed';
     updatedAt: string;
+    domain: string;
+    confidence: number;
+    metrics: InsightMetric[];
+    impact: 'High' | 'Medium' | 'Low';
+    nextActions: string[];
 }
+
 
 export const MOCK_RESULTS: InsightResult[] = [
     {
-        id: 'res-1',
-        stencilId: 'switch-source-analyzer',
-        title: 'Q4 Lung Cancer Market Share',
-        status: 'active',
-        headline: 'Helix Share up 2.4% in NSCLC 2L+',
-        summary: 'Inflow mainly driven by Competitor X switchers in Germany and France following the recent safety update.',
+        id: "INS-001",
+        stencilId: "oncology-drift",
+        title: "Oncology Patient Drift Detected",
+        headline: "A 12% shift in patient enrollment demographics detected in the last quarter for lung cancer trials.",
+        summary: "Patient demographic shift requires re-calibration of site selection models.",
+        status: "active",
+        updatedAt: "2 hours ago",
+        domain: "R&D",
+        confidence: 0.94,
         metrics: [
-            { label: 'Market Share', value: '18.2%', trend: 'up' },
-            { label: 'Switch Rate', value: '4.1%', trend: 'up' },
-            { label: 'Germany Vol', value: '€2.1M', trend: 'stable' }
+            { label: "Drift Score", value: "0.12", trend: "up", change: "+15%" },
+            { label: "Confidence", value: "94%", trend: "stable" }
         ],
-        nextActions: [
-            'Update Commercial Briefing for EU5',
-            'Trigger Sales Force alert in high-switch regions'
-        ],
-        updatedAt: '2 hours ago'
+        impact: "High",
+        nextActions: ["Recalibrate Site Selection Model", "Review Recruitment Strategy"]
     },
     {
-        id: 'res-2',
-        stencilId: 'patient-journey-mapper',
-        title: 'Multiple Myeloma 2L Pathways',
-        status: 'review',
-        headline: '40% Drop-off Observed at 18 Months',
-        summary: 'Significant patient attrition detected between 1L and 2L due to lack of standard-of-care follow-up in non-academic centers.',
+        id: "INS-002",
+        stencilId: "sc-resilience",
+        title: "Supply Chain Resilience Opportunity",
+        headline: "Diversification of raw material sourcing could reduce supply chain risk by 25%.",
+        summary: "Analyzing alternative suppliers in the APAC region.",
+        status: "review",
+        updatedAt: "5 hours ago",
+        domain: "Operations",
+        confidence: 0.88,
         metrics: [
-            { label: 'Retention', value: '62%', trend: 'down' },
-            { label: 'Mean LoT1', value: '14.2m', trend: 'stable' }
+            { label: "Risk Reduction", value: "25%", trend: "up" },
+            { label: "Lead Time", value: "-14d", trend: "down" }
         ],
-        nextActions: [
-            'Review Medical Education plan for community centers',
-            'Validate vs. claims data for 2025 cohorts'
-        ],
-        updatedAt: '1 day ago'
+        impact: "Medium",
+        nextActions: ["Qualify Vendor B", "Risk Assessment Workshop"]
     },
     {
-        id: 'res-3',
-        stencilId: 'medtech-r&d-usability',
-        title: 'DEV-982-S Usability Analysis',
-        status: 'completed',
-        headline: '72% Reduction in Ergonomic Friction',
-        summary: 'Simulator results from Prototype V3 show significant improvement in handle grip rotation and tactile feedback for robotic-assisted surgery.',
+        id: "INS-003",
+        stencilId: "comm-coverage",
+        title: "Commercial Coverage Optimization",
+        headline: "Overlap in territory coverage detected in Northeastern region, impacting 45 HCP accounts.",
+        summary: "Territory re-alignment recommended for improved efficiency.",
+        status: "active",
+        updatedAt: "1 day ago",
+        domain: "Commercial",
+        confidence: 0.96,
         metrics: [
-            { label: 'Success Rate', value: '98.5%', trend: 'up' },
-            { label: 'Time to Operative', value: '14.2m', trend: 'down' }
+            { label: "Redundancy Hub", value: "NE-01", trend: "stable" },
+            { label: "HCP Impact", value: "45", trend: "up" }
         ],
-        nextActions: [
-            'Approve Prototype V3 for Phase I trials',
-            'Update ergonomic blueprint for R&D fleet'
-        ],
-        updatedAt: '4 hours ago'
-    },
-    {
-        id: 'res-4',
-        stencilId: 'hospital-value-analysis',
-        title: 'HOSP-202 TAVR Value Case',
-        status: 'active',
-        headline: 'Projected €1.2M Net Hospital Savings',
-        summary: 'Value Analysis Committee (VAC) simulation shows TAVR-2 device reduces length of stay (LOS) by an average of 1.4 days per patient.',
-        metrics: [
-            { label: 'Avg LOS Redux', value: '1.4 Days', trend: 'down' },
-            { label: 'Hospital ROI', value: '14.2%', trend: 'up' }
-        ],
-        nextActions: [
-            'Present results to VAC Chairman at HOSP-202',
-            'Trigger region-wide Value Case rollout'
-        ],
-        updatedAt: 'Just now'
+        impact: "High",
+        nextActions: ["Re-map Territory NE-01", "Update Sales CRM"]
     }
 ];
+

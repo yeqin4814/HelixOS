@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { FileText, Cpu, Search, History, Sparkles, BrainCircuit } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { PersonaGuard } from "@/components/shell/persona-guard"
-import { PageHeader } from "@/components/ui/page-header"
+import { PersonaGuard } from "@/components/layout/persona-guard"
+import { PageHeader } from "@/components/atomic/page-header"
 
 interface NavItem {
     label: string

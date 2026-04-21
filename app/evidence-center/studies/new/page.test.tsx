@@ -27,32 +27,32 @@ vi.mock("@/lib/agents/lightning-telemetry", () => ({
     generateTraceId: () => "trace-123",
 }))
 
-vi.mock("@/components/domain/evidence-center", () => ({
+vi.mock("@/components/features/evidence-center", () => ({
     DoubleProgrammingDiff: () => null,
 }))
 
-vi.mock("@/components/domain/evidence-center/components/scenario-content", () => ({
+vi.mock("@/components/features/evidence-center/components/scenario-content", () => ({
     ScenarioContent: () => <div>Scenario Content</div>,
 }))
 
-vi.mock("@/components/domain/evidence-center/components/study-design-content", () => ({
+vi.mock("@/components/features/evidence-center/components/study-design-content", () => ({
     StudyDesignContent: () => <div>Study Design Content</div>,
 }))
 
-vi.mock("@/components/domain/evidence-center/components/analytics-execution-layer", () => ({
+vi.mock("@/components/features/evidence-center/components/analytics-execution-layer", () => ({
     AnalyticsExecutionLayer: () => <div>Analytics Execution Layer</div>,
 }))
 
-vi.mock("@/components/domain/evidence-center/components/data-layer-content", () => ({
+vi.mock("@/components/features/evidence-center/components/data-layer-content", () => ({
     DataLayerContent: () => <div>Data Layer Content</div>,
 }))
 
-vi.mock("@/components/domain/evidence-center/components/governance-reporting-layer", () => ({
+vi.mock("@/components/features/evidence-center/components/governance-reporting-layer", () => ({
     GovernanceLayerContent: () => <div>Governance Layer Content</div>,
     ReportingLayerContent: () => <div>Reporting Layer Content</div>,
 }))
 
-vi.mock("@/components/domain/evidence-center/hypothesis-lab", () => ({
+vi.mock("@/components/features/evidence-center/hypothesis-lab", () => ({
     HypothesisLab: ({ onComplete }: { onComplete?: (pico: unknown, traceId?: string) => void }) => (
         <button
             type="button"
@@ -69,7 +69,7 @@ vi.mock("@/components/domain/evidence-center/hypothesis-lab", () => ({
     ),
 }))
 
-vi.mock("@/components/domain/evidence-center/in-silico-workbench", () => ({
+vi.mock("@/components/features/evidence-center/in-silico-workbench", () => ({
     InSilicoWorkbench: ({ pico }: { pico?: { outcome?: string } }) => (
         <div data-testid="in-silico-workbench">{pico?.outcome ?? "missing-outcome"}</div>
     ),

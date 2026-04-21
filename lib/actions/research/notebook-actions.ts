@@ -6,8 +6,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { Notebook, ResearchIngestionSegment } from "@/types/research";
 import crypto from "crypto";
-import { detectSupersession } from "./synthesis-actions";
-import { applyRetentionDecay } from "./research-scoring";
+import { detectSupersession, applyRetentionDecay } from "./research-scoring";
 
 export type NotebookActionResult = 
     | { success: true; data: any; error?: never | null }

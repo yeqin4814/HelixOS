@@ -1,8 +1,8 @@
-import { db } from "../db";
-import { InsightResult, InsightMetric } from "../insights-results";
-import { localVectorStore } from "../vectors/memory-store";
-import { EmbeddingBroker } from "../vectors/embeddings";
-import { logger } from "../agents/voltagent-config";
+import { db } from "@/lib/db";
+import { InsightResult, InsightMetric } from "@/lib/data/insights-results";
+import { localVectorStore } from "@/lib/vectors/memory-store";
+import { EmbeddingBroker } from "@/lib/vectors/embeddings";
+import { logger } from "@/lib/agents/voltagent-config";
 
 
 export async function getInsightsResultsFromDB(): Promise<InsightResult[]> {
@@ -14,6 +14,9 @@ export async function getInsightsResultsFromDB(): Promise<InsightResult[]> {
         status: row.status as any,
         headline: row.headline as string,
         summary: row.summary as string,
+        domain: row.domain as string || "Generic",
+        confidence: row.confidence as number || 0.5,
+        impact: row.impact as "High" | "Medium" | "Low" || "Medium",
         metrics: JSON.parse(row.metrics as string || "[]") as InsightMetric[],
         nextActions: JSON.parse(row.next_actions as string || "[]") as string[],
         updatedAt: row.updated_at as string,
@@ -31,6 +34,9 @@ export async function saveInsightResultToDB(result: Partial<InsightResult> & { s
         status: result.status || "active",
         headline: result.headline || "Analysis in progress",
         summary: result.summary || "Pending synthesis",
+        domain: result.domain || "Generic",
+        confidence: result.confidence || 0.5,
+        impact: result.impact || "Medium",
         metrics: result.metrics || [],
         nextActions: result.nextActions || [],
         updatedAt: now,

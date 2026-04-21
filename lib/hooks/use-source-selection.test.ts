@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { renderHook, act } from "@testing-library/react"
 import { useSourceSelection } from "./use-source-selection"
-import { COMPARISON_SOURCES } from "@/lib/comparison-data"
+import { COMPARISON_SOURCES } from "@/lib/data/comparison-data"
 
 describe("useSourceSelection", () => {
     it("should initialize with the top N sources", () => {

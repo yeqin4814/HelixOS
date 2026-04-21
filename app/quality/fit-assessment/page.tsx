@@ -4,32 +4,32 @@ import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import dynamic from 'next/dynamic'
 
-const SelectionAssistant = dynamic(() => import('@/components/domain/agentic-dqm/selection-assistant').then(mod => mod.SelectionAssistant), {
+const SelectionAssistant = dynamic(() => import('@/components/features/agentic-dqm/selection-assistant').then(mod => mod.SelectionAssistant), {
     loading: () => <div className="h-full w-full bg-background/50 animate-pulse rounded-xl" />,
     ssr: false
 })
 
-const ConfidenceScorecard = dynamic(() => import('@/components/domain/agentic-dqm/confidence-scorecard').then(mod => mod.ConfidenceScorecard), {
+const ConfidenceScorecard = dynamic(() => import('@/components/features/agentic-dqm/confidence-scorecard').then(mod => mod.ConfidenceScorecard), {
     loading: () => <div className="h-64 w-full bg-background/50 animate-pulse rounded-xl" />
 })
 
 import { AssessmentResult, toScore, toDatasetId } from "@/lib/agents/agentic-dqm/types";
 import { calculateFitScore, type RiskLevel } from "@/lib/domain/quality/fit-score-service";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/atomic/button";
 import { Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle, ShieldAlert, LayoutDashboard, Target, Database } from "lucide-react";
 import Link from "next/link";
 
 import { useSentinel } from "@/hooks/use-sentinel";
-import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
-import { LifecycleStageSelector } from "@/components/domain/agentic-dqm/lifecycle-stage-selector";
+import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-asset-selector";
+import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecycle-stage-selector";
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 
-import { useToast } from "@/components/ui/toast";
+import { useToast } from "@/components/atomic/toast";
 
-import { Badge } from "@/components/ui/badge";
-import { PageHeader } from "@/components/ui/page-header"
+import { Badge } from "@/components/atomic/badge";
+import { PageHeader } from "@/components/atomic/page-header"
 import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card";
 
 function FitAssessmentContent() {
     const router = useRouter();

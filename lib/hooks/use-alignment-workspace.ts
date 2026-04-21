@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { MappingLink } from "@/lib/etl/types";
 import { TripleLockEngine } from "@/lib/etl/triple-lock-engine";
 import { MappingSuggestion } from "@/app/omop-conversion/actions/prophesy-mapping";
-import { useToast } from "@/components/ui/toast";
+import { useToast } from "@/components/atomic/toast";
 
 interface UseAlignmentWorkspaceProps {
     stagingTable: string;

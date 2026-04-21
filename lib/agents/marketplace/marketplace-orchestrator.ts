@@ -1,9 +1,27 @@
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { marketplaceWorkflow } from '../mastra-pilot/orchestration/marketplace-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { marketplaceGraph, type MarketplaceState } from './marketplace-graph';
 
-class MarketplaceOrchestrator extends MastraOrchestrator {
+class MarketplaceOrchestrator extends GraphOrchestrator<MarketplaceState, any> {
+    protected readonly agentId = 'marketplace-agent';
+    public readonly agentName = 'Marketplace Agent';
+
     constructor() {
-        super(marketplaceWorkflow, 'marketplace-agent', 'Marketplace Agent');
+        super(marketplaceGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): MarketplaceState {
+        return {
+            query: ctx.request,
+            toolName: 'none',
+            shouldCall: false,
+            toolResults: null,
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: MarketplaceState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -11,7 +29,11 @@ class MarketplaceOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Strategic Concierge for data asset procurement and fit-for-purpose scoring';
-    public readonly version = '2.0.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new MarketplaceOrchestrator();

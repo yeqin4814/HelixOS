@@ -5,18 +5,18 @@ import {
     Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3, Database
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/components/ui/toast";
-import { PersonaGuard } from "@/components/shell/persona-guard";
-import { PageHeader } from "@/components/ui/page-header";
-import { AthenaConceptSelector } from "@/components/domain/agentic-dqm/athena-concept-selector";
-import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
-import { LifecycleStageSelector } from "@/components/domain/agentic-dqm/lifecycle-stage-selector";
+import { Button } from "@/components/atomic/button";
+import { Badge } from "@/components/atomic/badge";
+import { useToast } from "@/components/atomic/toast";
+import { PersonaGuard } from "@/components/layout/persona-guard";
+import { PageHeader } from "@/components/atomic/page-header";
+import { AthenaConceptSelector } from "@/components/features/agentic-dqm/athena-concept-selector";
+import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-asset-selector";
+import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecycle-stage-selector";
 
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card";
 
 // New Hooks
 import { useOmopIngestion } from "./hooks/use-omop-ingestion";
@@ -27,10 +27,10 @@ import { useOmopQA } from "./hooks/use-omop-qa";
 import { validateSourceSchema, SchemaValidationResult } from "@/lib/omop/schema-validator";
 
 // New Components
-import { AgentBoard } from "@/components/domain/agentic-dqm/agent-board";
-import { AlignmentTab } from "@/components/domain/agentic-dqm/alignment-tab";
-import { TransformationsTab } from "@/components/domain/agentic-dqm/transformations-tab";
-import { ReviewTab } from "@/components/domain/agentic-dqm/review-tab";
+import { AgentBoard } from "@/components/features/agentic-dqm/agent-board";
+import { AlignmentTab } from "@/components/features/agentic-dqm/alignment-tab";
+import { TransformationsTab } from "@/components/features/agentic-dqm/transformations-tab";
+import { ReviewTab } from "@/components/features/agentic-dqm/review-tab";
 
 // --- Components ---
 

@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react"
 import { LockScreen } from "@/components/auth/lock-screen"
-import { LandingPage } from "@/components/landing/landing-page"
+import { LandingPage } from "@/components/features/landing/landing-page"
 
 interface SessionLockContextType {
     isLocked: boolean

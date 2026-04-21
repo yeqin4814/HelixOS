@@ -1,48 +1,40 @@
-import { protocolWorkflow } from '../mastra-pilot/protocol-workflow';
+import { protocolOrchestratorGraph } from './protocol-graph';
 import { logger } from './voltagent-config';
 
 /**
- * Protocol Orchestrator (Mastra Refactor)
+ * Protocol Orchestrator (LangGraph Refactor)
  * 
- * This module was previously a LangGraph.js implementation.
- * It has been consolidated into the Mastra Workflow engine for:
- * 1. Superior telemetry via Mastra native spans.
- * 2. Better infrastructure alignment with DGX-Spark/Blackwell nodes.
- * 3. Simplified state management for linear evidence-to-protocol DAGs.
+ * Migrated from Mastra back to LangGraph for:
+ * 1. Consistent graph-based orchestration across Helix OS.
+ * 2. Simplified state management.
  */
 
 /**
  * Integration helper
- * Maintains the same signature as the legacy LangGraph implementation.
+ * Maintains the same signature as the legacy implementation.
  */
 export async function runProtocolOrchestrator(concept: string) {
-    logger.info(`[Protocol Orchestrator] Starting Mastra execution for: ${concept}`);
+    logger.info(`[Protocol Orchestrator] Starting Graph execution for: ${concept}`);
     
-    // Create and start a Mastra Run
-    const run = await protocolWorkflow.createRun();
-    const result: any = await run.start({ inputData: { concept } });
-    
-    // Extract results from steps
-    const framework = result.results?.['researcher-tte']?.output?.framework;
-    const scenarios = result.results?.['architect-scenarios']?.output?.scenarios || [];
-    const literature = result.results?.['librarian-evidence']?.output?.literature || [];
+    const result = await protocolOrchestratorGraph.invoke({ concept });
+    const final = result.finalResponse;
 
     // Map back to the legacy state shape for compatibility
     const finalState = {
         concept,
-        literature,
-        tteFramework: framework,
-        scenarios,
+        literature: [], // Already synthesized in librarianResponse
+        tteFramework: final?.framework,
+        scenarios: final?.scenarios || [],
         status: 'completed',
-        mastraRunId: run.runId // Bonus metadata
+        engine: 'LangGraph'
     };
 
     return {
         finalState,
-        summary: `Discovered ${literature.length} papers, defined ${framework?.studyName || 'N/A'}, and generated ${scenarios.length} scenarios.`,
-        runId: run.runId
+        summary: final?.summary || 'Execution completed.',
+        runId: `graph-${Date.now()}`
     };
 }
 
-// Export the workflow itself for advanced usage
-export { protocolWorkflow as protocolOrchestratorWorkflow };
+// Export the graph itself for advanced usage
+export { protocolOrchestratorGraph };

@@ -1,270 +1,144 @@
-import type { AssetDetails } from "../domain/asset-types"
 
-export interface ComparisonScore {
-    useCase: string;
-    completeness: number;
-    accuracy: number;
-    coverage: number;
-    overall: number;
+export interface DataSourceComparison {
+    id: string
+    rank: number
+    title: string
+    vendor: string
+    domain: string
+    type: string
+    description: string
+    trustScore: number
+    freshness: string
+    owner: string
+    tier: string
+    status: string
+    source: string
+    offering: string
+    size: string
+    rows: string
+    patientsCount: string
+    recordsHistory: string
+    topIndications: string[]
+    projectsUsed: number
+    scores: {
+        useCase: string
+        completeness: number
+        accuracy: number
+        coverage: number
+        overall: number
+    }[]
 }
 
-export interface DataSourceComparison extends AssetDetails {
-    vendor: string;
-    patientsCount: string;
-    recordsHistory: string;
-    topIndications: string[];
-    projectsUsed: number;
-    rank: number;
-    scores: ComparisonScore[];
-}
+export const COMPARISON_USE_CASES = ["General", "Oncology", "Cardiovascular", "Rare Disease", "Immunology"];
 
-export const COMPARISON_SOURCES: DataSourceComparison[] = [
+
+export const COMPARISON_SOURCES = [
     {
-        id: "comp-1",
+        id: "src-iqvia-claims",
         rank: 1,
-        title: "OmniHealth EHR Master",
+        title: "IQVIA longitudinal Claims",
         vendor: "IQVIA",
-        domain: "Clinical",
-        type: "EHR",
-        description: "Comprehensive EHR data covering 120M+ longitudinal patient records across 50 states.",
-        trustScore: 96,
-        freshness: "Daily",
-        owner: "Vendor Operations",
-        tier: "Gold",
-        status: "Active",
-        source: "IQVIA Health Map",
-        offering: "EHR Master Suite",
-        size: "450 TB",
-        rows: "12B+",
-        patientsCount: "120M",
-        recordsHistory: "15 Years",
-        topIndications: ["Oncology", "Cardiology", "Diabetes"],
-        projectsUsed: 450,
-        contract: { id: "IQ-C-2024", type: "Enterprise", renewal: "2025-12-31" },
-        stakeholders: { owner: "IQVIA", steward: "Data Mgmt Team", tech: "API Support" },
-        columns: [],
-        scores: [
-            {
-                useCase: "General",
-                completeness: 92,
-                accuracy: 94,
-                coverage: 95,
-                overall: 94
-            },
-            {
-                useCase: "Oncology R&D",
-                completeness: 95,
-                accuracy: 96,
-                coverage: 88,
-                overall: 93
-            },
-            {
-                useCase: "Commercial Targeting",
-                completeness: 88,
-                accuracy: 92,
-                coverage: 98,
-                overall: 93
-            }
-        ]
-    },
-    {
-        id: "comp-2",
-        rank: 2,
-        title: "PayerClaims Insights",
-        vendor: "Optum",
         domain: "Commercial",
         type: "Claims",
-        description: "Closed-loop claims data with integrated pharmacy and medical benefits for 85M lives.",
-        trustScore: 92,
-        freshness: "Weekly",
-        owner: "Vendor Operations",
-        tier: "Gold",
-        status: "Active",
-        source: "Optum Claims Engine",
-        offering: "Claims Insights Pack",
-        size: "180 TB",
-        rows: "5B+",
-        patientsCount: "85M",
-        recordsHistory: "10 Years",
-        topIndications: ["Infectious Disease", "Autoimmune", "Respiratory"],
-        projectsUsed: 320,
-        contract: { id: "OP-C-2023", type: "Annual", renewal: "2024-11-15" },
-        stakeholders: { owner: "Optum", steward: "Claims Team", tech: "Feed Support" },
-        columns: [],
-        scores: [
-            {
-                useCase: "General",
-                completeness: 88,
-                accuracy: 90,
-                coverage: 92,
-                overall: 90
-            },
-            {
-                useCase: "Oncology R&D",
-                completeness: 75,
-                accuracy: 85,
-                coverage: 80,
-                overall: 80
-            },
-            {
-                useCase: "Commercial Targeting",
-                completeness: 95,
-                accuracy: 94,
-                coverage: 96,
-                overall: 95
-            }
-        ]
-    },
-    {
-        id: "comp-3",
-        rank: 3,
-        title: "RareGenomics Registry",
-        vendor: "TriNetX",
-        domain: "R&D",
-        type: "Registry",
-        description: "Deep phenotypic and genotypic data for rare disease cohorts globally.",
+        description: "Open and closed claims database covering 300M+ lives in the US with 10+ years of history.",
         trustScore: 98,
-        freshness: "Monthly",
-        owner: "Vendor Operations",
+        freshness: "Weekly",
+        owner: "Commercial Data Office",
         tier: "Gold",
         status: "Active",
-        source: "Global RareNet",
-        offering: "Genomic Registry",
-        size: "12 TB",
-        rows: "850M",
-        patientsCount: "1.2M",
-        recordsHistory: "8 Years",
-        topIndications: ["Genetic Disorders", "Orphan Diseases", "Rare Cancers"],
-        projectsUsed: 180,
-        contract: { id: "TN-C-2024", type: "Research", renewal: "2026-01-01" },
-        stakeholders: { owner: "TriNetX", steward: "Genomics Team", tech: "Registry Support" },
-        columns: [],
+        source: "IQVIA Core",
+        offering: "Claims Plus",
+        size: "45 TB",
+        rows: "12B+",
+        patientsCount: "320M",
+        recordsHistory: "2012 - 2024",
+        topIndications: ["Oncology", "Diabetes", "Cardiology"],
+        projectsUsed: 145,
         scores: [
-            {
-                useCase: "General",
-                completeness: 96,
-                accuracy: 98,
-                coverage: 70,
-                overall: 88
-            },
-            {
-                useCase: "Oncology R&D",
-                completeness: 98,
-                accuracy: 99,
-                coverage: 85,
-                overall: 94
-            },
-            {
-                useCase: "Commercial Targeting",
-                completeness: 60,
-                accuracy: 80,
-                coverage: 40,
-                overall: 60
-            }
+            { useCase: "General", completeness: 95, accuracy: 98, coverage: 92, overall: 95 },
+            { useCase: "Oncology", completeness: 92, accuracy: 96, coverage: 88, overall: 92 },
+            { useCase: "Cardiovascular", completeness: 96, accuracy: 98, coverage: 95, overall: 97 }
         ]
     },
     {
-        id: "comp-4",
+        id: "src-flatiron-onc",
+        rank: 2,
+        title: "Flatiron Health Oncology EHR",
+        vendor: "Flatiron",
+        domain: "R&D",
+        type: "EHR",
+        description: "Deep, clinician-annotated EHR data for oncology research and real-world evidence.",
+        trustScore: 99,
+        freshness: "Monthly",
+        owner: "R&D Data Strategy",
+        tier: "Gold",
+        status: "Active",
+        source: "Flatiron Network",
+        offering: "Research-Grade EHR",
+        size: "12 TB",
+        rows: "800M+",
+        patientsCount: "2.8M",
+        recordsHistory: "2014 - 2024",
+        topIndications: ["NSCLC", "Multiple Myeloma", "Breast Cancer"],
+        projectsUsed: 89,
+        scores: [
+            { useCase: "General", completeness: 85, accuracy: 99, coverage: 45, overall: 75 },
+            { useCase: "Oncology", completeness: 98, accuracy: 100, coverage: 99, overall: 99 },
+            { useCase: "Rare Disease", completeness: 70, accuracy: 95, coverage: 30, overall: 65 }
+        ]
+    },
+    {
+        id: "src-optum-rwd",
+        rank: 3,
+        title: "Optum Integrated RWD",
+        vendor: "Optum",
+        domain: "R&D/Commercial",
+        type: "Integrated",
+        description: "Linked EHR and claims data for a comprehensive view of the patient journey.",
+        trustScore: 96,
+        freshness: "Quarterly",
+        owner: "Enterprise Data Hub",
+        tier: "Gold",
+        status: "Active",
+        source: "Optum Clinformatics",
+        offering: "Integrated Data",
+        size: "30 TB",
+        rows: "5B+",
+        patientsCount: "120M",
+        recordsHistory: "2015 - 2024",
+        topIndications: ["General Internal Medicine", "Infectious Disease"],
+        projectsUsed: 210,
+        scores: [
+            { useCase: "General", completeness: 92, accuracy: 94, coverage: 85, overall: 90 },
+            { useCase: "Oncology", completeness: 85, accuracy: 92, coverage: 78, overall: 85 },
+            { useCase: "Immunology", completeness: 90, accuracy: 95, coverage: 88, overall: 91 }
+        ]
+    },
+    {
+        id: "src-tempus-gen",
         rank: 4,
-        title: "HCP-Link Master",
-        vendor: "Komodo Health",
-        domain: "Commercial",
-        type: "HCP Data",
-        description: "Granular HCP interaction data linked to patient journeys for tactical targeting.",
-        trustScore: 88,
-        freshness: "Daily",
-        owner: "Vendor Operations",
+        title: "Tempus Genomic/Clinical Data",
+        vendor: "Tempus",
+        domain: "R&D",
+        type: "Genomic",
+        description: "High-quality NGS data linked with longitudinal clinical EHR records.",
+        trustScore: 94,
+        freshness: "Monthly",
+        owner: "Precision Medicine Hub",
         tier: "Silver",
         status: "Active",
-        source: "Komodo Map",
-        offering: "HCP Link",
-        size: "5 TB",
-        rows: "120M",
-        patientsCount: "2.4M (HCPs)",
-        recordsHistory: "5 Years",
-        topIndications: ["Multi-specialty"],
-        projectsUsed: 210,
-        contract: { id: "KM-C-2024", type: "Standard", renewal: "2025-05-20" },
-        stakeholders: { owner: "Komodo", steward: "HCP Team", tech: "App Support" },
-        columns: [],
+        source: "Tempus NGS",
+        offering: "Genomic Insights",
+        size: "60 TB",
+        rows: "2B+",
+        patientsCount: "1.2M",
+        recordsHistory: "2018 - 2024",
+        topIndications: ["Oncology", "Rare Disease"],
+        projectsUsed: 42,
         scores: [
-            {
-                useCase: "General",
-                completeness: 85,
-                accuracy: 88,
-                coverage: 82,
-                overall: 85
-            },
-            {
-                useCase: "Oncology R&D",
-                completeness: 40,
-                accuracy: 70,
-                coverage: 30,
-                overall: 47
-            },
-            {
-                useCase: "Commercial Targeting",
-                completeness: 98,
-                accuracy: 96,
-                coverage: 98,
-                overall: 97
-            }
-        ]
-    },
-    {
-        id: "comp-5",
-        rank: 5,
-        title: "LabValue Analytics",
-        vendor: "LabCorp",
-        domain: "Clinical",
-        type: "Lab Results",
-        description: "Structured laboratory test results and biomarkers for acute care populations.",
-        trustScore: 94,
-        freshness: "Daily",
-        owner: "Vendor Operations",
-        tier: "Gold",
-        status: "Active",
-        source: "LabCorp Clinical Data",
-        offering: "Lab Insights",
-        size: "95 TB",
-        rows: "2.5B",
-        patientsCount: "45M",
-        recordsHistory: "12 Years",
-        topIndications: ["Metabolic", "Hematology", "Virology"],
-        projectsUsed: 150,
-        contract: { id: "LC-C-2024", type: "SaaS", renewal: "2025-08-15" },
-        stakeholders: { owner: "LabCorp", steward: "Clinical Team", tech: "Lab Support" },
-        columns: [],
-        scores: [
-            {
-                useCase: "General",
-                completeness: 90,
-                accuracy: 95,
-                coverage: 85,
-                overall: 90
-            },
-            {
-                useCase: "Oncology R&D",
-                completeness: 92,
-                accuracy: 96,
-                coverage: 78,
-                overall: 89
-            },
-            {
-                useCase: "Commercial Targeting",
-                completeness: 70,
-                accuracy: 85,
-                coverage: 82,
-                overall: 79
-            }
+            { useCase: "General", completeness: 70, accuracy: 98, coverage: 20, overall: 60 },
+            { useCase: "Oncology", completeness: 95, accuracy: 99, coverage: 85, overall: 93 },
+            { useCase: "Rare Disease", completeness: 88, accuracy: 96, coverage: 70, overall: 84 }
         ]
     }
-]
-
-export const COMPARISON_USE_CASES = [
-    "General",
-    "Oncology R&D",
-    "Commercial Targeting",
-    "Safety Signal Detection",
-    "Market Access"
-]
+];

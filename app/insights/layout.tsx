@@ -1,4 +1,4 @@
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 
 export default function InsightsLayout({
     children,

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+  width: 720pt; height: 405pt;
+  background-image: url('bg-dark.png');
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.accent {
+  width: 100%; height: 3pt;
+  background: #ef4444;
+}
+h1 {
+  font-size: 20pt; font-weight: 700;
+  color: #f8fafc; margin: 18pt 0 4pt 36pt;
+}
+p.subtitle {
+  font-size: 10pt; color: #94a3b8;
+  margin: 0 0 14pt 36pt; line-height: 1.4;
+}
+.security-row {
+  display: flex;
+  gap: 12pt;
+  margin: 0 36pt;
+}
+.sec-card {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.8);
+  border-left: 2pt solid #ef4444;
+  border-radius: 4pt;
+  padding: 12pt;
+}
+.sec-card h3 {
+  font-size: 10pt; font-weight: 700;
+  color: #fca5a5; margin: 0 0 4pt 0;
+}
+.sec-card p {
+  font-size: 8pt; color: #94a3b8;
+  margin: 0; line-height: 1.5;
+}
+.trust-row {
+  display: flex;
+  gap: 10pt;
+  margin: 14pt 36pt 0 36pt;
+}
+.trust-item {
+  flex: 1;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1pt solid rgba(239, 68, 68, 0.25);
+  border-radius: 4pt;
+  padding: 10pt;
+  text-align: center;
+}
+.trust-item h4 {
+  font-size: 9pt; font-weight: 700;
+  color: #fca5a5; margin: 0 0 3pt 0;
+}
+.trust-item p {
+  font-size: 7pt; color: #94a3b8;
+  margin: 0; line-height: 1.4;
+}
+</style>
+</head>
+<body>
+<div class="accent"></div>
+<h1>Security &amp; Trust: <span style="color: #fca5a5;">Secure Enclave</span></h1>
+<p class="subtitle">NVIDIA NeMo-Claw (Nexus) provides isolated, auditable agent execution for Life Sciences rigor</p>
+<div class="security-row">
+  <div class="sec-card">
+    <h3>Sandboxed Execution</h3>
+    <p>Agents performing complex multi-hop RAG or external tool usage are provisioned in transient, hardened sandboxes. Each execution is isolated and resource-bounded.</p>
+  </div>
+  <div class="sec-card">
+    <h3>Landlock Egress Rules</h3>
+    <p>Strict kernel-level security policies prevent data exfiltration. Research results stay within the enterprise perimeter. Network egress is whitelisted per agent role.</p>
+  </div>
+  <div class="sec-card">
+    <h3>Medical-MCP Protocol</h3>
+    <p>Dedicated Medical Model Context Protocol server within the enclave. Secure access to Cochrane, ClinicalTrials.gov, and WHO datasets with standardized interfaces.</p>
+  </div>
+</div>
+<div class="trust-row">
+  <div class="trust-item">
+    <h4>Verified Provenance</h4>
+    <p>Tamper-proof chain of custody. Every enclave action audited and streamed to Methods Log.</p>
+  </div>
+  <div class="trust-item">
+    <h4>Persona-Managed RBAC</h4>
+    <p>Logic-level enforcement of CDO vs Analyst permissions. JWT sessions in HTTP-only cookies.</p>
+  </div>
+  <div class="trust-item">
+    <h4>Immutable Audit Log</h4>
+    <p>Transparent tracing of all access grants, policy modifications, and agent decisions.</p>
+  </div>
+  <div class="trust-item">
+    <h4>Integrity Auditor</h4>
+    <p>Enforces data lineage. Every agent action recorded for GxP regulatory inspection.</p>
+  </div>
+</div>
+</body>
+</html>

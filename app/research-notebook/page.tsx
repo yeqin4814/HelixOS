@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import ResearchWorkspace from '@/components/research-notebook/layout/ResearchWorkspace';
-import { DiscoverTab } from '@/components/research-notebook/tabs/DiscoverTab';
-import { ReviewTab } from '@/components/research-notebook/tabs/ReviewTab';
-import { SynthesizeTab } from '@/components/research-notebook/tabs/SynthesizeTab';
-import { useLayoutState } from '@/components/research-notebook/hooks/useLayoutState';
+import ResearchWorkspace from '@/components/features/research-notebook/layout/ResearchWorkspace';
+import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
+import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
+import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
+import { useLayoutState } from '@/components/features/research-notebook/hooks/useLayoutState';
 import { listNativeNotebooks } from '@/lib/actions/research/native-notebook-actions';
 import { ResearchNotebook } from '@/types/research';
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { NexusProvider } from "../agent/nexus-provider";
-import { runLibrarianGraph } from "../agents/discovery/librarian-graph";
+import { runLibrarianGraph } from "../agents/evidence/librarian-graph";
 import { generateText } from "ai";
 import { reasoningModel, fastModel } from "../agents/voltagent-config";
 

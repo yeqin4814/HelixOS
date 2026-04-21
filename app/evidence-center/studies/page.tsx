@@ -15,7 +15,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { useActivityStore } from "@/lib/stores/activity-store"
 import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
@@ -27,8 +27,8 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table"
-import { PageHeader } from "@/components/ui/page-header"
+} from "@/components/atomic/table"
+import { PageHeader } from "@/components/atomic/page-header"
 
 interface Study {
     id: string

@@ -98,27 +98,25 @@ export class ProtocolOrchestrator {
    * Main entry point to process a protocol draft
    */
   async process(params: { draft: string; threadId: string }) {
-    logger.info(`[ORCHESTRATOR] Starting Mastra Protocol Engine for: ${params.threadId}`);
+    logger.info(`[ORCHESTRATOR] Starting LangGraph Protocol Engine for: ${params.threadId}`);
 
-    const { protocolEngineWorkflow } = await import('../../mastra-pilot/orchestration/protocol-engine-workflow');
-    const run = await protocolEngineWorkflow.createRun();
-    const result: any = await run.start({ inputData: { draft: params.draft } });
-
-    // Map Mastra result back to legacy interface for backward compatibility
-    const decisionOutput = result.results?.['protocol-decision']?.output;
-    const generatorOutput = result.results?.['protocol-generator']?.output;
-    const critiqueOutput = result.results?.['protocol-critique']?.output;
+    const result = await this.graph.invoke({ 
+      draft: params.draft,
+      threadId: params.threadId,
+      status: 'starting',
+      refinementCount: 0
+    });
 
     return {
       state: result,
       tasks: [],
       status: 'completed',
-      qualityScore: 90, // Static for now
-      iterations: 1,
-      studyType: decisionOutput?.studyType,
-      methodology: decisionOutput?.methodology,
-      draft_content: generatorOutput?.content,
-      audit_notes: critiqueOutput?.notes || []
+      qualityScore: 90, 
+      iterations: result.refinementCount,
+      studyType: result.studyType,
+      methodology: result.methodology,
+      draft_content: result.draft_content,
+      audit_notes: result.audit_notes || []
     };
   }
 }

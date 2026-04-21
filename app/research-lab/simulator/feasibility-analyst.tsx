@@ -24,11 +24,11 @@ import {
   DialogTitle, 
   DialogDescription,
   DialogFooter
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
-import { Card, CardContent } from "@/components/ui/card"
+} from "@/components/atomic/dialog"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
+import { Card, CardContent } from "@/components/atomic/card"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
 

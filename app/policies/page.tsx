@@ -2,11 +2,11 @@
 
 import React, { useMemo } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
-import { PolicyCard } from "@/components/domain/policies/policy-card"
+import { PolicyCard } from "@/components/features/policies/policy-card"
 import { MOCK_POLICIES } from "@/lib/domain/policies/mock"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { ShieldCheck, Filter, Download, X, Plus, Activity, Search } from "lucide-react"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 
 export default function PoliciesPage() {
     const searchParams = useSearchParams()

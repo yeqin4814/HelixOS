@@ -2,8 +2,8 @@
 
 import React from "react"
 import { Sparkles, Map } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
 
 export function StrategicForesight() {
     return (

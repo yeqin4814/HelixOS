@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { QualityRuleList } from "@/components/domain/quality-rule-list"
-import { FacetedFilter } from "@/components/domain/faceted-filter"
-import { Input } from "@/components/ui/input"
+import { QualityRuleList } from "@/components/features/quality-rule-list"
+import { FacetedFilter } from "@/components/features/faceted-filter"
+import { Input } from "@/components/atomic/input"
 import { Search } from "lucide-react"
 
 import { MOCK_RULES } from "@/lib/data/mock-quality-data"

@@ -1,12 +1,12 @@
 "use client"
 
 import React from "react"
-import { KPICard } from "@/components/domain/kpi-card"
+import { KPICard } from "@/components/features/kpi-card"
 import { BarChart3, TrendingUp, HandCoins, ShieldAlert } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { AgentImpactGrid } from "@/components/domain/roi/agent-impact-grid"
-import { BusinessInitiativesTable } from "@/components/domain/roi/business-initiatives-table"
+import { Badge } from "@/components/atomic/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/atomic/tabs"
+import { AgentImpactGrid } from "@/components/features/roi/agent-impact-grid"
+import { BusinessInitiativesTable } from "@/components/features/roi/business-initiatives-table"
 
 const ROI_DATA = [
     { label: "R&D", value: "$1.4M", efficiency: "640h", automation: "72%", health: 94 },

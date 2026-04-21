@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { Shield, ArrowRight, Lock } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Button } from "@/components/atomic/button"
+import { Input } from "@/components/atomic/input"
 import { cn } from "@/lib/utils"
 
 interface LockScreenProps {

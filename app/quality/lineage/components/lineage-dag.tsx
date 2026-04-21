@@ -3,8 +3,8 @@
 import React, { useState } from "react"
 import { GitBranch, Database, Cpu, BarChart3, Zap, AlertTriangle, Play, Pause, ShieldAlert, Clock, Activity } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Switch } from "@/components/ui/switch"
-import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/atomic/switch"
+import { Label } from "@/components/atomic/label"
 import { type DagNode, BLAST_RADIUS_SCENARIOS } from "../lineage-data"
 
 interface LineageDAGProps {

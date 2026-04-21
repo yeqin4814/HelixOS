@@ -83,5 +83,3 @@ export async function deleteSynthesis(id: string): Promise<boolean> {
   }
 }
 
-export { calculateFindingConfidence, detectSupersession } from "./research-scoring";
-

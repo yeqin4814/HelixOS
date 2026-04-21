@@ -2,10 +2,10 @@
 
 import React from "react"
 import { Zap, History } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/atomic/card"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
 
 export function SynthesisControls() {
     return (

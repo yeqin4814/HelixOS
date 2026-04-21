@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { RequestsTab } from "@/components/domain/command-center/requests-tab"
+import { RequestsTab } from "@/components/features/command-center/requests-tab"
 
 export default function RequestsPage() {
     return (

@@ -2,7 +2,7 @@
 
 import React from "react"
 import { BookOpen, Activity, ScrollText, Printer, Share2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 
 interface InsightBookHeaderProps {
     isSynthesizing: boolean

@@ -1,7 +1,7 @@
 "use client"
 
-import { PartnershipHub } from "@/components/domain/management/partnership-hub"
-import { PageHeader } from "@/components/ui/page-header"
+import { PartnershipHub } from "@/components/features/management/partnership-hub"
+import { PageHeader } from "@/components/atomic/page-header"
 import { Handshake } from "lucide-react"
 
 export default function PartnershipPage() {

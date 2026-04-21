@@ -20,9 +20,11 @@ export interface CSRDraft {
 }
 
 import { logger } from './voltagent-config';
-import { createAgentPipeline, runMiddlewareStage, createRunContext } from './agent-middleware';
+import { createAgentPipeline, runMiddlewareStage, createRunContext } from "../agent-middleware";
 
 const pipeline = createAgentPipeline();
+
+import { reportingGraph } from './reporting/reporting-graph';
 
 /**
  * Generate a CSR (Clinical Study Report) through Reporting Graph Orchestration
@@ -39,25 +41,26 @@ export async function generateCSRDraft(
         const ctx = createRunContext('reporting-agent', 'REPORTING', `CSR Generation for ${studyId}`);
         await runMiddlewareStage('beforeRun', pipeline, ctx);
 
-        const { reportingWorkflow } = await import('./mastra-pilot/orchestration/reporting-workflow');
-        const run = await reportingWorkflow.createRun();
-        const graphResult: any = await run.start({ inputData: { studyId, studyTitle, results } });
+        const result = await reportingGraph.invoke({ studyId, studyTitle, results });
 
         // Trace intent for middleware
         ctx.intent = 'storytelling';
         await runMiddlewareStage('afterClassify', pipeline, ctx);
 
         // Finalize context
-        ctx.results = { sections: graphResult.results?.['csr-drafting']?.output?.sections };
+        ctx.results = { sections: result.draft?.sections };
         await runMiddlewareStage('afterRun', pipeline, ctx);
 
-        const status = graphResult.results?.['csr-signing']?.output?.finalStatus || 'unknown';
-        logger.info(`[REPORTING] MASTRA COMPLETED -> Status: ${status}`);
+        const status = result.signing?.finalStatus || 'unknown';
+        logger.info(`[REPORTING] GRAPH COMPLETED -> Status: ${status}`);
 
         return {
-            ...graphResult.results?.['csr-drafting']?.output,
-            complianceScore: graphResult.results?.['csr-audit']?.output?.complianceScore,
-            signature: graphResult.results?.['csr-signing']?.output?.signature,
+            studyId,
+            studyTitle,
+            abstract: result.draft?.abstract,
+            sections: result.draft?.sections,
+            complianceScore: result.audit?.complianceScore,
+            signature: result.signing?.signature,
             status
         };
 

@@ -2,8 +2,8 @@
 
 import React from "react"
 import { Cpu, ChevronRight } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card"
+import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
 import { MOLECULE_TEMPLATES } from "../constants/molecule-templates"
 

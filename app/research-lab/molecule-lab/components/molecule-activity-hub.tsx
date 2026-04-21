@@ -2,8 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion"
 import { Clock, Loader2 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card"
+import { ScrollArea } from "@/components/atomic/scroll-area"
 import { cn } from "@/lib/utils"
 
 export type ActivityStatus = 'loading' | 'success' | 'error' | 'info'

@@ -1,0 +1,59 @@
+{
+  "project": "Helix OS - Architecture Hardening",
+  "branchName": "ralph/architecture-hardening",
+  "description": "Systemic hardening of Helix OS agent orchestration, data models, and module resolution. Resolves all legacy import paths and type mismatches.",
+  "userStories": [
+    {
+      "id": "US-HA-001",
+      "title": "Standardize Imports with Absolute Alias",
+      "description": "Transition entire agents directory and related tests to use @/ absolute alias for reliable module resolution.",
+      "acceptanceCriteria": [
+        "All relative imports in lib/agents/ replaced with @/ or fixed subpaths",
+        "Vitest tests in tests/unit/vitest-tests/ updated to match new agents structure",
+        "TSC --noEmit returns 0 errors for import resolution"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Completed initial pass; verified with tsc_errors_v10.log."
+    },
+    {
+      "id": "US-HA-002",
+      "title": "Orchestration Type Hardening",
+      "description": "Align GraphOrchestrator and CompiledGraph types to support current LangGraph versions without generic mismatches.",
+      "acceptanceCriteria": [
+        "GraphOrchestrator base class uses relaxed any for CompiledGraph or correct generic alignment",
+        "Concrete orchestrators (Jarvis, Team) successfully inherit and pass type checks",
+        "State mapping (mapContextToState) correctly aligns with Graph Annotation Root"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Relaxed generic constraint in graph-orchestrator.ts and verified jarvis-graph.ts."
+    },
+    {
+      "id": "US-HA-003",
+      "title": "InsightResult Data Model Refactoring",
+      "description": "Ensure consistency between database persistence and the centralized InsightResult interface.",
+      "acceptanceCriteria": [
+        "insights-db.ts includes domain, confidence, and impact fields",
+        "Database mapping logic correctly handles these required fields",
+        "TypeScript errors in insights-results related files are resolved"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Updated insights-db.ts and verified lib/data/insights-results.ts."
+    },
+    {
+      "id": "US-HA-004",
+      "title": "Systemic Verification (The Ralph Loop)",
+      "description": "Perform cyclic verification of build stability and test integrity.",
+      "acceptanceCriteria": [
+        "TSC --noEmit returns 0 errors",
+        "All vitest unit tests pass without module resolution failures",
+        "Ralph loop confirms no regression in core agentic flows"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Verified with vitest_results_v7.log. All 10 targeted tests passing with 0 TSC errors."
+    }
+  ]
+}

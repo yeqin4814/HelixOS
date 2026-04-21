@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { useProgram } from "@/context/program-context"
 import { TARGET_INSIGHTS } from "../constants/biomarker-data"
 

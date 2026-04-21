@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+  width: 720pt; height: 405pt;
+  background-image: url('bg-dark.png');
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.accent {
+  width: 100%; height: 3pt;
+  background: #f59e0b;
+}
+h1 {
+  font-size: 20pt; font-weight: 700;
+  color: #f8fafc; margin: 18pt 0 4pt 36pt;
+}
+p.subtitle {
+  font-size: 10pt; color: #94a3b8;
+  margin: 0 0 12pt 36pt;
+  line-height: 1.4;
+}
+.pipeline {
+  display: flex;
+  gap: 6pt;
+  margin: 0 28pt;
+  align-items: stretch;
+}
+.stage {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.8);
+  border-top: 3pt solid #f59e0b;
+  border-radius: 4pt;
+  padding: 10pt;
+}
+.stage h3 {
+  font-size: 9pt; font-weight: 700;
+  color: #fcd34d; margin: 0 0 4pt 0;
+}
+.stage p {
+  font-size: 7pt; color: #94a3b8;
+  margin: 0; line-height: 1.5;
+}
+.details {
+  display: flex;
+  gap: 10pt;
+  margin: 12pt 36pt 0 36pt;
+}
+.detail-box {
+  flex: 1;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1pt solid rgba(245, 158, 11, 0.25);
+  border-radius: 4pt;
+  padding: 10pt;
+}
+.detail-box h4 {
+  font-size: 9pt; font-weight: 700;
+  color: #fcd34d; margin: 0 0 4pt 0;
+}
+.detail-box p {
+  font-size: 8pt; color: #cbd5e1;
+  margin: 0; line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<div class="accent"></div>
+<h1>Agentic Middleware Pipeline</h1>
+<p class="subtitle">Agno-inspired composable pipeline: every agent execution flows through structured guardrails and governance</p>
+<div class="pipeline">
+  <div class="stage">
+    <h3>1. Request</h3>
+    <p>Natural language input from JARVIS voice orchestrator or Marketplace intent canvas</p>
+  </div>
+  <div class="stage">
+    <h3>2. Input Guardrails</h3>
+    <p>PII Shield detection, token budget enforcement, scope boundary validation</p>
+  </div>
+  <div class="stage">
+    <h3>3. Classify Intent</h3>
+    <p>Real-time classification: greetings, commands, dismissals via detectIntent utility</p>
+  </div>
+  <div class="stage">
+    <h3>4. Dispatch</h3>
+    <p>Heuristic bypass (&lt;50ms) for cached queries or VoltAgent dynamic planning</p>
+  </div>
+  <div class="stage">
+    <h3>5. Gov Gate</h3>
+    <p>Flags high-risk intents (policy-change, data-deletion, access-grant) for human approval</p>
+  </div>
+  <div class="stage">
+    <h3>6. Synthesize</h3>
+    <p>Response + structured TraceStep events streamed live to UI</p>
+  </div>
+</div>
+<div class="details">
+  <div class="detail-box">
+    <h4>Reasoning Trace Emitter</h4>
+    <p>Streams structured TraceStep events at each pipeline stage for live UI display. Think, Search, Analyze steps visible in real-time.</p>
+  </div>
+  <div class="detail-box">
+    <h4>Governance Gate</h4>
+    <p>High-risk intents trigger modal approval UI. Policy changes, data deletions, and access grants require human-in-the-loop confirmation.</p>
+  </div>
+  <div class="detail-box">
+    <h4>Circuit Breakers</h4>
+    <p>Automatic API throttling and failover when downstream warehouses (Snowflake, Turso) exhibit latency spikes. Zero data loss.</p>
+  </div>
+</div>
+</body>
+</html>

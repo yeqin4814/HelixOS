@@ -19,10 +19,10 @@ import {
 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { NexusBenchmark, type BenchmarkMetrics, type AggregatedStats } from "@/lib/agent/nexus-benchmark"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 
 export default function NexusBenchmarkPage() {
     const [isMock, setIsMock] = useState(false)

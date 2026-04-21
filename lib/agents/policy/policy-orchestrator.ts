@@ -1,10 +1,27 @@
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { policyWorkflow } from '../mastra-pilot/orchestration/policy-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { policyGraph, type PolicyState } from './policy-graph';
 import { sentinelAgent, enforcerAgent, codifierAgent } from './sub-agents';
 
-class PolicyOrchestrator extends MastraOrchestrator {
+class PolicyOrchestrator extends GraphOrchestrator<PolicyState, any> {
+    protected readonly agentId = 'policy-agent';
+    public readonly agentName = 'Policy Agent';
+
     constructor() {
-        super(policyWorkflow, 'policy-agent', 'Policy Agent');
+        super(policyGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): PolicyState {
+        return {
+            query: ctx.request,
+            intent: 'unknown',
+            results: null,
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: PolicyState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -12,7 +29,11 @@ class PolicyOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Manages policy lifecycle, compliance monitoring, and automated enforcement';
-    public readonly version = '1.2.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new PolicyOrchestrator();

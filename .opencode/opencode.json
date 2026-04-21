@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "/Users/qin/Projects/DSDG OS/unified-cdo-os/.opencode/get-shit-done/*": "allow"
+    },
+    "external_directory": {
+      "/Users/qin/Projects/DSDG OS/unified-cdo-os/.opencode/get-shit-done/*": "allow"
+    }
+  }
+}

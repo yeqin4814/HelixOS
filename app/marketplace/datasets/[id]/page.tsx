@@ -1,24 +1,24 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
+import { Separator } from "@/components/atomic/separator"
 import { ArrowLeft, Share2, Printer, ShieldCheck, Database, Calendar, Users, FileText, CheckCircle2, Sparkles, ExternalLink } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { useMarketplace } from "@/components/domain/marketplace/marketplace-context"
+import { useMarketplace } from "@/components/features/marketplace/marketplace-context"
 import dynamic from "next/dynamic"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { Loader2 } from "lucide-react"
 
-import { DataEconomicsDashboard } from "@/components/domain/marketplace/data-economics-dashboard"
-import { SyntheticTwinPlayground } from "@/components/domain/marketplace/synthetic-twin-playground"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { DataEconomicsDashboard } from "@/components/features/marketplace/data-economics-dashboard"
+import { SyntheticTwinPlayground } from "@/components/features/marketplace/synthetic-twin-playground"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/atomic/tabs"
 import { notFound, useParams } from "next/navigation"
 import { fetchAssetDetails } from "@/lib/services/marketplace-om"
 import { AssetDetails } from "@/lib/domain/asset-types"
 
-const AccessRequestWizard = dynamic(() => import("@/components/domain/access-request/access-request-wizard").then(mod => mod.AccessRequestWizard), {
+const AccessRequestWizard = dynamic(() => import("@/components/features/access-request/access-request-wizard").then(mod => mod.AccessRequestWizard), {
     ssr: false,
     loading: () => null
 })

@@ -13,10 +13,10 @@ import {
     ShieldCheck
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { IntentCanvas } from "@/app/agentic-marketplace/components/intent-canvas"
 import { marketplaceConciergeAction } from "@/lib/actions/marketplace-actions"
-import { ReasoningTrace } from "@/components/domain/semantic/ReasoningTrace"
+import { ReasoningTrace } from "@/components/features/semantic/ReasoningTrace"
 import { AssetCard } from "./asset-card"
 
 

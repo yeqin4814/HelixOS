@@ -1,6 +1,6 @@
 import { SQLitePublicAccessRepository } from "@/lib/adapters/repositories/sqlite-public-access-repository";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card";
+import { Badge } from "@/components/atomic/badge";
 import { 
   Table, 
   TableBody, 
@@ -8,10 +8,10 @@ import {
   TableHead, 
   TableHeader, 
   TableRow 
-} from "@/components/ui/table";
+} from "@/components/atomic/table";
 import { Users, Mail, Clock, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
-import { EmailDigestButton } from "@/components/domain/admin/email-digest-button";
+import { EmailDigestButton } from "@/components/features/admin/email-digest-button";
 
 export const dynamic = 'force-dynamic';
 

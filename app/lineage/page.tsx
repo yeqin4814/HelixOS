@@ -2,18 +2,18 @@
 
 import { useState } from "react"
 import { Network, Activity, Zap, ShieldCheck, Search, Info, AlertTriangle, PlayCircle, Eye, History, X, ChevronRight } from "lucide-react"
-import { LineageDAG } from "@/components/domain/operations/lineage-dag"
-import { LifecycleSourceSelector } from "@/components/domain/operations/lifecycle-source-selector"
+import { LineageDAG } from "@/components/features/operations/lineage-dag"
+import { LifecycleSourceSelector } from "@/components/features/operations/lifecycle-source-selector"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { Separator } from "@/components/atomic/separator"
 import { useRouter } from "next/navigation"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import Link from "next/link"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 
-import { LineageContextPanel } from "@/components/domain/operations/lineage-context-panel"
+import { LineageContextPanel } from "@/components/features/operations/lineage-context-panel"
 
 type LineageMode = "MONITOR" | "RCA" | "PREDICTIVE" | "VERIFY"
 

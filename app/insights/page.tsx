@@ -1,17 +1,17 @@
 "use client"
 
 import React, { useState } from 'react';
-import { MOCK_STENCILS, Stencil, FunctionalZone } from "@/lib/insights-data";
-import { MOCK_RESULTS } from "@/lib/insights-results";
-import { InsightsAgentPanel } from "@/components/domain/insights/insights-agent-panel";
+import { MOCK_STENCILS, Stencil, FunctionalZone } from "@/lib/data/insights-data";
+import { MOCK_RESULTS } from "@/lib/data/insights-results";
+import { InsightsAgentPanel } from "@/components/features/insights/insights-agent-panel";
 import { BrainCircuit, Activity, Globe, Scale, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/atomic/button";
 import { cn } from "@/lib/utils";
-import { PageHeader } from "@/components/ui/page-header";
-import { ZoneCanvas, StencilExplorer, RecentDecisions } from "@/components/domain/insights/page-components";
+import { PageHeader } from "@/components/atomic/page-header";
+import { ZoneCanvas, StencilExplorer, RecentDecisions } from "@/components/features/insights/page-components";
 import { useSignalDiscovery } from "@/lib/hooks/use-signal-discovery";
-import { SignalBeacon } from "@/components/domain/insights/signal-beacon";
-import { ExecutiveBriefing } from "@/components/domain/insights/executive-briefing";
+import { SignalBeacon } from "@/components/features/insights/signal-beacon";
+import { ExecutiveBriefing } from "@/components/features/insights/executive-briefing";
 import { useRouter } from "next/navigation";
 import { InsightSignal } from "@/lib/insights/signals";
 import { useAuth } from "@/components/auth-context";

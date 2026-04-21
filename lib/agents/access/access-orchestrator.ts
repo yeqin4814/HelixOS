@@ -1,10 +1,29 @@
 import { gatekeeperAgent, provisionerAgent, reviewerAgent } from './sub-agents';
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { accessWorkflow } from '../mastra-pilot/orchestration/access-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { accessGraph, type AccessState } from './access-graph';
 
-class AccessOrchestrator extends MastraOrchestrator {
+class AccessOrchestrator extends GraphOrchestrator<AccessState, any> {
+    protected readonly agentId = 'access-agent';
+    public readonly agentName = 'Access Agent';
+
     constructor() {
-        super(accessWorkflow, 'access-agent', 'Access Agent');
+        super(accessGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): AccessState {
+        return {
+            query: ctx.request,
+            intent: 'unknown',
+            granted: false,
+            reason: '',
+            scope: [],
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: AccessState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -12,7 +31,11 @@ class AccessOrchestrator extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Handles identity and access management across data assets';
-    public readonly version = '2.0.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new AccessOrchestrator();

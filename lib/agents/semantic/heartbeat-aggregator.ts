@@ -1,5 +1,7 @@
 import { db } from "../../db";
 import { MemoryFragment, OperationalAuditLog } from "../../domain/semantic-types";
+import crypto from "crypto";
+
 
 /**
  * HeartbeatAggregator — Batches high-frequency agent writes to SQLite.

@@ -1,24 +1,24 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ComparisonGrid } from "@/components/domain/marketplace/comparison-grid"
-import { SourceSelector } from "@/components/domain/marketplace/source-selector"
-import { COMPARISON_SOURCES, COMPARISON_USE_CASES } from "@/lib/comparison-data"
+import { ComparisonGrid } from "@/components/features/marketplace/comparison-grid"
+import { SourceSelector } from "@/components/features/marketplace/source-selector"
+import { COMPARISON_SOURCES, COMPARISON_USE_CASES } from "@/lib/data/comparison-data"
 import { MARKETPLACE_COMPARISON_CONFIG } from "@/lib/marketplace/comparison-config"
 import { useSourceSelection } from "@/lib/hooks/use-source-selection"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { motion } from "framer-motion"
 import { FileDown, Sparkles, Layers } from "lucide-react"
 import { ComparisonSourceSchema } from "@/lib/validations/marketplace"
-import { PageHeader } from "@/components/ui/page-header"
-import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/atomic/page-header"
+import { useToast } from "@/components/atomic/toast"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue
-} from "@/components/ui/select"
+} from "@/components/atomic/select"
 
 /**
  * DataComparisonPage (DIP/SRP)

@@ -6,8 +6,8 @@ import { IntentCanvas } from "./components/intent-canvas"
 import { PreviewPlayground } from "./components/preview-playground"
 import { NegotiationSidebar } from "./components/negotiation-sidebar"
 import { GovernanceGuardian } from "./components/governance-guardian"
-import { ManagementDashboard } from "@/components/domain/marketplace/management-dashboard"
-import { DataProductBuilder } from "@/components/domain/marketplace/data-product-builder"
+import { ManagementDashboard } from "@/components/features/marketplace/management-dashboard"
+import { DataProductBuilder } from "@/components/features/marketplace/data-product-builder"
 import { 
     Sparkles, 
     ArrowRight, 
@@ -22,8 +22,8 @@ import {
     Library,
     Loader2
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { PageHeader } from "@/components/ui/page-header"
+import { Button } from "@/components/atomic/button"
+import { PageHeader } from "@/components/atomic/page-header"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 

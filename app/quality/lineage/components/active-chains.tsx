@@ -1,7 +1,7 @@
 "use client"
 
 import { Search, GitBranch, ChevronRight, Clock } from "lucide-react"
-import { Input } from "@/components/ui/input"
+import { Input } from "@/components/atomic/input"
 import { cn } from "@/lib/utils"
 import { type LineageChain } from "../lineage-data"
 

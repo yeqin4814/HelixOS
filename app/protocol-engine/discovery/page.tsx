@@ -1,6 +1,6 @@
 "use client"
 
-import ResearchDiscovery from "@/components/domain/protocol-engine/research-discovery"
+import ResearchDiscovery from "@/components/features/protocol-engine/research-discovery"
 
 export default function ProtocolDiscoveryPage() {
   return (

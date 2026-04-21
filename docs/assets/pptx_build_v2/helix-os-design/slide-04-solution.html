@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+  width: 720pt; height: 405pt;
+  background-image: url('bg-dark.png');
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.accent {
+  width: 100%; height: 3pt;
+  background: #7c3aed;
+}
+h1 {
+  font-size: 22pt; font-weight: 700;
+  color: #f8fafc; margin: 22pt 0 4pt 36pt;
+}
+p.subtitle {
+  font-size: 10pt; color: #94a3b8;
+  margin: 0 0 14pt 36pt;
+  max-width: 600pt;
+  line-height: 1.5;
+}
+.solution-grid {
+  display: flex;
+  gap: 12pt;
+  margin: 0 36pt;
+}
+.sol-card {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.8);
+  border-top: 3pt solid #7c3aed;
+  border-radius: 4pt;
+  padding: 12pt;
+}
+.sol-card h3 {
+  font-size: 11pt; font-weight: 700;
+  color: #c4b5fd; margin: 0 0 6pt 0;
+}
+.sol-card p {
+  font-size: 8pt; color: #94a3b8;
+  margin: 0 0 4pt 0; line-height: 1.5;
+}
+.bottom-stats {
+  display: flex;
+  gap: 10pt;
+  margin: 12pt 36pt 0 36pt;
+}
+.b-stat {
+  flex: 1;
+  background: rgba(124, 58, 237, 0.15);
+  border: 1pt solid rgba(124, 58, 237, 0.3);
+  border-radius: 4pt;
+  padding: 8pt;
+  text-align: center;
+}
+.b-stat p.val {
+  font-size: 18pt; font-weight: 700;
+  color: #c4b5fd; margin: 0;
+}
+.b-stat p.lbl {
+  font-size: 7pt; color: #94a3b8; margin: 2pt 0 0 0;
+}
+</style>
+</head>
+<body>
+<div class="accent"></div>
+<h1>The Solution: <span style="color: #c4b5fd;">Agentic Operating System</span></h1>
+<p class="subtitle">A revolutionary Agentic AI Layer with an Agno-inspired Middleware Pipeline that transforms governance from a manual burden into an automated, auditable, and trustworthy process.</p>
+<div class="solution-grid">
+  <div class="sol-card">
+    <h3>Middleware Pipeline</h3>
+    <p>Every agent execution passes through composable middleware: Input Guardrails, Intent Classification, Governance Gates, and Reasoning Trace Emitters.</p>
+  </div>
+  <div class="sol-card">
+    <h3>Hexagonal Architecture</h3>
+    <p>Clean port-adapter decoupling isolates business logic from LLM providers. Hot-swap models (OpenAI to Llama-3) without modifying domain code.</p>
+  </div>
+  <div class="sol-card">
+    <h3>Domain-Driven Taxonomy</h3>
+    <p>4-tier structure: Core Framework, Orchestrators, Specialists, and Providers. Bounded contexts for Clinical, Commercial, AI, and Governance.</p>
+  </div>
+  <div class="sol-card">
+    <h3>Secure Enclave</h3>
+    <p>NVIDIA NeMo-Claw provides isolated sandboxes with Landlock egress rules. Medical-MCP for Cochrane, ClinicalTrials.gov access.</p>
+  </div>
+</div>
+<div class="bottom-stats">
+  <div class="b-stat">
+    <p class="val">11</p>
+    <p class="lbl">Platform Agents</p>
+  </div>
+  <div class="b-stat">
+    <p class="val">30+</p>
+    <p class="lbl">Specialist Sub-Agents</p>
+  </div>
+  <div class="b-stat">
+    <p class="val">4</p>
+    <p class="lbl">Bounded Contexts</p>
+  </div>
+  <div class="b-stat">
+    <p class="val">7</p>
+    <p class="lbl">Integrated Centers</p>
+  </div>
+  <div class="b-stat">
+    <p class="val">6</p>
+    <p class="lbl">Phase Lifecycle</p>
+  </div>
+</div>
+</body>
+</html>

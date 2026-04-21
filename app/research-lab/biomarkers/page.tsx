@@ -19,12 +19,12 @@ import {
   BarChart4,
   ScrollText
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
-import { useToast } from "@/components/ui/toast"
+import { Button } from "@/components/atomic/button"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card"
+import { Input } from "@/components/atomic/input"
+import { Badge } from "@/components/atomic/badge"
+import { Progress } from "@/components/atomic/progress"
+import { useToast } from "@/components/atomic/toast"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 import { cn } from "@/lib/utils"

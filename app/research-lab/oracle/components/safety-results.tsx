@@ -3,10 +3,10 @@
 import React from "react"
 import Link from "next/link"
 import { Activity, AlertTriangle, Zap, Eye, ScrollText, ChevronRight, ShieldAlert } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/atomic/card"
+import { Progress } from "@/components/atomic/progress"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 
 interface SafetyResultsProps {

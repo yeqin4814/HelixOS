@@ -1,6 +1,6 @@
 "use client"
 
-import AuthoringCanvas from "@/components/domain/protocol-engine/authoring-canvas"
+import AuthoringCanvas from "@/components/features/protocol-engine/authoring-canvas"
 
 export default function ProtocolEngineCanvasPage() {
   return (

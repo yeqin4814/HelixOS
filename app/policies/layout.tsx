@@ -13,7 +13,7 @@ import {
     Filter,
     Bot
 } from "lucide-react"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 
 import { useRouter, useSearchParams } from "next/navigation"
 

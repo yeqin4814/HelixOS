@@ -15,8 +15,8 @@ import {
     CheckCircle2
 } from "lucide-react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
 import { generateImpactReport, getDownstreamBreaches, type ImpactRisk } from "@/lib/domain/lineage/impact-service"
 

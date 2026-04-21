@@ -1,5 +1,5 @@
 import { Annotation } from "@langchain/langgraph";
-import { HelixBaseState } from "../orchestration/helix-state";
+import { HelixBaseState } from "../core/helix-state";
 
 /**
  * Protocol State Schema (State Management)

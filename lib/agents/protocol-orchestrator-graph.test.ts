@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { runProtocolOrchestrator } from './protocol-orchestrator-graph';
 import * as agents from './evidence-agents';
-import { runLibrarianGraph } from './discovery/librarian-graph';
+import { runLibrarianGraph } from './evidence/librarian-graph';
 
 // Mock Librarian sub-graph
-vi.mock('./discovery/librarian-graph', () => ({
+vi.mock('./evidence/librarian-graph', () => ({
     runLibrarianGraph: vi.fn(),
 }));
 

@@ -15,10 +15,10 @@ import {
     Hash,
     Beaker
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
-import { useToast } from "@/components/ui/toast"
-import { PageHeader } from "@/components/ui/page-header"
+import { useToast } from "@/components/atomic/toast"
+import { PageHeader } from "@/components/atomic/page-header"
 
 interface Variable {
     id: string

@@ -1,13 +1,13 @@
 "use client"
 
 import React from "react"
-import { QualityKPIHeader } from "@/components/domain/command-center/quality-center/QualityKPIHeader"
-import { AssetGovernanceTable } from "@/components/domain/command-center/quality-center/AssetGovernanceTable"
-import { TrustIndexHeatmap } from "@/components/domain/command-center/quality-center/TrustIndexHeatmap"
-import { QualityRemediationFeed } from "@/components/domain/command-center/quality-center/QualityRemediationFeed"
-import { QualitySidebar } from "@/components/domain/command-center/quality-center/QualitySidebar"
-import { ModelTrustPanel } from "@/components/domain/command-center/quality-center/ModelTrustPanel"
-import { RecentIncidents } from "@/components/domain/quality/recent-incidents"
+import { QualityKPIHeader } from "@/components/features/command-center/quality-center/QualityKPIHeader"
+import { AssetGovernanceTable } from "@/components/features/command-center/quality-center/AssetGovernanceTable"
+import { TrustIndexHeatmap } from "@/components/features/command-center/quality-center/TrustIndexHeatmap"
+import { QualityRemediationFeed } from "@/components/features/command-center/quality-center/QualityRemediationFeed"
+import { QualitySidebar } from "@/components/features/command-center/quality-center/QualitySidebar"
+import { ModelTrustPanel } from "@/components/features/command-center/quality-center/ModelTrustPanel"
+import { RecentIncidents } from "@/components/features/quality/recent-incidents"
 
 export default function QualitySubPage() {
     return (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AgentMessage } from "@/components/domain/agentic-dqm/agent-board";
+import { AgentMessage } from "@/components/features/agentic-dqm/agent-board";
 
 export const useAgentBoard = () => {
     const [agentMessages, setAgentMessages] = useState<AgentMessage[]>([

@@ -5,9 +5,9 @@ import { useSearchParams } from "next/navigation"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { AgenticConciergeModal } from "./components/agentic-concierge-modal"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import {
     Search,
     Layers,
@@ -21,8 +21,8 @@ import {
     ChevronRight,
     Activity
 } from "lucide-react"
-import { PageHeader } from "@/components/ui/page-header"
-import { PersonaGuard } from "@/components/shell/persona-guard"
+import { PageHeader } from "@/components/atomic/page-header"
+import { PersonaGuard } from "@/components/layout/persona-guard"
 import { useRouter } from "next/navigation"
 import { fetchMarketplaceAssets } from "@/lib/services/marketplace-om"
 

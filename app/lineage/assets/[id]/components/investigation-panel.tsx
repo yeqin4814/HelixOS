@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { AlertTriangle, ShieldAlert, CheckCircle2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 
 interface InvestigationPanelProps {
     incidentId: string;

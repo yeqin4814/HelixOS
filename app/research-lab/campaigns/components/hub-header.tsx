@@ -2,7 +2,7 @@
 
 import React from "react"
 import { TrendingUp } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 
 export function HubHeader() {
     return (

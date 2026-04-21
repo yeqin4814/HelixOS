@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/atomic/button";
+import { Badge } from "@/components/atomic/badge";
+import { ScrollArea } from "@/components/atomic/scroll-area";
 import { ChevronLeft, Share2, Filter, AlertTriangle, ShieldAlert, CheckCircle, Search, BarChart3, Database } from "lucide-react";
 import Link from "next/link";
 

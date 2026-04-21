@@ -13,7 +13,7 @@ import { CLINICAL_OBJECTS, CLINICAL_ACTIONS } from './clinical-ontology';
 import { COMMERCIAL_OBJECTS, COMMERCIAL_ACTIONS } from './commercial-ontology';
 import { GOVERNANCE_OBJECTS, GOVERNANCE_ACTIONS } from './governance-ontology';
 import { AI_OBJECTS, AI_ACTIONS } from './ai-ontology';
-import type { FunctionalZone } from '@/lib/insights-data';
+import type { FunctionalZone } from '@/lib/data/insights-data';
 
 // Re-export all types for consumers
 export type { OntologyObjectType, OntologyActionType, OntologyObject, OntologyAction } from './types';

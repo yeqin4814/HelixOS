@@ -2,9 +2,9 @@
 
 import React from "react"
 import { Box, Layers, Play, Activity } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/atomic/card"
+import { Badge } from "@/components/atomic/badge"
+import { Button } from "@/components/atomic/button"
 import { MoleculeViewer3D } from "./molecule-viewer-3d"
 import { MOLECULE_TEMPLATES } from "../constants/molecule-templates"
 

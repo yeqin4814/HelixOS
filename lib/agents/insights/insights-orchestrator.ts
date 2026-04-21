@@ -1,9 +1,26 @@
-import { MastraOrchestrator } from '../core/mastra-orchestrator';
-import { insightsWorkflow } from '../mastra-pilot/orchestration/insights-workflow';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { type AgentRunContext } from '../agent-middleware';
+import { insightsGraph, type InsightsState } from './insights-graph';
 
-class InsightsOrchestratorShim extends MastraOrchestrator {
+class InsightsOrchestratorShim extends GraphOrchestrator<InsightsState, any> {
+    protected readonly agentId = 'insights-agent';
+    public readonly agentName = 'Insights Agent';
+
     constructor() {
-        super(insightsWorkflow, 'insights-agent', 'Insights Agent');
+        super(insightsGraph);
+    }
+
+    protected mapContextToState(ctx: AgentRunContext): InsightsState {
+        return {
+            query: ctx.request,
+            intent: 'unknown',
+            narrative: '',
+            finalResponse: null
+        };
+    }
+
+    protected mapStateToResult(state: InsightsState, ctx: AgentRunContext): any {
+        return state.finalResponse || { error: "Synthesis failed" };
     }
 
     public getSubAgents() {
@@ -11,7 +28,11 @@ class InsightsOrchestratorShim extends MastraOrchestrator {
     }
 
     public readonly purpose = 'Strategic AI Concierge for analytical stencils and on-demand simulations';
-    public readonly version = '1.2.0-MASTRA';
+    public readonly version = '3.0.0-GRAPH';
+
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        return { status: 'ERROR', message: error.message };
+    }
 }
 
 const orchestrator = new InsightsOrchestratorShim();
@@ -37,10 +58,10 @@ export class InsightsOrchestrator {
 
     async run() {
         try {
-            const { runInsightsGraph } = await import('../orchestration/insights-graph');
-            return await runInsightsGraph(this.request);
+            // Updated to use the new singleton instance for consistency
+            return await orchestrator.execute(this.request);
         } catch (error) {
-            console.error("[INSIGHTS ORCHESTRATOR] Graph failure:", error);
+            console.error("[INSIGHTS ORCHESTRATOR] Execution failure:", error);
             throw error;
         }
     }

@@ -1,7 +1,7 @@
 "use client"
 
 import { useProgram } from "@/context/program-context"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { NDAAutomator } from "./components/nda-automator"
 import { useSubmission } from "./hooks/use-submission"
 import { SubmissionHeader } from "./components/submission-header"

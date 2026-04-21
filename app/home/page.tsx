@@ -31,13 +31,13 @@ import {
     Tag,
     Workflow
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { useAuth } from "@/components/auth-context"
-import { MOCK_DATASETS } from "@/lib/marketplace-data"
-import { MOCK_CONTRACTS } from "@/lib/contract-data"
+import { MOCK_DATASETS } from "@/lib/data/marketplace-data"
+import { MOCK_CONTRACTS } from "@/lib/data/contract-data"
 import { useRouter } from "next/navigation"
 
 const container = {

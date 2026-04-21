@@ -1,6 +1,6 @@
 "use client"
 
-import FlywheelDashboard from "@/components/domain/protocol-engine/flywheel-dashboard"
+import FlywheelDashboard from "@/components/features/protocol-engine/flywheel-dashboard"
 
 export default function ProtocolEngineLandingPage() {
     return (

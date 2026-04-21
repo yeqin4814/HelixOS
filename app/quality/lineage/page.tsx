@@ -1,13 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { KPICard } from "@/components/domain/kpi-card"
+import { KPICard } from "@/components/features/kpi-card"
 import { ShieldCheck, Activity, Bot, Radar, GitBranch, Share2, AlertCircle } from "lucide-react"
 import { ImpactRadar } from "./components/impact-radar"
 import { LineageDAG } from "./components/lineage-dag"
 import { ActiveChains } from "./components/active-chains"
 import { CrossModuleLinks } from "./components/cross-module-links"
-import { PageHeader } from "@/components/ui/page-header"
+import { PageHeader } from "@/components/atomic/page-header"
 import { BLAST_RADIUS_SCENARIOS, LINEAGE_CHAINS, DAG_NODES, CROSS_MODULE_LINKS } from "./lineage-data"
 
 export default function LineagePage() {

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Binary, Play, ArrowRight, Settings, Plus, Sparkles, Database, TestTube2, Workflow, History, Loader2, BookOpen } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { useToast } from "@/components/ui/toast"
+import { useToast } from "@/components/atomic/toast"
 import { useProgram } from "@/context/program-context"
 import Link from "next/link"
 

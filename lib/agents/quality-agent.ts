@@ -1,7 +1,7 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import { generateText, tool, ModelMessage as CoreMessage } from "ai"
 import { z } from "zod"
-import { provider, defaultModel } from "./voltagent-config"
+import { provider, defaultModel, logger } from "./voltagent-config"
 import { auditService } from "./semantic/audit-service"
 
 // Agent State
@@ -96,35 +96,18 @@ export const qualityTools = {
 
 // --- Agent Logic ---
 
-import { createRunContext, createAgentPipeline, runMiddlewareStage } from "./agent-middleware";
-import { logger } from "./voltagent-config";
-
-const pipeline = createAgentPipeline();
+import { qualityPlatformOrchestrator } from "./quality/quality-orchestrator";
 
 export async function generateQualityResponse(input: string | CoreMessage[], threadId: string = "default-quality") {
     try {
         const message = typeof input === 'string' ? input : input[input.length - 1].content as string;
-        logger.info(`[Quality Agent] INVOKING GRAPH -> Thread: ${threadId} | Request: ${message.substring(0, 50)}...`);
+        logger.info(`[Quality Agent] INVOKING NEW ORCHESTRATOR -> Thread: ${threadId}`);
         
-        // Initialize Middleware Context
-        const ctx = createRunContext('quality-agent', 'Quality Agent', message);
-        await runMiddlewareStage('beforeRun', pipeline, ctx);
-
-        // Dynamic import to prevent LangGraph from leaking into client bundles
-        const { runQualityGraph } = await import("./orchestration/quality-graph");
-        const graphResult = (await runQualityGraph(message, threadId)) as any;
-
-        // Trace intent for middleware
-        ctx.intent = graphResult.intent;
-        await runMiddlewareStage('afterClassify', pipeline, ctx);
-
-        // Finalize context
-        ctx.results = graphResult.results;
-        await runMiddlewareStage('afterRun', pipeline, ctx);
+        const result = await qualityPlatformOrchestrator.generateText(message, { threadId });
 
         return {
-            text: graphResult.finalResponse || "Quality assessment complete.",
-            state: graphResult
+            text: result.text || "Quality assessment complete.",
+            state: result.state
         };
     } catch (error) {
         logger.error(`Quality Agent Error: ${error}`);

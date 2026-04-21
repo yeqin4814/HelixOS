@@ -2,7 +2,7 @@
 
 import React from "react"
 import { BookOpen } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/atomic/button"
 import { useProgram } from "@/context/program-context"
 import { IntegrityAuditor } from "./integrity-auditor"
 import { InsightBookHeader } from "./components/insight-book-header"
