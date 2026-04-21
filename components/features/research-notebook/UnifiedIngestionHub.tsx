@@ -21,12 +21,13 @@ import {
   Settings
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/atomic/button"
-import { Input } from "@/components/atomic/input"
-import { Badge } from "@/components/atomic/badge"
-import { Separator } from "@/components/atomic/separator"
-import { Progress } from "@/components/atomic/progress"
-import { toast as sonnerToast } from "sonner"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
+import { Progress } from "@/components/ui/progress"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { ingestFileAction, ingestUrlAction } from "@/lib/actions/research/ingestion-actions"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
 import { DiscoverySearchResults, MeshTerm } from "@/types/research"
@@ -35,7 +36,7 @@ import { MeshTermSelector } from "./filters/MeshTermSelector"
 
 interface UnifiedIngestionHubProps {
   notebookId: string | undefined
-  onSearch: (query: string, focus: string, filters?: any) => void
+  onSearch: (query: string, strategy?: any, filters?: any) => void
   isSearching: boolean
   onIngestionComplete?: () => void
 }
@@ -61,6 +62,7 @@ export function UnifiedIngestionHub({
   const [meshTerms, setMeshTerms] = useState<MeshTerm[]>([])
   const [meshLogic, setMeshLogic] = useState<'AND' | 'OR'>('AND')
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const feedback = useFeedback()
 
   // Scout Filters (from ResearchScouter)
   const [activeStrategy, setActiveStrategy] = useState("helix-weighted")
@@ -90,14 +92,14 @@ export function UnifiedIngestionHub({
       const res = await ingestUrlAction(notebookId, url)
       setProgress(100)
       if (res.success) {
-        sonnerToast.success("URL ingested into notebook context")
+        feedback.setSuccess("URL ingested into notebook context")
         setUrl("")
         onIngestionComplete?.()
       } else {
-        sonnerToast.error(res.error || "Failed to ingest URL")
+        feedback.setError(res.error || "Failed to ingest URL")
       }
     } catch (err) {
-      sonnerToast.error("Direct ingestion failure")
+      feedback.setError("Direct ingestion failure")
     } finally {
       setTimeout(() => {
         setIsProcessing(false)
@@ -108,7 +110,7 @@ export function UnifiedIngestionHub({
 
   const handleFile = async (file: File) => {
     if (!notebookId) {
-      sonnerToast.error("Initialize a notebook first")
+      feedback.setError("Initialize a notebook first")
       return
     }
     
@@ -122,17 +124,17 @@ export function UnifiedIngestionHub({
         const res = await ingestFileAction(notebookId, file.name, base64)
         setProgress(100)
         if (res.success) {
-          sonnerToast.success(`Integrated ${file.name}`)
+          feedback.setSuccess(`Integrated ${file.name}`)
           onIngestionComplete?.()
         } else {
-          sonnerToast.error(res.error || "Extraction failed")
+          feedback.setError(res.error || "Extraction failed")
         }
         setIsProcessing(false)
         setProgress(0)
       }
       reader.readAsDataURL(file)
     } catch (err) {
-      sonnerToast.error("Local file extraction failed")
+      feedback.setError("Local file extraction failed")
       setIsProcessing(false)
     }
   }
@@ -148,9 +150,9 @@ export function UnifiedIngestionHub({
         meshLogic: meshTerms.length > 0 ? meshLogic : undefined
       })
       setSearchResults(results)
-      sonnerToast.success(`Found ${results.totalResults} results across sources`)
+      feedback.setSuccess(`Found ${results.totalResults} results across sources`)
     } catch (err) {
-      sonnerToast.error("Search failed. Please try again.")
+      feedback.setError("Search failed. Please try again.")
       setSearchResults(null)
     } finally {
       setIsPerformingSearch(false)
@@ -159,6 +161,7 @@ export function UnifiedIngestionHub({
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6">
+      <InlineStatus feedback={feedback.feedback} />
       {/* Mode Selectors */}
       <div className="flex items-center justify-center gap-2">
         {(['scout', 'upload', 'url', 'search'] as const).map((type) => (
@@ -206,6 +209,7 @@ export function UnifiedIngestionHub({
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search clinical registries, pathways, or research nodes…"
                     className="flex-1 bg-transparent border-none focus-visible:ring-0 text-lg font-bold placeholder:text-muted-foreground/20 h-16 transition-all font-fira"
+                    data-testid="scout-search-input"
                   />
                   <div className="flex items-center gap-3 pr-4">
                     <button
@@ -223,6 +227,7 @@ export function UnifiedIngestionHub({
                       type="submit" 
                       disabled={isSearching || !query}
                       className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
+                      data-testid="scout-submit-button"
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}
                       Scout
@@ -247,7 +252,8 @@ export function UnifiedIngestionHub({
                   <Input 
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
-                    placeholder="Paste DOI, PubMed URL, or ClinicalTrial.gov link…"
+                    placeholder={notebookId ? "Paste DOI, PubMed URL, or ClinicalTrial.gov link…" : "Initialize workspace to enable URL ingestion…"}
+                    disabled={!notebookId}
                     className="flex-1 bg-transparent border-none focus-visible:ring-0 text-lg font-bold placeholder:text-muted-foreground/20 h-16 font-fira"
                   />
                   <div className="pr-4">
@@ -270,8 +276,11 @@ export function UnifiedIngestionHub({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="flex items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-[2rem] hover:border-success/30 hover:bg-success/5 transition-all cursor-pointer group/upload"
-                onClick={() => fileInputRef.current?.click()}
+                className={cn(
+                  "flex items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-[2rem] transition-all cursor-pointer group/upload",
+                  notebookId ? "hover:border-success/30 hover:bg-success/5" : "opacity-50 cursor-not-allowed"
+                )}
+                onClick={() => notebookId && fileInputRef.current?.click()}
               >
                   <input 
                     type="file" 
@@ -281,12 +290,22 @@ export function UnifiedIngestionHub({
                     accept=".pdf,.docx,.txt"
                   />
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center group-hover/upload:bg-success/10 transition-colors">
-                      <FileUp className="w-6 h-6 text-muted-foreground/40 group-hover/upload:text-success" />
+                    <div className={cn(
+                      "w-12 h-12 rounded-2xl bg-muted flex items-center justify-center transition-colors",
+                      notebookId && "group-hover/upload:bg-success/10"
+                    )}>
+                      <FileUp className={cn(
+                        "w-6 h-6 text-muted-foreground/40",
+                        notebookId && "group-hover/upload:text-success"
+                      )} />
                     </div>
                     <div className="text-center">
-                      <p className="text-[11px] font-black uppercase tracking-widest text-foreground group-hover/upload:text-success transition-colors font-fira">Drop Clinical Protocols</p>
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-tight">PDF, DOCX up to 50MB</p>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-foreground font-fira">
+                        {notebookId ? "Drop Clinical Protocols" : "Workspace Required"}
+                      </p>
+                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-tight">
+                        {notebookId ? "PDF, DOCX up to 50MB" : "Initialize a notebook to enable uploads"}
+                      </p>
                     </div>
                   </div>
               </motion.div>

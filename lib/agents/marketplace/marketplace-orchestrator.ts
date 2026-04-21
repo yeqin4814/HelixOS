@@ -1,38 +1,31 @@
-import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
-import { marketplaceGraph, type MarketplaceState } from './marketplace-graph';
+import { logger } from '../voltagent-config';
 
-class MarketplaceOrchestrator extends GraphOrchestrator<MarketplaceState, any> {
+class MarketplaceOrchestrator extends AbstractOrchestrator<any> {
     protected readonly agentId = 'marketplace-agent';
     public readonly agentName = 'Marketplace Agent';
-
-    constructor() {
-        super(marketplaceGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): MarketplaceState {
-        return {
-            query: ctx.request,
-            toolName: 'none',
-            shouldCall: false,
-            toolResults: null,
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: MarketplaceState, ctx: AgentRunContext): any {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return [];
     }
 
     public readonly purpose = 'Strategic Concierge for data asset procurement and fit-for-purpose scoring';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
-        return { status: 'ERROR', message: error.message };
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 
@@ -48,4 +41,3 @@ export const marketplacePlatformOrchestrator: any = {
 };
 
 export const marketplaceAgent = marketplacePlatformOrchestrator;
-

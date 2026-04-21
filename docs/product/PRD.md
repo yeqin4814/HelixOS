@@ -43,63 +43,44 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Commercial Alignment**: Assets categorized by lifecycle stage and business priority.
 
 ### C. AI Agent Panel (Mission Control)
-- **Agent Oversight**: Real-time status and cost monitoring for all platform agents and their sub-agents.
-- **Mission Queue**: Transparent visibility into automated background governance tasks.
-- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing using the **Qwen-Agent Framework** for robust instruction following and long-context reasoning.
-- **LLM Substrate**: Integrated with **Clinivisa / Ollama** for locally-hosted, high-performance model invocation (`gemma-4`, `qwen3.5-opus:27b`).
-
+- **Agent Orchestration**: Coordination layer managing agent dependencies and task routing using the **Mastra Orchestration Framework**. All agents inherit from a standardized `AbstractOrchestrator` shim, ensuring consistent application of global middleware, telemetry, and guardrails.
+- **LLM Substrate**: Integrated with Blackwell-optimized **Ollama** (`v0.5.0+`) for high-performance model invocation (`gemma-4`, `qwen3.5`).
 #### Hierarchical Multi-Agent Architecture
-Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.
+Helix OS employs a hierarchical multi-agent system where **11 Platform-Level Agents** orchestrate specialized **Sub-Agents** for domain-specific operations.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                        HELIX OS AGENT ARCHITECTURE                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
-│  │   POLICY    │ │   QUALITY   │ │   ACCESS    │ │    KPI      │ │  BROKERAGE  │  │
-│  │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │  │
-│  └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘  │
-│        │               │               │               │               │          │
-│  ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐    │
-│  │ Sentinel  │   │ Watchman  │   │ Gatekeeper│   │ Analyst   │   │ Shopper   │    │
-│  │ Codifier  │   │ Auditor   │   │ Provisioner│  │ Forecaster│   │ Broker    │    │
-│  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Analyst   │    │
-│  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Guardian  │    │
-│  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Curator   │    │
-│  └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘    │
-│        │               │               │               │               │          │
-├────────┴───────────────┴───────────────┴───────────────┴───────────────┴──────────┤
-│             EVIDENCE AGENT (Clinical Rigor) & SAFETY AGENT (Pharmacovigilance)    │
-│    ┌───────────────────────────┐           ┌──────────────────────────┐           │
-│    │      EVIDENCE AGENT       │           │       SAFETY AGENT       │           │
-│    └─────────────┬─────────────┘           └─────────────┬────────────┘           │
-│  ┌───────────────▼───────────────┐       ┌───────────────▼──────────────┐         │
-│  │ Researcher, Scenario Architect│       │  Watchtower, Triage Analyst  │         │
-│  │ Feasibility, Medical Writer  │       │  Signal Hunter, REMS Arch.   │         │
-│  └───────────────┬───────────────┘       └───────────────┬──────────────┘         │
-│                  │                                       │                        │
-├──────────────────┴───────────────────────────────────────┴────────────────────────┤
-│                ENTERPRISE AGENTIC SEMANTIC LAYER (EASL)                           │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
-│  │  Modeling   │ │   Context   │ │   Memory    │ │  Retrieval  │ │  Ontology   │  │
-│  │   Agent     │ │    Agent    │ │    Agent    │ │    Agent    │ │   Agent     │  │
-│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘  │
-└───────────────────────────────────────────────────────────────────────────────────┘
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
+│  │  POLICY  │ │ QUALITY  │ │  ACCESS  │ │   KPI    │ │  SEARCH  │ │ SEMANTIC │  │
+│  │  AGENT   │ │  AGENT   │ │  AGENT   │ │  AGENT   │ │  AGENT   │ │  AGENT   │  │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘  │
+│                                                                              │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌─────────────┐         │
+│  │ EVIDENCE │ │ INSIGHTS │ │ MARKETP. │ │ REGISTRY │ │    TEAM     │         │
+│  │  AGENT   │ │  AGENT   │ │  AGENT   │ │  AGENT   │ │ORCHESTRATOR │         │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └─────────────┘         │
+├──────────────────────────────────────────────────────────────────────────────┤
+│               ENTERPRISE AGENTIC SEMANTIC LAYER (EASL)                       │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ##### Platform-Level Agent Overview
 
 | Agent | Domain | Sub-Agents | Primary Responsibility |
 |-------|--------|------------|------------------------|
-| **Policy Agent** | Governance | Sentinel, Codifier, Enforcer, Arbiter, Steward | Policy lifecycle, compliance, and enforcement automation |
-| **Evidence Agent** | Clinical Rigor | Researcher, Scenario Architect, Feasibility Analyst, Medical Writer, Integrity Auditor | Regulatory-grade RWE study design (TTE), CSR generation, and audit trails |
-| **Safety Agent** | Drug Safety | Watchtower, Triage Analyst, Signal Hunter, REMS Architect | Real-time surveillance, disproportionality analysis, and label impact prediction |
-| **Quality Agent** | Data Quality | Watchman, Auditor, Investigator, Diagnostician, Governor | Data observability, validation, anomaly detection, and remediation |
-| **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer, Auditor, Revoker | Identity management, access requests, and permission lifecycle |
-| **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
-| **Brokerage Agent**| Discovery & Fulfillment | Shopper, Broker, Analyst, Guardian, Curator | Asset recommendation, automated negotiation, in-situ value gen, and protective oversight |
-| **Insights Agent**| Self-Service | Concierge, Simulator, Artist, Storyteller | Business intent mapping, scenario simulation, viz, and reporting |
-| **Semantic Agent**| Infrastructure | Modeling, Context, Memory, Retrieval, Metadata, Ontology | **Lead Agent**: Cognitive substrate, knowledge engineering, and regulatory memory |
+| **Policy Agent** | Governance | Sentinel, Codifier | Policy lifecycle and compliance automation |
+| **Evidence Agent** | Research | Researcher, Designer, Analyst, Supervisor, Scribe | RWE study design (TTE) and synthesis |
+| **Quality Agent** | Data Quality | Watchman, Auditor, Investigator | Data observability and remediation |
+| **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer | JIT access and permission lifecycle |
+| **KPI Agent** | BI/Metrics | Analyst, Forecaster, Alerter | Metrics tracking and ROI reporting |
+| **Search Agent** | Discovery | Searcher, Indexer, Federated Runner | Semantic search and federation |
+| **Insights Agent**| Self-Service | Concierge, Simulator, Artist | Intent mapping and simulation |
+| **Marketplace Agent**| Procurement | Shopper, Broker, Analyst | Data brokerage and negotiation |
+| **Registry Agent**| AI Management| Auditor, Benchmarker, Ethicist | Model lifecycle and compliance |
+| **Semantic Agent**| Infrastructure| Modeling, Context, Memory | EASL orchestration (Lead Agent) |
+| **Team Orchestrator**| Coordination| Decomposer, Executor, Synthesizer| Chief of Staff for multi-agent workflows |
 
 ---
 
@@ -767,20 +748,20 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 - **Core Functional Modules**:
 
 #### 0. Research Notebook (Evidence Discovery & Synthesis)
-*Orchestrated by the **Evidence Agent** (Researcher, Scenario Architect) and **Semantic Agent** (Retrieval, Knowledge Engineering).*
+*Orchestrated by the **Evidence Agent** (Researcher, Scribe) and **Semantic Agent** (Retrieval).*
 
-**Purpose**: Centralized workspace for scientists to discover, ingest, review, and synthesize research evidence from multiple sources (PubMed, ClinicalTrials.gov, Cochrane Library, internal documents, custom URLs) into regulatory-grade supporting evidence.
+**Purpose**: Centralized workspace for scientists to discover, ingest, review, and synthesize research evidence using the **Liquid Glass** design system.
 
 **Key Features**:
-- **Obsidian-Inspired Three-Column Layout**: Left sidebar (notebook navigation) | Center workspace (Discover/Review/Synthesize tabs) | Right panel (AI synthesis agent)
-- **Discover Tab** (Evidence Ingestion):
-  - **FR 0.1 Conversational Search**: Natural language research queries powered by gemma4:31b Agent (via ollama.clinivisa.com) that interprets intent and simultaneously searches PubMed, ClinicalTrials.gov, and Cochrane Library
-  - **FR 0.2 Intent Parsing**: Agent automatically extracts search parameters (evidence level, population type, study design, time horizon) from conversational queries (e.g., "Show me RCTs of metformin for diabetes in adults since 2020")
-  - **FR 0.3 Multi-Source Integration**: Parallel search across:
-    - **PubMed API**: Journal articles, reviews, and meta-analyses with PMID, authors, abstract, journal metadata
-    - **ClinicalTrials.gov API**: Registered clinical trials with NCT#, status, phase, condition, primary outcome, enrollment data
-    - **Cochrane Library**: Systematic reviews and meta-analyses with DOI, publication date, and evidence summaries
-  - **FR 0.4 Smart Document Upload**: PDF/DOCX/TXT ingestion with intelligent text extraction, structural detection (headings, tables, figures), optional AI enhancement for PICO element extraction
+- **Liquid Glass Interface**: High-fidelity Obsidian-inspired three-column layout with premium glassmorphism (`bg-card/40`, `backdrop-blur-sm`).
+- **Discover Tab** (Hardened Ingestion):
+  - **FR 0.1 Conversational Search**: Natural language queries powered by **Mastra-orchestrated** scout missions.
+  - **FR 0.2 Intent Parsing**: Agentic extraction of PICO elements and study design constraints.
+  - **FR 0.3 Multi-Source Integration**: 100% verified integration with PubMed, ClinicalTrials.gov, and Cochrane Library.
+  - **FR 0.4 Perceived Performance**: High-fidelity skeleton screens and zero-layout-shift discovery grids.
+- **Synthesize Tab** (Evidence Integration):
+  - **FR 0.12 Synthesis Agent**: Right-side conversational AI assistant for clinical synthesis.
+  - **FR 0.13 Regulatory Evidence Summary**: Auto-generate summaries aligned to eCTD Module 2.5 templates.
   - **FR 0.5 Flexible URL Ingestion**: Support any URL (DOI, PubMed links, ClinicalTrials URLs, institutional pages, arbitrary web pages) with metadata extraction
   - **FR 0.6 Source-Specific Card Formatting**: 
     - PubMed cards: Title, Authors, Year, PMID, Abstract preview, Evidence level badge

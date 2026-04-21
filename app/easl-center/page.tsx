@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { useToast } from "@/components/atomic/toast";
-import { SemanticGraph } from "@/components/features/agentic-dqm/semantic-graph";
-import { MetadataCatalog } from "@/components/features/agentic-dqm/metadata-catalog";
-import { BusinessGlossary } from "@/components/features/semantic/business-glossary";
-import { DataQualityDashboard } from "@/components/features/semantic/data-quality-dashboard";
-import { DiscoveryGapList } from "@/components/features/semantic/discovery-gap-list";
-import { StandardsHealthSidebar } from "@/components/features/semantic/standards-health-sidebar";
-import { Button } from "@/components/atomic/button";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
+import { SemanticGraph } from "@/components/domain/agentic-dqm/semantic-graph";
+import { MetadataCatalog } from "@/components/domain/agentic-dqm/metadata-catalog";
+import { BusinessGlossary } from "@/components/domain/semantic/business-glossary";
+import { DataQualityDashboard } from "@/components/domain/semantic/data-quality-dashboard";
+import { DiscoveryGapList } from "@/components/domain/semantic/discovery-gap-list";
+import { StandardsHealthSidebar } from "@/components/domain/semantic/standards-health-sidebar";
+import { Button } from "@/components/ui/button";
 import { Share2, Layers, Database, BookOpen, ShieldCheck, Search } from "lucide-react";
 import { AnimatedSection } from "@/components/atomic/animated-section";
 
@@ -24,7 +25,7 @@ const TABS: { id: ViewMode; label: string; icon: any }[] = [
 
 export default function EASLCenterPage() {
     const [view, setView] = useState<ViewMode>('GRAPH');
-    const { showToast } = useToast();
+    const feedback = useFeedback();
 
     return (
         <div className="flex gap-8 h-[calc(100vh-180px)] w-full overflow-hidden">
@@ -52,10 +53,11 @@ export default function EASLCenterPage() {
                     </div>
 
                     <div className="flex gap-2 ml-4">
-                        <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-[10px] font-bold uppercase tracking-widest h-9 px-4 rounded-xl border-border/50 glass hover:bg-muted/30" onClick={() => showToast({ title: "Blueprint Exported", description: "Downloading standard CDISC transformation map…", type: "success" })}>
+                        <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-[10px] font-bold uppercase tracking-widest h-9 px-4 rounded-xl border-border/50 glass hover:bg-muted/30" onClick={() => feedback.setSuccess("Blueprint Exported: Downloading standard CDISC transformation map…")}>
                             <Share2 className="h-3.5 w-3.5" />
                             Export Blueprint
                         </Button>
+                        <InlineStatus feedback={feedback.feedback} />
                     </div>
                 </div>
 

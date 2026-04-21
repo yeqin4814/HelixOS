@@ -33,5 +33,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", ".worktrees", "scripts", "vitest-tests", "skills"]
+  "exclude": ["node_modules", ".worktrees", "scripts", "vitest-tests", "skills", "**/__tests__/**"]
 }

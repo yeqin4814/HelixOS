@@ -10,7 +10,7 @@ async function run() {
                 'Authorization': 'Bearer ollama'
             },
             body: JSON.stringify({
-                model: 'qwen3.5:27b',
+                model: 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M',
                 messages: [{ role: 'user', content: 'Describe the future of patient-centric drug development in one paragraph.' }],
                 stream: false
             })
@@ -25,7 +25,7 @@ async function run() {
         const content = data.choices[0].message.content || "";
 
         console.log("--- Performance Report ---");
-        console.log(`Model: qwen3.5:27b`);
+        console.log(`Model: unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M`);
         console.log(`Total Time: ${durationMs}ms`);
         console.log(`Completion Tokens (inc. reasoning): ${usage.completion_tokens}`);
         console.log(`Tokens/sec: ${(usage.completion_tokens / (durationMs / 1000)).toFixed(2)} t/s`);

@@ -33,11 +33,11 @@ function ScorecardRow({ scorecard }: { scorecard: HealthScorecard }) {
                 <h4 className="text-sm font-bold text-foreground tracking-tight group-hover:text-fuchsia-500 transition-colors uppercase">{scorecard.pipelineName}</h4>
                 <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-muted/50 border border-border/30">
                     {scorecard.trend === "up" ? (
-                        <TrendingUp className="h-3 w-3 text-success" />
+                        <TrendingUp className="h-3 w-3 text-success" aria-label="Trending up" />
                     ) : scorecard.trend === "down" ? (
-                        <TrendingDown className="h-3 w-3 text-rose-500" />
+                        <TrendingDown className="h-3 w-3 text-rose-500" aria-label="Trending down" />
                     ) : (
-                        <Minus className="h-3 w-3 text-muted-foreground/40" />
+                        <Minus className="h-3 w-3 text-muted-foreground/40" aria-label="No change" />
                     )}
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Trend</span>
                 </div>

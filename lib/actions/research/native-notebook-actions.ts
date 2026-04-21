@@ -1,6 +1,6 @@
 "use server"
 
-import { LocalDB } from "@/lib/db/local";
+import { db } from "@/lib/db";
 import { NativeResearchNote, ResearchNotebook, FindingCard, NativeNoteSourceType, WikiSection } from "@/types/research";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
@@ -41,7 +41,7 @@ function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
  * Fetch all native research notebooks from the local SQLite database.
  */
 export async function listNativeNotebooks() {
-    const db = new LocalDB();
+
     try {
         const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as any[];
         
@@ -93,7 +93,7 @@ export async function listNativeNotebooks() {
  * Create a new native research notebook.
  */
 export async function createNativeNotebook(name: string, description?: string) {
-    const db = new LocalDB();
+
     const id = `col_${uuidv4().substring(0, 8)}`;
     
     try {
@@ -102,7 +102,11 @@ export async function createNativeNotebook(name: string, description?: string) {
             [id, name, description || null]
         );
         
-        revalidatePath("/research-notebook");
+        try {
+            revalidatePath("/research-notebook");
+        } catch (revalidateError) {
+            console.warn("[DB] Cache revalidation failed (expected in certain environments):", revalidateError);
+        }
         return { success: true, data: { id, name, description, findings: [], createdAt: new Date() } };
     } catch (error: any) {
         console.error("[DB] Failed to create native notebook:", error);
@@ -114,7 +118,7 @@ export async function createNativeNotebook(name: string, description?: string) {
  * Add a finding to a native research notebook.
  */
 export async function addFindingToNotebook(notebookId: string, finding: FindingCard) {
-    const db = new LocalDB();
+
     const id = finding.id || `fnd_${uuidv4().substring(0, 8)}`;
     
     try {
@@ -138,7 +142,11 @@ export async function addFindingToNotebook(notebookId: string, finding: FindingC
         // Update notebook timestamp
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         
-        revalidatePath("/research-notebook");
+        try {
+            revalidatePath("/research-notebook");
+        } catch (e) {
+            console.warn("[DB] Revalidate failed:", e);
+        }
         return { success: true, data: { ...finding, id } };
     } catch (error: any) {
         console.error("[DB] Failed to add finding to native notebook:", error);
@@ -159,7 +167,7 @@ export async function createNativeNote(
         nativeMetadata?: Record<string, unknown>;
     }
 ) {
-    const db = new LocalDB();
+
     const id = `note_${uuidv4().substring(0, 8)}`;
 
     try {
@@ -211,7 +219,7 @@ export async function createNativeNote(
 }
 
 export async function listNativeNotes(notebookId: string) {
-    const db = new LocalDB();
+
 
     try {
         const rows = await db.query(
@@ -227,7 +235,7 @@ export async function listNativeNotes(notebookId: string) {
 }
 
 export async function searchNativeNotebookContent(notebookId: string, query: string) {
-    const db = new LocalDB();
+
     const likeQuery = `%${query}%`;
 
     try {
@@ -274,7 +282,7 @@ export async function searchNativeNotebookContent(notebookId: string, query: str
 }
 
 export async function getNativeNote(noteId: string) {
-    const db = new LocalDB();
+
 
     try {
         const rows = await db.query(
@@ -295,7 +303,7 @@ export async function getNativeNote(noteId: string) {
 }
 
 export async function removeFindingFromNotebook(notebookId: string, findingId: string) {
-    const db = new LocalDB();
+
     try {
         await db.execute("DELETE FROM research_findings WHERE id = ? AND notebook_id = ?", [findingId, notebookId]);
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
@@ -308,7 +316,7 @@ export async function removeFindingFromNotebook(notebookId: string, findingId: s
 }
 
 export async function removeNativeNote(notebookId: string, noteId: string) {
-    const db = new LocalDB();
+
     try {
         await db.execute("DELETE FROM research_notes WHERE id = ? AND notebook_id = ?", [noteId, notebookId]);
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
@@ -323,7 +331,7 @@ export async function updateNotebookWikiSection(
     notebookId: string,
     section: Partial<WikiSection> & { id?: string }
 ) {
-    const db = new LocalDB();
+
     const id = section.id || `wiki_${uuidv4().substring(0, 8)}`;
     
     try {
@@ -356,7 +364,8 @@ export async function updateNotebookWikiSection(
 }
 
 export async function deleteWikiSection(notebookId: string, sectionId: string) {
-    const db = new LocalDB();
+    // Use the shared database singleton
+    const localDb = db;
     try {
         await db.execute("DELETE FROM research_wiki_sections WHERE id = ? AND notebook_id = ?", [sectionId, notebookId]);
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);

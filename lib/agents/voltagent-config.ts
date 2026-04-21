@@ -19,7 +19,7 @@ const DEFAULT_OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; // Production
 const DEFAULT_OLLAMA_TURBO_URL = 'https://ollama.clinivisa.com/turbo/v1'; // TurboQuant Sidecar
 const DEFAULT_OLLAMA_MODEL = 'gemma-4:latest';
 const DEFAULT_OLLAMA_FAST_MODEL = 'gemma-4:latest';
-const DEFAULT_OLLAMA_REASONING_MODEL = 'qwen3.5-opus:27b';
+const DEFAULT_OLLAMA_REASONING_MODEL = 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();

@@ -42,7 +42,7 @@ export function DiscoveryGrid({
 }: DiscoveryGridProps) {
   const showGraph = forcedView === 'graph'
 
-  if (isSearching && results.length === 0) {
+  if (isSearching) {
     return <DiscoveryLoadingState />
   }
 

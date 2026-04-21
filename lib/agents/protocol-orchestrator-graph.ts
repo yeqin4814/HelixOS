@@ -1,12 +1,10 @@
-import { protocolOrchestratorGraph } from './protocol-graph';
 import { logger } from './voltagent-config';
 
 /**
- * Protocol Orchestrator (LangGraph Refactor)
+ * Protocol Orchestrator — Pending LangGraph Migration
  * 
- * Migrated from Mastra back to LangGraph for:
- * 1. Consistent graph-based orchestration across Helix OS.
- * 2. Simplified state management.
+ * Previously used Mastra Workflow engine. Now returns stub responses
+ * while awaiting LangGraph implementation.
  */
 
 /**
@@ -14,27 +12,22 @@ import { logger } from './voltagent-config';
  * Maintains the same signature as the legacy implementation.
  */
 export async function runProtocolOrchestrator(concept: string) {
-    logger.info(`[Protocol Orchestrator] Starting Graph execution for: ${concept}`);
+    logger.info(`[Protocol Orchestrator] Pending LangGraph migration for: ${concept}`);
     
-    const result = await protocolOrchestratorGraph.invoke({ concept });
-    const final = result.finalResponse;
-
-    // Map back to the legacy state shape for compatibility
     const finalState = {
         concept,
-        literature: [], // Already synthesized in librarianResponse
-        tteFramework: final?.framework,
-        scenarios: final?.scenarios || [],
-        status: 'completed',
-        engine: 'LangGraph'
+        literature: [],
+        tteFramework: null,
+        scenarios: [],
+        status: 'pending-migration',
     };
 
     return {
         finalState,
-        summary: final?.summary || 'Execution completed.',
-        runId: `graph-${Date.now()}`
+        summary: `Protocol orchestrator is pending migration to LangGraph. Concept: ${concept}`,
+        runId: `stub-${Date.now()}`
     };
 }
 
-// Export the graph itself for advanced usage
-export { protocolOrchestratorGraph };
+// Stub export for backward compatibility
+export const protocolOrchestratorWorkflow = null;

@@ -65,7 +65,7 @@ function GuardrailCard({ name, description, status, blockedCount, risk }: Guardr
                 : 'border-border/50 bg-card/40 shadow-premium'
         }`}>
             {/* Status indicator line */}
-            <div className={`absolute top-0 left-0 w-1.5 h-full ${isWarning ? 'bg-warning shadow-[0_0_10px_rgba(245,158,11,0.5)]' : 'bg-success shadow-[0_0_10px_rgba(16,185,129,0.5)]'}`} />
+            <div className={`absolute top-0 left-0 w-1.5 h-full ${isWarning ? 'bg-warning shadow-[0_0_10px_rgba(245,158,11,0.5)]' : 'bg-success shadow-[0_0_10px_rgba(16,185,129,0.5)]'}`} aria-label={isWarning ? 'Warning status' : 'Active status'} />
 
             <div className="flex items-start justify-between mb-4 pl-3">
                 <h3 className="font-black text-foreground tracking-tight text-sm uppercase">{name}</h3>

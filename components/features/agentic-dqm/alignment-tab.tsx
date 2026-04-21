@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { useToast } from "@/components/atomic/toast";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
 import { 
     Database, FileText, Activity, Terminal, Code2, Sparkles, Send, Bot, ShieldCheck, 
     ArrowRightLeft, Layers, Filter, CheckCircle2, Zap, AlertTriangle, Info, Clock, ExternalLink,
@@ -144,7 +145,7 @@ export const AlignmentTab = ({
     });
 
     const [isInitializing, setIsInitializing] = useState(false);
-    const { showToast } = useToast();
+    const feedback = useFeedback();
 
     const handleRunProfiling = async () => {
         if (!stagingTable || !onRunProfiling) return;
@@ -152,14 +153,10 @@ export const AlignmentTab = ({
         try {
             const results = await onRunProfiling(stagingTable);
             if (results) {
-                showToast({
-                    title: "Schema Profiling Complete",
-                    description: `Deep analysis of ${stagingTable} finished. Found ${Object.keys(results).length} optimized heuristics.`,
-                    type: "success"
-                });
+                feedback.setSuccess(`Deep analysis of ${stagingTable} finished. Found ${Object.keys(results).length} optimized heuristics.`);
             }
         } catch (e) {
-            showToast({ title: "Profiling failed", description: "Failed to connect to profiling engine.", type: "error" });
+            feedback.setError("Failed to connect to profiling engine.");
         } finally {
             setIsProfiling(false);
         }
@@ -188,7 +185,7 @@ export const AlignmentTab = ({
                 samplesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
         } catch (e) {
-            showToast({ title: "Initialization failed", description: "Could not load data stream.", type: "error" });
+            feedback.setError("Could not load data stream.");
         } finally {
             setIsInitializing(false);
         }
@@ -234,11 +231,7 @@ export const AlignmentTab = ({
         }).length || 0;
 
         if (mappableCount === 0) {
-            showToast({
-                title: "Incompatible Schema Detected",
-                description: "The uploaded file does not contain recognized clinical columns (Diagnosis, Condition, etc.) or demographics for auto-mapping.",
-                type: "error"
-            });
+            feedback.setError("The uploaded file does not contain recognized clinical columns (Diagnosis, Condition, etc.) or demographics for auto-mapping.");
             return;
         }
 
@@ -247,11 +240,7 @@ export const AlignmentTab = ({
 
     const handlePropheticAsk = () => {
         if (!stats?.columns) {
-            showToast({
-                title: "No Data Loaded",
-                description: "Load a dataset first to get clinical prophecies.",
-                type: "error"
-            });
+            feedback.setError("Load a dataset first to get clinical prophecies.");
             return;
         }
         handleProphesy(stats.columns, stats.sampleData?.[0]);
@@ -532,6 +521,7 @@ export const AlignmentTab = ({
                                     )}
 
                                     <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-50 dark:border-slate-800/50">
+                                        <InlineStatus feedback={feedback.feedback} />
                                         <div className="flex gap-2 w-full">
                                             <Button
                                                 variant="outline"
@@ -835,7 +825,7 @@ export const AlignmentTab = ({
                                                             variant="outline"
                                                             aria-label="Profile Analysis"
                                                             className="h-12 w-12 p-0 rounded-2xl border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
-                                                            onClick={() => showToast({ title: "Profile Analysis", description: "Schema profile and diagnostic data export generated.", type: "success" })}
+                                                            onClick={() => feedback.setSuccess("Schema profile and diagnostic data export generated.")}
                                                         >
                                                             <BarChart4 className="h-5 w-5" aria-hidden="true" />
                                                         </Button>
@@ -848,7 +838,7 @@ export const AlignmentTab = ({
                                                             variant="outline"
                                                             aria-label="ETL Design Report"
                                                             className="h-12 w-12 p-0 rounded-2xl border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
-                                                            onClick={() => showToast({ title: "Alignment Manifest", description: "Mapping specification export (Alignment Manifest) has been initiated.", type: "success" })}
+                                                            onClick={() => feedback.setSuccess("Mapping specification export (Alignment Manifest) has been initiated.")}
                                                         >
                                                             <FileText className="h-5 w-5" aria-hidden="true" />
                                                         </Button>
@@ -954,7 +944,7 @@ export const AlignmentTab = ({
                                                     <Button 
                                                         variant="outline"
                                                         className="h-12 px-6 rounded-2xl border-emerald-200/50 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest gap-2 bg-white dark:bg-slate-900"
-                                                        onClick={() => showToast({ title: "Term Alignment Report", description: "Source-to-Athena mapping evidence log generated.", type: "success" })}
+                                                        onClick={() => feedback.setSuccess("Source-to-Athena mapping evidence log generated.")}
                                                     >
                                                         <ShieldCheck className="h-4 w-4" /> Export Report
                                                     </Button>

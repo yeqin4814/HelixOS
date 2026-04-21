@@ -1,0 +1,49 @@
+name: CI
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+
+jobs:
+  lint-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npx eslint .
+      - run: npx tsc --noEmit
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npx vitest run --coverage
+    env:
+      BETTER_AUTH_SECRET: "ci-test-secret-not-real"
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npx vitest run __tests__/security/
+      - name: Check for hardcoded secrets
+        run: |
+          ! grep -rn "HelixOS-Demo-Secret\|HelixOS2026" --include="*.ts" --include="*.tsx" lib/ app/ components/ || (echo "Hardcoded secrets found!" && exit 1)
+      - run: npm audit --audit-level=high || true
+    env:
+      BETTER_AUTH_SECRET: "ci-test-secret-not-real"

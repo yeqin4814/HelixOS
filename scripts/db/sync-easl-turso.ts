@@ -27,9 +27,20 @@ async function sync() {
         // 3. Create table on Turso if it doesn't exist
         // Note: We use CREATE TABLE IF NOT EXISTS to avoid errors if the table already exists but might have different columns.
         // For a more advanced sync, we'd handle alter tables, but for now we ensure existence.
-        const cleanDDL = schemaResult.sql.replace(/CREATE TABLE/i, 'CREATE TABLE IF NOT EXISTS');
-        await db.execute(cleanDDL);
-        console.log(`[SYNC]   Ensured table schema exists on Turso.`);
+        const cleanDDL = schemaResult.sql
+            .replace(/CREATE TABLE/i, 'CREATE TABLE IF NOT EXISTS')
+            .replace(/CREATE VIRTUAL TABLE/i, 'CREATE VIRTUAL TABLE IF NOT EXISTS');
+        
+        try {
+            await db.execute(cleanDDL);
+            console.log(`[SYNC]   Ensured table schema exists on Turso.`);
+        } catch (error: any) {
+            if (error.message.includes("already exists")) {
+                console.log(`[SYNC]   Table already exists on Turso. Proceeding to sync data.`);
+            } else {
+                throw error;
+            }
+        }
 
         // 4. Fetch data from local
         const rows = localDb.prepare(`SELECT * FROM ${table}`).all() as Record<string, any>[];

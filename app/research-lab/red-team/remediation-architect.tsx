@@ -24,11 +24,12 @@ import {
   DialogTrigger,
   DialogDescription,
   DialogFooter
-} from "@/components/atomic/dialog"
-import { Button } from "@/components/atomic/button"
-import { Badge } from "@/components/atomic/badge"
-import { Progress } from "@/components/atomic/progress"
-import { useToast } from "@/components/atomic/toast"
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 
@@ -37,7 +38,7 @@ interface RemediationArchitectProps {
 }
 
 export function RemediationArchitect({ gap }: RemediationArchitectProps) {
-  const { showToast } = useToast()
+  const feedback = useFeedback()
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [remediationPlan, setRemediationPlan] = useState<any | null>(null)
   const [step, setStep] = useState(0)
@@ -77,11 +78,7 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
         targetEndpoint: "Progression Free Survival (PFS)",
         tools: ["Simulator", "Causal Engine", "SAP Agent"]
       })
-      showToast({
-        title: "Remediation Strategy Generated",
-        description: "The Architect has designed a study blueprint to bridge the identified gap.",
-        type: "success"
-      })
+      feedback.setSuccess("Remediation Strategy Generated: The Architect has designed a study blueprint to bridge the identified gap.")
     }, 6500)
   }
 

@@ -7,7 +7,8 @@ import { Sparkles, Send, Trash2 } from "lucide-react";
 import { ChatHistory, ParameterEditor, ConciergeFooter } from "./panel-components";
 import { cn } from "@/lib/utils";
 import { dispatchSemanticAction } from "@/lib/actions/semantic-actions";
-import { useToast } from "@/components/atomic/toast";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
 
 interface Message {
     role: 'user' | 'assistant';
@@ -21,7 +22,7 @@ interface InsightsAgentPanelProps {
 }
 
 export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPanelProps) {
-    const { showToast } = useToast();
+    const feedback = useFeedback();
     const [input, setInput] = useState('');
     const [history, setHistory] = useState<Message[]>([
         {
@@ -151,11 +152,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
             }]);
 
             setIsDone(true);
-            showToast({
-                title: "Action Executed",
-                description: `Successfully physicalized ${selectedStencil?.title} via ${actionType}.`,
-                type: 'success'
-            });
+            feedback.setSuccess(`Successfully physicalized ${selectedStencil?.title} via ${actionType}.`);
         } catch (error: any) {
             console.error("[UI] Action Error:", error);
             setHistory(prev => [...prev, {
@@ -233,6 +230,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
             </div>
 
             {/* Footer Actions */}
+            <InlineStatus feedback={feedback.feedback} />
             {selectedStencil && (
                 <ConciergeFooter
                     isDone={isDone}

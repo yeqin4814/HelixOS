@@ -1,14 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import { useToast } from "@/components/atomic/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { useProgram } from "@/context/program-context"
 import { runMoleculeSimulation } from "@/lib/actions/research-actions"
 import { MOLECULE_TEMPLATES } from "../constants/molecule-templates"
 import { type MoleculeActivity, type ActivityStatus } from "../components/molecule-activity-hub"
 
 export function useMoleculeLab() {
-  const { showToast } = useToast()
+  const feedback = useFeedback()
   const { activeProgram, updateProgram } = useProgram()
   
   const [isComputing, setIsComputing] = useState(false)

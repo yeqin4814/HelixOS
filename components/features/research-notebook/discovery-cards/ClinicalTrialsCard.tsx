@@ -12,20 +12,20 @@ interface ClinicalTrialsCardProps {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  "Recruiting": "bg-green-50 text-green-700",
-  "Completed": "bg-gray-50 text-gray-700",
-  "Withdrawn": "bg-red-50 text-red-700",
-  "Terminated": "bg-red-50 text-red-700",
-  "Active, not recruiting": "bg-yellow-50 text-yellow-700",
-  "Not yet recruiting": "bg-blue-50 text-blue-700",
+  "Recruiting": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "Completed": "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
+  "Withdrawn": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
+  "Terminated": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
+  "Active, not recruiting": "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  "Not yet recruiting": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
 }
 
 const PHASE_COLORS: Record<string, string> = {
-  "Phase 1": "bg-gray-100 text-gray-700",
-  "Phase 2": "bg-gray-200 text-gray-700",
-  "Phase 3": "bg-gray-300 text-gray-700",
-  "Phase 4": "bg-gray-400 text-gray-700",
-  "Not Applicable": "bg-gray-50 text-gray-700",
+  "Phase 1": "bg-slate-500/5 text-slate-600 dark:text-slate-400 border-slate-500/10",
+  "Phase 2": "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
+  "Phase 3": "bg-slate-500/15 text-slate-600 dark:text-slate-400 border-slate-500/30",
+  "Phase 4": "bg-slate-500/20 text-slate-600 dark:text-slate-400 border-slate-500/40",
+  "Not Applicable": "bg-slate-500/5 text-slate-600 dark:text-slate-400 border-slate-500/10",
 }
 
 export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCardProps) {
@@ -44,37 +44,40 @@ export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCa
   }
 
   return (
-    <div className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-white">
+    <div className="group border border-border/60 rounded-2xl p-6 hover:shadow-premium hover:border-primary/40 transition-all bg-card relative overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity rounded-full pointer-events-none" />
+
       {/* Title */}
-      <h3 className="text-lg font-bold mb-3 text-gray-900">
+      <h3 className="text-base font-black mb-4 text-foreground font-fira leading-tight group-hover:text-primary transition-colors">
         {result.title}
       </h3>
 
       {/* Status, Phase, and Study Type Badges */}
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-6">
         <span className={cn(
-          "inline-block px-2 py-1 rounded text-xs font-medium",
+          "inline-block px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-widest border",
           statusColor
         )}>
           {result.status}
         </span>
         <span className={cn(
-          "inline-block px-2 py-1 rounded text-xs font-medium",
+          "inline-block px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-widest border",
           phaseColor
         )}>
           {result.phase}
         </span>
-        <span className="inline-block px-2 py-1 bg-purple-50 text-purple-700 rounded text-xs font-medium">
+        <span className="inline-block px-2 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 rounded-lg text-[10px] font-black uppercase tracking-widest">
           {result.studyType}
         </span>
       </div>
 
       {/* Conditions */}
-      <div className="mb-3">
-        <p className="text-xs font-semibold text-gray-600 mb-1">Conditions:</p>
-        <div className="flex flex-wrap gap-1">
+      <div className="mb-4">
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-2 font-fira">Conditions</p>
+        <div className="flex flex-wrap gap-1.5">
           {result.conditions.map((condition, idx) => (
-            <span key={idx} className="text-sm text-gray-700 bg-gray-50 px-2 py-1 rounded">
+            <span key={idx} className="text-[12px] text-foreground bg-muted/20 px-2 py-0.5 rounded-md font-medium border border-border/30">
               {condition}
             </span>
           ))}
@@ -82,11 +85,11 @@ export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCa
       </div>
 
       {/* Interventions */}
-      <div className="mb-3">
-        <p className="text-xs font-semibold text-gray-600 mb-1">Interventions:</p>
-        <div className="flex flex-wrap gap-1">
+      <div className="mb-6">
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-2 font-fira">Interventions</p>
+        <div className="flex flex-wrap gap-1.5">
           {result.interventions.map((intervention, idx) => (
-            <span key={idx} className="text-sm text-gray-700 bg-blue-50 px-2 py-1 rounded">
+            <span key={idx} className="text-[12px] text-blue-600 dark:text-blue-400 bg-blue-500/5 px-2 py-0.5 rounded-md font-medium border border-blue-500/10">
               {intervention}
             </span>
           ))}
@@ -94,28 +97,28 @@ export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCa
       </div>
 
       {/* Trial Details */}
-      <div className="grid grid-cols-2 gap-3 mb-3 text-sm">
+      <div className="grid grid-cols-2 gap-4 mb-6 p-4 rounded-xl bg-muted/10 border border-border/30">
         <div>
-          <p className="text-xs font-semibold text-gray-600">Start Date:</p>
-          <p className="text-gray-700">{result.startDate}</p>
+          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-0.5 font-fira">Start Date</p>
+          <p className="text-[13px] font-bold text-foreground">{result.startDate}</p>
         </div>
         <div>
-          <p className="text-xs font-semibold text-gray-600">Enrollment:</p>
-          <p className="text-gray-700">{result.enrollmentCount} participants</p>
+          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-0.5 font-fira">Enrollment</p>
+          <p className="text-[13px] font-bold text-foreground">{result.enrollmentCount}</p>
         </div>
       </div>
 
       {/* Locations */}
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-gray-600 mb-1">Locations:</p>
-        <div className="flex flex-wrap gap-1">
+      <div className="mb-8">
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-2 font-fira">Locations</p>
+        <div className="flex flex-wrap gap-1.5">
           {result.locations.slice(0, 3).map((location, idx) => (
-            <span key={idx} className="text-sm text-gray-700 bg-green-50 px-2 py-1 rounded">
+            <span key={idx} className="text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 px-2 py-0.5 rounded-md font-bold border border-emerald-500/10">
               {location}
             </span>
           ))}
           {result.locations.length > 3 && (
-            <span className="text-sm text-gray-700 bg-green-50 px-2 py-1 rounded">
+            <span className="text-[11px] text-muted-foreground/60 bg-muted/10 px-2 py-0.5 rounded-md font-bold border border-border/30">
               +{result.locations.length - 3} more
             </span>
           )}
@@ -123,18 +126,20 @@ export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCa
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-3 pt-6 border-t border-border/40">
         {showDropdown ? (
-          <AddToNotebookDropdown
-            documentId={result.nctId}
-            source="clinical-trials"
-            onAdd={handleDropdownAdd}
-          />
+          <div className="w-full">
+            <AddToNotebookDropdown
+              documentId={result.nctId}
+              source="clinical-trials"
+              onAdd={handleDropdownAdd}
+            />
+          </div>
         ) : (
           <>
             <button
               onClick={handleAddClick}
-              className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-medium transition-colors"
+              className="w-full py-3 bg-primary text-white rounded-xl hover:bg-primary/90 text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all font-fira"
             >
               Add to Notebook
             </button>
@@ -142,10 +147,10 @@ export function ClinicalTrialsCard({ result, onAddToNotebook }: ClinicalTrialsCa
               href={result.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1 border border-gray-300 text-gray-700 rounded hover:bg-gray-50 text-sm font-medium transition-colors flex items-center gap-1"
+              className="w-full py-3 border border-border/60 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/10 text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 font-fira"
             >
               <span>View on ClinicalTrials.gov</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="size-3" />
             </a>
           </>
         )}

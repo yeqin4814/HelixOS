@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react"
 import { FindingCard, ResearchNotebook, Message } from "@/types/research"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { 
   listNativeNotebooks, 
   createNativeNotebook, 
@@ -15,7 +15,7 @@ export function useResearchData() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [results, setResults] = useState<FindingCard[]>([])
-
+  const feedback = useFeedback()
   const loadNotebooks = useCallback(async () => {
     try {
       setIsLoading(true)
@@ -38,7 +38,7 @@ export function useResearchData() {
       }
     } catch (err: any) {
       console.error("[RESEARCH] Load notebooks failed:", err)
-      sonnerToast.error("Failed to load notebooks")
+      feedback.setError("Failed to load notebooks")
     } finally {
       setIsLoading(false)
     }
@@ -66,7 +66,7 @@ export function useResearchData() {
       }
     } catch (err: any) {
       console.error("[RESEARCH] Scout mission failed:", err)
-      sonnerToast.error("Discovery scout mission failed")
+      feedback.setError("Discovery scout mission failed")
     } finally {
       setIsSearching(false)
     }
@@ -77,14 +77,14 @@ export function useResearchData() {
         const result = await addNativeFindingToNotebook(notebookId, f)
         
         if (result.success) {
-          sonnerToast.success(`Evidence integrated into notebook`)
+          feedback.setSuccess(`Evidence integrated into notebook`)
           await loadNotebooks()
           return true
         }
         return false
      } catch (err: any) {
         console.error("[RESEARCH] Integration failed:", err)
-        sonnerToast.error("Integration failed")
+        feedback.setError("Integration failed")
         return false
      }
   }
@@ -98,14 +98,14 @@ export function useResearchData() {
          // @ts-ignore
          const newId = result.data?.id
          if (newId) setActiveNotebookId(newId)
-         sonnerToast.success(`New notebook initialized: ${name}`)
+         feedback.setSuccess(`New notebook initialized: ${name}`)
        } else {
          throw new Error(result.error)
        }
      } catch (err: unknown) {
        const error = err instanceof Error ? err : new Error(String(err));
        console.error("[RESEARCH] Initialization failed:", error)
-       sonnerToast.error("Initialization failed")
+       feedback.setError("Initialization failed")
      }
   }
 

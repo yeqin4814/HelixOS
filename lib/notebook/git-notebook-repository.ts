@@ -1,21 +1,21 @@
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
 import matter from 'gray-matter';
 import { INotebookRepository, NoteDefinition } from './repository';
 import { ResearchNotebook } from '@/types/research';
+import { safeExec, sanitizeShellArg } from '@/lib/shell/safe-exec';
 
 const DATA_DIR = path.join(process.cwd(), 'data', 'notebook');
 
 export class GitNotebookRepository implements INotebookRepository {
-    private ensureDir() {
+    private async ensureDir() {
         if (!fs.existsSync(DATA_DIR)) {
             fs.mkdirSync(DATA_DIR, { recursive: true });
         }
         try {
-            execSync('git rev-parse --is-inside-work-tree', { cwd: DATA_DIR, stdio: 'ignore' });
+            await safeExec('git', ['rev-parse', '--is-inside-work-tree'], { cwd: DATA_DIR });
         } catch (e) {
-            execSync('git init', { cwd: DATA_DIR });
+            await safeExec('git', ['init'], { cwd: DATA_DIR });
         }
     }
 
@@ -86,8 +86,9 @@ export class GitNotebookRepository implements INotebookRepository {
         fs.writeFileSync(filePath, fileContent, 'utf8');
         
         try {
-            execSync(`git add "${id}"`, { cwd: DATA_DIR });
-            execSync(`git commit -m "Notebook Update: ${id}"`, { cwd: DATA_DIR });
+            const safeId = sanitizeShellArg(id);
+            await safeExec('git', ['add', safeId], { cwd: DATA_DIR });
+            await safeExec('git', ['commit', '-m', `Notebook Update: ${safeId}`], { cwd: DATA_DIR });
         } catch (e) {
             console.log('Git commit skipped: no changes or error');
         }
@@ -101,8 +102,9 @@ export class GitNotebookRepository implements INotebookRepository {
         if (fs.existsSync(filePath)) {
             fs.unlinkSync(filePath);
             try {
-                execSync(`git rm "${id}"`, { cwd: DATA_DIR });
-                execSync(`git commit -m "Notebook Delete: ${id}"`, { cwd: DATA_DIR });
+                const safeId = sanitizeShellArg(id);
+                await safeExec('git', ['rm', safeId], { cwd: DATA_DIR });
+                await safeExec('git', ['commit', '-m', `Notebook Delete: ${safeId}`], { cwd: DATA_DIR });
             } catch (e) {}
             return true;
         }

@@ -1,38 +1,32 @@
-import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
-import { policyGraph, type PolicyState } from './policy-graph';
 import { sentinelAgent, enforcerAgent, codifierAgent } from './sub-agents';
+import { logger } from '../voltagent-config';
 
-class PolicyOrchestrator extends GraphOrchestrator<PolicyState, any> {
+class PolicyOrchestrator extends AbstractOrchestrator<any> {
     protected readonly agentId = 'policy-agent';
     public readonly agentName = 'Policy Agent';
-
-    constructor() {
-        super(policyGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): PolicyState {
-        return {
-            query: ctx.request,
-            intent: 'unknown',
-            results: null,
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: PolicyState, ctx: AgentRunContext): any {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return [sentinelAgent, enforcerAgent, codifierAgent];
     }
 
     public readonly purpose = 'Manages policy lifecycle, compliance monitoring, and automated enforcement';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
-        return { status: 'ERROR', message: error.message };
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

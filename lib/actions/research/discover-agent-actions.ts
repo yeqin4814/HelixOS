@@ -1,6 +1,6 @@
 'use server'
 
-import { SearchParams, DiscoverySearchResults, SupportedLanguage } from '@/types/research'
+import { SearchParams, DiscoverySearchResults, SupportedLanguage, FindingCard } from '@/types/research'
 import { searchPubMed } from './sources/pubmed-search'
 import { searchClinicalTrials } from './sources/clinical-trials-search'
 import { searchCochrane } from './sources/cochrane-search'
@@ -90,7 +90,7 @@ Search terms should be 1-3 key medical/research concepts from the query.`
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'gemma4:31b',
+        model: 'gemma-4:latest',
         messages: [
           {
             role: 'system',
@@ -128,7 +128,10 @@ Search terms should be 1-3 key medical/research concepts from the query.`
  */
 function parseOllamaResponse(content: string): SearchParams {
   try {
-    const parsed = JSON.parse(content)
+    // Clean potential markdown or extra characters from the Ollama response using greedy brace match
+    const jsonMatch = content.match(/\{[\s\S]*\}/)
+    if (!jsonMatch) throw new Error("Could not find JSON object in Ollama response")
+    const parsed = JSON.parse(jsonMatch[0])
     
     // Validate required fields
     if (!parsed.searchTerms || !Array.isArray(parsed.searchTerms)) {
@@ -171,12 +174,12 @@ function fallbackKeywordExtraction(query: string): SearchParams {
   // Extract keywords by splitting and filtering common words
   const commonWords = new Set([
     'what', 'are', 'the', 'on', 'in', 'is', 'of', 'a', 'an', 'and', 'or', 'but', 'for', 'to', 'from',
-    'latest', 'recent', 'current', 'studies', 'study', 'research', 'about', 'regarding', 'concerning'
+    'latest', 'recent', 'current', 'studies', 'study', 'research', 'about', 'regarding', 'concerning',
+    'rct', 'rcts', 'trials', 'trial', 'evidence', 'level', 'results', 'finding', 'findings', 'how', 'many'
   ])
 
-  const words = query.toLowerCase().split(/\s+/).filter(word => {
-    const cleaned = word.replace(/[?.,!]/g, '').trim()
-    return cleaned && cleaned.length > 2 && !commonWords.has(cleaned)
+  const words = query.toLowerCase().split(/\s+/).map(word => word.replace(/[?.,!]/g, '').trim()).filter(word => {
+    return word && word.length > 2 && !commonWords.has(word)
   })
 
   // Use first 2-3 unique words as search terms
@@ -211,6 +214,12 @@ export async function orchestrateDiscoverySearch(
     meshTerms?: any[]
     meshLogic?: 'AND' | 'OR'
     searchLanguage?: SupportedLanguage
+    strategy?: 'weighted' | 'clinical' | 'evidence' | 'standard'
+    filters?: {
+      evidenceLevel?: string
+      population?: string
+      timeHorizon?: string
+    }
   }
 ): Promise<DiscoverySearchResults> {
   // Validate input
@@ -236,13 +245,39 @@ export async function orchestrateDiscoverySearch(
     // 2. Parse query intent to extract structured search parameters
     const params = await parseIntentWithAgent(searchQuery)
     
-    // 3. Apply MeSH filters if provided
+    // 3. Apply overrides from UI filters and strategies
+    if (options?.filters) {
+      if (options.filters.evidenceLevel && options.filters.evidenceLevel !== 'any') {
+        params.evidenceLevel = options.filters.evidenceLevel
+      }
+      if (options.filters.population && options.filters.population !== 'any') {
+        params.population = options.filters.population
+      }
+      if (options.filters.timeHorizon && options.filters.timeHorizon !== 'any') {
+        params.timeHorizon = options.filters.timeHorizon
+      }
+    }
+
+    // Apply strategy-based overrides
+    if (options?.strategy) {
+      if (options.strategy === 'clinical') {
+        params.studyDesign = 'clinical study'
+        params.evidenceLevel = params.evidenceLevel === 'any' ? 'observational' : params.evidenceLevel
+      } else if (options.strategy === 'evidence') {
+        params.evidenceLevel = 'meta-analysis'
+      } else if (options.strategy === 'weighted') {
+        // Weighted/Scout might prioritize recent and high-level evidence
+        params.timeHorizon = params.timeHorizon === 'any' ? 'last 5 years' : params.timeHorizon
+      }
+    }
+
+    // 4. Apply MeSH filters if provided
     if (options?.meshTerms && options.meshTerms.length > 0) {
       params.meshTerms = options.meshTerms
       params.meshLogic = options.meshLogic || 'AND'
     }
     
-    // 4. Run all searches in parallel with timeout protection and error handling
+    // 5. Run all searches in parallel with timeout protection and error handling
     const startTime = Date.now()
     
     // Use Promise.allSettled to handle partial failures
@@ -255,22 +290,28 @@ export async function orchestrateDiscoverySearch(
     const searchTime = Date.now() - startTime
     
     // 5. Extract results and track failed sources
-    const pubmed = results[0].status === 'fulfilled' ? results[0].value : []
-    const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value : []
-    const cochrane = results[2].status === 'fulfilled' ? results[2].value : []
+    const pubmed = results[0].status === 'fulfilled' ? results[0].value.data : []
+    const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value.data : []
+    const cochrane = results[2].status === 'fulfilled' ? results[2].value.data : []
     
     const failedSources: string[] = []
     if (results[0].status === 'rejected') {
       failedSources.push('pubmed')
       console.error('PubMed search failed:', results[0].reason)
+    } else if (results[0].value.errors.length > 0) {
+      failedSources.push('pubmed')
     }
     if (results[1].status === 'rejected') {
       failedSources.push('clinical-trials')
       console.error('ClinicalTrials search failed:', results[1].reason)
+    } else if (results[1].value.errors.length > 0) {
+      failedSources.push('clinical-trials')
     }
     if (results[2].status === 'rejected') {
       failedSources.push('cochrane')
       console.error('Cochrane search failed:', results[2].reason)
+    } else if (results[2].value.errors.length > 0) {
+      failedSources.push('cochrane')
     }
     
     // 6. Check if all sources failed
@@ -278,12 +319,62 @@ export async function orchestrateDiscoverySearch(
       throw new Error('All search sources failed. Please try again.')
     }
     
-    // 7. Return combined results with failure information
+    // 7. Combine and map results to FindingCard
+    const rawResults = [
+      ...pubmed.map(p => ({
+        id: p.pmid,
+        type: 'publication' as const,
+        title: p.title,
+        authors: p.authors.join(', '),
+        source: p.journal,
+        year: p.publicationYear,
+        relevance: 1, // Default relevance
+        findings: String(p.abstract || '').substring(0, 300) + '...',
+        entities: [],
+        url: p.url
+      })),
+      ...clinicalTrials.map(t => ({
+        id: t.nctId,
+        type: 'clinical_trial' as const,
+        title: t.title,
+        source: 'ClinicalTrials.gov',
+        status: t.status,
+        relevance: 1,
+        findings: `Status: ${t.status}. Type: ${t.studyType}. Phase: ${t.phase}.`,
+        entities: t.conditions,
+        url: t.url
+      })),
+      ...cochrane.map(c => ({
+        id: c.cochID,
+        type: 'publication' as const,
+        title: c.title,
+        authors: c.authors.join(', '),
+        source: 'Cochrane Library',
+        year: c.publicationYear,
+        relevance: 1,
+        findings: String(c.abstract || '').substring(0, 300) + '...',
+        entities: [],
+        url: c.url
+      }))
+    ]
+
+    // Deduplicate by ID
+    const seenIds = new Set<string>()
+    const combinedResults: FindingCard[] = []
+    for (const res of rawResults) {
+        if (!seenIds.has(res.id)) {
+            seenIds.add(res.id)
+            combinedResults.push(res)
+        }
+    }
+    
+    // 8. Return combined results with failure information
     return {
+      results: combinedResults,
       pubmed,
       clinicalTrials,
       cochrane,
-      totalResults: pubmed.length + clinicalTrials.length + cochrane.length,
+      totalResults: combinedResults.length,
       searchTime,
       failedSources: failedSources.length > 0 ? failedSources : undefined,
     }

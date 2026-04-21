@@ -83,3 +83,7 @@ export async function deleteSynthesis(id: string): Promise<boolean> {
   }
 }
 
+// Utility functions removed from "use server" re-export.
+// Import directly from ./research-scoring instead.
+
+

@@ -2,10 +2,10 @@
 
 import { useState } from "react"
 import { MOCK_CODIFIED_RULES, TechnicalRule } from "@/lib/domain/policies/mock-codified"
-import { useToast } from "@/components/atomic/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 
 export function useCodifiedPolicy() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [rules, setRules] = useState<TechnicalRule[]>(MOCK_CODIFIED_RULES)
     const [selectedRuleId, setSelectedRuleId] = useState<string>(MOCK_CODIFIED_RULES[0].id)
     const [searchQuery, setSearchQuery] = useState("")
@@ -21,11 +21,7 @@ export function useCodifiedPolicy() {
 
     const handleRevalidate = async () => {
         setIsValidating(true)
-        showToast({
-            title: "Rule Validation Started",
-            description: `Connecting to ${selectedRule.platform} to verify enforcement of ${selectedRule.id}...`,
-            type: "info"
-        })
+        feedback.setLoading(`Connecting to ${selectedRule.platform} to verify enforcement of ${selectedRule.id}...`)
 
         // Simulate technical check
         await new Promise(resolve => setTimeout(resolve, 2000))
@@ -43,20 +39,12 @@ export function useCodifiedPolicy() {
 
         setRules(updatedRules)
         setIsValidating(false)
-        showToast({
-            title: "Validation Complete",
-            description: `${selectedRule.id} is now fully synchronized with production environment.`,
-            type: "success"
-        })
+        feedback.setSuccess(`Validation Complete: ${selectedRule.id} is now fully synchronized with production environment.`)
     }
 
     const handleExecuteAll = async () => {
         setIsExecutingAll(true)
-        showToast({
-            title: "Batch Execution Triggered",
-            description: `Initiating technical verification for all ${rules.length} codified rules...`,
-            type: "info"
-        })
+        feedback.setLoading(`Initiating technical verification for all ${rules.length} codified rules...`)
 
         // Simulate batch execution
         await new Promise(resolve => setTimeout(resolve, 3000))
@@ -68,19 +56,11 @@ export function useCodifiedPolicy() {
 
         setRules(updatedRules)
         setIsExecutingAll(false)
-        showToast({
-            title: "Global Execution Success",
-            description: "All enforcement decision relays updated. No critical drift detected.",
-            type: "success"
-        })
+        feedback.setSuccess("Global Execution Success: All enforcement decision relays updated. No critical drift detected.")
     }
 
     const showAuditTrail = () => {
-        showToast({
-            title: "Accessing Audit Vault",
-            description: "Fetching immutable change logs for codified policy enforcement...",
-            type: "info"
-        })
+        feedback.setLoading("Fetching immutable change logs for codified policy enforcement...")
     }
 
     return {

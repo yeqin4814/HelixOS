@@ -1,40 +1,32 @@
 import { gatekeeperAgent, provisionerAgent, reviewerAgent } from './sub-agents';
-import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
-import { accessGraph, type AccessState } from './access-graph';
+import { logger } from '../voltagent-config';
 
-class AccessOrchestrator extends GraphOrchestrator<AccessState, any> {
+class AccessOrchestrator extends AbstractOrchestrator<any> {
     protected readonly agentId = 'access-agent';
     public readonly agentName = 'Access Agent';
-
-    constructor() {
-        super(accessGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): AccessState {
-        return {
-            query: ctx.request,
-            intent: 'unknown',
-            granted: false,
-            reason: '',
-            scope: [],
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: AccessState, ctx: AgentRunContext): any {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return [gatekeeperAgent, provisionerAgent, reviewerAgent];
     }
 
     public readonly purpose = 'Handles identity and access management across data assets';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
-        return { status: 'ERROR', message: error.message };
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

@@ -11,10 +11,10 @@ interface PubMedCardProps {
 }
 
 const EVIDENCE_LEVEL_COLORS: Record<string, string> = {
-  "RCT": "bg-green-50 text-green-700",
-  "meta-analysis": "bg-blue-50 text-blue-700",
-  "observational": "bg-gray-50 text-gray-700",
-  "systematic review": "bg-indigo-50 text-indigo-700",
+  "RCT": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "meta-analysis": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
+  "observational": "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
+  "systematic review": "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
 }
 
 export function PubMedCard({ result, onAddToNotebook }: PubMedCardProps) {
@@ -27,7 +27,7 @@ export function PubMedCard({ result, onAddToNotebook }: PubMedCardProps) {
 
   const hasMoreContent = result.abstract.length > 200
   
-  const evidenceBgColor = EVIDENCE_LEVEL_COLORS[result.evidenceLevel] || "bg-gray-50 text-gray-700"
+  const evidenceStyle = EVIDENCE_LEVEL_COLORS[result.evidenceLevel] || "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20"
 
   const handleAddClick = () => {
     setShowDropdown(true)
@@ -39,68 +39,83 @@ export function PubMedCard({ result, onAddToNotebook }: PubMedCardProps) {
   }
 
   return (
-    <div className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow bg-white">
+    <div className="group border border-border/60 rounded-2xl p-6 hover:shadow-premium hover:border-primary/40 transition-all bg-card relative overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity rounded-full pointer-events-none" />
+
       {/* Title */}
-      <h3 className="text-lg font-bold mb-2 text-gray-900">
+      <h3 className="text-base font-black mb-2 text-foreground font-fira leading-tight group-hover:text-primary transition-colors">
         {result.title}
       </h3>
 
       {/* Authors */}
-      <p className="text-sm text-gray-600 mb-2">
+      <p className="text-[13px] text-muted-foreground/70 mb-3 font-medium">
         {result.authors.join(", ")}
       </p>
-
+      
       {/* Journal and Year */}
-      <div className="flex items-center gap-2 mb-3 text-sm text-gray-700">
-        <span className="font-medium">{result.journal}</span>
-        <span>•</span>
-        <span>{result.publicationYear}</span>
+      <div className="flex items-center gap-2 mb-4">
+        <span className="text-[11px] font-black uppercase tracking-wider text-primary/70 font-fira">{result.journal}</span>
+        <span className="text-muted-foreground/30">•</span>
+        <span className="text-[11px] font-black tracking-widest text-muted-foreground/60 font-fira">{result.publicationYear}</span>
       </div>
 
       {/* Evidence Level Badge */}
-      <div className="mb-3">
+      <div className="mb-4">
         <span className={cn(
-          "inline-block px-2 py-1 rounded text-xs font-medium",
-          evidenceBgColor
+          "inline-block px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest border",
+          evidenceStyle
         )}>
           {result.evidenceLevel}
         </span>
       </div>
 
       {/* Abstract */}
-      <p className="text-sm text-gray-700 mb-4 leading-relaxed">
-        {truncatedAbstract}
-        {hasMoreContent && (
-          <>
-            {" "}
-            <a href={result.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-              Read more
-            </a>
-          </>
-        )}
-      </p>
-
-      {/* DOI if available */}
-      {result.doi && (
-        <p className="text-xs text-gray-500 mb-3">
-          DOI: <a href={`https://doi.org/${result.doi}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-            {result.doi}
-          </a>
+      <div className="relative mb-6">
+        <p className="text-[13px] text-muted-foreground/80 leading-relaxed font-medium">
+          {truncatedAbstract}
+          {hasMoreContent && (
+            <span className="text-primary hover:underline cursor-pointer ml-1">Read more</span>
+          )}
         </p>
-      )}
+      </div>
+
+      {/* Source Links */}
+      <div className="flex items-center gap-4 mb-6">
+        {result.doi && (
+          <a 
+            href={`https://doi.org/${result.doi}`} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-[10px] font-black uppercase tracking-widest text-primary/60 hover:text-primary flex items-center gap-1 transition-colors font-fira"
+          >
+            DOI:{result.doi.substring(0, 15)}...
+          </a>
+        )}
+        <a 
+          href={result.url} 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="text-[10px] font-black uppercase tracking-widest text-primary/60 hover:text-primary transition-colors font-fira"
+        >
+          View on PubMed
+        </a>
+      </div>
 
       {/* Actions */}
-      <div className="flex gap-2">
+      <div className="flex gap-2 pt-4 border-t border-border/40">
         {showDropdown ? (
-          <AddToNotebookDropdown
-            documentId={result.pmid}
-            source="pubmed"
-            onAdd={handleDropdownAdd}
-          />
+          <div className="w-full">
+            <AddToNotebookDropdown
+              documentId={result.pmid}
+              source="pubmed"
+              onAdd={handleDropdownAdd}
+            />
+          </div>
         ) : (
           <button
             onClick={handleAddClick}
-            className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-medium transition-colors"
+            className="w-full py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all font-fira"
           >
             Add to Notebook
           </button>

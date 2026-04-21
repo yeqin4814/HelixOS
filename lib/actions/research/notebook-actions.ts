@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { Notebook, ResearchIngestionSegment } from "@/types/research";
 import crypto from "crypto";
-import { detectSupersession, applyRetentionDecay } from "./research-scoring";
+import { applyRetentionDecay, detectSupersession } from "./research-scoring";
 
 export type NotebookActionResult = 
     | { success: true; data: any; error?: never | null }
@@ -87,7 +87,11 @@ export async function addResearchNoteAction(notebookId: string, title: string, c
         if (!result.success) {
             logger.warn(`[RESEARCH] Add note failed for ${notebookId}: ${result.error || 'Unknown error'}`);
         }
-        revalidatePath(`/research-notebook/${notebookId}`);
+        try {
+            revalidatePath(`/research-notebook/${notebookId}`);
+        } catch (e) {
+            console.warn("[RESEARCH] Revalidate failed:", e);
+        }
         return result;
     } catch (error: any) {
         logger.error(`[RESEARCH] Add note exception: ${error.message}`);

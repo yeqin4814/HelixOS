@@ -6,7 +6,7 @@ dotenv.config();
 
 const OLLAMA_ENDPOINT = process.env.OLLAMA_ENDPOINT || 'https://ollama.clinivisa.com/v1/chat/completions';
 const MODEL_FAST = 'gemma-4:latest';
-const MODEL_REASONING = 'qwen3.5-opus:27b';
+const MODEL_REASONING = 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M';
 
 async function benchmarkModel(modelName: string, prompt: string, label: string = 'Inference') {
     console.log(`\n-----------------------------------------------------------`);

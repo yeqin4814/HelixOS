@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { getSecurityHeaders } from './lib/security/headers';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
+  headers: async () => getSecurityHeaders(),
   serverExternalPackages: ['@langchain/langgraph'],
   experimental: {
   },

@@ -17,11 +17,12 @@ import {
   Clock,
   ExternalLink
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card"
-import { Button } from "@/components/atomic/button"
-import { Badge } from "@/components/atomic/badge"
-import { Progress } from "@/components/atomic/progress"
-import { useToast } from "@/components/atomic/toast"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { cn } from "@/lib/utils"
 
 import { useProgram } from "@/context/program-context"
@@ -30,7 +31,7 @@ import { RemediationArchitect } from "./remediation-architect"
 import { CompetitiveSignalCenter } from "./components/competitive-signal-center"
 
 export default function RedTeamPage() {
-  const { showToast } = useToast()
+  const feedback = useFeedback()
   const { activeProgram, updateProgram } = useProgram()
   const [isSimulating, setIsSimulating] = useState(false)
   const [showResults, setShowResults] = useState(false)
@@ -100,11 +101,7 @@ export default function RedTeamPage() {
         })
       }
 
-      showToast({
-        title: "Simulation Complete",
-        type: activeCase === "New Application" ? "info" : "error",
-        description: `Adversarial review for ${activeCase} finalized. Program updated.`,
-      })
+      feedback.setSuccess(`Simulation Complete: Adversarial review for ${activeCase} finalized. Program updated.`)
     }, 5500)
   }
 

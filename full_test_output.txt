@@ -1,0 +1,98 @@
+
+ RUN  v4.0.18 /Users/nan/Documents/Projects/unified-cdo-os
+
+ ✓ components/research-notebook/__tests__/ResizableDivider.test.tsx (16 tests) 45ms
+ ✓ components/research-notebook/__tests__/ResearchWorkspace.test.tsx (24 tests) 137ms
+ ✓ components/research-notebook/__tests__/e2e.test.tsx (32 tests) 186ms
+ ✓ components/research-notebook/__tests__/TabBar.test.tsx (22 tests) 366ms
+ ❯ components/research-notebook/__tests__/DiscoverTab.test.tsx (11 tests | 11 failed) 40ms
+       × should render DiscoverTab with UnifiedIngestionHub in center column 20ms
+       × should display error message when search fails 1ms
+       × should show loading state during search 1ms
+       × should orchestrate discovery search when query is submitted 2ms
+       × should display search results in SourceSpecificDiscoveryGrid after successful search 3ms
+       × should display error message on search failure 1ms
+       × should call addDiscoveryResultToNotebook when user clicks Add button 3ms
+       × should handle add-to-notebook errors gracefully 1ms
+       × should render as flex column layout for center column integration 2ms
+       × should accept notebookId prop and use it for add-to-notebook operations 4ms
+       × should clear search results when new search is initiated 1ms
+ ✓ components/research-notebook/__tests__/AgentPanel.test.tsx (41 tests) 472ms
+stdout | components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > opens dropdown menu when button is clicked
+[DB] Opening local database at: /Users/nan/Documents/Projects/unified-cdo-os/helix.db
+
+stdout | components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > displays notebook options in dropdown
+[DB] Opening local database at: /Users/nan/Documents/Projects/unified-cdo-os/helix.db
+
+stdout | components/research-notebook/__tests__/discovery-cards.test.tsx > AddToNotebookDropdown > calls onAdd callback when notebook is selected
+[DB] Opening local database at: /Users/nan/Documents/Projects/unified-cdo-os/helix.db
+
+stderr | components/research-notebook/__tests__/layoutStorage.test.ts > layoutStorage > loadLayoutState > should return DEFAULT_LAYOUT when stored value is invalid JSON
+Failed to load layout state from localStorage: SyntaxError: Unexpected token 'i', "invalid json" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at loadLayoutState (/Users/nan/Documents/Projects/unified-cdo-os/components/research-notebook/utils/layoutStorage.ts:57:33)
+    at /Users/nan/Documents/Projects/unified-cdo-os/components/research-notebook/__tests__/layoutStorage.test.ts:65:21
+    at file:///Users/nan/Documents/Projects/unified-cdo-os/node_modules/@vitest/runner/dist/index.js:145:11
+    at file:///Users/nan/Documents/Projects/unified-cdo-os/node_modules/@vitest/runner/dist/index.js:915:26
+    at file:///Users/nan/Documents/Projects/unified-cdo-os/node_modules/@vitest/runner/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///Users/nan/Documents/Projects/unified-cdo-os/node_modules/@vitest/runner/dist/index.js:1209:10)
+    at file:///Users/nan/Documents/Projects/unified-cdo-os/node_modules/@vitest/runner/dist/index.js:1653:37
+    at Traces.$ (file:///Users/nan/Documents/Projects/unified-cdo-os/node_modules/vitest/dist/chunks/traces.CCmnQaNT.js:142:27)
+
+ ✓ components/research-notebook/__tests__/layoutStorage.test.ts (23 tests) 10ms
+ ✓ components/research-notebook/__tests__/discovery-cards.test.tsx (39 tests) 399ms
+ ✓ components/research-notebook/__tests__/NotebookSidebar.test.tsx (32 tests) 545ms
+ ✓ components/research-notebook/__tests__/UnifiedIngestionHub.test.tsx (15 tests) 5463ms
+       ✓ should show search UI when Search tab is active  422ms
+       ✓ should render textarea with query input placeholder  421ms
+       ✓ should allow user to type in the query textarea  424ms
+       ✓ should disable search button when query is empty  434ms
+       ✓ should enable search button when query has content  440ms
+       ✓ should call orchestrateDiscoverySearch when search button is clicked  462ms
+       ✓ should show loading state during search  439ms
+       ✓ should display results from all three sources after search completes  464ms
+       ✓ should show result count per source in summary  455ms
+       ✓ should display results in a grid when results are available  455ms
+       ✓ should display error toast when search fails  439ms
+       ✓ should hide results when search fails  451ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Rendering and Layout > should render DiscoverTab with UnifiedIngestionHub in center column
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Rendering and Layout > should display error message when search fails
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Rendering and Layout > should show loading state during search
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Search Flow > should orchestrate discovery search when query is submitted
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Search Flow > should display search results in SourceSpecificDiscoveryGrid after successful search
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Search Flow > should display error message on search failure
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Add to Notebook Flow > should call addDiscoveryResultToNotebook when user clicks Add button
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Add to Notebook Flow > should handle add-to-notebook errors gracefully
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Integration with Layout > should render as flex column layout for center column integration
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > Integration with Layout > should accept notebookId prop and use it for add-to-notebook operations
+ FAIL  components/research-notebook/__tests__/DiscoverTab.test.tsx > DiscoverTab Integration > State Management > should clear search results when new search is initiated
+Error: invariant expected app router to be mounted
+ ❯ useRouter node_modules/next/dist/client/components/navigation.js:137:37
+ ❯ DiscoverTab components/research-notebook/tabs/DiscoverTab.tsx:26:18
+     24| 
+     25| export function DiscoverTab({ notebookId }: DiscoverTabProps) {
+     26|   const router = useRouter()
+       |                  ^
+     27|   const [searchResults, setSearchResults] = useState<DiscoverySearchRe…
+     28|   const [isLoading, setIsLoading] = useState(false)
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:25904:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:7662:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10166:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:11778:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:17641:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:17469:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:17450:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  11 failed | 244 passed (255)
+   Start at  10:23:12
+   Duration  7.46s (transform 2.02s, setup 2.77s, import 3.03s, tests 7.66s, environment 8.32s)
+

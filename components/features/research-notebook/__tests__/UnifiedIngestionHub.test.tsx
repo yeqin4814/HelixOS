@@ -216,7 +216,7 @@ describe('UnifiedIngestionHub - Search Tab', () => {
       await waitFor(() => {
         expect(
           discoverActions.orchestrateDiscoverySearch
-        ).toHaveBeenCalledWith('diabetes management')
+        ).toHaveBeenCalledWith('diabetes management', expect.any(Object))
       })
     })
 

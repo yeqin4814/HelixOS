@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { loadLayoutState, saveLayoutState, STORAGE_KEYS, DEFAULT_LAYOUT } from '../utils/layoutStorage'
+import { loadLayoutState, saveLayoutState, STORAGE_KEYS, DEFAULT_LAYOUT, type TabLayouts } from '../utils/layoutStorage'
 
 describe('layoutStorage', () => {
   beforeEach(() => {
@@ -99,7 +99,7 @@ describe('layoutStorage', () => {
     })
 
     it('should load tab layouts from localStorage', () => {
-      const customLayouts = {
+      const customLayouts: TabLayouts = {
         discover: 'list',
         review: 'grid',
         synthesize: 'list',
@@ -158,7 +158,7 @@ describe('layoutStorage', () => {
     })
 
     it('should save tab layouts to localStorage', () => {
-      const layouts = {
+      const layouts: TabLayouts = {
         discover: 'list',
         review: 'list',
         synthesize: 'graph',

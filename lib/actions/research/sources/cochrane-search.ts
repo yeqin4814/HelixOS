@@ -3,6 +3,8 @@
 import { SearchParams, CochraneResult } from '@/types/research'
 import { deduplicateByDOI, deduplicateByTitle } from '@/lib/actions/research/utils/deduplication'
 import { rankResults } from '@/lib/actions/research/utils/ranking'
+import { SearchResult } from '@/lib/actions/research/search-result'
+import { handleApiError } from '@/lib/actions/research/error-handler'
 
 /**
  * Searches the Cochrane Library using the public API.
@@ -25,7 +27,7 @@ import { rankResults } from '@/lib/actions/research/utils/ranking'
  *   studyDesign: 'randomized controlled trial'
  * })
  */
-export async function searchCochrane(params: SearchParams): Promise<CochraneResult[]> {
+export async function searchCochrane(params: SearchParams): Promise<SearchResult<CochraneResult>> {
   try {
     // Construct the search query
     const query = buildCochraneQuery(params)
@@ -34,7 +36,7 @@ export async function searchCochrane(params: SearchParams): Promise<CochraneResu
     const results = await fetchCochraneResults(query)
 
     if (!results || results.length === 0) {
-      return []
+      return { data: [], errors: [], partial: false }
     }
 
     // Parse results into CochraneResult objects
@@ -50,10 +52,10 @@ export async function searchCochrane(params: SearchParams): Promise<CochraneResu
     const ranked = rankResults(deduplicated, params.searchTerms)
 
     // Limit to top 20 results
-    return ranked.slice(0, 20)
+    return { data: ranked.slice(0, 20), errors: [], partial: false }
   } catch (error) {
-    console.error('Error in searchCochrane:', error)
-    return []
+    const discoveryError = handleApiError(error, 'cochrane', 'search')
+    return { data: [], errors: [discoveryError], partial: false }
   }
 }
 
@@ -80,72 +82,83 @@ function buildCochraneQuery(params: SearchParams): string {
 }
 
 /**
- * Fetches results from the Cochrane Library API.
+ * Fetches results from Cochrane Library via PubMed (more reliable than official API which has Cloudflare protection).
  */
 async function fetchCochraneResults(query: string): Promise<any[]> {
-  // Cochrane Library API endpoint - using public search
-  const baseUrl = 'https://www.cochranelibrary.com/api/search'
-  const params = new URLSearchParams({
-    q: query,
-    format: 'json',
-    limit: '100' // Fetch more initially for deduplication and ranking
-  })
+  const baseUrl = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
+  const searchUrl = new URL('esearch.fcgi', baseUrl)
+  
+  // Combine query with Cochrane Journal filter
+  const fullQuery = `(${query}) AND ("Cochrane Database Syst Rev"[Journal])`
+  
+  searchUrl.searchParams.append('db', 'pubmed')
+  searchUrl.searchParams.append('term', fullQuery)
+  searchUrl.searchParams.append('retmax', '20')
+  searchUrl.searchParams.append('usehistory', 'y')
+  
+  try {
+    const searchResponse = await fetch(searchUrl.toString())
+    const searchText = await searchResponse.text()
+    
+    // Using simple regex to extract PMIDs to avoid XML dependencies if possible, 
+    // but the project has xml2js
+    const { parseStringPromise } = require('xml2js')
+    const searchParsed = await parseStringPromise(searchText)
+    const pmids = searchParsed?.eSearchResult?.IdList?.[0]?.Id || []
+    
+    if (pmids.length === 0) return []
 
-  const url = `${baseUrl}?${params.toString()}`
-
-  const response = await fetch(url, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'User-Agent': 'Mozilla/5.0' // Some APIs require a user agent
-    }
-  })
-
-  if (!response.ok) {
-    throw new Error(`Cochrane API returned status ${response.status}`)
-  }
-
-  const data = await response.json()
-
-  if (!data || !data.results || !Array.isArray(data.results)) {
+    // Fetch details for these PMIDs
+    const fetchUrl = new URL('efetch.fcgi', baseUrl)
+    fetchUrl.searchParams.append('db', 'pubmed')
+    fetchUrl.searchParams.append('id', pmids.join(','))
+    fetchUrl.searchParams.append('retmode', 'xml')
+    
+    const fetchResponse = await fetch(fetchUrl.toString())
+    const fetchText = await fetchResponse.text()
+    const fetchParsed = await parseStringPromise(fetchText)
+    
+    return fetchParsed?.PubmedArticleSet?.PubmedArticle || []
+  } catch (error) {
+    console.error('Error fetching data from PubMed for Cochrane:', error)
     return []
   }
-
-  return data.results
 }
 
 /**
- * Parses a raw Cochrane API result into a CochraneResult object.
+ * Parses a PubMed article XML into a CochraneResult object.
  */
-function parseCochraneResult(raw: any): CochraneResult {
-  // Extract authors from various possible locations in API response
-  const authors = extractAuthors(raw)
+function parseCochraneResult(article: any): CochraneResult {
+  const medlineCitation = article.MedlineCitation?.[0]
+  const articleData = medlineCitation?.Article?.[0] || {}
+  const pmid = medlineCitation?.PMID?.[0]?._ || medlineCitation?.PMID?.[0] || ''
+  
+  const title = articleData.ArticleTitle?.[0]?._ || articleData.ArticleTitle?.[0] || ''
+  
+  const authors: string[] = []
+  const authorList = articleData.AuthorList?.[0]?.Author || []
+  for (const author of authorList) {
+    const lastName = author.LastName?.[0]
+    const foreName = author.ForeName?.[0]
+    if (lastName) authors.push(`${lastName}${foreName ? ', ' + foreName : ''}`)
+  }
 
-  // Extract publication year
-  const publicationYear = parseInt(raw.publicationYear || raw.year || '2000', 10) || 2000
-
-  // Extract DOI
-  const doi = raw.doi || extractDOIFromUrl(raw.url || '')
-
-  // Extract outcomes from various locations
-  const outcomes = extractOutcomes(raw)
-
-  // Determine study type (default to Systematic Review for Cochrane)
-  const studyType = raw.studyType || 'Systematic Review'
-
-  // Build the Cochrane URL if not present
-  const url = raw.url || buildCochraneURL(raw.id)
+  const pubDate = articleData.ArticleDate?.[0] || articleData.Journal?.[0]?.JournalIssue?.[0]?.PubDate?.[0] || {}
+  const publicationYear = parseInt(pubDate.Year?.[0] || new Date().getFullYear().toString(), 10)
+  
+  const abstract = articleData.Abstract?.[0]?.AbstractText?.[0]?._ || articleData.Abstract?.[0]?.AbstractText?.[0] || ''
+  const doi = medlineCitation?.Article?.[0]?.ELocationID?.find((el: any) => el.$.EIdType === 'doi')?._
 
   return {
-    cochID: raw.id || '',
-    title: raw.title || '',
+    cochID: pmid,
+    title,
     authors,
     publicationYear,
     doi: doi || undefined,
-    abstract: raw.abstract || raw.summary || '',
-    studyType,
-    outcomes,
-    url
+    abstract,
+    studyType: 'Systematic Review',
+    outcomes: [], // Outcomes usually require full-text parsing
+    url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
   }
 }
 

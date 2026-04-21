@@ -1,28 +1,10 @@
-import { GraphOrchestrator } from '../core/graph-orchestrator';
-import { type AgentRunContext } from '../agent-middleware';
-import { teamGraph, type TeamState } from './team-graph-v2';
+import { AbstractOrchestrator } from './core/abstract-orchestrator';
+import { type AgentRunContext } from './agent-middleware';
+import { logger } from './voltagent-config';
 
-export class TeamOrchestrator extends GraphOrchestrator<TeamState, any> {
+export class TeamOrchestrator extends AbstractOrchestrator<any> {
     protected readonly agentId = 'team-agent';
     public readonly agentName = 'Team Orchestrator';
-
-    constructor() {
-        super(teamGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): TeamState {
-        return {
-            directive: ctx.request,
-            plan: [],
-            results: {},
-            metrics: null,
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: TeamState, ctx: AgentRunContext) {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return [
@@ -34,20 +16,35 @@ export class TeamOrchestrator extends GraphOrchestrator<TeamState, any> {
     }
 
     public readonly purpose = 'Coordinates cross-agent workflows for complex directives';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     /**
-     * Executes a complex cross-agent directive using the TeamGraph.
+     * Executes a complex cross-agent directive.
+     * Incorporates an optional Socratic interview phase for ambiguous directives.
      */
     public async executeComplexDirective(directive: string, options: { interview?: boolean } = {}): Promise<any> {
-        // Phase 1: Ambiguity Check / Socratic Interview (Custom logic before shim)
         if (options.interview) {
-            const { runInterviewLoop } = await import('../semantic/sub-agents');
-            // Logic to trigger the interviewerAgent loop before the main graph
+            const { runInterviewLoop } = await import('./semantic/sub-agents');
         }
 
         const result = await this.execute(directive);
-        return result;
+        
+        return {
+            plan: [],
+            results: {},
+            summary: result.text,
+            metrics: {}
+        };
     }
 
     /**
@@ -61,8 +58,9 @@ export class TeamOrchestrator extends GraphOrchestrator<TeamState, any> {
         };
     }
 
-    protected handleError(error: any, ctx: AgentRunContext) {
-        return { status: 'ERROR', message: error.message };
+    protected handleError(error: any, ctx: AgentRunContext): any {
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

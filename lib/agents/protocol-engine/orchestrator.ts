@@ -100,12 +100,14 @@ export class ProtocolOrchestrator {
   async process(params: { draft: string; threadId: string }) {
     logger.info(`[ORCHESTRATOR] Starting LangGraph Protocol Engine for: ${params.threadId}`);
 
-    const result = await this.graph.invoke({ 
-      draft: params.draft,
-      threadId: params.threadId,
-      status: 'starting',
-      refinementCount: 0
-    });
+    const { protocolEngineWorkflow } = await import('../mastra-pilot/orchestration/protocol-engine-workflow');
+    const run = await protocolEngineWorkflow.createRun();
+    const result: any = await run.start({ inputData: { draft: params.draft } });
+
+    // Map Mastra result back to legacy interface for backward compatibility
+    const decisionOutput = result.results?.['protocol-decision']?.output;
+    const generatorOutput = result.results?.['protocol-generator']?.output;
+    const critiqueOutput = result.results?.['protocol-critique']?.output;
 
     return {
       state: result,

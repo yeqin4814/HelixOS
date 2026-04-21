@@ -9,10 +9,11 @@ import { Separator } from "@/components/atomic/separator"
 import { Search, Filter, Library, Trophy, BarChart3, TrendingUp } from "lucide-react"
 import { MOCK_USE_CASES, CATEGORY_METADATA } from "@/lib/marketplace/use-case-data"
 import { cn } from "@/lib/utils"
-import { useToast } from "@/components/atomic/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 export default function UseCasesPage() {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     const [searchQuery, setSearchQuery] = useState("")
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 
@@ -141,9 +142,10 @@ export default function UseCasesPage() {
                             <p className="relative z-10 text-[11px] text-muted-foreground/80 leading-relaxed italic font-medium">
                                 "Suggest or request a new analytics use case pattern extracted from your recent access requests."
                             </p>
-                            <Button size="sm" variant="outline" className="relative z-10 w-full text-[10px] font-bold h-9 border-border dark:border-white/10 rounded-xl bg-background/50 backdrop-blur-sm group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all active:scale-95 shadow-sm" onClick={() => showToast({ title: "Propose Use Case", description: "Opening the use case pattern submission form...", type: "info" })}>
+                            <Button size="sm" variant="outline" className="relative z-10 w-full text-[10px] font-bold h-9 border-border dark:border-white/10 rounded-xl bg-background/50 backdrop-blur-sm group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all active:scale-95 shadow-sm" onClick={() => feedback.setLoading("Opening the use case pattern submission form...")}>
                                 Propose Use Case
                             </Button>
+                            <InlineStatus state={feedback.state} />
                         </div>
                     </div>
                 </aside>
@@ -164,7 +166,7 @@ export default function UseCasesPage() {
                                 />
                             </div>
                         </div>
-                        <Button variant="outline" className="h-14 rounded-2xl px-8 gap-3 border-border glass shadow-premium hover:bg-primary hover:text-white hover:border-primary transition-all font-bold text-xs uppercase tracking-[0.2em] active:scale-95 group dark:border-white/5" onClick={() => showToast({ title: "Sorted", description: "Use cases sorted by aggregate volume impact.", type: "success" })}>
+                        <Button variant="outline" className="h-14 rounded-2xl px-8 gap-3 border-border glass shadow-premium hover:bg-primary hover:text-white hover:border-primary transition-all font-bold text-xs uppercase tracking-[0.2em] active:scale-95 group dark:border-white/5" onClick={() => feedback.setSuccess("Use cases sorted by aggregate volume impact.")}>
                             <BarChart3 className="h-5 w-5 text-primary group-hover:text-white transition-colors" />
                             Sort By Impact
                         </Button>

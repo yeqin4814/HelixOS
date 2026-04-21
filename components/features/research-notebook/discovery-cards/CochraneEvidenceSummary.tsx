@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { CochraneResult } from "@/types/research"
 import { Copy } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 interface CochraneEvidenceSummaryProps {
   result: CochraneResult
@@ -20,7 +21,7 @@ export function CochraneEvidenceSummary({
   
   if (!summary) {
     return (
-      <div className="text-gray-500 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+      <div className="text-muted-foreground/60 p-4 bg-muted/20 border border-border/50 rounded-xl font-medium text-sm text-center">
         No evidence summary available
       </div>
     )
@@ -29,15 +30,15 @@ export function CochraneEvidenceSummary({
   const getGradeColor = (rating?: string) => {
     switch (rating) {
       case 'High':
-        return 'bg-green-100 text-green-700'
+        return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
       case 'Moderate':
-        return 'bg-yellow-100 text-yellow-700'
+        return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
       case 'Low':
-        return 'bg-orange-100 text-orange-700'
+        return 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20'
       case 'Very Low':
-        return 'bg-red-100 text-red-700'
+        return 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
       default:
-        return 'bg-gray-100 text-gray-700'
+        return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20'
     }
   }
 
@@ -64,47 +65,48 @@ export function CochraneEvidenceSummary({
   }
 
   return (
-    <div className="space-y-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+    <div className="space-y-6 p-6 bg-primary/[0.02] border border-primary/10 rounded-2xl backdrop-blur-sm">
       {/* GRADE Rating */}
       <div>
-        <label className="font-medium text-gray-700 block mb-2">Evidence Quality (GRADE)</label>
-        <div className={`px-3 py-1 rounded-full text-sm font-semibold inline-block ${
+        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Evidence Quality (GRADE)</label>
+        <div className={cn(
+          "px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest border transition-all",
           getGradeColor(summary.gradeRating)
-        }`}>
+        )}>
           {summary.gradeRating || 'Not assessed'}
         </div>
       </div>
 
       {/* Main Findings */}
       <div>
-        <label className="font-medium text-gray-700 block mb-2">Main Findings</label>
-        <ul className="space-y-1">
+        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Main Findings</label>
+        <ul className="space-y-2">
           {summary.mainFindings.map((finding, i) => (
-            <li key={i} className="flex gap-2 text-sm text-gray-700">
-              <span className="text-blue-600 flex-shrink-0">•</span>
-              <span>{finding}</span>
+            <li key={i} className="flex gap-2.5 text-[13px] text-foreground font-medium group">
+              <span className="text-primary/60 font-black">•</span>
+              <span className="group-hover:text-primary transition-colors">{finding}</span>
             </li>
           ))}
         </ul>
       </div>
 
       {/* Study Stats */}
-      <div className="grid grid-cols-2 gap-2">
-        <div className="bg-white p-3 rounded border border-gray-200">
-          <label className="text-xs text-gray-600 block mb-1">Number of Studies</label>
-          <div className="text-lg font-semibold text-gray-900">{summary.numStudies}</div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="bg-card/50 p-4 rounded-xl border border-border/40 backdrop-blur-sm">
+          <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1 font-fira">Studies</label>
+          <div className="text-xl font-black text-foreground font-fira">{summary.numStudies}</div>
         </div>
-        <div className="bg-white p-3 rounded border border-gray-200">
-          <label className="text-xs text-gray-600 block mb-1">Participants</label>
-          <div className="text-lg font-semibold text-gray-900">{summary.numParticipants || 'N/A'}</div>
+        <div className="bg-card/50 p-4 rounded-xl border border-border/40 backdrop-blur-sm">
+          <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1 font-fira">Participants</label>
+          <div className="text-xl font-black text-foreground font-fira">{summary.numParticipants || 'N/A'}</div>
         </div>
       </div>
 
       {/* Risk of Bias */}
       {summary.riskOfBias && (
         <div>
-          <label className="font-medium text-gray-700 block mb-2">Risk of Bias</label>
-          <div className="px-3 py-1 rounded text-sm bg-white border border-gray-200 inline-block text-gray-700">
+          <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Risk of Bias</label>
+          <div className="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-muted/40 border border-border/40 inline-block text-foreground">
             {summary.riskOfBias}
           </div>
         </div>
@@ -112,8 +114,8 @@ export function CochraneEvidenceSummary({
 
       {/* Conclusion */}
       <div>
-        <label className="font-medium text-gray-700 block mb-2">Conclusion</label>
-        <p className="text-sm text-gray-700 italic bg-white p-3 rounded border border-gray-200">
+        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Protocol Conclusion</label>
+        <p className="text-[13px] text-foreground italic bg-muted/20 p-4 rounded-xl border border-border/40 leading-relaxed font-medium">
           {summary.conclusion}
         </p>
       </div>
@@ -121,11 +123,11 @@ export function CochraneEvidenceSummary({
       {/* Limitations */}
       {summary.limitations && summary.limitations.length > 0 && (
         <div>
-          <label className="font-medium text-gray-700 block mb-2">Limitations</label>
-          <ul className="space-y-1">
+          <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Critical Limitations</label>
+          <ul className="space-y-2">
             {summary.limitations.map((limitation, i) => (
-              <li key={i} className="flex gap-2 text-sm text-gray-700">
-                <span className="text-gray-600 flex-shrink-0">•</span>
+              <li key={i} className="flex gap-2.5 text-[13px] text-muted-foreground/80 font-medium">
+                <span className="text-muted-foreground/40 font-black">•</span>
                 <span>{limitation}</span>
               </li>
             ))}
@@ -133,40 +135,23 @@ export function CochraneEvidenceSummary({
         </div>
       )}
 
-      {/* Export buttons */}
-      <div className="flex flex-wrap gap-2 pt-4 border-t">
+      {/* Export actions */}
+      <div className="flex flex-wrap gap-2 pt-6 border-t border-border/30">
         <button
           onClick={() => handleCopyToClipboard('markdown')}
           disabled={isExporting}
-          title="Copy markdown to clipboard"
-          className="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded hover:bg-gray-300 disabled:opacity-50 transition-colors flex items-center gap-1"
+          className="px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-muted text-muted-foreground rounded-xl hover:bg-muted/80 disabled:opacity-50 transition-all border border-border/40 font-fira flex items-center gap-2"
         >
-          <Copy className="w-3 h-3" />
-          {copiedFormat === 'markdown' ? 'Copied!' : 'Copy Markdown'}
+          <Copy className="size-3" />
+          {copiedFormat === 'markdown' ? 'Sync Cap' : 'Copy MD'}
         </button>
         
         <button
           onClick={() => handleExport('markdown')}
           disabled={isExporting}
-          className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className="px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-primary text-white rounded-xl hover:bg-primary/90 disabled:opacity-50 transition-all shadow-lg shadow-primary/20 font-fira"
         >
-          {isExporting ? 'Exporting...' : 'Export as Markdown'}
-        </button>
-        
-        <button
-          onClick={() => handleExport('plaintext')}
-          disabled={isExporting}
-          className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition-colors"
-        >
-          Export as Text
-        </button>
-        
-        <button
-          onClick={() => handleExport('pdf')}
-          disabled={isExporting}
-          className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition-colors"
-        >
-          Export as PDF
+          {isExporting ? 'Syncing...' : 'Export Rep'}
         </button>
       </div>
     </div>

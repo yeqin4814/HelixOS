@@ -1,12 +1,13 @@
 
 import React from 'react';
 import { Send, ListFilter, CheckCircle2, FileDown } from "lucide-react";
-import { Button } from "@/components/atomic/button";
-import { useToast } from "@/components/atomic/toast";
-import { Label } from "@/components/atomic/label";
-import { Input } from "@/components/atomic/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/atomic/select";
-import { Stencil } from "@/lib/data/insights-data";
+import { Button } from "@/components/ui/button";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Stencil } from "@/lib/insights-data";
 import { cn } from "@/lib/utils";
 
 interface ChatHistoryProps {
@@ -142,9 +143,10 @@ interface ConciergeFooterProps {
 }
 
 export function ConciergeFooter({ isDone, isProcessing, onRun, onReset }: ConciergeFooterProps) {
-    const { showToast } = useToast()
+    const feedback = useFeedback()
     return (
         <div className="p-5 border-t border-border bg-background mt-auto">
+            <InlineStatus feedback={feedback.feedback} />
             {isDone ? (
                 <div className="space-y-3">
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider border border-emerald-100">
@@ -152,7 +154,7 @@ export function ConciergeFooter({ isDone, isProcessing, onRun, onReset }: Concie
                         Analysis physicalized
                     </div>
                     <div className="grid grid-cols-2 gap-2">
-                        <Button variant="outline" size="sm" className="h-10 border-border text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-muted transition-all" onClick={() => showToast({ title: "Briefing Generated", description: "Downloading executive summary PDF...", type: "info" })}>
+                        <Button variant="outline" size="sm" className="h-10 border-border text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-muted transition-all" onClick={() => feedback.setSuccess("Downloading executive summary PDF...")}>
                             <FileDown className="h-4 w-4 mr-2" />
                             Briefing
                         </Button>

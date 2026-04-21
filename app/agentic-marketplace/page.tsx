@@ -25,7 +25,8 @@ import {
 import { Button } from "@/components/atomic/button"
 import { PageHeader } from "@/components/atomic/page-header"
 import { cn } from "@/lib/utils"
-import { toast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 type PageMode = "discovery" | "management"
 
@@ -37,6 +38,7 @@ export default function AgenticMarketplacePage() {
     const [isPreviewOpen, setIsPreviewOpen] = useState(false)
     const [isNegotiationOpen, setIsNegotiationOpen] = useState(false)
     const [isBuilderOpen, setIsBuilderOpen] = useState(false)
+    const feedback = useFeedback()
     const [isSearching, setIsSearching] = useState(false)
     const [matchedAssets, setMatchedAssets] = useState<any[]>([])
     const [agentResponse, setAgentResponse] = useState("")
@@ -65,29 +67,20 @@ export default function AgenticMarketplacePage() {
             setMatchedAssets(assets)
 
             if (assets.length === 0 && !data.response.includes("search_assets")) {
-                toast.info("Shopper is suggesting alternatives or asking for more details.")
+                feedback.setLoading("Shopper is suggesting alternatives or asking for more details.")
             }
 
         } catch (error) {
             console.error("Discovery error:", error)
-            toast.error("Shopper agent encountered a problem. Check Blackwell node.")
+            feedback.setError("Shopper agent encountered a problem. Check Blackwell node.")
         } finally {
             setIsSearching(false)
         }
     }
 
-    const openPreview = (asset: string) => {
-        setSelectedAsset(asset)
-        setIsPreviewOpen(true)
-    }
-
-    const openNegotiation = (asset: string) => {
-        setSelectedAsset(asset)
-        setIsNegotiationOpen(true)
-    }
-
     return (
         <div className="flex flex-col min-h-screen bg-background p-6 gap-6 overflow-hidden">
+            <InlineStatus state={feedback.state} />
             {/* Top Navigation Mode Bar */}
             <div className="flex items-center justify-center">
                 <div className="flex items-center gap-1 p-1 bg-muted/30 border border-border/50 rounded-2xl glass">

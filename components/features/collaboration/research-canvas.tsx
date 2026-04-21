@@ -17,7 +17,8 @@ import 'reactflow/dist/style.css';
 import { Sparkles, Save, Share2, Plus, BrainCircuit, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { proposeCanvasNodeAction, autoExpandPlanAction } from '@/lib/actions/canvas-actions';
-import { useToast } from '@/components/atomic/toast';
+import { useFeedback } from '@/lib/hooks/use-feedback';
+import { InlineStatus } from '@/components/ui/inline-status';
 
 // --- Custom Node Types ---
 
@@ -69,7 +70,7 @@ export function ResearchCanvas() {
     const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
     const [planName, setPlanName] = useState("Oncology RWE Strategy 2026");
-    const { showToast } = useToast();
+    const feedback = useFeedback();
 
     const onConnect = useCallback(
         (params: Connection) => setEdges((eds) => addEdge({
@@ -82,11 +83,7 @@ export function ResearchCanvas() {
     );
 
     const handleAgentSuggest = async () => {
-        showToast({
-            title: "Agent Thinking",
-            description: "Agent Alpha is analyzing the canvas state...",
-            type: "info"
-        });
+        feedback.setLoading("Agent Alpha is analyzing the canvas state...");
 
         const res = await proposeCanvasNodeAction('plan-3301', 'StudyProtocol', 'Fill the gap for cohort B long-term safety');
 
@@ -105,11 +102,7 @@ export function ResearchCanvas() {
             };
             setNodes((nds) => nds.concat(newNode));
 
-            showToast({
-                title: "Suggestion Ready",
-                description: "Agent Alpha has proposed a new protocol node.",
-                type: "success"
-            });
+            feedback.setSuccess("Agent Alpha has proposed a new protocol node.");
         }
     };
 
@@ -134,6 +127,7 @@ export function ResearchCanvas() {
                 </div>
 
                 <div className="flex items-center gap-3">
+                    <InlineStatus feedback={feedback.feedback} />
                     <button
                         onClick={handleAgentSuggest}
                         className="h-10 px-6 rounded-xl bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg hover:shadow-primary/20 active:scale-95"

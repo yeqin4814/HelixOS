@@ -8,7 +8,7 @@ async function test() {
         : (process.env.OLLAMA_BASE_URL || "https://ollama.clinivisa.com/v1");
     
     const providerName = isNative ? "Blackwell Native (sm_121)" : "Ollama Proxy";
-    const modelId = isNative ? "gemma-4-31b" : "gemma-4:latest";
+    const modelId = "gemma-4:latest";
 
     console.log(`Measuring Throughput on ${providerName}...`);
     console.log(`Endpoint: ${baseURL}`);
@@ -22,11 +22,12 @@ async function test() {
         const start = Date.now();
         const { text, usage } = await generateText({
             model: provider(modelId),
-            prompt: "Write a 500 word technical deep dive into Blackwell Tensor Cores and FP4 quantization benefits.",
+            prompt: "Describe Blackwell Tensor Cores in 100 words.",
         });
         const duration = (Date.now() - start) / 1000;
-        const tokens = usage?.outputTokens || 0;
+        const tokens = usage?.completionTokens || usage?.outputTokens || 0;
         console.log(`Response received in ${duration.toFixed(2)}s`);
+        console.log(`Usage:`, JSON.stringify(usage));
         console.log(`Tokens: ${tokens}`);
         if (tokens > 0) {
             console.log(`Throughput: ${(tokens / duration).toFixed(2)} tokens/s`);

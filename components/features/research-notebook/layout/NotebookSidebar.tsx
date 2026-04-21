@@ -22,6 +22,7 @@ interface NotebookSidebarProps {
   isCollapsed: boolean
   onCollapse: (collapsed: boolean) => void
   onSelect: (id: string) => void
+  onNewNotebook?: () => void
   onContextMenu?: (id: string, action: string) => void
 }
 
@@ -31,6 +32,7 @@ export default function NotebookSidebar({
   isCollapsed,
   onCollapse,
   onSelect,
+  onNewNotebook,
   onContextMenu,
 }: NotebookSidebarProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null)
@@ -73,6 +75,7 @@ export default function NotebookSidebar({
                 className="p-1.5 hover:bg-muted/50 rounded transition-colors"
                 title="Create new notebook"
                 data-testid="create-notebook-button"
+                onClick={onNewNotebook}
               >
                 <Plus className="w-4 h-4" />
               </button>

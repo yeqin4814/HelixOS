@@ -1,4 +1,5 @@
-import { SupportedLanguage } from '@/types/research'
+import type { SupportedLanguage } from '@/types/research'
+export type { SupportedLanguage }
 
 const translationCache = new Map<string, string>()
 
@@ -22,7 +23,7 @@ export async function translateQuery(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'gemma4:31b',
+        model: 'gemma-4:latest',
         messages: [
           {
             role: 'system',

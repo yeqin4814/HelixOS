@@ -69,13 +69,15 @@ export function TraceList() {
     const [selectedTrace, setSelectedTrace] = useState<string | null>(MOCK_TRACES[0].id)
 
     return (
-        <div className="flex h-full overflow-hidden bg-transparent">
+        <div className="flex h-full bg-transparent">
             {/* Left side: List */}
-            <div className="w-[450px] border-r border-border flex flex-col h-full overflow-hidden bg-background/20">
+            <div className="w-full md:w-[450px] border-r border-border flex flex-col h-full overflow-auto bg-background/20">
                 <div className="p-6 border-b border-border bg-muted/30 backdrop-blur-md flex items-center gap-4">
                     <div className="relative flex-1">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <input
+                            type="search"
+                            aria-label="Search telemetry traces"
                             placeholder="Search telemetry..."
                             className="w-full bg-background/50 border border-border rounded-xl pl-9 pr-4 py-2.5 text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/50 transition-all font-mono"
                         />
@@ -91,7 +93,11 @@ export function TraceList() {
                     {MOCK_TRACES.map((trace) => (
                         <div
                             key={trace.id}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`${trace.id} ${trace.name.replace(/_/g, " ")} ${trace.status}`}
                             onClick={() => setSelectedTrace(trace.id)}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedTrace(trace.id) } }}
                             className={cn(
                                 "p-6 border-b border-border/50 cursor-pointer transition-all hover:bg-muted/50 relative group",
                                 selectedTrace === trace.id ? "bg-primary/5 shadow-inner" : ""
@@ -159,7 +165,7 @@ export function TraceList() {
                                     <h3 className="text-2xl font-black text-foreground tracking-tighter uppercase">
                                         Trace <span className="text-primary opacity-50">#</span>{selectedTrace.split("-")[1]}
                                     </h3>
-                                    <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                                    <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" aria-label="Status: active"><span className="sr-only">Active</span></div>
                                 </div>
                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Root Analysis Terminal • Protocol V.2026.04</p>
                             </div>

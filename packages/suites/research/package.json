@@ -1,0 +1,11 @@
+{
+  "name": "@helix/suite-research",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@helix/research": "workspace:*",
+    "@helix/evidence-center": "workspace:*",
+    "@helix/easl": "workspace:*"
+  }
+}

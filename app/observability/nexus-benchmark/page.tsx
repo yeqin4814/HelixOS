@@ -266,7 +266,7 @@ export default function NexusBenchmarkPage() {
     )
 }
 
-function HUDCard({ title, value, icon: Icon, color, sub, children }: { title: string, value: string, icon: any, color: "emerald" | "amber" | "rose" | "indigo" | "violet", sub: string, children?: React.ReactNode }) {
+function HUDCard({ title, value, icon: Icon, color, sub, children }: { title: string, value: string, icon: React.ComponentType<{ className?: string }>, color: "emerald" | "amber" | "rose" | "indigo" | "violet", sub: string, children?: React.ReactNode }) {
     const colors = {
         emerald: "text-success bg-emerald-500/10 border-emerald-500/20",
         amber: "text-warning bg-amber-500/10 border-amber-500/20",

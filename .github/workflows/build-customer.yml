@@ -1,0 +1,33 @@
+name: Build Customer Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      customer_id:
+        description: 'Customer ID (directory name under customers/)'
+        required: true
+      push_image:
+        description: 'Push image to registry'
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+      - run: npm ci
+      - run: npx @helix/customer-builder validate --manifest customers/${{ inputs.customer_id }}/helix.manifest.json
+      - run: npx @helix/customer-builder build --manifest customers/${{ inputs.customer_id }}/helix.manifest.json --output dist/${{ inputs.customer_id }}
+      - uses: docker/build-push-action@v5
+        if: inputs.push_image
+        with:
+          context: dist/${{ inputs.customer_id }}
+          push: true
+          tags: ghcr.io/${{ github.repository }}/${{ inputs.customer_id }}:${{ github.sha }}

@@ -19,7 +19,19 @@ vi.mock('sonner', () => ({
   toast: {
     success: vi.fn(),
     error: vi.fn(),
+    warning: vi.fn(),
   },
+}))
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+    refresh: vi.fn(),
+  }),
+  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => '/',
 }))
 
 // Mock UnifiedIngestionHub
@@ -132,7 +144,7 @@ describe('DiscoverTab Integration', () => {
       fireEvent.keyDown(searchInput, { key: 'Enter' })
 
       await waitFor(() => {
-        expect(screen.getByText(/Search Error/)).toBeInTheDocument()
+        expect(screen.getByText(/Search failed/i)).toBeInTheDocument()
         expect(screen.getByText('Network error')).toBeInTheDocument()
       })
     })
@@ -204,7 +216,7 @@ describe('DiscoverTab Integration', () => {
 
       // Error should be displayed in the component
       await waitFor(() => {
-        expect(screen.getByText(/Search Error/)).toBeInTheDocument()
+        expect(screen.getByText(/Search failed/i)).toBeInTheDocument()
         expect(screen.getByText('Search timeout')).toBeInTheDocument()
       })
     })

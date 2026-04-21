@@ -53,7 +53,7 @@ describe("PubMedCard", () => {
   it("displays authors in gray text", () => {
     render(<PubMedCard result={mockPubMedResult} onAddToNotebook={mockOnAddToNotebook} />)
     const authorsText = screen.getByText(/Smith.*Doe.*Johnson/i)
-    expect(authorsText).toHaveClass("text-gray-600")
+    expect(authorsText).toHaveClass("text-muted-foreground/70")
   })
 
   it("displays journal and year", () => {
@@ -122,7 +122,7 @@ describe("ClinicalTrialsCard", () => {
   it("displays status badge with color coding", () => {
     render(<ClinicalTrialsCard result={mockClinicalTrialResult} onAddToNotebook={mockOnAddToNotebook} />)
     const statusBadge = screen.getByText("Recruiting")
-    expect(statusBadge).toHaveClass("bg-green-50")
+    expect(statusBadge).toHaveClass("bg-emerald-500/10")
   })
 
   it("displays phase badge", () => {
@@ -213,7 +213,7 @@ describe("CochraneCard", () => {
   it("displays authors in gray text", () => {
     render(<CochraneCard result={mockCochraneResult} onAddToNotebook={mockOnAddToNotebook} />)
     const authorsText = screen.getByText(/Smith.*Doe.*Johnson/i)
-    expect(authorsText).toHaveClass("text-gray-600")
+    expect(authorsText).toHaveClass("text-muted-foreground/70")
   })
 
   it("displays publication year", () => {
@@ -291,7 +291,7 @@ describe("AddToNotebookDropdown", () => {
       />
     )
     await user.click(screen.getByRole("button", { name: /Add to Notebook/i }))
-    expect(screen.getByText(/Create new notebook/i)).toBeInTheDocument()
+    expect(screen.getByText(/Initialize New Repo/i)).toBeInTheDocument()
   })
 
   it("displays notebook options in dropdown", async () => {
@@ -305,7 +305,7 @@ describe("AddToNotebookDropdown", () => {
     )
     await user.click(screen.getByRole("button", { name: /Add to Notebook/i }))
     // Note: This assumes notebooks are fetched - adjust based on actual implementation
-    expect(screen.getByText(/Create new notebook/i)).toBeInTheDocument()
+    expect(screen.getByText(/Initialize New Repo/i)).toBeInTheDocument()
   })
 
   it("calls onAdd callback when notebook is selected", async () => {

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React from "react"
 import { 
     ActivitySquare, 
     BrainCircuit, 
@@ -19,6 +19,7 @@ import {
     Activity
 } from "lucide-react"
 import Link from "next/link"
+import { useSearchParams, useRouter, usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { KPICard } from "@/components/features/kpi-card"
@@ -37,17 +38,34 @@ import { CostAccounting } from "@/components/features/operations/ai-observatory/
 import { AgentFleetMap } from "@/components/features/operations/ai-observatory/agent-fleet-map"
 import { ConnectorMonitoring } from "@/components/features/operations/ai-observatory/connector-monitoring"
 
-import { PageHeader } from "@/components/atomic/page-header"
-import { Button } from "@/components/atomic/button"
-import { useToast } from "@/components/atomic/toast"
+import { PageHeader } from "@/components/ui/page-header"
+import { Button } from "@/components/ui/button"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 type ViewMode = "data" | "ai"
 type AITab = "traces" | "fleet" | "connectors" | "guardrails" | "evals" | "prompts" | "cost"
 
 export default function ObservabilityPage() {
-    const [viewMode, setViewMode] = useState<ViewMode>("data")
-    const [activeAITab, setActiveAITab] = useState<AITab>("traces")
-    const { showToast } = useToast()
+    const searchParams = useSearchParams()
+    const router = useRouter()
+    const pathname = usePathname()
+
+    const viewMode = (searchParams.get('tab') ?? 'data') as ViewMode
+    const activeAITab = (searchParams.get('aiTab') ?? 'traces') as AITab
+    const { feedback, setSuccess } = useFeedback()
+
+    function setViewMode(newTab: ViewMode) {
+        const params = new URLSearchParams(searchParams.toString())
+        params.set('tab', newTab)
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+    }
+
+    function setActiveAITab(newTab: AITab) {
+        const params = new URLSearchParams(searchParams.toString())
+        params.set('aiTab', newTab)
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+    }
 
     const perspectives = [
         { id: "data", label: "Data Health", icon: Database },
@@ -55,15 +73,11 @@ export default function ObservabilityPage() {
     ]
 
     const handleRefresh = () => {
-        showToast({ 
-            title: "Telemetry Refreshed", 
-            description: `All ${viewMode === 'ai' ? 'agent reasoning' : 'data health'} signals re-synchronized.`, 
-            type: "success" 
-        })
+        setSuccess(`All ${viewMode === 'ai' ? 'agent reasoning' : 'data health'} signals re-synchronized.`)
     }
 
     return (
-        <div className="flex flex-col h-screen max-h-[calc(100vh-4rem)] p-4 md:p-8 overflow-hidden bg-background relative animate-in fade-in duration-700">
+        <div className="flex flex-col h-screen max-h-[calc(100vh-4rem)] p-4 md:p-8 overflow-y-auto bg-background relative animate-in fade-in duration-700">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -mr-64 -mt-64 pointer-events-none" />
             
@@ -81,7 +95,7 @@ export default function ObservabilityPage() {
             >
                 <div className="flex items-center gap-4">
                     {/* Perspective Switcher */}
-                    <div className="flex justify-center mb-8">
+                    <div className="flex justify-center mb-4">
                         <nav className="inline-flex p-1.5 rounded-[1.5rem] glass-premium border-white/50 dark:border-white/10 shadow-premium">
                             {perspectives.map((p) => (
                                 <button
@@ -121,11 +135,12 @@ export default function ObservabilityPage() {
                         <RefreshCcw className="h-4 w-4 group-active:rotate-180 transition-transform duration-500" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Sync</span>
                     </Button>
+                    <InlineStatus feedback={feedback} />
                 </div>
             </PageHeader>
 
             {/* Global KPI Summary */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-4 mt-6">
                 <KPICard
                     title="Active Sessions"
                     value="1,284"
@@ -260,7 +275,7 @@ export default function ObservabilityPage() {
     )
 }
 
-function MiniMetric({ icon: Icon, value, label, color }: { icon: any, value: string, label: string, color: "indigo" | "emerald" | "rose" }) {
+function MiniMetric({ icon: Icon, value, label, color }: { icon: React.ComponentType<{ className?: string }>, value: string, label: string, color: "indigo" | "emerald" | "rose" }) {
     const colorMap = {
         indigo: "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20 shadow-indigo-500/5",
         emerald: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20 shadow-emerald-500/5",
@@ -277,7 +292,7 @@ function MiniMetric({ icon: Icon, value, label, color }: { icon: any, value: str
     )
 }
 
-function AlertCircle(props: any) {
+function AlertCircle(props: React.SVGProps<SVGSVGElement>) {
     return (
         <svg
             {...props}

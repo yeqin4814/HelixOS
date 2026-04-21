@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from "react"
 import { Network, Server, Play, Pause, Activity, Timer, Zap, ShieldAlert, Cpu } from "lucide-react"
-import { Badge } from "@/components/atomic/badge"
-import { useToast } from "@/components/atomic/toast"
+import { Badge } from "@/components/ui/badge"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
 import { motion, AnimatePresence } from "framer-motion"
@@ -80,17 +81,17 @@ const INITIAL_AGENTS: FleetAgent[] = [
 
 export function AgentFleetMap() {
     const [agents, setAgents] = useState<FleetAgent[]>(INITIAL_AGENTS)
-    const { showToast } = useToast()
+    const { feedback, setSuccess, setError } = useFeedback()
 
     const toggleAgent = (id: string) => {
         setAgents(prev => prev.map(agent => {
             if (agent.id === id) {
                 const isOnline = agent.status === "Online"
-                showToast({
-                    title: isOnline ? "Agent Terminated" : "Agent Bootstrapped",
-                    description: `${agent.name} ${isOnline ? "signal killed" : "initializing in cluster"}…`,
-                    type: isOnline ? "error" : "success"
-                })
+                if (isOnline) {
+                    setError(`${agent.name} signal killed`)
+                } else {
+                    setSuccess(`${agent.name} initializing in cluster…`)
+                }
                 return { ...agent, status: isOnline ? "Paused" : "Online" }
             }
             return agent
@@ -107,7 +108,8 @@ export function AgentFleetMap() {
                     </h2>
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Live Sub-Agent Coordination & Kill-Switch Orchestration</p>
                 </div>
-                <div className="flex gap-8">
+                <div className="flex gap-8 items-center">
+                    <InlineStatus feedback={feedback} />
                     <div className="text-right">
                         <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">Active Threads</div>
                         <div className="text-2xl font-black text-foreground tracking-tighter mt-1">1,240 <span className="text-[10px] text-success font-bold ml-1 animate-pulse">LIVE</span></div>
@@ -183,8 +185,8 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
                         ? "bg-success/10 text-success border-success/20"
                         : "bg-muted text-muted-foreground border-border"
                 )}>
-                    {isOnline && <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]" />}
-                    {agent.status}
+                    {isOnline && <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]" aria-hidden="true" />}
+                    <span aria-label={`Agent status: ${agent.status}`}>{agent.status}</span>
                 </div>
             </div>
 

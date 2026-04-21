@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { MappingLink } from "@/lib/etl/types";
 import { TripleLockEngine } from "@/lib/etl/triple-lock-engine";
 import { MappingSuggestion } from "@/app/omop-conversion/actions/prophesy-mapping";
-import { useToast } from "@/components/atomic/toast";
+import { useFeedback } from "@/lib/hooks/use-feedback";
 
 interface UseAlignmentWorkspaceProps {
     stagingTable: string;
@@ -25,7 +25,7 @@ export const useAlignmentWorkspace = ({
     const [isResearching, setIsResearching] = useState(false);
     const [isBrainstorming, setIsBrainstorming] = useState(false);
     const [selectedException, setSelectedException] = useState<MappingLink | null>(null);
-    const { showToast } = useToast();
+    const feedback = useFeedback();
 
     // Initialize mappings from props
     useEffect(() => {
@@ -67,20 +67,12 @@ export const useAlignmentWorkspace = ({
                 r.status === 'violation' || r.status === 'conflict' || r.status === 'low_confidence'
             );
             
-            showToast({
-                title: "Triple-Lock Check Complete",
-                description: exceptions.length > 0 
-                    ? `Found ${exceptions.length} mapping exceptions requiring triage.`
-                    : "All segments verified. High-fidelity alignment confirmed.",
-                type: exceptions.length > 0 ? "info" : "success"
-            });
+            feedback.setSuccess(exceptions.length > 0 
+                ? `Triple-Lock Check Complete: Found ${exceptions.length} mapping exceptions requiring triage.`
+                : "Triple-Lock Check Complete: All segments verified. High-fidelity alignment confirmed.");
 
         } catch (e) {
-            showToast({ 
-                title: "Validation failed", 
-                description: "Triple-Lock engine encountered an internal error.", 
-                type: "error" 
-            });
+            feedback.setError("Validation failed: Triple-Lock engine encountered an internal error.");
         } finally {
             setIsProfiling(false);
         }
@@ -99,11 +91,7 @@ export const useAlignmentWorkspace = ({
         if (stagingTable && onSaveSchemaMapping) {
             const success = await onSaveSchemaMapping(stagingTable, suggestions);
             if (success) {
-                showToast({
-                    title: "Schema Mapping Saved",
-                    description: "Helix OS has updated the semantic lineage for this dataset.",
-                    type: "success"
-                });
+                feedback.setSuccess("Schema Mapping Saved: Helix OS has updated the semantic lineage for this dataset.");
             }
         }
     };
@@ -139,11 +127,7 @@ export const useAlignmentWorkspace = ({
         setIsResearching(true);
         setTimeout(() => {
             setIsResearching(false);
-            showToast({
-                title: "Research Insights Synthesized",
-                description: "Found 3 clinical protocol references for these specific variables.",
-                type: "success"
-            });
+            feedback.setSuccess("Research Insights Synthesized: Found 3 clinical protocol references for these specific variables.");
         }, 3000);
     };
 
@@ -172,11 +156,7 @@ export const useAlignmentWorkspace = ({
                 content: `Provost input: Validating measurement units and ranges for proposed mappings. 14 high-confidence links identified.`
             });
             setIsBrainstorming(false);
-            showToast({
-                title: "Strategist Roundtable Complete",
-                description: "Optimized structural mapping for 14/22 fields based on OMOP 5.4 heuristics.",
-                type: "success"
-            });
+            feedback.setSuccess("Strategist Roundtable Complete: Optimized structural mapping for 14/22 fields based on OMOP 5.4 heuristics.");
         }, 3500);
     };
 

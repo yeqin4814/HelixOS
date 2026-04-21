@@ -10,9 +10,7 @@ export async function GET() {
     } catch (error: any) {
         console.error("[API ERROR] GET /api/protocols:", error.message, error.stack);
         return NextResponse.json({ 
-            error: "Internal Server Error", 
-            details: error.message,
-            stack: error.stack
+            error: "Internal Server Error"
         }, { status: 500 });
     }
 }

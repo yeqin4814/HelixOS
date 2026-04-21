@@ -4,7 +4,7 @@
 
 import { useState } from "react"
 import { InternalDoc, DocumentCategory } from "@/lib/services/internal-docs/types"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import {
   searchInternalDocuments,
   listInternalDocuments,
@@ -26,7 +26,7 @@ export function useInternalDocs() {
   const [searchQuery, setSearchQuery] = useState("")
   const [categoryFilter, setCategoryFilter] = useState<DocumentCategory[]>([])
   const [tagFilter, setTagFilter] = useState<string[]>([])
-
+  const feedback = useFeedback()
   const handleSearch = async (query: string) => {
     if (!query.trim()) {
       setDocuments([])
@@ -44,12 +44,12 @@ export function useInternalDocs() {
 
       if (result.success) {
         setDocuments(result.documents)
-        sonnerToast.success(`Found ${result.count} documents`)
+        feedback.setSuccess(`Found ${result.count} documents`)
       } else {
-        sonnerToast.error("Search failed: " + result.error)
+        feedback.setError("Search failed: " + result.error)
       }
     } catch (error) {
-      sonnerToast.error("Search error: " + String(error))
+      feedback.setError("Search error: " + String(error))
     } finally {
       setIsLoading(false)
     }
@@ -63,12 +63,12 @@ export function useInternalDocs() {
 
       if (result.success) {
         setDocuments(result.documents)
-        sonnerToast.success(`Loaded ${result.count} documents`)
+        feedback.setSuccess(`Loaded ${result.count} documents`)
       } else {
-        sonnerToast.error("Load failed: " + result.error)
+        feedback.setError("Load failed: " + result.error)
       }
     } catch (error) {
-      sonnerToast.error("Load error: " + String(error))
+      feedback.setError("Load error: " + String(error))
     } finally {
       setIsLoading(false)
     }
@@ -93,14 +93,14 @@ export function useInternalDocs() {
 
       if (result.success && result.document) {
         setDocuments([result.document, ...documents])
-        sonnerToast.success("Document created")
+        feedback.setSuccess("Document created")
         return result.document
       } else {
-        sonnerToast.error("Create failed: " + result.error)
+        feedback.setError("Create failed: " + result.error)
         return null
       }
     } catch (error) {
-      sonnerToast.error("Create error: " + String(error))
+      feedback.setError("Create error: " + String(error))
       return null
     } finally {
       setIsLoading(false)
@@ -122,14 +122,14 @@ export function useInternalDocs() {
           documents.map(d => (d.id === documentId ? result.document : d))
         )
         setSelectedDocument(result.document)
-        sonnerToast.success("Document updated")
+        feedback.setSuccess("Document updated")
         return result.document
       } else {
-        sonnerToast.error("Update failed: " + result.error)
+        feedback.setError("Update failed: " + result.error)
         return null
       }
     } catch (error) {
-      sonnerToast.error("Update error: " + String(error))
+      feedback.setError("Update error: " + String(error))
       return null
     } finally {
       setIsLoading(false)
@@ -147,12 +147,12 @@ export function useInternalDocs() {
         if (selectedDocument?.id === documentId) {
           setSelectedDocument(null)
         }
-        sonnerToast.success("Document deleted")
+        feedback.setSuccess("Document deleted")
       } else {
-        sonnerToast.error("Delete failed: " + result.error)
+        feedback.setError("Delete failed: " + result.error)
       }
     } catch (error) {
-      sonnerToast.error("Delete error: " + String(error))
+      feedback.setError("Delete error: " + String(error))
     } finally {
       setIsLoading(false)
     }

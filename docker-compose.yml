@@ -1,0 +1,33 @@
+services:
+  dev:
+    build:
+      context: .
+      target: deps
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - sqlite-data:/app/data
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - .env.local
+
+  prod:
+    build:
+      context: .
+      target: runner
+    ports:
+      - "3000:3000"
+    volumes:
+      - sqlite-data:/app/data
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - .env.production.local
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:

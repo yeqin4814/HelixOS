@@ -9,7 +9,8 @@ import { Button } from "@/components/atomic/button"
 import { Badge } from "@/components/atomic/badge"
 import { Separator } from "@/components/atomic/separator"
 import { useRouter } from "next/navigation"
-import { useToast } from "@/components/atomic/toast"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 import Link from "next/link"
 import { PageHeader } from "@/components/atomic/page-header"
 
@@ -22,7 +23,7 @@ export default function LineagePage() {
     const [focusedAssetId, setFocusedAssetId] = useState<string | null>(null)
     const [isPanelVisible, setIsPanelVisible] = useState(true)
     const router = useRouter()
-    const { showToast } = useToast()
+    const feedback = useFeedback()
 
     const modes = [
         { id: "MONITOR", label: "Monitoring", icon: Activity, desc: "Real-time health & flow" },
@@ -33,19 +34,11 @@ export default function LineagePage() {
 
     const handleIncidentClick = (assetId: string) => {
         setMode("RCA")
-        showToast({
-            title: "Analysis Context Set",
-            description: `Now investigating failure path for node ${assetId}.`,
-            type: "info"
-        })
+        feedback.setLoading(`Analysis Context Set: Now investigating failure path for node ${assetId}.`)
     }
 
     const handleExport = () => {
-        showToast({
-            title: "Exporting DAG",
-            description: "Lineage architecture is being prepared for bundle export…",
-            type: "success"
-        })
+        feedback.setSuccess("Exporting DAG: Lineage architecture is being prepared for bundle export…")
     }
 
     return (
@@ -237,6 +230,7 @@ export default function LineagePage() {
                         >
                             Export DAG
                         </Button>
+                        <InlineStatus feedback={feedback.feedback} />
                         <Link href="/lineage/audit">
                             <Button size="sm" className="h-9 px-4 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 shadow-md">
                                 Run Global Audit
@@ -285,7 +279,7 @@ export default function LineagePage() {
                         </div>
                         <Button
                             className="w-full bg-indigo-600 hover:bg-indigo-700 h-10 rounded-xl font-bold text-sm"
-                            onClick={() => showToast({ title: "Fix Initiated", description: "Transformation v2.1 deployment sequence started.", type: "success" })}
+                            onClick={() => feedback.setSuccess("Fix Initiated: Transformation v2.1 deployment sequence started.")}
                         >
                             Initiate Automated Fix
                         </Button>
@@ -339,13 +333,13 @@ export default function LineagePage() {
                             <Button
                                 variant="outline"
                                 className="flex-1 border-emerald-200 text-emerald-700 hover:bg-emerald-50 h-10 rounded-xl font-bold"
-                                onClick={() => showToast({ title: "Check Rejected", description: "AI inference marked as inaccurate. Retraining...", type: "info" })}
+                                onClick={() => feedback.setLoading("Check Rejected: AI inference marked as inaccurate. Retraining...")}
                             >
                                 Reject
                             </Button>
                             <Button
                                 className="flex-1 bg-emerald-600 hover:bg-emerald-700 h-10 rounded-xl font-bold"
-                                onClick={() => showToast({ title: "Link Verified", description: "Metadata relationship committed to 21 CFR Store.", type: "success" })}
+                                onClick={() => feedback.setSuccess("Link Verified: Metadata relationship committed to 21 CFR Store.")}
                             >
                                 Verify Link
                             </Button>

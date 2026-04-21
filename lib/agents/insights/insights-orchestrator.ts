@@ -1,37 +1,31 @@
-import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
-import { insightsGraph, type InsightsState } from './insights-graph';
+import { logger } from '../voltagent-config';
 
-class InsightsOrchestratorShim extends GraphOrchestrator<InsightsState, any> {
+class InsightsOrchestratorShim extends AbstractOrchestrator<any> {
     protected readonly agentId = 'insights-agent';
     public readonly agentName = 'Insights Agent';
-
-    constructor() {
-        super(insightsGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): InsightsState {
-        return {
-            query: ctx.request,
-            intent: 'unknown',
-            narrative: '',
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: InsightsState, ctx: AgentRunContext): any {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return [];
     }
 
     public readonly purpose = 'Strategic AI Concierge for analytical stencils and on-demand simulations';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
-        return { status: 'ERROR', message: error.message };
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

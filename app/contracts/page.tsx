@@ -7,14 +7,17 @@ import { RightToBeForgottenQueue } from "@/components/features/operations/rtbf-q
 import { AccessProvisioning } from "@/components/features/operations/access-provisioning"
 import { ImmutableAuditLog } from "@/components/features/operations/immutable-audit-log"
 import { cn } from "@/lib/utils"
-import { PageHeader } from "@/components/atomic/page-header"
-import { useToast } from "@/components/atomic/toast"
+import { PageHeader } from "@/components/ui/page-header"
+import { useFeedback } from "@/lib/hooks/use-feedback"
+import { InlineStatus } from "@/components/ui/inline-status"
 
 export default function ContractsPage() {
     const [activeTab, setActiveTab] = useState<"contracts" | "rtbf" | "access" | "audit">("contracts")
+    const feedback = useFeedback()
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] p-8">
+            <InlineStatus feedback={feedback.feedback} />
             <PageHeader
                 title="Data"
                 secondaryTitle="Contract"

@@ -1,42 +1,35 @@
-import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
-import { qualityGraph, type QualityState } from './quality-graph';
 import { watchmanOrchestrator } from './watchman-orchestrator';
 import { auditorOrchestrator } from './auditor-orchestrator';
 import { investigatorOrchestrator } from './investigator-orchestrator';
 import { diagnosticianAgent, governorAgent } from './sub-agents';
+import { logger } from '../voltagent-config';
 
-class QualityOrchestrator extends GraphOrchestrator<QualityState, any> {
+class QualityOrchestrator extends AbstractOrchestrator<any> {
     protected readonly agentId = 'quality-agent';
     public readonly agentName = 'Quality Agent';
-
-    constructor() {
-        super(qualityGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): QualityState {
-        return {
-            query: ctx.request,
-            intent: 'unknown',
-            auditResults: null,
-            watchmanResults: null,
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: QualityState, ctx: AgentRunContext): any {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return [watchmanOrchestrator, auditorOrchestrator, investigatorOrchestrator, diagnosticianAgent, governorAgent];
     }
 
     public readonly purpose = 'Orchestrates data quality monitoring, validation, anomaly detection, and reporting';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
-        return { status: 'ERROR', message: error.message };
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

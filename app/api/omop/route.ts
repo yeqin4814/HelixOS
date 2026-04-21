@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { omopAdapter } from "@/lib/adapters/omopConverter";
 import { athenaAdapter } from "@/lib/adapters/athena";
+import { requireAuthenticated } from "@/lib/api/route-security";
 
 // Temporary credentials for Athena (would be drawn from .env/auth in production)
 const MOCK_ATHENA_CREDS = { baseUrl: "https://athena.clinivisa.com" };
 
 export async function GET(req: NextRequest) {
+    const authResult = await requireAuthenticated(req);
+    if ("response" in authResult) return authResult.response;
+
     const { searchParams } = new URL(req.url);
     const action = searchParams.get("action");
 
@@ -71,6 +75,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+    const authResult = await requireAuthenticated(req);
+    if ("response" in authResult) return authResult.response;
+
     try {
         const body = await req.json();
 

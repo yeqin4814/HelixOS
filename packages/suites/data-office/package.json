@@ -1,0 +1,15 @@
+{
+  "name": "@helix/suite-data-office",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@helix/observability": "workspace:*",
+    "@helix/quality": "workspace:*",
+    "@helix/triage": "workspace:*",
+    "@helix/lineage": "workspace:*",
+    "@helix/omop": "workspace:*",
+    "@helix/contracts": "workspace:*",
+    "@helix/command-center": "workspace:*"
+  }
+}

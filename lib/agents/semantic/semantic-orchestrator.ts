@@ -1,39 +1,32 @@
-import { GraphOrchestrator } from '../core/graph-orchestrator';
+import { AbstractOrchestrator } from '../core/abstract-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
-import { semanticGraph, type SemanticState } from './semantic-graph';
 import { semanticSubAgents } from './sub-agents';
+import { logger } from '../voltagent-config';
 
-class SemanticOrchestrator extends GraphOrchestrator<SemanticState, any> {
+class SemanticOrchestrator extends AbstractOrchestrator<any> {
     protected readonly agentId = 'semantic-agent';
     public readonly agentName = 'Semantic Agent';
-
-    constructor() {
-        super(semanticGraph);
-    }
-
-    protected mapContextToState(ctx: AgentRunContext): SemanticState {
-        return {
-            query: ctx.request,
-            tasks: [],
-            rationale: '',
-            results: {},
-            finalResponse: null
-        };
-    }
-
-    protected mapStateToResult(state: SemanticState, ctx: AgentRunContext): any {
-        return state.finalResponse || { error: "Synthesis failed" };
-    }
 
     public getSubAgents() {
         return semanticSubAgents;
     }
 
     public readonly purpose = 'Unified cognitive substrate and regulatory memory';
-    public readonly version = '3.0.0-GRAPH';
+    public readonly version = '3.0.0-LANGGRAPH';
+
+    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
+        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+        return {
+            text: `${this.agentName} is pending migration to LangGraph.`,
+            state: {},
+            traces: ctx.traces,
+            threadId,
+        };
+    }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
-        return { status: 'ERROR', message: error.message };
+        logger.error(`[${this.agentName}] Failed: ${error}`);
+        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
     }
 }
 

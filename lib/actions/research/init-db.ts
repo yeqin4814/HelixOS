@@ -1,6 +1,6 @@
 "use server"
 
-import { LocalDB } from "@/lib/db/local";
+import { db } from "@/lib/db";
 import fs from "fs";
 import path from "path";
 
@@ -9,7 +9,7 @@ import path from "path";
  * This should be called by the Research Notebook page or a setup script.
  */
 export async function initializeResearchDB() {
-    const db = new LocalDB();
+    // Use the shared database singleton
     
     try {
         console.log("[DB] Initializing Research Notebook tables with migrations...");

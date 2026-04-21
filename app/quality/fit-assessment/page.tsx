@@ -24,7 +24,8 @@ import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-
 import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecycle-stage-selector";
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 
-import { useToast } from "@/components/atomic/toast";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
 
 import { Badge } from "@/components/atomic/badge";
 import { PageHeader } from "@/components/atomic/page-header"
@@ -36,7 +37,7 @@ function FitAssessmentContent() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const { isSentinelRunning, scanResult, runSentinel } = useSentinel();
-    const { showToast } = useToast();
+    const { feedback, setLoading, setSuccess, setError } = useFeedback();
     const [isSaving, setIsSaving] = useState(false);
 
     // RESTful state: derived from URL
@@ -87,23 +88,20 @@ function FitAssessmentContent() {
             // Context window removed as per user request
             lastToastedId.current = activeDataset.id;
         }
-    }, [activeDataset, selectedStage, showToast]);
+    }, [activeDataset, selectedStage]);
 
     const handleSaveAssessment = () => {
         setIsSaving(true);
         // Simulate API call
         setTimeout(() => {
             setIsSaving(false);
-            showToast({
-                title: "Assessment Saved",
-                description: `Results for ${activeDataset.name} migrated to Fit Library.`,
-                type: "success"
-            });
+            setSuccess(`Results for ${activeDataset.name} migrated to Fit Library.`);
         }, 1500);
     };
 
     return (
         <div className="w-full space-y-4 min-h-[calc(100vh-180px)] flex flex-col pt-2 animate-in fade-in duration-700">
+            <InlineStatus feedback={feedback} />
             {/* Header Content Bar - The "Command Ribbon" */}
             <div className="bg-background/50 backdrop-blur-sm border border-border rounded-2xl p-2 md:p-3 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-none">
                 <div className="flex flex-wrap items-center gap-4 w-full lg:w-auto">

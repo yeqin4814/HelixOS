@@ -3,7 +3,7 @@ import { useResearchGraph } from "@/context/research-graph-context"
 import { useResearchData } from "./use-research-data"
 import { FindingCard } from "@/types/research"
 import { extractRelationships } from "../agents/discovery/kg-extractor"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 
 /**
  * Hook to coordinate Research Notebook search data with Knowledge Graph synthesis.
@@ -11,6 +11,7 @@ import { toast as sonnerToast } from "sonner"
  */
 export function useResearchGraphActions() {
   const researchData = useResearchData()
+  const feedback = useFeedback()
   const {
     nodes,
     edges, // Expose edges for synthesis
@@ -36,7 +37,7 @@ export function useResearchGraphActions() {
         .then(newRels => {
           newRels.forEach(rel => addEdge(rel))
           if (newRels.length > 0) {
-            sonnerToast.info(`Knowledge Graph: Discovered ${newRels.length} new semantic connections.`)
+            feedback.setSuccess(`Knowledge Graph: Discovered ${newRels.length} new semantic connections.`)
           }
         })
         .catch(err => console.error("KG Extraction failed:", err))

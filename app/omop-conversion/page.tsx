@@ -2,17 +2,18 @@
 
 import { useState, useRef, useEffect } from "react";
 import {
-    Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3, Database
+    Activity, ArrowLeft, Bot, Sparkles, MessageSquare, ShieldAlert, Edit3, Database, Flame
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/atomic/button";
-import { Badge } from "@/components/atomic/badge";
-import { useToast } from "@/components/atomic/toast";
-import { PersonaGuard } from "@/components/layout/persona-guard";
-import { PageHeader } from "@/components/atomic/page-header";
-import { AthenaConceptSelector } from "@/components/features/agentic-dqm/athena-concept-selector";
-import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-asset-selector";
-import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecycle-stage-selector";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useFeedback } from "@/lib/hooks/use-feedback";
+import { InlineStatus } from "@/components/ui/inline-status";
+import { PersonaGuard } from "@/components/shell/persona-guard";
+import { PageHeader } from "@/components/ui/page-header";
+import { AthenaConceptSelector } from "@/components/domain/agentic-dqm/athena-concept-selector";
+import { DatasetAssetSelector } from "@/components/domain/agentic-dqm/dataset-asset-selector";
+import { LifecycleStageSelector } from "@/components/domain/agentic-dqm/lifecycle-stage-selector";
 
 import { MOCK_DATASETS } from "@/lib/agents/agentic-dqm/data/mocks";
 
@@ -27,10 +28,11 @@ import { useOmopQA } from "./hooks/use-omop-qa";
 import { validateSourceSchema, SchemaValidationResult } from "@/lib/omop/schema-validator";
 
 // New Components
-import { AgentBoard } from "@/components/features/agentic-dqm/agent-board";
-import { AlignmentTab } from "@/components/features/agentic-dqm/alignment-tab";
-import { TransformationsTab } from "@/components/features/agentic-dqm/transformations-tab";
-import { ReviewTab } from "@/components/features/agentic-dqm/review-tab";
+import { AgentBoard } from "@/components/domain/agentic-dqm/agent-board";
+import { AlignmentTab } from "@/components/domain/agentic-dqm/alignment-tab";
+import { TransformationsTab } from "@/components/domain/agentic-dqm/transformations-tab";
+import { ReviewTab } from "@/components/domain/agentic-dqm/review-tab";
+import { FHIRConversionTab } from "@/components/domain/agentic-dqm/fhir-conversion-tab";
 
 // --- Components ---
 
@@ -80,10 +82,10 @@ function ConversionSparkline({ density = 0.65 }: { density?: number }) {
 
 
 export default function OmopConverterPage() {
-    const [activeTab, setActiveTab] = useState<'load' | 'map' | 'transform' | 'verify'>('load');
+    const [activeTab, setActiveTab] = useState<'load' | 'map' | 'transform' | 'verify' | 'fhir'>('load');
     const [lifecycleStage, setLifecycleStage] = useState('PROD');
     const [selectedAsset, setSelectedAsset] = useState('clinical_encounters_v3');
-    const { showToast } = useToast();
+    const feedback = useFeedback();
 
     // 0. Validation State
     const [validationResult, setValidationResult] = useState<SchemaValidationResult | null>(null);
@@ -104,11 +106,7 @@ export default function OmopConverterPage() {
         setIsValidating(false);
         
         if (result.errors.length > 0) {
-            showToast({
-                title: "Pre-flight Blockers Detected",
-                description: `${result.errors.length} critical issues must be resolved.`,
-                type: "error"
-            });
+            feedback.setError(`Pre-flight Blockers Detected: ${result.errors.length} critical issues must be resolved.`);
         }
     };
 
@@ -184,11 +182,7 @@ export default function OmopConverterPage() {
         const success = await approveAndCommit(browsingRowId, newMapping);
         
         if (success) {
-            showToast({
-                title: "Mapping Overridden",
-                description: `Successfully mapped to ${concept.name} (${concept.id}).`,
-                type: "success"
-            });
+            feedback.setSuccess(`Mapping Overridden: Successfully mapped to ${concept.name} (${concept.id}).`);
             setIsAthenaBrowserOpen(false);
             setBrowsingRowId(null);
         }
@@ -207,6 +201,7 @@ export default function OmopConverterPage() {
                 <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-50" />
 
                 {/* Global Context Header */}
+                <InlineStatus feedback={feedback.feedback} />
                 <PageHeader
                     title="Agentic"
                     secondaryTitle="OMOP Converter"
@@ -310,6 +305,24 @@ export default function OmopConverterPage() {
                             </div>
                             <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'verify' ? 'opacity-100' : 'opacity-40 group-hover:opacity-60'}`}>Verify</span>
                         </button>
+
+                        {/* 5. FHIR */}
+                        <button
+                            onClick={() => setActiveTab('fhir')}
+                            className={`flex flex-col items-center gap-2 group transition-all relative z-10 ${activeTab === 'fhir' ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'}`}
+                        >
+                            {activeTab === 'fhir' && (
+                                <motion.div 
+                                    layoutId="active-pill"
+                                    className="absolute -left-6 top-1/2 -translate-y-1/2 h-10 w-1.5 bg-indigo-600 rounded-r-full shadow-[0_0_15px_rgba(79,70,229,0.5)] z-20"
+                                    transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+                                />
+                            )}
+                            <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${activeTab === 'fhir' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'}`}>
+                                <Flame className={`h-5 w-5 ${activeTab === 'fhir' ? 'animate-pulse' : ''}`} />
+                            </div>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${activeTab === 'fhir' ? 'opacity-100' : 'opacity-40 group-hover:opacity-60'}`}>FHIR</span>
+                        </button>
                     </div>
 
 
@@ -392,6 +405,12 @@ export default function OmopConverterPage() {
                                 logAuditTrail={logAuditTrail}
                                 setActiveTab={setActiveTab}
                                 executionResults={executionResults}
+                            />
+                        )}
+
+                        {activeTab === 'fhir' && (
+                            <FHIRConversionTab 
+                                setActiveTab={setActiveTab}
                             />
                         )}
 

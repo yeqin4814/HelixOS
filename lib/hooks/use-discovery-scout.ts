@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { FindingCard } from "@/types/research"
-import { toast as sonnerToast } from "sonner"
+import { useFeedback } from "@/lib/hooks/use-feedback"
 import { oracleSearch } from "@/lib/actions/research/discovery-actions"
 
 /**
@@ -12,6 +12,7 @@ import { oracleSearch } from "@/lib/actions/research/discovery-actions"
 export function useDiscoveryScout() {
   const [results, setResults] = useState<FindingCard[]>([])
   const [isSearching, setIsSearching] = useState(false)
+  const feedback = useFeedback()
 
   const handleSearch = async (
     query: string, 
@@ -34,7 +35,7 @@ export function useDiscoveryScout() {
         setResults(findings)
         
         if (findings.length === 0) {
-          sonnerToast.info("Scout completed: No specific evidence found for this query yet.")
+          feedback.setSuccess("Scout completed: No specific evidence found for this query yet.")
         }
         return findings
       } else {
@@ -42,7 +43,7 @@ export function useDiscoveryScout() {
       }
     } catch (err: any) {
       console.error("[SCOUT] Discovery mission failed:", err)
-      sonnerToast.error("Discovery scout mission failed: " + (err.message || "Unknown error"))
+      feedback.setError("Discovery scout mission failed: " + (err.message || "Unknown error"))
       return []
     } finally {
       setIsSearching(false)

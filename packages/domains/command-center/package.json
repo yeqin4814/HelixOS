@@ -1,0 +1,11 @@
+{
+  "name": "@helix/command-center",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@helix/ui": "workspace:*",
+    "@helix/plugins": "workspace:*"
+  },
+  "peerDependencies": { "react": "^19", "next": "^16" }
+}

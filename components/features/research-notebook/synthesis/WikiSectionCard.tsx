@@ -27,8 +27,9 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="group relative bg-card border border-border/50 rounded-2xl p-8 hover:border-primary/20 transition-all shadow-sm hover:shadow-md"
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="group relative bg-card/40 backdrop-blur-sm border border-border/40 rounded-3xl p-10 hover:border-primary/30 transition-all duration-500 shadow-premium hover:shadow-premium-xl"
     >
       {/* Header with metadata */}
       <div className="flex items-center justify-between mb-6">
@@ -38,7 +39,7 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
           </div>
           <div>
             <div className="flex items-center gap-3">
-              <h3 className="text-xl font-black tracking-tight text-foreground font-fira">
+              <h3 className="text-2xl font-black tracking-tighter text-foreground font-fira">
                 {section.title}
               </h3>
               {section.agentId && (
@@ -47,14 +48,14 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
                 </Badge>
               )}
             </div>
-            <div className="flex items-center gap-4 mt-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 font-fira">
-               <span className="flex items-center gap-1.5">
-                 <Clock className="w-3 h-3" />
+            <div className="flex items-center gap-5 mt-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 font-fira">
+               <span className="flex items-center gap-2">
+                 <Clock className="w-3.5 h-3.5" />
                  {formatDistanceToNow(section.updatedAt)} ago
                </span>
-               <span className="flex items-center gap-1.5">
-                 <Link2 className="w-3 h-3" />
-                 {section.sourceIds?.length || 0} Grounded Sources
+               <span className="flex items-center gap-2">
+                 <Link2 className="w-3.5 h-3.5" />
+                 {section.sourceIds?.length || 0} Grounded Discovery Nodes
                </span>
             </div>
           </div>
@@ -82,7 +83,7 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
       </div>
 
       {/* Content */}
-      <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-fira prose-headings:font-black prose-headings:tracking-tight prose-p:leading-relaxed prose-p:text-muted-foreground/80 prose-strong:text-foreground prose-li:text-muted-foreground/80 prose-code:text-primary prose-code:bg-primary/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-muted/30 prose-pre:border prose-pre:border-border/40 prose-pre:rounded-2xl">
+      <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-fira prose-headings:font-black prose-headings:tracking-tighter prose-headings:text-foreground/90 prose-p:leading-relaxed prose-p:text-foreground/80 prose-p:font-medium prose-strong:text-foreground/95 prose-li:text-foreground/80 prose-code:text-primary prose-code:bg-primary/5 prose-code:px-2 prose-code:py-0.5 prose-code:rounded-lg prose-pre:bg-muted/20 prose-pre:border prose-pre:border-border/20 prose-pre:rounded-2xl">
         <ReactMarkdown
           components={{
             code({ node, inline, className, children, ...props }: any) {
@@ -108,10 +109,10 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
 
       {/* Source Chips footer */}
       {section.sourceIds && section.sourceIds.length > 0 && (
-        <div className="mt-8 pt-6 border-t border-border/40 flex flex-wrap gap-2">
+        <div className="mt-10 pt-8 border-t border-border/40 flex flex-wrap gap-2.5">
           {section.sourceIds.map(sid => (
-            <div key={sid} className="px-3 py-1 rounded-lg bg-muted/30 border border-border/40 text-[9px] font-black uppercase tracking-tighter text-muted-foreground/60 hover:border-primary/20 hover:text-primary cursor-pointer transition-all">
-              NODE_{sid.substring(0, 4)}
+            <div key={sid} className="px-4 py-1.5 rounded-xl bg-muted/20 border border-border/20 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:border-primary/30 hover:text-primary hover:bg-primary/5 cursor-pointer transition-all duration-300">
+              EXPLORE_NODE_{sid.substring(0, 4)}
             </div>
           ))}
         </div>

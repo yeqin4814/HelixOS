@@ -1,71 +1,95 @@
-'use client';
+"use client"
 
-import { useState, useEffect, useMemo } from 'react';
-import ResearchWorkspace from '@/components/features/research-notebook/layout/ResearchWorkspace';
-import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
-import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
-import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
-import { useLayoutState } from '@/components/features/research-notebook/hooks/useLayoutState';
-import { listNativeNotebooks } from '@/lib/actions/research/native-notebook-actions';
+import { useState, useEffect, useMemo, useCallback } from 'react';
+import { ResearchWorkspace } from '@/components/research-notebook/layout/ResearchWorkspace';
+import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
 import { ResearchNotebook } from '@/types/research';
+import { NewNotebookDialog } from '@/components/research-notebook/NewNotebookDialog';
+import { useFeedback } from '@/lib/hooks/use-feedback';
+import { InlineStatus } from '@/components/ui/inline-status';
+import { ResearchLayoutProvider, useResearchLayout } from '@/components/research-notebook/context/ResearchLayoutContext';
 
-export default function ResearchNotebookPage() {
+// Import tabs
+import { DiscoverTab } from '@/components/research-notebook/tabs/DiscoverTab';
+import { ReviewTab } from '@/components/research-notebook/tabs/ReviewTab';
+import { SynthesizeTab } from '@/components/research-notebook/tabs/SynthesizeTab';
+
+function ResearchNotebookContent() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
   const [notebooks, setNotebooks] = useState<ResearchNotebook[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [workbenchView, setWorkbenchView] = useState<'grid' | 'graph'>('grid');
-  const { state, isHydrated } = useLayoutState();
+  const [isNewNotebookDialogOpen, setIsNewNotebookDialogOpen] = useState(false);
+  
+  const { state, isHydrated, setActiveTab } = useResearchLayout();
+  const feedback = useFeedback();
 
-  // Fetch notebooks on mount
-  useEffect(() => {
-    const fetchNotebooks = async () => {
-      setIsLoading(true);
-      try {
-        const result = await listNativeNotebooks();
-        if (result.success && result.data) {
-          setNotebooks(result.data);
-          // Set first notebook as default
-          if (result.data.length > 0 && !activeNotebookId) {
-            setActiveNotebookId(result.data[0].id);
-          }
+  const fetchNotebooks = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const result = await listNativeNotebooks();
+      if (result.success && result.data) {
+        setNotebooks(result.data);
+        if (result.data.length > 0 && !activeNotebookId) {
+          setActiveNotebookId(result.data[0].id);
         }
-      } catch (error) {
-        console.error('Failed to fetch notebooks:', error);
-      } finally {
-        setIsLoading(false);
       }
-    };
+    } catch (error) {
+      console.error('Failed to fetch notebooks:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [activeNotebookId]);
 
+  useEffect(() => {
     fetchNotebooks();
-  }, []);
+  }, [fetchNotebooks]);
 
-  // Get current active tab from layout state
+  const [workbenchView, setWorkbenchView] = useState<'grid' | 'graph'>('grid');
+  
+  const handleCreateNotebook = async (name: string, description?: string) => {
+    console.log('[RESEARCH_PAGE] Creating notebook:', { name, description });
+    try {
+      const result = await createNativeNotebook(name, description);
+      if (result.success && result.data) {
+        feedback.setSuccess('Notebook initialized');
+        setIsNewNotebookDialogOpen(false);
+        await fetchNotebooks();
+        setActiveNotebookId(result.data.id);
+      } else {
+        feedback.setError(result.error || 'Failed to create notebook');
+      }
+    } catch (error) {
+      console.error('Failed to create notebook:', error);
+      feedback.setError('An unexpected error occurred');
+    }
+  };
+
   const activeTab = state.activeTab;
 
-  // Get the active notebook object
   const activeNotebook = useMemo(() => {
     return notebooks.find(n => n.id === activeNotebookId);
   }, [notebooks, activeNotebookId]);
 
-  // Render appropriate tab content based on activeTab
   const tabContent = useMemo(() => {
     if (!isHydrated || isLoading) {
       return null;
     }
 
+    const nbId = activeNotebookId || undefined;
+
     switch (activeTab) {
       case 'discover':
-        return <DiscoverTab notebookId={activeNotebookId || undefined} />;
+        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
       case 'review':
         return (
           <ReviewTab
             activeNotebook={activeNotebook}
             notebooks={notebooks}
-            selectFinding={() => {}}
+            selectFinding={() => {}} // Stub for now
             workbenchView={workbenchView}
             setWorkbenchView={setWorkbenchView}
-            onNavigateToSynthesize={() => {}}
-            onNavigateToDiscover={() => {}}
+            onNavigateToSynthesize={() => setActiveTab('synthesize')}
+            onNavigateToDiscover={() => setActiveTab('discover')}
           />
         );
       case 'synthesize':
@@ -73,29 +97,54 @@ export default function ResearchNotebookPage() {
           <SynthesizeTab
             activeNotebook={activeNotebook}
             activeNotebookId={activeNotebookId}
+            synthesisResults={[]}
+            messages={[]}
+            handleSendMessage={async () => {}}
             handleSynthesize={() => {}}
             handleWikiAgentAction={() => {}}
             handleDeleteWikiSection={() => {}}
             handleUpdateWikiSection={() => {}}
+            onNavigateToDiscover={() => setActiveTab('discover')}
             isThinking={false}
-            synthesisResults={[]}
-            messages={[]}
-            handleSendMessage={() => {}}
-            onNavigateToDiscover={() => {}}
           />
         );
       default:
-        return <DiscoverTab notebookId={activeNotebookId || undefined} />;
+        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
     }
-  }, [activeTab, activeNotebookId, activeNotebook, notebooks, isHydrated, isLoading, workbenchView]);
+  }, [activeTab, activeNotebookId, isHydrated, isLoading]);
+
+  if (!isHydrated) {
+    return null;
+  }
 
   return (
-    <ResearchWorkspace
-      activeNotebookId={activeNotebookId}
-      notebooks={notebooks}
-      onNotebookSelect={setActiveNotebookId}
-    >
-      {tabContent}
-    </ResearchWorkspace>
+    <>
+      <InlineStatus feedback={feedback.feedback} />
+      <ResearchWorkspace
+        activeNotebookId={activeNotebookId || undefined}
+        notebooks={notebooks}
+        onNotebookSelect={(id) => setActiveNotebookId(id)}
+        onNewNotebook={() => {
+          console.log('[RESEARCH_PAGE] Plus button clicked');
+          setIsNewNotebookDialogOpen(true);
+        }}
+      >
+        {tabContent}
+      </ResearchWorkspace>
+
+      <NewNotebookDialog
+        open={isNewNotebookDialogOpen}
+        onOpenChange={setIsNewNotebookDialogOpen}
+        onCreate={handleCreateNotebook}
+      />
+    </>
+  );
+}
+
+export default function ResearchNotebookPage() {
+  return (
+    <ResearchLayoutProvider>
+      <ResearchNotebookContent />
+    </ResearchLayoutProvider>
   );
 }

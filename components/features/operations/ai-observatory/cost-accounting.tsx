@@ -102,7 +102,7 @@ function ModelRow({ name, provider, useCase, tokens, cost, percentage }: ModelRo
                 {percentage > 0 && (
                     <div className="w-full flex justify-end mt-2 items-center gap-2">
                         <div className="flex-1 h-1.5 bg-muted/50 rounded-full overflow-hidden max-w-[50px] border border-border/20">
-                            <div className="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(var(--primary),0.5)] transition-all duration-1000" style={{ width: `${percentage}%` }} />
+                            <div role="progressbar" aria-valuenow={percentage} aria-valuemin={0} aria-valuemax={100} aria-label={`${name} cost share`} className="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(var(--primary),0.5)] transition-all duration-1000" style={{ width: `${percentage}%` }} />
                         </div>
                         <span className="text-[9px] text-muted-foreground/40 font-black uppercase tracking-widest">{percentage}%</span>
                     </div>

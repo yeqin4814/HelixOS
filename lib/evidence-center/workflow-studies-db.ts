@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { WorkflowStudyDraftInput, SavedWorkflowStudy, WorkflowElement, convertSavedWorkflowToEvidenceStudy } from "./workflow-studies";
 import { StakeholderType, EvidenceStudy, StudyStatus } from "./types";
+import { checkLockStatus, checkVersion, incrementVersion } from "./optimistic-lock";
 
 function humanizeElement(element: WorkflowElement): string {
     return element.charAt(0).toUpperCase() + element.slice(1);
@@ -70,7 +71,7 @@ export async function getWorkflowStudiesFromDB(): Promise<SavedWorkflowStudy[]> 
     }));
 }
 
-export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput): Promise<SavedWorkflowStudy> {
+export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput, expectedVersion?: string): Promise<SavedWorkflowStudy> {
     const now = new Date().toISOString();
     const title = objectiveToTitle(input.element, input.studyObjective);
     const phase = `Protocol Design - ${humanizeElement(input.element)}`;
@@ -81,9 +82,20 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput): P
     const existing = await db.query("SELECT created_at, status, lock_status, version, digital_signature FROM workflow_studies WHERE id = ?", [id]);
     const createdAt = existing.length > 0 ? (existing[0].created_at as string) : now;
     const currentStatus = existing.length > 0 ? (existing[0].status as SavedWorkflowStudy["status"]) : "draft";
-    const currentLockStatus = existing.length > 0 ? (existing[0].lock_status as SavedWorkflowStudy["lockStatus"]) : "unlocked";
+    const currentLockStatus: string = existing.length > 0 ? (existing[0].lock_status as string) || "unlocked" : "unlocked";
     const currentVersion = existing.length > 0 ? (existing[0].version as string) : "1.0.0";
     const currentSignature = existing.length > 0 ? (existing[0].digital_signature as string) : "";
+
+    // Enforce lock status — reject writes to locked/frozen studies
+    checkLockStatus(currentLockStatus);
+
+    // Enforce optimistic concurrency if caller provided an expected version
+    if (expectedVersion !== undefined) {
+        checkVersion(currentVersion, expectedVersion);
+    }
+
+    // Auto-increment version on successful write
+    const nextVersion = existing.length > 0 ? incrementVersion(currentVersion) : currentVersion;
 
     const savedStudy: SavedWorkflowStudy = {
         id,
@@ -103,8 +115,8 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput): P
         hypothesis: input.hypothesis,
         detailA: input.detailA,
         detailB: input.detailB,
-        lockStatus: currentLockStatus,
-        version: currentVersion,
+        lockStatus: currentLockStatus as SavedWorkflowStudy["lockStatus"],
+        version: nextVersion,
         digitalSignature: currentSignature,
     };
 
