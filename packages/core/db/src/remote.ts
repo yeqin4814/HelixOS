@@ -22,6 +22,6 @@ export class RemoteDB implements IDatabase {
     }
 
     async batch(records: { sql: string, args?: unknown[] }[]): Promise<ExecuteResult[]> {
-        return this.client.batch(records as { sql: string, args?: InValue[] }[]) as unknown as Promise<ExecuteResult[]>
+        return this.client.batch(records.map(r => ({ sql: r.sql, args: (r.args || []) as InValue[] }))) as unknown as Promise<ExecuteResult[]>
     }
 }

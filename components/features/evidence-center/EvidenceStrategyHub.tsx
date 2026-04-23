@@ -26,35 +26,38 @@ import { IEPImportModal } from './IEPImportModal';
 import { Badge } from "@/components/atomic/badge";
 import { EvidencePortfolio } from './EvidencePortfolio';
 import { DesignWizard } from './DesignWizard';
+import { EvidenceHubLanding } from './EvidenceHubLanding';
 
 interface EvidenceStrategyHubProps {
     stakeholderMode?: StakeholderType
     config?: any
-    onSelectTrack?: (track: 'exploratory' | 'regulatory') => void
+    onSelectTrack?: (track: 'exploratory' | 'regulatory', context?: any) => void
+    onStartStudy?: () => void
 }
 
 export function EvidenceStrategyHub({
     stakeholderMode = 'general',
     config = { objectiveTitle: 'General Research' },
-    onSelectTrack
+    onSelectTrack,
+    onStartStudy
 }: EvidenceStrategyHubProps) {
     const [iep, setIep] = useState<IntegratedEvidencePlan | null>(null);
     const [isImportModalOpen, setIsImportModalOpen] = useState(false);
-    const [isDesignWizardOpen, setIsDesignWizardOpen] = useState(false);
     const [activePillarId, setActivePillarId] = useState<string | null>(null);
     const [viewMode, setViewMode] = useState<'portfolio' | 'strategy'>('portfolio');
 
-    const handleInitiateStudy = (track: 'exploratory' | 'regulatory') => {
-        console.log(`🚀 Initiating ${track} study...`);
-        setIsDesignWizardOpen(false);
-        if (onSelectTrack) onSelectTrack(track);
+    const handleInitiateStudy = (track: 'exploratory' | 'regulatory', context?: any) => {
+        console.log(`🚀 Initiating ${track} study with context:`, context);
+        if (onSelectTrack) onSelectTrack(track, context);
     };
+
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700">
             <div className="flex items-center justify-between">
                 <PageHeader
-                    title={viewMode === 'portfolio' ? "Research Portfolio" : "Evidence Strategy"}
+                    title="Evidence Center"
+                    secondaryTitle={viewMode === 'portfolio' ? "/ Research Portfolio" : "/ Evidence Strategy"}
                     description={viewMode === 'portfolio' 
                         ? "Manage and track your exploratory discovery labs and regulatory evidence studies."
                         : (iep ? `Strategic evidence map for ${iep.product} derived from the Integrated Evidence Plan.` : "Strategic evidence map and priority gap analysis.")
@@ -94,7 +97,7 @@ export function EvidenceStrategyHub({
                         Sync IEP
                     </Button>
                     <Button 
-                        onClick={() => setIsDesignWizardOpen(true)}
+                        onClick={onStartStudy}
                         className="rounded-xl h-11 px-8 bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 gap-2"
                     >
                         <Plus className="w-4 h-4" />
@@ -104,7 +107,7 @@ export function EvidenceStrategyHub({
             </div>
 
             {viewMode === 'portfolio' ? (
-                <EvidencePortfolio />
+                <EvidencePortfolio onSelect={onSelectTrack} />
             ) : (
                 !iep ? (
                     <div className="h-[500px] rounded-[2.5rem] border border-dashed border-border/60 bg-muted/5 flex flex-col items-center justify-center text-center p-12 group hover:border-primary/20 transition-all">
@@ -178,7 +181,7 @@ export function EvidenceStrategyHub({
                                                 </div>
                                                 <div className="grid grid-cols-1 gap-4">
                                                     {pillar.gaps.map(gap => (
-                                                        <StrategicGapCard key={gap.id} gap={gap} onInitiate={() => setIsDesignWizardOpen(true)} />
+                                                        <StrategicGapCard key={gap.id} gap={gap} onInitiate={onStartStudy} />
                                                     ))}
                                                 </div>
                                             </div>
@@ -200,16 +203,11 @@ export function EvidenceStrategyHub({
                 }}
             />
 
-            <DesignWizard 
-                isOpen={isDesignWizardOpen} 
-                onClose={() => setIsDesignWizardOpen(false)} 
-                onSelectTrack={handleInitiateStudy}
-            />
         </div>
     );
 }
 
-function StrategicGapCard({ gap, onInitiate }: { gap: EvidenceGap, onInitiate: () => void }) {
+function StrategicGapCard({ gap, onInitiate }: { gap: EvidenceGap, onInitiate?: () => void }) {
     return (
         <div className="p-6 rounded-[2rem] bg-card border border-border hover:border-primary/20 transition-all group relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-[0.08] transition-all">
@@ -267,7 +265,7 @@ function StrategicGapCard({ gap, onInitiate }: { gap: EvidenceGap, onInitiate: (
                                 onClick={onInitiate}
                                 className="h-8 text-[9px] font-black uppercase tracking-widest gap-2 text-primary hover:bg-primary/5 rounded-lg group/btn"
                             >
-                                Initiate Study <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+                                Start Study <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
                             </Button>
                         </div>
                     ))}

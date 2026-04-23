@@ -26,4 +26,16 @@ Key routing rules:
 - Visual audit, design polish → invoke design-review
 - Architecture review → invoke plan-eng-review
 - Save progress, checkpoint, resume → invoke checkpoint
-- Code quality, health check → invoke health
+
+## Build & Test Commands
+- Install dependencies: `npm install --legacy-peer-deps`
+- Development server: `npm run dev`
+- Production build: `npm run build`
+- Run unit tests: `npm run test`
+- Run E2E tests: `npx playwright test`
+- Linting: `npm run lint`
+- Sync database: `npm run db:sync`
+
+## Environment Setup
+- Copy `.env.example` to `.env.local`
+- Ensure Node.js v20+ and npm v10+ are used.

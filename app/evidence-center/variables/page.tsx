@@ -194,7 +194,8 @@ export default function VariableLibraryPage() {
         <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
             <div className="w-full space-y-6">
                 <PageHeader
-                    title="Variable Library"
+                    title="Evidence Center"
+                    secondaryTitle="/ Variable Library"
                     description="Standardized outcome measures and covariates for RWE studies"
                     icon={BookOpen}
                     size="compact"

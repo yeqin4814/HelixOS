@@ -4,8 +4,8 @@
   "private": true,
   "main": "src/index.ts",
   "dependencies": {
-    "@helix/ui": "workspace:*",
-    "@helix/plugins": "workspace:*"
+    "@helix/ui": "*",
+    "@helix/plugins": "*"
   },
   "peerDependencies": { "react": "^19", "next": "^16" }
 }

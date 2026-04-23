@@ -20,7 +20,7 @@
     "test:coverage": "vitest run --coverage",
     "db:sync": "export $(cat .env.local | grep -v '^#' | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts",
     "db:sync:prod": "export $(cat .env.production.local | grep -v '^#' | xargs) && npx tsx scripts/sync-easl-turso.ts && npx tsx scripts/apply-easl-turso.ts",
-    "prd:sync": "npx tsx scripts/sync-prd.ts",
+    "prd:sync": "npx tsx scripts/db/sync-prd.ts",
     "deploy:prod": "npm run db:sync:prod && npx vercel --prod --yes",
     "symphony:start": "export $(cat .env.local | grep -v '^#' | xargs) && npx ts-node symphony/src/index.ts",
     "changeset": "changeset",
@@ -88,7 +88,7 @@
     "tailwind-merge": "^3.4.0",
     "three": "^0.183.2",
     "yaml": "^2.7.0",
-    "zod": "^4.3.6",
+    "zod": "^3.23.8",
     "zustand": "^5.0.12"
   },
   "devDependencies": {
@@ -108,7 +108,7 @@
     "@types/xml2js": "^0.4.14",
     "@vitejs/plugin-react": "^5.1.3",
     "babel-plugin-react-compiler": "^1.0.0",
-    "dotenv": "^17.3.1",
+    "dotenv": "^16.4.5",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "jsdom": "^28.0.0",

@@ -4,17 +4,12 @@ import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
-import { BookOpen } from "lucide-react"
+import { BookOpen, FlaskConical } from "lucide-react"
 
 // UI Components
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atomic/dialog"
 import { StakeholderPortal } from "@/components/features/evidence-center/stakeholder-portal"
-import { PageHeader } from "@/components/atomic/page-header"
-import { TemplateGallery } from "@/components/features/evidence-center/study-templates"
-import { EvidenceStrategyHub } from "@/components/features/evidence-center/EvidenceStrategyHub"
 import { CausalInferenceEngine } from "@/components/features/evidence-center/causal-inference-engine"
-import { PopulationStudyWorkflow } from "@/components/features/evidence-center/population-study-workflow"
-import { LogicTerminal } from "@/components/features/evidence-center/logic-terminal"
 import { ReportingHub } from "@/components/features/evidence-center/reporting-hub"
 import { GovernanceCenter } from "@/components/features/evidence-center/governance-center"
 
@@ -22,14 +17,14 @@ import { GovernanceCenter } from "@/components/features/evidence-center/governan
 import { EvidenceSidebar, TabId } from "@/components/features/evidence-center/evidence-sidebar"
 import { StudyCanvas } from "@/components/features/evidence-center/study-canvas"
 import { DataSandbox } from "@/components/features/evidence-center/data-sandbox"
-import { EvidenceToolkit } from "@/components/features/evidence-center/evidence-toolkit"
+import { EvidenceHubLanding } from "@/components/features/evidence-center/EvidenceHubLanding"
+import { DesignWizard } from "@/components/features/evidence-center/DesignWizard"
+import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynthesisView"
 
 // Refactored Hooks & Libs
 import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
 import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
 import { calculateTTest } from "@/lib/evidence-center/stats-library"
-import { generateAnalyticLogic } from "@/lib/evidence-center/logic-generator"
-// generateCSRDraft is now server-only and should be accessed via API or Server Actions
 
 type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
@@ -47,12 +42,18 @@ export default function EvidenceCenterPage() {
  
     const searchParams = useSearchParams()
     const launchMode = searchParams.get('launch') === 'true'
-
-    const [activeTab, setActiveTab] = useState<TabId>("desk")
+    const [isIEPSynthesisOpen, setIsIEPSynthesisOpen] = useState(false)
+    const [activeTab, setActiveTab] = useState<TabId>("canvas")
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
-    const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
 
-    // Governance State
+    // ─── Workbench State ───────────────────────────────────────────────
+    const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
+    const [missionContext, setMissionContext] = useState<{
+        objective: string;
+        gap: string;
+        hypothesis: string;
+    } | null>(null)
+
     const [studyGrade, setStudyGrade] = useState<'exploratory' | 'regulatory' | null>(
         (searchParams.get('grade') as any) || null
     )
@@ -62,25 +63,7 @@ export default function EvidenceCenterPage() {
     const [isProtocolLocked, setIsProtocolLocked] = useState(
         searchParams.get('locked') === 'true'
     )
-
-    const handleSelectTrack = (track: 'exploratory' | 'regulatory') => {
-        setStudyGrade(track)
-        setActiveTab("canvas")
-        // Default regulatory to pending feasibility
-        if (track === 'regulatory') {
-            setFeasibilityStatus('pending')
-            setIsProtocolLocked(false)
-        }
-    }
-
-    // Trigger feedback when launched from Protocol Engine
-    useEffect(() => {
-        if (launchMode) {
-            setActiveTab("canvas")
-            // Optionally add a toast or log here
-            console.log("🚀 Evidence Center: Study Primed from Protocol Engine.")
-        }
-    }, [launchMode])
+    const [isDesignWizardOpen, setIsDesignWizardOpen] = useState(false)
 
     // Centralize PICO state
     const [pico, setPico] = useState({
@@ -108,8 +91,72 @@ export default function EvidenceCenterPage() {
         }
     }, [searchParams])
 
-    // Performance: Statistical analysis
+    // Trigger feedback when launched from Protocol Engine (with PICO data)
+    useEffect(() => {
+        if (launchMode && pico.source) {
+            setActiveTab("canvas")
+            console.log("🚀 Evidence Center: Study Primed from Protocol Engine.")
+        }
+    }, [launchMode, pico.source])
+
     const statsResult = calculateTTest([12, 14, 15, 12, 13], [18, 20, 22, 19, 21])
+
+    // ─── Handlers ──────────────────────────────────────────────────────
+    const handleSelectTrack = (track: 'exploratory' | 'regulatory', context?: any) => {
+        setStudyGrade(track)
+        setMissionContext(context || null)
+        setActiveTab("canvas")
+        if (track === 'regulatory') {
+            setFeasibilityStatus('pending')
+            setIsProtocolLocked(false)
+        } else {
+            setFeasibilityStatus('passed')
+            setIsProtocolLocked(true)
+        }
+        if (context?.hypothesis) {
+            console.log("Hypothesis synced to Study Canvas:", context.hypothesis)
+        }
+    }
+
+    const handleRunFeasibility = () => {
+        setFeasibilityStatus('pending')
+        setTimeout(() => { setFeasibilityStatus('passed') }, 2000)
+    }
+
+    const handleLockProtocol = () => {
+        setIsProtocolLocked(true)
+    }
+
+    const handleInitiateStudy = (track: 'exploratory' | 'regulatory', context?: any) => {
+        setIsDesignWizardOpen(false)
+        router.push('/evidence-center?launch=true')
+        handleSelectTrack(track, context)
+    }
+
+    const handleResumeStudy = (studyId?: string) => {
+        if (studyId) {
+            console.log("Resuming study:", studyId)
+        }
+        router.push('/evidence-center?launch=true')
+    }
+
+    const handleNavigate = (tab: string) => {
+        // Quick-access cards navigate to real routes
+        const routeMap: Record<string, string> = {
+            studies: '/evidence-center/studies',
+            cohorts: '/evidence-center/cohorts',
+            variables: '/evidence-center/variables',
+            notebook: '/evidence-center/notebook',
+        }
+        const route = routeMap[tab]
+        if (route) {
+            router.push(route)
+        } else {
+            // Fallback: enter workbench with specific tab
+            router.push('/evidence-center?launch=true')
+            setActiveTab(tab as TabId)
+        }
+    }
 
     const handleReconcile = async () => {
         activeAnalytics.setIsLogicTerminalOpen(true)
@@ -132,9 +179,46 @@ export default function EvidenceCenterPage() {
         }
     }
 
+    // ─── Landing Page (elevated, no sidebar) ───────────────────────────
+    if (!launchMode) {
+        return (
+            <div className="h-full w-full p-8">
+                <AnimatePresence mode="wait">
+                    {isIEPSynthesisOpen ? (
+                        <IEPSynthesisView 
+                            key="synthesis" 
+                            onBack={() => setIsIEPSynthesisOpen(false)} 
+                        />
+                    ) : (
+                        <motion.div
+                            key="landing"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="h-full w-full"
+                        >
+                            <EvidenceHubLanding 
+                                onInitiateStudy={() => setIsDesignWizardOpen(true)}
+                                onResumeStudy={handleResumeStudy}
+                                onNavigate={handleNavigate}
+                                onOpenIEPSynthesis={() => setIsIEPSynthesisOpen(true)}
+                            />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+                
+                <DesignWizard 
+                    isOpen={isDesignWizardOpen} 
+                    onClose={() => setIsDesignWizardOpen(false)} 
+                    onSelectTrack={handleInitiateStudy}
+                />
+            </div>
+        )
+    }
 
+    // ─── Workbench Mode (sidebar + content panels) ─────────────────────
     return (
-        <div className="flex flex-row h-screen overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
+        <div className="flex flex-row h-full overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
                 <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background/95 backdrop-blur-3xl p-0 overflow-hidden shadow-2xl flex flex-col">
                     <DialogTitle className="sr-only">Select Research Objective</DialogTitle>
@@ -154,10 +238,9 @@ export default function EvidenceCenterPage() {
                 onSwitchFocus={() => setIsFocusModalOpen(true)}
             />
 
-
             <div className="flex-1 flex flex-col h-full bg-muted/30">
                 <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
-                    <div className="max-w-full mx-auto h-full space-y-8">
+                    <div className="max-w-full mx-auto h-full">
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
                                 <StudyCanvas
@@ -168,7 +251,7 @@ export default function EvidenceCenterPage() {
                                     setActiveWorkflowElement={setActiveWorkflowElement}
                                     setActiveTab={(tab: string) => setActiveTab(tab as TabId)}
                                     pico={pico}
-                                     setPico={(p) => setPico(p as any)}
+                                    setPico={(p) => setPico(p as any)}
                                     onTranslate={() => activeAnalytics.translatePicoToSql(pico)}
                                     isLogicTerminalOpen={activeAnalytics.isLogicTerminalOpen}
                                     onCloseLogicTerminal={() => activeAnalytics.setIsLogicTerminalOpen(false)}
@@ -179,7 +262,8 @@ export default function EvidenceCenterPage() {
                                     }}
                                     studyGrade={studyGrade}
                                     feasibilityStatus={feasibilityStatus}
-                                    onRunFeasibility={() => setFeasibilityStatus('passed')}
+                                    onRunFeasibility={handleRunFeasibility}
+                                    missionContext={missionContext}
                                 />
                             )}
 
@@ -203,18 +287,9 @@ export default function EvidenceCenterPage() {
                                     studyGrade={studyGrade}
                                     feasibilityStatus={feasibilityStatus}
                                     isProtocolLocked={isProtocolLocked}
-                                    onLockProtocol={() => setIsProtocolLocked(true)}
+                                    onLockProtocol={handleLockProtocol}
+                                    onRunFeasibility={handleRunFeasibility}
                                 />
-                            )}
-
-                            {activeTab === "desk" && (
-                                <motion.div key="desk" initial={{ opacity: 0, scale: 0.98, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98, y: -10 }}>
-                                    <EvidenceStrategyHub 
-                                        stakeholderMode={stakeholderMode} 
-                                        config={config} 
-                                        onSelectTrack={handleSelectTrack}
-                                    />
-                                </motion.div>
                             )}
 
                             {activeTab === "causal" && (
@@ -243,7 +318,6 @@ export default function EvidenceCenterPage() {
                                         stakeholderMode={stakeholderMode}
                                         config={config}
                                     />
-
                                 </motion.div>
                             )}
 
@@ -278,6 +352,12 @@ export default function EvidenceCenterPage() {
                     </div>
                 </main>
             </div>
+
+            <DesignWizard 
+                isOpen={isDesignWizardOpen} 
+                onClose={() => setIsDesignWizardOpen(false)} 
+                onSelectTrack={handleInitiateStudy}
+            />
         </div>
     )
 }

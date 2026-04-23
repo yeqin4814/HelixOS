@@ -172,8 +172,9 @@ export default function CohortLibraryPage() {
         <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
             <div className="w-full space-y-6">
                 <PageHeader
-                    title="Cohort Library"
-                    description="Reusable, validated cohort definitions for RWE studies"
+                    title="Evidence Center"
+                    secondaryTitle="/ Cohort Library"
+                    description="Standardized patient cohort definitions and inclusion/exclusion criteria"
                     icon={Library}
                     size="compact"
                 >

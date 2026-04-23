@@ -16,7 +16,7 @@ test.describe('Ralph Loop End-to-End', () => {
         try {
             console.log("[SETUP] Cleaning up access_requests table (Turso-aware)...");
             // Explicitly load .env.local for the shell command to ensure it targets the same DB as the dev server
-            execSync('export $(grep -v "^#" .env.local | xargs) && npx tsx scripts/init-db.ts');
+            execSync('export $(grep -v "^#" .env.local | xargs) && npx tsx scripts/db/init-db.ts');
         } catch (e) {
             console.warn("[SETUP] Failed to clean up DB:", e);
         }

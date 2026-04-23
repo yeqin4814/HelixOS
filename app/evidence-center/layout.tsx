@@ -1,9 +1,9 @@
 "use client"
 
-import { usePathname } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { useState } from "react"
-import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock, Zap, Binary } from "lucide-react"
+import { FlaskConical, BookOpen, Library, FolderKanban, Sparkles, ChevronDown, Clock, Binary, LayoutDashboard } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 import { EvidenceToolkit } from "@/components/features/evidence-center/evidence-toolkit"
 import { cn } from "@/lib/utils"
@@ -22,19 +22,21 @@ interface NavItem {
 
 export default function EvidenceCenterLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname()
+    const searchParams = useSearchParams()
+    const isRoot = pathname === "/evidence-center"
+    const isLanding = isRoot && searchParams.get('launch') !== 'true'
+    
     const [isToolkitOpen, setIsToolkitOpen] = useState(false)
     const [toolkitDefaultTab, setToolkitDefaultTab] = useState<"templates" | "cohorts" | "variables" | "activity">("templates")
     const { activities } = useActivityStore()
     const isMedTech = pathname.includes("/medtech")
 
     const navItems: NavItem[] = [
-        { label: "Workbench", href: "/evidence-center", icon: FlaskConical },
-        { label: "Studies", href: "/evidence-center/studies", icon: FolderKanban, badge: 3 },
+        { label: "Portfolio", href: "/evidence-center", icon: LayoutDashboard },
         { label: "Cohort Library", href: "/evidence-center/cohorts", icon: Library },
         { label: "Variable Library", href: "/evidence-center/variables", icon: Binary },
         { label: "Research Notebook", href: "/evidence-center/notebook", icon: BookOpen },
     ]
-
 
     const handleToolkitOpen = (tab: "templates" | "cohorts" | "variables" | "activity" = "templates") => {
         setToolkitDefaultTab(tab)
@@ -44,94 +46,103 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
     return (
         <PersonaGuard requiredRole="any" blockOperationsLead={true}>
             <div className="flex flex-col h-full">
-                {/* Sub-header with horizontal navigation - Hidden for MedTech specialized views */}
+                {/* Module PageHeader — always visible */}
                 {!isMedTech && (
-                    <div className="border-b border-border bg-card/50 px-6 pt-4">
-                    <PageHeader
-                        title="Evidence Center"
-                        description="Scientific Workbench for RWE Studies"
-                        icon={FlaskConical}
-                        size="compact"
-                        className="pb-2"
-                    >
-                        <div className="flex items-center gap-4">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 text-[10px] font-black uppercase tracking-[0.2em] animate-pulse-slow">
-                                <Sparkles className="h-3 w-3" />
-                                Agent-Assisted
-                            </span>
-                            
-                            {/* Toolkit Toggle in Top Right of Header */}
-                            <div className="flex items-center gap-2">
-                                <Button
-                                    onClick={() => handleToolkitOpen("activity")}
-                                    variant="ghost"
-                                    className={cn(
-                                        "h-10 w-10 rounded-2xl border border-border p-0 transition-all flex items-center justify-center group relative",
-                                        activities.length > 0 ? "bg-indigo-500/10 text-indigo-600 border-indigo-200" : "bg-muted/50 text-muted-foreground"
-                                    )}
-                                >
-                                    <Clock className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
-                                    {activities.length > 0 && (
-                                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[8px] font-black text-white border-2 border-background ring-2 ring-indigo-500/10">
-                                            {activities.length}
-                                        </span>
-                                    )}
-                                </Button>
+                    <div className="px-6 pt-4 w-full relative z-20">
+                        <PageHeader
+                            title="Evidence Center"
+                            description="Strategic evidence generation, real-world data analysis, and scientific research workflows."
+                            badge="Research Intelligence"
+                            badgeVariant="indigo"
+                            icon={FlaskConical}
+                            className="mb-1"
+                        />
+                    </div>
+                )}
 
-                                <Button
-                                    onClick={() => handleToolkitOpen("templates")}
-                                    variant="ghost"
-                                    className={cn(
-                                        "h-10 rounded-2xl border border-border px-6 transition-all flex items-center gap-2 group",
-                                        isToolkitOpen && toolkitDefaultTab !== "activity"
-                                            ? "bg-primary text-primary-foreground shadow-premium border-primary" 
-                                            : "bg-muted/50 hover:bg-white text-muted-foreground hover:text-foreground hover:shadow-premium"
-                                    )}
-                                >
-                                    <BookOpen className={cn("h-4 w-4 shrink-0 transition-transform group-hover:scale-110", isToolkitOpen && "text-white")} />
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">Toolkit</span>
-                                    <ChevronDown className={cn("h-3 w-3 transition-transform opacity-40", isToolkitOpen && "rotate-180 opacity-100")} />
-                                </Button>
+                {/* Sub-header with horizontal navigation — always visible */}
+                {!isMedTech && (
+                    <div className="px-6 w-full relative z-20">
+                        <div className="flex items-center justify-between py-3">
+                            <div className="flex items-center gap-6">
+                                <nav className="flex items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 backdrop-blur-sm">
+                                    {navItems.map((item) => {
+                                        // "Portfolio" is active when on the landing page (no ?launch)
+                                        const isPortfolio = item.href === "/evidence-center"
+                                        const isActive = isPortfolio
+                                            ? isLanding
+                                            : (pathname === item.href || pathname.startsWith(item.href + "/"))
+
+                                        return (
+                                            <Link
+                                                key={item.href}
+                                                href={item.href}
+                                                className={cn(
+                                                    "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm transition-all text-[10px] uppercase tracking-[0.15em]",
+                                                    isActive
+                                                        ? "bg-white dark:bg-slate-900 text-foreground shadow-sm font-black border border-border/50"
+                                                        : "text-muted-foreground hover:text-foreground hover:bg-white/50 font-bold"
+                                                )}
+                                            >
+                                                <item.icon className={cn("h-3.5 w-3.5", isActive ? "text-primary" : "text-muted-foreground/40")} />
+                                                {item.label}
+                                                {item.badge && (
+                                                    <span className={cn(
+                                                        "ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-black",
+                                                        isActive
+                                                            ? "bg-primary/10 text-primary border border-primary/20"
+                                                            : "bg-muted text-muted-foreground/60"
+                                                    )}>
+                                                        {item.badge}
+                                                    </span>
+                                                )}
+                                            </Link>
+                                        )
+                                    })}
+                                </nav>
                             </div>
-                        </div>
-                    </PageHeader>
 
-                    {/* Horizontal Tab Navigation */}
-                    <nav className="flex items-center justify-start gap-1 pb-4">
-                        <div className="flex items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 backdrop-blur-sm">
-                            {navItems.map((item) => {
-                                const isActive = pathname === item.href ||
-                                    (item.href !== "/evidence-center" && pathname.startsWith(item.href))
-
-                                return (
-                                    <Link
-                                        key={item.href}
-                                        href={item.href}
+                            <div className="flex items-center gap-4">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 text-[10px] font-black uppercase tracking-[0.2em] animate-pulse-slow">
+                                    <Sparkles className="h-3 w-3" />
+                                    Agent-Assisted
+                                </span>
+                                
+                                <div className="flex items-center gap-2">
+                                    <Button
+                                        onClick={() => handleToolkitOpen("activity")}
+                                        variant="ghost"
                                         className={cn(
-                                            "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm transition-all text-[10px] uppercase tracking-[0.15em]",
-                                            isActive
-                                                ? "bg-white dark:bg-slate-900 text-foreground shadow-sm font-black border border-border/50"
-                                                : "text-muted-foreground hover:text-foreground hover:bg-white/50 font-bold"
+                                            "h-10 w-10 rounded-2xl border border-border p-0 transition-all flex items-center justify-center group relative",
+                                            activities.length > 0 ? "bg-indigo-500/10 text-indigo-600 border-indigo-200" : "bg-muted/50 text-muted-foreground"
                                         )}
                                     >
-                                        <item.icon className={cn("h-3.5 w-3.5", isActive ? "text-primary" : "text-muted-foreground/40")} />
-                                        {item.label}
-                                        {item.badge && (
-                                            <span className={cn(
-                                                "ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-black",
-                                                isActive
-                                                    ? "bg-primary/10 text-primary border border-primary/20"
-                                                    : "bg-muted text-muted-foreground/60"
-                                            )}>
-                                                {item.badge}
+                                        <Clock className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
+                                        {activities.length > 0 && (
+                                            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[8px] font-black text-white border-2 border-background ring-2 ring-indigo-500/10">
+                                                {activities.length}
                                             </span>
                                         )}
-                                    </Link>
-                                )
-                            })}
+                                    </Button>
+
+                                    <Button
+                                        onClick={() => handleToolkitOpen("templates")}
+                                        variant="ghost"
+                                        className={cn(
+                                            "h-10 rounded-2xl border border-border px-6 transition-all flex items-center gap-2 group",
+                                            isToolkitOpen && toolkitDefaultTab !== "activity"
+                                                ? "bg-primary text-primary-foreground shadow-premium border-primary" 
+                                                : "bg-muted/50 hover:bg-white text-muted-foreground hover:text-foreground hover:shadow-premium"
+                                        )}
+                                    >
+                                        <BookOpen className={cn("h-4 w-4 shrink-0 transition-transform group-hover:scale-110", isToolkitOpen && "text-white")} />
+                                        <span className="text-[10px] font-black uppercase tracking-[0.2em]">Toolkit</span>
+                                        <ChevronDown className={cn("h-3 w-3 transition-transform opacity-40", isToolkitOpen && "rotate-180 opacity-100")} />
+                                    </Button>
+                                </div>
+                            </div>
                         </div>
-                    </nav>
-                </div>
+                    </div>
                 )}
 
                 {!isMedTech && (

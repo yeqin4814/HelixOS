@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { ArrowLeft, Binary, Sparkles, Search, ArrowUpRight, Users, Pill, GitCompare, Activity, ShieldCheck, FlaskConical, CheckCircle2 } from "lucide-react"
+import { ArrowLeft, Binary, Sparkles, Search, ArrowUpRight, Users, Pill, GitCompare, Activity, ShieldCheck, FlaskConical, CheckCircle2, RefreshCw } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
@@ -54,7 +54,9 @@ export function StudyCanvas(props: StudyCanvasProps) {
         setActiveTab,
         isLoading,
         studyGrade,
-        feasibilityStatus
+        feasibilityStatus,
+        onRunFeasibility,
+        missionContext
     } = props
 
     return (
@@ -211,7 +213,34 @@ export function StudyCanvas(props: StudyCanvasProps) {
                             </div>
                         </div>
 
-                        {/* 2. Main Command Layout */}
+                        {/* 2. Mission Context Header (Persistent alignment) */}
+                        {missionContext && (
+                            <motion.div 
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="p-6 rounded-[2rem] bg-primary/5 border border-primary/10 flex items-center gap-8 shadow-sm"
+                            >
+                                <div className="flex-1 space-y-1">
+                                    <div className="flex items-center gap-2">
+                                        <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest bg-primary/10 border-primary/20 text-primary">Mission Objective: {missionContext.objective}</Badge>
+                                        <div className="h-3 w-px bg-primary/20" />
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Strategic Gap Refinement</span>
+                                    </div>
+                                    <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">"{missionContext.gap}"</h3>
+                                </div>
+                                <div className="h-10 w-px bg-primary/10" />
+                                <div className="flex-[1.5] space-y-1">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-amber-500/80 flex items-center gap-2">
+                                        <Sparkles className="w-3 h-3" /> Agentic Hypothesis
+                                    </span>
+                                    <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 leading-tight italic">
+                                        "{missionContext.hypothesis}"
+                                    </p>
+                                </div>
+                            </motion.div>
+                        )}
+
+                        {/* 3. Main Command Layout */}
                         <div className="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6 min-h-0">
                             {/* Left Column: PICO Command Center */}
                             <div className="flex flex-col space-y-6 min-h-0">
@@ -268,11 +297,14 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     </div>
                                     <div className="flex gap-3">
                                         <Button 
-                                            onClick={studyGrade === 'regulatory' && feasibilityStatus === 'pending' ? props.onRunFeasibility : onTranslate}
+                                            onClick={studyGrade === 'regulatory' && feasibilityStatus === 'pending' ? onRunFeasibility : onTranslate}
+                                            disabled={feasibilityStatus === 'pending'}
                                             className="h-12 px-6 rounded-xl bg-primary text-primary-foreground font-black uppercase tracking-widest text-[10px] hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
                                         >
-                                            <Sparkles className="h-4 w-4" />
-                                            {studyGrade === 'regulatory' && feasibilityStatus === 'pending' ? 'Execute Feasibility' : 'Emulate Trial'}
+                                            {feasibilityStatus === 'pending' ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                                            {feasibilityStatus === 'pending' 
+                                                ? 'Checking Feasibility...' 
+                                                : ((studyGrade === 'regulatory' && (feasibilityStatus as string) === 'pending') ? 'Execute Feasibility' : 'Emulate Trial')}
                                         </Button>
                                         <Button 
                                             onClick={() => setShowCertificate(true)}

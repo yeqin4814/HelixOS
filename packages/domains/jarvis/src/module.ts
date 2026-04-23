@@ -10,7 +10,7 @@ export const manifest: ModuleManifest = {
     href: '/jarvis',
     icon: 'BrainCircuit',
     section: 'Discover',
-    personas: ['president'],
+    personas: ['cdo'],
   }],
   routes: [{ path: '/jarvis', component: '@helix/jarvis/pages/jarvis-page' }],
   apiRoutes: [],
@@ -22,6 +22,6 @@ export const manifest: ModuleManifest = {
     '@react-three/drei': '^10.7.7',
     '@types/three': '^0.183.1',
   },
-  personas: ['president'],
+  personas: ['cdo'],
   events: { publishes: [], subscribes: [] },
 };

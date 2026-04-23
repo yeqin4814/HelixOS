@@ -4,8 +4,8 @@
   "private": true,
   "main": "src/index.ts",
   "dependencies": {
-    "@helix/ui": "workspace:*",
-    "@helix/plugins": "workspace:*",
+    "@helix/ui": "*",
+    "@helix/plugins": "*",
     "mammoth": "^1.9.1",
     "docx": "^9.5.0",
     "pptxgenjs": "^3.12.0"

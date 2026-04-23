@@ -365,7 +365,8 @@ export default function StudiesPage() {
             <div className="w-full space-y-6">
                 {/* Header */}
                 <PageHeader
-                    title={isMedTech ? "Evidence" : "Studies"}
+                    title="Evidence Center"
+                    secondaryTitle={isMedTech ? "/ Evidence" : "/ Studies"}
                     description={isMedTech 
                         ? "Longitudinal evidence and post-market clinical follow-up research" 
                         : "Manage your RWE study protocols and analyses"}

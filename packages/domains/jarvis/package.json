@@ -4,8 +4,8 @@
   "private": true,
   "main": "src/index.ts",
   "dependencies": {
-    "@helix/ui": "workspace:*",
-    "@helix/plugins": "workspace:*",
+    "@helix/ui": "*",
+    "@helix/plugins": "*",
     "three": "^0.183.2",
     "@react-three/fiber": "^9.5.0",
     "@react-three/drei": "^10.7.7"

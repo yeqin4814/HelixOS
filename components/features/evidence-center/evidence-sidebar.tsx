@@ -15,7 +15,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
-export type TabId = "desk" | "canvas" | "sandbox" | "causal" | "governance" | "reporting" | "templates"
+export type TabId = "canvas" | "sandbox" | "causal" | "governance" | "reporting" | "templates"
 
 interface EvidenceSidebarProps {
     activeTab: TabId
@@ -62,20 +62,12 @@ export function EvidenceSidebar({
                 <div className="space-y-1.5">
                     <h3 className="px-3 text-[9px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] mb-2">I. Plan & Design</h3>
                     <TabLink
-                        id="desk"
-                        activeId={activeTab}
-                        onClick={() => setActiveTab("desk")}
-                        icon={Layers}
-                        label="Research Portfolio"
-                        color="amber"
-                        testId="tab-strategy"
-                    />
-                    <TabLink
                         id="canvas"
                         activeId={activeTab}
                         onClick={() => setActiveTab("canvas")}
                         icon={Target}
                         label="Study Canvas"
+                        color="amber"
                         testId="tab-canvas"
                     />
                 </div>

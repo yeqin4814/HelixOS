@@ -25,6 +25,11 @@ export interface StudyCanvasProps {
     studyGrade?: 'exploratory' | 'regulatory' | null
     feasibilityStatus?: 'pending' | 'passed' | 'failed'
     onRunFeasibility?: () => void
+    missionContext?: {
+        objective: string;
+        gap: string;
+        hypothesis: string;
+    } | null;
 }
 
 export type StudyStageInfo = {

@@ -39,6 +39,7 @@ interface DataSandboxProps {
     feasibilityStatus?: 'pending' | 'passed' | 'failed';
     isProtocolLocked?: boolean;
     onLockProtocol?: () => void;
+    onRunFeasibility?: () => void;
 }
 
 export function DataSandbox({
@@ -59,7 +60,8 @@ export function DataSandbox({
     studyGrade,
     feasibilityStatus,
     isProtocolLocked,
-    onLockProtocol
+    onLockProtocol,
+    onRunFeasibility
 }: DataSandboxProps) {
     const [query, setLocalQuery] = useState("SELECT * FROM patient_cohort\nWHERE site_id = 'S001'\nAND p_value < 0.05\nLIMIT 100;");
     const [localIsExecuting, setLocalIsExecuting] = useState(false);
@@ -147,8 +149,13 @@ export function DataSandbox({
                                 <p className="text-sm text-muted-foreground/60 max-w-md mb-8">
                                     This is a regulatory-grade study. Pass feasibility check to unlock production data access in the Evidence Studio.
                                 </p>
-                                <Button className="h-12 px-8 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-black uppercase tracking-widest gap-2">
-                                    Execute Feasibility Gate
+                                <Button 
+                                    onClick={onRunFeasibility}
+                                    disabled={feasibilityStatus === 'pending'}
+                                    className="h-12 px-8 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-black uppercase tracking-widest gap-2"
+                                >
+                                    {feasibilityStatus === 'pending' ? <RefreshCw className="h-4 w-4 animate-spin" /> : null}
+                                    {feasibilityStatus === 'pending' ? 'Verifying Feasibility...' : 'Execute Feasibility Gate'}
                                 </Button>
                             </motion.div>
                         ) : !isProtocolLocked ? (

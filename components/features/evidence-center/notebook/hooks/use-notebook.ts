@@ -10,6 +10,12 @@ import {
     exportNoteToCohortAction,
     persistCohortAction
 } from "@/lib/actions/notebook-actions"
+import { 
+    proposeScoutMissionAction, 
+    executeScoutMissionAction, 
+    brainstormHypothesisAction,
+    refineInsightAction
+} from "@/lib/actions/research-agent-actions"
 
 // Mock for demo if needed
 const MOCK_NOTES: Note[] = [
@@ -104,9 +110,8 @@ export function useNotebook(notebookId: string) {
         if (!scoutGoal) return
         setIsProposing(true)
         try {
-            console.warn("proposeScoutMissionAction is currently pending hardening.");
-            // Mocking a plan for demo
-            setProposedPlan({ id: 'plan-001', mission: scoutGoal });
+            const plan = await proposeScoutMissionAction(scoutGoal, scoutPillar)
+            setProposedPlan(plan)
         } catch (e) {
             console.error(e)
         } finally {
@@ -118,11 +123,13 @@ export function useNotebook(notebookId: string) {
         if (!proposedPlan) return
         setIsScouting(true)
         try {
-            console.warn("executeScoutMissionAction is currently pending hardening.");
+            await executeScoutMissionAction(notebookId, proposedPlan)
             setShowScoutMission(false)
             setProposedPlan(null)
             setScoutGoal("")
             await refresh()
+        } catch (e) {
+            console.error(e)
         } finally {
             setIsScouting(false)
         }
@@ -142,8 +149,10 @@ export function useNotebook(notebookId: string) {
     const handleRefine = async (noteId: string, title: string) => {
         setIsScouting(true)
         try {
-            console.warn("refineInsightAction is currently pending hardening.");
+            await refineInsightAction(notebookId, noteId, title)
             await refresh()
+        } catch (e) {
+            console.error(e)
         } finally {
             setIsScouting(false)
         }
@@ -169,9 +178,9 @@ export function useNotebook(notebookId: string) {
     const handleBrainstorm = async (topic: string) => {
         setIsScouting(true)
         try {
-            console.warn("brainstormHypothesisAction is currently pending hardening.");
+            const result = await brainstormHypothesisAction(notebookId, topic)
             await refresh()
-            return true
+            return result.success
         } catch (e) {
             console.error(e)
             return false

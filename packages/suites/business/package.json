@@ -4,8 +4,8 @@
   "private": true,
   "main": "src/index.ts",
   "dependencies": {
-    "@helix/insights": "workspace:*",
-    "@helix/marketplace": "workspace:*",
-    "@helix/canvas": "workspace:*"
+    "@helix/insights": "*",
+    "@helix/marketplace": "*",
+    "@helix/canvas": "*"
   }
 }

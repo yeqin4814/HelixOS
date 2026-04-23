@@ -30,7 +30,7 @@ interface StudyCardProps {
     };
 }
 
-export function EvidencePortfolio() {
+export function EvidencePortfolio({ onSelect }: { onSelect?: (track: 'exploratory' | 'regulatory') => void }) {
     const studies: StudyCardProps[] = [
         {
             id: 'EXP-042',
@@ -182,7 +182,12 @@ export function EvidencePortfolio() {
                                         </div>
                                     )}
                                 </div>
-                                <Button size="sm" variant="ghost" className="h-9 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 hover:bg-primary/5 hover:text-primary transition-all">
+                                <Button 
+                                    size="sm" 
+                                    variant="ghost" 
+                                    onClick={() => onSelect?.(study.type)}
+                                    className="h-9 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 hover:bg-primary/5 hover:text-primary transition-all"
+                                >
                                     Resume Session
                                     <ArrowRight className="w-3 h-3" />
                                 </Button>

@@ -4,12 +4,12 @@
   "private": true,
   "main": "src/index.ts",
   "dependencies": {
-    "@helix/observability": "workspace:*",
-    "@helix/quality": "workspace:*",
-    "@helix/triage": "workspace:*",
-    "@helix/lineage": "workspace:*",
-    "@helix/omop": "workspace:*",
-    "@helix/contracts": "workspace:*",
-    "@helix/command-center": "workspace:*"
+    "@helix/observability": "*",
+    "@helix/quality": "*",
+    "@helix/triage": "*",
+    "@helix/lineage": "*",
+    "@helix/omop": "*",
+    "@helix/contracts": "*",
+    "@helix/command-center": "*"
   }
 }

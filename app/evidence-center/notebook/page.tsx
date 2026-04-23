@@ -12,7 +12,8 @@ export default function ResearchNotebookPage() {
         <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20 h-full overflow-hidden bg-slate-950 bg-gradient-to-b from-slate-950 to-slate-900/10">
             <div className="flex flex-col h-full space-y-6">
                 <PageHeader
-                    title="Research Notebook"
+                    title="Evidence Center"
+                    secondaryTitle="/ Research Notebook"
                     description="Autonomous agent insights and researcher notes for RWE evidence synthesis"
                     icon={BookOpen}
                     size="compact"

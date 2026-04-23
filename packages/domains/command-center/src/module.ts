@@ -10,7 +10,7 @@ export const manifest: ModuleManifest = {
     href: '/command-center',
     icon: 'LayoutDashboard',
     section: 'Discover',
-    personas: ['president', 'admin'],
+  personas: ['cdo', 'admin'],
   }],
   routes: [
     { path: '/command-center', component: '@helix/command-center/pages/command-page' },
@@ -19,6 +19,6 @@ export const manifest: ModuleManifest = {
   migrations: [],
   requires: ['@helix/ui', '@helix/db'],
   dependencies: {},
-  personas: ['president', 'admin'],
+  personas: ['cdo', 'admin'],
   events: { publishes: [], subscribes: [] },
 };

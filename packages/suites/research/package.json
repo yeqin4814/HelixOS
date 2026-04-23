@@ -4,8 +4,8 @@
   "private": true,
   "main": "src/index.ts",
   "dependencies": {
-    "@helix/research": "workspace:*",
-    "@helix/evidence-center": "workspace:*",
-    "@helix/easl": "workspace:*"
+    "@helix/research": "*",
+    "@helix/evidence-center": "*",
+    "@helix/easl": "*"
   }
 }
