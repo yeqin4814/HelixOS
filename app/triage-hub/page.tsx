@@ -1,20 +1,22 @@
 "use client"
 
 import { useState } from "react"
-import { ShieldAlert, Inbox, CheckCircle2, Clock, AlertTriangle, PlayCircle, FileWarning } from "lucide-react"
-import { TriageGrid } from "@/components/features/operations/triage-grid"
-import { IncidentPanel } from "@/components/features/operations/incident-panel"
-import { AutomatedPlaybooks } from "@/components/features/operations/automated-playbooks"
-import { ExceptionConsole } from "@/components/features/operations/exception-console"
-import { ContextTriage } from "@/components/features/semantic/context-triage"
-import { ModelGovernance } from "@/components/features/semantic/model-governance"
-import { MemoryTrace } from "@/components/features/semantic/memory-trace"
+import { ShieldAlert, Inbox, CheckCircle2, Clock, AlertTriangle, PlayCircle, FileWarning, Layers, Database, History } from "lucide-react"
+import dynamic from "next/dynamic"
 import { TriageIncident } from "@/lib/data/triage-data"
 import { AnimatePresence, motion } from "framer-motion"
 import { cn } from "@/lib/utils"
-import { Layers, Database, History } from "lucide-react"
 import { PersonaGuard } from "@/components/layout/persona-guard"
 import { PageHeader } from "@/components/atomic/page-header"
+
+// Dynamic imports for improved page load performance
+const TriageGrid = dynamic(() => import("@/components/features/operations/triage-grid").then(mod => mod.TriageGrid), { ssr: false });
+const IncidentPanel = dynamic(() => import("@/components/features/operations/incident-panel").then(mod => mod.IncidentPanel), { ssr: false });
+const AutomatedPlaybooks = dynamic(() => import("@/components/features/operations/automated-playbooks").then(mod => mod.AutomatedPlaybooks), { ssr: false });
+const ExceptionConsole = dynamic(() => import("@/components/features/operations/exception-console").then(mod => mod.ExceptionConsole), { ssr: false });
+const ContextTriage = dynamic(() => import("@/components/features/semantic/context-triage").then(mod => mod.ContextTriage), { ssr: false });
+const ModelGovernance = dynamic(() => import("@/components/features/semantic/model-governance").then(mod => mod.ModelGovernance), { ssr: false });
+const MemoryTrace = dynamic(() => import("@/components/features/semantic/memory-trace").then(mod => mod.MemoryTrace), { ssr: false });
 
 export default function TriageHubPage() {
     const [selectedIncident, setSelectedIncident] = useState<TriageIncident | null>(null)

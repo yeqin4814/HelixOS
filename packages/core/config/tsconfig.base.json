@@ -16,6 +16,7 @@
     "sourceMap": true,
     "composite": true,
     "baseUrl": ".",
+    "paths": {
       "@/*": ["../../../*"],
       "@helix/plugins": ["../../../packages/core/plugins/src"]
     }

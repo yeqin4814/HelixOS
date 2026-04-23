@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type StakeholderType = 'regulator' | 'payer' | 'hcp' | 'general';
+export type StakeholderType = 'regulator' | 'payer' | 'hcp' | 'general' | 'guideline';
 
 export interface IStakeholderConfig {
     type: StakeholderType;
@@ -223,11 +223,14 @@ export interface EvidenceStudyGate {
     lockedReason: string | null;
 }
 
+export type StudyGrade = "exploratory" | "standard" | "regulatory";
+
 export interface EvidenceStudy {
     id: string;
     title: string;
     description: string;
     origin: EvidenceStudyOrigin;
+    grade?: StudyGrade;
     linkedProtocolId?: string;
     status: StudyStatus;
     stage: EvidenceStudyStage;

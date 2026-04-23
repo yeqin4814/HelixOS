@@ -61,6 +61,7 @@ const focusTone: Record<StakeholderType, string> = {
     regulator: "regulatory-grade evidence",
     payer: "value and access decisions",
     hcp: "practice-level clinical utility",
+    guideline: "standard of care evolution",
 }
 
 const elementConfig: Record<PicoElement, {

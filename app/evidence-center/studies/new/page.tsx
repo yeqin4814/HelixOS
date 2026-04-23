@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { WizardStep } from "@/lib/evidence-center/types"
-import { DoubleProgrammingDiff } from "@/components/features/evidence-center"
+import { DoubleProgrammingDiff } from "@/components/features/evidence-center/double-programming-diff"
 import { triggerEvidenceAgentAction, generateEvidenceAnalyticsObject } from "@/lib/actions/evidence-actions"
 import { getSavedWorkflowStudyById, WorkflowElement } from "@/lib/evidence-center/workflow-studies"
 import { initializeStudyNotebookAction } from "@/lib/actions/notebook-actions"
@@ -24,6 +24,15 @@ import { generateTraceId } from "@/packages/core/agents/src/lightning-telemetry"
 import { useEvidenceStudy } from "@/lib/hooks/use-evidence-study"
 import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
 import { GateReadinessReport } from "@/components/features/evidence-center/gate-readiness-report"
+import { Badge } from "@/components/atomic/badge"
+
+// Step Components
+import { HypothesisLab } from "@/components/features/evidence-center/hypothesis-lab"
+import { InSilicoWorkbench } from "@/components/features/evidence-center/in-silico-workbench"
+import { AnalyticsExecutionLayer } from "@/components/features/evidence-center/components/analytics-execution-layer"
+import { DataLayerContent } from "@/components/features/evidence-center/components/data-layer-content"
+import { GovernanceLayerContent, ReportingLayerContent } from "@/components/features/evidence-center/components/governance-reporting-layer"
+
 
 // Wizard Steps Mapping
 const STEPS: WizardStep[] = [
@@ -45,8 +54,8 @@ export default function NewStudyPage() {
     const [studyName, setStudyName] = useState("")
     const [studyDescription, setStudyDescription] = useState("")
     const [nameError, setNameError] = useState(false)
-    const [isGenerating, setIsGenerating] = useState(false)
     const [selectedPicoType, setSelectedPicoType] = useState<WorkflowElement>("population")
+    const [studyGrade, setStudyGrade] = useState<"exploratory" | "standard" | "regulatory">("standard")
     const [loadedStudyId, setLoadedStudyId] = useState<string | null>(null)
     const [loadedTemplateName, setLoadedTemplateName] = useState<string>("")
 
@@ -58,6 +67,7 @@ export default function NewStudyPage() {
     const { study, isLoading: isStudyLoading, createStudy, updateStudy, advanceStage } = useEvidenceStudy(loadedStudyId || undefined)
     const [activeTraceId, setActiveTraceId] = useState(() => generateTraceId("wizard-study"))
     const [readinessReport, setReadinessReport] = useState<{ isOpen: boolean; missing: string[]; nextStage: string } | null>(null)
+    const [isGenerating, setIsGenerating] = useState(false)
 
     const capturedPico = useMemo(() => {
         const art = study?.artifacts.find(a => a.type === 'pico')
@@ -276,6 +286,47 @@ export default function NewStudyPage() {
                             <div className="space-y-8">
                                 <section>
                                     <h2 className="text-[11px] font-black uppercase tracking-widest text-indigo-500 mb-4 flex items-center gap-2">
+                                        <ShieldCheck className="h-3 w-3" /> Study Classification
+                                    </h2>
+                                    <div className="grid grid-cols-3 gap-4 mb-12">
+                                        {(["exploratory", "standard", "regulatory"] as const).map((grade) => (
+                                            <div 
+                                                key={grade}
+                                                onClick={() => setStudyGrade(grade)}
+                                                className={cn(
+                                                    "p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col gap-3 group relative overflow-hidden",
+                                                    studyGrade === grade 
+                                                        ? "border-primary bg-primary/5 shadow-lg shadow-primary/10" 
+                                                        : "border-border bg-card hover:border-primary/40"
+                                                )}
+                                            >
+                                                <div className="flex items-center justify-between">
+                                                    <Badge variant="outline" className={cn(
+                                                        "text-[9px] font-black tracking-widest uppercase",
+                                                        grade === "exploratory" ? "text-emerald-500 border-emerald-200 bg-emerald-50" :
+                                                        grade === "regulatory" ? "text-rose-500 border-rose-200 bg-rose-50" :
+                                                        "text-blue-500 border-blue-200 bg-blue-50"
+                                                    )}>
+                                                        {grade}
+                                                    </Badge>
+                                                    {studyGrade === grade && <CheckCircle2 className="h-4 w-4 text-primary" />}
+                                                </div>
+                                                <div>
+                                                    <h4 className="text-sm font-black text-foreground uppercase tracking-tighter">
+                                                        {grade === "exploratory" ? "Agile Discovery" : 
+                                                         grade === "regulatory" ? "Evidence Submission" : "Standard Research"}
+                                                    </h4>
+                                                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-1">
+                                                        {grade === "exploratory" ? "Internal feasibility & rapid hypothesis testing." :
+                                                         grade === "regulatory" ? "FDA/EMA submission-grade clinical evidence." :
+                                                         "Peer-review quality observational research."}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <h2 className="text-[11px] font-black uppercase tracking-widest text-indigo-500 mb-4 flex items-center gap-2">
                                         <Sparkles className="h-3 w-3" /> Agentic Onboarding
                                     </h2>
                                     <HypothesisLab 
@@ -290,8 +341,8 @@ export default function NewStudyPage() {
                                                 currentId = newStudy?.id
                                                 setStudyName(derivedStudyName)
                                             }
-
-                                            // 2. Sync PICO artifact
+ 
+                                            // 2. Sync PICO artifact & Grade
                                             if (currentId) {
                                                 const picoArtifact = {
                                                     id: `pico-${currentId}`,
@@ -299,10 +350,11 @@ export default function NewStudyPage() {
                                                     name: "Study Spec (Wizard)",
                                                     uri: `internal://evidence/pico/${currentId}`,
                                                     source: "manual",
-                                                    metadata: pico
+                                                    metadata: { ...pico, grade: studyGrade }
                                                 }
                                                 
                                                 await updateStudy({
+                                                    grade: studyGrade,
                                                     artifacts: [...(study?.artifacts || []), picoArtifact as any]
                                                 })
 
@@ -318,7 +370,7 @@ export default function NewStudyPage() {
                                                 }
                                                 
                                                 const notebookResultText = await triggerEvidenceAgentAction('notebook-agent', 
-                                                    `Confirm research notebook initialized for study: ${studyName}.`
+                                                    `Confirm research notebook initialized for study: ${studyName} with grade: ${studyGrade}.`
                                                 )
                                                 console.log("Notebook Agent Response:", notebookResultText.text)
                                             }
@@ -348,7 +400,7 @@ export default function NewStudyPage() {
                             />
                         )}
                         {currentStep === 3 && <DataLayerContent />}
-                        {currentStep === 4 && <GovernanceLayerContent />}
+                        {currentStep === 4 && <GovernanceLayerContent grade={studyGrade} />}
                         {currentStep === 5 && <ReportingLayerContent />}
                         {currentStep > 5 && (
                             <div className="flex flex-col items-center justify-center h-[50vh] text-center space-y-4">
@@ -382,10 +434,4 @@ export default function NewStudyPage() {
     )
 }
 
-import { ScenarioContent } from "@/components/features/evidence-center/components/scenario-content"
-import { StudyDesignContent } from "@/components/features/evidence-center/components/study-design-content"
-import { AnalyticsExecutionLayer } from "@/components/features/evidence-center/components/analytics-execution-layer"
-import { DataLayerContent } from "@/components/features/evidence-center/components/data-layer-content"
-import { GovernanceLayerContent, ReportingLayerContent } from "@/components/features/evidence-center/components/governance-reporting-layer"
-import { HypothesisLab } from "@/components/features/evidence-center/hypothesis-lab"
-import { InSilicoWorkbench } from "@/components/features/evidence-center/in-silico-workbench"
+

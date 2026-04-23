@@ -55,15 +55,18 @@
 - **Business Value Realization**: ROI tracking for governance investments
 - **Rapid Triage & Remediation**: Severity-ranked issue log with automated alerting
 
-### 2. Research Notebook (Evidence Generation)
-**Status**: ✅ Fully Functional & Tested
+### 2. Evidence Center (Research & Evidence Generation)
+**Status**: 🔄 Architecture Tiered (Discovery Lab + Evidence Studio)
 
-- **Discover Tab**: Multi-source literature search (PubMed, ClinicalTrials.gov, Cochrane)
-- **Review Tab**: Article discovery with rich metadata (title, journal, year, relevance scores)
-- **Synthesize Tab**: Evidence synthesis and narrative generation
-- **Multi-Notebook Support**: Organize findings by study protocol or research question
-- **Data Persistence**: All findings automatically saved to SQLite database
-- **Performance**: Sub-2000ms search response time with external API integration
+- **Action-Hub (Portfolio)**: Centralized entry point surfacing all Explorations and Regulatory Studies.
+- **Discovery Lab (Exploratory)**: Agile, non-regulatory sandbox for rapid hypothesis testing and in-silico simulation.
+- **Evidence Studio (Regulatory)**: High-rigor workbench for formal study management with mandatory Protocol Locking.
+- **Research Notebook (Synthesis)**:
+    - **Discover Tab**: Multi-source literature search (PubMed, ClinicalTrials.gov, Cochrane).
+    - **Review Tab**: Article discovery with rich metadata and relevance scoring.
+    - **Synthesize Tab**: Evidence synthesis and narrative generation (eCTD 2.5/2.7).
+- **Data Persistence**: Study state and findings persisted in SQLite via OMOP-aligned schema.
+- **Performance**: Sub-2000ms search response time with integrated agentic scout missions.
 
 **Key Components**:
 - `DiscoverTab.tsx` - Search interface with multi-source capability

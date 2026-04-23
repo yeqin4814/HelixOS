@@ -18,9 +18,9 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Business Analyst (Insights Mode)**:
   - Goal: Self-service analytics via parameterized stencils.
   - UI: **Emerald / Slate** palette for a "Decision Board" workspace.
-- **Scientist (Research Mode)**:
-  - Goal: Generate regulatory-grade evidence, optimize trial protocols, and ensure patient safety via high-fidelity simulations.
-  - UI: **Deep Purple / Indigo** palette with high-precision scientific visualizations (Kaplan-Meier, Forest plots) and "Document Theater" for submission review.
+- **Scientist (Research Mode)**: 
+  - Goal: Generate regulatory-grade evidence, optimize trial protocols, and conduct rapid exploratory research via agentic hypothesis labs.
+  - UI: **Deep Purple / Indigo** palette with high-precision scientific visualizations and a bifurcated "Study Path" for speed vs. rigor.
 
 ## 3. Core Functional Modules
 
@@ -71,7 +71,7 @@ Helix OS employs a hierarchical multi-agent system where **11 Platform-Level Age
 | Agent | Domain | Sub-Agents | Primary Responsibility |
 |-------|--------|------------|------------------------|
 | **Policy Agent** | Governance | Sentinel, Codifier | Policy lifecycle and compliance automation |
-| **Evidence Agent** | Research | Researcher, Designer, Analyst, Supervisor, Scribe | RWE study design (TTE) and synthesis |
+| **Evidence Agent** | Research | Researcher, Designer, Analyst, Supervisor, Scribe | RWE study lifecycle management, from agentic hypothesis generation to regulatory locking |
 | **Quality Agent** | Data Quality | Watchman, Auditor, Investigator | Data observability and remediation |
 | **Access Agent** | Access Control | Gatekeeper, Provisioner, Reviewer | JIT access and permission lifecycle |
 | **KPI Agent** | BI/Metrics | Analyst, Forecaster, Alerter | Metrics tracking and ROI reporting |
@@ -741,13 +741,46 @@ JARVIS orchestrates 6 platform agents, each with 5 specialized sub-agents:
 4. **Time to Decision**: Reduction in time from alert → CDO action (target: 50% reduction)
 5. **Agent Coverage**: % of platform agents that surface content in briefings (target: 100%)
 
-### I. Scientific Research Center
+### I. Evidence Center (The Research Operating System)
 *Operated by the **Evidence Agent** and the **Safety Agent**.*
 
 - **Objective**: Transform raw clinical and real-world data into regulatory-grade evidence, virtualizing the clinical trial lifecycle to accelerate market access.
-- **Core Functional Modules**:
 
-#### 0. Research Notebook (Evidence Discovery & Synthesis)
+#### 1. Navigational Architecture: The Action-Hub
+The Evidence Center follows an "Intent-First" architecture, replacing the blank workbench with a high-level **Portfolio Hub**.
+
+- **Portfolio View (Default)**: A management-tier dashboard showing all active Explorations and Studies, prioritized by strategic impact (IEP alignment).
+- **Primary Action**: High-visibility "New Study" trigger that launches the agentic design wizard.
+- **Bifurcated Workflow Paths**:
+    - **Track A: Exploratory (The Discovery Lab)**: An agile, conversation-first sandbox for non-regulatory hypothesis testing.
+    - **Track B: Regulatory (The Evidence Studio)**: A structured, rigorous workbench for formal protocol pre-specification and evidence generation.
+
+#### 2. The New Study Flow (Study Design Wizard)
+*Orchestrated by the **Evidence Designer**.*
+
+The New Study Flow is the unified entry point for all research. It utilizes an agent-led session to define PICO, endpoints, and study grade.
+
+- **Agentic Hypothesis Lab**: Real-time collaboration with the Evidence Agent to refine the research question based on existing literature and strategy gaps.
+- **Study Grade Selection**: Explicit choice between **Exploratory** (Agile) and **Regulatory** (Structured) grades.
+- **Feasibility Gate**: Every study must pass a real-time "Patient Count" feasibility check against proxy data before proceeding.
+
+#### 3. The Discovery Lab (Exploratory Research)
+*Environment: The New Study Flow Sandbox.*
+
+For exploratory research, the user never leaves the Flow.
+- **In-Silico Simulation**: Rapid execution of TTE models against high-speed proxy datasets.
+- **Result Output**: "Research Memo" - a decision-grade summary of findings, feasibility, and potential impact.
+- **Governance**: Passive background logging; no data locking required.
+
+#### 4. The Evidence Workbench (Regulatory Studio)
+*Environment: The Evidence Workbench Studio.*
+
+For regulatory studies, the Flow promotes the user to the Workbench after the Feasibility Gate is cleared.
+- **Protocol Pre-specification**: Mandatory definition of all analysis parameters (PICO, covariates, subgroup logic) before data access.
+- **The Protocol Lock**: A cryptographic "Point of No Return" that locks the study design and unblinds the production RWD (Synthea/Claims) for execution.
+- **Clinical Integrity Dashboard**: Real-time monitoring of THEMIS conformance and OMOP conversion fidelity.
+
+#### 5. Research Notebook (Evidence Discovery & Synthesis)
 *Orchestrated by the **Evidence Agent** (Researcher, Scribe) and **Semantic Agent** (Retrieval).*
 
 **Purpose**: Centralized workspace for scientists to discover, ingest, review, and synthesize research evidence using the **Liquid Glass** design system.

@@ -17,7 +17,7 @@ import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
 import { FindingCard, ResearchNotebook } from "@/types/research"
 import { DiscoveryGrid } from "../DiscoveryGrid"
-import { ResearchGraphView } from "../ResearchGraphView"
+import { KnowledgeGraph } from "../KnowledgeGraph"
 
 interface ReviewTabProps {
   activeNotebook: ResearchNotebook | undefined
@@ -119,8 +119,11 @@ export function ReviewTab({
                   <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-background/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-border/50 text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm font-fira">
                     <Network className="w-3 h-3" /> Knowledge Topology
                   </div>
-                  <div className="w-full h-full p-4">
-                    <ResearchGraphView />
+                  <div className="w-full h-full">
+                    <KnowledgeGraph 
+                      data={findings} 
+                      edges={activeNotebook?.graphData?.links}
+                    />
                   </div>
                 </motion.div>
               ) : (
@@ -164,8 +167,8 @@ export function ReviewTab({
                       </p>
 
                       <div className="flex flex-wrap gap-1.5 mb-4">
-                        {f.entities?.slice(0, 4).map(entity => (
-                          <span key={entity} className="text-[9px] font-black uppercase px-2.5 py-1 rounded-lg bg-muted border border-border/50 text-muted-foreground/60">
+                        {f.entities?.slice(0, 4).map((entity, entityIdx) => (
+                          <span key={`${entity}-${entityIdx}`} className="text-[9px] font-black uppercase px-2.5 py-1 rounded-lg bg-muted border border-border/50 text-muted-foreground/60">
                             {entity}
                           </span>
                         ))}

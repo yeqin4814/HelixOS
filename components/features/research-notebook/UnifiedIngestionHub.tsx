@@ -23,7 +23,6 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
-import { ScoutSidepanel } from "./ScoutSidepanel"
 import { Input } from "@/components/atomic/input"
 import { Badge } from "@/components/atomic/badge"
 import { Separator } from "@/components/atomic/separator"
@@ -34,6 +33,7 @@ import { ingestFileAction, ingestUrlAction } from "@/lib/actions/research/ingest
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
 import { DiscoverySearchResults, MeshTerm } from "@/types/research"
 import { DiscoveryGrid } from "./DiscoveryGrid"
+import { DiscoveryFilters } from "./DiscoveryFilters"
 import { MeshTermSelector } from "./filters/MeshTermSelector"
 
 interface UnifiedIngestionHubProps {
@@ -41,6 +41,7 @@ interface UnifiedIngestionHubProps {
   onSearch: (query: string, strategy?: any, filters?: any) => void
   isSearching: boolean
   onIngestionComplete?: () => void
+  onOpenScout?: () => void
 }
 
 type IngestionType = 'scout' | 'upload' | 'url' | 'search'
@@ -49,7 +50,8 @@ export function UnifiedIngestionHub({
   notebookId, 
   onSearch, 
   isSearching,
-  onIngestionComplete 
+  onIngestionComplete,
+  onOpenScout
 }: UnifiedIngestionHubProps) {
   const [activeType, setActiveType] = useState<IngestionType>('scout')
   const [query, setQuery] = useState("")
@@ -61,7 +63,6 @@ export function UnifiedIngestionHub({
   const [isPerformingSearch, setIsPerformingSearch] = useState(false)
   const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
   const [showAdvancedSearch, setShowAdvancedSearch] = useState(false)
-  const [isScoutPanelOpen, setIsScoutPanelOpen] = useState(false)
   const [meshTerms, setMeshTerms] = useState<MeshTerm[]>([])
   const [meshLogic, setMeshLogic] = useState<'AND' | 'OR'>('AND')
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -230,20 +231,21 @@ export function UnifiedIngestionHub({
                       type="submit" 
                       disabled={isSearching || !query}
                       className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
-                      data-testid="scout-submit-button"
+                      aria-label="Execute standard scout search"
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}
                       Scout
                     </Button>
-                    <Separator orientation="vertical" className="h-10 bg-border/20" />
-                    <Button 
+                    <Separator orientation="vertical" className="h-10 bg-border/20 mx-2" />
+                    <button 
                       type="button"
-                      onClick={() => setIsScoutPanelOpen(true)}
-                      className="px-8 h-14 rounded-[1.5rem] bg-foreground text-background font-black uppercase tracking-widest text-[9px] hover:scale-105 active:scale-95 transition-all shadow-premium whitespace-nowrap"
+                      onClick={() => onOpenScout?.()}
+                      className="group p-3 rounded-2xl bg-foreground text-background hover:scale-105 active:scale-95 transition-all shadow-premium"
+                      aria-label="Configure autonomous scouting mission"
+                      title="Autonomous Scout Mode"
                     >
-                      <Rocket className="w-4 h-4 mr-2 text-primary animate-pulse" />
-                      Deep Scout
-                    </Button>
+                      <Sparkles className="w-5 h-5 text-primary group-hover:animate-pulse" aria-hidden="true" />
+                    </button>
                   </div>
                 </form>
               </motion.div>
@@ -392,7 +394,7 @@ export function UnifiedIngestionHub({
                       className="px-8 h-12 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
                     >
                       {isPerformingSearch ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Search className="w-4 h-4 mr-2" />}
-                      {isPerformingSearch ? 'Searching...' : 'Search across sources'}
+                      {isPerformingSearch ? 'Searching…' : 'Search across sources'}
                     </Button>
                   </div>
                 </form>
@@ -486,74 +488,21 @@ export function UnifiedIngestionHub({
         {/* Filters Panel */}
         <AnimatePresence>
           {showFilters && activeType === 'scout' && (
-             <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="mt-4 glass-premium rounded-[1.5rem] border-border/40 p-6 overflow-hidden"
-             >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                   <div className="space-y-4">
-                      <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-primary/60 flex items-center gap-2">
-                        <Activity className="w-3 h-3" /> Evidence Grade
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {['all', 'meta-analysis', 'clinical-trial'].map(f => (
-                          <button
-                            key={f}
-                            onClick={() => setEvidenceLevel(f)}
-                            className={cn(
-                              "px-3 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest transition-all",
-                              evidenceLevel === f ? "bg-primary text-white" : "bg-muted/50 text-muted-foreground/40 hover:bg-muted"
-                            )}
-                          >
-                            {f.replace('-', ' ')}
-                          </button>
-                        ))}
-                      </div>
-                   </div>
-
-                   <div className="space-y-4 border-l border-border/10 pl-8">
-                      <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-rose-500/60 flex items-center gap-2">
-                        <Microscope className="w-3 h-3" /> Population
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {['human', 'animal', 'in-vitro'].map(f => (
-                          <button
-                            key={f}
-                            onClick={() => setPopulation(f)}
-                            className={cn(
-                              "px-3 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest transition-all",
-                              population === f ? "bg-rose-500 text-white" : "bg-muted/50 text-muted-foreground/40 hover:bg-muted"
-                            )}
-                          >
-                            {f}
-                          </button>
-                        ))}
-                      </div>
-                   </div>
-
-                   <div className="space-y-4 border-l border-border/10 pl-8">
-                      <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-success/60 flex items-center gap-2">
-                        <Calendar className="w-3 h-3" /> Time Horizon
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {['2024', 'recent', 'all'].map(f => (
-                          <button
-                            key={f}
-                            onClick={() => setTimeHorizon(f)}
-                            className={cn(
-                              "px-3 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest transition-all",
-                              timeHorizon === f ? "bg-success text-white" : "bg-muted/50 text-muted-foreground/40 hover:bg-muted"
-                            )}
-                          >
-                            {f === 'recent' ? 'Last 12mo' : f}
-                          </button>
-                        ))}
-                      </div>
-                   </div>
-                </div>
-             </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="pt-6 border-t border-border/10 mt-6"
+              >
+                <DiscoveryFilters 
+                  evidenceLevel={evidenceLevel}
+                  setEvidenceLevel={setEvidenceLevel}
+                  population={population}
+                  setPopulation={setPopulation}
+                  timeHorizon={timeHorizon}
+                  setTimeHorizon={setTimeHorizon}
+                />
+              </motion.div>
           )}
         </AnimatePresence>
       </div>
@@ -563,10 +512,6 @@ export function UnifiedIngestionHub({
            Warning: Select a workspace to persist ingested evidence
         </p>
       )}
-      <ScoutSidepanel 
-        isOpen={isScoutPanelOpen} 
-        onClose={() => setIsScoutPanelOpen(false)} 
-      />
     </div>
   )
 }

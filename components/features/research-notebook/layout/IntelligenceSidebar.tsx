@@ -88,7 +88,7 @@ export function IntelligenceSidebar({
                            <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between">
                               <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40">Confidence Score: {(insight.relevance ?? 0.94).toFixed(2)}</span>
                               <Button variant="ghost" size="sm" className="h-7 text-[8px] font-black uppercase p-0 px-3 rounded-lg text-primary hover:bg-primary/5">
-                                 Integrate Evidence <ArrowRight className="ml-1 w-3 h-3" />
+                                 Add to Notebook <ArrowRight className="ml-1 w-3 h-3" />
                               </Button>
                            </div>
                         </motion.div>

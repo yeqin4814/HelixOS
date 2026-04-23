@@ -247,6 +247,7 @@ function mapSavedWorkflowStudy(study: SavedWorkflowStudy): Study {
         regulator: "Regulatory",
         payer: "Payer",
         hcp: "Medical",
+        guideline: "Medical",
         general: "General",
     }
 

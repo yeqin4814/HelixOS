@@ -5,14 +5,10 @@ import {
     addNoteAction, 
     verifyNoteAction, 
     rejectNoteAction, 
-    proposeScoutMissionAction, 
-    executeScoutMissionAction,
-    refineInsightAction,
     flagConflictAction,
     searchNotebookAction,
     exportNoteToCohortAction,
-    persistCohortAction,
-    brainstormHypothesisAction
+    persistCohortAction
 } from "@/lib/actions/notebook-actions"
 
 // Mock for demo if needed
@@ -108,8 +104,9 @@ export function useNotebook(notebookId: string) {
         if (!scoutGoal) return
         setIsProposing(true)
         try {
-            const plan = await proposeScoutMissionAction(scoutGoal, scoutPillar)
-            setProposedPlan(plan)
+            console.warn("proposeScoutMissionAction is currently pending hardening.");
+            // Mocking a plan for demo
+            setProposedPlan({ id: 'plan-001', mission: scoutGoal });
         } catch (e) {
             console.error(e)
         } finally {
@@ -121,7 +118,7 @@ export function useNotebook(notebookId: string) {
         if (!proposedPlan) return
         setIsScouting(true)
         try {
-            await executeScoutMissionAction(notebookId, proposedPlan)
+            console.warn("executeScoutMissionAction is currently pending hardening.");
             setShowScoutMission(false)
             setProposedPlan(null)
             setScoutGoal("")
@@ -145,7 +142,7 @@ export function useNotebook(notebookId: string) {
     const handleRefine = async (noteId: string, title: string) => {
         setIsScouting(true)
         try {
-            await refineInsightAction(notebookId, noteId, title)
+            console.warn("refineInsightAction is currently pending hardening.");
             await refresh()
         } finally {
             setIsScouting(false)
@@ -172,7 +169,7 @@ export function useNotebook(notebookId: string) {
     const handleBrainstorm = async (topic: string) => {
         setIsScouting(true)
         try {
-            await brainstormHypothesisAction(notebookId, topic)
+            console.warn("brainstormHypothesisAction is currently pending hardening.");
             await refresh()
             return true
         } catch (e) {

@@ -112,13 +112,13 @@ export function MarketplaceConcierge({
                                         <div className={cn(
                                             "h-9 w-9 rounded-xl border flex items-center justify-center transition-colors shadow-inner",
                                             item.type === "Data Product" 
-                                                ? "bg-warning/10 border-amber-200 text-amber-600 group-hover:bg-warning group-hover:text-white"
-                                                : "bg-blue-500/10 border-blue-200 text-blue-600 group-hover:bg-blue-500 group-hover:text-white"
+                                                ? "bg-warning/10 border-warning/20 text-warning group-hover:bg-warning group-hover:text-white"
+                                                : "bg-primary/10 border-primary/20 text-primary group-hover:bg-primary group-hover:text-white"
                                         )}>
                                             {item.type === "Data Product" ? <Sparkles className="h-5 w-5" /> : <Database className="h-5 w-5" />}
                                         </div>
                                         <div className="flex flex-col items-end">
-                                            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/10 border border-success/20 text-emerald-600">
+                                            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/10 border border-success/20 text-success">
                                                 <span className="text-[10px] font-bold">{item.matchScore}%</span>
                                                 <Activity className="h-2.5 w-2.5" />
                                             </div>
@@ -147,7 +147,7 @@ export function MarketplaceConcierge({
                                                 <span key={s} className="px-1.5 py-0.5 rounded bg-muted text-[8px] font-bold text-muted-foreground uppercase">{s}</span>
                                             ))}
                                         </div>
-                                        <span className="text-[8px] font-black uppercase tracking-widest text-blue-500 bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-500/20">{item.domain}</span>
+                                        <span className="text-[8px] font-black uppercase tracking-widest text-primary bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20">{item.domain}</span>
                                     </div>
                                 </motion.div>
                             ))}
@@ -157,7 +157,7 @@ export function MarketplaceConcierge({
             </div>
 
             <div className="p-4 border-t border-border bg-background/50">
-                <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-10 px-6 rounded-xl shadow-lg shadow-indigo-500/20 gap-2 text-[10px] uppercase tracking-wider">
+                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-10 px-6 rounded-xl shadow-lg shadow-primary/20 gap-2 text-[10px] uppercase tracking-wider">
                     <ExternalLink className="h-3.5 w-3.5" />
                     Open Evidence Desk
                 </Button>

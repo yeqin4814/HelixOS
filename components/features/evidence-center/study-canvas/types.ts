@@ -20,6 +20,11 @@ export interface StudyCanvasProps {
     refresh?: () => Promise<void> | null | void
     isLoading?: boolean
     className?: string
+
+    // Governance
+    studyGrade?: 'exploratory' | 'regulatory' | null
+    feasibilityStatus?: 'pending' | 'passed' | 'failed'
+    onRunFeasibility?: () => void
 }
 
 export type StudyStageInfo = {

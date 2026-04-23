@@ -44,7 +44,7 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="fixed inset-0 bg-slate-950/20 backdrop-blur-sm z-40"
+                        className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
                     />
 
                     {/* Drawer */}
@@ -195,7 +195,7 @@ function ToolkitTabButton({ active, onClick, icon: Icon, label }: { active: bool
             onClick={onClick}
             className={cn(
                 "flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-[10px] font-black uppercase tracking-tight transition-all hover:scale-[1.02] active:scale-[0.98] min-w-0 truncate",
-                active ? "bg-white text-primary shadow-sm ring-1 ring-border/50" : "text-muted-foreground hover:bg-white/50 hover:text-foreground"
+                active ? "bg-background text-primary shadow-sm ring-1 ring-border/50" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
             )}
         >
             <Icon className="h-3.5 w-3.5" />

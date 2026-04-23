@@ -70,6 +70,61 @@ function ResearchNotebookContent() {
     return notebooks.find(n => n.id === activeNotebookId);
   }, [notebooks, activeNotebookId]);
 
+  const [isThinking, setIsThinking] = useState(false);
+
+  const handleSynthesize = async () => {
+    if (!activeNotebookId) return;
+    setIsThinking(true);
+    try {
+      const { generateSynthesis } = await import('@/lib/actions/research/synthesis-agent-actions');
+      const result = await generateSynthesis(activeNotebookId);
+      if (result.success) {
+        feedback.setSuccess('Synthesis complete');
+        await fetchNotebooks();
+      } else {
+        feedback.setError(result.error || 'Synthesis failed');
+      }
+    } catch (error) {
+      console.error('Synthesis error:', error);
+      feedback.setError('Synthesis failed');
+    } finally {
+      setIsThinking(false);
+    }
+  };
+
+  const handleUpdateWikiSection = async (notebookId: string, section: any) => {
+    try {
+      const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
+      if (section.id) {
+        await WikiRepository.updateSection(notebookId, section.id, section);
+      } else {
+        await WikiRepository.createSection(notebookId, section);
+      }
+      await fetchNotebooks();
+      feedback.setSuccess('Wiki updated');
+    } catch (error) {
+      console.error('Failed to update wiki:', error);
+      feedback.setError('Failed to update wiki');
+    }
+  };
+
+  const handleDeleteWikiSection = async (sectionId: string) => {
+    try {
+      const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
+      await WikiRepository.deleteSection(sectionId);
+      await fetchNotebooks();
+      feedback.setSuccess('Section removed');
+    } catch (error) {
+      console.error('Failed to delete section:', error);
+      feedback.setError('Failed to delete section');
+    }
+  };
+
+  const handleSendMessage = async (content: string) => {
+    // Chat logic would go here, for now we just log
+    console.log('[RESEARCH_CHAT] Sending message:', content);
+  };
+
   const tabContent = useMemo(() => {
     if (!isHydrated || isLoading) {
       return null;
@@ -99,13 +154,13 @@ function ResearchNotebookContent() {
             activeNotebookId={activeNotebookId}
             synthesisResults={[]}
             messages={[]}
-            handleSendMessage={async () => {}}
-            handleSynthesize={() => {}}
+            handleSendMessage={handleSendMessage}
+            handleSynthesize={handleSynthesize}
             handleWikiAgentAction={() => {}}
-            handleDeleteWikiSection={() => {}}
-            handleUpdateWikiSection={() => {}}
+            handleDeleteWikiSection={handleDeleteWikiSection}
+            handleUpdateWikiSection={handleUpdateWikiSection}
             onNavigateToDiscover={() => setActiveTab('discover')}
-            isThinking={false}
+            isThinking={isThinking}
           />
         );
       default:

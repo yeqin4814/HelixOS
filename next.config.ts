@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   headers: async () => getSecurityHeaders(),
   serverExternalPackages: ['@langchain/langgraph'],
   experimental: {
+    optimizePackageImports: ['lucide-react'],
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -22,9 +23,8 @@ const nextConfig: NextConfig = {
     return config;
   },
   turbopack: {
-    root: './'
+    root: process.cwd(),
   }
-
 };
 
 export default nextConfig;

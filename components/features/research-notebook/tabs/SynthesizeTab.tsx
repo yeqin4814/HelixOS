@@ -18,6 +18,7 @@ import { Textarea } from "@/components/atomic/textarea"
 import { useState } from "react"
 import { AgentChat } from "../AgentChat"
 import { WikiSurface } from "../synthesis/WikiSurface"
+import { KnowledgeGraph } from "../KnowledgeGraph"
 import { Message, ResearchNotebook, SynthesisInsight } from "@/types/research"
 
 interface SynthesizeTabProps {
@@ -50,6 +51,7 @@ export function SynthesizeTab({
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [newSectionTitle, setNewSectionTitle] = useState("")
   const [newSectionContent, setNewSectionContent] = useState("")
+  const [viewMode, setViewMode] = useState<'wiki' | 'network'>('wiki')
 
   const onSaveNewSection = async () => {
     if (!activeNotebookId) return
@@ -83,33 +85,70 @@ export function SynthesizeTab({
             </div>
           </div>
 
-          <Button
-            onClick={handleSynthesize}
-            disabled={!activeNotebookId || isThinking || evidenceCount === 0}
-            className="rounded-xl h-10 px-8 bg-primary text-white text-[11px] font-black uppercase tracking-[0.15em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
-          >
-            {isThinking ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Analyzing...
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4 mr-2" /> Run Synthesis
-              </>
-            )}
-          </Button>
+          <div className="flex items-center gap-4">
+            <div className="flex bg-muted/30 p-1 rounded-xl border border-border/40 mr-4">
+              <button
+                onClick={() => setViewMode('wiki')}
+                className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
+                  viewMode === 'wiki' ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:bg-background/40"
+                }`}
+              >
+                Wiki
+              </button>
+              <button
+                onClick={() => setViewMode('network')}
+                className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
+                  viewMode === 'network' ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:bg-background/40"
+                }`}
+              >
+                Network
+              </button>
+            </div>
+            <Button
+              onClick={handleSynthesize}
+              disabled={!activeNotebookId || isThinking || evidenceCount === 0}
+              className="rounded-xl h-10 px-8 bg-primary text-white text-[11px] font-black uppercase tracking-[0.15em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
+            >
+              {isThinking ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Analyzing...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2" /> Run Synthesis
+                </>
+              )}
+            </Button>
+          </div>
         </div>
 
         {/* Results Content */}
-        <div className="px-8 pb-32">
-          <WikiSurface 
-            notebook={activeNotebook}
-            onAddSection={() => setIsAddDialogOpen(true)}
-            onEditSection={(section) => handleUpdateWikiSection(activeNotebookId!, section)}
-            onDeleteSection={(sectionId) => handleDeleteWikiSection(sectionId)}
-            onAgentAction={(agentId) => handleWikiAgentAction(agentId)}
-            isThinking={isThinking}
-          />
+        <div className="px-8 pb-32 flex-1 flex flex-col min-h-0">
+          {viewMode === 'wiki' ? (
+            <WikiSurface 
+              notebook={activeNotebook}
+              onAddSection={() => setIsAddDialogOpen(true)}
+              onEditSection={(section) => handleUpdateWikiSection(activeNotebookId!, section)}
+              onDeleteSection={(sectionId) => handleDeleteWikiSection(sectionId)}
+              onAgentAction={(agentId) => handleWikiAgentAction(agentId)}
+              isThinking={isThinking}
+            />
+          ) : (
+            <div className="flex-1 mt-6 rounded-[2.5rem] border border-border/40 overflow-hidden relative group">
+                <KnowledgeGraph 
+                   data={activeNotebook?.findings || []} 
+                   className="w-full h-full"
+                />
+                <div className="absolute bottom-6 left-6 flex items-center gap-3">
+                   <div className="bg-background/80 backdrop-blur-md border border-border/40 rounded-2xl p-4 shadow-xl">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-primary mb-2">Network Expansion</p>
+                      <Button size="sm" className="h-8 text-[9px] font-black uppercase tracking-widest gap-2 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white transition-all">
+                        <Network className="w-3 h-3" /> Infer Latent Links
+                      </Button>
+                   </div>
+                </div>
+            </div>
+          )}
         </div>
       </div>
 

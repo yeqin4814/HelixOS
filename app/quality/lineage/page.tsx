@@ -1,14 +1,16 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import { KPICard } from "@/components/features/kpi-card"
 import { ShieldCheck, Activity, Bot, Radar, GitBranch, Share2, AlertCircle } from "lucide-react"
-import { ImpactRadar } from "./components/impact-radar"
-import { LineageDAG } from "./components/lineage-dag"
-import { ActiveChains } from "./components/active-chains"
-import { CrossModuleLinks } from "./components/cross-module-links"
 import { PageHeader } from "@/components/atomic/page-header"
 import { BLAST_RADIUS_SCENARIOS, LINEAGE_CHAINS, DAG_NODES, CROSS_MODULE_LINKS } from "./lineage-data"
+
+const ImpactRadar = dynamic(() => import("./components/impact-radar").then(mod => mod.ImpactRadar), { ssr: false });
+const LineageDAG = dynamic(() => import("./components/lineage-dag").then(mod => mod.LineageDAG), { ssr: false });
+const ActiveChains = dynamic(() => import("./components/active-chains").then(mod => mod.ActiveChains), { ssr: false });
+const CrossModuleLinks = dynamic(() => import("./components/cross-module-links").then(mod => mod.CrossModuleLinks), { ssr: false });
 
 export default function LineagePage() {
     const [selectedChain, setSelectedChain] = useState<string | null>(null)

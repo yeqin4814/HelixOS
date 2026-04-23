@@ -11,7 +11,6 @@ import { useFeedback } from "@/lib/hooks/use-feedback";
 import { InlineStatus } from "@/components/atomic/inline-status";
 import { PersonaGuard } from "@/components/layout/persona-guard";
 import { PageHeader } from "@/components/atomic/page-header";
-import { AthenaConceptSelector } from "@/components/features/agentic-dqm/athena-concept-selector";
 import { DatasetAssetSelector } from "@/components/features/agentic-dqm/dataset-asset-selector";
 import { LifecycleStageSelector } from "@/components/features/agentic-dqm/lifecycle-stage-selector";
 
@@ -28,11 +27,15 @@ import { useOmopQA } from "./hooks/use-omop-qa";
 import { validateSourceSchema, SchemaValidationResult } from "@/lib/omop/schema-validator";
 
 // New Components
-import { AgentBoard } from "@/components/features/agentic-dqm/agent-board";
-import { AlignmentTab } from "@/components/features/agentic-dqm/alignment-tab";
-import { TransformationsTab } from "@/components/features/agentic-dqm/transformations-tab";
-import { ReviewTab } from "@/components/features/agentic-dqm/review-tab";
-import { FHIRConversionTab } from "@/components/features/agentic-dqm/fhir-conversion-tab";
+import dynamic from "next/dynamic";
+
+// Dynamic imports for improved page load performance
+const AgentBoard = dynamic(() => import("@/components/features/agentic-dqm/agent-board").then(mod => mod.AgentBoard), { ssr: false });
+const AlignmentTab = dynamic(() => import("@/components/features/agentic-dqm/alignment-tab").then(mod => mod.AlignmentTab), { ssr: false });
+const TransformationsTab = dynamic(() => import("@/components/features/agentic-dqm/transformations-tab").then(mod => mod.TransformationsTab), { ssr: false });
+const ReviewTab = dynamic(() => import("@/components/features/agentic-dqm/review-tab").then(mod => mod.ReviewTab), { ssr: false });
+const FHIRConversionTab = dynamic(() => import("@/components/features/agentic-dqm/fhir-conversion-tab").then(mod => mod.FHIRConversionTab), { ssr: false });
+const AthenaConceptSelector = dynamic(() => import("@/components/features/agentic-dqm/athena-concept-selector").then(mod => mod.AthenaConceptSelector), { ssr: false });
 
 // --- Components ---
 

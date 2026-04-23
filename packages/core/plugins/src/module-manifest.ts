@@ -1,5 +1,4 @@
 export type Persona =
-  | 'president'
   | 'admin'
   | 'operations_lead'
   | 'business_user'

@@ -179,11 +179,10 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Lab", 
         href: "/research-lab", 
         icon: Microscope, 
-        visibleTo: ["scientist", "admin", "operations_lead"], 
+        visibleTo: ["scientist"], 
         section: "Workspace",
         sortOrder: {
-            scientist: 3,
-            operations_lead: 3
+            scientist: 3
         },
         items: [
             { 

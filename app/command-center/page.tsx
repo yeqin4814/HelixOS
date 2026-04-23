@@ -1,14 +1,16 @@
 "use client"
 
 import React from "react"
-import { KPICard } from "@/components/features/kpi-card"
-import { RiskHeatmap } from "@/components/features/risk-heatmap"
+import dynamic from "next/dynamic"
 import { AlertTriangle, CheckCircle2, DollarSign } from "lucide-react"
+import { KPICard } from "@/components/features/kpi-card"
 import { PolicyScoreCard } from "@/components/features/command-center/policy-score-card"
 import { BusinessValueCard } from "@/components/features/command-center/business-value-card"
 import { AnimatedSection } from "@/components/atomic/animated-section"
 import { UrgentActionsList } from "@/components/features/command-center/urgent-actions-list"
 import { PersonaGuard } from "@/components/layout/persona-guard"
+
+const RiskHeatmap = dynamic(() => import("@/components/features/risk-heatmap").then(mod => mod.RiskHeatmap), { ssr: false });
 
 export default function CommandCenterPage() {
     return (

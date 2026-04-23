@@ -4,7 +4,15 @@ import { nexus } from "@/lib/agent/nexus-provider";
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { Notebook, ResearchIngestionSegment } from "@/types/research";
+import { 
+    Notebook, 
+    ResearchIngestionSegment, 
+    DiscoverySearchResults, 
+    FindingCard, 
+    PubMedResult, 
+    ClinicalTrialResult, 
+    CochraneResult 
+} from "@/types/research";
 import crypto from "crypto";
 import { applyRetentionDecay, detectSupersession } from "./research-scoring";
 
@@ -213,8 +221,96 @@ export async function addDiscoveryResultToNotebook(
 }
 
 /**
+ * Fetch findings from the Agent Vault (foundry) for a specific notebook.
+ */
+export async function getFoundryResults(notebookId: string): Promise<DiscoverySearchResults> {
+    try {
+        const rows = await db.query(
+            "SELECT * FROM research_findings WHERE notebook_id = ? AND vault_type = 'foundry' ORDER BY created_at DESC",
+            [notebookId]
+        ) as any[];
+
+        const results: FindingCard[] = rows.map(f => ({
+            id: f.id,
+            title: f.title,
+            type: f.type || 'publication',
+            source: f.source || 'Foundry',
+            year: f.year,
+            findings: f.findings || '',
+            entities: f.entities ? JSON.parse(f.entities) : [],
+            url: f.url,
+            vault: 'foundry' as const,
+            relevance: 1
+        }));
+
+        // Map back to source-specific types for the UI cards
+        const pubmed: PubMedResult[] = results
+            .filter(r => r.source.toLowerCase() === 'pubmed')
+            .map(r => ({
+                pmid: r.id,
+                title: r.title,
+                authors: r.authors ? r.authors.split(', ') : [],
+                journal: r.source,
+                publicationYear: r.year || new Date().getFullYear(),
+                abstract: r.findings,
+                url: r.url || '',
+                evidenceLevel: 'systematic review' // Default fallback
+            }));
+
+        const clinicalTrials: ClinicalTrialResult[] = results
+            .filter(r => r.source.toLowerCase() === 'clinical-trials' || r.source.toLowerCase() === 'clinicaltrials.gov')
+            .map(r => ({
+                nctId: r.id,
+                title: r.title,
+                status: 'Completed', // Default fallback
+                phase: 'Phase 3', // Default fallback
+                studyType: 'Interventional',
+                conditions: r.entities,
+                interventions: [],
+                startDate: r.year ? `${r.year}-01-01` : '2024-01-01',
+                enrollmentCount: 0,
+                url: r.url || '',
+                locations: []
+            }));
+
+        const cochrane: CochraneResult[] = results
+            .filter(r => r.source.toLowerCase() === 'cochrane')
+            .map(r => ({
+                cochID: r.id,
+                title: r.title,
+                authors: r.authors ? r.authors.split(', ') : [],
+                publicationYear: r.year || new Date().getFullYear(),
+                abstract: r.findings,
+                studyType: 'Systematic Review',
+                outcomes: r.entities,
+                url: r.url || ''
+            }));
+
+        return {
+            results,
+            pubmed,
+            clinicalTrials,
+            cochrane,
+            totalResults: results.length,
+            searchTime: 0,
+            failedSources: []
+        };
+    } catch (error: any) {
+        logger.error('Failed to fetch foundry results:', error);
+        return {
+            results: [],
+            pubmed: [],
+            clinicalTrials: [],
+            cochrane: [],
+            totalResults: 0,
+            searchTime: 0,
+            failedSources: []
+        };
+    }
+}
+
+/**
  * Fetch a discovery result by source and ID
- * This is a helper function that retrieves cached results
  */
 async function getDiscoveryResult(
     source: "pubmed" | "clinical-trials" | "cochrane",

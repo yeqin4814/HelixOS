@@ -46,6 +46,7 @@ export interface FindingCard {
   nctId?: string
   status?: string
   analytics?: ResearchAnalytics
+  vault?: 'personal' | 'foundry'
   createdAt?: Date
 }
 
@@ -56,6 +57,7 @@ export interface ResearchNotebook {
   findings: FindingCard[]
   nativeNotes?: NativeResearchNote[]
   wikiSections?: WikiSection[]
+  graphData?: GraphData
   createdAt: Date
 }
 

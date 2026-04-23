@@ -10,9 +10,7 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
     const { isCollapsed, isMobile } = useSidebar()
     const pathname = usePathname()
     const isJarvis = pathname.startsWith("/jarvis")
-    const isPresident = pathname === "/president"
-
-    if (isJarvis || isPresident) {
+    if (isJarvis) {
         return <div className="min-h-screen bg-[#020408] overflow-hidden">{children}</div>
     }
 

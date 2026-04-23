@@ -68,8 +68,8 @@ export function FindingDetailDialog({
             </div>
 
             <div className="flex flex-wrap gap-2 mb-10">
-              {finding.entities.map(entity => (
-                <span key={entity} className="text-[9px] font-black uppercase px-3 py-1 rounded-full bg-muted border border-border text-muted-foreground/70">
+              {finding.entities.map((entity, entityIdx) => (
+                <span key={`${entity}-${entityIdx}`} className="text-[9px] font-black uppercase px-3 py-1 rounded-full bg-muted border border-border text-muted-foreground/70">
                   {entity}
                 </span>
               ))}
@@ -118,8 +118,8 @@ export function FindingDetailDialog({
                     <Card className="bg-card/50 border border-border/50 rounded-3xl p-6 shadow-sm">
                       <p className="text-[10px] font-black uppercase text-primary mb-3">Relevance Breakdown</p>
                       <div className="space-y-3">
-                        {Object.entries(finding.analytics.weights).map(([key, value]) => (
-                          <div key={key} className="space-y-1">
+                        {Object.entries(finding.analytics.weights).map(([key, value], weightIdx) => (
+                          <div key={`${key}-${weightIdx}`} className="space-y-1">
                             <div className="flex justify-between text-[8px] font-black uppercase text-muted-foreground/50">
                               <span>{key.replace('_', ' ')}</span>
                               <span>{Math.round((value as number) * 100)}%</span>

@@ -55,7 +55,7 @@ export function GateReadinessReport({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-slate-950/40 backdrop-blur-md"
+                className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-background/80 backdrop-blur-md"
             >
                 <motion.div
                     initial={{ scale: 0.9, y: 20, opacity: 0 }}
@@ -95,7 +95,7 @@ export function GateReadinessReport({
                             </div>
                             <div className="flex flex-col items-end">
                                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Target Entry</span>
-                                <span className="text-sm font-bold text-slate-400">{getStageLabel(nextStage)}</span>
+                                <span className="text-sm font-bold text-muted-foreground/60">{getStageLabel(nextStage)}</span>
                             </div>
                         </div>
                     </div>
@@ -126,7 +126,7 @@ export function GateReadinessReport({
                                             size="sm" 
                                             variant="outline" 
                                             onClick={() => onAssist?.(artifact)}
-                                            className="h-8 rounded-lg text-[10px] font-black uppercase tracking-widest border-indigo-200 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 hover:scale-[1.02] shadow-sm flex items-center gap-2"
+                                            className="h-8 rounded-lg text-[10px] font-black uppercase tracking-widest border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 hover:scale-[1.02] shadow-sm flex items-center gap-2"
                                         >
                                             <Sparkles className="h-3 w-3" /> Assist with Scribe
                                         </Button>
@@ -136,8 +136,8 @@ export function GateReadinessReport({
                         </div>
 
                         {/* Recommendation */}
-                        <div className="p-4 rounded-2xl bg-indigo-600/5 border border-indigo-500/10 flex items-start gap-4">
-                            <BrainCircuit className="h-5 w-5 text-indigo-500 mt-0.5" />
+                        <div className="p-4 rounded-2xl bg-primary/5 border border-primary/10 flex items-start gap-4">
+                            <BrainCircuit className="h-5 w-5 text-primary mt-0.5" />
                             <div className="flex-1">
                                 <p className="text-[11px] font-bold text-foreground">AI Supervisor Recommendation:</p>
                                 <p className="text-[10px] text-muted-foreground leading-relaxed mt-1">

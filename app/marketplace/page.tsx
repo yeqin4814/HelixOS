@@ -6,7 +6,6 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { Button } from "@/components/atomic/button"
-import { AgenticConciergeModal } from "./components/agentic-concierge-modal"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
 import {
@@ -97,7 +96,10 @@ function WidgetList({ title, items, icon: Icon, index = 0, onExplore }: { title:
     )
 }
 
-import { EnterpriseSearchOverlay } from "./components/enterprise-search-overlay"
+import dynamic from "next/dynamic"
+
+const AgenticConciergeModal = dynamic(() => import("./components/agentic-concierge-modal").then(mod => mod.AgenticConciergeModal), { ssr: false });
+const EnterpriseSearchOverlay = dynamic(() => import("./components/enterprise-search-overlay").then(mod => mod.EnterpriseSearchOverlay), { ssr: false });
 
 export default function MarketplacePage() {
     const searchParams = useSearchParams()

@@ -53,13 +53,13 @@ export function ReportingHub({
     }
 
     return (
-        <div className="flex h-full bg-[#030712] overflow-hidden rounded-[32px] border border-white/5 shadow-2xl relative">
+        <div className="flex h-full bg-background overflow-hidden rounded-[32px] border border-border shadow-2xl relative">
             {/* Sidebar: Navigation & Checklist - Dark 'Immutable' Aesthetic */}
-            <div className="w-64 border-r border-white/5 bg-[#0D0E15]/60 backdrop-blur-xl flex flex-col p-6 space-y-6 overflow-y-auto relative z-10">
+            <div className="w-64 border-r border-border bg-muted/50 backdrop-blur-xl flex flex-col p-6 space-y-6 overflow-y-auto relative z-10 transition-colors">
                 <div className="space-y-4">
                     <div className="flex items-center gap-2 mb-2">
                         <FileText className="h-4 w-4 text-primary" />
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Report Matrix</h3>
+                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-white/40">Report Matrix</h3>
                     </div>
                     <div className="space-y-1.5">
                         {report.sections.map((section) => (
@@ -69,13 +69,13 @@ export function ReportingHub({
                                 className={cn(
                                     "w-full flex items-center justify-between p-3 rounded-xl transition-all text-left group border",
                                     activeSection === section.id
-                                        ? "bg-white/5 border-white/10 text-white shadow-[0_0_20px_rgba(255,255,255,0.05)]"
-                                        : "bg-transparent border-transparent text-slate-500 hover:text-white/80 hover:bg-white/[0.02]"
+                                        ? "bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-xl dark:shadow-[0_0_20px_rgba(255,255,255,0.05)]"
+                                        : "bg-transparent border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white/80 hover:bg-slate-100 dark:hover:bg-white/[0.02]"
                                 )}
                             >
                                 <span className={cn(
                                     "text-xs font-bold truncate pr-2 tracking-tight",
-                                    activeSection === section.id ? "text-white" : "text-slate-400"
+                                    activeSection === section.id ? "text-foreground" : "text-muted-foreground"
                                 )}>{section.title}</span>
                                 {section.status === "reviewed" ? (
                                     <CheckCircle2 className="h-3.5 w-3.5 text-success" />
@@ -83,7 +83,7 @@ export function ReportingHub({
                                     <motion.div
                                         animate={{ opacity: [1, 0.5, 1], scale: [1, 1.1, 1] }}
                                         transition={{ repeat: Infinity, duration: 2 }}
-                                        className="h-1.5 w-1.5 rounded-full bg-warning shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+                                        className="h-1.5 w-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"
                                     />
                                 )}
                             </button>
@@ -91,8 +91,8 @@ export function ReportingHub({
                     </div>
                 </div>
 
-                <div className="space-y-4 pt-6 border-t border-white/5">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Verification Bundle</h3>
+                <div className="space-y-4 pt-6 border-t border-slate-200 dark:border-white/5">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-white/40">Verification Bundle</h3>
                     <div className="space-y-4">
                         <ChecklistItem label="TARGET 2025 Checklist" status="complete" />
                         <ChecklistItem label="Reconciliation Certificate" status="complete" />
@@ -102,15 +102,15 @@ export function ReportingHub({
                     </div>
                 </div>
 
-                <div className="mt-auto pt-6 border-t border-white/5">
-                    <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3 shadow-inner overflow-hidden relative group">
+                <div className="mt-auto pt-6 border-t border-slate-200 dark:border-white/5">
+                    <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 space-y-3 shadow-inner overflow-hidden relative group">
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-50" />
                         <div className="relative z-10">
-                            <div className="flex items-center justify-between font-black text-[10px] uppercase tracking-widest text-white/40 mb-2">
+                            <div className="flex items-center justify-between font-black text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
                                 <span>Regulatory Score</span>
-                                <span className="text-white">{report.complianceScore}%</span>
+                                <span className="text-foreground">{report.complianceScore}%</span>
                             </div>
-                            <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div className="h-1.5 w-full bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
                                 <motion.div
                                     initial={{ width: 0 }}
                                     animate={{ width: `${report.complianceScore}%` }}
@@ -118,7 +118,7 @@ export function ReportingHub({
                                 />
                             </div>
                             <p className="text-[9px] text-slate-500/80 leading-relaxed italic mt-3 flex items-center gap-2">
-                                <ShieldCheck className="h-3 w-3 text-success/60" />
+                                <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-success/60" />
                                 High alignment with RWE Guidance.
                             </p>
                         </div>
@@ -127,31 +127,31 @@ export function ReportingHub({
             </div>
 
             {/* Main Content: 'Executive Desk' Wrapper */}
-            <div className="flex-1 flex flex-col min-w-0 bg-[#030712] relative">
+            <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-[#030712] relative transition-colors">
                 {/* Fixed Toolbar - Command Grade */}
-                <div className="h-16 border-b border-white/5 flex items-center justify-between px-8 bg-[#0D0E15]/80 backdrop-blur-md sticky top-0 z-20">
+                <div className="h-16 border-b border-slate-200 dark:border-white/5 flex items-center justify-between px-8 bg-white/80 dark:bg-[#0D0E15]/80 backdrop-blur-md sticky top-0 z-20">
                     <div className="flex items-center gap-6">
                         <div className="flex items-center gap-3">
-                            <div className="h-4 w-4 text-success">
+                            <div className="h-4 w-4 text-emerald-600 dark:text-success">
                                 <FileCheck className="h-full w-full" />
                             </div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Drafting <span className="text-primary italic">Terminal</span></span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-900 dark:text-white">Drafting <span className="text-primary italic">Terminal</span></span>
                         </div>
-                        <div className="h-6 w-px bg-white/10" />
+                        <div className="h-6 w-px bg-slate-200 dark:bg-white/10" />
                         <div className="flex items-center gap-2">
-                            <Hash className="h-3 w-3 text-slate-500" />
-                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">FORMAT: FDA-ICH-E3</span>
+                            <Hash className="h-3 w-3 text-muted-foreground" />
+                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">FORMAT: FDA-ICH-E3</span>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                        <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
                             <Printer className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                        <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
                             <Share2 className="h-4 w-4" />
                         </Button>
-                        <div className="h-6 w-px bg-white/10 mx-1" />
+                        <div className="h-6 w-px bg-slate-200 dark:bg-white/10 mx-1" />
                         <Button
                             onClick={handleExport}
                             disabled={isExporting}
@@ -168,7 +168,7 @@ export function ReportingHub({
                     <motion.div 
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="max-w-4xl mx-auto bg-white shadow-2xl rounded-[4px] min-h-[1100px] p-16 md:p-24 relative"
+                        className="max-w-4xl mx-auto bg-white dark:bg-slate-50 shadow-2xl rounded-[4px] min-h-[1100px] p-16 md:p-24 relative"
                     >
                         {/* Title Section */}
                         <div className="space-y-10">
@@ -183,12 +183,12 @@ export function ReportingHub({
                                 </div>
                                 <div className="flex items-center gap-2 text-slate-400">
                                     <Fingerprint className="h-4 w-4" />
-                                    <span className="text-[10px] font-mono font-bold">{report.digitalSignature?.slice(0, 8) || 'NX-772'}</span>
+                                    <span className="text-[10px] font-mono font-bold uppercase">{report.digitalSignature?.slice(0, 8) || 'NX-772'}</span>
                                 </div>
                             </div>
 
                             <div className="space-y-4">
-                                <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter leading-[0.9]">
+                                <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter leading-[0.9] uppercase">
                                     Clinical Study <br /> Report <span className="text-primary italic">.</span>
                                 </h2>
                                 <p className="text-xl font-medium text-slate-500 tracking-tight border-l-4 border-primary/20 pl-6 py-2">
@@ -266,13 +266,13 @@ function ChecklistItem({ label, status }: { label: string; status: "complete" | 
         <div className="flex items-center gap-4 group cursor-help">
             <div className={cn(
                 "h-6 w-6 rounded-lg flex items-center justify-center transition-all border",
-                status === "complete" ? "bg-success/10 border-success/20 text-success" : "bg-white/5 border-white/5 text-slate-600 group-hover:bg-warning/10 group-hover:border-warning/20 group-hover:text-warning"
+                status === "complete" ? "bg-success/10 border-success/20 text-success" : "bg-muted border-border text-muted-foreground group-hover:bg-warning/10 group-hover:border-warning/20 group-hover:text-warning"
             )}>
                 {status === "complete" ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertCircle className="h-3.5 w-3.5" />}
             </div>
             <span className={cn(
                 "text-[11px] font-bold tracking-tight transition-colors",
-                status === "complete" ? "text-slate-400/60" : "text-slate-400 group-hover:text-warning"
+                status === "complete" ? "text-muted-foreground/60" : "text-muted-foreground group-hover:text-warning"
             )}>{label}</span>
         </div>
     )
@@ -281,8 +281,8 @@ function ChecklistItem({ label, status }: { label: string; status: "complete" | 
 function MetaBadge({ label, value }: { label: string; value: string }) {
     return (
         <div className="bg-transparent flex flex-col gap-1.5 p-1">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</span>
-            <span className="text-sm font-bold text-slate-900 tracking-tighter">{value}</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{label}</span>
+            <span className="text-sm font-bold text-foreground tracking-tighter">{value}</span>
         </div>
     )
 }

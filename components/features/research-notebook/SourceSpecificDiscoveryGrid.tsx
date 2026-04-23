@@ -11,6 +11,8 @@ import { CochraneCard } from "./discovery-cards/CochraneCard"
 interface SourceSpecificDiscoveryGridProps {
   results: DiscoverySearchResults
   onAddToNotebook: (documentId: string, source: string, notebookId?: string) => void
+  onPromote?: (documentId: string, source: string) => void
+  vault?: 'personal' | 'foundry'
   isSearching?: boolean
   compactView?: boolean
 }
@@ -18,6 +20,8 @@ interface SourceSpecificDiscoveryGridProps {
 export function SourceSpecificDiscoveryGrid({
   results,
   onAddToNotebook,
+  onPromote,
+  vault = 'personal',
   isSearching = false,
   compactView = false,
 }: SourceSpecificDiscoveryGridProps) {
@@ -68,9 +72,11 @@ export function SourceSpecificDiscoveryGrid({
               <PubMedCard
                 key={result.pmid}
                 result={result}
+                vault={vault}
                 onAddToNotebook={(docId, notebookId) =>
                   onAddToNotebook(docId, "pubmed", notebookId)
                 }
+                onPromote={(docId) => onPromote?.(docId, "pubmed")}
               />
             ))}
           </motion.div>
@@ -98,9 +104,11 @@ export function SourceSpecificDiscoveryGrid({
               <ClinicalTrialsCard
                 key={result.nctId}
                 result={result}
+                vault={vault}
                 onAddToNotebook={(docId, notebookId) =>
                   onAddToNotebook(docId, "clinical-trials", notebookId)
                 }
+                onPromote={(docId) => onPromote?.(docId, "clinical-trials")}
               />
             ))}
           </motion.div>
@@ -128,9 +136,11 @@ export function SourceSpecificDiscoveryGrid({
               <CochraneCard
                 key={result.cochID}
                 result={result}
+                vault={vault}
                 onAddToNotebook={(docId, notebookId) =>
                   onAddToNotebook(docId, "cochrane", notebookId)
                 }
+                onPromote={(docId) => onPromote?.(docId, "cochrane")}
               />
             ))}
           </motion.div>

@@ -66,9 +66,9 @@ export function EvidenceSidebar({
                         activeId={activeTab}
                         onClick={() => setActiveTab("desk")}
                         icon={Layers}
-                        label="Portfolio Desk"
+                        label="Research Portfolio"
                         color="amber"
-                        testId="tab-gaps"
+                        testId="tab-strategy"
                     />
                     <TabLink
                         id="canvas"
@@ -88,7 +88,7 @@ export function EvidenceSidebar({
                         activeId={activeTab}
                         onClick={() => setActiveTab("sandbox")}
                         icon={Database}
-                        label="Feasibility Lab"
+                        label="Data Sandbox"
                         color="emerald"
                         testId="tab-sandbox"
                     />

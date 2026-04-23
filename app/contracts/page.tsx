@@ -2,14 +2,17 @@
 
 import { useState } from "react"
 import { Link as LinkIcon, ShieldAlert, FileJson2, Activity, UserX, Key, FileDigit, Trash2, ShieldCheck, Filter, Download, X, Plus } from "lucide-react"
-import { ContractGrid } from "@/components/features/operations/contract-grid"
-import { RightToBeForgottenQueue } from "@/components/features/operations/rtbf-queue"
-import { AccessProvisioning } from "@/components/features/operations/access-provisioning"
-import { ImmutableAuditLog } from "@/components/features/operations/immutable-audit-log"
+import dynamic from "next/dynamic"
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/atomic/page-header"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
+
+// Dynamic imports for improved page load performance
+const ContractGrid = dynamic(() => import("@/components/features/operations/contract-grid").then(mod => mod.ContractGrid), { ssr: false });
+const RightToBeForgottenQueue = dynamic(() => import("@/components/features/operations/rtbf-queue").then(mod => mod.RightToBeForgottenQueue), { ssr: false });
+const AccessProvisioning = dynamic(() => import("@/components/features/operations/access-provisioning").then(mod => mod.AccessProvisioning), { ssr: false });
+const ImmutableAuditLog = dynamic(() => import("@/components/features/operations/immutable-audit-log").then(mod => mod.ImmutableAuditLog), { ssr: false });
 
 export default function ContractsPage() {
     const [activeTab, setActiveTab] = useState<"contracts" | "rtbf" | "access" | "audit">("contracts")

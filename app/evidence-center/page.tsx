@@ -8,10 +8,10 @@ import { BookOpen } from "lucide-react"
 
 // UI Components
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atomic/dialog"
-import { StakeholderPortal } from "@/components/features/evidence-center"
+import { StakeholderPortal } from "@/components/features/evidence-center/stakeholder-portal"
 import { PageHeader } from "@/components/atomic/page-header"
 import { TemplateGallery } from "@/components/features/evidence-center/study-templates"
-import { GapHub } from "@/components/features/evidence-center/gap-hub"
+import { EvidenceStrategyHub } from "@/components/features/evidence-center/EvidenceStrategyHub"
 import { CausalInferenceEngine } from "@/components/features/evidence-center/causal-inference-engine"
 import { PopulationStudyWorkflow } from "@/components/features/evidence-center/population-study-workflow"
 import { LogicTerminal } from "@/components/features/evidence-center/logic-terminal"
@@ -51,6 +51,27 @@ export default function EvidenceCenterPage() {
     const [activeTab, setActiveTab] = useState<TabId>("desk")
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
     const [activeWorkflowElement, setActiveWorkflowElement] = useState<WorkflowElement | null>(null)
+
+    // Governance State
+    const [studyGrade, setStudyGrade] = useState<'exploratory' | 'regulatory' | null>(
+        (searchParams.get('grade') as any) || null
+    )
+    const [feasibilityStatus, setFeasibilityStatus] = useState<'pending' | 'passed' | 'failed'>(
+        (searchParams.get('feasibility') as any) || 'pending'
+    )
+    const [isProtocolLocked, setIsProtocolLocked] = useState(
+        searchParams.get('locked') === 'true'
+    )
+
+    const handleSelectTrack = (track: 'exploratory' | 'regulatory') => {
+        setStudyGrade(track)
+        setActiveTab("canvas")
+        // Default regulatory to pending feasibility
+        if (track === 'regulatory') {
+            setFeasibilityStatus('pending')
+            setIsProtocolLocked(false)
+        }
+    }
 
     // Trigger feedback when launched from Protocol Engine
     useEffect(() => {
@@ -113,9 +134,9 @@ export default function EvidenceCenterPage() {
 
 
     return (
-        <div data-testid="evidence-center-root" className="flex flex-row h-screen overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
+        <div className="flex flex-row h-screen overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
-                <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background p-0 overflow-hidden shadow-2xl flex flex-col">
+                <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background/95 backdrop-blur-3xl p-0 overflow-hidden shadow-2xl flex flex-col">
                     <DialogTitle className="sr-only">Select Research Objective</DialogTitle>
                     <DialogDescription className="sr-only">
                         Choose a focus for the Evidence Center workbench.
@@ -134,17 +155,9 @@ export default function EvidenceCenterPage() {
             />
 
 
-            <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-slate-950/20">
-                <main className="flex-1 overflow-auto p-8 lg:p-12">
+            <div className="flex-1 flex flex-col h-full bg-muted/30">
+                <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
                     <div className="max-w-full mx-auto h-full space-y-8">
-                        <PageHeader
-                            title="Evidence"
-                            secondaryTitle="Center"
-                            description="Unified hub for clinical evidence synthesis, causal inference, and reporting."
-                            badge={config?.label || "Research Nexus"}
-                            badgeVariant="emerald"
-                            icon={BookOpen}
-                        />
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
                                 <StudyCanvas
@@ -164,6 +177,9 @@ export default function EvidenceCenterPage() {
                                         setActiveWorkflowElement(el)
                                         activeAnalytics.setIsLogicTerminalOpen(true)
                                     }}
+                                    studyGrade={studyGrade}
+                                    feasibilityStatus={feasibilityStatus}
+                                    onRunFeasibility={() => setFeasibilityStatus('passed')}
                                 />
                             )}
 
@@ -184,12 +200,20 @@ export default function EvidenceCenterPage() {
                                     generatedSql={activeAnalytics.generatedSql}
                                     setQuery={activeAnalytics.setGeneratedSql}
                                     onTranslate={() => activeAnalytics.translatePicoToSql(pico)}
+                                    studyGrade={studyGrade}
+                                    feasibilityStatus={feasibilityStatus}
+                                    isProtocolLocked={isProtocolLocked}
+                                    onLockProtocol={() => setIsProtocolLocked(true)}
                                 />
                             )}
 
                             {activeTab === "desk" && (
                                 <motion.div key="desk" initial={{ opacity: 0, scale: 0.98, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98, y: -10 }}>
-                                    <GapHub stakeholderMode={stakeholderMode} config={config} />
+                                    <EvidenceStrategyHub 
+                                        stakeholderMode={stakeholderMode} 
+                                        config={config} 
+                                        onSelectTrack={handleSelectTrack}
+                                    />
                                 </motion.div>
                             )}
 

@@ -184,8 +184,8 @@ export function FindingCard({
 
           {!compactView && (
             <div className="flex flex-wrap gap-1.5 mb-4">
-              {finding.entities.slice(0, 3).map(entity => (
-                <span key={entity} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50 font-fira tracking-wider">
+              {finding.entities.slice(0, 3).map((entity, entityIdx) => (
+                <span key={`${entity}-${entityIdx}`} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50 font-fira tracking-wider">
                   {entity}
                 </span>
               ))}

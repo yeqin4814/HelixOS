@@ -111,63 +111,84 @@ export function PicoCard({
     className,
     testId
 }: PicoCardProps) {
-    const styles = colorMaps[color];
-
     return (
         <button
             type="button"
             onClick={onClick}
             data-testid={testId}
             className={cn(
-                "group relative rounded-2xl border border-border bg-card p-5 cursor-pointer transition-all duration-200 hover:border-primary/30 hover:shadow-md text-left overflow-hidden",
-                styles.hoverBorder,
+                "group relative flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-500",
+                "bg-card/40 dark:bg-white/[0.02] border border-border hover:bg-muted/50 dark:hover:bg-white/[0.05] hover:border-primary/30 hover:scale-[1.02] active:scale-[0.98]",
+                "shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl rounded-[2.5rem]",
                 className
             )}
         >
-            {/* Status Pulse Bar */}
+            {/* Tactical Status Glow */}
             <div className={cn(
-                "absolute top-0 left-0 h-1 transition-all duration-500",
-                status === 'cleared' ? "w-full bg-success shadow-lg shadow-emerald-500/20" : 
-                status === 'in_progress' ? "w-1/2 bg-warning animate-pulse" : 
-                "w-0 bg-slate-200"
+                "absolute inset-0 opacity-0 group-hover:opacity-[0.05] dark:group-hover:opacity-10 transition-opacity duration-500 pointer-events-none",
+                status === 'cleared' ? "bg-success" : "bg-primary"
             )} />
 
-            <div className="flex justify-between items-start mb-4">
-                <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center border", styles.iconBg, styles.iconBorder, styles.text)}>
-                    <Icon className="h-5 w-5" />
+            {/* Top Section: Icon & Meta */}
+            <div className="p-8 space-y-4">
+                <div className="flex justify-between items-start">
+                    <div className={cn(
+                        "h-14 w-14 rounded-2xl flex items-center justify-center border transition-all duration-500 shadow-inner",
+                        "bg-muted dark:bg-white/5 border-border group-hover:border-primary/40 group-hover:bg-primary/10",
+                        color === 'indigo-600' ? "text-indigo-600" :
+                        color === 'emerald-600' ? "text-success" :
+                        color === 'amber-600' ? "text-warning" :
+                        color === 'violet-600' ? "text-violet-600" :
+                        color === 'blue-600' ? "text-blue-600" :
+                        "text-destructive"
+                    )}>
+                        <Icon className="h-7 w-7" />
+                    </div>
+                    
+                    <div className="flex flex-col items-end gap-1.5">
+                        {status === 'cleared' ? (
+                            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 border border-success/20">
+                                <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+                                <span className="text-[8px] font-black uppercase tracking-widest text-success">CLEARED</span>
+                            </div>
+                        ) : status === 'in_progress' ? (
+                            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning/10 border border-warning/20">
+                                <div className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
+                                <span className="text-[8px] font-black uppercase tracking-widest text-warning">DRAFTING</span>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted border border-border">
+                                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">PENDING</span>
+                            </div>
+                        )}
+                    </div>
                 </div>
-                <div className="flex flex-col items-end gap-1.5">
-                    {status === 'cleared' && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-black uppercase tracking-tighter border border-emerald-200">
-                            Cleared
+
+                <div className="space-y-1.5">
+                    <h3 className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground/60 group-hover:text-primary/60 transition-colors">
+                        {title}
+                    </h3>
+                    <p className="text-base font-black text-foreground leading-tight tracking-tight line-clamp-3">
+                        {description || `Specify the ${title.toLowerCase()} parameters for this emulation.`}
+                    </p>
+                </div>
+            </div>
+
+            {/* Bottom Section: Standards & Action */}
+            <div className="px-8 py-5 bg-muted/30 border-t border-border flex items-center justify-between">
+                <div className="flex gap-2">
+                    {standards?.slice(0, 2).map((s, idx) => (
+                        <span key={idx} className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 border border-border px-2 py-0.5 rounded-md">
+                            {s}
                         </span>
-                    )}
-                    {standards && standards.length > 0 && (
-                        <div className="flex gap-1.5 flex-wrap justify-end">
-                            {standards.map((s, idx) => (
-                                <span key={idx} className={cn("px-2 py-0.5 rounded text-[10px] font-medium border", styles.tagBg, styles.tagText, styles.tagBorder)}>
-                                    {s}
-                                </span>
-                            ))}
-                        </div>
+                    ))}
+                    {(!standards || standards.length === 0) && (
+                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">ICH-E9(R1) COMPLIANT</span>
                     )}
                 </div>
-            </div>
-
-            <div className="min-h-[60px]">
-                <h3 className="text-sm font-semibold text-foreground mb-1">
-                    {title}
-                </h3>
-                <p className="text-xs text-muted-foreground line-clamp-2">
-                    {description || "No specification defined"}
-                </p>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between">
-                <span className={cn("text-xs font-medium", styles.text)}>
-                    {status === 'not_started' ? 'Define Element' : 'Refine Specification'}
-                </span>
-                <ArrowUpRight className={cn("h-4 w-4", styles.text)} />
+                <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center border border-border group-hover:bg-primary group-hover:border-primary transition-all duration-300 shadow-sm">
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground/60 group-hover:text-primary-foreground transition-colors" />
+                </div>
             </div>
         </button>
     )

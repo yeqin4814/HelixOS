@@ -14,4 +14,4 @@ export interface IAuthService {
     isAuthenticated(request: Request): Promise<boolean>;
 }
 
-export const AppRoleSchema = z.enum(["president", "admin", "operations_lead", "business_user", "cdo", "scientist", "medtech_user"]);
+export const AppRoleSchema = z.enum(["admin", "operations_lead", "business_user", "cdo", "scientist", "medtech_user"]);

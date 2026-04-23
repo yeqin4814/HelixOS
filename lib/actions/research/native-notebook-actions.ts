@@ -46,10 +46,11 @@ export async function listNativeNotebooks() {
         const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as any[];
         
         const notebooks: ResearchNotebook[] = await Promise.all(rows.map(async (row) => {
-            const [findingRows, noteRows, wikiRows] = await Promise.all([
+            const [findingRows, noteRows, wikiRows, edgeRows] = await Promise.all([
                 db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as Promise<any[]>,
                 db.query("SELECT * FROM research_notes WHERE notebook_id = ?", [row.id]) as Promise<NativeNoteRow[]>,
-                db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [row.id]) as Promise<any[]>
+                db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [row.id]) as Promise<any[]>,
+                db.query("SELECT * FROM research_kg_edges WHERE notebook_id = ?", [row.id]) as Promise<any[]>
             ]);
             
             const findings: FindingCard[] = findingRows.map(f => ({
@@ -61,6 +62,7 @@ export async function listNativeNotebooks() {
                 findings: f.findings || '',
                 entities: f.entities ? JSON.parse(f.entities) : [],
                 url: f.url,
+                vault: (f.vault_type as 'personal' | 'foundry') || 'personal',
                 relevance: 1 // Default relevance for manual notebooks
             }));
 
@@ -78,6 +80,16 @@ export async function listNativeNotebooks() {
                     agentId: w.agent_id || undefined,
                     updatedAt: new Date(w.updated_at)
                 })),
+                graphData: {
+                    nodes: [], // Will be computed on frontend for now to stay flexible
+                    links: edgeRows.map(e => ({
+                        id: e.id,
+                        source: e.from_id,
+                        target: e.to_id,
+                        type: e.role,
+                        weight: e.confidence
+                    }))
+                },
                 createdAt: new Date(row.created_at)
             } as ResearchNotebook; 
         }));
@@ -115,17 +127,28 @@ export async function createNativeNotebook(name: string, description?: string) {
 }
 
 /**
+ * Updates the updated_at timestamp for a notebook.
+ */
+async function touchNotebook(notebookId: string) {
+    await db.execute(
+        "UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", 
+        [notebookId]
+    );
+}
+
+
+/**
  * Add a finding to a native research notebook.
  */
-export async function addFindingToNotebook(notebookId: string, finding: FindingCard) {
+export async function addFindingToNotebook(notebookId: string, finding: FindingCard, vault: 'personal' | 'foundry' = 'personal') {
 
     const id = finding.id || `fnd_${uuidv4().substring(0, 8)}`;
     
     try {
         await db.execute(
             `INSERT INTO research_findings 
-            (id, notebook_id, title, type, source, year, findings, entities, url) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (id, notebook_id, title, type, source, year, findings, entities, url, vault_type) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 id, 
                 notebookId, 
@@ -135,21 +158,42 @@ export async function addFindingToNotebook(notebookId: string, finding: FindingC
                 finding.year || null, 
                 finding.findings || null, 
                 JSON.stringify(finding.entities || []),
-                finding.url || null
+                finding.url || null,
+                vault
             ]
         );
         
         // Update notebook timestamp
-        await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
+        await touchNotebook(notebookId);
         
         try {
             revalidatePath("/research-notebook");
         } catch (e) {
             console.warn("[DB] Revalidate failed:", e);
         }
-        return { success: true, data: { ...finding, id } };
+        return { success: true, data: { ...finding, id, vault } };
     } catch (error: any) {
         console.error("[DB] Failed to add finding to native notebook:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+/**
+ * Promotes a finding from the Agent Vault (foundry) to the Personal Vault.
+ */
+export async function promoteFoundryFinding(notebookId: string, findingId: string) {
+    try {
+        await db.execute(
+            "UPDATE research_findings SET vault_type = 'personal' WHERE id = ? AND notebook_id = ?",
+            [findingId, notebookId]
+        );
+        
+        await touchNotebook(notebookId);
+        
+        revalidatePath("/research-notebook");
+        return { success: true };
+    } catch (error: any) {
+        console.error("[DB] Failed to promote finding:", error);
         return { success: false, error: error.message };
     }
 }

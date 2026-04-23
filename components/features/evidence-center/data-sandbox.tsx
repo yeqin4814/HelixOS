@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/atomic/page-header";
 import { Button } from "@/components/atomic/button";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
     Database, 
     Play, 
@@ -32,6 +33,12 @@ interface DataSandboxProps {
     generatedSql?: string | null;
     setQuery: (sql: string) => void;
     onTranslate: () => void;
+
+    // Governance
+    studyGrade?: 'exploratory' | 'regulatory' | null;
+    feasibilityStatus?: 'pending' | 'passed' | 'failed';
+    isProtocolLocked?: boolean;
+    onLockProtocol?: () => void;
 }
 
 export function DataSandbox({
@@ -48,7 +55,11 @@ export function DataSandbox({
     pico,
     generatedSql,
     setQuery: setPageQuery,
-    onTranslate
+    onTranslate,
+    studyGrade,
+    feasibilityStatus,
+    isProtocolLocked,
+    onLockProtocol
 }: DataSandboxProps) {
     const [query, setLocalQuery] = useState("SELECT * FROM patient_cohort\nWHERE site_id = 'S001'\nAND p_value < 0.05\nLIMIT 100;");
     const [localIsExecuting, setLocalIsExecuting] = useState(false);
@@ -119,7 +130,56 @@ export function DataSandbox({
                 </div>
             </PageHeader>
 
-            <div className="flex-1 grid grid-cols-12 gap-8 overflow-hidden">
+            <div className="flex-1 grid grid-cols-12 gap-8 overflow-hidden relative">
+                {/* GATING OVERLAY for Regulatory Track */}
+                {studyGrade === 'regulatory' && (
+                    <div className="absolute inset-0 z-[60] flex items-center justify-center pointer-events-none">
+                        {feasibilityStatus !== 'passed' ? (
+                            <motion.div 
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="w-full h-full bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center p-12 text-center pointer-events-auto"
+                            >
+                                <div className="w-20 h-20 rounded-[2rem] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 mb-8">
+                                    <Activity className="w-10 h-10 animate-pulse" />
+                                </div>
+                                <h3 className="text-2xl font-black text-foreground mb-3">Promotion Required</h3>
+                                <p className="text-sm text-muted-foreground/60 max-w-md mb-8">
+                                    This is a regulatory-grade study. Pass feasibility check to unlock production data access in the Evidence Studio.
+                                </p>
+                                <Button className="h-12 px-8 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-black uppercase tracking-widest gap-2">
+                                    Execute Feasibility Gate
+                                </Button>
+                            </motion.div>
+                        ) : !isProtocolLocked ? (
+                            <motion.div 
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="w-full h-full bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center p-12 text-center pointer-events-auto"
+                            >
+                                <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-8">
+                                    <Lock className="w-10 h-10" />
+                                </div>
+                                <h3 className="text-2xl font-black text-foreground mb-3">Protocol Lock Required</h3>
+                                <p className="text-sm text-muted-foreground/60 max-w-md mb-8">
+                                    Feasibility passed. You must lock the study protocol to unblind production RWD and proceed with regulatory-grade analysis.
+                                </p>
+                                <Button 
+                                    onClick={onLockProtocol}
+                                    className="h-12 px-10 rounded-xl bg-primary text-white text-[11px] font-black uppercase tracking-widest gap-2 shadow-xl shadow-primary/30"
+                                >
+                                    Lock Protocol & Unblind Data
+                                </Button>
+                            </motion.div>
+                        ) : (
+                            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[70] px-6 py-2 rounded-full bg-success/10 border border-success/20 backdrop-blur-md shadow-xl flex items-center gap-3">
+                                <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
+                                <span className="text-[10px] font-black text-success uppercase tracking-[0.2em]">Production RWD Unblinded</span>
+                            </div>
+                        )}
+                    </div>
+                )}
+
                 {/* Side Panel: Datasets */}
                 <div className="col-span-3 flex flex-col gap-6 overflow-y-auto">
                     <div className="rounded-2xl border border-border bg-card shadow-sm p-5 space-y-4">

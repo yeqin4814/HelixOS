@@ -1,17 +1,19 @@
 "use client"
 
-import { useState, useCallback } from "react"
+import { useState, useCallback, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { cn } from "@/lib/utils"
 import { UnifiedIngestionHub } from "../UnifiedIngestionHub"
 import { SourceSpecificDiscoveryGrid } from "../SourceSpecificDiscoveryGrid"
+import { useFoundry, useDiscovery } from "@/lib/hooks/research/use-foundry"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
-import { addDiscoveryResultToNotebook } from "@/lib/actions/research/notebook-actions"
-import { DiscoverySearchResults } from "@/types/research"
+import { DiscoverySearchResults, FindingCard } from "@/types/research"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
-import { FileStack, Plus } from "lucide-react"
+import { FileStack, Plus, Zap, Search, Database } from "lucide-react"
 import { ErrorBoundary } from "../ErrorBoundary"
 import { Button } from "@/components/atomic/button"
+import { ScoutSidepanel } from "../ScoutSidepanel"
 import { 
   EmptyState, 
   LoadingState, 
@@ -28,14 +30,39 @@ interface DiscoverTabProps {
 export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   const router = useRouter()
   const feedback = useFeedback()
-  const [searchResults, setSearchResults] = useState<DiscoverySearchResults | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
+  
+  const { 
+    foundryResults, 
+    isLoading: isFoundryLoading, 
+    fetchFoundryResults, 
+    promoteFinding,
+    isPending: isPromoting
+  } = useFoundry(notebookId)
+
+  const {
+    searchResults,
+    setSearchResults,
+    isLoading: isSearching,
+    setIsLoading,
+    addResultToNotebook,
+    isPending: isAdding
+  } = useDiscovery()
+
+  const [discoveryMode, setDiscoveryMode] = useState<'search' | 'foundry'>('search')
   const [error, setError] = useState<string | null>(null)
+  const [isScoutPanelOpen, setIsScoutPanelOpen] = useState(false)
   const [lastSearch, setLastSearch] = useState<{
     query: string;
     strategy?: any;
     filters?: any;
   } | null>(null)
+
+  const toggleMode = (mode: 'search' | 'foundry') => {
+    setDiscoveryMode(mode)
+    if (mode === 'foundry' && !foundryResults) {
+      fetchFoundryResults()
+    }
+  }
 
   const handleSearch = useCallback(async (
     query: string, 
@@ -56,7 +83,6 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
       
       setSearchResults(results)
       
-      // Show partial failure warning if some sources failed
       if (results.failedSources && results.failedSources.length > 0) {
         feedback.setError(
           `Search completed with partial results. ${results.failedSources.join(', ')} temporarily unavailable.`
@@ -70,37 +96,40 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [setIsLoading, setSearchResults, feedback])
 
   const handleAddToNotebook = useCallback(
-    (documentId: string, source: string, targetNotebookId?: string) => {
-      console.log('[DISCOVER_TAB] Add to notebook clicked', { documentId, source, targetNotebookId })
+    async (documentId: string, source: string, targetNotebookId?: string) => {
       if (!targetNotebookId) {
-        console.log('[DISCOVER_TAB] No notebook selected')
         feedback.setError('Please select a notebook first')
         return
       }
 
-      // Fire and forget - handle async operation without blocking
-      addDiscoveryResultToNotebook(documentId, source as 'pubmed' | 'clinical-trials' | 'cochrane', targetNotebookId)
-        .then((result) => {
-          console.log('[DISCOVER_TAB] Add result:', result)
-          if (result.success) {
-            feedback.setSuccess(`Added to notebook`)
-            router.refresh()
-          } else {
-            feedback.setError(result.error || 'Failed to add to notebook')
-          }
-        })
-        .catch((err) => {
-          console.error('[DISCOVER_TAB] Add error:', err)
-          const errorMessage = err instanceof Error ? err.message : 'Failed to add to notebook'
-          feedback.setError(errorMessage)
-        })
+      const result = await addResultToNotebook(documentId, source, targetNotebookId)
+      if (result.success) {
+        feedback.setSuccess(`Added to notebook`)
+        router.refresh()
+      } else {
+        feedback.setError(result.error || 'Failed to add to notebook')
+      }
     },
-    [router]
+    [router, feedback, addResultToNotebook]
   )
 
+  const handlePromote = useCallback(
+    async (documentId: string, source: string) => {
+      const result = await promoteFinding(documentId)
+      if (result.success) {
+        feedback.setSuccess('Added to Personal Vault')
+        router.refresh()
+      } else {
+        feedback.setError(result.error || 'Failed to promote finding')
+      }
+    },
+    [router, feedback, promoteFinding]
+  )
+
+  const isLoading = isSearching || isFoundryLoading
   const handleRetry = useCallback(() => {
     if (lastSearch) {
       handleSearch(lastSearch.query, lastSearch.strategy, lastSearch.filters)
@@ -118,9 +147,69 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
             onSearch={handleSearch}
             isSearching={isLoading}
             onIngestionComplete={() => {
-              // Refresh could trigger here if needed
+              // Refresh foundry results if they exist
+              if (discoveryMode === 'foundry') fetchFoundryResults()
             }}
+            onOpenScout={() => setIsScoutPanelOpen(true)}
           />
+        </div>
+
+        {/* Mode Toggle Bar */}
+        <div className="px-8 pt-6 border-b border-border/40 bg-background/40">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <div className="flex gap-2 bg-muted/30 p-1 rounded-xl border border-border/40">
+              <button
+                onClick={() => toggleMode('search')}
+                className={cn(
+                  "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all",
+                  discoveryMode === 'search' 
+                    ? "bg-background text-primary shadow-sm" 
+                    : "text-muted-foreground hover:bg-background/40"
+                )}
+              >
+                <Search className="w-3.5 h-3.5" />
+                ACTIVE DISCOVERY
+              </button>
+              <button
+                onClick={() => toggleMode('foundry')}
+                className={cn(
+                  "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all",
+                  discoveryMode === 'foundry' 
+                    ? "bg-primary text-white shadow-[0_0_15px_-3px_rgba(var(--primary-rgb),0.4)]" 
+                    : "text-muted-foreground hover:bg-background/40"
+                )}
+              >
+                <Zap className="w-3.5 h-3.5" />
+                AGENT FOUNDRY
+                {foundryResults && foundryResults.totalResults > 0 && (
+                  <span className="bg-white/20 px-1.5 py-0.5 rounded-md text-[10px] ml-1">
+                    {foundryResults.totalResults}
+                  </span>
+                )}
+              </button>
+            </div>
+            
+            {discoveryMode === 'foundry' && (
+              <div className="flex items-center gap-3">
+                <span className="flex items-center gap-1.5 text-[10px] font-bold text-primary/60 uppercase tracking-widest">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                  </span>
+                  Foundry Mesh Polling Active
+                </span>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={fetchFoundryResults}
+                  className="h-8 text-[10px] uppercase tracking-tighter"
+                  disabled={isLoading}
+                >
+                  Force Refresh
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Results area */}
@@ -197,15 +286,45 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
             )}
 
             {/* Results grid */}
-            {!isLoading && !error && searchResults && searchResults.totalResults > 0 && (
-              <SourceSpecificDiscoveryGrid
-                results={searchResults}
-                onAddToNotebook={handleAddToNotebook}
-              />
+            {!isLoading && !error && (
+              discoveryMode === 'search' ? (
+                searchResults && searchResults.totalResults > 0 ? (
+                  <SourceSpecificDiscoveryGrid
+                    results={searchResults}
+                    onAddToNotebook={handleAddToNotebook}
+                  />
+                ) : null
+              ) : (
+                foundryResults && foundryResults.totalResults > 0 ? (
+                  <SourceSpecificDiscoveryGrid
+                    results={foundryResults}
+                    vault="foundry"
+                    onAddToNotebook={handleAddToNotebook}
+                    onPromote={handlePromote}
+                  />
+                ) : (
+                  <div className="py-20 text-center space-y-6">
+                    <div className="w-16 h-16 rounded-3xl bg-primary/5 flex items-center justify-center mx-auto border border-primary/10">
+                      <Zap className="w-8 h-8 text-primary/40" />
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="text-xl font-bold text-foreground/80 uppercase tracking-widest">Foundry Empty</h4>
+                      <p className="text-muted-foreground max-w-sm mx-auto text-sm">
+                        The agentic mesh is currently scanning clinical registries based on your mission brief. New evidence will appear here automatically.
+                      </p>
+                    </div>
+                  </div>
+                )
+              )
             )}
           </div>
         </div>
       </div>
+      <ScoutSidepanel 
+        isOpen={isScoutPanelOpen} 
+        onClose={() => setIsScoutPanelOpen(false)} 
+        notebookId={notebookId}
+      />
     </ErrorBoundary>
   )
 }

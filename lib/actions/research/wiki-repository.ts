@@ -73,9 +73,9 @@ export const WikiRepository = {
   async createGraphEdge(notebookId: string, edge: Partial<GraphEdge>) {
     const edgeId = edge.id || `edge_${uuidv4().substring(0, 8)}`;
     return await db.execute(
-      `INSERT OR IGNORE INTO research_graph_edges (id, notebook_id, source_id, target_id, type, weight)
+      `INSERT OR IGNORE INTO research_kg_edges (id, notebook_id, from_id, to_id, role, confidence)
        VALUES (?, ?, ?, ?, ?, ?)`,
-      [edgeId, notebookId, edge.source, edge.target, edge.type, edge.weight || 0.8]
+      [edgeId, notebookId, edge.source, edge.target, edge.type || 'SIMILAR', edge.weight || 0.8]
     );
   }
 };

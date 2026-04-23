@@ -10,7 +10,7 @@ export class DiscoveryService {
             vendorId,
             sentimentScore: 0.85,
             evidence: [
-                "CEO highlighted nor-partnership as 'strategic win' during townhall",
+                "Management highlighted nor-partnership as 'strategic win' during townhall",
                 "Budget allocated for Phase 2 expansion"
             ],
             riskFactors: ["Dependency on single API endpoint identified in IT audit"]

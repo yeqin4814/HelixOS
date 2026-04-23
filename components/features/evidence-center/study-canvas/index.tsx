@@ -1,10 +1,11 @@
 "use client"
 
 import React from "react"
-import { ArrowLeft, Binary, Sparkles, Search, ArrowUpRight, Users, Pill, GitCompare, Activity } from "lucide-react"
+import { ArrowLeft, Binary, Sparkles, Search, ArrowUpRight, Users, Pill, GitCompare, Activity, ShieldCheck, FlaskConical, CheckCircle2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
 import { ScrollArea } from "@/components/atomic/scroll-area"
 
 // Modular Suite - Todd (Architect) & Ollie (UI)
@@ -51,13 +52,15 @@ export function StudyCanvas(props: StudyCanvasProps) {
         study,
         refresh,
         setActiveTab,
-        isLoading
+        isLoading,
+        studyGrade,
+        feasibilityStatus
     } = props
 
     return (
-        <div className="h-full relative overflow-hidden bg-[#0A0B10]">
+        <div className="h-full relative overflow-hidden bg-background transition-colors duration-500">
              {/* Global Noise/Grain Overlay */}
-             <div className="absolute inset-0 opacity-10 pointer-events-none z-[100]" style={{ backgroundImage: 'url("https://grains.helix.io/noise.png")' }} />
+             <div className="absolute inset-0 opacity-[0.03] dark:opacity-10 pointer-events-none z-[100]" style={{ backgroundImage: 'url("https://grains.helix.io/noise.png")' }} />
              
             <AnimatePresence mode="wait">
                 {isLogicTerminalOpen && logicBundle ? (
@@ -66,7 +69,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                         initial={{ opacity: 0, scale: 1.05 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="absolute inset-0 z-50 bg-[#0A0B10]/95 backdrop-blur-3xl"
+                        className="absolute inset-0 z-50 bg-background/95 backdrop-blur-3xl"
                     >
                         <LogicTerminal
                             {...logicBundle}
@@ -88,12 +91,12 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     variant="ghost" 
                                     size="icon" 
                                     onClick={() => setActiveWorkflowElement(null)}
-                                    className="h-14 w-14 p-0 rounded-3xl hover:bg-white/5 border border-white/[0.05] shadow-2xl transition-all hover:scale-105 active:scale-95"
+                                    className="h-14 w-14 p-0 rounded-3xl hover:bg-muted border border-border shadow-2xl transition-all hover:scale-105 active:scale-95"
                                 >
-                                    <ArrowLeft className="h-6 w-6 text-white/60" />
+                                    <ArrowLeft className="h-6 w-6 text-muted-foreground" />
                                 </Button>
                                 <div>
-                                    <h2 className="text-3xl font-black tracking-tight text-white capitalize">Designing {activeWorkflowElement}</h2>
+                                    <h2 className="text-3xl font-black tracking-tight text-foreground capitalize">Designing {activeWorkflowElement}</h2>
                                     <p className="text-[10px] text-primary/60 uppercase tracking-[0.3em] font-black mt-2">Target Trial Emulation • ICH-E9(R1)</p>
                                 </div>
                             </div>
@@ -109,7 +112,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                         </div>
 
                         <div className="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-8 min-h-0">
-                             <div className="rounded-[3rem] border border-white/[0.05] bg-white/[0.01] shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col relative group backdrop-blur-md">
+                             <div className="rounded-[3rem] border border-border bg-card/40 shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col relative group backdrop-blur-md">
                                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
                                 <div className="flex-1 overflow-y-auto">
                                     <PopulationStudyWorkflow
@@ -146,139 +149,155 @@ export function StudyCanvas(props: StudyCanvasProps) {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="h-full flex flex-col p-8 space-y-10 relative z-10"
+                        className="h-full flex flex-col p-6 space-y-6 relative z-10"
                     >
-                        <StudyHeader 
-                            stakeholderMode={stakeholderMode}
-                            study={study}
-                            config={config}
-                            pico={pico}
-                            protocols={protocols}
-                            onImport={handleImport}
-                        />
-
-                        <ScrollArea className="flex-1 px-1">
-                            <div className="grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-10 items-start pb-10">
-                                <div className="space-y-10">
-                                    {/* Phase Stepper Suitte */}
-                                    <div className="rounded-[2.5rem] bg-white/[0.02] border border-white/[0.05] p-8 shadow-2xl backdrop-blur-3xl overflow-hidden relative">
-                                        <div className="absolute top-0 right-0 h-40 w-40 bg-[#00F2FF]/5 blur-[80px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                                        <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar items-center">
-                                            {STUDY_STAGES.filter(s => ['intake', 'feasibility', 'analytic_design', 'reporting'].includes(s.id)).map((st) => (
-                                                <PhaseCard 
-                                                    key={st.id}
-                                                    title={st.title} 
-                                                    active={study?.stage === st.id} 
-                                                    onClick={() => handleAdvance(st.id)}
-                                                    locked={study?.gateChecks[st.id]?.lockedReason !== null}
-                                                    lockedReason={study?.gateChecks[st.id]?.lockedReason || undefined}
-                                                />
-                                            ))}
-                                            <div className="h-10 w-px bg-white/5 mx-4 shrink-0" />
-                                            <div className="flex flex-col gap-1 pr-4 shrink-0">
-                                                <span className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20">Global Sync</span>
-                                                <span className="text-[10px] font-mono text-primary/60 uppercase tracking-widest">{isAdvancing ? 'Orchestrating...' : 'Cloud Verified'}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* PICO Grid Workspace */}
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                        <PicoCard
-                                            icon={Users}
-                                            title="Population"
-                                            color="blue-600"
-                                            description={pico?.population || "Cohort Extraction"}
-                                            onClick={() => setActiveWorkflowElement("population")}
-                                            status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.population ? 'in_progress' : 'not_started')}
-                                            className="rounded-[2.5rem] bg-white/[0.02] border-white/[0.05] hover:border-[#00F2FF]/30 transition-all p-8 group overflow-hidden"
-                                        />
-                                        <PicoCard
-                                            icon={Pill}
-                                            title="Intervention"
-                                            color="rose-600"
-                                            description={pico?.intervention || "Primed Protocol"}
-                                            onClick={() => setActiveWorkflowElement("intervention")}
-                                            status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.intervention ? 'in_progress' : 'not_started')}
-                                            className="rounded-[2.5rem] bg-white/[0.02] border-white/[0.05] hover:border-[#F43F5E]/30 transition-all p-8 group overflow-hidden"
-                                        />
-                                        <PicoCard
-                                            icon={GitCompare}
-                                            title="Comparator"
-                                            color="amber-600"
-                                            description={pico?.comparator || "Reference Arm"}
-                                            onClick={() => setActiveWorkflowElement("comparator")}
-                                            status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.comparator ? 'in_progress' : 'not_started')}
-                                            className="rounded-[2.5rem] bg-white/[0.02] border-white/[0.05] hover:border-[#F59E0B]/30 transition-all p-8 group overflow-hidden"
-                                        />
-                                        <PicoCard
-                                            icon={Activity}
-                                            title="Outcome"
-                                            color="emerald-600"
-                                            description={pico?.outcome || "Synthesis Target"}
-                                            onClick={() => setActiveWorkflowElement("outcome")}
-                                            status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.outcome ? 'in_progress' : 'not_started')}
-                                            className="rounded-[2.5rem] bg-white/[0.02] border-white/[0.05] hover:border-[#10B981]/30 transition-all p-8 group overflow-hidden"
-                                        />
-                                    </div>
-                                    
-                                    {/* Interactive Action Hub */}
-                                    <div className="rounded-[3rem] bg-gradient-to-br from-[#00F2FF]/20 to-transparent p-[2px] shadow-2xl overflow-hidden group">
-                                        <div className="bg-[#0A0B10]/80 rounded-[2.9rem] p-10 flex flex-col lg:flex-row items-center justify-between gap-10 backdrop-blur-3xl transition-all group-hover:bg-[#0A0B10]/60">
-                                            <div className="flex gap-8 items-center">
-                                                <div className="h-20 w-20 bg-primary/10 rounded-[2rem] flex items-center justify-center border border-primary/20 relative overflow-hidden group/icon">
-                                                    <div className="absolute inset-0 bg-primary/5 animate-pulse opacity-0 group-hover:opacity-100 transition-opacity" />
-                                                    <Sparkles className="h-10 w-10 text-primary z-10" />
-                                                </div>
-                                                <div>
-                                                    <h3 className="text-2xl font-black tracking-tight text-white uppercase">Inference Engine Primed</h3>
-                                                    <p className="text-[10px] text-primary/40 uppercase tracking-[0.3em] font-black mt-2">{study?.artifacts?.length || 0} Validated PICO Components Mapped</p>
-                                                </div>
-                                            </div>
-                                            <div className="flex flex-col sm:flex-row gap-6 shrink-0">
-                                                <Button 
-                                                    onClick={onTranslate}
-                                                    className="h-16 px-10 rounded-2xl bg-primary text-primary-foreground font-black uppercase tracking-[0.1em] text-xs hover:bg-primary/90 hover:scale-[1.05] active:scale-95 transition-all shadow-[0_0_30px_rgba(4,96,169,0.3)] flex items-center gap-4"
-                                                >
-                                                    Emulate Target Trial
-                                                    <Sparkles className="h-5 w-5" />
-                                                </Button>
-                                                <Button 
-                                                    onClick={() => setShowCertificate(true)}
-                                                    className="h-16 px-10 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white/60 font-black uppercase tracking-[0.1em] text-xs hover:bg-white/[0.1] hover:text-white transition-all flex items-center gap-4"
-                                                    disabled={study?.stage === 'intake'}
-                                                >
-                                                    Digital Certificate
-                                                    <ArrowUpRight className="h-5 w-5 opacity-40" />
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="sticky top-0 space-y-8">
-                                    <HelixCoPilot 
-                                        phase={study?.stage || "Phase 01"} 
-                                        pico={pico || {}} 
-                                        visible={sidebarVisible}
-                                        onToggleVisibility={() => setSidebarVisible(false)}
-                                        className="rounded-[2.5rem] border-white/[0.05]"
-                                    />
-                                    
-                                    {!sidebarVisible && (
-                                        <div className="flex justify-end p-4">
-                                             <Button 
-                                                variant="ghost" 
-                                                onClick={() => setSidebarVisible(true)}
-                                                className="h-16 w-16 bg-primary/10 text-primary rounded-[2rem] hover:bg-primary/20 border border-primary/20 shadow-2xl"
-                                            >
-                                                <Sparkles className="h-6 w-6" />
-                                            </Button>
-                                        </div>
+                        {/* 1. Integrated Header Suite */}
+                        <div className="flex flex-col space-y-6">
+                            <div className="flex items-center justify-between">
+                                <StudyHeader 
+                                    stakeholderMode={stakeholderMode}
+                                    study={study}
+                                    config={config}
+                                    pico={pico}
+                                    protocols={protocols}
+                                    onImport={handleImport}
+                                />
+                                <div className="flex gap-3">
+                                    {studyGrade && (
+                                        <Badge variant="outline" className={cn(
+                                            "h-12 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] gap-3 border shadow-sm",
+                                            studyGrade === 'regulatory' ? "border-primary/20 bg-primary/5 text-primary" : "border-emerald-500/20 bg-emerald-500/5 text-emerald-500"
+                                        )}>
+                                            {studyGrade === 'regulatory' ? <ShieldCheck className="w-4 h-4" /> : <FlaskConical className="w-4 h-4" />}
+                                            {studyGrade === 'regulatory' ? 'Evidence Studio' : 'Discovery Lab'}
+                                        </Badge>
+                                    )}
+                                    {studyGrade === 'regulatory' && (
+                                        <Badge variant="outline" className={cn(
+                                            "h-12 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] gap-3 border shadow-sm",
+                                            feasibilityStatus === 'passed' ? "border-success/20 bg-success/5 text-success" : "border-amber-500/20 bg-amber-500/5 text-amber-500"
+                                        )}>
+                                            {feasibilityStatus === 'passed' ? <CheckCircle2 className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
+                                            Feasibility: {feasibilityStatus}
+                                        </Badge>
                                     )}
                                 </div>
                             </div>
-                        </ScrollArea>
+                            
+                            {/* Sub-Header Phase Stepper (More Subtle) */}
+                            <div className="flex items-center justify-between px-2">
+                                <div className="flex gap-2 items-center">
+                                    {STUDY_STAGES.filter(s => ['intake', 'feasibility', 'analytic_design', 'reporting'].includes(s.id)).map((st) => (
+                                        <button
+                                            key={st.id}
+                                            onClick={() => handleAdvance(st.id)}
+                                            className={cn(
+                                                "px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest transition-all border",
+                                                study?.stage === st.id 
+                                                    ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20 scale-105" 
+                                                    : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground shadow-sm"
+                                            )}
+                                        >
+                                            {st.title}
+                                        </button>
+                                    ))}
+                                </div>
+                                <div className="flex items-center gap-3 bg-card px-4 py-1.5 rounded-full border border-border shadow-sm">
+                                    <div className={cn("w-1.5 h-1.5 rounded-full animate-pulse", isAdvancing ? "bg-amber-400" : "bg-success")} />
+                                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                                        {isAdvancing ? 'SYNCING...' : 'CLOUD VERIFIED'}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* 2. Main Command Layout */}
+                        <div className="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6 min-h-0">
+                            {/* Left Column: PICO Command Center */}
+                            <div className="flex flex-col space-y-6 min-h-0">
+                                <div className="flex-1 grid grid-cols-2 gap-4">
+                                    <PicoCard
+                                        icon={Users}
+                                        title="Population"
+                                        color="blue-600"
+                                        description={pico?.population || "Cohort Extraction"}
+                                        onClick={() => setActiveWorkflowElement("population")}
+                                        status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.population ? 'in_progress' : 'not_started')}
+                                        className="h-full"
+                                    />
+                                    <PicoCard
+                                        icon={Pill}
+                                        title="Intervention"
+                                        color="rose-600"
+                                        description={pico?.intervention || "Primed Protocol"}
+                                        onClick={() => setActiveWorkflowElement("intervention")}
+                                        status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.intervention ? 'in_progress' : 'not_started')}
+                                        className="h-full"
+                                    />
+                                    <PicoCard
+                                        icon={GitCompare}
+                                        title="Comparator"
+                                        color="amber-600"
+                                        description={pico?.comparator || "Reference Arm"}
+                                        onClick={() => setActiveWorkflowElement("comparator")}
+                                        status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.comparator ? 'in_progress' : 'not_started')}
+                                        className="h-full"
+                                    />
+                                    <PicoCard
+                                        icon={Activity}
+                                        title="Outcome"
+                                        color="emerald-600"
+                                        description={pico?.outcome || "Synthesis Target"}
+                                        onClick={() => setActiveWorkflowElement("outcome")}
+                                        status={study?.gateChecks.intake?.completedChecks.includes('pico') ? 'cleared' : (pico?.outcome ? 'in_progress' : 'not_started')}
+                                        className="h-full"
+                                    />
+                                </div>
+
+                                {/* 3. Sticky Action Command HUD */}
+                                <div className="rounded-[2.5rem] bg-gradient-to-r from-primary/10 via-muted to-transparent border border-border p-6 flex items-center justify-between backdrop-blur-3xl shadow-xl dark:shadow-2xl overflow-hidden relative group">
+                                    <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
+                                    <div className="flex gap-6 items-center">
+                                        <div className="h-12 w-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20 shadow-inner">
+                                            <Sparkles className="h-6 w-6 text-primary" />
+                                        </div>
+                                        <div>
+                                            <h3 className="text-sm font-black tracking-tight text-foreground uppercase">Inference Engine Primed</h3>
+                                            <p className="text-[9px] text-primary/60 uppercase tracking-[0.2em] font-black mt-1">Ready for Target Trial Emulation</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-3">
+                                        <Button 
+                                            onClick={studyGrade === 'regulatory' && feasibilityStatus === 'pending' ? props.onRunFeasibility : onTranslate}
+                                            className="h-12 px-6 rounded-xl bg-primary text-primary-foreground font-black uppercase tracking-widest text-[10px] hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
+                                        >
+                                            <Sparkles className="h-4 w-4" />
+                                            {studyGrade === 'regulatory' && feasibilityStatus === 'pending' ? 'Execute Feasibility' : 'Emulate Trial'}
+                                        </Button>
+                                        <Button 
+                                            onClick={() => setShowCertificate(true)}
+                                            variant="outline"
+                                            className="h-12 px-6 rounded-xl border-border bg-card text-muted-foreground font-black uppercase tracking-widest text-[10px] hover:bg-muted hover:text-foreground transition-all disabled:opacity-30 shadow-sm"
+                                            disabled={study?.stage === 'intake'}
+                                        >
+                                            Certificate
+                                            <ArrowUpRight className="h-4 w-4 opacity-40 ml-2" />
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Right Column: Intelligent Sidekick */}
+                            <div className="h-full min-h-0 flex flex-col">
+                                <HelixCoPilot 
+                                    phase={study?.stage || "Phase 01"} 
+                                    pico={pico || {}} 
+                                    visible={sidebarVisible}
+                                    onToggleVisibility={() => setSidebarVisible(!sidebarVisible)}
+                                    className="flex-1 rounded-[3rem] border-border bg-card backdrop-blur-3xl shadow-xl dark:shadow-2xl"
+                                />
+                            </div>
+                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>

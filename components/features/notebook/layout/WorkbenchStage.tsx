@@ -140,8 +140,8 @@ export function WorkbenchStage({
                         </p>
                         
                         <div className="flex flex-wrap gap-2 mb-8">
-                          {f.entities?.slice(0, 3).map(entity => (
-                            <span key={entity} className="text-[9px] font-black uppercase px-3 py-1 rounded-xl bg-muted border border-border/50 text-muted-foreground/60 transition-colors group-hover:bg-primary/5 group-hover:text-primary">
+                          {f.entities?.slice(0, 3).map((entity, entityIdx) => (
+                            <span key={`${entity}-${entityIdx}`} className="text-[9px] font-black uppercase px-3 py-1 rounded-xl bg-muted border border-border/50 text-muted-foreground/60 transition-colors group-hover:bg-primary/5 group-hover:text-primary">
                               {entity}
                             </span>
                           ))}

@@ -165,8 +165,8 @@ export function ReviewTab({
                       </p>
 
                       <div className="flex flex-wrap gap-1.5 mb-4">
-                        {f.entities?.slice(0, 4).map(entity => (
-                          <span key={entity} className="text-[9px] font-black uppercase px-2.5 py-1 rounded-lg bg-muted border border-border/50 text-muted-foreground/60">
+                        {f.entities?.slice(0, 4).map((entity, entityIdx) => (
+                          <span key={`${entity}-${entityIdx}`} className="text-[9px] font-black uppercase px-2.5 py-1 rounded-lg bg-muted border border-border/50 text-muted-foreground/60">
                             {entity}
                           </span>
                         ))}

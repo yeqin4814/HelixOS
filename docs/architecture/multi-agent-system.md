@@ -64,7 +64,7 @@ graph TD
 | **KPI Agent** | BI/Metrics | *Supervisor* | Computing governance metrics and ROI signals. |
 | **Search Agent** | Discovery | *Supervisor* | Indexing assets and cross-catalog federation. |
 | **Insights Agent**| Analytics | *Supervisor* | Scenario simulation and visualization stencils. |
-| **Evidence Agent**| Research | *Supervisor* | RWE studies (TTE) and regulatory synthesis. |
+| **Evidence Agent**| Research | *Supervisor* | Tiered RWE study lifecycle, from agentic hypothesis to regulatory evidence studio. |
 | **Marketplace Agent**| Procurement| *Supervisor* | Automated data brokerage and negotiation. |
 | **Registry Agent**| AI Management| *Supervisor* | Model lifecycle and benchmark orchestration. |
 | **Semantic Agent**| Infrastructure| *Lead Agent* | Cognitive substrate and EASL orchestration. |
@@ -141,11 +141,11 @@ graph TD
 
 | Sub-Agent | Role | Key Capabilities |
 |-----------|------|------------------|
-| **The Researcher** | **Scout Missions** | • **Evidence Discovery**: Autonomous search across PubMed/Cochrane.<br>• **Gap Identification**: Identifies clusters and contradictions in knowledge base. |
-| **The Designer** | **Study Design** | • **TTE Framework**: Designs Target Trial Emulation protocols.<br>• **Estimands**: Defines causal estimands aligned with ICH E9(R1). |
-| **The Analyst** | **Statistical Execution**| • **Causal Inference**: Executes PSM, IPTW, and MSM workflows.<br>• **OMOP Ingestion**: Maps raw source data to Gold Lakehouse schemas. |
-| **The Supervisor** | **Verification** | • **Guardrails**: Enforces Part 11 compliance and reproducibility.<br>• **Rigor Score**: Calculates scientific rigor of proposed designs. |
-| **The Scribe** | **Synthesis** | • **CSR Generation**: Auto-drafts ICH-E3 compliant study reports.<br>• **Synthesis Hub**: Aggregates multi-source evidence into supported narratives. |
+| **The Researcher** | **Exploration** | • **Scout Missions**: Autonomous search and synthesis in the **Discovery Lab**.<br>• **Hypothesis Lab**: Real-time conversational refinement of research intent. |
+| **The Designer** | **Path Orchestration**| • **Action-Hub Routing**: Guides users between Exploratory and Regulatory tracks.<br>• **PICO Definition**: Collaborative capture of study intent and grade selection. |
+| **The Analyst** | **Evidence Studio** | • **Regulatory Execution**: High-rigor statistical workflows (PSM, IPTW) in the locked studio.<br>• **OMOP Conformance**: Ensures evidence is derived from validated OHDSI standards. |
+| **The Supervisor** | **Governance Gate** | • **Feasibility Gate**: Executes patient-count checks against proxy data.<br>• **Protocol Lock**: Cryptographically locks design before unblinding production RWD. |
+| **The Scribe** | **Synthesis** | • **Decision Support**: Generates Research Memos (Exploratory) and CSR drafts (Regulatory).<br>• **Synthesis Hub**: Unifies multi-source evidence into eCTD-aligned narratives. |
 
 ### H. Agentic DQM Agents (Advanced Governance)
 *Orchestrates semantic quality, fit-for-purpose assessment, and human-AI negotiation.*

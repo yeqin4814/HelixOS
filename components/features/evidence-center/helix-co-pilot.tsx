@@ -88,48 +88,48 @@ export function HelixCoPilot({
 
     return (
         <div className={cn(
-            "flex flex-col rounded-3xl border border-border bg-card/95 backdrop-blur-xl shadow-2xl transition-all duration-500 overflow-hidden",
-            isMinimized ? "h-[64px]" : "h-full min-h-[600px]",
+            "flex flex-col rounded-[2.5rem] border border-border bg-background/80 dark:bg-card/60 backdrop-blur-3xl shadow-2xl transition-all duration-500 overflow-hidden",
+            isMinimized ? "h-[80px]" : "h-full min-h-[600px]",
             className
         )}>
             {/* Unified Header */}
             <div className={cn(
-                "p-4 border-b border-border bg-gradient-to-r flex items-center justify-between",
-                activeMode.color === "indigo" ? "from-indigo-500/10" : 
-                activeMode.color === "emerald" ? "from-emerald-500/10" : 
-                activeMode.color === "amber" ? "from-amber-500/10" : "from-slate-500/10"
+                "p-5 border-b border-border bg-gradient-to-r flex items-center justify-between",
+                activeMode.color === "indigo" ? "from-primary/10 to-transparent" : 
+                activeMode.color === "emerald" ? "from-emerald-500/10 to-transparent" : 
+                activeMode.color === "amber" ? "from-amber-500/10 to-transparent" : "from-slate-500/5 to-transparent"
             )}>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                     <div className={cn(
-                        "h-8 w-8 rounded-lg flex items-center justify-center border shadow-inner",
-                        activeMode.color === "indigo" ? "bg-indigo-500/20 border-indigo-500/30" : 
-                        activeMode.color === "emerald" ? "bg-success/20 border-success/30" : 
-                        activeMode.color === "amber" ? "bg-warning/20 border-warning/30" : "bg-slate-500/20 border-slate-500/30"
+                        "h-10 w-10 rounded-xl flex items-center justify-center border shadow-xl transition-all duration-500",
+                        activeMode.color === "indigo" ? "bg-primary/20 border-primary/30" : 
+                        activeMode.color === "emerald" ? "bg-emerald-500/20 border-emerald-500/30" : 
+                        activeMode.color === "amber" ? "bg-amber-500/20 border-amber-500/30" : "bg-muted border-border"
                     )}>
                         {activeMode.icon}
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-black text-foreground uppercase tracking-widest leading-none">{activeMode.name}</h3>
-                            <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-full bg-background/50 border border-border shadow-sm">
-                                <div className={cn("h-1.5 w-1.5 rounded-full animate-pulse", 
-                                    activeMode.color === "indigo" ? "bg-indigo-500" : 
-                                    activeMode.color === "emerald" ? "bg-success" : 
-                                    activeMode.color === "amber" ? "bg-warning" : "bg-slate-500"
+                            <h3 className="text-xs font-black text-foreground uppercase tracking-widest leading-none">{activeMode.name}</h3>
+                            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-muted border border-border">
+                                <div className={cn("w-1 h-1 rounded-full animate-pulse", 
+                                    activeMode.color === "indigo" ? "bg-primary" : 
+                                    activeMode.color === "emerald" ? "bg-emerald-500" : 
+                                    activeMode.color === "amber" ? "bg-amber-500" : "bg-muted-foreground/40"
                                 )} />
-                                <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-tighter">Live</span>
+                                <span className="text-[7px] font-black text-muted-foreground uppercase tracking-widest">Active</span>
                             </div>
                         </div>
-                        <p className="text-[10px] text-muted-foreground font-medium mt-0.5">{activeMode.tagline}</p>
+                        <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest mt-1.5">{activeMode.tagline}</p>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-2">
                     <Button 
                         variant="ghost" 
                         size="icon" 
                         onClick={() => setIsMinimized(!isMinimized)}
-                        className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg"
+                        className="h-8 w-8 text-muted-foreground/60 hover:text-foreground hover:bg-muted rounded-xl transition-all"
                     >
                         {isMinimized ? <Maximize2 className="h-4 w-4" /> : <Minimize2 className="h-4 w-4" />}
                     </Button>
@@ -137,7 +137,7 @@ export function HelixCoPilot({
                         variant="ghost" 
                         size="icon" 
                         onClick={onToggleVisibility}
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg"
+                        className="h-8 w-8 text-muted-foreground/60 hover:text-rose-500 hover:bg-rose-500/10 rounded-xl transition-all"
                     >
                         <X className="h-4 w-4" />
                     </Button>
@@ -152,7 +152,7 @@ export function HelixCoPilot({
                         initial={{ opacity: 0, scale: 0.98, y: 10 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.98, y: 10 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
                         className="flex-1 overflow-hidden"
                     >
                         {activeMode.component}
@@ -162,23 +162,23 @@ export function HelixCoPilot({
 
             {/* Global Agent Pulse Footer */}
             {!isMinimized && (
-                <div className="p-4 bg-muted/30 border-t border-border">
-                    <div className="flex items-center justify-between">
+                <div className="p-4 bg-muted/20 border-t border-border">
+                    <div className="flex items-center justify-between px-2">
                         <div className="flex items-center gap-3">
-                            <Zap className="h-3 w-3 text-indigo-500" />
-                            <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
-                                Global OS Context Engaged
+                            <Zap className="h-3 w-3 text-primary animate-pulse" />
+                            <span className="text-[8px] font-black text-muted-foreground/40 uppercase tracking-[0.2em]">
+                                Agentic Context Synced
                             </span>
                         </div>
-                        <div className="flex items-center gap-2">
-                             <div className="h-1 w-12 bg-muted rounded-full overflow-hidden">
+                        <div className="flex items-center gap-3">
+                             <div className="h-1 w-16 bg-muted border border-border/10 rounded-full overflow-hidden">
                                 <motion.div 
-                                    animate={{ x: [-48, 48] }}
-                                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                                    className="h-full w-full bg-indigo-500/40"
+                                    animate={{ x: [-64, 64] }}
+                                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                                    className="h-full w-full bg-primary/40"
                                 />
                              </div>
-                             <span className="text-[8px] font-bold text-muted-foreground/60">98% SYNC</span>
+                             <span className="text-[8px] font-black text-primary/40 tracking-widest">98.4%</span>
                         </div>
                     </div>
                 </div>
@@ -226,7 +226,7 @@ function ModelArchitectContent({ pico }: { pico: any }) {
                 </div>
 
                 <div className="pt-4">
-                    <Button className="w-full bg-warning hover:bg-amber-600 text-slate-950 font-black text-[10px] uppercase tracking-widest h-10 rounded-xl gap-2 shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all active:scale-95">
+                    <Button className="w-full bg-warning hover:bg-warning/90 text-white dark:text-slate-950 font-black text-[10px] uppercase tracking-widest h-10 rounded-xl gap-2 shadow-lg dark:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all active:scale-95 border-none">
                         <ArrowUpRight className="h-3.5 w-3.5" />
                         Generate Execution Script
                     </Button>

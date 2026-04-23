@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 import { CheckCircle2, BarChart3, Code2, Sparkles } from "lucide-react"
 import { Button } from "@/components/atomic/button"
-import { DoubleProgrammingDiff } from "@/components/features/evidence-center"
+import { DoubleProgrammingDiff } from "../double-programming-diff"
 
 type AnalyticsData = Omit<React.ComponentProps<typeof DoubleProgrammingDiff>, 'onReconcile'>
 

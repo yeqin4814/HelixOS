@@ -241,10 +241,17 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
 - **Automated Data Quality Management** (Sub-page):
   - Validation & Standardization Engine.
   - **"Fit Library"**: A use-case driven repository of datasets ranked by their fitness for specific business intents. Features a two-column interactive layout for searching use cases and viewing dynamically ranked data trust scores.
-- **Evidence Synthesis Hub (Research Notebook)** (Sub-page):
-  - **Agentic Discovery**: Autonomous retrieval of clinical evidence from PubMed, ClinicalTrials.gov, and internal repositories using the `DiscoveryDirector`.
+- **Evidence Center (The Research Operating System)** (Sub-page):
+  - **Action-Hub / Portfolio View**: Default landing page surfacing all research Explorations and Regulatory Studies.
+  - **Agentic Discovery Flow**: Unified entry point for study design using the Evidence Designer agent.
+  - **Bifurcated Tracks**:
+    - **Discovery Lab (Exploratory)**: Agile, non-regulatory sandbox for hypothesis testing.
+    - **Evidence Studio (Regulatory)**: Rigorous workbench with mandatory Protocol Locking.
+  - **Dual-Vault Intelligence (The Foundry)**:
+    - **Personal Vault**: Curated knowledge space for user uploads, notes, and collected findings. Strictly protected from AI write-access.
+    - **Agent Vault (Foundry)**: Autonomous staging area for the "Scout" missions. Agents read the Personal Vault for context but only write to the Foundry.
+    - **Promotion Workflow**: Users must explicitly "Collect" findings from the Foundry to move them into the Personal Vault.
   - **Evidence Mapping**: Hierarchical organization of notes, search results, and protocol snippets by scientific pillar (PICO, endpoints, etc.).
-  - **Human-in-the-Loop Synthesis**: Reviewer-mode for verifying agent-suggested evidence before incorporation into study protocols.
 
 #### Quality Agent & Sub-Agents
 The Quality Agent orchestrates 5 specialized sub-agents for automated, intelligent data quality assurance.

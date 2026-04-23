@@ -48,22 +48,22 @@ export function StudyHeader({
             <div className="flex items-center gap-3">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="outline" size="sm" className="h-10 rounded-2xl bg-[#00F2FF]/5 border-[#00F2FF]/20 text-[#00F2FF]/60 hover:bg-[#00F2FF]/10 hover:text-[#00F2FF] font-black uppercase tracking-widest gap-3 transition-all">
+                        <Button variant="outline" size="sm" className="h-10 rounded-2xl bg-primary/5 border-primary/20 text-primary hover:bg-primary/10 font-black uppercase tracking-widest gap-3 transition-all">
                             <Import className="h-4 w-4" />
                             Import Protocol
                         </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-64 bg-[#0A0B10]/95 backdrop-blur-3xl border-white/[0.05] shadow-2xl rounded-2xl p-2" align="end">
+                    <DropdownMenuContent className="w-64 bg-card/95 backdrop-blur-3xl border-border shadow-2xl rounded-2xl p-2" align="end">
                         <DropdownMenuLabel className="text-[10px] uppercase font-black tracking-widest opacity-40 px-3 py-2">Source Selection</DropdownMenuLabel>
-                        <DropdownMenuSeparator className="bg-white/[0.05] mx-1" />
+                        <DropdownMenuSeparator className="bg-border mx-1" />
                         {protocols.length === 0 ? (
                             <DropdownMenuItem disabled className="text-xs text-muted-foreground italic px-3 py-2 uppercase tracking-wide">
                                 No protocols found
                             </DropdownMenuItem>
                         ) : (
                             protocols.map(p => (
-                                <DropdownMenuItem key={p.id} onClick={() => onImport(p)} className="flex flex-col items-start gap-1 py-3 px-3 rounded-xl hover:bg-white/5 cursor-pointer">
-                                    <span className="font-black text-[11px] uppercase tracking-tight text-white group-hover:text-[#00F2FF]">{p.title}</span>
+                                <DropdownMenuItem key={p.id} onClick={() => onImport(p)} className="flex flex-col items-start gap-1 py-3 px-3 rounded-xl hover:bg-muted cursor-pointer">
+                                    <span className="font-black text-[11px] uppercase tracking-tight text-foreground group-hover:text-primary">{p.title}</span>
                                     <div className="flex items-center gap-2 opacity-40">
                                         <span className="text-[8px] font-mono uppercase tracking-[0.2em]">{p.status}</span>
                                         <span className="text-[8px]">•</span>
@@ -76,11 +76,11 @@ export function StudyHeader({
                 </DropdownMenu>
 
                 <div className="flex items-center gap-4">
-                    <div className="px-4 py-1.5 rounded-2xl text-[9px] font-black uppercase tracking-[0.2em] bg-white/[0.02] text-white/40 border border-white/[0.05] shadow-sm italic">
+                    <div className="px-4 py-1.5 rounded-2xl text-[9px] font-black uppercase tracking-[0.2em] bg-muted/20 text-muted-foreground border border-border shadow-sm italic">
                         ID: {study?.id || "EVD-001-A"}
                     </div>
                     {(pico?.source || study?.origin) && (
-                        <div className="px-4 py-1.5 rounded-2xl text-[9px] font-black uppercase tracking-[0.2em] bg-[#00F2FF]/5 text-[#00F2FF]/40 border border-[#00F2FF]/10 shadow-sm italic">
+                        <div className="px-4 py-1.5 rounded-2xl text-[9px] font-black uppercase tracking-[0.2em] bg-primary/5 text-primary/60 border border-primary/10 shadow-sm italic">
                             Origin: {study?.origin === 'protocol_engine' ? 'Engine' : (pico.source || 'Manual')}
                         </div>
                     )}

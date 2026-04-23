@@ -60,5 +60,20 @@ export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = 
         primaryAgents: ['Scribe', 'Analyst'],
         complianceLevel: 'Clinical',
         color: 'violet-600'
+    },
+    guideline: {
+        type: 'guideline',
+        label: 'Guideline',
+        objectiveTitle: 'Standard of Care Evolution',
+        objectiveSubtitle: 'Evidence generation for medical guidelines and consensus statements.',
+        primaryGoal: 'Clinical Consensus & Practice Standardization',
+        capabilityHighlights: [
+            'Systematic Review & Meta-Synthesis',
+            'Evidence Quality Grading (GRADE)',
+            'Standard of Care Gap Analysis'
+        ],
+        primaryAgents: ['Designer', 'Analyst'],
+        complianceLevel: 'Standard',
+        color: 'amber-600'
     }
 };

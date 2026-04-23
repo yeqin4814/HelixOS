@@ -19,11 +19,19 @@ export function BackgroundWarmer() {
             return;
         }
 
-        // 1. Immediate Warm-up on session start (initialization)
+        // 1. Immediate Warm-up on session start (initialization) - deferred to idle
         if (!isWarmedRef.current) {
-            console.log("[Helix-OS] Booting LLM Residency Heartbeat...");
-            llmWarmerService.warmAll();
-            isWarmedRef.current = true;
+            const warm = () => {
+                console.log("[Helix-OS] Booting LLM Residency Heartbeat...");
+                llmWarmerService.warmAll();
+                isWarmedRef.current = true;
+            };
+
+            if ('requestIdleCallback' in window) {
+                (window as any).requestIdleCallback(warm);
+            } else {
+                setTimeout(warm, 1000); // Fallback
+            }
         }
 
         // 2. Periodic residency refresh every 10 minutes
