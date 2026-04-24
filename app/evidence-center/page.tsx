@@ -12,6 +12,7 @@ import { StakeholderPortal } from "@/components/features/evidence-center/stakeho
 import { CausalInferenceEngine } from "@/components/features/evidence-center/causal-inference-engine"
 import { ReportingHub } from "@/components/features/evidence-center/reporting-hub"
 import { GovernanceCenter } from "@/components/features/evidence-center/governance-center"
+import { GapHub } from "@/components/features/evidence-center/gap-hub"
 
 // Refactored Components
 import { EvidenceSidebar, TabId } from "@/components/features/evidence-center/evidence-sidebar"
@@ -43,7 +44,8 @@ export default function EvidenceCenterPage() {
     const searchParams = useSearchParams()
     const launchMode = searchParams.get('launch') === 'true'
     const [isIEPSynthesisOpen, setIsIEPSynthesisOpen] = useState(false)
-    const [activeTab, setActiveTab] = useState<TabId>("canvas")
+    const initialTab = (searchParams.get('tab') as TabId) || "canvas"
+    const [activeTab, setActiveTab] = useState<TabId>(initialTab)
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
 
     // ─── Workbench State ───────────────────────────────────────────────
@@ -140,13 +142,19 @@ export default function EvidenceCenterPage() {
         router.push('/evidence-center?launch=true')
     }
 
+    useEffect(() => {
+        const tab = searchParams.get('tab') as TabId
+        if (tab && tab !== activeTab) {
+            setActiveTab(tab)
+        }
+    }, [searchParams])
+
     const handleNavigate = (tab: string) => {
         // Quick-access cards navigate to real routes
         const routeMap: Record<string, string> = {
             studies: '/evidence-center/studies',
             cohorts: '/evidence-center/cohorts',
             variables: '/evidence-center/variables',
-            notebook: '/evidence-center/notebook',
         }
         const route = routeMap[tab]
         if (route) {
@@ -236,6 +244,7 @@ export default function EvidenceCenterPage() {
                 setActiveTab={setActiveTab}
                 stakeholderConfig={config}
                 onSwitchFocus={() => setIsFocusModalOpen(true)}
+                onBackToPortfolio={() => router.push('/evidence-center')}
             />
 
             <div className="flex-1 flex flex-col h-full bg-muted/30">
@@ -320,6 +329,15 @@ export default function EvidenceCenterPage() {
                                     />
                                 </motion.div>
                             )}
+                            
+                            {activeTab === "gaps" && (
+                                <motion.div key="gaps" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
+                                    <GapHub 
+                                        stakeholderMode={stakeholderMode}
+                                        config={config}
+                                    />
+                                </motion.div>
+                            )}
 
                             {activeTab === "governance" && (
                                 <motion.div key="governance" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
@@ -348,6 +366,7 @@ export default function EvidenceCenterPage() {
                                     </div>
                                 </motion.div>
                             )}
+
                         </AnimatePresence>
                     </div>
                 </main>

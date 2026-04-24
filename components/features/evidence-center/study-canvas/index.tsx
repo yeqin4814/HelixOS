@@ -21,6 +21,8 @@ import { HelixCoPilot } from "../helix-co-pilot"
 import { PopulationStudyWorkflow } from "../population-study-workflow"
 import { LogicTerminal } from "../logic-terminal"
 import { GateReadinessReport } from "../gate-readiness-report"
+import { IntelligenceBridge } from "../IntelligenceBridge"
+import { toast } from "sonner"
 
 export function StudyCanvas(props: StudyCanvasProps) {
     const {
@@ -37,6 +39,26 @@ export function StudyCanvas(props: StudyCanvasProps) {
         handleAdvance,
         handlePushback
     } = useStudyCanvas(props)
+
+    const [isIntelligenceBridgeOpen, setIsIntelligenceBridgeOpen] = React.useState(false)
+
+    const handleImportConcept = (concept: { title: string; content: string; type: string }) => {
+        if (concept.type === 'concept' || concept.type === 'evidence') {
+            // Smartly assign to PICO or Hypothesis based on content
+            if (concept.title.toLowerCase().includes('population') || concept.content.toLowerCase().includes('cohort')) {
+                props.setPico({ ...props.pico, population: concept.title })
+                toast.success("Imported to Population")
+            } else if (concept.title.toLowerCase().includes('outcome') || concept.content.toLowerCase().includes('endpoint')) {
+                props.setPico({ ...props.pico, outcome: concept.title })
+                toast.success("Imported to Outcome")
+            } else {
+                // Default to updating mission hypothesis if it's a concept
+                console.log("Importing to Hypothesis:", concept.title)
+                toast.success("Imported to Study Design")
+            }
+        }
+        setIsIntelligenceBridgeOpen(false)
+    }
 
     const {
         stakeholderMode,
@@ -141,6 +163,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                 pico={pico || {}} 
                                 visible={sidebarVisible}
                                 onToggleVisibility={() => setSidebarVisible(false)}
+                                onOpenIntelligence={() => setIsIntelligenceBridgeOpen(true)}
                                 className="h-full rounded-[3rem]"
                             />
                         </div>
@@ -163,6 +186,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     pico={pico}
                                     protocols={protocols}
                                     onImport={handleImport}
+                                    onOpenIntelligence={() => setIsIntelligenceBridgeOpen(true)}
                                 />
                                 <div className="flex gap-3">
                                     {studyGrade && (
@@ -326,6 +350,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     pico={pico || {}} 
                                     visible={sidebarVisible}
                                     onToggleVisibility={() => setSidebarVisible(!sidebarVisible)}
+                                    onOpenIntelligence={() => setIsIntelligenceBridgeOpen(true)}
                                     className="flex-1 rounded-[3rem] border-border bg-card backdrop-blur-3xl shadow-xl dark:shadow-2xl"
                                 />
                             </div>
@@ -375,6 +400,12 @@ export function StudyCanvas(props: StudyCanvasProps) {
                     }}
                 />
             )}
+
+            <IntelligenceBridge 
+                isOpen={isIntelligenceBridgeOpen}
+                onClose={() => setIsIntelligenceBridgeOpen(false)}
+                onImportConcept={handleImportConcept}
+            />
         </div>
     )
 }

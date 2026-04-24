@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/atomic/page-header"
-import { LayoutDashboard, Import } from "lucide-react"
+import { LayoutDashboard, Import, BrainCircuit } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 import {
     DropdownMenu,
@@ -18,6 +18,7 @@ interface StudyHeaderProps {
     pico?: any
     protocols: any[]
     onImport: (protocol: any) => void
+    onOpenIntelligence?: () => void
 }
 
 export function StudyHeader({ 
@@ -26,7 +27,8 @@ export function StudyHeader({
     config, 
     pico, 
     protocols, 
-    onImport 
+    onImport,
+    onOpenIntelligence
 }: StudyHeaderProps) {
     const description = stakeholderMode === 'regulator'
         ? "Interactive environment for specifying target-trial emulation parameters and PICO definitions aligned with ICH-E9 standards."
@@ -74,6 +76,16 @@ export function StudyHeader({
                         )}
                     </DropdownMenuContent>
                 </DropdownMenu>
+
+                <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={onOpenIntelligence}
+                    className="h-10 rounded-2xl bg-indigo-500/5 border-indigo-500/20 text-indigo-600 hover:bg-indigo-500/10 font-black uppercase tracking-widest gap-3 transition-all"
+                >
+                    <BrainCircuit className="h-4 w-4" />
+                    Research Intelligence
+                </Button>
 
                 <div className="flex items-center gap-4">
                     <div className="px-4 py-1.5 rounded-2xl text-[9px] font-black uppercase tracking-[0.2em] bg-muted/20 text-muted-foreground border border-border shadow-sm italic">

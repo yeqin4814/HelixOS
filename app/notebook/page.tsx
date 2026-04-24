@@ -1,143 +1,205 @@
 "use client"
 
-import { useResearchData } from "@/lib/hooks/use-research-data"
-import { useResearchGraphActions } from "@/lib/hooks/use-research-graph-actions"
-import { useWorkbenchState } from "@/lib/hooks/use-workbench-state"
-import { ResearchGraphProvider } from "@/context/research-graph-context"
-import { ObsidianShell } from "@/components/features/notebook/ObsidianShell"
-import { ModalsContainer } from "@/components/features/notebook/layout/ModalsContainer"
-import { SynthesisErrorBoundary } from "@/components/features/notebook/layout/SynthesisErrorBoundary"
-import { compoundEvidenceToWiki } from "@/lib/actions/research/wiki-actions"
-import { omegaIdeate } from "@/lib/actions/notebook-intelligence"
-import { toast } from "sonner"
+import { useState, useEffect, useMemo, useCallback } from 'react';
+import { ResearchWorkspace } from '@/components/features/research-notebook/layout/ResearchWorkspace';
+import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
+import { ResearchNotebook } from '@/types/research';
+import { NewNotebookDialog } from '@/components/features/research-notebook/NewNotebookDialog';
+import { useFeedback } from '@/lib/hooks/use-feedback';
+import { InlineStatus } from '@/components/atomic/inline-status';
+import { ResearchLayoutProvider, useResearchLayout } from '@/components/features/research-notebook/context/ResearchLayoutContext';
+
+// Import tabs
+import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
+import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
+import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
 
 function ResearchNotebookContent() {
-  const research = useResearchData()
-  const graph = useResearchGraphActions()
-  const workbench = useWorkbenchState()
+  const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
+  const [notebooks, setNotebooks] = useState<ResearchNotebook[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isNewNotebookDialogOpen, setIsNewNotebookDialogOpen] = useState(false);
+  
+  const { state, isHydrated, setActiveTab } = useResearchLayout();
+  const feedback = useFeedback();
 
-  // Intelligence Wrappers (Wiring the OmegaWiki Middleware)
-  const onSynthesize = async (prompt: string) => {
-    if (!research.activeNotebookId || !research.activeNotebook) return
-    workbench.setIsThinking(true)
+  const fetchNotebooks = useCallback(async () => {
+    setIsLoading(true);
     try {
-      const res = await compoundEvidenceToWiki(
-        research.activeNotebookId,
-        research.activeNotebook.findings || [],
-        research.activeNotebook.wikiSections || [],
-        prompt
-      )
-
-      if (res.success) {
-        toast.success("Wiki Synthesis Complete")
-        await research.loadNotebooks()
-      } else {
-        toast.error(res.error || "Synthesis failed")
+      const result = await listNativeNotebooks();
+      if (result.success && result.data) {
+        setNotebooks(result.data);
+        if (result.data.length > 0 && !activeNotebookId) {
+          setActiveNotebookId(result.data[0].id);
+        }
       }
     } catch (error) {
-      toast.error("Librarian synthesis failed")
+      console.error('Failed to fetch notebooks:', error);
     } finally {
-      workbench.setIsThinking(false)
+      setIsLoading(false);
     }
-  }
+  }, [activeNotebookId]);
 
-  const onIdeate = async () => {
-    if (!research.activeNotebookId || !research.activeNotebook) return
-    workbench.setIsThinking(true)
+  useEffect(() => {
+    fetchNotebooks();
+  }, [fetchNotebooks]);
+
+  const [workbenchView, setWorkbenchView] = useState<'grid' | 'graph'>('grid');
+  
+  const handleCreateNotebook = async (name: string, description?: string) => {
+    console.log('[RESEARCH_PAGE] Creating notebook:', { name, description });
     try {
-      const summaries = research.activeNotebook.wikiSections?.map(s => s.title) || []
-      const brief = await omegaIdeate(summaries)
-      
-      const { createNativeNote } = await import("@/lib/actions/research/native-notebook-actions")
-      await createNativeNote(research.activeNotebookId, {
-        title: "Strategic Brief: " + new Date().toLocaleDateString(),
-        content: brief,
-        sourceType: "manual"
-      })
-      
-      toast.success("Strategic Ideation Ingested")
-      await research.loadNotebooks()
+      const result = await createNativeNotebook(name, description);
+      if (result.success && result.data) {
+        feedback.setSuccess('Notebook initialized');
+        setIsNewNotebookDialogOpen(false);
+        await fetchNotebooks();
+        setActiveNotebookId(result.data.id);
+      } else {
+        feedback.setError(result.error || 'Failed to create notebook');
+      }
     } catch (error) {
-      toast.error("Ideation failed")
-    } finally {
-      workbench.setIsThinking(false)
+      console.error('Failed to create notebook:', error);
+      feedback.setError('An unexpected error occurred');
     }
+  };
+
+  const activeTab = state.activeTab;
+
+  const activeNotebook = useMemo(() => {
+    return notebooks.find(n => n.id === activeNotebookId);
+  }, [notebooks, activeNotebookId]);
+
+  const [isThinking, setIsThinking] = useState(false);
+
+  const handleSynthesize = async () => {
+    if (!activeNotebookId) return;
+    setIsThinking(true);
+    try {
+      const { generateSynthesis } = await import('@/lib/actions/research/synthesis-agent-actions');
+      const result = await generateSynthesis(activeNotebookId);
+      if (result.success) {
+        feedback.setSuccess('Synthesis complete');
+        await fetchNotebooks();
+      } else {
+        feedback.setError(result.error || 'Synthesis failed');
+      }
+    } catch (error) {
+      console.error('Synthesis error:', error);
+      feedback.setError('Synthesis failed');
+    } finally {
+      setIsThinking(false);
+    }
+  };
+
+  const handleUpdateWikiSection = async (notebookId: string, section: any) => {
+    try {
+      const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
+      if (section.id) {
+        await WikiRepository.updateSection(notebookId, section.id, section);
+      } else {
+        await WikiRepository.createSection(notebookId, section);
+      }
+      await fetchNotebooks();
+      feedback.setSuccess('Wiki updated');
+    } catch (error) {
+      console.error('Failed to update wiki:', error);
+      feedback.setError('Failed to update wiki');
+    }
+  };
+
+  const handleDeleteWikiSection = async (sectionId: string) => {
+    try {
+      const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
+      await WikiRepository.deleteSection(sectionId);
+      await fetchNotebooks();
+      feedback.setSuccess('Section removed');
+    } catch (error) {
+      console.error('Failed to delete section:', error);
+      feedback.setError('Failed to delete section');
+    }
+  };
+
+  const handleSendMessage = async (content: string) => {
+    // Chat logic would go here, for now we just log
+    console.log('[RESEARCH_CHAT] Sending message:', content);
+  };
+
+  const tabContent = useMemo(() => {
+    if (!isHydrated || isLoading) {
+      return null;
+    }
+
+    const nbId = activeNotebookId || undefined;
+
+    switch (activeTab) {
+      case 'discover':
+        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
+      case 'review':
+        return (
+          <ReviewTab
+            activeNotebook={activeNotebook}
+            notebooks={notebooks}
+            selectFinding={() => {}} // Stub for now
+            workbenchView={workbenchView}
+            setWorkbenchView={setWorkbenchView}
+            onNavigateToSynthesize={() => setActiveTab('synthesize')}
+            onNavigateToDiscover={() => setActiveTab('discover')}
+          />
+        );
+      case 'synthesize':
+        return (
+          <SynthesizeTab
+            activeNotebook={activeNotebook}
+            activeNotebookId={activeNotebookId}
+            synthesisResults={[]}
+            messages={[]}
+            handleSendMessage={handleSendMessage}
+            handleSynthesize={handleSynthesize}
+            handleWikiAgentAction={() => {}}
+            handleDeleteWikiSection={handleDeleteWikiSection}
+            handleUpdateWikiSection={handleUpdateWikiSection}
+            onNavigateToDiscover={() => setActiveTab('discover')}
+            isThinking={isThinking}
+          />
+        );
+      default:
+        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
+    }
+  }, [activeTab, activeNotebookId, isHydrated, isLoading, activeNotebook, notebooks, workbenchView, isThinking, setActiveTab]);
+
+  if (!isHydrated) {
+    return null;
   }
 
   return (
-    <>
-      <ObsidianShell
-        notebooks={research.notebooks}
-        activeNotebook={research.activeNotebook}
-        activeNotebookId={research.activeNotebookId}
-        onSelectNotebook={research.setActiveNotebookId}
-        onNewNotebook={() => workbench.setIsNewNotebookDialogOpen(true)}
-        onSearch={async (query: string) => {
-          await research.handleSearch(query, (loading) => {
-            workbench.setIsThinking(loading)
-          })
+    <div className="w-full h-full bg-background flex flex-col overflow-hidden relative">
+      <InlineStatus feedback={feedback.feedback} />
+      <ResearchWorkspace
+        activeNotebookId={activeNotebookId || undefined}
+        notebooks={notebooks}
+        onNotebookSelect={(id) => setActiveNotebookId(id)}
+        onNewNotebook={() => {
+          console.log('[RESEARCH_PAGE] Plus button clicked');
+          setIsNewNotebookDialogOpen(true);
         }}
-        onSynthesize={onSynthesize}
-        onIdeate={onIdeate}
-        onAddNote={async (content) => {
-           if (!research.activeNotebookId) return
-           const lines = content.split('\n')
-           const title = lines[0].replace(/^#\s+/, '') || 'New Note'
-           const { createNativeNote } = await import("@/lib/actions/research/native-notebook-actions")
-           await createNativeNote(research.activeNotebookId, { title, content, sourceType: "manual" })
-           await research.loadNotebooks()
-        }}
-         onUpdateSection={async (section) => {
-            if (!research.activeNotebookId) return
-            await research.updateWikiSection(research.activeNotebookId, section)
-         }}
-          onDeleteSection={async (id) => {
-             if (!research.activeNotebookId) return
-             if (Array.isArray(id)) {
-               for (const sectionId of id) {
-                 await research.deleteWikiSection(research.activeNotebookId, sectionId)
-               }
-             } else {
-               await research.deleteWikiSection(research.activeNotebookId, id)
-             }
-          }}
-         onRemoveSource={async (id, type) => {
-            if (!research.activeNotebookId) return
-            if (type === 'finding') await research.removeFinding(research.activeNotebookId, id)
-            else await research.removeNote(research.activeNotebookId, id)
-         }}
-         isThinking={workbench.isThinking}
-         isSearching={research.isLoading}
-         searchResults={research.results}
-         graphData={{ nodes: [], links: graph.edges || [] }}
-      />
+      >
+        {tabContent}
+      </ResearchWorkspace>
 
-      <ModalsContainer
-        isNewNotebookDialogOpen={workbench.isNewNotebookDialogOpen}
-        setIsNewNotebookDialogOpen={(open) => workbench.setIsNewNotebookDialogOpen(open)}
-        handleCreateNotebook={async (name, desc) => {
-          await research.createNotebook(name, desc)
-        }}
-        selectedFinding={workbench.selectedFinding}
-        setSelectedFinding={workbench.setSelectedFinding}
-        activeNotebookId={research.activeNotebookId}
-        addFinding={research.addFindingToNotebook}
+      <NewNotebookDialog
+        open={isNewNotebookDialogOpen}
+        onOpenChange={setIsNewNotebookDialogOpen}
+        onCreate={handleCreateNotebook}
       />
-    </>
-  )
+    </div>
+  );
 }
 
 export default function ResearchNotebookPage() {
   return (
-    <div className="w-full h-full bg-background text-foreground flex flex-col overflow-hidden">
-      {/* Subtle Aesthetic Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-slate-100/40 dark:from-slate-900/40 via-transparent to-primary/5 dark:to-primary/10 pointer-events-none" />
-      
-      <SynthesisErrorBoundary>
-        <ResearchGraphProvider>
-          <ResearchNotebookContent />
-        </ResearchGraphProvider>
-      </SynthesisErrorBoundary>
-    </div>
-  )
+    <ResearchLayoutProvider>
+      <ResearchNotebookContent />
+    </ResearchLayoutProvider>
+  );
 }

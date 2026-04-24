@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from 'react';
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
     Plus, 
@@ -176,7 +177,11 @@ export function EvidenceHubLanding({
                         
                         <div className="flex-1 overflow-y-auto space-y-4 no-scrollbar">
                             {MOCK_STRATEGY.pillars.flatMap(p => p.gaps).map((gap) => (
-                                <div key={gap.id} className="p-4 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200/50 dark:border-white/5 hover:border-primary/40 transition-all cursor-pointer group">
+                                <div 
+                                    key={gap.id} 
+                                    onClick={() => onNavigate("gaps")}
+                                    className="p-4 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200/50 dark:border-white/5 hover:border-primary/40 transition-all cursor-pointer group"
+                                >
                                     <div className="flex items-center justify-between mb-2">
                                         <span className={cn(
                                             "text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full",
@@ -210,6 +215,15 @@ export function EvidenceHubLanding({
 
             {/* Quick Navigation Footer */}
             <div className="grid grid-cols-4 gap-6 pt-4 border-t border-slate-200/50 dark:border-white/5">
+                <Link href="/notebook">
+                    <QuickAccessCard 
+                        icon={BookOpen} 
+                        title="Research Notebook" 
+                        description="Synthesized Intel"
+                        onClick={() => {}} // Link will handle navigation
+                        color="violet"
+                    />
+                </Link>
                 <QuickAccessCard 
                     icon={Library} 
                     title="Cohort Library" 
@@ -223,13 +237,6 @@ export function EvidenceHubLanding({
                     description="842 Mappings"
                     onClick={() => onNavigate("variables")}
                     color="emerald"
-                />
-                <QuickAccessCard 
-                    icon={BookOpen} 
-                    title="Research Notebook" 
-                    description="AI-Powered Context"
-                    onClick={() => onNavigate("notebook")}
-                    color="amber"
                 />
                 <QuickAccessCard 
                     icon={Activity} 

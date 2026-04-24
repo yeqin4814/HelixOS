@@ -171,13 +171,41 @@ export default function CohortLibraryPage() {
     return (
         <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
             <div className="w-full space-y-6">
-                <PageHeader
-                    title="Evidence Center"
-                    secondaryTitle="/ Cohort Library"
-                    description="Standardized patient cohort definitions and inclusion/exclusion criteria"
-                    icon={Library}
-                    size="compact"
-                >
+                {/* Filters */}
+                <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 flex-1">
+                        <div className="relative flex-1 max-w-sm">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <input
+                                type="text"
+                                placeholder="Search cohorts…"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="w-full h-10 pl-10 pr-4 rounded-lg border border-input bg-background text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                            />
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                            <Button
+                                variant={categoryFilter === "all" ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => setCategoryFilter("all")}
+                            >
+                                All
+                            </Button>
+                            {categories.map(category => (
+                                <Button
+                                    key={category}
+                                    variant={categoryFilter === category ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setCategoryFilter(category)}
+                                >
+                                    {category}
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+
                     <Button 
                         className="gap-2"
                         onClick={() => addActivity({
@@ -189,40 +217,6 @@ export default function CohortLibraryPage() {
                         <Plus className="h-4 w-4" />
                         New Cohort
                     </Button>
-                </PageHeader>
-
-                {/* Filters */}
-                <div className="flex items-center gap-4">
-                    <div className="relative flex-1 max-w-sm">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <input
-                            type="text"
-                            placeholder="Search cohorts…"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full h-10 pl-10 pr-4 rounded-lg border border-input bg-background text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                        />
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <Button
-                            variant={categoryFilter === "all" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setCategoryFilter("all")}
-                        >
-                            All
-                        </Button>
-                        {categories.map(category => (
-                            <Button
-                                key={category}
-                                variant={categoryFilter === category ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setCategoryFilter(category)}
-                            >
-                                {category}
-                            </Button>
-                        ))}
-                    </div>
                 </div>
 
                 {/* Grid */}

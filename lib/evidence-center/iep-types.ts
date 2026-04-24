@@ -8,6 +8,15 @@ export interface ResearchQuestion {
     status: 'Open' | 'Addressed' | 'In Progress';
 }
 
+export interface Proposal {
+    id: string;
+    type: 'Study Design' | 'Meta-Analysis' | 'RWD Analysis' | 'Evidence Enrichment';
+    title: string;
+    description: string;
+    impact: 'Critical' | 'High' | 'Med' | 'Low';
+    effort: 'High' | 'Med' | 'Low';
+}
+
 export interface EvidenceGap {
     id: string;
     title: string;
@@ -16,6 +25,7 @@ export interface EvidenceGap {
     severity: 'High' | 'Med' | 'Low';
     questions: ResearchQuestion[];
     stakeholderFocus: StakeholderType[];
+    proposals?: Proposal[];
 }
 
 export interface EvidencePillar {
@@ -23,6 +33,13 @@ export interface EvidencePillar {
     name: string;
     description: string;
     gaps: EvidenceGap[];
+}
+
+export interface AgentInsight {
+    id: string;
+    text: string;
+    priority: 'Critical' | 'High' | 'Med';
+    module: string;
 }
 
 export interface IntegratedEvidencePlan {
@@ -33,4 +50,5 @@ export interface IntegratedEvidencePlan {
     status: 'Approved' | 'Draft';
     approvedAt: string;
     pillars: EvidencePillar[];
+    agentInsights?: AgentInsight[];
 }

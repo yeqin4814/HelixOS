@@ -50,7 +50,7 @@ export function RadiantPromptInput({
 
   return (
     <div className={cn("relative w-full", className)}>
-      <style jsx global>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @property --rotation {
           syntax: '<angle>';
           inherits: false;
@@ -103,7 +103,7 @@ export function RadiantPromptInput({
           mask-composite: exclude;
           pointer-events: none;
         }
-      `}</style>
+      `}} />
 
       <div className="radiant-input-wrapper relative rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl group transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
         

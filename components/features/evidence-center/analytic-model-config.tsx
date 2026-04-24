@@ -437,6 +437,7 @@ export function AnalyticModelConfigurator({
                                     parameters: [],
                                     status: "Ready"
                                 })}
+                                data-testid="execute-model-button"
                                 className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black h-12 rounded-2xl gap-3 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all text-xs uppercase"
                              >
                                 Execute Model Simulation

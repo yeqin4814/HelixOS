@@ -28,6 +28,24 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
                             priority: "High",
                             status: "Open"
                         }
+                    ],
+                    proposals: [
+                        {
+                            id: "prop-1",
+                            type: "Study Design",
+                            title: "FIXED-DARA: Phase IV Discontinuation Study",
+                            description: "Randomized study of 2-year fixed duration vs. treat-to-progression in MRD-negative patients.",
+                            impact: "High",
+                            effort: "High"
+                        },
+                        {
+                            id: "prop-2",
+                            type: "Meta-Analysis",
+                            title: "MRD-Surrogacy Meta-analysis",
+                            description: "Cross-trial analysis of PFS/OS correlation with sustained MRD negativity at 12 and 24 months.",
+                            impact: "Critical",
+                            effort: "Med"
+                        }
                     ]
                 }
             ]
@@ -52,6 +70,16 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
                             priority: "High",
                             status: "In Progress"
                         }
+                    ],
+                    proposals: [
+                        {
+                            id: "prop-3",
+                            type: "RWD Analysis",
+                            title: "SEQUEL-MM: Multi-center Retrospective Registry",
+                            description: "Tracking outcomes of BCMA CAR-T patients who received Daratumumab in the immediate prior line.",
+                            impact: "High",
+                            effort: "Med"
+                        }
                     ]
                 }
             ]
@@ -75,6 +103,16 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
                             stakeholders: ["HCP"],
                             priority: "Med",
                             status: "Open"
+                        }
+                    ],
+                    proposals: [
+                        {
+                            id: "prop-4",
+                            type: "Evidence Enrichment",
+                            title: "Cytogenetic Sub-group Enrichment",
+                            description: "Targeted data collection for Gain 1q/Del 17p patients via partner community networks.",
+                            impact: "Med",
+                            effort: "Low"
                         }
                     ]
                 }
@@ -103,6 +141,20 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
                     ]
                 }
             ]
+        }
+    ],
+    agentInsights: [
+        {
+            id: "insight-1",
+            text: "Market Access signals from EU5 indicate a rising pushback on 'Treat-to-Progression' costs. Prioritizing MRD-negativity discontinuation data is critical for 2025 HTA submissions.",
+            priority: "Critical",
+            module: "Market Access"
+        },
+        {
+            id: "insight-2",
+            text: "Emerging data from ASH 2024 suggests T-cell fitness is preserved better when CD38 wash-out exceeds 6 weeks. Linking to Research Notebook finding #NB-442.",
+            priority: "High",
+            module: "Early Research"
         }
     ]
 };

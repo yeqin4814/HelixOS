@@ -193,51 +193,47 @@ export default function VariableLibraryPage() {
     return (
         <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
             <div className="w-full space-y-6">
-                <PageHeader
-                    title="Evidence Center"
-                    secondaryTitle="/ Variable Library"
-                    description="Standardized outcome measures and covariates for RWE studies"
-                    icon={BookOpen}
-                    size="compact"
-                >
-                    <Button className="gap-2" onClick={() => feedback.setLoading("Opening variable creation workspace...")}>
-                        <Plus className="h-4 w-4" />
-                        New Variable
-                    </Button>
-                    <InlineStatus feedback={feedback.feedback} />
-                </PageHeader>
-
                 {/* Filters */}
-                <div className="flex items-center gap-4">
-                    <div className="relative flex-1 max-w-sm">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <input
-                            type="text"
-                            placeholder="Search variables…"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full h-10 pl-10 pr-4 rounded-lg border border-input bg-background text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                        />
+                <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 flex-1">
+                        <div className="relative flex-1 max-w-sm">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <input
+                                type="text"
+                                placeholder="Search variables…"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="w-full h-10 pl-10 pr-4 rounded-lg border border-input bg-background text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                            />
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                            <Button
+                                variant={categoryFilter === "all" ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => setCategoryFilter("all")}
+                            >
+                                All
+                            </Button>
+                            {categories.map(category => (
+                                <Button
+                                    key={category}
+                                    variant={categoryFilter === category ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setCategoryFilter(category)}
+                                >
+                                    {category}
+                                </Button>
+                            ))}
+                        </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <Button
-                            variant={categoryFilter === "all" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setCategoryFilter("all")}
-                        >
-                            All
+                    <div className="flex items-center gap-4">
+                        <Button className="gap-2" onClick={() => feedback.setLoading("Opening variable creation workspace...")}>
+                            <Plus className="h-4 w-4" />
+                            New Variable
                         </Button>
-                        {categories.map(category => (
-                            <Button
-                                key={category}
-                                variant={categoryFilter === category ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setCategoryFilter(category)}
-                            >
-                                {category}
-                            </Button>
-                        ))}
+                        <InlineStatus feedback={feedback.feedback} />
                     </div>
                 </div>
 

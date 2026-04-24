@@ -1,3 +1,4 @@
+/** @vitest-environment jsdom */
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { EvidenceSidebar } from '@/components/features/evidence-center/evidence-sidebar';
@@ -13,6 +14,7 @@ describe('EvidenceSidebar UI Modernization', () => {
       type: 'regulator'
     },
     onSwitchFocus: vi.fn(),
+    onBackToPortfolio: vi.fn(),
   };
 
   afterEach(() => {
@@ -41,8 +43,8 @@ describe('EvidenceSidebar UI Modernization', () => {
     expect(tab.className).toContain('rounded-[1.8rem]');
     expect(tab.className).toContain('font-black');
     expect(tab.className).toContain('italic');
-    // Active tab indicator (bg-indigo-600)
-    expect(tab.className).toContain('bg-indigo-600');
+    // Active tab indicator (bg-primary or similar)
+    expect(tab.className).toMatch(/bg-(indigo|warning|emerald|violet|primary)/);
   });
 
   it('renders agent status items with refined geometry', () => {

@@ -11,31 +11,43 @@ import {
     ShieldCheck,
     Repeat,
     BookOpen,
-    ChevronDown
+    ChevronDown,
+    ArrowLeft
 } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
-export type TabId = "canvas" | "sandbox" | "causal" | "governance" | "reporting" | "templates"
+export type TabId = "canvas" | "sandbox" | "causal" | "gaps" | "governance" | "reporting" | "templates"
 
 interface EvidenceSidebarProps {
     activeTab: TabId
     setActiveTab: (tab: TabId) => void
     stakeholderConfig: any
     onSwitchFocus: () => void
+    onBackToPortfolio: () => void
 }
 
 export function EvidenceSidebar({
     activeTab,
     setActiveTab,
     stakeholderConfig,
-    onSwitchFocus
+    onSwitchFocus,
+    onBackToPortfolio
 }: EvidenceSidebarProps) {
     return (
-        <aside data-testid="evidence-sidebar" className="w-64 border-r border-border bg-card flex flex-col h-full">
+        <aside data-testid="evidence-sidebar" className="w-72 border-r border-border bg-card flex flex-col h-full shadow-premium backdrop-blur-3xl">
             {/* Domain Focus Header */}
             <div className="p-4 border-b border-border">
                 <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Helix OS Node</span>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={onBackToPortfolio}
+                        className="h-8 flex items-center gap-2 px-2 -ml-2 text-primary hover:text-primary/80 font-black uppercase tracking-tighter text-[10px]"
+                    >
+                        <ArrowLeft className="h-3 w-3" />
+                        Portfolio
+                    </Button>
                     <Button
                         type="button"
                         variant="ghost"
@@ -46,12 +58,12 @@ export function EvidenceSidebar({
                         <Repeat className="h-4 w-4" />
                     </Button>
                 </div>
-                <h2 className="text-xl font-black text-foreground uppercase tracking-tight leading-none">
-                    {stakeholderConfig?.label || "Evidence Center"}
+                <h2 className="text-xl font-black text-foreground uppercase tracking-tight leading-none italic">
+                    Workbench
                 </h2>
                 <div className="flex items-center gap-1.5 mt-2">
                     <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">Active Analytics Study</span>
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">{stakeholderConfig?.label || "Active Study"}</span>
                 </div>
             </div>
 
@@ -98,6 +110,15 @@ export function EvidenceSidebar({
                         color="emerald"
                         testId="tab-causal"
                     />
+                    <TabLink
+                        id="gaps"
+                        activeId={activeTab}
+                        onClick={() => setActiveTab("gaps")}
+                        icon={Layers}
+                        label="Gap Hub"
+                        color="amber"
+                        testId="tab-gaps"
+                    />
                 </div>
 
                 {/* 4. PACKAGE PHASE */}
@@ -134,8 +155,8 @@ export function EvidenceSidebar({
                         { name: "Scribe", role: "Documentation" }, 
                         { name: "Analyst", role: stakeholderConfig?.type === 'regulator' ? "Biostatistics" : "Research" }
                     ].map((agent) => (
-                        <div key={agent.name} className="flex items-center gap-3 p-2 rounded-xl hover:bg-muted/50 group transition-all">
-                            <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-[10px] font-black text-primary dark:text-primary-foreground border border-primary/10">
+                        <div key={agent.name} data-testid={`agent-${agent.name.toLowerCase()}`} className="flex items-center gap-3 p-2 rounded-xl hover:bg-muted/50 group transition-all">
+                            <div className="h-10 w-10 rounded-[1.2rem] bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-[10px] font-black text-primary dark:text-primary-foreground border border-primary/10 font-mono shadow-sm">
                                 {agent.name[0]}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -151,7 +172,7 @@ export function EvidenceSidebar({
             {/* Live Population */}
             <div className="p-4 border-t border-border">
                 <p className="text-[10px] font-semibold text-muted-foreground mb-3">Live Population</p>
-                <div className="p-3 rounded-lg border border-border bg-muted/30">
+                <div data-testid="live-population-panel" className="p-3 rounded-[2.5rem] border border-border bg-muted/30 shadow-inner">
                     <p className="text-xs text-muted-foreground mb-1">Active Cohort (Synthea)</p>
                     <p className="text-2xl font-bold">35,502</p>
                     <div className="flex items-center gap-2 mt-2">
@@ -186,7 +207,7 @@ function TabLink({ id, activeId, onClick, icon: Icon, label, color = "indigo", t
             data-testid={testId}
             onClick={onClick}
             className={cn(
-                "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all active:scale-[0.98] hover:scale-[1.01]",
+                "w-full flex items-center gap-3 px-4 py-3 rounded-[1.8rem] text-sm font-black italic transition-all active:scale-[0.95] hover:scale-[1.02] shadow-sm hover:shadow-md",
                 colorClasses[color]
             )}
         >

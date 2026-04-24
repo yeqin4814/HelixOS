@@ -28,6 +28,7 @@ interface HelixCoPilotProps {
     pico: any;
     visible: boolean;
     onToggleVisibility: () => void;
+    onOpenIntelligence?: () => void;
     className?: string;
 }
 
@@ -36,6 +37,7 @@ export function HelixCoPilot({
     pico, 
     visible, 
     onToggleVisibility,
+    onOpenIntelligence,
     className 
 }: HelixCoPilotProps) {
     const [isMinimized, setIsMinimized] = React.useState(false)
@@ -171,13 +173,14 @@ export function HelixCoPilot({
                             </span>
                         </div>
                         <div className="flex items-center gap-3">
-                             <div className="h-1 w-16 bg-muted border border-border/10 rounded-full overflow-hidden">
-                                <motion.div 
-                                    animate={{ x: [-64, 64] }}
-                                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                                    className="h-full w-full bg-primary/40"
-                                />
-                             </div>
+                             <Button 
+                                onClick={onOpenIntelligence}
+                                variant="ghost" 
+                                className="h-8 px-3 rounded-xl bg-primary/5 hover:bg-primary/10 text-primary border border-primary/20 text-[8px] font-black uppercase tracking-widest gap-2"
+                             >
+                                <BrainCircuit className="h-3 w-3" />
+                                Consult Second Brain
+                             </Button>
                              <span className="text-[8px] font-black text-primary/40 tracking-widest">98.4%</span>
                         </div>
                     </div>
