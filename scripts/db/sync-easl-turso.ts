@@ -1,4 +1,4 @@
-import { db } from "../lib/db";
+import { db } from "../../lib/db";
 import path from "path";
 import Database from "better-sqlite3";
 
