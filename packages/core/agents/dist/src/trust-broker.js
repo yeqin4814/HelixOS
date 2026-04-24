@@ -1,0 +1,36 @@
+/**
+ * The Trust Broker Sub-Agent
+ *
+ * Responsible for synthesizing low-level compliance data into
+ * high-level executive insights for management users.
+ */
+import { logger } from './voltagent-config';
+import { createAgentPipeline, runMiddlewareStage, createRunContext } from './agent-middleware';
+const pipeline = createAgentPipeline();
+/**
+ * Generate a Trust Report through Trust Graph Orchestration
+ */
+export async function generateTrustReport(models) {
+    logger.info(`[TRUST] INVOKING GRAPH -> Models: ${models.length}`);
+    try {
+        // Initialize Middleware Context
+        const ctx = createRunContext('trust-agent', 'TRUST', `Trust Report for ${models.length} models`);
+        await runMiddlewareStage('beforeRun', pipeline, ctx);
+        const { runTrustGraph } = await import('./orchestration/trust-graph');
+        const graphResult = await runTrustGraph(models, ctx.requestId);
+        // Trace intent for middleware
+        ctx.intent = 'unknown'; // Narrative synthesis
+        await runMiddlewareStage('afterClassify', pipeline, ctx);
+        // Finalize context
+        const results = graphResult.results || {};
+        ctx.results = { report: results };
+        await runMiddlewareStage('afterRun', pipeline, ctx);
+        logger.info(`[TRUST] GRAPH COMPLETED -> Score: ${results.trustScore}`);
+        return results;
+    }
+    catch (error) {
+        logger.error(`[TRUST] Graph execution failed: ${error}`);
+        throw error;
+    }
+}
+//# sourceMappingURL=trust-broker.js.map

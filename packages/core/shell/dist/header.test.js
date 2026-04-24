@@ -1,6 +1,6 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import { Header } from '@/components/shell/header';
+import { Header } from './header';
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { useAuth } from '@/components/auth-context';
 // Mock useAuth
@@ -14,7 +14,7 @@ vi.mock('next/navigation', () => ({
     })),
 }));
 // Mock SidebarProvider context
-vi.mock('@/components/shell/sidebar-context', () => ({
+vi.mock('./sidebar-context', () => ({
     useSidebar: vi.fn(() => ({
         isCollapsed: false,
         setIsCollapsed: vi.fn(),

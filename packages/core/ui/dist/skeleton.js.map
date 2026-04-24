@@ -1,0 +1,1 @@
+{"version":3,"file":"skeleton.js","sourceRoot":"","sources":["../src/skeleton.tsx"],"names":[],"mappings":";;;;;;;;;;;;AAAA,OAAO,EAAE,EAAE,EAAE,MAAM,aAAa,CAAA;AAEhC,SAAS,QAAQ,CAAC,EAGqB;QAHrB,EACd,SAAS,OAE0B,EADhC,KAAK,cAFM,aAGjB,CADW;IAER,OAAO,CACH,4BACI,SAAS,EAAE,EAAE,CAAC,mCAAmC,EAAE,SAAS,CAAC,IACzD,KAAK,EACX,CACL,CAAA;AACL,CAAC;AAED,OAAO,EAAE,QAAQ,EAAE,CAAA"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"qwen-strategy.d.ts","sourceRoot":"","sources":["../../src/prompt-strategies/qwen-strategy.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAC1C,OAAO,EAAE,sBAAsB,EAAE,MAAM,UAAU,CAAC;AAElD,qBAAa,kBAAmB,YAAW,eAAe;IACtD,KAAK,CAAC,MAAM,EAAE,sBAAsB,EAAE,OAAO,EAAE,MAAM,EAAE,QAAQ,EAAE,GAAG,GAAG,MAAM;CAkChF"}

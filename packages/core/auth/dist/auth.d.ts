@@ -714,13 +714,13 @@ export declare const auth: import("better-auth").Auth<{
                     $Infer: {
                         body: ({
                             permission: {
-                                readonly user?: ("set-role" | "create" | "list" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
+                                readonly user?: ("create" | "list" | "set-role" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
                                 readonly session?: ("list" | "delete" | "revoke")[] | undefined;
                             };
                             permissions?: never | undefined;
                         } | {
                             permissions: {
-                                readonly user?: ("set-role" | "create" | "list" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
+                                readonly user?: ("create" | "list" | "set-role" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
                                 readonly session?: ("list" | "delete" | "revoke")[] | undefined;
                             };
                             permission?: never | undefined;

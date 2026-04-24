@@ -1,4 +1,4 @@
-export type Persona = 'president' | 'admin' | 'operations_lead' | 'business_user' | 'cdo' | 'scientist' | 'medtech_user';
+export type Persona = 'admin' | 'operations_lead' | 'business_user' | 'cdo' | 'scientist' | 'medtech_user';
 export interface NavigationEntry {
     name: string;
     href: string;

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authService as defaultAuthService } from "./auth-service";
+import { authService as defaultAuthService } from "../../api/src/auth-service";
 // Bypass auth for demo environments
 const DEV_BYPASS = process.env.NODE_ENV !== "production";
 export async function getSessionUser(request, service = defaultAuthService) {

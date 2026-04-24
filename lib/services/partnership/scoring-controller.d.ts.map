@@ -1,0 +1,1 @@
+{"version":3,"file":"scoring-controller.d.ts","sourceRoot":"","sources":["scoring-controller.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,gBAAgB,EAAE,MAAM,SAAS,CAAC;AAErD;;;GAGG;AACH,qBAAa,iBAAiB;IAC1B;;;OAGG;IACG,cAAc,CAAC,QAAQ,EAAE,QAAQ,GAAG,OAAO,CAAC,gBAAgB,CAAC;IAgB7D,2BAA2B;;;;;CAOpC;AAED,eAAO,MAAM,iBAAiB,mBAA0B,CAAC"}

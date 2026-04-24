@@ -9,8 +9,7 @@ export function SidebarShell({ children }) {
     const { isCollapsed, isMobile } = useSidebar();
     const pathname = usePathname();
     const isJarvis = pathname.startsWith("/jarvis");
-    const isPresident = pathname === "/president";
-    if (isJarvis || isPresident) {
+    if (isJarvis) {
         return _jsx("div", { className: "min-h-screen bg-[#020408] overflow-hidden", children: children });
     }
     const isCDO = pathname === "/cdo";

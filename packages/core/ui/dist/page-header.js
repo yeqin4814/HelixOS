@@ -1,0 +1,14 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { cn } from "@/lib/utils";
+export function PageHeader({ title, secondaryTitle, description, badge, badgeVariant = 'default', icon: Icon, children, className, size = 'default' }) {
+    const badgeColors = {
+        default: "bg-muted text-muted-foreground border-border",
+        indigo: "bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800",
+        emerald: "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800",
+        violet: "bg-violet-100 text-violet-700 border-violet-200 dark:bg-violet-900/30 dark:text-violet-300 dark:border-violet-800",
+        amber: "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800",
+    };
+    return (_jsxs("div", { className: cn("flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 relative", className), children: [_jsxs("div", { className: "flex items-start gap-5", children: [Icon && (_jsx("div", { className: cn("flex items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground border border-black/10 shadow-[0_10px_25px_-5px_rgba(var(--primary-rgb),0.5)] shrink-0 mt-1 transition-all hover:scale-110 hover:shadow-[0_15px_35px_-5px_rgba(var(--primary-rgb),0.6)] duration-500 group-hover:rotate-3", size === 'compact' ? "h-11 w-11" : "h-14 w-14"), children: _jsx(Icon, { className: cn(size === 'compact' ? "h-5 w-5" : "h-7 w-7"), "aria-hidden": "true" }) })), _jsxs("div", { className: "space-y-3", children: [badge && (_jsx("div", { className: cn("inline-flex px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border w-fit", badgeColors[badgeVariant]), children: badge })), _jsxs("h1", { className: cn("font-bold tracking-tight text-foreground leading-[1.1]", size === 'compact' ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"), children: [title, secondaryTitle && (_jsx("span", { className: "text-muted-foreground/40 font-medium ml-1.5", children: secondaryTitle }))] }), description && (_jsx("p", { className: cn("text-muted-foreground leading-relaxed border-l-2 border-primary/20 pl-4 py-1", size === 'compact' ? "text-xs max-w-xl" : "text-sm max-w-2xl"), children: description }))] })] }), children && (_jsx("div", { className: "flex flex-wrap items-center justify-end gap-3 pt-2 md:pt-0", children: children })), _jsx("div", { className: "absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-50" })] }));
+}
+//# sourceMappingURL=page-header.js.map

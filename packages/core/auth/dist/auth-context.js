@@ -25,8 +25,6 @@ export function resolveUserRole(session, demoRole, isError = false) {
         return "scientist";
     if (userRole === "medtech" || userRole === "medtech_user")
         return "medtech_user";
-    if (userRole === "president" || userRole === "ceo" || userRole === "exec")
-        return "president";
     // Fallback logic for demo/errors
     // Default to 'admin' (Management) as requested.
     return "admin";
@@ -44,7 +42,6 @@ function AuthFacade({ children }) {
     const isBusinessUser = currentRole === "business_user";
     const isScientist = currentRole === "scientist";
     const isMedTechUser = currentRole === "medtech_user";
-    const isPresident = currentRole === "president";
     const setRole = async (targetRole) => {
         updateDemoRole(targetRole);
         try {
@@ -59,8 +56,6 @@ function AuthFacade({ children }) {
                 email = "scientist@helix.os";
             else if (targetRole === "medtech_user")
                 email = "medtech@helix.os";
-            else if (targetRole === "president")
-                email = "president@helix.os";
             await authClient.signIn.email({
                 email,
                 password: process.env.NEXT_PUBLIC_DEMO_PASSWORD || "",
@@ -84,7 +79,6 @@ function AuthFacade({ children }) {
             isCDO,
             isScientist,
             isMedTechUser,
-            isPresident,
             setRole,
             isLoading: (!isHydrated) || (isPending && !isError && !demoRole),
             user: effectiveUser,

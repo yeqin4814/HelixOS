@@ -15,7 +15,7 @@ export class RemoteDB {
         return result.rows;
     }
     async batch(records) {
-        return this.client.batch(records);
+        return this.client.batch(records.map(r => ({ sql: r.sql, args: (r.args || []) })));
     }
 }
 //# sourceMappingURL=remote.js.map

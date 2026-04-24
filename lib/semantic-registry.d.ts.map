@@ -1,0 +1,1 @@
+{"version":3,"file":"semantic-registry.d.ts","sourceRoot":"","sources":["semantic-registry.ts"],"names":[],"mappings":"AAAA;;;;;;;;;;;;;;GAcG;AAEH,OAAO,EACH,gBAAgB,EAChB,gBAAgB,EAChB,0BAA0B,EAE1B,KAAK,kBAAkB,EACvB,KAAK,kBAAkB,EACvB,KAAK,cAAc,EACnB,KAAK,cAAc,EAEnB,gBAAgB,EAChB,gBAAgB,EAChB,kBAAkB,EAClB,kBAAkB,EAClB,kBAAkB,EAClB,kBAAkB,EAClB,UAAU,EACV,UAAU,GACb,MAAM,mBAAmB,CAAC"}

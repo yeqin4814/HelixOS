@@ -1,6 +1,6 @@
 import React from "react";
 import { authClient } from "@/lib/auth-client";
-export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | "president";
+export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user";
 interface AuthContextType {
     role: UserRole;
     isAdmin: boolean;
@@ -9,7 +9,6 @@ interface AuthContextType {
     isCDO: boolean;
     isScientist: boolean;
     isMedTechUser: boolean;
-    isPresident: boolean;
     setRole: (role: UserRole) => Promise<void>;
     isLoading: boolean;
     user: typeof authClient.$Infer.Session.user | null;

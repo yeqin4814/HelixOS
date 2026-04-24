@@ -1,0 +1,1 @@
+{"version":3,"file":"gatekeeper.d.ts","sourceRoot":"","sources":["../../src/gatekeeper.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,aAAa;IAC1B,MAAM,EAAE,MAAM,CAAC;IACf,IAAI,EAAE,MAAM,CAAC;IACb,OAAO,EAAE,MAAM,CAAC;IAChB,WAAW,EAAE,KAAK,GAAG,QAAQ,GAAG,MAAM,GAAG,UAAU,CAAC;CACvD;AAED,wBAAsB,gBAAgB,CAAC,OAAO,EAAE,aAAa;;;;GAuB5D"}
