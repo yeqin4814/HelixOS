@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import { PersonaGuard } from "@/components/layout/persona-guard"
 import { useActivityStore } from "@/lib/stores/activity-store"
 import { PageHeader } from "@/components/atomic/page-header"
-
+import { EvidenceAgentModal } from "@/components/features/evidence-center/EvidenceAgentModal"
 import { useAuth } from "@/components/auth-context"
 
 interface NavItem {
@@ -27,6 +27,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
     const isLanding = isRoot && searchParams.get('launch') !== 'true'
     
     const [isToolkitOpen, setIsToolkitOpen] = useState(false)
+    const [isAgentModalOpen, setIsAgentModalOpen] = useState(false)
     const [toolkitDefaultTab, setToolkitDefaultTab] = useState<"templates" | "cohorts" | "variables" | "activity">("templates")
     const { activities } = useActivityStore()
     const isMedTech = pathname.includes("/medtech")
@@ -102,10 +103,15 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                             </div>
 
                             <div className="flex items-center gap-4">
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 text-[10px] font-black uppercase tracking-[0.2em] animate-pulse-slow">
-                                    <Sparkles className="h-3 w-3" />
-                                    Agent-Assisted
-                                </span>
+                                <Button
+                                    data-agent-trigger="true"
+                                    onClick={() => setIsAgentModalOpen(true)}
+                                    aria-label="Launch Evidence Agent"
+                                    className="inline-flex items-center gap-1.5 px-4 h-8 rounded-full bg-amber-500/10 text-amber-600 text-[10px] font-black uppercase tracking-[0.2em] border border-amber-500/20 hover:bg-amber-500/20 transition-[background-color,transform,shadow] shadow-[0_0_15px_rgba(245,158,11,0.1)] active:scale-95 group"
+                                >
+                                    <Sparkles className="w-3 h-3 group-hover:animate-spin-slow transition-transform" aria-hidden="true" />
+                                    Evidence Agent
+                                </Button>
                                 
                                 <div className="flex items-center gap-2">
                                     <Button
@@ -152,6 +158,11 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                         onSelect={(id) => console.log("Selected Toolkit Item:", id)} 
                     />
                 )}
+
+                <EvidenceAgentModal 
+                    isOpen={isAgentModalOpen} 
+                    onClose={() => setIsAgentModalOpen(false)} 
+                />
 
                 {/* Main Content */}
                 <div className="flex-1 overflow-auto">
