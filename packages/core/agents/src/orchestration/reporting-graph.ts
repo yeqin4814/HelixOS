@@ -101,14 +101,14 @@ async function signNode(state: ReportingGraphType) {
 // --- GRAPH COMPILATION ---
 
 const workflow = new StateGraph(ReportingGraphState)
-    .addNode("draft", draftNode)
+    .addNode("drafting", draftNode)
     .addNode("audit", auditNode)
     .addNode("sign", signNode)
-    .addEdge(START, "draft")
-    .addEdge("draft", "audit")
+    .addEdge(START, "drafting")
+    .addEdge("drafting", "audit")
     .addConditionalEdges(
         "audit",
-        (state) => state.status === 'signing' ? "sign" : "draft" 
+        (state) => state.status === 'signing' ? "sign" : "drafting" 
     )
     .addEdge("sign", END);
 
