@@ -8,9 +8,9 @@ interface GapCardProps {
     remediated: boolean;
 }
 
-export function GapCard({ gap, gapNumber, remediated }: GapCardProps) {
+export function GapCard({ gap, gapNumber, remediated, index }: GapCardProps & { index: number }) {
     return (
-        <div className="p-5 rounded-xl border border-border bg-card hover:border-amber-400 transition-all cursor-pointer group shadow-sm" data-testid={`gap-card-${gapNumber}`}>
+        <div className="p-5 rounded-xl border border-border bg-card hover:border-amber-400 transition-all cursor-pointer group shadow-sm" data-testid={`gap-card-${index}`}>
             <div className="flex justify-between items-start mb-3">
                 <div className="flex items-center gap-2">
                     <div className={cn("px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border",

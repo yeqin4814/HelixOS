@@ -78,7 +78,10 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
                 <div className="text-center space-y-1">
                     <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">Hazard Ratio</div>
                     <div className="text-3xl font-black text-foreground tracking-tighter tabular-nums">{hr}</div>
-                    <div className="text-[10px] font-black text-success uppercase tracking-widest bg-success/10 px-2 py-0.5 rounded-full inline-block">
+                    <div 
+                        data-testid="analysis-result-badge"
+                        className="text-[10px] font-black text-success uppercase tracking-widest bg-success/10 px-2 py-0.5 rounded-full inline-block"
+                    >
                         {hr < 0.8 ? 'Significant' : 'Modest'}
                     </div>
                 </div>
@@ -497,7 +500,7 @@ export function CausalInferenceEngine({
                                     <Button
                                         onClick={() => onGenerateReport?.(result)}
                                         className="w-full bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl py-5 h-auto group transition-all shadow-lg shadow-primary/20"
-                                        data-testid="generate-report-button"
+                                        data-testid="draft-csr-button"
                                     >
                                         <span className="truncate">Draft CSR Summary</span>
                                         <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />

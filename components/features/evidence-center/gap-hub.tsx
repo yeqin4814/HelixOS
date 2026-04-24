@@ -47,7 +47,7 @@ export function GapHub({
 
                     <div className="space-y-3">
                         {gaps.map((gap, index) => (
-                            <GapCard key={gap.title} gap={gap} gapNumber={102 + index} remediated={remediated} />
+                            <GapCard key={gap.title} gap={gap} gapNumber={102 + index} remediated={remediated} index={index} />
                         ))}
                     </div>
                 </div>

@@ -14,8 +14,8 @@ test.describe('Evidence Center Ralph Loop Test', () => {
             localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
         });
         
-        // Navigate directly to Evidence Center
-        await page.goto('/evidence-center', { waitUntil: 'networkidle' });
+        // Navigate directly to Evidence Center Workbench
+        await page.goto('/evidence-center?launch=true', { waitUntil: 'networkidle' });
     });
 
     test('End-to-End Causal Inference and Evidence Gap Remediation', async ({ page }) => {
@@ -44,16 +44,21 @@ test.describe('Evidence Center Ralph Loop Test', () => {
         // Verify Inference Engine header
         await expect(page.getByText(/Inference Engine/i).first()).toBeVisible({ timeout: 15000 });
         
-        const runAnalysisBtn = page.getByTestId('run-analysis-button');
-        await expect(runAnalysisBtn).toBeVisible({ timeout: 10000 });
+        // Find Execute button in Configurator
+        const executeBtn = page.getByTestId('execute-model-button');
+        await expect(executeBtn).toBeVisible({ timeout: 10000 });
         
         // Run Analysis
-        await runAnalysisBtn.click();
+        await executeBtn.click();
         console.log("[TEST] Running analysis...");
-        await expect(page.getByText(/Executing TTE.../i)).toBeVisible();
+        
+        // Wait for execution state
+        await expect(page.getByText(/Executing TTE.../i)).toBeVisible({ timeout: 10000 });
         
         // Wait for result
-        await expect(page.getByText(/Significant/i)).toBeVisible({ timeout: 15000 });
+        const resultBadge = page.getByTestId('analysis-result-badge');
+        await expect(resultBadge).toBeVisible({ timeout: 20000 });
+        await expect(resultBadge).toContainText(/Significant/i);
         await expect(page.getByText(/Cox-PH Survival/i)).toBeVisible();
 
         const generateReportBtn = page.getByTestId('generate-report-button');
@@ -78,7 +83,7 @@ test.describe('Evidence Center Ralph Loop Test', () => {
         
         // Wait for completion
         await expect(page.getByRole('button', { name: /Loop Active/i })).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText(/REMEDIATION ACTIVE/i).first()).toBeVisible();
+        await expect(page.getByText(/Remediation loop active/i).first()).toBeVisible();
         
         // Verify intensity map update (82 -> 95)
         await expect(page.getByText(/95%/)).toBeVisible();

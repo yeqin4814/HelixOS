@@ -105,6 +105,7 @@ export function ResearchNotebookView({ notebookId, className, hideHeader = false
                                 <Input
                                     value={searchQuery}
                                     onChange={e => setSearchQuery(e.target.value)}
+                                    data-testid="scout-search-input"
                                     placeholder={discoveryMode ? "Scan External Global Intelligence..." : "Search local evidence..."}
                                     className="pl-12 h-11 bg-slate-900 border-white/10 rounded-xl text-xs font-bold tracking-tight focus-visible:ring-primary/40 transition-all placeholder:text-slate-700 focus-visible:bg-slate-800 text-slate-100 text-sm"
                                 />
@@ -113,6 +114,7 @@ export function ResearchNotebookView({ notebookId, className, hideHeader = false
                                 <Button 
                                     variant={discoveryMode ? "default" : "outline"}
                                     onClick={() => setDiscoveryMode(!discoveryMode)}
+                                    data-testid="scout-submit-button"
                                     className={cn(
                                         "rounded-xl h-11 px-6 border-white/10 text-[9px] font-black uppercase tracking-[0.2em] gap-3 transition-all shrink-0",
                                         discoveryMode ? "bg-primary text-white border-primary" : "bg-slate-900 text-slate-400 hover:text-white"
@@ -121,6 +123,17 @@ export function ResearchNotebookView({ notebookId, className, hideHeader = false
                                     <Sparkles className={cn("h-3.5 w-3.5", discoveryMode && "animate-pulse")} />
                                     {discoveryMode ? "Active" : "Discovery"}
                                 </Button>
+                                {hideHeader && (
+                                    <button 
+                                        id="add-evidence-trigger-native"
+                                        onClick={() => setShowCreateDialog(true)}
+                                        data-testid="new-notebook-button"
+                                        className="h-11 px-5 rounded-xl bg-primary text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 font-black uppercase tracking-widest text-[9px] gap-2 flex items-center justify-center"
+                                    >
+                                        <Plus className="h-3.5 w-3.5" />
+                                        Add Evidence
+                                    </button>
+                                )}
                                 <Button
                                     variant="outline"
                                     size="icon"
