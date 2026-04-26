@@ -11,6 +11,35 @@ interface ExtendedSearchParams extends SearchParams {
   advancedFilters?: TrialFilters
 }
 
+interface ClinicalTrialApiStudy {
+  protocolSection?: {
+    identificationModule?: {
+      nctId?: string;
+      officialTitle?: string;
+      briefTitle?: string;
+    };
+    statusModule?: {
+      overallStatus?: string;
+      phases?: string[];
+      startDateStruct?: { date?: string };
+      completionDateStruct?: { date?: string };
+    };
+    designModule?: {
+      studyType?: string;
+      enrollmentInfo?: { count?: number };
+    };
+    conditionsModule?: {
+      conditions?: string[];
+    };
+    armsInterventionsModule?: {
+      interventions?: Array<{ name?: string }>;
+    };
+    locationsModule?: {
+      locations?: Array<{ city?: string; state?: string; country?: string }>;
+    };
+  };
+}
+
 /**
  * Searches ClinicalTrials.gov using the AACT (Aggregate Analysis of ClinicalTrials.gov) API.
  *
@@ -53,7 +82,7 @@ export async function searchClinicalTrials(params: ExtendedSearchParams): Promis
     }
 
     const data = await response.json()
-    const studies = data.studies || []
+    const studies = (data.studies || []) as ClinicalTrialApiStudy[]
 
     // Limit to 20 results
     const limitedStudies = studies.slice(0, 20)
@@ -326,7 +355,7 @@ function mapStudyDesignToType(studyDesign: string): string | undefined {
 /**
  * Parses a single ClinicalTrials.gov study JSON into a ClinicalTrialResult object.
  */
-function parseStudyToResult(study: any): ClinicalTrialResult | null {
+function parseStudyToResult(study: ClinicalTrialApiStudy): ClinicalTrialResult | null {
   try {
     const protocol = study.protocolSection
     if (!protocol) return null
@@ -411,6 +440,27 @@ function parseStudyToResult(study: any): ClinicalTrialResult | null {
     }
   } catch (error) {
     console.error('Error in parseStudyToResult:', error)
+    return null
+  }
+}
+/**
+ * Fetches specific clinical trial details by its NCT ID.
+ */
+export async function getClinicalTrialDetails(nctId: string): Promise<ClinicalTrialResult | null> {
+  if (!nctId) return null
+  
+  const baseUrl = 'https://clinicaltrials.gov/api/v2/studies/'
+  const url = `${baseUrl}${nctId}`
+  
+  try {
+    const response = await fetch(url)
+    if (!response.ok) {
+      throw new Error(`ClinicalTrials API error: ${response.statusText}`)
+    }
+    const data = await response.json()
+    return parseStudyToResult(data)
+  } catch (error) {
+    console.error('Error fetching clinical trial details:', error)
     return null
   }
 }

@@ -141,6 +141,15 @@ async function searchForPMIDs(query: string): Promise<string[]> {
 }
 
 /**
+ * Fetches specific PubMed articles by their PMIDs.
+ */
+export async function searchPubMedByIds(pmids: string[]): Promise<PubMedResult[]> {
+  if (!pmids || pmids.length === 0) return []
+  // We pass a dummy SearchParams since it's only used for inference which isn't strictly needed here
+  return fetchFullRecords(pmids, { searchTerms: [], evidenceLevel: 'any', population: 'any', timeHorizon: 'any', studyDesign: 'any' })
+}
+
+/**
  * Fetches full article records using efetch.
  */
 async function fetchFullRecords(pmids: string[], params: SearchParams): Promise<PubMedResult[]> {
@@ -179,7 +188,7 @@ async function fetchFullRecords(pmids: string[], params: SearchParams): Promise<
 /**
  * Parses a single PubMed article XML into a PubMedResult object.
  */
-function parseArticleToResult(article: any, params: SearchParams): PubMedResult | null {
+function parseArticleToResult(article: Record<string, any>, params: SearchParams): PubMedResult | null {
   try {
     const medlineCitation = article.MedlineCitation?.[0]
     if (!medlineCitation) return null
@@ -209,14 +218,14 @@ function parseArticleToResult(article: any, params: SearchParams): PubMedResult 
     const publicationYear = parseInt(pubDate.Year?.[0] || new Date().getFullYear().toString(), 10)
     
     // Extract abstract (handle structured abstracts)
-    const abstractTextElements = articleData.Abstract?.[0]?.AbstractText || []
+    const abstractTextElements: (string | { _: string })[] = articleData.Abstract?.[0]?.AbstractText || []
     const abstract = abstractTextElements
-      .map((el: any) => typeof el === 'string' ? el : (el._ || el?.[0] || ''))
+      .map((el) => typeof el === 'string' ? el : (el._ || ''))
       .join(' ')
       || ''
     
     // Extract DOI
-    const doi = medlineCitation.Article?.[0]?.ELocationID?.find((el: any) => el.$.EIdType === 'doi')?._
+    const doi = medlineCitation.Article?.[0]?.ELocationID?.find((el: { $: { EIdType: string }, _: string }) => el.$.EIdType === 'doi')?._
 
     // Infer evidence level from title and abstract
     const evidenceLevel = inferEvidenceLevel(title, abstract)

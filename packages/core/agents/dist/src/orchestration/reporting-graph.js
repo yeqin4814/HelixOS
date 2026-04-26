@@ -71,12 +71,12 @@ async function signNode(state) {
 }
 // --- GRAPH COMPILATION ---
 const workflow = new StateGraph(ReportingGraphState)
-    .addNode("draft", draftNode)
+    .addNode("drafting", draftNode)
     .addNode("audit", auditNode)
     .addNode("sign", signNode)
-    .addEdge(START, "draft")
-    .addEdge("draft", "audit")
-    .addConditionalEdges("audit", (state) => state.status === 'signing' ? "sign" : "draft")
+    .addEdge(START, "drafting")
+    .addEdge("drafting", "audit")
+    .addConditionalEdges("audit", (state) => state.status === 'signing' ? "sign" : "drafting")
     .addEdge("sign", END);
 const checkpointer = new MemorySaver();
 export const reportingGraph = workflow.compile({ checkpointer });

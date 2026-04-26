@@ -5,6 +5,21 @@ import { getModel, instrumentedGenerateText } from "@/packages/core/agents/src/v
 import { FindingCard, WikiSection } from "@/types/research";
 import { revalidatePath } from "next/cache";
 
+interface SynthesisSection {
+  title: string;
+  content: string;
+  sourceIds: string[];
+  sectionType: string;
+  confidenceScore: number;
+  uncertaintyNotes?: string;
+}
+
+interface FindingSummary {
+    id: string;
+    title: string;
+    findings: string | null;
+}
+
 /**
  * Orchestrates a multi-agent synthesis of the collected evidence in a notebook.
  * This function acts as the "Meta-Synthesis Agent", distilling heterogeneous
@@ -12,33 +27,40 @@ import { revalidatePath } from "next/cache";
  */
 export async function generateSynthesis(notebookId: string): Promise<{ success: boolean; error?: string }> {
   try {
-    // 1. Fetch all findings in the Personal Vault
-    const findings = await WikiRepository.getFindings(notebookId) as any[];
+    // 1. Fetch all findings and existing sections
+    const findings = await WikiRepository.getFindings(notebookId) as FindingSummary[];
+    const existingSections = await WikiRepository.getWikiSections(notebookId);
     
     if (findings.length === 0) {
       return { success: false, error: "No evidence found in the notebook to synthesize." };
     }
 
     // 2. Prepare context for the LLM
-    const evidenceContext = findings.map((f, i) => `[ID: ${f.id}] TITLE: ${f.title}\nFINDINGS: ${f.findings}`).join('\n\n');
+    const evidenceContext = findings.map((f) => `[ID: ${f.id}] TITLE: ${f.title}\nFINDINGS: ${f.findings}`).join('\n\n');
+    const existingWikiContext = existingSections.length > 0 
+        ? existingSections.map(s => `[EXISTING SECTION: ${s.title}]\nTYPE: ${s.sectionType}\nCONTENT_PREVIEW: ${s.content.substring(0, 100)}...`).join('\n\n')
+        : "None (Starting from scratch)";
 
     const systemPrompt = `You are the Helix Meta-Synthesis Agent. Your goal is to analyze medical research evidence and generate a structured research wiki.
     
 Analyze the provided evidence and generate 3-4 distinct wiki sections. Each section must focus on a specific theme (e.g., Mechanism of Action, Clinical Efficacy, Safety Profile, or Future Directions).
 
+CRITICAL: Check the EXISTING WIKI SECTIONS context. DO NOT duplicate themes that have already been synthesized unless you have significantly NEW or CONFLICTING evidence that necessitates an update.
+
 Return ONLY a JSON array of sections. Each section must follow this structure:
 {
   "title": "Section Title",
-  "content": "A detailed synthesis of the findings in markdown format. Use professional scientific tone.",
+  "content": "A detailed synthesis of the findings in markdown format. Use professional scientific tone. Cite [ID: XXX] in the text.",
   "sourceIds": ["list", "of", "finding", "IDs", "cited"],
   "sectionType": "SUMMARY|PROFILE|SOP|INSIGHT",
-  "confidenceScore": 1-100,
-  "uncertaintyNotes": "Any conflicting evidence or gaps"
+  "confidenceScore": 1-100 (Assign based on evidence strength: 90-100 = Meta-analysis/Large RCTs, 70-89 = Small RCTs/Observational, 40-69 = Case reports/Mixed, <40 = Speculative/Gaps),
+  "uncertaintyNotes": "Explain any conflicting data or significant research gaps",
+  "reasoning": "Explain why this section was generated and how it differs from existing sections"
 }
 
 Be precise. Cite the specific ID of every finding used in a section.`;
 
-    const userPrompt = `EVIDENCE COLLECTED:\n${evidenceContext}\n\nGenerate the research synthesis wiki sections now.`;
+    const userPrompt = `EXISTING WIKI SECTIONS:\n${existingWikiContext}\n\nNEW EVIDENCE COLLECTED:\n${evidenceContext}\n\nGenerate NEW or UPDATED research synthesis wiki sections now.`;
 
     // 3. Call LLM (Blackwell Reasoning Model)
     const result = await instrumentedGenerateText({
@@ -49,12 +71,12 @@ Be precise. Cite the specific ID of every finding used in a section.`;
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt }
       ],
-      temperature: 0.2,
+      temperature: 0.1,
       response_format: { type: 'json_object' }
     });
 
     // 4. Parse response
-    let sections: any[] = [];
+    let sections: (SynthesisSection & { reasoning?: string })[] = [];
     try {
       const parsed = JSON.parse(result.text);
       sections = Array.isArray(parsed) ? parsed : (parsed.sections || []);
@@ -72,7 +94,7 @@ Be precise. Cite the specific ID of every finding used in a section.`;
         title: section.title,
         content: section.content,
         sourceIds: section.sourceIds,
-        sectionType: section.sectionType,
+        sectionType: section.sectionType as any,
         confidenceScore: section.confidenceScore,
         uncertaintyNotes: section.uncertaintyNotes,
         agentId: 'helix-meta-synthesis'
@@ -99,8 +121,9 @@ Be precise. Cite the specific ID of every finding used in a section.`;
     revalidatePath(`/research-notebook`);
     return { success: true };
 
-  } catch (error: any) {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
     console.error("[SYNTHESIS] Orchestration failed:", error);
-    return { success: false, error: error.message || "An unexpected error occurred during synthesis." };
+    return { success: false, error: message || "An unexpected error occurred during synthesis." };
   }
 }

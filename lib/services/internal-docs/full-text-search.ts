@@ -4,6 +4,22 @@ import Database from 'better-sqlite3'
 import { InternalDoc, DocumentSearchFilters } from './types'
 import { logger } from '@/packages/core/agents/src/voltagent-config'
 
+interface FTSDocRow {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  tags: string;
+  excerpt: string | null;
+  url: string | null;
+  created_by: string;
+  updated_by: string;
+  created_at: string;
+  updated_at: string;
+  is_published: number;
+  rank: number;
+}
+
 /**
  * Full-text search using SQLite FTS5.
  * Handles fuzzy matching, phrase search, and result ranking.
@@ -35,7 +51,7 @@ export class FullTextSearchEngine {
         WHERE internal_documents_fts MATCH ?
       `
       
-      const params: any[] = [ftsQuery]
+      const params: (string | number)[] = [ftsQuery]
 
       // Apply category filter
       if (filters?.categories && filters.categories.length > 0) {
@@ -68,7 +84,7 @@ export class FullTextSearchEngine {
       params.push(limit, offset)
 
       const stmt = this.db.prepare(sql)
-      const rows = stmt.all(...params) as any[]
+      const rows = stmt.all(...params) as FTSDocRow[]
 
       logger.info(
         `[FTS] Search for "${query}" returned ${rows.length} results (limit: ${limit})`
@@ -96,7 +112,7 @@ export class FullTextSearchEngine {
         LIMIT ?
       `)
 
-      const results = stmt.all(`${prefix}%`, limit) as any[]
+      const results = stmt.all(`${prefix}%`, limit) as { title: string }[]
       return results.map(r => r.title)
     } catch (error) {
       logger.warn(`[FTS] Failed to get suggestions: ${error}`)
@@ -128,17 +144,17 @@ export class FullTextSearchEngine {
   /**
    * Convert database row to InternalDoc object.
    */
-  private rowToDocument(row: any): InternalDoc {
+  private rowToDocument(row: FTSDocRow): InternalDoc {
     return {
       id: row.id,
       title: row.title,
       content: row.content,
-      category: row.category,
+      category: row.category as any,
       tags: JSON.parse(row.tags || '[]'),
-      excerpt: row.excerpt,
-      url: row.url,
-      createdBy: row.created_by,
-      updatedBy: row.updated_by,
+      excerpt: row.excerpt || undefined,
+      url: row.url || undefined,
+      createdBy: row.created_by || 'system',
+      updatedBy: row.updated_by || 'system',
       createdAt: new Date(row.created_at),
       updatedAt: new Date(row.updated_at),
       isPublished: row.is_published === 1

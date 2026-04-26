@@ -91,6 +91,21 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         ]
     },
     { 
+        name: "Dossier", 
+        href: "/dossier", 
+        icon: ScrollText, 
+        visibleTo: ["scientist", "admin"], 
+        section: "Workspace",
+        sortOrder: {
+            scientist: 1.5
+        },
+        items: [
+            { name: "Surveillance", href: "/dossier/surveillance", icon: ActivitySquare },
+            { name: "Synthesis", href: "/dossier/synthesis", icon: FlaskConical },
+            { name: "Authoring", href: "/dossier/authoring", icon: FileText },
+        ]
+    },
+    { 
         name: "Insights", 
         href: "/insights", 
         icon: Sparkles, 

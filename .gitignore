@@ -74,3 +74,4 @@ docs/superpowers/
 helix-pptx/
 pnpm-lock.yaml
 .gstack/
+pptx_build_v2/

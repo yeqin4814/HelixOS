@@ -52,7 +52,7 @@ client.interceptors.response.use(undefined, async (error) => {
 // A very lightweight memory cache to reduce repetitive calls 
 // under heavy UI load (e.g. repeated searches or listing vocabularies)
 class MemoryCache {
-    private store = new Map<string, { value: any; expiry: number }>();
+    private store = new Map<string, { value: unknown; expiry: number }>();
 
     get<T>(key: string): T | undefined {
         const item = this.store.get(key);
@@ -63,7 +63,7 @@ class MemoryCache {
         return undefined;
     }
 
-    set(key: string, value: any, ttlSeconds: number = 60) {
+    set<T>(key: string, value: T, ttlSeconds: number = 60) {
         this.store.set(key, { value, expiry: Date.now() + (ttlSeconds * 1000) });
     }
 }
@@ -71,7 +71,7 @@ class MemoryCache {
 const reqCache = new MemoryCache();
 
 // In-flight request registry to prevent duplicate parallel requests
-const inflightRequests = new Map<string, Promise<any>>();
+const inflightRequests = new Map<string, Promise<unknown>>();
 
 // =============================================================================
 // Value Objects & Domain Types
@@ -94,11 +94,21 @@ export interface AthenaConcept {
 }
 
 export interface AthenaSearchResponse {
-    content: any[];
+    content: AthenaConcept[];
     totalElements: number;
     totalPages: number;
     size: number;
     number: number;
+}
+
+export interface AthenaRelationship {
+    id: string;
+    relationshipId: string;
+    relationshipName: string;
+    conceptId1: number;
+    conceptId2: number;
+    invalidReason?: string;
+    relationshipConceptId?: number;
 }
 
 // =============================================================================
@@ -109,18 +119,21 @@ class ConceptMapper {
     /**
      * Maps Athena raw concept to Helix CatalogItem
      */
-    static toCatalogItem(concept: any): CatalogItem {
+    static toCatalogItem(concept: AthenaConcept): CatalogItem {
+        const id = (concept.id || (concept as any).conceptId)?.toString();
+        if (!id) throw new Error("Concept ID is missing");
+
         return {
-            id: concept.id.toString(),
-            name: concept.name,
+            id,
+            name: concept.name || (concept as any).conceptName,
             type: 'asset',
             metadata: {
-                code: concept.code || concept.conceptCode,
-                vocabulary: concept.vocabulary || concept.vocabularyId,
-                domain: concept.domain || concept.domainId,
-                conceptClass: concept.conceptClass || concept.conceptClassId,
+                code: concept.code || (concept as any).conceptCode,
+                vocabulary: concept.vocabulary || (concept as any).vocabularyId,
+                domain: concept.domain || (concept as any).domainId,
+                conceptClass: (concept as any).conceptClass || (concept as any).conceptClassId,
                 standardConcept: concept.standardConcept,
-                invalidReason: concept.invalidReason || 'Valid'
+                invalidReason: (concept as any).invalidReason || 'Valid'
             }
         };
     }
@@ -158,7 +171,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                 success: false,
                 message: `Athena returned unexpected status ${response.status}`
             };
-        } catch (error: any) {
+        } catch (error: unknown) {
             return {
                 success: false,
                 message: `Failed to connect to Athena: ${this.getErrorMessage(error)}`
@@ -181,8 +194,9 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
         if (cached) return cached;
 
         // 2. Check In-flight (Deduplication)
-        if (inflightRequests.has(cacheKey)) {
-            return inflightRequests.get(cacheKey);
+        const inflight = inflightRequests.get(cacheKey);
+        if (inflight) {
+            return inflight as Promise<CatalogItem[]>;
         }
 
         const requestPromise = (async () => {
@@ -190,7 +204,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                 const url = this.buildUrl(creds.baseUrl, '/api/v1/concepts');
 
                 // Athena API supports filtering by domain, standardConcept, vocabulary, etc.
-                const params: any = {
+                const params: Record<string, string | number | boolean> = {
                     query,
                     pageSize: 100,
                     invalidReason: 'Valid'
@@ -289,8 +303,9 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
         if (cached) return cached;
 
         // 2. In-flight Deduplication
-        if (inflightRequests.has(cacheKey)) {
-            return inflightRequests.get(cacheKey);
+        const inflight = inflightRequests.get(cacheKey);
+        if (inflight) {
+            return inflight as Promise<CatalogItem | null>;
         }
 
         const requestPromise = (async () => {
@@ -303,7 +318,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
                 if (response.data) {
                     const mapped = ConceptMapper.toCatalogItem(response.data);
                     reqCache.set(cacheKey, mapped, 300); // cache details for 5 mins
-                    return mapped as any;
+                    return mapped;
                 }
                 return null;
             } catch (error) {
@@ -333,9 +348,9 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
     /**
      * Fetch relationships for a concept
      */
-    async getRelationships(creds: AthenaCredentials, id: string): Promise<any[]> {
+    async getRelationships(creds: AthenaCredentials, id: string): Promise<AthenaRelationship[]> {
         const cacheKey = `rels:${creds.baseUrl}:${id}`;
-        const cached = reqCache.get<any[]>(cacheKey);
+        const cached = reqCache.get<AthenaRelationship[]>(cacheKey);
         if (cached) return cached;
 
         try {
@@ -347,9 +362,9 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
             
             // Athena API returns a nested structure: { items: [ { relationships: [...] } ] }
             const rawItems = response.data?.items || [];
-            const results: any[] = [];
+            const results: AthenaRelationship[] = [];
             
-            rawItems.forEach((group: any) => {
+            rawItems.forEach((group: { relationships: AthenaRelationship[] }) => {
                 if (group.relationships && Array.isArray(group.relationships)) {
                     results.push(...group.relationships);
                 }
@@ -373,9 +388,9 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
 
         try {
             const url = this.buildUrl(creds.baseUrl, '/api/v1/vocabularies');
-            const response = await client.get(url, { timeout: this.DEFAULT_TIMEOUT });
+            const response = await client.get<{ id: string }[]>(url, { timeout: this.DEFAULT_TIMEOUT });
             if (Array.isArray(response.data)) {
-                const results = response.data.map((v: any) => v.id);
+                const results = response.data.map((v) => v.id);
                 reqCache.set(cacheKey, results, 300); // cache vocabs for 5 minutes
                 return results;
             }
@@ -396,7 +411,7 @@ export class AthenaAdapter implements IDataConnector<AthenaCredentials> {
         return `${base}${normalizedPath}`;
     }
 
-    private getErrorMessage(error: any): string {
+    private getErrorMessage(error: unknown): string {
         if (axios.isAxiosError(error)) {
             return error.response?.data?.message || error.message;
         }

@@ -5,76 +5,65 @@ import { BaseMessage } from "@langchain/core/messages";
 export declare const EvidenceGraphState: import("@langchain/langgraph").AnnotationRoot<{
     request: import("@langchain/langgraph").LastValue<string>;
     intent: import("@langchain/langgraph").LastValue<"unknown" | "design" | "analytics" | "reporting" | "scoring">;
-    tokenUsage: import("@langchain/langgraph").BaseChannel<number, number | import("@langchain/langgraph").OverwriteValue<number>, unknown>;
+    tokenUsage: import("@langchain/langgraph").BinaryOperatorAggregate<number, number>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<any>;
 }>;
 export type EvidenceGraphType = typeof EvidenceGraphState.State;
-export declare const evidenceGraph: import("@langchain/langgraph").CompiledStateGraph<{
-    request: string;
-    intent: "unknown" | "design" | "analytics" | "reporting" | "scoring";
-    tokenUsage: number;
-    requestId: string;
-    messages: BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[];
-    results: Record<string, any>;
-    errors: any[];
-    auditTrail: string[];
-    finalResponse: any;
-}, {
-    request?: string | undefined;
-    intent?: "unknown" | "design" | "analytics" | "reporting" | "scoring" | undefined;
-    tokenUsage?: number | import("@langchain/langgraph").OverwriteValue<number> | undefined;
-    requestId?: string | undefined;
-    messages?: BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]> | undefined;
-    results?: Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>> | undefined;
-    errors?: any[] | import("@langchain/langgraph").OverwriteValue<any[]> | undefined;
-    auditTrail?: string[] | import("@langchain/langgraph").OverwriteValue<string[]> | undefined;
-    finalResponse?: any;
-}, "classify" | "dispatch" | "synthesize" | "__start__", {
+export declare const evidenceGraph: import("@langchain/langgraph").CompiledStateGraph<import("@langchain/langgraph").StateType<{
     request: import("@langchain/langgraph").LastValue<string>;
     intent: import("@langchain/langgraph").LastValue<"unknown" | "design" | "analytics" | "reporting" | "scoring">;
-    tokenUsage: import("@langchain/langgraph").BaseChannel<number, number | import("@langchain/langgraph").OverwriteValue<number>, unknown>;
+    tokenUsage: import("@langchain/langgraph").BinaryOperatorAggregate<number, number>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+    finalResponse: import("@langchain/langgraph").LastValue<any>;
+}>, import("@langchain/langgraph").UpdateType<{
+    request: import("@langchain/langgraph").LastValue<string>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "design" | "analytics" | "reporting" | "scoring">;
+    tokenUsage: import("@langchain/langgraph").BinaryOperatorAggregate<number, number>;
+    requestId: import("@langchain/langgraph").LastValue<string>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+    finalResponse: import("@langchain/langgraph").LastValue<any>;
+}>, "__start__" | "dispatch" | "synthesize" | "classify", {
+    request: import("@langchain/langgraph").LastValue<string>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "design" | "analytics" | "reporting" | "scoring">;
+    tokenUsage: import("@langchain/langgraph").BinaryOperatorAggregate<number, number>;
+    requestId: import("@langchain/langgraph").LastValue<string>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<any>;
 }, {
     request: import("@langchain/langgraph").LastValue<string>;
     intent: import("@langchain/langgraph").LastValue<"unknown" | "design" | "analytics" | "reporting" | "scoring">;
-    tokenUsage: import("@langchain/langgraph").BaseChannel<number, number | import("@langchain/langgraph").OverwriteValue<number>, unknown>;
+    tokenUsage: import("@langchain/langgraph").BinaryOperatorAggregate<number, number>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<any>;
-}, import("@langchain/langgraph").StateDefinition, {
-    classify: {
-        intent: "unknown" | "design" | "analytics" | "reporting" | "scoring";
-    };
-    dispatch: {
-        results: any;
-    };
-    synthesize: {
-        finalResponse: string;
-        messages: import("@langchain/core/messages").AIMessageChunk<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>>[];
-    };
-}, unknown, unknown>;
+}, import("@langchain/langgraph").StateDefinition>;
 export declare function runEvidenceGraph(request: string, threadId?: string): Promise<import("@langchain/langgraph").StateType<{
     request: import("@langchain/langgraph").LastValue<string>;
     intent: import("@langchain/langgraph").LastValue<"unknown" | "design" | "analytics" | "reporting" | "scoring">;
-    tokenUsage: import("@langchain/langgraph").BaseChannel<number, number | import("@langchain/langgraph").OverwriteValue<number>, unknown>;
+    tokenUsage: import("@langchain/langgraph").BinaryOperatorAggregate<number, number>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<any>;
 }>>;
 //# sourceMappingURL=evidence-graph.d.ts.map

@@ -52,7 +52,7 @@ export function MarketplaceConcierge({
                 ])
                 
                 // Combine and score (simulated scoring)
-                const combined = [...products, ...datasets].map((item, idx) => ({
+                const combined = [...products, ...datasets].map((item: any, idx) => ({
                     ...item,
                     matchScore: Math.floor(95 - (idx * 5) - (Math.random() * 5)),
                     matchReason: item.type === "Data Product" 

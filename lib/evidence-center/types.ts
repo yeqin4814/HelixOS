@@ -214,7 +214,7 @@ export interface EvidenceStudyArtifact {
     updatedAt?: string;
     uri?: string;
     source: "mock" | "generated" | "imported" | "pushed" | "manual";
-    metadata?: Record<string, any>;
+    metadata?: Record<string, unknown>;
 }
 
 export interface EvidenceStudyGate {

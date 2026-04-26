@@ -74,7 +74,7 @@ export function FindingCard({
         {/* Superseded Badge */}
         {finding.analytics?.superseded_by && (
           <div className="absolute top-2 left-2 z-30 px-2 py-0.5 bg-destructive/10 border border-destructive/20 rounded-md shadow-sm backdrop-blur-sm animate-pulse">
-            <span className="text-[8px] font-black uppercase tracking-widest text-destructive font-fira">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-destructive font-fira">
               Superseded
             </span>
           </div>
@@ -128,7 +128,7 @@ export function FindingCard({
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-card/90 backdrop-blur-md rounded-2xl p-1.5 border-border/50">
                       <DropdownMenuItem 
-                          className="rounded-xl px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 font-fira"
+                          className="rounded-xl px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/50 font-fira"
                           onClick={(e) => {
                                e.stopPropagation();
                                onToggleSelection(finding.id);
@@ -178,14 +178,14 @@ export function FindingCard({
             {finding.title}
           </h4>
           
-          <p className={cn("text-[11px] font-medium text-muted-foreground/60 line-clamp-3 leading-relaxed mb-4", compactView && "text-[10px] line-clamp-2 mb-2")}>
+          <p className={cn("text-[12px] font-medium text-muted-foreground/60 line-clamp-3 leading-relaxed mb-4", compactView && "text-[11px] line-clamp-2 mb-2")}>
             {finding.findings}
           </p>
 
           {!compactView && (
             <div className="flex flex-wrap gap-1.5 mb-4">
               {finding.entities.slice(0, 3).map((entity, entityIdx) => (
-                <span key={`${entity}-${entityIdx}`} className="text-[8px] font-black uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50 font-fira tracking-wider">
+                <span key={`${entity}-${entityIdx}`} className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground/50 font-fira tracking-wider">
                   {entity}
                 </span>
               ))}

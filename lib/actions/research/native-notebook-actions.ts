@@ -20,6 +20,49 @@ type NativeNoteRow = {
     updated_at: string;
 };
 
+type NotebookRow = {
+    id: string;
+    name: string;
+    description: string | null;
+    created_at: string;
+    updated_at: string;
+};
+
+type FindingRow = {
+    id: string;
+    notebook_id: string;
+    title: string;
+    type: string | null;
+    source: string | null;
+    year: number | null;
+    findings: string | null;
+    entities: string | null;
+    url: string | null;
+    vault_type: string | null;
+};
+
+type WikiSectionRow = {
+    id: string;
+    notebook_id: string;
+    title: string;
+    content: string;
+    source_ids: string | null;
+    agent_id: string | null;
+    synthesis_type: string | null;
+    confidence_score: number | null;
+    uncertainty_notes: string | null;
+    updated_at: string;
+};
+
+type EdgeRow = {
+    id: string;
+    notebook_id: string;
+    from_id: string;
+    to_id: string;
+    role: string;
+    confidence: number;
+};
+
 function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
     return {
         id: row.id,
@@ -43,25 +86,25 @@ function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
 export async function listNativeNotebooks() {
 
     try {
-        const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as any[];
+        const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as NotebookRow[];
         
         const notebooks: ResearchNotebook[] = await Promise.all(rows.map(async (row) => {
             const [findingRows, noteRows, wikiRows, edgeRows] = await Promise.all([
-                db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as Promise<any[]>,
+                db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as Promise<FindingRow[]>,
                 db.query("SELECT * FROM research_notes WHERE notebook_id = ?", [row.id]) as Promise<NativeNoteRow[]>,
-                db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [row.id]) as Promise<any[]>,
-                db.query("SELECT * FROM research_kg_edges WHERE notebook_id = ?", [row.id]) as Promise<any[]>
+                db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [row.id]) as Promise<WikiSectionRow[]>,
+                db.query("SELECT * FROM research_kg_edges WHERE notebook_id = ?", [row.id]) as Promise<EdgeRow[]>
             ]);
             
             const findings: FindingCard[] = findingRows.map(f => ({
                 id: f.id,
                 title: f.title,
-                type: f.type || 'publication',
+                type: (f.type as any) || 'publication',
                 source: f.source || 'Unknown',
-                year: f.year,
+                year: f.year || undefined,
                 findings: f.findings || '',
                 entities: f.entities ? JSON.parse(f.entities) : [],
-                url: f.url,
+                url: f.url === null ? undefined : f.url,
                 vault: (f.vault_type as 'personal' | 'foundry') || 'personal',
                 relevance: 1 // Default relevance for manual notebooks
             }));
@@ -78,6 +121,9 @@ export async function listNativeNotebooks() {
                     content: w.content,
                     sourceIds: w.source_ids ? JSON.parse(w.source_ids) : [],
                     agentId: w.agent_id || undefined,
+                    sectionType: w.synthesis_type as any,
+                    confidenceScore: w.confidence_score || undefined,
+                    uncertaintyNotes: w.uncertainty_notes || undefined,
                     updatedAt: new Date(w.updated_at)
                 })),
                 graphData: {
@@ -95,9 +141,10 @@ export async function listNativeNotebooks() {
         }));
         
         return { success: true, data: notebooks };
-    } catch (error: any) {
-        console.error("[DB] Failed to list native notebooks:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to list native notebooks:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -120,9 +167,10 @@ export async function createNativeNotebook(name: string, description?: string) {
             console.warn("[DB] Cache revalidation failed (expected in certain environments):", revalidateError);
         }
         return { success: true, data: { id, name, description, findings: [], createdAt: new Date() } };
-    } catch (error: any) {
-        console.error("[DB] Failed to create native notebook:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to create native notebook:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -172,9 +220,10 @@ export async function addFindingToNotebook(notebookId: string, finding: FindingC
             console.warn("[DB] Revalidate failed:", e);
         }
         return { success: true, data: { ...finding, id, vault } };
-    } catch (error: any) {
-        console.error("[DB] Failed to add finding to native notebook:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to add finding to native notebook:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -192,9 +241,10 @@ export async function promoteFoundryFinding(notebookId: string, findingId: strin
         
         revalidatePath("/research-notebook");
         return { success: true };
-    } catch (error: any) {
-        console.error("[DB] Failed to promote finding:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to promote finding:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -256,9 +306,10 @@ export async function createNativeNote(
                 updatedAt: new Date(),
             } satisfies NativeResearchNote,
         };
-    } catch (error: any) {
-        console.error("[DB] Failed to create native note:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to create native note:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -272,9 +323,10 @@ export async function listNativeNotes(notebookId: string) {
         ) as NativeNoteRow[];
 
         return { success: true, data: rows.map(mapNativeNote) };
-    } catch (error: any) {
-        console.error("[DB] Failed to list native notes:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to list native notes:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -297,19 +349,19 @@ export async function searchNativeNotebookContent(notebookId: string, query: str
                  AND (title LIKE ? OR findings LIKE ?)
                  ORDER BY created_at DESC`,
                 [notebookId, likeQuery, likeQuery]
-            ) as Promise<any[]>,
+            ) as Promise<FindingRow[]>,
         ]);
 
         const findings: FindingCard[] = findingRows.map((row) => ({
             id: row.id,
             title: row.title,
-            type: row.type || "publication",
+            type: (row.type as any) || "publication",
             source: row.source || "Unknown",
             year: row.year || undefined,
             relevance: 1,
             findings: row.findings || "",
             entities: row.entities ? JSON.parse(row.entities) : [],
-            url: row.url || undefined,
+            url: row.url === null ? undefined : row.url,
         }));
 
         return {
@@ -319,9 +371,10 @@ export async function searchNativeNotebookContent(notebookId: string, query: str
                 findings,
             },
         };
-    } catch (error: any) {
-        console.error("[DB] Failed to search native notebook content:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to search native notebook content:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -340,9 +393,10 @@ export async function getNativeNote(noteId: string) {
         }
 
         return { success: true, data: mapNativeNote(row) };
-    } catch (error: any) {
-        console.error("[DB] Failed to get native note:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to get native note:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -353,9 +407,10 @@ export async function removeFindingFromNotebook(notebookId: string, findingId: s
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         revalidatePath("/research-notebook");
         return { success: true };
-    } catch (error: any) {
-        console.error("[DB] Failed to remove finding:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to remove finding:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -366,9 +421,10 @@ export async function removeNativeNote(notebookId: string, noteId: string) {
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         revalidatePath("/research-notebook");
         return { success: true };
-    } catch (error: any) {
-        console.error("[DB] Failed to remove note:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to remove note:", message);
+        return { success: false, error: message };
     }
 }
 export async function updateNotebookWikiSection(
@@ -380,13 +436,19 @@ export async function updateNotebookWikiSection(
     
     try {
         await db.execute(
-            `INSERT INTO research_wiki_sections (id, notebook_id, title, content, source_ids, agent_id)
-             VALUES (?, ?, ?, ?, ?, ?)
+            `INSERT INTO research_wiki_sections (
+                id, notebook_id, title, content, source_ids, agent_id,
+                synthesis_type, confidence_score, uncertainty_notes
+            )
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT(id) DO UPDATE SET
              title = excluded.title,
              content = excluded.content,
              source_ids = excluded.source_ids,
              agent_id = excluded.agent_id,
+             synthesis_type = excluded.synthesis_type,
+             confidence_score = excluded.confidence_score,
+             uncertainty_notes = excluded.uncertainty_notes,
              updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
             [
                 id,
@@ -394,16 +456,20 @@ export async function updateNotebookWikiSection(
                 section.title || "Untitled Section",
                 section.content || "",
                 JSON.stringify(section.sourceIds || []),
-                section.agentId || null
+                section.agentId || null,
+                section.sectionType || 'SUMMARY',
+                section.confidenceScore || 1.0,
+                section.uncertaintyNotes || null
             ]
         );
         
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         revalidatePath("/research-notebook");
         return { success: true, data: { ...section, id } };
-    } catch (error: any) {
-        console.error("[DB] Failed to update wiki section:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to update wiki section:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -415,8 +481,25 @@ export async function deleteWikiSection(notebookId: string, sectionId: string) {
         await db.execute("UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", [notebookId]);
         revalidatePath("/research-notebook");
         return { success: true };
-    } catch (error: any) {
-        console.error("[DB] Failed to delete wiki section:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to delete wiki section:", message);
+        return { success: false, error: message };
+    }
+}
+
+export async function createKnowledgeEdge(notebookId: string, fromId: string, toId: string, role: string, confidence: number = 1.0) {
+    const id = `edge_${uuidv4().substring(0, 8)}`;
+    try {
+        await db.execute(
+            `INSERT INTO research_kg_edges (id, notebook_id, from_id, to_id, role, confidence)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [id, notebookId, fromId, toId, role, confidence]
+        );
+        return { success: true, data: { id } };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[DB] Failed to create knowledge edge:", message);
+        return { success: false, error: message };
     }
 }

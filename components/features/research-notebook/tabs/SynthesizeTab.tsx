@@ -137,6 +137,7 @@ export function SynthesizeTab({
             <div className="flex-1 mt-6 rounded-[2.5rem] border border-border/40 overflow-hidden relative group">
                 <KnowledgeGraph 
                    data={activeNotebook?.findings || []} 
+                   edges={activeNotebook?.graphData?.links || []}
                    className="w-full h-full"
                 />
                 <div className="absolute bottom-6 left-6 flex items-center gap-3">

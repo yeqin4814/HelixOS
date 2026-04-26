@@ -10,15 +10,15 @@ export declare const JarvisCardSchema: z.ZodObject<{
     priority: z.ZodEnum<{
         high: "high";
         low: "low";
-        medium: "medium";
         critical: "critical";
+        medium: "medium";
     }>;
     agentId: z.ZodEnum<{
-        quality: "quality";
         policy: "policy";
         kpi: "kpi";
-        brokerage: "brokerage";
         access: "access";
+        quality: "quality";
+        brokerage: "brokerage";
         semantic: "semantic";
         team: "team";
     }>;
@@ -41,15 +41,15 @@ export declare const JarvisResponseSchema: z.ZodObject<{
         priority: z.ZodEnum<{
             high: "high";
             low: "low";
-            medium: "medium";
             critical: "critical";
+            medium: "medium";
         }>;
         agentId: z.ZodEnum<{
-            quality: "quality";
             policy: "policy";
             kpi: "kpi";
-            brokerage: "brokerage";
             access: "access";
+            quality: "quality";
+            brokerage: "brokerage";
             semantic: "semantic";
             team: "team";
         }>;

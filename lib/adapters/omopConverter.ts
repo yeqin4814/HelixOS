@@ -182,7 +182,7 @@ export class OmopConverterAdapter {
         const conceptMap = new Map<string, { id: number; domain: string }>();
         rationaleRows.forEach(r => conceptMap.set(r.source_code, { id: r.target_concept_id, domain: r.themis_domain_routing }));
 
-        const executionResult = await declarativeEngine.executeManifest(manifest, conceptMap, {});
+        const executionResult = await declarativeEngine.executeManifest(manifest, conceptMap as any, {} as any);
         
         return { 
             ...executionResult, 

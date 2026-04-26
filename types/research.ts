@@ -71,6 +71,7 @@ export interface WikiSection {
   sectionType?: 'SUMMARY' | 'PROFILE' | 'SOP' | 'INSIGHT'
   confidenceScore?: number
   uncertaintyNotes?: string
+  reasoning?: string
   metadata?: {
     confidence: number
     lastUpdated: string

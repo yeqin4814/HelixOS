@@ -37,7 +37,7 @@ export class PipelineBroker {
             
             try {
                 const inserted = await this.executeTask(task, sourceRows, externalConceptMap, personMap);
-                result.tasks.push({
+                (result.tasks as any[]).push({
                     name: task.name,
                     records_inserted: inserted,
                     duration_ms: Date.now() - taskStart
@@ -48,7 +48,7 @@ export class PipelineBroker {
             }
         }
 
-        result.records_processed = result.tasks.reduce((sum: number, t: any) => sum + (t.records_inserted || 0), 0);
+        result.records_processed = (result.tasks as any[]).reduce((sum: number, t: any) => sum + (t.records_inserted || 0), 0);
         return result;
     }
 

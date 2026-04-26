@@ -18,15 +18,7 @@ import {
 import { cn } from "@/lib/utils"
 import { ScrollArea } from "@/components/atomic/scroll-area"
 
-export interface MethodStep {
-    id: string;
-    agent: string;
-    action: string;
-    detail: string;
-    timestamp: string;
-    type: 'tool' | 'thought' | 'result' | 'error' | 'governance';
-    source?: string;
-}
+import { type MethodStep } from "@/lib/stores/protocol-store"
 
 interface AgentMethodsLogProps {
     steps: MethodStep[];

@@ -22,9 +22,9 @@ export declare const marketplaceTools: ({
         description: z.ZodString;
         tier: z.ZodEnum<{
             Gold: "Gold";
+            Platinum: "Platinum";
             Silver: "Silver";
             Bronze: "Bronze";
-            Platinum: "Platinum";
         }>;
         useCases: z.ZodArray<z.ZodString>;
         sourceCount: z.ZodOptional<z.ZodNumber>;

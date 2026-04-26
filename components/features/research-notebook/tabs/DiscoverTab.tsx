@@ -241,7 +241,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
                 </div>
                 
                 <div className="space-y-3 relative z-10">
-                  <h3 className="text-2xl font-black uppercase tracking-[0.3em] text-primary/80 font-fira">
+                  <h3 className="text-2xl font-bold uppercase tracking-[0.15em] text-primary/80 font-fira">
                     Workspace Inactive
                   </h3>
                   <p className="text-muted-foreground/60 max-w-sm text-sm leading-relaxed">
@@ -251,7 +251,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
 
                 <Button 
                   onClick={() => onNewNotebook?.()}
-                  className="relative z-10 px-8 h-12 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95 group"
+                  className="relative z-10 px-8 h-12 rounded-2xl bg-primary text-white font-bold uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95 group"
                   data-testid="empty-state-create-notebook"
                 >
                   <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform duration-500" />

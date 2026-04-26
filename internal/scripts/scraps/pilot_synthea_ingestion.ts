@@ -84,7 +84,7 @@ async function runPilotSyntheaIngestion() {
     const resConditions = await declarativeEngine.execute(syntheaManifest);
 
     console.log(">>> FINAL DQD REPORT (Synthea Pilot):");
-    console.table(resConditions.validation.details);
+    console.table((resConditions as any).validation.details);
 
     const personCount = (await db.query("SELECT COUNT(*) as count FROM omop_person_synthea"))[0].count;
     const conditionCount = (await db.query("SELECT COUNT(*) as count FROM omop_condition_occurrence_synthea"))[0].count;

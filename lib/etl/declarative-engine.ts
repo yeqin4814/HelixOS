@@ -14,12 +14,12 @@ export class IdService {
 
     async getNextId(tableName: string, targetIdColumn: string): Promise<number> {
         // Query current MAX from the target table to ensure continuity
-        const res = await db.query(`SELECT MAX(${targetIdColumn}) as maxId FROM ${tableName}`) as any[];
+        const res = await db.query(`SELECT MAX(${targetIdColumn}) as maxId FROM ${tableName}`) as Record<string, unknown>[];
         const maxId = Number(res[0]?.maxId) || 0;
         return maxId + 1;
     }
 
-    async resolveStableId(targetTable: string, sourcePk: any, sourceTable: string): Promise<{ id: number; exists: boolean }> {
+    async resolveStableId(targetTable: string, sourcePk: string | number, sourceTable: string): Promise<{ id: number; exists: boolean }> {
         const cacheKey = `${targetTable}:${sourcePk}`;
         if (this.localCache.has(cacheKey)) {
             return { id: this.localCache.get(cacheKey)!, exists: true };
@@ -29,7 +29,7 @@ export class IdService {
         const dbMapping = await db.query(
             `SELECT target_id FROM omop_id_mapping WHERE target_table = ? AND source_id = ?`,
             [targetTable, String(sourcePk)]
-        ) as any[];
+        ) as Record<string, unknown>[];
 
         if (dbMapping.length > 0) {
             const id = Number(dbMapping[0].target_id);
@@ -40,7 +40,7 @@ export class IdService {
         return { id: -1, exists: false };
     }
 
-    async persistMapping(sourceTable: string, sourcePk: any, targetTable: string, targetId: number) {
+    async persistMapping(sourceTable: string, sourcePk: string | number, targetTable: string, targetId: number): Promise<{ sql: string; args: (string | number)[] }> {
         const cacheKey = `${targetTable}:${sourcePk}`;
         this.localCache.set(cacheKey, targetId);
         
@@ -69,9 +69,9 @@ export class IdService {
 export class MappingBuilder {
     constructor(private idService: IdService) {}
 
-    async buildInsertStatement(step: TransformationStep, row: any, generatedId: number | null, sourceTable: string) {
+    async buildInsertStatement(step: TransformationStep, row: Record<string, unknown>, generatedId: number | null, sourceTable: string): Promise<{ sql: string; args: (string | number | boolean | null)[] }> {
         const columns = ['source_lineage_id'];
-        const args: any[] = [row.internal_id || 0];
+        const args: (string | number | boolean | null)[] = [(row.internal_id as any) || 0];
 
         if (generatedId !== null && step.target_id_column) {
             columns.push(step.target_id_column);
@@ -85,9 +85,9 @@ export class MappingBuilder {
             if (typeof mapping === 'string' && mapping.startsWith('$ID_LOOKUP(')) {
                 args.push(await this.handleIdLookup(mapping, row));
             } else if (typeof mapping === 'string' && mapping.startsWith('$SOURCE_COL:')) {
-                args.push(row[mapping.split(':')[1]] ?? step.fallback_values?.[targetField] ?? null);
+                args.push((row[mapping.split(':')[1]] as string | number | boolean | null) ?? step.fallback_values?.[targetField] ?? null);
             } else {
-                args.push(row[mapping] ?? step.fallback_values?.[targetField] ?? null);
+                args.push((row[mapping] as string | number | boolean | null) ?? step.fallback_values?.[targetField] ?? null);
             }
         }
 
@@ -101,17 +101,17 @@ export class MappingBuilder {
         };
     }
 
-    private async handleIdLookup(mapping: string, row: any): Promise<number | null> {
+    private async handleIdLookup(mapping: string, row: Record<string, unknown>): Promise<number | null> {
         const parts = mapping.replace('$ID_LOOKUP(', '').replace(')', '').split(', ');
         const targetTbl = parts[0];
-        const sourceVal = row[parts[1]] || null;
+        const sourceVal = (row[parts[1]] as string | number) || null;
         if (sourceVal === null) return null;
 
         const { id } = await this.idService.resolveStableId(targetTbl, sourceVal, "");
         return id === -1 ? null : id;
     }
 
-    private injectStandardTypeConcept(step: TransformationStep, columns: string[], args: any[]) {
+    private injectStandardTypeConcept(step: TransformationStep, columns: string[], args: (string | number | boolean | null)[]) {
         const realBase = step.target_table.replace('omop_', '').split('_')[0]; 
         const typeCol = `${realBase}_type_concept_id`;
         const isExcluded = ['person', 'location', 'care_site', 'id_mapping'].includes(realBase);
@@ -131,7 +131,7 @@ export class LandingEngine implements IEngineStage {
         const landing = manifest.stages?.landing;
         const targetTable = Array.isArray(landing) ? landing[0]?.target_staging_table : landing?.target_staging_table;
         logger.info(`[Landing] Routing raw ingestion to "${targetTable}"`);
-        return { status: "Success", table: targetTable } as any;
+        return { status: "Success", table: targetTable };
     }
 }
 
@@ -158,24 +158,24 @@ export class TransformationEngine implements IEngineStage {
         const batchSize = manifest.options?.batch_size || 5000;
         const stableIdMapping = manifest.stages?.transformation?.stable_id_mapping !== false;
         const metrics: Record<string, number> = {};
-        const allInsertStatements: any[] = [];
-        const mappingInserts: any[] = [];
+        const allInsertStatements: { sql: string; args: unknown[] }[] = [];
+        const mappingInserts: { sql: string; args: unknown[] }[] = [];
         let totalRows = 0;
 
         for (const step of steps) {
             const sourceTable = step.source_table || context.source_table || manifest.source_table;
             if (!sourceTable) continue;
 
-            const results = await db.query(`SELECT * FROM ${sourceTable}`) as any[];
+            const results = await db.query(`SELECT * FROM ${sourceTable}`) as Record<string, unknown>[];
             totalRows += results.length;
             metrics[step.target_table] = 0;
 
-            for (const row of results) {
+            for (const row of results as Record<string, unknown>[]) {
                 let generatedId: number | null = null;
                 let mappingExists = false;
 
                 if (stableIdMapping && step.pk_mapping_source && step.target_table) {
-                    const sourcePk = row[step.pk_mapping_source];
+                    const sourcePk = row[step.pk_mapping_source] as string | number;
                     const { id, exists } = await this.idService.resolveStableId(step.target_table, sourcePk, sourceTable);
                     
                     if (exists) {
@@ -211,7 +211,7 @@ export class TransformationEngine implements IEngineStage {
             records_generated: allInsertStatements.length, 
             table_metrics: metrics,
             performance_mode: 'row_by_row'
-        } as any;
+        };
     }
 
     /**
@@ -245,7 +245,7 @@ export class TransformationEngine implements IEngineStage {
             const activeWorkers = [];
             
             // Determine field mappings once per step
-            const fields: { target: string, source: string, mapping: any }[] = [];
+            const fields: { target: string, source: string, mapping: string }[] = [];
             for (const [targetField, mapping] of Object.entries(step.mappings)) {
                 if (targetField === step.target_id_column) continue;
                 fields.push({ target: targetField, source: sourceTable, mapping });
@@ -327,7 +327,7 @@ export class TransformationEngine implements IEngineStage {
             table_metrics: metrics,
             performance_mode: 'vectorized',
             execution_time_ms: Date.now() - startTime
-        } as any;
+        };
     }
 
     /**
@@ -389,7 +389,7 @@ export class TransformationEngine implements IEngineStage {
             await db.execute(vectorizedSql);
             
             // Metrics collection
-            const countRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable} ${step.filter_logic ? `WHERE ${step.filter_logic}` : ''}`) as any[];
+            const countRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable} ${step.filter_logic ? `WHERE ${step.filter_logic}` : ''}`) as Record<string, unknown>[];
             metrics[step.target_table] = Number(countRes[0].count);
             totalProcessed += metrics[step.target_table];
         }
@@ -401,10 +401,10 @@ export class TransformationEngine implements IEngineStage {
             table_metrics: metrics,
             performance_mode: 'vectorized',
             execution_time_ms: Date.now() - startTime
-        } as any;
+        };
     }
 
-    private generateVectorizedSql(step: any, sourceTable: string, targetFields: string[], selectFields: string[]): string {
+    private generateVectorizedSql(step: TransformationStep, sourceTable: string, targetFields: string[], selectFields: string[]): string {
         return `
             INSERT INTO ${step.target_table} (${targetFields.join(', ')})
             SELECT ${selectFields.join(', ')}
@@ -439,8 +439,8 @@ export class StandardizationEngine implements IEngineStage {
             const standardColumn = `${config.concept}_concept_id`;
             const sourceColumn = `${config.source}_source_value`;
 
-            const results = await db.query(`SELECT DISTINCT ${sourceColumn} FROM ${step.target_table} WHERE ${standardColumn} IS NULL OR ${standardColumn} = 0`) as any[];
-            const sourceValues = results.map(r => r[sourceColumn]).filter(v => !!v);
+            const results = await db.query(`SELECT DISTINCT ${sourceColumn} FROM ${step.target_table} WHERE ${standardColumn} IS NULL OR ${standardColumn} = 0`) as Record<string, unknown>[];
+            const sourceValues = results.map(r => r[sourceColumn] as string).filter(v => !!v);
 
             if (sourceValues.length > 0) {
                 for (const code of sourceValues) {
@@ -455,7 +455,7 @@ export class StandardizationEngine implements IEngineStage {
                 tablesEnriched.push(step.target_table);
             }
         }
-        return { status: "Success", tables_enriched: tablesEnriched } as any;
+        return { status: "Success", tables_enriched: tablesEnriched };
     }
 
     private getTableConfig(tableName: string) {
@@ -470,23 +470,22 @@ export class StandardizationEngine implements IEngineStage {
 export class ProfilingEngine implements IEngineStage {
     async execute(manifest: ETLManifest, context: ETLContext): Promise<ETLResult> {
         const sourceTable = context.source_table || manifest.source_table;
-        if (!sourceTable) return { status: "Skipped", message: "No source table" } as any;
+        if (!sourceTable) return { status: "Skipped", message: "No source table" };
 
         logger.info(`[Profiling] Analyzing source table "${sourceTable}"`);
-        const columns = await db.query(`PRAGMA table_info(${sourceTable})`) as any[];
-        const profiles: ColumnProfile[] = [];
-
-        const totalRowsRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable}`) as any[];
+        const totalRowsRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable}`) as Record<string, unknown>[];
         const totalRows = Number(totalRowsRes[0].count);
 
-        if (totalRows === 0) return { status: "Success", profiles: [] } as any;
+        if (totalRows === 0) return { status: "Success", profiles: [] };
 
+        const profiles: ColumnProfile[] = [];
+        const columns = await db.query(`PRAGMA table_info(${sourceTable})`) as Record<string, unknown>[];
         for (const col of columns) {
-            const name = col.name;
-            const nullCountRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable} WHERE ${name} IS NULL`) as any[];
+            const name = col.name as string;
+            const nullCountRes = await db.query(`SELECT COUNT(*) as count FROM ${sourceTable} WHERE ${name} IS NULL`) as Record<string, unknown>[];
             const nullCount = Number(nullCountRes[0].count);
             
-            const uniqueCountRes = await db.query(`SELECT COUNT(DISTINCT ${name}) as count FROM ${sourceTable}`) as any[];
+            const uniqueCountRes = await db.query(`SELECT COUNT(DISTINCT ${name}) as count FROM ${sourceTable}`) as Record<string, unknown>[];
             const uniqueCount = Number(uniqueCountRes[0].count);
 
             const topValues = await db.query(`
@@ -495,19 +494,19 @@ export class ProfilingEngine implements IEngineStage {
                 GROUP BY ${name} 
                 ORDER BY count DESC 
                 LIMIT 5
-            `) as any[];
+            `) as Record<string, unknown>[];
 
             profiles.push({
                 columnName: name,
-                dataType: col.type,
+                dataType: col.type as string,
                 nullCount,
                 nullPercentage: (nullCount / totalRows) * 100,
                 uniqueCount,
-                topValues: topValues.map(v => ({ value: v.value, count: Number(v.count) }))
+                topValues: topValues.map(v => ({ value: v.value as string | number | boolean | null, count: Number(v.count) }))
             });
         }
 
-        return { status: "Success", profiles } as any;
+        return { status: "Success", profiles };
     }
 }
 
@@ -517,14 +516,16 @@ export class ProfilingEngine implements IEngineStage {
 export class VerificationEngine implements IEngineStage {
     async execute(manifest: ETLManifest, context: ETLContext): Promise<ETLResult> {
         logger.info(`[Verification] Executing automated DQD integrity scan`);
-        const targetTables = Object.keys(context.transformation?.table_metrics || {});
+        const tableMetrics = (context.transformation as ETLResult | undefined)?.table_metrics || {};
+        const targetTables = Object.keys(tableMetrics);
         // If results from transformation stage are available in context or we derive them
-        let rules: any[] = [];
+        let rules: Record<string, unknown>[] = [];
         try {
-            rules = await qualityChecker.executeDQDRules(targetTables) || [];
-        } catch (e: any) {
-            logger.error(`[HTDE] DQD rules execution failed: ${e}`);
-            return { status: "Failure", error: e.message } as any;
+            rules = await qualityChecker.executeDQDRules(targetTables) as any as Record<string, unknown>[] || [];
+        } catch (error) {
+            const message = error instanceof Error ? error.message : "Unknown error";
+            logger.error(`[HTDE] DQD rules execution failed: ${message}`);
+            return { status: "Failure", error: message };
         }
         
         if (!Array.isArray(rules)) {
@@ -532,11 +533,11 @@ export class VerificationEngine implements IEngineStage {
             rules = [];
         }
 
-        const hasFailures = rules.some((r: any) => r.status === "FAIL");
+        const hasFailures = rules.some((r) => r.status === "FAIL");
         return {
             status: hasFailures ? "Failure" : "Success",
             rules
-        } as any;
+        };
     }
 }
 
@@ -571,20 +572,21 @@ export class DeclarativeEngine {
     /**
      * Executes the configured pipeline stages defined in the manifest
      */
-    async execute(manifest: ETLManifest, context: ETLContext = {}): Promise<any> {
+    async execute(manifest: ETLManifest, context: ETLContext = {}): Promise<ETLResult> {
         logger.info(`[HTDE] Starting multi-stage ingestion loop: ${manifest.manifest_id}`);
-        const results: Record<string, any> = {};
+        const results: Record<string, ETLResult> = {};
         const stageConfigs = manifest.stages || {};
         
         // Define the execution sequence based on standard order
         const executionOrder = ['landing', 'profiling', 'transformation', 'standardization', 'verification'];
         
         for (const stageName of executionOrder) {
-            const hasExplicitConfig = (stageConfigs as any)[stageName];
+            const stageConfigs = (manifest.stages || {}) as Record<string, unknown>;
+            const hasExplicitConfig = stageConfigs[stageName];
             const shouldRun = hasExplicitConfig || 
                              (stageName === 'transformation' && manifest.steps) || 
                              (stageName === 'profiling' && context.force_profile) ||
-                             (stageName === 'verification' && results.transformation);
+                             (stageName === 'verification' && !!results.transformation);
 
             if (shouldRun) {
                 const stage = this.stages.get(stageName);
@@ -598,9 +600,10 @@ export class DeclarativeEngine {
                             logger.warn(`[HTDE] Circuit breaker triggered by stage: ${stageName}`);
                             break;
                         }
-                    } catch (err: any) {
-                        logger.error(`[HTDE] Stage "${stageName}" failed critically: ${err.message}`);
-                        results[stageName] = { status: "Failure", error: err.message };
+                    } catch (err) {
+                        const message = err instanceof Error ? err.message : "Unknown error";
+                        logger.error(`[HTDE] Stage "${stageName}" failed critically: ${message}`);
+                        results[stageName] = { status: "Failure", error: message };
                         if (manifest.options?.circuit_breaker) break;
                     }
                 }
@@ -612,8 +615,8 @@ export class DeclarativeEngine {
         const totalMetrics = results.transformation?.table_metrics || {};
         
         // Final status is "Failure" if any stage reported "Failure" OR if any stage threw an error
-        const anyFailure = Object.values(results).some((r: any) => 
-            r.status === "Failure" || (Array.isArray(r) && r.some(rule => rule.status === "FAIL"))
+        const anyFailure = Object.values(results).some((r) => 
+            r.status === "Failure" || (Array.isArray(r.rules) && (r.rules as Record<string, unknown>[]).some(rule => rule.status === "FAIL"))
         );
 
         return {
@@ -624,7 +627,7 @@ export class DeclarativeEngine {
         };
     }
 
-    async executeManifest(manifest: ETLManifest, conceptMap: any, personMap: any): Promise<any> {
+    async executeManifest(manifest: ETLManifest, conceptMap: Map<string, number>, personMap: Map<string, number>): Promise<ETLResult> {
         const res = await this.execute(manifest, { conceptMap, personMap });
         console.log("[DEBUG] executeManifest returning:", JSON.stringify(res, null, 2));
         return res;

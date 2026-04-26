@@ -5,6 +5,17 @@ import { KnowledgeRelationship, SemanticRole } from "@/types/research-kg";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
 
+interface KGEdgeRow {
+    id: string;
+    notebook_id: string;
+    from_id: string;
+    to_id: string;
+    role: string;
+    context_snippet: string | null;
+    confidence: number;
+    created_at: string;
+}
+
 /**
  * Ensure the research_kg_edges table exists.
  * Uses CREATE TABLE IF NOT EXISTS for idempotency.
@@ -48,7 +59,7 @@ export async function persistKGEdge(
             `SELECT id FROM research_kg_edges 
              WHERE notebook_id = ? AND from_id = ? AND to_id = ? AND role = ?`,
             [notebookId, edge.fromId, edge.toId, edge.role]
-        ) as any[];
+        ) as { id: string }[];
 
         if (existing.length > 0) {
             // Update confidence and context if the relationship already exists
@@ -68,9 +79,10 @@ export async function persistKGEdge(
         );
 
         return { success: true, id, updated: false };
-    } catch (error: any) {
-        console.error("[KG-DB] Failed to persist KG edge:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[KG-DB] Failed to persist KG edge:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -98,9 +110,10 @@ export async function persistKGEdgesBatch(
         }
 
         return { success: true, persisted, skipped };
-    } catch (error: any) {
-        console.error("[KG-DB] Batch persist failed:", error);
-        return { success: false, error: error.message, persisted, skipped };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[KG-DB] Batch persist failed:", message);
+        return { success: false, error: message, persisted, skipped };
     }
 }
 
@@ -120,7 +133,7 @@ export async function loadKGEdges(
              WHERE notebook_id = ?
              ORDER BY created_at DESC`,
             [notebookId]
-        ) as any[];
+        ) as any as KGEdgeRow[];
 
         const edges: KnowledgeRelationship[] = rows.map(row => ({
             id: row.id,
@@ -132,9 +145,10 @@ export async function loadKGEdges(
         }));
 
         return { success: true, data: edges };
-    } catch (error: any) {
-        console.error("[KG-DB] Failed to load KG edges:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[KG-DB] Failed to load KG edges:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -153,9 +167,10 @@ export async function removeKGEdge(
             [edgeId, notebookId]
         );
         return { success: true };
-    } catch (error: any) {
-        console.error("[KG-DB] Failed to remove KG edge:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[KG-DB] Failed to remove KG edge:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -175,9 +190,10 @@ export async function removeKGEdgesForFinding(
             [notebookId, findingId, findingId]
         );
         return { success: true };
-    } catch (error: any) {
-        console.error("[KG-DB] Failed to remove KG edges for finding:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[KG-DB] Failed to remove KG edges for finding:", message);
+        return { success: false, error: message };
     }
 }
 
@@ -194,8 +210,9 @@ export async function clearKGEdges(notebookId: string) {
         );
         revalidatePath("/research-notebook");
         return { success: true };
-    } catch (error: any) {
-        console.error("[KG-DB] Failed to clear KG edges:", error);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[KG-DB] Failed to clear KG edges:", message);
+        return { success: false, error: message };
     }
 }

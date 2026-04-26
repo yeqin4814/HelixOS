@@ -1,7 +1,35 @@
+import curatedDatasets from "../../../scripts/db/seed/seed-marketplace-catalogue.json";
 import { AssetDetails, DataTier } from "@/lib/domain/asset-types";
 import { Domain } from "@/lib/domain/marketplace/domain";
-// @ts-ignore
-import curatedDatasets from "../../../scripts/db/seed/seed-marketplace-catalogue.json";
+
+interface CuratedDataset {
+  id: string;
+  name: string;
+  domain: string;
+  category: string;
+  description: string;
+  trustScore: number;
+  lastUpdated: string;
+  vendor: string;
+  tier: string;
+  schema?: { name: string; type: string; description?: string }[];
+  features?: string[];
+}
+
+interface OMHit {
+  _source: {
+    id: string;
+    name: string;
+    displayName?: string;
+    description?: string;
+    domain?: { displayName?: string };
+    owner?: { name?: string; displayName?: string };
+    columns?: { name: string; dataType: string; description?: string }[];
+    tags?: { name: string }[];
+    size?: string;
+    rows?: string;
+  };
+}
 
 const MARKETPLACE_ASSET_QUERY =
   "/api/marketplace/metadata?index=table_search_index&path=search/query?q=fullyQualifiedName%3AHelixMarketplace.*&size=100";
@@ -14,9 +42,9 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
     
     if (response.ok) {
       const data = await response.json();
-      const hits = data.hits?.hits || [];
+      const hits = (data.hits?.hits || []) as OMHit[];
 
-      omAssets = hits.map((hit: any) => {
+      omAssets = hits.map((hit) => {
         const source = hit._source;
         return {
           id: source.id,
@@ -40,12 +68,12 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
             steward: "System Admin",
             tech: "Helix Engineering"
           },
-          columns: source.columns?.map((c: any) => ({
+          columns: source.columns?.map((c) => ({
             name: c.name,
             type: c.dataType,
-            description: c.description
+            description: c.description || ""
           })) || [],
-          standards: source.tags?.map((t: any) => t.name) || [],
+          standards: source.tags?.map((t) => t.name) || [],
           offering: "Enterprise Dataset",
           size: source.size || "N/A",
           rows: source.rows || "N/A"
@@ -53,7 +81,7 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
       });
     }
 
-    const curatedAssets: AssetDetails[] = (curatedDatasets as any[]).map(d => ({
+    const curatedAssets: AssetDetails[] = (curatedDatasets as CuratedDataset[]).map(d => ({
       id: d.id,
       title: d.name,
       domain: new Domain(d.domain).toString(),
@@ -78,7 +106,7 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
         steward: "Helix Research Team",
         tech: "Marketplace Agent"
       },
-      columns: d.schema || [],
+      columns: (d.schema || []).map(s => ({ ...s, description: s.description || "" })),
       standards: d.features || []
     }));
 
@@ -86,9 +114,10 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
     const uniqueCurated = curatedAssets.filter(a => !existingIds.has(a.id));
 
     return [...uniqueCurated, ...omAssets];
-  } catch (error: any) {
-    console.error('Error fetching marketplace assets:', error);
-    return (curatedDatasets as any[]).map(d => ({
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error('Error fetching marketplace assets:', message);
+    return (curatedDatasets as CuratedDataset[]).map(d => ({
       id: d.id,
       title: d.name,
       domain: new Domain(d.domain).toString(),
@@ -113,7 +142,7 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
         steward: "Helix Research Team",
         tech: "Marketplace Agent"
       },
-      columns: d.schema || [],
+      columns: (d.schema || []).map(s => ({ ...s, description: s.description || "" })),
       standards: d.features || []
     }));
   } finally {
@@ -122,7 +151,7 @@ export async function fetchMarketplaceAssets(): Promise<AssetDetails[]> {
 }
 
 export async function fetchAssetDetails(id: string): Promise<AssetDetails | null> {
-  const curated = (curatedDatasets as any[]).find(d => d.id === id);
+  const curated = (curatedDatasets as CuratedDataset[]).find(d => d.id === id);
   if (curated) {
     return {
       id: curated.id,
@@ -149,9 +178,9 @@ export async function fetchAssetDetails(id: string): Promise<AssetDetails | null
         steward: "Helix Research Team",
         tech: "Marketplace Agent"
       },
-      columns: curated.schema || [],
+      columns: (curated.schema || []).map(s => ({ ...s, description: s.description || "" })),
       standards: curated.features || [],
-      vendorInfo: { name: curated.vendor, type: "Data Provider" } as any
+      vendorInfo: { name: curated.vendor, contact: "N/A", sla: "99.9%", fqn: curated.id }
     };
   }
 
@@ -185,14 +214,15 @@ export async function fetchAssetDetails(id: string): Promise<AssetDetails | null
         steward: "System Admin",
         tech: "Helix Engineering"
       },
-      columns: source.columns?.map((c: any) => ({
+      columns: source.columns?.map((c: { name: string; dataType: string; description?: string }) => ({
         name: c.name,
         type: c.dataType,
-        description: c.description
+        description: c.description || ""
       })) || []
     };
-  } catch (error: any) {
-    console.error(`[METADATA_CRITICAL] Error fetching details for asset ${id}:`, error);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error(`[METADATA_CRITICAL] Error fetching details for asset ${id}:`, message);
     return null;
   }
 }

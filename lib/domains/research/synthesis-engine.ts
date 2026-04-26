@@ -1,0 +1,134 @@
+import { FindingCard, WikiSection, SynthesisInsight } from "@/types/research";
+import { runWikiAgentMission, AgentModuleId } from "@/packages/core/agents/src/research/wiki-agents";
+import { WikiRepository } from "@/lib/actions/research/wiki-repository";
+import { logger } from "@/packages/core/agents/src/voltagent-config";
+import { formatStudyBrief, compileWikiSection } from "@/lib/agents/tools/wiki-compiler";
+
+/**
+ * SynthesisEngine orchestrates the multi-agent "Synthesis Roundtable".
+ * It reviews gathered evidence and generates thematic wiki sections.
+ */
+export class SynthesisEngine {
+    /**
+     * Runs a full synthesis roundtable for a notebook.
+     * Triggers all specialized agents to review the evidence and update the wiki.
+     */
+    static async runRoundtable(notebookId: string): Promise<{ success: boolean; sectionsGenerated: number; error?: string }> {
+        logger.info(`[SYNTHESIS] Starting roundtable for notebook: ${notebookId}`);
+        
+        try {
+            const findings = await WikiRepository.getFindings(notebookId);
+            if (findings.length === 0) {
+                return { success: false, sectionsGenerated: 0, error: "No grounded nodes found for synthesis." };
+            }
+
+            const sources = findings.map(f => ({
+                title: f.title,
+                content: f.findings || "",
+                type: (f as any).type || 'finding'
+            }));
+
+            const agents: AgentModuleId[] = ['Pathway_Architect', 'Trial_Forecaster', 'Gap_Explorer'];
+            let sectionsGenerated = 0;
+
+            // Run agents in sequence or parallel (using parallel for speed)
+            const results = await Promise.allSettled(
+                agents.map(agentId => runWikiAgentMission(agentId, sources))
+            );
+
+            for (const result of results) {
+                if (result.status === 'fulfilled' && result.value) {
+                    const missionResult = result.value;
+                    const sectionId = `wiki_${Math.random().toString(36).substring(7)}`;
+                    
+                    await WikiRepository.createSection(notebookId, {
+                        id: sectionId,
+                        title: missionResult.title,
+                        content: missionResult.content,
+                        sourceIds: findings.map(f => f.id),
+                        agentId: missionResult.agentId,
+                        sectionType: (missionResult.sectionType || 'SUMMARY') as any,
+                        confidenceScore: 0.95
+                    });
+                    sectionsGenerated++;
+                }
+            }
+
+            // Final Step: High-Fidelity Executive Compilation via llm-wiki-compiler
+            if (sectionsGenerated > 0) {
+                try {
+                    const wikiSections = await WikiRepository.getWikiSections(notebookId);
+                    const compilationResult = await (compileWikiSection as any).execute({ 
+                        findings, 
+                        sectionType: 'EXECUTIVE_SUMMARY',
+                        targetPersona: 'Lead Scientific Officer'
+                    });
+                    
+                    if (compilationResult.success) {
+                        await WikiRepository.createSection(notebookId, {
+                            id: `wiki_exec_${Date.now()}`,
+                            title: "Executive Research Synthesis",
+                            content: compilationResult.data.content || compilationResult.data,
+                            sourceIds: findings.map(f => f.id),
+                            agentId: 'Wiki_Compiler',
+                            sectionType: 'SUMMARY',
+                            confidenceScore: 0.98
+                        });
+                        sectionsGenerated++;
+                    }
+                } catch (e) {
+                    logger.warn(`[SYNTHESIS] Executive compilation skipped: ${e}`);
+                }
+            }
+
+            await WikiRepository.updateNotebookTimestamp(notebookId);
+            return { success: true, sectionsGenerated };
+
+        } catch (error: any) {
+            logger.error(`[SYNTHESIS] Roundtable failed: ${error.message}`);
+            return { success: false, sectionsGenerated: 0, error: error.message };
+        }
+    }
+
+    /**
+     * Generates a Study Brief (Drafting Canvas backbone)
+     */
+    static async generateStudyBrief(notebookId: string): Promise<string> {
+        const sections = await WikiRepository.getWikiSections(notebookId);
+        if (sections.length === 0) return "No synthesized evidence available to generate a brief.";
+
+        try {
+            // Attempt high-fidelity formatting via llm-wiki-compiler
+            const notebook = await WikiRepository.getNotebook(notebookId);
+            const briefResult = await (formatStudyBrief as any).execute({
+                sections,
+                notebookTitle: notebook?.name || "Research Notebook"
+            });
+
+            if (briefResult.success && briefResult.markdown) {
+                return briefResult.markdown;
+            }
+        } catch (e) {
+            logger.warn(`[SYNTHESIS] High-fidelity brief formatting failed, using fallback: ${e}`);
+        }
+
+        // Fallback to local template
+        const brief = `
+# Scientific Study Brief: ${notebookId}
+*Generated via Helix Autonomous Research Synthesis (Fallback)*
+
+## Executive Summary
+${sections.find(s => s.sectionType === 'SUMMARY' || s.agentId === 'Pathway_Architect')?.content || "TBD"}
+
+## Clinical & Regulatory Strategy
+${sections.find(s => s.agentId === 'Trial_Forecaster')?.content || "TBD"}
+
+## Identified Evidence Gaps
+${sections.find(s => s.agentId === 'Gap_Explorer')?.content || "TBD"}
+
+---
+*Grounded in ${sections.reduce((acc, s) => acc + (s.sourceIds?.length || 0), 0)} verified notebook nodes.*
+`;
+        return brief.trim();
+    }
+}

@@ -16,14 +16,14 @@ import {
 import crypto from "crypto";
 import { applyRetentionDecay, detectSupersession } from "./research-scoring";
 
-export type NotebookActionResult = 
-    | { success: true; data: any; error?: never | null }
+export type NotebookActionResult<T = unknown> = 
+    | { success: true; data: T; error?: never | null }
     | { success: false; data?: never; error: string };
 
 /**
  * Unified parser for Nexus/MCP tool responses to handle varied JSON schemas and string results.
  */
-function parseNexusResponse(nexusResult: any, toolName: string): NotebookActionResult {
+function parseNexusResponse<T = unknown>(nexusResult: unknown, toolName: string): NotebookActionResult<T> {
     let parsed: any = nexusResult;
     
     if (typeof nexusResult === 'string') {
@@ -31,50 +31,51 @@ function parseNexusResponse(nexusResult: any, toolName: string): NotebookActionR
             parsed = JSON.parse(nexusResult);
         } catch (e) {
             console.warn(`[RESEARCH] ${toolName} result is not JSON, treating as raw:`, nexusResult);
-            return { success: true, data: nexusResult };
+            return { success: true, data: nexusResult as unknown as T };
         }
     }
 
     // Standard MCP/Nexus envelope handling
-    const data = parsed.data !== undefined ? parsed.data : parsed;
+    const data = parsed.data !== undefined ? parsed.data : (parsed.result !== undefined ? parsed.result : parsed);
     const success = parsed.success !== undefined ? (!!parsed.success) : true;
     const error = parsed.error || null;
 
     if (success && !error) {
-        return { success: true, data: data };
+        return { success: true, data: data as T };
     } else {
         return { success: false, error: error ? String(error) : 'Unknown failure' };
     }
 }
 
-export async function createResearchNotebook(title: string, context?: string): Promise<NotebookActionResult> {
+export async function createResearchNotebook(title: string, context?: string): Promise<NotebookActionResult<unknown>> {
     logger.info(`[RESEARCH] Creating notebook: ${title}`);
     try {
         const resultString = await nexus.callNotebookTool('create_notebook', { 
             title: title, 
             description: context 
         });
-        const result = parseNexusResponse(resultString, 'create_notebook');
+        const result = parseNexusResponse<unknown>(resultString, 'create_notebook');
         
         if (!result.success) {
             logger.warn(`[RESEARCH] Create notebook failed: ${result.error || 'Unknown error'}`);
         }
         revalidatePath('/research-notebook');
         return result;
-    } catch (error: any) {
-        logger.error(`[RESEARCH] Create notebook exception: ${error.message}`);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        logger.error(`[RESEARCH] Create notebook exception: ${message}`);
+        return { success: false, error: message };
     }
 }
 
-export async function addResearchNoteAction(notebookId: string, title: string, content: string, source_url?: string): Promise<NotebookActionResult> {
+export async function addResearchNoteAction(notebookId: string, title: string, content: string, source_url?: string): Promise<NotebookActionResult<unknown>> {
     logger.info(`[RESEARCH] Adding note to ${notebookId}: ${title}`);
     try {
         // 1. Fetch existing state to check for contradictions (supersession detection)
         const existingData = await getResearchNotebookAction(notebookId);
-        const existingFindings = existingData.success ? (existingData.data?.findings || []) : [];
+        const existingFindings = existingData.success ? ((existingData.data as any)?.findings || []) : [];
         const supersededId = detectSupersession(
-            { title, content, entities: [], year: new Date().getFullYear() }, 
+            { title, findings: content, entities: [], year: new Date().getFullYear() } as unknown as FindingCard, 
             existingFindings
         );
 
@@ -90,7 +91,7 @@ export async function addResearchNoteAction(notebookId: string, title: string, c
                 audit_reason: "Manual addition via Scout UI"
             }
         });
-        const result = parseNexusResponse(resultString, 'create_note');
+        const result = parseNexusResponse<unknown>(resultString, 'create_note');
         
         if (!result.success) {
             logger.warn(`[RESEARCH] Add note failed for ${notebookId}: ${result.error || 'Unknown error'}`);
@@ -101,9 +102,10 @@ export async function addResearchNoteAction(notebookId: string, title: string, c
             console.warn("[RESEARCH] Revalidate failed:", e);
         }
         return result;
-    } catch (error: any) {
-        logger.error(`[RESEARCH] Add note exception: ${error.message}`);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        logger.error(`[RESEARCH] Add note exception: ${message}`);
+        return { success: false, error: message };
     }
 }
 
@@ -115,8 +117,9 @@ export async function searchResearchNotesAction(notebookId: string, query: strin
             query 
         });
         return parseNexusResponse(result, 'search_notes');
-    } catch (error: any) {
-        logger.error(`[RESEARCH] Search failed: ${error.message}`);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        logger.error(`[RESEARCH] Search failed: ${message}`);
         throw error;
     }
 }
@@ -125,9 +128,10 @@ export async function listResearchNotebooksAction(): Promise<NotebookActionResul
     try {
         const result = await nexus.callNotebookTool('list_notebooks', {});
         return parseNexusResponse(result, 'list_notebooks');
-    } catch (error: any) {
-        logger.error(`[RESEARCH] List notebooks failed: ${error.message}`);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        logger.error(`[RESEARCH] List notebooks failed: ${message}`);
+        return { success: false, error: message };
     }
 }
 
@@ -137,14 +141,15 @@ export async function getResearchNotebookAction(notebookId: string): Promise<Not
         const parsed = parseNexusResponse(result, 'get_notebook');
         
         // Apply Retention Curve / Decay Logic (Wiki v2 pattern)
-        if (parsed.success && parsed.data?.findings) {
-            parsed.data.findings = applyRetentionDecay(parsed.data.findings);
+        if (parsed.success && (parsed.data as any)?.findings) {
+            (parsed.data as any).findings = applyRetentionDecay((parsed.data as any).findings);
         }
 
         return parsed;
-    } catch (error: any) {
-        console.error('Notebook action failure:', { tool: 'get_notebook', args: { notebookId }, error: error.message })
-        return { success: false, error: error.message || 'Operation failed' }
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error('Notebook action failure:', { tool: 'get_notebook', args: { notebookId }, error: message })
+        return { success: false, error: message || 'Operation failed' }
     }
 }
 
@@ -152,24 +157,25 @@ export async function getResearchNotebookAction(notebookId: string): Promise<Not
  * Crystallize a discovery mission into a permanent notebook digest.
  * Takes the current mission query and findings, synthesizes a summary, and persists it.
  */
-export async function crystallizeMissionAction(notebookId: string, missionQuery: string, findings: any[]) {
+export async function crystallizeMissionAction(notebookId: string, missionQuery: string, findings: FindingCard[]) {
     logger.info(`[RESEARCH] Crystallizing mission: "${missionQuery}" → ${notebookId} (${findings.length} findings)`);
     try {
         const digest = {
             title: `Mission Digest: ${missionQuery}`,
-            content: findings.slice(0, 10).map(f => `• [${f.type}] ${f.title} (${f.source}, ${f.year}) — Confidence: ${Math.round((f.analytics?.confidence || f.relevance) * 100)}%`).join('\n'),
+            content: findings.slice(0, 10).map(f => `• [${f.type}] ${f.title} (${f.source}, ${f.year}) — Confidence: ${Math.round((f.analytics?.confidence || f.relevance || 1) * 100)}%`).join('\n'),
             metadata: {
                 mission_query: missionQuery,
                 finding_count: findings.length,
                 crystallized_at: new Date().toISOString(),
-                top_entities: [...new Set(findings.flatMap((f: any) => f.entities || []))].slice(0, 10)
+                top_entities: [...new Set(findings.flatMap((f: FindingCard) => f.entities || []))].slice(0, 10)
             }
         };
 
         return await addResearchNoteAction(notebookId, digest.title, digest.content);
-    } catch (error: any) {
-        logger.error(`[RESEARCH] Crystallization failed: ${error.message}`);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        logger.error(`[RESEARCH] Crystallization failed: ${message}`);
+        return { success: false, error: message };
     }
 }
 
@@ -193,18 +199,17 @@ export async function addDiscoveryResultToNotebook(
         const { addFindingToNotebook } = await import('./native-notebook-actions');
         
         // Convert discovery result to FindingCard format
-        const finding: any = {
+        const finding: FindingCard = {
             id: documentId,
             title: result.title || `${source} Result ${documentId}`,
-            type: source === 'pubmed' ? 'publication' : 'trial',
+            type: source === 'pubmed' ? 'publication' : 'clinical_trial',
             source: source,
             findings: result.abstract || result.summary || result.content || '',
-            authors: Array.isArray(result.authors) ? result.authors : (result.authors ? [result.authors] : []),
+            authors: Array.isArray(result.authors) ? result.authors.join(', ') : (result.authors || ''),
             year: result.publicationYear || result.year || new Date().getFullYear(),
-            journal: result.journal || '',
             url: result.url || '',
             entities: result.entities || [],
-        };
+        } as unknown as FindingCard;
 
         // Use the native function which properly updates research_findings table
         const nativeResult = await addFindingToNotebook(notebookId, finding);
@@ -214,9 +219,10 @@ export async function addDiscoveryResultToNotebook(
         } else {
             return { success: false, error: nativeResult.error };
         }
-    } catch (error: any) {
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
         logger.error('Failed to add discovery result to notebook:', error);
-        return { success: false, error: error.message || 'Failed to save discovery result' };
+        return { success: false, error: message || 'Failed to save discovery result' };
     }
 }
 
@@ -228,7 +234,7 @@ export async function getFoundryResults(notebookId: string): Promise<DiscoverySe
         const rows = await db.query(
             "SELECT * FROM research_findings WHERE notebook_id = ? AND vault_type = 'foundry' ORDER BY created_at DESC",
             [notebookId]
-        ) as any[];
+        ) as any as FindingCard[];
 
         const results: FindingCard[] = rows.map(f => ({
             id: f.id,
@@ -237,7 +243,7 @@ export async function getFoundryResults(notebookId: string): Promise<DiscoverySe
             source: f.source || 'Foundry',
             year: f.year,
             findings: f.findings || '',
-            entities: f.entities ? JSON.parse(f.entities) : [],
+            entities: typeof f.entities === 'string' ? JSON.parse(f.entities as any) : (f.entities || []),
             url: f.url,
             vault: 'foundry' as const,
             relevance: 1
@@ -295,7 +301,7 @@ export async function getFoundryResults(notebookId: string): Promise<DiscoverySe
             searchTime: 0,
             failedSources: []
         };
-    } catch (error: any) {
+    } catch (error) {
         logger.error('Failed to fetch foundry results:', error);
         return {
             results: [],
@@ -337,7 +343,7 @@ async function getDiscoveryResult(
             url: '',
             [source === 'pubmed' ? 'pmid' : source === 'clinical-trials' ? 'nctId' : 'cochID']: documentId,
         };
-    } catch (error: any) {
+    } catch (error) {
         logger.error('Failed to fetch discovery result:', error);
         throw error;
     }
@@ -363,8 +369,9 @@ export async function getNotebooks(): Promise<Notebook[]> {
             updatedAt: new Date(nb.updatedAt as string),
             documentCount: (nb.documentCount as number) || 0,
         }));
-    } catch (error: any) {
-        logger.error('Failed to fetch notebooks:', error);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        logger.error('Failed to fetch notebooks:', message);
         return [];
     }
 }
@@ -394,7 +401,7 @@ export async function createNotebook(
             updatedAt: now,
             documentCount: 0,
         };
-    } catch (error: any) {
+    } catch (error) {
         logger.error('Failed to create notebook:', error);
         throw error;
     }

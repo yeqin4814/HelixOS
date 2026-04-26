@@ -5,21 +5,6 @@ export declare const qualityPlatformOrchestrator: {
     getSubAgents: () => (import("..").SemanticSubAgent | {
         name: string;
         purpose: string;
-        generateText: (message: string, options?: {
-            skipSummary?: boolean;
-        }) => Promise<{
-            text: string | undefined;
-            state: {
-                context: string;
-                rulesProcessed: number;
-                violations: string[];
-                score: number;
-                summary?: string | undefined;
-            };
-        }>;
-    } | {
-        name: string;
-        purpose: string;
         execute: (tableName: string, options?: {
             skipSummary?: boolean;
         }) => Promise<{
@@ -30,7 +15,7 @@ export declare const qualityPlatformOrchestrator: {
                     lastUpdated: string;
                     hoursSinceUpdate: number;
                     isStale: boolean;
-                    severity: "ok" | "critical" | "warning";
+                    severity: "ok" | "warning" | "critical";
                 } | undefined;
                 volume?: {
                     tableName: string;
@@ -50,12 +35,27 @@ export declare const qualityPlatformOrchestrator: {
                         fromType: string;
                         toType: string;
                     }[];
-                    riskLevel: "high" | "low" | "medium" | "none";
+                    riskLevel: "none" | "low" | "medium" | "high";
                 } | undefined;
             };
             status: "failed" | "initializing" | "processing" | "complete";
             errors: string[];
             summary?: string | undefined;
+        }>;
+    } | {
+        name: string;
+        purpose: string;
+        generateText: (message: string, options?: {
+            skipSummary?: boolean;
+        }) => Promise<{
+            text: string | undefined;
+            state: {
+                context: string;
+                rulesProcessed: number;
+                violations: string[];
+                score: number;
+                summary?: string | undefined;
+            };
         }>;
     } | {
         name: string;

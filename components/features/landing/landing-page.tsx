@@ -320,9 +320,9 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] flex items-center justify-center p-4 text"
+                        className="fixed inset-0 z-[100] flex items-center justify-center p-4"
                     >
-                        <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setShowLock(false)} />
+                        <div className="absolute inset-0 bg-black/60 backdrop-blur-xl transition-all" onClick={() => setShowLock(false)} />
                         <div className="relative z-10 w-full max-w-md">
                             <LockScreen onUnlock={onUnlock} />
                         </div>

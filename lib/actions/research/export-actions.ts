@@ -8,10 +8,16 @@ import { CochraneResult, ResearchIngestionSegment } from "@/types/research";
 import { generateMarkdownSummary, generatePlaintextSummary } from "@/lib/services/export-service";
 import { db } from "@/lib/db";
 
+interface SynthesisResult {
+    title?: string;
+    summary?: string;
+    content?: string;
+}
+
 /**
  * 1-Click Export: Pushes synthesized scientific insights into Protocol Engine.
  */
-export async function exportToProtocolEngineAction(notebookId: string, synthesisResult: any) {
+export async function exportToProtocolEngineAction(notebookId: string, synthesisResult: SynthesisResult) {
     logger.info(`[EXPORT] Exporting synthesis from ${notebookId} to Protocol Engine`);
     try {
         const protocol = await createProtocol({
@@ -26,16 +32,17 @@ export async function exportToProtocolEngineAction(notebookId: string, synthesis
         
         revalidatePath('/protocol-engine');
         return { success: true, protocol };
-    } catch (error: any) {
-        logger.error(`[EXPORT] Protocol Engine export failed: ${error.message}`);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        logger.error(`[EXPORT] Protocol Engine export failed: ${message}`);
+        return { success: false, error: message };
     }
 }
 
 /**
  * 1-Click Export: Pushes synthesized study parameters into Evidence Center.
  */
-export async function exportToEvidenceCenterAction(notebookId: string, synthesisResult: any) {
+export async function exportToEvidenceCenterAction(notebookId: string, synthesisResult: SynthesisResult) {
     logger.info(`[EXPORT] Exporting synthesis from ${notebookId} to Evidence Center`);
     try {
         const study = await createEvidenceStudy({
@@ -50,9 +57,10 @@ export async function exportToEvidenceCenterAction(notebookId: string, synthesis
         
         revalidatePath('/evidence-center');
         return { success: true, study };
-    } catch (error: any) {
-        logger.error(`[EXPORT] Evidence Center export failed: ${error.message}`);
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        logger.error(`[EXPORT] Evidence Center export failed: ${message}`);
+        return { success: false, error: message };
     }
 }
 
@@ -96,9 +104,10 @@ export async function exportCochraneToNotebook(
         revalidatePath(`/research-notebook/${notebookId}`);
         
         return segmentId;
-    } catch (error: any) {
-        logger.error(`[EXPORT] Cochrane export failed: ${error.message}`);
-        throw new Error(`Failed to export Cochrane result: ${error.message}`);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        logger.error(`[EXPORT] Cochrane export failed: ${message}`);
+        throw new Error(`Failed to export Cochrane result: ${message}`);
     }
 }
 
@@ -130,8 +139,9 @@ export async function bulkExportCochraneToNotebook(
                 segmentIds.push(segmentId);
                 successCount++;
             }
-        } catch (error: any) {
-            logger.error(`[EXPORT] Failed to export ${result.cochID}: ${error.message}`);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : "Unknown error";
+            logger.error(`[EXPORT] Failed to export ${result.cochID}: ${message}`);
             failureCount++;
         }
     }

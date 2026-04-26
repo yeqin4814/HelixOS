@@ -32,22 +32,25 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
     }
 
     return (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-background">
-            <div className="w-full max-w-md p-8 animate-in fade-in zoom-in-95 duration-500">
-                <div className="flex flex-col items-center text-center space-y-6">
-                    <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center ring-8 ring-primary/5">
-                        <Shield className="h-8 w-8 text-primary" />
+        <div className="w-full max-w-md animate-in fade-in zoom-in-95 duration-500">
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-border/50 bg-card/50 p-10 shadow-2xl backdrop-blur-xl dark:border-white/5">
+                {/* Subtle top glow */}
+                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-30" />
+                
+                <div className="flex flex-col items-center text-center space-y-8">
+                    <div className="h-20 w-20 rounded-[2rem] bg-primary/10 flex items-center justify-center ring-8 ring-primary/5 border border-primary/20">
+                        <Shield className="h-10 w-10 text-primary" />
                     </div>
 
                     <div className="space-y-2">
-                        <h1 className="text-2xl font-bold tracking-tight">Helix OS</h1>
-                        <p className="text-muted-foreground">Secure Unified Data Operating System</p>
+                        <h1 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">Helix OS</h1>
+                        <p className="text-muted-foreground font-medium">Secure Unified Data Operating System</p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="w-full space-y-4">
-                        <div className="space-y-2">
-                            <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <form onSubmit={handleSubmit} className="w-full space-y-6">
+                        <div className="space-y-3">
+                            <div className="relative group">
+                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                 <Input
                                     type="password"
                                     placeholder="Enter system access code…"
@@ -57,14 +60,14 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                                         setError(false)
                                     }}
                                     className={cn(
-                                        "pl-10 h-11 bg-muted/50 transition-all",
+                                        "pl-12 h-14 bg-muted/30 border-border/50 rounded-2xl transition-all text-lg focus:bg-muted/50",
                                         error && "border-destructive focus-visible:ring-destructive/30"
                                     )}
                                     autoFocus
                                 />
                             </div>
                             {error && (
-                                <p className="text-xs text-destructive font-medium animate-in slide-in-from-top-1">
+                                <p className="text-sm text-destructive font-semibold animate-in slide-in-from-top-1 px-1">
                                     Access denied. Invalid security code.
                                 </p>
                             )}
@@ -72,31 +75,38 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
 
                         <Button
                             type="submit"
-                            className="w-full h-11 font-medium transition-all hover:scale-[1.02]"
+                            className="w-full h-14 text-lg font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/20"
                             disabled={isLoading || !password}
                         >
-                            {isLoading ? "Authenticating…" : (
+                            {isLoading ? (
+                                <div className="flex items-center gap-3">
+                                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                                    Authenticating…
+                                </div>
+                            ) : (
                                 <span className="flex items-center gap-2">
-                                    Unlock System <ArrowRight className="h-4 w-4" />
+                                    Unlock System <ArrowRight className="h-5 w-5" />
                                 </span>
                             )}
                         </Button>
                     </form>
 
-                    <div className="pt-8 text-xs text-muted-foreground/60 space-y-4">
+                    <div className="pt-4 text-[10px] text-muted-foreground/50 space-y-3 uppercase tracking-[0.1em] font-bold">
                         <div className="space-y-1">
                             <p>Authorized Personnel Only</p>
-                            <p>Restricted Access - Level 5 Security Clearance Required</p>
+                            <p className="text-primary/40">Restricted Access - Level 5 Required</p>
                         </div>
                         
                         {process.env.NODE_ENV !== 'production' && (
-                            <button 
-                                type="button"
-                                onClick={onUnlock}
-                                className="text-[10px] font-bold uppercase tracking-widest text-primary/40 hover:text-primary transition-colors border-b border-primary/20"
-                            >
-                                Development Access Bypass
-                            </button>
+                            <div className="pt-4 border-t border-border/20">
+                                <button 
+                                    type="button"
+                                    onClick={onUnlock}
+                                    className="text-[10px] font-black uppercase tracking-widest text-primary/30 hover:text-primary transition-all px-4 py-2 rounded-full hover:bg-primary/5"
+                                >
+                                    Development Bypass
+                                </button>
+                            </div>
                         )}
                     </div>
                 </div>

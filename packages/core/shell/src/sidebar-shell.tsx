@@ -47,6 +47,7 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
                         "flex-1 mt-20 overflow-y-auto overflow-x-hidden relative transition-all duration-500 focus:outline-none",
                         // Policy Center and Evidence Center handle their own internal layout for full-width components
                         pathname.startsWith("/policies") || 
+                        pathname.startsWith("/dossier") ||
                         pathname.startsWith("/evidence-center") ? "p-0" : "px-6 pt-4 pb-10"
                     )}
                 >

@@ -1,7 +1,36 @@
+import curatedDatasets from "../../../scripts/db/seed/seed-marketplace-catalogue.json";
 import { AssetDetails, DataTier } from "@/lib/domain/asset-types";
 import { Domain } from "@/lib/domain/marketplace/domain";
-// @ts-ignore
-import curatedDatasets from "../../../scripts/db/seed/seed-marketplace-catalogue.json";
+import { AIModel, RiskLevel, ModelStatus, ComplianceStatus } from "@/lib/domain/entities/ai-model";
+
+
+interface CuratedDataset {
+  id: string;
+  name: string;
+  domain: string;
+  category: string;
+  description: string;
+  trustScore: number;
+  lastUpdated: string;
+  vendor: string;
+  tier: string;
+  schema?: { name: string; type: string; description?: string }[];
+}
+
+interface OMHit {
+  _source: {
+    id: string;
+    name: string;
+    displayName?: string;
+    description?: string;
+    domain?: { displayName?: string };
+    owner?: { name?: string; displayName?: string };
+    columns?: { name: string; dataType: string; description?: string }[];
+    dataQuality?: { score: number };
+    status?: string;
+    updatedAt?: string;
+  };
+}
 import { MOCK_MODELS } from "@/lib/data/mock-models";
 
 export async function searchEnterpriseCatalog(query: string): Promise<AssetDetails[]> {
@@ -10,9 +39,9 @@ export async function searchEnterpriseCatalog(query: string): Promise<AssetDetai
     if (!response.ok) throw new Error(`UPSTREAM_API_UNAVAILABLE: ${response.status}`);
 
     const data = await response.json();
-    const hits = data.hits?.hits || [];
+    const hits = (data.hits?.hits || []) as OMHit[];
 
-    return hits.map((hit: any): AssetDetails => {
+    return hits.map((hit): AssetDetails => {
       const source = hit._source;
       return {
         id: source.id,
@@ -39,17 +68,17 @@ export async function searchEnterpriseCatalog(query: string): Promise<AssetDetai
           steward: "System Admin",
           tech: "Helix Engineering"
         },
-        columns: source.columns?.map((c: any) => ({
+        columns: source.columns?.map((c) => ({
           name: c.name,
           type: c.dataType,
-          description: c.description
+          description: c.description || ""
         })) || []
       };
     });
   } catch (error) {
     console.warn('Enterprise search API unavailable, falling back to local registry:', error);
     // Fallback: search across curated datasets
-    return (curatedDatasets as any[])
+    return (curatedDatasets as CuratedDataset[])
       .filter(d => 
         d.name.toLowerCase().includes(query.toLowerCase()) || 
         d.description.toLowerCase().includes(query.toLowerCase())
@@ -71,33 +100,33 @@ export async function searchEnterpriseCatalog(query: string): Promise<AssetDetai
         rows: "N/A",
         contract: { id: "LOC-" + d.id.substring(0, 4), type: "Local", renewal: "N/A" },
         stakeholders: { owner: d.vendor, steward: "Helix Agent", tech: "Helix Agent" },
-        columns: d.schema || []
+        columns: (d.schema || []).map(s => ({ ...s, description: s.description || "" }))
       }));
   }
 }
 
-export async function searchAIModels(query: string): Promise<any[]> {
+export async function searchAIModels(query: string): Promise<AIModel[]> {
   try {
     const response = await fetch(`/api/marketplace/metadata?index=mlmodel_search_index&path=search/query?q=${encodeURIComponent(query)}&size=20`);
     if (!response.ok) throw new Error(`UPSTREAM_API_UNAVAILABLE: ${response.status}`);
 
     const data = await response.json();
-    const hits = data.hits?.hits || [];
+    const hits = (data.hits?.hits || []) as OMHit[];
 
-    return hits.map((hit: any) => {
+    return hits.map((hit) => {
       const source = hit._source;
       return {
         id: source.id,
         name: source.displayName || source.name,
-        description: source.description || "",
+        version: "1.0.0",
         purpose: source.description || "Enterprise AI Service",
-        status: source.status || "Production",
-        riskLevel: "Low",
-        tier: "Gold",
-        domain: source.domain?.displayName || "Unassigned",
-        owner: source.owner?.displayName || "AI Team",
+        status: (source.status as ModelStatus) || "Production",
+        riskLevel: "Low" as RiskLevel,
+        driftScore: 0,
+        complianceStatus: "Compliant" as ComplianceStatus,
+        trainingData: "Internal Enterprise Data",
         lastUpdated: source.updatedAt || new Date().toISOString()
-      };
+      } as AIModel;
     });
   } catch (error) {
     console.warn('AI model search API unavailable, falling back to local registry:', error);
@@ -111,27 +140,27 @@ export async function searchAIModels(query: string): Promise<any[]> {
       .map(m => ({
         id: m.id,
         name: m.name,
-        description: m.purpose,
-        purpose: m.purpose,
-        status: m.status,
-        riskLevel: m.riskLevel,
-        tier: "Platinum",
-        domain: "AI Research",
-        owner: m.team?.internal?.[0] || "AI Hub",
+        version: m.version || "1.0.0",
+        purpose: m.purpose || "Mock Model",
+        status: (m.status as ModelStatus) || "Production",
+        riskLevel: (m.riskLevel as RiskLevel) || "Low",
+        driftScore: m.driftScore || 0,
+        complianceStatus: (m.complianceStatus as ComplianceStatus) || "Compliant",
+        trainingData: m.trainingData || "Mock Data",
         lastUpdated: new Date().toISOString()
-      }));
+      } as AIModel));
   }
 }
 
-export async function searchDataProducts(query: string): Promise<any[]> {
+export async function searchDataProducts(query: string): Promise<unknown[]> {
   try {
     const response = await fetch(`/api/marketplace/metadata?index=data_product_search_index&path=search/query?q=${encodeURIComponent(query)}&size=20`);
     if (!response.ok) throw new Error(`UPSTREAM_API_UNAVAILABLE: ${response.status}`);
 
     const data = await response.json();
-    const hits = data.hits?.hits || [];
+    const hits = (data.hits?.hits || []) as OMHit[];
 
-    return hits.map((hit: any) => {
+    return hits.map((hit) => {
       const source = hit._source;
       return {
         id: source.id,
@@ -147,7 +176,7 @@ export async function searchDataProducts(query: string): Promise<any[]> {
     console.warn('Data product search API unavailable, falling back to local registry:', error);
     
     // Fallback: search across curated datasets for "Product" category
-    return (curatedDatasets as any[])
+    return (curatedDatasets as CuratedDataset[])
       .filter(d => 
         (d.category === "Product" || d.category === "Data Product") &&
         (d.name.toLowerCase().includes(query.toLowerCase()) || 

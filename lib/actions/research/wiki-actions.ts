@@ -33,7 +33,17 @@ export async function compoundEvidenceToWiki(
   const researchMission = existingSections.find(s => s.title.toLowerCase() === 'project objectives');
   const intentManifest = researchMission?.content || notebooks[0]?.intent_manifest;
   
-  const missionResult: any = await runWikiAgentMission('Pathway_Architect', sources)
+  interface WikiAgentResult {
+    content: string;
+    mode: 'create' | 'update';
+    targetId?: string;
+    title: string;
+    agentId?: string;
+    sectionType?: string;
+    confidenceScore?: number;
+    uncertaintyNotes?: string;
+  }
+  const missionResult = await runWikiAgentMission('Pathway_Architect', sources) as WikiAgentResult | null
   
   if (missionResult) {
     // Resolve cross-links before saving
@@ -54,9 +64,9 @@ export async function compoundEvidenceToWiki(
         content: resolvedContent,
         sourceIds: mergedSources,
         agentId: missionResult.agentId || 'Librarian',
-        sectionType: missionResult.sectionType || 'SUMMARY',
+        sectionType: (missionResult.sectionType || 'SUMMARY') as any,
         confidenceScore: missionResult.confidenceScore || 100,
-        uncertaintyNotes: missionResult.uncertaintyNotes || null
+        uncertaintyNotes: missionResult.uncertaintyNotes || undefined
       });
       
       await finalizeWikiAction(notebookId);
@@ -70,9 +80,9 @@ export async function compoundEvidenceToWiki(
         content: resolvedContent,
         sourceIds: newFindings.map(f => f.id),
         agentId: missionResult.agentId || 'Librarian',
-        sectionType: missionResult.sectionType || 'SUMMARY',
+        sectionType: (missionResult.sectionType || 'SUMMARY') as any,
         confidenceScore: missionResult.confidenceScore || 100,
-        uncertaintyNotes: missionResult.uncertaintyNotes || null
+        uncertaintyNotes: missionResult.uncertaintyNotes || undefined
       });
       
       await finalizeWikiAction(notebookId);
@@ -87,8 +97,9 @@ export async function getWikiSections(notebookId: string) {
     try {
         const sections = await WikiRepository.getWikiSections(notebookId);
         return { success: true, sections };
-    } catch (error: any) {
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        return { success: false, error: message };
     }
 }
 
@@ -100,8 +111,9 @@ export async function updateWikiSection(section: WikiSection & { notebookId?: st
         await WikiRepository.updateSection(section.notebookId, section.id, section);
         revalidatePath("/notebook");
         return { success: true };
-    } catch (error: any) {
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        return { success: false, error: message };
     }
 }
 
@@ -110,8 +122,9 @@ export async function deleteWikiSection(sectionId: string) {
         await WikiRepository.deleteSection(sectionId);
         revalidatePath("/notebook");
         return { success: true };
-    } catch (error: any) {
-        return { success: false, error: error.message };
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        return { success: false, error: message };
     }
 }
 
@@ -167,7 +180,7 @@ export async function discoverLatentRelationships(notebookId: string) {
     return { success: true, connections: newConnections };
 }
 
-export async function evaluateLatentRelation(s1: any, s2: any): Promise<boolean> {
+export async function evaluateLatentRelation(s1: WikiSection, s2: WikiSection): Promise<boolean> {
     const entities1 = new Set(s1.content.match(/\*\*([^*]+)\*\*/g) || []);
     const entities2 = new Set(s2.content.match(/\*\*([^*]+)\*\*/g) || []);
     

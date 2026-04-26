@@ -5,16 +5,16 @@ import { BaseMessage } from "@langchain/core/messages";
 export declare const JarvisGraphState: import("@langchain/langgraph").AnnotationRoot<{
     request: import("@langchain/langgraph").LastValue<string>;
     threadId: import("@langchain/langgraph").LastValue<string>;
-    intent: import("@langchain/langgraph").LastValue<"unknown" | "action" | "query" | "briefing">;
-    agentResponses: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    cards: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "query" | "action" | "briefing">;
+    agentResponses: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    cards: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
     summary: import("@langchain/langgraph").LastValue<string>;
-    suggestedFollowUps: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    suggestedFollowUps: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<{
         cards: {
             type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
+            priority: "low" | "medium" | "high" | "critical";
+            agentId: "kpi" | "quality" | "policy" | "brokerage" | "access" | "semantic" | "team";
             title: string;
             body: string;
             actionLabel?: string | undefined;
@@ -26,81 +26,25 @@ export declare const JarvisGraphState: import("@langchain/langgraph").Annotation
         suggestedFollowUps: string[];
     }>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
 }>;
 export type JarvisGraphType = typeof JarvisGraphState.State;
-export declare const jarvisGraph: import("@langchain/langgraph").CompiledStateGraph<{
-    request: string;
-    threadId: string;
-    intent: "unknown" | "action" | "query" | "briefing";
-    agentResponses: Record<string, any>;
-    cards: any[];
-    summary: string;
-    suggestedFollowUps: string[];
-    finalResponse: {
-        cards: {
-            type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
-            title: string;
-            body: string;
-            actionLabel?: string | undefined;
-            data?: Record<string, any> | undefined;
-            reasoning?: string | undefined;
-            timestamp?: string | undefined;
-        }[];
-        summary: string;
-        suggestedFollowUps: string[];
-    };
-    requestId: string;
-    messages: BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[];
-    results: Record<string, any>;
-    errors: any[];
-    auditTrail: string[];
-}, {
-    request?: string | undefined;
-    threadId?: string | undefined;
-    intent?: "unknown" | "action" | "query" | "briefing" | undefined;
-    agentResponses?: Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>> | undefined;
-    cards?: any[] | import("@langchain/langgraph").OverwriteValue<any[]> | undefined;
-    summary?: string | undefined;
-    suggestedFollowUps?: string[] | import("@langchain/langgraph").OverwriteValue<string[]> | undefined;
-    finalResponse?: {
-        cards: {
-            type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
-            title: string;
-            body: string;
-            actionLabel?: string | undefined;
-            data?: Record<string, any> | undefined;
-            reasoning?: string | undefined;
-            timestamp?: string | undefined;
-        }[];
-        summary: string;
-        suggestedFollowUps: string[];
-    } | undefined;
-    requestId?: string | undefined;
-    messages?: BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]> | undefined;
-    results?: Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>> | undefined;
-    errors?: any[] | import("@langchain/langgraph").OverwriteValue<any[]> | undefined;
-    auditTrail?: string[] | import("@langchain/langgraph").OverwriteValue<string[]> | undefined;
-}, "dispatch" | "synthesize" | "__start__" | "router", {
+export declare const jarvisGraph: import("@langchain/langgraph").CompiledStateGraph<import("@langchain/langgraph").StateType<{
     request: import("@langchain/langgraph").LastValue<string>;
     threadId: import("@langchain/langgraph").LastValue<string>;
-    intent: import("@langchain/langgraph").LastValue<"unknown" | "action" | "query" | "briefing">;
-    agentResponses: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    cards: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "query" | "action" | "briefing">;
+    agentResponses: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    cards: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
     summary: import("@langchain/langgraph").LastValue<string>;
-    suggestedFollowUps: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    suggestedFollowUps: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<{
         cards: {
             type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
+            priority: "low" | "medium" | "high" | "critical";
+            agentId: "kpi" | "quality" | "policy" | "brokerage" | "access" | "semantic" | "team";
             title: string;
             body: string;
             actionLabel?: string | undefined;
@@ -112,23 +56,23 @@ export declare const jarvisGraph: import("@langchain/langgraph").CompiledStateGr
         suggestedFollowUps: string[];
     }>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
-}, {
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+}>, import("@langchain/langgraph").UpdateType<{
     request: import("@langchain/langgraph").LastValue<string>;
     threadId: import("@langchain/langgraph").LastValue<string>;
-    intent: import("@langchain/langgraph").LastValue<"unknown" | "action" | "query" | "briefing">;
-    agentResponses: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    cards: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "query" | "action" | "briefing">;
+    agentResponses: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    cards: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
     summary: import("@langchain/langgraph").LastValue<string>;
-    suggestedFollowUps: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    suggestedFollowUps: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<{
         cards: {
             type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
+            priority: "low" | "medium" | "high" | "critical";
+            agentId: "kpi" | "quality" | "policy" | "brokerage" | "access" | "semantic" | "team";
             title: string;
             body: string;
             actionLabel?: string | undefined;
@@ -140,41 +84,23 @@ export declare const jarvisGraph: import("@langchain/langgraph").CompiledStateGr
         suggestedFollowUps: string[];
     }>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
-}, import("@langchain/langgraph").StateDefinition, {
-    router: {
-        intent: "unknown" | "action" | "query" | "briefing";
-        agentResponses: {
-            _targetedAgents: string[];
-        };
-    };
-    dispatch: {
-        agentResponses: any;
-    };
-    synthesize: {
-        finalResponse: {
-            cards: {
-                type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-                priority: "high" | "low" | "medium" | "critical";
-                agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
-                title: string;
-                body: string;
-                actionLabel?: string | undefined;
-                data?: Record<string, any> | undefined;
-                reasoning?: string | undefined;
-                timestamp?: string | undefined;
-            }[];
-            summary: string;
-            suggestedFollowUps: string[];
-        };
-        summary: string;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+}>, "__start__" | "router" | "dispatch" | "synthesize", {
+    request: import("@langchain/langgraph").LastValue<string>;
+    threadId: import("@langchain/langgraph").LastValue<string>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "query" | "action" | "briefing">;
+    agentResponses: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    cards: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    summary: import("@langchain/langgraph").LastValue<string>;
+    suggestedFollowUps: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+    finalResponse: import("@langchain/langgraph").LastValue<{
         cards: {
             type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
+            priority: "low" | "medium" | "high" | "critical";
+            agentId: "kpi" | "quality" | "policy" | "brokerage" | "access" | "semantic" | "team";
             title: string;
             body: string;
             actionLabel?: string | undefined;
@@ -182,22 +108,56 @@ export declare const jarvisGraph: import("@langchain/langgraph").CompiledStateGr
             reasoning?: string | undefined;
             timestamp?: string | undefined;
         }[];
+        summary: string;
         suggestedFollowUps: string[];
-    };
-}, unknown, unknown>;
+    }>;
+    requestId: import("@langchain/langgraph").LastValue<string>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+}, {
+    request: import("@langchain/langgraph").LastValue<string>;
+    threadId: import("@langchain/langgraph").LastValue<string>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "query" | "action" | "briefing">;
+    agentResponses: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    cards: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    summary: import("@langchain/langgraph").LastValue<string>;
+    suggestedFollowUps: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+    finalResponse: import("@langchain/langgraph").LastValue<{
+        cards: {
+            type: "recommendation" | "alert" | "insight" | "metric" | "decision";
+            priority: "low" | "medium" | "high" | "critical";
+            agentId: "kpi" | "quality" | "policy" | "brokerage" | "access" | "semantic" | "team";
+            title: string;
+            body: string;
+            actionLabel?: string | undefined;
+            data?: Record<string, any> | undefined;
+            reasoning?: string | undefined;
+            timestamp?: string | undefined;
+        }[];
+        summary: string;
+        suggestedFollowUps: string[];
+    }>;
+    requestId: import("@langchain/langgraph").LastValue<string>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
+}, import("@langchain/langgraph").StateDefinition>;
 export declare function runJarvisGraph(request: string, threadId?: string): Promise<import("@langchain/langgraph").StateType<{
     request: import("@langchain/langgraph").LastValue<string>;
     threadId: import("@langchain/langgraph").LastValue<string>;
-    intent: import("@langchain/langgraph").LastValue<"unknown" | "action" | "query" | "briefing">;
-    agentResponses: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    cards: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
+    intent: import("@langchain/langgraph").LastValue<"unknown" | "query" | "action" | "briefing">;
+    agentResponses: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    cards: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
     summary: import("@langchain/langgraph").LastValue<string>;
-    suggestedFollowUps: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    suggestedFollowUps: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
     finalResponse: import("@langchain/langgraph").LastValue<{
         cards: {
             type: "recommendation" | "alert" | "insight" | "metric" | "decision";
-            priority: "high" | "low" | "medium" | "critical";
-            agentId: "quality" | "policy" | "kpi" | "brokerage" | "access" | "semantic" | "team";
+            priority: "low" | "medium" | "high" | "critical";
+            agentId: "kpi" | "quality" | "policy" | "brokerage" | "access" | "semantic" | "team";
             title: string;
             body: string;
             actionLabel?: string | undefined;
@@ -209,9 +169,9 @@ export declare function runJarvisGraph(request: string, threadId?: string): Prom
         suggestedFollowUps: string[];
     }>;
     requestId: import("@langchain/langgraph").LastValue<string>;
-    messages: import("@langchain/langgraph").BaseChannel<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[] | import("@langchain/langgraph").OverwriteValue<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>, unknown>;
-    results: import("@langchain/langgraph").BaseChannel<Record<string, any>, Record<string, any> | import("@langchain/langgraph").OverwriteValue<Record<string, any>>, unknown>;
-    errors: import("@langchain/langgraph").BaseChannel<any[], any[] | import("@langchain/langgraph").OverwriteValue<any[]>, unknown>;
-    auditTrail: import("@langchain/langgraph").BaseChannel<string[], string[] | import("@langchain/langgraph").OverwriteValue<string[]>, unknown>;
+    messages: import("@langchain/langgraph").BinaryOperatorAggregate<BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[], BaseMessage<import("@langchain/core/messages").MessageStructure<import("@langchain/core/messages").MessageToolSet>, import("@langchain/core/messages").MessageType>[]>;
+    results: import("@langchain/langgraph").BinaryOperatorAggregate<Record<string, any>, Record<string, any>>;
+    errors: import("@langchain/langgraph").BinaryOperatorAggregate<any[], any[]>;
+    auditTrail: import("@langchain/langgraph").BinaryOperatorAggregate<string[], string[]>;
 }>>;
 //# sourceMappingURL=jarvis-graph.d.ts.map

@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
 import { WorkflowStudyDraftInput, SavedWorkflowStudy, WorkflowElement, convertSavedWorkflowToEvidenceStudy } from "./workflow-studies";
-import { StakeholderType, EvidenceStudy, StudyStatus } from "./types";
+import { StakeholderType, EvidenceStudy, StudyStatus, EvidenceStudyArtifact } from "./types";
 import { checkLockStatus, checkVersion, incrementVersion } from "./optimistic-lock";
 
 function humanizeElement(element: WorkflowElement): string {
@@ -168,10 +168,10 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput, ex
 
         // Add or Update PICO Artifact
         const picoArtifactId = `pico-${savedStudy.id}`;
-        const picoArtifact = {
+        const picoArtifact: EvidenceStudyArtifact = {
             id: picoArtifactId,
             type: "pico",
-            name: `PICO Spec: ${humanizeElement(input.element)}`,
+            title: `PICO Spec: ${humanizeElement(input.element)}`,
             uri: `internal://evidence/pico/${savedStudy.id}`,
             source: "manual",
             metadata: {
@@ -186,9 +186,9 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput, ex
 
         const existingPicoIdx = evidenceStudy.artifacts.findIndex(a => a.id === picoArtifactId || a.type === "pico");
         if (existingPicoIdx >= 0) {
-            evidenceStudy.artifacts[existingPicoIdx] = picoArtifact as any;
+            evidenceStudy.artifacts[existingPicoIdx] = picoArtifact;
         } else {
-            evidenceStudy.artifacts.push(picoArtifact as any);
+            evidenceStudy.artifacts.push(picoArtifact);
         }
 
         // Mark gate check 'pico' as completed if requirements met
@@ -211,8 +211,9 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput, ex
         }
 
         await upsertEvidenceStudyInDB(evidenceStudy);
-    } catch (e) {
-        console.error("[SYNC] Failed to synchronize EvidenceStudy with Workflow update:", e);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error";
+        console.error("[SYNC] Failed to synchronize EvidenceStudy with Workflow update:", message);
     }
 
     return savedStudy;

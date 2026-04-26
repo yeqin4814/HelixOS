@@ -2,28 +2,50 @@ import { db } from "@/lib/db"
 import { WikiSection, GraphEdge } from "@/types/research"
 import { v4 as uuidv4 } from "uuid"
 
+interface NotebookManifestRow {
+    intent_manifest: string | null;
+}
+
+interface NotebookRow {
+    id: string;
+    name: string;
+    description: string | null;
+    intent_manifest: string | null;
+}
+
+interface FindingSummaryRow {
+    id: string;
+    title: string;
+    findings: string | null;
+}
+
 /**
  * WikiRepository handles all database persistence for the Research Wiki.
  * Implements Dependency Inversion by isolating DB logic from Business/AI logic.
  */
 export const WikiRepository = {
   async getNotebookManifest(notebookId: string) {
-    return await db.query("SELECT intent_manifest FROM research_notebooks WHERE id = ?", [notebookId]) as any[];
+    return await db.query("SELECT intent_manifest FROM research_notebooks WHERE id = ?", [notebookId]) as any as NotebookManifestRow[];
+  },
+  
+  async getNotebook(notebookId: string) {
+    const results = await db.query("SELECT * FROM research_notebooks WHERE id = ?", [notebookId]) as any as NotebookRow[];
+    return results[0] || null;
   },
 
   async getWikiSections(notebookId: string): Promise<WikiSection[]> {
-    return await db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [notebookId]) as any[];
+    return await db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [notebookId]) as any as WikiSection[];
   },
 
   async getFindings(notebookId: string) {
-    return await db.query("SELECT id, title, findings FROM research_findings WHERE notebook_id = ?", [notebookId]) as any[];
+    return await db.query("SELECT id, title, findings FROM research_findings WHERE notebook_id = ?", [notebookId]) as any as FindingSummaryRow[];
   },
 
   async updateSection(notebookId: string, sectionId: string, data: Partial<WikiSection>) {
     return await db.execute(
       `UPDATE research_wiki_sections 
        SET title = ?, content = ?, source_ids = ?, agent_id = ?, 
-           synthesis_type = ?, confidence_score = ?, uncertainty_notes = ?,
+           synthesis_type = ?, confidence_score = ?, uncertainty_notes = ?, reasoning = ?,
            updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
        WHERE id = ? AND notebook_id = ?`,
       [
@@ -34,6 +56,7 @@ export const WikiRepository = {
         data.sectionType || 'SUMMARY',
         data.confidenceScore || 100,
         data.uncertaintyNotes || null,
+        data.reasoning || null,
         sectionId,
         notebookId
       ]
@@ -45,8 +68,8 @@ export const WikiRepository = {
     await db.execute(
       `INSERT INTO research_wiki_sections (
           id, notebook_id, title, content, source_ids, agent_id, 
-          synthesis_type, confidence_score, uncertainty_notes
-       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          synthesis_type, confidence_score, uncertainty_notes, reasoning
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         notebookId,
@@ -56,7 +79,8 @@ export const WikiRepository = {
         data.agentId,
         data.sectionType || 'SUMMARY',
         data.confidenceScore || 100,
-        data.uncertaintyNotes || null
+        data.uncertaintyNotes || null,
+        data.reasoning || null
       ]
     );
     return id;

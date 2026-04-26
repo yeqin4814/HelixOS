@@ -4,6 +4,7 @@ import * as semanticTools from '../semantic/tools';
 import { logger, fastModel, defaultModel, reasoningModel } from '../voltagent-config';
 import { generateText } from 'ai';
 import * as medicalMcp from '../tools/medical-mcp';
+import * as librarianTools from '../tools/librarian-tools';
 
 /**
  * LangGraph.js Implementation of the Evidence Librarian.
@@ -18,6 +19,10 @@ const LibrarianState = Annotation.Root({
         default: () => [],
     }),
     trials: Annotation<any[]>({
+        reducer: (x: any[], y: any[]) => x.concat(y),
+        default: () => [],
+    }),
+    assets: Annotation<any[]>({
         reducer: (x: any[], y: any[]) => x.concat(y),
         default: () => [],
     }),
@@ -56,8 +61,10 @@ const plannerNode = async (state: typeof LibrarianState.State) => {
     - who_stats: Global health statistics.
     - drug_info: Detailed drug labeling and safety info (FDA/RxNorm).
     - medical_mcp: Use for deep multi-source research.
+    - ingestion: Extract tables/data from provided snippets or documents.
+    - data_room: Sync or manage assets in the Data Room vault.
     
-    Return a comma-separated list of nodes to visit: e.g. "pubmed, trials" or "medical_mcp, drug_info".`;
+    Return a comma-separated list of nodes to visit: e.g. "pubmed, trials" or "ingestion, data_room".`;
 
     logger.info("[Librarian Graph] Prompt: " + prompt.substring(0, 100));
 
@@ -87,6 +94,7 @@ const plannerNode = async (state: typeof LibrarianState.State) => {
  */
 const pubmedNode = async (state: typeof LibrarianState.State) => {
     logger.info(`[Librarian Graph] PubMed Search`);
+    if (!semanticTools.pubmedSearch?.execute) throw new Error("pubmedSearch tool not available");
     const results = await semanticTools.pubmedSearch.execute({ query: state.query });
     return { 
         literature: results || [],
@@ -99,6 +107,7 @@ const pubmedNode = async (state: typeof LibrarianState.State) => {
  */
 const trialsNode = async (state: typeof LibrarianState.State) => {
     logger.info(`[Librarian Graph] ClinicalTrials Search`);
+    if (!semanticTools.searchClinicalTrials?.execute) throw new Error("searchClinicalTrials tool not available");
     const results = await semanticTools.searchClinicalTrials.execute({ query: state.query });
     return { 
         trials: results || [],
@@ -165,6 +174,45 @@ const drugDetailsNode = async (state: typeof LibrarianState.State) => {
         return { messages: [new AIMessage({ content: "Drug labeling search failed/unavailable." })] };
     }
 };
+
+/**
+ * Node: Ingestion Engine
+ */
+const ingestionNode = async (state: typeof LibrarianState.State) => {
+    logger.info(`[Librarian Graph] Ingestion Engine`);
+    if (!librarianTools.extractTables?.execute) throw new Error("extractTables tool not available");
+    const results = await (librarianTools.extractTables.execute({ source: state.query }) as any);
+    return { 
+        assets: results.tables || [],
+        messages: [new AIMessage({ content: `Extracted ${results.tables?.length || 0} scientific tables for the Data Room.` })]
+    };
+};
+
+/**
+ * Node: Data Room Sync
+ */
+const dataRoomSyncNode = async (state: typeof LibrarianState.State) => {
+    logger.info(`[Librarian Graph] Data Room Sync`);
+    
+    // If we have new assets, push them. Otherwise sync.
+    if (state.assets.length > 0) {
+        for (const asset of state.assets) {
+            if (!librarianTools.pushToDataRoom?.execute) throw new Error("pushToDataRoom tool not available");
+            await (librarianTools.pushToDataRoom.execute({ asset }) as any);
+        }
+        return {
+            messages: [new AIMessage({ content: `Synchronized ${state.assets.length} new assets to the Data Room singleton.` })]
+        };
+    }
+
+    if (!librarianTools.syncDataRoom?.execute) throw new Error("syncDataRoom tool not available");
+    const results = await (librarianTools.syncDataRoom.execute({ query: state.query }) as any);
+    return { 
+        assets: results.assets || [],
+        messages: [new AIMessage({ content: `Refreshed Data Room view. Found ${results.count || 0} assets.` })]
+    };
+};
+
 const synthesizerNode = async (state: typeof LibrarianState.State) => {
     logger.info(`[Librarian Graph] Synthesizing evidence`);
     
@@ -224,6 +272,8 @@ const workflow = new StateGraph(LibrarianState)
     .addNode("medical_mcp", medicalMcpNode)
     .addNode("who_stats", whoStatsNode)
     .addNode("drug_info", drugDetailsNode)
+    .addNode("ingestion", ingestionNode)
+    .addNode("data_room", dataRoomSyncNode)
     .addNode("synthesizer", synthesizerNode)
     .addNode("gap_analysis", gapAnalysisNode)
     
@@ -232,13 +282,16 @@ const workflow = new StateGraph(LibrarianState)
     .addConditionalEdges(
         "planner",
         (state) => {
-            const plan = (state.messages[state.messages.length - 1] as AIMessage).content.toString().toLowerCase();
+            const lastMessage = state.messages[state.messages.length - 1];
+            const plan = lastMessage instanceof AIMessage ? lastMessage.content.toString().toLowerCase() : '';
             const nodes = [];
             if (plan.includes('medical_mcp')) nodes.push("medical_mcp");
             if (plan.includes('who_stats')) nodes.push("who_stats");
             if (plan.includes('drug_info')) nodes.push("drug_info");
             if (plan.includes('pubmed')) nodes.push("pubmed_search");
             if (plan.includes('trials')) nodes.push("trials_search");
+            if (plan.includes('ingestion')) nodes.push("ingestion");
+            if (plan.includes('data_room')) nodes.push("data_room");
             return nodes.length > 0 ? nodes : ["synthesizer"];
         }
     )
@@ -248,6 +301,8 @@ const workflow = new StateGraph(LibrarianState)
     .addEdge("medical_mcp", "synthesizer")
     .addEdge("who_stats", "synthesizer")
     .addEdge("drug_info", "synthesizer")
+    .addEdge("ingestion", "data_room")
+    .addEdge("data_room", "synthesizer")
     
     .addEdge("synthesizer", "gap_analysis")
 
@@ -265,9 +320,6 @@ const checkpointer = new MemorySaver();
 // 5. Compile and Export
 export const librarianGraph = workflow.compile({ checkpointer });
 
-/**
- * Integration helper for SemanticSubAgent pattern
- */
 /**
  * Integration helper for SemanticSubAgent pattern
  * HARDENING: Supports thread_id for state persistence.

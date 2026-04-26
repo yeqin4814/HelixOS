@@ -1,6 +1,6 @@
 'use server'
 
-import { SearchParams, DiscoverySearchResults, SupportedLanguage, FindingCard } from '@/types/research'
+import { SearchParams, DiscoverySearchResults, SupportedLanguage, FindingCard, MeshTerm } from '@/types/research'
 import { searchPubMed } from './sources/pubmed-search'
 import { searchClinicalTrials } from './sources/clinical-trials-search'
 import { searchCochrane } from './sources/cochrane-search'
@@ -111,7 +111,14 @@ Search terms should be 1-3 key medical/research concepts from the query.`
       throw new Error(`Ollama API error: ${response.statusText}`)
     }
 
-    const data = await response.json() as any
+    interface OllamaResponse {
+      choices: {
+        message: {
+          content: string;
+        };
+      }[];
+    }
+    const data = await response.json() as OllamaResponse;
     
     if (!data.choices || !data.choices[0]) {
       throw new Error('Invalid Ollama response structure')
@@ -211,7 +218,7 @@ function fallbackKeywordExtraction(query: string): SearchParams {
 export async function orchestrateDiscoverySearch(
   query: string,
   options?: {
-    meshTerms?: any[]
+    meshTerms?: MeshTerm[]
     meshLogic?: 'AND' | 'OR'
     searchLanguage?: SupportedLanguage
     strategy?: 'weighted' | 'clinical' | 'evidence' | 'standard'

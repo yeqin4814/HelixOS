@@ -37,7 +37,7 @@ async function testPipeline() {
         console.log("- Success:", result.success);
         console.log("- Records Scanned:", result.records_scanned);
         console.log("- Tasks executed:");
-        result.tasks.forEach((t: any) => console.log(`  - ${t.name}: ${t.records_inserted} inserted`));
+        (result as any).tasks.forEach((t: any) => console.log(`  - ${t.name}: ${t.records_inserted} inserted`));
 
         // 4. Verification
         const condCount = await db.query("SELECT COUNT(*) as count FROM omop_condition_occurrence");

@@ -2,6 +2,16 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { StoreError, classifyStoreError } from './store-error'
 
+export interface MethodStep {
+  id: string;
+  agent: string;
+  action: string;
+  detail: string;
+  timestamp: string;
+  type: 'tool' | 'thought' | 'result' | 'error' | 'governance';
+  source?: string;
+}
+
 export interface PICO {
   population: string
   intervention: string
@@ -36,7 +46,7 @@ export interface ProtocolState {
   versions: ProtocolVersion[]
   
   // expansion fields
-  methodsLog: any[]
+  methodsLog: MethodStep[]
   qualityScore: number
   refinementCount: number
   studyType?: 'interventional' | 'observational' | 'qualitative' | 'diagnostic' | 'systematic_review' | 'registry'
@@ -75,7 +85,11 @@ interface ProtocolStore {
   setNexusSandbox: (id: string, status: ProtocolState['nexusStatus']) => void
   addAuditLog: (log: Omit<ProtocolState['auditLogs'][0], 'timestamp'>) => void
   clearAuditLogs: () => void
+
+  // Intelligence Actions
+  orchestrateProtocol: () => Promise<void>
 }
+
 
 const initialPICO: PICO = {
   population: '',
@@ -103,7 +117,7 @@ export const useProtocolStore = create<ProtocolStore>()(
           const data = await response.json();
           
           // Map snake_case to camelCase if needed, but repository already handles most
-          const mappedProtocols: ProtocolState[] = data.map((p: any) => ({
+          const mappedProtocols: ProtocolState[] = (data as Record<string, any>[]).map((p) => ({
             id: p.id,
             title: p.title,
             description: p.description,
@@ -114,6 +128,7 @@ export const useProtocolStore = create<ProtocolStore>()(
               outcome: p.outcome || ''
             },
             status: p.status,
+            rationale: p.rationale || '',
             lastModified: p.updated_at || p.last_saved,
             qualityScore: p.quality_score,
             refinementCount: p.refinement_count,
@@ -129,7 +144,8 @@ export const useProtocolStore = create<ProtocolStore>()(
           }));
 
           set({ protocols: mappedProtocols, isLoading: false });
-        } catch (error: any) {
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Unknown error";
           set({ error: classifyStoreError(error, 'fetch'), isLoading: false });
         }
       },
@@ -335,6 +351,58 @@ export const useProtocolStore = create<ProtocolStore>()(
           ? { ...state.activeProtocol, auditLogs: [] }
           : null
       })),
+
+      orchestrateProtocol: async () => {
+        const { activeProtocol } = get();
+        if (!activeProtocol) return;
+
+        set({ isLoading: true, error: null });
+        
+        try {
+          const { orchestrateProtocol } = await import('@/lib/actions/protocol-intelligence');
+          const result = await orchestrateProtocol(activeProtocol.id, activeProtocol.description || activeProtocol.title);
+
+          if (result.success && result.data) {
+            const data = result.data;
+            set((state) => ({
+              activeProtocol: state.activeProtocol ? {
+                ...state.activeProtocol,
+                pico: data.pico || state.activeProtocol.pico,
+                tasks: data.tasks || state.activeProtocol.tasks,
+                status: data.status as ProtocolState['status'],
+                qualityScore: data.qualityScore,
+                refinementCount: data.iterations,
+                studyType: data.studyType,
+                methodology: data.methodology,
+                auditLogs: [
+                  ...state.activeProtocol.auditLogs,
+                  ...(data.audit_notes || []).map((msg: string) => ({
+                    timestamp: new Date().toISOString(),
+                    message: msg,
+                    type: 'info'
+                  }))
+                ],
+                methodsLog: [
+                  ...state.activeProtocol.methodsLog,
+                  ...(data.methodsLog || [])
+                ]
+              } : null,
+              isLoading: false
+            }));
+            
+            // Save the refined protocol
+            await get().saveProtocol();
+          } else {
+            throw new Error(result.error || 'Orchestration failed');
+          }
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Unknown error";
+          set({ 
+            error: classifyStoreError(error, 'orchestration'), 
+            isLoading: false 
+          });
+        }
+      },
 
       uploadProtocol: async (file: File) => {
         const formData = new FormData()

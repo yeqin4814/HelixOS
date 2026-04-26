@@ -29,7 +29,7 @@ import { Separator } from "@/components/atomic/separator"
 import { Progress } from "@/components/atomic/progress"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
-import { ingestFileAction, ingestUrlAction } from "@/lib/actions/research/ingestion-actions"
+import { ingestFileAction, ingestUrlAction, ingestResearchDocument } from "@/lib/actions/research/ingestion-actions"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
 import { DiscoverySearchResults, MeshTerm } from "@/types/research"
 import { DiscoveryGrid } from "./DiscoveryGrid"
@@ -121,25 +121,24 @@ export function UnifiedIngestionHub({
     setIsProcessing(true)
     setProgress(20)
     try {
-      const reader = new FileReader()
-      reader.onload = async (e) => {
-        const base64 = (e.target?.result as string).split(',')[1]
-        setProgress(60)
-        const res = await ingestFileAction(notebookId, file.name, base64)
-        setProgress(100)
-        if (res.success) {
-          feedback.setSuccess(`Integrated ${file.name}`)
-          onIngestionComplete?.()
-        } else {
-          feedback.setError(res.error || "Extraction failed")
-        }
-        setIsProcessing(false)
-        setProgress(0)
+      const formData = new FormData()
+      formData.append('file', file)
+      
+      setProgress(40)
+      const res = await ingestResearchDocument(notebookId, formData)
+      setProgress(100)
+      
+      if (res.success) {
+        feedback.setSuccess(`Integrated ${file.name}`)
+        onIngestionComplete?.()
+      } else {
+        feedback.setError(res.error || "Extraction failed")
       }
-      reader.readAsDataURL(file)
     } catch (err) {
-      feedback.setError("Local file extraction failed")
+      feedback.setError("Local file ingestion failed")
+    } finally {
       setIsProcessing(false)
+      setProgress(0)
     }
   }
 
@@ -173,7 +172,7 @@ export function UnifiedIngestionHub({
             key={type}
             onClick={() => setActiveType(type)}
             className={cn(
-              "px-6 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-500 font-fira border",
+              "px-6 py-2 rounded-2xl text-[11px] font-bold uppercase tracking-wider transition-all duration-500 font-fira border",
               activeType === type 
                 ? "bg-primary/10 border-primary/20 text-primary shadow-[0_0_15px_rgba(59,130,246,0.15)] scale-105" 
                 : "bg-muted/10 border-transparent text-muted-foreground/40 hover:bg-muted/30"
@@ -230,7 +229,7 @@ export function UnifiedIngestionHub({
                     <Button 
                       type="submit" 
                       disabled={isSearching || !query}
-                      className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
+                      className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-bold uppercase tracking-wider text-xs hover:shadow-primary/30 transition-all active:scale-95"
                       aria-label="Execute standard scout search"
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}

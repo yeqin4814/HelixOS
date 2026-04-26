@@ -9,9 +9,9 @@ export declare const SentinelStateSchema: z.ZodObject<{
     checks: z.ZodDefault<z.ZodArray<z.ZodObject<{
         policyId: z.ZodString;
         status: z.ZodEnum<{
-            UNKNOWN: "UNKNOWN";
             COMPLIANT: "COMPLIANT";
             NON_COMPLIANT: "NON_COMPLIANT";
+            UNKNOWN: "UNKNOWN";
         }>;
         details: z.ZodString;
     }, z.core.$strip>>>;
@@ -28,7 +28,7 @@ export declare const sentinelAgent: {
             assetId: string;
             checks: {
                 policyId: string;
-                status: "UNKNOWN" | "COMPLIANT" | "NON_COMPLIANT";
+                status: "COMPLIANT" | "NON_COMPLIANT" | "UNKNOWN";
                 details: string;
             }[];
             isActive: boolean;

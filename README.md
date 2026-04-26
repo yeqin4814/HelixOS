@@ -48,13 +48,14 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### 5-Layer Architecture
 ```
 Presentation Layer    → React 19 + TypeScript + Tailwind CSS
-API/Server Layer      → Next.js 15 + Better Auth
+API/Server Layer      → Next.js 16.1.6 + Better Auth
 Orchestration Layer   → Mastra + 11 Agents + 50+ Sub-Agents
 Data Layer            → SQLite (Dev) + Turso (Cloud) + OMOP CDM
 Integrations          → PubMed, ClinicalTrials, Snowflake, Azure AD
 ```
 
 ### Key Features
+- ✅ **Dossier Suite** - Zen-Science evidence lifecycle (Surveillance → Synthesis → Authoring)
 - ✅ **Research Notebook** - Multi-source literature search (tested & functional)
 - 📊 **Quality Center** - Automated data quality management
 - 🔐 **Access Control** - Just-in-time permissions with RBAC
@@ -105,6 +106,7 @@ helix-os/
 ## ✅ Status
 
 ### Completed
+- ✅ Dossier Suite (Zen-Science implementation)
 - ✅ Research Notebook (core feature tested)
 - ✅ Basic authentication & RBAC
 - ✅ Database schema & OMOP CDM integration

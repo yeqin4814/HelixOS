@@ -13,40 +13,54 @@ import { ResearchLayoutProvider, useResearchLayout } from '@/components/features
 import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
 import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
 import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
+import { WikiSection } from '@/types/research';
 
 function ResearchNotebookContent() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
   const [notebooks, setNotebooks] = useState<ResearchNotebook[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isNewNotebookDialogOpen, setIsNewNotebookDialogOpen] = useState(false);
+  const [messages, setMessages] = useState<any[]>([]);
   
   const { state, isHydrated, setActiveTab } = useResearchLayout();
   const feedback = useFeedback();
 
   const fetchNotebooks = useCallback(async () => {
-    setIsLoading(true);
+    // Only set loading if not already loading to avoid redundant sync state update in effect
+    setIsLoading(prev => (prev ? prev : true));
     try {
       const result = await listNativeNotebooks();
       if (result.success && result.data) {
         setNotebooks(result.data);
-        if (result.data.length > 0 && !activeNotebookId) {
-          setActiveNotebookId(result.data[0].id);
-        }
       }
     } catch (error) {
       console.error('Failed to fetch notebooks:', error);
     } finally {
       setIsLoading(false);
     }
-  }, [activeNotebookId]);
+  }, []); // No dependencies on state that changes inside
 
   useEffect(() => {
-    fetchNotebooks();
+    const timer = setTimeout(() => {
+      fetchNotebooks();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchNotebooks]);
+
+  // Handle auto-selection of first notebook
+  useEffect(() => {
+    if (notebooks.length > 0 && !activeNotebookId) {
+      // Defer to avoid "set state in effect" warning during mount
+      const timer = setTimeout(() => {
+        setActiveNotebookId(notebooks[0].id);
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, [notebooks, activeNotebookId]);
 
   const [workbenchView, setWorkbenchView] = useState<'grid' | 'graph'>('grid');
   
-  const handleCreateNotebook = async (name: string, description?: string) => {
+  const handleCreateNotebook = useCallback(async (name: string, description?: string) => {
     console.log('[RESEARCH_PAGE] Creating notebook:', { name, description });
     try {
       const result = await createNativeNotebook(name, description);
@@ -62,7 +76,7 @@ function ResearchNotebookContent() {
       console.error('Failed to create notebook:', error);
       feedback.setError('An unexpected error occurred');
     }
-  };
+  }, [feedback, fetchNotebooks]);
 
   const activeTab = state.activeTab;
 
@@ -72,7 +86,7 @@ function ResearchNotebookContent() {
 
   const [isThinking, setIsThinking] = useState(false);
 
-  const handleSynthesize = async () => {
+  const handleSynthesize = useCallback(async () => {
     if (!activeNotebookId) return;
     setIsThinking(true);
     try {
@@ -90,9 +104,9 @@ function ResearchNotebookContent() {
     } finally {
       setIsThinking(false);
     }
-  };
+  }, [activeNotebookId, feedback, fetchNotebooks]);
 
-  const handleUpdateWikiSection = async (notebookId: string, section: any) => {
+  const handleUpdateWikiSection = useCallback(async (notebookId: string, section: Partial<WikiSection>) => {
     try {
       const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
       if (section.id) {
@@ -106,9 +120,9 @@ function ResearchNotebookContent() {
       console.error('Failed to update wiki:', error);
       feedback.setError('Failed to update wiki');
     }
-  };
+  }, [feedback, fetchNotebooks]);
 
-  const handleDeleteWikiSection = async (sectionId: string) => {
+  const handleDeleteWikiSection = useCallback(async (sectionId: string) => {
     try {
       const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
       await WikiRepository.deleteSection(sectionId);
@@ -118,12 +132,31 @@ function ResearchNotebookContent() {
       console.error('Failed to delete section:', error);
       feedback.setError('Failed to delete section');
     }
-  };
+  }, [feedback, fetchNotebooks]);
 
-  const handleSendMessage = async (content: string) => {
-    // Chat logic would go here, for now we just log
-    console.log('[RESEARCH_CHAT] Sending message:', content);
-  };
+  const handleSendMessage = useCallback(async (content: string) => {
+    if (!activeNotebookId) return;
+    
+    const userMsg = { id: Date.now().toString(), role: 'user', content, timestamp: new Date() };
+    setMessages(prev => [...prev, userMsg]);
+    
+    try {
+      const { sendNotebookChatMessage } = await import('@/lib/actions/research/chat-agent-actions');
+      const chatHistory = messages.map(m => ({ role: m.role, content: m.content }));
+      
+      const result = await sendNotebookChatMessage(activeNotebookId, [...chatHistory, { role: 'user', content }]);
+      
+      if (result.success && result.data) {
+        const assistantMsg = { id: (Date.now() + 1).toString(), role: 'assistant', content: result.data, timestamp: new Date() };
+        setMessages(prev => [...prev, assistantMsg]);
+      } else {
+        feedback.setError(result.error || 'Agent failed to respond');
+      }
+    } catch (error) {
+      console.error('Chat error:', error);
+      feedback.setError('Failed to send message');
+    }
+  }, [activeNotebookId, messages, feedback]);
 
   const tabContent = useMemo(() => {
     if (!isHydrated || isLoading) {
@@ -153,7 +186,7 @@ function ResearchNotebookContent() {
             activeNotebook={activeNotebook}
             activeNotebookId={activeNotebookId}
             synthesisResults={[]}
-            messages={[]}
+            messages={messages}
             handleSendMessage={handleSendMessage}
             handleSynthesize={handleSynthesize}
             handleWikiAgentAction={() => {}}
@@ -166,7 +199,7 @@ function ResearchNotebookContent() {
       default:
         return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
     }
-  }, [activeTab, activeNotebookId, isHydrated, isLoading, activeNotebook, notebooks, workbenchView, isThinking, setActiveTab]);
+  }, [activeTab, activeNotebookId, isHydrated, isLoading, activeNotebook, notebooks, workbenchView, isThinking, setActiveTab, handleSendMessage, handleSynthesize, handleDeleteWikiSection, handleUpdateWikiSection]);
 
   if (!isHydrated) {
     return null;

@@ -9,7 +9,7 @@ export declare const freshnessCheckTool: import("ai").Tool<any, {
     lastUpdated: string;
     hoursSinceUpdate: number;
     isStale: boolean;
-    severity: "ok" | "critical" | "warning";
+    severity: "ok" | "warning" | "critical";
 }>;
 export declare const volumeCheckTool: import("ai").Tool<any, {
     tableName: string;
@@ -29,7 +29,7 @@ export declare const schemaCheckTool: import("ai").Tool<any, {
         fromType: string;
         toType: string;
     }[];
-    riskLevel: "high" | "low" | "medium" | "none";
+    riskLevel: "none" | "low" | "medium" | "high";
 }>;
 export declare const validationRuleTool: import("ai").Tool<any, {
     ruleName: string;

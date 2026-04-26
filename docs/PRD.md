@@ -18,6 +18,9 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Business Analyst (Insights Mode)**:
   - Goal: Self-service analytics via parameterized stencils.
   - UI: **Emerald / Slate** palette for a "Decision Board" workspace.
+- **Research Scientist (Communication Mode)**:
+  - Goal: Synthesize discovered evidence into submission-grade dossiers and strategic briefings.
+  - UI: **"Dossier"** workspace with side-by-side audit panels and a live-sync Data Room integration.
 
 ## 3. Core Functional Modules
 
@@ -52,18 +55,19 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                        HELIX OS AGENT ARCHITECTURE                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
-│  │   POLICY    │ │   QUALITY   │ │   ACCESS    │ │    KPI      │ │  BROKERAGE  │  │
-│  │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │  │
-│  └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘  │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │
+│  │   POLICY    │ │   QUALITY   │ │   ACCESS    │ │    KPI      │ │  BROKERAGE  │ │  SCIENTIFIC │ │
+│  │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │ │   AGENT     │ │    AGENT    │ │
+│  └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ │
 │        │               │               │               │               │          │
-│  ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐    │
-│  │ Sentinel  │   │ Watchman  │   │ Gatekeeper│   │ Analyst   │   │ Shopper   │    │
-│  │ Codifier  │   │ Auditor   │   │ Provisioner│  │ Forecaster│   │ Broker    │    │
-│  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Analyst   │    │
-│  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Guardian  │    │
-│  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Curator   │    │
-│  └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘    │
+│  ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐   │
+│  │ Sentinel  │   │ Watchman  │   │ Gatekeeper│   │ Analyst   │   │ Shopper   │   │   Scout   │   │
+│  │ Codifier  │   │ Auditor   │   │ Provisioner│  │ Forecaster│   │ Broker    │   │ Appraiser │   │
+│  │ Enforcer  │   │Investigator│  │ Reviewer  │   │ Alerter   │   │ Analyst   │   │  Scribe   │   │
+│  │ Arbiter   │   │Diagnostician│ │ Auditor   │   │ Narrator  │   │ Guardian  │   │ Librarian │   │
+│  │ Steward   │   │ Governor  │   │ Revoker   │   │ Optimizer │   │ Curator   │   │ Publisher │   │
+│  │           │   │           │   │           │   │           │   │           │   │           │   │
+│  └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   │
 │        │               │               │               │               │          │
 ├────────┴───────────────┴───────────────┴───────────────┴───────────────┴──────────┤
 │                ENTERPRISE AGENTIC SEMANTIC LAYER (EASL)                           │
@@ -84,6 +88,7 @@ Helix OS employs a hierarchical multi-agent system where **6 Platform-Level Agen
 | **KPI Agent** | Business Intelligence | Analyst, Forecaster, Alerter, Narrator, Optimizer | Metrics tracking, trend analysis, and executive reporting |
 | **Brokerage Agent**| Discovery & Fulfillment | Shopper, Broker, Analyst, Guardian, Curator | Asset recommendation, automated negotiation, in-situ value gen, and protective oversight |
 | **Insights Agent**| Self-Service | Concierge, Simulator, Artist, Storyteller | Business intent mapping, scenario simulation, viz, and reporting |
+| **Scientific Agent**| R&D / Evidence | Scout, Appraiser, Scribe, Librarian, Publisher | End-to-end evidence lifecycle: Discovery, Appraisal, Narrative Drafting, and Dossier Publishing |
 | **Semantic Agent (EASL)**| Infrastructure | Modeling, Context, Memory, Retrieval, Compliance | Cognitive substrate, knowledge engineering, and regulatory memory |
 
 ---
@@ -231,6 +236,36 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
 - **FR 5.3 Automated Tagging**: Apply business glossary terms to new assets via semantic analysis.
 - **FR 5.4 Duplicate Discovery**: Identify and flag redundant datasets to streamline the brokerage experience.
 
+---
+
+#### Scientific Agent & Sub-Agents
+*Domain: End-to-end evidence lifecycle, scientific discovery, and regulatory synthesis.*
+
+##### Sub-Agent 1: The Scout (Autonomous Discovery)
+- **FR 1.1 Multi-Source Search**: Execute deep-web and database searches (PubMed, ArXiv, ClinicalTrials.gov) based on PICO parameters.
+- **FR 1.2 Trend Intelligence**: Identify emerging scientific clusters and notify the scientist of shifts in the "Evidence Mesh."
+- **FR 1.3 Adaptive Filtering**: Filter search results based on the "Dossier Context" to ensure high-density relevance.
+
+##### Sub-Agent 2: The Appraiser (Evidence Grading)
+- **FR 2.1 PICO Extraction**: Automatically parse unstructured papers into structured Patient, Intervention, Comparison, and Outcome cards.
+- **FR 2.2 GRADE/RoB Scoring**: Assign automated quality scores (Risk of Bias, Certainty of Evidence) with reasoning explanations.
+- **FR 2.3 Semantic Reconciliation**: Identify contradictions across different studies and flag them for "Deep Audit."
+
+##### Sub-Agent 3: The Scribe (Narrative Drafting)
+- **FR 3.1 Template-First Generation**: Generate clinical efficacy and safety narratives following ICH-E3 and STROBE templates.
+- **FR 3.2 Citation Injection**: Automatically link every claim in a draft to a specific Source Card UID or Data Room Asset.
+- **FR 3.3 Tone Adaptation**: Adjust narrative tone between "Academic Protocol," "Regulatory Submission," and "Executive Briefing."
+
+##### Sub-Agent 4: The Librarian (Asset Management)
+- **FR 4.1 Data Room Orchestration**: Automatically ingest and version-control all figures and tables extracted by the Appraiser.
+- **FR 4.2 Cross-Dossier Sync**: Ensure that an update to a core trial table in the Data Room propagates to all linked Dossiers.
+- **FR 4.3 Integrity Verification**: Maintain 1:1 traceability between a visual asset and its source snippet.
+
+##### Sub-Agent 5: The Publisher (Submission & Lock)
+- **FR 5.1 Version Snapshots**: Create immutable, cryptographically signed versions of a Dossier for regulatory submission.
+- **FR 5.2 Format Transformation**: Export Dossiers to PDF, DocX, and interactive "Review-Ready" HTML.
+- **FR 5.3 Submission Gatekeeping**: Verify that all mandatory sections (per FDA/EMA requirements) are complete and cited before allowing "Lock."
+
 ### D. Quality Center
 *Operated by the **Quality Agent** and its 5 sub-agents.*
 
@@ -242,16 +277,15 @@ Each module (Quality Center, Policy Center, etc.) includes a **Sub-Agent Panel**
   - Validation & Standardization Engine.
   - **"Fit Library"**: A use-case driven repository of datasets ranked by their fitness for specific business intents. Features a two-column interactive layout for searching use cases and viewing dynamically ranked data trust scores.
 - **Evidence Center (The Research Operating System)** (Sub-page):
-  - **Action-Hub / Portfolio View**: Default landing page surfacing all research Explorations and Regulatory Studies.
-  - **Agentic Discovery Flow**: Unified entry point for study design using the Evidence Designer agent.
-  - **Bifurcated Tracks**:
-    - **Discovery Lab (Exploratory)**: Agile, non-regulatory sandbox for hypothesis testing.
-    - **Evidence Studio (Regulatory)**: Rigorous workbench with mandatory Protocol Locking.
-  - **Dual-Vault Intelligence (The Foundry)**:
-    - **Personal Vault**: Curated knowledge space for user uploads, notes, and collected findings. Strictly protected from AI write-access.
-    - **Agent Vault (Foundry)**: Autonomous staging area for the "Scout" missions. Agents read the Personal Vault for context but only write to the Foundry.
-    - **Promotion Workflow**: Users must explicitly "Collect" findings from the Foundry to move them into the Personal Vault.
-  - **Evidence Mapping**: Hierarchical organization of notes, search results, and protocol snippets by scientific pillar (PICO, endpoints, etc.).
+  - **Intent-First Action-Hub**: SURFACES all research Explorations and Regulatory Studies in a unified Portfolio View, ranked by IEP gap alignment.
+  - **Bifurcated Workflow Architecture**:
+    - **Track A: The Discovery Lab (Exploratory)**: Optimized for speed and hypothesis generation. Includes **Agentic Hypothesis Lab** (PICO refinement) and **In-Silico Simulation** against proxy datasets.
+    - **Track B: The Evidence Studio (Regulatory)**: Optimized for submission-grade rigor. Features **Protocol Studio** with **Cognitive Anchoring** (ICH E3/STROBE), **Target Trial Emulation (TTE)** wizard, and **Multi-Path Scenario Planning (MPSP)**.
+  - **Regulatory Guardrails**:
+    - **The Feasibility Gate**: Mandatory patient count checks before promotion to the Evidence Workbench.
+    - **The Protocol Lock**: Cryptographic "Point of No Return" that locks study design before RWD unblinding.
+    - **Immutable Audit Trails**: Full inter-agent trace logs for every covariate selected and parameter shift.
+  - **Automated Reporting**: Instant CSR and Safety Narrative drafting with citation-first editing (citations back to statistical tables).
 
 #### Quality Agent & Sub-Agents
 The Quality Agent orchestrates 5 specialized sub-agents for automated, intelligent data quality assurance.
@@ -510,6 +544,55 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 - **FR 6.1 HIPAA & Privacy Enforcement**: Enforced access controls at the retrieval boundary with dynamic tokenization for PHI.
 - **FR 6.2 FDA 21 CFR Part 11 & GxP**: Immutable audit logs and Temporal Consistency Retrieval guarantee reproducibility of clinical insights for audits.
 - **FR 6.3 CDISC Standards Integration**: Maps raw clinical data to standard CDISC formats (SDTM/ADaM), forcing the Modeling Agent to reason over strictly approved terminology.
+
+---
+
+### I. Research Notebook (Scientific Intelligence Core)
+*The centralized workspace for scientific discovery, resource ingestion, and intelligent synthesis.*
+
+- **Dashboard: Scientific Collection**: High-fidelity workspace for managing research sessions, resources, and synthesized findings.
+- **Core Functional Capabilities**:
+    - **Discovery Engine (Deep Research)**: 
+        - Multi-Source search (PubMed, ArXiv, Web) with PICO-driven parameter suggestions.
+        - **Auto-Aggregation**: Results saved as semantically tagged "Source Cards".
+    - **Open Notebook MCP Integration**: 
+        - Persistent storage in the `lfnovo/open-notebook` server.
+        - Semantic memory using vector indexing for cross-resource discovery.
+    - **Multi-Format Ingestion Workflow**:
+        - Drag-and-drop zone for PDF, Word, and URLs.
+        - **Markup Conversion**: Backend service (MarkItDown) converts all docs to clean Markdown for agentic reasoning.
+        - **Citation Manager**: Automated DOI extraction and metadata tagging during ingestion.
+    - **Synthesis & Agentic Reasoning**:
+        - **Thematic Mapping**: AI-led identification of scientific patterns across the collection.
+        - **Drafting Canvas**: Live drafting of Solution Briefs or Protocol Outlines derived from discovery data.
+        - **Synthesis Roundtable**: Multi-agent workflow to identify research gaps and validate claims.
+- **The Integration Bridge (Seamless Export)**:
+    - **Protocol Engine Export**: High-fidelity transfer of synthesized outlines to the Protocol Engine.
+    - **Evidence Center Sync**: Pushing collections to the Evidence Center as "Study Context".
+- **Verification & Guardrails**:
+    - **Citation-First Synthesis**: Every claim must be linked to a specific "Source Card" to prevent hallucinations.
+    - **Audit Trail**: Full logging of search queries, resource origins, and synthesis iterations.
+
+### J. Dossier (The Scientific Communication Engine)
+*The final-mile intelligence layer for regulatory and strategic synthesis.*
+
+- **Vision**: To leverage the Helix OS data lifecycle (Discovery -> Appraisal -> Integration) to generate "Living Dossiers" that update in real-time as new evidence is discovered.
+- **Core Functional Capabilities**:
+    - **Live-Sync Asset Ingestion**: Deep integration with the **Data Room**; every table and figure in the Dossier is a pointer to a version-controlled scientific asset.
+    - **Agentic Narrative Drafting**: 
+        - Automated generation of clinical study narratives following ICH-E3, STROBE, and CONSORT standards.
+        - **"Drafting with Authority"**: Agents draft sections based on the "Evidence Mesh" findings, requiring only executive review.
+    - **The Deep Audit Interface**: 
+        - Side-by-side "Trust View" where the Dossier text is pinned to the original source PDF snippet.
+        - One-click verification of P-values and confidence intervals.
+    - **Continuous Discovery Bridge**: 
+        - Real-time "Scout" alerts within the Dossier when new data emerges that contradicts or strengthens a current claim.
+    - **Interactive Evidence Mesh**:
+        - A 3D visualization of the evidence chain supporting the dossier, allowing stakeholders to "fly through" the clinical logic.
+- **Personas**: Primary tool for the **Research Scientist**; review interface for the **CDO**.
+- **Guardrails**:
+    - **The "Lock-for-Submission" Protocol**: Cryptographic freeze of a dossier version for regulatory filing.
+    - **Provenance Tracking**: Every word generated by an agent is tagged with its source "Source Card" UID.
 
 ---
 

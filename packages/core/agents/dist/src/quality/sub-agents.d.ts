@@ -26,7 +26,7 @@ export declare const watchmanFrameworkAgent: {
                 lastUpdated: string;
                 hoursSinceUpdate: number;
                 isStale: boolean;
-                severity: "ok" | "critical" | "warning";
+                severity: "ok" | "warning" | "critical";
             } | undefined;
             volume?: {
                 tableName: string;
@@ -46,7 +46,7 @@ export declare const watchmanFrameworkAgent: {
                     fromType: string;
                     toType: string;
                 }[];
-                riskLevel: "high" | "low" | "medium" | "none";
+                riskLevel: "none" | "low" | "medium" | "high";
             } | undefined;
         };
         status: "failed" | "initializing" | "processing" | "complete";

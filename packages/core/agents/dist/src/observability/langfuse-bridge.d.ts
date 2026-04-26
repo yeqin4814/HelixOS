@@ -24,11 +24,11 @@ export declare const shutdownLangfuse: () => Promise<void>;
  * Returns the number of mock proxy invocations (for diagnostics).
  */
 export declare const getMockCallCount: () => number;
-export declare const traceAgentAction: (name: string, input: any, metadata?: any) => Promise<import("langfuse-core").LangfuseTraceClient>;
+export declare const traceAgentAction: (name: string, input: any, metadata?: any) => Promise<import("langfuse").LangfuseTraceClient>;
 /**
  * Create a trace scoped to a user session for multi-turn conversation tracking.
  */
-export declare const traceWithSession: (name: string, sessionId: string, metadata?: any) => import("langfuse-core").LangfuseTraceClient;
+export declare const traceWithSession: (name: string, sessionId: string, metadata?: any) => import("langfuse").LangfuseTraceClient;
 import { CallbackHandler } from "langfuse-langchain";
 /**
  * Returns a LangChain-compatible callback handler for LangGraph instrumentation.

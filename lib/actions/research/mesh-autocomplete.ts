@@ -9,6 +9,12 @@ export function clearMeshCache() {
   meshCache.clear()
 }
 
+interface MeshApiResponseItem {
+  id: string;
+  label: string;
+  scopeNote?: string;
+}
+
 /**
  * Fetches MeSH terms matching a query from the PubMed MeSH Browser API.
  * Results are cached for 24 hours.
@@ -39,7 +45,7 @@ export async function getMeshTerms(query: string): Promise<MeshTerm[]> {
 
     const data = await response.json()
     const terms = (data.result || [])
-      .map((item: any) => ({
+      .map((item: MeshApiResponseItem) => ({
         id: item.id,
         preferredLabel: item.label,
         scopeNote: item.scopeNote,

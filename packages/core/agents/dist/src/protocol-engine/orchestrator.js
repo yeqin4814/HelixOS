@@ -79,7 +79,9 @@ export class ProtocolOrchestrator {
             studyType: result.studyType,
             methodology: result.methodology,
             draft_content: result.protocol_content,
-            audit_notes: result.audit_notes || []
+            pico: result.pico,
+            audit_notes: result.audit_notes || [],
+            methodsLog: result.methodsLog || []
         };
     }
 }

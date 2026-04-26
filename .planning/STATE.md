@@ -1,56 +1,50 @@
+# Project State: Research Notebook Expansion & Hardening
 ---
 project_name: "Research Notebook Expansion & Hardening"
 status: "Active"
 current_milestone: "Milestone 1: Evidence Synthesis Hub"
-current_phase: 1
+current_phase: 4
 current_plan: 1
 total_plans: 1
-completed_plans: 0
-completion_percentage: 70
+completed_plans: 1
+completion_percentage: 75
 active_blockers: 0
 pending_todos: 0
 history:
-  - "2026-03-31: Abandoned custom Ollie/Todd/Uno/David protocol in favor of GSD"
-  - "2026-03-31: Completed Phase 1 Wave 1 (component extraction) and Wave 2 (state centralization)"
-  - "2026-03-31: Created useWorkbenchState hook, TopicInitializeDialog, SynthesisErrorBoundary"
-  - "2026-03-31: Refactored page.tsx from 350 lines to 160 lines"
-last_updated: "2026-03-31T22:51:00Z"
+  - "2026-04-26: Phase 1 (Territory Hardening) Complete. 18 E2E tests passing."
+  - "2026-04-26: Phase 2 (Ingestion Pipeline) Complete. PDF/Word extraction implemented."
 ---
 
-# Project State: Research Notebook Expansion
-
-## Current Focus
-Executing **Phase 1: Territory Hardening (SOLID Refactor)** — Waves 1 and 2 are complete. Wave 3 (Error Boundaries + Verification) is in progress.
+# Current Context
+Executing **Phase 4: Synthesis Mission Intelligence (Validation)**. 
 
 ## Summary Progress
-- **Milestone 1:** 18% (Phase 1 at ~70%)
-- **Phase 1:** Wave 1 done, Wave 2 done, Wave 3 in progress
+- **Milestone 1:** 75% (Phase 3 at 100%)
+- **Phase 1:** Complete
+- **Phase 2:** Complete
+- **Phase 3:** Complete
 
 ## Completed Work (This Session)
-### Wave 1: Component Extraction (DONE)
-- [x] Created `components/research-notebook/layout/` directory
-- [x] Extracted `ResearchSidebar.tsx`
-- [x] Extracted `WorkbenchHeader.tsx` (updated to Discovery Hub design)
-- [x] Extracted `WorkbenchStage.tsx`
-- [x] Extracted `IntelligenceSidebar.tsx` (now SynthesisSidebar)
-- [x] Created `TopicInitializeDialog.tsx`
+### Phase 1: Territory Hardening (DONE)
+- [x] Refactored `app/notebook/page.tsx` into modular components
+- [x] Fixed critical build errors in `cte-service.ts`, `native-notebook-actions.ts`, and `research-scoring.ts`
+- [x] Verified discovery-to-collection flow with Playwright (18/18 passed)
 
-### Wave 2: State & Logic Centralization (DONE)
-- [x] Implemented `use-workbench-state.ts` hook
-- [x] Refactored `ResearchNotebookPage` to ~160 lines of orchestration
-- [x] Types verified against `@/types/research`
-
-### Wave 3: Hardening & Validation (IN PROGRESS)
-- [x] Created `SynthesisErrorBoundary.tsx`
-- [ ] Verify build compiles cleanly (lint errors to resolve)
-- [ ] Run regression test on discovery-to-collection flow
+### Phase 2: Ingestion Pipeline (DONE)
+- [x] Initialized `IngestionWorker` in `lib/services/ingestion/`
+- [x] Implemented PDF/DOCX extraction logic using `pdf-parse` and `mammoth`
+- [x] Created `ingestResearchDocument` action with FormData support
+- [x] Connected `UnifiedIngestionHub` to the new ingestion pipeline
 
 ## Key Decisions
-- **Decision (2026-03-31):** Reverted from custom protocol to GSD/gstack approach.
-- **Decision (2026-03-31):** Using brownfield codebase mapping as foundation.
+- **Decision (2026-04-26):** Using `FormData` for document ingestion to handle binary files natively via Server Actions.
+- **Decision (2026-04-26):** Consolidated legacy `ingestion-actions.ts` to remove `NexusProvider` dependency in favor of native fetch and local services.
 
 ## Active Blockers
-- Two hung test processes need manual termination.
+- None
 
 ## Next Step
-Resolve remaining lint errors in `page.tsx`, then verify the build in the notebook-redesign worktree.
+Implement Phase 4: Synthesis Mission Intelligence (Validation).
+1. Enhance `synthesis-agent-actions` with confidence scoring.
+2. Implement semantic overlap detection to prevent redundant sections.
+3. Final UAT across all tabs (Scout, Upload, Wiki, Network).

@@ -150,7 +150,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'BudgetImpactSimulation': async (payload: any) => {
+    'BudgetImpactSimulation': async (payload: unknown) => {
         const { marketShare } = z.object({
             marketShare: z.number().default(15)
         }).parse(payload);
@@ -167,7 +167,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzePatientJourney': async (payload: any) => {
+    'AnalyzePatientJourney': async (payload: unknown) => {
         const { funnelStage } = z.object({
             funnelStage: z.string().default('dx-rx')
         }).parse(payload);
@@ -184,7 +184,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzeCommercialLaunch': async (payload: any) => {
+    'AnalyzeCommercialLaunch': async (payload: unknown) => {
         const { competitor, lookback } = z.object({
             competitor: z.string().default('comp-x'),
             lookback: z.string().default('launch')
@@ -202,7 +202,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzePatientSentiment': async (payload: any) => {
+    'AnalyzePatientSentiment': async (payload: unknown) => {
         const { dataSource, keyword } = z.object({
             dataSource: z.string().default('patients'),
             keyword: z.string().default('')
@@ -220,7 +220,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzeTrialFeasibility': async (payload: any) => {
+    'AnalyzeTrialFeasibility': async (payload: unknown) => {
         const { cohortFilters, geography } = z.object({
             cohortFilters: z.string().default(''),
             geography: z.string().default('na')
@@ -238,7 +238,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzePTRS': async (payload: any) => {
+    'AnalyzePTRS': async (payload: unknown) => {
         const { 'molecule-class': moleculeClass, 'study-phase': studyPhase } = z.object({
             'molecule-class': z.string().default('biologic'),
             'study-phase': z.string().default('p3')
@@ -256,7 +256,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzeEnrollment': async (payload: any) => {
+    'AnalyzeEnrollment': async (payload: unknown) => {
         const { 'target-volume': targetVolume, 'competition-factor': competitionFactor } = z.object({
             'target-volume': z.number().default(500),
             'competition-factor': z.string().default('high')
@@ -274,7 +274,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzeSiteBurden': async (payload: any) => {
+    'AnalyzeSiteBurden': async (payload: unknown) => {
         const { decentralization } = z.object({
             decentralization: z.string().default('hybrid')
         }).parse(payload);
@@ -291,7 +291,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzeKOLImpact': async (payload: any) => {
+    'AnalyzeKOLImpact': async (payload: unknown) => {
         const { 'engagement-lookback': lookback } = z.object({
             'engagement-lookback': z.string().default('12m')
         }).parse(payload);
@@ -308,7 +308,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'AnalyzeProtocolDraft': async (payload: any) => {
+    'AnalyzeProtocolDraft': async (payload: unknown) => {
         const { 'regulatory-body': regulatoryBody } = z.object({
             'regulatory-body': z.string().default('fda')
         }).parse(payload);
@@ -325,7 +325,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'PredictAESignals': async (payload: any) => {
+    'PredictAESignals': async (payload: unknown) => {
         const { 'sensitivity-index': sensitivity } = z.object({
             'sensitivity-index': z.number().default(80)
         }).parse(payload);
@@ -342,7 +342,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'ClusterAdBoard': async (payload: any) => {
+    'ClusterAdBoard': async (payload: unknown) => {
         const { 'extraction-focus': focus } = z.object({
             'extraction-focus': z.string().default('objections')
         }).parse(payload);
@@ -359,7 +359,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
 
         return { status: "Success", ...result };
     },
-    'SummarizeCongress': async (payload: any) => {
+    'SummarizeCongress': async (payload: unknown) => {
         const { 'congress-filter': congress } = z.object({
             'congress-filter': z.string().default('asco26')
         }).parse(payload);

@@ -1,6 +1,6 @@
 export interface StoreError {
   message: string
-  operation: 'save' | 'delete' | 'version' | 'fetch' | 'upload'
+  operation: 'save' | 'delete' | 'version' | 'fetch' | 'upload' | 'orchestration'
   timestamp: number
   retryable: boolean
 }

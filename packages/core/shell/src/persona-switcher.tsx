@@ -4,19 +4,16 @@ import { useState, useCallback } from "react"
 import { User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2, Zap, Microscope, FlaskConical } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-context"
+import { PasswordChallengeModal } from "@/components/auth/password-challenge-modal"
 
 export function PersonaSwitcher({ className }: { className?: string }) {
     const { isAdmin, isOperationsLead, isCDO, isScientist, isMedTechUser, setRole, user, logout, isLoading } = useAuth()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [targetRole, setTargetRole] = useState<"admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | null>(null)
+    const [isChallengeOpen, setIsChallengeOpen] = useState(false)
 
-    const toggleRole = useCallback(async (targetRole: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user") => {
-        setIsMenuOpen(false)
-        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : isCDO ? "cdo" : isScientist ? "scientist" : isMedTechUser ? "medtech_user" : "business_user"
-        if (currentRole === targetRole) return
-
-        await setRole(targetRole)
-
-        // Force a hard navigation to ensure clean state for the new persona
+    const executeRoleSwitch = useCallback(async (role: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user") => {
+        await setRole(role)
         const pathMap = {
             admin: "/command-center",
             operations_lead: "/triage-hub",
@@ -25,9 +22,23 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             scientist: "/research-lab",
             medtech_user: "/insights"
         }
+        window.location.href = pathMap[role]
+    }, [setRole])
 
-        window.location.href = pathMap[targetRole]
-    }, [isAdmin, isOperationsLead, isCDO, setRole])
+    const toggleRole = useCallback((newRole: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user") => {
+        setIsMenuOpen(false)
+        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : isCDO ? "cdo" : isScientist ? "scientist" : isMedTechUser ? "medtech_user" : "business_user"
+        if (currentRole === newRole) return
+
+        const sensitiveRoles = ["admin", "operations_lead", "cdo", "scientist", "medtech_user"]
+        
+        if (sensitiveRoles.includes(newRole)) {
+            setTargetRole(newRole)
+            setIsChallengeOpen(true)
+        } else {
+            executeRoleSwitch(newRole)
+        }
+    }, [isAdmin, isOperationsLead, isCDO, isScientist, isMedTechUser, executeRoleSwitch])
 
     return (
         <div className={cn("relative", className)}>
@@ -144,6 +155,22 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                         </button>
                     </div>
                 </>
+            )}
+
+            {targetRole && (
+                <PasswordChallengeModal
+                    isOpen={isChallengeOpen}
+                    onClose={() => {
+                        setIsChallengeOpen(false)
+                        setTargetRole(null)
+                    }}
+                    onSuccess={() => {
+                        if (targetRole) {
+                            executeRoleSwitch(targetRole)
+                        }
+                    }}
+                    targetRole={targetRole}
+                />
             )}
         </div>
     )

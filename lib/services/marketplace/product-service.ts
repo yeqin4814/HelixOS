@@ -2,6 +2,18 @@ import { DataProduct } from "@/lib/types/marketplace";
 import { Domain } from "@/lib/domain/marketplace/domain";
 import { MOCK_PRODUCTS } from "@/lib/data/mock-marketplace-data";
 
+interface ProductItem {
+  id: string;
+  name: string;
+  displayName?: string;
+  description?: string;
+  domain?: string;
+  domains?: { name: string }[];
+  assets?: unknown[];
+  updatedAt?: string;
+  changeDescription?: { updatedAt?: string };
+}
+
 export async function fetchMarketplaceProducts(): Promise<DataProduct[]> {
   try {
     const response = await fetch('/api/marketplace/metadata?path=dataProducts');
@@ -11,9 +23,9 @@ export async function fetchMarketplaceProducts(): Promise<DataProduct[]> {
     }
 
     const data = await response.json();
-    const items = data.data || [];
+    const items = (data.data || []) as ProductItem[];
 
-    return items.map((item: any): DataProduct => {
+    return items.map((item): DataProduct => {
       const domainValue = item.domains?.[0]?.name || item.domain || "Other";
       return {
         id: item.id,

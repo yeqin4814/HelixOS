@@ -21,6 +21,9 @@ export const useOmopIngestion = () => {
     const [isUploading, setIsUploading] = useState(false);
     const [propheticMappings, setPropheticMappings] = useState<MappingSuggestion[]>([]);
     const [isProphesying, setIsProphesying] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const getErrorMessage = (err: unknown) => err instanceof Error ? err.message : "An unexpected error occurred during ingestion.";
 
     // --- RECOVERY LOGIC: Fetch existing tables on mount ---
     useEffect(() => {
@@ -37,7 +40,9 @@ export const useOmopIngestion = () => {
                     }
                 }
             } catch (err) {
-                console.error("Discovery failed", err);
+                const message = getErrorMessage(err);
+                console.error("Discovery failed", message);
+                setError(`Discovery Failed: ${message}`);
             }
         };
         discoverTables();
@@ -46,6 +51,7 @@ export const useOmopIngestion = () => {
     const processCsvString = async (csvText: string, fileName: string): Promise<string> => {
         const cleanTableName = IngestionClient.sanitizeTableName(fileName);
         setIsUploading(true);
+        setError(null);
 
         try {
             await IngestionClient.processAndUploadCsv(csvText, fileName, {
@@ -65,8 +71,10 @@ export const useOmopIngestion = () => {
             }, 1000);
 
             return cleanTableName;
-        } catch (err: any) {
-            console.error("Ingestion failed:", err);
+        } catch (err: unknown) {
+            const message = getErrorMessage(err);
+            console.error("Ingestion failed:", message);
+            setError(`Ingestion Failed: ${message}`);
             throw err;
         }
     };
@@ -106,8 +114,10 @@ export const useOmopIngestion = () => {
                 await fetchStagingForTable(firstTableName);
             }
             return firstTableName;
-        } catch (err: any) {
-            console.error(err);
+        } catch (err: unknown) {
+            const message = getErrorMessage(err);
+            console.error("Upload error:", message);
+            setError(`Upload Error: ${message}`);
         } finally {
             setIsLoadingStats(false);
         }
@@ -115,6 +125,7 @@ export const useOmopIngestion = () => {
 
     const fetchStagingForTable = async (tName: string) => {
         setIsLoadingStats(true);
+        setError(null);
         setStagingTable(tName);
         try {
             // Fetch basic stats
@@ -139,7 +150,9 @@ export const useOmopIngestion = () => {
                 }
             }
         } catch (err) {
-            console.error("Failed to fetch mock staging", err);
+            const message = getErrorMessage(err);
+            console.error("Failed to fetch mock staging", message);
+            setError(`Stats Fetch Failed: ${message}`);
         } finally {
             setIsLoadingStats(false);
         }
@@ -150,11 +163,14 @@ export const useOmopIngestion = () => {
      */
     const handleProphesy = useCallback(async (columns: string[], sampleData?: any) => {
         setIsProphesying(true);
+        setError(null);
         try {
             const suggestions = await generatePropheticMapping(columns, JSON.stringify(sampleData));
             setPropheticMappings(suggestions);
         } catch (err) {
-            console.error("Oracle Prophesy failed", err);
+            const message = getErrorMessage(err);
+            console.error("Oracle Prophesy failed", message);
+            setError(`Oracle Prophesy Failed: ${message}`);
         } finally {
             setIsProphesying(false);
         }
@@ -173,6 +189,8 @@ export const useOmopIngestion = () => {
         isUploading,
         propheticMappings,
         isProphesying,
-        handleProphesy
+        handleProphesy,
+        error,
+        setError
     };
 };

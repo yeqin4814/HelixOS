@@ -5,7 +5,6 @@
  * Communicates with remote medical and notebook MCP servers.
  */
 
-import axios from 'axios';
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { MCPClient, MCPResponse } from './mcp-client';
 import { RetrievalFusion } from './retrieval-fusion';
@@ -31,8 +30,8 @@ export class NexusProvider {
     // Static mock storage for persistence across provider instances
     private static mockState = {
         notebooks: [
-            { id: 'nb_demo_1', name: 'Cardiology Review', findings: [] },
-            { id: 'nb_demo_2', name: 'Oncology Insights', findings: [] }
+            { id: 'nb_demo_1', name: 'Cardiology Review', findings: [] as any[] },
+            { id: 'nb_demo_2', name: 'Oncology Insights', findings: [] as any[] }
         ],
         notes: [] as any[]
     };
@@ -52,40 +51,45 @@ export class NexusProvider {
         this.fusion = fusion ?? new RetrievalFusion();
     }
 
-    private async request(method: 'GET' | 'POST', endpoint: string, data?: any) {
+    private async request<T = any>(method: 'GET' | 'POST', endpoint: string, data?: unknown): Promise<T> {
         if (this.mock) {
             const latency = Math.floor(Math.random() * 300) + 100;
             await new Promise(resolve => setTimeout(resolve, latency));
             
-            if (endpoint.includes('/warmup')) return { status: 'ok' };
+            if (endpoint.includes('/warmup')) return { status: 'ok' } as T;
             if (endpoint.includes('/logs')) return [
                 { timestamp: new Date().toISOString(), message: "Container started" },
                 { timestamp: new Date().toISOString(), message: "Running blueprint: scientific-screener-v1" }
-            ];
+            ] as T;
             
             return {
                 id: `sbx_${Math.random().toString(36).substring(7)}`,
                 status: 'provisioning',
-                blueprint_id: data?.blueprint_id || 'default'
-            };
+                blueprint_id: (data as any)?.blueprint_id || 'default'
+            } as T;
         }
 
-        if (this.useProxy) {
-            const response = await axios({
-                method: 'POST',
-                url: '/api/nexus',
-                data: { endpoint, data, method }
-            });
-            return response.data;
-        }
+        const baseUrl = this.useProxy ? "" : (process.env.NEXUS_BASE_URL || "http://100.102.193.58:8008/v1");
+        const url = this.useProxy ? '/api/nexus' : `${baseUrl}${endpoint}`;
+        
+        const body = this.useProxy 
+            ? JSON.stringify({ endpoint, data, method })
+            : (data ? JSON.stringify(data) : undefined);
 
-        const baseUrl = process.env.NEXUS_BASE_URL || "http://100.102.193.58:8008/v1";
-        const response = await axios({
-            method,
-            url: `${baseUrl}${endpoint}`,
-            data
+        const response = await fetch(url, {
+            method: 'POST', // Proxy expects POST always, Direct depends on method
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body
         });
-        return response.data;
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Nexus Request Failed: ${response.status} - ${errorText}`);
+        }
+
+        return response.json() as Promise<T>;
     }
 
     async provisionSandbox(blueprintRef: string): Promise<SandboxResult> {
@@ -132,6 +136,16 @@ export class NexusProvider {
      */
     async callNotebookTool(toolName: string, args: any): Promise<string> {
         if (this.mock) return this.mockToolCall(toolName, args);
+        const res = await this.notebookClient.callTool(toolName, args);
+        return JSON.stringify(res);
+    }
+
+    /**
+     * Call the Wiki Compiler MCP server hosted on Nexus.
+     */
+    async callWikiCompilerTool(toolName: string, args: any): Promise<string> {
+        if (this.mock) return this.mockToolCall(toolName, args);
+        // Assuming it's currently part of the notebook MCP or similar architecture
         const res = await this.notebookClient.callTool(toolName, args);
         return JSON.stringify(res);
     }

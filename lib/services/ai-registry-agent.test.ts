@@ -1,18 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import { dispatchSemanticAction } from '../actions/semantic-actions';
 
+interface MinimalModel {
+    id: string;
+}
+
 describe('AI Registry Enhancement Tests', () => {
 
     it('should recommend models based on Scientific objective', async () => {
         const models = await dispatchSemanticAction('RecommendModelByObjective', { objective: 'SCIENTIFIC' });
         expect(models).toBeDefined();
         expect(models.length).toBeGreaterThan(0);
-        expect(models.some((m: any) => m.id === 'claude-3-7-sonnet')).toBe(true);
+        expect(models.some((m: MinimalModel) => m.id === 'claude-3-7-sonnet')).toBe(true);
     });
 
     it('should recommend models based on Commercial objective', async () => {
         const models = await dispatchSemanticAction('RecommendModelByObjective', { objective: 'COMMERCIAL' });
-        expect(models.some((m: any) => m.id === 'AI-005')).toBe(true);
+        expect(models.some((m: MinimalModel) => m.id === 'AI-005')).toBe(true);
     });
 
     it('should retrieve clinical safety guardrails for a model', async () => {

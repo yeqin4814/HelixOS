@@ -16,9 +16,9 @@ export declare const FreshnessCheckOutputSchema: z.ZodObject<{
     hoursSinceUpdate: z.ZodNumber;
     isStale: z.ZodBoolean;
     severity: z.ZodEnum<{
-        ok: "ok";
         critical: "critical";
         warning: "warning";
+        ok: "ok";
     }>;
 }, z.core.$strip>;
 export declare const VolumeCheckInputSchema: z.ZodObject<{

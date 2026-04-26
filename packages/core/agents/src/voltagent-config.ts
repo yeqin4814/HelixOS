@@ -123,7 +123,7 @@ import { generateText as originalGenerateText, streamText as originalStreamText 
 
 const TRACE_TRUNCATE = 2000;
 
-export const instrumentedGenerateText = async (args: any) => {
+export const instrumentedGenerateText = async (args: any): Promise<any> => {
     const lf = getLangfuse();
     const trace = lf.trace({
         name: args.taskName || 'agent-gen',
@@ -172,7 +172,7 @@ export const instrumentedGenerateText = async (args: any) => {
  * Global wrapper for streamText that adds Langfuse tracing.
  * Traces the streaming call as a generation event; captures usage on stream completion.
  */
-export const instrumentedStreamText = (args: any) => {
+export const instrumentedStreamText = (args: any): any => {
     const lf = getLangfuse();
     const trace = lf.trace({
         name: args.taskName || 'agent-stream',

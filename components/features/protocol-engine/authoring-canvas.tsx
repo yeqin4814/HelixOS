@@ -30,63 +30,22 @@ import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/atomic/button"
 import { ScrollArea } from "@/components/atomic/scroll-area"
-import AgentMethodsLog, { type MethodStep } from "./agent-methods-log"
+import AgentMethodsLog from "./agent-methods-log"
+import { type MethodStep } from "@/lib/stores/protocol-store"
 import { VersionHistory } from "./version-history"
 import { ProtocolDesignCard } from "./protocol-design-card"
-
+import { ProtocolImportDialog } from "./protocol-import-dialog"
 
 const mockSuggestions: AgentSuggestion[] = [
-    { 
-        id: '1', 
-        type: 'improvement', 
-        field: 'population', 
-        reasoning: 'The population description is broad. Specifying NYHA class improves cohort specificity.',
-        suggestedText: 'Patients with HFpEF and EF > 40% (NYHA Class II-IV)'
-    },
-    { 
-        id: '2', 
-        type: 'improvement', 
-        field: 'outcome', 
-        reasoning: 'Adding patient-reported outcomes aligned with recent FDA guidance improves regulatory submission strength.',
-        suggestedText: 'CV death, heart failure hospitalization, and change in KCCQ physical limitation score'
-    }
-]
-
-const mockMethodSteps: MethodStep[] = [
     {
         id: '1',
-        agent: 'Scientist (Planner)',
-        action: 'Decomposed Objective into Task List',
-        detail: 'Analyzed "NYHA Heart Failure HFpEF" objective. Identified key sub-tasks: Population Definition (S0), Intervention Modeling (S1), Comparator Selection (S2), and Outcome Harmonization (S3).',
-        timestamp: '14:22:05',
-        type: 'thought'
-    },
-    {
-        id: '2',
-        agent: 'Evidence Librarian',
-        action: 'Executed MedicalMCP (ClinicalTrials) Tool',
-        detail: 'Queried "HFpEF" status in recent Phase III trials (EMPEROR-Preserved, DELIVER). Found 3 consistent outcome measures: CV Death, HF Hospitalization, and KCCQ-TSS.',
-        timestamp: '14:22:15',
-        type: 'tool',
-        source: 'clinicaltrials.gov'
-    },
-    {
-        id: '3',
-        agent: 'Medical Writer',
-        action: 'Synthesized Outcome SectionDraft',
-        detail: 'Generated primary endpoint as: "Composite of cardiovascular death or worsening heart failure event" following standard HFpEF trial architecture.',
-        timestamp: '14:22:30',
-        type: 'thought'
-    },
-    {
-        id: '4',
-        agent: 'Integrity Auditor',
-        action: 'Handshake with Policy Node (L2)',
-        detail: 'Verified outcome measure against "Cochrane Bias Framework v2.0". No bias detected in randomization plan.',
-        timestamp: '14:22:45',
-        type: 'governance'
+        type: 'improvement',
+        field: 'population',
+        suggestedText: 'Patients with advanced stage EGFR-mutated Non-Small Cell Lung Cancer (NSCLC) who have progressed on first-line Osimertinib.',
+        originalText: '',
+        reasoning: 'Specified staging and mutation status based on current oncology guidelines.'
     }
-]
+];
 
 export default function AuthoringCanvas() {
     const router = useRouter()
@@ -100,13 +59,15 @@ export default function AuthoringCanvas() {
         uploadProtocol,
         createVersion,
         fetchProtocols,
-        saveProtocol
+        saveProtocol,
+        orchestrateProtocol
     } = useProtocolStore()
     const [showHarness, setShowHarness] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
     const [isReviewing, setIsReviewing] = useState(false)
     const [isUploading, setIsUploading] = useState(false)
     const [activeTab, setActiveTab] = useState<'canvas' | 'history'>('canvas')
+    const [isImportDialogOpen, setIsImportDialogOpen] = useState(false)
 
     const handleLaunch = async () => {
         if (!activeProtocol) return
@@ -146,24 +107,7 @@ export default function AuthoringCanvas() {
 
     const nexus = useMemo(() => new NexusProvider(), [])
 
-    useEffect(() => {
-        if (activeProtocol?.nexusStatus !== 'ready' || !activeProtocol?.nexusSandboxId) return
 
-        const sandboxId = activeProtocol.nexusSandboxId as string
-        const pollLogs = async () => {
-            const logs = await nexus.getAuditLogs(sandboxId)
-            if (logs && Array.isArray(logs)) {
-                const currentLogCount = activeProtocol.auditLogs.length
-                const newLogs = logs.slice(currentLogCount)
-                newLogs.forEach(log => addAuditLog(log))
-            }
-        }
-
-        const interval = setInterval(pollLogs, 3000)
-        pollLogs()
-
-        return () => clearInterval(interval)
-    }, [activeProtocol?.nexusStatus, activeProtocol?.nexusSandboxId, activeProtocol?.id, nexus, activeProtocol?.auditLogs?.length, addAuditLog])
 
     const handleAcceptSuggestion = (suggestion: AgentSuggestion) => {
         if (!activeProtocol || !suggestion.suggestedText) return
@@ -194,20 +138,12 @@ export default function AuthoringCanvas() {
         if (!activeProtocol) return
         setIsReviewing(true)
         setShowHarness(true)
-        setNexusSandbox('', 'provisioning')
-        addAuditLog({ message: 'Initiating Methodological Lock handshake...', type: 'info' })
+        addAuditLog({ message: 'Initiating Flywheel Intelligence Loop...', type: 'info' })
 
         try {
-            addAuditLog({ message: 'Resolving "Scientific Screener" blueprint (L4)...', type: 'info' })
-            const result = await nexus.provisionSandbox('scientific-screener-v1')
-            if (result.sandboxId) {
-                setNexusSandbox(result.sandboxId, 'ready')
-                addAuditLog({ message: `Secure sandbox ${result.sandboxId} provisioned on Nexus host.`, type: 'allow' })
-                addAuditLog({ message: 'Commencing Landlock-isolated agent analysis...', type: 'info' })
-            }
+            await orchestrateProtocol()
         } catch (error) {
-            setNexusSandbox('', 'failed')
-            addAuditLog({ message: 'Nexus provisioning failed.', type: 'error' })
+            addAuditLog({ message: 'Flywheel orchestration failed.', type: 'error' })
         } finally {
             setIsReviewing(false)
         }
@@ -244,7 +180,21 @@ export default function AuthoringCanvas() {
                         <Plus className="h-5 w-5 mr-3 group-hover:rotate-90 transition-transform" />
                         Create Master Protocol
                     </Button>
+                    <Button 
+                        size="lg" 
+                        variant="outline"
+                        onClick={() => setIsImportDialogOpen(true)} 
+                        className="border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary rounded-2xl px-12 h-16 shadow-premium font-black uppercase tracking-[0.2em] text-[12px] group"
+                    >
+                        <Sparkles className="h-5 w-5 mr-3 group-hover:scale-110 transition-transform" />
+                        Synthesize from Notebook
+                    </Button>
                 </div>
+                
+                <ProtocolImportDialog 
+                    open={isImportDialogOpen}
+                    onOpenChange={setIsImportDialogOpen}
+                />
             </div>
         )
     }
@@ -259,8 +209,7 @@ export default function AuthoringCanvas() {
                     onTitleChange={(title) => updateProtocol({ title })}
                     onSave={handleSave}
                     onAgentReview={handleAgentReview}
-                    onLaunch={handleLaunch}
-                    isReviewing={isReviewing}
+                    isReviewing={isReviewing || useProtocolStore.getState().isLoading}
                     activeTab={activeTab}
                     onTabChange={setActiveTab}
                 />
@@ -379,7 +328,7 @@ export default function AuthoringCanvas() {
             </div>
 
             <div className="w-[380px] h-full hidden xl:block shadow-2xl border-l border-slate-200 dark:border-white/5 bg-white dark:bg-[#0A0B10]">
-                <AgentMethodsLog steps={(activeProtocol?.methodsLog?.length ?? 0) > 0 ? activeProtocol!.methodsLog : mockMethodSteps} />
+                <AgentMethodsLog steps={activeProtocol.methodsLog || []} />
             </div>
 
 

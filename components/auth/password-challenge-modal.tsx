@@ -11,7 +11,7 @@ interface PasswordChallengeModalProps {
     isOpen: boolean
     onClose: () => void
     onSuccess: () => void
-    targetRole: "admin" | "business_user"
+    targetRole: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user"
 }
 
 export function PasswordChallengeModal({
@@ -80,7 +80,14 @@ export function PasswordChallengeModal({
                     <div className="space-y-2 text-center">
                         <p className="text-sm text-foreground">
                             You are about to switch to the <span className="font-medium text-primary">
-                                {targetRole === "admin" ? "Management Team" : "Business User"}
+                                {{
+                                    admin: "Management Team",
+                                    business_user: "Business User",
+                                    operations_lead: "Operations Lead",
+                                    cdo: "Chief Data Officer",
+                                    scientist: "Research Scientist",
+                                    medtech_user: "MedTech User"
+                                }[targetRole]}
                             </span> persona.
                         </p>
                         <p className="text-xs text-muted-foreground">

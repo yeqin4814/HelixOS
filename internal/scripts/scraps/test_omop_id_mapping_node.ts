@@ -41,7 +41,7 @@ async function testIdMapping() {
     };
 
     console.log("Executing Manifest...");
-    const result = await declarativeEngine.executeManifest(manifest, new Map(), {});
+    const result = await declarativeEngine.executeManifest(manifest, new Map(), new Map());
     console.log("Result:", JSON.stringify(result, null, 2));
 
     // 3. Verify Mapping Table

@@ -8,8 +8,8 @@ export declare const SystemErrorSchema: z.ZodObject<{
     message: z.ZodString;
     component: z.ZodString;
     severity: z.ZodDefault<z.ZodEnum<{
-        WARNING: "WARNING";
         FATAL: "FATAL";
+        WARNING: "WARNING";
         RETRYABLE: "RETRYABLE";
     }>>;
     retryCount: z.ZodDefault<z.ZodNumber>;

@@ -15,6 +15,7 @@ export interface ProtocolEntity {
     irb_review_level: string | null;
     quality_score: number;
     refinement_count: number;
+    rationale: string | null;
     last_saved: string;
     created_at: string;
     updated_at: string;
@@ -49,6 +50,7 @@ export class ProtocolRepository {
                 protocol.irbReviewLevel ?? existing.irb_review_level,
                 protocol.qualityScore ?? existing.quality_score,
                 protocol.refinementCount ?? existing.refinement_count,
+                protocol.rationale ?? existing.rationale,
                 now,
                 now,
                 protocol.id
@@ -59,7 +61,7 @@ export class ProtocolRepository {
                     title = ?, description = ?, population = ?, intervention = ?, 
                     comparison = ?, outcome = ?, status = ?, study_type = ?, 
                     methodology = ?, irb_review_level = ?, quality_score = ?, 
-                    refinement_count = ?, last_saved = ?, updated_at = ?
+                    refinement_count = ?, rationale = ?, last_saved = ?, updated_at = ?
                 WHERE id = ?`,
                 params
             );
@@ -78,6 +80,7 @@ export class ProtocolRepository {
                 protocol.irbReviewLevel ?? "expedited",
                 protocol.qualityScore ?? 0,
                 protocol.refinementCount ?? 0,
+                protocol.rationale ?? "",
                 now,
                 now,
                 now
@@ -87,9 +90,9 @@ export class ProtocolRepository {
                 `INSERT INTO protocols (
                     id, title, description, population, intervention, 
                     comparison, outcome, status, study_type, methodology, 
-                    irb_review_level, quality_score, refinement_count, 
+                    irb_review_level, quality_score, refinement_count, rationale,
                     last_saved, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                 params
             );
         }

@@ -1,10 +1,35 @@
-"use server"
-
-import { db } from "@/lib/db"
-import { ResearchNotebook, WikiSection, FindingCard } from "@/types/research"
-import fs from "fs/promises"
-import path from "path"
 import { revalidatePath } from "next/cache"
+import { db } from "@/lib/db"
+import path from "path"
+import fs from "fs/promises"
+
+interface NotebookRow {
+    id: string;
+    name: string;
+    description: string | null;
+    intent_manifest?: string | null;
+}
+
+interface FindingRow {
+    id: string;
+    title: string;
+    type: string | null;
+    source: string;
+    year: number | null;
+    url: string | null;
+    findings: string | null;
+    entities: string | null;
+}
+
+interface WikiSectionRow {
+    id: string;
+    title: string;
+    content: string;
+    synthesis_type?: string | null;
+    confidence_score?: number | null;
+    agent_id?: string | null;
+    source_ids?: string | null;
+}
 
 /**
  * Synchronizes a Research Notebook to the local filesystem as a "Knowledge Vault".
@@ -13,12 +38,13 @@ import { revalidatePath } from "next/cache"
 export async function syncNotebookToFilesystem(notebookId: string) {
   try {
     // 1. Fetch complete notebook state from DB
-    const [notebookRows] = await db.query("SELECT * FROM research_notebooks WHERE id = ?", [notebookId]) as any[]
-    if (!notebookRows) return { success: false, error: "Notebook not found" }
+    const notebookRows = await db.query("SELECT * FROM research_notebooks WHERE id = ?", [notebookId]) as any as NotebookRow[]
+    const notebook = notebookRows[0]
+    if (!notebook) return { success: false, error: "Notebook not found" }
 
     const [findingRows, wikiRows] = await Promise.all([
-      db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [notebookId]) as Promise<any[]>,
-      db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [notebookId]) as Promise<any[]>
+      db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [notebookId]) as any as Promise<FindingRow[]>,
+      db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [notebookId]) as any as Promise<WikiSectionRow[]>
     ])
 
     const vaultRoot = path.join(process.cwd(), ".knowledge", "vaults", notebookId)
@@ -31,12 +57,12 @@ export async function syncNotebookToFilesystem(notebookId: string) {
 
     // 3. Write Manifest (Mission & Intent)
     const missionSection = wikiRows.find(s => s.title.toLowerCase() === 'research mission');
-    const intent = missionSection?.content || notebookRows.intent_manifest || "General Purpose Research";
+    const intent = missionSection?.content || notebook.intent_manifest || "General Purpose Research";
 
     const manifest = {
       id: notebookId,
-      name: notebookRows.name,
-      description: notebookRows.description,
+      name: notebook.name,
+      description: notebook.description,
       intent,
       lastSync: new Date().toISOString(),
       stats: {
@@ -46,8 +72,8 @@ export async function syncNotebookToFilesystem(notebookId: string) {
     }
     await fs.writeFile(path.join(vaultRoot, "manifest.json"), JSON.stringify(manifest, null, 2))
     await fs.writeFile(path.join(vaultRoot, "README.md"), 
-      `# ${notebookRows.name}\n\n` +
-      `> ${notebookRows.description || 'No description provided.'}\n\n` +
+      `# ${notebook.name}\n\n` +
+      `> ${notebook.description || 'No description provided.'}\n\n` +
       `## Research Mission\n${intent}\n\n` +
       `--- \n*Generated on ${new Date().toLocaleString()} by Helix OS Library Agent*`
     )
@@ -89,8 +115,9 @@ export async function syncNotebookToFilesystem(notebookId: string) {
 
     console.log(`[VAULT] Synchronized notebook ${notebookId} to ${vaultRoot}`)
     return { success: true, path: vaultRoot }
-  } catch (e: any) {
+  } catch (e) {
+    const message = e instanceof Error ? e.message : "Unknown error";
     console.error("[VAULT] Sync failed:", e)
-    return { success: false, error: e.message }
+    return { success: false, error: message }
   }
 }

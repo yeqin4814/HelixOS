@@ -46,12 +46,12 @@ export function ReviewTab({
       <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-6">
           <div className="space-y-0.5">
-            <h2 className="text-lg font-black tracking-tight font-fira">
+            <h2 className="text-lg font-bold tracking-tight font-fira">
               {activeNotebook?.name || "No Notebook"}
             </h2>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-3 h-3 text-primary/60" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 font-fira">
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground/60 font-fira">
                 Notebook Evidence Repository
               </span>
             </div>
@@ -71,7 +71,7 @@ export function ReviewTab({
               size="sm"
               onClick={() => setWorkbenchView('grid')}
               className={cn(
-                "h-8 px-4 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
+                "h-8 px-4 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all",
                 workbenchView === 'grid' ? "bg-background text-primary shadow-sm" : "text-muted-foreground/50"
               )}
             >
@@ -82,7 +82,7 @@ export function ReviewTab({
               size="sm"
               onClick={() => setWorkbenchView('graph')}
               className={cn(
-                "h-8 px-4 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
+                "h-8 px-4 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all",
                 workbenchView === 'graph' ? "bg-background text-primary shadow-sm" : "text-muted-foreground/50"
               )}
             >
@@ -94,7 +94,7 @@ export function ReviewTab({
           <Button
             onClick={onNavigateToSynthesize}
             disabled={findings.length === 0}
-            className="rounded-xl h-10 px-6 bg-primary text-white text-[11px] font-black uppercase tracking-[0.15em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
+            className="rounded-xl h-10 px-6 bg-primary text-white text-[11px] font-bold uppercase tracking-[0.12em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
           >
             <BrainCircuit className="w-4 h-4 mr-2" /> Synthesize
             <ArrowRight className="w-3.5 h-3.5 ml-2" />
@@ -152,10 +152,10 @@ export function ReviewTab({
                           <FlaskConical className="w-4 h-4 text-primary" />
                         </div>
                         <div className="space-y-0.5">
-                          <h5 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/60 font-fira">
+                          <h5 className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary/60 font-fira">
                             {f.type || 'Finding'}
                           </h5>
-                          <p className="text-[9px] font-black uppercase tracking-[0.1em] text-muted-foreground/60 font-fira">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60 font-fira">
                             {f.source} • {f.year || '2024'}
                           </p>
                         </div>
@@ -168,7 +168,7 @@ export function ReviewTab({
 
                       <div className="flex flex-wrap gap-1.5 mb-4">
                         {f.entities?.slice(0, 4).map((entity, entityIdx) => (
-                          <span key={`${entity}-${entityIdx}`} className="text-[9px] font-black uppercase px-2.5 py-1 rounded-lg bg-muted border border-border/50 text-muted-foreground/60">
+                          <span key={`${entity}-${entityIdx}`} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-muted border border-border/50 text-muted-foreground/60">
                             {entity}
                           </span>
                         ))}
@@ -177,7 +177,7 @@ export function ReviewTab({
                       <div className="pt-4 border-t border-border/50 flex items-center justify-between">
                         <div className="flex items-center gap-1.5 font-fira">
                           <div className="w-2 h-2 rounded-full bg-primary" />
-                          <span className="text-[10px] font-black text-primary uppercase">{Math.round(f.relevance * 100)}% Match</span>
+                          <span className="text-[11px] font-bold text-primary uppercase">{Math.round(f.relevance * 100)}% Match</span>
                         </div>
                         <ArrowRight className="w-4 h-4 text-primary/20 group-hover:text-primary group-hover:translate-x-1 transition-all" />
                       </div>

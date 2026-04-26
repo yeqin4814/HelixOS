@@ -84,7 +84,7 @@ function buildCochraneQuery(params: SearchParams): string {
 /**
  * Fetches results from Cochrane Library via PubMed (more reliable than official API which has Cloudflare protection).
  */
-async function fetchCochraneResults(query: string): Promise<any[]> {
+async function fetchCochraneResults(query: string): Promise<unknown[]> {
   const baseUrl = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
   const searchUrl = new URL('esearch.fcgi', baseUrl)
   
@@ -118,7 +118,7 @@ async function fetchCochraneResults(query: string): Promise<any[]> {
     const fetchText = await fetchResponse.text()
     const fetchParsed = await parseStringPromise(fetchText)
     
-    return fetchParsed?.PubmedArticleSet?.PubmedArticle || []
+    return (fetchParsed?.PubmedArticleSet?.PubmedArticle || []) as unknown[];
   } catch (error) {
     console.error('Error fetching data from PubMed for Cochrane:', error)
     return []
@@ -147,7 +147,7 @@ function parseCochraneResult(article: any): CochraneResult {
   const publicationYear = parseInt(pubDate.Year?.[0] || new Date().getFullYear().toString(), 10)
   
   const abstract = articleData.Abstract?.[0]?.AbstractText?.[0]?._ || articleData.Abstract?.[0]?.AbstractText?.[0] || ''
-  const doi = medlineCitation?.Article?.[0]?.ELocationID?.find((el: any) => el.$.EIdType === 'doi')?._
+  const doi = medlineCitation?.Article?.[0]?.ELocationID?.find((el: { $: { EIdType: string }, _: string }) => el.$.EIdType === 'doi')?._
 
   return {
     cochID: pmid,
@@ -165,13 +165,13 @@ function parseCochraneResult(article: any): CochraneResult {
 /**
  * Extracts authors from various API response formats.
  */
-function extractAuthors(raw: any): string[] {
+function extractAuthors(raw: { authors?: string | (string | { name?: string })[] }): string[] {
   if (Array.isArray(raw.authors)) {
-    return raw.authors.map((a: any) => {
+    return raw.authors.map((a) => {
       if (typeof a === 'string') {
         return a
       }
-      if (a.name) {
+      if (typeof a === 'object' && a !== null && 'name' in a && typeof a.name === 'string') {
         return a.name
       }
       return ''
@@ -188,13 +188,13 @@ function extractAuthors(raw: any): string[] {
 /**
  * Extracts outcomes from various API response formats.
  */
-function extractOutcomes(raw: any): string[] {
+function extractOutcomes(raw: { outcomes?: string | (string | { name?: string })[], abstract?: string }): string[] {
   if (Array.isArray(raw.outcomes)) {
-    return raw.outcomes.map((o: any) => {
+    return raw.outcomes.map((o) => {
       if (typeof o === 'string') {
         return o
       }
-      if (o.name) {
+      if (typeof o === 'object' && o !== null && 'name' in o && typeof o.name === 'string') {
         return o.name
       }
       return ''

@@ -89,7 +89,7 @@ export class TerminologyService {
                     const mapping = rels.find((r: any) => r.relationshipId === 'Maps to');
                     
                     if (mapping) {
-                        const details = await athenaAdapter.getConceptDetails(athenaCreds, mapping.targetConceptId.toString());
+                        const details = await athenaAdapter.getConceptDetails(athenaCreds, ((mapping as any).targetConceptId || mapping.conceptId2).toString());
                         if (details && details.metadata) {
                             topCandidate = { id: details.id, name: details.name, metadata: details.metadata };
                             topMetadata = details.metadata;

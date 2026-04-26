@@ -16,11 +16,17 @@ export interface DiscoveryGap {
     riskScore: number;
 }
 
+export interface TaggingResult {
+    success: boolean;
+    appliedTags: string[];
+    reasoning: string;
+}
+
 export const searchAgentService = {
     /**
      * Identify assets in source systems (Snowflake) missing in the catalog (Collibra)
      */
-    identifyGovernanceGaps: async (snowflakeCreds: any, collibraCreds: any): Promise<DiscoveryGap[]> => {
+    identifyGovernanceGaps: async (snowflakeCreds: unknown, collibraCreds: unknown): Promise<DiscoveryGap[]> => {
         // In a real system, we'd iterate over Snowflake tables
         // For the purpose of the Helix OS MVP, we simulate this reconciliation
 
@@ -57,7 +63,7 @@ export const searchAgentService = {
     /**
      * Auto-tag an asset in Collibra using agentic inference
      */
-    proactiveTagging: async (assetId: string, tags: string[]) => {
+    proactiveTagging: async (assetId: string, tags: string[]): Promise<TaggingResult> => {
         // Simulate LLM reasoning and API call to Collibra
         return {
             success: true,

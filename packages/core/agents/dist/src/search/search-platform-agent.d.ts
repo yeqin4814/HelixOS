@@ -8,9 +8,9 @@ export declare const assetSearchTool: import("@voltagent/core").Tool<z.ZodObject
     query: z.ZodString;
     assetType: z.ZodOptional<z.ZodEnum<{
         model: "model";
+        report: "report";
         dataset: "dataset";
         product: "product";
-        report: "report";
     }>>;
     domain: z.ZodOptional<z.ZodString>;
     limit: z.ZodDefault<z.ZodNumber>;

@@ -43,14 +43,14 @@ export declare const createRelation: import("@voltagent/core").Tool<z.ZodObject<
     sourceId: z.ZodString;
     targetId: z.ZodString;
     relation: z.ZodEnum<{
-        contains_turn: "contains_turn";
-        performed_by: "performed_by";
-        implements: "implements";
         relates_to: "relates_to";
         depends_on: "depends_on";
+        implements: "implements";
         references: "references";
         similar_to: "similar_to";
         contains: "contains";
+        contains_turn: "contains_turn";
+        performed_by: "performed_by";
     }>;
     weight: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
 }, z.core.$strip>, undefined>;

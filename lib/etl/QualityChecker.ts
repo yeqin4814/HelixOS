@@ -36,7 +36,7 @@ class PKIntegrityRule implements IDQDRule {
         const pkCol = `${base}_id`;
         
         try {
-            const res = await db.query(`SELECT count(*) as count FROM "${table}" WHERE "${pkCol}" IS NULL`) as any[];
+            const res = await db.query(`SELECT count(*) as count FROM "${table}" WHERE "${pkCol}" IS NULL`) as Record<string, unknown>[];
             const count = Number(res[0].count);
 
             return [{
@@ -62,8 +62,8 @@ class FutureDateRule implements IDQDRule {
 
     async apply(table: string): Promise<CheckResult[]> {
         try {
-            const info = await db.query(`PRAGMA table_info("${table}")`) as any[];
-            const dateCols = info.filter(c => c.name.toLowerCase().includes('date')).map(c => c.name);
+            const info = await db.query(`PRAGMA table_info("${table}")`) as Record<string, unknown>[];
+            const dateCols = info.filter(c => (c.name as string).toLowerCase().includes('date')).map(c => c.name as string);
             
             const results: CheckResult[] = [];
             for (const col of dateCols) {
@@ -71,7 +71,7 @@ class FutureDateRule implements IDQDRule {
                     SELECT count(*) as count 
                     FROM "${table}" 
                     WHERE "${col}" > CURRENT_TIMESTAMP
-                `) as any[];
+                `) as Record<string, unknown>[];
                 const count = Number(res[0].count);
                 if (count > 0) {
                     results.push({
@@ -117,8 +117,8 @@ class MandatoryColumnRule implements IDQDRule {
         const results: CheckResult[] = [];
 
         for (const col of mandatory) {
-            const res = await db.query(`SELECT COUNT(*) as count FROM "${table}" WHERE "${col}" IS NULL OR "${col}" = ''`);
-            const count = (res as any)[0].count;
+            const res = await db.query(`SELECT COUNT(*) as count FROM "${table}" WHERE "${col}" IS NULL OR "${col}" = ''`) as Record<string, unknown>[];
+            const count = Number(res[0].count);
             results.push({
                 table,
                 column: col,
@@ -159,15 +159,15 @@ class FKIntegrityRule implements IDQDRule {
 
         for (const r of rules) {
             const fkTable = `omop_${r.fkBase}${suffix}`;
-            const tableExists = await db.query(`SELECT name FROM sqlite_master WHERE type='table' AND name='${fkTable}'`);
-            if ((tableExists as any[]).length === 0) continue;
+            const tableExists = await db.query(`SELECT name FROM sqlite_master WHERE type='table' AND name='${fkTable}'`) as Record<string, unknown>[];
+            if (tableExists.length === 0) continue;
 
             const res = await db.query(
                 `SELECT COUNT(*) as count FROM "${table}" T ` +
                 `LEFT JOIN "${fkTable}" F ON T."${r.col}" = F."${r.fkCol}" ` +
                 `WHERE F."${r.fkCol}" IS NULL AND T."${r.col}" IS NOT NULL`
-            );
-            const count = (res as any)[0].count;
+            ) as Record<string, unknown>[];
+            const count = Number(res[0].count);
             results.push({
                 table,
                 column: r.col,
@@ -202,8 +202,8 @@ class TemporalIntegrityRule implements IDQDRule {
         // 1. Internal Logic: Start <= End
         if (pair) {
             const [start, end] = pair;
-            const res = await db.query(`SELECT COUNT(*) as count FROM "${table}" WHERE "${end}" < "${start}" AND "${end}" IS NOT NULL`);
-            const count = (res as any)[0].count;
+            const res = await db.query(`SELECT COUNT(*) as count FROM "${table}" WHERE "${end}" < "${start}" AND "${end}" IS NOT NULL`) as Record<string, unknown>[];
+            const count = Number(res[0].count);
 
             results.push({
                 table,
@@ -227,9 +227,9 @@ class TemporalIntegrityRule implements IDQDRule {
                 FROM "${table}" t
                 INNER JOIN omop_person p ON t."${dateCol}" = p.person_id -- Assuming person is always omop_person
                 WHERE t."${dateCol}" < (p.year_of_birth || '-01-01')
-            `).catch(() => [{ count: 0 }]);
+            `).catch(() => [{ count: 0 }]) as Record<string, unknown>[];
 
-            const count = Number((res as any)[0].count);
+            const count = Number(res[0].count);
             results.push({
                 table,
                 column: dateCol,
@@ -262,8 +262,8 @@ class MappingConfidenceRule implements IDQDRule {
                 FROM "${table}" t
                 LEFT JOIN concept_rationale cr ON t."${sourceValCol}" = cr.source_code
                 WHERE cr.hitl_status != 'APPROVED' AND (cr.confidence_score < 0.8 OR cr.confidence_score IS NULL)
-            `);
-            const count = Number((res as any)[0].count ?? 0);
+            `) as Record<string, unknown>[];
+            const count = Number(res[0].count ?? 0);
 
             return [{
                 table,
@@ -294,9 +294,9 @@ class ClinicalRangeRule implements IDQDRule {
             FROM "${table}" 
             WHERE (measurement_concept_id = 3020891 AND (value_as_number < 30 OR value_as_number > 45)) -- Body Temp (Celsius)
                OR (measurement_concept_id = 3027018 AND (value_as_number < 30 OR value_as_number > 250)) -- Systolic BP
-        `).catch(() => [{ count: 0 }]);
+        `).catch(() => [{ count: 0 }]) as Record<string, unknown>[];
 
-        const count = Number((res as any)[0].count);
+        const count = Number(res[0].count);
         return [{
             table,
             type: this.type,
@@ -356,13 +356,13 @@ class GenomicDataRule implements IDQDRule {
     const results: CheckResult[] = [];
 
     // 1. Column-based VAF check
-    const colsRes = await db.query(`PRAGMA table_info("${table}")`);
-    const cols = (colsRes as any[]).map(c => c.name.toLowerCase());
+    const colsRes = await db.query(`PRAGMA table_info("${table}")`) as { name: string }[];
+    const cols = colsRes.map(c => c.name.toLowerCase());
     const vafCol = cols.find(c => c === 'vaf' || c === 'variant_allele_frequency');
 
     if (vafCol) {
-        const res = await db.query(`SELECT COUNT(*) as count FROM "${table}" WHERE "${vafCol}" < 0 OR "${vafCol}" > 1`);
-        const count = (res as any)[0].count;
+        const res = await db.query(`SELECT COUNT(*) as count FROM "${table}" WHERE "${vafCol}" < 0 OR "${vafCol}" > 1`) as Record<string, unknown>[];
+        const count = Number(res[0].count);
         if (count > 0) {
             results.push({
                 table,
@@ -381,7 +381,7 @@ class GenomicDataRule implements IDQDRule {
         FROM "${table}" 
         WHERE (value_source_value LIKE '%vaf%' OR value_source_value LIKE '%allele_freq%') 
         AND (value_as_number < 0 OR value_as_number > 1.0)
-    `).catch(() => [{ count: 0 }]);
+    `).catch(() => [{ count: 0 }]) as Record<string, unknown>[];
 
     const countSource = Number(resSource[0].count);
     if (countSource > 0) {
@@ -424,7 +424,12 @@ export class QualityChecker {
     /**
      * Executes the registered DQD rules against a set of tables.
      */
-    async executeDQDRules(targetTables: string[]): Promise<any> {
+    async executeDQDRules(targetTables: string[]): Promise<{
+        total_checks: number;
+        failures: number;
+        warnings: number;
+        details: CheckResult[];
+    }> {
         const results: CheckResult[] = [];
         logger.info(`[QualityChecker] Stage: Integrity Check (DQD) - Processing ${targetTables.length} tables`);
 
@@ -433,8 +438,9 @@ export class QualityChecker {
                 try {
                     const ruleResults = await rule.apply(table);
                     results.push(...ruleResults);
-                } catch (err: any) {
-                    logger.error(`Rule ${rule.name} failed on table ${table}: ${err.message}`);
+                } catch (err) {
+                    const message = err instanceof Error ? err.message : "Unknown error";
+                    logger.error(`Rule ${rule.name} failed on table ${table}: ${message}`);
                 }
             }
         }
@@ -450,9 +456,9 @@ export class QualityChecker {
     /**
      * Extracts records for manual/agentic review.
      */
-    async getQASamples(tableName: string, limit: number = 20): Promise<any[]> {
+    async getQASamples(tableName: string, limit: number = 20): Promise<Record<string, unknown>[]> {
         const safeTableName = sanitizeStagingTableName(tableName);
-        return await db.query(`SELECT * FROM "${safeTableName}" ORDER BY RANDOM() LIMIT ?`, [limit]) as any[];
+        return await db.query(`SELECT * FROM "${safeTableName}" ORDER BY RANDOM() LIMIT ?`, [limit]) as Record<string, unknown>[];
     }
 
     /**

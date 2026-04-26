@@ -15,8 +15,8 @@ export declare const WatchmanStateSchema: z.ZodObject<{
             isStale: z.ZodBoolean;
             severity: z.ZodEnum<{
                 ok: "ok";
-                critical: "critical";
                 warning: "warning";
+                critical: "critical";
             }>;
         }, z.core.$strip>>;
         volume: z.ZodOptional<z.ZodObject<{
@@ -42,10 +42,10 @@ export declare const WatchmanStateSchema: z.ZodObject<{
                 toType: z.ZodString;
             }, z.core.$strip>>;
             riskLevel: z.ZodEnum<{
-                high: "high";
+                none: "none";
                 low: "low";
                 medium: "medium";
-                none: "none";
+                high: "high";
             }>;
         }, z.core.$strip>>;
     }, z.core.$strip>;
@@ -76,7 +76,7 @@ export declare const watchmanOrchestrator: {
                 lastUpdated: string;
                 hoursSinceUpdate: number;
                 isStale: boolean;
-                severity: "ok" | "critical" | "warning";
+                severity: "ok" | "warning" | "critical";
             } | undefined;
             volume?: {
                 tableName: string;
@@ -96,7 +96,7 @@ export declare const watchmanOrchestrator: {
                     fromType: string;
                     toType: string;
                 }[];
-                riskLevel: "high" | "low" | "medium" | "none";
+                riskLevel: "none" | "low" | "medium" | "high";
             } | undefined;
         };
         status: "failed" | "initializing" | "processing" | "complete";

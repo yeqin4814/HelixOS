@@ -5,7 +5,7 @@
 export interface FieldMapping {
     target: string;
     source?: string;
-    constant?: any;
+    constant?: string | number | boolean | null;
     transform?: string; // function name: e.g. 'parse_float'
 }
 
@@ -39,15 +39,22 @@ export interface MappingLink {
     exception?: MappingException;
 }
 
+import { ETLManifest } from "./manifest-schema";
+
 export interface IEngineStage {
-    execute(manifest: any, context: any): Promise<any>;
+    execute(manifest: ETLManifest, context: ETLContext): Promise<ETLResult>;
 }
 
 export interface ETLContext {
     source_table?: string;
-    conceptMap?: Map<string, any>;
-    personMap?: Map<string, any>;
-    [key: string]: any;
+    conceptMap?: Map<string, number>;
+    personMap?: Map<string, number>;
+    performance_mode?: 'row_by_row' | 'vectorized';
+    force_profile?: boolean;
+    transformation?: {
+        table_metrics: Record<string, number>;
+    };
+    [key: string]: unknown;
 }
 
 export interface ETLResult {
@@ -63,7 +70,8 @@ export interface ETLResult {
     profiles?: ColumnProfile[];
     performance_mode?: 'row_by_row' | 'vectorized';
     execution_time_ms?: number;
-    [key: string]: any;
+    message?: string;
+    [key: string]: unknown;
 }
 
 export interface ColumnProfile {
@@ -72,7 +80,7 @@ export interface ColumnProfile {
     nullCount: number;
     nullPercentage: number;
     uniqueCount: number;
-    topValues: Array<{ value: any; count: number }>;
+    topValues: Array<{ value: string | number | boolean | null; count: number }>;
 }
 
 export interface MappingDecision {

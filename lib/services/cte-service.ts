@@ -1,5 +1,11 @@
-import { db } from "../db";
+import { db } from "@/lib/db";
 import { TTEBlueprint, TTEAnalysisResult } from "../domain/semantic-types";
+
+interface CohortRow {
+    patient_id: string;
+    survival_days: number;
+    event: number;
+}
 
 /**
  * Clinical Trial Emulation (CTE) Service
@@ -19,7 +25,7 @@ export class CTEService {
         console.log(`[CTE SERVICE] Initializing Emulation for: ${blueprint.name}`);
 
         // 2. Perform Initial Sample Count (n_initial)
-        const initialCountRes = await db.query(`SELECT COUNT(*) as n FROM ${sourceId}`);
+        const initialCountRes = await db.query(`SELECT COUNT(*) as n FROM ${sourceId}`) as { n: number }[];
         const n_initial = Number(initialCountRes[0]?.n || 0);
 
         // 3. Construct and Execute the TTE SQL (Physicalizing the simulation)
@@ -52,7 +58,7 @@ export class CTEService {
             LIMIT 1000
         `;
 
-        const cohortRows = await db.query(sql);
+        const cohortRows = await db.query(sql) as any as CohortRow[];
         const n_final = cohortRows.length;
         const n_excluded = n_initial - n_final;
 
@@ -84,7 +90,7 @@ export class CTEService {
         };
     }
 
-    private generateKMData(rows: any[]): Array<{ day: number, survival: number }> {
+    private generateKMData(rows: CohortRow[]): Array<{ day: number, survival: number }> {
         if (rows.length === 0) return [{ day: 0, survival: 1.0 }];
 
         // Sort by survival days

@@ -32,7 +32,7 @@ async function testStability() {
     // PHASE 1: Initial Load
     console.log("\n>>> PHASE 1: Initial Load (P1, P2)");
     await db.execute(`INSERT INTO staging_test (patient_id, val) VALUES ('P1', 'Initial'), ('P2', 'Initial')`);
-    await declarativeEngine.executeManifest(manifest, new Map(), {});
+    await declarativeEngine.executeManifest(manifest, new Map(), new Map());
     
     console.log("Person mapping Table after Phase 1:");
     console.table(await db.query(`SELECT * FROM omop_id_mapping`));
@@ -43,7 +43,7 @@ async function testStability() {
     await db.execute(`DELETE FROM staging_test`);
     await db.execute(`INSERT INTO staging_test (patient_id, val) VALUES ('P1', 'Duplicate'), ('P3', 'New')`);
     
-    const result2 = await declarativeEngine.executeManifest(manifest, new Map(), {});
+    const result2 = await declarativeEngine.executeManifest(manifest, new Map(), new Map());
     console.log("Phase 2 Result:", JSON.stringify(result2, null, 2));
 
     console.log("\nID Mappings Table (Should have P1:1, P2:2, P3:3):");

@@ -6,10 +6,10 @@
 import { z } from 'zod';
 export declare const metricsQueryTool: import("@voltagent/core").Tool<z.ZodObject<{
     metricType: z.ZodEnum<{
+        usage: "usage";
         quality: "quality";
         policy: "policy";
         access: "access";
-        usage: "usage";
     }>;
     dimension: z.ZodOptional<z.ZodString>;
     timeRange: z.ZodDefault<z.ZodEnum<{

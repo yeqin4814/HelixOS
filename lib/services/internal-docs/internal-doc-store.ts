@@ -4,6 +4,21 @@ import Database from 'better-sqlite3'
 import { InternalDoc, DocumentCategory } from './types'
 import { logger } from '@/packages/core/agents/src/voltagent-config'
 
+interface InternalDocRow {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  tags: string;
+  excerpt: string | null;
+  url: string | null;
+  created_by: string;
+  updated_by: string;
+  created_at: string;
+  updated_at: string;
+  is_published: number;
+}
+
 /**
  * SQLite-based persistence layer for internal documentation.
  * Handles schema creation, CRUD operations, and full-text search setup.
@@ -124,7 +139,7 @@ export class InternalDocStore {
       SELECT * FROM internal_documents WHERE id = ?
     `)
 
-    const row = stmt.get(id) as any
+    const row = stmt.get(id) as InternalDocRow | undefined
     if (!row) return null
 
     return this.rowToDocument(row)
@@ -139,7 +154,7 @@ export class InternalDocStore {
       : 'SELECT * FROM internal_documents ORDER BY updated_at DESC'
 
     const stmt = this.db.prepare(query)
-    const rows = stmt.all() as any[]
+    const rows = stmt.all() as InternalDocRow[]
 
     return rows.map(row => this.rowToDocument(row))
   }
@@ -209,7 +224,7 @@ export class InternalDocStore {
       ORDER BY updated_at DESC
     `)
 
-    const rows = stmt.all(category) as any[]
+    const rows = stmt.all(category) as InternalDocRow[]
     return rows.map(row => this.rowToDocument(row))
   }
 
@@ -223,7 +238,7 @@ export class InternalDocStore {
       ORDER BY updated_at DESC
     `)
 
-    const rows = stmt.all() as any[]
+    const rows = stmt.all() as InternalDocRow[]
     
     return rows
       .map(row => this.rowToDocument(row))
@@ -241,17 +256,17 @@ export class InternalDocStore {
   /**
    * Convert database row to InternalDoc object.
    */
-  private rowToDocument(row: any): InternalDoc {
+  private rowToDocument(row: InternalDocRow): InternalDoc {
     return {
       id: row.id,
       title: row.title,
       content: row.content,
       category: row.category as DocumentCategory,
       tags: JSON.parse(row.tags || '[]'),
-      excerpt: row.excerpt,
-      url: row.url,
-      createdBy: row.created_by,
-      updatedBy: row.updated_by,
+      excerpt: row.excerpt || undefined,
+      url: row.url || undefined,
+      createdBy: row.created_by || 'system',
+      updatedBy: row.updated_by || 'system',
       createdAt: new Date(row.created_at),
       updatedAt: new Date(row.updated_at),
       isPublished: row.is_published === 1

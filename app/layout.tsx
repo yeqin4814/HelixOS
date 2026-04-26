@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Figtree, Fira_Sans } from "next/font/google";
+import { Inter, Outfit, Figtree, Fira_Sans, Fira_Code } from "next/font/google";
 import { SidebarProvider } from "@/components/layout/sidebar-context";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { ToastProvider } from "@/components/atomic/toast";
@@ -31,6 +31,11 @@ const firaSans = Fira_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const firaCode = Fira_Code({
+  variable: "--font-fira-code",
+  subsets: ["latin"],
+});
+
 
 export const metadata: Metadata = {
   title: "Helix OS | ZS",
@@ -47,10 +52,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${outfit.variable} ${figtree.variable} ${firaSans.variable} antialiased`}
+        className={`${inter.variable} ${outfit.variable} ${figtree.variable} ${firaSans.variable} ${firaCode.variable} antialiased`}
         suppressHydrationWarning
       >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <AuthProvider>
             <MarketplaceProvider>
               <SidebarProvider>

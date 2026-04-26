@@ -36,7 +36,9 @@ export declare class ProtocolOrchestrator {
         studyType: any;
         methodology: any;
         draft_content: any;
+        pico: any;
         audit_notes: any;
+        methodsLog: any;
     }>;
 }
 //# sourceMappingURL=orchestrator.d.ts.map
