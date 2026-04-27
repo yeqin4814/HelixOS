@@ -1,6 +1,6 @@
 "use server"
 
-import { db } from "@/lib/db";
+import { db, ensureResearchSchema } from "@/packages/core/db";
 import { KnowledgeRelationship, SemanticRole } from "@/types/research-kg";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
@@ -16,29 +16,6 @@ interface KGEdgeRow {
     created_at: string;
 }
 
-/**
- * Ensure the research_kg_edges table exists.
- * Uses CREATE TABLE IF NOT EXISTS for idempotency.
- */
-async function ensureKGTable() {
-    try {
-        await db.execute(`
-            CREATE TABLE IF NOT EXISTS research_kg_edges (
-                id TEXT PRIMARY KEY,
-                notebook_id TEXT NOT NULL,
-                from_id TEXT NOT NULL,
-                to_id TEXT NOT NULL,
-                role TEXT NOT NULL,
-                context_snippet TEXT,
-                confidence REAL DEFAULT 0.5,
-                created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-                FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
-            )
-        `);
-    } catch (e) {
-        // Table already exists — safe to ignore
-    }
-}
 
 /**
  * Persist a single KG semantic edge to SQLite.
@@ -49,7 +26,7 @@ export async function persistKGEdge(
     notebookId: string,
     edge: KnowledgeRelationship
 ) {
-    await ensureKGTable();
+    await ensureResearchSchema(db);
 
     const id = edge.id || `kge_${uuidv4().substring(0, 8)}`;
 
@@ -94,7 +71,7 @@ export async function persistKGEdgesBatch(
     notebookId: string,
     edges: KnowledgeRelationship[]
 ) {
-    await ensureKGTable();
+    await ensureResearchSchema(db);
 
     let persisted = 0;
     let skipped = 0;
@@ -124,7 +101,7 @@ export async function persistKGEdgesBatch(
 export async function loadKGEdges(
     notebookId: string
 ): Promise<{ success: boolean; data?: KnowledgeRelationship[]; error?: string }> {
-    await ensureKGTable();
+    await ensureResearchSchema(db);
 
     try {
         const rows = await db.query(
@@ -159,7 +136,7 @@ export async function removeKGEdge(
     notebookId: string,
     edgeId: string
 ) {
-    await ensureKGTable();
+    await ensureResearchSchema(db);
 
     try {
         await db.execute(
@@ -181,7 +158,7 @@ export async function removeKGEdgesForFinding(
     notebookId: string,
     findingId: string
 ) {
-    await ensureKGTable();
+    await ensureResearchSchema(db);
 
     try {
         await db.execute(
@@ -201,7 +178,7 @@ export async function removeKGEdgesForFinding(
  * Clear all KG edges for a notebook (full reset).
  */
 export async function clearKGEdges(notebookId: string) {
-    await ensureKGTable();
+    await ensureResearchSchema(db);
 
     try {
         await db.execute(

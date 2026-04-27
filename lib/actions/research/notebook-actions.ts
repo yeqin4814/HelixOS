@@ -3,7 +3,8 @@
 import { nexus } from "@/lib/agent/nexus-provider";
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { revalidatePath } from "next/cache";
-import { db } from "@/lib/db";
+import { db, ensureResearchSchema } from "@/packages/core/db";
+import { v4 as uuidv4 } from 'uuid';
 import { 
     Notebook, 
     ResearchIngestionSegment, 
@@ -353,12 +354,13 @@ async function getDiscoveryResult(
  * Get all notebooks for the current user
  */
 export async function getNotebooks(): Promise<Notebook[]> {
+    await ensureResearchSchema(db);
     try {
         const notebooks = await db.query(
-            `SELECT id, name, description, createdAt, updatedAt,
-                    (SELECT COUNT(*) FROM research_ingestion_segments WHERE notebookId = research_notebooks.id) as documentCount
+            `SELECT id, name, description, created_at as createdAt, updated_at as updatedAt,
+                    (SELECT COUNT(*) FROM research_ingestion_segments WHERE notebook_id = research_notebooks.id) as documentCount
              FROM research_notebooks
-             ORDER BY updatedAt DESC`
+             ORDER BY updated_at DESC`
         );
 
         return notebooks.map(nb => ({
@@ -383,12 +385,13 @@ export async function createNotebook(
     name: string,
     description?: string
 ): Promise<Notebook> {
+    await ensureResearchSchema(db);
     try {
-        const id = crypto.randomUUID();
+        const id = uuidv4();
         const now = new Date();
 
         await db.execute(
-            `INSERT INTO research_notebooks (id, name, description, createdAt, updatedAt)
+            `INSERT INTO research_notebooks (id, name, description, created_at, updated_at)
              VALUES (?, ?, ?, ?, ?)`,
             [id, name, description || null, now.toISOString(), now.toISOString()]
         );

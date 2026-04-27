@@ -10,3 +10,4 @@ export * from './local';
 export * from './remote';
 export * from './mock';
 export * from './factory';
+export * from './bootstrap';

@@ -1,4 +1,4 @@
-import { db } from "@/lib/db"
+import { db, ensureResearchSchema } from "@/packages/core/db"
 import { WikiSection, GraphEdge } from "@/types/research"
 import { v4 as uuidv4 } from "uuid"
 
@@ -29,6 +29,7 @@ export const WikiRepository = {
   },
   
   async getNotebook(notebookId: string) {
+    await ensureResearchSchema(db);
     const results = await db.query("SELECT * FROM research_notebooks WHERE id = ?", [notebookId]) as any as NotebookRow[];
     return results[0] || null;
   },

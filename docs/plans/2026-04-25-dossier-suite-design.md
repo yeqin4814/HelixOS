@@ -1,4 +1,4 @@
-# Design: Helix "Dossier" Suite (Research Scientist Persona)
+let'# Design: Helix "Dossier" Suite (Research Scientist Persona)
 
 ## 1. Vision & Intent
 The **Dossier** module is a "Better Weave.Bio" integration within Helix OS. It leverages autonomous discovery (Scout) and appraisal (Appraiser) to generate submission-grade regulatory and scientific documents. It follows a **"Zen-Science"** aesthetic: minimalist, intuitive, and distraction-free, with high-density intelligence available on-demand.

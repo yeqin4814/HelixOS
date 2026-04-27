@@ -57,7 +57,7 @@ export default function AuthoringStudio() {
         secondaryTitle="Studio"
         description="Regulatory-grade drafting with hybrid deep-audit provenance. Scientific agents assist in evidence-to-draft mapping."
         badge="Regulatory Draft"
-        badgeVariant="success"
+        badgeVariant="emerald"
         icon={PenTool}
         tabs={tabs}
       >

@@ -1,6 +1,6 @@
 "use server"
 
-import { db } from "@/lib/db";
+import { db, ensureResearchSchema } from "@/packages/core/db";
 import { NativeResearchNote, ResearchNotebook, FindingCard, NativeNoteSourceType, WikiSection } from "@/types/research";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
@@ -85,6 +85,7 @@ function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
  */
 export async function listNativeNotebooks() {
 
+    await ensureResearchSchema(db);
     try {
         const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as NotebookRow[];
         
@@ -153,6 +154,7 @@ export async function listNativeNotebooks() {
  */
 export async function createNativeNotebook(name: string, description?: string) {
 
+    await ensureResearchSchema(db);
     const id = `col_${uuidv4().substring(0, 8)}`;
     
     try {
