@@ -13,7 +13,7 @@
     "react-dom": "^19"
   },
   "dependencies": {
-    "@helix/auth": "workspace:*",
+    "@helix/auth": "*",
     "lucide-react": "^0.563.0"
   }
 }
