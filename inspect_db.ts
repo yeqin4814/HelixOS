@@ -10,6 +10,17 @@ const client = createClient({
 });
 
 async function main() {
+    console.log("Checking environment variables...");
+    console.log("TURSO_DATABASE_URL:", process.env.TURSO_DATABASE_URL ? "✅" : "❌");
+    console.log("TURSO_AUTH_TOKEN:", process.env.TURSO_AUTH_TOKEN ? "✅" : "❌");
+    console.log("BETTER_AUTH_SECRET:", process.env.BETTER_AUTH_SECRET ? "✅" : "❌");
+    console.log("BETTER_AUTH_URL:", process.env.BETTER_AUTH_URL ? "✅" : "❌");
+
+    if (!process.env.TURSO_DATABASE_URL) {
+        console.error("Missing TURSO_DATABASE_URL");
+        return;
+    }
+
     console.log("Checking remote tables...");
     const tables = await client.execute("SELECT name FROM sqlite_master WHERE type='table'");
     console.log("Remote Tables:", tables.rows.map((r: any) => r.name).join(", "));

@@ -23,12 +23,18 @@ const getAuthDatabase = () => {
         }
     }
 
-    // Fallback to better-sqlite3 (ONLY if NOT in Vercel/Prod without Turso)
+    // Fallback to better-sqlite3 (ONLY if NOT in Vercel/Prod)
     try {
         const isVercel = !!process.env.VERCEL;
-        if (isVercel && !hasTurso) {
-            console.warn("[AUTH] Vercel detected without Turso. Using Mock SQLite adapter to prevent crash.");
-            return { provider: "sqlite", connection: { execute: async () => ({ rows: [] }) } } as any;
+        if (isVercel) {
+            console.warn("[AUTH] Vercel detected without Turso config. Auth will likely fail.");
+            return { 
+                provider: "sqlite", 
+                connection: { 
+                    execute: async () => ({ rows: [] }),
+                    query: async () => []
+                } 
+            } as any;
         }
 
         const Database = eval('require')("better-sqlite3");
@@ -37,7 +43,13 @@ const getAuthDatabase = () => {
         return db;
     } catch (e) {
         console.error("[AUTH] Database initialization failed:", e);
-        return { provider: "sqlite", connection: { execute: async () => ({ rows: [] }) } } as any;
+        return { 
+            provider: "sqlite", 
+            connection: { 
+                execute: async () => ({ rows: [] }),
+                query: async () => []
+            } 
+        } as any;
     }
 }
 

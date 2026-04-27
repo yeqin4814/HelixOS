@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 
 
 let isInitialized = false;
+const tableCache = new Set<string>();
 
 /**
  * Ensures all Research Notebook tables exist and are up to date.
@@ -14,6 +15,20 @@ export async function ensureResearchSchema(db: IDatabase) {
     if (isInitialized) return;
 
     try {
+        // Quick check for the main table to avoid heavy bootstrap
+        if (tableCache.has('research_notebooks')) {
+            isInitialized = true;
+            return;
+        }
+
+        const existingTables = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'research_%'") as { name: string }[];
+        existingTables.forEach(t => tableCache.add(t.name));
+
+        if (tableCache.has('research_notebooks')) {
+            isInitialized = true;
+            return;
+        }
+
         console.log("[DB] Initializing research schema...");
         const start = Date.now();
 
