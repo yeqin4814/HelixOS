@@ -12,14 +12,18 @@ const client = createClient({
 async function main() {
     console.log("Checking remote tables...");
     const tables = await client.execute("SELECT name FROM sqlite_master WHERE type='table'");
-    console.log("Remote Tables:", tables.rows.map(r => r.name).join(", "));
-    
-    const required = ['user', 'session', 'saved_searches', 'research_notebooks'];
+    console.log("Remote Tables:", tables.rows.map((r: any) => r.name).join(", "));
+
+    const criticalTables = ['user', 'session', 'saved_searches', 'research_notebooks', 'access_requests'];
     console.log("\nStatus:");
-    for (const t of required) {
-        const exists = tables.rows.some(r => r.name === t);
+    for (const t of criticalTables) {
+        const exists = tables.rows.some((r: any) => r.name === t);
         console.log(`${exists ? '✅' : '❌'} ${t}`);
     }
+
+    console.log("\nResearch Notebooks Columns:");
+    const columns = await client.execute("PRAGMA table_info(research_notebooks)");
+    console.log(columns.rows.map((r: any) => `${r.name} (${r.type})`).join(", "));
 }
 
 main().catch(console.error);

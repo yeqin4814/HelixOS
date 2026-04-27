@@ -85,20 +85,58 @@ function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
  * Fetch all native research notebooks from the local SQLite database.
  */
 export async function listNativeNotebooks() {
-
-    await ensureResearchSchema(db);
     try {
-        const rows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as NotebookRow[];
+        await ensureResearchSchema(db);
+        const start = Date.now();
         
-        const notebooks: ResearchNotebook[] = await Promise.all(rows.map(async (row) => {
-            const [findingRows, noteRows, wikiRows, edgeRows] = await Promise.all([
-                db.query("SELECT * FROM research_findings WHERE notebook_id = ?", [row.id]) as Promise<FindingRow[]>,
-                db.query("SELECT * FROM research_notes WHERE notebook_id = ?", [row.id]) as Promise<NativeNoteRow[]>,
-                db.query("SELECT * FROM research_wiki_sections WHERE notebook_id = ?", [row.id]) as Promise<WikiSectionRow[]>,
-                db.query("SELECT * FROM research_kg_edges WHERE notebook_id = ?", [row.id]) as Promise<EdgeRow[]>
-            ]);
-            
-            const findings: FindingCard[] = findingRows.map(f => ({
+        // 1. Fetch all notebooks first
+        const notebookRows = await db.query("SELECT * FROM research_notebooks ORDER BY updated_at DESC") as NotebookRow[];
+        if (notebookRows.length === 0) {
+            return { success: true, data: [] };
+        }
+
+        const notebookIds = notebookRows.map(r => r.id);
+        const idPlaceholders = notebookIds.map(() => '?').join(',');
+
+        // 2. Fetch all related data in bulk queries (5 total queries instead of N*4)
+        console.log(`[DB] Fetching related data for ${notebookIds.length} notebooks in bulk...`);
+        const [allFindings, allNotes, allWikiSections, allEdges] = await Promise.all([
+            db.query(`SELECT * FROM research_findings WHERE notebook_id IN (${idPlaceholders})`, notebookIds) as Promise<FindingRow[]>,
+            db.query(`SELECT * FROM research_notes WHERE notebook_id IN (${idPlaceholders})`, notebookIds) as Promise<NativeNoteRow[]>,
+            db.query(`SELECT * FROM research_wiki_sections WHERE notebook_id IN (${idPlaceholders})`, notebookIds) as Promise<WikiSectionRow[]>,
+            db.query(`SELECT * FROM research_kg_edges WHERE notebook_id IN (${idPlaceholders})`, notebookIds) as Promise<EdgeRow[]>
+        ]);
+
+        // 3. Group data by notebook_id for efficient lookup
+        const findingsByNotebook = new Map<string, FindingRow[]>();
+        const notesByNotebook = new Map<string, NativeNoteRow[]>();
+        const wikiByNotebook = new Map<string, WikiSectionRow[]>();
+        const edgesByNotebook = new Map<string, EdgeRow[]>();
+
+        allFindings.forEach(f => {
+            const list = findingsByNotebook.get(f.notebook_id) || [];
+            list.push(f);
+            findingsByNotebook.set(f.notebook_id, list);
+        });
+        allNotes.forEach(n => {
+            const list = notesByNotebook.get(n.notebook_id) || [];
+            list.push(n);
+            notesByNotebook.set(n.notebook_id, list);
+        });
+        allWikiSections.forEach(w => {
+            const list = wikiByNotebook.get(w.notebook_id) || [];
+            list.push(w);
+            wikiByNotebook.set(w.notebook_id, list);
+        });
+        allEdges.forEach(e => {
+            const list = edgesByNotebook.get(e.notebook_id) || [];
+            list.push(e);
+            edgesByNotebook.set(e.notebook_id, list);
+        });
+
+        // 4. Map rows to ResearchNotebook objects
+        const notebooks: ResearchNotebook[] = notebookRows.map(row => {
+            const findings: FindingCard[] = (findingsByNotebook.get(row.id) || []).map(f => ({
                 id: f.id,
                 title: f.title,
                 type: (f.type as any) || 'publication',
@@ -108,30 +146,33 @@ export async function listNativeNotebooks() {
                 entities: f.entities ? JSON.parse(f.entities) : [],
                 url: f.url === null ? undefined : f.url,
                 vault: (f.vault_type as 'personal' | 'foundry') || 'personal',
-                relevance: 1 // Default relevance for manual notebooks
+                relevance: 1
             }));
+
+            const wikiSections = (wikiByNotebook.get(row.id) || []).map(w => ({
+                id: w.id,
+                title: w.title,
+                content: w.content,
+                sourceIds: w.source_ids ? JSON.parse(w.source_ids) : [],
+                agentId: w.agent_id || undefined,
+                sectionType: w.synthesis_type as any,
+                confidenceScore: w.confidence_score || undefined,
+                uncertaintyNotes: w.uncertainty_notes || undefined,
+                updatedAt: w.updated_at ? new Date(w.updated_at) : new Date()
+            }));
+
+            const edges = edgesByNotebook.get(row.id) || [];
 
             return {
                 id: row.id,
                 name: row.name,
                 description: row.description || '',
                 findings: findings,
-                nativeNotes: noteRows.map(mapNativeNote),
-                wikiSections: wikiRows.map(w => ({
-                    id: w.id,
-                    title: w.title,
-                    content: w.content,
-                    sourceIds: w.source_ids ? JSON.parse(w.source_ids) : [],
-                    agentId: w.agent_id || undefined,
-                    sectionType: w.synthesis_type as any,
-                    confidenceScore: w.confidence_score || undefined,
-                    uncertaintyNotes: w.uncertainty_notes || undefined,
-                    updatedAt: w.updated_at ? new Date(w.updated_at) : new Date()
-                })),
-
+                nativeNotes: (notesByNotebook.get(row.id) || []).map(mapNativeNote),
+                wikiSections: wikiSections,
                 graphData: {
-                    nodes: [], // Will be computed on frontend for now to stay flexible
-                    links: edgeRows.map(e => ({
+                    nodes: [],
+                    links: edges.map(e => ({
                         id: e.id,
                         source: e.from_id,
                         target: e.to_id,
@@ -140,9 +181,10 @@ export async function listNativeNotebooks() {
                     }))
                 },
                 createdAt: row.created_at ? new Date(row.created_at) : new Date()
-            } as ResearchNotebook; 
-        }));
-        
+            } as ResearchNotebook;
+        });
+
+        console.log(`[DB] listNativeNotebooks took ${Date.now() - start}ms for ${notebooks.length} items`);
         return { success: true, data: notebooks };
     } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown error";
@@ -168,7 +210,11 @@ export async function createNativeNotebook(name: string, description?: string) {
         );
 
         console.log('[ACTION] Notebook created successfully:', id);
-        revalidatePath("/notebook");
+        try {
+            revalidatePath("/notebook");
+        } catch (revalidateError) {
+            console.warn("[ACTION] Cache revalidation failed:", revalidateError);
+        }
         
         return { 
             success: true, 
