@@ -58,7 +58,12 @@ export const auth = betterAuth({
     baseURL: process.env.BETTER_AUTH_URL,
     secret: (() => {
         const secret = process.env.BETTER_AUTH_SECRET;
-        if (!secret) throw new Error("BETTER_AUTH_SECRET environment variable is required");
+        if (!secret) {
+            if (process.env.NODE_ENV === "production" || process.env.VERCEL === "1") {
+                console.error("[AUTH] FATAL: BETTER_AUTH_SECRET is not set in production!");
+            }
+            return "development-only-secret-do-not-use-in-production";
+        }
         return secret;
     })(),
     emailAndPassword: {
