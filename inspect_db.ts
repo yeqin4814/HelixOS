@@ -23,7 +23,7 @@ async function main() {
 
     console.log("\nResearch Notebooks Columns:");
     const columns = await client.execute("PRAGMA table_info(research_notebooks)");
-    console.log(columns.rows.map((r: any) => `${r.name} (${r.type})`).join(", "));
+    console.log(columns.rows.map((r: any) => `${r.name} (${r.type})${r.notnull ? ' NOT NULL' : ''}${r.dflt_value ? ' DEFAULT ' + r.dflt_value : ''}`).join("\n"));
 }
 
 main().catch(console.error);

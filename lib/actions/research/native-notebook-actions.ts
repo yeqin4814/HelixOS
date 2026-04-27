@@ -1,6 +1,6 @@
 "use server"
 
-import { db, ensureResearchSchema } from "@/packages/core/db";
+import { db, ensureResearchSchema } from "@/packages/core/db/src";
 import { NativeResearchNote, ResearchNotebook, FindingCard, NativeNoteSourceType, WikiSection } from "@/types/research";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
@@ -213,7 +213,7 @@ export async function createNativeNotebook(name: string, description?: string) {
         try {
             revalidatePath("/notebook");
         } catch (revalidateError) {
-            console.warn("[ACTION] Cache revalidation failed:", revalidateError);
+            console.warn("[ACTION] Cache revalidation failed (expected in some environments):", revalidateError);
         }
         
         return { 
@@ -221,10 +221,10 @@ export async function createNativeNotebook(name: string, description?: string) {
             data: { id, name, description: description || "" } 
         };
     } catch (error: any) {
-        console.error('[ACTION] Failed to create notebook:', error);
+        console.error('[ACTION] CRITICAL FAILURE in createNativeNotebook:', error);
         return { 
             success: false, 
-            error: error instanceof Error ? error.message : String(error) 
+            error: `Database error: ${error instanceof Error ? error.message : String(error)}` 
         };
     }
 }
