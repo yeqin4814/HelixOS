@@ -2,10 +2,10 @@
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react'
 import { Header } from './header'
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { useAuth } from '@/components/auth-context'
+import { useAuth } from '@helix/auth'
 
 // Mock useAuth
-vi.mock('@/components/auth-context', () => ({
+vi.mock('@helix/auth', () => ({
     useAuth: vi.fn()
 }))
 

@@ -15,7 +15,7 @@ import {
     Settings,
     Circle
 } from "lucide-react"
-import { useAuth } from "@/components/auth-context"
+import { useAuth } from "@helix/auth"
 import { useSidebar } from "./sidebar-context"
 import { cn } from "@/lib/utils"
 import { useTheme } from "next-themes"

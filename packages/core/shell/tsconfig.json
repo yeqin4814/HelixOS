@@ -4,5 +4,12 @@
     "outDir": "dist",
     "rootDir": "src"
   },
-  "include": ["src/**/*"]
+  "include": [
+    "src/**/*",
+    "../../../components/auth-context.tsx",
+    "../../../components/auth/password-challenge-modal.tsx",
+    "../../../components/atomic/radiant-prompt-input.tsx",
+    "../../../components/theme-provider.tsx",
+    "../../../lib/utils.ts"
+  ]
 }

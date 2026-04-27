@@ -7,7 +7,7 @@ import path from "path";
 describe("hardcoded secrets", () => {
   it("auth.ts has no hardcoded fallback secret", () => {
     const content = fs.readFileSync(
-      path.resolve(__dirname, "../../lib/auth.ts"),
+      path.join(process.cwd(), "lib/auth.ts"),
       "utf-8"
     );
     expect(content).not.toMatch(/HelixOS-Demo-Secret/);
@@ -16,7 +16,7 @@ describe("hardcoded secrets", () => {
 
   it("auth-context.tsx has no hardcoded password", () => {
     const content = fs.readFileSync(
-      path.resolve(__dirname, "../../components/auth-context.tsx"),
+      path.join(process.cwd(), "components/auth-context.tsx"),
       "utf-8"
     );
     expect(content).not.toContain("HelixOS2026");
@@ -54,7 +54,7 @@ describe("auth secret validation", () => {
       createClient: () => ({ execute: async () => ({ rows: [] }) }),
     }));
 
-    await expect(() => import("../../lib/auth")).rejects.toThrow(
+    await expect(() => import("@/lib/auth")).rejects.toThrow(
       "BETTER_AUTH_SECRET"
     );
   });
@@ -78,7 +78,7 @@ describe("protocols API error handling", () => {
       },
     }));
 
-    const { GET } = await import("../../app/api/protocols/route");
+    const { GET } = await import("@/app/api/protocols/route");
     const response = await GET();
     const body = await response.json();
 
@@ -95,7 +95,7 @@ describe("protocols API error handling", () => {
       },
     }));
 
-    const { GET } = await import("../../app/api/protocols/route");
+    const { GET } = await import("@/app/api/protocols/route");
     const response = await GET();
     const body = await response.json();
 

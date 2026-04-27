@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { useAuth, type UserRole } from "@/components/auth-context"
+import { useAuth, type UserRole } from "@helix/auth"
 import { ShieldAlert, Home, LayoutDashboard, Activity, Zap, Microscope } from "lucide-react"
 import Link from "next/link"
 

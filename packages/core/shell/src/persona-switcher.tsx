@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react"
 import { User, Check, Shield, Briefcase, LogOut, ChevronDown, Loader2, Zap, Microscope, FlaskConical } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { useAuth } from "@/components/auth-context"
+import { useAuth } from "@helix/auth"
 import { PasswordChallengeModal } from "@/components/auth/password-challenge-modal"
 
 export function PersonaSwitcher({ className }: { className?: string }) {

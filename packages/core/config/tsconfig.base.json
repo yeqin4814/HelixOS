@@ -18,6 +18,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["../../../*"],
+      "@helix/auth": ["../../../packages/core/auth/src"],
       "@helix/plugins": ["../../../packages/core/plugins/src"]
     }
   }
