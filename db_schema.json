@@ -1,0 +1,1009 @@
+[DB] Opening local database at: /Users/nan/Documents/Projects/unified-cdo-os/helix.db
+◇ injected env (32) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+--- TABLES ---
+[
+  {
+    "name": "sqlite_sequence"
+  },
+  {
+    "name": "concept_rationale"
+  },
+  {
+    "name": "staging_test_lineage"
+  },
+  {
+    "name": "staging_clinical_rows"
+  },
+  {
+    "name": "omop_observation_period"
+  },
+  {
+    "name": "omop_visit_detail"
+  },
+  {
+    "name": "omop_drug_exposure"
+  },
+  {
+    "name": "omop_procedure_occurrence"
+  },
+  {
+    "name": "omop_device_exposure"
+  },
+  {
+    "name": "omop_measurement"
+  },
+  {
+    "name": "omop_observation"
+  },
+  {
+    "name": "omop_death"
+  },
+  {
+    "name": "omop_note"
+  },
+  {
+    "name": "omop_note_nlp"
+  },
+  {
+    "name": "omop_specimen"
+  },
+  {
+    "name": "omop_fact_relationship"
+  },
+  {
+    "name": "omop_location"
+  },
+  {
+    "name": "omop_care_site"
+  },
+  {
+    "name": "omop_provider"
+  },
+  {
+    "name": "omop_payer_plan_period"
+  },
+  {
+    "name": "omop_cost"
+  },
+  {
+    "name": "omop_drug_era"
+  },
+  {
+    "name": "omop_dose_era"
+  },
+  {
+    "name": "omop_condition_era"
+  },
+  {
+    "name": "omop_episode"
+  },
+  {
+    "name": "omop_episode_event"
+  },
+  {
+    "name": "omop_metadata"
+  },
+  {
+    "name": "omop_cdm_source"
+  },
+  {
+    "name": "omop_concept"
+  },
+  {
+    "name": "omop_vocabulary"
+  },
+  {
+    "name": "omop_domain"
+  },
+  {
+    "name": "omop_concept_class"
+  },
+  {
+    "name": "omop_concept_relationship"
+  },
+  {
+    "name": "omop_relationship"
+  },
+  {
+    "name": "omop_concept_synonym"
+  },
+  {
+    "name": "omop_concept_ancestor"
+  },
+  {
+    "name": "omop_source_to_concept_map"
+  },
+  {
+    "name": "omop_drug_strength"
+  },
+  {
+    "name": "omop_cohort"
+  },
+  {
+    "name": "omop_cohort_definition"
+  },
+  {
+    "name": "workflow_studies"
+  },
+  {
+    "name": "access_requests"
+  },
+  {
+    "name": "insight_results"
+  },
+  {
+    "name": "public_access_requests"
+  },
+  {
+    "name": "vendors"
+  },
+  {
+    "name": "license_agreements"
+  },
+  {
+    "name": "protocols"
+  },
+  {
+    "name": "protocol_versions"
+  },
+  {
+    "name": "protocol_artifacts"
+  },
+  {
+    "name": "context_nodes"
+  },
+  {
+    "name": "workspace_guides"
+  },
+  {
+    "name": "semantic_models"
+  },
+  {
+    "name": "memory_fragments"
+  },
+  {
+    "name": "agent_commitments"
+  },
+  {
+    "name": "easl_audit_logs"
+  },
+  {
+    "name": "entity_definitions"
+  },
+  {
+    "name": "field_definitions"
+  },
+  {
+    "name": "entity_relationships"
+  },
+  {
+    "name": "metadata_versions"
+  },
+  {
+    "name": "business_glossary"
+  },
+  {
+    "name": "data_quality_rules"
+  },
+  {
+    "name": "classification_tags"
+  },
+  {
+    "name": "staging_test"
+  },
+  {
+    "name": "staging_patients"
+  },
+  {
+    "name": "staging_synthea_patients"
+  },
+  {
+    "name": "staging_synthea_clinical"
+  },
+  {
+    "name": "omop_person_synthea"
+  },
+  {
+    "name": "omop_condition_occurrence_synthea"
+  },
+  {
+    "name": "VARIANT_OCCURRENCE"
+  },
+  {
+    "name": "omop_person"
+  },
+  {
+    "name": "omop_condition_occurrence"
+  },
+  {
+    "name": "omop_visit_occurrence"
+  },
+  {
+    "name": "omop_id_mapping"
+  },
+  {
+    "name": "staging_clinical"
+  },
+  {
+    "name": "upld_claims_transactions"
+  },
+  {
+    "name": "evidence_studies"
+  },
+  {
+    "name": "research_wiki_sections"
+  },
+  {
+    "name": "research_graph_edges"
+  },
+  {
+    "name": "research_kg_edges"
+  },
+  {
+    "name": "research_ingestion_sources"
+  },
+  {
+    "name": "research_ingestion_segments"
+  },
+  {
+    "name": "internal_documents"
+  },
+  {
+    "name": "internal_documents_fts"
+  },
+  {
+    "name": "internal_documents_fts_data"
+  },
+  {
+    "name": "internal_documents_fts_idx"
+  },
+  {
+    "name": "internal_documents_fts_docsize"
+  },
+  {
+    "name": "internal_documents_fts_config"
+  },
+  {
+    "name": "research_notebooks"
+  },
+  {
+    "name": "research_findings"
+  },
+  {
+    "name": "research_notes"
+  },
+  {
+    "name": "source_big"
+  },
+  {
+    "name": "target_big"
+  }
+]
+
+--- SCHEMA: research_wiki_sections ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "title",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "content",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "source_ids",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "agent_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "updated_at",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "synthesis_type",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 8,
+    "name": "confidence_score",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": "100",
+    "pk": 0
+  },
+  {
+    "cid": 9,
+    "name": "uncertainty_notes",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 10,
+    "name": "reasoning",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_graph_edges ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "source_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "target_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "type",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "weight",
+    "type": "REAL",
+    "notnull": 0,
+    "dflt_value": "1.0",
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "metadata",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "created_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_kg_edges ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "from_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "to_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "role",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "context_snippet",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "confidence",
+    "type": "REAL",
+    "notnull": 0,
+    "dflt_value": "0.5",
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "created_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 8,
+    "name": "sync_version",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": "1",
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_ingestion_sources ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "file_name",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "mime_type",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "source_type",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "page_count",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "char_count",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "extraction_method",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 8,
+    "name": "extraction_quality",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "'standard'",
+    "pk": 0
+  },
+  {
+    "cid": 9,
+    "name": "raw_text_hash",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 10,
+    "name": "metadata",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 11,
+    "name": "sync_version",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": "1",
+    "pk": 0
+  },
+  {
+    "cid": 12,
+    "name": "deleted_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 13,
+    "name": "created_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 14,
+    "name": "updated_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_ingestion_segments ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "source_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "segment_index",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "segment_type",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "content",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "page_number",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "char_offset",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 8,
+    "name": "metadata",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 9,
+    "name": "sync_version",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": "1",
+    "pk": 0
+  },
+  {
+    "cid": 10,
+    "name": "created_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 11,
+    "name": "discovery_source",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 12,
+    "name": "discovery_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 13,
+    "name": "discovery_checksum",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_notebooks ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "name",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "description",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "created_at",
+    "type": "DATETIME",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "updated_at",
+    "type": "DATETIME",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "native_metadata",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "intent_manifest",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_findings ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "title",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "type",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "source",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "year",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "findings",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "entities",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 8,
+    "name": "url",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 9,
+    "name": "created_at",
+    "type": "DATETIME",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 10,
+    "name": "vault_type",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": "\"personal\"",
+    "pk": 0
+  }
+]
+
+--- SCHEMA: research_notes ---
+[
+  {
+    "cid": 0,
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 1
+  },
+  {
+    "cid": 1,
+    "name": "notebook_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 2,
+    "name": "title",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 3,
+    "name": "content",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 4,
+    "name": "source_type",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 5,
+    "name": "source_label",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 6,
+    "name": "source_url",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 7,
+    "name": "file_name",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 8,
+    "name": "mime_type",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 9,
+    "name": "native_metadata",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt_value": null,
+    "pk": 0
+  },
+  {
+    "cid": 10,
+    "name": "created_at",
+    "type": "DATETIME",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  },
+  {
+    "cid": 11,
+    "name": "updated_at",
+    "type": "DATETIME",
+    "notnull": 0,
+    "dflt_value": "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+    "pk": 0
+  }
+]

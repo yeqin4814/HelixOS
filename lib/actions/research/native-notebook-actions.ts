@@ -155,26 +155,31 @@ export async function listNativeNotebooks() {
  * Create a new native research notebook.
  */
 export async function createNativeNotebook(name: string, description?: string) {
-
-    await ensureResearchSchema(db);
-    const id = `col_${uuidv4().substring(0, 8)}`;
+    console.log('[ACTION] createNativeNotebook:', { name, description });
     
     try {
+        await ensureResearchSchema(db);
+        const id = `col_${uuidv4().substring(0, 8)}`;
+        
+        console.log('[ACTION] Inserting notebook:', id);
         await db.execute(
             "INSERT INTO research_notebooks (id, name, description) VALUES (?, ?, ?)",
             [id, name, description || null]
         );
+
+        console.log('[ACTION] Notebook created successfully:', id);
+        revalidatePath("/notebook");
         
-        try {
-            revalidatePath("/research-notebook");
-        } catch (revalidateError) {
-            console.warn("[DB] Cache revalidation failed (expected in certain environments):", revalidateError);
-        }
-        return { success: true, data: { id, name, description, findings: [], createdAt: new Date() } };
-    } catch (error) {
-        const message = error instanceof Error ? error.message : "Unknown error";
-        console.error("[DB] Failed to create native notebook:", message);
-        return { success: false, error: message };
+        return { 
+            success: true, 
+            data: { id, name, description: description || "" } 
+        };
+    } catch (error: any) {
+        console.error('[ACTION] Failed to create notebook:', error);
+        return { 
+            success: false, 
+            error: error instanceof Error ? error.message : String(error) 
+        };
     }
 }
 

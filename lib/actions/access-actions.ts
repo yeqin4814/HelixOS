@@ -30,8 +30,13 @@ import { unstable_cache } from "next/cache"
 
 export const getRequestsAction = unstable_cache(
     async () => {
-        const repository = new SQLiteAccessRepository();
-        return await repository.findAll();
+        try {
+            const repository = new SQLiteAccessRepository();
+            return await repository.findAll();
+        } catch (error) {
+            console.error("[ACCESS ACTION] Failed to fetch requests:", error);
+            return []; // Return empty instead of 500
+        }
     },
     ['access-requests'],
     { revalidate: 60, tags: ['access-requests'] }

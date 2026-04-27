@@ -204,7 +204,24 @@ export async function ensureResearchSchema(db: IDatabase) {
         )
     `);
 
-    // 3. Defensive column additions (for existing tables)
+    // 3. Marketplace Tables
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS access_requests (
+            id TEXT PRIMARY KEY,
+            asset_id TEXT NOT NULL,
+            asset_name TEXT NOT NULL,
+            requester TEXT NOT NULL,
+            status TEXT NOT NULL,
+            justification TEXT,
+            reasoning TEXT NOT NULL,
+            timestamp TEXT NOT NULL,
+            issue_id TEXT,
+            risk_score INTEGER,
+            approved_duration TEXT
+        )
+    `);
+
+    // 4. Defensive column additions (for existing tables)
     // We use try/catch for each column to handle cases where they already exist
     const columnsToEnsure = [
         { table: 'research_findings', column: 'vault_type', type: 'TEXT DEFAULT "personal"' },
@@ -221,13 +238,19 @@ export async function ensureResearchSchema(db: IDatabase) {
 
     for (const { table, column, type } of columnsToEnsure) {
         try {
-            await db.execute(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+            // Check if column exists first to avoid unnecessary error noise
+            const info = await db.query(`PRAGMA table_info(${table})`);
+            const exists = info.some((c: any) => c.name === column);
+            if (!exists) {
+                console.log(`[DB] Adding missing column ${column} to ${table}...`);
+                await db.execute(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+            }
         } catch (e) {
-            // Likely already exists, ignore
+            // Likely already exists or table doesn't exist, ignore
         }
     }
 
-    // 4. Migration from singular to plural tables (if needed)
+    // 5. Migration from singular to plural tables (if needed)
     try {
         const countRes = await db.query("SELECT COUNT(*) as count FROM research_notebooks");
         const count = (countRes[0] as any)?.count || 0;
