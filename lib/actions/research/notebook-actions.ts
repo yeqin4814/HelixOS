@@ -328,9 +328,10 @@ async function getDiscoveryResult(
         // For now, query from research_ingestion_segments if it exists
         const segments = await db.query(
             `SELECT content FROM research_ingestion_segments 
-             WHERE discoveryId = ? AND discoverySource = ? LIMIT 1`,
+             WHERE discovery_id = ? AND discovery_source = ? LIMIT 1`,
             [documentId, source]
         );
+
 
         if (segments.length > 0) {
             return JSON.parse(segments[0].content as string);
@@ -357,7 +358,7 @@ export async function getNotebooks(): Promise<Notebook[]> {
     await ensureResearchSchema(db);
     try {
         const notebooks = await db.query(
-            `SELECT id, name, description, created_at as createdAt, updated_at as updatedAt,
+            `SELECT id, name, description, created_at, updated_at,
                     (SELECT COUNT(*) FROM research_ingestion_segments WHERE notebook_id = research_notebooks.id) as documentCount
              FROM research_notebooks
              ORDER BY updated_at DESC`
@@ -367,10 +368,11 @@ export async function getNotebooks(): Promise<Notebook[]> {
             id: nb.id as string,
             name: nb.name as string,
             description: nb.description as string | undefined,
-            createdAt: new Date(nb.createdAt as string),
-            updatedAt: new Date(nb.updatedAt as string),
+            createdAt: nb.created_at ? new Date(nb.created_at as string) : new Date(),
+            updatedAt: nb.updated_at ? new Date(nb.updated_at as string) : new Date(),
             documentCount: (nb.documentCount as number) || 0,
         }));
+
     } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown error";
         logger.error('Failed to fetch notebooks:', message);

@@ -2,7 +2,8 @@
 
 import { db } from '@/lib/db'
 import { SavedSearch, TrialFilters } from '@/types/research'
-import crypto from 'crypto'
+import { v4 as uuidv4 } from 'uuid'
+
 
 /**
  * Save a search with filters to the database
@@ -14,7 +15,7 @@ export async function saveSearch(
   description?: string,
   resultCount?: number
 ): Promise<SavedSearch> {
-  const id = crypto.randomUUID()
+  const id = uuidv4()
   const now = new Date()
 
   const search: SavedSearch = {
@@ -32,10 +33,11 @@ export async function saveSearch(
     const serializedFilters = JSON.stringify(filters)
 
     await db.execute(
-      `INSERT INTO saved_searches (id, name, description, source, filters, resultCount, createdAt, updatedAt)
+      `INSERT INTO saved_searches (id, name, description, source, filters, result_count, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, name, description || null, source, serializedFilters, resultCount || null, now.toISOString(), now.toISOString()]
     )
+
 
     return search
   } catch (error) {
@@ -52,10 +54,10 @@ export async function listSavedSearches(
 ): Promise<SavedSearch[]> {
   try {
     const results = await db.query(
-      `SELECT id, name, description, source, filters, resultCount, createdAt, updatedAt
+      `SELECT id, name, description, source, filters, result_count, created_at, updated_at
        FROM saved_searches
        WHERE source = ?
-       ORDER BY updatedAt DESC`,
+       ORDER BY updated_at DESC`,
       [source]
     )
 
@@ -65,10 +67,11 @@ export async function listSavedSearches(
       description: row.description,
       source: row.source,
       filters: JSON.parse(row.filters),
-      resultCount: row.resultCount,
-      createdAt: new Date(row.createdAt),
-      updatedAt: new Date(row.updatedAt),
+      resultCount: row.result_count,
+      createdAt: new Date(row.created_at),
+      updatedAt: new Date(row.updated_at),
     }))
+
   } catch (error) {
     console.error('Error listing saved searches:', error)
     return []
@@ -97,9 +100,10 @@ export async function updateSavedSearch(id: string, name: string): Promise<void>
   try {
     const now = new Date()
     await db.execute(
-      `UPDATE saved_searches SET name = ?, updatedAt = ? WHERE id = ?`,
+      `UPDATE saved_searches SET name = ?, updated_at = ? WHERE id = ?`,
       [name, now.toISOString(), id]
     )
+
   } catch (error) {
     console.error('Error updating saved search:', error)
     throw error

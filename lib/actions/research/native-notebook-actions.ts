@@ -75,10 +75,11 @@ function mapNativeNote(row: NativeNoteRow): NativeResearchNote {
         fileName: row.file_name || undefined,
         mimeType: row.mime_type || undefined,
         nativeMetadata: row.native_metadata ? JSON.parse(row.native_metadata) : undefined,
-        createdAt: new Date(row.created_at),
-        updatedAt: new Date(row.updated_at),
+        createdAt: row.created_at ? new Date(row.created_at) : new Date(),
+        updatedAt: row.updated_at ? new Date(row.updated_at) : new Date(),
     };
 }
+
 
 /**
  * Fetch all native research notebooks from the local SQLite database.
@@ -125,8 +126,9 @@ export async function listNativeNotebooks() {
                     sectionType: w.synthesis_type as any,
                     confidenceScore: w.confidence_score || undefined,
                     uncertaintyNotes: w.uncertainty_notes || undefined,
-                    updatedAt: new Date(w.updated_at)
+                    updatedAt: w.updated_at ? new Date(w.updated_at) : new Date()
                 })),
+
                 graphData: {
                     nodes: [], // Will be computed on frontend for now to stay flexible
                     links: edgeRows.map(e => ({
@@ -137,7 +139,7 @@ export async function listNativeNotebooks() {
                         weight: e.confidence
                     }))
                 },
-                createdAt: new Date(row.created_at)
+                createdAt: row.created_at ? new Date(row.created_at) : new Date()
             } as ResearchNotebook; 
         }));
         

@@ -1,4 +1,6 @@
 import { IDatabase } from "./types";
+import { v4 as uuidv4 } from "uuid";
+
 
 /**
  * Ensures all Research Notebook tables exist and are up to date.
@@ -126,7 +128,83 @@ export async function ensureResearchSchema(db: IDatabase) {
         )
     `);
 
-    // 2. Defensive column additions (for existing tables)
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS saved_searches (
+            id TEXT PRIMARY KEY,
+            user_id TEXT,
+            name TEXT,
+            description TEXT,
+            source TEXT,
+            query TEXT,
+            filters TEXT,
+            result_count INTEGER,
+            created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+        )
+    `);
+
+
+    // 2. Authentication Tables (Better Auth)
+    // Using Better Auth's default camelCase columns for compatibility
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS user (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            emailVerified BOOLEAN NOT NULL,
+            image TEXT,
+            createdAt DATETIME NOT NULL,
+            updatedAt DATETIME NOT NULL,
+            role TEXT,
+            banned BOOLEAN,
+            banReason TEXT,
+            banExpires DATETIME
+        )
+    `);
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS session (
+            id TEXT PRIMARY KEY,
+            expiresAt DATETIME NOT NULL,
+            token TEXT NOT NULL UNIQUE,
+            createdAt DATETIME NOT NULL,
+            updatedAt DATETIME NOT NULL,
+            ipAddress TEXT,
+            userAgent TEXT,
+            userId TEXT NOT NULL REFERENCES user(id)
+        )
+    `);
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS account (
+            id TEXT PRIMARY KEY,
+            accountId TEXT NOT NULL,
+            providerId TEXT NOT NULL,
+            userId TEXT NOT NULL REFERENCES user(id),
+            accessToken TEXT,
+            refreshToken TEXT,
+            idToken TEXT,
+            accessTokenExpiresAt DATETIME,
+            refreshTokenExpiresAt DATETIME,
+            scope TEXT,
+            password TEXT,
+            createdAt DATETIME NOT NULL,
+            updatedAt DATETIME NOT NULL
+        )
+    `);
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS verification (
+            id TEXT PRIMARY KEY,
+            identifier TEXT NOT NULL,
+            value TEXT NOT NULL,
+            expiresAt DATETIME NOT NULL,
+            createdAt DATETIME,
+            updatedAt DATETIME
+        )
+    `);
+
+    // 3. Defensive column additions (for existing tables)
     // We use try/catch for each column to handle cases where they already exist
     const columnsToEnsure = [
         { table: 'research_findings', column: 'vault_type', type: 'TEXT DEFAULT "personal"' },
@@ -148,4 +226,31 @@ export async function ensureResearchSchema(db: IDatabase) {
             // Likely already exists, ignore
         }
     }
+
+    // 4. Migration from singular to plural tables (if needed)
+    try {
+        const countRes = await db.query("SELECT COUNT(*) as count FROM research_notebooks");
+        const count = (countRes[0] as any)?.count || 0;
+
+        if (count === 0) {
+            // Check if legacy table exists
+            const legacyTables = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='research_notebook'");
+            if (legacyTables.length > 0) {
+                console.log("[DB] Migrating data from research_notebook to research_notebooks...");
+                await db.execute(`
+                    INSERT INTO research_notebooks (id, name, description, created_at, updated_at, native_metadata)
+                    SELECT id, name, description, 
+                           COALESCE(createdAt, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')), 
+                           COALESCE(updatedAt, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                           nativeMetadata
+                    FROM research_notebook
+                `);
+                console.log("[DB] Migration complete.");
+            }
+        }
+    } catch (e) {
+        // Migration failed or tables don't exist, ignore
+        console.warn("[DB] Migration check skipped:", e);
+    }
 }
+
