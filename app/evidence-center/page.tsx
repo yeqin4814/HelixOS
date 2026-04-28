@@ -18,7 +18,7 @@ import { GapHub } from "@/components/features/evidence-center/gap-hub"
 import { EvidenceSidebar, TabId } from "@/components/features/evidence-center/evidence-sidebar"
 import { StudyCanvas } from "@/components/features/evidence-center/study-canvas"
 import { DataSandbox } from "@/components/features/evidence-center/data-sandbox"
-import { EvidenceHubLanding } from "@/components/features/evidence-center/EvidenceHubLanding"
+import { EvidenceHubLandingV3 } from "@/components/features/evidence-center/EvidenceHubLandingV3"
 import { DesignWizard } from "@/components/features/evidence-center/DesignWizard"
 import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynthesisView"
 
@@ -219,7 +219,7 @@ export default function EvidenceCenterPage() {
                             exit={{ opacity: 0 }}
                             className="h-full w-full"
                         >
-                            <EvidenceHubLanding 
+                            <EvidenceHubLandingV3 
                                 onInitiateStudy={() => setIsDesignWizardOpen(true)}
                                 onResumeStudy={handleResumeStudy}
                                 onNavigate={handleNavigate}
