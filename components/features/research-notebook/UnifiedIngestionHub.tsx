@@ -222,6 +222,7 @@ export function UnifiedIngestionHub({
                         "p-3 rounded-2xl transition-all duration-500",
                         showFilters ? "bg-primary/10 text-primary" : "text-muted-foreground/20 hover:bg-muted"
                       )}
+                      title="Toggle Search Filters"
                     >
                       <Zap className={cn("w-5 h-5", showFilters && "fill-primary")} />
                     </button>

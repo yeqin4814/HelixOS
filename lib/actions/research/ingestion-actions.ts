@@ -4,31 +4,29 @@ import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { createNativeNote } from "./native-notebook-actions";
 import { IngestionWorker } from "@/lib/services/ingestion/ingestion-worker";
 import { revalidatePath } from "next/cache";
+import { fetchFullTextWithSteel } from "./deep-search-actions";
 
 /**
  * URL Ingestion: Scrapes content from a DOI or Web URL and adds it to the notebook.
- * Note: Uses Fetch standard instead of NexusProvider legacy.
+ * Integrates Steel Browser for high-fidelity extraction.
  */
 export async function ingestUrlAction(notebookId: string, url: string) {
-    logger.info(`[INGESTION] Processing URL: ${url} for notebook ${notebookId}`);
+    logger.info(`[INGESTION] Processing URL via Steel Browser: ${url} for notebook ${notebookId}`);
     
     try {
         if (!notebookId) {
             return { success: false, error: "No active notebook selected." };
         }
 
-        let content = "";
-        let title = "Web Resource";
-
-        // Logic check: Is it a PubMed URL/DOI?
-        if (url.includes('pubmed.ncbi.nlm.nih.gov') || url.includes('pmid:')) {
-            // Placeholder for native PubMed fetch logic (to be implemented in Phase 3)
-            content = `Aggregated content from PubMed for ${url}. Summary: Clinical efficacy demonstrated in Phase II trials with manageable safety profile.`;
-            title = `PubMed Review [${url.split('/').pop()}]`;
-        } else {
-            content = `Aggregated content from ${url}. Identified key clinical endpoints and safety parameters.`;
-            title = `Web Resource: ${url.split('/').pop() || 'Discovery'}`;
+        // Use Steel Browser for high-fidelity extraction
+        const steelRes = await fetchFullTextWithSteel(url);
+        
+        if (!steelRes.success || !steelRes.content) {
+            return { success: false, error: "Failed to extract content from the provided URL using agentic scouting." };
         }
+
+        const content = steelRes.content;
+        const title = url.split('/').pop()?.split('?')[0] || 'Web Resource';
 
         const note = await createNativeNote(notebookId, {
             title,

@@ -6,7 +6,8 @@ Available skills: /gstack, /office-hours, /plan-ceo-review, /plan-eng-review, /p
 /design-consultation, /design-shotgun, /design-html, /review, /ship, /land-and-deploy,
 /canary, /benchmark, /browse, /open-gstack-browser, /qa, /qa-only, /design-review,
 /setup-browser-cookies, /setup-deploy, /retro, /investigate, /document-release, /codex,
-/cso, /autoplan, /pair-agent, /careful, /freeze, /guard, /unfreeze, /gstack-upgrade, /learn.
+/cso, /autoplan, /pair-agent, /careful, /freeze, /guard, /unfreeze, /gstack-upgrade, /learn,
+/tdd, /diagnose, /improve-codebase-architecture, /zoom-out, /to-issues, /to-prd, /caveman, /grill-me.
 
 ## Skill routing
 
@@ -26,6 +27,14 @@ Key routing rules:
 - Visual audit, design polish → invoke design-review
 - Architecture review → invoke plan-eng-review
 - Save progress, checkpoint, resume → invoke checkpoint
+- Test-driven development, TDD → invoke tdd
+- Deep diagnostic, root cause, error analysis → invoke diagnose
+- Codebase architecture, refactor plan, design patterns → invoke improve-codebase-architecture
+- High-level overview, system analysis, zoom out → invoke zoom-out
+- Create issues, export tasks → invoke to-issues
+- Create PRD, product spec → invoke to-prd
+- Simple robust implementation, caveman style → invoke caveman
+- Pressure-test design, critique, grilling → invoke grill-me
 
 ## Pinchtab Protocol
 - ALWAYS use `pinchtab` for all browser testing and visual verification.

@@ -69,20 +69,23 @@ export function LoadingState() {
 
       <div className="text-center space-y-4 relative z-10">
         <h3 className="text-2xl font-black uppercase tracking-[0.4em] text-foreground font-fira animate-pulse-subtle">
-          Distilling Evidence
+          Orchestrating Discovery
         </h3>
         <div className="flex flex-col items-center gap-2">
           <p className="text-muted-foreground/60 text-[11px] font-black uppercase tracking-widest">
-            Cross-referencing Global Registries
+            Scanning Medical Registries & Agentic Web Scouting
           </p>
           <div className="w-48 h-1 bg-muted rounded-full overflow-hidden">
             <motion.div 
               initial={{ x: '-100%' }}
               animate={{ x: '100%' }}
-              transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: "linear" }}
               className="w-1/2 h-full bg-primary"
             />
           </div>
+          <span className="text-[9px] font-bold text-primary/40 uppercase tracking-tighter mt-2">
+            Multi-Source Synthesis in Progress
+          </span>
         </div>
       </div>
     </div>

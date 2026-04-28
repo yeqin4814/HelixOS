@@ -7,6 +7,7 @@ import { searchCochrane } from './sources/cochrane-search'
 import { validateSearchQuery } from './validation'
 import { DiscoveryError, handleApiError } from './error-handler'
 import { translateQuery } from '@/lib/i18n/language-service'
+import { executeDeepScoutMission } from './deep-search-actions'
 
 // Timeout for API calls (30 seconds)
 const API_TIMEOUT_MS = 30000
@@ -236,9 +237,28 @@ export async function orchestrateDiscoverySearch(
   }
 
   try {
+    // 1. Detect if the query is a URL
+    const isUrl = /^https?:\/\/[^\s$.?#].[^\s]*$/i.test(query.trim());
+    
+    if (isUrl) {
+      logger.info(`[DISCOVERY] URL detected as search query: ${query}. Switching to direct scouting mission.`);
+      const startTime = Date.now();
+      const steelRes = await executeDeepScoutMission(query);
+      const searchTime = Date.now() - startTime;
+      
+      return {
+        results: steelRes.findings,
+        pubmed: [],
+        clinicalTrials: [],
+        cochrane: [],
+        totalResults: steelRes.findings.length,
+        searchTime,
+      };
+    }
+
     let searchQuery = query
     
-    // 1. Translate query if not in English
+    // 2. Translate query if not in English
     if (options?.searchLanguage && options.searchLanguage !== 'en') {
       try {
         searchQuery = await translateQuery(query, options.searchLanguage, 'en')
@@ -287,48 +307,59 @@ export async function orchestrateDiscoverySearch(
     // 5. Run all searches in parallel with timeout protection and error handling
     const startTime = Date.now()
     
+    // Enable deep search by default to provide "real functionality" as requested
+    const useDeepSearch = true;
+
     // Use Promise.allSettled to handle partial failures
     const results = await Promise.allSettled([
       withTimeout(searchPubMed(params), API_TIMEOUT_MS, 'PubMed search'),
       withTimeout(searchClinicalTrials(params), API_TIMEOUT_MS, 'ClinicalTrials search'),
       withTimeout(searchCochrane(params), API_TIMEOUT_MS, 'Cochrane search'),
+      useDeepSearch 
+        ? withTimeout(executeDeepScoutMission(searchQuery), API_TIMEOUT_MS * 2, 'Deep Scout mission')
+        : Promise.resolve({ status: 'fulfilled', value: { success: true, findings: [] } })
     ])
     
     const searchTime = Date.now() - startTime
     
     // 5. Extract results and track failed sources
-    const pubmed = results[0].status === 'fulfilled' ? results[0].value.data : []
-    const clinicalTrials = results[1].status === 'fulfilled' ? results[1].value.data : []
-    const cochrane = results[2].status === 'fulfilled' ? results[2].value.data : []
+    const pubmed = (results[0] as any).status === 'fulfilled' ? (results[0] as any).value.data : []
+    const clinicalTrials = (results[1] as any).status === 'fulfilled' ? (results[1] as any).value.data : []
+    const cochrane = (results[2] as any).status === 'fulfilled' ? (results[2] as any).value.data : []
+    const deepFindings = (results[3] as any).status === 'fulfilled' ? (results[3] as any).value.findings || [] : []
     
     const failedSources: string[] = []
     if (results[0].status === 'rejected') {
       failedSources.push('pubmed')
-      console.error('PubMed search failed:', results[0].reason)
-    } else if (results[0].value.errors.length > 0) {
+      console.error('PubMed search failed:', (results[0] as any).reason)
+    } else if ((results[0] as any).value.errors.length > 0) {
       failedSources.push('pubmed')
     }
     if (results[1].status === 'rejected') {
       failedSources.push('clinical-trials')
-      console.error('ClinicalTrials search failed:', results[1].reason)
-    } else if (results[1].value.errors.length > 0) {
+      console.error('ClinicalTrials search failed:', (results[1] as any).reason)
+    } else if ((results[1] as any).value.errors.length > 0) {
       failedSources.push('clinical-trials')
     }
     if (results[2].status === 'rejected') {
       failedSources.push('cochrane')
-      console.error('Cochrane search failed:', results[2].reason)
-    } else if (results[2].value.errors.length > 0) {
+      console.error('Cochrane search failed:', (results[2] as any).reason)
+    } else if ((results[2] as any).value.errors.length > 0) {
       failedSources.push('cochrane')
+    }
+    if (useDeepSearch && (results[3] as any).status === 'rejected') {
+      failedSources.push('web-scout')
+      console.error('Deep Scout mission failed:', (results[3] as any).reason)
     }
     
     // 6. Check if all sources failed
-    if (failedSources.length === 3) {
+    if (failedSources.length === (useDeepSearch ? 4 : 3)) {
       throw new Error('All search sources failed. Please try again.')
     }
     
     // 7. Combine and map results to FindingCard
     const rawResults = [
-      ...pubmed.map(p => ({
+      ...pubmed.map((p: any) => ({
         id: p.pmid,
         type: 'publication' as const,
         title: p.title,
@@ -340,7 +371,7 @@ export async function orchestrateDiscoverySearch(
         entities: [],
         url: p.url
       })),
-      ...clinicalTrials.map(t => ({
+      ...clinicalTrials.map((t: any) => ({
         id: t.nctId,
         type: 'clinical_trial' as const,
         title: t.title,
@@ -351,7 +382,7 @@ export async function orchestrateDiscoverySearch(
         entities: t.conditions,
         url: t.url
       })),
-      ...cochrane.map(c => ({
+      ...cochrane.map((c: any) => ({
         id: c.cochID,
         type: 'publication' as const,
         title: c.title,
@@ -362,7 +393,8 @@ export async function orchestrateDiscoverySearch(
         findings: String(c.abstract || '').substring(0, 300) + '...',
         entities: [],
         url: c.url
-      }))
+      })),
+      ...deepFindings
     ]
 
     // Deduplicate by ID
