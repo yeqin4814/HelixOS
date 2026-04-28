@@ -21,6 +21,7 @@ import { DataSandbox } from "@/components/features/evidence-center/data-sandbox"
 import { EvidenceHubLandingV3 } from "@/components/features/evidence-center/EvidenceHubLandingV3"
 import { DesignWizard } from "@/components/features/evidence-center/DesignWizard"
 import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynthesisView"
+import { WorkbenchHeader } from "@/components/features/evidence-center/WorkbenchHeader"
 
 // Refactored Hooks & Libs
 import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
@@ -253,16 +254,24 @@ export default function EvidenceCenterPage() {
                 </DialogContent>
             </Dialog>
 
-            <EvidenceSidebar
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
-                stakeholderConfig={config}
-                onSwitchFocus={() => setIsFocusModalOpen(true)}
-                onBackToPortfolio={() => router.push('/evidence-center')}
-            />
-
-            <div className="flex-1 flex flex-col h-full bg-muted/30">
-                <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
+            <div className="flex-1 flex flex-col h-full bg-slate-50/30">
+                <WorkbenchHeader 
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
+                    onBack={() => router.push('/evidence-center')}
+                    strategyAlignment={68}
+                />
+                
+                <div className="flex-1 flex flex-row overflow-hidden">
+                    <EvidenceSidebar 
+                        activeTab={activeTab}
+                        setActiveTab={setActiveTab}
+                        stakeholderConfig={config}
+                        onSwitchFocus={() => setIsFocusModalOpen(true)}
+                        onBackToPortfolio={() => router.push('/evidence-center')}
+                    />
+                    
+                    <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
                     <div className="max-w-full mx-auto h-full">
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
@@ -397,6 +406,7 @@ export default function EvidenceCenterPage() {
                     </div>
                 </main>
             </div>
+        </div>
 
             <DesignWizard 
                 isOpen={isDesignWizardOpen} 

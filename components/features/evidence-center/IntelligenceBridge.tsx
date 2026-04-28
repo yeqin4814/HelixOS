@@ -79,7 +79,7 @@ export function IntelligenceBridge({ isOpen, onClose, onImportConcept }: Intelli
                 <BrainCircuit className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <DialogTitle className="text-2xl font-black tracking-tight text-white font-fira uppercase">Research Intelligence Bridge</DialogTitle>
+                <DialogTitle className="text-2xl font-black tracking-tight text-white font-fira uppercase">Literature Intelligence Bridge</DialogTitle>
                 <DialogDescription className="text-xs font-black uppercase tracking-[0.2em] text-primary/60 mt-1">
                   Tapping into the Scientific Second Brain
                 </DialogDescription>
