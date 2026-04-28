@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { pollClinicalSignals, ClinicalSignal } from '@/lib/actions/dossier/scout-actions';
 import { useDossierTabs } from '@/hooks/use-dossier-tabs';
 import { SurveillanceSidebar } from '@/components/dossier/surveillance-sidebar';
+import { useToast } from '@/components/atomic/toast';
 
 // Mock Data for Surveillance Feed
 const INITIAL_DISCOVERIES = [
@@ -161,16 +162,34 @@ function DiscoveryCard({ discovery, onEndorse, onDismiss }: {
 }
 export default function SurveillancePage() {
   const tabs = useDossierTabs();
+  const { showToast } = useToast();
   const [discoveries, setDiscoveries] = useState<ClinicalSignal[]>(INITIAL_DISCOVERIES as any);
   const [isPolling, setIsPolling] = useState(false);
 
   const poll = async () => {
     setIsPolling(true);
-    const result = await pollClinicalSignals();
-    if (result.success && result.signals.length > 0) {
-      setDiscoveries(prev => [...result.signals, ...prev]);
+    try {
+        const result = await pollClinicalSignals();
+        if (result.success && result.signals.length > 0) {
+            setDiscoveries(prev => [...result.signals, ...prev]);
+            showToast({
+                type: "success",
+                title: "Scouting Complete",
+                description: `Identified ${result.signals.length} new clinical signals from literature feeds.`
+            });
+        } else if (!result.success) {
+            throw new Error(result.error || "Failed to reach literature feeds");
+        }
+    } catch (error: any) {
+        console.error("Polling failed", error);
+        showToast({
+            type: "error",
+            title: "Scouting Failed",
+            description: error.message || "Autonomous scout agent encountered a network error."
+        });
+    } finally {
+        setIsPolling(false);
     }
-    setIsPolling(false);
   };
 
   const removeDiscovery = (id: string) => {

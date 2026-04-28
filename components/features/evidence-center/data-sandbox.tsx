@@ -15,7 +15,8 @@ import {
     Lock,
     Activity,
     Code,
-    Sparkles
+    Sparkles,
+    AlertCircle
 } from "lucide-react";
 
 interface DataSandboxProps {
@@ -267,10 +268,22 @@ export function DataSandbox({
                                 ))}
                             </div>
                             <div className="flex-1 flex items-center justify-center">
-                                <div className="text-center space-y-2 opacity-40">
-                                    <Database className="h-8 w-8 mx-auto text-muted-foreground animate-pulse" />
-                                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">No active data hydrated</p>
-                                </div>
+                                {queryError ? (
+                                    <div className="text-center space-y-3 p-6">
+                                        <AlertCircle className="h-8 w-8 mx-auto text-destructive animate-pulse" />
+                                        <div className="space-y-1">
+                                            <p className="text-xs font-black text-destructive uppercase tracking-widest">Query Execution Failed</p>
+                                            <p className="text-[10px] font-mono text-muted-foreground/80 bg-destructive/5 p-2 rounded-lg border border-destructive/10">
+                                                {queryError.message || "Unknown SQL engine error"}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="text-center space-y-2 opacity-40">
+                                        <Database className="h-8 w-8 mx-auto text-muted-foreground animate-pulse" />
+                                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">No active data hydrated</p>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

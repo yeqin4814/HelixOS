@@ -26,10 +26,12 @@ import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynth
 import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
 import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
 import { calculateTTest } from "@/lib/evidence-center/stats-library"
+import { useToast } from "@/components/atomic/toast"
 
 type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 
 export default function EvidenceCenterPage() {
+    const { showToast } = useToast()
     const router = useRouter()
     const {
         stakeholderMode,
@@ -181,9 +183,21 @@ export default function EvidenceCenterPage() {
             const data = await res.json()
             if (data.primary) {
                 activeAnalytics.setActiveLogicBundle(data)
+                showToast({
+                    type: "success",
+                    title: "Analytic Logic Generated",
+                    description: "Bayesian IPTW framework applied to current cohort."
+                })
+            } else {
+                throw new Error("Invalid response from logic terminal")
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error("Failed to generate analytic logic", error)
+            showToast({
+                type: "error",
+                title: "Analytic Logic Failed",
+                description: error.message || "Failed to reconcile evidence with clinical terminal."
+            })
         }
     }
 
@@ -319,9 +333,21 @@ export default function EvidenceCenterPage() {
                                                 if (draft.sections) {
                                                     activeAnalytics.setCsrDraft(draft)
                                                     setActiveTab("reporting")
+                                                    showToast({
+                                                        type: "success",
+                                                        title: "Report Draft Compiled",
+                                                        description: "FDA-ICH-E3 narrative synthesized from analysis results."
+                                                    })
+                                                } else {
+                                                    throw new Error("Failed to synthesize report sections")
                                                 }
-                                            } catch (error) {
+                                            } catch (error: any) {
                                                 console.error("Failed to generate CSR", error)
+                                                showToast({
+                                                    type: "error",
+                                                    title: "Report Synthesis Failed",
+                                                    description: error.message || "Failed to generate Clinical Study Report draft."
+                                                })
                                             }
                                         }} 
                                         stakeholderMode={stakeholderMode}

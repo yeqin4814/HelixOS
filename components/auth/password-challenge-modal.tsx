@@ -130,21 +130,6 @@ export function PasswordChallengeModal({
                             </Button>
                         </div>
 
-                        {process.env.NEXT_PUBLIC_DEMO_MODE === 'true' && (
-                            <div className="pt-2">
-                                <Button 
-                                    variant="secondary" 
-                                    type="button" 
-                                    className="w-full bg-primary/10 text-primary border-primary/20 hover:bg-primary/20"
-                                    onClick={() => {
-                                        onSuccess()
-                                        onClose()
-                                    }}
-                                >
-                                    Demo Bypass (No Password Required)
-                                </Button>
-                            </div>
-                        )}
                     </form>
                 </div>
 

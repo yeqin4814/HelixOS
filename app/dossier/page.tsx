@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useDossierTabs } from '@/hooks/use-dossier-tabs';
+import { EmptyState } from '@/components/atomic/empty-state';
 
 const ACTIVE_DOSSIERS = [
   {
@@ -135,55 +136,65 @@ export default function DossierDashboard() {
                </div>
            
            <div className="divide-y divide-border/20 dark:divide-white/[0.03]">
-              {ACTIVE_DOSSIERS.map((dossier) => (
-                <Link 
-                  key={dossier.id} 
-                  href={`/dossier/${dossier.tier}`}
-                  className="px-8 py-5 flex items-center justify-between group hover:bg-muted/40 dark:hover:bg-white/[0.03] transition-all duration-300"
-                >
-                   <div className="flex items-center gap-8">
-                      <div className="relative">
-                        <div className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)] animate-pulse" />
-                        <div className="absolute inset-0 rounded-full bg-blue-500 animate-ping opacity-20" />
-                      </div>
-                      <div className="space-y-1">
-                         <h4 className="font-h2 text-lg text-foreground/90 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{dossier.title}</h4>
-                         <div className="flex items-center gap-4 text-[9px] text-muted-foreground font-mono uppercase tracking-[0.15em]">
-                            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3 h-3" /> {dossier.status}</span>
-                            <span className="text-border/50">|</span>
-                            <span className="text-blue-600 dark:text-blue-400 font-bold">{dossier.signals} ACTIVE SIGNALS</span>
-                            <span className="text-border/50">|</span>
-                            <span className="opacity-60">{dossier.id}</span>
-                         </div>
-                      </div>
-                   </div>
+              {ACTIVE_DOSSIERS.length > 0 ? (
+                ACTIVE_DOSSIERS.map((dossier) => (
+                  <Link 
+                    key={dossier.id} 
+                    href={`/dossier/${dossier.tier}`}
+                    className="px-8 py-5 flex items-center justify-between group hover:bg-muted/40 dark:hover:bg-white/[0.03] transition-all duration-300"
+                  >
+                    <div className="flex items-center gap-8">
+                        <div className="relative">
+                          <div className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)] animate-pulse" />
+                          <div className="absolute inset-0 rounded-full bg-blue-500 animate-ping opacity-20" />
+                        </div>
+                        <div className="space-y-1">
+                          <h4 className="font-h2 text-lg text-foreground/90 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{dossier.title}</h4>
+                          <div className="flex items-center gap-4 text-[9px] text-muted-foreground font-mono uppercase tracking-[0.15em]">
+                              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3 h-3" /> {dossier.status}</span>
+                              <span className="text-border/50">|</span>
+                              <span className="text-blue-600 dark:text-blue-400 font-bold">{dossier.signals} ACTIVE SIGNALS</span>
+                              <span className="text-border/50">|</span>
+                              <span className="opacity-60">{dossier.id}</span>
+                          </div>
+                        </div>
+                    </div>
 
-                   <div className="flex items-center gap-12">
-                      <div className="flex flex-col items-end gap-1.5">
-                         <div className="flex items-center gap-2 text-[9px] font-mono tracking-widest text-muted-foreground">
-                            <span className="opacity-50 uppercase">READY FOR SUBMISSION</span>
-                            <span className="text-foreground font-bold">{dossier.progress}%</span>
-                         </div>
-                         <div className="w-40 h-1 bg-muted dark:bg-white/5 rounded-full overflow-hidden border border-border/50 dark:border-white/[0.05]">
-                            <motion.div 
-                               initial={{ width: 0 }}
-                               animate={{ width: `${dossier.progress}%` }}
-                               transition={{ duration: 1.5, ease: "easeOut" }}
-                               className="h-full bg-gradient-to-r from-blue-600 to-blue-400" 
-                            />
-                         </div>
-                      </div>
-                      
-                      <div className="flex items-center gap-4 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                         <div className="flex flex-col items-end">
-                            <span className="text-[8px] font-mono opacity-40 uppercase tracking-tighter">Last Modified</span>
-                            <span className="text-[10px] font-mono">{dossier.lastUpdate}</span>
-                         </div>
-                         <ChevronRight className="w-4 h-4 opacity-20 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                      </div>
-                   </div>
-                </Link>
-              ))}
+                    <div className="flex items-center gap-12">
+                        <div className="flex flex-col items-end gap-1.5">
+                          <div className="flex items-center gap-2 text-[9px] font-mono tracking-widest text-muted-foreground">
+                              <span className="opacity-50 uppercase">READY FOR SUBMISSION</span>
+                              <span className="text-foreground font-bold">{dossier.progress}%</span>
+                          </div>
+                          <div className="w-40 h-1 bg-muted dark:bg-white/5 rounded-full overflow-hidden border border-border/50 dark:border-white/[0.05]">
+                              <motion.div 
+                                initial={{ width: 0 }}
+                                animate={{ width: `${dossier.progress}%` }}
+                                transition={{ duration: 1.5, ease: "easeOut" }}
+                                className="h-full bg-gradient-to-r from-blue-600 to-blue-400" 
+                              />
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-4 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                          <div className="flex flex-col items-end">
+                              <span className="text-[8px] font-mono opacity-40 uppercase tracking-tighter">Last Modified</span>
+                              <span className="text-[10px] font-mono">{dossier.lastUpdate}</span>
+                          </div>
+                          <ChevronRight className="w-4 h-4 opacity-20 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
+                        </div>
+                    </div>
+                  </Link>
+                ))
+              ) : (
+                <EmptyState
+                  icon={ScrollText}
+                  title="No Active Dossiers"
+                  description="Your workspace is clear. Start a new scientific dossier to begin the evidence lifecycle."
+                  actionLabel="[ CREATE FIRST DOSSIER ]"
+                  onAction={() => {}}
+                />
+              )}
            </div>
 
            <div className="px-8 py-5 bg-muted/10 dark:bg-white/[0.01] text-center border-t border-border/30 dark:border-white/[0.03]">

@@ -321,14 +321,12 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     </div>
                                     <div className="flex gap-3">
                                         <Button 
-                                            onClick={studyGrade === 'regulatory' && feasibilityStatus === 'pending' ? onRunFeasibility : onTranslate}
-                                            disabled={feasibilityStatus === 'pending'}
+                                            onClick={studyGrade === 'regulatory' && (feasibilityStatus as any) === 'pending' ? onRunFeasibility : onTranslate}
+                                            isLoading={(feasibilityStatus as any) === 'pending'}
                                             className="h-12 px-6 rounded-xl bg-primary text-primary-foreground font-black uppercase tracking-widest text-[10px] hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
                                         >
-                                            {feasibilityStatus === 'pending' ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                                            {feasibilityStatus === 'pending' 
-                                                ? 'Checking Feasibility...' 
-                                                : ((studyGrade === 'regulatory' && (feasibilityStatus as string) === 'pending') ? 'Execute Feasibility' : 'Emulate Trial')}
+                                            <Sparkles className="h-4 w-4" />
+                                            {(studyGrade === 'regulatory' && (feasibilityStatus as any) === 'pending') ? 'Checking Feasibility...' : 'Emulate Trial'}
                                         </Button>
                                         <Button 
                                             onClick={() => setShowCertificate(true)}

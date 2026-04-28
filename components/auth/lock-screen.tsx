@@ -97,22 +97,6 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                             <p className="text-primary/40">Restricted Access - Level 5 Required</p>
                         </div>
                         
-                        {(process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') && (
-                            <div className="pt-4 border-t border-border/20">
-                                <button 
-                                    type="button"
-                                    onClick={onUnlock}
-                                    className={cn(
-                                        "text-[10px] font-black uppercase tracking-widest transition-all px-6 py-2.5 rounded-full",
-                                        process.env.NEXT_PUBLIC_DEMO_MODE === 'true' 
-                                            ? "bg-primary text-white shadow-lg shadow-primary/20 hover:scale-105 active:scale-95" 
-                                            : "text-primary/30 hover:text-primary hover:bg-primary/5"
-                                    )}
-                                >
-                                    {process.env.NEXT_PUBLIC_DEMO_MODE === 'true' ? "Quick Unlock (Demo Mode)" : "Development Bypass"}
-                                </button>
-                            </div>
-                        )}
                     </div>
                 </div>
             </div>

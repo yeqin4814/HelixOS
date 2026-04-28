@@ -154,10 +154,9 @@ export function ReportingHub({
                         <div className="h-6 w-px bg-slate-200 dark:bg-white/10 mx-1" />
                         <Button
                             onClick={handleExport}
-                            disabled={isExporting}
+                            isLoading={isExporting}
                             className="bg-primary hover:bg-primary/90 text-white font-black text-[10px] px-6 h-10 rounded-xl uppercase tracking-widest gap-2 shadow-xl shadow-primary/20 transition-all active:scale-95 border border-white/10"
                         >
-                            {isExporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
                             Compile
                         </Button>
                     </div>

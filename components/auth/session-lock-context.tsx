@@ -12,12 +12,13 @@ interface SessionLockContextType {
 const SessionLockContext = createContext<SessionLockContextType | undefined>(undefined)
 
 export function SessionLockProvider({ children }: { children: ReactNode }) {
-    const [isLocked, setIsLocked] = useState(true)
+    const [isLocked, setIsLocked] = useState(process.env.NEXT_PUBLIC_DEMO_MODE !== "true")
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
         setMounted(true)
         const isUnlocked = 
+            process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
             sessionStorage.getItem("helix_session_unlocked") === "true" ||
             localStorage.getItem("helix_session_unlocked") === "true"
         if (isUnlocked) {
