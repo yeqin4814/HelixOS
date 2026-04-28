@@ -27,6 +27,18 @@ Key routing rules:
 - Architecture review → invoke plan-eng-review
 - Save progress, checkpoint, resume → invoke checkpoint
 
+## Pinchtab Protocol
+- ALWAYS use `pinchtab` for all browser testing and visual verification.
+- Ensure the dev server is running before invoking pinchtab.
+- Usage: `npx -y pinchtab@0.10.0 <command>`
+- Standard commands:
+  - `nav <url>`: Navigate to a URL
+  - `ss -o <path>`: Take a screenshot
+  - `text`: Extract text from page
+  - `click <selector/text/coord>`: Click an element
+  - `wait <condition>`: Wait for state
+  - `snap -i -c`: Capture interactive element positions
+
 ## Build & Test Commands
 - Install dependencies: `npm install --legacy-peer-deps`
 - Development server: `npm run dev`
