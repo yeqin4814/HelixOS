@@ -1,17 +1,18 @@
 import { IDatabase } from "./types";
 import { v4 as uuidv4 } from "uuid";
+import { FOUNDATIONAL_CONTEXT_NODES, FOUNDATIONAL_GLOSSARY } from "./seed-data";
 
 
 let isInitialized = false;
 const tableCache = new Set<string>();
 
 /**
- * Ensures all Research Notebook tables exist and are up to date.
+ * Ensures all HelixOS tables exist and are up to date.
  * Optimized for production: 
  * 1. Uses a process-level flag to avoid redundant checks on warm starts.
  * 2. Batches DDL statements to minimize RTT (Round Trip Time) with remote DBs.
  */
-export async function ensureResearchSchema(db: IDatabase) {
+export async function ensureFullSchema(db: IDatabase) {
     if (isInitialized) return;
 
     try {
@@ -29,7 +30,7 @@ export async function ensureResearchSchema(db: IDatabase) {
             return;
         }
 
-        console.log("[DB] Initializing research schema...");
+        console.log("[DB] Initializing full HelixOS schema...");
         const start = Date.now();
 
         // Check if we are already initialized in the DB itself
@@ -42,6 +43,7 @@ export async function ensureResearchSchema(db: IDatabase) {
 
         // 1. Batch create all tables to save network round trips
         const tables = [
+            // --- RESEARCH NOTEBOOK TABLES ---
             `CREATE TABLE IF NOT EXISTS research_notebooks (
                 id TEXT PRIMARY KEY,
                 name TEXT NOT NULL,
@@ -110,14 +112,10 @@ export async function ensureResearchSchema(db: IDatabase) {
                 file_name TEXT NOT NULL,
                 mime_type TEXT NOT NULL,
                 source_type TEXT NOT NULL,
-                page_count INTEGER,
                 char_count INTEGER,
                 extraction_method TEXT,
-                extraction_quality TEXT DEFAULT 'standard',
                 raw_text_hash TEXT,
                 metadata TEXT,
-                sync_version INTEGER DEFAULT 1,
-                deleted_at TEXT,
                 created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 updated_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
@@ -127,32 +125,18 @@ export async function ensureResearchSchema(db: IDatabase) {
                 source_id TEXT NOT NULL,
                 notebook_id TEXT NOT NULL,
                 segment_index INTEGER NOT NULL,
-                segment_type TEXT NOT NULL,
                 content TEXT NOT NULL,
-                page_number INTEGER,
-                char_offset INTEGER,
                 metadata TEXT,
                 discovery_source TEXT,
                 discovery_id TEXT,
                 discovery_checksum TEXT,
-                sync_version INTEGER DEFAULT 1,
                 created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 updated_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 FOREIGN KEY (source_id) REFERENCES research_ingestion_sources(id) ON DELETE CASCADE,
                 FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
             )`,
-            `CREATE TABLE IF NOT EXISTS saved_searches (
-                id TEXT PRIMARY KEY,
-                user_id TEXT,
-                name TEXT,
-                description TEXT,
-                source TEXT,
-                query TEXT,
-                filters TEXT,
-                result_count INTEGER,
-                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-            )`,
+
+            // --- AUTH TABLES ---
             `CREATE TABLE IF NOT EXISTS user (
                 id TEXT PRIMARY KEY,
                 name TEXT NOT NULL,
@@ -199,6 +183,143 @@ export async function ensureResearchSchema(db: IDatabase) {
                 createdAt DATETIME,
                 updatedAt DATETIME
             )`,
+
+            // --- EASL (ENTERPRISE AGENTIC SEMANTIC LAYER) TABLES ---
+            `CREATE TABLE IF NOT EXISTS context_nodes (
+                id TEXT PRIMARY KEY,
+                type TEXT NOT NULL,
+                name TEXT NOT NULL,
+                description TEXT,
+                status TEXT NOT NULL,
+                metadata TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS workspace_guides (
+                id TEXT PRIMARY KEY,
+                topic TEXT NOT NULL,
+                content TEXT NOT NULL,
+                author TEXT,
+                last_updated DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS semantic_models (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                definition TEXT NOT NULL,
+                ontology_standard TEXT,
+                ontology_path TEXT,
+                hdo_curie TEXT,
+                status TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS memory_fragments (
+                id TEXT PRIMARY KEY,
+                tier TEXT NOT NULL,
+                session_id TEXT,
+                agent_id TEXT NOT NULL,
+                content TEXT NOT NULL,
+                score REAL DEFAULT 1.0,
+                fact_check_status TEXT,
+                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS easl_audit_logs (
+                id TEXT PRIMARY KEY,
+                requestor_id TEXT NOT NULL,
+                action TEXT NOT NULL,
+                decisions TEXT,
+                timing INTEGER,
+                audit_trail_hash TEXT,
+                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS entity_definitions (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                api_name TEXT NOT NULL UNIQUE,
+                description TEXT,
+                source_table TEXT NOT NULL,
+                primary_key TEXT NOT NULL,
+                status TEXT,
+                owner TEXT,
+                domain TEXT,
+                quality_score REAL,
+                tags TEXT,
+                metadata TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS field_definitions (
+                id TEXT PRIMARY KEY,
+                entity_id TEXT NOT NULL REFERENCES entity_definitions(id),
+                name TEXT NOT NULL,
+                api_name TEXT NOT NULL,
+                data_type TEXT NOT NULL,
+                is_pii BOOLEAN DEFAULT 0,
+                nullable BOOLEAN DEFAULT 1,
+                default_value TEXT,
+                validation_rule TEXT,
+                glossary_term_id TEXT,
+                semantic_tag TEXT,
+                description TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(entity_id, api_name)
+            )`,
+            `CREATE TABLE IF NOT EXISTS entity_relationships (
+                id TEXT PRIMARY KEY,
+                source_entity_id TEXT NOT NULL REFERENCES entity_definitions(id),
+                target_entity_id TEXT NOT NULL REFERENCES entity_definitions(id),
+                type TEXT,
+                join_key TEXT NOT NULL,
+                description TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS metadata_versions (
+                id TEXT PRIMARY KEY,
+                target_id TEXT NOT NULL,
+                target_type TEXT NOT NULL,
+                change_type TEXT NOT NULL,
+                changed_by TEXT NOT NULL,
+                change_summary TEXT NOT NULL,
+                previous_value TEXT,
+                new_value TEXT,
+                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS business_glossary (
+                id TEXT PRIMARY KEY,
+                term TEXT NOT NULL,
+                abbreviation TEXT,
+                definition TEXT NOT NULL,
+                domain TEXT,
+                steward TEXT NOT NULL,
+                synonyms TEXT,
+                related_terms TEXT,
+                status TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS data_quality_rules (
+                id TEXT PRIMARY KEY,
+                entity_id TEXT NOT NULL REFERENCES entity_definitions(id),
+                field_id TEXT REFERENCES field_definitions(id),
+                dimension TEXT NOT NULL,
+                rule_name TEXT NOT NULL,
+                rule_expression TEXT NOT NULL,
+                threshold REAL NOT NULL DEFAULT 90.0,
+                current_score REAL,
+                last_evaluated DATETIME,
+                status TEXT DEFAULT 'ACTIVE',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+            `CREATE TABLE IF NOT EXISTS classification_tags (
+                id TEXT PRIMARY KEY,
+                category TEXT NOT NULL,
+                label TEXT NOT NULL,
+                color TEXT,
+                description TEXT,
+                parent_id TEXT REFERENCES classification_tags(id),
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )`,
+
+            // --- OPS & WORKFLOW TABLES ---
             `CREATE TABLE IF NOT EXISTS access_requests (
                 id TEXT PRIMARY KEY,
                 asset_id TEXT NOT NULL,
@@ -211,6 +332,119 @@ export async function ensureResearchSchema(db: IDatabase) {
                 issue_id TEXT,
                 risk_score INTEGER,
                 approved_duration TEXT
+            )`,
+            `CREATE TABLE IF NOT EXISTS workflow_studies (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                status TEXT NOT NULL,
+                phase TEXT,
+                owner TEXT,
+                population TEXT,
+                element TEXT,
+                stakeholder_mode TEXT,
+                template_id TEXT,
+                template_name TEXT,
+                study_objective TEXT,
+                research_question TEXT,
+                hypothesis TEXT,
+                detail_a TEXT,
+                detail_b TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )`,
+            `CREATE TABLE IF NOT EXISTS evidence_studies (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT,
+                origin TEXT NOT NULL,
+                linked_protocol_id TEXT,
+                status TEXT NOT NULL,
+                stage TEXT NOT NULL,
+                stage_status TEXT NOT NULL,
+                owner TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                artifacts TEXT NOT NULL,
+                gate_checks TEXT NOT NULL,
+                provenance TEXT NOT NULL,
+                pushback_eligible BOOLEAN DEFAULT 0,
+                last_imported_at TEXT,
+                last_pushed_at TEXT
+            )`,
+            `CREATE TABLE IF NOT EXISTS insight_results (
+                id TEXT PRIMARY KEY,
+                stencil_id TEXT NOT NULL,
+                title TEXT NOT NULL,
+                status TEXT NOT NULL,
+                headline TEXT,
+                summary TEXT,
+                metrics TEXT,
+                next_actions TEXT,
+                params TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )`,
+            `CREATE TABLE IF NOT EXISTS vendors (
+                fqn TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                legal_name TEXT,
+                procurement_contact TEXT,
+                global_sla TEXT,
+                billing_details TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )`,
+            `CREATE TABLE IF NOT EXISTS license_agreements (
+                id TEXT PRIMARY KEY,
+                vendor_fqn TEXT NOT NULL,
+                asset_fqn TEXT NOT NULL,
+                license_status TEXT NOT NULL,
+                license_type TEXT,
+                renewal_date TEXT,
+                cost_center TEXT,
+                contract_ref TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (vendor_fqn) REFERENCES vendors(fqn)
+            )`,
+            `CREATE TABLE IF NOT EXISTS protocols (
+                id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT,
+                population TEXT,
+                intervention TEXT,
+                comparison TEXT,
+                outcome TEXT,
+                status TEXT NOT NULL,
+                study_type TEXT,
+                methodology TEXT,
+                irb_review_level TEXT,
+                quality_score INTEGER DEFAULT 0,
+                refinement_count INTEGER DEFAULT 0,
+                last_saved TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )`,
+            `CREATE TABLE IF NOT EXISTS protocol_versions (
+                id TEXT PRIMARY KEY,
+                protocol_id TEXT NOT NULL,
+                author_id TEXT NOT NULL,
+                author_name TEXT NOT NULL,
+                author_type TEXT NOT NULL,
+                rationale TEXT,
+                content_snapshot TEXT NOT NULL,
+                timestamp TEXT NOT NULL,
+                FOREIGN KEY (protocol_id) REFERENCES protocols(id)
+            )`,
+            `CREATE TABLE IF NOT EXISTS protocol_artifacts (
+                id TEXT PRIMARY KEY,
+                protocol_id TEXT NOT NULL,
+                file_name TEXT NOT NULL,
+                file_path TEXT NOT NULL,
+                mime_type TEXT,
+                file_size INTEGER,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (protocol_id) REFERENCES protocols(id)
             )`
         ];
 
@@ -243,12 +477,43 @@ export async function ensureResearchSchema(db: IDatabase) {
         } catch (migrationError) {
             console.warn("[DB] Migration check failed (continuing anyway):", migrationError);
         }
-
         isInitialized = true;
         console.log(`[DB] Full initialization complete in ${Date.now() - start}ms`);
+
+        // 3. Foundational Seeding (if empty)
+        try {
+            const nodeCheck = await db.query("SELECT id FROM context_nodes LIMIT 1");
+            if (nodeCheck.length === 0) {
+                console.log("[DB] No foundational data detected. Seeding...");
+                
+                const seedQueries = [
+                    ...FOUNDATIONAL_CONTEXT_NODES.map(node => ({
+                        sql: "INSERT INTO context_nodes (id, type, name, description, status, metadata) VALUES (?, ?, ?, ?, ?, ?)",
+                        args: [node.id, node.type, node.name, node.description, node.status, node.metadata]
+                    })),
+                    ...FOUNDATIONAL_GLOSSARY.map(term => ({
+                        sql: "INSERT INTO business_glossary (id, term, abbreviation, definition, domain, steward, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        args: [term.id, term.term, term.abbreviation, term.definition, term.domain, term.steward, term.status]
+                    }))
+                ];
+                
+                await db.batch(seedQueries);
+                console.log(`[DB] Seeded ${seedQueries.length} foundational records.`);
+            }
+        } catch (seedError) {
+            console.warn("[DB] Foundational seeding failed (continuing anyway):", seedError);
+        }
+
     } catch (e) {
         console.error("[DB] Critical failure in schema initialization:", e);
         // Do NOT set isInitialized to true, so we retry on next request
         throw e;
     }
+}
+
+/**
+ * Alias for ensureFullSchema for backward compatibility.
+ */
+export async function ensureResearchSchema(db: IDatabase) {
+    return ensureFullSchema(db);
 }

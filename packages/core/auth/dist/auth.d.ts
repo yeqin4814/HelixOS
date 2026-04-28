@@ -1,5 +1,5 @@
 export declare const auth: import("better-auth").Auth<{
-    database: any;
+    database: import("@better-auth/core/db/adapter").AdapterFactory;
     baseURL: string | undefined;
     secret: string;
     emailAndPassword: {
@@ -60,9 +60,9 @@ export declare const auth: import("better-auth").Auth<{
         endpoints: {
             setRole: import("better-call").StrictEndpoint<"/admin/set-role", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
-                    role: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodArray<import("zod").ZodString>]>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
+                    role: import("better-auth").ZodUnion<readonly [import("better-auth").ZodString, import("better-auth").ZodArray<import("better-auth").ZodString>]>;
                 }, import("better-auth").$strip>;
                 requireHeaders: true;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
@@ -106,8 +106,8 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             getUser: import("better-call").StrictEndpoint<"/admin/get-user", {
                 method: "GET";
-                query: import("zod").ZodObject<{
-                    id: import("zod").ZodString;
+                query: import("better-auth").ZodObject<{
+                    id: import("better-auth").ZodString;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -142,12 +142,12 @@ export declare const auth: import("better-auth").Auth<{
             }, import("better-auth/plugins").UserWithRole>;
             createUser: import("better-call").StrictEndpoint<"/admin/create-user", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    email: import("zod").ZodString;
-                    password: import("zod").ZodOptional<import("zod").ZodString>;
-                    name: import("zod").ZodString;
-                    role: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodArray<import("zod").ZodString>]>>;
-                    data: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodAny>>;
+                body: import("better-auth").ZodObject<{
+                    email: import("better-auth").ZodString;
+                    password: import("better-auth").ZodOptional<import("better-auth").ZodString>;
+                    name: import("better-auth").ZodString;
+                    role: import("better-auth").ZodOptional<import("better-auth").ZodUnion<readonly [import("better-auth").ZodString, import("better-auth").ZodArray<import("better-auth").ZodString>]>>;
+                    data: import("better-auth").ZodOptional<import("better-auth").ZodRecord<import("better-auth").ZodString, import("better-auth").ZodAny>>;
                 }, import("better-auth").$strip>;
                 metadata: {
                     openapi: {
@@ -187,9 +187,9 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             adminUpdateUser: import("better-call").StrictEndpoint<"/admin/update-user", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
-                    data: import("zod").ZodRecord<import("zod").ZodAny, import("zod").ZodAny>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
+                    data: import("better-auth").ZodRecord<import("better-auth").ZodAny, import("better-auth").ZodAny>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -230,27 +230,27 @@ export declare const auth: import("better-auth").Auth<{
                         session: import("better-auth").Session;
                     };
                 }>)[];
-                query: import("zod").ZodObject<{
-                    searchValue: import("zod").ZodOptional<import("zod").ZodString>;
-                    searchField: import("zod").ZodOptional<import("zod").ZodEnum<{
+                query: import("better-auth").ZodObject<{
+                    searchValue: import("better-auth").ZodOptional<import("better-auth").ZodString>;
+                    searchField: import("better-auth").ZodOptional<import("better-auth").ZodEnum<{
                         name: "name";
                         email: "email";
                     }>>;
-                    searchOperator: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    searchOperator: import("better-auth").ZodOptional<import("better-auth").ZodEnum<{
                         contains: "contains";
                         starts_with: "starts_with";
                         ends_with: "ends_with";
                     }>>;
-                    limit: import("zod").ZodOptional<import("zod").ZodUnion<[import("zod").ZodString, import("zod").ZodNumber]>>;
-                    offset: import("zod").ZodOptional<import("zod").ZodUnion<[import("zod").ZodString, import("zod").ZodNumber]>>;
-                    sortBy: import("zod").ZodOptional<import("zod").ZodString>;
-                    sortDirection: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    limit: import("better-auth").ZodOptional<import("better-auth").ZodUnion<[import("better-auth").ZodString, import("better-auth").ZodNumber]>>;
+                    offset: import("better-auth").ZodOptional<import("better-auth").ZodUnion<[import("better-auth").ZodString, import("better-auth").ZodNumber]>>;
+                    sortBy: import("better-auth").ZodOptional<import("better-auth").ZodString>;
+                    sortDirection: import("better-auth").ZodOptional<import("better-auth").ZodEnum<{
                         asc: "asc";
                         desc: "desc";
                     }>>;
-                    filterField: import("zod").ZodOptional<import("zod").ZodString>;
-                    filterValue: import("zod").ZodOptional<import("zod").ZodUnion<[import("zod").ZodUnion<[import("zod").ZodString, import("zod").ZodNumber]>, import("zod").ZodBoolean]>>;
-                    filterOperator: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    filterField: import("better-auth").ZodOptional<import("better-auth").ZodString>;
+                    filterValue: import("better-auth").ZodOptional<import("better-auth").ZodUnion<[import("better-auth").ZodUnion<[import("better-auth").ZodString, import("better-auth").ZodNumber]>, import("better-auth").ZodBoolean]>>;
+                    filterOperator: import("better-auth").ZodOptional<import("better-auth").ZodEnum<{
                         eq: "eq";
                         ne: "ne";
                         lt: "lt";
@@ -314,8 +314,8 @@ export declare const auth: import("better-auth").Auth<{
                         session: import("better-auth").Session;
                     };
                 }>)[];
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
                 }, import("better-auth").$strip>;
                 metadata: {
                     openapi: {
@@ -349,8 +349,8 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             unbanUser: import("better-call").StrictEndpoint<"/admin/unban-user", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -387,10 +387,10 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             banUser: import("better-call").StrictEndpoint<"/admin/ban-user", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
-                    banReason: import("zod").ZodOptional<import("zod").ZodString>;
-                    banExpiresIn: import("zod").ZodOptional<import("zod").ZodNumber>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
+                    banReason: import("better-auth").ZodOptional<import("better-auth").ZodString>;
+                    banExpiresIn: import("better-auth").ZodOptional<import("better-auth").ZodNumber>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -427,8 +427,8 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             impersonateUser: import("better-call").StrictEndpoint<"/admin/impersonate-user", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -502,8 +502,8 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             revokeUserSession: import("better-call").StrictEndpoint<"/admin/revoke-user-session", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    sessionToken: import("zod").ZodString;
+                body: import("better-auth").ZodObject<{
+                    sessionToken: import("better-auth").ZodString;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -540,8 +540,8 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             revokeUserSessions: import("better-call").StrictEndpoint<"/admin/revoke-user-sessions", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -578,8 +578,8 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             removeUser: import("better-call").StrictEndpoint<"/admin/remove-user", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    userId: import("zod").ZodCoercedString<unknown>;
+                body: import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodCoercedString<unknown>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -616,9 +616,9 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             setUserPassword: import("better-call").StrictEndpoint<"/admin/set-user-password", {
                 method: "POST";
-                body: import("zod").ZodObject<{
-                    newPassword: import("zod").ZodString;
-                    userId: import("zod").ZodCoercedString<unknown>;
+                body: import("better-auth").ZodObject<{
+                    newPassword: import("better-auth").ZodString;
+                    userId: import("better-auth").ZodCoercedString<unknown>;
                 }, import("better-auth").$strip>;
                 use: ((inputContext: import("better-call").MiddlewareInputContext<import("better-call").MiddlewareOptions>) => Promise<{
                     session: {
@@ -655,15 +655,15 @@ export declare const auth: import("better-auth").Auth<{
             }>;
             userHasPermission: import("better-call").StrictEndpoint<"/admin/has-permission", {
                 method: "POST";
-                body: import("zod").ZodIntersection<import("zod").ZodObject<{
-                    userId: import("zod").ZodOptional<import("zod").ZodCoercedString<unknown>>;
-                    role: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("better-auth").$strip>, import("zod").ZodUnion<readonly [import("zod").ZodObject<{
-                    permission: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodArray<import("zod").ZodString>>;
-                    permissions: import("zod").ZodUndefined;
-                }, import("better-auth").$strip>, import("zod").ZodObject<{
-                    permission: import("zod").ZodUndefined;
-                    permissions: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodArray<import("zod").ZodString>>;
+                body: import("better-auth").ZodIntersection<import("better-auth").ZodObject<{
+                    userId: import("better-auth").ZodOptional<import("better-auth").ZodCoercedString<unknown>>;
+                    role: import("better-auth").ZodOptional<import("better-auth").ZodString>;
+                }, import("better-auth").$strip>, import("better-auth").ZodUnion<readonly [import("better-auth").ZodObject<{
+                    permission: import("better-auth").ZodRecord<import("better-auth").ZodString, import("better-auth").ZodArray<import("better-auth").ZodString>>;
+                    permissions: import("better-auth").ZodUndefined;
+                }, import("better-auth").$strip>, import("better-auth").ZodObject<{
+                    permission: import("better-auth").ZodUndefined;
+                    permissions: import("better-auth").ZodRecord<import("better-auth").ZodString, import("better-auth").ZodArray<import("better-auth").ZodString>>;
                 }, import("better-auth").$strip>]>>;
                 metadata: {
                     openapi: {
@@ -714,14 +714,14 @@ export declare const auth: import("better-auth").Auth<{
                     $Infer: {
                         body: ({
                             permission: {
-                                readonly user?: ("create" | "list" | "set-role" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
-                                readonly session?: ("list" | "delete" | "revoke")[] | undefined;
+                                readonly user?: ("create" | "update" | "delete" | "set-role" | "list" | "ban" | "impersonate" | "set-password" | "get")[] | undefined;
+                                readonly session?: ("delete" | "list" | "revoke")[] | undefined;
                             };
                             permissions?: never | undefined;
                         } | {
                             permissions: {
-                                readonly user?: ("create" | "list" | "set-role" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
-                                readonly session?: ("list" | "delete" | "revoke")[] | undefined;
+                                readonly user?: ("create" | "update" | "delete" | "set-role" | "list" | "ban" | "impersonate" | "set-password" | "get")[] | undefined;
+                                readonly session?: ("delete" | "list" | "revoke")[] | undefined;
                             };
                             permission?: never | undefined;
                         }) & {

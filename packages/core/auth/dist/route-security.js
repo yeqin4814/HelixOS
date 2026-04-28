@@ -6,14 +6,16 @@ export async function getSessionUser(request, service = defaultAuthService) {
     return service.getSession(request.headers);
 }
 export async function requireAuthenticated(request) {
+    // 1. Check for demo bypass FIRST to avoid potential crashes in getSessionUser 
+    // if auth secrets are missing in production demo environments.
+    if (DEV_BYPASS || process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+        return {
+            user: { id: "demo-user", email: "demo@helix.os", role: "admin" },
+        };
+    }
     const user = await getSessionUser(request);
     if (user)
         return { user };
-    if (DEV_BYPASS) {
-        return {
-            user: { id: "dev-user", email: "dev@local", role: "admin" },
-        };
-    }
     return {
         response: NextResponse.json({ error: "Authentication required" }, { status: 401 }),
     };

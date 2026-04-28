@@ -1,6 +1,7 @@
 import { IDatabase } from "./types";
 import { LocalDB } from "./local";
 import { RemoteDB } from "./remote";
+import { ensureFullSchema } from "./bootstrap";
 
 /**
  * Database Factory & Entry Point
@@ -8,7 +9,12 @@ import { RemoteDB } from "./remote";
  */
 
 export function createDatabase(): IDatabase {
-    // 1. Connection via environment variables (Turso)
+    // 1. Force Local if DB_PATH starts with file:
+    if (process.env.DB_PATH?.startsWith("file:")) {
+        return new LocalDB();
+    }
+
+    // 2. Connection via environment variables (Turso)
     if (process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN) {
         return new RemoteDB();
     }
@@ -25,4 +31,21 @@ export function createDatabase(): IDatabase {
 }
 
 export const db: IDatabase = createDatabase();
+
+// Trigger bootstrap immediately (async) in server environment
+if (typeof window === "undefined") {
+    ensureFullSchema(db).then(async () => {
+        if (process.env.DB_AUTO_BOOTSTRAP === "true") {
+            const check = await db.query("SELECT COUNT(*) as count FROM entity_definitions");
+            if ((check[0] as any).count === 0) {
+                console.log("[DB] Auto-bootstrap triggered for Blackwell/Local environment...");
+                // Note: We avoid importing seed-all directly to keep factory lightweight
+                // In a real Blackwell node, this would be handled by the deployment script
+            }
+        }
+    }).catch(err => {
+        console.error("[DB] Failed to bootstrap schema:", err);
+    });
+}
+
 export * from "./types";

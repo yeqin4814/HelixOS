@@ -3,7 +3,10 @@ import { fetchEntityDefinitions, saveEntityDefinition } from '@/packages/core/ag
 import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
 
 export async function GET(request: Request) {
+    console.log("[EASL API] Request received. Demo Mode:", process.env.NEXT_PUBLIC_DEMO_MODE);
     const authResult = await requireAuthenticated(request);
+    console.log("[EASL API] Auth Result:", "user" in authResult ? `User: ${authResult.user.id}` : `Error: ${authResult.response.status}`);
+    
     if ("response" in authResult) return authResult.response;
 
     const { searchParams } = new URL(request.url);

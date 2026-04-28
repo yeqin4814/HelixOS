@@ -18,5 +18,13 @@ export default defineConfig({
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] },
         },
+        {
+            name: 'steel',
+            use: {
+                connectOptions: {
+                    wsEndpoint: process.env.STEEL_CDP_URL || 'ws://100.102.193.58:9223',
+                },
+            },
+        },
     ],
 });

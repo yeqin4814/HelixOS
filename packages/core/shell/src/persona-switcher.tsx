@@ -31,8 +31,9 @@ export function PersonaSwitcher({ className }: { className?: string }) {
         if (currentRole === newRole) return
 
         const sensitiveRoles = ["admin", "operations_lead", "cdo", "scientist", "medtech_user"]
+        const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
         
-        if (sensitiveRoles.includes(newRole)) {
+        if (sensitiveRoles.includes(newRole) && !isDemoMode) {
             setTargetRole(newRole)
             setIsChallengeOpen(true)
         } else {

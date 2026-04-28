@@ -7,7 +7,7 @@ __tests__
 *.test.ts
 *.test.tsx
 tests
-.env*
+# .env*
 .dockerignore
 Dockerfile
 docker-compose*.yml
@@ -17,3 +17,7 @@ README.md
 .github
 coverage
 .turbo
+scratch
+artifacts
+.venv
+__pycache__

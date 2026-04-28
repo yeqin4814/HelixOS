@@ -83,7 +83,7 @@ function DiscoveryCard({ discovery, onEndorse, onDismiss }: {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ scale: 1.01 }}
-      className="group relative bg-secondary/40 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden p-6 transition-all duration-300 hover:border-cta/50 hover:shadow-[0_0_30px_rgba(34,197,94,0.05)]"
+      className="glass group relative rounded-2xl overflow-hidden p-6 transition-all duration-300 hover:border-cta/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(34,197,94,0.05)] shadow-sm dark:shadow-none"
     >
       {/* Status Bar */}
       <div className="flex items-center justify-between mb-4">
@@ -91,24 +91,24 @@ function DiscoveryCard({ discovery, onEndorse, onDismiss }: {
           <span className={cn(
             "px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest",
             discovery.certainty === 'High' ? "bg-cta/10 text-cta" : 
-            discovery.certainty === 'Critical' ? "bg-error/10 text-error animate-pulse" : 
-            "bg-blue-500/10 text-blue-400"
+            discovery.certainty === 'Critical' ? "bg-red-500/10 text-red-600 dark:text-red-400 animate-pulse" : 
+            "bg-blue-500/10 text-blue-600 dark:text-blue-400"
           )}>
             {discovery.certainty} Certainty
           </span>
-          <span className="text-text-muted text-[11px] font-mono">{discovery.source} • {discovery.date}</span>
+          <span className="text-muted-foreground text-[11px] font-mono font-bold">{discovery.source} • {discovery.date}</span>
         </div>
         <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
           <button 
             onClick={onDismiss}
-            className="p-2 hover:bg-error/10 rounded-full text-text-muted hover:text-error transition-colors"
+            className="p-2 hover:bg-error/10 rounded-full text-muted-foreground hover:text-error transition-colors"
             title="Dismiss"
           >
             <X className="w-4 h-4" />
           </button>
           <button 
             onClick={onEndorse}
-            className="p-2 hover:bg-cta/10 rounded-full text-text-muted hover:text-cta transition-colors"
+            className="p-2 hover:bg-cta/10 rounded-full text-muted-foreground hover:text-cta transition-colors"
             title="Endorse to Synthesis"
           >
             <Check className="w-4 h-4" />
@@ -117,41 +117,41 @@ function DiscoveryCard({ discovery, onEndorse, onDismiss }: {
       </div>
 
       {/* Content */}
-      <h3 className="font-h2 text-xl mb-3 group-hover:text-cta transition-colors line-clamp-1">
+      <h3 className="font-h2 text-xl mb-3 group-hover:text-primary transition-colors line-clamp-1">
         {discovery.title}
       </h3>
 
       {/* PICO Grid */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="space-y-1">
-          <label className="text-[10px] font-mono text-text-muted uppercase tracking-wider flex items-center gap-1">
+          <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider flex items-center gap-1 font-black">
             <Beaker className="w-3 h-3" /> Population
           </label>
-          <p className="text-sm font-body-md line-clamp-2">{discovery.pico.population}</p>
+          <p className="text-sm font-body-md line-clamp-2 text-foreground/90">{discovery.pico.population}</p>
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-mono text-text-muted uppercase tracking-wider flex items-center gap-1">
+          <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider flex items-center gap-1 font-black">
             <ShieldCheck className="w-3 h-3" /> Intervention
           </label>
-          <p className="text-sm font-body-md line-clamp-2">{discovery.pico.intervention}</p>
+          <p className="text-sm font-body-md line-clamp-2 text-foreground/90">{discovery.pico.intervention}</p>
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-mono text-text-muted uppercase tracking-wider flex items-center gap-1">
+          <label className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider flex items-center gap-1 font-black">
             <BarChart3 className="w-3 h-3" /> Outcome
           </label>
-          <p className="text-sm font-body-md text-cta font-medium line-clamp-2">{discovery.pico.outcome}</p>
+          <p className="text-sm font-body-md text-cta font-bold line-clamp-2">{discovery.pico.outcome}</p>
         </div>
         <div className="space-y-1 text-right">
-           <button className="text-[10px] font-mono text-text-muted hover:text-white uppercase tracking-wider inline-flex items-center gap-1">
+           <button className="text-[10px] font-mono text-muted-foreground hover:text-foreground uppercase tracking-wider inline-flex items-center gap-1 transition-colors font-black">
              Full Abstract <ExternalLink className="w-2 h-2" />
            </button>
         </div>
       </div>
 
       {/* Tags */}
-      <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+      <div className="flex flex-wrap gap-2 pt-4 border-t border-border/50">
         {discovery.tags.map(tag => (
-          <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-text-muted font-mono">
+          <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-muted/50 text-muted-foreground font-mono font-black border border-border">
             #{tag}
           </span>
         ))}
@@ -205,12 +205,12 @@ export default function SurveillancePage() {
         <div className="flex-1 space-y-6">
           <div className="flex items-center justify-between px-4 mb-6">
              <div className="flex items-center gap-3">
-                <Activity className="w-4 h-4 text-blue-400" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-text-muted">Live Intelligence Stream</span>
+                <Activity className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <span className="text-[10px] font-mono font-black uppercase tracking-[0.3em] text-muted-foreground">Live Intelligence Stream</span>
              </div>
-             <div className="flex items-center gap-4 text-[10px] font-mono text-text-muted">
+             <div className="flex items-center gap-4 text-[10px] font-mono text-muted-foreground font-black">
                 <span className="flex items-center gap-1.5"><Circle className="w-2 h-2 fill-emerald-500 text-emerald-500" /> FEED SYNCHRONIZED</span>
-                <span className="opacity-20">|</span>
+                <span className="opacity-40">|</span>
                 <span>SORT BY RELEVANCE</span>
              </div>
           </div>
@@ -230,14 +230,14 @@ export default function SurveillancePage() {
                 <motion.div 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-32 text-center space-y-6 bg-white/[0.02] rounded-[3rem] border border-dashed border-white/10"
+                  className="py-32 text-center space-y-6 bg-muted/10 rounded-[3rem] border border-dashed border-border"
                 >
-                  <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto">
-                    <FileText className="w-8 h-8 text-slate-700" />
+                  <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto">
+                    <FileText className="w-8 h-8 text-muted-foreground" />
                   </div>
                   <div className="space-y-2">
-                    <p className="text-white/60 font-mono text-sm uppercase tracking-widest">Triage Queue Empty</p>
-                    <p className="text-text-muted font-mono text-[10px] italic">Scout agent is actively monitoring global literature and regulatory feeds...</p>
+                    <p className="text-foreground/80 font-mono text-sm uppercase tracking-widest">Triage Queue Empty</p>
+                    <p className="text-muted-foreground font-mono text-[10px] italic">Scout agent is actively monitoring global literature and regulatory feeds...</p>
                   </div>
                 </motion.div>
               )}

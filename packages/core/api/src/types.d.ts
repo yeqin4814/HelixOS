@@ -10,12 +10,5 @@ export interface IAuthService {
     getSession(headers: Headers): Promise<SessionUser | null>;
     isAuthenticated(request: Request): Promise<boolean>;
 }
-export declare const AppRoleSchema: z.ZodEnum<{
-    admin: "admin";
-    business_user: "business_user";
-    operations_lead: "operations_lead";
-    cdo: "cdo";
-    scientist: "scientist";
-    medtech_user: "medtech_user";
-}>;
+export declare const AppRoleSchema: z.ZodEnum<["admin", "operations_lead", "business_user", "cdo", "scientist", "medtech_user"]>;
 //# sourceMappingURL=types.d.ts.map

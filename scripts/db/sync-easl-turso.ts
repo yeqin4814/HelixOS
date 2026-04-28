@@ -5,7 +5,12 @@ import Database from "better-sqlite3";
 async function sync() {
     console.log("[SYNC] Starting Dynamic Database Sync to Turso...");
 
-    const localDbPath = path.join(process.cwd(), "helix.db");
+    const localDbRawPath = process.env.DB_PATH || "file:helix.db";
+    const localDbPath = localDbRawPath.startsWith("file:") 
+        ? path.join(process.cwd(), localDbRawPath.replace("file:", ""))
+        : path.join(process.cwd(), localDbRawPath);
+    
+    console.log(`[SYNC] Connecting to local source: ${localDbPath}`);
     const localDb = new Database(localDbPath);
 
     // 1. Get all tables from local database

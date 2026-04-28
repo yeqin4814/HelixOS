@@ -17,17 +17,17 @@ export function DossierNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full border border-white/[0.08] bg-black/40 backdrop-blur-xl shadow-2xl transition-all duration-300">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full border border-border/60 bg-background/80 backdrop-blur-xl shadow-lg transition-all duration-300">
       <div className="flex items-center gap-1">
         <Link 
           href="/dossier"
-          className="p-2 hover:bg-white/5 rounded-full transition-colors group"
+          className="p-2 hover:bg-muted dark:hover:bg-white/10 rounded-full transition-colors group"
           title="Dossier Home"
         >
-          <Home className="w-5 h-5 text-slate-400 group-hover:text-white" />
+          <Home className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
         </Link>
         
-        <div className="w-px h-4 bg-white/10 mx-1" />
+        <div className="w-px h-4 bg-border mx-1" />
 
         {navItems.map((item) => {
           const isActive = pathname === item.href;
@@ -38,10 +38,10 @@ export function DossierNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
+                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-all duration-300",
                 isActive 
-                  ? "bg-white/10 text-white shadow-[0_0_15px_rgba(255,255,255,0.05)]" 
-                  : "text-slate-400 hover:text-white hover:bg-white/5"
+                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-[1.02]" 
+                  : "text-muted-foreground hover:text-primary hover:bg-primary/5 dark:hover:bg-white/5"
               )}
             >
               <Icon className="w-4 h-4" />

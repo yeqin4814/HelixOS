@@ -33,11 +33,11 @@ export function PageHeader({
     tabs
 }: PageHeaderProps) {
     const badgeColors = {
-        default: "bg-muted text-muted-foreground border-border",
-        indigo: "bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800",
-        emerald: "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800",
-        violet: "bg-violet-100 text-violet-700 border-violet-200 dark:bg-violet-900/30 dark:text-violet-300 dark:border-violet-800",
-        amber: "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800",
+        default: "bg-muted text-muted-foreground border-border font-black",
+        indigo: "bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800 font-black",
+        emerald: "bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800 font-black",
+        violet: "bg-violet-100 text-violet-800 border-violet-200 dark:bg-violet-900/30 dark:text-violet-300 dark:border-violet-800 font-black",
+        amber: "bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800 font-black",
     }
 
     return (
@@ -64,14 +64,14 @@ export function PageHeader({
                         )}>
                             {title}
                             {secondaryTitle && (
-                                <span className="text-muted-foreground/40 font-medium ml-1.5">
+                                <span className="text-muted-foreground font-black ml-1.5 opacity-90">
                                     {secondaryTitle}
                                 </span>
                             )}
                         </h1>
                         {description && (
                             <p className={cn(
-                                "text-muted-foreground leading-relaxed border-l-2 border-primary/20 pl-4 py-1",
+                                "text-muted-foreground leading-relaxed border-l-2 border-primary pl-4 py-1 font-bold",
                                 size === 'compact' ? "text-xs max-w-xl" : "text-sm max-w-2xl"
                             )}>
                                 {description}
@@ -93,7 +93,7 @@ export function PageHeader({
                             key={tab.href}
                             href={tab.href}
                             className={cn(
-                                "px-4 py-3 text-[10px] font-mono font-bold uppercase tracking-[0.2em] transition-all relative",
+                                "px-4 py-3 text-[10px] font-mono font-black uppercase tracking-[0.2em] transition-all relative",
                                 tab.isActive 
                                     ? "text-primary" 
                                     : "text-muted-foreground hover:text-foreground"

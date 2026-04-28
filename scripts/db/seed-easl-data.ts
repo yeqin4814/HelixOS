@@ -18,7 +18,7 @@ import {
     saveDataQualityRule,
     saveClassificationTag,
     saveMetadataVersion
-} from "../lib/agents/semantic/data";
+} from "../../packages/core/agents/src/semantic/data";
 
 async function seedEASL() {
     console.log("[EASL] Seeding foundational semantic substrate...");
@@ -361,4 +361,11 @@ async function seedEASL() {
     console.log("[EASL] Summary: 3 context nodes, 2 semantic models, 6 entities, 30 fields, 5 relationships, 10 glossary terms, 11 quality rules, 11 tags, 8 version entries.");
 }
 
-seedEASL().catch(console.error);
+seedEASL()
+    .then(() => {
+        process.exit(0);
+    })
+    .catch(err => {
+        console.error(err);
+        process.exit(1);
+    });

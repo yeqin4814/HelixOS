@@ -13,7 +13,7 @@ import {
     saveFieldDefinition,
     commitMemoryFragment,
     saveClassificationTag
-} from "../lib/agents/semantic/data";
+} from "../../packages/core/agents/src/semantic/data";
 
 async function seedJarvisFoundations() {
     console.log("[JARVIS] Initializing Future Vision Context...");
@@ -199,7 +199,39 @@ async function seedJarvisFoundations() {
         await saveEntityDefinition(entity);
     }
 
+    // ================================================================
+    // 6. FIELD DEFINITIONS (Fixing the 0-field issue)
+    // ================================================================
+
+    const marketShareFields = [
+        { id: 'f-ms-molecule', entityId: 'ent-market-share', name: 'Molecule ID', apiName: 'molecule_id', dataType: 'STRING' as const, isPii: false, nullable: false, description: 'Internal identifier for the drug molecule.' },
+        { id: 'f-ms-region', entityId: 'ent-market-share', name: 'Region', apiName: 'region', dataType: 'STRING' as const, isPii: false, description: 'Geographic region (US, EU, APAC).' },
+        { id: 'f-ms-share', entityId: 'ent-market-share', name: 'Share %', apiName: 'share_percentage', dataType: 'NUMBER' as const, isPii: false, description: 'Market share percentage as of last audit.' },
+        { id: 'f-ms-period', entityId: 'ent-market-share', name: 'Reporting Period', apiName: 'period', dataType: 'STRING' as const, isPii: false, description: 'Fiscal quarter and year.' },
+        { id: 'f-ms-competitor', entityId: 'ent-market-share', name: 'Primary Competitor', apiName: 'competitor_id', dataType: 'STRING' as const, isPii: false, description: 'Top competitor molecule in the same region.' },
+    ];
+
+    const genomicsFields = [
+        { id: 'f-gen-pat-id', entityId: 'ent-patient-genomics', name: 'Patient ID', apiName: 'patient_id', dataType: 'STRING' as const, isPii: false, nullable: false, description: 'Linked patient identifier.' },
+        { id: 'f-gen-variant', entityId: 'ent-patient-genomics', name: 'Variant ID', apiName: 'variant_id', dataType: 'STRING' as const, isPii: false, description: 'Specific genomic variant identifier (dbSNP).' },
+        { id: 'f-gen-gene', entityId: 'ent-patient-genomics', name: 'Gene Symbol', apiName: 'gene_symbol', dataType: 'STRING' as const, isPii: false, description: 'HGNC approved gene symbol.' },
+        { id: 'f-gen-signif', entityId: 'ent-patient-genomics', name: 'Clinical Significance', apiName: 'clinical_significance', dataType: 'STRING' as const, isPii: false, description: 'Pathogenicity classification (Pathogenic, Benign, etc.).' },
+        { id: 'f-gen-response', entityId: 'ent-patient-genomics', name: 'Therapeutic Response', apiName: 'therapeutic_response', dataType: 'STRING' as const, isPii: false, description: 'Expected or observed drug response based on variant.' },
+    ];
+
+    for (const field of [...marketShareFields, ...genomicsFields]) {
+        await saveFieldDefinition(field);
+    }
+
+
     console.log("[JARVIS] Seed complete. Foundations deployed.");
 }
 
-seedJarvisFoundations().catch(console.error);
+seedJarvisFoundations()
+    .then(() => {
+        process.exit(0);
+    })
+    .catch(err => {
+        console.error(err);
+        process.exit(1);
+    });

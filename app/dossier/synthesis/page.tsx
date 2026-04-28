@@ -26,33 +26,33 @@ import { SynthesisSidebar } from '../../../components/dossier/synthesis-sidebar'
 const EvidenceNode = ({ data }: NodeProps) => {
   // Glow based on GRADE certainty
   const certaintyColors: any = {
-    'High': 'border-blue-500/50 text-blue-400 bg-blue-500/[0.05]',
-    'Moderate': 'border-violet-500/30 text-violet-400 bg-violet-500/[0.03]',
-    'Low': 'border-white/10 text-text-muted opacity-60 bg-white/[0.02]',
+    'High': 'border-blue-500/50 text-blue-700 dark:text-blue-400 bg-blue-500/10 dark:bg-blue-500/[0.05]',
+    'Moderate': 'border-violet-500/30 text-violet-700 dark:text-violet-400 bg-violet-500/5 dark:bg-violet-500/[0.03]',
+    'Low': 'border-border text-muted-foreground opacity-80 bg-muted/30',
   };
 
   return (
     <div className={cn(
-      "px-5 py-4 rounded-2xl border backdrop-blur-xl min-w-[220px] transition-all duration-500 group/node",
-      certaintyColors[data.certainty] || 'border-white/10'
+      "glass px-5 py-4 rounded-2xl border min-w-[220px] transition-all duration-500 group/node shadow-md dark:shadow-none",
+      certaintyColors[data.certainty] || 'border-border'
     )}>
-      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-white/20 border-none !-bottom-1" />
+      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-foreground/20 border-none !-bottom-1" />
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-[8px] font-mono uppercase tracking-[0.2em] opacity-50">Study Entity</span>
+          <span className="text-[8px] font-mono uppercase tracking-[0.2em] text-muted-foreground/60 dark:text-muted-foreground font-bold">Study Entity</span>
           <div className={cn(
-            "px-1.5 py-0.5 rounded text-[8px] font-mono border",
-            data.certainty === 'High' ? "bg-blue-500/10 border-blue-500/20" : "bg-white/5 border-white/10"
+            "px-1.5 py-0.5 rounded text-[8px] font-mono border font-bold",
+            data.certainty === 'High' ? "bg-blue-500/10 border-blue-500/20" : "bg-muted border-border"
           )}>
             {data.certainty}
           </div>
         </div>
-        <h4 className="text-[13px] font-h2 leading-snug text-white/90 group-hover/node:text-white transition-colors">{data.title}</h4>
-        <div className="flex items-center justify-between mt-1 pt-2 border-t border-white/5">
+        <h4 className="text-[13px] font-h2 leading-snug text-foreground group-hover/node:text-primary transition-colors font-bold">{data.title}</h4>
+        <div className="flex items-center justify-between mt-1 pt-2 border-t border-border/50">
           <div className="flex items-center gap-2">
-            <span className="text-[9px] text-text-muted font-mono bg-white/5 px-1.5 py-0.5 rounded">N={data.sampleSize}</span>
+            <span className="text-[9px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded font-bold">N={data.sampleSize}</span>
           </div>
-          <span className="text-[9px] text-blue-400/80 font-mono tracking-tighter uppercase">{data.effectSize}</span>
+          <span className="text-[9px] text-blue-700 dark:text-blue-400 font-mono tracking-tighter uppercase font-black">{data.effectSize}</span>
         </div>
       </div>
     </div>
@@ -61,24 +61,24 @@ const EvidenceNode = ({ data }: NodeProps) => {
 
 const OutcomeNode = ({ data }: NodeProps) => {
   return (
-    <div className="px-8 py-6 rounded-[2rem] border border-white/[0.08] bg-black/40 backdrop-blur-2xl min-w-[280px] shadow-2xl relative overflow-hidden group/outcome">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.03] to-transparent opacity-50" />
+    <div className="glass px-8 py-6 rounded-[2rem] min-w-[280px] shadow-xl dark:shadow-2xl relative overflow-hidden group/outcome">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.05] to-transparent opacity-50" />
       <Handle type="target" position={Position.Top} className="w-2 h-2 bg-blue-500/40 border-none !-top-1" />
       <div className="flex flex-col gap-4 relative z-10">
         <div className="flex items-center justify-between">
-          <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-blue-400/60 font-bold">Clinical Endpoint</span>
-          <TrendingUp className="w-4 h-4 text-blue-400" />
+          <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-blue-700 dark:text-blue-400 font-black">Clinical Endpoint</span>
+          <TrendingUp className="w-4 h-4 text-blue-600 dark:text-blue-400" />
         </div>
         <div>
-          <h3 className="text-lg font-h1 text-white/95 mb-1">{data.label}</h3>
-          <p className="text-[10px] text-text-muted font-mono opacity-50 italic">Aggregate Bayesian Inference</p>
+          <h3 className="text-lg font-h1 text-foreground mb-1 font-bold">{data.label}</h3>
+          <p className="text-[10px] text-muted-foreground font-mono opacity-80 italic font-medium">Aggregate Bayesian Inference</p>
         </div>
         <div className="space-y-2">
            <div className="flex justify-between items-end">
-              <span className="text-[8px] font-mono text-text-muted uppercase tracking-widest">Statistical Power</span>
-              <span className="text-[14px] font-mono font-bold text-blue-400">{data.confidence}%</span>
+              <span className="text-[8px] font-mono text-muted-foreground uppercase tracking-widest font-black">Statistical Power</span>
+              <span className="text-[14px] font-mono font-black text-blue-700 dark:text-blue-400">{data.confidence}%</span>
            </div>
-           <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+           <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden border border-border/50">
               <motion.div 
                 initial={{ width: 0 }}
                 animate={{ width: `${data.confidence || 0}%` }}
@@ -153,10 +153,10 @@ export default function SynthesisPage() {
         tabs={tabs}
       >
         <div className="flex gap-2">
-           <button className="px-6 py-2.5 bg-secondary/50 rounded-xl border border-white/10 text-xs font-mono font-bold hover:bg-white/5 transition-all active:scale-95 flex items-center gap-2 group">
-             <Layers className="w-3.5 h-3.5 text-text-muted group-hover:text-white transition-colors" /> RECALCULATE FOREST
+           <button className="px-6 py-2.5 bg-muted/50 rounded-xl border border-border text-xs font-mono font-bold hover:bg-muted transition-all active:scale-95 flex items-center gap-2 group">
+             <Layers className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" /> RECALCULATE FOREST
            </button>
-           <button className="px-6 py-2.5 bg-emerald-500 text-white rounded-xl text-xs font-mono font-bold hover:bg-emerald-600 shadow-xl shadow-emerald-500/20 transition-all active:scale-95">
+           <button className="px-6 py-2.5 bg-emerald-600 dark:bg-emerald-500 text-white rounded-xl text-xs font-mono font-bold hover:bg-emerald-700 dark:hover:bg-emerald-600 shadow-xl shadow-emerald-500/20 transition-all active:scale-95">
              EXPORT ANALYSIS
            </button>
         </div>
@@ -164,7 +164,7 @@ export default function SynthesisPage() {
 
       <div className="flex-1 flex gap-8 pb-6 overflow-hidden">
       {/* Evidence Appraisal Canvas */}
-      <div className="flex-1 rounded-[3rem] border border-white/5 bg-white/[0.01] overflow-hidden relative group shadow-2xl">
+      <div className="flex-1 rounded-[3rem] border border-border/50 bg-muted/10 overflow-hidden relative group shadow-2xl">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -173,17 +173,17 @@ export default function SynthesisPage() {
           fitView
           className="bg-dot-pattern"
         >
-          <Background color="#1e293b" gap={24} size={1} />
-          <Controls className="!bg-secondary/80 !backdrop-blur-xl !border-white/10 !fill-white !rounded-xl !overflow-hidden !m-4" />
+          <Background color="currentColor" className="text-muted-foreground/10" gap={24} size={1} />
+          <Controls className="!bg-card/80 !backdrop-blur-xl !border-border !fill-foreground !rounded-xl !overflow-hidden !m-4 shadow-xl" />
           
-          <Panel position="top-left" className="bg-white/[0.03] backdrop-blur-xl p-6 rounded-[2rem] border border-white/10 m-6 flex flex-col gap-3 shadow-2xl">
-            <div className="flex items-center gap-2 text-emerald-400">
+          <Panel position="top-left" className="bg-card/60 backdrop-blur-xl p-6 rounded-[2rem] border border-border m-6 flex flex-col gap-3 shadow-2xl">
+            <div className="flex items-center gap-2 text-emerald-500">
                <Microscope className="w-4 h-4" />
                <h2 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em]">
                  Appraisal Lab
                </h2>
             </div>
-            <p className="text-[11px] text-text-muted font-mono leading-relaxed max-w-[200px] italic text-left">
+            <p className="text-[11px] text-muted-foreground font-mono leading-relaxed max-w-[200px] italic text-left">
               Drag study nodes to clinical endpoints to trigger Bayesian effect-size updates.
             </p>
           </Panel>
@@ -191,10 +191,10 @@ export default function SynthesisPage() {
           <Panel position="bottom-center" className="bg-emerald-500/10 backdrop-blur-xl px-8 py-3 rounded-2xl border border-emerald-500/20 m-8 flex items-center gap-6 shadow-2xl">
              <div className="flex items-center gap-3">
                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-               <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-emerald-400">Mesh Update Active</span>
+               <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Mesh Update Active</span>
              </div>
              <div className="w-px h-4 bg-emerald-500/20" />
-             <span className="text-[10px] text-text-muted font-mono tracking-tight uppercase">Sensitivity analysis auto-sync enabled</span>
+             <span className="text-[10px] text-muted-foreground font-mono tracking-tight uppercase">Sensitivity analysis auto-sync enabled</span>
           </Panel>
         </ReactFlow>
       </div>

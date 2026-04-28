@@ -270,7 +270,7 @@ export const fetchEntityRelationships = async (entityId?: string) => {
 
 export const saveMetadataVersion = async (version: MetadataVersion) => {
     return db.execute(`
-        INSERT INTO metadata_versions (id, target_id, target_type, change_type, changed_by, change_summary, previous_value, new_value)
+        INSERT OR REPLACE INTO metadata_versions (id, target_id, target_type, change_type, changed_by, change_summary, previous_value, new_value)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `, [
         version.id || crypto.randomUUID(),
@@ -299,6 +299,24 @@ export const fetchMetadataVersions = async (targetId: string) => {
         previousValue: r.previous_value,
         newValue: r.new_value
     }) as MetadataVersion);
+};
+
+export const fetchLatestMetadataVersion = async () => {
+    const rows = await db.query(
+        `SELECT * FROM metadata_versions ORDER BY timestamp DESC LIMIT 1`
+    );
+    if (rows.length === 0) return null;
+    const r = rows[0];
+    return {
+        ...r,
+        targetId: r.target_id,
+        targetType: r.target_type,
+        changeType: r.change_type,
+        changedBy: r.changed_by,
+        changeSummary: r.change_summary,
+        previousValue: r.previous_value,
+        newValue: r.new_value
+    } as MetadataVersion;
 };
 
 // -- Business Glossary --

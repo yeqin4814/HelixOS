@@ -17,7 +17,8 @@ import {
   PenTool,
   Printer,
   Layout,
-  BrainCircuit
+  BrainCircuit,
+  ShieldCheck
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useDossierTabs } from '@/hooks/use-dossier-tabs';
@@ -62,28 +63,28 @@ export default function AuthoringStudio() {
         tabs={tabs}
       >
         <div className="flex gap-2">
-           <button className="px-6 py-2.5 bg-secondary/50 rounded-xl border border-white/10 text-xs font-mono font-bold hover:bg-white/5 transition-all active:scale-95 flex items-center gap-2 shadow-lg group">
-             <Printer className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" /> PRINT PREVIEW
-           </button>
-           <button className="px-6 py-2.5 bg-blue-500 text-white rounded-xl text-xs font-mono font-bold hover:bg-blue-600 shadow-xl shadow-blue-500/20 transition-all active:scale-95 flex items-center gap-2">
-             <ExternalLink className="w-3.5 h-3.5" /> FINAL EXPORT
-           </button>
+            <button className="px-6 py-2.5 bg-muted rounded-xl border border-border text-xs font-mono font-bold hover:bg-muted/80 transition-all active:scale-95 flex items-center gap-2 group">
+              <FileText className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" /> SAVE DRAFT
+            </button>
+            <button className="px-6 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-mono font-bold hover:bg-blue-700 shadow-xl shadow-blue-500/20 transition-all active:scale-95 flex items-center gap-2 group">
+              <ShieldCheck className="w-3.5 h-3.5 text-white/80 group-hover:text-white transition-transform group-hover:rotate-12" /> SIGN & LOCK
+            </button>
         </div>
       </PageHeader>
 
-      <div className="flex-1 flex gap-8 pb-6 overflow-hidden">
+      <div className="flex gap-8 flex-1 overflow-hidden">
         {/* Left: Document Explorer */}
         <div className="w-64 hidden 2xl:flex flex-col gap-6">
-           <div className="bg-card/50 backdrop-blur-xl border border-border/50 rounded-[2rem] p-6 flex flex-col gap-6 shadow-sm">
+           <div className="glass rounded-[2rem] p-6 flex flex-col gap-6 shadow-md">
               <div className="flex items-center gap-2">
-                 <Layout className="w-4 h-4 text-blue-400" />
-                 <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">Document Structure</h4>
+                 <Layout className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                 <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground font-black">Document Structure</h4>
               </div>
               <div className="space-y-2">
                  {['Summary', 'Trial Design', 'Efficacy', 'Safety', 'Conclusion'].map((item, i) => (
                    <div key={item} className={cn(
                      "text-xs font-mono py-3 px-4 rounded-xl flex items-center justify-between group cursor-pointer transition-all",
-                     item === 'Efficacy' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                     item === 'Efficacy' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground/80 hover:text-foreground hover:bg-muted font-bold"
                    )}>
                      <span>{item}</span>
                      {item === 'Efficacy' && <div className="w-1.5 h-1.5 rounded-full bg-cta shadow-[0_0_12px_rgba(34,197,94,0.8)]" />}
@@ -92,19 +93,19 @@ export default function AuthoringStudio() {
               </div>
            </div>
            
-           <div className="mt-auto bg-primary/5 border border-primary/10 rounded-[2rem] p-6 space-y-4">
+           <div className="mt-auto bg-primary/10 border border-primary/20 rounded-[2rem] p-6 space-y-4">
               <div className="flex items-center gap-2 text-primary">
                  <Database className="w-4 h-4" />
-                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-bold">Librarian Sync</span>
+                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-black">Librarian Sync</span>
               </div>
-              <p className="text-[11px] leading-relaxed text-muted-foreground font-mono italic">
+              <p className="text-[11px] leading-relaxed text-muted-foreground font-mono italic font-bold">
                 Scientific Agent 'Librarian' has indexed 42 tables and 12 figures for this dossier.
               </p>
            </div>
         </div>
 
         {/* Center: The Scribe Editor */}
-        <div className="flex-1 flex flex-col bg-card/30 backdrop-blur-3xl border border-border/50 rounded-[3rem] overflow-hidden shadow-2xl relative">
+        <div className="glass flex-1 flex flex-col rounded-[3rem] overflow-hidden shadow-2xl relative">
            {/* Editor Toolbar */}
            <div className="px-10 py-6 border-b border-border/50 flex items-center justify-between bg-background/20 backdrop-blur-md sticky top-0 z-10">
               <div className="flex items-center gap-6">
@@ -112,7 +113,7 @@ export default function AuthoringStudio() {
                     <span className="text-[9px] font-mono text-muted-foreground uppercase tracking-widest mb-1">Active Document</span>
                     <span className="text-sm font-mono font-bold tracking-tight text-foreground/90">STUDY_REPORT_V1.02.docx</span>
                  </div>
-                 <div className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-mono font-bold border border-emerald-500/20 flex items-center gap-2">
+                 <div className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold border border-emerald-500/20 flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     LIVE SYNC
                  </div>
@@ -121,7 +122,7 @@ export default function AuthoringStudio() {
                  <button className="p-2.5 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-xl transition-all"><History className="w-5 h-5" /></button>
                  <button className="p-2.5 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-xl transition-all"><Share2 className="w-5 h-5" /></button>
                  <div className="w-px h-6 bg-border/50 mx-2" />
-                 <button className="flex items-center gap-2 px-6 py-2 bg-white text-black rounded-xl text-xs font-mono font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">
+                 <button className="flex items-center gap-2 px-6 py-2 bg-foreground text-background dark:bg-white dark:text-black rounded-xl text-xs font-mono font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">
                     <Lock className="w-3.5 h-3.5" /> SUBMISSION LOCK
                  </button>
               </div>
@@ -143,9 +144,9 @@ export default function AuthoringStudio() {
                          onClick={() => chunk.source && setSelectedCitation(chunk)}
                          className={cn(
                            "transition-all duration-300 cursor-default px-0.5",
-                           chunk.heat === 'green' && "text-emerald-400 border-b border-emerald-500/30 cursor-pointer hover:bg-emerald-500/10",
-                           chunk.heat === 'amber' && "text-amber-400 border-b border-amber-500/30 cursor-pointer hover:bg-amber-500/10",
-                           selectedCitation === chunk && "bg-blue-500/10 ring-8 ring-blue-500/5 rounded-lg text-white"
+                           chunk.heat === 'green' && "text-emerald-600 dark:text-emerald-400 border-b border-emerald-500/30 cursor-pointer hover:bg-emerald-500/10",
+                           chunk.heat === 'amber' && "text-amber-600 dark:text-amber-400 border-b border-amber-500/30 cursor-pointer hover:bg-amber-500/10",
+                           selectedCitation === chunk && "bg-blue-500/10 ring-8 ring-blue-500/5 rounded-lg text-primary dark:text-white"
                          )}
                        >
                          {chunk.text}
@@ -179,12 +180,12 @@ export default function AuthoringStudio() {
                  className="h-full flex flex-col gap-6"
                >
                  {/* Source Provenance Card */}
-                 <div className="bg-card/80 border border-border/50 rounded-[2.5rem] p-8 flex flex-col gap-8 shadow-2xl backdrop-blur-xl">
+                 <div className="bg-card/90 border border-border/60 rounded-[2.5rem] p-8 flex flex-col gap-8 shadow-2xl backdrop-blur-xl">
                     <div className="flex items-center justify-between">
-                       <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-400 flex items-center gap-2 font-bold">
+                       <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 flex items-center gap-2 font-black">
                           <CheckCircle2 className="w-4 h-4" /> Source Verified
                        </h4>
-                       <span className="text-[10px] font-mono text-muted-foreground bg-muted px-2 py-1 rounded">REF: {selectedCitation.source}</span>
+                       <span className="text-[10px] font-mono text-muted-foreground bg-muted px-2 py-1 rounded font-bold">REF: {selectedCitation.source}</span>
                     </div>
 
                     <div className="space-y-6">

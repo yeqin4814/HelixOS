@@ -113,7 +113,7 @@ export function Sidebar() {
         <aside
             className={cn(
                 "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
-                "bg-background/80 dark:bg-card/40 backdrop-blur-3xl overflow-hidden shadow-premiumRounded",
+                "bg-slate-100/90 dark:bg-card/40 backdrop-blur-3xl overflow-hidden shadow-premiumRounded",
                 isCollapsed ? "w-20" : "w-64",
                 isMobile && isCollapsed && "-translate-x-full"
             )}
@@ -122,10 +122,10 @@ export function Sidebar() {
             <div className={cn("absolute top-0 left-0 right-0 h-[3px] opacity-60 z-50 transition-all duration-700", personaAccent)} />
             {/* 0. Brand Logo Header */}
             <div className={cn(
-                "pt-10 pb-6 px-6 flex items-center gap-3 transition-all duration-300 border-b border-black/5 dark:border-white/5",
+                "pt-10 pb-6 px-6 flex items-center gap-3 transition-all duration-300 border-b border-black/10 dark:border-white/5",
                 isCollapsed && "px-0 justify-center pb-8 pt-10"
             )}>
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/40 dark:bg-white/5 backdrop-blur-md shadow-sm border border-black/5 dark:border-white/10 p-1 overflow-hidden transition-all duration-500 hover:scale-110">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/60 dark:bg-white/5 backdrop-blur-md shadow-sm border border-black/10 dark:border-white/10 p-1 overflow-hidden transition-all duration-500 hover:scale-110">
                     <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
                 </div>
                 {!isCollapsed && (
@@ -149,11 +149,11 @@ export function Sidebar() {
                         <div key={sectionName} className="space-y-2">
                             {!isCollapsed && (
                                 <div className="flex items-center justify-between px-3 mb-3">
-                                    <h3 className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em]">
+                                    <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">
                                         {sectionName}
                                     </h3>
                                     {sectionName === "Admin" && (
-                                        <span className="text-[9px] text-muted-foreground/40 font-bold flex items-center gap-1 uppercase tracking-widest">
+                                        <span className="text-[9px] text-muted-foreground/60 font-bold flex items-center gap-1 uppercase tracking-widest">
                                             <Lock className="w-2.5 h-2.5" />
                                             Restricted
                                         </span>

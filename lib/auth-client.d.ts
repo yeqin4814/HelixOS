@@ -2,10 +2,10 @@ export declare const authClient: {
     admin: {
         setRole: <FetchOptions extends import("better-auth").ClientFetchOption<Partial<{
             userId: string;
-            role: "admin" | "user" | ("admin" | "user")[];
+            role: "user" | "admin" | ("user" | "admin")[];
         }> & Record<string, any>, Partial<Record<string, any>> & Record<string, any>, Record<string, any> | undefined>>(data_0: import("better-auth").Prettify<{
             userId: string;
-            role: "admin" | "user" | ("admin" | "user")[];
+            role: "user" | "admin" | ("user" | "admin")[];
         } & {
             fetchOptions?: FetchOptions | undefined;
         }>, data_1?: FetchOptions | undefined) => Promise<import("@better-fetch/fetch").BetterFetchResponse<{
@@ -35,13 +35,13 @@ export declare const authClient: {
             email: string;
             password?: string | undefined;
             name: string;
-            role?: "admin" | "user" | ("admin" | "user")[] | undefined;
+            role?: "user" | "admin" | ("user" | "admin")[] | undefined;
             data?: Record<string, any> | undefined;
         }> & Record<string, any>, Partial<Record<string, any>> & Record<string, any>, Record<string, any> | undefined>>(data_0: import("better-auth").Prettify<{
             email: string;
             password?: string | undefined;
             name: string;
-            role?: "admin" | "user" | ("admin" | "user")[] | undefined;
+            role?: "user" | "admin" | ("user" | "admin")[] | undefined;
             data?: Record<string, any> | undefined;
         } & {
             fetchOptions?: FetchOptions | undefined;
@@ -71,24 +71,24 @@ export declare const authClient: {
     admin: {
         listUsers: <FetchOptions extends import("better-auth").ClientFetchOption<never, Partial<{
             searchValue?: string | undefined;
-            searchField?: "name" | "email" | undefined;
+            searchField?: "email" | "name" | undefined;
             searchOperator?: "contains" | "starts_with" | "ends_with" | undefined;
             limit?: string | number | undefined;
             offset?: string | number | undefined;
             sortBy?: string | undefined;
-            sortDirection?: "desc" | "asc" | undefined;
+            sortDirection?: "asc" | "desc" | undefined;
             filterField?: string | undefined;
             filterValue?: string | number | boolean | undefined;
             filterOperator?: "contains" | "eq" | "ne" | "lt" | "lte" | "gt" | "gte" | undefined;
         }> & Record<string, any>, Record<string, any> | undefined>>(data_0: import("better-auth").Prettify<{
             query: {
                 searchValue?: string | undefined;
-                searchField?: "name" | "email" | undefined;
+                searchField?: "email" | "name" | undefined;
                 searchOperator?: "contains" | "starts_with" | "ends_with" | undefined;
                 limit?: string | number | undefined;
                 offset?: string | number | undefined;
                 sortBy?: string | undefined;
-                sortDirection?: "desc" | "asc" | undefined;
+                sortDirection?: "asc" | "desc" | undefined;
                 filterField?: string | undefined;
                 filterValue?: string | number | boolean | undefined;
                 filterOperator?: "contains" | "eq" | "ne" | "lt" | "lte" | "gt" | "gte" | undefined;
@@ -289,7 +289,7 @@ export declare const authClient: {
             permission?: never | undefined;
         }) & {
             userId?: string | undefined;
-            role?: "admin" | "user" | undefined;
+            role?: "user" | "admin" | undefined;
         }> & Record<string, any>, Partial<Record<string, any>> & Record<string, any>, Record<string, any> | undefined>>(data_0: import("better-auth").Prettify<(({
             permission: {
                 readonly user?: ("create" | "list" | "set-role" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
@@ -304,7 +304,7 @@ export declare const authClient: {
             permission?: never | undefined;
         }) & {
             userId?: string | undefined;
-            role?: "admin" | "user" | undefined;
+            role?: "user" | "admin" | undefined;
         }) & {
             fetchOptions?: FetchOptions | undefined;
         }>, data_1?: FetchOptions | undefined) => Promise<import("@better-fetch/fetch").BetterFetchResponse<{
@@ -318,7 +318,7 @@ export declare const authClient: {
 } & {
     signIn: {
         social: <FetchOptions extends import("better-auth").ClientFetchOption<Partial<{
-            provider: "line" | (string & {}) | "zoom" | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "notion" | "kakao" | "naver" | "paybin" | "paypal" | "polar" | "vercel";
+            provider: (string & {}) | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "zoom" | "notion" | "kakao" | "naver" | "line" | "paybin" | "paypal" | "polar" | "vercel";
             callbackURL?: string | undefined;
             newUserCallbackURL?: string | undefined;
             errorCallbackURL?: string | undefined;
@@ -335,7 +335,7 @@ export declare const authClient: {
             loginHint?: string | undefined;
             additionalData?: Record<string, any> | undefined;
         }> & Record<string, any>, Partial<Record<string, any>> & Record<string, any>, Record<string, any> | undefined>>(data_0: import("better-auth").Prettify<{
-            provider: "line" | (string & {}) | "zoom" | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "notion" | "kakao" | "naver" | "paybin" | "paypal" | "polar" | "vercel";
+            provider: (string & {}) | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "zoom" | "notion" | "kakao" | "naver" | "line" | "paybin" | "paypal" | "polar" | "vercel";
             callbackURL?: string | undefined;
             newUserCallbackURL?: string | undefined;
             errorCallbackURL?: string | undefined;
@@ -852,7 +852,7 @@ export declare const authClient: {
     }, FetchOptions["throw"] extends true ? true : false>>;
 } & {
     admin: {
-        checkRolePermission: <R extends "admin" | "user">(data: ({
+        checkRolePermission: <R extends "user" | "admin">(data: ({
             permission: {
                 readonly user?: ("create" | "list" | "set-role" | "ban" | "impersonate" | "delete" | "set-password" | "get" | "update")[] | undefined;
                 readonly session?: ("list" | "delete" | "revoke")[] | undefined;
@@ -1101,7 +1101,7 @@ export declare const useSession: () => {
     } | undefined) => Promise<void>;
 }, signIn: {
     social: <FetchOptions extends import("better-auth").ClientFetchOption<Partial<{
-        provider: "line" | (string & {}) | "zoom" | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "notion" | "kakao" | "naver" | "paybin" | "paypal" | "polar" | "vercel";
+        provider: (string & {}) | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "zoom" | "notion" | "kakao" | "naver" | "line" | "paybin" | "paypal" | "polar" | "vercel";
         callbackURL?: string | undefined;
         newUserCallbackURL?: string | undefined;
         errorCallbackURL?: string | undefined;
@@ -1118,7 +1118,7 @@ export declare const useSession: () => {
         loginHint?: string | undefined;
         additionalData?: Record<string, any> | undefined;
     }> & Record<string, any>, Partial<Record<string, any>> & Record<string, any>, Record<string, any> | undefined>>(data_0: import("better-auth").Prettify<{
-        provider: "line" | (string & {}) | "zoom" | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "notion" | "kakao" | "naver" | "paybin" | "paypal" | "polar" | "vercel";
+        provider: (string & {}) | "github" | "apple" | "atlassian" | "cognito" | "discord" | "facebook" | "figma" | "microsoft" | "google" | "huggingface" | "slack" | "spotify" | "twitch" | "twitter" | "dropbox" | "kick" | "linear" | "linkedin" | "gitlab" | "tiktok" | "reddit" | "roblox" | "salesforce" | "vk" | "zoom" | "notion" | "kakao" | "naver" | "line" | "paybin" | "paypal" | "polar" | "vercel";
         callbackURL?: string | undefined;
         newUserCallbackURL?: string | undefined;
         errorCallbackURL?: string | undefined;

@@ -65,7 +65,7 @@
 
 :root {
   --radius: 1.25rem;
-  --background: #F8FAFC; /* Slate 50 - Deepened for better card definition */
+  --background: #F1F5F9; /* Slate 100 - Better separation from pure white cards */
   --foreground: #020617; /* Slate 950 */
   --card: #FFFFFF;
   --card-foreground: #0F172A;
@@ -74,25 +74,25 @@
   --primary: #0460a9;
   /* Helix Blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9; /* Slate 100 */
-  --secondary-foreground: #334155; /* Slate 700 */
-  --muted: #F1F5F9;
-  --muted-foreground: #475569; /* Slate 600 - More accessible */
-  --accent: #E2E8F0; /* Slate 200 */
+  --secondary: #E2E8F0; /* Slate 200 */
+  --secondary-foreground: #1E293B; /* Slate 800 */
+  --muted: #E2E8F0;
+  --muted-foreground: #334155; /* Slate 700 - Significantly better contrast than Slate 600 */
+  --accent: #CBD5E1; /* Slate 300 */
   --accent-foreground: #0460a9;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0; /* Slate 200 - Reinforced visibility */
-  --input: #E2E8F0;
+  --border: #CBD5E1; /* Slate 300 - Clearer separation of components */
+  --input: #CBD5E1;
   --ring: #0460a9;
   --success: #10B981; /* Emerald 500 */
   --success-foreground: #FFFFFF;
   --warning: #F59E0B; /* Amber 500 */
   --warning-foreground: #FFFFFF;
 
-  --hub-bg: #F1F5F9; /* Slate 100 */
+  --hub-bg: #E2E8F0;
   --hub-card: #FFFFFF;
-  --hub-border: rgba(15, 23, 42, 0.08); /* Slate 950/8% */
+  --hub-border: rgba(15, 23, 42, 0.12);
 }
 
 .dark {
@@ -142,22 +142,22 @@
 
 @layer utilities {
   .text-label {
-    @apply text-xs font-medium text-muted-foreground;
+    @apply text-xs font-bold text-muted-foreground/80 tracking-wide;
   }
 
   .interactive-row {
-    @apply px-3 py-2 rounded transition-colors hover:bg-muted/30 cursor-pointer;
+    @apply px-3 py-2 rounded transition-colors hover:bg-muted/50 cursor-pointer;
   }
 
   .card-compact {
-    @apply p-3 rounded border border-border/30;
+    @apply p-3 rounded border border-border/50 bg-card/50;
   }
 
   .glass {
-    background-color: rgba(255, 255, 255, 0.4);
-    background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.05), transparent);
-    backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.85);
+    background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.08), transparent);
+    backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid rgba(15, 23, 42, 0.2);
     box-shadow: var(--shadow-premium);
   }
 

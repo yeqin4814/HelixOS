@@ -28,15 +28,44 @@ export function MetadataCatalog() {
     const [selectedEntity, setSelectedEntity] = useState<Entity | null>(null);
     const [fields, setFields] = useState<Field[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    const [searchTerm, setSearchTerm] = useState("");
+    const [lastSync, setLastSync] = useState<string | null>(null);
+
+    const filteredEntities = entities.filter(e => 
+        e.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        e.apiName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     useEffect(() => {
         async function loadEntities() {
+            setLoading(true);
+            setError(null);
             try {
+                // Fetch latest version info
+                fetch('/api/agents/semantic/metadata/versions?latest=true')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.version && data.version.timestamp) {
+                            setLastSync(new Date(data.version.timestamp).toLocaleString());
+                        }
+                    })
+                    .catch(e => console.warn("Failed to fetch sync status", e));
+
                 const res = await fetch('/api/agents/semantic/metadata/entities');
+                if (!res.ok) throw new Error("Failed to fetch entities");
                 const data = await res.json();
-                setEntities(data.entities || []);
+                const fetchedEntities = data.entities || [];
+                setEntities(fetchedEntities);
+                
+                // Automatically select first entity if none selected
+                if (fetchedEntities.length > 0 && !selectedEntity) {
+                    setSelectedEntity(fetchedEntities[0]);
+                }
             } catch (error) {
                 console.error("Failed to load entities:", error);
+                setError("Unable to connect to the EASL Metadata layer. Please verify Turso connectivity.");
             } finally {
                 setLoading(false);
             }
@@ -45,33 +74,82 @@ export function MetadataCatalog() {
     }, []);
 
     useEffect(() => {
+        let isMounted = true;
+        
         async function loadFields() {
             if (!selectedEntity) return;
+            
+            // Clear fields immediately to avoid showing stale data from previous entity
+            setFields([]);
             setLoading(true);
+            
             try {
                 const res = await fetch(`/api/agents/semantic/metadata/fields?entityId=${selectedEntity.id}`);
+                if (!res.ok) throw new Error("Failed to fetch fields");
                 const data = await res.json();
-                setFields(data.fields || []);
+                
+                if (isMounted) {
+                    setFields(data.fields || []);
+                }
             } catch (error) {
                 console.error("Failed to load fields:", error);
+                if (isMounted) {
+                    setFields([]);
+                }
             } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setLoading(false);
+                }
             }
         }
+        
         loadFields();
+        
+        return () => {
+            isMounted = false;
+        };
     }, [selectedEntity]);
 
     if (loading && entities.length === 0) {
-        return <div className="p-8 text-center text-muted-foreground">Loading Metadata Blueprint...</div>;
+        return (
+            <div className="flex-1 h-full flex flex-col items-center justify-center space-y-4">
+                <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <div className="text-muted-foreground animate-pulse font-medium">Synchronizing EASL Metadata Layer...</div>
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="flex-1 h-full flex flex-col items-center justify-center p-8 text-center space-y-4">
+                <div className="w-12 h-12 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center text-red-600">
+                    <Info className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground">Infrastructure Connectivity Error</h3>
+                <p className="text-muted-foreground text-sm max-w-sm">{error}</p>
+                <Button onClick={() => window.location.reload()} variant="outline">Retry Connection</Button>
+            </div>
+        );
     }
 
     return (
         <div className="flex h-full border-t border-border">
             {/* Entity Sidebar */}
-            <div className="w-64 border-r border-border bg-card p-4 overflow-y-auto">
-                <h3 className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest mb-4">Semantic Entities</h3>
-                <div className="space-y-1">
-                    {entities.map(entity => (
+            <div className="w-72 border-r border-border bg-card p-4 flex flex-col overflow-hidden">
+                <h3 className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest mb-4 px-1">Semantic Entities</h3>
+                
+                <div className="mb-4">
+                    <input 
+                        type="text" 
+                        placeholder="Filter entities..." 
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full bg-muted/30 border border-border rounded-md px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary/30"
+                    />
+                </div>
+
+                <div className="flex-1 space-y-1 overflow-y-auto pr-1 scrollbar-thin">
+                    {filteredEntities.map(entity => (
                         <button
                             key={entity.id}
                             onClick={() => setSelectedEntity(entity)}
@@ -85,6 +163,17 @@ export function MetadataCatalog() {
                         </button>
                     ))}
                 </div>
+
+                {lastSync && (
+                    <div className="mt-4 pt-4 border-t border-border/50">
+                        <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+                            <ShieldCheck className="w-3 h-3 text-emerald-500" /> Data Freshness
+                        </div>
+                        <div className="text-[10px] text-muted-foreground/60 mt-1 pl-5">
+                            Last Seeded: {lastSync}
+                        </div>
+                    </div>
+                )}
             </div>
 
             {/* Field Details */}
