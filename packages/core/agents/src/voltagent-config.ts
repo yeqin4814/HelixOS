@@ -4,6 +4,7 @@
 
 import { google } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
+import { resolveLocalUrl } from './blackwell-optimize';
 
 // --- Provider Registry (OCP) ---
 
@@ -41,7 +42,7 @@ const getGoogleProvider = () => google('gemini-1.5-flash');
 const getOpenAIProvider = () => createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
-    let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
+    let activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim());
     
     // Tiered model selection and URL routing
     let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
@@ -228,7 +229,7 @@ export const getEmbeddingModel = () => {
     }
 
     // Default to Clinivisa/Ollama OpenAI-compatible embeddings
-    let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
+    let activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim());
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
     const clinivisa = createOpenAI({
@@ -281,7 +282,7 @@ export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'defa
 
     // Default to OpenAI-compatible for Ollama/Clinivisa
     if (provider === 'ollama') {
-        let activeBaseUrl = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim();
+        let activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim());
         if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
         let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();

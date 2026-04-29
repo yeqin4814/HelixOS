@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { AgentResponse } from './types';
+import { resolveLocalUrl } from './blackwell-optimize';
 import { AgentBlueprint, AgentBlueprintSchema, NexusPolicy, NexusPolicySchema } from './nexus-types';
 import { NexusRegistry } from './nexus-registry';
 import { NexusExecutor } from './nexus-executor';
@@ -49,7 +50,7 @@ export class NexusProvider {
 
     private async request(method: 'GET' | 'POST', endpoint: string, data?: any) {
         // Direct call (if needed for some reason, e.g. server-side)
-        const baseUrl = process.env.NEXUS_BASE_URL || "https://nexus.clinivisa.com";
+        const baseUrl = resolveLocalUrl(process.env.NEXUS_BASE_URL || "https://nexus.clinivisa.com");
         const response = await axios({
             method,
             url: `${baseUrl}${endpoint}`,
@@ -104,7 +105,7 @@ export class NexusProvider {
     async callMedicalTool(toolName: string, args: any) {
         logger.info(`[NexusProvider] Calling Medical MCP Tool: ${toolName}`);
         try {
-            const baseUrl = process.env.MEDICAL_MCP_URL || "https://medical.clinivisa.com/mcp";
+            const baseUrl = resolveLocalUrl(process.env.MEDICAL_MCP_URL || "https://medical.clinivisa.com/mcp");
             const response = await axios({
                 method: 'POST',
                 url: baseUrl,

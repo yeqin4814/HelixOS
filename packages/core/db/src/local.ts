@@ -9,7 +9,7 @@ export class LocalDB implements IDatabase {
             this.client = {} as any;
             return;
         }
-        const dbPath = process.env.DB_PATH || "file:helix.db";
+        const dbPath = (process.env.DB_PATH || "file:helix.db").replace(/"/g, "").trim();
         console.log(`[DB] Opening local database at: ${dbPath}`);
         
         this.client = createClient({

@@ -9,7 +9,9 @@ import { logger } from '../voltagent-config';
  * RAG-based search, and collaborative protocol development.
  */
 
-const OPEN_NOTEBOOK_MCP_URL = process.env.OPEN_NOTEBOOK_MCP_URL || 'http://100.102.193.58:8001/mcp';
+import { resolveLocalUrl } from '../blackwell-optimize';
+
+const OPEN_NOTEBOOK_MCP_URL = resolveLocalUrl(process.env.OPEN_NOTEBOOK_MCP_URL || 'http://100.102.193.58:8001/mcp');
 
 async function callNotebookMcp(name: string, args: any) {
     logger.info(`[NOTEBOOK MCP] Calling tool: ${name} with args: ${JSON.stringify(args).substring(0, 100)}...`);

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      target: runner
+    # Use host networking for direct local connection performance on Blackwell
+    network_mode: host
+    volumes:
+      - sqlite-data:/app/data
+    environment:
+      - NODE_ENV=production
+      - BLACKWELL_NATIVE_ENABLED=true
+      - PORT=3000
+      - DB_PATH=file:/app/data/helix.db
+      - AUTH_DB_PATH=/app/data/auth.db
+    env_file:
+      - .env.production.local
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  sqlite-data:

@@ -44,6 +44,8 @@ Key routing rules:
 - Run E2E tests: `npx playwright test`
 - Linting: `npm run lint`
 - Sync database: `npm run db:sync`
+- Browser verification: `npx -y pinchtab@0.10.0 nav "http://localhost:3000"`
+
 
 ## Environment Setup
 - Copy `.env.example` to `.env.local`

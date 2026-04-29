@@ -28,14 +28,15 @@ When deploying to remote hosts (e.g., Blackwell `100.102.193.58`), follow these 
 ### 2.1 The "Trailing Dot" Rule
 To sync the **contents** of a directory without creating a nested copy, always use the trailing dot (`.`) in the source path.
 
-**CORRECT:**
+**RECOMMENDED: rsync with --delete**
+To ensure stale files don't break the build (e.g. old shim redirects), always use `rsync` with the `--delete` flag:
 ```bash
-scp -r components/features/evidence-center/. qin@<host>:~/helix-os-prod/components/features/evidence-center/
+rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' ./ qin@<host>:~/helix-os-prod/
 ```
 
-**INCORRECT (May create nested dir):**
+**FALLBACK: scp (Does not remove stale files)**
 ```bash
-scp -r components/features/evidence-center/ qin@<host>:~/helix-os-prod/components/features/evidence-center/
+scp -r components/features/evidence-center/. qin@<host>:~/helix-os-prod/components/features/evidence-center/
 ```
 
 ### 2.2 Comprehensive Directory Sync
@@ -53,6 +54,12 @@ Always sync all primary source directories if any core logic has changed:
 ### 3.1 Background Builds
 Always run remote Docker builds in the background with redirected output to a persistent log file.
 
+**For Blackwell (Native Performance Optimization):**
+```bash
+nohup docker compose -f docker-compose.blackwell.yml up -d --build > docker_build.log 2>&1 &
+```
+
+**For Standard Environments:**
 ```bash
 nohup docker compose -f docker-compose.prod.yml up -d --build > docker_build.log 2>&1 &
 ```
@@ -89,17 +96,51 @@ docker logs --tail 100 <container_id>
 
 ---
 
-## 5. Metadata Synchronization (Optional)
+## 5. Metadata & Database Synchronization
 
-If the deployment involves changes to the EASL (Evidence Asset Specification Language) or Jarvis metadata foundations:
+If the deployment involves changes to the EASL (Evidence Asset Specification Language) or metadata foundations:
 1. Ensure the Turso/SQLite database is updated.
-2. Run any necessary migration scripts (e.g., `pnpm db:sync`).
+2. Run migration scripts: `npm run db:sync:prod`.
+3. **CRITICAL:** Verify `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are correctly set in the environment variables (Vercel Dashboard or Blackwell `.env`). If missing, the system will fallback to an empty local SQLite file.
 
 ---
 
-## 6. Rollback Procedure
+## 6. Visual Verification with Pinchtab (MANDATORY)
+
+Post-deployment, all critical paths MUST be verified using Pinchtab to ensure no visual or connectivity regressions.
+
+### 6.1 Setup & Navigation
+Ensure the dev server or remote environment is reachable.
+```bash
+# Verify local
+npx -y pinchtab@0.10.0 nav "http://localhost:3000/easl-center"
+
+# Verify remote
+npx -y pinchtab@0.10.0 nav "https://helix-os.vercel.app/easl-center"
+```
+
+### 6.2 Session Unlocking (Demo Mode)
+If verifying a protected route in demo mode:
+```bash
+npx -y pinchtab@0.10.0 eval "localStorage.setItem('helix_session_unlocked', 'true'); localStorage.setItem('helix_demo_role', 'operations_lead');"
+npx -y pinchtab@0.10.0 reload
+```
+
+### 6.3 State Verification
+Check for error messages or empty states.
+```bash
+# Take screenshot for audit
+npx -y pinchtab@0.10.0 screenshot -o tests/verification_$(date +%Y%m%d).png
+
+# Check for connectivity errors in text
+npx -y pinchtab@0.10.0 text | grep "Infrastructure Connectivity Error"
+```
+
+---
+
+## 7. Rollback Procedure
 
 If verification fails or "degraded" state is detected in `/api/health`:
-1. Check `docker_build.log` for the exact failure point.
+1. Check `docker_build.log` or Vercel function logs for the exact failure point.
 2. If the build failed, the previous container is likely still running. DO NOT restart it until the source files are fixed.
 3. If the new container is broken, revert source files and rebuild.

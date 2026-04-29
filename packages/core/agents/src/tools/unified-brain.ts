@@ -10,7 +10,9 @@ import { logger } from '../voltagent-config';
  * relational linking, and hybrid retrieval.
  */
 
-const UNIFIED_BRAIN_BASE = process.env.UNIFIED_BRAIN_URL || 'http://localhost:3001/mcp';
+import { resolveLocalUrl } from '../blackwell-optimize';
+
+const UNIFIED_BRAIN_BASE = resolveLocalUrl(process.env.UNIFIED_BRAIN_URL || 'http://localhost:3001/mcp');
 logger.info(`[UNIFIED BRAIN] Using base URL: ${UNIFIED_BRAIN_BASE}`);
 
 async function callMcpTool(name: string, args: any) {

@@ -9,8 +9,10 @@ import { logger } from '../voltagent-config';
  * via the medical-mcp server hosted on the Nexus cluster.
  */
 
+import { resolveLocalUrl } from '../blackwell-optimize';
+
 async function callMcpTool(name: string, args: any) {
-    const medicalMcpBase = process.env.MEDICAL_MCP_URL || 'https://medical.clinivisa.com/mcp';
+    const medicalMcpBase = resolveLocalUrl(process.env.MEDICAL_MCP_URL || 'https://medical.clinivisa.com/mcp');
     const response = await fetch(medicalMcpBase, {
         method: 'POST',
         headers: { 
