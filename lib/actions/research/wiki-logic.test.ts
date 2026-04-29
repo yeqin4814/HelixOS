@@ -35,26 +35,32 @@ describe('Research Wiki Logic Units', () => {
   describe('evaluateLatentRelation', () => {
     it('should return true if they share 2+ bolded entities', () => {
       const s1 = { 
+        id: 's1',
         title: 'Section A', 
-        content: 'Focuses on **Metformin** and **Diabetes Type 2** outcomes.' 
+        content: 'Focuses on **Metformin** and **Diabetes Type 2** outcomes.',
+        sourceIds: [],
+        updatedAt: new Date()
       }
       const s2 = { 
+        id: 's2',
         title: 'Section B', 
-        content: 'Longitudinal study of **Metformin** in **Diabetes Type 2** patients.' 
+        content: 'Longitudinal study of **Metformin** in **Diabetes Type 2** patients.',
+        sourceIds: [],
+        updatedAt: new Date()
       }
-      expect(evaluateLatentRelation(s1, s2)).toBe(true)
+      expect(evaluateLatentRelation(s1 as any, s2 as any)).toBe(true)
     })
 
     it('should return true if one section mentions the other\'s title', () => {
-      const s1 = { title: 'BRCA1 Mutations', content: 'Discussion on genetic markers.' }
-      const s2 = { title: 'Cancer Risk', content: 'Relates to BRCA1 Mutations research.' }
-      expect(evaluateLatentRelation(s1, s2)).toBe(true)
+      const s1 = { id: 's1', title: 'BRCA1 Mutations', content: 'Discussion on genetic markers.', sourceIds: [], updatedAt: new Date() }
+      const s2 = { id: 's2', title: 'Cancer Risk', content: 'Relates to BRCA1 Mutations research.', sourceIds: [], updatedAt: new Date() }
+      expect(evaluateLatentRelation(s1 as any, s2 as any)).toBe(true)
     })
 
     it('should return false if there is no detectable semantic overlap', () => {
-      const s1 = { title: 'Cardiology', content: 'Heart health data.' }
-      const s2 = { title: 'Botany', content: 'Plant biology study.' }
-      expect(evaluateLatentRelation(s1, s2)).toBe(false)
+      const s1 = { id: 's1', title: 'Cardiology', content: 'Heart health data.', sourceIds: [], updatedAt: new Date() }
+      const s2 = { id: 's2', title: 'Botany', content: 'Plant biology study.', sourceIds: [], updatedAt: new Date() }
+      expect(evaluateLatentRelation(s1 as any, s2 as any)).toBe(false)
     })
   })
 })

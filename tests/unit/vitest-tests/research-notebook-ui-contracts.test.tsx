@@ -2,9 +2,9 @@ import React from "react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import { fireEvent, render, screen } from "@testing-library/react"
 
-import { SourceTray } from "@/components/features/notebook/SourceTray"
-import { FindingCard as DiscoveryFindingCard } from "@/components/features/notebook/discovery/FindingCard"
-import { ResearchScouter } from "@/components/features/notebook/ResearchScouter"
+import { SourceTray } from "@/components/features/research-notebook/SourceTray"
+import { FindingCard as DiscoveryFindingCard } from "@/components/features/research-notebook/discovery/FindingCard"
+import { ResearchScouter } from "@/components/features/research-notebook/ResearchScouter"
 import {
   assertNotebookMutationSucceeded,
   handleNotebookGraphSelection,

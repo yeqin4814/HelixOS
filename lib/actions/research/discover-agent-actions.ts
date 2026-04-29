@@ -8,6 +8,7 @@ import { validateSearchQuery } from './validation'
 import { DiscoveryError, handleApiError } from './error-handler'
 import { translateQuery } from '@/lib/i18n/language-service'
 import { executeDeepScoutMission } from './deep-search-actions'
+import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 // Timeout for API calls (30 seconds)
 const API_TIMEOUT_MS = 30000
