@@ -11,3 +11,8 @@ export * from './remote';
 export * from './mock';
 export * from './factory';
 export * from './bootstrap';
+export * from './repositories/sql-study-repository';
+export * from './repositories/sql-audit-repository';
+export * from './repositories/sql-marketplace-repository';
+export * from './repositories/sql-notebook-repository';
+export * from './repositories/sql-omop-repository';
