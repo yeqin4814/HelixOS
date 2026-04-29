@@ -9,9 +9,9 @@ export default function MarketplaceLayout({
 }) {
     return (
         <PersonaGuard requiredRole="any">
-            <div className="flex flex-col min-h-full pt-4">
+            <div className="flex flex-col min-h-full pt-4 px-4">
                 <MarketplaceNav />
-                <div className="flex-1 bg-background">
+                <div className="flex-1">
                     {children}
                 </div>
             </div>

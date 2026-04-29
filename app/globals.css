@@ -184,6 +184,20 @@
     backdrop-filter: blur(20px) saturate(180%);
   }
 
+  .glass-quartz {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .glass-quartz {
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.4);
+  }
+
   .glass-violet {
     background: rgba(139, 92, 246, 0.03);
     border: 1px solid rgba(139, 92, 246, 0.1);

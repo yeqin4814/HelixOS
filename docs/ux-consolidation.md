@@ -48,4 +48,12 @@ Instead of "Modes" and "Trays," we use a three-pillar layout:
 
 ---
 
-### Does this mental model feel clearer? We'll prioritize the "Unified Input" and the "Shelf" metaphors to remove the cognitive load.
+## 📈 Status Tracking
+
+- [x] **Visual Overhaul (Quartz)**: Implemented in Marketplace and Evidence Center.
+- [x] **Marketplace Modernization**: Streamlined navigation, cleaned Bento grid, and simplified terminology ("Cart").
+- [x] **Evidence Center Modernization**: Full dark-mode audit and Quartz integration.
+- [ ] **Rename Components**: Migrate `SourceTray` to `TheShelf`.
+- [ ] **Unified Input**: Integrate global/local search into a single command center.
+
+### Does this mental model feel clearer? We'll prioritize the "Unified Input" and the "Shelf" metaphors next.
