@@ -25,6 +25,7 @@
       "@/context/*": ["./lib/context/*"],
       "@helix/plugins": ["./packages/core/plugins/src"],
       "@helix/core-domain": ["./packages/core/domain/src"],
+      "@helix/core-db": ["./packages/core/db/src"],
       "@helix/agents": ["./packages/core/agents/src"],
       "@helix/evidence-center": ["./packages/domains/evidence-center/src"],
       "@helix/evidence-center/server": ["./packages/domains/evidence-center/src/server"]

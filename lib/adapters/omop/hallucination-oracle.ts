@@ -1,6 +1,6 @@
 import { db } from '../../db';
 import { logger } from "@/packages/core/agents/src/voltagent-config";
-import { GroundedMappingResult } from './types';
+import { GroundedMappingResult } from '@helix/core-domain';
 
 /**
  * Hallucination-Proof Oracle (CIF Component)

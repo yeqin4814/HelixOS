@@ -23,7 +23,7 @@ import {
     Calendar
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { DataProduct } from "@/lib/types/marketplace"
+import { DataProduct } from "@helix/core-domain"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
 

@@ -1,6 +1,6 @@
 import { db } from '../../db';
 import { athenaAdapter, AthenaCredentials } from '../athena';
-import { GroundedMappingResult } from './types';
+import { GroundedMappingResult } from '@helix/core-domain';
 import { hallucinationOracle } from './hallucination-oracle';
 
 export class TerminologyService {

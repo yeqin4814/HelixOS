@@ -8,7 +8,9 @@ export default defineConfig({
     globals: true,
     alias: {
       '@': path.resolve(__dirname, './'),
+      '@helix/core-domain': path.resolve(__dirname, './packages/core/domain/src'),
+      '@helix/db': path.resolve(__dirname, './packages/core/db/src'),
     },
-    include: ['tests/**/*.{test,spec}.{ts,tsx}'],
+    include: ['tests/**/*.{test,spec}.{ts,tsx}', 'lib/**/*.test.{ts,tsx}'],
   },
 })

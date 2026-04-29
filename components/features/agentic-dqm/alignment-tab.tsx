@@ -19,13 +19,16 @@ import { cn } from "@/lib/utils";
 import { DatasetAssetSelector } from "./dataset-asset-selector";
 import { LifecycleStageSelector } from "./lifecycle-stage-selector";
 import { MOCK_DATASETS } from "@/packages/core/agents/src/agentic-dqm/data/mocks";
-import { MappingSuggestion } from "../../../app/omop-conversion/actions/prophesy-mapping";
+import { 
+    MappingSuggestion, 
+    FHIRMappingSuggestion, 
+    SchemaValidationResult, 
+    MappingLink 
+} from "@helix/core-domain";
 import { SchemaVisualMapper } from "./schema-visual-mapper";
 import { ExceptionTriageSidebar } from "./exception-triage-sidebar";
-import { MappingLink } from "@/lib/etl/types";
 import { TripleLockEngine } from "@/lib/etl/triple-lock-engine";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/atomic/tooltip";
-import { SchemaValidationResult } from "../../../lib/omop/schema-validator";
 import { useMouseSheen } from "@/lib/hooks/use-mouse-sheen";
 import { useAlignmentWorkspace } from "@/lib/hooks/use-alignment-workspace";
 

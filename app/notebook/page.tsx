@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { ResearchWorkspace } from '@/components/features/research-notebook/layout/ResearchWorkspace';
 import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
-import { ResearchNotebook } from '@/types/research';
+import { ResearchNotebook, WikiSection } from '@helix/core-domain';
 import { NewNotebookDialog } from '@/components/features/research-notebook/NewNotebookDialog';
 import { useFeedback } from '@/lib/hooks/use-feedback';
 import { InlineStatus } from '@/components/atomic/inline-status';
@@ -13,7 +13,6 @@ import { ResearchLayoutProvider, useResearchLayout } from '@/components/features
 import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
 import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
 import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
-import { WikiSection } from '@/types/research';
 
 function ResearchNotebookContent() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
@@ -31,7 +30,7 @@ function ResearchNotebookContent() {
     try {
       const result = await listNativeNotebooks();
       if (result.success && result.data) {
-        setNotebooks(result.data);
+        setNotebooks(result.data as ResearchNotebook[]);
       }
     } catch (error) {
       console.error('Failed to fetch notebooks:', error);
@@ -108,12 +107,8 @@ function ResearchNotebookContent() {
 
   const handleUpdateWikiSection = useCallback(async (notebookId: string, section: Partial<WikiSection>) => {
     try {
-      const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
-      if (section.id) {
-        await WikiRepository.updateSection(notebookId, section.id, section);
-      } else {
-        await WikiRepository.createSection(notebookId, section);
-      }
+      const { updateWikiSection } = await import('@/lib/actions/research/wiki-actions');
+      await updateWikiSection({ ...section, notebookId } as any);
       await fetchNotebooks();
       feedback.setSuccess('Wiki updated');
     } catch (error) {
@@ -124,15 +119,15 @@ function ResearchNotebookContent() {
 
   const handleDeleteWikiSection = useCallback(async (sectionId: string) => {
     try {
-      const { WikiRepository } = await import('@/lib/actions/research/wiki-repository');
-      await WikiRepository.deleteSection(sectionId);
+      const { deleteWikiSection } = await import('@/lib/actions/research/wiki-actions');
+      await deleteWikiSection(sectionId, activeNotebookId || undefined);
       await fetchNotebooks();
       feedback.setSuccess('Section removed');
     } catch (error) {
       console.error('Failed to delete section:', error);
       feedback.setError('Failed to delete section');
     }
-  }, [feedback, fetchNotebooks]);
+  }, [feedback, fetchNotebooks, activeNotebookId]);
 
   const handleSendMessage = useCallback(async (content: string) => {
     if (!activeNotebookId) return;

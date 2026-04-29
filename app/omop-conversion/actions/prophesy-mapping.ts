@@ -5,13 +5,7 @@ import { generateObject } from "ai";
 import { defaultModel } from "@/packages/core/agents/src/voltagent-config";
 import { z } from "zod";
 
-export interface MappingSuggestion {
-  source_column: string;
-  target_table: string;
-  target_column: string;
-  confidence: number;
-  reasoning: string;
-}
+import { MappingSuggestion } from "@helix/core-domain";
 
 /**
  * The Prophetic Mapping Service

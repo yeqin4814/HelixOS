@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { ProductCard } from "@/components/features/product-card"
-import type { DataProduct } from "@/lib/types/marketplace"
+import type { DataProduct } from "@helix/core-domain"
 
 const baseProduct: DataProduct = {
     id: "prod-1",

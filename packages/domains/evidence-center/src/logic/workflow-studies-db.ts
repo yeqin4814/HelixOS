@@ -1,7 +1,12 @@
 import { db } from "@/lib/db";
+import { SqlStudyRepository } from "@helix/core-db";
+import { EvidenceStudy, StudyStatus, EvidenceStudyArtifact, SyncWorkflowWithEvidenceUseCase } from "@helix/core-domain";
 import { WorkflowStudyDraftInput, SavedWorkflowStudy, WorkflowElement, convertSavedWorkflowToEvidenceStudy } from "./workflow-studies";
-import { StakeholderType, EvidenceStudy, StudyStatus, EvidenceStudyArtifact } from "./types";
+import { StakeholderType } from "./types";
 import { checkLockStatus, checkVersion, incrementVersion } from "./optimistic-lock";
+
+// Initialize repository
+const studyRepo = new SqlStudyRepository(db);
 
 function humanizeElement(element: WorkflowElement): string {
     return element.charAt(0).toUpperCase() + element.slice(1);
@@ -152,101 +157,36 @@ export async function upsertWorkflowStudyInDB(input: WorkflowStudyDraftInput, ex
         savedStudy.lockStatus, savedStudy.version, savedStudy.digitalSignature
     ]);
     
-    // --- Lifecycle Sync: Core Integration ---
+    // --- Lifecycle Sync: Domain Use Case Orchestration ---
     try {
-        // Find or create the corresponding EvidenceStudy
-        const existingEvidence = await getEvidenceStudyByIdFromDB(savedStudy.id);
-        
-        let evidenceStudy: EvidenceStudy;
-        if (existingEvidence) {
-            evidenceStudy = existingEvidence;
-            evidenceStudy.title = savedStudy.title;
-        } else {
-            // New study creation flow from workflow
-            evidenceStudy = convertSavedWorkflowToEvidenceStudy(savedStudy);
-        }
-
-        // Add or Update PICO Artifact
-        const picoArtifactId = `pico-${savedStudy.id}`;
-        const picoArtifact: EvidenceStudyArtifact = {
-            id: picoArtifactId,
-            type: "pico",
-            title: `PICO Spec: ${humanizeElement(input.element)}`,
-            uri: `internal://evidence/pico/${savedStudy.id}`,
-            source: "manual",
-            metadata: {
-                element: input.element,
-                objective: savedStudy.studyObjective,
-                question: savedStudy.researchQuestion,
-                hypothesis: savedStudy.hypothesis,
-                design: { a: savedStudy.detailA, b: savedStudy.detailB },
-                template: savedStudy.templateName
-            }
-        };
-
-        const existingPicoIdx = evidenceStudy.artifacts.findIndex(a => a.id === picoArtifactId || a.type === "pico");
-        if (existingPicoIdx >= 0) {
-            evidenceStudy.artifacts[existingPicoIdx] = picoArtifact;
-        } else {
-            evidenceStudy.artifacts.push(picoArtifact);
-        }
-
-        // Mark gate check 'pico' as completed if requirements met
-        if (evidenceStudy.gateChecks.intake) {
-            const hasObjective = savedStudy.studyObjective.length > 20;
-            const hasCriteria = savedStudy.detailA.length > 10;
-            
-            if (hasObjective && hasCriteria) {
-                if (!evidenceStudy.gateChecks.intake.completedChecks.includes("pico")) {
-                    evidenceStudy.gateChecks.intake.completedChecks.push("pico");
-                }
-                
-                // Auto-advance stage if Intake is fully cleared
-                const missing = evidenceStudy.gateChecks.intake.requiredArtifacts.filter(art => !evidenceStudy.gateChecks.intake!.completedChecks.includes(art));
-                if (missing.length === 0 && evidenceStudy.stage === "intake") {
-                    evidenceStudy.stage = "feasibility";
-                    evidenceStudy.stageStatus = "in_progress";
-                }
-            }
-        }
-
-        await upsertEvidenceStudyInDB(evidenceStudy);
+        const syncUseCase = new SyncWorkflowWithEvidenceUseCase(studyRepo);
+        await syncUseCase.execute({
+            id: savedStudy.id,
+            title: savedStudy.title,
+            studyObjective: savedStudy.studyObjective,
+            researchQuestion: savedStudy.researchQuestion,
+            hypothesis: savedStudy.hypothesis,
+            detailA: savedStudy.detailA,
+            detailB: savedStudy.detailB,
+            element: savedStudy.element,
+            templateName: savedStudy.templateName,
+            owner: savedStudy.owner
+        });
     } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown error";
-        console.error("[SYNC] Failed to synchronize EvidenceStudy with Workflow update:", message);
+        console.error("[SYNC] Failed to synchronize EvidenceStudy via Use Case:", message);
     }
 
     return savedStudy;
 }
 
 /**
- * Unified Evidence Study DB methods
+ * Unified Evidence Study DB methods (Ported to Repository)
  */
 
 export async function getEvidenceStudiesFromDB(): Promise<EvidenceStudy[]> {
     try {
-        const rows = await db.query("SELECT * FROM evidence_studies ORDER BY updated_at DESC");
-        const list = rows.map(row => ({
-            id: row.id as string,
-            title: row.title as string,
-            description: row.description as string,
-            origin: row.origin as EvidenceStudy["origin"],
-            linkedProtocolId: row.linked_protocol_id as string,
-            status: row.status as StudyStatus,
-            stage: row.stage as EvidenceStudy["stage"],
-            stageStatus: row.stage_status as EvidenceStudy["stageStatus"],
-            owner: row.owner as string,
-            updatedAt: row.updated_at as string,
-            createdAt: row.created_at as string,
-            artifacts: JSON.parse(row.artifacts as string || "[]"),
-            gateChecks: JSON.parse(row.gate_checks as string || "{}"),
-            provenance: JSON.parse(row.provenance as string || "{}"),
-            pushback: {
-                eligible: Boolean(row.pushback_eligible),
-                lastImportedAt: row.last_imported_at as string,
-                lastPushedAt: row.last_pushed_at as string,
-            }
-        }));
+        const list = await studyRepo.listStudies();
 
         if (list.length === 0) {
             // Auto-migrate/convert old studies for UI continuity
@@ -262,63 +202,12 @@ export async function getEvidenceStudiesFromDB(): Promise<EvidenceStudy[]> {
 
 export async function getEvidenceStudyByIdFromDB(id: string): Promise<EvidenceStudy | null> {
     try {
-        const rows = await db.query("SELECT * FROM evidence_studies WHERE id = ?", [id]);
-        if (rows.length === 0) return null;
-        const row = rows[0];
-        return {
-            id: row.id as string,
-            title: row.title as string,
-            description: row.description as string,
-            origin: row.origin as EvidenceStudy["origin"],
-            linkedProtocolId: row.linked_protocol_id as string,
-            status: row.status as StudyStatus,
-            stage: row.stage as EvidenceStudy["stage"],
-            stageStatus: row.stage_status as EvidenceStudy["stageStatus"],
-            owner: row.owner as string,
-            updatedAt: row.updated_at as string,
-            createdAt: row.created_at as string,
-            artifacts: JSON.parse(row.artifacts as string || "[]"),
-            gateChecks: JSON.parse(row.gate_checks as string || "{}"),
-            provenance: JSON.parse(row.provenance as string || "{}"),
-            pushback: {
-                eligible: Boolean(row.pushback_eligible),
-                lastImportedAt: row.last_imported_at as string,
-                lastPushedAt: row.last_pushed_at as string,
-            }
-        };
+        return await studyRepo.getStudyById(id);
     } catch (e) {
         return null;
     }
 }
 
 export async function upsertEvidenceStudyInDB(study: EvidenceStudy): Promise<EvidenceStudy> {
-    const now = new Date().toISOString();
-    study.updatedAt = now;
-
-    await db.execute(`
-        INSERT INTO evidence_studies (
-            id, title, description, origin, linked_protocol_id, status, stage, stage_status, 
-            owner, created_at, updated_at, artifacts, gate_checks, provenance, 
-            pushback_eligible, last_imported_at, last_pushed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(id) DO UPDATE SET
-            title = excluded.title,
-            description = excluded.description,
-            status = excluded.status,
-            stage = excluded.stage,
-            stage_status = excluded.stage_status,
-            updated_at = excluded.updated_at,
-            artifacts = excluded.artifacts,
-            gate_checks = excluded.gate_checks,
-            provenance = excluded.provenance,
-            pushback_eligible = excluded.pushback_eligible,
-            last_pushed_at = excluded.last_pushed_at
-    `, [
-        study.id, study.title, study.description, study.origin, study.linkedProtocolId || null,
-        study.status, study.stage, study.stageStatus, study.owner, study.createdAt, study.updatedAt,
-        JSON.stringify(study.artifacts), JSON.stringify(study.gateChecks), JSON.stringify(study.provenance),
-        study.pushback.eligible ? 1 : 0, study.pushback.lastImportedAt || null, study.pushback.lastPushedAt || null
-    ]);
-
-    return study;
+    return await studyRepo.saveStudy(study);
 }

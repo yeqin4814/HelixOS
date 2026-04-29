@@ -1,6 +1,6 @@
 "use server"
 
-import { WikiRepository } from "./research/wiki-repository";
+import { notebookService } from "@/lib/services/research/notebook-service";
 import { ProtocolOrchestrator } from "@/packages/core/agents/src/protocol-engine/orchestrator";
 
 /**
@@ -11,9 +11,10 @@ export async function createProtocolFromNotebook(notebookId: string, title: stri
     
     try {
         // 1. Fetch wiki sections (synthesis results)
-        const sections = await WikiRepository.getWikiSections(notebookId);
+        const notebook = await notebookService.getNotebook(notebookId);
+        const sections = notebook?.wikiSections || [];
         
-        if (!sections || sections.length === 0) {
+        if (sections.length === 0) {
             throw new Error("Notebook has no synthesized wiki sections. Please run 'Synthesize' in the Research Notebook first.");
         }
 

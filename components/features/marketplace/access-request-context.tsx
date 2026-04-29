@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react"
 import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/access-actions"
 import { dispatchSemanticAction } from "@/lib/actions/semantic-actions"
-import type { AccessRequest, RequestStatus } from "@/lib/types/marketplace"
+import type { AccessRequest, RequestStatus } from "@helix/core-domain"
 
 interface AccessRequestContextType {
     requests: AccessRequest[]

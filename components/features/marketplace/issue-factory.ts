@@ -1,4 +1,4 @@
-import { AccessRequest, Issue } from "@/lib/types/marketplace"
+import { AccessRequest, Issue } from "@helix/core-domain"
 
 /**
  * Pure function to map an Access Request to a potential Issue.

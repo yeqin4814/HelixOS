@@ -1,6 +1,8 @@
-import { MappingLink, ColumnProfile, MappingStatus, MappingException } from './types';
+import { 
+    MappingLink, ColumnProfile, MappingStatus, MappingException, MappingSuggestion 
+} from "@helix/core-domain";
 import { OMOP_V54_SCHEMA } from './omop-schema';
-import { generatePropheticMapping, MappingSuggestion } from '@/app/omop-conversion/actions/prophesy-mapping';
+import { generatePropheticMapping } from '@/app/omop-conversion/actions/prophesy-mapping';
 
 /**
  * TripleLockEngine

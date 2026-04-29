@@ -1,7 +1,7 @@
 import { AccessRequestEntity, AccessRequestProps } from "./entity";
 import { IAccessRepository, IEvaluatorService } from "./ports";
 
-export interface AccessRequest {
+export interface AccessRequestInput {
     userId?: string;
     assetId: string;
     assetName: string;
@@ -30,7 +30,7 @@ export class ProcessAccessRequestUseCase {
      * 4. Persist the entity.
      * 5. Return the final request state.
      */
-    async execute(requestData: AccessRequest): Promise<AccessRequestProps> {
+    async execute(requestData: AccessRequestInput): Promise<AccessRequestProps> {
         console.log(`[USE CASE] Starting access request process for ${requestData.assetId}...`);
 
         // 1. Create Entity

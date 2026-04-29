@@ -2,7 +2,7 @@ import { motion } from "framer-motion"
 import { Badge } from "@/components/atomic/badge"
 import { Button } from "@/components/atomic/button"
 import { ArrowRight, Box, ShieldCheck, Layers, Package, ExternalLink } from "lucide-react"
-import { DataProduct } from "@/lib/types/marketplace"
+import { DataProduct } from "@helix/core-domain"
 import { AccessStatusBadge } from "@/components/features/access-status-badge"
 import { cn } from "@/lib/utils"
 

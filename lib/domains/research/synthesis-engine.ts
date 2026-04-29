@@ -1,6 +1,6 @@
-import { FindingCard, WikiSection, SynthesisInsight } from "@/types/research";
+import { FindingCard, WikiSection } from "@helix/core-domain";
 import { runWikiAgentMission, AgentModuleId } from "@/packages/core/agents/src/research/wiki-agents";
-import { WikiRepository } from "@/lib/actions/research/wiki-repository";
+import { notebookService } from "@/lib/services/research/notebook-service";
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { formatStudyBrief, compileWikiSection } from "@/lib/agents/tools/wiki-compiler";
 
@@ -17,7 +17,12 @@ export class SynthesisEngine {
         logger.info(`[SYNTHESIS] Starting roundtable for notebook: ${notebookId}`);
         
         try {
-            const findings = await WikiRepository.getFindings(notebookId);
+            const notebook = await notebookService.getNotebook(notebookId);
+            if (!notebook) {
+                return { success: false, sectionsGenerated: 0, error: "Notebook not found." };
+            }
+
+            const findings = notebook.findings;
             if (findings.length === 0) {
                 return { success: false, sectionsGenerated: 0, error: "No grounded nodes found for synthesis." };
             }
@@ -41,7 +46,7 @@ export class SynthesisEngine {
                     const missionResult = result.value;
                     const sectionId = `wiki_${Math.random().toString(36).substring(7)}`;
                     
-                    await WikiRepository.createSection(notebookId, {
+                    await notebookService.updateWikiSection(notebookId, {
                         id: sectionId,
                         title: missionResult.title,
                         content: missionResult.content,
@@ -57,7 +62,6 @@ export class SynthesisEngine {
             // Final Step: High-Fidelity Executive Compilation via llm-wiki-compiler
             if (sectionsGenerated > 0) {
                 try {
-                    const wikiSections = await WikiRepository.getWikiSections(notebookId);
                     const compilationResult = await (compileWikiSection as any).execute({ 
                         findings, 
                         sectionType: 'EXECUTIVE_SUMMARY',
@@ -65,7 +69,7 @@ export class SynthesisEngine {
                     });
                     
                     if (compilationResult.success) {
-                        await WikiRepository.createSection(notebookId, {
+                        await notebookService.updateWikiSection(notebookId, {
                             id: `wiki_exec_${Date.now()}`,
                             title: "Executive Research Synthesis",
                             content: compilationResult.data.content || compilationResult.data,
@@ -81,7 +85,6 @@ export class SynthesisEngine {
                 }
             }
 
-            await WikiRepository.updateNotebookTimestamp(notebookId);
             return { success: true, sectionsGenerated };
 
         } catch (error: any) {
@@ -94,12 +97,12 @@ export class SynthesisEngine {
      * Generates a Study Brief (Drafting Canvas backbone)
      */
     static async generateStudyBrief(notebookId: string): Promise<string> {
-        const sections = await WikiRepository.getWikiSections(notebookId);
+        const notebook = await notebookService.getNotebook(notebookId);
+        const sections = notebook?.wikiSections || [];
         if (sections.length === 0) return "No synthesized evidence available to generate a brief.";
 
         try {
             // Attempt high-fidelity formatting via llm-wiki-compiler
-            const notebook = await WikiRepository.getNotebook(notebookId);
             const briefResult = await (formatStudyBrief as any).execute({
                 sections,
                 notebookTitle: notebook?.name || "Research Notebook"

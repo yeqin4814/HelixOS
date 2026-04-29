@@ -1,8 +1,8 @@
 'use server';
 
-import { WikiRepository } from "./wiki-repository";
+import { notebookService } from "@/lib/services/research/notebook-service";
 import { getModel, instrumentedGenerateText } from "@/packages/core/agents/src/voltagent-config";
-import { FindingCard, WikiSection } from "@/types/research";
+import { FindingCard, WikiSection, GraphEdge } from "@helix/core-domain";
 import { revalidatePath } from "next/cache";
 
 interface SynthesisSection {
@@ -12,12 +12,7 @@ interface SynthesisSection {
   sectionType: string;
   confidenceScore: number;
   uncertaintyNotes?: string;
-}
-
-interface FindingSummary {
-    id: string;
-    title: string;
-    findings: string | null;
+  reasoning?: string;
 }
 
 /**
@@ -28,8 +23,13 @@ interface FindingSummary {
 export async function generateSynthesis(notebookId: string): Promise<{ success: boolean; error?: string }> {
   try {
     // 1. Fetch all findings and existing sections
-    const findings = await WikiRepository.getFindings(notebookId) as FindingSummary[];
-    const existingSections = await WikiRepository.getWikiSections(notebookId);
+    const notebook = await notebookService.getNotebook(notebookId);
+    if (!notebook) {
+        return { success: false, error: "Notebook not found." };
+    }
+    
+    const findings = notebook.findings;
+    const existingSections = notebook.wikiSections || [];
     
     if (findings.length === 0) {
       return { success: false, error: "No evidence found in the notebook to synthesize." };
@@ -76,7 +76,7 @@ Be precise. Cite the specific ID of every finding used in a section.`;
     });
 
     // 4. Parse response
-    let sections: (SynthesisSection & { reasoning?: string })[] = [];
+    let sections: SynthesisSection[] = [];
     try {
       const parsed = JSON.parse(result.text);
       sections = Array.isArray(parsed) ? parsed : (parsed.sections || []);
@@ -85,29 +85,26 @@ Be precise. Cite the specific ID of every finding used in a section.`;
       return { success: false, error: "Failed to parse agent response. Please retry." };
     }
 
-    // 5. Clear existing automated sections (optional, or append?)
-    // For now, we append but we could have a "Clear and Re-generate" policy.
-
-    // 6. Persist sections
+    // 5. Persist sections
     for (const section of sections) {
-      await WikiRepository.createSection(notebookId, {
+      await notebookService.updateWikiSection(notebookId, {
         title: section.title,
         content: section.content,
         sourceIds: section.sourceIds,
         sectionType: section.sectionType as any,
-        confidenceScore: section.confidenceScore,
+        confidenceScore: section.confidenceScore / 100, // Normalize to 0-1 if repository expects it
         uncertaintyNotes: section.uncertaintyNotes,
+        reasoning: section.reasoning,
         agentId: 'helix-meta-synthesis'
       });
     }
 
-    // 7. Generate Graph Edges (Knowledge Graph Expansion)
-    // We create edges between findings that are cited together in the same section
+    // 6. Generate Graph Edges (Knowledge Graph Expansion)
     for (const section of sections) {
         if (section.sourceIds && section.sourceIds.length > 1) {
             for (let i = 0; i < section.sourceIds.length; i++) {
                 for (let j = i + 1; j < section.sourceIds.length; j++) {
-                    await WikiRepository.createGraphEdge(notebookId, {
+                    await notebookService.createKnowledgeEdge(notebookId, {
                         source: section.sourceIds[i],
                         target: section.sourceIds[j],
                         type: 'SEMANTIC_LATENT',

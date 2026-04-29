@@ -33,7 +33,7 @@ vi.mock("@/components/atomic/toast", () => ({
 }))
 
 import { MarketplaceProvider, useMarketplace } from './marketplace-context'
-import { AccessRequest, Issue, RequestStatus } from "@/lib/types/marketplace"
+import { AccessRequest, Issue, RequestStatus } from "@helix/core-domain"
 import { updateRequestStatusAction } from '@/lib/actions/access-actions'
 
 // Mock localStorage

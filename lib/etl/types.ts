@@ -16,28 +16,17 @@ export interface TaskDefinition {
     mappings: FieldMapping[];
 }
 
-export type MappingMode = 'auto_detected' | 'manual_override' | 'agentic_scout' | 'triple_lock';
+import { 
+    MappingMode, MappingStatus, MappingException, MappingLink, 
+    ETLResult, ColumnProfile, MappingDecision, OMOPStep, 
+    OMOPConversionState 
+} from "@helix/core-domain";
 
-export type MappingStatus = 'draft' | 'conflict' | 'violation' | 'low_confidence' | 'verified';
-
-export interface MappingException {
-    type: 'DATA_TYPE_MISMATCH' | 'CONSENSUS_SPLIT' | 'DOMAIN_VIOLATION' | 'LOW_CONFIDENCE';
-    reason: string;
-    message?: string;
-    evidence?: string[];
-    severity: 'error' | 'warning';
-    suggestedFix?: string;
-}
-
-export interface MappingLink {
-    sourceColumn: string;
-    targetTable: string;
-    targetColumn: string;
-    confidence: number;
-    logic: string;
-    status: MappingStatus;
-    exception?: MappingException;
-}
+export type { 
+    MappingMode, MappingStatus, MappingException, MappingLink, 
+    ETLResult, ColumnProfile, MappingDecision, OMOPStep, 
+    OMOPConversionState 
+};
 
 import { ETLManifest } from "./manifest-schema";
 
@@ -57,43 +46,6 @@ export interface ETLContext {
     [key: string]: unknown;
 }
 
-export interface ETLResult {
-    status: "Success" | "Failure" | "Skipped" | "In_Progress";
-    job_id?: string;
-    error?: string;
-    table?: string;
-    records_processed?: number;
-    records_generated?: number;
-    tables_enriched?: string[];
-    table_metrics?: Record<string, number>;
-    validation_status?: string;
-    profiles?: ColumnProfile[];
-    performance_mode?: 'row_by_row' | 'vectorized';
-    execution_time_ms?: number;
-    message?: string;
-    [key: string]: unknown;
-}
-
-export interface ColumnProfile {
-    columnName: string;
-    dataType: string;
-    nullCount: number;
-    nullPercentage: number;
-    uniqueCount: number;
-    topValues: Array<{ value: string | number | boolean | null; count: number }>;
-}
-
-export interface MappingDecision {
-    sourceField: string;
-    targetField: string;
-    sourceTable: string;
-    targetTable: string;
-    transformation?: string;
-    confidence: number;
-    mode: MappingMode;
-    agentRationale?: string;
-}
-
 export interface PipelineDefinition {
     name: string;
     version: string;
@@ -102,36 +54,6 @@ export interface PipelineDefinition {
     batch_size?: number;
     concurrency?: number;
     tasks: TaskDefinition[];
-}
-
-// TaskResult moved into ETLResult mapping
-
-export type OMOPStep = 'LOAD' | 'MAP' | 'TRANSFORM' | 'VERIFY';
-
-export interface AgenticSkill {
-    id: string;
-    name: string;
-    description: string;
-    status: 'idle' | 'running' | 'completed' | 'failed';
-    lastRun?: string;
-}
-
-export interface OMOPConversionState {
-    step: OMOPStep;
-    pipelineId: string;
-    selectedSourceTables: string[];
-    mappingDecisions: MappingDecision[];
-    activeSkills: AgenticSkill[];
-    isTransforming: boolean;
-    auditLog: ConversionAudit[];
-}
-
-export interface ConversionAudit {
-    timestamp: string;
-    operation: string;
-    actor: 'system' | 'researcher' | 'agent';
-    details: string;
-    integrity_score?: number;
 }
 
 /**

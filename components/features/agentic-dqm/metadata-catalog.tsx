@@ -54,8 +54,10 @@ export function MetadataCatalog() {
                     .catch(e => console.warn("Failed to fetch sync status", e));
 
                 const res = await fetch('/api/agents/semantic/metadata/entities');
+                console.log("[MetadataCatalog] Response status:", res.status);
                 if (!res.ok) throw new Error("Failed to fetch entities");
                 const data = await res.json();
+                console.log("[MetadataCatalog] Received data:", data);
                 const fetchedEntities = data.entities || [];
                 setEntities(fetchedEntities);
                 
@@ -64,7 +66,7 @@ export function MetadataCatalog() {
                     setSelectedEntity(fetchedEntities[0]);
                 }
             } catch (error) {
-                console.error("Failed to load entities:", error);
+                console.error("[MetadataCatalog] Failed to load entities:", error);
                 setError("Unable to connect to the EASL Metadata layer. Please verify Turso connectivity.");
             } finally {
                 setLoading(false);

@@ -1,8 +1,7 @@
 'use server';
 
-import { WikiRepository } from "./wiki-repository";
+import { notebookService } from "@/lib/services/research/notebook-service";
 import { getModel, instrumentedGenerateText } from "@/packages/core/agents/src/voltagent-config";
-import { ChatMessage } from "@/types/research";
 
 export async function sendNotebookChatMessage(
   notebookId: string, 
@@ -10,15 +9,17 @@ export async function sendNotebookChatMessage(
 ): Promise<{ success: boolean; data?: string; error?: string }> {
   try {
     // 1. Fetch notebook context (findings + wiki)
-    const findings = await WikiRepository.getFindings(notebookId);
-    const wiki = await WikiRepository.getWikiSections(notebookId);
+    const notebook = await notebookService.getNotebook(notebookId);
+    if (!notebook) {
+        return { success: false, error: "Notebook not found." };
+    }
     
     const context = `
 EVIDENCE BASE:
-${findings.map(f => `[${f.id}] ${f.title}: ${f.findings}`).join('\n')}
+${notebook.findings.map(f => `[${f.id}] ${f.title}: ${f.findings}`).join('\n')}
 
 WIKI SYNTHESIS:
-${wiki.map(s => `## ${s.title}\n${s.content}`).join('\n\n')}
+${(notebook.wikiSections || []).map(s => `## ${s.title}\n${s.content}`).join('\n\n')}
 `;
 
     const systemPrompt = `You are the Helix Intelligence Assistant. You are currently assisting a researcher in a specialized Research Notebook.

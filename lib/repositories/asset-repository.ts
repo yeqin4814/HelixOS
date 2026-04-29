@@ -1,4 +1,4 @@
-import { MarketplaceAsset } from "@/lib/types/marketplace"
+import { MarketplaceAsset } from "@helix/core-domain"
 
 export interface IAssetRepository {
     getAssets(): Promise<MarketplaceAsset[]>

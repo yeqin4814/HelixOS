@@ -1,4 +1,4 @@
-import { DataProduct } from "@/lib/types/marketplace"
+import { DataProduct } from "@helix/core-domain"
 
 export const MOCK_PRODUCTS: DataProduct[] = [
     {

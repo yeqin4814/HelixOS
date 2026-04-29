@@ -1,3 +1,21 @@
+import { 
+  ResearchNotebook as CoreResearchNotebook, 
+  FindingCard as CoreFindingCard, 
+  WikiSection as CoreWikiSection, 
+  NativeResearchNote as CoreNativeResearchNote,
+  GraphEdge as CoreGraphEdge,
+  NativeNoteSourceType as CoreNativeNoteSourceType
+} from "@helix/core-domain";
+
+export type { 
+  CoreResearchNotebook as ResearchNotebook,
+  CoreFindingCard as FindingCard,
+  CoreWikiSection as WikiSection,
+  CoreNativeResearchNote as NativeResearchNote,
+  CoreGraphEdge as GraphEdge,
+  CoreNativeNoteSourceType as NativeNoteSourceType
+};
+
 export type SearchStrategy = 'helix-weighted' | 'clinical-first' | 'impact-factor' | 'recent-only' | 'regulatory-first' | 'semantic-deep'
 
 export type SupportedLanguage = 'en' | 'es' | 'fr' | 'de' | 'zh' | 'ja'
@@ -32,54 +50,6 @@ export interface ResearchAnalytics {
   }
 }
 
-export interface FindingCard {
-  id: string
-  type: 'publication' | 'clinical_trial' | 'patent' | 'grant' | 'dataset'
-  title: string
-  authors?: string
-  source: string
-  year?: number
-  relevance: number
-  findings: string
-  entities: string[]
-  url?: string
-  nctId?: string
-  status?: string
-  analytics?: ResearchAnalytics
-  vault?: 'personal' | 'foundry'
-  createdAt?: Date
-}
-
-export interface ResearchNotebook {
-  id: string
-  name: string
-  description?: string
-  findings: FindingCard[]
-  nativeNotes?: NativeResearchNote[]
-  wikiSections?: WikiSection[]
-  graphData?: GraphData
-  createdAt: Date
-}
-
-export interface WikiSection {
-  id: string
-  title: string
-  content: string
-  sourceIds: string[]
-  agentId?: string
-  updatedAt: Date
-  sectionType?: 'SUMMARY' | 'PROFILE' | 'SOP' | 'INSIGHT'
-  confidenceScore?: number
-  uncertaintyNotes?: string
-  reasoning?: string
-  metadata?: {
-    confidence: number
-    lastUpdated: string
-    sourcesCount: number
-  }
-  linkedSectionIds?: string[]
-}
-
 export interface GraphNode {
   id: string
   type: 'FINDING' | 'SECTION'
@@ -88,35 +58,9 @@ export interface GraphNode {
   color?: string
 }
 
-export interface GraphEdge {
-  id: string
-  source: string
-  target: string
-  type: 'CONTAINS' | 'REFERENCES' | 'SIMILAR' | 'EVIDENCE_FOR' | 'SEMANTIC_LATENT'
-  weight?: number
-  metadata?: any
-}
-
 export interface GraphData {
   nodes: GraphNode[]
-  links: GraphEdge[]
-}
-
-export type NativeNoteSourceType = 'upload' | 'url' | 'manual'
-
-export interface NativeResearchNote {
-  id: string
-  notebookId: string
-  title: string
-  content: string
-  sourceType: NativeNoteSourceType
-  sourceLabel?: string
-  sourceUrl?: string
-  fileName?: string
-  mimeType?: string
-  nativeMetadata?: Record<string, unknown>
-  createdAt: Date
-  updatedAt: Date
+  links: CoreGraphEdge[]
 }
 
 export interface Message {
@@ -207,7 +151,7 @@ export interface CochraneResult {
 }
 
 export interface DiscoverySearchResults {
-  results: FindingCard[]
+  results: CoreFindingCard[]
   pubmed: PubMedResult[]
   clinicalTrials: ClinicalTrialResult[]
   cochrane: CochraneResult[]

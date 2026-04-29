@@ -1,12 +1,10 @@
 "use server"
 
-import { WikiRepository } from "./wiki-repository"
-import { FindingCard, WikiSection } from "@/types/research"
+import { notebookService } from "@/lib/services/research/notebook-service"
+import { FindingCard, WikiSection, GraphEdge } from "@helix/core-domain"
 import { runWikiAgentMission } from "@/packages/core/agents/src/research/wiki-agents"
 import { revalidatePath } from "next/cache"
 import { v4 as uuidv4 } from "uuid"
-// TODO: Implement or import syncNotebookGraph from native-notebook-actions
-// import { syncNotebookGraph } from "./native-notebook-actions"
 
 /**
  * Stage 1: The Librarian analyzes the new evidence against the existing Wiki.
@@ -27,11 +25,11 @@ export async function compoundEvidenceToWiki(
   if (sources.length === 0 && !customPrompt) return { success: false, error: "No grounded nodes found" }
 
   // Fetch notebook manifest for intent boundaries
-  const notebooks = await WikiRepository.getNotebookManifest(notebookId);
+  const notebook = await notebookService.getNotebook(notebookId);
   
   // Prioritize the "Project Objectives" wiki section if it exists
   const researchMission = existingSections.find(s => s.title.toLowerCase() === 'project objectives');
-  const intentManifest = researchMission?.content || notebooks[0]?.intent_manifest;
+  const intentManifest = researchMission?.content || notebook?.description;
   
   interface WikiAgentResult {
     content: string;
@@ -59,13 +57,14 @@ export async function compoundEvidenceToWiki(
         ...newFindings.map(f => f.id)
       ]));
 
-      await WikiRepository.updateSection(notebookId, missionResult.targetId, {
+      await notebookService.updateWikiSection(notebookId, {
+        id: missionResult.targetId,
         title: missionResult.title,
         content: resolvedContent,
         sourceIds: mergedSources,
         agentId: missionResult.agentId || 'Librarian',
         sectionType: (missionResult.sectionType || 'SUMMARY') as any,
-        confidenceScore: missionResult.confidenceScore || 100,
+        confidenceScore: missionResult.confidenceScore || 1.0,
         uncertaintyNotes: missionResult.uncertaintyNotes || undefined
       });
       
@@ -74,14 +73,14 @@ export async function compoundEvidenceToWiki(
 
     } else {
       const id = `wiki_${uuidv4().substring(0, 8)}`
-      await WikiRepository.createSection(notebookId, {
+      await notebookService.updateWikiSection(notebookId, {
         id,
         title: missionResult.title,
         content: resolvedContent,
         sourceIds: newFindings.map(f => f.id),
         agentId: missionResult.agentId || 'Librarian',
         sectionType: (missionResult.sectionType || 'SUMMARY') as any,
-        confidenceScore: missionResult.confidenceScore || 100,
+        confidenceScore: missionResult.confidenceScore || 1.0,
         uncertaintyNotes: missionResult.uncertaintyNotes || undefined
       });
       
@@ -95,8 +94,8 @@ export async function compoundEvidenceToWiki(
 
 export async function getWikiSections(notebookId: string) {
     try {
-        const sections = await WikiRepository.getWikiSections(notebookId);
-        return { success: true, sections };
+        const notebook = await notebookService.getNotebook(notebookId);
+        return { success: true, sections: notebook?.wikiSections || [] };
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Unknown error';
         return { success: false, error: message };
@@ -108,7 +107,7 @@ export async function updateWikiSection(section: WikiSection & { notebookId?: st
         if (!section.notebookId) {
             throw new Error("notebookId is required");
         }
-        await WikiRepository.updateSection(section.notebookId, section.id, section);
+        await notebookService.updateWikiSection(section.notebookId, section);
         revalidatePath("/notebook");
         return { success: true };
     } catch (error) {
@@ -117,9 +116,10 @@ export async function updateWikiSection(section: WikiSection & { notebookId?: st
     }
 }
 
-export async function deleteWikiSection(sectionId: string) {
+export async function deleteWikiSection(sectionId: string, notebookId?: string) {
     try {
-        await WikiRepository.deleteSection(sectionId);
+        if (!notebookId) throw new Error("Notebook ID required for deletion");
+        await notebookService.deleteWikiSection(notebookId, sectionId);
         revalidatePath("/notebook");
         return { success: true };
     } catch (error) {
@@ -129,9 +129,7 @@ export async function deleteWikiSection(sectionId: string) {
 }
 
 async function finalizeWikiAction(notebookId: string) {
-  await WikiRepository.updateNotebookTimestamp(notebookId);
-  // TODO: Implement syncNotebookGraph
-  // await syncNotebookGraph(notebookId);
+  // Timestamp update is handled by the service/repository
   await discoverLatentRelationships(notebookId);
   revalidatePath("/notebook");
 }
@@ -142,10 +140,8 @@ async function finalizeWikiAction(notebookId: string) {
 export async function discoverLatentRelationships(notebookId: string) {
     console.log(`[GRAPH-MASON] Scanning notebook ${notebookId} for hidden connections...`);
     
-    const [sections, _] = await Promise.all([
-        WikiRepository.getWikiSections(notebookId),
-        WikiRepository.getFindings(notebookId)
-    ]);
+    const notebook = await notebookService.getNotebook(notebookId);
+    const sections = notebook?.wikiSections || [];
 
     if (sections.length < 2) return { success: true, connections: 0 };
 
@@ -160,7 +156,7 @@ export async function discoverLatentRelationships(notebookId: string) {
             
             if (!alreadyLinked) {
                 if (await evaluateLatentRelation(s1, s2)) {
-                    await WikiRepository.createGraphEdge(notebookId, {
+                    await notebookService.createKnowledgeEdge(notebookId, {
                         source: s1.id,
                         target: s2.id,
                         type: 'SEMANTIC_LATENT',

@@ -34,10 +34,10 @@ async function testPipeline() {
         const result = await omopAdapter.executeGoldTransformations(tableName);
 
         console.log("ETL Result Summary:");
-        console.log("- Success:", result.success);
-        console.log("- Records Scanned:", result.records_scanned);
+        console.log("- Success:", result.success ?? (result.status === 'Success'));
+        console.log("- Records Processed:", result.records_processed ?? result.records_scanned);
         console.log("- Tasks executed:");
-        (result as any).tasks.forEach((t: any) => console.log(`  - ${t.name}: ${t.records_inserted} inserted`));
+        (result.tasks || []).forEach((t: any) => console.log(`  - ${t.name}: ${t.records_inserted} inserted`));
 
         // 4. Verification
         const condCount = await db.query("SELECT COUNT(*) as count FROM omop_condition_occurrence");

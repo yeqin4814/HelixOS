@@ -1,14 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { compoundEvidenceToWiki, discoverLatentRelationships } from './wiki-actions'
-import { WikiRepository } from './wiki-repository'
+import { notebookService } from '@/lib/services/research/notebook-service'
 import * as WikiAgents from '@/packages/core/agents/src/research/wiki-agents'
 
 // Mock dependencies
-vi.mock('./wiki-repository')
+vi.mock('@/lib/services/research/notebook-service')
 vi.mock('@/packages/core/agents/src/research/wiki-agents')
-vi.mock('./native-notebook-actions', () => ({
-  syncNotebookGraph: vi.fn()
-}))
 vi.mock('next/cache', () => ({
   revalidatePath: vi.fn()
 }))
@@ -33,7 +30,16 @@ describe('Research Wiki Integration Flow', () => {
     describe('compoundEvidenceToWiki', () => {
         it('should create a new section if missionResult mode is create', async () => {
             // Setup Mocks
-            vi.mocked(WikiRepository.getNotebookManifest).mockResolvedValue([{ intent_manifest: 'Test intent' }])
+            vi.mocked(notebookService.getNotebook).mockResolvedValue({ 
+                id: notebookId, 
+                name: 'Test Notebook',
+                description: 'Test intent',
+                findings: [],
+                wikiSections: [],
+                edges: [],
+                notes: []
+            } as any)
+            
             vi.mocked(WikiAgents.runWikiAgentMission).mockResolvedValue({
                 mode: 'create',
                 title: 'New Section',
@@ -46,16 +52,23 @@ describe('Research Wiki Integration Flow', () => {
             
             expect(result.success).toBe(true)
             expect(result.mode).toBe('create')
-            expect(WikiRepository.createSection).toHaveBeenCalledWith(notebookId, expect.objectContaining({
+            expect(notebookService.updateWikiSection).toHaveBeenCalledWith(notebookId, expect.objectContaining({
                 title: 'New Section',
                 content: 'Synthesized content'
             }))
-            expect(WikiRepository.updateNotebookTimestamp).toHaveBeenCalled()
         })
 
         it('should update an existing section if missionResult mode is update', async () => {
             // Setup Mocks
-            vi.mocked(WikiRepository.getNotebookManifest).mockResolvedValue([])
+            vi.mocked(notebookService.getNotebook).mockResolvedValue({ 
+                id: notebookId, 
+                name: 'Test Notebook',
+                findings: [],
+                wikiSections: [],
+                edges: [],
+                notes: []
+            } as any)
+            
             vi.mocked(WikiAgents.runWikiAgentMission).mockResolvedValue({
                 mode: 'update',
                 targetId: 's1',
@@ -68,7 +81,8 @@ describe('Research Wiki Integration Flow', () => {
             
             expect(result.success).toBe(true)
             expect(result.mode).toBe('update')
-            expect(WikiRepository.updateSection).toHaveBeenCalledWith(notebookId, 's1', expect.objectContaining({
+            expect(notebookService.updateWikiSection).toHaveBeenCalledWith(notebookId, expect.objectContaining({
+                id: 's1',
                 content: 'Synthesized content deeper findings'
             }))
         })
@@ -77,17 +91,23 @@ describe('Research Wiki Integration Flow', () => {
     describe('discoverLatentRelationships', () => {
         it('should create semantic latent edges if overlapping entities are found', async () => {
             const sections = [
-                { id: 's1', title: 'GLP-1 Study', content: 'Focuses on **Metformin** markers.' },
-                { id: 's2', title: 'Metformin Metabolism', content: 'How **Metformin** is absorbed.' }
+                { id: 's1', title: 'GLP-1 Study', content: 'Focuses on **Metformin** and **HbA1c** markers.' },
+                { id: 's2', title: 'Metformin Metabolism', content: 'How **Metformin** affects **HbA1c** levels.' }
             ]
-            vi.mocked(WikiRepository.getWikiSections).mockResolvedValue(sections as any)
-            vi.mocked(WikiRepository.getFindings).mockResolvedValue([])
+            vi.mocked(notebookService.getNotebook).mockResolvedValue({ 
+                id: notebookId,
+                name: 'Test',
+                findings: [],
+                wikiSections: sections as any,
+                edges: [],
+                notes: []
+            } as any)
 
             const result = await discoverLatentRelationships(notebookId)
             
             expect(result.success).toBe(true)
             // One latent link should be detected because of 'Metformin' and reciprocity check
-            expect(WikiRepository.createGraphEdge).toHaveBeenCalled()
+            expect(notebookService.createKnowledgeEdge).toHaveBeenCalled()
         })
     })
 })

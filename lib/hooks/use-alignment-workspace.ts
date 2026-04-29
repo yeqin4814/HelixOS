@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { MappingLink } from "@/lib/etl/types";
+import { MappingLink, MappingSuggestion } from "@helix/core-domain";
 import { TripleLockEngine } from "@/lib/etl/triple-lock-engine";
-import { MappingSuggestion } from "@/app/omop-conversion/actions/prophesy-mapping";
 import { useFeedback } from "@/lib/hooks/use-feedback";
 
 interface UseAlignmentWorkspaceProps {

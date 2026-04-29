@@ -2,7 +2,8 @@ import { useState, useCallback, useEffect } from "react";
 import Papa from "papaparse";
 import JSZip from "jszip";
 import { IngestionClient } from "@/lib/etl/ingestion-client";
-import { generatePropheticMapping, MappingSuggestion } from "../actions/prophesy-mapping";
+import { MappingSuggestion } from "@helix/core-domain";
+import { generatePropheticMapping } from "../actions/prophesy-mapping";
 
 export interface OmopStats {
     rowCount: number;

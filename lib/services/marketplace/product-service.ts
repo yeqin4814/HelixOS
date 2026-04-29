@@ -1,4 +1,4 @@
-import { DataProduct } from "@/lib/types/marketplace";
+import { DataProduct } from "@helix/core-domain";
 import { Domain } from "@/lib/domain/marketplace/domain";
 import { MOCK_PRODUCTS } from "@/lib/data/mock-marketplace-data";
 

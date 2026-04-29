@@ -6,7 +6,7 @@ import { useLocalStorageSync } from "@/lib/hooks/use-local-storage-sync"
 import { getRequestsAction, updateRequestStatusAction } from "@/lib/actions/access-actions"
 import { createIssueFromRequest } from "./issue-factory"
 
-import { AccessRequest, Issue, RequestStatus } from "@/lib/types/marketplace"
+import { AccessRequest, Issue, RequestStatus } from "@helix/core-domain"
 export type { AccessRequest, Issue, RequestStatus }
 
 interface MarketplaceContextType {

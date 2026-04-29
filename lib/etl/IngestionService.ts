@@ -1,6 +1,6 @@
 import { db } from "../db";
 import { logger } from "@/packages/core/agents/src/voltagent-config";
-import { StagingStats } from "../adapters/omop/types";
+import { StagingStats } from "@helix/core-domain";
 import { ColumnProfile } from "./types";
 import { sanitizeStagingTableName, sanitizeColumnName } from "./utils";
 
