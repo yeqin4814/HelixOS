@@ -161,7 +161,7 @@ export const insightHandlers: Record<string, ActionHandler> = {
             stencilId: "budget-impact",
             title: "Market Access Budget Impact",
             status: "completed",
-            headline: result.totalBudgetImpact > 10000000 ? "HIGH IMPACT" : "MODERATE IMPACT",
+            headline: result.treatedPatients > 200000 ? "HIGH IMPACT" : "MODERATE IMPACT",
             summary: result.recommendation
         });
 

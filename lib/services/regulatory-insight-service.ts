@@ -5,12 +5,13 @@
  * AE signal prediction based on clinical data.
  * Satisfies SRP (F9) by separating compliance and clinical monitoring.
  */
+import type { ProtocolDraftAnalysisResult, AESignalPredictionResult, AdBoardClusterResult } from "@/lib/domain/insight-types";
 export class RegulatoryInsightService {
 
     /**
      * Scans draft protocols against ICH/EMA/FDA guidances.
      */
-    async analyzeProtocolDraft(regulatoryBody: string): Promise<any> {
+    async analyzeProtocolDraft(regulatoryBody: string): Promise<ProtocolDraftAnalysisResult> {
         return {
             flagsDetected: 3,
             keyInconsistency: "Missing pediatric extrapolation endpoints per 2025 ICH E11.",
@@ -22,7 +23,7 @@ export class RegulatoryInsightService {
     /**
      * Early AE Signal Predictor (Pharmacovigilance).
      */
-    async predictAESignals(sensitivity: number): Promise<any> {
+    async predictAESignals(sensitivity: number): Promise<AESignalPredictionResult> {
         return {
             modelsRun: "LSTM over raw EDC narratives",
             signalDetected: sensitivity > 70 ? "Yes" : "No",
@@ -34,7 +35,7 @@ export class RegulatoryInsightService {
     /**
      * Advisory Board Theme Clustering.
      */
-    async clusterAdBoard(focus: string): Promise<any> {
+    async clusterAdBoard(focus: string): Promise<AdBoardClusterResult> {
         return {
             focus,
             keyTheme: "Strong concern regarding infusion duration",

@@ -5,12 +5,13 @@
  * hospital economic value, and predictive maintenance (IoT).
  * Satisfies SRP (F9) by separating hardware-software-UX.
  */
+import type { DeviceUsabilityResult, HospitalValueResult, DeviceMaintenanceResult } from "@/lib/domain/insight-types";
 export class MedTechInsightService {
 
     /**
      * ISO 62366-1 Usability Analysis.
      */
-    async analyzeDeviceUsability(deviceId: string, iteration: string) {
+    async analyzeDeviceUsability(deviceId: string, iteration: string): Promise<DeviceUsabilityResult> {
         return {
             criticalFlaws: 2,
             usabilityScore: "68/100",
@@ -26,7 +27,7 @@ export class MedTechInsightService {
     /**
      * Hospital VAC Committee Value Proposition.
      */
-    async simulateHospitalValue(hospitalId: string, procedure: string) {
+    async simulateHospitalValue(hospitalId: string, procedure: string): Promise<HospitalValueResult> {
         return {
             projectedSavings: "$124,500 / year",
             losReduction: "0.8 days per procedure",
@@ -38,7 +39,7 @@ export class MedTechInsightService {
     /**
      * AI-driven IoT Predictive Maintenance.
      */
-    async predictDeviceMaintenance(equipmentClass: string) {
+    async predictDeviceMaintenance(equipmentClass: string): Promise<DeviceMaintenanceResult> {
         return {
             failureRisk: "Moderate (32% in next 30 days)",
             predictedComponent: "Helium Compressor (Imaging System)",

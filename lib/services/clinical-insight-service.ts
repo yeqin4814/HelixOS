@@ -1,4 +1,5 @@
 import { studyRepository } from "../adapters/repositories/sqlite-study-repository";
+import type { TrialFeasibilityResult, PTRSResult, EnrollmentForecastResult, SiteBurdenResult } from "@/lib/domain/insight-types";
 
 /**
  * Clinical Insight Service (Phase 5: Decomposition)
@@ -12,7 +13,7 @@ export class ClinicalInsightService {
     /**
      * Trial Feasibility & Site Selection logic.
      */
-    async analyzeTrialFeasibility(cohortFilters: string, geography: string): Promise<any> {
+    async analyzeTrialFeasibility(cohortFilters: string, geography: string): Promise<TrialFeasibilityResult> {
         console.log(`[CLINICAL SERVICE] Site identification for ${geography}...`);
         
         const topSites = await studyRepository.getSiteFeasibility(cohortFilters, geography);
@@ -28,7 +29,7 @@ export class ClinicalInsightService {
     /**
      * Probability of Technical & Regulatory Success (PTRS)
      */
-    async analyzePTRS(moleculeClass: string, studyPhase: string): Promise<any> {
+    async analyzePTRS(moleculeClass: string, studyPhase: string): Promise<PTRSResult> {
         console.log(`[CLINICAL SERVICE] Projecting PTRS for ${moleculeClass}...`);
 
         const basePTS = moleculeClass === 'biologic' ? 0.65 : 0.45;
@@ -51,7 +52,7 @@ export class ClinicalInsightService {
     /**
      * Dynamic Enrollment Forecaster.
      */
-    async analyzeEnrollment(targetVolume: number, competitionFactor: string): Promise<any> {
+    async analyzeEnrollment(targetVolume: number, competitionFactor: string): Promise<EnrollmentForecastResult> {
         const delay = competitionFactor === 'high' ? '4.5 months' : '1.2 months';
 
         return {
@@ -66,7 +67,7 @@ export class ClinicalInsightService {
     /**
      * Protocol Site Burden Quantifier.
      */
-    async analyzeSiteBurden(decentralizationFocus: string): Promise<any> {
+    async analyzeSiteBurden(decentralizationFocus: string): Promise<SiteBurdenResult> {
         const complianceRisk = decentralizationFocus === 'trad' ? "High" : "Low";
 
         return {

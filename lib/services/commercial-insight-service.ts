@@ -1,4 +1,5 @@
 import { hcpRepository } from "../adapters/repositories/sqlite-hcp-repository";
+import type { PatientSentimentResult, KOLImpactResult, BudgetImpactResult, CongressSummaryResult, CommercialLaunchResult, PatientJourneyResult } from "@/lib/domain/insight-types";
 
 /**
  * Commercial Insight Service (Phase 5: Decomposition)
@@ -28,7 +29,7 @@ export class CommercialInsightService {
     /**
      * Qualitative patient sentiment parser.
      */
-    async analyzePatientSentiment(dataSource: string, keyword: string): Promise<any> {
+    async analyzePatientSentiment(dataSource: string, keyword: string): Promise<PatientSentimentResult> {
         return {
             dataSource,
             keyword,
@@ -42,7 +43,7 @@ export class CommercialInsightService {
     /**
      * KOL Execution vs. Impact Matrix.
      */
-    async analyzeKOLImpact(lookback: string): Promise<any> {
+    async analyzeKOLImpact(lookback: string): Promise<KOLImpactResult> {
         return {
             correlation: "Only 12% correlation between MSL visit volume and strategic output.",
             tierShift: "22 KOLs categorized as 'High Engagement / Low Impact'.",
@@ -54,7 +55,7 @@ export class CommercialInsightService {
     /**
      * Simulates Budget Impact on payers.
      */
-    async simulateBudgetImpact(marketShare: number): Promise<any> {
+    async simulateBudgetImpact(marketShare: number): Promise<BudgetImpactResult> {
         const totalPayerPopulation = 1000000; // 1M lives
         const treatedPatients = Math.floor(totalPayerPopulation * (marketShare / 100));
         const pmpm = (treatedPatients * 50) / totalPayerPopulation;
@@ -70,7 +71,7 @@ export class CommercialInsightService {
     /**
      * Congress & Literature Auto-Analyzer.
      */
-    async summarizeCongress(congress: string): Promise<any> {
+    async summarizeCongress(congress: string): Promise<CongressSummaryResult> {
         return {
             abstractsScanned: 1240,
             paradigmShift: "Shift to combination ADCs in 2L settings.",
@@ -82,7 +83,7 @@ export class CommercialInsightService {
     /**
      * Commercial Launch Trajectory Analysis.
      */
-    async analyzeCommercialLaunch(competitor: string, lookback: string): Promise<any> {
+    async analyzeCommercialLaunch(competitor: string, lookback: string): Promise<CommercialLaunchResult> {
         return {
             competitor,
             lookback,
@@ -95,7 +96,7 @@ export class CommercialInsightService {
     /**
      * Patient Journey & Funnel Drop-off Analysis.
      */
-    async analyzePatientJourney(funnelStage: string): Promise<any> {
+    async analyzePatientJourney(funnelStage: string): Promise<PatientJourneyResult> {
         return {
             funnelStage,
             dropOffRate: "34%",

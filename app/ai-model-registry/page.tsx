@@ -5,14 +5,12 @@ import { ModelCard, AIModel } from "@/components/features/model-card"
 import { FacetedFilter } from "@/components/features/faceted-filter"
 import { Input } from "@/components/atomic/input"
 import { Button } from "@/components/atomic/button"
-import { Search, Plus, Filter, Activity, Loader2, ShieldCheck, ShieldAlert, Sparkles, LayoutDashboard, BrainCircuit } from "lucide-react"
+import { Search, Plus, Activity, ShieldCheck, Sparkles, LayoutDashboard, BrainCircuit } from "lucide-react"
 import { PageHeader } from "@/components/atomic/page-header"
-import { verifyModelComplianceAction, generateTrustReportAction, ComplianceAuditResult } from "@/lib/actions/model-actions"
 import { ComplianceReport } from "@/components/features/compliance-report"
 import { TrustedAIDashboard as ManagementDashboard } from "@/components/features/trusted-ai-dashboard"
 import { useAuth } from "@/components/auth-context"
 import { useUnifiedAIModels } from "@/hooks/use-unified-ai-models"
-import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
 import { Skeleton } from "@/components/atomic/skeleton"
 import { ModelConcierge } from "@/components/features/ai/model-concierge"
@@ -28,22 +26,21 @@ import {
 } from "@/components/atomic/dialog"
 import { Badge } from "@/components/atomic/badge"
 import { cn } from "@/lib/utils"
-
-
 import { ObjectiveSelector } from "@/components/features/ai/objective-selector"
+import { useAIRegistryPageState } from "@/lib/hooks/use-ai-registry-page-state"
 
 export default function AIRegistryPage() {
     const { isAdmin } = useAuth()
-    const [showObservability, setShowObservability] = React.useState(false)
-    const feedback = useFeedback()
-    const [verifyingId, setVerifyingId] = React.useState<string | null>(null)
-    const [isVerifying, setIsVerifying] = React.useState(false)
-    const [auditResult, setAuditResult] = React.useState<ComplianceAuditResult | null>(null)
-    const [isAuditOpen, setIsAuditOpen] = React.useState(false)
-    const [isDetailOpen, setIsDetailOpen] = React.useState(false)
-    const [selectedModel, setSelectedModel] = React.useState<AIModel | null>(null)
-    const [isConciergeOpen, setIsConciergeOpen] = React.useState(false)
-    const [highlightedModelIds, setHighlightedModelIds] = React.useState<string[]>([])
+
+    // R1 Fix: All page state extracted into dedicated hook
+    const {
+        showObservability, setShowObservability,
+        feedback,
+        selectedModel, handleModelHover, handleModelClick, initializeSelection,
+        verifyingId, isVerifying, auditResult, isAuditOpen, setIsAuditOpen, handleVerifyCompliance,
+        isDetailOpen, setIsDetailOpen,
+        isConciergeOpen, setIsConciergeOpen, highlightedModelIds, handleConciergeResult,
+    } = useAIRegistryPageState()
 
     const {
         models,
@@ -62,36 +59,12 @@ export default function AIRegistryPage() {
         isLoading
     } = useUnifiedAIModels()
 
+    // Auto-select first model when data loads
     React.useEffect(() => {
-        if (!isLoading && models.length > 0 && !selectedModel) {
-            setSelectedModel(models[0])
-        }
-    }, [isLoading, models, selectedModel])
+        initializeSelection(models, isLoading)
+    }, [isLoading, models, initializeSelection])
 
     const isBusinessUser = role === 'business_user'
-
-    const handleModelClick = (model: AIModel) => {
-        setSelectedModel(model)
-        setIsDetailOpen(true)
-    }
-
-    const handleVerifyCompliance = async (model: AIModel) => {
-        setIsVerifying(true)
-        setVerifyingId(model.id)
-        setSelectedModel(model)
-        try {
-            const result = await verifyModelComplianceAction(model)
-            setAuditResult(result)
-            setIsAuditOpen(true)
-            feedback.setSuccess(`Compliance Audit Complete: Successfully audited ${model.name}.`)
-        } catch (error) {
-            console.error("Verification failed:", error)
-            feedback.setError(`Audit Failed: Could not complete compliance audit for ${model.name}. Please try again.`)
-        } finally {
-            setIsVerifying(false)
-            setVerifyingId(null)
-        }
-    }
 
     return (
         <div className="w-full space-y-6 pt-4">
@@ -239,7 +212,7 @@ export default function AIRegistryPage() {
                                                             (highlightedModelIds.includes(model.id) || selectedModel?.id === model.id) ? "ring-2 ring-primary ring-offset-2 rounded-xl" : "",
                                                             isSystemDefault ? "relative" : ""
                                                         )}
-                                                        onMouseEnter={() => setSelectedModel(model)}
+                                                        onMouseEnter={() => handleModelHover(model)}
                                                     >
                                                         {isSystemDefault && (
                                                             <div className="absolute -top-2 -right-2 z-20">
@@ -368,11 +341,7 @@ export default function AIRegistryPage() {
             <ModelConcierge
                 isOpen={isConciergeOpen}
                 onClose={() => setIsConciergeOpen(false)}
-                onModelsFound={(foundModels) => {
-                    setHighlightedModelIds(foundModels.map(m => m.id))
-                    // setIsConciergeOpen(false) // Removed to allow users to see RESULTS in modal
-                    feedback.setSuccess(`Concierge Strategy Applied: Found ${foundModels.length} models matching your R&D objective.`)
-                }}
+                onModelsFound={handleConciergeResult}
             />
         </div>
     )
