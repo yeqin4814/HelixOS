@@ -2,7 +2,7 @@
 
 import React from "react"
 import { useAuth, type UserRole } from "@helix/auth"
-import { ShieldAlert, Home, LayoutDashboard, Activity, Zap, Microscope } from "lucide-react"
+import { ShieldAlert, Home, LayoutDashboard, Activity, Zap, Microscope, Store } from "lucide-react"
 import Link from "next/link"
 
 interface PersonaGuardProps {
@@ -59,9 +59,9 @@ const PERSONA_CONFIG: Record<UserRole, PersonaConfig> = {
     },
     scientist: {
         label: "Research Scientist",
-        homeHref: "/research-lab",
-        homeLabel: "Return to Research Lab",
-        homeIcon: Microscope,
+        homeHref: "/marketplace",
+        homeLabel: "Return to Marketplace",
+        homeIcon: Store,
         secondaryHref: "/home",
         secondaryLabel: "Go to My Home",
     },

@@ -1,39 +1,34 @@
 "use client"
 
 import React, { useState } from 'react';
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
     Plus, 
-    ArrowRight, 
-    ChevronDown,
-    Clock,
-    Library,
-    Binary,
-    ShieldCheck,
-    LayoutGrid,
-    Target,
-    Zap,
-    History
+    ShieldCheck, 
+    History,
+    Search,
+    Target
 } from "lucide-react";
 import { Button } from "@/components/atomic/button";
+import { Badge } from "@/components/atomic/badge";
 import { cn } from "@/lib/utils";
-import { EvidenceStudy } from "@/lib/data/evidence-studies-mock";
 import { TA_OPTIONS, PRODUCT_OPTIONS } from "@/lib/data/evidence-strategy-mock";
 import { useEvidencePortfolio } from "./hooks/use-evidence-portfolio";
 import { IntelligenceConsole } from "./components/IntelligenceConsole";
 
+// Sub-components
+import { MinimalStudyRow } from "./components/landing/MinimalStudyRow";
+import { GapRow } from "./components/landing/GapRow";
+
 interface EvidenceHubLandingV3Props {
     onInitiateStudy: () => void;
     onResumeStudy: (studyId: string) => void;
-    onNavigate: (tab: string) => void;
     onOpenIEPSynthesis: () => void;
 }
 
 export function EvidenceHubLandingV3({ 
     onInitiateStudy, 
     onResumeStudy, 
-    onNavigate,
     onOpenIEPSynthesis 
 }: EvidenceHubLandingV3Props) {
     const {
@@ -46,76 +41,88 @@ export function EvidenceHubLandingV3({
     } = useEvidencePortfolio();
 
     return (
-        <div className="max-w-full h-full flex flex-col bg-slate-50/30 overflow-hidden relative">
+        <div className="max-w-full h-full flex flex-col bg-slate-50/20 overflow-hidden relative">
             
-            {/* 1. Focus Header (Contextual Utility) */}
-            <header className="h-14 border-b border-slate-200 bg-white/80 backdrop-blur-md flex items-center justify-between px-6 shrink-0 z-20">
-                <div className="flex items-center gap-4">
-                    <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-100 rounded-lg border border-slate-200">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">Focus</span>
-                        <div className="flex items-center gap-2">
-                            <select 
-                                value={selectedTA}
-                                onChange={(e) => setSelectedTA(e.target.value)}
-                                className="bg-transparent text-[11px] font-bold text-slate-600 focus:outline-none cursor-pointer hover:text-slate-900 transition-colors"
-                            >
-                                {TA_OPTIONS.map(ta => <option key={ta} value={ta}>{ta}</option>)}
-                            </select>
-                            <span className="text-slate-300">/</span>
-                            <select 
-                                value={selectedProduct}
-                                onChange={(e) => setSelectedProduct(e.target.value)}
-                                className="bg-transparent text-[11px] font-bold text-slate-900 focus:outline-none cursor-pointer hover:text-primary transition-colors"
-                            >
-                                {PRODUCT_OPTIONS.map(p => <option key={p} value={p}>{p}</option>)}
-                            </select>
+            {/* Contextual Toolbar */}
+            <header className="h-20 border-b border-border bg-white/40 backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-20">
+                <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-3 px-5 py-2.5 bg-white rounded-2xl border border-border shadow-premium-subtle">
+                        <div className="flex flex-col">
+                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] leading-none mb-1">Focus Domain</span>
+                            <div className="flex items-center gap-3">
+                                <select 
+                                    value={selectedTA}
+                                    onChange={(e) => setSelectedTA(e.target.value)}
+                                    className="bg-transparent text-xs font-black text-slate-900 focus:outline-none cursor-pointer hover:text-primary transition-colors uppercase tracking-widest"
+                                >
+                                    {TA_OPTIONS.map(ta => <option key={ta} value={ta}>{ta}</option>)}
+                                </select>
+                                <span className="text-slate-300">/</span>
+                                <select 
+                                    value={selectedProduct}
+                                    onChange={(e) => setSelectedProduct(e.target.value)}
+                                    className="bg-transparent text-xs font-black text-primary focus:outline-none cursor-pointer hover:opacity-80 transition-colors uppercase tracking-widest"
+                                >
+                                    {PRODUCT_OPTIONS.map(p => <option key={p} value={p}>{p}</option>)}
+                                </select>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="h-4 w-px bg-slate-200" />
+                    <div className="h-8 w-px bg-border/60" />
                     
-                    {/* Strategy Alignment Signal */}
-                    <div className="group relative flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 cursor-help transition-all hover:bg-emerald-100/50">
-                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">Strategy Aligned</span>
+                    <div className="group relative flex items-center gap-3 px-6 py-2.5 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 cursor-help transition-all hover:bg-emerald-500/10">
+                        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="text-[10px] font-black text-emerald-700 uppercase tracking-[0.2em]">Strategy Aligned</span>
                         
-                        {/* Subtle Tooltip */}
-                        <div className="absolute top-full left-0 mt-2 w-48 p-3 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30">
-                            <p className="text-[10px] text-slate-600 leading-relaxed">
-                                <span className="font-bold text-emerald-600 uppercase">Status: Optimal.</span> Current studies address 85% of critical IEP gaps for Oncology.
+                        <div className="absolute top-full left-0 mt-3 w-64 p-5 bg-white border border-border rounded-[2rem] shadow-2xl opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-30 scale-95 group-hover:scale-100 origin-top-left">
+                            <p className="text-[11px] text-slate-600 leading-relaxed font-bold uppercase tracking-tight">
+                                <span className="font-black text-emerald-600">Status: Optimal.</span> Current studies address 85% of critical IEP gaps for Oncology.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
+                    <div className="relative mr-4">
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                        <input 
+                            type="text" 
+                            placeholder="Search Portfolio..." 
+                            className="h-12 w-64 pl-12 pr-6 rounded-xl bg-white border border-border focus:outline-none focus:ring-2 focus:ring-primary/20 text-xs font-bold transition-all"
+                        />
+                    </div>
                     <Button 
-                        size="sm"
                         onClick={onInitiateStudy}
-                        className="bg-slate-900 hover:bg-slate-800 text-white rounded-lg px-4 h-8 flex items-center gap-2 text-xs"
+                        className="bg-primary text-white rounded-xl px-8 h-12 flex items-center gap-3 text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
                     >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-4 h-4" />
                         Initiate Study
                     </Button>
                 </div>
             </header>
 
-            {/* 2. Main Dashboard Split (8:4) */}
+            {/* Main Split Layout */}
             <div className="flex-1 flex overflow-hidden">
                 
-                {/* Left: Active Portfolio (8/12) */}
-                <main className="flex-[8] overflow-y-auto p-8 no-scrollbar space-y-8">
-                    <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                        <div className="flex items-center gap-3">
-                            <History className="w-5 h-5 text-slate-400" />
-                            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-widest">Active Portfolio</h2>
+                {/* Left: Active Portfolio */}
+                <main className="flex-[8] overflow-y-auto p-12 no-scrollbar space-y-10">
+                    <div className="flex items-center justify-between pb-6 border-b border-border">
+                        <div className="flex items-center gap-4">
+                            <div className="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center border border-slate-200">
+                                <History className="w-5 h-5 text-slate-500" />
+                            </div>
+                            <div>
+                                <h2 className="text-sm font-black text-slate-900 uppercase tracking-[0.2em]">Active Portfolio</h2>
+                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Managed Evidence Streams</p>
+                            </div>
                         </div>
-                        <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
+                        <Badge className="bg-slate-100 text-slate-500 border-none text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">
                             {filteredStudies.length} Studies
-                        </span>
+                        </Badge>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="grid grid-cols-1 gap-4">
                         {filteredStudies.map((study) => (
                             <MinimalStudyRow 
                                 key={study.id} 
@@ -126,45 +133,57 @@ export function EvidenceHubLandingV3({
                     </div>
                 </main>
 
-                {/* Right: Literature Intelligence (4/12) */}
-                <aside className="flex-[4] border-l border-slate-200 bg-white/50 p-8 overflow-y-auto space-y-8 no-scrollbar">
+                {/* Right: Strategy Intelligence Sidebar */}
+                <aside className="flex-[4] border-l border-border bg-white/20 backdrop-blur-sm p-12 overflow-y-auto space-y-12 no-scrollbar">
                     
                     {/* IEP Synthesis Card */}
-                    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                    <div className="bg-white border border-border rounded-[2.5rem] p-10 shadow-premium space-y-10 group">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-widest">IEP Synthesis</h3>
-                            <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                            <h3 className="text-xs font-black text-slate-900 uppercase tracking-[0.2em]">IEP Synthesis</h3>
+                            <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                            </div>
                         </div>
                         
-                        <div className="flex items-center gap-6">
-                            <div className="relative w-20 h-20">
-                                <svg className="w-full h-full" viewBox="0 0 36 36">
-                                    <path className="text-slate-100" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                    <path className="text-emerald-500" strokeWidth="3" strokeDasharray="68, 100" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <div className="flex items-center gap-8">
+                            <div className="relative w-28 h-28 group-hover:scale-105 transition-transform duration-500">
+                                <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="16" fill="none" className="stroke-slate-100" strokeWidth="4" />
+                                    <circle cx="18" cy="18" r="16" fill="none" className="stroke-emerald-500" strokeWidth="4" strokeDasharray="68, 100" strokeLinecap="round" />
                                 </svg>
                                 <div className="absolute inset-0 flex items-center justify-center">
-                                    <span className="text-lg font-bold text-slate-900">68%</span>
+                                    <span className="text-2xl font-black text-slate-900">68%</span>
                                 </div>
                             </div>
-                            <div className="space-y-1">
-                                <p className="text-xs font-bold text-slate-900">Strategy Alignment</p>
-                                <p className="text-[10px] text-slate-500 leading-relaxed">Integrated Evidence Plan shows strong alignment on Objective 2.1 (Overall Survival).</p>
+                            <div className="space-y-2">
+                                <p className="text-xs font-black text-slate-900 uppercase tracking-widest">Alignment Score</p>
+                                <p className="text-[10px] text-slate-500 leading-relaxed font-bold uppercase tracking-tight opacity-80">
+                                    Current studies address Objective 2.1 (Overall Survival) with high fidelity.
+                                </p>
                             </div>
                         </div>
                         
-                        <Button variant="outline" size="sm" className="w-full text-[10px] font-bold h-8" onClick={onOpenIEPSynthesis}>
-                            View Synthesis Details
+                        <Button 
+                            variant="outline" 
+                            size="lg" 
+                            className="w-full text-[10px] font-black uppercase tracking-widest h-14 rounded-2xl border-border hover:bg-slate-50 hover:border-primary/20 transition-all active:scale-95 shadow-sm"
+                            onClick={onOpenIEPSynthesis}
+                        >
+                            View Full Synthesis
                         </Button>
                     </div>
 
                     {/* Evidence Gaps Feed */}
-                    <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-widest">Evidence Gaps</h3>
-                            <Target className="w-4 h-4 text-primary" />
+                    <div className="space-y-8">
+                        <div className="flex items-center justify-between px-4">
+                            <div className="flex items-center gap-3">
+                                <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                                <h3 className="text-xs font-black text-slate-900 uppercase tracking-[0.2em]">Evidence Gaps</h3>
+                            </div>
+                            <Target className="w-4 h-4 text-primary opacity-40" />
                         </div>
                         
-                        <div className="space-y-3">
+                        <div className="space-y-4">
                             {currentStrategy?.pillars?.flatMap(p => p.gaps || [])?.slice(0, 5).map((gap) => (
                                 <GapRow 
                                     key={gap.id}
@@ -178,61 +197,9 @@ export function EvidenceHubLandingV3({
                 </aside>
             </div>
 
-            {/* 3. Intelligence Console (Bottom Drawer) */}
+            {/* Bottom Intelligence Console */}
             <IntelligenceConsole />
 
-        </div>
-    );
-}
-
-function MinimalStudyRow({ study, onClick }: { study: EvidenceStudy, onClick: () => void }) {
-    return (
-        <button 
-            onClick={onClick}
-            className="group flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-primary/30 hover:shadow-lg hover:shadow-slate-200/50 transition-all text-left w-full"
-        >
-            <div className="flex items-center gap-6">
-                <div className={cn(
-                    "w-2 h-2 rounded-full",
-                    study.status === 'Active' ? 'bg-emerald-500' : 'bg-amber-500'
-                )} />
-                <div className="space-y-0.5">
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">{study.title}</h4>
-                    <div className="flex items-center gap-3 text-[11px] text-slate-500">
-                        <span className="font-medium text-slate-400 uppercase">{study.type}</span>
-                        <span className="w-1 h-1 rounded-full bg-slate-300" />
-                        <span>Updated {study.lastModified}</span>
-                    </div>
-                </div>
-            </div>
-
-            <div className="flex items-center gap-8">
-                <div className="flex flex-col items-end gap-1.5">
-                    <div className="w-32 h-1 bg-slate-100 rounded-full overflow-hidden">
-                        <div className="h-full bg-primary transition-all duration-500" style={{ width: `${study.progress}%` }} />
-                    </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary group-hover:translate-x-1 transition-all" />
-            </div>
-        </button>
-    );
-}
-
-function GapRow({ title, stakeholder, priority }: { title: string, stakeholder: string, priority: string }) {
-    return (
-        <div className="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-lg group hover:border-primary/20 transition-all">
-            <div className="flex items-center gap-3">
-                <div className={cn(
-                    "w-1 h-1 rounded-full",
-                    priority === 'High' ? 'bg-rose-500' : 'bg-amber-500'
-                )} />
-                <span className="text-[11px] font-medium text-slate-700">{title}</span>
-            </div>
-            <div className="flex items-center gap-2">
-                <span className="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-bold text-slate-500 uppercase tracking-tighter">
-                    {stakeholder}
-                </span>
-            </div>
         </div>
     );
 }

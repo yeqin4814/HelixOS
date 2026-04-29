@@ -174,7 +174,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="h-full flex flex-col p-6 space-y-6 relative z-10"
+                        className="h-full flex flex-col px-8 py-6 space-y-6 relative z-10"
                     >
                         {/* 1. Integrated Header Suite */}
                         <div className="flex flex-col space-y-6">

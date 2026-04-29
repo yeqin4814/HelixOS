@@ -1,0 +1,61 @@
+{
+  "project": "Evidence Center Modernization",
+  "branchName": "ralph/evidence-center-solid",
+  "description": "Finalize the Evidence Center workbench with SOLID architecture and autonomous testing loops for Track A/B workflows.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "IEP-Aligned Portfolio View",
+      "description": "As a researcher, I want a portfolio view that ranks studies by IEP gap alignment so I can prioritize high-impact evidence generation.",
+      "acceptanceCriteria": [
+        "Portfolio displays both 'Exploratory' and 'Regulatory' studies",
+        "Studies show an alignment score relative to IEP gaps",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Bifurcated Workflow Enforcement",
+      "description": "As a developer, I want to enforce different rules for Exploratory and Regulatory tracks to ensure clinical integrity.",
+      "acceptanceCriteria": [
+        "Exploratory track allows immediate data access",
+        "Regulatory track requires Protocol Locking",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Prespecification Firewall (Protocol Lock)",
+      "description": "As a researcher, I want a Protocol Lock that prevents production data unblinding until the study design is finalized.",
+      "acceptanceCriteria": [
+        "Locking protocol triggers an immutable audit log entry",
+        "Data Sandbox is restricted until 'Lock' button is clicked for Regulatory studies",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Feasibility Gate Execution",
+      "description": "As a researcher, I want to run a patient count feasibility check against synthetic data before promoting a study.",
+      "acceptanceCriteria": [
+        "Feasibility check returns a 'passed' or 'failed' status",
+        "Promotion to Evidence Studio is blocked on 'failed' feasibility",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

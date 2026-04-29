@@ -47,4 +47,8 @@ Key routing rules:
 
 ## Environment Setup
 - Copy `.env.example` to `.env.local`
-- Ensure Node.js v20+ and npm v10+ are used.
+## Manual Remote Deployment
+- Follow the high-fidelity steps in [DEPLOYMENT_PROTOCOL.md](file:///Users/nan/Documents/Projects/unified-cdo-os/docs/DEPLOYMENT_PROTOCOL.md)
+- Ensure background builds are monitored via `docker_build.log`
+- Use the "Trailing Dot" sync rule to avoid nested directories
+- Perform "Grep Audit" after deployment to verify content changes

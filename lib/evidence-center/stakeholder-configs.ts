@@ -4,8 +4,8 @@ export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = 
     general: {
         type: 'general',
         label: 'General',
-        objectiveTitle: 'General Research Workbench',
-        objectiveSubtitle: 'Balanced evidence exploration across regulatory, payer, and clinical priorities.',
+        objectiveTitle: '',
+        objectiveSubtitle: '',
         primaryGoal: 'Broad Evidence Discovery & Study Framing',
         capabilityHighlights: [
             'Cross-functional objective framing',
@@ -19,8 +19,8 @@ export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = 
     regulator: {
         type: 'regulator',
         label: 'Regulator',
-        objectiveTitle: 'Regulatory-Grade Design',
-        objectiveSubtitle: 'Calibrate your study for FDA/EMA submission standards.',
+        objectiveTitle: '',
+        objectiveSubtitle: '',
         primaryGoal: 'Scientific Rigor & Bias Mitigation',
         capabilityHighlights: [
             'Target Trial Emulation (TTE) Blueprints',
@@ -34,8 +34,8 @@ export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = 
     payer: {
         type: 'payer',
         label: 'Payer',
-        objectiveTitle: 'Value & Access Optimization',
-        objectiveSubtitle: 'Generate evidence for formulary and reimbursement negotiations.',
+        objectiveTitle: '',
+        objectiveSubtitle: '',
         primaryGoal: 'Comparative Effectiveness & ROI',
         capabilityHighlights: [
             'Budget Impact Modeling (BIM)',
@@ -49,8 +49,8 @@ export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = 
     hcp: {
         type: 'hcp',
         label: 'HCP',
-        objectiveTitle: 'Clinical Insight & Utility',
-        objectiveSubtitle: 'Provide actionable data for shared clinical decision-making.',
+        objectiveTitle: '',
+        objectiveSubtitle: '',
         primaryGoal: 'Routine Efficacy & Patient Outcomes',
         capabilityHighlights: [
             'Patient-Reported Outcomes (PROs)',
@@ -64,8 +64,8 @@ export const STAKEHOLDER_CONFIGS: Record<StakeholderType, IStakeholderConfig> = 
     guideline: {
         type: 'guideline',
         label: 'Guideline',
-        objectiveTitle: 'Standard of Care Evolution',
-        objectiveSubtitle: 'Evidence generation for medical guidelines and consensus statements.',
+        objectiveTitle: '',
+        objectiveSubtitle: '',
         primaryGoal: 'Clinical Consensus & Practice Standardization',
         capabilityHighlights: [
             'Systematic Review & Meta-Synthesis',

@@ -21,6 +21,7 @@ import { EvidenceHubLandingV3 } from "@/components/features/evidence-center/Evid
 import { DesignWizard } from "@/components/features/evidence-center/DesignWizard"
 import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynthesisView"
 import { WorkbenchHeader } from "@/components/features/evidence-center/WorkbenchHeader"
+import { WORKBENCH_TABS } from "@/components/features/evidence-center/constants"
 
 // Refactored Hooks & Libs
 import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
@@ -222,7 +223,6 @@ export default function EvidenceCenterPage() {
                             <EvidenceHubLandingV3 
                                 onInitiateStudy={() => setIsDesignWizardOpen(true)}
                                 onResumeStudy={handleResumeStudy}
-                                onNavigate={handleNavigate}
                                 onOpenIEPSynthesis={() => setIsIEPSynthesisOpen(true)}
                             />
                         </motion.div>
@@ -259,6 +259,7 @@ export default function EvidenceCenterPage() {
                     onTabChange={setActiveTab}
                     onBack={() => router.push('/evidence-center')}
                     strategyAlignment={68}
+                    tabs={WORKBENCH_TABS}
                 />
                 
                 <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
@@ -296,15 +297,9 @@ export default function EvidenceCenterPage() {
                                     setSelectedDataset={setSelectedDataset}
                                     runSyntheaQuery={activeAnalytics.runSyntheaQuery}
                                     isExecuting={activeAnalytics.isExecuting}
-                                    queryResult={activeAnalytics.queryResult}
-                                    queryError={activeAnalytics.queryError}
                                     statsResult={statsResult}
                                     onReconcile={handleReconcile}
-                                    stakeholderMode={stakeholderMode}
-                                    config={config}
-                                    pico={pico}
                                     generatedSql={activeAnalytics.generatedSql}
-                                    setQuery={activeAnalytics.setGeneratedSql}
                                     onTranslate={() => activeAnalytics.translatePicoToSql(pico)}
                                     studyGrade={studyGrade}
                                     feasibilityStatus={feasibilityStatus}

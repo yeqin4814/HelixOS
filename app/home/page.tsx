@@ -56,7 +56,7 @@ const item = {
 }
 
 export default function HomePage() {
-    const { role, isAdmin, isOperationsLead, isCDO, isLoading } = useAuth()
+    const { role, isAdmin, isOperationsLead, isCDO, isScientist, isLoading } = useAuth()
     const router = useRouter()
     const [mounted, setMounted] = useState(false)
     const [currentTime, setCurrentTime] = useState<Date | null>(null)
@@ -69,9 +69,11 @@ export default function HomePage() {
                 router.push("/triage-hub")
             } else if (isCDO) {
                 router.push("/cdo")
+            } else if (isScientist) {
+                router.push("/marketplace")
             }
         }
-    }, [role, isAdmin, isOperationsLead, isCDO, isLoading, router])
+    }, [role, isAdmin, isOperationsLead, isCDO, isScientist, isLoading, router])
 
     useEffect(() => {
         setMounted(true)
@@ -89,7 +91,7 @@ export default function HomePage() {
     }
 
     // Only render for business_user (other roles redirect)
-    if (isAdmin || isOperationsLead || isCDO) return null
+    if (isAdmin || isOperationsLead || isCDO || isScientist) return null
 
     return (
         <div className="max-w-full mx-auto">

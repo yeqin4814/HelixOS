@@ -1,5 +1,7 @@
+'use client';
 import React from 'react';
 import { DossierNav } from '@/components/dossier/dossier-nav';
+import { PersonaGuard } from '@/packages/core/shell/src/persona-guard';
 
 export default function DossierLayout({
   children,
@@ -20,7 +22,9 @@ export default function DossierLayout({
 
       {/* Main Content Area */}
       <main className="relative z-10 pt-4 pb-12 px-6 max-w-[1400px] mx-auto">
-        {children}
+        <PersonaGuard requiredRole="scientist">
+          {children}
+        </PersonaGuard>
       </main>
     </div>
   );

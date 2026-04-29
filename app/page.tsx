@@ -6,7 +6,7 @@ import { useAuth } from "@/components/auth-context"
 
 export default function RootPage() {
   const router = useRouter()
-  const { isOperationsLead, isBusinessUser, isLoading } = useAuth()
+  const { isOperationsLead, isBusinessUser, isScientist, isLoading } = useAuth()
 
   useEffect(() => {
     if (isLoading) return
@@ -16,10 +16,12 @@ export default function RootPage() {
       router.push("/triage-hub")
     } else if (isBusinessUser) {
       router.push("/home")
+    } else if (isScientist) {
+      router.push("/marketplace")
     } else {
       router.push("/command-center")
     }
-  }, [isOperationsLead, isBusinessUser, isLoading, router])
+  }, [isOperationsLead, isBusinessUser, isScientist, isLoading, router])
 
   return (
     <div className="flex h-screen w-full items-center justify-center">

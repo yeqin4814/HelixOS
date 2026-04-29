@@ -10,47 +10,49 @@ import {
     FileText,
     ArrowLeft,
     ShieldCheck,
-    Zap
+    Zap,
+    ChevronLeft
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+export interface WorkbenchTab {
+    id: string;
+    label: string;
+    icon: React.ElementType;
+}
 
 interface WorkbenchHeaderProps {
     activeTab: string;
     onTabChange: (tab: any) => void;
     onBack: () => void;
     strategyAlignment: number;
+    tabs: WorkbenchTab[];
 }
 
 export function WorkbenchHeader({ 
     activeTab, 
     onTabChange, 
     onBack,
-    strategyAlignment 
+    strategyAlignment,
+    tabs
 }: WorkbenchHeaderProps) {
-    const tabs = [
-        { id: 'canvas', label: 'Study Canvas', icon: LayoutGrid },
-        { id: 'sandbox', label: 'Data Sandbox', icon: Database },
-        { id: 'causal', label: 'Inference Engine', icon: Binary },
-        { id: 'gaps', label: 'Gap Hub', icon: Layers },
-        { id: 'governance', label: 'Governance', icon: ShieldCheck },
-        { id: 'reporting', label: 'Reporting', icon: FileText },
-    ];
 
     return (
-        <header className="h-14 border-b border-slate-200 bg-white/80 backdrop-blur-md flex items-center justify-between px-6 shrink-0 z-40">
-            <div className="flex items-center gap-6">
+        <header className="h-20 border-b border-border bg-white/40 backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-40 transition-all">
+            <div className="flex items-center gap-8">
                 <button 
                     onClick={onBack}
-                    className="p-2 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-900 transition-all group"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-all group border border-transparent hover:border-slate-300 shadow-sm active:scale-95"
                 >
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+                    <ChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">Exit Workbench</span>
                 </button>
 
-                <div className="h-4 w-px bg-slate-200" />
+                <div className="h-6 w-px bg-border" />
 
-                <nav className="flex items-center gap-1">
+                <nav className="flex items-center gap-2 p-1.5 bg-muted/30 rounded-2xl border border-border/50">
                     {tabs.map((tab) => {
-                        const Icon = tab.icon;
+                        const Icon = tab.icon as any;
                         const isActive = activeTab === tab.id;
                         
                         return (
@@ -58,18 +60,18 @@ export function WorkbenchHeader({
                                 key={tab.id}
                                 onClick={() => onTabChange(tab.id)}
                                 className={cn(
-                                    "relative px-4 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-all flex items-center gap-2",
+                                    "relative px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2.5",
                                     isActive 
-                                        ? "text-primary bg-primary/5" 
-                                        : "text-slate-400 hover:text-slate-600 hover:bg-slate-50"
+                                        ? "text-primary bg-white shadow-sm border border-primary/10" 
+                                        : "text-slate-400 hover:text-slate-600 hover:bg-white/50"
                                 )}
                             >
-                                <Icon className={cn("w-3.5 h-3.5", isActive ? "text-primary" : "text-slate-400")} />
+                                <Icon className={cn("w-3.5 h-3.5 transition-transform", isActive ? "text-primary scale-110" : "text-slate-400")} />
                                 {tab.label}
                                 {isActive && (
                                     <motion.div 
-                                        layoutId="activeTab"
-                                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
+                                        layoutId="activeTabGlow"
+                                        className="absolute -bottom-1 left-4 right-4 h-0.5 bg-primary rounded-full blur-[2px] opacity-40"
                                         initial={false}
                                     />
                                 )}
@@ -79,21 +81,22 @@ export function WorkbenchHeader({
                 </nav>
             </div>
 
-            <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100">
+            <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3 px-5 py-2 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 shadow-inner group">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">
-                        {strategyAlignment}% Alignment
-                    </span>
-                </div>
-                
-                <div className="h-4 w-px bg-slate-200" />
-                
-                <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
-                        <Zap className="w-3.5 h-3.5 text-primary" />
+                    <div className="flex flex-col">
+                        <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest leading-none">
+                            {strategyAlignment}% Alignment
+                        </span>
+                        <span className="text-[8px] font-black text-emerald-500/60 uppercase tracking-tighter mt-0.5">Strategy Match</span>
                     </div>
                 </div>
+                
+                <div className="h-6 w-px bg-border" />
+                
+                <button className="h-10 w-10 rounded-xl bg-primary shadow-lg shadow-primary/20 flex items-center justify-center border border-white/20 hover:scale-105 active:scale-95 transition-all group">
+                    <Zap className="w-4 h-4 text-white fill-white transition-transform group-hover:rotate-12" />
+                </button>
             </div>
         </header>
     );

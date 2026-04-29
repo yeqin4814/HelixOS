@@ -94,7 +94,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Dossier", 
         href: "/dossier", 
         icon: ScrollText, 
-        visibleTo: ["scientist", "admin"], 
+        visibleTo: ["scientist"], 
         section: "Workspace",
         sortOrder: {
             scientist: 1.5
