@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
-import { cn } from "@/lib/utils"
-import { BookOpen, FlaskConical } from "lucide-react"
+
 
 // UI Components
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atomic/dialog"
@@ -15,7 +14,7 @@ import { GovernanceCenter } from "@/components/features/evidence-center/governan
 import { GapHub } from "@/components/features/evidence-center/gap-hub"
 
 // Refactored Components
-import { EvidenceSidebar, TabId } from "@/components/features/evidence-center/evidence-sidebar"
+import { TabId } from "@/components/features/evidence-center/evidence-sidebar"
 import { StudyCanvas } from "@/components/features/evidence-center/study-canvas"
 import { DataSandbox } from "@/components/features/evidence-center/data-sandbox"
 import { EvidenceHubLandingV3 } from "@/components/features/evidence-center/EvidenceHubLandingV3"
@@ -262,16 +261,7 @@ export default function EvidenceCenterPage() {
                     strategyAlignment={68}
                 />
                 
-                <div className="flex-1 flex flex-row overflow-hidden">
-                    <EvidenceSidebar 
-                        activeTab={activeTab}
-                        setActiveTab={setActiveTab}
-                        stakeholderConfig={config}
-                        onSwitchFocus={() => setIsFocusModalOpen(true)}
-                        onBackToPortfolio={() => router.push('/evidence-center')}
-                    />
-                    
-                    <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
+                <main className="flex-1 overflow-hidden" data-testid="evidence-center-root">
                     <div className="max-w-full mx-auto h-full">
                         <AnimatePresence mode="wait">
                             {activeTab === "canvas" && (
@@ -406,7 +396,6 @@ export default function EvidenceCenterPage() {
                     </div>
                 </main>
             </div>
-        </div>
 
             <DesignWizard 
                 isOpen={isDesignWizardOpen} 

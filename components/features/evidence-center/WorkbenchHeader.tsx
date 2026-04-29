@@ -5,7 +5,9 @@ import { motion } from "framer-motion";
 import { 
     LayoutGrid, 
     Binary, 
-    GitBranch, 
+    Database,
+    Layers,
+    FileText,
     ArrowLeft,
     ShieldCheck,
     Zap
@@ -27,8 +29,11 @@ export function WorkbenchHeader({
 }: WorkbenchHeaderProps) {
     const tabs = [
         { id: 'canvas', label: 'Study Canvas', icon: LayoutGrid },
-        { id: 'sandbox', label: 'Data Sandbox', icon: Binary },
-        { id: 'causal', label: 'Causal Inference', icon: GitBranch },
+        { id: 'sandbox', label: 'Data Sandbox', icon: Database },
+        { id: 'causal', label: 'Inference Engine', icon: Binary },
+        { id: 'gaps', label: 'Gap Hub', icon: Layers },
+        { id: 'governance', label: 'Governance', icon: ShieldCheck },
+        { id: 'reporting', label: 'Reporting', icon: FileText },
     ];
 
     return (
