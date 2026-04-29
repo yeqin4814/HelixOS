@@ -16,7 +16,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             operations_lead: "/triage-hub",
             cdo: "/cdo",
             business_user: "/home",
-            scientist: "/research-lab",
+            scientist: "/marketplace",
             medtech_user: "/insights"
         }
         window.location.href = pathMap[role]

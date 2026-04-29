@@ -18,7 +18,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { useActivityStore } from "@/lib/stores/activity-store"
-import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
+import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@helix/evidence-center"
 import { useAuth } from "@/components/auth-context"
 import {
     Table,

@@ -1,5 +1,4 @@
-import { IAccessRepository } from "../../domain/ports/access-repository"
-import { AccessRequestEntity, AccessRequestProps } from "../../domain/entities/access-request"
+import { IAccessRepository, AccessRequestEntity, AccessRequestProps } from "@helix/core-domain"
 import { db } from "@/lib/db"
 
 export class SQLiteAccessRepository implements IAccessRepository {

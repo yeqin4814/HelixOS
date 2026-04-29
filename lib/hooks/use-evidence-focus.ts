@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { StakeholderType } from "@/lib/evidence-center/types"
-import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
+import { StakeholderType, STAKEHOLDER_CONFIGS } from "@helix/evidence-center";
 
 export function useEvidenceFocus() {
     const [isFocusModalOpen, setIsFocusModalOpen] = useState(false)

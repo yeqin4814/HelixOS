@@ -38,6 +38,7 @@ export async function updateEvidenceStudy(id: string, data: any) {
     }
     return null;
 }
+
 export async function triggerEvidenceAgentAction(agentId: string, prompt: string, options: any = {}) {
     console.log(`[AGENT ACTION] ${agentId}: ${prompt}`);
     // Mock response for now to allow build to pass and prototype functionality

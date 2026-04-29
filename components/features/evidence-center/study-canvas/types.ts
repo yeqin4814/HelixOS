@@ -1,4 +1,4 @@
-import { StakeholderType, PICO, EvidenceStudy, EvidenceStudyStage, PicoElement } from "@/lib/evidence-center/types"
+import { StakeholderType, PICO, EvidenceStudy, EvidenceStudyStage, PicoElement } from "@helix/evidence-center";
 
 export interface StudyCanvasProps {
     stakeholderMode: StakeholderType

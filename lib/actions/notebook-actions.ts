@@ -2,7 +2,7 @@
 
 import { nexus } from "../agent/nexus-provider";
 import { DiscoveryDirector, EvidenceItem } from "../agent/discovery-strategies";
-import { translatePicoToSql } from "../evidence-center/pico-to-sql-engine";
+import { translatePicoToSql } from "@helix/evidence-center/server";
 import { db } from "../db";
 
 function parseNotebookToolResult(result: string) {

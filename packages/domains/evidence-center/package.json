@@ -6,6 +6,8 @@
   "dependencies": {
     "@helix/ui": "*",
     "@helix/plugins": "*",
+    "@helix/core-domain": "*",
+    "@helix/agents": "*",
     "mammoth": "^1.9.1",
     "docx": "^9.5.0",
     "pptxgenjs": "^3.12.0"

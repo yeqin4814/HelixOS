@@ -5,14 +5,23 @@ import { POST as POST_GATE } from "@/app/api/evidence/studies/[id]/gate/route";
 // Special case: we don't import the pushback route yet because we did not export handles if they use cookies/headers.
 // But as exported functions, we can.
 
-// Mock dependencies
-vi.mock("@/lib/evidence-center/workflow-studies-db", () => ({
+// Mock dependencies from the new domain package
+vi.mock("@helix/evidence-center/server", () => ({
     getEvidenceStudiesFromDB: vi.fn(),
     getEvidenceStudyByIdFromDB: vi.fn(),
     upsertEvidenceStudyInDB: vi.fn(),
     // Include old ones as well
     getWorkflowStudiesFromDB: vi.fn(),
     upsertWorkflowStudyInDB: vi.fn(),
+    createDefaultEvidenceStudy: vi.fn().mockImplementation((id, title, origin) => ({
+        id,
+        title,
+        origin,
+        stage: "intake",
+        gateChecks: {
+            intake: { requiredArtifacts: ["pico"], completedChecks: [], lockedReason: null }
+        }
+    }))
 }));
 
 vi.mock("@/lib/api/route-security", () => ({
@@ -29,7 +38,7 @@ vi.mock("next/server", () => ({
     }
 }));
 
-import { getEvidenceStudiesFromDB, getEvidenceStudyByIdFromDB, upsertEvidenceStudyInDB } from "@/lib/evidence-center/workflow-studies-db";
+import { getEvidenceStudiesFromDB, getEvidenceStudyByIdFromDB, upsertEvidenceStudyInDB } from "@helix/evidence-center/server";
 
 describe("Evidence Study API Contracts", () => {
     beforeEach(() => {

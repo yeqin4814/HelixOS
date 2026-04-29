@@ -1,5 +1,4 @@
-import { IEvaluatorService, EvaluationResult } from "@/lib/domain/ports/evaluator-service";
-import { AccessRequestEntity } from "@/lib/domain/entities/access-request";
+import { IEvaluatorService, EvaluationResult, AccessRequestEntity } from "@helix/core-domain";
 
 export interface AccessRequest {
     userId?: string;

@@ -1,4 +1,4 @@
-import { IntegratedEvidencePlan } from "@/lib/evidence-center/iep-types";
+import { IntegratedEvidencePlan } from "@helix/evidence-center";
 
 export const MOCK_STRATEGY: IntegratedEvidencePlan = {
     id: "IEP-DARA-2024",

@@ -6,7 +6,7 @@ import { Button } from "@/components/atomic/button"
 import { Input } from "@/components/atomic/input"
 import { motion } from "framer-motion"
 import { StudyCard } from "./study-card"
-import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@/lib/evidence-center/workflow-studies"
+import { fetchSavedWorkflowStudiesAsync, SavedWorkflowStudy } from "@helix/evidence-center";
 
 export function StudyLibrary() {
     const [studies, setStudies] = useState<SavedWorkflowStudy[]>([])

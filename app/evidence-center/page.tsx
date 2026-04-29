@@ -24,9 +24,7 @@ import { WorkbenchHeader } from "@/components/features/evidence-center/Workbench
 import { WORKBENCH_TABS } from "@/components/features/evidence-center/constants"
 
 // Refactored Hooks & Libs
-import { useEvidenceFocus } from "@/lib/hooks/use-evidence-focus"
-import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
-import { calculateTTest } from "@/lib/evidence-center/stats-library"
+import { useEvidenceFocus, useEvidenceAnalytics, calculateTTest } from "@helix/evidence-center"
 import { useToast } from "@/components/atomic/toast"
 
 type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"

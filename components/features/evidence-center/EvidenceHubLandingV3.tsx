@@ -44,7 +44,7 @@ export function EvidenceHubLandingV3({
         <div className="max-w-full h-full flex flex-col bg-slate-50/20 overflow-hidden relative">
             
             {/* Contextual Toolbar */}
-            <header className="h-20 border-b border-border bg-white/40 backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-20">
+            <header className="h-20 border-b border-border bg-white/40 backdrop-blur-md flex items-center justify-between px-12 shrink-0 z-40 transition-all">
                 <div className="flex items-center gap-6">
                     <div className="flex items-center gap-3 px-5 py-2.5 bg-white rounded-2xl border border-border shadow-premium-subtle">
                         <div className="flex flex-col">
@@ -166,7 +166,7 @@ export function EvidenceHubLandingV3({
                         <Button 
                             variant="outline" 
                             size="lg" 
-                            className="w-full text-[10px] font-black uppercase tracking-widest h-14 rounded-2xl border-border hover:bg-slate-50 hover:border-primary/20 transition-all active:scale-95 shadow-sm"
+                            className="w-full text-[10px] font-black uppercase tracking-widest px-12 h-14 rounded-2xl border-border hover:bg-slate-50 hover:border-primary/20 transition-all active:scale-95 shadow-sm"
                             onClick={onOpenIEPSynthesis}
                         >
                             View Full Synthesis

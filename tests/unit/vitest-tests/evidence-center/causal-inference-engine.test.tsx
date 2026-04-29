@@ -18,8 +18,8 @@ vi.mock('framer-motion', () => ({
   AnimatePresence: ({ children }: any) => <>{children}</>,
 }));
 
-// Mock useCausalAnalysis to avoid real DB calls
-vi.mock('@/lib/evidence-center/use-causal-analysis', () => ({
+// Mock @helix/evidence-center to avoid real DB calls
+vi.mock('@helix/evidence-center', () => ({
   useCausalAnalysis: () => ({
     isRunning: false,
     result: {

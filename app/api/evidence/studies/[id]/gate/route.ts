@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getEvidenceStudyByIdFromDB, upsertEvidenceStudyInDB } from "@/lib/evidence-center/workflow-studies-db";
+import { getEvidenceStudyByIdFromDB, upsertEvidenceStudyInDB } from "@helix/evidence-center/server";
+import { EvidenceStudyStage } from "@helix/evidence-center";
 import { requireRole } from "@/lib/api/route-security";
-import { EvidenceStudyStage } from "@/lib/evidence-center/types";
 
 const STAGE_ORDER: EvidenceStudyStage[] = ["intake", "feasibility", "analytic_design", "execution_review", "governance", "reporting", "completed"];
 

@@ -14,13 +14,10 @@ vi.mock("next/navigation", () => ({
     }),
 }))
 
-vi.mock("@/lib/actions/evidence-actions", () => ({
+vi.mock("@helix/evidence-center", () => ({
+    getSavedWorkflowStudyById: vi.fn(),
     triggerEvidenceAgentAction: vi.fn(),
     generateEvidenceAnalyticsObject: vi.fn(),
-}))
-
-vi.mock("@/lib/evidence-center/workflow-studies", () => ({
-    getSavedWorkflowStudyById: vi.fn(),
 }))
 
 vi.mock("@/packages/core/agents/src/lightning-telemetry", () => ({

@@ -16,7 +16,7 @@ import {
   Plus
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { StakeholderType } from "@/lib/evidence-center/types"
+import { StakeholderType } from "@helix/evidence-center";
 import { Badge } from "@/components/atomic/badge"
 import { motion } from "framer-motion"
 
@@ -51,7 +51,7 @@ export function GovernanceCenter({
   ]);
 
   return (
-    <div className="px-8 py-6 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700 pb-12">
+    <div className="px-12 py-10 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700 pb-12">
       {/* Action Toolbar Header */}
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div className="flex items-center gap-3">

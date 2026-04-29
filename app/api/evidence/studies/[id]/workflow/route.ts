@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getWorkflowStudyByIdFromDB } from "@/lib/evidence-center/workflow-studies-db";
+import { getWorkflowStudyByIdFromDB } from "@helix/evidence-center/server";
 import { requireRole } from "@/lib/api/route-security";
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {

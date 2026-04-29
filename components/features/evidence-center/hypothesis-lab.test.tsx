@@ -18,7 +18,7 @@ vi.mock("./literature-oracle", () => ({
 const triggerEvidenceAgentAction = vi.fn()
 const emitLightningReward = vi.fn()
 
-vi.mock("@/lib/actions/evidence-actions", () => ({
+vi.mock("@helix/evidence-center", () => ({
     triggerEvidenceAgentAction: (...args: unknown[]) => triggerEvidenceAgentAction(...args),
 }))
 

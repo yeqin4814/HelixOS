@@ -1,7 +1,7 @@
 "use server"
 
 import { createProtocol } from "../protocol";
-import { createEvidenceStudy } from "../evidence-actions";
+import { createEvidenceStudy } from "@helix/evidence-center";
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { revalidatePath } from "next/cache";
 import { CochraneResult, ResearchIngestionSegment } from "@/types/research";

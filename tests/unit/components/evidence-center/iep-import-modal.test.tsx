@@ -4,9 +4,9 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi, beforeEach } from "vitest"
 import { IEPImportModal } from "@/components/features/evidence-center/IEPImportModal"
 
-// Mock the hook
+// Mock the hook from the new domain package
 const mockPullIEP = vi.fn();
-vi.mock("@/lib/evidence-center/use-iep-integration", () => ({
+vi.mock("@helix/evidence-center", () => ({
     useIEPIntegration: () => ({
         pullIEP: mockPullIEP,
         availableTAs: ["Oncology", "Respiratory"],

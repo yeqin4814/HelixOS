@@ -25,7 +25,7 @@ import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
 import { CSRDraft, ReportSection } from "@/packages/core/agents/src/reporting-agent"
-import { StakeholderType } from "@/lib/evidence-center/types"
+import { StakeholderType } from "@helix/evidence-center";
 import { Badge } from "@/components/atomic/badge"
 
 interface ReportingHubProps {
@@ -56,7 +56,7 @@ export function ReportingHub({
     }
 
     return (
-        <div className="px-8 py-6 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700 pb-12">
+        <div className="px-12 py-10 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700 pb-12">
             {/* Header Toolbar */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-3">

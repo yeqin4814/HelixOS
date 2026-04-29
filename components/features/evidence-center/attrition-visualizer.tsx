@@ -11,7 +11,7 @@ import {
     Info
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { AttritionReport, AttritionStep } from "@/lib/evidence-center/types"
+import { AttritionReport, AttritionStep } from "@helix/evidence-center";
 
 interface Props {
     report: AttritionReport;

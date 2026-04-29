@@ -15,14 +15,18 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 import { cn } from "@/lib/utils"
-import { WizardStep } from "@/lib/evidence-center/types"
+import { 
+    WizardStep, 
+    getSavedWorkflowStudyById, 
+    WorkflowElement, 
+    useEvidenceStudy, 
+    useEvidenceAnalytics,
+    triggerEvidenceAgentAction,
+    generateEvidenceAnalyticsObject
+} from "@helix/evidence-center"
 import { DoubleProgrammingDiff } from "@/components/features/evidence-center/double-programming-diff"
-import { triggerEvidenceAgentAction, generateEvidenceAnalyticsObject } from "@/lib/actions/evidence-actions"
-import { getSavedWorkflowStudyById, WorkflowElement } from "@/lib/evidence-center/workflow-studies"
 import { initializeStudyNotebookAction } from "@/lib/actions/notebook-actions"
 import { generateTraceId } from "@/packages/core/agents/src/lightning-telemetry"
-import { useEvidenceStudy } from "@/lib/hooks/use-evidence-study"
-import { useEvidenceAnalytics } from "@/lib/hooks/use-evidence-analytics"
 import { GateReadinessReport } from "@/components/features/evidence-center/gate-readiness-report"
 import { Badge } from "@/components/atomic/badge"
 

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atomic/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/atomic/card";
-import { triggerEvidenceAgentAction } from "@/lib/actions/evidence-actions";
+import { triggerEvidenceAgentAction } from "@helix/evidence-center";
 import { generateTraceId, emitLightningReward } from "@/packages/core/agents/src/lightning-telemetry";
 import { ScrollArea } from "@/components/atomic/scroll-area"
 import { Badge } from "@/components/atomic/badge"

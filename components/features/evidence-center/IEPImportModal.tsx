@@ -14,8 +14,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "@/components/atomic/popover";
-import { useIEPIntegration } from '@/lib/evidence-center/use-iep-integration';
-import { IntegratedEvidencePlan } from '@/lib/evidence-center/iep-types';
+import { useIEPIntegration, IntegratedEvidencePlan } from "@helix/evidence-center";
 import { 
     CloudDownload, 
     Loader2, 

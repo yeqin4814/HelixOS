@@ -17,7 +17,7 @@ import {
     Fingerprint
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { FeasibilityCertificateData } from "@/lib/evidence-center/types"
+import { FeasibilityCertificateData } from "@helix/evidence-center";
 import { Button } from "@/components/atomic/button"
 
 interface Props {

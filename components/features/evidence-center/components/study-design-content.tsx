@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils"
 import { LayoutDashboard, CheckCircle2, Sparkles, Info } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 import { Input } from "@/components/atomic/input"
-import type { WorkflowElement } from "@/lib/evidence-center/workflow-studies"
+import type { WorkflowElement } from "@helix/evidence-center";
 
 const PICO_DESIGN_HINTS: Record<WorkflowElement, {
     title: string

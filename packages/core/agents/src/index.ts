@@ -11,9 +11,11 @@ export * from './orchestration/helix-state';
 
 export * from './agent-middleware';
 export * from './codifier';
+export * from './access-agent';
+export * from './evidence-agent';
 export * from './evidence-agents';
 export * from './evidence-orchestrator';
-export * from './gatekeeper';
+export { type AccessRequest as GatekeeperAccessRequest, assessAccessRisk } from './gatekeeper';
 export * from './jarvis-intents';
 export * from './jarvis-orchestrator';
 export * from './jarvis-schema';

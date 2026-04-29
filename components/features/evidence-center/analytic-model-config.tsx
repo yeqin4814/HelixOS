@@ -23,7 +23,7 @@ import {
     Zap as ZapIcon
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { AnalyticModelConfig } from "@/lib/evidence-center/types"
+import { AnalyticModelConfig } from "@helix/evidence-center";
 import { Button } from "@/components/atomic/button"
 import { Badge } from "@/components/atomic/badge"
 

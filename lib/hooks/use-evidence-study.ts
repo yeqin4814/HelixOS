@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { EvidenceStudy, EvidenceStudyStage, EvidenceStudyStageStatus } from "@/lib/evidence-center/types"
+import { EvidenceStudy, EvidenceStudyStage, EvidenceStudyStageStatus } from "@helix/evidence-center";
 
 export function useEvidenceStudy(initialId?: string) {
     const [study, setStudy] = useState<EvidenceStudy | null>(null)

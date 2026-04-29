@@ -2,7 +2,7 @@
 
 import { SQLiteAccessRepository } from "../adapters/repositories/sqlite-access-repository"
 import { AccessAgentAdapter, AccessRequest } from "@/packages/core/agents/src/access-agent"
-import { ProcessAccessRequestUseCase } from "../use-cases/process-access-request"
+import { ProcessAccessRequestUseCase } from "@helix/core-domain"
 
 import { revalidatePath, revalidateTag } from "next/cache"
 

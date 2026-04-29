@@ -38,7 +38,7 @@ export function WorkbenchHeader({
 }: WorkbenchHeaderProps) {
 
     return (
-        <header className="h-20 border-b border-border bg-white/40 backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-40 transition-all">
+        <header className="h-20 border-b border-border bg-white/40 backdrop-blur-md flex items-center justify-between px-12 shrink-0 z-40 transition-all">
             <div className="flex items-center gap-8">
                 <button 
                     onClick={onBack}

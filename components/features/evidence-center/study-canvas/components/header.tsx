@@ -9,7 +9,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/atomic/dropdown-menu"
-import { StakeholderType, EvidenceStudy } from "@/lib/evidence-center/types"
+import { StakeholderType, EvidenceStudy } from "@helix/evidence-center";
 
 interface StudyHeaderProps {
     stakeholderMode: StakeholderType

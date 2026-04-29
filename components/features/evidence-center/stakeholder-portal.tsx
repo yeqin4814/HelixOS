@@ -10,8 +10,7 @@ import {
     Target,
     Sparkles
 } from "lucide-react"
-import { StakeholderType, IStakeholderConfig } from "@/lib/evidence-center/types"
-import { STAKEHOLDER_CONFIGS } from "@/lib/evidence-center/stakeholder-configs"
+import { StakeholderType, IStakeholderConfig, STAKEHOLDER_CONFIGS } from "@helix/evidence-center";
 import { cn } from "@/lib/utils"
 
 interface StakeholderPortalProps {

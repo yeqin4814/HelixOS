@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ReconciledLogicBundle } from "@/lib/evidence-center/logic-generator"
+import { ReconciledLogicBundle } from "@helix/evidence-center";
 import { CSRDraft } from "@/packages/core/agents/src/reporting-agent"
 
 export function useEvidenceAnalytics() {

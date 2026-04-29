@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getEvidenceStudiesFromDB, upsertEvidenceStudyInDB, getWorkflowStudiesFromDB, upsertWorkflowStudyInDB } from "@/lib/evidence-center/workflow-studies-db";
+import { getWorkflowStudiesFromDB, upsertWorkflowStudyInDB, getEvidenceStudiesFromDB, upsertEvidenceStudyInDB } from "@helix/evidence-center/server";
+import { WorkflowStudyDraftInput, createDefaultEvidenceStudy } from "@helix/evidence-center";
 import { requireRole } from "@/lib/api/route-security";
-import { createDefaultEvidenceStudy } from "@/lib/evidence-center/workflow-studies";
 
 export async function GET(req: Request) {
     const authResult = await requireRole(req, ["admin", "business_user", "operations_lead"]);

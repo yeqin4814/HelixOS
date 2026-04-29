@@ -4,7 +4,7 @@ import {
   checkLockStatus,
   checkVersion,
   incrementVersion,
-} from '@/lib/evidence-center/optimistic-lock';
+} from "@helix/evidence-center";
 
 describe('checkLockStatus', () => {
   it('allows "unlocked"', () => {

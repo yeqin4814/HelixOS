@@ -13,7 +13,7 @@ import {
     TrendingUp
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { DatasetRecommendation } from "@/lib/evidence-center/types"
+import { DatasetRecommendation } from "@helix/evidence-center";
 import { Button } from "@/components/atomic/button"
 
 interface Props {

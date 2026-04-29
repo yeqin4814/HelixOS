@@ -78,7 +78,7 @@ export function DataSandbox({
     };
 
     return (
-        <div className="h-full flex flex-col px-8 py-6 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+        <div className="h-full flex flex-col px-12 py-10 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700 pb-12">
             {/* 1. Header Suite - Standardized */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-3">

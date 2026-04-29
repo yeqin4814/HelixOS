@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from "react"
 import { useProtocolStore } from "@/lib/stores/protocol-store"
-import { EvidenceStudyStage, PICO, PicoElement } from "@/lib/evidence-center/types"
+import { EvidenceStudyStage, PICO, PicoElement } from "@helix/evidence-center";
 import { StudyCanvasProps } from "../types"
 
 export function useStudyCanvas(props: StudyCanvasProps) {

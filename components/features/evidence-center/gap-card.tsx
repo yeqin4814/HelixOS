@@ -1,6 +1,6 @@
 import React from 'react';
 import { cn } from "@/lib/utils";
-import { Gap } from '@/lib/evidence-center/use-evidence-gaps';
+import { Gap } from "@helix/evidence-center";
 import { ShieldAlert, AlertTriangle, ArrowRight } from "lucide-react";
 
 interface GapCardProps {
