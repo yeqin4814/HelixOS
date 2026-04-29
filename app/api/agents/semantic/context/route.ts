@@ -15,12 +15,28 @@ export async function GET(request: Request) {
         const { searchParams } = new URL(request.url);
         const type = searchParams.get('type') as any;
 
+        console.log("[EASL API] Fetching context nodes...");
         const nodes = await fetchContextNodes(type || undefined);
+        console.log(`[EASL API] Success: ${nodes.length} nodes found.`);
 
-        return NextResponse.json({ nodes });
+        return NextResponse.json({ nodes }, {
+            headers: {
+                'X-Debug-Source': 'Turso-Remote',
+                'X-Debug-Count': nodes.length.toString()
+            }
+        });
     } catch (error) {
-        console.error('Failed to fetch context nodes:', error);
-        return NextResponse.json({ error: 'Failed to fetch context' }, { status: 500 });
+        const message = error instanceof Error ? error.message : String(error);
+        console.error("[EASL API] Critical Failure:", message);
+
+        return NextResponse.json({ 
+            error: 'Failed to fetch context',
+            details: message,
+            timestamp: new Date().toISOString()
+        }, { 
+            status: 500,
+            headers: { 'X-Debug-Error': 'true' }
+        });
     }
 }
 

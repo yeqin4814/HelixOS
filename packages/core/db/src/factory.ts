@@ -30,22 +30,40 @@ export function createDatabase(): IDatabase {
     return new LocalDB();
 }
 
-export const db: IDatabase = createDatabase();
+let bootstrapPromise: Promise<void> | null = null;
 
-// Trigger bootstrap immediately (async) in server environment
-if (typeof window === "undefined") {
-    ensureFullSchema(db).then(async () => {
-        if (process.env.DB_AUTO_BOOTSTRAP === "true") {
-            const check = await db.query("SELECT COUNT(*) as count FROM entity_definitions");
-            if ((check[0] as any).count === 0) {
-                console.log("[DB] Auto-bootstrap triggered for Blackwell/Local environment...");
-                // Note: We avoid importing seed-all directly to keep factory lightweight
-                // In a real Blackwell node, this would be handled by the deployment script
-            }
-        }
-    }).catch(err => {
-        console.error("[DB] Failed to bootstrap schema:", err);
-    });
+function ensureReady(): Promise<void> {
+    if (typeof window !== "undefined") return Promise.resolve();
+    if (!bootstrapPromise) {
+        console.log("[DB] Initializing database substrate...");
+        bootstrapPromise = ensureFullSchema(rawDb).catch(err => {
+            console.error("[DB] Critical failure during bootstrap:", err);
+            bootstrapPromise = null; // Allow retry on next request
+            throw err;
+        });
+    }
+    return bootstrapPromise;
 }
+
+/**
+ * Proxy implementation to ensure bootstrap is complete before any operation
+ */
+const dbProxy: IDatabase = {
+    async execute(sql, args) {
+        await ensureReady();
+        return rawDb.execute(sql, args);
+    },
+    async query(sql, args) {
+        await ensureReady();
+        return rawDb.query(sql, args);
+    },
+    async batch(records) {
+        await ensureReady();
+        return rawDb.batch(records);
+    }
+};
+
+const rawDb: IDatabase = createDatabase();
+export const db = dbProxy;
 
 export * from "./types";

@@ -5,9 +5,17 @@ export class RemoteDB implements IDatabase {
     private client: ReturnType<typeof createClient>
 
     constructor() {
-        console.log(`[DB] Connecting to remote database: ${process.env.TURSO_DATABASE_URL}`)
+        let url = process.env.TURSO_DATABASE_URL!;
+        if (url.startsWith("libsql://")) {
+            url = url.replace("libsql://", "https://");
+        }
+        
+        console.log(`[RemoteDB] Initializing client...`);
+        console.log(`[RemoteDB] URL: ${url}`);
+        console.log(`[RemoteDB] Auth Token present: ${!!process.env.TURSO_AUTH_TOKEN}`);
+        
         this.client = createClient({
-            url: process.env.TURSO_DATABASE_URL!,
+            url: url,
             authToken: process.env.TURSO_AUTH_TOKEN,
         })
     }

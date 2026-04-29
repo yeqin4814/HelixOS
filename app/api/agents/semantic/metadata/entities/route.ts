@@ -13,10 +13,28 @@ export async function GET(request: Request) {
     const status = searchParams.get('status') as any;
 
     try {
+        console.log("[EASL API] Fetching entity definitions...");
         const entities = await fetchEntityDefinitions(status);
-        return NextResponse.json({ entities });
+        console.log(`[EASL API] Success: ${entities.length} entities found.`);
+        
+        return NextResponse.json({ entities }, {
+            headers: {
+                'X-Debug-Source': 'Turso-Remote',
+                'X-Debug-Count': entities.length.toString()
+            }
+        });
     } catch (error) {
-        return NextResponse.json({ error: "Failed to fetch entity definitions" }, { status: 500 });
+        const message = error instanceof Error ? error.message : String(error);
+        console.error("[EASL API] Critical Failure:", message);
+        
+        return NextResponse.json({ 
+            error: "Failed to fetch entity definitions",
+            details: message,
+            timestamp: new Date().toISOString()
+        }, { 
+            status: 500,
+            headers: { 'X-Debug-Error': 'true' }
+        });
     }
 }
 
