@@ -45,6 +45,7 @@ Key routing rules:
 - Run E2E tests: `npx playwright test`
 - Linting: `npm run lint`
 - Sync database: `npm run db:sync`
+- Deploy Blackwell: `ssh qin@100.102.193.58 "cd ~/helix-os-prod && docker compose -f docker-compose.blackwell.yml up -d --build"`
 
 ## Environment Setup
 - Copy `.env.example` to `.env.local`

@@ -11,6 +11,8 @@ GET /api/health
 ```
 
 Returns database connectivity status only. Use for load-balancer liveness probes.
+- **Blackwell**: `http://100.102.193.58:8085/api/health`
+- **Vercel**: `https://helix-os.vercel.app/api/health`
 
 ### Deep check
 
@@ -23,7 +25,7 @@ Checks all subsystems (cached for 30s):
 | Subsystem | What it checks |
 |---|---|
 | `database` | Runs `SELECT 1` against SQLite/Turso |
-| `llm` | Verifies `OPENAI_API_KEY` is configured |
+| `llm` | Verifies `OPENAI_API_KEY` or local Ollama connectivity |
 | `pubmed` | HEAD request to NCBI eutils (5s timeout) |
 
 Response status values: `healthy`, `degraded`, `unhealthy`.
@@ -53,7 +55,10 @@ Response status values: `healthy`, `degraded`, `unhealthy`.
 
 **Cause**: A non-critical subsystem (LLM or PubMed) is down.
 
-**Fix**: Check `OPENAI_API_KEY` if LLM is failing. PubMed outages are external — monitor [NCBI status](https://www.ncbi.nlm.nih.gov/Status/status.cgi).
+**Fix**:
+1. Check `OPENAI_API_KEY` if LLM is failing (Vercel).
+2. **Blackwell Native**: If LLM fails on Blackwell, ensure the local Ollama service is running on the host (`curl http://localhost:11434/api/tags`).
+3. PubMed outages are external — monitor [NCBI status](https://www.ncbi.nlm.nih.gov/Status/status.cgi).
 
 ### Database migration failures
 
@@ -126,5 +131,6 @@ cp data/local.db backups/local-$(date +%Y%m%d).db
 | Environment | Method | Frequency |
 |---|---|---|
 | Production (Turso) | `turso db shell .dump` | Daily |
+| Production (Blackwell) | Local `helix.db` copy | Daily |
 | Staging | SQLite file copy | Weekly |
 | Development | Git (schema only) | On change |

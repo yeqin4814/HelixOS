@@ -29,9 +29,9 @@ When deploying to remote hosts (e.g., Blackwell `100.102.193.58`), follow these 
 To sync the **contents** of a directory without creating a nested copy, always use the trailing dot (`.`) in the source path.
 
 **RECOMMENDED: rsync with --delete**
-To ensure stale files don't break the build (e.g. old shim redirects), always use `rsync` with the `--delete` flag:
+To ensure stale files don't break the build (e.g. old shim redirects), always use `rsync` with the `--delete` flag. Exclude `data/` to avoid overwriting production data, but explicitly sync DB files if needed:
 ```bash
-rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' ./ qin@<host>:~/helix-os-prod/
+rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' --exclude '.agent' --exclude 'artifacts' --exclude 'data/' ./ qin@<host>:~/helix-os-prod/
 ```
 
 **FALLBACK: scp (Does not remove stale files)**
@@ -54,7 +54,7 @@ Always sync all primary source directories if any core logic has changed:
 ### 3.1 Background Builds
 Always run remote Docker builds in the background with redirected output to a persistent log file.
 
-**For Blackwell (Native Performance Optimization):**
+**For Blackwell (Native Performance Optimization - Port 8085):**
 ```bash
 nohup docker compose -f docker-compose.blackwell.yml up -d --build > docker_build.log 2>&1 &
 ```
@@ -96,12 +96,13 @@ docker logs --tail 100 <container_id>
 
 ---
 
-## 5. Metadata & Database Synchronization
-
 If the deployment involves changes to the EASL (Evidence Asset Specification Language) or metadata foundations:
-1. Ensure the Turso/SQLite database is updated.
-2. Run migration scripts: `npm run db:sync:prod`.
-3. **CRITICAL:** Verify `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are correctly set in the environment variables (Vercel Dashboard or Blackwell `.env`). If missing, the system will fallback to an empty local SQLite file.
+1. **Blackwell (Local Sync)**: Sync the local `helix.db` to the remote host.
+   ```bash
+   scp helix.db qin@100.102.193.58:~/helix-os-prod/data/helix.db
+   ```
+2. **Vercel (Remote Turso)**: Ensure `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are correctly set. Run migration scripts: `npm run db:sync`.
+3. **CRITICAL:** In Blackwell environment, Turso variables should be commented out in `.env.local` to force local SQLite usage.
 
 ---
 

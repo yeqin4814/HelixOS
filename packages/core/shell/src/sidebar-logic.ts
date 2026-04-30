@@ -47,7 +47,7 @@ function resolveRole(isBusinessUser: boolean, isOperationsLead: boolean, isScien
 
 function isVisibleFor(item: NavigationItem, role: NavRole, showOperationsForAdmin: boolean): boolean {
     // Explicit allowlist takes priority
-    if (item.visibleTo && item.visibleTo.length > 0) {
+    if (item.visibleTo) {
         if (item.visibleTo.includes(role)) return true
         // Admin can optionally see operations items
         if (role === "admin" && showOperationsForAdmin && item.visibleTo.includes("operations_lead")) return true
