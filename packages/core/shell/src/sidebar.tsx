@@ -105,19 +105,24 @@ export function Sidebar() {
     }
 
 
+    const [isHovered, setIsHovered] = useState(false)
+    const effectivelyCollapsed = isCollapsed && !isHovered
+
     return (
         <aside
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
             className={cn(
-                "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-300 ease-in-out",
-                "bg-slate-50 dark:bg-[#0B0E14] overflow-hidden",
-                isCollapsed ? "w-20" : "w-64",
-                isMobile && isCollapsed && "-translate-x-full"
+                "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
+                "backdrop-blur-xl bg-white/5 dark:bg-black/20 border-white/10 shadow-2xl",
+                effectivelyCollapsed ? "w-20" : "w-64",
+                isMobile && effectivelyCollapsed && "-translate-x-full"
             )}
         >
             {/* Minimal Brand Header - Consolidated Top Row */}
             <div className={cn(
                 "flex items-center transition-all duration-300 border-b border-black/10 dark:border-white/5",
-                isCollapsed ? "flex-col pt-2 pb-6" : "h-16 px-0"
+                effectivelyCollapsed ? "flex-col pt-2 pb-6" : "h-16 px-0"
             )}>
                 {/* Toggle Button */}
                 <button
@@ -134,12 +139,12 @@ export function Sidebar() {
                 {/* Logo & Brand Info */}
                 <div className={cn(
                     "flex items-center gap-3 transition-all duration-300",
-                    isCollapsed ? "flex-col mt-2" : "flex-row ml-1"
+                    effectivelyCollapsed ? "flex-col mt-2" : "flex-row ml-1"
                 )}>
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center p-1 overflow-hidden transition-all duration-500 hover:scale-110">
                         <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
                     </div>
-                    {!isCollapsed && (
+                    {!effectivelyCollapsed && (
                         <motion.div
                             initial={{ opacity: 0, x: -10 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -159,7 +164,7 @@ export function Sidebar() {
                     
                     return (
                         <div key={sectionName} className="space-y-2">
-                            {!isCollapsed && (
+                            {!effectivelyCollapsed && (
                                 <div className="flex items-center justify-between px-3 mb-2">
                                     <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                                         {sectionName}
@@ -181,8 +186,8 @@ export function Sidebar() {
                                                 className="group relative flex items-center gap-3 px-4 py-3 rounded-2xl opacity-40 cursor-not-allowed"
                                             >
                                                 <Icon className="w-5 h-5 shrink-0" />
-                                                {!isCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
-                                                {!isCollapsed && <Lock className="ml-auto w-3 h-3" />}
+                                                {!effectivelyCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
+                                                {!effectivelyCollapsed && <Lock className="ml-auto w-3 h-3" />}
                                             </div>
                                         )
                                     }
@@ -192,7 +197,7 @@ export function Sidebar() {
                                             {hasSubItems ? (
                                                 <button
                                                     onClick={() => {
-                                                        if (!isCollapsed) {
+                                                        if (!effectivelyCollapsed) {
                                                             toggleGroup(item.name)
                                                         }
                                                         if (item.href) router.push(item.href)
@@ -200,11 +205,11 @@ export function Sidebar() {
                                                     className={cn(
                                                         "w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-300 outline-none group",
                                                         isActive ? "bg-primary/5 text-primary" : "text-muted-foreground hover:bg-primary/5 hover:text-primary",
-                                                        isCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
+                                                        effectivelyCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
                                                     )}
                                                 >
                                                     <Icon className={cn("w-5 h-5 shrink-0 transition-all duration-300", isActive ? "text-primary" : "opacity-70 group-hover:opacity-100", !isActive && "group-hover:scale-110")} />
-                                                    {!isCollapsed ? (
+                                                    {!effectivelyCollapsed ? (
                                                         <>
                                                             <span className="text-sm font-bold tracking-tight flex-1 text-left">{item.name}</span>
                                                             <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", isExpanded && "rotate-180")} />
@@ -223,7 +228,7 @@ export function Sidebar() {
                                                         isActive
                                                             ? "bg-blue-600/10 text-blue-700 dark:text-blue-400"
                                                             : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50",
-                                                        isCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
+                                                        effectivelyCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
                                                     )}
                                                 >
                                                     {/* Active Indicator Bar */}
@@ -235,7 +240,7 @@ export function Sidebar() {
                                                     )}
                                                     
                                                     <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-all duration-300", isActive ? "text-blue-600" : "opacity-70 group-hover:opacity-100")} />
-                                                    {!isCollapsed ? (
+                                                    {!effectivelyCollapsed ? (
                                                         <span className="text-sm font-medium tracking-tight">{item.name}</span>
                                                     ) : (
                                                         <span className="text-[10px] font-medium opacity-70 group-hover:opacity-100 transition-opacity text-center leading-tight">
@@ -247,7 +252,7 @@ export function Sidebar() {
 
                                             {/* Sub-items logic */}
                                             <AnimatePresence>
-                                                {hasSubItems && isExpanded && !isCollapsed && (
+                                                {hasSubItems && isExpanded && !effectivelyCollapsed && (
                                                     <motion.div
                                                         initial={{ height: 0, opacity: 0 }}
                                                         animate={{ height: "auto", opacity: 1 }}
@@ -336,31 +341,31 @@ export function Sidebar() {
             {/* 3. Footer Section */}
             <div className={cn(
                 "pb-10 bg-transparent border-t border-black/5 dark:border-white/5",
-                isCollapsed && "flex justify-center"
+                effectivelyCollapsed && "flex justify-center"
             )}>
                     <div className="space-y-1">
                         <Link
                             href="/settings"
                             className={cn(
                                 "flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 transition-all duration-200 rounded-lg mx-2",
-                                isCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
+                                effectivelyCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
                             )}
                         >
                             <Settings className="w-5 h-5 shrink-0 opacity-70" />
-                            {!isCollapsed && <span className="font-medium text-sm">Settings</span>}
+                            {!effectivelyCollapsed && <span className="font-medium text-sm">Settings</span>}
                         </Link>
                         <button 
                             onClick={logout}
                             className={cn(
                                 "flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-all duration-200 rounded-lg mx-2 w-[calc(100%-1rem)]",
-                                isCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
+                                effectivelyCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
                             )}
                         >
                             <LogOut className="w-5 h-5 shrink-0 opacity-70" />
-                            {!isCollapsed && <span className="font-medium text-sm">Log Out</span>}
+                            {!effectivelyCollapsed && <span className="font-medium text-sm">Log Out</span>}
                         </button>
                     </div>
-                {!isCollapsed && (
+                {!effectivelyCollapsed && (
                     <div className="px-6 flex items-center justify-between text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/30">
                         <span>Helix OS</span>
                         <span>v{pkg.version}</span>

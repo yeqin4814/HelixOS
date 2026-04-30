@@ -5,7 +5,7 @@ import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { ToastProvider } from "@/components/atomic/toast";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-context";
-import { ResearchCommandPalette } from "@/components/features/evidence-center/research-command-palette";
+import { HelixOmnibox } from "@/components/layout/omnibox";
 import { MarketplaceProvider } from "@/components/features/marketplace/marketplace-context";
 import { BackgroundWarmer } from "@/components/features/operations/background-warmer";
 import "./globals.css";
@@ -63,7 +63,7 @@ export default function RootLayout({
                   <ProgramProvider>
                     <SidebarShell>
                       {children}
-                      <ResearchCommandPalette />
+                      <HelixOmnibox />
                       <BackgroundWarmer />
                     </SidebarShell>
                   </ProgramProvider>

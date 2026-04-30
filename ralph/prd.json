@@ -1,29 +1,31 @@
 {
-  "project": "Blackwell Stabilization",
-  "branchName": "ralph/blackwell-stabilization",
-  "description": "Verify the Blackwell production environment after port migration and local-first database optimization.",
+  "project": "UX Refinement Trinity",
+  "branchName": "feat/ux-refinement-trinity",
+  "description": "Implement three core UX refinements: Progressive Disclosure (Subtractive UI), Unified Intent Bar (Omnibox), and Ghost Sidebar (Auto-collapse).",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Verify Health Endpoint & Port Migration",
-      "description": "As a developer, I want to ensure the app is healthy on port 8085.",
+      "title": "Progressive Disclosure (Subtractive UI)",
+      "description": "As a user, I want to see only the most critical information by default to reduce visual noise.",
       "acceptanceCriteria": [
-        "GET http://100.102.193.58:8085/api/health returns status 200",
-        "Response JSON contains { 'status': 'healthy' }",
-        "Typecheck passes"
+        "Identify and hide non-essential columns/metrics in Evidence Center and Marketplace",
+        "Implement 'Expandable Row' or 'Side Panel' pattern for secondary metadata",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Completed"
     },
     {
       "id": "US-002",
-      "title": "Verify Local Database Persistence",
-      "description": "As a developer, I want to ensure the app can write to the local SQLite database on the host.",
+      "title": "Unified Intent Bar (Omnibox)",
+      "description": "As a user, I want a single entry point for all navigation and actions via Cmd+K.",
       "acceptanceCriteria": [
-        "Database check in /api/health returns { 'status': 'ok' }",
-        "Write access to /app/data/helix.db is confirmed in logs",
-        "Typecheck passes"
+        "Implement a global Command Palette (Cmd+K) using kbar or cmdk",
+        "Add initial actions: Navigate to [Module], Switch Persona, Toggle Focus Mode",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 2,
       "passes": false,
@@ -31,11 +33,13 @@
     },
     {
       "id": "US-003",
-      "title": "Verify Module Visibility (Persona Guards)",
-      "description": "As a researcher, I want to ensure the Lab module is hidden and the Notebook is restricted correctly.",
+      "title": "Ghost Sidebar (Auto-collapse)",
+      "description": "As a user, I want the sidebar to automatically collapse during deep work to maximize my workspace.",
       "acceptanceCriteria": [
-        "Lab module is NOT visible in the sidebar for any persona",
-        "Notebook module is ONLY visible for 'scientist' role",
+        "Implement auto-collapse logic based on scroll position or route (Evidence/Dossier/Notebook)",
+        "Sidebar transitions to a translucent 48px icon-strip with Glassmorphism",
+        "Expand sidebar on hover or via Intent Bar command",
+        "Typecheck passes",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 3,

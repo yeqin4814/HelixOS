@@ -11,7 +11,8 @@ import {
     AlertCircle,
     Users,
     ArrowUpDown,
-    LayoutDashboard
+    LayoutDashboard,
+    ChevronRight
 } from "lucide-react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -146,86 +147,125 @@ function StudyRow({
     highlighted?: boolean
     onOpen?: (study: Study) => void
 }) {
+    const [isExpanded, setIsExpanded] = useState(false)
     const { icon: StatusIcon, color, bg } = statusConfig[study.status]
     const { addActivity } = useActivityStore()
     const canOpen = study.source === "workflow" && Boolean(onOpen)
     const openStudy = () => onOpen?.(study)
 
     return (
-        <TableRow
-            data-testid={`study-row-${study.id}`}
-            onClick={() => {
-                if (canOpen) openStudy()
-            }}
-            className={cn(
-                "group",
-                canOpen && "hover:bg-muted/30 cursor-pointer",
-                highlighted && "bg-indigo-50/70 ring-1 ring-indigo-200"
-            )}
-        >
-            <TableCell className="w-[86px]">
-                <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", bg)}>
-                    <StatusIcon className={cn("h-4 w-4", color)} />
-                </div>
-            </TableCell>
-
-            <TableCell className="max-w-[360px]">
-                <button
-                    type="button"
-                    data-testid={`study-title-${study.id}`}
-                    onClick={(event) => {
-                        event.stopPropagation()
-                        openStudy()
-                    }}
-                    disabled={!canOpen}
-                    className={cn(
-                        "text-sm font-semibold text-left text-foreground truncate max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm",
-                        canOpen ? "group-hover:text-primary transition-colors cursor-pointer" : "cursor-default"
-                    )}
-                >
-                    {study.title}
-                </button>
-                <p className="text-xs text-muted-foreground">{study.id} • {study.phase}</p>
-                {study.objective && (
-                    <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{study.objective}</p>
+        <>
+            <TableRow
+                data-testid={`study-row-${study.id}`}
+                onClick={() => setIsExpanded(!isExpanded)}
+                className={cn(
+                    "group transition-colors",
+                    canOpen && "hover:bg-muted/30 cursor-pointer",
+                    highlighted && "bg-indigo-50/70 ring-1 ring-indigo-200",
+                    isExpanded && "bg-muted/20"
                 )}
-            </TableCell>
+            >
+                <TableCell className="w-[86px]">
+                    <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center", bg)}>
+                        <StatusIcon className={cn("h-4 w-4", color)} />
+                    </div>
+                </TableCell>
 
-            <TableCell className="w-[120px]">
-                <span data-testid={`study-type-${study.id}`} className="inline-flex items-center rounded-md border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    {study.studyType}
-                </span>
-            </TableCell>
+                <TableCell className="max-w-[360px]">
+                    <div className="flex flex-col">
+                        <button
+                            type="button"
+                            data-testid={`study-title-${study.id}`}
+                            onClick={(event) => {
+                                event.stopPropagation()
+                                openStudy()
+                            }}
+                            disabled={!canOpen}
+                            className={cn(
+                                "text-sm font-semibold text-left text-foreground truncate max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm",
+                                canOpen ? "group-hover:text-primary transition-colors cursor-pointer" : "cursor-default"
+                            )}
+                        >
+                            {study.title}
+                        </button>
+                        <p className="text-xs text-muted-foreground">{study.id} • {study.phase}</p>
+                    </div>
+                </TableCell>
 
-            <TableCell className="max-w-[220px]">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Users className="h-4 w-4" />
-                    <span className="truncate">{study.population}</span>
-                </div>
-            </TableCell>
+                <TableCell className="w-[160px] text-sm text-muted-foreground">
+                    Updated {study.updated}
+                </TableCell>
 
-            <TableCell className="max-w-[220px] text-sm text-muted-foreground truncate">
-                {study.owner}
-            </TableCell>
-
-            <TableCell className="w-[160px] text-sm text-muted-foreground">
-                Updated {study.updated}
-            </TableCell>
-
-            <TableCell className="w-[72px] text-right">
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 opacity-100 sm:opacity-70 sm:group-hover:opacity-100 transition-opacity"
-                    onClick={(event) => {
-                        event.stopPropagation()
-                        addActivity({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" })
-                    }}
-                >
-                    <MoreHorizontal className="h-4 w-4" />
-                </Button>
-            </TableCell>
-        </TableRow>
+                <TableCell className="w-[72px] text-right">
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className={cn("h-8 w-8 transition-transform", isExpanded && "rotate-180")}
+                    >
+                        <ChevronRight className="h-4 w-4" />
+                    </Button>
+                </TableCell>
+            </TableRow>
+            
+            {isExpanded && (
+                <TableRow className="bg-muted/5 border-t-0">
+                    <TableCell colSpan={4} className="p-0">
+                        <div className="px-6 py-4 grid grid-cols-3 gap-8 animate-in fade-in slide-in-from-top-1 duration-200">
+                            <div className="space-y-1">
+                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Study Type</span>
+                                <div className="flex items-center gap-2">
+                                    <span className="inline-flex items-center rounded-md border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                                        {study.studyType}
+                                    </span>
+                                </div>
+                            </div>
+                            <div className="space-y-1">
+                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Population</span>
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <Users className="h-4 w-4 shrink-0" />
+                                    <span className="truncate">{study.population}</span>
+                                </div>
+                            </div>
+                            <div className="space-y-1">
+                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Owner</span>
+                                <p className="text-sm text-muted-foreground">{study.owner}</p>
+                            </div>
+                            {study.objective && (
+                                <div className="col-span-3 space-y-1 pt-2 border-t border-border/40">
+                                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Objective</span>
+                                    <p className="text-xs text-muted-foreground leading-relaxed italic">"{study.objective}"</p>
+                                </div>
+                            )}
+                            <div className="col-span-3 flex justify-end gap-2 pt-2">
+                                <Button 
+                                    variant="outline" 
+                                    size="sm" 
+                                    className="h-8 text-xs"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        addActivity({ title: "Study Actions", description: `Opening actions menu for ${study.id}`, type: "info" });
+                                    }}
+                                >
+                                    <MoreHorizontal className="h-4 w-4 mr-2" />
+                                    Actions
+                                </Button>
+                                <Button 
+                                    size="sm" 
+                                    className="h-8 text-xs bg-primary text-white"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        openStudy();
+                                    }}
+                                    disabled={!canOpen}
+                                >
+                                    View Protocol
+                                </Button>
+                            </div>
+                        </div>
+                    </TableCell>
+                </TableRow>
+            )}
+        </>
     )
 }
 
@@ -429,9 +469,6 @@ export default function StudiesPage() {
                                         <span className="sr-only">{getSortAnnouncement("title")}</span>
                                     </button>
                                 </TableHead>
-                                <TableHead className="w-[120px] text-xs uppercase tracking-wider text-muted-foreground">Type</TableHead>
-                                <TableHead className="text-xs uppercase tracking-wider text-muted-foreground">Population</TableHead>
-                                <TableHead className="text-xs uppercase tracking-wider text-muted-foreground">Owner</TableHead>
                                 <TableHead
                                     aria-sort={getAriaSort("updated")}
                                     className="w-[160px] text-xs uppercase tracking-wider text-muted-foreground"
