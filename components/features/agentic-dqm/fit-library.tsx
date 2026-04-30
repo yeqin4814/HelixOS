@@ -51,10 +51,10 @@ export function FitLibrary() {
     return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-[600px]">
             <div className="lg:col-span-4 flex flex-col gap-6">
-                <div className="bg-card border border-border rounded-2xl p-6 shadow-none overflow-hidden relative">
+                <div className="bg-card border border-border rounded-lg p-6 shadow-none overflow-hidden relative">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 blur-3xl -mr-16 -mt-16" />
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 border border-indigo-500/20">
+                        <div className="h-10 w-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-600 border border-indigo-500/20">
                             <Target className="h-5 w-5" />
                         </div>
                         <div>
@@ -69,7 +69,7 @@ export function FitLibrary() {
                             placeholder="Type use case on your mind…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="pl-10 h-11 bg-background/50 border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:ring-indigo-500/30 rounded-xl"
+                            className="pl-10 h-11 bg-background/50 border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:ring-indigo-500/30 rounded-lg"
                         />
                     </div>
 
@@ -80,7 +80,7 @@ export function FitLibrary() {
                                     key={uc.id}
                                     onClick={() => setSelectedUseCaseId(uc.id)}
                                     className={cn(
-                                        "w-full text-left p-4 rounded-xl border transition-all group",
+                                        "w-full text-left p-4 rounded-lg border transition-all group",
                                         selectedUseCaseId === uc.id
                                             ? "bg-indigo-600 border-indigo-500 shadow-none dark:shadow-none"
                                             : "bg-background border-border hover:border-indigo-500/50"
@@ -149,7 +149,7 @@ export function FitLibrary() {
                                     className="group relative overflow-hidden bg-card border-border hover:border-indigo-500/50 transition-all shadow-none"
                                 >
                                     <div className="p-6 flex items-center gap-6">
-                                        <div className="flex flex-col items-center justify-center min-w-[60px] h-[60px] rounded-2xl bg-background/50 border border-border relative">
+                                        <div className="flex flex-col items-center justify-center min-w-[60px] h-[60px] rounded-lg bg-background/50 border border-border relative">
                                             <span className="text-xs font-black text-muted-foreground/40 absolute -top-2 -left-2 bg-background px-1.5 border border-border rounded-md">#{index + 1}</span>
                                             <Database className="h-6 w-6 text-foreground/20" />
                                         </div>

@@ -24,7 +24,7 @@ export function GapHub({
             {/* Action Toolbar Header */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
                         <Layers className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -34,7 +34,7 @@ export function GapHub({
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <div className="flex bg-muted/30 p-1 rounded-xl border border-border mr-4">
+                    <div className="flex bg-muted/30 p-1 rounded-lg border border-border mr-4">
                         <button className="px-4 py-2 rounded-lg bg-white dark:bg-slate-950 shadow-sm border border-border text-[10px] font-black uppercase tracking-widest transition-all">Evidence Gaps</button>
                         <button className="px-4 py-2 rounded-lg text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-foreground transition-colors">Population Bias</button>
                         <button className="px-4 py-2 rounded-lg text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-foreground transition-colors">Coverage</button>
@@ -43,7 +43,7 @@ export function GapHub({
                         onClick={remediate}
                         disabled={isRemediating || remediated}
                         className={cn(
-                            "rounded-xl shadow-lg font-black h-10 px-6 text-[10px] uppercase tracking-widest transition-all active:scale-95",
+                            "rounded-lg shadow-lg font-black h-10 px-6 text-[10px] uppercase tracking-widest transition-all active:scale-95",
                             remediated 
                                 ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20" 
                                 : "bg-primary hover:bg-primary/90 text-white shadow-primary/20"
@@ -66,7 +66,7 @@ export function GapHub({
 
                 <div className="space-y-8">
                     {/* Gap Intensity Map */}
-                    <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border space-y-8 shadow-premium relative overflow-hidden group">
+                    <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border space-y-8 shadow-premium relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                             <Activity className="h-16 w-16 text-amber-500" />
                         </div>
@@ -118,7 +118,7 @@ export function GapHub({
                     </div>
 
                     {/* Remediation Info */}
-                    <div className="p-8 rounded-[2.5rem] bg-indigo-600 text-white shadow-xl relative overflow-hidden group">
+                    <div className="p-8 rounded-lg bg-indigo-600 text-white shadow-xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
                             <ShieldCheck className="h-16 w-16" />
                         </div>
@@ -137,7 +137,7 @@ export function GapHub({
                                 <Button
                                     onClick={remediate}
                                     disabled={isRemediating}
-                                    className="w-full bg-white text-indigo-600 hover:bg-white/90 font-black text-[10px] uppercase tracking-widest h-12 rounded-2xl shadow-lg mt-2"
+                                    className="w-full bg-white text-indigo-600 hover:bg-white/90 font-black text-[10px] uppercase tracking-widest h-12 rounded-lg shadow-lg mt-2"
                                 >
                                     Start Analysis cycle
                                 </Button>

@@ -27,7 +27,7 @@ export function PMCFStencil() {
 
     return (
         <Card className="p-8 bg-slate-900/40 border-border/40 flex flex-col gap-6 relative overflow-hidden group hover:border-warning/40 transition-all duration-700 shadow-2xl">
-            <div className="h-12 w-12 rounded-2xl bg-warning/10 text-warning flex items-center justify-center border border-warning/20 group-hover:scale-110 group-hover:bg-warning/20 transition-all duration-500 text-warning">
+            <div className="h-12 w-12 rounded-lg bg-warning/10 text-warning flex items-center justify-center border border-warning/20 group-hover:scale-110 group-hover:bg-warning/20 transition-all duration-500 text-warning">
                 <FileText className="h-6 w-6" />
             </div>
             <div>
@@ -38,7 +38,7 @@ export function PMCFStencil() {
             </div>
             
             <div className="space-y-3 mt-4">
-               <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-border/20">
+               <div className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-border/20">
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Draft CER v4.2</span>
                     <span className="px-2 py-0.5 rounded-full bg-success/10 text-emerald-400 text-[8px] font-black tracking-widest">STABLE</span>
                </div>
@@ -47,7 +47,7 @@ export function PMCFStencil() {
                     variant="ghost" 
                     onClick={handleGenerate}
                     disabled={isGenerating}
-                    className="w-full h-10 rounded-xl bg-warning/10 text-warning border border-warning/20 hover:bg-warning/20 flex items-center justify-between px-4 group/btn transition-all disabled:opacity-50"
+                    className="w-full h-10 rounded-lg bg-warning/10 text-warning border border-warning/20 hover:bg-warning/20 flex items-center justify-between px-4 group/btn transition-all disabled:opacity-50"
                >
                     <span className="text-[9px] font-black uppercase tracking-widest">
                         {isGenerating ? "Processing Regulatory Mission..." : "Generate EU MDR Stencil"}

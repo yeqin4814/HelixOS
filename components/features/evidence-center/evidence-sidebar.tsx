@@ -155,7 +155,7 @@ export function EvidenceSidebar({
                         { name: "Scribe", role: "Documentation" }, 
                         { name: "Analyst", role: stakeholderConfig?.type === 'regulator' ? "Biostatistics" : "Research" }
                     ].map((agent) => (
-                        <div key={agent.name} data-testid={`agent-${agent.name.toLowerCase()}`} className="flex items-center gap-3 p-2 rounded-xl hover:bg-muted/50 group transition-all">
+                        <div key={agent.name} data-testid={`agent-${agent.name.toLowerCase()}`} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 group transition-all">
                             <div className="h-10 w-10 rounded-[1.2rem] bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-[10px] font-black text-primary dark:text-primary-foreground border border-primary/10 font-mono shadow-sm">
                                 {agent.name[0]}
                             </div>
@@ -172,7 +172,7 @@ export function EvidenceSidebar({
             {/* Live Population */}
             <div className="p-4 border-t border-border">
                 <p className="text-[10px] font-semibold text-muted-foreground mb-3">Live Population</p>
-                <div data-testid="live-population-panel" className="p-3 rounded-[2.5rem] border border-border bg-muted/30 shadow-inner">
+                <div data-testid="live-population-panel" className="p-3 rounded-lg border border-border bg-muted/30 shadow-inner">
                     <p className="text-xs text-muted-foreground mb-1">Active Cohort (Synthea)</p>
                     <p className="text-2xl font-bold">35,502</p>
                     <div className="flex items-center gap-2 mt-2">

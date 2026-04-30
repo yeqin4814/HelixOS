@@ -30,7 +30,7 @@ export function CanvasToolbar({
         <header className="h-20 border-b border-white/5 bg-[#0D0E15]/80 backdrop-blur-xl px-8 flex items-center justify-between shadow-2xl sticky top-0 z-10 transition-all duration-500">
             <div className="flex items-center gap-10 flex-1">
                 <div className="flex items-center gap-4 group cursor-pointer">
-                    <div className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium group-hover:scale-110 transition-transform">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium group-hover:scale-110 transition-transform">
                         <Terminal className="h-5 w-5 text-primary" />
                     </div>
                     <div className="flex flex-col">
@@ -47,11 +47,11 @@ export function CanvasToolbar({
                 </div>
                 
                 {/* Tab Switcher */}
-                <div className="flex items-center bg-white/[0.03] p-1.5 rounded-2xl border border-white/5 shadow-inner overflow-hidden">
+                <div className="flex items-center bg-white/[0.03] p-1.5 rounded-lg border border-white/5 shadow-inner overflow-hidden">
                     <button 
                         onClick={() => onTabChange('canvas')}
                         className={cn(
-                            "px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all flex items-center gap-2.5 active:scale-95",
+                            "px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg transition-all flex items-center gap-2.5 active:scale-95",
                             activeTab === 'canvas' ? "bg-primary text-white shadow-premium" : "text-muted-foreground hover:text-white"
                         )}
                     >
@@ -61,7 +61,7 @@ export function CanvasToolbar({
                     <button 
                         onClick={() => onTabChange('history')}
                         className={cn(
-                            "px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all flex items-center gap-2.5 active:scale-95",
+                            "px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg transition-all flex items-center gap-2.5 active:scale-95",
                             activeTab === 'history' ? "bg-white/[0.05] text-primary shadow-inner" : "text-muted-foreground hover:text-white"
                         )}
                     >
@@ -75,7 +75,7 @@ export function CanvasToolbar({
                 <Button 
                     variant="outline" 
                     size="lg" 
-                    className="rounded-2xl gap-3 font-black uppercase tracking-[0.2em] text-[10px] px-6 h-12 bg-white/[0.02] border-white/10 text-muted-foreground hover:bg-white/5 active:scale-[0.98] transition-all" 
+                    className="rounded-lg gap-3 font-black uppercase tracking-[0.2em] text-[10px] px-6 h-12 bg-white/[0.02] border-white/10 text-muted-foreground hover:bg-white/5 active:scale-[0.98] transition-all" 
                     onClick={onSave}
                 >
                     <Save className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function CanvasToolbar({
                 <Button 
                     size="lg" 
                     className={cn(
-                        "rounded-2xl gap-3 shadow-premium transition-all h-12 px-8 font-black uppercase tracking-[0.2em] text-[10px] active:scale-[0.98]",
+                        "rounded-lg gap-3 shadow-premium transition-all h-12 px-8 font-black uppercase tracking-[0.2em] text-[10px] active:scale-[0.98]",
                         isReviewing ? "bg-amber-600/20 text-warning border border-warning/30" : "bg-primary hover:bg-primary/90 text-white"
                     )}
                     onClick={onAgentReview}
@@ -96,7 +96,7 @@ export function CanvasToolbar({
                     <Button 
                         size="lg" 
                         onClick={handleLaunchInternal}
-                        className="rounded-2xl gap-3 bg-emerald-600 hover:bg-emerald-700 text-white shadow-premium shadow-emerald-500/20 h-12 px-8 font-black uppercase tracking-[0.2em] text-[10px] flex animate-in fade-in slide-in-from-right-2 duration-1000 active:scale-[0.98] transition-all"
+                        className="rounded-lg gap-3 bg-emerald-600 hover:bg-emerald-700 text-white shadow-premium shadow-emerald-500/20 h-12 px-8 font-black uppercase tracking-[0.2em] text-[10px] flex animate-in fade-in slide-in-from-right-2 duration-1000 active:scale-[0.98] transition-all"
                     >
                         <Rocket className="h-4 w-4" />
                         Launch Consensus

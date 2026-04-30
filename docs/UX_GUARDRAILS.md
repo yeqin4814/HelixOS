@@ -19,7 +19,7 @@ These guardrails ensure the Helix OS remains a high-density, accessible, and pre
 ## 2. Component Usage
 
 - **Headers**: Never build custom headers. Use `<PageHeader />` for consistency.
-- **Cards**: Use `rounded-2xl` for standard cards. Use `glass` utility for dark mode cards.
+- **Cards**: Use `rounded-lg` for standard cards. Use `glass` utility for dark mode cards.
 - **Buttons**: Prefer the primary button variant for main actions. Use `size="sm"` or `compact` props for high-density triage interfaces.
 
 ## 3. Agentic Patterns

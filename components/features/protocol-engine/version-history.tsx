@@ -30,7 +30,7 @@ export function VersionHistory() {
   if (!activeProtocol) {
     return (
       <div className="flex flex-col items-center justify-center p-24 text-muted-foreground/30 text-center gap-6">
-        <div className="h-20 w-20 rounded-[2rem] bg-white/[0.03] border border-white/5 flex items-center justify-center shadow-inner">
+        <div className="h-20 w-20 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shadow-inner">
           <History className="w-10 h-10" />
         </div>
         <p className="text-[10px] font-black uppercase tracking-[0.3em]">No Active Consensus Stream Identified.</p>
@@ -77,7 +77,7 @@ export function VersionHistory() {
                 animate={{ opacity: 1, x: 0 }}
                 onClick={() => setSelectedVersionId(version.id)}
                 className={cn(
-                  "w-full p-5 rounded-2xl text-left transition-all duration-300 group border relative overflow-hidden",
+                  "w-full p-5 rounded-lg text-left transition-all duration-300 group border relative overflow-hidden",
                   selectedVersionId === version.id || (!selectedVersionId && versions[0].id === version.id)
                     ? "bg-white/[0.05] border-white/10 shadow-premium"
                     : "bg-transparent border-transparent hover:bg-white/[0.02] hover:border-white/5"
@@ -144,7 +144,7 @@ export function VersionHistory() {
           <>
             <div className="p-8 border-b border-white/5 bg-white/[0.01] flex items-center justify-between sticky top-0 z-10">
               <div className="flex items-center gap-5">
-                <div className="h-12 w-12 rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center shadow-inner group">
+                <div className="h-12 w-12 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shadow-inner group">
                   <History className="w-6 h-6 text-muted-foreground/40 group-hover:text-success transition-colors" />
                 </div>
                 <div>
@@ -157,7 +157,7 @@ export function VersionHistory() {
               <div className="flex items-center gap-3">
                 <Button 
                   onClick={() => handleRollback(selectedVersion.id)}
-                  className="bg-success hover:bg-emerald-600 text-white rounded-2xl h-12 px-8 shadow-premium shadow-emerald-500/20 font-black uppercase tracking-[0.2em] text-[10px] gap-3 transition-all active:scale-[0.98]"
+                  className="bg-success hover:bg-emerald-600 text-white rounded-lg h-12 px-8 shadow-premium shadow-emerald-500/20 font-black uppercase tracking-[0.2em] text-[10px] gap-3 transition-all active:scale-[0.98]"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Restore Active State
@@ -170,7 +170,7 @@ export function VersionHistory() {
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white/[0.02] border border-white/5 rounded-[2.5rem] p-10 relative overflow-hidden group shadow- premium"
+                className="bg-white/[0.02] border border-white/5 rounded-lg p-10 relative overflow-hidden group shadow- premium"
               >
                 <div className="absolute top-0 right-0 p-12 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity">
                   <History className="w-64 h-64 rotate-12" />
@@ -181,7 +181,7 @@ export function VersionHistory() {
                     <span className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.3em]">Originating Actor</span>
                     <div className="flex items-center gap-4 pt-1">
                       <div className={cn(
-                        "w-12 h-12 rounded-2xl flex items-center justify-center shadow-inner border",
+                        "w-12 h-12 rounded-lg flex items-center justify-center shadow-inner border",
                         selectedVersion.author.type === 'agent' ? "bg-primary/10 border-primary/20 text-primary" : "bg-white/[0.05] border-white/5 text-muted-foreground"
                       )}>
                         {selectedVersion.author.type === 'agent' ? <Bot size={20} /> : <User size={20} />}
@@ -210,7 +210,7 @@ export function VersionHistory() {
                   <div className="space-y-4">
                     <span className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.3em]">Consensus ID</span>
                     <div className="pt-1">
-                      <div className="text-[11px] font-mono text-muted-foreground/40 bg-white/[0.02] px-4 py-3 rounded-xl border border-white/5 truncate shadow-inner">
+                      <div className="text-[11px] font-mono text-muted-foreground/40 bg-white/[0.02] px-4 py-3 rounded-lg border border-white/5 truncate shadow-inner">
                         {selectedVersion.id}
                       </div>
                     </div>
@@ -220,8 +220,8 @@ export function VersionHistory() {
                 <div className="mt-12 border-t border-white/5 pt-10">
                   <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-4 block">Transformation Rationale</span>
                   <div className="relative group/rationale">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-emerald-500/20 rounded-2xl blur opacity-25" />
-                    <p className="relative text-base text-slate-100 leading-relaxed font-medium bg-[#0D0E15] p-8 rounded-3xl border border-white/5 shadow-inner">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-emerald-500/20 rounded-lg blur opacity-25" />
+                    <p className="relative text-base text-slate-100 leading-relaxed font-medium bg-[#0D0E15] p-8 rounded-lg border border-white/5 shadow-inner">
                       {selectedVersion.rationale || 'No rationale provided for this temporal state.'}
                     </p>
                   </div>
@@ -259,17 +259,17 @@ export function VersionHistory() {
                 </div>
               </div>
 
-              <div className="p-8 rounded-[3rem] bg-white/[0.02] border border-white/5 shadow-premium">
+              <div className="p-8 rounded-lg bg-white/[0.02] border border-white/5 shadow-premium">
                 <h3 className="text-[10px] font-black text-muted-foreground/30 uppercase mb-8 tracking-[0.4em] text-center">Institutional Metadata Consistency</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors shadow-inner">
+                  <div className="flex items-center justify-between p-6 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors shadow-inner">
                     <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest">Protocol Header</span>
                     <span className="text-xs font-black text-slate-200 uppercase tracking-tight">{selectedVersion.title}</span>
                   </div>
-                  <div className="flex items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors shadow-inner">
+                  <div className="flex items-center justify-between p-6 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors shadow-inner">
                     <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest">Grasp Status</span>
                     <Badge variant="outline" className={cn(
-                      "text-[9px] font-black px-4 py-1.5 rounded-xl uppercase tracking-[0.2em] transition-all",
+                      "text-[9px] font-black px-4 py-1.5 rounded-lg uppercase tracking-[0.2em] transition-all",
                       selectedVersion.status === 'locked' ? "border-rose-500/20 text-rose-500 bg-rose-500/5" : 
                       selectedVersion.status === 'completed' ? "border-success/20 text-success bg-success/5 shadow-glow-emerald" : 
                       "border-primary/20 text-primary bg-primary/5 shadow-glow-primary"
@@ -301,7 +301,7 @@ function PICOField({ label, value, color, icon: Icon }: { label: string, value: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className={cn(
-        "relative rounded-[2.5rem] border p-10 transition-all duration-500 group overflow-hidden",
+        "relative rounded-lg border p-10 transition-all duration-500 group overflow-hidden",
         colors[color as keyof typeof colors]
       )}
     >

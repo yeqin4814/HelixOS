@@ -58,7 +58,7 @@ export function JarvisThreads() {
             {/* Header */}
             <header className="p-6 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                         <Sparkles className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -80,7 +80,7 @@ export function JarvisThreads() {
                     {messages.map((m, i) => (
                         <div key={i} className={cn("flex gap-5", m.role === 'user' ? 'flex-row-reverse' : 'flex-row')}>
                             <div className={cn(
-                                "h-10 w-10 shrink-0 rounded-xl flex items-center justify-center border",
+                                "h-10 w-10 shrink-0 rounded-lg flex items-center justify-center border",
                                 m.role === 'assistant'
                                     ? "bg-primary/10 border-primary/30 text-primary"
                                     : "bg-white/5 border-white/10 text-muted-foreground"
@@ -90,7 +90,7 @@ export function JarvisThreads() {
 
                             <div className={cn("flex flex-col gap-3 max-w-[85%]", m.role === 'user' ? 'items-end' : 'items-start')}>
                                 <div className={cn(
-                                    "rounded-xl p-4 text-sm leading-relaxed",
+                                    "rounded-lg p-4 text-sm leading-relaxed",
                                     m.role === 'user'
                                         ? "bg-white/5 border border-white/10 text-white"
                                         : "bg-primary/5 border border-primary/20 text-indigo-50 shadow-sm"
@@ -126,10 +126,10 @@ export function JarvisThreads() {
                     ))}
                     {isLoading && (
                         <div className="flex gap-5">
-                            <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary animate-pulse">
+                            <div className="h-10 w-10 shrink-0 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center text-primary animate-pulse">
                                 <BrainCircuit className="h-5 w-5" />
                             </div>
-                            <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 text-sm flex items-center gap-3 text-indigo-100 shadow-sm">
+                            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm flex items-center gap-3 text-indigo-100 shadow-sm">
                                 <span className="animate-pulse font-bold tracking-tight uppercase text-xs">Thinking</span>
                                 <div className="flex gap-1">
                                     <span className="h-1 w-1 rounded-full bg-primary/40 animate-bounce [animation-delay:-0.3s]" />
@@ -151,7 +151,7 @@ export function JarvisThreads() {
                             value={input}
                             onChange={e => setInput(e.target.value)}
                             placeholder="Collaborate with the swarm..."
-                            className="h-12 bg-white/5 border-white/10 focus:ring-primary focus:border-primary text-white rounded-xl px-4 py-3 placeholder:text-muted-foreground/40 font-medium shadow-sm transition-all"
+                            className="h-12 bg-white/5 border-white/10 focus:ring-primary focus:border-primary text-white rounded-lg px-4 py-3 placeholder:text-muted-foreground/40 font-medium shadow-sm transition-all"
                             disabled={isLoading}
                         />
                         <button
@@ -165,7 +165,7 @@ export function JarvisThreads() {
                         type="submit"
                         size="icon"
                         disabled={isLoading || !input.trim()}
-                        className="h-12 w-12 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all duration-300 border-none active:scale-95"
+                        className="h-12 w-12 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all duration-300 border-none active:scale-95"
                     >
                         <Send className="h-5 w-5" />
                     </Button>

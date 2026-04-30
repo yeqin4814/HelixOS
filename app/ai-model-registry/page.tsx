@@ -85,7 +85,7 @@ export default function AIRegistryPage() {
                                 data-testid="view-toggle"
                                 variant={showObservability ? "default" : "outline"}
                                 onClick={() => setShowObservability(!showObservability)}
-                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm border-border/50 transition-all"
+                                className="gap-2 h-9 px-4 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-sm border-border/50 transition-all"
                             >
                                 <LayoutDashboard className="h-4 w-4" />
                                 {showObservability ? "Registry View" : "Management View"}
@@ -96,13 +96,13 @@ export default function AIRegistryPage() {
                                 data-testid="concierge-trigger"
                                 variant="outline"
                                 onClick={() => setIsConciergeOpen(true)}
-                                className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-sm border-primary/20 hover:border-primary/50 transition-all group shadow-sm bg-background/50"
+                                className="gap-2 h-9 px-4 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-sm border-primary/20 hover:border-primary/50 transition-all group shadow-sm bg-background/50"
                             >
                                 <Sparkles className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
                                 Concierge Support
                             </Button>
                         )}
-                        <Button className="gap-2 h-9 px-4 rounded-xl text-[11px] font-bold uppercase tracking-widest shadow-premium transition-all hover:scale-[1.02] active:scale-95">
+                        <Button className="gap-2 h-9 px-4 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-premium transition-all hover:scale-[1.02] active:scale-95">
                             <Plus className="h-4 w-4" />
                             Register Model
                         </Button>
@@ -116,7 +116,7 @@ export default function AIRegistryPage() {
                 ) : (
                     <div className="flex h-full gap-6">
                         <aside className="w-[280px] space-y-8 shrink-0 mt-8 sticky top-24 self-start">
-                            <div className="relative group p-1 glass-premium rounded-2xl border-white/40 shadow-premium">
+                            <div className="relative group p-1 glass-premium rounded-lg border-white/40 shadow-premium">
                                 <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/40 group-focus-within:text-primary transition-colors" />
                                 <Input
                                     placeholder="Search models…"
@@ -157,7 +157,7 @@ export default function AIRegistryPage() {
                             />
 
                             <div className="pt-4 border-t border-dashed border-primary/20">
-                                <div className="p-5 rounded-3xl glass-premium border-white/50 dark:border-white/10 shadow-sm">
+                                <div className="p-5 rounded-lg glass-premium border-white/50 dark:border-white/10 shadow-sm">
                                     <div className="flex items-center justify-between mb-2">
                                         <span className="text-[10px] font-black tracking-widest text-primary uppercase">Catalog Summary</span>
                                         <span className="text-xs font-black text-primary bg-primary/10 px-2 py-0.5 rounded-lg">{models.length}/{totalCount}</span>
@@ -194,7 +194,7 @@ export default function AIRegistryPage() {
                                     {isLoading ? (
                                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
                                             {[...Array(4)].map((_, i) => (
-                                                <Skeleton key={i} className="h-64 w-full rounded-2xl" />
+                                                <Skeleton key={i} className="h-64 w-full rounded-lg" />
                                             ))}
                                         </div>
                                     ) : models.length > 0 ? (
@@ -209,7 +209,7 @@ export default function AIRegistryPage() {
                                                         key={model.id}
                                                         className={cn(
                                                             "transition-all duration-500",
-                                                            (highlightedModelIds.includes(model.id) || selectedModel?.id === model.id) ? "ring-2 ring-primary ring-offset-2 rounded-xl" : "",
+                                                            (highlightedModelIds.includes(model.id) || selectedModel?.id === model.id) ? "ring-2 ring-primary ring-offset-2 rounded-lg" : "",
                                                             isSystemDefault ? "relative" : ""
                                                         )}
                                                         onMouseEnter={() => handleModelHover(model)}
@@ -238,7 +238,7 @@ export default function AIRegistryPage() {
                                             })}
                                         </div>
                                     ) : (
-                                        <div className="h-96 w-full flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-border/60 bg-muted/20">
+                                        <div className="h-96 w-full flex flex-col items-center justify-center rounded-lg border border-dashed border-border/60 bg-muted/20">
                                             <Activity className="h-10 w-10 text-muted-foreground/20 mb-4" />
                                             <h3 className="text-sm font-bold text-muted-foreground">No models found</h3>
                                             <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters or search query.</p>
@@ -247,9 +247,9 @@ export default function AIRegistryPage() {
                                 </div>                                {/* Registry Preview Profile (Static Preview for Loop Compatibility) */}
                                 {!showObservability && !isDetailOpen && (
                                     <div className="hidden lg:block w-[400px] shrink-0 space-y-6 animate-in fade-in slide-in-from-right-4 duration-700 self-start sticky top-24">
-                                        <div className="p-8 rounded-[2.5rem] glass-premium border-white/40 dark:border-white/10 shadow-premium space-y-8">
+                                        <div className="p-8 rounded-lg glass-premium border-white/40 dark:border-white/10 shadow-premium space-y-8">
                                             <div className="flex items-center gap-4">
-                                                <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-primary-foreground shadow-glow-sm border border-black/10">
+                                                <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-primary-foreground shadow-glow-sm border border-black/10">
                                                     <Activity className="h-6 w-6" />
                                                 </div>
                                                 <div>
@@ -260,7 +260,7 @@ export default function AIRegistryPage() {
 
                                             {selectedModel ? (
                                                 <div className="space-y-8">
-                                                    <div className="p-5 rounded-3xl glass-premium border-white/20 bg-white/5 shadow-sm">
+                                                    <div className="p-5 rounded-lg glass-premium border-white/20 bg-white/5 shadow-sm">
                                                         <div className="flex items-center justify-between mb-5">
                                                             <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Trust Sentiment</h4>
                                                             <Badge variant="outline" className="h-6 px-2 bg-primary/10 text-primary border-primary/30 ring-4 ring-primary/5">
@@ -279,7 +279,7 @@ export default function AIRegistryPage() {
                                                         </div>
                                                     </div>
 
-                                                    <div className="p-6 rounded-3xl bg-primary/[0.03] border border-primary/20 relative overflow-hidden group/statement">
+                                                    <div className="p-6 rounded-lg bg-primary/[0.03] border border-primary/20 relative overflow-hidden group/statement">
                                                         <div className="absolute top-0 right-0 p-3 opacity-10">
                                                             <ShieldCheck className="h-6 w-6 text-primary" />
                                                         </div>
@@ -289,13 +289,13 @@ export default function AIRegistryPage() {
                                                         </p>
                                                     </div>
 
-                                                    <div className="p-5 rounded-3xl glass-premium border-white/20 bg-white/5">
+                                                    <div className="p-5 rounded-lg glass-premium border-white/20 bg-white/5">
                                                         <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80 mb-5">Technical Benchmarks</h4>
                                                         <ModelDetailBenchmarks model={selectedModel} />
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <div className="h-80 flex flex-col items-center justify-center text-center p-10 glass-premium rounded-3xl border-dashed border-primary/20">
+                                                <div className="h-80 flex flex-col items-center justify-center text-center p-10 glass-premium rounded-lg border-dashed border-primary/20">
                                                     <Activity className="h-10 w-10 text-primary/10 mb-5 animate-pulse-subtle" />
                                                     <p className="text-[10px] font-black uppercase tracking-widest text-primary/40">Select a model to view benchmarks</p>
                                                 </div>

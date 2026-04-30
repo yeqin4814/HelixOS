@@ -63,7 +63,7 @@ export function EvidenceHubLanding({
                             name="therapeutic-area"
                             aria-label="Select Therapeutic Area"
                             onChange={(e) => setSelectedTA(e.target.value)}
-                            className="appearance-none flex items-center gap-2 pl-4 pr-10 py-2 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:border-primary/40 transition-[border-color,ring] focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            className="appearance-none flex items-center gap-2 pl-4 pr-10 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:border-primary/40 transition-[border-color,ring] focus:outline-none focus:ring-2 focus:ring-primary/20"
                         >
                             {TA_OPTIONS.map(ta => (
                                 <option key={ta} value={ta}>{ta}</option>
@@ -79,7 +79,7 @@ export function EvidenceHubLanding({
                             name="product-asset"
                             aria-label="Select Product Asset"
                             onChange={(e) => setSelectedProduct(e.target.value)}
-                            className="appearance-none flex items-center gap-2 pl-4 pr-10 py-2 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:border-primary/40 transition-[border-color,ring] focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            className="appearance-none flex items-center gap-2 pl-4 pr-10 py-2 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 hover:border-primary/40 transition-[border-color,ring] focus:outline-none focus:ring-2 focus:ring-primary/20"
                         >
                             {PRODUCT_OPTIONS.map(product => (
                                 <option key={product} value={product}>{product}</option>
@@ -128,7 +128,7 @@ export function EvidenceHubLanding({
                         </div>
                         <Button 
                             onClick={onInitiateStudy}
-                            className="bg-primary hover:bg-primary/90 text-white rounded-2xl px-6 h-11 flex items-center gap-2 shadow-lg shadow-primary/20 group transition-[background-color,shadow,transform] active:scale-95"
+                            className="bg-primary hover:bg-primary/90 text-white rounded-lg px-6 h-11 flex items-center gap-2 shadow-lg shadow-primary/20 group transition-[background-color,shadow,transform] active:scale-95"
                         >
                             <Plus className="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" aria-hidden="true" />
                             <span className="text-[10px] font-black uppercase tracking-widest">Start New Study</span>
@@ -148,7 +148,7 @@ export function EvidenceHubLanding({
                         </AnimatePresence>
                         
                         {filteredStudies.length === 0 && (
-                            <div className="h-64 flex flex-col items-center justify-center border-2 border-dashed border-slate-200 dark:border-white/5 rounded-[2.5rem] opacity-40">
+                            <div className="h-64 flex flex-col items-center justify-center border-2 border-dashed border-slate-200 dark:border-white/5 rounded-lg opacity-40">
                                 <FolderKanban className="w-12 h-12 mb-4 text-muted-foreground" />
                                 <p className="text-[10px] font-black uppercase tracking-widest">No active studies for this asset</p>
                                 <Button variant="link" onClick={onInitiateStudy} className="mt-2 text-primary font-black uppercase tracking-widest text-[9px]">Launch first mission</Button>
@@ -159,7 +159,7 @@ export function EvidenceHubLanding({
 
                 {/* Right Panel: IEP Context (4 columns) */}
                 <div className="col-span-4 flex flex-col space-y-6">
-                    <div className="p-8 rounded-[2.5rem] bg-indigo-600 text-white shadow-2xl shadow-indigo-500/20 relative overflow-hidden group">
+                    <div className="p-8 rounded-lg bg-indigo-600 text-white shadow-2xl shadow-indigo-500/20 relative overflow-hidden group">
                         <div className="relative z-10 space-y-4">
                             <div className="flex items-center justify-between">
                                 <Badge className="bg-white/20 hover:bg-white/30 text-white border-transparent text-[8px] font-black uppercase tracking-widest backdrop-blur-md px-3 py-1">
@@ -173,7 +173,7 @@ export function EvidenceHubLanding({
                             </div>
                             <Button 
                                 onClick={onOpenIEPSynthesis}
-                                className="w-full bg-white text-indigo-600 hover:bg-white/90 rounded-2xl h-10 text-[9px] font-black uppercase tracking-widest gap-2"
+                                className="w-full bg-white text-indigo-600 hover:bg-white/90 rounded-lg h-10 text-[9px] font-black uppercase tracking-widest gap-2"
                             >
                                 Open IEP Synthesis <ExternalLink className="w-3 h-3" aria-hidden="true" />
                             </Button>
@@ -181,7 +181,7 @@ export function EvidenceHubLanding({
                         <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-white/10 blur-[60px] rounded-full group-hover:scale-150 transition-transform duration-1000" />
                     </div>
 
-                    <div className="flex-1 rounded-[2.5rem] bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/5 backdrop-blur-3xl p-8 flex flex-col overflow-hidden">
+                    <div className="flex-1 rounded-lg bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/5 backdrop-blur-3xl p-8 flex flex-col overflow-hidden">
                         <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-6 flex items-center gap-2">
                             <Target className="w-4 h-4" aria-hidden="true" /> Critical Strategy Gaps
                         </h4>
@@ -191,7 +191,7 @@ export function EvidenceHubLanding({
                                 <div 
                                     key={gap.id} 
                                     onClick={() => onNavigate("gaps")}
-                                    className="p-4 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200/50 dark:border-white/5 hover:border-primary/40 transition-[border-color,background-color] cursor-pointer group"
+                                    className="p-4 rounded-lg bg-white/60 dark:bg-white/5 border border-slate-200/50 dark:border-white/5 hover:border-primary/40 transition-[border-color,background-color] cursor-pointer group"
                                 >
                                     <div className="flex items-center justify-between mb-2">
                                         <span className={cn(
@@ -283,10 +283,10 @@ function StudyCard({ study, index, onClick }: { study: EvidenceStudy, index: num
             transition={{ delay: index * 0.1 }}
             whileHover={{ scale: 1.01, x: 5 }}
             onClick={onClick}
-            className="group relative flex items-center gap-8 p-6 rounded-[2rem] bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/5 hover:border-primary/40 transition-[border-color,background-color,transform] cursor-pointer overflow-hidden backdrop-blur-xl"
+            className="group relative flex items-center gap-8 p-6 rounded-lg bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/5 hover:border-primary/40 transition-[border-color,background-color,transform] cursor-pointer overflow-hidden backdrop-blur-xl"
         >
             <div className={cn(
-                "w-16 h-16 rounded-2xl flex flex-col items-center justify-center border transition-all shrink-0",
+                "w-16 h-16 rounded-lg flex flex-col items-center justify-center border transition-all shrink-0",
                 statusColors[study.status]
             )}>
                 <StatusIcon className="w-6 h-6 mb-1" aria-hidden="true" />
@@ -338,10 +338,10 @@ function QuickAccessCard({ icon: Icon, title, description, onClick, color }: {
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={onClick}
-            className="p-5 rounded-[2rem] bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/5 backdrop-blur-xl flex items-center gap-4 group hover:border-primary/20 transition-[border-color,background-color,transform] text-left"
+            className="p-5 rounded-lg bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/5 backdrop-blur-xl flex items-center gap-4 group hover:border-primary/20 transition-[border-color,background-color,transform] text-left"
         >
             <div className={cn(
-                "w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-lg group-hover:scale-110 shrink-0",
+                "w-10 h-10 rounded-lg flex items-center justify-center transition-all shadow-lg group-hover:scale-110 shrink-0",
                 color === 'primary' ? "bg-primary/10 text-primary" :
                 color === 'indigo' ? "bg-indigo-500/10 text-indigo-500" :
                 color === 'emerald' ? "bg-emerald-500/10 text-emerald-500" :

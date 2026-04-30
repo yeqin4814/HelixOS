@@ -34,7 +34,7 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className={cn(
-                "group relative rounded-3xl border p-6 transition-all h-full flex flex-col overflow-hidden backdrop-blur-sm",
+                "group relative rounded-lg border p-6 transition-all h-full flex flex-col overflow-hidden backdrop-blur-sm",
                 isSelected 
                     ? "border-primary bg-primary/5 shadow-premium" 
                     : "border-border/50 bg-card hover:border-primary/40 dark:bg-white/[0.02]"
@@ -46,7 +46,7 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
             <div className="flex items-start justify-between mb-6 relative z-10">
                 <div className="flex items-center gap-4">
                     <div className={cn(
-                        "flex h-12 w-12 items-center justify-center rounded-2xl bg-muted border border-border/50 shadow-sm transition-all duration-500",
+                        "flex h-12 w-12 items-center justify-center rounded-lg bg-muted border border-border/50 shadow-sm transition-all duration-500",
                         isSelected ? "bg-primary text-primary-foreground border-primary/20" : "text-primary group-hover:bg-primary/10"
                     )}>
                         <TrendingUp className="h-5 w-5" />
@@ -85,7 +85,7 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
             </div>
 
             {/* Variable Overlap: The "Scientific Fit" */}
-            <div className="bg-muted/30 rounded-2xl p-4 space-y-3 mb-6 relative z-10 border border-border/50">
+            <div className="bg-muted/30 rounded-lg p-4 space-y-3 mb-6 relative z-10 border border-border/50">
                 <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Variable Coverage</span>
                     <span className="text-[10px] font-bold text-emerald-600">{overlapVariables.length} Matches</span>
@@ -129,7 +129,7 @@ export const DatasetRecommendationCard = memo(function DatasetRecommendationCard
                     size="sm" 
                     onClick={() => onSelect(asset.id)}
                     className={cn(
-                        "h-8 text-[10px] font-bold uppercase tracking-widest px-4 rounded-xl shadow-sm transition-all",
+                        "h-8 text-[10px] font-bold uppercase tracking-widest px-4 rounded-lg shadow-sm transition-all",
                         isSelected ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-primary text-primary-foreground hover:scale-105"
                     )}
                 >

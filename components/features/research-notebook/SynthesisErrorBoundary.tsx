@@ -33,7 +33,7 @@ export class SynthesisErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="flex flex-col items-center justify-center h-full p-8 text-center space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-destructive/10 border border-destructive/20 flex items-center justify-center">
+          <div className="w-16 h-16 rounded-lg bg-destructive/10 border border-destructive/20 flex items-center justify-center">
             <span className="text-2xl">⚠️</span>
           </div>
           <div className="space-y-2">
@@ -47,7 +47,7 @@ export class SynthesisErrorBoundary extends React.Component<
           </div>
           <button
             onClick={() => this.setState({ hasError: false, error: null })}
-            className="px-6 py-2 rounded-xl bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest border border-primary/20 hover:bg-primary/20 transition-colors"
+            className="px-6 py-2 rounded-lg bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest border border-primary/20 hover:bg-primary/20 transition-colors"
           >
             Retry
           </button>

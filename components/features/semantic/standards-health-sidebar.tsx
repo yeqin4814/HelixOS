@@ -27,7 +27,7 @@ export function StandardsHealthSidebar() {
 
             <div className="space-y-4">
                 {STANDARDS_METRICS.map((metric, i) => (
-                    <Card key={i} className="border-border bg-card/50 shadow-sm rounded-xl">
+                    <Card key={i} className="border-border bg-card/50 shadow-sm rounded-lg">
                         <CardHeader className="p-4 pb-2">
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-bold text-muted-foreground uppercase">{metric.label}</span>
@@ -61,7 +61,7 @@ export function StandardsHealthSidebar() {
                 </h4>
                 <div className="space-y-2">
                     {RECENT_STANDARDS_ACTIVITY.map((item, i) => (
-                        <div key={i} className="flex flex-col gap-1 p-3 rounded-xl bg-card border border-border hover:border-primary/20 transition-all group shadow-sm">
+                        <div key={i} className="flex flex-col gap-1 p-3 rounded-lg bg-card border border-border hover:border-primary/20 transition-all group shadow-sm">
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-black text-foreground uppercase tracking-tight group-hover:text-primary transition-colors">
                                     {item.action}
@@ -84,7 +84,7 @@ export function StandardsHealthSidebar() {
                 </div>
             </div>
 
-            <div className="mt-auto p-4 rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-white space-y-3 shadow-inner">
+            <div className="mt-auto p-4 rounded-lg bg-slate-900 dark:bg-slate-950 border border-slate-800 text-white space-y-3 shadow-inner">
                 <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-emerald-400" />
                     <span className="text-[11px] font-bold uppercase tracking-wider">EASL Integrity Active</span>

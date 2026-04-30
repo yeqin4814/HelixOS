@@ -72,9 +72,9 @@ export function FHIRConversionTab({ setActiveTab }: { setActiveTab: (tab: any) =
                                 fileInputRef.current?.click();
                             }}
                             whileHover={{ scale: 1.02, translateY: -4 }}
-                            className="group relative flex flex-col items-start p-8 bg-white border-2 border-slate-100 rounded-3xl text-left transition-all hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-200/40"
+                            className="group relative flex flex-col items-start p-8 bg-white border-2 border-slate-100 rounded-lg text-left transition-all hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-200/40"
                         >
-                            <div className="h-14 w-14 rounded-2xl bg-orange-50 flex items-center justify-center mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                            <div className="h-14 w-14 rounded-lg bg-orange-50 flex items-center justify-center mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
                                 <FileUp className="h-7 w-7" />
                             </div>
                             <h3 className="text-xl font-black text-slate-900 mb-2">Upload Dataset</h3>
@@ -96,9 +96,9 @@ export function FHIRConversionTab({ setActiveTab }: { setActiveTab: (tab: any) =
 
                         <motion.div
                             whileHover={{ scale: 1.02, translateY: -4 }}
-                            className="group relative flex flex-col items-start p-8 bg-slate-950 border-2 border-slate-900 rounded-3xl text-left transition-all hover:border-orange-500/40 hover:shadow-2xl hover:shadow-orange-900/40"
+                            className="group relative flex flex-col items-start p-8 bg-slate-950 border-2 border-slate-900 rounded-lg text-left transition-all hover:border-orange-500/40 hover:shadow-2xl hover:shadow-orange-900/40"
                         >
-                            <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-600 transition-colors">
+                            <div className="h-14 w-14 rounded-lg bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-600 transition-colors">
                                 <Database className="h-7 w-7 text-orange-500 group-hover:text-white" />
                             </div>
                             <h3 className="text-xl font-black text-white mb-2">Golden Warehouse</h3>
@@ -123,7 +123,7 @@ export function FHIRConversionTab({ setActiveTab }: { setActiveTab: (tab: any) =
                                         >
                                             <Button 
                                                 onClick={handleConfirmWarehouseIngest}
-                                                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-black uppercase tracking-widest text-[10px] h-10 rounded-xl shadow-lg shadow-orange-950/40 group/btn"
+                                                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-black uppercase tracking-widest text-[10px] h-10 rounded-lg shadow-lg shadow-orange-950/40 group/btn"
                                             >
                                                 Connect & Analyze Asset
                                                 <ChevronRight className="ml-2 h-3 w-3 group-hover/btn:translate-x-1 transition-transform" />
@@ -186,7 +186,7 @@ export function FHIRConversionTab({ setActiveTab }: { setActiveTab: (tab: any) =
                     <motion.div 
                         initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="border-[1.5px] border-dashed border-slate-200 dark:border-slate-800 rounded-[2rem] p-16 flex flex-col items-center justify-center bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-orange-400 dark:hover:border-orange-600 transition-all cursor-pointer relative overflow-hidden text-center shadow-sm"
+                        className="border-[1.5px] border-dashed border-slate-200 dark:border-slate-800 rounded-lg p-16 flex flex-col items-center justify-center bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-orange-400 dark:hover:border-orange-600 transition-all cursor-pointer relative overflow-hidden text-center shadow-sm"
                         onClick={() => {
                             if (sourceMode === 'upload') fileInputRef.current?.click();
                         }}
@@ -203,8 +203,8 @@ export function FHIRConversionTab({ setActiveTab }: { setActiveTab: (tab: any) =
                             />
                         ) : null}
                         
-                        <div className="h-20 w-20 rounded-[1.5rem] bg-white dark:bg-slate-800 flex items-center justify-center shadow-2xl shadow-slate-200/50 dark:shadow-none mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 relative">
-                            <div className="absolute inset-0 bg-orange-500/20 rounded-[1.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="h-20 w-20 rounded-lg bg-white dark:bg-slate-800 flex items-center justify-center shadow-2xl shadow-slate-200/50 dark:shadow-none mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 relative">
+                            <div className="absolute inset-0 bg-orange-500/20 rounded-lg blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                             {isAnalyzing ? (
                                 <RefreshCcw className="h-8 w-8 text-orange-500 animate-spin relative z-10" />
                             ) : (
@@ -239,9 +239,9 @@ export function FHIRConversionTab({ setActiveTab }: { setActiveTab: (tab: any) =
                         )}
                     </motion.div>
                 ) : (
-                    <div className="flex items-center gap-6 bg-white/80 dark:bg-slate-900/80 border border-slate-200/60 dark:border-slate-800/60 p-5 rounded-2xl animate-in fade-in slide-in-from-top-4 shadow-xl shadow-slate-200/20 dark:shadow-none relative overflow-hidden group">
+                    <div className="flex items-center gap-6 bg-white/80 dark:bg-slate-900/80 border border-slate-200/60 dark:border-slate-800/60 p-5 rounded-lg animate-in fade-in slide-in-from-top-4 shadow-xl shadow-slate-200/20 dark:shadow-none relative overflow-hidden group">
                         <div className="absolute inset-0 bg-gradient-to-r from-orange-500/[0.03] via-transparent to-transparent" />
-                        <div className="h-12 w-12 rounded-xl bg-orange-500/10 flex items-center justify-center relative z-10 border border-orange-500/20 shadow-inner group-hover:scale-110 transition-transform">
+                        <div className="h-12 w-12 rounded-lg bg-orange-500/10 flex items-center justify-center relative z-10 border border-orange-500/20 shadow-inner group-hover:scale-110 transition-transform">
                             {sourceType === 'warehouse' ? (
                                 <BadgeCheck className="h-6 w-6 text-orange-600" />
                             ) : (

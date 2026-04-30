@@ -45,7 +45,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
   return (
     <div className="flex flex-col h-full space-y-6">
       {/* Knowledge Graph Weighting View */}
-      <Card className="bg-slate-50 dark:bg-slate-900 border-border rounded-xl group shadow-sm relative">
+      <Card className="bg-slate-50 dark:bg-slate-900 border-border rounded-lg group shadow-sm relative">
         <CardHeader className="p-6 pb-2">
           <div className="flex items-center justify-between">
             <div className="space-y-1">
@@ -62,7 +62,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
           </div>
         </CardHeader>
         <CardContent className="p-6 pt-4">
-          <div className="relative aspect-square w-full rounded-[2rem] bg-muted/20 border border-border overflow-hidden group/graph">
+          <div className="relative aspect-square w-full rounded-lg bg-muted/20 border border-border overflow-hidden group/graph">
             <EntityGraph
               findings={findings}
               notebookName={activeNotebook?.name ?? ""}
@@ -75,9 +75,9 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between p-4 bg-primary/5 border border-primary/10 rounded-2xl">
+          <div className="mt-6 flex items-center justify-between p-4 bg-primary/5 border border-primary/10 rounded-lg">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-primary/10 text-primary">
+              <div className="p-2 rounded-lg bg-primary/10 text-primary">
                 <Zap className="w-3.5 h-3.5" />
               </div>
               <div className="space-y-0.5">
@@ -95,7 +95,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
       </Card>
 
       {/* Synthesis Lab */}
-      <Card className="flex-1 bg-white dark:bg-slate-900 border-border rounded-xl overflow-hidden flex flex-col shadow-sm">
+      <Card className="flex-1 bg-white dark:bg-slate-900 border-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <CardHeader className="p-6">
           <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-primary flex items-center gap-2">
             <Zap className="w-3.5 h-3.5" /> Dimension Synthesis Lab
@@ -121,7 +121,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
                     variant="ghost"
                     size="sm"
                     onClick={() => onIngestSource('pdf')}
-                    className="h-8 px-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 hover:text-primary bg-muted border border-border rounded-xl transition-all"
+                    className="h-8 px-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 hover:text-primary bg-muted border border-border rounded-lg transition-all"
                   >
                     <Upload className="w-3 h-3 mr-2" /> Upload
                   </Button>
@@ -129,14 +129,14 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
                     variant="ghost"
                     size="sm"
                     onClick={() => onIngestSource('url')}
-                    className="h-8 px-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 hover:text-primary bg-muted border border-border rounded-xl transition-all"
+                    className="h-8 px-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 hover:text-primary bg-muted border border-border rounded-lg transition-all"
                   >
                     <Link className="w-3 h-3 mr-2" /> Ingest
                   </Button>
                 </div>
               </div>
 
-              <div className="p-1 bg-muted/20 border border-border rounded-[2.5rem] overflow-hidden">
+              <div className="p-1 bg-muted/20 border border-border rounded-lg overflow-hidden">
                 {findings.length === 0 ? (
                   <div className="text-center py-12 px-6 space-y-4">
                     <div className="w-16 h-16 rounded-full bg-muted border border-border flex items-center justify-center mx-auto opacity-50">
@@ -154,7 +154,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
                         <h4 className="text-xs font-black uppercase tracking-widest text-foreground">{activeNotebook!.name}</h4>
                         <p className="text-[9px] font-bold text-primary uppercase tracking-widest">{findings.length} Unified Evidence Points</p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-primary/10 border border-primary/20">
+                      <div className="p-3 rounded-lg bg-primary/10 border border-primary/20">
                         <Target className="w-4 h-4 text-primary" />
                       </div>
                     </div>
@@ -162,8 +162,8 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
                     <ScrollArea className="h-[300px]">
                       <div className="p-6 space-y-4">
                         {findings.map((finding, idx) => (
-                          <div key={idx} className="group/item flex items-start gap-4 p-4 rounded-2xl border border-border bg-card/40 hover:border-primary/30 hover:bg-card transition-all cursor-default relative overflow-hidden shadow-sm">
-                            <div className="p-2.5 rounded-xl bg-muted border border-border text-muted-foreground/30 group-hover/item:text-primary group-hover/item:bg-primary/5 transition-all">
+                          <div key={idx} className="group/item flex items-start gap-4 p-4 rounded-lg border border-border bg-card/40 hover:border-primary/30 hover:bg-card transition-all cursor-default relative overflow-hidden shadow-sm">
+                            <div className="p-2.5 rounded-lg bg-muted border border-border text-muted-foreground/30 group-hover/item:text-primary group-hover/item:bg-primary/5 transition-all">
                               {finding.type === 'clinical_trial' || finding.type === 'ClinicalTrial' ? <Database className="w-3.5 h-3.5" /> : <FileText className="w-3.5 h-3.5" />}
                             </div>
                             <div className="flex-1 min-w-0 space-y-1.5">
@@ -193,7 +193,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
 
                     <div className="p-6 pt-4 border-t border-border">
                       <Button
-                        className="w-full h-12 rounded-2xl bg-primary hover:bg-primary/90 text-white text-[10px] font-black uppercase tracking-widest shadow-premium group transition-all active:scale-[0.98]"
+                        className="w-full h-12 rounded-lg bg-primary hover:bg-primary/90 text-white text-[10px] font-black uppercase tracking-widest shadow-premium group transition-all active:scale-[0.98]"
                         onClick={() => onSynthesize('brief')}
                         disabled={isThinking}
                       >
@@ -212,15 +212,15 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
           </div>
 
           <div className="mt-auto pt-6 border-t border-border">
-            <div className="p-3 bg-card border border-primary/20 rounded-[2rem] flex items-center gap-4 group focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/5 transition-all shadow-premium">
-              <div className="p-2 rounded-xl bg-primary/10">
+            <div className="p-3 bg-card border border-primary/20 rounded-lg flex items-center gap-4 group focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/5 transition-all shadow-premium">
+              <div className="p-2 rounded-lg bg-primary/10">
                 <BrainCircuit className="w-4 h-4 text-primary" />
               </div>
               <Input
                 placeholder="Query notebook intelligence..."
                 className="flex-1 bg-transparent border-none text-xs font-bold focus-visible:ring-0 placeholder:text-muted-foreground/30 px-0 h-8"
               />
-              <Button variant="ghost" size="icon" className="h-10 w-10 p-0 rounded-2xl bg-muted border border-border text-primary hover:bg-primary hover:text-white transition-all shadow-sm">
+              <Button variant="ghost" size="icon" className="h-10 w-10 p-0 rounded-lg bg-muted border border-border text-primary hover:bg-primary hover:text-white transition-all shadow-sm">
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </div>

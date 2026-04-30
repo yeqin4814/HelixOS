@@ -24,7 +24,7 @@ import { InlineStatus } from '@/components/atomic/inline-status';
 
 const ResearchNode = ({ data }: { data: { isSuggestion?: boolean, icon: any, label: string, title: string, description: string } }) => {
     return (
-        <div className={`p-4 rounded-xl border ${data.isSuggestion ? 'border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] bg-primary/5 animate-pulse' : 'border-border bg-card shadow-sm'} min-w-[180px] group transition-all`}>
+        <div className={`p-4 rounded-lg border ${data.isSuggestion ? 'border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] bg-primary/5 animate-pulse' : 'border-border bg-card shadow-sm'} min-w-[180px] group transition-all`}>
             <div className="flex items-center gap-2 mb-2">
                 <div className={`p-1.5 rounded-lg ${data.isSuggestion ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>
                     <data.icon className="h-4 w-4" />
@@ -107,10 +107,10 @@ export function ResearchCanvas() {
     };
 
     return (
-        <div className="h-[calc(100vh-12rem)] rounded-3xl border border-border bg-muted/10 overflow-hidden relative shadow-inner">
+        <div className="h-[calc(100vh-12rem)] rounded-lg border border-border bg-muted/10 overflow-hidden relative shadow-inner">
             {/* Canvas Toolbar */}
             <div className="absolute top-6 left-6 right-6 z-10 flex items-center justify-between">
-                <div className="flex items-center gap-4 bg-background/80 backdrop-blur-md px-6 py-3 rounded-2xl border border-border shadow-lg">
+                <div className="flex items-center gap-4 bg-background/80 backdrop-blur-md px-6 py-3 rounded-lg border border-border shadow-lg">
                     <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                     <input
                         value={planName}
@@ -130,13 +130,13 @@ export function ResearchCanvas() {
                     <InlineStatus feedback={feedback.feedback} />
                     <button
                         onClick={handleAgentSuggest}
-                        className="h-10 px-6 rounded-xl bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg hover:shadow-primary/20 active:scale-95"
+                        className="h-10 px-6 rounded-lg bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg hover:shadow-primary/20 active:scale-95"
                     >
                         <Sparkles className="h-4 w-4" />
                         Agent Alpha Suggest
                     </button>
 
-                    <div className="flex items-center gap-1 bg-background/80 backdrop-blur-md p-1 rounded-xl border border-border shadow-lg">
+                    <div className="flex items-center gap-1 bg-background/80 backdrop-blur-md p-1 rounded-lg border border-border shadow-lg">
                         <button className="p-2 rounded-lg hover:bg-accent transition-colors"><Save className="h-4 w-4" /></button>
                         <button className="p-2 rounded-lg hover:bg-accent transition-colors"><Share2 className="h-4 w-4" /></button>
                         <div className="w-px h-4 bg-border mx-1" />
@@ -157,12 +157,12 @@ export function ResearchCanvas() {
                     className="bg-transparent"
                 >
                     <Background color="hsl(var(--primary))" gap={20} size={1} />
-                    <Controls className="!bg-background/80 !backdrop-blur-md !border-border !rounded-xl !overflow-hidden translate-x-2 translate-y--2" />
+                    <Controls className="!bg-background/80 !backdrop-blur-md !border-border !rounded-lg !overflow-hidden translate-x-2 translate-y--2" />
                 </ReactFlow>
             </ReactFlowProvider>
 
             {/* Floating Agent Status */}
-            <div className="absolute bottom-6 right-6 z-10 p-4 rounded-2xl bg-background/80 backdrop-blur-md border border-border shadow-xl min-w-[200px]">
+            <div className="absolute bottom-6 right-6 z-10 p-4 rounded-lg bg-background/80 backdrop-blur-md border border-border shadow-xl min-w-[200px]">
                 <div className="flex items-center gap-3 mb-2">
                     <BrainCircuit className="h-4 w-4 text-primary" />
                     <span className="text-[10px] font-bold uppercase tracking-widest">Agent Status</span>

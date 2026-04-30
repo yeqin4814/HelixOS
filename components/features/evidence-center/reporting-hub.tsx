@@ -60,7 +60,7 @@ export function ReportingHub({
             {/* Header Toolbar */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
                         <FileText className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -70,17 +70,17 @@ export function ReportingHub({
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg">
                         <Printer className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg">
                         <Share2 className="h-4 w-4" />
                     </Button>
                     <div className="h-6 w-px bg-border mx-2" />
                     <Button
                         onClick={handleExport}
                         disabled={isExporting}
-                        className="bg-primary hover:bg-primary/90 text-white font-black text-[10px] px-8 h-10 rounded-xl uppercase tracking-widest gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95"
+                        className="bg-primary hover:bg-primary/90 text-white font-black text-[10px] px-8 h-10 rounded-lg uppercase tracking-widest gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95"
                     >
                         {isExporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                         {isExporting ? "Compiling..." : "Compile CSR"}
@@ -91,7 +91,7 @@ export function ReportingHub({
             <div className="flex gap-8 min-h-[800px]">
                 {/* Sidebar Navigation */}
                 <div className="w-80 space-y-8 flex-shrink-0">
-                    <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-6">
+                    <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-6">
                         <div className="flex items-center gap-3 mb-2">
                             <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                                 <Hash className="h-4 w-4 text-primary" />
@@ -105,7 +105,7 @@ export function ReportingHub({
                                     key={section.id}
                                     onClick={() => setActiveSection(section.id)}
                                     className={cn(
-                                        "w-full flex items-center justify-between p-4 rounded-2xl transition-all text-left border",
+                                        "w-full flex items-center justify-between p-4 rounded-lg transition-all text-left border",
                                         activeSection === section.id
                                             ? "bg-white dark:bg-slate-900 border-primary/20 shadow-md text-slate-900"
                                             : "bg-transparent border-transparent text-slate-500 hover:bg-slate-50"
@@ -125,7 +125,7 @@ export function ReportingHub({
                         </div>
                     </div>
 
-                    <div className="p-8 rounded-[2.5rem] bg-indigo-600 text-white shadow-xl relative overflow-hidden group">
+                    <div className="p-8 rounded-lg bg-indigo-600 text-white shadow-xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
                             <ShieldCheck className="h-16 w-16" />
                         </div>
@@ -159,7 +159,7 @@ export function ReportingHub({
                 </div>
 
                 {/* Report Canvas */}
-                <div className="flex-1 rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 border border-border p-12 overflow-y-auto relative shadow-inner">
+                <div className="flex-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-border p-12 overflow-y-auto relative shadow-inner">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -190,7 +190,7 @@ export function ReportingHub({
                         </div>
 
                         {/* Abstract */}
-                        <div className="mt-12 p-8 rounded-2xl bg-slate-50 border border-slate-100 italic text-slate-600 text-lg font-medium shadow-inner relative overflow-hidden group">
+                        <div className="mt-12 p-8 rounded-lg bg-slate-50 border border-slate-100 italic text-slate-600 text-lg font-medium shadow-inner relative overflow-hidden group">
                             <div className="absolute top-0 left-0 w-1.5 h-full bg-primary/20" />
                             "{report.abstract}"
                         </div>

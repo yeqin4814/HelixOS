@@ -76,7 +76,7 @@ export default function CodifiedPolicyPage() {
                 </div>
             </div>
 
-            <div className="flex-1 flex overflow-hidden rounded-2xl border border-border bg-card/10 backdrop-blur-md">
+            <div className="flex-1 flex overflow-hidden rounded-lg border border-border bg-card/10 backdrop-blur-md">
                 {/* Left Sidebar: Rules List (Optimized Width) */}
                 <div className="w-64 border-r border-border/50 flex flex-col bg-card/20 shrink-0 hidden lg:flex">
                     <div className="p-4 border-b border-border/50">
@@ -97,7 +97,7 @@ export default function CodifiedPolicyPage() {
                                 key={rule.id}
                                 onClick={() => setSelectedRuleId(rule.id)}
                                 className={cn(
-                                    "w-full flex flex-col items-start gap-1 p-3 rounded-xl transition-all border text-left",
+                                    "w-full flex flex-col items-start gap-1 p-3 rounded-lg transition-all border text-left",
                                     selectedRule.id === rule.id
                                         ? "bg-primary/10 border-primary/30 ring-1 ring-primary/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]"
                                         : "hover:bg-accent/50 border-transparent text-muted-foreground hover:text-foreground"
@@ -151,7 +151,7 @@ export default function CodifiedPolicyPage() {
                             {/* Mandate Snippet */}
                             <section className="space-y-3">
                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Business Mandate</h3>
-                                <div className="p-4 rounded-xl border border-border bg-card/30 backdrop-blur-sm relative overflow-hidden group shadow-inner">
+                                <div className="p-4 rounded-lg border border-border bg-card/30 backdrop-blur-sm relative overflow-hidden group shadow-inner">
                                     <p className="text-[11px] italic leading-relaxed text-muted-foreground/80">
                                         &ldquo;{selectedRule.mandateSnippet}&rdquo;
                                     </p>
@@ -163,7 +163,7 @@ export default function CodifiedPolicyPage() {
                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Technical Data Sources</h3>
                                 <div className="space-y-2">
                                     {selectedRule.dataSources.map((source: any, idx: number) => (
-                                        <div key={idx} className="flex flex-col gap-1 p-3 rounded-xl border border-border bg-card/50 hover:bg-primary/5 hover:border-primary/20 transition-all cursor-default group">
+                                        <div key={idx} className="flex flex-col gap-1 p-3 rounded-lg border border-border bg-card/50 hover:bg-primary/5 hover:border-primary/20 transition-all cursor-default group">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-[11px] font-bold text-foreground group-hover:text-primary transition-colors">{source.name}</span>
                                                 <span className="text-[9px] font-mono text-muted-foreground bg-muted px-1 rounded uppercase">{source.type}</span>
@@ -216,7 +216,7 @@ export default function CodifiedPolicyPage() {
                                         LAST RUN: {new Date(selectedRule.lastRun).toLocaleString()}
                                     </span>
                                 </div>
-                                <div className="flex-1 rounded-xl border border-border/50 bg-slate-950 p-4 font-mono text-xs flex items-center justify-center relative overflow-hidden ring-1 ring-inset ring-white/5 shadow-inner">
+                                <div className="flex-1 rounded-lg border border-border/50 bg-slate-950 p-4 font-mono text-xs flex items-center justify-center relative overflow-hidden ring-1 ring-inset ring-white/5 shadow-inner">
                                     <AnimatePresence mode="wait">
                                         {isValidating ? (
                                             <motion.div

@@ -7,9 +7,9 @@ import { AIModel } from "../../model-card"
 
 export function ModelDetailHeader({ model }: { model: AIModel }) {
     return (
-        <div className="flex items-start justify-between bg-card border border-border rounded-2xl p-6 shadow-sm">
+        <div className="flex items-start justify-between bg-card border border-border rounded-lg p-6 shadow-sm">
             <div className="flex gap-5">
-                <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shadow-inner border border-primary/5">
+                <div className="h-14 w-14 rounded-lg bg-primary/10 flex items-center justify-center text-primary shadow-inner border border-primary/5">
                     <Cpu className="h-7 w-7" />
                 </div>
                 <div>
@@ -35,7 +35,7 @@ export function ModelDetailHeader({ model }: { model: AIModel }) {
             </div>
             <div className="flex flex-col items-end gap-3 shrink-0">
                 <Badge variant="outline" className={cn(
-                    "gap-1.5 px-3 py-1.5 rounded-xl font-bold border",
+                    "gap-1.5 px-3 py-1.5 rounded-lg font-bold border",
                     model.complianceStatus === "Compliant"
                         ? "border-success text-emerald-600 bg-emerald-50"
                         : "border-warning text-amber-600 bg-amber-50"

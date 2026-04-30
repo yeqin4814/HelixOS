@@ -13,7 +13,7 @@ export function ModelDetailGuardrails({ model }: { model: AIModel }) {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+            <div className="p-6 rounded-lg border border-border bg-card shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
                     <ShieldCheck className="h-4 w-4 text-success" />
@@ -36,7 +36,7 @@ export function ModelDetailGuardrails({ model }: { model: AIModel }) {
                 </div>
             </div>
 
-            <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+            <div className="p-6 rounded-lg border border-border bg-card shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Compliance Stack</h4>
                     <Lock className="h-4 w-4 text-primary" />

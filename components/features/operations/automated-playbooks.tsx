@@ -45,7 +45,7 @@ export function AutomatedPlaybooks() {
 
 function PlaybookCard({ title, description, icon: Icon, color, bg, border }: any) {
     return (
-        <div className={`flex flex-col rounded-xl border ${border} bg-white shadow-sm hover:shadow-md transition-all p-5 group cursor-pointer`}>
+        <div className={`flex flex-col rounded-lg border ${border} bg-white shadow-sm hover:shadow-md transition-all p-5 group cursor-pointer`}>
             <div className={`h-10 w-10 rounded-lg ${bg} flex items-center justify-center mb-4`}>
                 <Icon className={`h-5 w-5 ${color}`} />
             </div>

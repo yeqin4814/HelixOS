@@ -43,7 +43,7 @@ export function IntelligenceSidebar({
         >
           <div className="p-6 border-b border-border bg-background/50 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                 <BrainCircuit className="w-4 h-4 text-primary" />
               </div>
               <h3 className="text-xs font-black uppercase tracking-widest text-foreground">Synthesis Intelligence</h3>
@@ -72,7 +72,7 @@ export function IntelligenceSidebar({
                           initial={{ opacity: 0, x: 20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.1 }}
-                          className="bg-muted/30 border border-border/40 rounded-3xl p-6 group hover:border-primary/20 transition-all relative overflow-hidden"
+                          className="bg-muted/30 border border-border/40 rounded-lg p-6 group hover:border-primary/20 transition-all relative overflow-hidden"
                         >
                            <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-100 group-hover:text-primary transition-all pointer-events-none">
                               <Network className="w-12 h-12 rotate-12" />

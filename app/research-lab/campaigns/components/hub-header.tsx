@@ -22,10 +22,10 @@ export function HubHeader() {
             </div>
             
             <div className="flex items-center gap-4">
-                <Button variant="outline" className="bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 font-bold uppercase tracking-widest text-[10px] px-6 h-12 rounded-xl">
+                <Button variant="outline" className="bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 font-bold uppercase tracking-widest text-[10px] px-6 h-12 rounded-lg">
                     Export Report
                 </Button>
-                <Button className="bg-orange-500 hover:bg-orange-400 text-black font-black uppercase tracking-widest text-[10px] px-6 h-12 rounded-xl shadow-xl shadow-orange-500/20">
+                <Button className="bg-orange-500 hover:bg-orange-400 text-black font-black uppercase tracking-widest text-[10px] px-6 h-12 rounded-lg shadow-xl shadow-orange-500/20">
                     Add Competitor
                 </Button>
             </div>

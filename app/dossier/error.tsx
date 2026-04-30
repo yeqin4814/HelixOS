@@ -33,7 +33,7 @@ export default function Error({
           We encountered an issue retrieving the scientific dossier or initializing the surveillance stream. Your progress has been saved locally.
         </p>
         
-        <div className="p-4 bg-slate-900/50 rounded-xl border border-border/50 text-left overflow-hidden">
+        <div className="p-4 bg-slate-900/50 rounded-lg border border-border/50 text-left overflow-hidden">
           <p className="text-[10px] font-black uppercase text-muted-foreground/60 tracking-widest mb-2">Diagnostic Data</p>
           <p className="text-[11px] font-mono text-amber-500/80 break-words">
             {error.message || "DOSSIER_LIFECYCLE_FAILURE"}

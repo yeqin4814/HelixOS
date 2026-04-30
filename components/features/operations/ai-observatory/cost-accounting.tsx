@@ -16,7 +16,7 @@ export function CostAccounting() {
             <div className="grid grid-cols-12 gap-6 p-4 overflow-y-auto flex-1 min-h-0">
                 {/* Spend Overview */}
                 <div className="col-span-12 lg:col-span-4 space-y-4">
-                    <div className="p-7 border border-warning/20 bg-warning/5 rounded-3xl relative overflow-hidden backdrop-blur-xl group hover:border-warning/40 transition-all shadow-premium">
+                    <div className="p-7 border border-warning/20 bg-warning/5 rounded-lg relative overflow-hidden backdrop-blur-xl group hover:border-warning/40 transition-all shadow-premium">
                         <TrendingUp className="absolute right-[-15px] bottom-[-15px] h-32 w-32 text-warning/10 group-hover:scale-110 transition-transform" />
                         <h3 className="text-[10px] font-black text-warning uppercase tracking-[0.2em] mb-4 opacity-70">Total Monthly Spend</h3>
                         <div className="text-5xl font-black font-mono text-foreground mb-2">$4,291<span className="text-xl text-muted-foreground/40">.40</span></div>
@@ -26,7 +26,7 @@ export function CostAccounting() {
 
                 {/* Model Breakdown */}
                 <div className="col-span-12 lg:col-span-8">
-                    <div className="border border-border/50 bg-card/40 rounded-3xl shadow-premium overflow-hidden backdrop-blur-xl">
+                    <div className="border border-border/50 bg-card/40 rounded-lg shadow-premium overflow-hidden backdrop-blur-xl">
                         <div className="grid grid-cols-12 gap-4 px-8 py-4 border-b border-border/40 bg-muted/20 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.15em]">
                             <div className="col-span-4">Base Model</div>
                             <div className="col-span-4">Primary Use Case</div>

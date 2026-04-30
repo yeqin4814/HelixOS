@@ -46,14 +46,14 @@ export default function MoleculeLabPage() {
           </p>
         </div>
         <div className="flex gap-3">
-          <div className="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-xl flex items-center gap-4">
+          <div className="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg flex items-center gap-4">
              <div className="space-y-1">
                <div className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">GPU VRAM</div>
                <div className="text-sm font-mono text-zinc-300">{(gpuLoad/10).toFixed(1)}GB / 48GB</div>
              </div>
              <Progress value={gpuLoad} className="w-16 h-1 bg-zinc-950" indicatorClassName="bg-blue-500" />
           </div>
-          <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 rounded-xl h-12 px-6 font-bold text-xs uppercase tracking-widest">
+          <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 rounded-lg h-12 px-6 font-bold text-xs uppercase tracking-widest">
             <Settings2 className="w-4 h-4 mr-2" />
             Parameters
           </Button>

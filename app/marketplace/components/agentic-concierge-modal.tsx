@@ -346,7 +346,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-6xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex"
+                        className="relative w-full max-w-6xl h-[85vh] bg-background border border-border rounded-lg shadow-2xl overflow-hidden flex"
                     >
                         {/* Left Panel - Persistent Context & Trace */}
                         <div className="w-[320px] border-r border-border bg-slate-950/5 p-6 flex flex-col h-full shrink-0 z-20 hidden md:flex">
@@ -363,7 +363,7 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                             <div className="flex-1 overflow-y-auto no-scrollbar pb-4 flex flex-col gap-6">
                                 {step !== "INTENT" && (
                                     <div className="flex flex-col gap-6">
-                                        <div className="p-4 rounded-xl bg-muted/30 border border-border flex flex-col gap-3">
+                                        <div className="p-4 rounded-lg bg-muted/30 border border-border flex flex-col gap-3">
                                             <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Business/Research Objective</h3>
                                             <p className="text-[12px] font-semibold text-foreground leading-relaxed">
                                                 "{intent}"
@@ -408,13 +408,13 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                         onChange={(e) => setNewRequirement(e.target.value)}
                                                         onKeyDown={(e) => e.key === "Enter" && addRequirement()}
                                                         placeholder="Add requirement…"
-                                                        className="flex-1 bg-muted/40 border border-border rounded-xl px-3 py-2 text-[11px] font-medium focus:outline-none focus:border-primary/50 transition-[border-color,background-color] placeholder:text-muted-foreground/30"
+                                                        className="flex-1 bg-muted/40 border border-border rounded-lg px-3 py-2 text-[11px] font-medium focus:outline-none focus:border-primary/50 transition-[border-color,background-color] placeholder:text-muted-foreground/30"
                                                     />
                                                     <button
                                                         disabled={!newRequirement.trim() || agentState === "EVALUATING"}
                                                         onClick={addRequirement}
                                                         aria-label="Add constraint"
-                                                        className="h-8 w-8 bg-primary text-white rounded-xl flex items-center justify-center shadow-xl shadow-primary/20 disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
+                                                        className="h-8 w-8 bg-primary text-white rounded-lg flex items-center justify-center shadow-xl shadow-primary/20 disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
                                                     >
                                                         <Plus className="h-4 w-4" />
                                                     </button>
@@ -549,9 +549,9 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                                                                                     exit={{ height: 0, opacity: 0 }}
                                                                                     className="mb-8 overflow-hidden"
                                                                                 >
-                                                                                    <div className="flex items-center gap-4 p-4 bg-primary/5 border border-primary/10 rounded-2xl shadow-sm relative overflow-hidden group">
+                                                                                    <div className="flex items-center gap-4 p-4 bg-primary/5 border border-primary/10 rounded-lg shadow-sm relative overflow-hidden group">
                                                                                         <div className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent animate-shimmer" />
-                                                                                        <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                                                                        <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                                                                             <ShieldCheck className="h-5 w-5 animate-pulse" />
                                                                                         </div>
                                                                                         <div className="flex flex-col">

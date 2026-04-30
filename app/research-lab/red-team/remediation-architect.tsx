@@ -109,7 +109,7 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
 
         <div className="p-8 space-y-8">
           {/* Context Card */}
-          <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 space-y-2">
+          <div className="p-4 rounded-lg bg-zinc-900/50 border border-zinc-800 space-y-2">
             <div className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest">Identified Gap</div>
             <div className="flex items-center gap-3 text-sm text-destructive font-serif italic">
                <Target className="w-4 h-4 shrink-0" />
@@ -129,7 +129,7 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
                </div>
                <Button 
                 onClick={handleLaunchAgent}
-                className="bg-cyan-600 hover:bg-cyan-500 text-white font-black px-10 h-12 rounded-2xl shadow-xl shadow-cyan-900/20"
+                className="bg-cyan-600 hover:bg-cyan-500 text-white font-black px-10 h-12 rounded-lg shadow-xl shadow-cyan-900/20"
                >
                  START ARCHITECT ANALYSIS
                </Button>
@@ -161,11 +161,11 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
               className="space-y-6"
             >
               <div className="grid grid-cols-2 gap-4">
-                 <div className="p-4 rounded-xl bg-black border border-zinc-800 space-y-1">
+                 <div className="p-4 rounded-lg bg-black border border-zinc-800 space-y-1">
                     <p className="text-[10px] text-zinc-600 uppercase font-black tracking-widest">Protocol Type</p>
                     <p className="text-sm font-bold text-white uppercase tracking-tighter italic">{remediationPlan.type}</p>
                  </div>
-                 <div className="p-4 rounded-xl bg-black border border-zinc-800 space-y-1 text-right">
+                 <div className="p-4 rounded-lg bg-black border border-zinc-800 space-y-1 text-right">
                     <p className="text-[10px] text-zinc-600 uppercase font-black tracking-widest">Agent Confidence</p>
                     <p className="text-sm font-bold text-success font-mono">{(remediationPlan.confidence * 100).toFixed(0)}%</p>
                  </div>
@@ -173,7 +173,7 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
 
               <div className="space-y-3">
                  <div className="text-[10px] font-black text-cyan-500 uppercase tracking-[0.2em] mb-2 px-1">Study Blueprint Summary</div>
-                 <div className="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                 <div className="p-6 rounded-lg bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h4 className="text-lg font-bold text-white uppercase italic tracking-wider">{remediationPlan.title}</h4>
                     <p className="text-xs text-zinc-400 leading-relaxed font-serif italic">{remediationPlan.summary}</p>
                     <div className="flex gap-2">
@@ -207,12 +207,12 @@ export function RemediationArchitect({ gap }: RemediationArchitectProps) {
              <Button variant="ghost" className="text-zinc-500 hover:text-zinc-300">Cancel</Button>
            ) : (
              <>
-               <Button variant="outline" className="border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-400 gap-2 h-12 flex-1 rounded-xl">
+               <Button variant="outline" className="border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-400 gap-2 h-12 flex-1 rounded-lg">
                  <FileText className="w-4 h-4" />
                  Download eCTD Patch
                </Button>
                <Link href="/research-lab/simulator" className="flex-1">
-                 <Button className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black h-12 rounded-xl shadow-lg shadow-cyan-900/20 gap-2">
+                 <Button className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black h-12 rounded-lg shadow-lg shadow-cyan-900/20 gap-2">
                    <FlaskConical className="w-4 h-4" />
                    Launch Simulator Bridge
                    <ArrowRight className="w-4 h-4" />

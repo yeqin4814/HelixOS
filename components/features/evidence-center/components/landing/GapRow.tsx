@@ -11,7 +11,7 @@ interface GapRowProps {
 
 export function GapRow({ title, stakeholder, priority }: GapRowProps) {
     return (
-        <div className="flex items-center justify-between p-5 glass-quartz border border-border/30 rounded-2xl group hover:border-primary/30 transition-all shadow-sm hover:shadow-md">
+        <div className="flex items-center justify-between p-5 glass-quartz border border-border/30 rounded-lg group hover:border-primary/30 transition-all shadow-sm hover:shadow-md">
             <div className="flex items-center gap-4">
                 <div className={cn(
                     "w-1.5 h-1.5 rounded-full",

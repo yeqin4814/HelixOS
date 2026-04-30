@@ -54,9 +54,9 @@ export function AnalyticsExecutionLayer({
             </section>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
+                <div className="p-8 rounded-lg bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
+                        <div className="h-10 w-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
                             <BarChart3 className="h-5 w-5" />
                         </div>
                         <h3 className="font-bold text-[#1E293B]">Causal Inference Methods</h3>
@@ -71,7 +71,7 @@ export function AnalyticsExecutionLayer({
                                 key={m.id}
                                 onClick={() => onMethodSelect(m.id as "iptw" | "msm" | "gformula")}
                                 className={cn(
-                                    "p-4 rounded-2xl border transition-all cursor-pointer group select-none",
+                                    "p-4 rounded-lg border transition-all cursor-pointer group select-none",
                                     selectedMethod === m.id
                                         ? "bg-blue-50 border-blue-300 ring-1 ring-blue-100"
                                         : "bg-muted/30/50 border-[#E2E8F0] hover:border-blue-200"
@@ -93,12 +93,12 @@ export function AnalyticsExecutionLayer({
                     </div>
                 </div>
 
-                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm flex flex-col justify-between space-y-8 relative overflow-hidden group">
+                <div className="p-8 rounded-lg bg-card border border-[#E2E8F0] shadow-sm flex flex-col justify-between space-y-8 relative overflow-hidden group">
                     <div className="absolute right-0 top-0 h-32 w-32 bg-emerald-50/50 rounded-full -mr-16 -mt-16 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
 
                     <div className="space-y-6 relative z-10">
                         <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                            <div className="h-10 w-10 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
                                 <Code2 className="h-5 w-5" />
                             </div>
                             <h3 className="font-bold text-[#1E293B]">Double Programming</h3>
@@ -108,7 +108,7 @@ export function AnalyticsExecutionLayer({
                             The Causal Inference Agent will generate separate **R** (Primary) and **Python** (Validation) scripts to ensure methodological consistency.
                         </p>
 
-                        <div className="p-5 rounded-2xl bg-muted text-muted-foreground/70 font-mono text-[11px] space-y-2 relative overflow-hidden border border-border shadow-inner">
+                        <div className="p-5 rounded-lg bg-muted text-muted-foreground/70 font-mono text-[11px] space-y-2 relative overflow-hidden border border-border shadow-inner">
                             <div className="text-muted-foreground"># IPTW Weighting Analysis</div>
                             <div>{"library(weightit)"}</div>
                             <div className="text-emerald-400 opacity-60">{"# [Agentic Logic Staging]"}</div>
@@ -118,7 +118,7 @@ export function AnalyticsExecutionLayer({
                     <Button
                         onClick={onGenerate}
                         disabled={status === "generating"}
-                        className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-bold h-14 rounded-2xl shadow-lg relative overflow-hidden"
+                        className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-bold h-14 rounded-lg shadow-lg relative overflow-hidden"
                     >
                         {status === "generating" ? (
                             <div className="flex items-center gap-3">

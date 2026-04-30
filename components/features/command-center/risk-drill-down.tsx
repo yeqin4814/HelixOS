@@ -52,7 +52,7 @@ const MOCK_BREACH_DETAILS = [
 export function RiskDrillDown({ isOpen, onClose, region, domain, risk }: RiskDrillDownProps) {
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-4xl bg-card border-border/50 text-foreground tabular-nums p-0 overflow-hidden rounded-[2rem]">
+            <DialogContent className="max-w-4xl bg-card border-border/50 text-foreground tabular-nums p-0 overflow-hidden rounded-lg">
                 <div className="flex flex-col h-full">
                     {/* Header Section */}
                     <div className="bg-muted/30 p-8 border-b border-border/50">
@@ -77,7 +77,7 @@ export function RiskDrillDown({ isOpen, onClose, region, domain, risk }: RiskDri
                             </div>
 
                             <div className={cn(
-                                "p-4 rounded-2xl border text-right min-w-[140px]",
+                                "p-4 rounded-lg border text-right min-w-[140px]",
                                 risk === "High" ? "bg-destructive/5 border-destructive/20" : "bg-warning/5 border-warning/20"
                             )}>
                                 <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Risk Level</div>
@@ -96,7 +96,7 @@ export function RiskDrillDown({ isOpen, onClose, region, domain, risk }: RiskDri
                         <div className="space-y-6">
                             <div className="space-y-2">
                                 <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Affected Nodes</h4>
-                                <div className="flex items-center gap-4 p-4 rounded-xl bg-muted/40 border border-border">
+                                <div className="flex items-center gap-4 p-4 rounded-lg bg-muted/40 border border-border">
                                     <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-500">
                                         <Database className="h-5 w-5" />
                                     </div>
@@ -130,7 +130,7 @@ export function RiskDrillDown({ isOpen, onClose, region, domain, risk }: RiskDri
 
                             <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 no-scrollbar">
                                 {MOCK_BREACH_DETAILS.map((breach) => (
-                                    <div key={breach.id} className="group p-4 rounded-2xl border border-border bg-card hover:border-primary/50 transition-all">
+                                    <div key={breach.id} className="group p-4 rounded-lg border border-border bg-card hover:border-primary/50 transition-all">
                                         <div className="flex justify-between items-start mb-3">
                                             <div className="flex items-center gap-3">
                                                 <div className="h-8 w-8 flex items-center justify-center rounded-lg bg-muted text-foreground">
@@ -173,11 +173,11 @@ export function RiskDrillDown({ isOpen, onClose, region, domain, risk }: RiskDri
                         <div className="flex gap-3">
                             <button
                                 onClick={onClose}
-                                className="px-6 py-2 rounded-xl text-xs font-bold hover:bg-muted transition-colors"
+                                className="px-6 py-2 rounded-lg text-xs font-bold hover:bg-muted transition-colors"
                             >
                                 Close View
                             </button>
-                            <button className="px-6 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-black shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                            <button className="px-6 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-black shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
                                 Remediate Domain
                             </button>
                         </div>

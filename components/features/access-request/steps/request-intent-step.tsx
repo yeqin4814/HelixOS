@@ -32,7 +32,7 @@ export function RequestIntentStep({ onSubmit, assetTitle }: RequestIntentStepPro
                 <div className="w-full max-w-md space-y-4 pt-4">
                     <div className="relative">
                         <textarea
-                            className="w-full min-h-[120px] p-4 rounded-xl border border-input bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none shadow-sm"
+                            className="w-full min-h-[120px] p-4 rounded-lg border border-input bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none shadow-sm"
                             placeholder="e.g., I need this dataset to analyze clinical trial efficacy trends for the Q3 Oncology report…"
                             value={intent}
                             onChange={(e) => setIntent(e.target.value)}

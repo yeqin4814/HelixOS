@@ -24,9 +24,9 @@ export function ClinicalTrialVelocity() {
                 </h2>
 
                 <DialogTrigger asChild>
-                    <div className="cursor-pointer hover:ring-2 hover:ring-teal-500/50 rounded-3xl transition-all duration-700">
+                    <div className="cursor-pointer hover:ring-2 hover:ring-teal-500/50 rounded-lg transition-all duration-700">
                         {/* Global Map Simulation (Simplified) */}
-                        <div className="relative h-48 w-full rounded-3xl bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 overflow-hidden group transition-all duration-700 mb-4 shadow-[0_8px_30px_rgb(0,0,0,0.02)] dark:shadow-none backdrop-blur-xl">
+                        <div className="relative h-48 w-full rounded-lg bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 overflow-hidden group transition-all duration-700 mb-4 shadow-[0_8px_30px_rgb(0,0,0,0.02)] dark:shadow-none backdrop-blur-xl">
                             {/* Hexagonal Mesh Overlay */}
                             <div
                                 className="absolute inset-0 opacity-[0.05] dark:opacity-10 pointer-events-none"
@@ -54,14 +54,14 @@ export function ClinicalTrialVelocity() {
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-2xl bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 transition-all duration-700 hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm dark:shadow-none backdrop-blur-xl">
+                            <div className="p-4 rounded-lg bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 transition-all duration-700 hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm dark:shadow-none backdrop-blur-xl">
                                 <div className="flex items-center gap-2 mb-2">
                                     <Activity className="h-3 w-3 text-teal-600 dark:text-teal-500" />
                                     <span className="text-[8px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Recruitment</span>
                                 </div>
                                 <div className="text-sm font-black text-slate-900 dark:text-white">92.4% ADH.</div>
                             </div>
-                            <div className="p-4 rounded-2xl bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 transition-all duration-700 hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm dark:shadow-none backdrop-blur-xl">
+                            <div className="p-4 rounded-lg bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 transition-all duration-700 hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm dark:shadow-none backdrop-blur-xl">
                                 <div className="flex items-center gap-2 mb-2">
                                     <Users2 className="h-3 w-3 text-emerald-600 dark:text-success" />
                                     <span className="text-[8px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Target Sites</span>
@@ -77,7 +77,7 @@ export function ClinicalTrialVelocity() {
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="cursor-pointer hover:ring-2 hover:ring-amber-500/50 p-5 rounded-2xl bg-amber-50/50 dark:bg-warning/5 border border-amber-100 dark:border-warning/20 flex flex-col gap-3 transition-all duration-700 shadow-sm dark:shadow-none"
+                        className="cursor-pointer hover:ring-2 hover:ring-amber-500/50 p-5 rounded-lg bg-amber-50/50 dark:bg-warning/5 border border-amber-100 dark:border-warning/20 flex flex-col gap-3 transition-all duration-700 shadow-sm dark:shadow-none"
                     >
                         <div className="flex items-center gap-2">
                             <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-warning" />
@@ -112,14 +112,14 @@ export function ClinicalTrialVelocity() {
                             { stat: "Avg Delay", val: "3 days", color: "text-warning" },
                             { stat: "Est. Revenue Impact", val: "+$14M", color: "text-success" },
                         ].map((s, i) => (
-                            <div key={i} className="flex flex-col gap-1 p-3 border border-slate-100 dark:border-slate-800/50 rounded-xl bg-slate-50/50 dark:bg-slate-900/50">
+                            <div key={i} className="flex flex-col gap-1 p-3 border border-slate-100 dark:border-slate-800/50 rounded-lg bg-slate-50/50 dark:bg-slate-900/50">
                                 <span className="text-[10px] font-bold uppercase text-slate-500">{s.stat}</span>
                                 <span className={cn("text-xl font-black", s.color)}>{s.val}</span>
                             </div>
                         ))}
                     </div>
 
-                    <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-950/40">
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-950/40">
                         <table className="w-full text-sm text-left">
                             <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
                                 <tr>

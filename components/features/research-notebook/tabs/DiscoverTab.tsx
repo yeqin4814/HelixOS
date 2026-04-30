@@ -234,8 +234,8 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
 
             {/* Workspace required state */}
             {!notebookId && !error && !isLoading && !searchResults && (
-              <div className="max-w-xl mx-auto mt-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-12 text-center flex flex-col items-center gap-6">
-                <div className="w-16 h-16 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
+              <div className="max-w-xl mx-auto mt-12 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-12 text-center flex flex-col items-center gap-6">
+                <div className="w-16 h-16 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
                   <FileStack className="w-8 h-8 text-slate-300" />
                 </div>
                 
@@ -277,7 +277,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
                   />
                 ) : (
                   <div className="py-20 text-center space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-slate-900 flex items-center justify-center mx-auto border border-slate-200 dark:border-slate-800">
+                    <div className="w-12 h-12 rounded-lg bg-slate-50 dark:bg-slate-900 flex items-center justify-center mx-auto border border-slate-200 dark:border-slate-800">
                       <Zap className="w-6 h-6 text-slate-300" />
                     </div>
                     <div className="space-y-1">

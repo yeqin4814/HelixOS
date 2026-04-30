@@ -26,7 +26,7 @@ export function DimensionMetrics({ dimensionScores }: DimensionMetricsProps) {
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-4 p-5 pt-0">
                 {dimensions.map((dim) => (
-                    <div key={dim.label} className="p-3 rounded-xl border border-border bg-background/50">
+                    <div key={dim.label} className="p-3 rounded-lg border border-border bg-background/50">
                         <div className="flex justify-between items-center mb-2">
                             <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">{dim.label}</span>
                             <span className="text-primary font-semibold text-xs">{dim.value}%</span>

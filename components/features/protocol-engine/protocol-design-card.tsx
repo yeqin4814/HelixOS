@@ -35,7 +35,7 @@ export const ProtocolDesignCard: React.FC<ProtocolDesignCardProps> = ({
   };
 
   return (
-    <div className={cn("group relative overflow-hidden bg-[#0D0E15] border border-white/5 rounded-3xl p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-premium shadow-lg", className)}>
+    <div className={cn("group relative overflow-hidden bg-[#0D0E15] border border-white/5 rounded-lg p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-premium shadow-lg", className)}>
       <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
         <div className="flex items-center gap-3">
           <ShieldCheck className="w-6 h-6 text-primary" />
@@ -49,8 +49,8 @@ export const ProtocolDesignCard: React.FC<ProtocolDesignCardProps> = ({
       <div className="grid grid-cols-2 gap-8">
         <div className="space-y-3">
           <p className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Study Taxonomy</p>
-          <div className="flex items-center gap-4 text-slate-200 bg-white/[0.03] p-4 rounded-2xl border border-white/5">
-            <div className="h-10 w-10 flex items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20 shadow-inner">
+          <div className="flex items-center gap-4 text-slate-200 bg-white/[0.03] p-4 rounded-lg border border-white/5">
+            <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20 shadow-inner">
               {getIcon(studyType)}
             </div>
             <span className="text-base capitalize font-black tracking-tight">{studyType}</span>
@@ -58,8 +58,8 @@ export const ProtocolDesignCard: React.FC<ProtocolDesignCardProps> = ({
         </div>
         <div className="space-y-3">
           <p className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em] group-hover:text-success transition-colors">Methodological Mesh</p>
-          <div className="flex items-center gap-4 text-slate-200 bg-white/[0.03] p-4 rounded-2xl border border-white/5 text-success">
-            <div className="h-10 w-10 flex items-center justify-center rounded-xl bg-success/10 text-success border border-success/20 shadow-inner">
+          <div className="flex items-center gap-4 text-slate-200 bg-white/[0.03] p-4 rounded-lg border border-white/5 text-success">
+            <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-success/10 text-success border border-success/20 shadow-inner">
               <Info className="w-5 h-5" />
             </div>
             <span className="text-base font-black tracking-tight text-slate-200">{methodology}</span>

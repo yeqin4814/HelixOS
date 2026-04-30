@@ -47,7 +47,7 @@ export function ZoneCard({
 
     return (
         <div className={cn(
-            "group relative rounded-xl border p-6 transition-all duration-300 bg-card h-full shadow-sm hover:shadow-md",
+            "group relative rounded-lg border p-6 transition-all duration-300 bg-card h-full shadow-sm hover:shadow-md",
             theme.border,
             theme.hover
         )}>

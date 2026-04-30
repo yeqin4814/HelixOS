@@ -37,7 +37,7 @@ export function UrgentActionsList() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 + (i * 0.05) }}
-                        className="group flex items-start gap-4 p-4 rounded-xl bg-background/40 border border-border/40 hover:bg-muted/40 transition-all hover:scale-[1.02] cursor-pointer"
+                        className="group flex items-start gap-4 p-4 rounded-lg bg-background/40 border border-border/40 hover:bg-muted/40 transition-all hover:scale-[1.02] cursor-pointer"
                     >
                         <div className={cn(
                             "mt-1 rotate-45 h-2 w-2 rounded-[2px]",

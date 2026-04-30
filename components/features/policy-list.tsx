@@ -39,7 +39,7 @@ const getRiskIcon = (level: Policy["riskLevel"]) => {
 export function PolicyList({ policies }: { policies: Policy[] }) {
     const { feedback, setLoading, setSuccess, setError } = useFeedback()
     return (
-        <div className="rounded-xl border border-border bg-card shadow-sm">
+        <div className="rounded-lg border border-border bg-card shadow-sm">
             <div className="p-6 border-b border-border flex justify-between items-center">
                 <div>
                     <h3 className="font-heading font-semibold text-lg">Policy Library</h3>

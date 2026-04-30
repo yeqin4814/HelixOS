@@ -14,18 +14,18 @@ export function BenchmarkingPanel() {
                     <CardTitle className="text-xl font-black text-white italic uppercase tracking-tighter">Competitive Benchmarking</CardTitle>
                     <CardDescription className="text-[10px] uppercase tracking-widest font-black text-slate-500 italic mt-1">Outcome Comparison (ORR/PFS)</CardDescription>
                 </div>
-                <div className="flex bg-slate-950 p-1.5 rounded-2xl border border-white/5 shadow-inner">
-                    <button className="px-6 py-2 text-[10px] font-black uppercase tracking-widest bg-slate-800 text-white rounded-xl shadow-lg">Trial Data</button>
+                <div className="flex bg-slate-950 p-1.5 rounded-lg border border-white/5 shadow-inner">
+                    <button className="px-6 py-2 text-[10px] font-black uppercase tracking-widest bg-slate-800 text-white rounded-lg shadow-lg">Trial Data</button>
                     <button className="px-6 py-2 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:text-white transition-colors">Pricing</button>
                 </div>
             </CardHeader>
             <CardContent>
                 <div className="space-y-6">
                     {COMPETITORS.map((comp, idx) => (
-                        <div key={idx} className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all duration-300 group hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/5">
+                        <div key={idx} className="p-8 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all duration-300 group hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/5">
                             <div className="flex items-center justify-between mb-8">
                                 <div className="flex items-center gap-6">
-                                    <div className="p-4 rounded-2xl bg-slate-800 group-hover:bg-orange-500/10 group-hover:text-orange-500 transition-colors shadow-xl">
+                                    <div className="p-4 rounded-lg bg-slate-800 group-hover:bg-orange-500/10 group-hover:text-orange-500 transition-colors shadow-xl">
                                         <Zap className="w-6 h-6 ml-0.5" />
                                     </div>
                                     <div className="space-y-1">

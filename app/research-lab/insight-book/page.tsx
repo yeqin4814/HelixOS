@@ -17,7 +17,7 @@ export default function InsightBookPage() {
   if (!activeProgram) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-8 min-h-screen bg-background/50 backdrop-blur-sm">
-        <div className="w-32 h-32 rounded-[2.5rem] bg-card border border-border flex items-center justify-center mb-10 shadow-premium relative overflow-hidden group">
+        <div className="w-32 h-32 rounded-lg bg-card border border-border flex items-center justify-center mb-10 shadow-premium relative overflow-hidden group">
           <BookOpen className="w-16 h-16 text-muted-foreground scale-110 group-hover:scale-100 transition-transform duration-700" />
           <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
@@ -25,7 +25,7 @@ export default function InsightBookPage() {
         <p className="text-sm max-w-sm text-center mb-10 text-muted-foreground leading-relaxed">
           The Insight Book requires an active research program to synthesize living knowledge. Start a program in the Research Lab to begin.
         </p>
-        <Button variant="outline" className="h-12 px-8 rounded-xl text-xs font-semibold uppercase tracking-widest transition-all hover:shadow-lg active:scale-95">
+        <Button variant="outline" className="h-12 px-8 rounded-lg text-xs font-semibold uppercase tracking-widest transition-all hover:shadow-lg active:scale-95">
           Go to Lab Dashboard
         </Button>
       </div>

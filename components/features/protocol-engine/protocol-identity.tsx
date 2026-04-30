@@ -14,7 +14,7 @@ export function ProtocolIdentity({ description, onChange }: ProtocolIdentityProp
                 <FileText className="h-6 w-6 text-primary" />
                 Strategic Protocol Narrative
             </h3>
-            <div className="group relative bg-[#0D0E15] border border-white/5 rounded-3xl p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-premium shadow-lg">
+            <div className="group relative bg-[#0D0E15] border border-white/5 rounded-lg p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-premium shadow-lg">
                 <div className="space-y-4">
                     <label className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em] group-hover:text-primary transition-colors" htmlFor="protocol-desc">
                         Scientific Methodology Abstract

@@ -172,12 +172,12 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
     }
 
     return (
-        <div className={cn("grid grid-cols-1 md:grid-cols-12 gap-0 border border-border rounded-2xl overflow-hidden bg-card shadow-2xl h-[700px]", className)}>
+        <div className={cn("grid grid-cols-1 md:grid-cols-12 gap-0 border border-border rounded-lg overflow-hidden bg-card shadow-2xl h-[700px]", className)}>
             {/* Left Panel: Literature Oracle & Context */}
             <div className="md:col-span-4 border-r border-border bg-muted/20 flex flex-col overflow-hidden">
                 <div className="p-6 border-b border-border bg-background">
                     <div className="flex items-center gap-3 mb-4">
-                        <div className="h-10 w-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <div className="h-10 w-10 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                             <BrainCircuit className="h-5 w-5 text-white" />
                         </div>
                         <div>
@@ -272,7 +272,7 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
                                     )}
                                 >
                                     <div className={cn(
-                                        "max-w-[85%] p-4 rounded-2xl text-[13px] leading-relaxed shadow-sm transition-all",
+                                        "max-w-[85%] p-4 rounded-lg text-[13px] leading-relaxed shadow-sm transition-all",
                                         msg.role === "user" 
                                             ? "bg-indigo-600 text-white rounded-tr-sm" 
                                             : "bg-muted/30 border border-border text-foreground rounded-tl-sm font-medium"
@@ -301,7 +301,7 @@ export function HypothesisLab({ onComplete, className }: HypothesisLabProps) {
                                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                                 placeholder={currentStep === "FINALIZE" ? "Protocol synthesis complete..." : `Define ${STEP_METADATA[currentStep].title.toLowerCase()}...`}
                                 disabled={currentStep === "FINALIZE" || isThinking}
-                                className="w-full bg-background border border-border rounded-xl px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all shadow-inner disabled:opacity-50"
+                                className="w-full bg-background border border-border rounded-lg px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all shadow-inner disabled:opacity-50"
                             />
                             <Button 
                                 onClick={handleSend}

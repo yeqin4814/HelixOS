@@ -181,7 +181,7 @@ export default function BiomarkerExplorerPage() {
                 <div className="space-y-6">
                   {/* Stats Grid */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 space-y-1">
+                    <div className="p-4 rounded-lg bg-zinc-900/50 border border-zinc-800 space-y-1">
                       <p className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Outcome Score</p>
                       <div className="flex items-baseline gap-2">
                         <span className="text-2xl font-black text-cyan-400">{selectedTarget.score}%</span>
@@ -189,7 +189,7 @@ export default function BiomarkerExplorerPage() {
                       </div>
                       <Progress value={selectedTarget.score} className="h-1 bg-zinc-800" />
                     </div>
-                    <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 space-y-1">
+                    <div className="p-4 rounded-lg bg-zinc-900/50 border border-zinc-800 space-y-1">
                       <p className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Clinical Impact</p>
                       <p className="text-sm font-bold text-zinc-100">{selectedTarget.outcome}</p>
                       <div className="flex gap-1">
@@ -205,7 +205,7 @@ export default function BiomarkerExplorerPage() {
                       <Layers className="w-3 h-3" />
                       Target-Tumor Rationalization
                     </p>
-                    <div className="rounded-xl border border-zinc-800 bg-zinc-900/20 overflow-hidden">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/20 overflow-hidden">
                       <table className="w-full text-xs">
                         <thead className="bg-zinc-900/50 text-zinc-500 text-left">
                           <tr>
@@ -292,7 +292,7 @@ export default function BiomarkerExplorerPage() {
                        { tumor: "Cholangiocarcinoma", scarcity: 0.84, demand: "Extreme", competition: "Mixed" },
                        { tumor: "Merkel Cell", scarcity: 0.78, demand: "Moderate", competition: "Low" }
                     ].map((item, i) => (
-                       <div key={i} className="p-5 rounded-2xl bg-black border border-zinc-900 hover:border-cyan-500/30 transition-all group/item shadow-2xl relative overflow-hidden">
+                       <div key={i} className="p-5 rounded-lg bg-black border border-zinc-900 hover:border-cyan-500/30 transition-all group/item shadow-2xl relative overflow-hidden">
                           <div className="space-y-4 relative z-10 text-left">
                              <div className="flex justify-between items-start">
                                 <span className={cn(
@@ -320,7 +320,7 @@ export default function BiomarkerExplorerPage() {
 
             <Card className="glass-premium border-border/50 p-8 flex flex-col justify-between group overflow-hidden relative">
               <div className="space-y-6 relative z-10">
-                 <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center border border-destructive/20 mb-4">
+                 <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center border border-destructive/20 mb-4">
                     <Activity className="w-6 h-6 text-destructive" />
                  </div>
                  <div className="space-y-2 text-left">
@@ -332,7 +332,7 @@ export default function BiomarkerExplorerPage() {
                        Current candidate shows <span className="text-foreground font-bold">88% target alignment</span> in orphan cohorts with &lt; 5 competitors globally.
                     </p>
                  </div>
-                 <div className="p-4 rounded-xl bg-background border border-border/50 space-y-4">
+                 <div className="p-4 rounded-lg bg-background border border-border/50 space-y-4">
                     <div className="flex justify-between items-center">
                        <span className="text-[10px] text-muted-foreground font-extrabold uppercase tracking-widest text-left">Priority Score</span>
                        <span className="text-xl font-mono font-extrabold text-destructive tracking-tighter">0.94</span>
@@ -347,7 +347,7 @@ export default function BiomarkerExplorerPage() {
                     </div>
                  </div>
               </div>
-              <Button className="w-full bg-rose-600/10 hover:bg-rose-600/20 text-destructive border border-rose-500/40 font-black text-[10px] uppercase tracking-widest h-12 rounded-xl mt-8 relative z-10">
+              <Button className="w-full bg-rose-600/10 hover:bg-rose-600/20 text-destructive border border-rose-500/40 font-black text-[10px] uppercase tracking-widest h-12 rounded-lg mt-8 relative z-10">
                  Generate Differentiation Strategy
               </Button>
               <Activity className="absolute -bottom-10 -right-10 w-32 h-32 text-destructive/5 group-hover:scale-125 transition-transform duration-1000" />
@@ -361,7 +361,7 @@ export default function BiomarkerExplorerPage() {
             { title: "HEOR Confidence", icon: ShieldCheck, value: "High (0.88)", color: "text-success" },
             { title: "Market Ghosting", icon: FlaskConical, value: "3 Active Trials", color: "text-warning" },
           ].map((stat) => (
-            <div key={stat.title} className="p-4 rounded-xl bg-zinc-950/50 border border-zinc-900 flex items-center gap-4">
+            <div key={stat.title} className="p-4 rounded-lg bg-zinc-950/50 border border-zinc-900 flex items-center gap-4">
               <div className="w-10 h-10 rounded-lg bg-zinc-900 flex items-center justify-center">
                 <stat.icon className={cn("w-5 h-5", stat.color)} />
               </div>

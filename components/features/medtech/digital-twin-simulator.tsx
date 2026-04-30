@@ -48,7 +48,7 @@ export function DigitalTwinSimulator() {
         <Card className="bg-slate-950/40 border-border/40 p-8 flex flex-col h-full gap-8 shadow-2xl overflow-hidden relative group">
             <div className="flex items-center justify-between z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-3xl bg-success/10 text-emerald-400 flex items-center justify-center border border-success/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700">
+                    <div className="h-12 w-12 rounded-lg bg-success/10 text-emerald-400 flex items-center justify-center border border-success/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700">
                         <Brain className="h-6 w-6" />
                     </div>
                     <div>
@@ -58,7 +58,7 @@ export function DigitalTwinSimulator() {
                 </div>
 
                 {state.result && (
-                    <div className="flex items-center gap-2 bg-success/10 border border-success/20 px-4 py-2 rounded-2xl animate-in zoom-in-95 duration-500">
+                    <div className="flex items-center gap-2 bg-success/10 border border-success/20 px-4 py-2 rounded-lg animate-in zoom-in-95 duration-500">
                         <div className="flex flex-col text-right">
                             <span className="text-[8px] font-black uppercase tracking-widest text-emerald-400">Survival Reliability Score</span>
                             <span className="text-xl font-black text-white">{state.result.toFixed(1)}%</span>
@@ -73,7 +73,7 @@ export function DigitalTwinSimulator() {
                 <div 
                     onClick={() => setActiveCohortId(activeCohortId ? null : "HF-CLASS-III")}
                     className={cn(
-                        "p-5 rounded-2xl border transition-all cursor-pointer flex flex-col gap-4 group/item",
+                        "p-5 rounded-lg border transition-all cursor-pointer flex flex-col gap-4 group/item",
                         activeCohortId 
                             ? "bg-white/5 border-success/40 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20" 
                             : "bg-slate-900/60 border-border/20 hover:bg-white/5 hover:border-border/40"
@@ -99,7 +99,7 @@ export function DigitalTwinSimulator() {
                 {/* Device Selection (Read-only as it follows Fleet Selection) */}
                 <div 
                     className={cn(
-                        "p-5 rounded-2xl border transition-all flex flex-col gap-4 group/item opacity-80",
+                        "p-5 rounded-lg border transition-all flex flex-col gap-4 group/item opacity-80",
                         activeDeviceId 
                             ? "bg-white/5 border-success/40 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20" 
                             : "bg-slate-900/60 border-border/20"
@@ -148,7 +148,7 @@ export function DigitalTwinSimulator() {
                         onClick={runSimulation}
                         disabled={!activeCohortId || !activeDeviceId}
                         className={cn(
-                            "w-full h-14 rounded-2xl flex items-center justify-center gap-4 transition-all duration-500 group/btn",
+                            "w-full h-14 rounded-lg flex items-center justify-center gap-4 transition-all duration-500 group/btn",
                             activeCohortId && activeDeviceId 
                                 ? "bg-emerald-600 hover:bg-success text-white shadow-premium-emerald hover:shadow-2xl hover:scale-[1.01]" 
                                 : "bg-slate-900 border border-border/20 text-muted-foreground/40 opacity-50"

@@ -60,7 +60,7 @@ export function ZoneCanvas({ zones, activeZone, onSelectZone }: ZoneCanvasProps)
                         key={zone.name}
                         onClick={() => onSelectZone(zone.name)}
                         className={cn(
-                            "transition-all rounded-xl cursor-pointer relative overflow-hidden",
+                            "transition-all rounded-lg cursor-pointer relative overflow-hidden",
                             activeZone === zone.name
                                 ? "ring-2 ring-primary shadow-xl shadow-primary/10 transform scale-[1.02] z-10"
                                 : "opacity-60 hover:opacity-100 border border-transparent"
@@ -135,7 +135,7 @@ export function RecentDecisions({ results }: RecentDecisionsProps) {
                 {results.map((insight) => (
                     <InsightCard key={insight.id} insight={insight} />
                 ))}
-                <div className="rounded-xl border border-dashed border-border bg-card flex flex-col items-center justify-center p-8 text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all cursor-pointer group shadow-sm" onClick={() => feedback.setSuccess("Select a stencil above to start.")}>
+                <div className="rounded-lg border border-dashed border-border bg-card flex flex-col items-center justify-center p-8 text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all cursor-pointer group shadow-sm" onClick={() => feedback.setSuccess("Select a stencil above to start.")}>
                     <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center mb-3 transition-all">
                         <Plus className="h-5 w-5" />
                     </div>

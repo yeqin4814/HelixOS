@@ -53,7 +53,7 @@ export function DecisionLog() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: idx * 0.1 }}
-                            className="flex flex-col gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/40 relative group hover:border-teal-500/30 transition-all cursor-default shadow-sm dark:shadow-none transition-colors duration-700"
+                            className="flex flex-col gap-4 p-5 rounded-lg bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/40 relative group hover:border-teal-500/30 transition-all cursor-default shadow-sm dark:shadow-none transition-colors duration-700"
                         >
                             <div className="flex items-center gap-2">
                                 <span className={cn(
@@ -71,7 +71,7 @@ export function DecisionLog() {
                             </div>
 
                             {item.actionLabel && (
-                                <button className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 text-[9px] font-black uppercase tracking-[0.2em] text-slate-900 dark:text-white flex items-center justify-center gap-2 group-hover:bg-slate-100 dark:group-hover:bg-white/10 transition-all">
+                                <button className="w-full py-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 text-[9px] font-black uppercase tracking-[0.2em] text-slate-900 dark:text-white flex items-center justify-center gap-2 group-hover:bg-slate-100 dark:group-hover:bg-white/10 transition-all">
                                     {item.actionLabel}
                                     <ChevronRight className="h-3 w-3" />
                                 </button>
@@ -81,7 +81,7 @@ export function DecisionLog() {
                 </AnimatePresence>
 
                 {/* Empty Space / Future Messages */}
-                <div className="flex flex-col items-center justify-center py-12 opacity-20 bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.05)_0%,transparent_70%)] rounded-3xl">
+                <div className="flex flex-col items-center justify-center py-12 opacity-20 bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.05)_0%,transparent_70%)] rounded-lg">
                     <ListTodo className="h-12 w-12 text-slate-500 mb-4" />
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Awaiting Signal</p>
                 </div>
@@ -90,15 +90,15 @@ export function DecisionLog() {
             {/* Input Wrapper */}
             <div className="p-8 bg-slate-50 dark:bg-slate-950/40 border-t border-slate-200 dark:border-white/5 backdrop-blur-md transition-colors duration-700">
                 <div className="relative group">
-                    <div className="absolute inset-0 bg-teal-500/10 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity" />
-                    <div className="relative flex items-center gap-3 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 p-2 pl-5 rounded-2xl group-focus-within:border-teal-500/30 transition-all">
+                    <div className="absolute inset-0 bg-teal-500/10 rounded-lg blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity" />
+                    <div className="relative flex items-center gap-3 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 p-2 pl-5 rounded-lg group-focus-within:border-teal-500/30 transition-all">
                         <Sparkles className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                         <input
                             type="text"
                             placeholder="Awaiting Directive..."
                             className="flex-1 bg-transparent text-xs font-bold text-slate-900 dark:text-slate-200 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-600 placeholder:uppercase"
                         />
-                        <button className="h-10 w-10 rounded-xl bg-teal-600 dark:bg-teal-500 text-white dark:text-slate-950 flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(45,212,191,0.3)]">
+                        <button className="h-10 w-10 rounded-lg bg-teal-600 dark:bg-teal-500 text-white dark:text-slate-950 flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(45,212,191,0.3)]">
                             <Send className="h-4 w-4" />
                         </button>
                     </div>

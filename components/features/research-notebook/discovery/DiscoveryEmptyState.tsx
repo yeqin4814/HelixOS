@@ -14,16 +14,16 @@ export function DiscoveryEmptyState() {
       <motion.div 
         animate={{ y: [0, -15, 0], rotate: [0, 5, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-20 left-1/4 w-12 h-12 border border-primary/10 rounded-2xl rotate-12 backdrop-blur-sm pointer-events-none" 
+        className="absolute top-20 left-1/4 w-12 h-12 border border-primary/10 rounded-lg rotate-12 backdrop-blur-sm pointer-events-none" 
       />
       <motion.div 
         animate={{ y: [0, 20, 0], rotate: [0, -8, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-20 right-1/4 w-16 h-16 border border-secondary/10 rounded-[2rem] -rotate-12 backdrop-blur-sm pointer-events-none" 
+        className="absolute bottom-20 right-1/4 w-16 h-16 border border-secondary/10 rounded-lg -rotate-12 backdrop-blur-sm pointer-events-none" 
       />
 
       <div className="relative z-10 flex flex-col items-center">
-        <div className="w-20 h-20 bg-muted/40 rounded-[2.5rem] flex items-center justify-center border border-border/40 shadow-inner mb-6 group-hover/empty:scale-105 transition-transform duration-500">
+        <div className="w-20 h-20 bg-muted/40 rounded-lg flex items-center justify-center border border-border/40 shadow-inner mb-6 group-hover/empty:scale-105 transition-transform duration-500">
           <Search className="w-8 h-8 text-primary/30 group-hover/empty:text-primary/60 transition-colors duration-500" />
         </div>
         <div className="text-center space-y-2">

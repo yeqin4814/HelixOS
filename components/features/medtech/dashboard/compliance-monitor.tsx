@@ -7,7 +7,7 @@ import { Gauge } from "lucide-react"
 export function ComplianceMonitor() {
     return (
         <Card className="p-8 bg-slate-900/40 border-border/40 flex flex-col gap-6 hover:border-primary/40 transition-all duration-700 shadow-2xl">
-            <div className="h-12 w-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-all text-primary">
+            <div className="h-12 w-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-all text-primary">
                 <Gauge className="h-6 w-6" />
             </div>
             <div>

@@ -26,7 +26,7 @@ export function StrategicForesight() {
                     </p>
                 </div>
                 
-                <div className="p-8 rounded-[2rem] bg-orange-500/5 border border-orange-500/10 space-y-6 shadow-inner">
+                <div className="p-8 rounded-lg bg-orange-500/5 border border-orange-500/10 space-y-6 shadow-inner">
                     <h5 className="text-[10px] font-black text-orange-500 uppercase tracking-widest leading-none">Recommended Actions</h5>
                     <div className="space-y-4">
                         {[
@@ -42,7 +42,7 @@ export function StrategicForesight() {
                     </div>
                 </div>
 
-                <Button className="w-full bg-orange-500 text-black hover:bg-orange-400 font-black uppercase text-[10px] tracking-widest h-14 rounded-2xl group-hover:scale-105 transition-transform shadow-xl shadow-orange-950/20">
+                <Button className="w-full bg-orange-500 text-black hover:bg-orange-400 font-black uppercase text-[10px] tracking-widest h-14 rounded-lg group-hover:scale-105 transition-transform shadow-xl shadow-orange-950/20">
                     Open Strategy Map <Map className="ml-3 w-4 h-4" />
                 </Button>
             </CardContent>

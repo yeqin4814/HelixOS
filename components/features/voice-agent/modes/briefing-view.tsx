@@ -62,7 +62,7 @@ export function BriefingView({ hideHeader = false }: { hideHeader?: boolean }) {
                     className="flex items-center justify-between"
                 >
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
+                        <div className="h-10 w-10 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
                             <Binary className="h-5 w-5 text-teal-500" />
                         </div>
                         <div>
@@ -120,7 +120,7 @@ export function BriefingView({ hideHeader = false }: { hideHeader?: boolean }) {
 
             {/* Error State */}
             {error && (
-                <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-500/20 text-red-500 text-xs flex flex-col gap-2">
+                <div className="p-4 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-500/20 text-red-500 text-xs flex flex-col gap-2">
                     <div className="flex items-center gap-2 font-black uppercase tracking-widest">
                         <AlertTriangle className="h-4 w-4" />
                         Intelligence Gap Detected
@@ -139,7 +139,7 @@ export function BriefingView({ hideHeader = false }: { hideHeader?: boolean }) {
             {loading && cards.length === 0 && (
                 <div className="flex flex-col gap-5">
                     {[1, 2, 3].map(i => (
-                        <div key={i} className="flex flex-col gap-3 p-5 rounded-3xl bg-muted/10 border border-border/50 animate-pulse">
+                        <div key={i} className="flex flex-col gap-3 p-5 rounded-lg bg-muted/10 border border-border/50 animate-pulse">
                             <div className="flex items-center justify-between">
                                 <div className="h-3 w-24 bg-muted rounded" />
                                 <div className="h-4 w-4 rounded-full bg-muted" />
@@ -183,7 +183,7 @@ export function BriefingView({ hideHeader = false }: { hideHeader?: boolean }) {
 
             {/* Empty State */}
             {!loading && !error && cards.length === 0 && (
-                <div className="flex flex-col items-center justify-center p-12 text-center bg-muted/10 rounded-3xl border border-dashed border-border/50">
+                <div className="flex flex-col items-center justify-center p-12 text-center bg-muted/10 rounded-lg border border-dashed border-border/50">
                     <Layers className="h-8 w-8 text-muted-foreground/30 mb-4" />
                     <h4 className="text-sm font-black text-muted-foreground mb-1">No Intelligence Surface</h4>
                     <p className="text-xs text-muted-foreground/60 max-w-[240px]">Jarvis hasn&apos;t analyzed the platform data yet. Synchronize to clear the gap.</p>

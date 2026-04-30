@@ -123,7 +123,7 @@ Answer questions about this synthesis in a clear, evidence-based manner. Referen
   }
 
   return (
-    <div className="flex flex-col h-[400px] border border-border rounded-[2.5rem] bg-muted/10 overflow-hidden shadow-inner">
+    <div className="flex flex-col h-[400px] border border-border rounded-lg bg-muted/10 overflow-hidden shadow-inner">
       <div className="p-4 border-b border-border bg-background/40 flex items-center justify-between">
         <div className="flex items-center gap-2">
            <BrainCircuit className="w-3.5 h-3.5 text-primary" />
@@ -162,7 +162,7 @@ Answer questions about this synthesis in a clear, evidence-based manner. Referen
               return (
                 <div key={i} className={cn("flex flex-col", isUserMessage ? "items-end" : "items-start")}>
                    <div className={cn(
-                      "max-w-[85%] p-4 rounded-3xl text-[13px] leading-relaxed font-medium shadow-sm transition-all",
+                      "max-w-[85%] p-4 rounded-lg text-[13px] leading-relaxed font-medium shadow-sm transition-all",
                       isUserMessage 
                         ? "bg-primary text-white rounded-tr-sm" 
                         : "bg-background border border-border rounded-tl-sm"
@@ -178,7 +178,7 @@ Answer questions about this synthesis in a clear, evidence-based manner. Referen
           )}
           {isLoadingSynthesisChat && (
             <div className="flex flex-col items-start">
-              <div className="bg-background border border-border rounded-3xl rounded-tl-sm p-4">
+              <div className="bg-background border border-border rounded-lg rounded-tl-sm p-4">
                 <Loader2 className="w-4 h-4 animate-spin" />
               </div>
             </div>
@@ -199,13 +199,13 @@ Answer questions about this synthesis in a clear, evidence-based manner. Referen
             onChange={(e) => setInput(e.target.value)}
             placeholder={disabled ? "Select topic to activate chat..." : "Ask the Oracle..."}
             disabled={disabled || isLoadingSynthesisChat}
-            className="flex-1 h-10 rounded-2xl bg-muted/50 border-border/50 text-xs font-bold focus-visible:ring-primary/20"
+            className="flex-1 h-10 rounded-lg bg-muted/50 border-border/50 text-xs font-bold focus-visible:ring-primary/20"
           />
           <Button 
             type="submit" 
             size="icon" 
             disabled={disabled || !input.trim() || isLoadingSynthesisChat}
-            className="h-10 w-10 rounded-2xl shadow-premium shrink-0"
+            className="h-10 w-10 rounded-lg shadow-premium shrink-0"
           >
             {isLoadingSynthesisChat ? (
               <Loader2 className="w-4 h-4 animate-spin" />

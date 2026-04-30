@@ -62,12 +62,12 @@ export function ModalTheater() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.92, y: 30 }}
                         transition={{ type: "spring", damping: 28, stiffness: 380 }}
-                        className="relative w-full max-w-5xl h-[85vh] max-h-[800px] bg-background/95 glass border border-border/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+                        className="relative w-full max-w-5xl h-[85vh] max-h-[800px] bg-background/95 glass border border-border/40 rounded-lg shadow-2xl overflow-hidden flex flex-col"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between px-6 py-4 border-b border-border/40 shrink-0">
                             <div className="flex items-center gap-3">
-                                <div className="h-8 w-8 rounded-xl bg-teal-500 flex items-center justify-center shadow-lg shadow-teal-500/30">
+                                <div className="h-8 w-8 rounded-lg bg-teal-500 flex items-center justify-center shadow-lg shadow-teal-500/30">
                                     <Zap className="h-4 w-4 text-white" />
                                 </div>
                                 <div className="flex flex-col leading-tight">
@@ -81,7 +81,7 @@ export function ModalTheater() {
                             </div>
 
                             {/* View Tabs */}
-                            <div className="flex items-center gap-1 p-1 rounded-2xl bg-muted/40 border border-border/40">
+                            <div className="flex items-center gap-1 p-1 rounded-lg bg-muted/40 border border-border/40">
                                 {VIEW_TABS.map((tab) => {
                                     const isActive = view === tab.id
                                     const TabIcon = tab.icon
@@ -90,7 +90,7 @@ export function ModalTheater() {
                                             key={tab.id}
                                             onClick={() => setView(tab.id)}
                                             className={cn(
-                                                "relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                                                "relative flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
                                                 isActive
                                                     ? "text-foreground"
                                                     : "text-muted-foreground/50 hover:text-muted-foreground"
@@ -99,7 +99,7 @@ export function ModalTheater() {
                                             {isActive && (
                                                 <motion.div
                                                     layoutId="theater-tab"
-                                                    className="absolute inset-0 bg-card border border-border/50 shadow-sm rounded-xl"
+                                                    className="absolute inset-0 bg-card border border-border/50 shadow-sm rounded-lg"
                                                     transition={{ type: "spring", damping: 30, stiffness: 400 }}
                                                 />
                                             )}
@@ -120,7 +120,7 @@ export function ModalTheater() {
                                     onClick={toggleVoice}
                                     title={isVoiceEnabled ? "Disable Voice Feedback" : "Enable Voice Feedback"}
                                     className={cn(
-                                        "rounded-xl p-2 transition-all",
+                                        "rounded-lg p-2 transition-all",
                                         isVoiceEnabled
                                             ? "bg-teal-500/10 text-teal-500 shadow-sm shadow-teal-500/10"
                                             : "hover:bg-muted text-muted-foreground"
@@ -135,7 +135,7 @@ export function ModalTheater() {
                                 <button
                                     onClick={closeTheater}
                                     aria-label="Close JARVIS"
-                                    className="rounded-xl p-2 hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                                    className="rounded-lg p-2 hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
                                 >
                                     <X className="h-4 w-4" />
                                 </button>
@@ -209,7 +209,7 @@ export function ModalTheater() {
                                                     <button
                                                         key={i}
                                                         onClick={() => submitDirective(text)}
-                                                        className="px-3 py-1.5 rounded-xl border border-teal-500/20 bg-card/50 text-[10px] font-bold text-teal-700 dark:text-teal-300 hover:bg-teal-500 hover:text-white transition-all whitespace-nowrap"
+                                                        className="px-3 py-1.5 rounded-lg border border-teal-500/20 bg-card/50 text-[10px] font-bold text-teal-700 dark:text-teal-300 hover:bg-teal-500 hover:text-white transition-all whitespace-nowrap"
                                                     >
                                                         {text}
                                                     </button>

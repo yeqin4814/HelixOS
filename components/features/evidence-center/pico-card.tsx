@@ -119,7 +119,7 @@ export function PicoCard({
             className={cn(
                 "group relative flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-500",
                 "bg-card/40 dark:bg-white/[0.02] border border-border hover:bg-muted/50 dark:hover:bg-white/[0.05] hover:border-primary/30 hover:scale-[1.02] active:scale-[0.98]",
-                "shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl rounded-[2.5rem]",
+                "shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl rounded-lg",
                 className
             )}
         >
@@ -133,7 +133,7 @@ export function PicoCard({
             <div className="p-8 space-y-4">
                 <div className="flex justify-between items-start">
                     <div className={cn(
-                        "h-14 w-14 rounded-2xl flex items-center justify-center border transition-all duration-500 shadow-inner",
+                        "h-14 w-14 rounded-lg flex items-center justify-center border transition-all duration-500 shadow-inner",
                         "bg-muted dark:bg-white/5 border-border group-hover:border-primary/40 group-hover:bg-primary/10",
                         color === 'indigo-600' ? "text-indigo-600" :
                         color === 'emerald-600' ? "text-success" :

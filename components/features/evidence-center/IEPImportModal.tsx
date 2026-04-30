@@ -68,7 +68,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                     {/* Left Panel: Configuration */}
                     <div className="w-[300px] border-r border-border dark:border-border/20 bg-slate-50 dark:bg-slate-900/50 p-8 space-y-8">
                         <div className="space-y-2">
-                            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 mb-4">
+                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 mb-4">
                                 <CloudDownload className="w-5 h-5 text-primary" />
                             </div>
                             <DialogTitle className="text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white leading-none">
@@ -89,7 +89,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                             variant="outline"
                                             role="combobox"
                                             aria-expanded={taOpen}
-                                            className="w-full justify-between bg-white dark:bg-slate-950 border-border dark:border-border/40 text-[11px] font-bold uppercase tracking-wider h-11 rounded-xl shadow-sm px-4"
+                                            className="w-full justify-between bg-white dark:bg-slate-950 border-border dark:border-border/40 text-[11px] font-bold uppercase tracking-wider h-11 rounded-lg shadow-sm px-4"
                                         >
                                             <span className="truncate">
                                                 {selectedTA || "SELECT TA"}
@@ -97,7 +97,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                                         </Button>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-[260px] p-2 bg-white dark:bg-[#0A0B10] border-border dark:border-primary/20 shadow-2xl rounded-2xl z-[10001] pointer-events-auto" align="start">
+                                    <PopoverContent className="w-[260px] p-2 bg-white dark:bg-[#0A0B10] border-border dark:border-primary/20 shadow-2xl rounded-lg z-[10001] pointer-events-auto" align="start">
                                         <div className="space-y-1 max-h-[280px] overflow-y-auto no-scrollbar">
                                             {availableTAs.map((ta) => (
                                                 <button
@@ -107,7 +107,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                                         setTaOpen(false);
                                                     }}
                                                     className={cn(
-                                                        "w-full flex items-center justify-between p-3 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all text-left",
+                                                        "w-full flex items-center justify-between p-3 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all text-left",
                                                         selectedTA === ta 
                                                             ? "bg-primary text-white shadow-lg shadow-primary/20" 
                                                             : "text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary"
@@ -131,7 +131,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                             variant="outline"
                                             role="combobox"
                                             aria-expanded={productOpen}
-                                            className="w-full justify-between bg-white dark:bg-slate-950 border-border dark:border-border/40 text-[11px] font-bold uppercase tracking-wider h-11 rounded-xl shadow-sm px-4"
+                                            className="w-full justify-between bg-white dark:bg-slate-950 border-border dark:border-border/40 text-[11px] font-bold uppercase tracking-wider h-11 rounded-lg shadow-sm px-4"
                                         >
                                             <span className="truncate">
                                                 {selectedProduct || "SELECT PRODUCT"}
@@ -139,7 +139,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                                         </Button>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-[260px] p-2 bg-white dark:bg-[#0A0B10] border-border dark:border-primary/20 shadow-2xl rounded-2xl z-[10001] pointer-events-auto" align="start">
+                                    <PopoverContent className="w-[260px] p-2 bg-white dark:bg-[#0A0B10] border-border dark:border-primary/20 shadow-2xl rounded-lg z-[10001] pointer-events-auto" align="start">
                                         <div className="space-y-1 max-h-[280px] overflow-y-auto no-scrollbar">
                                             {availableProducts.map((p) => (
                                                 <button
@@ -149,7 +149,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                                         setProductOpen(false);
                                                     }}
                                                     className={cn(
-                                                        "w-full flex items-center justify-between p-3 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all text-left",
+                                                        "w-full flex items-center justify-between p-3 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all text-left",
                                                         selectedProduct === p 
                                                             ? "bg-primary text-white shadow-lg shadow-primary/20" 
                                                             : "text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary"
@@ -167,7 +167,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                             <Button 
                                 onClick={handleFetchPreview}
                                 disabled={!selectedTA || !selectedProduct || isSyncing}
-                                className="w-full h-11 rounded-xl bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20"
+                                className="w-full h-11 rounded-lg bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20"
                             >
                                 {isSyncing ? <Loader2 className="w-4 h-4 animate-spin" /> : "Fetch Latest IEP"}
                             </Button>
@@ -217,7 +217,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                                     </div>
                                                     <div className="pl-4 space-y-2 border-l border-border dark:border-white/5">
                                                         {pillar.gaps.map(gap => (
-                                                            <div key={gap.id} className="p-3 bg-slate-50 dark:bg-white/5 rounded-xl border border-border dark:border-white/5">
+                                                            <div key={gap.id} className="p-3 bg-slate-50 dark:bg-white/5 rounded-lg border border-border dark:border-white/5">
                                                                 <p className="text-[10px] font-bold text-slate-700 dark:text-slate-300 mb-1">{gap.title}</p>
                                                                 <div className="flex gap-2">
                                                                     <span className="text-[8px] font-bold text-muted-foreground/60 uppercase">{gap.questions.length} Questions</span>
@@ -244,11 +244,11 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                         </div>
 
                         <div className="p-6 border-t border-border dark:border-white/5 bg-slate-50 dark:bg-slate-900/30 flex justify-end gap-3">
-                            <Button variant="ghost" onClick={onClose} className="rounded-xl px-6 h-10 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Cancel</Button>
+                            <Button variant="ghost" onClick={onClose} className="rounded-lg px-6 h-10 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Cancel</Button>
                             <Button 
                                 onClick={handleImport}
                                 disabled={!previewIEP}
-                                className="rounded-xl px-10 h-10 bg-primary hover:bg-primary/90 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20"
+                                className="rounded-lg px-10 h-10 bg-primary hover:bg-primary/90 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20"
                             >
                                 Import Strategy
                             </Button>

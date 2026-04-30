@@ -31,7 +31,7 @@ export default function CommandCenterPage() {
                     <AnimatedSection
                         delay={0.1}
                         animation="fade-up"
-                        className="xl:col-span-4 h-[440px] rounded-[2.5rem] glass-premium p-8 shadow-premium overflow-hidden border-white/40 dark:border-white/10"
+                        className="xl:col-span-4 h-[440px] rounded-lg glass-premium p-8 shadow-premium overflow-hidden border-white/40 dark:border-white/10"
                     >
                         <div className="flex items-center justify-between mb-4">
                             <h3 className="font-heading font-black text-[10px] tracking-[0.2em] uppercase text-primary/60 italic text-wrap-balance">Risk Distribution Topology</h3>
@@ -48,7 +48,7 @@ export default function CommandCenterPage() {
                     <AnimatedSection
                         delay={0.2}
                         animation="fade-left"
-                        className="xl:col-span-3 h-[440px] rounded-[2.5rem] glass-premium p-8 shadow-premium flex flex-col overflow-hidden border-white/40 dark:border-white/10"
+                        className="xl:col-span-3 h-[440px] rounded-lg glass-premium p-8 shadow-premium flex flex-col overflow-hidden border-white/40 dark:border-white/10"
                     >
                         <UrgentActionsList />
                     </AnimatedSection>

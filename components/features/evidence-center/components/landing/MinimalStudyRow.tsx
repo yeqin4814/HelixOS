@@ -14,7 +14,7 @@ export function MinimalStudyRow({ study, onClick }: MinimalStudyRowProps) {
     return (
         <button 
             onClick={onClick}
-            className="group flex items-center justify-between p-8 glass-quartz border border-border/30 rounded-3xl hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 text-left w-full relative overflow-hidden"
+            className="group flex items-center justify-between p-8 glass-quartz border border-border/30 rounded-lg hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 text-left w-full relative overflow-hidden"
         >
             <div className="flex items-center gap-8 relative z-10">
                 <div className={cn(
@@ -38,7 +38,7 @@ export function MinimalStudyRow({ study, onClick }: MinimalStudyRowProps) {
                         <div className="h-full bg-primary transition-all duration-1000 shadow-[0_0_8px_rgba(var(--primary),0.3)]" style={{ width: `${study.progress}%` }} />
                     </div>
                 </div>
-                <div className="h-12 w-12 rounded-2xl bg-background/50 border border-border/30 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300 shadow-sm">
+                <div className="h-12 w-12 rounded-lg bg-background/50 border border-border/30 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300 shadow-sm">
                     <ArrowRight className="w-5 h-5 text-muted-foreground/60 group-hover:text-white transition-all group-hover:translate-x-1" />
                 </div>
             </div>

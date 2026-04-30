@@ -57,7 +57,7 @@ const BUSINESS_INITIATIVES = [
 
 export function BusinessInitiativesTable() {
     return (
-        <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+        <div className="rounded-lg border border-border bg-card shadow-sm overflow-hidden">
             <div className="p-6 border-b border-border flex items-center justify-between">
                 <div>
                     <h3 className="text-lg font-semibold">Strategic Initiatives</h3>

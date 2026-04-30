@@ -32,7 +32,7 @@ export function MediatorInterventionModal({
                 </CardHeader>
                 <CardContent className="p-6 text-left">
                     <div className="space-y-4">
-                        <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/30 rounded-xl">
+                        <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/30 rounded-lg">
                             <div className="flex items-start gap-2">
                                 <ShieldAlert className="h-4 w-4 text-red-600 mt-0.5" />
                                 <div>
@@ -52,7 +52,7 @@ export function MediatorInterventionModal({
                             </div>
                             <Button
                                 variant="outline"
-                                className="justify-start text-xs h-auto py-3 text-left border-indigo-100 hover:bg-slate-50 hover:border-indigo-300 transition-all rounded-xl"
+                                className="justify-start text-xs h-auto py-3 text-left border-indigo-100 hover:bg-slate-50 hover:border-indigo-300 transition-all rounded-lg"
                                 onClick={onClose}
                             >
                                 <div>
@@ -67,7 +67,7 @@ export function MediatorInterventionModal({
                             </Button>
                             <Button
                                 variant="outline"
-                                className="justify-start text-xs h-auto py-3 text-left border-slate-200 hover:bg-slate-50 hover:border-slate-400 transition-all rounded-xl"
+                                className="justify-start text-xs h-auto py-3 text-left border-slate-200 hover:bg-slate-50 hover:border-slate-400 transition-all rounded-lg"
                                 onClick={onClose}
                             >
                                 <div>

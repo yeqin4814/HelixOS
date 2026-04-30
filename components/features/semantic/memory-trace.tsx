@@ -90,7 +90,7 @@ export function MemoryTrace() {
                             <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Tracing Shared Memory...</p>
                         </div>
                     ) : memories.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-20 gap-4 border-2 border-dashed border-slate-200 rounded-3xl">
+                        <div className="flex flex-col items-center justify-center py-20 gap-4 border-2 border-dashed border-slate-200 rounded-lg">
                             <History className="h-12 w-12 text-slate-200" />
                             <p className="text-sm font-bold text-slate-400 uppercase tracking-widest text-center">
                                 No memory fragments trace detected<br />
@@ -102,12 +102,12 @@ export function MemoryTrace() {
                             key={mem.id}
                             initial={{ opacity: 0, x: -10 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="bg-white border text-slate-900 border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden relative group"
+                            className="bg-white border text-slate-900 border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-all overflow-hidden relative group"
                         >
                             <div className="flex p-6 items-start gap-6 relative z-10">
                                 <div className="flex flex-col items-center gap-1">
                                     <div className={cn(
-                                        "p-3 rounded-2xl",
+                                        "p-3 rounded-lg",
                                         mem.tier === 'Shared' ? "bg-indigo-600 text-white" : mem.tier === 'Episodic' ? "bg-warning text-white" : "bg-slate-600 text-white"
                                     )}>
                                         <History className="h-6 w-6" />
@@ -133,7 +133,7 @@ export function MemoryTrace() {
                                         <div className="text-[10px] font-bold text-slate-300 font-mono tracking-widest">{mem.timestamp}</div>
                                     </div>
 
-                                    <div className="bg-slate-50 rounded-xl p-5 border border-slate-100 text-sm font-medium text-slate-700 leading-relaxed mb-4 relative overflow-hidden group/text">
+                                    <div className="bg-slate-50 rounded-lg p-5 border border-slate-100 text-sm font-medium text-slate-700 leading-relaxed mb-4 relative overflow-hidden group/text">
                                         <MessageSquare className="absolute -bottom-4 -right-4 h-24 w-24 text-slate-200 opacity-20 pointer-events-none" />
                                         {mem.content}
                                     </div>

@@ -15,11 +15,11 @@ export function EmptyState() {
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative group overflow-hidden rounded-[2.5rem] border border-white/20 bg-white/5 backdrop-blur-2xl p-16 text-center flex flex-col items-center gap-8 transition-all duration-700 hover:shadow-[0_0_50px_-12px_rgba(var(--primary-rgb),0.3)]"
+      className="relative group overflow-hidden rounded-lg border border-white/20 bg-white/5 backdrop-blur-2xl p-16 text-center flex flex-col items-center gap-8 transition-all duration-700 hover:shadow-[0_0_50px_-12px_rgba(var(--primary-rgb),0.3)]"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       
-      <div className="w-24 h-24 rounded-3xl bg-primary/10 flex items-center justify-center relative z-10 group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 ease-out">
+      <div className="w-24 h-24 rounded-lg bg-primary/10 flex items-center justify-center relative z-10 group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 ease-out">
         <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
         <Search className="w-10 h-10 text-primary relative z-10" />
       </div>
@@ -36,7 +36,7 @@ export function EmptyState() {
       <div className="flex gap-6 items-center relative z-10 pt-4">
         <div className="flex -space-x-3">
           {[1, 2, 3].map(i => (
-            <div key={i} className="w-10 h-10 rounded-2xl bg-background/40 backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
+            <div key={i} className="w-10 h-10 rounded-lg bg-background/40 backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
               <div className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-pulse" style={{ animationDelay: `${i * 200}ms` }} />
             </div>
           ))}
@@ -61,7 +61,7 @@ export function LoadingState() {
       
       <div className="relative mb-10">
         <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse-subtle" />
-        <div className="relative w-20 h-20 rounded-[2rem] bg-background border border-primary/20 flex items-center justify-center shadow-glow overflow-hidden">
+        <div className="relative w-20 h-20 rounded-lg bg-background border border-primary/20 flex items-center justify-center shadow-glow overflow-hidden">
           <div className="absolute inset-0 bg-primary/5 animate-beam" />
           <Loader2 className="w-8 h-8 text-primary animate-spin-slow" />
         </div>
@@ -100,9 +100,9 @@ export function ErrorState({ error, onRetry }: { error: string; onRetry: () => v
     <motion.div 
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="rounded-2xl border border-destructive/20 bg-destructive/5 p-12 text-center flex flex-col items-center gap-6"
+      className="rounded-lg border border-destructive/20 bg-destructive/5 p-12 text-center flex flex-col items-center gap-6"
     >
-      <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
+      <div className="w-16 h-16 rounded-lg bg-destructive/10 flex items-center justify-center">
         <ShieldAlert className="w-8 h-8 text-destructive" />
       </div>
       
@@ -118,7 +118,7 @@ export function ErrorState({ error, onRetry }: { error: string; onRetry: () => v
       <Button 
         onClick={onRetry} 
         variant="outline" 
-        className="border-destructive/20 hover:bg-destructive/10 text-destructive font-black uppercase tracking-widest text-[10px] h-10 px-6 rounded-xl"
+        className="border-destructive/20 hover:bg-destructive/10 text-destructive font-black uppercase tracking-widest text-[10px] h-10 px-6 rounded-lg"
       >
         Retry Mission
       </Button>
@@ -132,7 +132,7 @@ export function ErrorState({ error, onRetry }: { error: string; onRetry: () => v
 export function NoResultsState({ query }: { query: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
-      <div className="w-20 h-20 rounded-3xl bg-muted/40 flex items-center justify-center mb-8 border border-border/10">
+      <div className="w-20 h-20 rounded-lg bg-muted/40 flex items-center justify-center mb-8 border border-border/10">
         <Search className="w-8 h-8 text-muted-foreground/20" />
       </div>
       <h3 className="text-xl font-black uppercase tracking-widest text-foreground/80 font-fira mb-3">
@@ -162,9 +162,9 @@ export function PartialResultsWarning({ failedSources }: { failedSources: string
     <motion.div 
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mb-8 p-6 glass-violet rounded-3xl flex items-start gap-4 border-violet-500/10 shadow-lg shadow-violet-500/5"
+      className="mb-8 p-6 glass-violet rounded-lg flex items-start gap-4 border-violet-500/10 shadow-lg shadow-violet-500/5"
     >
-      <div className="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center flex-shrink-0">
+      <div className="w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center flex-shrink-0">
         <Zap className="w-5 h-5 text-violet-500" />
       </div>
       <div>

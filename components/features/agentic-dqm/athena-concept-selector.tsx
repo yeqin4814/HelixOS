@@ -50,13 +50,13 @@ export function AthenaConceptSelector({
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-2xl bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl border-slate-200/50 dark:border-slate-800/50 shadow-2xl rounded-[2.5rem] p-0 overflow-hidden ring-1 ring-white/20">
+            <DialogContent className="max-w-2xl bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl border-slate-200/50 dark:border-slate-800/50 shadow-2xl rounded-lg p-0 overflow-hidden ring-1 ring-white/20">
                 <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-indigo-500/10 to-transparent pointer-events-none" />
                 
                 <div className="p-8 pb-4 relative z-10">
                     <DialogHeader>
                         <div className="flex items-center gap-3 mb-2">
-                            <div className="h-10 w-10 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-600/20">
+                            <div className="h-10 w-10 bg-indigo-600 rounded-lg flex items-center justify-center shadow-xl shadow-indigo-600/20">
                                 <Search className="h-5 w-5 text-white" />
                             </div>
                             <div>
@@ -78,14 +78,14 @@ export function AthenaConceptSelector({
                                 value={query || ''}
                                 onChange={(e) => setQuery(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleSearch(query)}
-                                className="h-12 bg-slate-100/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 rounded-xl px-12 text-sm focus:ring-2 focus:ring-indigo-500/20 transition-all font-medium"
+                                className="h-12 bg-slate-100/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 rounded-lg px-12 text-sm focus:ring-2 focus:ring-indigo-500/20 transition-all font-medium"
                             />
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                         </div>
                         <Button 
                             onClick={() => handleSearch(query)} 
                             disabled={isLoading} 
-                            className="h-12 px-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-200 rounded-xl shadow-lg transition-all font-black"
+                            className="h-12 px-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-200 rounded-lg shadow-lg transition-all font-black"
                         >
                             {isLoading ? <Loader2 className="h-4 w-4 animate-spin text-white dark:text-slate-900" /> : "EXECUTE"}
                         </Button>
@@ -100,7 +100,7 @@ export function AthenaConceptSelector({
                                     <div
                                         key={concept.id}
                                         onClick={() => onSelect(concept)}
-                                        className="p-5 border-2 border-slate-100 dark:border-slate-800/50 bg-white/50 dark:bg-slate-900/50 rounded-2xl hover:border-indigo-500/50 hover:bg-white/80 dark:hover:bg-slate-800/80 cursor-pointer transition-all duration-300 group relative overflow-hidden"
+                                        className="p-5 border-2 border-slate-100 dark:border-slate-800/50 bg-white/50 dark:bg-slate-900/50 rounded-lg hover:border-indigo-500/50 hover:bg-white/80 dark:hover:bg-slate-800/80 cursor-pointer transition-all duration-300 group relative overflow-hidden"
                                     >
                                         <div className="flex justify-between items-start relative z-10">
                                             <div className="space-y-1 max-w-[80%]">

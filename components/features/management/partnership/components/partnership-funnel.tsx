@@ -27,7 +27,7 @@ export function PartnershipFunnel({
     onAIAction
 }: PartnershipFunnelProps) {
     return (
-        <div className="bg-card glass border border-border/50 rounded-2xl p-8 shadow-sm flex flex-col min-h-[700px]">
+        <div className="bg-card glass border border-border/50 rounded-lg p-8 shadow-sm flex flex-col min-h-[700px]">
             <div className="mb-6 border-b border-border pb-6 flex items-center justify-between">
                 <div>
                     <h3 className="text-2xl font-black tracking-tight text-foreground flex items-center gap-3">
@@ -47,7 +47,7 @@ export function PartnershipFunnel({
                     const stageVendors = vendors.filter(v => pipelineVendorIds.has(v.id) && v.stage === stageEntry.stage);
 
                     return (
-                        <div key={stageEntry.stage} className="flex-1 min-w-[300px] bg-muted/30 rounded-2xl p-4 border border-border flex flex-col max-h-[600px] overflow-hidden group/stage">
+                        <div key={stageEntry.stage} className="flex-1 min-w-[300px] bg-muted/30 rounded-lg p-4 border border-border flex flex-col max-h-[600px] overflow-hidden group/stage">
                             <div className="mb-4">
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center gap-2">
@@ -66,7 +66,7 @@ export function PartnershipFunnel({
                                         <div
                                             key={v.id}
                                             className={cn(
-                                                "bg-card border rounded-xl p-4 cursor-pointer transition-all duration-200 group relative outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                                                "bg-card border rounded-lg p-4 cursor-pointer transition-all duration-200 group relative outline-none focus-visible:ring-2 focus-visible:ring-primary",
                                                 isSelected ? "border-primary shadow-md ring-1 ring-primary/20 scale-[1.02]" : "border-border hover:border-primary/40 hover:shadow-sm"
                                             )}
                                             onClick={() => onSelectFunnelVendor(isSelected ? null : v)}
@@ -130,7 +130,7 @@ export function PartnershipFunnel({
                                     );
                                 })}
                                 {stageVendors.length === 0 && (
-                                    <div className="h-24 rounded-xl border-2 border-dashed border-border flex items-center justify-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                                    <div className="h-24 rounded-lg border-2 border-dashed border-border flex items-center justify-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
                                         Empty Stage
                                     </div>
                                 )}

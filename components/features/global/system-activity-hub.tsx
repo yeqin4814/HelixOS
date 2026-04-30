@@ -82,7 +82,7 @@ export function SystemActivityHub({ className }: { className?: string }) {
                         </span>
                       </div>
                       {activity.description && (
-                        <p className="text-[11px] text-muted-foreground font-medium leading-relaxed bg-muted/20 p-2 rounded-xl border border-border/30">
+                        <p className="text-[11px] text-muted-foreground font-medium leading-relaxed bg-muted/20 p-2 rounded-lg border border-border/30">
                           {activity.description}
                         </p>
                       )}

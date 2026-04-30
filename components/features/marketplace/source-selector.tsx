@@ -28,7 +28,7 @@ export function SourceSelector({ allSources, selectedIds, onToggle }: SourceSele
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
-            className="rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col h-[calc(100vh-280px)] sticky top-6"
+            className="rounded-lg border border-border bg-card shadow-sm overflow-hidden flex flex-col h-[calc(100vh-280px)] sticky top-6"
         >
             <div className="p-5 border-b border-border bg-muted/20 space-y-4">
                 <div className="flex items-center justify-between">

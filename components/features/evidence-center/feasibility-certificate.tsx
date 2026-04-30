@@ -46,7 +46,7 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
     }
 
     return (
-        <div className="flex flex-col h-full bg-slate-50/50 dark:bg-slate-900/50 rounded-3xl overflow-hidden border border-border/50 shadow-2xl">
+        <div className="flex flex-col h-full bg-slate-50/50 dark:bg-slate-900/50 rounded-lg overflow-hidden border border-border/50 shadow-2xl">
             {/* Header: Controls */}
             <div className="flex-none px-8 py-4 border-b border-border bg-background flex items-center justify-between">
                 <div className="flex items-center gap-3 text-muted-foreground">
@@ -75,7 +75,7 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     ref={componentRef}
-                    className="max-w-4xl mx-auto bg-white dark:bg-slate-950 shadow-premium rounded-[40px] border border-border/50 p-16 space-y-12 relative overflow-hidden"
+                    className="max-w-4xl mx-auto bg-white dark:bg-slate-950 shadow-premium rounded-lg border border-border/50 p-16 space-y-12 relative overflow-hidden"
                 >
                     {/* Decorative Elements */}
                     <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32" />
@@ -116,7 +116,7 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
                                 animate={{ scale: 1, rotate: -5 }}
                                 transition={{ type: "spring", damping: 10, stiffness: 100, delay: 0.5 }}
                                 className={cn(
-                                    "p-8 rounded-[40px] border-4 flex flex-col items-center gap-4 w-64 h-64 justify-center shadow-lg",
+                                    "p-8 rounded-lg border-4 flex flex-col items-center gap-4 w-64 h-64 justify-center shadow-lg",
                                     getStatusColor(data.recommendation)
                                 )}
                              >
@@ -165,7 +165,7 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
                                 </h3>
                                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     {data.criticalGaps.map((gap, i) => (
-                                        <li key={i} className="flex items-center gap-3 text-[11px] font-bold text-slate-700 bg-red-500/5 border border-red-500/10 p-3 rounded-xl">
+                                        <li key={i} className="flex items-center gap-3 text-[11px] font-bold text-slate-700 bg-red-500/5 border border-red-500/10 p-3 rounded-lg">
                                              <div className="h-1.5 w-1.5 rounded-full bg-red-500" />
                                              {gap}
                                         </li>
@@ -193,7 +193,7 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
                             {onConfirm && (
                                 <Button 
                                     onClick={onConfirm}
-                                    className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl px-12 h-14 font-black uppercase tracking-widest shadow-xl shadow-emerald-500/20 gap-3 text-xs"
+                                    className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-12 h-14 font-black uppercase tracking-widest shadow-xl shadow-emerald-500/20 gap-3 text-xs"
                                 >
                                     Accept & Advance to {data.recommendation === 'Go' ? 'Analytic Design' : 'Next Stage'}
                                     <Sparkles className="h-4 w-4" />
@@ -210,7 +210,7 @@ export const FeasibilityCertificate = memo(function FeasibilityCertificate({
 function ScoreBox({ icon, label, score }: { icon: React.ReactNode, label: string, score: number }) {
     return (
         <div className="flex flex-col items-center gap-4 group">
-            <div className="h-10 w-10 rounded-xl bg-slate-50 border border-border flex items-center justify-center text-primary group-hover:bg-primary/5 transition-colors">
+            <div className="h-10 w-10 rounded-lg bg-slate-50 border border-border flex items-center justify-center text-primary group-hover:bg-primary/5 transition-colors">
                 {icon}
             </div>
             <div className="text-center space-y-1">

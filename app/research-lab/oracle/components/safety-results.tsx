@@ -17,7 +17,7 @@ interface SafetyResultsProps {
 export function SafetyResults({ showResults, activeData }: SafetyResultsProps) {
   if (!showResults) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[500px] border border-dashed border-zinc-800 rounded-[3rem] bg-zinc-900/40 relative overflow-hidden group">
+      <div className="flex flex-col items-center justify-center min-h-[500px] border border-dashed border-zinc-800 rounded-lg bg-zinc-900/40 relative overflow-hidden group">
         <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         <div className="relative">
           <div className="absolute inset-0 blur-3xl bg-cyan-500/10 animate-pulse rounded-full" />
@@ -63,7 +63,7 @@ export function SafetyResults({ showResults, activeData }: SafetyResultsProps) {
         <CardContent>
           <div className="space-y-4">
             {(activeData?.findings || []).map((row: any, i: number) => (
-              <div key={i} className="p-6 rounded-2xl bg-black/40 border border-zinc-900 flex items-start gap-6 hover:border-zinc-800 transition-all hover:-translate-x-1 group">
+              <div key={i} className="p-6 rounded-lg bg-black/40 border border-zinc-900 flex items-start gap-6 hover:border-zinc-800 transition-all hover:-translate-x-1 group">
                 <div className={cn(
                   "w-1.5 h-14 rounded-full shadow-lg transition-transform group-hover:scale-y-110",
                   row.status === "positive" ? "bg-emerald-500" : row.risk === "Critical" ? "bg-rose-500" : "bg-amber-500"
@@ -90,7 +90,7 @@ export function SafetyResults({ showResults, activeData }: SafetyResultsProps) {
           </div>
           {showResults && (
             <Link href="/research-lab/red-team" className="block w-full pt-8">
-              <Button className="w-full bg-rose-600/10 border border-rose-500/50 text-rose-400 hover:bg-rose-600/20 gap-3 font-black text-[10px] uppercase tracking-[0.2em] h-14 rounded-2xl shadow-xl shadow-rose-900/10 transition-all hover:scale-[1.01] active:scale-95">
+              <Button className="w-full bg-rose-600/10 border border-rose-500/50 text-rose-400 hover:bg-rose-600/20 gap-3 font-black text-[10px] uppercase tracking-[0.2em] h-14 rounded-lg shadow-xl shadow-rose-900/10 transition-all hover:scale-[1.01] active:scale-95">
                 <ShieldAlert className="w-4 h-4" />
                 Simulate Regulatory Red Team
                 <ChevronRight className="w-4 h-4 ml-auto" />

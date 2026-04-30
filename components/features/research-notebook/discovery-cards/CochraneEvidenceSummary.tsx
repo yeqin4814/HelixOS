@@ -21,7 +21,7 @@ export function CochraneEvidenceSummary({
   
   if (!summary) {
     return (
-      <div className="text-muted-foreground/60 p-4 bg-muted/20 border border-border/50 rounded-xl font-medium text-sm text-center">
+      <div className="text-muted-foreground/60 p-4 bg-muted/20 border border-border/50 rounded-lg font-medium text-sm text-center">
         No evidence summary available
       </div>
     )
@@ -65,7 +65,7 @@ export function CochraneEvidenceSummary({
   }
 
   return (
-    <div className="space-y-6 p-6 bg-primary/[0.02] border border-primary/10 rounded-2xl backdrop-blur-sm">
+    <div className="space-y-6 p-6 bg-primary/[0.02] border border-primary/10 rounded-lg backdrop-blur-sm">
       {/* GRADE Rating */}
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Evidence Quality (GRADE)</label>
@@ -92,11 +92,11 @@ export function CochraneEvidenceSummary({
 
       {/* Study Stats */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-card/50 p-4 rounded-xl border border-border/40 backdrop-blur-sm">
+        <div className="bg-card/50 p-4 rounded-lg border border-border/40 backdrop-blur-sm">
           <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1 font-fira">Studies</label>
           <div className="text-xl font-black text-foreground font-fira">{summary.numStudies}</div>
         </div>
-        <div className="bg-card/50 p-4 rounded-xl border border-border/40 backdrop-blur-sm">
+        <div className="bg-card/50 p-4 rounded-lg border border-border/40 backdrop-blur-sm">
           <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1 font-fira">Participants</label>
           <div className="text-xl font-black text-foreground font-fira">{summary.numParticipants || 'N/A'}</div>
         </div>
@@ -115,7 +115,7 @@ export function CochraneEvidenceSummary({
       {/* Conclusion */}
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-3 font-fira">Protocol Conclusion</label>
-        <p className="text-[13px] text-foreground italic bg-muted/20 p-4 rounded-xl border border-border/40 leading-relaxed font-medium">
+        <p className="text-[13px] text-foreground italic bg-muted/20 p-4 rounded-lg border border-border/40 leading-relaxed font-medium">
           {summary.conclusion}
         </p>
       </div>
@@ -140,7 +140,7 @@ export function CochraneEvidenceSummary({
         <button
           onClick={() => handleCopyToClipboard('markdown')}
           disabled={isExporting}
-          className="px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-muted text-muted-foreground rounded-xl hover:bg-muted/80 disabled:opacity-50 transition-all border border-border/40 font-fira flex items-center gap-2"
+          className="px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-muted text-muted-foreground rounded-lg hover:bg-muted/80 disabled:opacity-50 transition-all border border-border/40 font-fira flex items-center gap-2"
         >
           <Copy className="size-3" />
           {copiedFormat === 'markdown' ? 'Sync Cap' : 'Copy MD'}
@@ -149,7 +149,7 @@ export function CochraneEvidenceSummary({
         <button
           onClick={() => handleExport('markdown')}
           disabled={isExporting}
-          className="px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-primary text-white rounded-xl hover:bg-primary/90 disabled:opacity-50 transition-all shadow-lg shadow-primary/20 font-fira"
+          className="px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50 transition-all shadow-lg shadow-primary/20 font-fira"
         >
           {isExporting ? 'Syncing...' : 'Export Rep'}
         </button>

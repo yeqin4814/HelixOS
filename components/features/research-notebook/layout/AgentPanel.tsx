@@ -182,7 +182,7 @@ export default function AgentPanel({
               >
                 <div
                   data-testid={`message-${index}`}
-                  className={`max-w-xs rounded-2xl px-4 py-2 ${
+                  className={`max-w-xs rounded-lg px-4 py-2 ${
                     message.role === 'user'
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-card border border-border/30'
@@ -194,7 +194,7 @@ export default function AgentPanel({
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-card border border-border/30 rounded-2xl px-4 py-2">
+                <div className="bg-card border border-border/30 rounded-lg px-4 py-2">
                   <LoadingDots />
                 </div>
               </div>

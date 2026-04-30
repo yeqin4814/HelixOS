@@ -46,7 +46,7 @@ export function DiscoveryGapList() {
                 <Button
                     onClick={scanForGaps}
                     disabled={isScanning}
-                    className="gap-2 px-6 h-11 rounded-xl bg-primary shadow-lg shadow-primary/20 hover:scale-105 transition-all"
+                    className="gap-2 px-6 h-11 rounded-lg bg-primary shadow-lg shadow-primary/20 hover:scale-105 transition-all"
                 >
                     <Search className={isScanning ? "animate-spin h-4 w-4" : "h-4 w-4"} />
                     {isScanning ? "Scanning Warehouses…" : "Initiate Proactive Scan"}
@@ -54,7 +54,7 @@ export function DiscoveryGapList() {
             </div>
 
             {gaps.length === 0 && !isScanning ? (
-                <div className="flex-1 border border-dashed border-border rounded-3xl flex flex-col items-center justify-center p-12 text-center bg-muted/5">
+                <div className="flex-1 border border-dashed border-border rounded-lg flex flex-col items-center justify-center p-12 text-center bg-muted/5">
                     <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-6">
                         <Database className="h-8 w-8 text-muted-foreground/40" />
                     </div>
@@ -72,11 +72,11 @@ export function DiscoveryGapList() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/50 transition-all hover:shadow-xl hover:shadow-primary/5"
+                                className="group p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all hover:shadow-xl hover:shadow-primary/5"
                             >
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="h-10 w-10 flex items-center justify-center rounded-xl bg-muted text-foreground">
+                                        <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-muted text-foreground">
                                             <Database className="h-5 w-5" />
                                         </div>
                                         <div>

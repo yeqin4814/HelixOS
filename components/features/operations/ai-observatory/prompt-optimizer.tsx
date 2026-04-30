@@ -32,20 +32,20 @@ export function PromptOptimizer() {
             {/* Optimizer Header */}
             <div className="p-8 border-b border-border/40 bg-card/20 flex items-center justify-between shrink-0 backdrop-blur-xl">
                 <div className="flex items-center gap-8">
-                    <div className="flex items-center gap-3 px-5 py-2.5 bg-muted/30 border border-border/50 rounded-2xl shadow-premium">
+                    <div className="flex items-center gap-3 px-5 py-2.5 bg-muted/30 border border-border/50 rounded-lg shadow-premium">
                         <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.2em]">Active Project:</span>
                         <div className="flex items-center gap-3 group cursor-pointer">
                             <span className="text-sm font-black text-foreground tracking-tight uppercase group-hover:text-primary transition-colors">Marketplace Intent synthesis</span>
                             <ChevronDown className="h-4 w-4 text-muted-foreground/30 group-hover:text-primary transition-colors" />
                         </div>
                     </div>
-                    <div className="flex items-center gap-1.5 p-1.5 bg-muted/20 border border-border/30 rounded-2xl">
+                    <div className="flex items-center gap-1.5 p-1.5 bg-muted/20 border border-border/30 rounded-lg">
                         <Button
                             variant={view === "compare" ? "default" : "ghost"}
                             size="sm"
                             onClick={() => setView("compare")}
                             className={cn(
-                                "text-[10px] font-black uppercase tracking-widest rounded-xl transition-all h-10 px-6",
+                                "text-[10px] font-black uppercase tracking-widest rounded-lg transition-all h-10 px-6",
                                 view === "compare" 
                                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
                                     : "text-muted-foreground/50 hover:text-foreground hover:bg-muted/50"
@@ -58,7 +58,7 @@ export function PromptOptimizer() {
                             size="sm"
                             onClick={() => setView("history")}
                             className={cn(
-                                "text-[10px] font-black uppercase tracking-widest rounded-xl transition-all h-10 px-6",
+                                "text-[10px] font-black uppercase tracking-widest rounded-lg transition-all h-10 px-6",
                                 view === "history" 
                                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
                                     : "text-muted-foreground/50 hover:text-foreground hover:bg-muted/50"
@@ -70,11 +70,11 @@ export function PromptOptimizer() {
                 </div>
 
                 <div className="flex gap-4">
-                    <Button variant="outline" size="sm" className="bg-card/40 border-border/50 rounded-2xl text-[10px] font-black uppercase tracking-widest gap-2.5 h-12 px-6 shadow-premium hover:bg-muted/30">
+                    <Button variant="outline" size="sm" className="bg-card/40 border-border/50 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2.5 h-12 px-6 shadow-premium hover:bg-muted/30">
                         <Save className="h-4 w-4" />
                         Commit Variant
                     </Button>
-                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 transition-all gap-2.5 h-12 px-7">
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 transition-all gap-2.5 h-12 px-7">
                         <Play className="h-4 w-4 fill-current" />
                         Run All (14 cases)
                     </Button>
@@ -85,7 +85,7 @@ export function PromptOptimizer() {
             <div className="flex-1 overflow-hidden p-10">
                 <div className="grid grid-cols-2 gap-10 h-full">
                     {/* Variant A */}
-                    <div className="flex flex-col bg-card/30 border border-orange-500/20 rounded-[40px] shadow-premium overflow-hidden backdrop-blur-xl group hover:border-orange-500/40 transition-all">
+                    <div className="flex flex-col bg-card/30 border border-orange-500/20 rounded-lg shadow-premium overflow-hidden backdrop-blur-xl group hover:border-orange-500/40 transition-all">
                         <div className="px-8 py-5 bg-orange-500/5 border-b border-orange-500/20 flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <span className="text-[10px] font-black text-orange-500 uppercase tracking-[0.2em] shadow-[0_0_10px_rgba(249,115,22,0.2)]">Variant A</span>
@@ -114,7 +114,7 @@ User: I need oncology patient segmentation in EU headquarter nodes.`}
                     </div>
 
                     {/* Variant B */}
-                    <div className="flex flex-col bg-card/30 border border-primary/20 rounded-[40px] shadow-premium overflow-hidden backdrop-blur-xl group hover:border-primary/40 transition-all">
+                    <div className="flex flex-col bg-card/30 border border-primary/20 rounded-lg shadow-premium overflow-hidden backdrop-blur-xl group hover:border-primary/40 transition-all">
                         <div className="px-8 py-5 bg-primary/5 border-b border-primary/20 flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em] shadow-[0_0_10px_rgba(var(--primary),0.2)]">Variant B</span>

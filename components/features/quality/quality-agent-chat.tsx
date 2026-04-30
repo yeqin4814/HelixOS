@@ -203,7 +203,7 @@ export function QualityAgentChat() {
 
                             <div
                                 className={cn(
-                                    "max-w-[85%] rounded-2xl px-4 py-2 text-sm shadow-sm",
+                                    "max-w-[85%] rounded-lg px-4 py-2 text-sm shadow-sm",
                                     m.role === "user"
                                         ? "bg-primary text-primary-foreground ml-auto rounded-tr-none"
                                         : "bg-muted border border-border mr-auto rounded-tl-none text-foreground"
@@ -259,13 +259,13 @@ export function QualityAgentChat() {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ask about data quality issues…"
-                        className="pr-12 py-6 rounded-2xl bg-muted/10 border-border focus-visible:ring-primary h-12"
+                        className="pr-12 py-6 rounded-lg bg-muted/10 border-border focus-visible:ring-primary h-12"
                     />
                     <Button
                         type="submit"
                         size="icon"
                         disabled={!input.trim() || isLoading}
-                        className="absolute right-1.5 h-9 w-9 rounded-xl bg-primary text-primary-foreground hover:scale-105 active:scale-95 transition-all shadow-md group"
+                        className="absolute right-1.5 h-9 w-9 rounded-lg bg-primary text-primary-foreground hover:scale-105 active:scale-95 transition-all shadow-md group"
                     >
                         <Send className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Button>

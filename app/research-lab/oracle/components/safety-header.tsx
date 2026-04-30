@@ -20,11 +20,11 @@ export function SafetyHeader() {
         </p>
       </div>
       <div className="flex gap-3">
-        <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 h-12 rounded-xl px-6 font-bold text-xs uppercase tracking-widest">
+        <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 h-12 rounded-lg px-6 font-bold text-xs uppercase tracking-widest">
           <Settings className="w-4 h-4 mr-2" />
           Config
         </Button>
-        <Button className="bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-900/20 h-12 rounded-xl px-6 font-bold text-xs uppercase tracking-widest">
+        <Button className="bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-900/20 h-12 rounded-lg px-6 font-bold text-xs uppercase tracking-widest">
           <Database className="w-4 h-4 mr-2" />
           Update Training Set
         </Button>

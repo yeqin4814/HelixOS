@@ -84,7 +84,7 @@ export function ContextTriage() {
                         <p className="text-sm font-black text-slate-400 uppercase tracking-[0.2em]">Synchronizing Substrate...</p>
                     </div>
                 ) : nodes.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-40 gap-4 border-2 border-dashed border-slate-200 rounded-3xl">
+                    <div className="flex flex-col items-center justify-center py-40 gap-4 border-2 border-dashed border-slate-200 rounded-lg">
                         <Layers className="h-12 w-12 text-slate-200" />
                         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest text-center">
                             No context nodes engineered<br />
@@ -98,11 +98,11 @@ export function ContextTriage() {
                                 key={node.id}
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="bg-white border text-slate-900 border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group cursor-pointer"
+                                className="bg-white border text-slate-900 border-slate-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-all group cursor-pointer"
                             >
                                 <div className="flex justify-between items-start mb-4 text-slate-900">
                                     <div className={cn(
-                                        "p-2 rounded-xl text-white",
+                                        "p-2 rounded-lg text-white",
                                         node.type === 'Notebook' ? "bg-indigo-500" : node.type === 'Team' ? "bg-success" : "bg-warning"
                                     )}>
                                         {node.type === 'Notebook' ? <Layers className="h-5 w-5" /> : node.type === 'Team' ? <ShieldCheck className="h-5 w-5" /> : <Tag className="h-5 w-5" />}

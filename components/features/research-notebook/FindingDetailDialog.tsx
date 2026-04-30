@@ -38,7 +38,7 @@ export function FindingDetailDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-background border-border rounded-[3rem] p-0 shadow-premium">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-background border-border rounded-lg p-0 shadow-premium">
         <div className="flex flex-col">
           <DialogHeader className="sr-only">
             <DialogTitle>{finding.title}</DialogTitle>
@@ -78,11 +78,11 @@ export function FindingDetailDialog({
             <div className="flex items-center gap-3">
               <Button 
                 onClick={() => onCollect(finding)}
-                className="bg-primary hover:bg-primary/90 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] px-8 h-12 shadow-md transition-all active:scale-95"
+                className="bg-primary hover:bg-primary/90 text-white rounded-lg font-black uppercase tracking-widest text-[10px] px-8 h-12 shadow-md transition-all active:scale-95"
               >
                 <Plus className="w-4 h-4 mr-2" /> Add to Notebook
               </Button>
-              <Button variant="outline" className="rounded-2xl border-border text-muted-foreground hover:text-foreground font-black uppercase tracking-widest text-[10px] px-8 h-12 transition-all">
+              <Button variant="outline" className="rounded-lg border-border text-muted-foreground hover:text-foreground font-black uppercase tracking-widest text-[10px] px-8 h-12 transition-all">
                 <Share2 className="w-4 h-4 mr-2" /> Export Brief
               </Button>
             </div>
@@ -115,7 +115,7 @@ export function FindingDetailDialog({
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {finding.analytics?.weights && (
-                    <Card className="bg-card/50 border border-border/50 rounded-3xl p-6 shadow-sm">
+                    <Card className="bg-card/50 border border-border/50 rounded-lg p-6 shadow-sm">
                       <p className="text-[10px] font-black uppercase text-primary mb-3">Relevance Breakdown</p>
                       <div className="space-y-3">
                         {Object.entries(finding.analytics.weights).map(([key, value], weightIdx) => (
@@ -132,7 +132,7 @@ export function FindingDetailDialog({
                       </div>
                     </Card>
                   )}
-                  <Card className="bg-card/50 border border-border/50 rounded-3xl p-6 shadow-sm">
+                  <Card className="bg-card/50 border border-border/50 rounded-lg p-6 shadow-sm">
                     <p className="text-[10px] font-black uppercase text-muted-foreground/40 mb-3">Source Metrics</p>
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">

@@ -46,7 +46,7 @@ export function EvidenceHubLandingV3({
             {/* Contextual Toolbar */}
             <header className="h-20 border-b border-border/30 bg-background/40 backdrop-blur-md flex items-center justify-between px-12 shrink-0 z-40 transition-all">
                 <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-3 px-5 py-2.5 glass-quartz rounded-2xl border border-border/30 shadow-premium-subtle">
+                    <div className="flex items-center gap-3 px-5 py-2.5 glass-quartz rounded-lg border border-border/30 shadow-premium-subtle">
                         <div className="flex flex-col">
                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] leading-none mb-1">Focus Domain</span>
                             <div className="flex items-center gap-3">
@@ -71,11 +71,11 @@ export function EvidenceHubLandingV3({
 
                     <div className="h-8 w-px bg-border/60" />
                     
-                    <div className="group relative flex items-center gap-3 px-6 py-2.5 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 cursor-help transition-all hover:bg-emerald-500/10">
+                    <div className="group relative flex items-center gap-3 px-6 py-2.5 rounded-lg bg-emerald-500/5 border border-emerald-500/10 cursor-help transition-all hover:bg-emerald-500/10">
                         <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         <span className="text-[10px] font-black text-emerald-700 uppercase tracking-[0.2em]">Strategy Aligned</span>
                         
-                        <div className="absolute top-full left-0 mt-3 w-64 p-5 bg-card border border-border/30 rounded-[2rem] shadow-2xl opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-30 scale-95 group-hover:scale-100 origin-top-left">
+                        <div className="absolute top-full left-0 mt-3 w-64 p-5 bg-card border border-border/30 rounded-lg shadow-2xl opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-30 scale-95 group-hover:scale-100 origin-top-left">
                             <p className="text-[11px] text-muted-foreground leading-relaxed font-bold uppercase tracking-tight">
                                 <span className="font-black text-emerald-600">Status: Optimal.</span> Current studies address 85% of critical IEP gaps for Oncology.
                             </p>
@@ -89,12 +89,12 @@ export function EvidenceHubLandingV3({
                         <input 
                             type="text" 
                             placeholder="Search Portfolio..." 
-                            className="h-12 w-64 pl-12 pr-6 rounded-xl bg-background/50 border border-border/30 focus:outline-none focus:ring-2 focus:ring-primary/20 text-xs font-bold transition-all"
+                            className="h-12 w-64 pl-12 pr-6 rounded-lg bg-background/50 border border-border/30 focus:outline-none focus:ring-2 focus:ring-primary/20 text-xs font-bold transition-all"
                         />
                     </div>
                     <Button 
                         onClick={onInitiateStudy}
-                        className="bg-primary text-white rounded-xl px-8 h-12 flex items-center gap-3 text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
+                        className="bg-primary text-white rounded-lg px-8 h-12 flex items-center gap-3 text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
                     >
                         <Plus className="w-4 h-4" />
                         Initiate Study
@@ -109,7 +109,7 @@ export function EvidenceHubLandingV3({
                 <main className="flex-[8] overflow-y-auto p-12 no-scrollbar space-y-10">
                     <div className="flex items-center justify-between pb-6 border-b border-border">
                         <div className="flex items-center gap-4">
-                            <div className="h-10 w-10 rounded-xl bg-muted/30 flex items-center justify-center border border-border/20">
+                            <div className="h-10 w-10 rounded-lg bg-muted/30 flex items-center justify-center border border-border/20">
                                 <History className="w-5 h-5 text-muted-foreground" />
                             </div>
                             <div>
@@ -137,7 +137,7 @@ export function EvidenceHubLandingV3({
                 <aside className="flex-[4] border-l border-border/30 bg-background/20 backdrop-blur-sm p-12 overflow-y-auto space-y-12 no-scrollbar">
                     
                     {/* IEP Synthesis Card */}
-                    <div className="glass-quartz border border-border/30 rounded-[2.5rem] p-10 shadow-premium space-y-10 group">
+                    <div className="glass-quartz border border-border/30 rounded-lg p-10 shadow-premium space-y-10 group">
                         <div className="flex items-center justify-between">
                             <h3 className="text-xs font-black text-foreground uppercase tracking-[0.2em]">IEP Synthesis</h3>
                             <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
@@ -166,7 +166,7 @@ export function EvidenceHubLandingV3({
                         <Button 
                             variant="outline" 
                             size="lg" 
-                            className="w-full text-[10px] font-black uppercase tracking-widest px-12 h-14 rounded-2xl border-border/30 bg-background/20 hover:bg-muted/50 hover:border-primary/20 transition-all active:scale-95 shadow-sm"
+                            className="w-full text-[10px] font-black uppercase tracking-widest px-12 h-14 rounded-lg border-border/30 bg-background/20 hover:bg-muted/50 hover:border-primary/20 transition-all active:scale-95 shadow-sm"
                             onClick={onOpenIEPSynthesis}
                         >
                             View Full Synthesis

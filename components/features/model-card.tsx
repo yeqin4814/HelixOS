@@ -35,7 +35,7 @@ export function ModelCard({ model, showObservability = false, onVerifyCompliance
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
             onClick={() => onClick?.(model)}
-            className="group relative rounded-3xl glass-premium p-6 transition-all duration-500 hover:shadow-premium hover:-translate-y-1.5 overflow-hidden cursor-pointer border-white/40 dark:border-white/10 active:scale-[0.98]"
+            className="group relative rounded-lg glass-premium p-6 transition-all duration-500 hover:shadow-premium hover:-translate-y-1.5 overflow-hidden cursor-pointer border-white/40 dark:border-white/10 active:scale-[0.98]"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 

@@ -11,7 +11,7 @@ interface NarrativeFeedProps {
 export function NarrativeFeed({ executionLog }: NarrativeFeedProps) {
     return (
         <div className="h-48 flex flex-col sm:flex-row gap-6 shrink-0">
-            <div className="flex-[2] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-3xl p-5 flex flex-col overflow-hidden shadow-sm">
+            <div className="flex-[2] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg p-5 flex flex-col overflow-hidden shadow-sm">
                 <h3 className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2 mb-4 shrink-0">
                     <MessageSquare className="h-4 w-4" /> Swarm Narrative Feed
                 </h3>
@@ -28,7 +28,7 @@ export function NarrativeFeed({ executionLog }: NarrativeFeedProps) {
                 </div>
             </div>
 
-            <div className="flex-1 border border-emerald-100 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/30 rounded-3xl p-5 flex flex-col justify-between shadow-sm transition-transform hover:scale-[1.02]">
+            <div className="flex-1 border border-emerald-100 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg p-5 flex flex-col justify-between shadow-sm transition-transform hover:scale-[1.02]">
                 <div className="flex items-start justify-between">
                     <h3 className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest flex items-center gap-2">
                         <Eraser className="h-4 w-4" /> ROT Auto-Purge

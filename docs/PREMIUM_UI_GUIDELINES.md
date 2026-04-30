@@ -45,7 +45,7 @@ Premium layering is achieved via the `glass` utility and custom variants:
   @apply bg-card/40 backdrop-blur-xl border border-border/50 shadow-premium;
 }
 ```
-*   **Rounding**: Outermost containers = `rounded-3xl` (32px). Internal cards = `rounded-2xl` (16px).
+*   **Rounding**: Outermost containers = `rounded-3xl` (32px). Internal cards = `rounded-lg` (16px).
 
 ### Luminous Semantics (LUMEN Logic)
 In dark mode, status is indicated through **glow and light** rather than solid fill:

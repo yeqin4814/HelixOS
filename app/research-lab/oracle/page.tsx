@@ -43,10 +43,10 @@ export default function SafetyOraclePage() {
       </div>
 
       {/* Footer / Context */}
-      <div className="mt-12 p-10 rounded-[2.5rem] bg-gradient-to-r from-zinc-900 via-black to-zinc-900 border border-zinc-800 flex items-center justify-between gap-10 shadow-2xl relative overflow-hidden group">
+      <div className="mt-12 p-10 rounded-lg bg-gradient-to-r from-zinc-900 via-black to-zinc-900 border border-zinc-800 flex items-center justify-between gap-10 shadow-2xl relative overflow-hidden group">
         <div className="absolute inset-0 bg-cyan-500/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
         <div className="flex items-center gap-10 relative z-10">
-          <div className="p-5 bg-cyan-500/10 rounded-2xl border border-cyan-500/20 shadow-lg shadow-cyan-900/10">
+          <div className="p-5 bg-cyan-500/10 rounded-lg border border-cyan-500/20 shadow-lg shadow-cyan-900/10">
             <Activity className="w-8 h-8 text-cyan-400" />
           </div>
           <div className="space-y-1 text-left">

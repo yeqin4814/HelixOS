@@ -98,12 +98,12 @@ The benefit-risk ratio is determined to be highly favorable, supported by the **
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        className="relative w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-[40px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
       >
         {/* Header */}
         <div className="p-8 border-b border-zinc-900 flex items-center justify-between bg-zinc-900/10">
           <div className="flex items-center gap-4">
-            <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-500">
+            <div className="p-3 rounded-lg bg-purple-500/10 text-purple-500">
                 <Bot className="w-6 h-6 animate-pulse" />
             </div>
             <div>
@@ -147,7 +147,7 @@ The benefit-risk ratio is determined to be highly favorable, supported by the **
             </div>
 
             <div className="mt-auto space-y-4 pt-8 border-t border-zinc-900">
-                <div className="p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
+                <div className="p-4 rounded-lg bg-zinc-900/50 border border-zinc-800 space-y-3">
                     <div className="flex items-center justify-between text-[10px] uppercase font-bold tracking-tighter text-zinc-500">
                         <span>Confidence</span>
                         <span className="text-success">98.2%</span>
@@ -165,7 +165,7 @@ The benefit-risk ratio is determined to be highly favorable, supported by the **
                     animate={{ opacity: 1, y: 0 }}
                     className="prose prose-invert max-w-none"
                 >
-                    <div className="bg-white/5 p-8 rounded-3xl border border-white/10 font-serif leading-relaxed text-zinc-300">
+                    <div className="bg-white/5 p-8 rounded-lg border border-white/10 font-serif leading-relaxed text-zinc-300">
                         <pre className="whitespace-pre-wrap font-serif text-[15px]">
                             {content}
                         </pre>
@@ -193,23 +193,23 @@ The benefit-risk ratio is determined to be highly favorable, supported by the **
         {/* Footer */}
         <div className="p-8 border-t border-zinc-900 flex items-center justify-between bg-zinc-900/10">
           <div className="flex gap-3">
-             <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 text-zinc-400 text-xs gap-2 rounded-2xl h-11 px-6">
+             <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 text-zinc-400 text-xs gap-2 rounded-lg h-11 px-6">
                 <Share2 className="w-4 h-4" />
                 Invite Collaborator
              </Button>
-             <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 text-zinc-400 text-xs gap-2 rounded-2xl h-11 px-6">
+             <Button variant="outline" className="border-zinc-800 bg-zinc-900/50 text-zinc-400 text-xs gap-2 rounded-lg h-11 px-6">
                 <Download className="w-4 h-4" />
                 Export eCTD
              </Button>
           </div>
           <div className="flex gap-4">
-             <Button variant="ghost" className="text-zinc-500 text-xs font-bold uppercase tracking-widest hover:text-white h-11 px-8 rounded-2xl">
+             <Button variant="ghost" className="text-zinc-500 text-xs font-bold uppercase tracking-widest hover:text-white h-11 px-8 rounded-lg">
                 Refine by Agent
              </Button>
              <Button 
                 disabled={step !== "reviewing"}
                 className={cn(
-                    "bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-[0.2em] h-11 px-10 rounded-2xl shadow-xl shadow-purple-900/20 transition-all active:scale-95",
+                    "bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-[0.2em] h-11 px-10 rounded-lg shadow-xl shadow-purple-900/20 transition-all active:scale-95",
                     step !== "reviewing" && "opacity-50 grayscale"
                 )}
              >

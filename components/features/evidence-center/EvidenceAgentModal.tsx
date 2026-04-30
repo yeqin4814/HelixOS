@@ -58,14 +58,14 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[1000px] h-[80vh] bg-background/95 backdrop-blur-3xl border-border/40 shadow-2xl rounded-[2.5rem] p-0 overflow-hidden flex flex-col overscroll-behavior-contain [&>button:last-child]:hidden">
+      <DialogContent className="sm:max-w-[1000px] h-[80vh] bg-background/95 backdrop-blur-3xl border-border/40 shadow-2xl rounded-lg p-0 overflow-hidden flex flex-col overscroll-behavior-contain [&>button:last-child]:hidden">
         {/* Dynamic Gradient Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.08] via-transparent to-rose-500/[0.08] dark:from-indigo-500/5 dark:to-rose-500/5 pointer-events-none" />
         
         {/* Header */}
         <div className="p-8 border-b border-border/10 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+            <div className="w-12 h-12 rounded-lg bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
               <Bot className="w-6 h-6 text-indigo-500 dark:text-indigo-400" />
             </div>
             <div>
@@ -112,7 +112,7 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
                       msg.role === 'user' ? "items-end" : "items-start"
                     )}>
                       <div className={cn(
-                        "px-6 py-4 rounded-3xl text-sm leading-relaxed",
+                        "px-6 py-4 rounded-lg text-sm leading-relaxed",
                         msg.role === 'agent' 
                           ? "bg-card border border-border/60 text-card-foreground shadow-xl" 
                           : "bg-indigo-600 text-white font-medium shadow-lg shadow-indigo-600/20"
@@ -132,7 +132,7 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
                     <div className="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0">
                       <Bot className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
                     </div>
-                    <div className="bg-card border border-border/60 rounded-3xl px-6 py-4 flex items-center gap-2">
+                    <div className="bg-card border border-border/60 rounded-lg px-6 py-4 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '0ms' }} />
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '150ms' }} />
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -152,14 +152,14 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                   placeholder="Ask the Evidence Agent about findings, gaps, or reports…"
-                  className="h-14 pl-6 pr-32 rounded-2xl bg-card border-border/60 text-foreground placeholder:text-muted-foreground/40 focus:ring-indigo-500/20 focus:border-indigo-500/40 transition-[border-color,ring] font-medium"
+                  className="h-14 pl-6 pr-32 rounded-lg bg-card border-border/60 text-foreground placeholder:text-muted-foreground/40 focus:ring-indigo-500/20 focus:border-indigo-500/40 transition-[border-color,ring] font-medium"
                 />
                 <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
                    <Button 
                      onClick={() => handleSendMessage()}
                      disabled={isThinking || !input.trim()}
                      aria-label="Send message"
-                     className="h-10 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black uppercase tracking-widest gap-2 shadow-lg shadow-indigo-600/20 disabled:opacity-50 disabled:shadow-none transition-[opacity,background-color,transform]"
+                     className="h-10 px-6 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black uppercase tracking-widest gap-2 shadow-lg shadow-indigo-600/20 disabled:opacity-50 disabled:shadow-none transition-[opacity,background-color,transform]"
                    >
                      Process <Send className="w-3.5 h-3.5" aria-hidden="true" />
                    </Button>
@@ -185,9 +185,9 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
                   <button
                     key={i}
                     onClick={() => handleSendMessage(action.label)}
-                    className="w-full p-4 rounded-2xl bg-card border border-border hover:border-primary/20 hover:bg-muted/50 transition-all flex items-center gap-4 group text-left"
+                    className="w-full p-4 rounded-lg bg-card border border-border hover:border-primary/20 hover:bg-muted/50 transition-all flex items-center gap-4 group text-left"
                   >
-                    <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all group-hover:scale-110", action.bg, action.color)}>
+                    <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-all group-hover:scale-110", action.bg, action.color)}>
                       <action.icon className="w-5 h-5" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-foreground transition-colors">
@@ -199,7 +199,7 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
             </div>
 
             <div className="mt-auto space-y-6">
-              <div className="p-6 rounded-2xl bg-indigo-500/5 border border-indigo-500/10 space-y-3">
+              <div className="p-6 rounded-lg bg-indigo-500/5 border border-indigo-500/10 space-y-3">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-foreground/80">Vault Integrity</span>

@@ -90,7 +90,7 @@ function VariableSlot({
                 </label>
              </div>
              <div className={cn(
-                "p-4 rounded-2xl border flex items-center justify-between transition-all font-black text-xs uppercase tracking-tight",
+                "p-4 rounded-lg border flex items-center justify-between transition-all font-black text-xs uppercase tracking-tight",
                 variantStyles[variant],
                 "shadow-sm"
              )}>
@@ -116,7 +116,7 @@ function CausalDAG({
     confounders: string[] 
 }) {
     return (
-        <div className="relative h-64 w-full bg-slate-50 dark:bg-slate-950/40 rounded-[32px] border border-slate-200 dark:border-white/5 overflow-hidden flex items-center justify-center group transition-colors">
+        <div className="relative h-64 w-full bg-slate-50 dark:bg-slate-950/40 rounded-lg border border-slate-200 dark:border-white/5 overflow-hidden flex items-center justify-center group transition-colors">
             <div className="absolute inset-0 opacity-[0.05] dark:opacity-20 pointer-events-none" style={{ 
                 backgroundImage: `radial-gradient(circle at 10px 10px, currentColor 1px, transparent 0)`,
                 backgroundSize: '24px 24px' 
@@ -132,14 +132,14 @@ function CausalDAG({
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-black text-[10px] shadow-sm dark:shadow-[0_0_15px_rgba(99,102,241,0.2)]"
+                                className="w-10 h-10 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-black text-[10px] shadow-sm dark:shadow-[0_0_15px_rgba(99,102,241,0.2)]"
                                 title={c}
                             >
                                 Z{i+1}
                             </motion.div>
                         ))}
                         {confounders.length > 3 && (
-                            <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-900/50 border border-slate-200 dark:border-indigo-500/10 flex items-center justify-center text-indigo-400/40 font-black text-[10px]">
+                            <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900/50 border border-slate-200 dark:border-indigo-500/10 flex items-center justify-center text-indigo-400/40 font-black text-[10px]">
                                 +{confounders.length - 3}
                             </div>
                         )}
@@ -162,7 +162,7 @@ function CausalDAG({
                 <div className="flex flex-col items-center gap-3 relative">
                     <motion.div 
                         whileHover={{ scale: 1.1, rotate: 5 }}
-                        className="w-16 h-16 rounded-[24px] bg-white dark:bg-slate-900 border-2 border-primary flex items-center justify-center text-primary font-black text-lg shadow-lg dark:shadow-[0_0_35px_rgba(var(--primary),0.3)] z-10"
+                        className="w-16 h-16 rounded-lg bg-white dark:bg-slate-900 border-2 border-primary flex items-center justify-center text-primary font-black text-lg shadow-lg dark:shadow-[0_0_35px_rgba(var(--primary),0.3)] z-10"
                     >
                         A
                     </motion.div>
@@ -190,7 +190,7 @@ function CausalDAG({
                 <div className="flex flex-col items-center gap-3 relative">
                     <motion.div 
                         whileHover={{ scale: 1.1, rotate: -5 }}
-                        className="w-16 h-16 rounded-[24px] bg-white dark:bg-slate-900 border-2 border-success flex items-center justify-center text-success font-black text-lg shadow-lg dark:shadow-[0_0_35px_rgba(16,185,129,0.3)] z-10"
+                        className="w-16 h-16 rounded-lg bg-white dark:bg-slate-900 border-2 border-success flex items-center justify-center text-success font-black text-lg shadow-lg dark:shadow-[0_0_35px_rgba(16,185,129,0.3)] z-10"
                     >
                         Y
                     </motion.div>
@@ -250,7 +250,7 @@ export function AnalyticModelConfigurator({
                             whileHover={{ y: -4 }}
                             onClick={() => setSelectedMethod(model.method as any)}
                             className={cn(
-                                "text-left p-6 rounded-[32px] border transition-all duration-300 relative overflow-hidden group h-full flex flex-col justify-between",
+                                "text-left p-6 rounded-lg border transition-all duration-300 relative overflow-hidden group h-full flex flex-col justify-between",
                                 selectedMethod === model.method 
                                     ? "border-primary bg-primary/[0.03] shadow-[0_20px_40px_-15px_rgba(var(--primary),0.1)] ring-1 ring-primary/20" 
                                     : "border-slate-200 dark:border-border bg-card hover:border-primary/40"
@@ -346,7 +346,7 @@ export function AnalyticModelConfigurator({
                                             <Badge 
                                                 key={c} 
                                                 variant="secondary" 
-                                                className="rounded-2xl px-4 py-2 text-[10px] font-black flex items-center gap-3 group bg-slate-100 dark:bg-muted/50 hover:bg-slate-200 dark:hover:bg-muted transition-all border border-slate-200 dark:border-border/50 uppercase tracking-tight text-slate-900 dark:text-foreground"
+                                                className="rounded-lg px-4 py-2 text-[10px] font-black flex items-center gap-3 group bg-slate-100 dark:bg-muted/50 hover:bg-slate-200 dark:hover:bg-muted transition-all border border-slate-200 dark:border-border/50 uppercase tracking-tight text-slate-900 dark:text-foreground"
                                             >
                                                 {c}
                                                 <button onClick={() => setConfounders(prev => prev.filter(v => v !== c))} className="text-slate-400 dark:text-muted-foreground/40 hover:text-rose-500 transition-colors">
@@ -354,7 +354,7 @@ export function AnalyticModelConfigurator({
                                                 </button>
                                             </Badge>
                                         ))}
-                                        <Button variant="ghost" size="sm" className="rounded-2xl h-10 border-dashed border-slate-300 dark:border-border text-[10px] font-black text-primary hover:bg-primary/5 uppercase tracking-widest px-4">
+                                        <Button variant="ghost" size="sm" className="rounded-lg h-10 border-dashed border-slate-300 dark:border-border text-[10px] font-black text-primary hover:bg-primary/5 uppercase tracking-widest px-4">
                                             + Add Covariate
                                         </Button>
                                     </div>
@@ -371,7 +371,7 @@ export function AnalyticModelConfigurator({
                                             { label: "Positivity", status: "Check Warning", icon: ShieldAlert, color: "amber" },
                                             { label: "SUTVA", status: "Verified", icon: ShieldCheck, color: "emerald" }
                                         ].map((assump, i) => (
-                                            <div key={i} className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-muted/40 border border-slate-200 dark:border-border/50 transition-colors">
+                                            <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-muted/40 border border-slate-200 dark:border-border/50 transition-colors">
                                                 <div className="flex items-center gap-3">
                                                     <assump.icon className={cn("h-3.5 w-3.5", assump.color === 'emerald' ? 'text-emerald-500' : 'text-amber-500')} />
                                                     <span className="text-[10px] font-black uppercase tracking-tight text-slate-900 dark:text-foreground">{assump.label}</span>
@@ -394,8 +394,8 @@ export function AnalyticModelConfigurator({
                             Execution Preview
                         </h3>
                      </div>
-                     <div className="rounded-[32px] border border-slate-800 dark:border-border bg-slate-950 p-6 font-mono text-[11px] leading-relaxed relative group shadow-2xl overflow-hidden min-h-[300px]">
-                        <div className="absolute top-4 right-4 p-2 bg-white/5 rounded-xl border border-white/10 opacity-40 group-hover:opacity-100 transition-opacity">
+                     <div className="rounded-lg border border-slate-800 dark:border-border bg-slate-950 p-6 font-mono text-[11px] leading-relaxed relative group shadow-2xl overflow-hidden min-h-[300px]">
+                        <div className="absolute top-4 right-4 p-2 bg-white/5 rounded-lg border border-white/10 opacity-40 group-hover:opacity-100 transition-opacity">
                             <Binary className="h-4 w-4 text-emerald-400" />
                         </div>
                         <div className="text-emerald-400/80">
@@ -438,7 +438,7 @@ export function AnalyticModelConfigurator({
                                     status: "Ready"
                                 })}
                                 data-testid="execute-model-button"
-                                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black h-12 rounded-2xl gap-3 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all text-xs uppercase"
+                                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black h-12 rounded-lg gap-3 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all text-xs uppercase"
                              >
                                 Execute Model Simulation
                                 <ArrowRight className="h-4 w-4" />

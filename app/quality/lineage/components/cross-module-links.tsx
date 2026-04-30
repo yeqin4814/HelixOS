@@ -16,7 +16,7 @@ interface CrossModuleLinksProps {
 
 export function CrossModuleLinks({ links }: CrossModuleLinksProps) {
     return (
-        <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm p-4">
+        <div className="rounded-lg border border-border bg-card overflow-hidden shadow-sm p-4">
             <div className="flex items-center gap-2 mb-3">
                 <Shield className="h-4 w-4 text-primary" />
                 <h3 className="text-xs font-bold font-heading">Cross-Module Links</h3>

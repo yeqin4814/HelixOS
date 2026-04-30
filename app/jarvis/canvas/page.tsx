@@ -87,13 +87,13 @@ export default function JarvisCanvasPage() {
                         <div className="flex items-center gap-8">
                             <div className="flex flex-col">
                                 <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">Active Persona</span>
-                                <div className="flex bg-accent/10 p-1 rounded-2xl border border-border/40">
+                                <div className="flex bg-accent/10 p-1 rounded-lg border border-border/40">
                                     {(['CDO', 'GOV', 'QUAL'] as const).map((p) => (
                                         <button
                                             key={p}
                                             onClick={() => setPersona(p)}
                                             className={cn(
-                                                "px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-tight transition-all",
+                                                "px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-tight transition-all",
                                                 persona === p
                                                     ? "bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)]"
                                                     : "text-muted-foreground hover:text-foreground"
@@ -119,7 +119,7 @@ export default function JarvisCanvasPage() {
                         <button
                             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                             className={cn(
-                                "p-3 rounded-2xl border transition-all group flex items-center justify-center h-12 w-12",
+                                "p-3 rounded-lg border transition-all group flex items-center justify-center h-12 w-12",
                                 "bg-accent/10 border-accent/20 hover:bg-accent/20 text-foreground"
                             )}
                         >
@@ -129,7 +129,7 @@ export default function JarvisCanvasPage() {
                         <AgentSwarmOverlay />
                         <div className="h-10 w-px bg-border/40" />
                         <button className={cn(
-                            "p-3 rounded-2xl border transition-all group flex items-center gap-4",
+                            "p-3 rounded-lg border transition-all group flex items-center gap-4",
                             "bg-accent/10 border-border/40 hover:bg-accent/20"
                         )}>
                             <div className="flex flex-col items-end">

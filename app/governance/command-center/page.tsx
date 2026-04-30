@@ -57,7 +57,7 @@ export default function GovernanceCommandCenterPage() {
 
                     <div className="flex items-center gap-6">
                         {/* Search Hotspot */}
-                        <button className="h-12 w-12 rounded-2xl bg-accent/5 border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all">
+                        <button className="h-12 w-12 rounded-lg bg-accent/5 border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all">
                             <Search className="h-5 w-5" />
                         </button>
 
@@ -65,12 +65,12 @@ export default function GovernanceCommandCenterPage() {
 
                         <button
                             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                            className="h-12 w-12 rounded-2xl bg-accent/5 border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all"
+                            className="h-12 w-12 rounded-lg bg-accent/5 border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all"
                         >
                             {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                         </button>
 
-                        <button className="h-12 px-6 rounded-2xl bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95 transition-all flex items-center gap-3">
+                        <button className="h-12 px-6 rounded-lg bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95 transition-all flex items-center gap-3">
                             <Sparkles className="h-4 w-4" />
                             Agent Hand-off
                         </button>

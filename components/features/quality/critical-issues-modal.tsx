@@ -36,7 +36,7 @@ export function CriticalIssuesModal({ isOpen, onClose, issues }: CriticalIssuesM
             }}
         >
             <div
-                className="relative w-full max-w-2xl rounded-xl border border-border bg-background shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85vh] flex flex-col"
+                className="relative w-full max-w-2xl rounded-lg border border-border bg-background shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85vh] flex flex-col"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}

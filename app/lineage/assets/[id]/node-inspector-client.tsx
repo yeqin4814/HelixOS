@@ -56,13 +56,13 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                     Back to Lineage DAG
                 </Link>
                 <div className="flex gap-2">
-                    <Button variant="outline" className="rounded-xl font-bold text-xs h-9 px-4" onClick={() => router.push(`/marketplace/assets/${asset.id}`)}>View in Marketplace</Button>
-                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-xl font-bold text-xs h-9 px-4 shadow-lg shadow-indigo-200" onClick={() => feedback.setSuccess(`Audit Triggered: Initiating Semantic Agent for ${asset.name}`)}>Trigger Audit</Button>
+                    <Button variant="outline" className="rounded-lg font-bold text-xs h-9 px-4" onClick={() => router.push(`/marketplace/assets/${asset.id}`)}>View in Marketplace</Button>
+                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-lg font-bold text-xs h-9 px-4 shadow-lg shadow-indigo-200" onClick={() => feedback.setSuccess(`Audit Triggered: Initiating Semantic Agent for ${asset.name}`)}>Trigger Audit</Button>
                     <InlineStatus feedback={feedback.feedback} />
                 </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm relative overflow-hidden">
+            <div className="bg-white border border-slate-200 rounded-lg p-8 shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-8 opacity-5">
                     <Network className="h-32 w-32" />
                 </div>
@@ -86,7 +86,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                         </p>
                     </div>
 
-                    <div className="bg-slate-50 border border-slate-100 rounded-2xl p-6 flex flex-col items-center justify-center min-w-[200px]">
+                    <div className="bg-slate-50 border border-slate-100 rounded-lg p-6 flex flex-col items-center justify-center min-w-[200px]">
                         <div className={cn(
                             "text-4xl font-black mb-1",
                             asset.trustScore < 50 ? "text-rose-600" : "text-emerald-600"
@@ -110,26 +110,26 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                             onClose={() => setInvestigateId(null)}
                         />
                     ) : (
-                        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                             <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 flex items-center gap-2">
                                 <Activity className="h-4 w-4 text-indigo-500" />
                                 Operational Health
                             </h3>
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="p-4 rounded-lg bg-slate-50 border border-slate-100">
                                     <span className="text-[10px] font-bold text-slate-400 uppercase block mb-1">Freshness</span>
                                     <span className="text-sm font-black text-slate-900">2 min delay</span>
                                 </div>
-                                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="p-4 rounded-lg bg-slate-50 border border-slate-100">
                                     <span className="text-[10px] font-bold text-slate-400 uppercase block mb-1">Volume</span>
                                     <span className="text-sm font-black text-slate-900">+12.4% vs avg</span>
                                 </div>
-                                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="p-4 rounded-lg bg-slate-50 border border-slate-100">
                                     <span className="text-[10px] font-bold text-slate-400 uppercase block mb-1">Latency</span>
                                     <span className="text-sm font-black text-slate-900">45ms avg</span>
                                 </div>
-                                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="p-4 rounded-lg bg-slate-50 border border-slate-100">
                                     <span className="text-[10px] font-bold text-slate-400 uppercase block mb-1">Accuracy</span>
                                     <span className="text-sm font-black text-emerald-600">99.8%</span>
                                 </div>
@@ -137,7 +137,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
 
                             <div className="mt-8">
                                 <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-4">Flow Trends (Last 24h)</h4>
-                                <div className="h-32 bg-slate-50 rounded-xl border border-slate-100 flex items-end justify-between p-4 gap-1">
+                                <div className="h-32 bg-slate-50 rounded-lg border border-slate-100 flex items-end justify-between p-4 gap-1">
                                     {[...Array(24)].map((_, i) => (
                                         <div
                                             key={i}
@@ -155,7 +155,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                         </div>
                     )}
 
-                    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                         <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 flex items-center gap-2">
                             <AlertTriangle className="h-4 w-4 text-destructive" />
                             Recent Incidents
@@ -165,7 +165,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                                 <div
                                     key={inc.id}
                                     className={cn(
-                                        "p-4 rounded-xl border transition-all flex items-center justify-between group",
+                                        "p-4 rounded-lg border transition-all flex items-center justify-between group",
                                         investigateId === inc.id
                                             ? "border-indigo-500 bg-indigo-50/30 ring-2 ring-indigo-500/20"
                                             : "border-slate-100 bg-slate-50/50 hover:border-indigo-200"
@@ -202,7 +202,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                 </div>
 
                 <div className="space-y-6">
-                    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                         <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 flex items-center gap-2">
                             <Info className="h-4 w-4 text-slate-400" />
                             Node Metadata
@@ -223,7 +223,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                             <Separator />
                             <div>
                                 <span className="text-[11px] font-bold text-slate-400 uppercase block mb-3">Ownership</span>
-                                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
                                     <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-xs font-black">SC</div>
                                     <div className="flex flex-col">
                                         <span className="text-xs font-bold text-slate-900">{asset.owner}</span>
@@ -234,7 +234,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                         </div>
                     </div>
 
-                    <div className="bg-indigo-900 rounded-2xl p-6 shadow-xl shadow-indigo-900/20 text-white relative overflow-hidden">
+                    <div className="bg-indigo-900 rounded-lg p-6 shadow-xl shadow-indigo-900/20 text-white relative overflow-hidden">
                         <div className="absolute -bottom-4 -right-4 opacity-10">
                             <Bot className="h-24 w-24" />
                         </div>
@@ -244,7 +244,7 @@ export function NodeInspectorClient({ id }: NodeInspectorClientProps) {
                                 I have detected a recurring schema drift pattern from the upstream EMR feed.
                                 Recommended action: **Update transformation parser v2.1**.
                             </p>
-                            <Button className="w-full bg-white text-indigo-900 hover:bg-slate-100 font-bold rounded-xl text-xs h-10" onClick={() => feedback.setLoading("Ancestry Scan Initiated: Crawling depth level 3 upstream dependencies...")}>
+                            <Button className="w-full bg-white text-indigo-900 hover:bg-slate-100 font-bold rounded-lg text-xs h-10" onClick={() => feedback.setLoading("Ancestry Scan Initiated: Crawling depth level 3 upstream dependencies...")}>
                                 Run Full Ancestry Check
                             </Button>
                         </div>

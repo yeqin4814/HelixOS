@@ -43,12 +43,12 @@ export const ExceptionTriageSidebar = ({
     const selectedException = exceptions.find(e => e.sourceColumn === selectedSource) || exceptions[0];
 
     return (
-        <div className="h-full flex flex-col bg-slate-50/50 dark:bg-slate-950/50 border border-slate-200/50 dark:border-slate-800/50 rounded-xl overflow-hidden backdrop-blur-xl">
+        <div className="h-full flex flex-col bg-slate-50/50 dark:bg-slate-950/50 border border-slate-200/50 dark:border-slate-800/50 rounded-lg overflow-hidden backdrop-blur-xl">
             {/* Header */}
             <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50 bg-white/50 dark:bg-slate-900/50">
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-none">
+                        <div className="h-10 w-10 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-none">
                             <ShieldAlert className="h-5 w-5 text-white" />
                         </div>
                         <div>
@@ -67,7 +67,7 @@ export const ExceptionTriageSidebar = ({
                             key={ex.sourceColumn}
                             onClick={() => onSelectSource(ex.sourceColumn)}
                             className={cn(
-                                "w-full text-left p-3 rounded-xl transition-all duration-300 border flex items-center justify-between group",
+                                "w-full text-left p-3 rounded-lg transition-all duration-300 border flex items-center justify-between group",
                                 selectedSource === ex.sourceColumn 
                                     ? "bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-800 shadow-md ring-1 ring-indigo-500/10" 
                                     : "bg-transparent border-transparent hover:bg-white/50 dark:hover:bg-slate-900/50 hover:border-slate-200 dark:hover:border-slate-800"
@@ -112,7 +112,7 @@ export const ExceptionTriageSidebar = ({
                             className="flex-1 p-6 flex flex-col gap-6"
                         >
                             <div className="space-y-4">
-                                <div className="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <div className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                                     <div className="flex items-center gap-2 mb-3">
                                         <Badge variant="outline" className="text-[9px] uppercase tracking-tighter rounded-full border-indigo-200 text-indigo-600 bg-indigo-50 dark:bg-indigo-900/20">Source Data</Badge>
                                     </div>
@@ -125,7 +125,7 @@ export const ExceptionTriageSidebar = ({
 
                                 {/* Exception Details */}
                                 <div className={cn(
-                                    "p-4 rounded-3xl border shadow-sm",
+                                    "p-4 rounded-lg border shadow-sm",
                                     selectedException.status === 'violation' ? "bg-rose-50/50 dark:bg-rose-950/10 border-rose-100 dark:border-rose-900/30" :
                                     selectedException.status === 'conflict' ? "bg-amber-50/50 dark:bg-amber-950/10 border-amber-100 dark:border-amber-900/30" :
                                     "bg-indigo-50/50 dark:bg-indigo-950/10 border-indigo-100 dark:border-indigo-900/30"
@@ -156,13 +156,13 @@ export const ExceptionTriageSidebar = ({
                                     <Button
                                         onClick={() => onIgnore(selectedException.sourceColumn)}
                                         variant="outline"
-                                        className="h-12 rounded-2xl border-slate-200/50 dark:border-slate-800/50 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                                        className="h-12 rounded-lg border-slate-200/50 dark:border-slate-800/50 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 dark:hover:text-white"
                                     >
                                         Skip Analysis
                                     </Button>
                                     <Button
                                         onClick={() => onResolve(selectedException.sourceColumn, { status: 'verified' })}
-                                        className="h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 dark:shadow-none text-[10px] font-black uppercase tracking-widest gap-2"
+                                        className="h-12 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 dark:shadow-none text-[10px] font-black uppercase tracking-widest gap-2"
                                     >
                                         <CheckCircle2 className="h-4 w-4" />
                                         Accept Link
@@ -171,7 +171,7 @@ export const ExceptionTriageSidebar = ({
                                 
                                 <Button
                                     variant="ghost"
-                                    className="w-full h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 gap-2 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
+                                    className="w-full h-12 rounded-lg text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 gap-2 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
                                 >
                                     <Search className="h-4 w-4" />
                                     Explore Alternatives

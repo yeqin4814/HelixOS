@@ -58,7 +58,7 @@ export default function SimulatorPage() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-white/10 text-left">
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-500 shadow-sm">
+                        <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-500 shadow-sm">
                             <Binary className="w-8 h-8" />
                         </div>
                         <div className="space-y-1">
@@ -71,7 +71,7 @@ export default function SimulatorPage() {
                     <FeasibilityAnalyst simulationName={sims[0]?.name || "Active Simulation"} />
                     <button 
                         onClick={handleNewSimulation}
-                        className="flex items-center gap-2 px-8 py-3 rounded-3xl bg-indigo-500 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-500/20 hover:scale-[1.03] transition-all hover:bg-indigo-600 ring-4 ring-indigo-500/10 active:scale-95"
+                        className="flex items-center gap-2 px-8 py-3 rounded-lg bg-indigo-500 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-500/20 hover:scale-[1.03] transition-all hover:bg-indigo-600 ring-4 ring-indigo-500/10 active:scale-95"
                     >
                         <Plus className="w-4 h-4" />
                         NEW SIMULATION
@@ -96,11 +96,11 @@ export default function SimulatorPage() {
                                     animate={{ opacity: 1, x: 0, scale: 1 }}
                                     exit={{ opacity: 0, scale: 0.95 }}
                                     transition={{ duration: 0.3 }}
-                                    className="group flex items-center justify-between p-8 rounded-[40px] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm transition-all hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/30 hover:-translate-y-1"
+                                    className="group flex items-center justify-between p-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm transition-all hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/30 hover:-translate-y-1"
                                 >
                                     <div className="flex items-center gap-6">
                                         <div className={cn(
-                                            "p-5 rounded-3xl transition-all",
+                                            "p-5 rounded-lg transition-all",
                                             sim.status === "Running" ? "bg-indigo-500 text-white animate-pulse" : "bg-emerald-500/10 text-success shadow-sm shadow-emerald-500/20"
                                         )}>
                                             <TestTube2 className="w-8 h-8" />
@@ -129,7 +129,7 @@ export default function SimulatorPage() {
                                                 />
                                             </div>
                                         </div>
-                                        <button className="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-indigo-500 hover:border-indigo-500/30 transition-all hover:scale-110 active:scale-95">
+                                        <button className="p-4 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-indigo-500 hover:border-indigo-500/30 transition-all hover:scale-110 active:scale-95">
                                             <Settings className="w-5 h-5" />
                                         </button>
                                     </div>
@@ -149,11 +149,11 @@ export default function SimulatorPage() {
                             </div>
                             <div className="space-y-6">
                                 <div className="grid grid-cols-2 gap-4">
-                                    <div className="p-6 rounded-[32px] bg-white/5 border border-white/10 space-y-2 backdrop-blur-md">
+                                    <div className="p-6 rounded-lg bg-white/5 border border-white/10 space-y-2 backdrop-blur-md">
                                         <span className="text-[9px] font-black text-white/40 uppercase tracking-widest">Active Jobs</span>
                                         <div className="text-2xl font-black italic">{sims.filter(s => s.status === "Running").length}</div>
                                     </div>
-                                    <div className="p-6 rounded-[32px] bg-white/5 border border-white/10 space-y-2 backdrop-blur-md">
+                                    <div className="p-6 rounded-lg bg-white/5 border border-white/10 space-y-2 backdrop-blur-md">
                                         <span className="text-[9px] font-black text-white/40 uppercase tracking-widest">Available VRAM</span>
                                         <div className="text-2xl font-black italic">192 GB</div>
                                     </div>
@@ -162,7 +162,7 @@ export default function SimulatorPage() {
                                     onClick={handleScale}
                                     disabled={isScaling}
                                     className={cn(
-                                        "w-full py-5 rounded-[32px] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-black/40 transition-all flex items-center justify-center gap-3",
+                                        "w-full py-5 rounded-lg font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-black/40 transition-all flex items-center justify-center gap-3",
                                         isScaling ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-white text-indigo-700 hover:scale-[1.05] active:scale-95"
                                     )}
                                 >
@@ -187,8 +187,8 @@ export default function SimulatorPage() {
                                 { name: "Clinical.Nexus-7", tasks: "Synthesizing AE clusters", health: "Healthy" },
                                 { name: "Regulatory-V1", tasks: "Cross-referencing FDA 2.5", health: "Healthy" },
                             ].map((agent) => (
-                                <div key={agent.name} className="flex items-start gap-4 p-5 rounded-[32px] bg-slate-50 dark:bg-black/20 border border-slate-100 dark:border-white/5 group">
-                                    <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-success shadow-sm shadow-emerald-500/20">
+                                <div key={agent.name} className="flex items-start gap-4 p-5 rounded-lg bg-slate-50 dark:bg-black/20 border border-slate-100 dark:border-white/5 group">
+                                    <div className="p-2.5 rounded-lg bg-emerald-500/10 text-success shadow-sm shadow-emerald-500/20">
                                         <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                                     </div>
                                     <div className="space-y-1 text-left">
@@ -203,7 +203,7 @@ export default function SimulatorPage() {
                                 <button 
                                     onClick={handlePublishToInsightBook}
                                     disabled={isPublishing}
-                                    className="w-full py-5 rounded-[32px] bg-emerald-600 text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 hover:scale-[1.05] active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+                                    className="w-full py-5 rounded-lg bg-emerald-600 text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 hover:scale-[1.05] active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
                                 >
                                     {isPublishing ? (
                                         <Loader2 className="w-4 h-4 animate-spin" />

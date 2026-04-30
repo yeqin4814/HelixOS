@@ -30,6 +30,6 @@ export const Mermaid = ({ chart }) => {
             });
         }
     }, [chart]);
-    return (_jsx("div", { ref: ref, className: "flex justify-center my-6 p-4 bg-muted/20 rounded-2xl border border-border/40 overflow-x-auto no-scrollbar", dangerouslySetInnerHTML: { __html: svg } }));
+    return (_jsx("div", { ref: ref, className: "flex justify-center my-6 p-4 bg-muted/20 rounded-xl border border-border/40 overflow-x-auto no-scrollbar", dangerouslySetInnerHTML: { __html: svg } }));
 };
 //# sourceMappingURL=mermaid.js.map

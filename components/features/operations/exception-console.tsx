@@ -51,7 +51,7 @@ export function ExceptionConsole() {
 
 function ExceptionRow({ rule, asset, type, approver, status }: { rule: string, asset: string, type: string, approver: string, status: string }) {
     return (
-        <div className="grid grid-cols-12 gap-4 px-4 py-3 items-center rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all duration-200">
+        <div className="grid grid-cols-12 gap-4 px-4 py-3 items-center rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all duration-200">
             <div className="col-span-3 font-semibold text-slate-900 truncate pr-2">{rule}</div>
             <div className="col-span-3 text-sm font-medium text-slate-700 truncate">{asset}</div>
             <div className="col-span-2">

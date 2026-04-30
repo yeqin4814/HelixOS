@@ -32,7 +32,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-6">
-                    <Link href="/lineage" className="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                    <Link href="/lineage" className="p-3 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
                         <ArrowLeft className="h-5 w-5 text-slate-600" />
                     </Link>
                     <div>
@@ -44,11 +44,11 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                     </div>
                 </div>
                 <div className="flex gap-3">
-                    <Button variant="outline" className="rounded-xl font-bold h-11 px-6 gap-2 border-slate-200">
+                    <Button variant="outline" className="rounded-lg font-bold h-11 px-6 gap-2 border-slate-200">
                         <Share2 className="h-4 w-4" />
                         Share Report
                     </Button>
-                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-xl font-bold h-11 px-6 shadow-lg shadow-indigo-200">
+                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-lg font-bold h-11 px-6 shadow-lg shadow-indigo-200">
                         <Download className="h-4 w-4 mr-2" />
                         Download PDF
                     </Button>
@@ -57,7 +57,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
 
             {/* Summary Grid */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Target Asset</div>
                     <div className="text-sm font-bold text-slate-900 truncate">{reportData.targetAsset}</div>
                     <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-indigo-600 uppercase">
@@ -65,18 +65,18 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                         Schema v3.1.0
                     </div>
                 </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Blast Radius</div>
                     <div className="text-2xl font-black text-slate-900">{reportData.blastRadius}</div>
                     <div className="mt-1 text-[10px] font-bold text-slate-400 uppercase">Downstream Nodes</div>
                 </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Critical Failures</div>
                     <div className="text-2xl font-black text-rose-600">{reportData.criticalImpacts}</div>
                     <div className="mt-1 text-[10px] font-bold text-destructive uppercase tracking-tighter">Immediate Intervention Req.</div>
                 </div>
                 <div className={cn(
-                    "rounded-2xl p-6 shadow-xl flex flex-col justify-between",
+                    "rounded-lg p-6 shadow-xl flex flex-col justify-between",
                     reportData.riskLevel === "High" ? "bg-rose-600 text-white" : "bg-emerald-600 text-white"
                 )}>
                     <div>
@@ -88,7 +88,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
             </div>
 
             {/* Change Detail Card */}
-            <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-8 flex items-start justify-between">
+            <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-6 mb-8 flex items-start justify-between">
                 <div>
                     <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-3">Proposed Modification Specification</h3>
                     <p className="text-sm font-bold text-indigo-950 max-w-2xl leading-relaxed">
@@ -101,7 +101,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
             {/* Detailed Findings */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                    <div className="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
                         <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
                             <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Downstream Breaches</h3>
                             <Button variant="ghost" size="sm" className="h-8 rounded-lg font-bold text-[10px] gap-1.5 uppercase">
@@ -113,7 +113,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                                 <div key={item.id} className="p-6 flex items-start justify-between group hover:bg-slate-50/50 transition-colors">
                                     <div className="flex items-start gap-4">
                                         <div className={cn(
-                                            "h-10 w-10 rounded-xl flex items-center justify-center shrink-0",
+                                            "h-10 w-10 rounded-lg flex items-center justify-center shrink-0",
                                             item.risk === "Critical" ? "bg-rose-100 text-rose-600" :
                                                 item.risk === "High" ? "bg-amber-100 text-amber-600" : "bg-slate-100 text-slate-600"
                                         )}>
@@ -146,7 +146,7 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                 </div>
 
                 <div className="space-y-6">
-                    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
                         <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6">Execution Path</h3>
                         <div className="space-y-4">
                             <div className="flex flex-col gap-4 relative">
@@ -169,12 +169,12 @@ export default function LineageImpactReportPage({ params }: { params: Promise<{ 
                                 </div>
                             </div>
                         </div>
-                        <Button variant="outline" className="w-full mt-8 rounded-xl font-bold text-xs h-10 border-slate-200">
+                        <Button variant="outline" className="w-full mt-8 rounded-lg font-bold text-xs h-10 border-slate-200">
                             Visualize Full Propagation
                         </Button>
                     </div>
 
-                    <div className="bg-slate-900 rounded-2xl p-6 shadow-xl text-white">
+                    <div className="bg-slate-900 rounded-lg p-6 shadow-xl text-white">
                         <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Mitigation Advice</h3>
                         <div className="space-y-4">
                             <div className="flex gap-3">

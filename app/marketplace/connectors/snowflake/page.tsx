@@ -242,7 +242,7 @@ export default function SnowflakeConnectorPage() {
                     Back to Marketplace
                 </Link>
                 <div className="flex items-center gap-4">
-                    <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-200">
+                    <div className="h-14 w-14 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-200">
                         <Snowflake className="h-7 w-7 text-white" />
                     </div>
                     <div>
@@ -265,7 +265,7 @@ export default function SnowflakeConnectorPage() {
                                     onClick={() => { if (i <= step) setStep(i as WizardStep) }}
                                     disabled={i > step}
                                     className={cn(
-                                        "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all",
+                                        "flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold transition-all",
                                         isActive
                                             ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
                                             : isDone
@@ -295,7 +295,7 @@ export default function SnowflakeConnectorPage() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
-                            className="rounded-2xl bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
+                            className="rounded-lg bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
                         >
                             <h2 className="text-lg font-bold text-slate-900 mb-1">Connection Credentials</h2>
                             <p className="text-sm text-slate-500 mb-6">Enter your Snowflake account details to establish a connection.</p>
@@ -315,7 +315,7 @@ export default function SnowflakeConnectorPage() {
                                 <FieldInput icon={Database} label="Default Database" placeholder="ANALYTICS_DB" value={creds.database} onChange={(v) => setCreds(p => ({ ...p, database: v }))} />
                             </div>
 
-                            <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200/50 flex items-start gap-2">
+                            <div className="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200/50 flex items-start gap-2">
                                 <Shield className="h-4 w-4 text-amber-600 mt-0.5 flex-shrink-0" />
                                 <p className="text-[11px] text-amber-700 leading-relaxed">Credentials are used for this session only and are never stored. For production, configure service account key-pair authentication.</p>
                             </div>
@@ -329,7 +329,7 @@ export default function SnowflakeConnectorPage() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
-                            className="rounded-2xl bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
+                            className="rounded-lg bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
                         >
                             <h2 className="text-lg font-bold text-slate-900 mb-1">Connection Test</h2>
                             <p className="text-sm text-slate-500 mb-6">Validating your Snowflake connection…</p>
@@ -355,7 +355,7 @@ export default function SnowflakeConnectorPage() {
                                             {testResult.message}
                                         </p>
                                         {testResult.success && testResult.version && (
-                                            <div className="w-full rounded-xl bg-slate-50 border border-slate-200 p-4 grid grid-cols-2 gap-3">
+                                            <div className="w-full rounded-lg bg-slate-50 border border-slate-200 p-4 grid grid-cols-2 gap-3">
                                                 <MetaItem label="Version" value={testResult.version} />
                                                 <MetaItem label="Region" value={testResult.region || '—'} />
                                                 <MetaItem label="Warehouse" value={testResult.warehouse || '—'} />
@@ -380,7 +380,7 @@ export default function SnowflakeConnectorPage() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
-                            className="rounded-2xl bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
+                            className="rounded-lg bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
                         >
                             <div className="flex items-center justify-between mb-6">
                                 <div>
@@ -398,7 +398,7 @@ export default function SnowflakeConnectorPage() {
                                     <span className="ml-2 text-sm text-slate-500">Loading databases…</span>
                                 </div>
                             ) : (
-                                <div role="tree" aria-label="Snowflake Schema Browser" className="border border-slate-200 rounded-xl overflow-hidden max-h-[500px] overflow-y-auto bg-white">
+                                <div role="tree" aria-label="Snowflake Schema Browser" className="border border-slate-200 rounded-lg overflow-hidden max-h-[500px] overflow-y-auto bg-white">
                                     {schemaTree.map((db, di) => (
                                         <TreeNode key={db.name} node={db} path={[di]} depth={0} onToggle={toggleNode} onSelect={(table, path) => {
                                             const dbName = schemaTree[path[0]].name
@@ -424,7 +424,7 @@ export default function SnowflakeConnectorPage() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
-                            className="rounded-2xl bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
+                            className="rounded-lg bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8"
                         >
                             <h2 className="text-lg font-bold text-slate-900 mb-1">Query Runner</h2>
                             <p className="text-sm text-slate-500 mb-6">Execute read-only SQL queries against your Snowflake instance.</p>
@@ -435,7 +435,7 @@ export default function SnowflakeConnectorPage() {
                                         value={sql}
                                         onChange={(e) => setSql(e.target.value)}
                                         placeholder="SELECT * FROM ..."
-                                        className="w-full h-32 p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm font-mono text-slate-800 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                                        className="w-full h-32 p-4 rounded-lg border border-slate-200 bg-slate-50 text-sm font-mono text-slate-800 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                                     />
                                     <Button
                                         size="sm"
@@ -449,7 +449,7 @@ export default function SnowflakeConnectorPage() {
                                 </div>
 
                                 {queryError && (
-                                    <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
                                         {queryError}
                                     </div>
                                 )}
@@ -462,7 +462,7 @@ export default function SnowflakeConnectorPage() {
                                                 {queryResult.truncated && ' · TRUNCATED'}
                                             </span>
                                         </div>
-                                        <div className="border border-slate-200 rounded-xl overflow-hidden overflow-x-auto">
+                                        <div className="border border-slate-200 rounded-lg overflow-hidden overflow-x-auto">
                                             <table className="w-full text-xs">
                                                 <thead>
                                                     <tr className="bg-slate-50 border-b border-slate-200">
@@ -544,7 +544,7 @@ function FieldInput({
                     placeholder={placeholder}
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    className="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                    className="w-full h-11 pl-10 pr-10 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 />
                 {suffix && <div className="absolute right-3 top-1/2 -translate-y-1/2">{suffix}</div>}
             </div>

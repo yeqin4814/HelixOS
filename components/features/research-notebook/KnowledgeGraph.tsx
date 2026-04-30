@@ -264,11 +264,11 @@ export function KnowledgeGraph({ data, edges: externalEdges = [], title = "Knowl
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
-                className="absolute top-4 right-4 w-72 bg-slate-900/90 border border-border/60 rounded-3xl p-6 backdrop-blur-xl shadow-2xl z-20"
+                className="absolute top-4 right-4 w-72 bg-slate-900/90 border border-border/60 rounded-lg p-6 backdrop-blur-xl shadow-2xl z-20"
               >
                   <div className="flex justify-between items-start mb-4">
                       <div className={cn(
-                          "w-10 h-10 rounded-xl flex items-center justify-center border",
+                          "w-10 h-10 rounded-lg flex items-center justify-center border",
                           selectedNode.type === 'finding' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-indigo-500/10 border-indigo-500/20 text-indigo-500"
                       )}>
                           {selectedNode.type === 'finding' ? <Microscope className="w-5 h-5" /> : <Database className="w-5 h-5" />}
@@ -289,7 +289,7 @@ export function KnowledgeGraph({ data, edges: externalEdges = [], title = "Knowl
                       </span>
                   </div>
                   {selectedNode.details && (
-                      <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-6 bg-white/5 p-3 rounded-xl border border-white/5">
+                      <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-6 bg-white/5 p-3 rounded-lg border border-white/5">
                           {selectedNode.details}
                       </p>
                   )}
@@ -300,7 +300,7 @@ export function KnowledgeGraph({ data, edges: externalEdges = [], title = "Knowl
                     <BrainCircuit className="w-3.5 h-3.5 text-primary" />
                     <span className="text-[9px] font-black uppercase tracking-widest text-foreground/80">Cross-Vault Evidence Map</span>
                 </div>
-                <div className="flex gap-4 px-4 py-2 bg-slate-900/40 rounded-2xl border border-border/20 backdrop-blur-sm mt-2">
+                <div className="flex gap-4 px-4 py-2 bg-slate-900/40 rounded-lg border border-border/20 backdrop-blur-sm mt-2">
                     <div className="flex items-center gap-1.5">
                         <div className="w-2 h-2 rounded-full bg-emerald-500" />
                         <span className="text-[8px] font-black text-muted-foreground uppercase">Personal</span>

@@ -29,7 +29,7 @@ export function InsightBookHeader({ isSynthesizing, lastGenerated, onGenerate }:
                 <Button 
                     onClick={onGenerate} 
                     disabled={isSynthesizing}
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground gap-3 font-bold px-8 h-12 rounded-xl shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground gap-3 font-bold px-8 h-12 rounded-lg shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
                 >
                     {isSynthesizing ? (
                         <Activity className="w-5 h-5 animate-spin" />
@@ -39,10 +39,10 @@ export function InsightBookHeader({ isSynthesizing, lastGenerated, onGenerate }:
                     <span className="uppercase tracking-widest text-[10px]">{lastGenerated ? "Update Dossier" : "Synthesize Dossier"}</span>
                 </Button>
                 <div className="flex gap-2">
-                    <Button variant="outline" size="icon" className="w-12 h-12 rounded-xl border-border hover:bg-accent transition-colors">
+                    <Button variant="outline" size="icon" className="w-12 h-12 rounded-lg border-border hover:bg-accent transition-colors">
                         <Printer className="w-4 h-4 text-muted-foreground" />
                     </Button>
-                    <Button variant="outline" size="icon" className="w-12 h-12 rounded-xl border-border hover:bg-accent transition-colors">
+                    <Button variant="outline" size="icon" className="w-12 h-12 rounded-lg border-border hover:bg-accent transition-colors">
                         <Share2 className="w-4 h-4 text-muted-foreground" />
                     </Button>
                 </div>

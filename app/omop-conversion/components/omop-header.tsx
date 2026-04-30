@@ -32,7 +32,7 @@ export function OmopHeader({ mappingDensity, feedback }: OmopHeaderProps) {
               <span className="text-[10px] font-mono font-bold text-emerald-600 uppercase tracking-wider">HIPAA Protected</span>
             </div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-sm group hover:border-indigo-300 dark:hover:border-indigo-800 transition-colors">
+          <div className="h-10 w-10 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center relative shadow-sm group hover:border-indigo-300 dark:hover:border-indigo-800 transition-colors">
             <Activity className="h-5 w-5 text-slate-400 group-hover:text-indigo-500 transition-colors" />
             <div className="absolute -top-1 -right-1 h-2.5 w-2.5 bg-indigo-500 rounded-full border-2 border-white dark:border-slate-950 shadow-sm" />
           </div>

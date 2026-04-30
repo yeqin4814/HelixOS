@@ -31,7 +31,7 @@ export default function AgentMethodsLog({ steps }: AgentMethodsLogProps) {
             <div className="p-6 border-b border-white/5 bg-[#0D0E15]/80 backdrop-blur-xl flex flex-col gap-1 relative z-10">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-glow shadow-primary/10">
+                        <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-glow shadow-primary/10">
                             <Terminal className="h-4 w-4 text-primary" />
                         </div>
                         <div>

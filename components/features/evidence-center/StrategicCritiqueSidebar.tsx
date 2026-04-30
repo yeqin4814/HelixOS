@@ -71,7 +71,7 @@ export function StrategicCritiqueSidebar({ alignment, critiques, onAction }: Str
 
             {/* Bottom Actions */}
             <div className="p-6 bg-slate-50/50 border-t border-slate-100 space-y-3">
-                <Button className="w-full h-10 rounded-xl text-xs font-bold gap-2 shadow-sm" variant="default">
+                <Button className="w-full h-10 rounded-lg text-xs font-bold gap-2 shadow-sm" variant="default">
                     <ShieldCheck className="w-4 h-4" />
                     Verify Integrity
                 </Button>
@@ -98,7 +98,7 @@ function CritiqueCard({ type, message, action, onClick }: any) {
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
             className={cn(
-                "p-4 rounded-2xl border flex flex-col gap-3 group transition-all hover:shadow-md",
+                "p-4 rounded-lg border flex flex-col gap-3 group transition-all hover:shadow-md",
                 config.bg,
                 config.border
             )}

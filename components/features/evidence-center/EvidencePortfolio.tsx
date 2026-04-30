@@ -94,7 +94,7 @@ export function EvidencePortfolio({ onSelect }: { onSelect?: (track: 'explorator
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.1 }}
                         className={cn(
-                            "group relative overflow-hidden rounded-[2.5rem] border p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1",
+                            "group relative overflow-hidden rounded-lg border p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1",
                             study.type === 'regulatory' 
                                 ? "bg-white dark:bg-slate-950 border-primary/20 shadow-premium" 
                                 : "bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border-border shadow-premium-subtle"
@@ -116,7 +116,7 @@ export function EvidencePortfolio({ onSelect }: { onSelect?: (track: 'explorator
                         <div className="space-y-10 relative z-10">
                             <div className="flex items-start gap-6">
                                 <div className={cn(
-                                    "w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border transition-all duration-500 shadow-inner group-hover:scale-105 group-hover:rotate-3",
+                                    "w-16 h-16 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-500 shadow-inner group-hover:scale-105 group-hover:rotate-3",
                                     study.type === 'regulatory' 
                                         ? "bg-primary/10 border-primary/20 text-primary" 
                                         : "bg-emerald-500/10 border-emerald-500/20 text-emerald-500"
@@ -198,7 +198,7 @@ export function EvidencePortfolio({ onSelect }: { onSelect?: (track: 'explorator
                                     size="sm" 
                                     variant="ghost" 
                                     onClick={() => onSelect?.(study.type)}
-                                    className="h-12 px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest gap-3 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm border border-transparent hover:border-primary active:scale-95 group/btn"
+                                    className="h-12 px-8 rounded-lg text-[10px] font-black uppercase tracking-widest gap-3 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm border border-transparent hover:border-primary active:scale-95 group/btn"
                                 >
                                     Resume Session
                                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />

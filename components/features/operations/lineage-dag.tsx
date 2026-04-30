@@ -206,12 +206,12 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
     }, []);
 
     return (
-        <div className="h-full w-full bg-slate-50/50 rounded-xl overflow-hidden relative">
+        <div className="h-full w-full bg-slate-50/50 rounded-lg overflow-hidden relative">
             {/* Active Graph Indicator */}
             <div className="absolute top-4 left-4 z-40 flex flex-col gap-2">
                 <div
                     data-testid="graph-indicator"
-                    className="bg-white/90 backdrop-blur px-3 py-1.5 rounded-xl border border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest shadow-sm flex items-center gap-2.5"
+                    className="bg-white/90 backdrop-blur px-3 py-1.5 rounded-lg border border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest shadow-sm flex items-center gap-2.5"
                 >
                     <div className={cn("h-2 w-2 rounded-full transition-colors duration-500 shadow-sm", focusedAssetId ? "bg-indigo-500 animate-pulse" : "bg-success")} />
                     Graph: <span className="text-slate-900">{focusedAssetId || 'global'}</span>
@@ -241,7 +241,7 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
             <Dialog.Root open={!!selectedNode} onOpenChange={(open) => !open && setSelectedNode(null)}>
                 <Dialog.Portal>
                     <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[10000] animate-in fade-in duration-200" />
-                    <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-6 w-[400px] z-[10000] animate-in zoom-in-95 duration-200 border border-slate-200">
+                    <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-2xl p-6 w-[400px] z-[10000] animate-in zoom-in-95 duration-200 border border-slate-200">
                         <Dialog.Description className="sr-only">
                             Detailed metadata and status information for the selected data asset.
                         </Dialog.Description>
@@ -261,28 +261,28 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
                         {selectedNode && (
                             <div className="space-y-4">
                                 <div className="grid grid-cols-2 gap-3">
-                                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <div className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
                                         <Database className="h-4 w-4 text-indigo-500 mt-0.5" />
                                         <div>
                                             <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">Schema</p>
                                             <p className="text-xs font-bold text-slate-900 leading-none">{activeGraph.metadata[selectedNode.id]?.schema}</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <div className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
                                         <User className="h-4 w-4 text-success mt-0.5" />
                                         <div>
                                             <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">Owner</p>
                                             <p className="text-xs font-bold text-slate-900 leading-none">{activeGraph.metadata[selectedNode.id]?.owner}</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <div className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
                                         <Calendar className="h-4 w-4 text-warning mt-0.5" />
                                         <div>
                                             <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">Last Run</p>
                                             <p className="text-xs font-bold text-slate-900 leading-none tabular-nums">{activeGraph.metadata[selectedNode.id]?.lastRun}</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <div className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
                                         <ShieldCheck className="h-4 w-4 text-rose-500 mt-0.5" />
                                         <div>
                                             <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">Health Score</p>
@@ -291,7 +291,7 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
                                     </div>
                                 </div>
 
-                                <div className="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100">
+                                <div className="p-4 bg-indigo-50/50 rounded-lg border border-indigo-100">
                                     <h4 className="text-[10px] font-bold text-indigo-600 uppercase mb-2">Operational Insight</h4>
                                     <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
                                         {mode === 'RCA' ? "Potential cause detection active in upstream joins." :
@@ -304,7 +304,7 @@ export function LineageDAG({ mode = "MONITOR", focusedAssetId }: { mode?: string
                                     <Link href={`/lineage/assets/${selectedNode.id}`}>
                                         <button
                                             type="button"
-                                            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-200 active:scale-95 text-xs focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 outline-none"
+                                            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition-all shadow-lg shadow-indigo-200 active:scale-95 text-xs focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 outline-none"
                                         >
                                             Open Full Asset Detail
                                         </button>

@@ -12,6 +12,7 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
             id: "pillar-1",
             name: "Frontline Curative Potential",
             description: "Establishing daratumumab-based quadruplets as the standard for curative intent in NDMM.",
+            coverage: 92,
             gaps: [
                 {
                     id: "gap-1",
@@ -54,6 +55,7 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
             id: "pillar-2",
             name: "Resistance & Sequencing",
             description: "Defining position relative to CAR-T and Bispecifics in the treatment algorithm.",
+            coverage: 78,
             gaps: [
                 {
                     id: "gap-2",
@@ -88,6 +90,7 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
             id: "pillar-3",
             name: "Real-World Effectiveness",
             description: "Validating clinical trial performance in unselected community patient populations.",
+            coverage: 64,
             gaps: [
                 {
                     id: "gap-3",
@@ -122,6 +125,7 @@ export const MOCK_STRATEGY: IntegratedEvidencePlan = {
             id: "pillar-4",
             name: "Operational Efficiency",
             description: "Differentiating based on holistic value and infusion center throughput.",
+            coverage: 45,
             gaps: [
                 {
                     id: "gap-4",

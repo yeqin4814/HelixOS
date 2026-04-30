@@ -32,10 +32,10 @@ function CategoryCard({ title, icon: Icon, count, href, index = 0 }: { title: st
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="group relative flex flex-col items-start justify-between rounded-2xl glass-quartz p-5 transition-all hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 cursor-pointer overflow-hidden h-full border-border/40"
+            className="group relative flex flex-col items-start justify-between rounded-lg glass-quartz p-5 transition-all hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 cursor-pointer overflow-hidden h-full border-border/40"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-all duration-300">
+            <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-all duration-300">
                 <Icon className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="mt-4 relative z-10">
@@ -59,7 +59,7 @@ function WidgetList({ title, items, icon: Icon, index = 0, onExplore }: { title:
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
-            className="rounded-2xl glass-quartz p-5 h-full flex flex-col hover:border-primary/20 transition-all group"
+            className="rounded-lg glass-quartz p-5 h-full flex flex-col hover:border-primary/20 transition-all group"
         >
             <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-2.5">
@@ -156,7 +156,7 @@ export default function MarketplacePage() {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.05 }}
-                            className="glass-quartz rounded-2xl p-4 border-border/30"
+                            className="glass-quartz rounded-lg p-4 border-border/30"
                         >
                             <div className="flex items-center justify-between mb-2">
                                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">{stat.label}</span>
@@ -186,7 +186,7 @@ export default function MarketplacePage() {
                                             router.push(`/marketplace/datasets?q=${encodeURIComponent(searchQuery)}`)
                                         }
                                     }}
-                                    className="flex h-14 items-center rounded-2xl border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background"
+                                    className="flex h-14 items-center rounded-lg border border-border glass focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all ring-offset-background"
                                 >
                                     <Search className="ml-5 h-5 w-5 text-muted-foreground/60" />
                                     <input
@@ -215,7 +215,7 @@ export default function MarketplacePage() {
 
                             <div
                                 onClick={() => setIsConciergeOpen(true)}
-                                className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-2xl border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all"
+                                className="flex items-center gap-3 px-6 h-14 glass bg-amber-500/10 text-amber-600 rounded-lg border border-amber-500/20 shadow-sm cursor-pointer hover:bg-amber-500/20 group transition-all"
                             >
                                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
                                     <Zap className="h-4 w-4 fill-white" />
@@ -320,8 +320,8 @@ export default function MarketplacePage() {
                         <div className="h-[1px] flex-1 bg-gradient-to-r from-border/50 to-transparent" />
                     </motion.div>
 
-                    <div className="rounded-2xl glass-quartz p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8 bg-gradient-to-br from-teal-500/5 to-transparent">
-                        <div className="h-20 w-20 flex-shrink-0 bg-card/80 rounded-2xl shadow-xl flex items-center justify-center p-4 border border-border/40 backdrop-blur-md">
+                    <div className="rounded-lg glass-quartz p-8 border border-slate-200/50 flex flex-col xl:flex-row items-center gap-8 bg-gradient-to-br from-teal-500/5 to-transparent">
+                        <div className="h-20 w-20 flex-shrink-0 bg-card/80 rounded-lg shadow-xl flex items-center justify-center p-4 border border-border/40 backdrop-blur-md">
                             <Activity className="h-10 w-10 text-teal-500" />
                         </div>
                         <div className="flex-1 text-center xl:text-left">
@@ -332,7 +332,7 @@ Standardize clinical data with 10M+ OMOP concepts. Resolve medical entities and 
                         </div>
                         <Link href="/marketplace/connectors/athena">
                             <Button
-                                className="bg-teal-600 hover:bg-teal-700 text-white font-bold h-12 px-8 rounded-xl shadow-lg shadow-teal-100 transition-all active:scale-95 whitespace-nowrap"
+                                className="bg-teal-600 hover:bg-teal-700 text-white font-bold h-12 px-8 rounded-lg shadow-lg shadow-teal-100 transition-all active:scale-95 whitespace-nowrap"
                             >
                                 <Zap className="h-4 w-4 mr-2" />
         Connect Athena

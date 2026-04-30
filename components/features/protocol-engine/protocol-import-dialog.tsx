@@ -92,11 +92,11 @@ export function ProtocolImportDialog({ open, onOpenChange }: ProtocolImportDialo
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-w-2xl bg-[#0D0E15] border-white/5 p-0 overflow-hidden rounded-[2rem] shadow-2xl">
+            <DialogContent className="max-w-2xl bg-[#0D0E15] border-white/5 p-0 overflow-hidden rounded-lg shadow-2xl">
                 <div className="p-8 border-b border-white/5 bg-white/[0.02]">
                     <DialogHeader>
                         <div className="flex items-center gap-4 mb-4">
-                            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium">
+                            <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium">
                                 <BrainCircuit className="h-6 w-6 text-primary" />
                             </div>
                             <div className="flex flex-col">
@@ -123,7 +123,7 @@ export function ProtocolImportDialog({ open, onOpenChange }: ProtocolImportDialo
                                         key={nb.id}
                                         onClick={() => setSelectedId(nb.id)}
                                         className={cn(
-                                            "flex items-center justify-between p-6 rounded-[1.5rem] border transition-all duration-300 text-left group",
+                                            "flex items-center justify-between p-6 rounded-lg border transition-all duration-300 text-left group",
                                             selectedId === nb.id 
                                                 ? "bg-primary/10 border-primary/40 shadow-glow shadow-primary/5" 
                                                 : "bg-white/[0.02] border-white/5 hover:bg-white/[0.05] hover:border-white/10"
@@ -131,7 +131,7 @@ export function ProtocolImportDialog({ open, onOpenChange }: ProtocolImportDialo
                                     >
                                         <div className="flex items-center gap-5">
                                             <div className={cn(
-                                                "h-12 w-12 rounded-2xl flex items-center justify-center border transition-all",
+                                                "h-12 w-12 rounded-lg flex items-center justify-center border transition-all",
                                                 selectedId === nb.id ? "bg-primary/20 border-primary/30" : "bg-white/5 border-white/5 group-hover:border-white/20"
                                             )}>
                                                 <Database className={cn("h-5 w-5", selectedId === nb.id ? "text-primary" : "text-slate-500")} />
@@ -169,14 +169,14 @@ export function ProtocolImportDialog({ open, onOpenChange }: ProtocolImportDialo
                     <Button 
                         variant="ghost" 
                         onClick={() => onOpenChange(false)}
-                        className="rounded-xl h-14 px-8 font-black uppercase tracking-[0.2em] text-[10px] text-slate-500 hover:text-white"
+                        className="rounded-lg h-14 px-8 font-black uppercase tracking-[0.2em] text-[10px] text-slate-500 hover:text-white"
                     >
                         Cancel
                     </Button>
                     <Button
                         disabled={!selectedId || isImporting}
                         onClick={handleImport}
-                        className="bg-primary hover:bg-primary/90 text-white rounded-2xl h-14 px-10 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[10px] gap-3 active:scale-95 transition-all"
+                        className="bg-primary hover:bg-primary/90 text-white rounded-lg h-14 px-10 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[10px] gap-3 active:scale-95 transition-all"
                     >
                         {isImporting ? (
                             <>

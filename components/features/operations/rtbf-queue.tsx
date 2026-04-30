@@ -10,7 +10,7 @@ export function RightToBeForgottenQueue() {
             <div className="mb-6 px-4 flex items-center justify-between">
                 <div>
                     <h2 className="text-xl font-black font-heading tracking-tight flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.1)]">
+                        <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.1)]">
                             <UserX className="h-6 w-6 text-rose-500" />
                         </div>
                         <span className="uppercase tracking-wider">Privacy & RTBF Deletion Queue</span>
@@ -63,7 +63,7 @@ function RTBFRow({ entityId, origin, deadline, confidence, status }: any) {
 
     return (
         <div className={cn(
-            "grid grid-cols-12 gap-4 px-4 py-4 items-center rounded-2xl border transition-all duration-300 group hover:shadow-premium",
+            "grid grid-cols-12 gap-4 px-4 py-4 items-center rounded-lg border transition-all duration-300 group hover:shadow-premium",
             isBlocked 
                 ? 'bg-warning/5 border-warning/20 hover:bg-warning/10' 
                 : 'bg-card/40 border-border/50 hover:border-primary/30 hover:bg-card/60'
@@ -101,7 +101,7 @@ function RTBFRow({ entityId, origin, deadline, confidence, status }: any) {
                         <ShieldAlert className="h-3 w-3" /> Blocked
                     </Badge>
                 ) : (
-                    <button className="flex items-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black rounded-xl transition-all hover:scale-105 shadow-lg shadow-rose-600/20 uppercase tracking-widest">
+                    <button className="flex items-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black rounded-lg transition-all hover:scale-105 shadow-lg shadow-rose-600/20 uppercase tracking-widest">
                         <Trash2 className="h-3.5 w-3.5" />
                         Execute
                     </button>

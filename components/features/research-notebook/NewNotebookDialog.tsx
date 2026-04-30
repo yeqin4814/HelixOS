@@ -43,10 +43,10 @@ export function NewNotebookDialog({ open, onOpenChange, onCreate }: NewNotebookD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-border bg-white dark:bg-slate-900 rounded-2xl p-10 overflow-hidden shadow-2xl">
+      <DialogContent className="sm:max-w-[500px] border-border bg-white dark:bg-slate-900 rounded-lg p-10 overflow-hidden shadow-2xl">
         <DialogHeader className="space-y-6 pb-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-[1.5rem] bg-primary/10 flex items-center justify-center border border-primary/20">
+            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
               <Plus className="w-6 h-6 text-primary" />
             </div>
             <div className="space-y-1">
@@ -69,7 +69,7 @@ export function NewNotebookDialog({ open, onOpenChange, onCreate }: NewNotebookD
                    value={name}
                    onChange={(e) => setName(e.target.value)}
                    placeholder="E.g. Precision Oncology Hub"
-                   className="h-14 rounded-2xl bg-muted/20 border-border/50 text-base font-bold px-6 focus-visible:ring-primary/20"
+                   className="h-14 rounded-lg bg-muted/20 border-border/50 text-base font-bold px-6 focus-visible:ring-primary/20"
                 />
              </div>
              <div className="space-y-3">
@@ -81,13 +81,13 @@ export function NewNotebookDialog({ open, onOpenChange, onCreate }: NewNotebookD
                    value={description}
                    onChange={(e) => setDescription(e.target.value)}
                    placeholder="Describe the research objective..."
-                   className="min-h-[120px] rounded-2xl bg-muted/20 border-border/50 text-sm font-medium px-6 py-4 focus-visible:ring-primary/20 leading-relaxed"
+                   className="min-h-[120px] rounded-lg bg-muted/20 border-border/50 text-sm font-medium px-6 py-4 focus-visible:ring-primary/20 leading-relaxed"
                 />
              </div>
           </div>
 
-          <div className="flex items-center gap-3 bg-primary/5 border border-primary/10 rounded-2xl p-4">
-             <div className="p-2 rounded-xl bg-primary/10">
+          <div className="flex items-center gap-3 bg-primary/5 border border-primary/10 rounded-lg p-4">
+             <div className="p-2 rounded-lg bg-primary/10">
                 <Sparkles className="w-3 h-3 text-primary" />
              </div>
              <p className="text-[9px] font-black uppercase tracking-widest text-primary/80">Agentic orchestration and persistence ready</p>
@@ -98,14 +98,14 @@ export function NewNotebookDialog({ open, onOpenChange, onCreate }: NewNotebookD
               type="button" 
               variant="ghost" 
               onClick={() => onOpenChange(false)}
-              className="h-12 rounded-2xl px-10 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:bg-muted"
+              className="h-12 rounded-lg px-10 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:bg-muted"
             >
               Cancel
             </Button>
             <Button 
               type="submit" 
               disabled={!name.trim() || isCreating}
-              className="h-12 rounded-2xl px-12 bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-premium active:scale-95 transition-all"
+              className="h-12 rounded-lg px-12 bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-premium active:scale-95 transition-all"
             >
               {isCreating ? "Initializing..." : "Start Research"}
             </Button>

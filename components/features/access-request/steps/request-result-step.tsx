@@ -94,7 +94,7 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
                 <div className="w-full max-w-md space-y-3">
                     {/* Extension Instruction - Only show if approved and small */}
                     {status === "APPROVED" && (
-                        <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-xl p-3 text-left flex gap-2 text-xs">
+                        <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-lg p-3 text-left flex gap-2 text-xs">
                             <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
                             <p className="text-blue-800 dark:text-blue-400 font-medium">
                                 Access expires in {approvedDuration || "90 days"}. Submit renewal 7 days prior.
@@ -103,14 +103,14 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
                     )}
 
                     {justification && (
-                        <div className="bg-muted/10 border border-border rounded-xl p-3 text-left">
+                        <div className="bg-muted/10 border border-border rounded-lg p-3 text-left">
                             <p className="text-xs text-muted-foreground italic line-clamp-2">
                                 "{justification}"
                             </p>
                         </div>
                     )}
 
-                    <div className="bg-muted/10 border border-border rounded-xl p-3 text-left space-y-1.5">
+                    <div className="bg-muted/10 border border-border rounded-lg p-3 text-left space-y-1.5">
                         <ul className="space-y-1">
                             {reasoning.map((r, i) => (
                                 <li key={i} className="text-[13px] flex gap-2 items-start text-foreground/80 font-medium leading-relaxed">
@@ -127,7 +127,7 @@ export function RequestResultStep({ status, reasoning, justification, timestamp,
                 <Button
                     onClick={onClose}
                     size="lg"
-                    className="w-full max-w-sm rounded-xl shadow-sm"
+                    className="w-full max-w-sm rounded-lg shadow-sm"
                 >
                     {config.btn} {status === 'APPROVED' && <ArrowRight className="ml-2 h-4 w-4" />}
                 </Button>

@@ -11,11 +11,11 @@ interface SourceRegistryProps {
 
 export function SourceRegistry({ selectedDataset, setSelectedDataset }: SourceRegistryProps) {
     return (
-        <div className="rounded-[2.5rem] border border-border bg-card/40 backdrop-blur-md shadow-premium p-8 space-y-8 relative group overflow-hidden">
+        <div className="rounded-lg border border-border bg-card/40 backdrop-blur-md shadow-premium p-8 space-y-8 relative group overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
             
             <div className="flex items-center gap-4 relative z-10">
-                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                     <Database className="h-5 w-5 text-primary" />
                 </div>
                 <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">Analytic Source</h3>
@@ -50,7 +50,7 @@ function DatasetCard({ id, title, subtitle, type, status, selected, onSelect }: 
         <button 
             onClick={onSelect}
             className={cn(
-                "w-full p-6 rounded-3xl border transition-all text-left relative group/card overflow-hidden",
+                "w-full p-6 rounded-lg border transition-all text-left relative group/card overflow-hidden",
                 selected 
                     ? "bg-primary/5 border-primary shadow-premium-subtle" 
                     : "bg-white/50 dark:bg-white/5 border-border hover:border-primary/30 hover:bg-white dark:hover:bg-white/10"

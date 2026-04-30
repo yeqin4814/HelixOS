@@ -83,7 +83,7 @@ export function CompetitiveSignalCenter() {
             onClick={() => setIsActive(!isActive)}
             variant={isActive ? "default" : "outline"}
             className={cn(
-               "h-9 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
+               "h-9 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
                isActive ? "bg-cyan-600 hover:bg-cyan-500 border-none px-6" : "border-zinc-800 text-zinc-500"
             )}
           >
@@ -104,7 +104,7 @@ export function CompetitiveSignalCenter() {
                             key={signal.id}
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="p-4 rounded-2xl bg-black/40 border border-zinc-800/50 group hover:border-cyan-500/30 transition-all cursor-pointer"
+                            className="p-4 rounded-lg bg-black/40 border border-zinc-800/50 group hover:border-cyan-500/30 transition-all cursor-pointer"
                             onClick={() => setAnalyzingSignal(analyzingSignal === signal.id ? null : signal.id)}
                         >
                             <div className="flex items-start justify-between gap-4">
@@ -126,7 +126,7 @@ export function CompetitiveSignalCenter() {
                                     </div>
                                 </div>
                                 <div className={cn(
-                                    "flex flex-col items-center justify-center p-2 rounded-xl border tabular-nums",
+                                    "flex flex-col items-center justify-center p-2 rounded-lg border tabular-nums",
                                     signal.impact === 'High' ? "bg-rose-500/10 border-rose-500/20 text-destructive" : "bg-amber-500/10 border-amber-500/20 text-warning"
                                 )}>
                                     <span className="text-[8px] font-black uppercase tracking-widest">Impact</span>

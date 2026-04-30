@@ -52,7 +52,7 @@ export function AccessRequestWizard({ isOpen, onClose, assetTitle, assetId }: Ac
             className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 backdrop-blur-sm animate-in fade-in duration-300"
             onClick={(e) => e.stopPropagation()}
         >
-            <div className="relative w-full max-w-lg rounded-2xl border border-border bg-background shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
+            <div className="relative w-full max-w-lg rounded-lg border border-border bg-background shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/20">
                     <div className="flex items-center gap-3">

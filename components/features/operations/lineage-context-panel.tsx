@@ -33,7 +33,7 @@ export function LineageContextPanel({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 20, scale: 0.95 }}
                     className={cn(
-                        "bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200 shadow-2xl p-6 relative group",
+                        "bg-white/95 backdrop-blur-xl rounded-lg border border-slate-200 shadow-2xl p-6 relative group",
                         className
                     )}
                 >

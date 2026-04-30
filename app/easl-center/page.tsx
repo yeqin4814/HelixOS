@@ -33,7 +33,7 @@ export default function EASLCenterPage() {
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Control Bar */}
                 <div className="flex flex-wrap gap-4 justify-between items-center mb-6 px-1">
-                    <div className="flex bg-muted/50 p-1 rounded-xl border border-border/50 shadow-sm backdrop-blur-md overflow-x-auto no-scrollbar max-w-full">
+                    <div className="flex bg-muted/50 p-1 rounded-lg border border-border/50 shadow-sm backdrop-blur-md overflow-x-auto no-scrollbar max-w-full">
                         {TABS.map(tab => {
                             const Icon = tab.icon;
                             return (
@@ -53,7 +53,7 @@ export default function EASLCenterPage() {
                     </div>
 
                     <div className="flex gap-2 ml-4">
-                        <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-[10px] font-bold uppercase tracking-widest h-9 px-4 rounded-xl border-border/50 glass hover:bg-muted/30" onClick={() => feedback.setSuccess("Blueprint Exported: Downloading standard CDISC transformation map…")}>
+                        <Button variant="outline" size="sm" className="hidden md:flex gap-2 text-[10px] font-bold uppercase tracking-widest h-9 px-4 rounded-lg border-border/50 glass hover:bg-muted/30" onClick={() => feedback.setSuccess("Blueprint Exported: Downloading standard CDISC transformation map…")}>
                             <Share2 className="h-3.5 w-3.5" />
                             Export Blueprint
                         </Button>
@@ -65,7 +65,7 @@ export default function EASLCenterPage() {
                 <AnimatedSection
                     delay={0.2}
                     animation="fade-up"
-                    className="flex-1 min-h-0 bg-background/50 backdrop-blur-md rounded-2xl border border-border/50 shadow-xl overflow-hidden relative"
+                    className="flex-1 min-h-0 bg-background/50 backdrop-blur-md rounded-lg border border-border/50 shadow-xl overflow-hidden relative"
                 >
                     {view === 'GRAPH' && (
                         <div className="h-full relative">

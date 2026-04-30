@@ -58,7 +58,7 @@ export function EnterpriseSearchOverlay({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="absolute top-full left-0 right-0 mt-2 z-50 overflow-hidden rounded-2xl border border-border glass-heavy shadow-2xl backdrop-blur-xl"
+                    className="absolute top-full left-0 right-0 mt-2 z-50 overflow-hidden rounded-lg border border-border glass-heavy shadow-2xl backdrop-blur-xl"
                     style={{ maxHeight: '450px' }}
                 >
                     <div className="p-2 border-b border-border/40 flex items-center justify-between bg-muted/20">
@@ -93,7 +93,7 @@ export function EnterpriseSearchOverlay({
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.03 }}
                                     onClick={() => handleSelect(item)}
-                                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-primary/5 cursor-pointer group transition-all"
+                                    className="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/5 cursor-pointer group transition-all"
                                 >
                                     <div className={`h-10 w-10 rounded-lg flex items-center justify-center transition-all border border-transparent 
                                         ${item.type === 'Data Product' 

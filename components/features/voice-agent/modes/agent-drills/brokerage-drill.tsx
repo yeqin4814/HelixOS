@@ -13,7 +13,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
       
       {/* Brokerage Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-warning/5 border border-warning/10 flex flex-col gap-1">
+        <div className="p-4 rounded-lg bg-warning/5 border border-warning/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-600/60">Asset Liquidity</span>
           <span className="text-2xl font-black text-amber-600">84%</span>
           <div className="flex items-center gap-1 text-[10px] text-warning font-bold">
@@ -21,7 +21,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
             Active fulfillment high
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-1">
+        <div className="p-4 rounded-lg bg-success/5 border border-success/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Negotiation Velocity</span>
           <span className="text-2xl font-black text-emerald-600">1.2h</span>
           <div className="flex items-center gap-1 text-[10px] text-success font-bold">
@@ -29,7 +29,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
             -15% avg latency
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-lg bg-rose-500/5 border border-rose-500/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-rose-600/60">Leakage Risk</span>
           <span className="text-2xl font-black text-rose-600">Minimal</span>
           <div className="flex items-center gap-1 text-[10px] text-rose-500 font-bold">
@@ -40,7 +40,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
       </div>
 
       {/* Pending Fulfillment Queue */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col">
+      <div className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
         <div className="px-5 py-3 bg-muted/30 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <ShoppingCart className="h-3.5 w-3.5 text-muted-foreground/60" />
@@ -87,7 +87,7 @@ export function BrokerageDrill({ data }: { data?: any }) {
         <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 px-1">Top Recommended Assets</h4>
         <div className="grid grid-cols-2 gap-2">
             {["Market Scan Pro", "EHR Direct Hub"].map((asset) => (
-                <div key={asset} className="p-3 rounded-xl border border-border bg-card flex items-center justify-between hover:border-warning/30 transition-all cursor-pointer group">
+                <div key={asset} className="p-3 rounded-lg border border-border bg-card flex items-center justify-between hover:border-warning/30 transition-all cursor-pointer group">
                     <span className="text-[11px] font-bold text-muted-foreground group-hover:text-foreground">{asset}</span>
                     <Search className="h-3 w-3 text-muted-foreground/30" />
                 </div>

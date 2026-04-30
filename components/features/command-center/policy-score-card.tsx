@@ -13,13 +13,13 @@ export function PolicyScoreCard() {
     ]
 
     return (
-        <div className="group relative rounded-2xl glass p-6 transition-all hover:shadow-2xl hover:shadow-primary/5 overflow-hidden h-full flex flex-col">
+        <div className="group relative rounded-lg glass p-6 transition-all hover:shadow-2xl hover:shadow-primary/5 overflow-hidden h-full flex flex-col">
             <div className="flex items-center justify-between mb-8">
                 <div>
                     <h3 className="font-heading font-extrabold text-sm uppercase tracking-[0.2em] text-muted-foreground/60">Policy Adherence</h3>
                     <p className="text-[10px] font-bold text-muted-foreground/40 mt-0.5">Automated Governance Pulse</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-primary/5 text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white group-hover:glow-primary transition-all">
+                <div className="p-2.5 rounded-lg bg-primary/5 text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white group-hover:glow-primary transition-all">
                     <ShieldCheck className="h-5 w-5" />
                 </div>
             </div>

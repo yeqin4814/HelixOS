@@ -46,7 +46,7 @@ function FindingCardSkeleton({ index }: { index: number }) {
           {/* Header */}
           <div className="flex justify-between items-start">
             <div className="flex items-center gap-3">
-              <Skeleton className="w-8 h-8 rounded-xl bg-muted/20" />
+              <Skeleton className="w-8 h-8 rounded-lg bg-muted/20" />
               <div className="space-y-1.5">
                 <Skeleton className="w-20 h-2 rounded bg-muted/20" />
                 <Skeleton className="w-12 h-1.5 rounded bg-muted/20" />

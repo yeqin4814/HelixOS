@@ -32,13 +32,13 @@ export default function FlywheelDashboard() {
       >
         <div className="flex gap-4">
            <Link href="/research-notebook">
-              <Button variant="outline" className="border-primary/20 bg-background/50 backdrop-blur-md text-primary hover:bg-primary/5 rounded-2xl font-black uppercase tracking-widest text-[11px] px-6 h-12 shadow-premium">
+              <Button variant="outline" className="border-primary/20 bg-background/50 backdrop-blur-md text-primary hover:bg-primary/5 rounded-lg font-black uppercase tracking-widest text-[11px] px-6 h-12 shadow-premium">
                  <Sparkles className="h-4 w-4 mr-2" />
                  Synthesize from Notebook
               </Button>
            </Link>
            <Link href="/protocol-engine/canvas">
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-black uppercase tracking-widest text-[11px] px-8 h-12 shadow-premium shadow-primary/20">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-black uppercase tracking-widest text-[11px] px-8 h-12 shadow-premium shadow-primary/20">
                  <Zap className="h-4 w-4 mr-2" />
                  Launch Authoring Canvas
               </Button>
@@ -49,10 +49,10 @@ export default function FlywheelDashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {stats.map((stat) => (
-          <Card key={stat.label} className="border-slate-200/50 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-premium hover:shadow-glow hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 group rounded-3xl">
+          <Card key={stat.label} className="border-slate-200/50 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-premium hover:shadow-glow hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 group rounded-lg">
             <CardContent className="p-7">
               <div className="flex items-center justify-between">
-                 <div className={cn("p-2.5 rounded-2xl bg-slate-100 dark:bg-white/5 group-hover:scale-110 transition-transform", stat.color.replace('text-', 'bg-').replace('600', '500/10').replace('500', '500/10'))}>
+                 <div className={cn("p-2.5 rounded-lg bg-slate-100 dark:bg-white/5 group-hover:scale-110 transition-transform", stat.color.replace('text-', 'bg-').replace('600', '500/10').replace('500', '500/10'))}>
                     <stat.icon className={cn("h-5 w-5", stat.color)} />
                  </div>
                  <span className="text-3xl font-black text-slate-800 dark:text-white tracking-tighter">{stat.value}</span>
@@ -65,7 +65,7 @@ export default function FlywheelDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         {/* Synergistic Flow Card */}
-        <Card className="border-primary/10 bg-primary/[0.02] dark:bg-primary/[0.03] shadow-premium glass-premium rounded-[2.5rem] overflow-hidden border">
+        <Card className="border-primary/10 bg-primary/[0.02] dark:bg-primary/[0.03] shadow-premium glass-premium rounded-lg overflow-hidden border">
           <CardHeader className="pb-4 pt-8 px-8">
             <CardTitle className="text-xl font-black flex items-center gap-3 text-slate-800 dark:text-white uppercase tracking-tight">
                <Workflow className="h-6 w-6 text-primary" />
@@ -73,7 +73,7 @@ export default function FlywheelDashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent className="px-8 pb-8 space-y-8">
-             <div className="space-y-5 bg-white/50 dark:bg-black/20 p-6 rounded-3xl border border-white/10">
+             <div className="space-y-5 bg-white/50 dark:bg-black/20 p-6 rounded-lg border border-white/10">
                 <div className="flex items-center justify-between text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                    <div className="flex items-center gap-2">
                        <Bot className="h-4 w-4 text-primary" />
@@ -91,9 +91,9 @@ export default function FlywheelDashboard() {
              </div>
 
              <div className="grid grid-cols-2 gap-5">
-                <div className="p-5 rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 space-y-3 group hover:border-primary/50 transition-all cursor-pointer shadow-sm">
+                <div className="p-5 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 space-y-3 group hover:border-primary/50 transition-all cursor-pointer shadow-sm">
                    <div className="flex items-center justify-between">
-                      <div className="h-8 w-8 rounded-xl bg-success/10 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg bg-success/10 flex items-center justify-center">
                         <BarChart3 className="h-4 w-4 text-success" />
                       </div>
                       <ArrowUpRight className="h-3 w-3 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -103,9 +103,9 @@ export default function FlywheelDashboard() {
                       <p className="text-[10px] font-bold text-slate-400 uppercase mt-1">12 Active Pings</p>
                    </div>
                 </div>
-                <div className="p-5 rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 space-y-3 group hover:border-primary/50 transition-all cursor-pointer shadow-sm">
+                <div className="p-5 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 space-y-3 group hover:border-primary/50 transition-all cursor-pointer shadow-sm">
                    <div className="flex items-center justify-between">
-                      <div className="h-8 w-8 rounded-xl bg-warning/10 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg bg-warning/10 flex items-center justify-center">
                         <ShieldAlert className="h-4 w-4 text-warning" />
                       </div>
                       <ArrowUpRight className="h-3 w-3 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -120,7 +120,7 @@ export default function FlywheelDashboard() {
         </Card>
 
         {/* Active Protocols Table Placeholder */}
-        <Card className="border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-premium rounded-[2.5rem] overflow-hidden">
+        <Card className="border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-premium rounded-lg overflow-hidden">
            <CardHeader className="pb-4 pt-8 px-8">
              <div className="flex items-center justify-between">
                 <CardTitle className="text-xl font-black text-slate-800 dark:text-white uppercase tracking-tight">Active Queue</CardTitle>
@@ -132,7 +132,7 @@ export default function FlywheelDashboard() {
                  {protocols.length > 0 ? protocols.map(p => (
                    <div key={p.id} className="px-8 py-5 flex items-center justify-between hover:bg-white/60 dark:hover:bg-white/5 transition-all cursor-pointer group">
                       <div className="flex items-center gap-4">
-                         <div className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/10 group-hover:scale-110 transition-transform">
+                         <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/10 group-hover:scale-110 transition-transform">
                             <BrainCircuit className="h-5 w-5 text-primary" />
                          </div>
                          <div>
@@ -159,7 +159,7 @@ export default function FlywheelDashboard() {
                  )) : (
                    <div className="p-24 text-center space-y-5">
                       <div className="flex justify-center">
-                          <div className="h-16 w-16 rounded-[2rem] bg-slate-100 dark:bg-white/5 flex items-center justify-center border border-dashed border-slate-300 dark:border-white/10">
+                          <div className="h-16 w-16 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center border border-dashed border-slate-300 dark:border-white/10">
                              <Database className="h-6 w-6 text-slate-300" />
                           </div>
                       </div>

@@ -26,7 +26,7 @@ export function LeadOptimizerPanel({
 }: LeadOptimizerPanelProps) {
   return (
     <Card className="bg-gradient-to-br from-blue-950/20 to-black border-zinc-800 p-8 flex flex-col items-start gap-6 text-left relative overflow-hidden group">
-      <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+      <div className="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
         <Sparkles className="w-6 h-6 text-blue-400" />
       </div>
       <div className="space-y-2 relative z-10">
@@ -49,7 +49,7 @@ export function LeadOptimizerPanel({
             <div 
               key={i} 
               onClick={() => onApplyMutation(m)}
-              className="p-4 rounded-xl bg-black/40 border border-blue-900/20 hover:border-blue-500/50 cursor-pointer transition-all hover:-translate-y-1 shadow-lg"
+              className="p-4 rounded-lg bg-black/40 border border-blue-900/20 hover:border-blue-500/50 cursor-pointer transition-all hover:-translate-y-1 shadow-lg"
             >
               <div className="flex justify-between items-center mb-1">
                 <span className="text-[11px] font-bold text-white uppercase italic tracking-tighter">{m.name}</span>
@@ -72,7 +72,7 @@ export function LeadOptimizerPanel({
       ) : (
         <Button 
           onClick={onRunSweep}
-          className="w-full bg-blue-600/10 border border-blue-500/50 text-blue-400 hover:bg-blue-600/20 font-black text-[10px] uppercase tracking-[0.2em] h-12 rounded-xl"
+          className="w-full bg-blue-600/10 border border-blue-500/50 text-blue-400 hover:bg-blue-600/20 font-black text-[10px] uppercase tracking-[0.2em] h-12 rounded-lg"
         >
           Run Generative Sweep
         </Button>

@@ -42,7 +42,7 @@ export function StudyCard({
             whileHover={{ scale: 1.01, y: -2 }}
             whileTap={{ scale: 0.99 }}
             className={cn(
-                "flex items-center gap-6 p-6 rounded-[2rem] border transition-all duration-500 cursor-pointer group relative overflow-hidden",
+                "flex items-center gap-6 p-6 rounded-lg border transition-all duration-500 cursor-pointer group relative overflow-hidden",
                 active
                     ? "bg-card/80 backdrop-blur-xl border-primary/30 shadow-premium z-10"
                     : "bg-card/40 backdrop-blur-sm border-black/5 dark:border-white/5 hover:border-black/10 hover:shadow-premium-subtle"
@@ -53,7 +53,7 @@ export function StudyCard({
             )}
 
             <div className={cn(
-                "h-14 w-14 rounded-2xl flex items-center justify-center border transition-all duration-500 relative z-10",
+                "h-14 w-14 rounded-lg flex items-center justify-center border transition-all duration-500 relative z-10",
                 bg, "border-black/5 dark:border-white/5 group-hover:scale-110 group-hover:rotate-3",
                 active && "border-primary/20 shadow-inner"
             )}>
@@ -85,7 +85,7 @@ export function StudyCard({
             </div>
 
             <div className={cn(
-                "flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-500 relative z-10",
+                "flex h-12 w-12 items-center justify-center rounded-lg transition-all duration-500 relative z-10",
                 active 
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
                     : "bg-secondary/50 text-muted-foreground/40 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-lg group-hover:shadow-primary/20 group-hover:scale-110"

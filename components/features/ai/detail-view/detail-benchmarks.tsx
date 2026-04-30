@@ -16,7 +16,7 @@ export function ModelDetailBenchmarks({ model }: { model: AIModel }) {
     }
 
     return (
-        <div className="bg-card border border-border rounded-[2rem] p-8 shadow-xl relative overflow-hidden">
+        <div className="bg-card border border-border rounded-lg p-8 shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 p-8 opacity-5">
                 <Cpu className="h-48 w-48" />
             </div>

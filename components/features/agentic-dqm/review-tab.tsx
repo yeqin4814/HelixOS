@@ -49,7 +49,7 @@ export const ReviewTab = ({
                                 variant="outline" 
                                 size="sm" 
                                 onClick={logAuditTrail}
-                                className="h-10 px-6 rounded-xl border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm"
+                                className="h-10 px-6 rounded-lg border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-slate-900 shadow-sm"
                             >
                                 <ShieldCheck className="h-4 w-4 mr-2" />
                                 Export Audit Trail
@@ -58,7 +58,7 @@ export const ReviewTab = ({
                                 size="sm" 
                                 onClick={fetchQASamples}
                                 disabled={isLoadingQa}
-                                className="h-10 px-6 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-[10px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl"
+                                className="h-10 px-6 rounded-lg bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-[10px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl"
                             >
                                 <Activity className={`h-4 w-4 mr-2 ${isLoadingQa ? 'animate-spin' : ''}`} />
                                 {isLoadingQa ? "Sampling..." : "Run Consistency Scan"}
@@ -68,11 +68,11 @@ export const ReviewTab = ({
 
                     {executionResults?.verification && (
                         <section className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-                            <Card className="border-2 border-slate-200/50 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl rounded-[2.5rem] overflow-hidden shadow-2xl shadow-indigo-500/5 transition-all hover:border-indigo-200 dark:hover:border-indigo-800">
+                            <Card className="border-2 border-slate-200/50 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl rounded-lg overflow-hidden shadow-2xl shadow-indigo-500/5 transition-all hover:border-indigo-200 dark:hover:border-indigo-800">
                                 <CardHeader className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 bg-slate-50/40 dark:bg-slate-800/40">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-4">
-                                            <div className="h-12 w-12 rounded-2xl bg-indigo-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                                            <div className="h-12 w-12 rounded-lg bg-indigo-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
                                                 <Activity className="h-6 w-6" />
                                             </div>
                                             <div>
@@ -152,11 +152,11 @@ export const ReviewTab = ({
                                 {qaSamples.map((s, idx) => (
                                     <div 
                                         key={idx} 
-                                        className={`group relative border-2 transition-all duration-500 rounded-[2.5rem] overflow-hidden ${flaggedRows[idx] ? 'border-warning bg-amber-50/20 dark:bg-warning/5' : 'border-slate-200/60 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-200 dark:hover:border-indigo-800'}`}
+                                        className={`group relative border-2 transition-all duration-500 rounded-lg overflow-hidden ${flaggedRows[idx] ? 'border-warning bg-amber-50/20 dark:bg-warning/5' : 'border-slate-200/60 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md hover:border-indigo-200 dark:hover:border-indigo-800'}`}
                                     >
                                         <div className="p-8 border-b border-slate-200/40 dark:border-slate-800/40 flex justify-between items-center bg-slate-50/40 dark:bg-slate-800/40">
                                             <div className="flex items-center gap-5">
-                                                <div className="h-12 w-12 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-bold text-sm text-slate-800 dark:text-slate-200 shadow-sm" aria-hidden="true">
+                                                <div className="h-12 w-12 rounded-lg bg-white dark:bg-slate-800 border-2 border-slate-200/50 dark:border-slate-700 flex items-center justify-center font-bold text-sm text-slate-800 dark:text-slate-200 shadow-sm" aria-hidden="true">
                                                     #{idx + 1}
                                                 </div>
                                                 <div>
@@ -171,7 +171,7 @@ export const ReviewTab = ({
                                                 variant="ghost"
                                                 size="sm"
                                                 aria-label={flaggedRows[idx] ? "Remove flag from sample" : "Flag discrepancy for audit"}
-                                                className={`h-11 px-6 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${flaggedRows[idx] ? 'bg-warning text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                                                className={`h-11 px-6 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${flaggedRows[idx] ? 'bg-warning text-white hover:bg-amber-600' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                                 onClick={() => toggleFlag(idx)}
                                             >
                                                 <Flag className={`h-4 w-4 mr-2 ${flaggedRows[idx] ? 'fill-white' : ''}`} aria-hidden="true" />
@@ -266,7 +266,7 @@ export const ReviewTab = ({
                                 ))}
                             </div>
                         ) : (
-                            <div className="h-[400px] border-4 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem] flex flex-col items-center justify-center text-slate-400 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-700 relative overflow-hidden">
+                            <div className="h-[400px] border-4 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex flex-col items-center justify-center text-slate-400 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-700 relative overflow-hidden">
                                 {/* Ambient Background Nodes */}
                                 <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-40">
                                     <FloatingNode delay={0} x="20%" y="30%" size={120} color="indigo" />
@@ -275,7 +275,7 @@ export const ReviewTab = ({
                                 </div>
 
                                 <div className="relative z-10 text-center space-y-4">
-                                    <div className="h-20 w-20 rounded-3xl bg-slate-50 dark:bg-slate-900 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-700">
+                                    <div className="h-20 w-20 rounded-lg bg-slate-50 dark:bg-slate-900 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-700">
                                         <Scale className="h-10 w-10 text-slate-300 dark:text-slate-700" />
                                     </div>
                                     <div>
@@ -293,7 +293,7 @@ export const ReviewTab = ({
                             <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-indigo-500 opacity-20 group-hover:opacity-40 blur-2xl transition-opacity duration-1000" />
                             
                             <div className="relative bg-slate-900 dark:bg-slate-950 rounded-[3.4rem] p-16 text-center space-y-10 border border-white/5">
-                                <div className="h-24 w-24 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-[2rem] mx-auto flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.3)] rotate-3 hover:rotate-0 transition-transform duration-500">
+                                <div className="h-24 w-24 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-lg mx-auto flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.3)] rotate-3 hover:rotate-0 transition-transform duration-500">
                                     <ShieldCheck className="h-12 w-12 text-white" />
                                 </div>
                                 <div className="space-y-4">
@@ -304,7 +304,7 @@ export const ReviewTab = ({
                                 </div>
                                 <Button
                                     size="lg"
-                                    className="bg-white text-slate-900 hover:bg-emerald-50 hover:scale-105 active:scale-95 px-16 h-20 rounded-3xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl transition-all duration-300"
+                                    className="bg-white text-slate-900 hover:bg-emerald-50 hover:scale-105 active:scale-95 px-16 h-20 rounded-lg font-black text-sm uppercase tracking-[0.2em] shadow-2xl transition-all duration-300"
                                     onClick={logAuditTrail}
                                 >
                                     <CheckCircle2 className="mr-4 h-6 w-6 text-success" />

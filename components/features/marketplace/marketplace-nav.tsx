@@ -20,8 +20,8 @@ export function MarketplaceNav() {
     const pathname = usePathname()
 
     return (
-        <div className="relative z-50 mb-4 px-1">
-            <div className="glass-quartz rounded-2xl border-border/30 px-4 h-14 flex items-center justify-between shadow-lg shadow-black/5">
+        <div className="relative z-30 mb-4 px-1">
+            <div className="glass-quartz rounded-lg border-border/30 px-4 h-14 flex items-center justify-between shadow-lg shadow-black/5">
                 <div className="flex items-center gap-6">
                     <nav className="flex items-center gap-1">
                         {links.map((link) => {
@@ -41,7 +41,7 @@ export function MarketplaceNav() {
                                     {isActive && (
                                         <motion.div
                                             layoutId="active-nav-pill"
-                                            className="absolute inset-0 bg-primary/5 rounded-xl border border-primary/10"
+                                            className="absolute inset-0 bg-primary/5 rounded-lg border border-primary/10"
                                             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                         />
                                     )}
@@ -52,7 +52,7 @@ export function MarketplaceNav() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <Button variant="ghost" size="sm" className="h-9 rounded-xl gap-2 text-muted-foreground hover:text-foreground hover:bg-primary/5 border border-transparent hover:border-primary/10 transition-all">
+                    <Button variant="ghost" size="sm" className="h-9 rounded-lg gap-2 text-muted-foreground hover:text-foreground hover:bg-primary/5 border border-transparent hover:border-primary/10 transition-all">
                         <ShoppingCart className="h-3.5 w-3.5" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Cart</span>
                     </Button>

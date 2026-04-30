@@ -73,14 +73,14 @@ export function AddToNotebookDropdown({
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-2"
+        className="w-full py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-2"
       >
         <span>Add to Notebook</span>
         <ChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-white dark:bg-slate-900 border border-border rounded-xl shadow-xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-white dark:bg-slate-900 border border-border rounded-lg shadow-xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="p-1.5 space-y-1">
             {isLoading ? (
               <div className="px-3 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center font-fira">

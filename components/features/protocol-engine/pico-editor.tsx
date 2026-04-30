@@ -33,7 +33,7 @@ export default function PicoEditor() {
         {segments.map((segment) => (
           <div 
             key={segment.id} 
-            className="group relative bg-[#0D0E15] border border-white/5 rounded-3xl overflow-hidden transition-all duration-500 hover:border-primary/30 hover:shadow-premium shadow-lg"
+            className="group relative bg-[#0D0E15] border border-white/5 rounded-lg overflow-hidden transition-all duration-500 hover:border-primary/30 hover:shadow-premium shadow-lg"
           >
             <div className={cn("absolute top-0 left-0 h-1 w-full opacity-50 group-hover:opacity-100 transition-opacity", segment.color.split(' ')[0])} />
             
@@ -42,7 +42,7 @@ export default function PicoEditor() {
                 <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-primary transition-colors">
                   {segment.label}
                 </Label>
-                <div className={cn("h-8 w-8 rounded-xl flex items-center justify-center font-black text-xs shadow-inner", segment.color)}>
+                <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center font-black text-xs shadow-inner", segment.color)}>
                   {segment.id[0].toUpperCase()}
                 </div>
               </div>

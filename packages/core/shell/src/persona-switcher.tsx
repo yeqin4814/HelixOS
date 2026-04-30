@@ -36,7 +36,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                 data-testid="role-switcher-trigger"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 disabled={isLoading}
-                className="group flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
+                className="group flex items-center gap-2 md:gap-3 pl-3 pr-2 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary outline-none animate-in fade-in duration-500 shadow-sm disabled:opacity-50"
                 aria-expanded={isMenuOpen}
                 aria-haspopup="true"
             >
@@ -61,7 +61,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             {isMenuOpen && (
                 <>
                     <div className="fixed inset-0 z-40 bg-black/5 overscroll-behavior-contain" onClick={() => setIsMenuOpen(false)} />
-                    <div role="menu" aria-label="Switch persona" className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-1.5 shadow-2xl z-[9999] animate-in fade-in zoom-in-95 duration-200 overscroll-behavior-contain">
+                    <div role="menu" aria-label="Switch persona" className="absolute right-0 top-full mt-2 w-56 rounded-lg border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-1.5 shadow-2xl z-[9999] animate-in fade-in zoom-in-95 duration-200 overscroll-behavior-contain">
                         <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground/60">
                             Switch Persona
                         </div>

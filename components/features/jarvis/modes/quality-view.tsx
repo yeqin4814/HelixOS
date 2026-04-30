@@ -17,7 +17,7 @@ interface QualityMeterProps {
 
 function QualityMeter({ label, title, score, trend, trendUp, icon: Icon }: QualityMeterProps) {
     return (
-        <div className="flex flex-col gap-3 p-4 rounded-xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/5 group hover:border-teal-500/30 transition-all cursor-pointer">
+        <div className="flex flex-col gap-3 p-4 rounded-lg bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/5 group hover:border-teal-500/30 transition-all cursor-pointer">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <Icon className="h-3 w-3 text-teal-600 dark:text-teal-400" />
@@ -79,7 +79,7 @@ export function QualityLeftSidebar() {
                 icon={CheckCircle2}
             />
 
-            <div className="mt-4 p-4 rounded-xl bg-orange-500/5 border border-orange-500/20 flex flex-col gap-2 group cursor-pointer hover:bg-orange-500/10 transition-colors">
+            <div className="mt-4 p-4 rounded-lg bg-orange-500/5 border border-orange-500/20 flex flex-col gap-2 group cursor-pointer hover:bg-orange-500/10 transition-colors">
                 <div className="flex items-center justify-between">
                     <span className="text-[9px] font-black uppercase tracking-widest text-orange-600 dark:text-orange-400">Anomaly Feed</span>
                     <AlertTriangle className="h-3.5 w-3.5 text-orange-500 animate-pulse" />
@@ -116,7 +116,7 @@ export function QualityFooter() {
         <footer className="p-8 pb-24 px-12 grid grid-cols-2 gap-8 border-t border-slate-200 dark:border-white/5 backdrop-blur-md">
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Pipeline Drift</h3>
-                <div className="p-4 rounded-xl bg-teal-500/5 border border-teal-500/20 flex items-center gap-4">
+                <div className="p-4 rounded-lg bg-teal-500/5 border border-teal-500/20 flex items-center gap-4">
                     <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-teal-500/10 flex items-center justify-center">
                         <Sliders className="h-5 w-5 text-teal-600 dark:text-teal-400" />
                     </div>
@@ -131,7 +131,7 @@ export function QualityFooter() {
             </div>
             <div className="flex flex-col gap-4">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Validation Core</h3>
-                <div className="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/20 flex items-center gap-4">
+                <div className="p-4 rounded-lg bg-indigo-500/5 border border-indigo-500/20 flex items-center gap-4">
                     <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-indigo-500/10 flex items-center justify-center">
                         <Database className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                     </div>

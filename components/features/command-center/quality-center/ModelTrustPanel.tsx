@@ -35,8 +35,8 @@ export function ModelTrustPanel() {
     if (loading) {
         return (
             <div className="grid gap-6 md:grid-cols-2">
-                <Skeleton className="h-[400px] rounded-2xl" />
-                <Skeleton className="h-[400px] rounded-2xl" />
+                <Skeleton className="h-[400px] rounded-lg" />
+                <Skeleton className="h-[400px] rounded-lg" />
             </div>
         )
     }
@@ -44,7 +44,7 @@ export function ModelTrustPanel() {
     return (
         <div className="grid gap-8 lg:grid-cols-3">
             {/* Agent Intelligence Panel */}
-            <Card className="lg:col-span-2 border-border bg-card/50 backdrop-blur-xl overflow-hidden shadow-sm flex flex-col rounded-2xl">
+            <Card className="lg:col-span-2 border-border bg-card/50 backdrop-blur-xl overflow-hidden shadow-sm flex flex-col rounded-lg">
                 <CardHeader className="border-b border-border bg-muted/30">
                     <div className="flex items-center justify-between">
                         <div>
@@ -79,7 +79,7 @@ export function ModelTrustPanel() {
                                 <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Compliance Gaps</h4>
                                 <div className="space-y-2">
                                     {MOCK_TRUST_REPORT.topComplianceGaps.map((gap, i) => (
-                                        <div key={i} className="flex flex-col gap-1 p-3 rounded-xl bg-background dark:bg-muted/20 border border-border hover:border-primary/30 hover:shadow-sm transition-all">
+                                        <div key={i} className="flex flex-col gap-1 p-3 rounded-lg bg-background dark:bg-muted/20 border border-border hover:border-primary/30 hover:shadow-sm transition-all">
                                             <div className="flex items-center justify-between">
                                                 <Badge className="bg-destructive text-destructive-foreground border-transparent text-[8px] h-fit font-black uppercase">
                                                     {gap.area}
@@ -93,7 +93,7 @@ export function ModelTrustPanel() {
                             </div>
                             <div className="space-y-3 flex flex-col">
                                 <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Executive Recommendation</h4>
-                                <div className="p-4 rounded-xl bg-success/10 border border-success/20 flex-1 relative overflow-hidden group">
+                                <div className="p-4 rounded-lg bg-success/10 border border-success/20 flex-1 relative overflow-hidden group">
                                     <div className="absolute top-0 right-0 p-2 opacity-10">
                                         <ShieldCheck className="h-12 w-12 text-success" />
                                     </div>
@@ -105,7 +105,7 @@ export function ModelTrustPanel() {
                         </div>
                     </div>
 
-                    <Button className="w-full h-11 bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-widest gap-2 shadow-lg hover:translate-y-[-2px] transition-all mt-4 rounded-xl">
+                    <Button className="w-full h-11 bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-widest gap-2 shadow-lg hover:translate-y-[-2px] transition-all mt-4 rounded-lg">
                         Mitigate Gaps
                         <ChevronRight className="h-3.5 w-3.5" />
                     </Button>
@@ -113,7 +113,7 @@ export function ModelTrustPanel() {
             </Card>
 
             {/* Governance Feed */}
-            <Card className="border-border bg-card/50 backdrop-blur-xl overflow-hidden shadow-sm flex flex-col rounded-2xl">
+            <Card className="border-border bg-card/50 backdrop-blur-xl overflow-hidden shadow-sm flex flex-col rounded-lg">
                 <CardHeader className="p-4 border-b border-border bg-muted/30">
                     <CardTitle className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 text-muted-foreground/60">
                         <History className="h-3.5 w-3.5" />

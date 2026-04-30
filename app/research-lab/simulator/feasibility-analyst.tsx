@@ -71,7 +71,7 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
     <>
       <Button 
         onClick={() => setIsOpen(true)}
-        className="group relative px-6 py-3 rounded-2xl bg-slate-900 border border-indigo-500/30 text-indigo-400 font-black text-[10px] uppercase tracking-widest transition-all hover:bg-slate-800 hover:scale-105 active:scale-95 shadow-xl shadow-indigo-500/10 overflow-hidden"
+        className="group relative px-6 py-3 rounded-lg bg-slate-900 border border-indigo-500/30 text-indigo-400 font-black text-[10px] uppercase tracking-widest transition-all hover:bg-slate-800 hover:scale-105 active:scale-95 shadow-xl shadow-indigo-500/10 overflow-hidden"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/0 via-indigo-500/5 to-indigo-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
         <Zap className="w-3.5 h-3.5 mr-2 animate-pulse" />
@@ -79,14 +79,14 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
       </Button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-2xl bg-slate-950 border-white/5 p-0 overflow-hidden shadow-2xl rounded-[40px]">
+        <DialogContent className="max-w-2xl bg-slate-950 border-white/5 p-0 overflow-hidden shadow-2xl rounded-lg">
           <div className="absolute top-0 right-0 p-8 pointer-events-none opacity-10">
             <Scale className="w-32 h-32 text-indigo-500" />
           </div>
 
           <DialogHeader className="p-8 pb-4 text-left">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-500">
+              <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-500">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="space-y-0.5">
@@ -106,7 +106,7 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
                   <StatCard icon={Target} label="Projected Power" value="92%" color="indigo" />
                   <StatCard icon={Users} label="Target Enrollment" value="450" color="purple" />
                 </div>
-                <div className="p-6 rounded-[32px] bg-white/5 border border-white/10 space-y-4">
+                <div className="p-6 rounded-lg bg-white/5 border border-white/10 space-y-4">
                   <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
                     <Sparkles className="w-3 h-3 text-indigo-400" />
                     Protocol Scan Summary
@@ -117,7 +117,7 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
                 </div>
                 <Button 
                   onClick={handleStartAnalysis}
-                  className="w-full h-14 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs uppercase tracking-[0.2em] rounded-3xl shadow-xl shadow-indigo-500/20 group"
+                  className="w-full h-14 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs uppercase tracking-[0.2em] rounded-lg shadow-xl shadow-indigo-500/20 group"
                 >
                   Initiate Multi-Agent Audit
                   <ChevronRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -145,7 +145,7 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
               </div>
             ) : (
               <div className="space-y-6 animate-in zoom-in-95 duration-500">
-                <div className="flex items-center justify-between p-8 rounded-[40px] bg-indigo-500 shadow-2xl shadow-indigo-500/40 text-white relative overflow-hidden">
+                <div className="flex items-center justify-between p-8 rounded-lg bg-indigo-500 shadow-2xl shadow-indigo-500/40 text-white relative overflow-hidden">
                    <div className="space-y-1 relative z-10">
                       <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Feasibility Score</span>
                       <div className="text-5xl font-black italic tracking-tighter">78.4<span className="text-2xl opacity-40">%</span></div>
@@ -172,7 +172,7 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
                   </div>
                 </div>
 
-                <div className="p-6 rounded-[32px] bg-emerald-500/5 border border-emerald-500/20 border-dashed space-y-3">
+                <div className="p-6 rounded-lg bg-emerald-500/5 border border-emerald-500/20 border-dashed space-y-3">
                    <div className="flex items-center gap-2 text-success text-[10px] font-black uppercase tracking-widest">
                      <CheckCircle2 className="w-3.5 h-3.5" />
                      Agent Recommendation
@@ -189,13 +189,13 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
              <Button 
                 variant="ghost" 
                 onClick={() => setIsOpen(false)}
-                className="flex-1 h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-white"
+                className="flex-1 h-12 rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-white"
               >
                 Dismiss
               </Button>
               {step > 0 && !isAnalyzing && (
                 <Button 
-                  className="flex-3 h-12 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-[10px] uppercase tracking-widest rounded-2xl px-8 shadow-lg shadow-indigo-500/20"
+                  className="flex-3 h-12 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-[10px] uppercase tracking-widest rounded-lg px-8 shadow-lg shadow-indigo-500/20"
                 >
                   Apply Operational Optimization
                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -210,9 +210,9 @@ export function FeasibilityAnalyst({ simulationName }: FeasibilityAnalystProps) 
 
 function StatCard({ icon: Icon, label, value, color }: any) {
   return (
-    <div className="p-6 rounded-[32px] bg-white/5 border border-white/10 group hover:border-white/20 transition-all text-left">
+    <div className="p-6 rounded-lg bg-white/5 border border-white/10 group hover:border-white/20 transition-all text-left">
       <div className={cn(
-        "w-10 h-10 rounded-2xl flex items-center justify-center mb-3",
+        "w-10 h-10 rounded-lg flex items-center justify-center mb-3",
         color === "indigo" ? "bg-indigo-500/10 text-indigo-500" : "bg-purple-500/10 text-purple-500"
       )}>
         <Icon className="w-5 h-5" />
@@ -228,9 +228,9 @@ function StatCard({ icon: Icon, label, value, color }: any) {
 function RiskItem({ risk, mitigation, severity }: { risk: string, mitigation: string, severity: 'low' | 'medium' | 'high' }) {
   const color = severity === 'high' ? 'rose' : severity === 'medium' ? 'amber' : 'emerald'
   return (
-    <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-start gap-4 text-left group hover:bg-white/[0.04] transition-all">
+    <div className="p-4 rounded-lg bg-white/[0.02] border border-white/5 flex items-start gap-4 text-left group hover:bg-white/[0.04] transition-all">
       <div className={cn(
-        "p-2 rounded-xl mt-0.5",
+        "p-2 rounded-lg mt-0.5",
         severity === 'high' ? "bg-rose-500/10 text-destructive" : severity === 'medium' ? "bg-amber-500/10 text-warning" : "bg-emerald-500/10 text-success"
       )}>
         <AlertCircle className="w-4 h-4" />

@@ -27,7 +27,7 @@ export function EvaluationEngine() {
         <div className="p-8 h-full overflow-y-auto no-scrollbar bg-transparent">
             <div className="flex items-center justify-between mb-10">
                 <div className="flex items-center gap-4">
-                    <div className="p-2.5 bg-success/10 text-success rounded-xl border border-success/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                    <div className="p-2.5 bg-success/10 text-success rounded-lg border border-success/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                         <ShieldCheck className="h-6 w-6" />
                     </div>
                     <div>
@@ -36,11 +36,11 @@ export function EvaluationEngine() {
                     </div>
                 </div>
                 <div className="flex gap-3">
-                    <Button variant="outline" size="sm" className="bg-card/40 border-border/50 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2.5 px-4 h-10 shadow-premium backdrop-blur-md">
+                    <Button variant="outline" size="sm" className="bg-card/40 border-border/50 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2.5 px-4 h-10 shadow-premium backdrop-blur-md">
                         <Filter className="h-4 w-4" />
                         Configure Judges
                     </Button>
-                    <Button size="sm" className="bg-primary hover:bg-primary/90 rounded-xl text-[10px] font-black uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/20 gap-2.5 px-5 h-10">
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 rounded-lg text-[10px] font-black uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/20 gap-2.5 px-5 h-10">
                         <Download className="h-4 w-4" />
                         Export Audit
                     </Button>
@@ -50,7 +50,7 @@ export function EvaluationEngine() {
             {/* Metric Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                 {EVAL_METRICS.map((metric) => (
-                    <div key={metric.name} className="bg-card/40 border border-border/50 rounded-[32px] p-7 shadow-premium hover:shadow-[0_0_30px_rgba(var(--primary),0.05)] hover:bg-card/60 hover:scale-[1.02] transition-all group overflow-hidden relative backdrop-blur-xl">
+                    <div key={metric.name} className="bg-card/40 border border-border/50 rounded-lg p-7 shadow-premium hover:shadow-[0_0_30px_rgba(var(--primary),0.05)] hover:bg-card/60 hover:scale-[1.02] transition-all group overflow-hidden relative backdrop-blur-xl">
                         <div className="flex items-center justify-between mb-5">
                             <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">{metric.name}</span>
                             <div className={cn(
@@ -75,15 +75,15 @@ export function EvaluationEngine() {
             </div>
 
             {/* Detailed Evaluation Feed */}
-            <div className="bg-card/40 border border-border/50 rounded-[32px] p-8 shadow-premium backdrop-blur-xl">
+            <div className="bg-card/40 border border-border/50 rounded-lg p-8 shadow-premium backdrop-blur-xl">
                 <h3 className="text-xs font-black text-muted-foreground/50 uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
                     <div className="h-1 w-8 bg-primary/30 rounded-full" />
                     Automated Evaluation Feed
                 </h3>
                 <div className="space-y-6">
                     {[1, 2, 3].map((i) => (
-                        <div key={i} className="flex items-start gap-8 p-8 rounded-3xl border border-border/30 bg-muted/20 hover:bg-muted/40 hover:border-primary/20 transition-all group">
-                            <div className="p-4 bg-muted/50 rounded-2xl text-muted-foreground border border-border/30 group-hover:text-primary transition-colors">
+                        <div key={i} className="flex items-start gap-8 p-8 rounded-lg border border-border/30 bg-muted/20 hover:bg-muted/40 hover:border-primary/20 transition-all group">
+                            <div className="p-4 bg-muted/50 rounded-lg text-muted-foreground border border-border/30 group-hover:text-primary transition-colors">
                                 <FileSearch className="h-6 w-6" />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -110,8 +110,8 @@ export function EvaluationEngine() {
                                 </div>
                             </div>
                             <div className="flex flex-col gap-3">
-                                <Button variant="outline" size="sm" className="bg-success/10 text-success rounded-xl text-[10px] font-black border-success/20 hover:bg-success/20 h-9 px-6 uppercase tracking-widest">APPROVE</Button>
-                                <Button variant="outline" size="sm" className="bg-rose-500/10 text-rose-500 rounded-xl text-[10px] font-black border-rose-500/20 hover:bg-rose-500/20 h-9 px-6 uppercase tracking-widest">FLAG</Button>
+                                <Button variant="outline" size="sm" className="bg-success/10 text-success rounded-lg text-[10px] font-black border-success/20 hover:bg-success/20 h-9 px-6 uppercase tracking-widest">APPROVE</Button>
+                                <Button variant="outline" size="sm" className="bg-rose-500/10 text-rose-500 rounded-lg text-[10px] font-black border-rose-500/20 hover:bg-rose-500/20 h-9 px-6 uppercase tracking-widest">FLAG</Button>
                             </div>
                         </div>
                     ))}

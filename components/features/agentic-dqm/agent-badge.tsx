@@ -43,7 +43,7 @@ export const AgentBadge = ({ type, thought }: AgentBadgeProps) => {
                         whileHover={{ scale: 1.15, rotate: 5 }}
                         whileTap={{ scale: 0.95 }}
                         className={cn(
-                            "p-2 rounded-xl cursor-help shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-white/10 transition-all",
+                            "p-2 rounded-lg cursor-help shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-white/10 transition-all",
                             config.bg
                         )}
                     >

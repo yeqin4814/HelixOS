@@ -203,7 +203,7 @@ export function MetadataCatalog() {
                             </div>
                         </div>
 
-                        <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+                        <div className="bg-card rounded-lg border border-border shadow-sm overflow-hidden">
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-muted/50 border-b border-border">
                                     <tr>

@@ -13,7 +13,7 @@ interface ActiveChainsProps {
 
 export function ActiveChains({ chains, selectedChainId, onSelectChain }: ActiveChainsProps) {
     return (
-        <div className="rounded-2xl border border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden shadow-premium">
+        <div className="rounded-lg border border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden shadow-premium">
             <div className="flex items-center justify-between p-4 border-b border-border bg-muted/30">
                 <div className="flex items-center gap-3">
                     <div className="h-8 w-8 rounded-lg bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
@@ -30,7 +30,7 @@ export function ActiveChains({ chains, selectedChainId, onSelectChain }: ActiveC
                     <Search className="absolute left-3 top-3 h-3.5 w-3.5 text-muted-foreground/40" />
                     <Input 
                         placeholder="Search chains…" 
-                        className="pl-9 h-10 text-[11px] bg-background/40 border-border/50 rounded-xl focus:ring-primary/20" 
+                        className="pl-9 h-10 text-[11px] bg-background/40 border-border/50 rounded-lg focus:ring-primary/20" 
                     />
                 </div>
                 <div className="space-y-3">
@@ -55,7 +55,7 @@ function ChainCard({ chain, isSelected, onToggle }: { chain: LineageChain; isSel
         <button
             onClick={onToggle}
             className={cn(
-                "w-full text-left p-4 rounded-xl border transition-all duration-300 group hover:shadow-md",
+                "w-full text-left p-4 rounded-lg border transition-all duration-300 group hover:shadow-md",
                 isSelected
                     ? "border-primary/40 bg-primary/10 ring-1 ring-primary/20 shadow-premium translate-x-1"
                     : "border-border/50 bg-muted/20 hover:bg-muted/40 hover:border-border"

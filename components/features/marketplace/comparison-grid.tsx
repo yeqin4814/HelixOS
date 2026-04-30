@@ -108,7 +108,7 @@ function GridHeaderCell({ source }: { source: DataSourceComparison }) {
             layout
             className="p-6 bg-muted/5 border-b border-l border-border flex flex-col items-center text-center gap-3"
         >
-            <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center text-primary font-bold text-xl mb-1 shadow-inner">
+            <div className="h-14 w-14 rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center text-primary font-bold text-xl mb-1 shadow-inner">
                 {source.vendor.charAt(0)}
             </div>
             <h3 className="font-heading font-bold text-lg text-foreground line-clamp-1">{source.title}</h3>
@@ -200,7 +200,7 @@ export function ComparisonGrid({ sources: initialSources, useCase, categories }:
         <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-xl border border-border bg-card shadow-xl overflow-hidden backdrop-blur-sm"
+            className="rounded-lg border border-border bg-card shadow-xl overflow-hidden backdrop-blur-sm"
         >
             <div className="grid overflow-x-auto" style={{ gridTemplateColumns: `260px repeat(${sources.length}, minmax(300px, 1fr))` }}>
 

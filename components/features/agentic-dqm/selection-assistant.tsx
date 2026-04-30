@@ -118,7 +118,7 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
             {/* STICKY HEADER */}
             <CardHeader className="p-4 border-b border-border bg-muted/20 shrink-0">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center ring-4 ring-blue-50/10">
+                    <div className="h-10 w-10 rounded-lg bg-blue-600 flex items-center justify-center ring-4 ring-blue-50/10">
                         <Cpu className="h-5 w-5 text-white" />
                     </div>
                     <div>
@@ -139,7 +139,7 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
                                 </Avatar>
                             )}
                             <div className={cn(
-                                "max-w-[85%] p-3 rounded-2xl text-[11px] leading-relaxed font-medium transition-all animate-in fade-in slide-in-from-bottom-2",
+                                "max-w-[85%] p-3 rounded-lg text-[11px] leading-relaxed font-medium transition-all animate-in fade-in slide-in-from-bottom-2",
                                 m.role === 'user'
                                     ? "bg-blue-600 text-white rounded-tr-none"
                                     : "bg-muted/50 text-foreground/80 border border-border rounded-tl-none"
@@ -168,7 +168,7 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
                             <Avatar className="h-8 w-8 mt-1 border border-border">
                                 <AvatarFallback className="bg-blue-600 text-white animate-pulse"><Bot className="h-4 w-4" /></AvatarFallback>
                             </Avatar>
-                            <div className="p-3 bg-muted/50 rounded-2xl rounded-tl-none border border-border flex gap-1 items-center">
+                            <div className="p-3 bg-muted/50 rounded-lg rounded-tl-none border border-border flex gap-1 items-center">
                                 <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                                 <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                                 <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -186,10 +186,10 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Define your analysis intent…"
-                        className="bg-background/80 border-border text-foreground placeholder:text-muted-foreground/50 text-[11px] h-10 focus-visible:ring-blue-600 rounded-xl"
+                        className="bg-background/80 border-border text-foreground placeholder:text-muted-foreground/50 text-[11px] h-10 focus-visible:ring-blue-600 rounded-lg"
                         aria-label="Chat input"
                     />
-                    <Button type="submit" size="icon" disabled={isLoading || !input.trim()} className="h-10 w-10 shrink-0 bg-blue-600 hover:bg-blue-700 shadow-none rounded-xl" aria-label="Send message">
+                    <Button type="submit" size="icon" disabled={isLoading || !input.trim()} className="h-10 w-10 shrink-0 bg-blue-600 hover:bg-blue-700 shadow-none rounded-lg" aria-label="Send message">
                         <Send className="h-4 w-4" />
                     </Button>
                 </form>

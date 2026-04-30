@@ -12,7 +12,7 @@ export function PipelineWatch() {
                 Data Partnership Watch
             </h2>
 
-            <div className="relative aspect-square w-full rounded-2xl bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/50 overflow-hidden flex items-center justify-center group transition-colors duration-700">
+            <div className="relative aspect-square w-full rounded-lg bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/50 overflow-hidden flex items-center justify-center group transition-colors duration-700">
                 {/* Hex Mesh Background */}
                 <div
                     className="absolute inset-0 opacity-[0.03] dark:opacity-5 pointer-events-none"
@@ -52,7 +52,7 @@ export function PipelineWatch() {
                 </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-teal-50 dark:bg-teal-500/5 border border-teal-200 dark:border-teal-500/20 flex items-center gap-4 transition-colors duration-700">
+            <div className="p-4 rounded-lg bg-teal-50 dark:bg-teal-500/5 border border-teal-200 dark:border-teal-500/20 flex items-center gap-4 transition-colors duration-700">
                 <div className="h-10 w-10 flex-shrink-0 rounded-lg bg-teal-100 dark:bg-teal-500/10 flex items-center justify-center border border-teal-200 dark:border-teal-500/20">
                     <FileText className="h-5 w-5 text-teal-600 dark:text-teal-500" />
                 </div>
@@ -74,7 +74,7 @@ export function ComplianceSentinel() {
             </h2>
 
             <div className="grid gap-3">
-                <div className="p-4 rounded-xl bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/50 flex flex-col gap-2 relative overflow-hidden group transition-colors duration-700">
+                <div className="p-4 rounded-lg bg-white dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/50 flex flex-col gap-2 relative overflow-hidden group transition-colors duration-700">
                     <div className="flex items-center justify-between">
                         <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-500 leading-none">Rhapsido® US Launch</span>
                         <Timer className="h-3 w-3 text-slate-400 dark:text-slate-600" />
@@ -88,7 +88,7 @@ export function ComplianceSentinel() {
                     </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-success/5 border border-emerald-200 dark:border-success/20 flex items-center justify-between transition-colors duration-700">
+                <div className="p-4 rounded-lg bg-emerald-50 dark:bg-success/5 border border-emerald-200 dark:border-success/20 flex items-center justify-between transition-colors duration-700">
                     <div className="flex items-center gap-3">
                         <div className="h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
                         <span className="text-[10px] font-bold text-slate-900 dark:text-slate-200 uppercase tracking-widest">GDPR Audit</span>

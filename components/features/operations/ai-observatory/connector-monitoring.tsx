@@ -225,11 +225,11 @@ export function ConnectorMonitoring() {
                 </div>
                 <div className="flex items-center gap-4">
                     <InlineStatus feedback={feedback} />
-                    <Button variant="outline" className="h-10 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 bg-background/20 backdrop-blur-xl border-border/50">
+                    <Button variant="outline" className="h-10 px-6 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2 bg-background/20 backdrop-blur-xl border-border/50">
                         <ShieldAlert className="h-3.5 w-3.5 text-rose-500" />
                         Circuit Breakers
                     </Button>
-                    <Button variant="outline" className="h-10 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 bg-indigo-600/10 text-indigo-500 border-indigo-500/20">
+                    <Button variant="outline" className="h-10 px-6 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2 bg-indigo-600/10 text-indigo-500 border-indigo-500/20">
                         <Settings2 className="h-3.5 w-3.5" />
                         Connector Config
                     </Button>
@@ -288,7 +288,7 @@ export function ConnectorMonitoring() {
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 className={cn(
-                                    "grid grid-cols-12 items-center p-6 rounded-3xl border transition-all group/row",
+                                    "grid grid-cols-12 items-center p-6 rounded-lg border transition-all group/row",
                                     c.status === "Offline" ? "bg-rose-500/5 border-rose-500/20" :
                                         c.status === "Degraded" ? "bg-warning/5 border-warning/20" :
                                             "bg-card/40 border-border hover:bg-card/60 hover:border-primary/30 shadow-sm"
@@ -296,7 +296,7 @@ export function ConnectorMonitoring() {
                             >
                                 <div className="col-span-4 flex items-center gap-4">
                                     <div className={cn(
-                                        "h-12 w-12 rounded-2xl flex items-center justify-center text-white shadow-lg",
+                                        "h-12 w-12 rounded-lg flex items-center justify-center text-white shadow-lg",
                                         c.type === "mcp" ? "bg-indigo-600 shadow-indigo-500/20" :
                                             c.type === "api" ? "bg-emerald-600 shadow-emerald-500/20" :
                                                 "bg-violet-600 shadow-violet-500/20"
@@ -351,13 +351,13 @@ export function ConnectorMonitoring() {
                                     <Button
                                         size="sm"
                                         variant="ghost"
-                                        className="h-9 px-4 rounded-xl text-[9px] font-black uppercase tracking-widest bg-background/50 border border-border/50 hover:bg-background"
+                                        className="h-9 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest bg-background/50 border border-border/50 hover:bg-background"
                                         onClick={() => resolveIssue(c.id, c.name)}
                                     >
                                         <RefreshCcw className="h-3 w-3 mr-2 text-primary" />
                                         Resolution
                                     </Button>
-                                    <Button size="icon" variant="ghost" className="h-9 w-9 rounded-xl bg-background/50 border border-border/50 hover:text-rose-500">
+                                    <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg bg-background/50 border border-border/50 hover:text-rose-500">
                                         <Unplug className="h-4 w-4" />
                                     </Button>
                                 </div>
@@ -368,7 +368,7 @@ export function ConnectorMonitoring() {
             </div>
 
             {/* Sticky Action Bar */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-card/80 glass backdrop-blur-2xl border border-border/50 rounded-[2rem] p-3 px-8 shadow-2xl flex items-center gap-8 z-30 ring-1 ring-white/10">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-card/80 glass backdrop-blur-2xl border border-border/50 rounded-lg p-3 px-8 shadow-2xl flex items-center gap-8 z-30 ring-1 ring-white/10">
                 <div className="flex items-center gap-4 pr-8 border-r border-border/50">
                     <div className="flex -space-x-1.5">
                         <div className="h-6 w-6 rounded-full bg-success border-2 border-background flex items-center justify-center text-[10px] text-white">4</div>
@@ -385,7 +385,7 @@ export function ConnectorMonitoring() {
                     <button className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground flex items-center gap-2 transition-all">
                         <Lock className="h-3.5 w-3.5" /> Rotate Keys
                     </button>
-                    <Button className="h-10 px-6 rounded-2xl text-[10px] font-black uppercase tracking-widest gap-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-500/20 transition-all active:scale-95">
+                    <Button className="h-10 px-6 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-500/20 transition-all active:scale-95">
                         <Command className="h-4 w-4" /> Resolve All Critical
                     </Button>
                 </div>
@@ -403,9 +403,9 @@ function StatusSummaryCard({ label, value, icon: Icon, color, sub }: { label: st
     }
 
     return (
-        <div className="bg-card/40 glass border border-border rounded-3xl p-6 shadow-sm hover:translate-y-[-2px] transition-all">
+        <div className="bg-card/40 glass border border-border rounded-lg p-6 shadow-sm hover:translate-y-[-2px] transition-all">
             <div className="flex items-center justify-between mb-4">
-                <div className={cn("p-2 rounded-xl border", colors[color as keyof typeof colors])}>
+                <div className={cn("p-2 rounded-lg border", colors[color as keyof typeof colors])}>
                     <Icon className="h-5 w-5" />
                 </div>
                 <div className="h-1.5 w-1.5 rounded-full bg-success shadow-[0_0_5px_rgba(16,185,129,0.5)]" />

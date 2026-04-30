@@ -74,12 +74,12 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
     ]
 
     return (
-        <div className={cn("grid grid-cols-1 md:grid-cols-12 gap-0 border border-border rounded-2xl overflow-hidden bg-card shadow-2xl h-[700px]", className)}>
+        <div className={cn("grid grid-cols-1 md:grid-cols-12 gap-0 border border-border rounded-lg overflow-hidden bg-card shadow-2xl h-[700px]", className)}>
             {/* Left Panel: Protocol Draft (Agent Generated) */}
             <div className="md:col-span-5 border-r border-border bg-muted/10 flex flex-col overflow-hidden">
                 <header className="p-6 border-b border-border bg-background/50 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-indigo-600/10 flex items-center justify-center border border-indigo-500/20">
+                        <div className="h-10 w-10 rounded-lg bg-indigo-600/10 flex items-center justify-center border border-indigo-500/20">
                             <FileText className="h-5 w-5 text-indigo-500" />
                         </div>
                         <div>
@@ -95,7 +95,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                             <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                                 <Users className="h-3 w-3" /> 1.0 Study Population
                             </h5>
-                            <div className="p-4 rounded-xl bg-card border border-border/50 text-xs leading-relaxed group hover:border-indigo-500/30 transition-colors">
+                            <div className="p-4 rounded-lg bg-card border border-border/50 text-xs leading-relaxed group hover:border-indigo-500/30 transition-colors">
                                 <p className="font-bold mb-1">Target Cohort:</p>
                                 <p className="text-muted-foreground italic">"{pico?.population || "Cohort definition pending..."}"</p>
                                 <div className="mt-3 pt-3 border-t border-border/30 flex gap-2">
@@ -109,7 +109,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                             <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                                 <Microscope className="h-3 w-3" /> 2.0 Intervention Arm
                             </h5>
-                            <div className="p-4 rounded-xl bg-card border border-border/50 text-xs leading-relaxed group hover:border-indigo-500/30 transition-colors">
+                            <div className="p-4 rounded-lg bg-card border border-border/50 text-xs leading-relaxed group hover:border-indigo-500/30 transition-colors">
                                 <p className="font-bold mb-1">Drug/Regimen:</p>
                                 <p className="text-muted-foreground italic">"{pico?.intervention || "Intervention pending..."}"</p>
                                 <div className="mt-3 pt-3 border-t border-border/30">
@@ -122,7 +122,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                             <h5 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                                 <Target className="h-3 w-3" /> 3.0 Outcomes
                             </h5>
-                            <div className="p-4 rounded-xl bg-card border border-border/50 text-xs leading-relaxed group hover:border-indigo-500/30 transition-colors">
+                            <div className="p-4 rounded-lg bg-card border border-border/50 text-xs leading-relaxed group hover:border-indigo-500/30 transition-colors">
                                 <p className="font-bold mb-1">Primary Endpoint:</p>
                                 <p className="text-muted-foreground italic">"{pico?.outcome || "Outcome pending..."}"</p>
                             </div>
@@ -134,7 +134,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                     <Button 
                         onClick={handleSimulate}
                         disabled={isSimulating || !pico?.population}
-                        className="w-full h-12 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow-lg shadow-indigo-500/20 font-black uppercase tracking-widest text-[10px] gap-2"
+                        className="w-full h-12 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-lg shadow-indigo-500/20 font-black uppercase tracking-widest text-[10px] gap-2"
                     >
                         {isSimulating ? (
                             <Activity className="h-4 w-4 animate-spin-slow" />
@@ -210,7 +210,7 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                                                 initial={{ opacity: 0, scale: 0.9 }}
                                                 animate={{ opacity: 1, scale: 1 }}
                                                 transition={{ delay: i * 0.1 }}
-                                                className="p-5 rounded-2xl bg-card border border-border hover:border-indigo-500/30 transition-all shadow-sm"
+                                                className="p-5 rounded-lg bg-card border border-border hover:border-indigo-500/30 transition-all shadow-sm"
                                             >
                                                 <div className="flex items-center gap-2 mb-3">
                                                     <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center">
@@ -235,10 +235,10 @@ export function InSilicoWorkbench({ pico, traceId, className }: InSilicoWorkbenc
                                         <motion.div 
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            className="col-span-2 p-5 rounded-2xl bg-indigo-500/5 border border-indigo-500/20"
+                                            className="col-span-2 p-5 rounded-lg bg-indigo-500/5 border border-indigo-500/20"
                                         >
                                             <div className="flex items-start gap-4">
-                                                <div className="h-10 w-10 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+                                                <div className="h-10 w-10 rounded-lg bg-indigo-600 flex items-center justify-center shrink-0">
                                                     <Sparkles className="h-5 w-5 text-white" />
                                                 </div>
                                                 <div className="space-y-2">

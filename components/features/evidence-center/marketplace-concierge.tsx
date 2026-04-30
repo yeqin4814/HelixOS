@@ -105,12 +105,12 @@ export function MarketplaceConcierge({
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, scale: 0.95 }}
                                     transition={{ delay: idx * 0.1 }}
-                                    className="group relative rounded-2xl border border-border bg-card p-4 hover:border-primary/30 transition-all cursor-pointer shadow-sm hover:shadow-md"
+                                    className="group relative rounded-lg border border-border bg-card p-4 hover:border-primary/30 transition-all cursor-pointer shadow-sm hover:shadow-md"
                                     onClick={() => onSelectSource?.(item)}
                                 >
                                     <div className="flex justify-between items-start mb-3">
                                         <div className={cn(
-                                            "h-9 w-9 rounded-xl border flex items-center justify-center transition-colors shadow-inner",
+                                            "h-9 w-9 rounded-lg border flex items-center justify-center transition-colors shadow-inner",
                                             item.type === "Data Product" 
                                                 ? "bg-warning/10 border-warning/20 text-warning group-hover:bg-warning group-hover:text-white"
                                                 : "bg-primary/10 border-primary/20 text-primary group-hover:bg-primary group-hover:text-white"
@@ -157,7 +157,7 @@ export function MarketplaceConcierge({
             </div>
 
             <div className="p-4 border-t border-border bg-background/50">
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-10 px-6 rounded-xl shadow-lg shadow-primary/20 gap-2 text-[10px] uppercase tracking-wider">
+                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-10 px-6 rounded-lg shadow-lg shadow-primary/20 gap-2 text-[10px] uppercase tracking-wider">
                     <ExternalLink className="h-3.5 w-3.5" />
                     Open Evidence Desk
                 </Button>

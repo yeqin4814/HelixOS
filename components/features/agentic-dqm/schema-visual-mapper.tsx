@@ -158,7 +158,7 @@ export const SchemaVisualMapper = ({
     };
 
     return (
-        <Card className="p-8 bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 rounded-[40px] shadow-2xl relative overflow-hidden h-full min-h-[850px] flex flex-col">
+        <Card className="p-8 bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 rounded-lg shadow-2xl relative overflow-hidden h-full min-h-[850px] flex flex-col">
             <div className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
                 <BrainCircuit className="h-40 w-40 text-indigo-500" />
             </div>
@@ -195,7 +195,7 @@ export const SchemaVisualMapper = ({
                                     {isProfiling ? "Profiling..." : "Profiler"}
                                 </button>
                             </TooltipTrigger>
-                            <TooltipContent className="bg-slate-950 text-white border-slate-800 rounded-xl p-3">
+                            <TooltipContent className="bg-slate-950 text-white border-slate-800 rounded-lg p-3">
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-400 mb-1">Execute White Rabbit</p>
                                 <p className="text-[9px] opacity-60">Generate value distributions and column metrics</p>
                             </TooltipContent>
@@ -303,7 +303,7 @@ export const SchemaVisualMapper = ({
                                     <motion.div
                                         onClick={() => onTableSelect?.(tableName)}
                                         className={cn(
-                                            "p-4 rounded-[24px] border-2 transition-all cursor-pointer group relative overflow-hidden",
+                                            "p-4 rounded-lg border-2 transition-all cursor-pointer group relative overflow-hidden",
                                             isSelected 
                                                 ? "border-indigo-600 bg-indigo-600 shadow-lg shadow-indigo-600/20" 
                                                 : "border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500/30"
@@ -312,7 +312,7 @@ export const SchemaVisualMapper = ({
                                         <div className="flex items-center justify-between relative z-10">
                                             <div className="flex items-center gap-3">
                                                 <div className={cn(
-                                                    "h-9 w-9 rounded-xl flex items-center justify-center transition-all",
+                                                    "h-9 w-9 rounded-lg flex items-center justify-center transition-all",
                                                     isSelected ? "bg-white/20 text-white" : "bg-slate-50 dark:bg-slate-950 text-slate-400 group-hover:text-indigo-500"
                                                 )}>
                                                     <TableIcon className="h-4.5 w-4.5" />
@@ -349,7 +349,7 @@ export const SchemaVisualMapper = ({
                                                 className="pl-4 space-y-4 overflow-hidden border-l-2 border-indigo-100 dark:border-indigo-900/30 ml-4 py-4"
                                             >
                                                 {/* Table-to-Table Mapping Selector */}
-                                                <div className="bg-slate-50 dark:bg-slate-950/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2">
+                                                <div className="bg-slate-50 dark:bg-slate-950/50 p-4 rounded-lg border border-slate-100 dark:border-slate-800 space-y-2">
                                                     <div className="flex items-center gap-2 text-[8px] font-black uppercase tracking-widest text-slate-400">
                                                         <Database className="h-2.5 w-2.5" />
                                                         Primary Target OMOP Table
@@ -360,7 +360,7 @@ export const SchemaVisualMapper = ({
                                                             ...tableTargetMappings,
                                                             [tableName]: e.target.value
                                                         })}
-                                                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-[10px] font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                                                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-[10px] font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
                                                     >
                                                         <option value="">Select Target...</option>
                                                         {Object.keys(OMOP_V54_SCHEMA).sort().map(t => (
@@ -384,7 +384,7 @@ export const SchemaVisualMapper = ({
                                                             animate={{ x: 0, opacity: 1 }}
                                                             transition={{ delay: i * 0.03 }}
                                                             className={cn(
-                                                                "p-3 rounded-2xl border-2 transition-all cursor-pointer group relative",
+                                                                "p-3 rounded-lg border-2 transition-all cursor-pointer group relative",
                                                                 isFieldSelected 
                                                                     ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30" 
                                                                     : isMapped 
@@ -449,11 +449,11 @@ export const SchemaVisualMapper = ({
                             </motion.div>
                             
                             <h3 className="text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] mb-4">Concept Probe</h3>
-                            <div className="w-full p-5 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 space-y-3 relative overflow-hidden group">
+                            <div className="w-full p-5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 space-y-3 relative overflow-hidden group">
                                 <p className="text-[10px] leading-relaxed text-slate-500 font-bold uppercase tracking-tight">
                                     Analyzing target alignments for <span className="text-indigo-600 font-black">{selectedSource}</span>
                                 </p>
-                                <div className="text-[9px] font-medium text-slate-400 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm leading-snug">
+                                <div className="text-[9px] font-medium text-slate-400 bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm leading-snug">
                                     "Pick a target column on the right stack to complete the mapping. The Oracle recommends searching in <span className="text-indigo-500 font-black">PERSON</span> or <span className="text-indigo-500 font-black">OBSERVATION</span> based on semantic profile."
                                 </div>
                                 
@@ -466,7 +466,7 @@ export const SchemaVisualMapper = ({
                                                 onMouseEnter={() => setHoveredMapping(m)}
                                                 onMouseLeave={() => setHoveredMapping(null)}
                                                 className={cn(
-                                                    "flex items-center justify-between px-3 py-2 rounded-xl border transition-all",
+                                                    "flex items-center justify-between px-3 py-2 rounded-lg border transition-all",
                                                     m.confidence === 1 
                                                         ? "bg-success/5 border-success/20 dark:border-success/10" 
                                                         : "bg-white dark:bg-slate-900 border-indigo-100 dark:border-indigo-900/40"
@@ -528,7 +528,7 @@ export const SchemaVisualMapper = ({
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 placeholder="Search OMOP Tables..."
-                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 rounded-xl py-2 pl-9 pr-3 text-[10px] font-extrabold uppercase tracking-tight transition-all placeholder:text-slate-300"
+                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 rounded-lg py-2 pl-9 pr-3 text-[10px] font-extrabold uppercase tracking-tight transition-all placeholder:text-slate-300"
                             />
                         </div>
                     </div>
@@ -547,7 +547,7 @@ export const SchemaVisualMapper = ({
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: i * 0.05 }}
                                     className={cn(
-                                        "rounded-2xl border transition-all duration-300 relative overflow-hidden group/target",
+                                        "rounded-lg border transition-all duration-300 relative overflow-hidden group/target",
                                         isActive 
                                             ? "border-pink-500/30 bg-pink-500/5 shadow-sm" 
                                             : "border-slate-100 dark:border-slate-800/50 bg-white dark:bg-slate-900/50 opacity-60 hover:opacity-100"
@@ -582,7 +582,7 @@ export const SchemaVisualMapper = ({
                                                     <div 
                                                         key={`tm-${midx}`} 
                                                         className={cn(
-                                                            "flex items-center justify-between gap-2 p-2 rounded-xl border transition-all shadow-sm",
+                                                            "flex items-center justify-between gap-2 p-2 rounded-lg border transition-all shadow-sm",
                                                             isHighlighted 
                                                                 ? "bg-indigo-600 border-indigo-500 text-white" 
                                                                 : "bg-white dark:bg-slate-900 border-indigo-50/50 dark:border-indigo-900/20"
@@ -624,7 +624,7 @@ export const SchemaVisualMapper = ({
                                                         <button
                                                             key={field.name}
                                                             onClick={() => handleCreateMapping(selectedSource, tableName, field.name)}
-                                                            className="w-full flex items-center justify-between p-2 rounded-xl bg-white/40 dark:bg-slate-900/40 hover:bg-indigo-600 hover:text-white group/field transition-all border border-transparent hover:border-indigo-400 shadow-sm"
+                                                            className="w-full flex items-center justify-between p-2 rounded-lg bg-white/40 dark:bg-slate-900/40 hover:bg-indigo-600 hover:text-white group/field transition-all border border-transparent hover:border-indigo-400 shadow-sm"
                                                         >
                                                             <div className="flex flex-col text-left min-w-0">
                                                                 <span className="text-[10px] font-extrabold uppercase tracking-tighter truncate">{field.name}</span>
@@ -650,11 +650,11 @@ export const SchemaVisualMapper = ({
                             initial={{ x: 400, opacity: 0 }}
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: 400, opacity: 0 }}
-                            className="absolute top-4 bottom-4 right-4 w-80 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[32px] shadow-2xl z-40 overflow-hidden flex flex-col"
+                            className="absolute top-4 bottom-4 right-4 w-80 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg shadow-2xl z-40 overflow-hidden flex flex-col"
                         >
                             <div className="p-5 border-b border-slate-50 dark:border-slate-800/60 flex items-center justify-between bg-indigo-50/30 dark:bg-indigo-900/10">
                                 <div className="flex items-center gap-3">
-                                    <div className="h-8 w-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+                                    <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
                                         <Bot className="h-4 w-4" />
                                     </div>
                                     <div>
@@ -664,7 +664,7 @@ export const SchemaVisualMapper = ({
                                 </div>
                                 <button 
                                     onClick={() => setIsInspectorOpen(false)}
-                                    className="h-8 w-8 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400 transition-colors"
+                                    className="h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400 transition-colors"
                                 >
                                     <X className="h-4 w-4" />
                                 </button>
@@ -673,7 +673,7 @@ export const SchemaVisualMapper = ({
                             <div className="flex-1 overflow-y-auto no-scrollbar p-5">
                                 {selectedSource ? (
                                     <div className="space-y-6">
-                                        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                        <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
                                             <div className="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
                                                 <Layers className="h-2 w-2" />
                                                 Active Investigation
@@ -687,7 +687,7 @@ export const SchemaVisualMapper = ({
                                             <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1">Mapping Logic</h4>
                                             {mappings.find(m => m.sourceColumn === selectedSource) ? (
                                                 <div className="space-y-4">
-                                                    <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-900/10 border border-indigo-100/50 dark:border-indigo-900/20">
+                                                    <div className="p-4 rounded-lg bg-indigo-50/50 dark:bg-indigo-900/10 border border-indigo-100/50 dark:border-indigo-900/20">
                                                         <div className="text-[8px] font-black text-indigo-500 uppercase tracking-widest mb-2 flex items-center justify-between">
                                                             Logic Confidence
                                                             <span className="text-xs">{Math.round(mappings.find(m => m.sourceColumn === selectedSource)!.confidence * 100)}%</span>
@@ -698,7 +698,7 @@ export const SchemaVisualMapper = ({
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <div className="p-8 text-center bg-slate-50/50 dark:bg-slate-900/30 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
+                                                <div className="p-8 text-center bg-slate-50/50 dark:bg-slate-900/30 rounded-lg border border-dashed border-slate-200 dark:border-slate-800">
                                                     <Sparkles className="h-8 w-8 text-slate-200 dark:text-slate-700 mx-auto mb-3" />
                                                     <p className="text-[9px] font-extrabold text-slate-400 uppercase tracking-tighter leading-tight">
                                                         No active mapping found. Map to a target field to see AI derivation logic.
@@ -721,13 +721,13 @@ export const SchemaVisualMapper = ({
                                 {propheticMappings.length > 0 && (
                                     <Button 
                                         onClick={handleApplyAll}
-                                        className="w-full h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black uppercase tracking-widest text-[9px] gap-2 shadow-lg shadow-indigo-200 dark:shadow-none"
+                                        className="w-full h-10 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-black uppercase tracking-widest text-[9px] gap-2 shadow-lg shadow-indigo-200 dark:shadow-none"
                                     >
                                         <CheckCircle2 className="h-3 w-3" />
                                         Apply All Suggestions ({propheticMappings.length})
                                     </Button>
                                 )}
-                                <Button className="w-full h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black uppercase tracking-widest text-[9px] gap-2">
+                                <Button className="w-full h-10 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black uppercase tracking-widest text-[9px] gap-2">
                                     <Sparkles className="h-3 w-3" />
                                     Refine Logic
                                 </Button>

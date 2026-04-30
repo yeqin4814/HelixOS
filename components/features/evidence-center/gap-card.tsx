@@ -15,7 +15,7 @@ export function GapCard({ gap, gapNumber, remediated, index }: GapCardProps) {
     
     return (
         <div 
-            className="p-8 rounded-[2.5rem] border border-border bg-card/40 backdrop-blur-md hover:border-amber-500/50 transition-all cursor-pointer group shadow-premium-subtle hover:shadow-premium relative overflow-hidden" 
+            className="p-8 rounded-lg border border-border bg-card/40 backdrop-blur-md hover:border-amber-500/50 transition-all cursor-pointer group shadow-premium-subtle hover:shadow-premium relative overflow-hidden" 
             data-testid={`gap-card-${index}`}
         >
             <div className="absolute inset-0 bg-gradient-to-br from-amber-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -23,7 +23,7 @@ export function GapCard({ gap, gapNumber, remediated, index }: GapCardProps) {
             <div className="flex justify-between items-start mb-6 relative z-10">
                 <div className="flex items-center gap-3">
                     <div className={cn(
-                        "h-8 w-8 rounded-xl flex items-center justify-center border",
+                        "h-8 w-8 rounded-lg flex items-center justify-center border",
                         isHigh ? "bg-red-500/10 border-red-500/20" : "bg-amber-500/10 border-amber-500/20"
                     )}>
                         {isHigh ? <ShieldAlert className="h-4 w-4 text-red-500" /> : <AlertTriangle className="h-4 w-4 text-amber-500" />}

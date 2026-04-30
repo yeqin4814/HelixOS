@@ -83,7 +83,7 @@ const StakeholderCard = ({
             className="group relative w-full text-left focus:outline-none"
         >
             <div className={cn(
-                "relative bg-card rounded-xl p-6 h-full flex flex-col space-y-6 transition-all border border-border shadow-sm group-hover:border-primary/50 active:scale-[0.99] overflow-hidden"
+                "relative bg-card rounded-lg p-6 h-full flex flex-col space-y-6 transition-all border border-border shadow-sm group-hover:border-primary/50 active:scale-[0.99] overflow-hidden"
             )}>
                 {/* Background Accent Glow */}
                 <div className={cn(
@@ -95,7 +95,7 @@ const StakeholderCard = ({
 
                 <div className="flex items-start justify-between relative z-10">
                     <div className={cn(
-                        "w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border shadow-sm",
+                        "w-12 h-12 rounded-lg flex items-center justify-center transition-all duration-300 border shadow-sm",
                         themeColor === 'indigo' ? "bg-indigo-50 text-indigo-600 border-indigo-100" :
                             themeColor === 'emerald' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
                                 themeColor === 'violet' ? "bg-violet-50 text-violet-600 border-violet-100" :

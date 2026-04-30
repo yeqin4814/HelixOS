@@ -38,7 +38,7 @@ const StrategicPillarNode = ({ data, selected }: { data: any, selected: boolean 
         <motion.div
             animate={{ scale: isSim ? 1.05 : 1 }}
             className={cn(
-                "relative p-1 rounded-[40px] bg-gradient-to-b backdrop-blur-3xl border transition-all duration-700 w-[350px]",
+                "relative p-1 rounded-lg bg-gradient-to-b backdrop-blur-3xl border transition-all duration-700 w-[350px]",
                 "from-white/10 to-transparent dark:from-white/5",
                 selected ? "border-indigo-500 shadow-[0_0_50px_rgba(99,102,241,0.3)]" : "border-border/40 shadow-2xl",
                 isSim ? "border-warning/50 shadow-[0_0_60px_rgba(245,158,11,0.3)]" : ""
@@ -59,7 +59,7 @@ const StrategicPillarNode = ({ data, selected }: { data: any, selected: boolean 
                         <h3 className="text-xl font-black text-foreground uppercase italic tracking-tighter leading-none">{data.label}</h3>
                     </div>
                     <div className={cn(
-                        "p-3 rounded-2xl border transition-colors",
+                        "p-3 rounded-lg border transition-colors",
                         isSim ? "bg-warning/10 border-warning/30 text-warning" : "bg-accent/10 border-border/40 text-indigo-500 dark:text-indigo-400"
                     )}>
                         <TrendingUp className="h-5 w-5" />
@@ -109,7 +109,7 @@ const StrategicPillarNode = ({ data, selected }: { data: any, selected: boolean 
                     </ResponsiveContainer>
                 </div>
 
-                <div className="flex items-center gap-2 mt-4 px-3 py-2 bg-accent/5 rounded-xl border border-border/20 text-[9px] font-bold text-muted-foreground">
+                <div className="flex items-center gap-2 mt-4 px-3 py-2 bg-accent/5 rounded-lg border border-border/20 text-[9px] font-bold text-muted-foreground">
                     <Info className="h-3 w-3 text-indigo-500 dark:text-indigo-400" />
                     <span>Click to expand tactical backbone</span>
                 </div>
@@ -223,7 +223,7 @@ const AgentMoteNode = ({ data }: { data: any }) => {
 
 const MetricNode = ({ data }: { data: any }) => {
     return (
-        <div className="px-6 py-4 rounded-3xl border border-border/40 bg-card/60 dark:bg-white/5 backdrop-blur-3xl shadow-2xl min-w-[200px]">
+        <div className="px-6 py-4 rounded-lg border border-border/40 bg-card/60 dark:bg-white/5 backdrop-blur-3xl shadow-2xl min-w-[200px]">
             <div className="flex flex-col gap-1">
                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{data.label}</span>
                 <div className="flex items-end gap-2">
@@ -367,7 +367,7 @@ export function SpatialCanvas({ persona = 'CDO' }: { persona?: 'CDO' | 'GOV' | '
                     >
                         <MessageSquare className="h-4 w-4 text-indigo-500 dark:text-indigo-300" />
                         <div className="absolute left-full ml-4 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                            <div className="bg-card/90 dark:bg-black/80 backdrop-blur-3xl px-3 py-2 rounded-xl border border-border/40 dark:border-white/10">
+                            <div className="bg-card/90 dark:bg-black/80 backdrop-blur-3xl px-3 py-2 rounded-lg border border-border/40 dark:border-white/10">
                                 <span className="text-[10px] font-black text-indigo-500 dark:text-indigo-400 uppercase tracking-widest block mb-1">JARVIS Alert</span>
                                 <p className="text-[10px] text-foreground/60 leading-tight">Phase III Clinical Feed is lagging.<br />Tap to launch simulation.</p>
                             </div>

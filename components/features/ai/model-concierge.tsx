@@ -74,7 +74,7 @@ const AIModelCard = ({ model, index, onDeploy }: { model: any, index: number, on
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="group relative flex flex-col rounded-2xl p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
+            className="group relative flex flex-col rounded-lg p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
         >
             <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
                 <Target className="h-24 w-24" />
@@ -82,7 +82,7 @@ const AIModelCard = ({ model, index, onDeploy }: { model: any, index: number, on
 
             <div className="flex items-start justify-between mb-6 relative z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
+                    <div className="h-10 w-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
                         <Cpu className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
@@ -100,18 +100,18 @@ const AIModelCard = ({ model, index, onDeploy }: { model: any, index: number, on
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-4 relative z-10">
-                <div className="p-3 rounded-xl bg-muted/30 border border-border/50 text-center">
+                <div className="p-3 rounded-lg bg-muted/30 border border-border/50 text-center">
                     <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 block mb-1">Context</span>
                     <span className="text-sm font-black text-foreground">{model.contextWindow / 1000}k</span>
                 </div>
-                <div className="p-3 rounded-xl bg-muted/30 border border-border/50 text-center">
+                <div className="p-3 rounded-lg bg-muted/30 border border-border/50 text-center">
                     <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60 block mb-1">Cost / 1k</span>
                     <span className="text-sm font-black text-foreground">${model.costPer1k.toFixed(3)}</span>
                 </div>
             </div>
 
             {model.scores && (
-                <div className="mt-2 mb-6 p-3 rounded-xl bg-muted/20 border border-border/50 flex flex-col gap-3 relative z-10">
+                <div className="mt-2 mb-6 p-3 rounded-lg bg-muted/20 border border-border/50 flex flex-col gap-3 relative z-10">
                     <div className="flex items-center gap-2 mb-1">
                         <ShieldCheck className="h-3 w-3 text-primary" />
                         <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Performance Profile</span>
@@ -211,7 +211,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-4xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex mx-auto"
+                        className="relative w-full max-w-4xl h-[85vh] bg-background border border-border rounded-lg shadow-2xl overflow-hidden flex mx-auto"
                     >
                         {/* Main Content Area */}
                         <div className="flex-1 flex flex-col relative overflow-hidden bg-background shadow-xl shadow-black/5">
@@ -268,7 +268,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                         value={intent}
                                                         onChange={(e) => setIntent(e.target.value)}
                                                         placeholder="e.g. I need a model for high-precision genomics extraction with low latency..."
-                                                        className="w-full h-48 bg-muted/30 border border-border rounded-2xl p-8 text-xl font-medium resize-none focus:outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/30 text-foreground shadow-sm"
+                                                        className="w-full h-48 bg-muted/30 border border-border rounded-lg p-8 text-xl font-medium resize-none focus:outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/30 text-foreground shadow-sm"
                                                         onKeyDown={(e) => {
                                                             if (e.key === 'Enter' && !e.shiftKey) {
                                                                 e.preventDefault()
@@ -280,7 +280,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                         data-testid="submit-intent"
                                                         onClick={handleIntentSubmit}
                                                         disabled={!intent.trim() || isLoading}
-                                                        className="absolute bottom-6 right-6 h-16 w-16 bg-primary text-white rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center hover:scale-110 active:scale-95 transition-all disabled:opacity-50"
+                                                        className="absolute bottom-6 right-6 h-16 w-16 bg-primary text-white rounded-lg shadow-xl shadow-primary/20 flex items-center justify-center hover:scale-110 active:scale-95 transition-all disabled:opacity-50"
                                                     >
                                                         <Send className="h-6 w-6" />
                                                     </button>
@@ -293,7 +293,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                             <button
                                                                 key={preset}
                                                                 onClick={() => setIntent(preset)}
-                                                                className="px-6 py-3 rounded-2xl border border-border hover:border-primary/40 hover:bg-primary/5 text-xs font-bold text-muted-foreground transition-all active:scale-95"
+                                                                className="px-6 py-3 rounded-lg border border-border hover:border-primary/40 hover:bg-primary/5 text-xs font-bold text-muted-foreground transition-all active:scale-95"
                                                             >
                                                                 {preset}
                                                             </button>
@@ -312,9 +312,9 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                             className="space-y-8 max-w-2xl mx-auto py-20"
                                         >
                                             <div className="flex flex-col items-center text-center space-y-6">
-                                                <div className="h-20 w-20 rounded-3xl bg-primary/10 flex items-center justify-center relative">
+                                                <div className="h-20 w-20 rounded-lg bg-primary/10 flex items-center justify-center relative">
                                                     <Activity className="h-10 w-10 text-primary animate-pulse" />
-                                                    <div className="absolute inset-0 border-2 border-primary/20 rounded-3xl animate-ping" />
+                                                    <div className="absolute inset-0 border-2 border-primary/20 rounded-lg animate-ping" />
                                                 </div>
                                                 <div>
                                                     <h3 className="text-2xl font-black tracking-tight text-foreground mb-2">Agentic Orchestration</h3>
@@ -377,7 +377,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                             <motion.div
                                                                 initial={{ opacity: 0, y: 10 }}
                                                                 animate={{ opacity: 1, y: 0 }}
-                                                                className="p-5 rounded-2xl glass border border-primary/20 bg-primary/5 shadow-inner"
+                                                                className="p-5 rounded-lg glass border border-primary/20 bg-primary/5 shadow-inner"
                                                             >
                                                                 <div className="flex items-center gap-2 mb-2">
                                                                     <Sparkles className="h-4 w-4 text-primary" />
@@ -429,7 +429,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                         </div>
 
                                                         <div className="flex items-center gap-4 px-2">
-                                                            <div className="h-12 w-12 rounded-2xl bg-success/10 flex items-center justify-center">
+                                                            <div className="h-12 w-12 rounded-lg bg-success/10 flex items-center justify-center">
                                                                 <Cpu className="h-6 w-6 text-success" />
                                                             </div>
                                                             <div>
@@ -438,7 +438,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                             </div>
                                                         </div>
 
-                                                        <div className="rounded-2xl bg-muted/20 border border-border overflow-hidden">
+                                                        <div className="rounded-lg bg-muted/20 border border-border overflow-hidden">
                                                             <div className="px-8 py-4 bg-muted/40 border-b border-border flex items-center justify-between">
                                                                 <div className="flex items-center gap-2">
                                                                     <div className="h-2 w-2 rounded-full bg-red-500" />
@@ -456,7 +456,7 @@ export function ModelConcierge({ isOpen, onClose, onModelsFound }: ModelConcierg
                                                         </div>
 
                                                         <div className="flex justify-center gap-4 pt-4">
-                                                            <Button onClick={onClose} className="rounded-2xl px-12 py-7 h-auto text-sm font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-transform bg-primary text-primary-foreground">
+                                                            <Button onClick={onClose} className="rounded-lg px-12 py-7 h-auto text-sm font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-transform bg-primary text-primary-foreground">
                                                                 Deploy to Workspace
                                                             </Button>
                                                         </div>

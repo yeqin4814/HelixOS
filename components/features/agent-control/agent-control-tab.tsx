@@ -13,7 +13,7 @@ export function AgentControlTab() {
     const [activeView, setActiveView] = useState<'queue' | 'fleet'>('fleet')
 
     return (
-        <div className="flex flex-col h-[calc(100vh-12rem)] rounded-xl border border-border bg-background overflow-hidden shadow-sm">
+        <div className="flex flex-col h-[calc(100vh-12rem)] rounded-lg border border-border bg-background overflow-hidden shadow-sm">
             <StatusHeader activeView={activeView} setActiveView={setActiveView} />
 
             {/* View Switcher Bar */}

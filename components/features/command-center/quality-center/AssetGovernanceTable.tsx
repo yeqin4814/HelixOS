@@ -30,13 +30,13 @@ export function AssetGovernanceTable() {
                             placeholder="Filter by name or domain…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="pl-9 h-10 rounded-xl bg-background/50 backdrop-blur-sm transition-all shadow-sm focus-visible:ring-1 focus-visible:ring-primary border-border/50"
+                            className="pl-9 h-10 rounded-lg bg-background/50 backdrop-blur-sm transition-all shadow-sm focus-visible:ring-1 focus-visible:ring-primary border-border/50"
                         />
                     </div>
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl overflow-hidden shadow-sm">
+            <div className="rounded-lg border border-border bg-card/70 backdrop-blur-xl overflow-hidden shadow-sm">
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="bg-muted/50 border-b border-border">

@@ -77,7 +77,7 @@ export default function ProtocolsHistoryPage() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-white/10">
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-500 shadow-sm">
+                        <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-500 shadow-sm">
                             <History className="w-8 h-8" />
                         </div>
                         <div className="space-y-1 text-left">
@@ -87,10 +87,10 @@ export default function ProtocolsHistoryPage() {
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
-                    <button className="flex items-center gap-2 px-6 py-3 rounded-2xl border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-400 hover:text-indigo-500 transition-all">
+                    <button className="flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-400 hover:text-indigo-500 transition-all">
                         <Filter className="w-4 h-4" /> FILTERS
                     </button>
-                    <button className="flex items-center gap-2 px-8 py-3 rounded-2xl bg-indigo-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-500/20 hover:scale-[1.03] transition-all ring-4 ring-indigo-500/10">
+                    <button className="flex items-center gap-2 px-8 py-3 rounded-lg bg-indigo-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-500/20 hover:scale-[1.03] transition-all ring-4 ring-indigo-500/10">
                         <ArrowRightLeft className="w-4 h-4" /> COMPARE VERSIONS
                     </button>
                 </div>
@@ -120,7 +120,7 @@ export default function ProtocolsHistoryPage() {
                                 className="relative group cursor-pointer"
                             >
                                 <div className={cn(
-                                    "p-8 ml-20 rounded-[40px] border border-slate-200 dark:border-white/10 transition-all duration-500",
+                                    "p-8 ml-20 rounded-lg border border-slate-200 dark:border-white/10 transition-all duration-500",
                                     "bg-white dark:bg-slate-900/50 hover:shadow-2xl hover:shadow-indigo-500/5 hover:-translate-y-1 shadow-sm",
                                     v.isCurrent && "ring-2 ring-indigo-500/50 border-indigo-500/30"
                                 )}>
@@ -161,13 +161,13 @@ export default function ProtocolsHistoryPage() {
                                         </div>
                                         <div className="flex flex-col justify-end items-end gap-3 text-right">
                                             <div className="flex items-center gap-2">
-                                                <button className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-indigo-500 hover:scale-110 transition-all">
+                                                <button className="p-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-indigo-500 hover:scale-110 transition-all">
                                                     <Eye className="w-4 h-4" />
                                                 </button>
-                                                <button className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-indigo-500 hover:scale-110 transition-all">
+                                                <button className="p-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-indigo-500 hover:scale-110 transition-all">
                                                     <Download className="w-4 h-4" />
                                                 </button>
-                                                <button className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 hover:scale-110 transition-all shadow-lg shadow-indigo-500/10">
+                                                <button className="p-3 rounded-lg bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 hover:scale-110 transition-all shadow-lg shadow-indigo-500/10">
                                                     <Zap className="w-4 h-4 fill-current" />
                                                 </button>
                                             </div>
@@ -185,13 +185,13 @@ export default function ProtocolsHistoryPage() {
                 {/* Info Center Sidebar */}
                 <div className="space-y-8">
                     {/* Governance Summary */}
-                    <div className="p-8 rounded-[40px] bg-slate-900 border border-slate-200 dark:border-white/10 space-y-8 relative overflow-hidden group">
+                    <div className="p-8 rounded-lg bg-slate-900 border border-slate-200 dark:border-white/10 space-y-8 relative overflow-hidden group">
                         <div className="relative z-10 space-y-6 text-left">
                             <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
                                 <FileCheck className="w-4 h-4 text-success" />
                                 Policy Compliance
                             </h3>
-                            <div className="p-6 rounded-3xl bg-black/40 border border-white/5 space-y-6">
+                            <div className="p-6 rounded-lg bg-black/40 border border-white/5 space-y-6">
                                 <div className="space-y-2">
                                     <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-slate-500">
                                         <span>PX-349 Status</span>
@@ -213,7 +213,7 @@ export default function ProtocolsHistoryPage() {
                                     ))}
                                 </div>
                             </div>
-                            <button className="w-full py-4 rounded-3xl bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-900/40 hover:scale-105 transition-all active:scale-95">
+                            <button className="w-full py-4 rounded-lg bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-900/40 hover:scale-105 transition-all active:scale-95">
                                 RE-VALIDATE CURRENT
                             </button>
                         </div>
@@ -221,7 +221,7 @@ export default function ProtocolsHistoryPage() {
                     </div>
 
                     {/* Active Reviewers */}
-                    <div className="p-8 rounded-[40px] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/40 space-y-6 shadow-sm">
+                    <div className="p-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/40 space-y-6 shadow-sm">
                         <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
                             <Zap className="w-4 h-4 text-indigo-500" />
                             Review Stack
@@ -234,7 +234,7 @@ export default function ProtocolsHistoryPage() {
                             ].map(rev => (
                                 <div key={rev.name} className="flex items-center justify-between group">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center font-black text-[10px] text-slate-400 group-hover:text-indigo-500 transition-colors">
+                                        <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center font-black text-[10px] text-slate-400 group-hover:text-indigo-500 transition-colors">
                                             {rev.name[0]}
                                         </div>
                                         <div className="space-y-0.5 text-left">
@@ -254,7 +254,7 @@ export default function ProtocolsHistoryPage() {
                     </div>
 
                     {/* Audit Summary */}
-                    <div className="p-8 rounded-[40px] bg-gradient-to-br from-indigo-500 to-indigo-700 text-white shadow-2xl shadow-indigo-500/20 space-y-4 relative group">
+                    <div className="p-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 text-white shadow-2xl shadow-indigo-500/20 space-y-4 relative group">
                         <div className="relative z-10 space-y-2 text-left">
                             <h4 className="text-xl font-black italic tracking-tight">Audit <span className="opacity-40 font-medium">Locked</span></h4>
                             <p className="text-[10px] text-white/70 font-medium italic leading-relaxed">Cross-referenced version hashes with Ethereum Mainnet for immutable integrity.</p>

@@ -96,7 +96,7 @@ export default function ResearchDiscovery() {
         </div>
         
         <div className="flex gap-3 max-w-4xl relative group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-emerald-500/20 rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+          <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-emerald-500/20 rounded-lg blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
           <div className="relative flex-1 flex gap-3">
             <div className="relative flex-1">
               <Search className="absolute left-4 top-4 h-5 w-5 text-muted-foreground/40" />
@@ -104,13 +104,13 @@ export default function ResearchDiscovery() {
                 placeholder="Search High-Fidelity Clinical Records..." 
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="pl-12 h-14 rounded-2xl bg-white/[0.03] border-white/5 focus-visible:ring-primary text-base font-medium tracking-tight shadow-inner"
+                className="pl-12 h-14 rounded-lg bg-white/[0.03] border-white/5 focus-visible:ring-primary text-base font-medium tracking-tight shadow-inner"
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               />
             </div>
             <Button 
               size="lg" 
-              className="bg-primary hover:bg-primary/90 text-white rounded-2xl px-10 h-14 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-xs gap-3 group/btn"
+              className="bg-primary hover:bg-primary/90 text-white rounded-lg px-10 h-14 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-xs gap-3 group/btn"
               onClick={handleSearch}
               disabled={isSearching}
             >
@@ -143,20 +143,20 @@ export default function ResearchDiscovery() {
           )}
 
           {isAnalyzing && (
-            <div className="mb-8 flex items-center justify-center gap-4 p-4 bg-primary/5 border border-primary/10 rounded-2xl shadow-inner animate-pulse">
+            <div className="mb-8 flex items-center justify-center gap-4 p-4 bg-primary/5 border border-primary/10 rounded-lg shadow-inner animate-pulse">
                <Loader2 className="size-4 text-primary animate-spin" />
                <p className="text-[9px] font-black text-primary uppercase tracking-[0.3em]">Librarian performing RAG-enhanced semantic ranking...</p>
             </div>
           )}
 
           {librarianReasoning && !isAnalyzing && !isSearching && (
-            <div className="mb-10 p-8 rounded-3xl bg-white/[0.02] border border-white/5 shadow-premium relative overflow-hidden group/librarian">
+            <div className="mb-10 p-8 rounded-lg bg-white/[0.02] border border-white/5 shadow-premium relative overflow-hidden group/librarian">
               <div className="absolute top-0 right-0 p-8 opacity-5 group-hover/librarian:opacity-10 transition-opacity">
                 <Sparkles className="w-40 h-40" />
               </div>
               <div className="flex gap-6 relative z-10">
                 <div className="flex-shrink-0">
-                  <div className="size-14 rounded-2xl bg-primary flex items-center justify-center shadow-premium ring-4 ring-primary/10">
+                  <div className="size-14 rounded-lg bg-primary flex items-center justify-center shadow-premium ring-4 ring-primary/10">
                     <BookOpen className="size-6 text-white" />
                   </div>
                 </div>
@@ -175,10 +175,10 @@ export default function ResearchDiscovery() {
           <div className="space-y-6">
             {results.length > 0 ? (
               results.map((result) => (
-                <Card key={result.id} className="bg-white/[0.02] border-white/5 overflow-hidden hover:bg-white/[0.04] transition-all group/card rounded-[2rem] shadow-lg">
+                <Card key={result.id} className="bg-white/[0.02] border-white/5 overflow-hidden hover:bg-white/[0.04] transition-all group/card rounded-lg shadow-lg">
                   <div className="p-8 flex gap-8">
                      <div className={cn(
-                        "h-16 w-16 rounded-2xl flex items-center justify-center shrink-0 shadow-inner border border-white/5",
+                        "h-16 w-16 rounded-lg flex items-center justify-center shrink-0 shadow-inner border border-white/5",
                         result.type === 'internal' ? "bg-primary/10 text-primary" : "bg-success/10 text-success"
                      )}>
                         {result.type === 'internal' ? <FlaskConical className="h-8 w-8" /> : <Globe className="h-8 w-8" />}
@@ -233,8 +233,8 @@ export default function ResearchDiscovery() {
                 </Card>
               ))
             ) : (
-                <div className="py-32 border-2 border-dashed border-white/5 rounded-[3rem] flex flex-col items-center justify-center text-center gap-6 bg-white/[0.01]">
-                    <div className="h-20 w-20 rounded-3xl bg-white/[0.03] flex items-center justify-center shadow-inner">
+                <div className="py-32 border-2 border-dashed border-white/5 rounded-lg flex flex-col items-center justify-center text-center gap-6 bg-white/[0.01]">
+                    <div className="h-20 w-20 rounded-lg bg-white/[0.03] flex items-center justify-center shadow-inner">
                       <BookOpen className="h-10 w-10 text-muted-foreground/20" />
                     </div>
                     <div className="space-y-2">
@@ -248,14 +248,14 @@ export default function ResearchDiscovery() {
 
         {/* Filters/Aider Sidebar */}
         <div className="space-y-8">
-          <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 shadow-premium space-y-8 relative overflow-hidden">
+          <div className="p-8 rounded-lg bg-white/[0.02] border border-white/5 shadow-premium space-y-8 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[4rem]" />
             <div className="space-y-3 relative z-10">
               <h3 className="text-[10px] font-black text-primary uppercase tracking-[0.3em] flex items-center gap-2">
                 <Sparkles className="h-4 w-4" />
                 Strategic Context
               </h3>
-              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/5 shadow-inner space-y-1">
+              <div className="p-5 rounded-lg bg-white/[0.03] border border-white/5 shadow-inner space-y-1">
                 <p className="text-xs font-black text-white uppercase tracking-tight truncate">
                   {activeProtocol?.title || "No Active Protocol"}
                 </p>
@@ -273,7 +273,7 @@ export default function ResearchDiscovery() {
               <p className="text-[11px] text-slate-400 leading-relaxed font-medium tracking-tight">
                  "Standing by to initiate deep mapping of recruitment density across identified paper subsets. Shall I prioritize internal Bio-Graph synthesis?"
               </p>
-              <Button size="sm" className="w-full h-11 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl bg-white/[0.05] border border-white/5 hover:bg-white/[0.08] text-primary">
+              <Button size="sm" className="w-full h-11 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg bg-white/[0.05] border border-white/5 hover:bg-white/[0.08] text-primary">
                  Nexus Dialogue
               </Button>
             </div>
@@ -288,7 +288,7 @@ export default function ResearchDiscovery() {
                   { name: 'Helix Bio-Graph Layer', status: 'Online', type: 'internal' },
                   { name: 'Cochrane Registry', status: 'Online', type: 'external' }
                 ].map(source => (
-                  <div key={source.name} className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors group">
+                  <div key={source.name} className="flex items-center justify-between p-4 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors group">
                     <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest flex items-center gap-3">
                       <div className={cn(
                         "h-2 w-2 rounded-full shadow-sm",

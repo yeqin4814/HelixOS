@@ -14,8 +14,6 @@ import {
     Lock,
     Settings,
     Circle,
-    PanelLeft,
-    PanelLeftClose
 } from "lucide-react"
 import { useAuth } from "@helix/auth"
 import { useSidebar } from "./sidebar-context"
@@ -71,7 +69,7 @@ export function Sidebar() {
                         <button
                             onClick={() => setShowOperations(!showOperations)}
                             className={cn(
-                                "w-full flex items-center justify-between p-3 rounded-xl transition-all duration-500 group",
+                                "w-full flex items-center justify-between p-3 rounded-lg transition-all duration-500 group",
                                 showOperations 
                                     ? "bg-primary shadow-lg shadow-primary/30 ring-1 ring-primary/50 text-white" 
                                     : "bg-muted/30 border border-transparent text-muted-foreground hover:bg-primary/5 hover:text-primary hover:border-primary/20"
@@ -113,7 +111,7 @@ export function Sidebar() {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             className={cn(
-                "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
+                "fixed inset-y-0 left-0 z-[100] flex flex-col border-r transition-all duration-700 ease-in-out",
                 "backdrop-blur-xl bg-white/5 dark:bg-black/20 border-white/10 shadow-2xl",
                 effectivelyCollapsed ? "w-20" : "w-64",
                 isMobile && effectivelyCollapsed && "-translate-x-full"
@@ -121,24 +119,13 @@ export function Sidebar() {
         >
             {/* Minimal Brand Header - Consolidated Top Row */}
             <div className={cn(
-                "flex items-center transition-all duration-300 border-b border-black/10 dark:border-white/5",
+                "flex items-center transition-all duration-500 border-b border-black/10 dark:border-white/5",
                 effectivelyCollapsed ? "flex-col pt-2 pb-6" : "h-16 px-0"
             )}>
-                {/* Toggle Button */}
-                <button
-                    onClick={toggleSidebar}
-                    className={cn(
-                        "h-12 w-12 flex items-center justify-center transition-all duration-300 z-50",
-                        "hover:bg-slate-200 dark:hover:bg-slate-800/50 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
-                    )}
-                    aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                >
-                    {isCollapsed ? <PanelLeft className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
-                </button>
 
                 {/* Logo & Brand Info */}
                 <div className={cn(
-                    "flex items-center gap-3 transition-all duration-300",
+                    "flex items-center gap-3 transition-all duration-500",
                     effectivelyCollapsed ? "flex-col mt-2" : "flex-row ml-1"
                 )}>
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center p-1 overflow-hidden transition-all duration-500 hover:scale-110">
@@ -183,7 +170,7 @@ export function Sidebar() {
                                         return (
                                             <div 
                                                 key={item.name}
-                                                className="group relative flex items-center gap-3 px-4 py-3 rounded-2xl opacity-40 cursor-not-allowed"
+                                                className="group relative flex items-center gap-3 px-4 py-3 rounded-lg opacity-40 cursor-not-allowed"
                                             >
                                                 <Icon className="w-5 h-5 shrink-0" />
                                                 {!effectivelyCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
@@ -203,7 +190,7 @@ export function Sidebar() {
                                                         if (item.href) router.push(item.href)
                                                     }}
                                                     className={cn(
-                                                        "w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-300 outline-none group",
+                                                        "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 outline-none group",
                                                         isActive ? "bg-primary/5 text-primary" : "text-muted-foreground hover:bg-primary/5 hover:text-primary",
                                                         effectivelyCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
                                                     )}

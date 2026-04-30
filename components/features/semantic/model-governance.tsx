@@ -81,7 +81,7 @@ export function ModelGovernance() {
                             <p className="text-sm font-bold text-slate-400">Loading Semantic substrate...</p>
                         </div>
                     ) : models.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-20 gap-4 border-2 border-dashed border-slate-200 rounded-3xl">
+                        <div className="flex flex-col items-center justify-center py-20 gap-4 border-2 border-dashed border-slate-200 rounded-lg">
                             <Database className="h-10 w-10 text-slate-200" />
                             <p className="text-sm font-bold text-slate-400">No models certified</p>
                         </div>
@@ -91,14 +91,14 @@ export function ModelGovernance() {
                                 key={model.id}
                                 onClick={() => setSelectedModel(model)}
                                 className={cn(
-                                    "p-6 rounded-2xl border transition-all cursor-pointer group flex items-start gap-4",
+                                    "p-6 rounded-lg border transition-all cursor-pointer group flex items-start gap-4",
                                     selectedModel?.id === model.id
                                         ? "bg-indigo-50 border-indigo-200 shadow-md"
                                         : "bg-white border-slate-200 hover:border-indigo-200 shadow-sm"
                                 )}
                             >
                                 <div className={cn(
-                                    "p-3 rounded-xl transition-colors",
+                                    "p-3 rounded-lg transition-colors",
                                     selectedModel?.id === model.id ? "bg-indigo-100 text-indigo-600" : "bg-slate-100 text-slate-400"
                                 )}>
                                     <Database className="h-6 w-6" />
@@ -131,7 +131,7 @@ export function ModelGovernance() {
                 </div>
 
                 {/* Model Detail View */}
-                <div className="w-1/2 bg-white rounded-3xl border border-slate-200 shadow-lg p-8 flex flex-col relative overflow-hidden">
+                <div className="w-1/2 bg-white rounded-lg border border-slate-200 shadow-lg p-8 flex flex-col relative overflow-hidden">
                     <AnimatePresence mode="wait">
                         {selectedModel ? (
                             <motion.div
@@ -149,10 +149,10 @@ export function ModelGovernance() {
                                         </div>
                                     </div>
                                     <div className="flex gap-2">
-                                        <button className="p-2 border border-slate-200 rounded-xl hover:bg-slate-50 transition-all text-slate-600">
+                                        <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-600">
                                             <Copy className="h-5 w-5" />
                                         </button>
-                                        <button className="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-indigo-700 shadow-md transition-all">
+                                        <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-indigo-700 shadow-md transition-all">
                                             <ShieldCheck className="h-5 w-5" />
                                             Certify Substrate
                                         </button>
@@ -165,7 +165,7 @@ export function ModelGovernance() {
                                             <Code2 className="h-3 w-3" />
                                             Codified Logic Definition
                                         </h5>
-                                        <div className="bg-slate-900 rounded-2xl p-6 font-mono text-sm text-indigo-200 relative group">
+                                        <div className="bg-slate-900 rounded-lg p-6 font-mono text-sm text-indigo-200 relative group">
                                             <code>{selectedModel.definition}</code>
                                             <div className="absolute top-4 right-4 p-1 rounded bg-slate-800 text-slate-500 opacity-0 group-hover:opacity-100 transition-all cursor-pointer hover:text-white">
                                                 <ChevronRight className="h-4 w-4" />
@@ -178,7 +178,7 @@ export function ModelGovernance() {
                                             <BookOpen className="h-3 w-3" />
                                             Ontology Standard & CURIE
                                         </h5>
-                                        <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-center justify-between">
+                                        <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-lg flex items-center justify-between">
                                             <div className="flex items-center gap-3">
                                                 <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
                                                     <Box className="h-5 w-5" />
@@ -195,7 +195,7 @@ export function ModelGovernance() {
                                         </div>
                                     </section>
 
-                                    <section className="bg-emerald-50/30 border border-emerald-100 rounded-2xl p-6">
+                                    <section className="bg-emerald-50/30 border border-emerald-100 rounded-lg p-6">
                                         <div className="flex items-center gap-2 mb-4">
                                             <CheckCircle2 className="h-4 w-4 text-success" />
                                             <h5 className="text-xs font-black uppercase tracking-widest text-emerald-900 shadow-none">Semantic Lineage Impact</h5>

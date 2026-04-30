@@ -20,10 +20,10 @@ export function ImmutableAuditLog() {
                     <input
                         type="text"
                         placeholder="Search cryptographic hash, user, or asset ID…"
-                        className="w-full pl-11 pr-4 py-3 bg-card/40 border border-border/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-success/50 transition-all font-mono placeholder:text-muted-foreground/30"
+                        className="w-full pl-11 pr-4 py-3 bg-card/40 border border-border/50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-success/50 transition-all font-mono placeholder:text-muted-foreground/30"
                     />
                 </div>
-                <button className="px-6 py-3 bg-card/40 border border-border/50 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-card/60 flex items-center gap-2.5 transition-all shadow-premium">
+                <button className="px-6 py-3 bg-card/40 border border-border/50 rounded-lg text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-card/60 flex items-center gap-2.5 transition-all shadow-premium">
                     <Filter className="h-3.5 w-3.5" />
                     Filters
                 </button>
@@ -62,7 +62,7 @@ export function ImmutableAuditLog() {
 
 function AuditRow({ timestamp, event, origin, txHash }: any) {
     return (
-        <div className="grid grid-cols-12 gap-4 px-6 py-4 items-center rounded-2xl hover:bg-card/60 border border-transparent hover:border-border/50 transition-all duration-300 group cursor-default">
+        <div className="grid grid-cols-12 gap-4 px-6 py-4 items-center rounded-lg hover:bg-card/60 border border-transparent hover:border-border/50 transition-all duration-300 group cursor-default">
             <div className="col-span-2 text-xs text-muted-foreground/60 font-mono tracking-tighter group-hover:text-foreground transition-colors">{timestamp}</div>
             <div className="col-span-4">
                 <span className="font-bold text-foreground text-sm tracking-tight group-hover:text-success transition-colors">{event}</span>

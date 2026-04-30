@@ -66,7 +66,7 @@ export function ResearchSidebar({
         >
           <div className="p-6 border-b border-border bg-background/50 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                 <Globe className="w-4 h-4 text-primary" />
               </div>
               <div>
@@ -81,7 +81,7 @@ export function ResearchSidebar({
           
           <div className="p-6 border-b border-border bg-background/40 backdrop-blur-sm">
             <Tabs value={mode} onValueChange={(v) => setMode(v as any)} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 h-9 bg-muted/50 p-1 rounded-xl mb-6">
+              <TabsList className="grid w-full grid-cols-2 h-9 bg-muted/50 p-1 rounded-lg mb-6">
                 <TabsTrigger value="discover" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-primary/10 data-[state=active]:text-primary">Global Discover</TabsTrigger>
                 <TabsTrigger value="upload" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-success/10 data-[state=active]:text-success">Local Files</TabsTrigger>
               </TabsList>
@@ -136,7 +136,7 @@ export function ResearchSidebar({
           <TooltipProvider>
             <Tooltip>
                <TooltipTrigger asChild>
-                 <Button variant="ghost" size="icon" onClick={toggle} className="h-10 w-10 rounded-xl hover:bg-primary/5 hover:text-primary transition-all">
+                 <Button variant="ghost" size="icon" onClick={toggle} className="h-10 w-10 rounded-lg hover:bg-primary/5 hover:text-primary transition-all">
                     <PanelLeft className="w-5 h-5" />
                  </Button>
                </TooltipTrigger>
@@ -147,7 +147,7 @@ export function ResearchSidebar({
           <TooltipProvider>
             <Tooltip>
                <TooltipTrigger asChild>
-                 <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl text-muted-foreground hover:text-primary">
+                 <Button variant="ghost" size="icon" className="h-10 w-10 rounded-lg text-muted-foreground hover:text-primary">
                     <Globe className="w-5 h-5" />
                  </Button>
                </TooltipTrigger>

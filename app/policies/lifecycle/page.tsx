@@ -71,7 +71,7 @@ export default function LifecyclePage() {
                         const stagePolicies = MOCK_POLICIES.filter(p => p.stage === stage.id)
 
                         return (
-                            <div key={stage.id} className="flex flex-col bg-card/20 rounded-xl border border-border/50 backdrop-blur-sm min-w-0 overflow-hidden">
+                            <div key={stage.id} className="flex flex-col bg-card/20 rounded-lg border border-border/50 backdrop-blur-sm min-w-0 overflow-hidden">
                                 {/* Column Header */}
                                 <div className="p-3 border-b border-border/50 flex items-center justify-between bg-card/50 backdrop-blur-md rounded-t-xl shrink-0">
                                     <div className="flex items-center gap-2 min-w-0">

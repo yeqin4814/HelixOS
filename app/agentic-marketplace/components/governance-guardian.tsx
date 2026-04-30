@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 export function GovernanceGuardian() {
     return (
-        <div className="flex items-center gap-6 px-6 h-14 bg-background glass border border-border rounded-3xl shadow-2xl backdrop-blur-3xl font-medium">
+        <div className="flex items-center gap-6 px-6 h-14 bg-background glass border border-border rounded-lg shadow-2xl backdrop-blur-3xl font-medium">
             <div className="flex items-center gap-3">
                 <div className="relative">
                     <div className="absolute -inset-1 bg-emerald-500/20 blur-sm rounded-full animate-pulse" />
@@ -52,7 +52,7 @@ function ShieldIndicator({ label, value, icon: Icon, active = false }: { label: 
     return (
         <div className="flex items-center gap-3 group cursor-help">
             <div className={cn(
-                "h-8 w-8 rounded-xl flex items-center justify-center transition-all",
+                "h-8 w-8 rounded-lg flex items-center justify-center transition-all",
                 active ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shadow-sm" : "bg-muted text-muted-foreground/40 border border-transparent"
             )}>
                 <Icon className="h-4 w-4" />

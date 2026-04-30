@@ -14,7 +14,7 @@ interface InsightCardProps {
 export function InsightCard({ insight, onClick }: InsightCardProps) {
     return (
         <Card
-            className="group hover:shadow-sm transition-all duration-300 cursor-pointer border-border bg-card rounded-xl overflow-hidden relative"
+            className="group hover:shadow-sm transition-all duration-300 cursor-pointer border-border bg-card rounded-lg overflow-hidden relative"
             onClick={onClick}
         >
             <CardHeader className="p-5 pb-2">

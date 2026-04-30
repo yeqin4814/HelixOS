@@ -14,10 +14,10 @@ export function DataLayerContent() {
             </section>
 
             <div className="grid grid-cols-2 gap-8">
-                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
+                <div className="p-8 rounded-lg bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
+                            <div className="h-10 w-10 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600">
                                 <Dna className="h-5 w-5" />
                             </div>
                             <h3 className="font-bold text-[#1E293B]">Synthetic Patient Data</h3>
@@ -28,7 +28,7 @@ export function DataLayerContent() {
                     <p className="text-xs text-muted-foreground">Generate a feasibility sandbox using generative models to test your protocol without PHI access.</p>
 
                     <div className="space-y-4">
-                        <div className="flex items-center justify-between p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                        <div className="flex items-center justify-between p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
                             <div className="flex flex-col">
                                 <span className="text-sm font-bold text-[#1E293B]">Enable Synthetic Sandbox</span>
                                 <span className="text-[10px] text-muted-foreground">Create 5,000 synthetic patient records</span>
@@ -38,11 +38,11 @@ export function DataLayerContent() {
                             </div>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                            <div className="p-3 rounded-xl border border-[#E2E8F0] bg-card text-center">
+                            <div className="p-3 rounded-lg border border-[#E2E8F0] bg-card text-center">
                                 <div className="text-xs font-bold text-[#1E293B]">98.2%</div>
                                 <div className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Fidelity Score</div>
                             </div>
-                            <div className="p-3 rounded-xl border border-[#E2E8F0] bg-card text-center">
+                            <div className="p-3 rounded-lg border border-[#E2E8F0] bg-card text-center">
                                 <div className="text-xs font-bold text-[#1E293B]">&lt; 0.1%</div>
                                 <div className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Leakage Risk</div>
                             </div>
@@ -50,10 +50,10 @@ export function DataLayerContent() {
                     </div>
                 </div>
 
-                <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
+                <div className="p-8 rounded-lg bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                            <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
                                 <LibIcon className="h-5 w-5" />
                             </div>
                             <h3 className="font-bold text-[#1E293B]">Digital Twin Library</h3>
@@ -67,7 +67,7 @@ export function DataLayerContent() {
                             { name: "Renal Function Emulator", type: "Chronic Disease", status: "Validated" },
                             { name: "New Twin Generation", type: "Custom", status: "Agentic" }
                         ].map((twin, i) => (
-                            <div key={i} className="flex items-center justify-between p-4 rounded-2xl border border-[#E2E8F0] hover:bg-muted/50 transition-colors cursor-pointer group">
+                            <div key={i} className="flex items-center justify-between p-4 rounded-lg border border-[#E2E8F0] hover:bg-muted/50 transition-colors cursor-pointer group">
                                 <div className="flex flex-col">
                                     <span className="text-sm font-bold text-[#1E293B] group-hover:text-[#8B5CF6] transition-colors">{twin.name}</span>
                                     <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">{twin.type}</span>

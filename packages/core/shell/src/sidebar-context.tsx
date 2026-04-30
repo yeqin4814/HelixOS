@@ -30,8 +30,8 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
             if (mobile || tablet) {
                 setIsCollapsed(true)
             } else if (width >= 1280 && isFirstMount.current) {
-                // Only force-open on desktop during the initial load/login
-                setIsCollapsed(false)
+                // Ghost Sidebar: Default to collapsed on desktop
+                setIsCollapsed(true)
             }
         }
 

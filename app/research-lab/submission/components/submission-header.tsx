@@ -12,7 +12,7 @@ export function SubmissionHeader({ onNewSubmission }: SubmissionHeaderProps) {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-white/10 text-left">
             <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-500 shadow-sm transition-transform hover:scale-110">
+                    <div className="p-3 rounded-lg bg-purple-500/10 text-purple-500 shadow-sm transition-transform hover:scale-110">
                         <FileText className="w-8 h-8" />
                     </div>
                     <div className="space-y-1">
@@ -27,7 +27,7 @@ export function SubmissionHeader({ onNewSubmission }: SubmissionHeaderProps) {
             </div>
             <button 
                 onClick={onNewSubmission}
-                className="flex items-center gap-3 px-8 py-3 rounded-3xl bg-purple-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-purple-500/20 hover:scale-[1.03] transition-all hover:bg-purple-700 ring-4 ring-purple-500/10 active:scale-95"
+                className="flex items-center gap-3 px-8 py-3 rounded-lg bg-purple-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-purple-500/20 hover:scale-[1.03] transition-all hover:bg-purple-700 ring-4 ring-purple-500/10 active:scale-95"
             >
                 <Plus className="w-4 h-4" />
                 NEW SUBMISSION

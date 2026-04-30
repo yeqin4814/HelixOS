@@ -61,7 +61,7 @@ export function GateReadinessReport({
                     initial={{ scale: 0.9, y: 20, opacity: 0 }}
                     animate={{ scale: 1, y: 0, opacity: 1 }}
                     exit={{ scale: 0.9, y: 20, opacity: 0 }}
-                    className="w-full max-w-xl bg-card/95 border border-border/50 shadow-2xl rounded-[32px] overflow-hidden flex flex-col"
+                    className="w-full max-w-xl bg-card/95 border border-border/50 shadow-2xl rounded-lg overflow-hidden flex flex-col"
                 >
                     {/* Header: The Analysis Pulse */}
                     <div className="p-8 border-b border-border/40 bg-gradient-to-br from-indigo-500/5 to-rose-500/5 relative">
@@ -72,7 +72,7 @@ export function GateReadinessReport({
                         </div>
                         
                         <div className="flex items-center gap-4 mb-6">
-                            <div className="h-16 w-16 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shadow-inner">
+                            <div className="h-16 w-16 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shadow-inner">
                                 <Lock className="h-8 w-8 text-rose-500 animate-pulse" />
                             </div>
                             <div>
@@ -84,7 +84,7 @@ export function GateReadinessReport({
                             </div>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 flex items-center justify-between gap-6">
+                        <div className="p-4 rounded-lg bg-muted/40 border border-border/60 flex items-center justify-between gap-6">
                             <div className="flex flex-col">
                                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Exit Point</span>
                                 <span className="text-sm font-bold text-foreground">{getStageLabel(currentStage)}</span>
@@ -111,10 +111,10 @@ export function GateReadinessReport({
                                     <motion.div 
                                         key={artifact}
                                         whileHover={{ x: 4 }}
-                                        className="p-4 rounded-2xl border border-border bg-muted/20 group flex items-center justify-between transition-colors hover:border-indigo-500/30"
+                                        className="p-4 rounded-lg border border-border bg-muted/20 group flex items-center justify-between transition-colors hover:border-indigo-500/30"
                                     >
                                         <div className="flex items-center gap-4">
-                                            <div className="h-10 w-10 rounded-xl bg-background border border-border flex items-center justify-center text-muted-foreground/40 group-hover:text-warning transition-colors">
+                                            <div className="h-10 w-10 rounded-lg bg-background border border-border flex items-center justify-center text-muted-foreground/40 group-hover:text-warning transition-colors">
                                                 <FileWarning className="h-5 w-5" />
                                             </div>
                                             <div>
@@ -136,7 +136,7 @@ export function GateReadinessReport({
                         </div>
 
                         {/* Recommendation */}
-                        <div className="p-4 rounded-2xl bg-primary/5 border border-primary/10 flex items-start gap-4">
+                        <div className="p-4 rounded-lg bg-primary/5 border border-primary/10 flex items-start gap-4">
                             <BrainCircuit className="h-5 w-5 text-primary mt-0.5" />
                             <div className="flex-1">
                                 <p className="text-[11px] font-bold text-foreground">AI Supervisor Recommendation:</p>
@@ -157,14 +157,14 @@ export function GateReadinessReport({
                                 <Button 
                                     variant="outline"
                                     onClick={onPushback} 
-                                    className="h-12 border-rose-500/20 text-rose-500 hover:bg-rose-500/10 rounded-2xl text-[10px] font-black uppercase tracking-widest gap-2 shadow-sm"
+                                    className="h-12 border-rose-500/20 text-rose-500 hover:bg-rose-500/10 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2 shadow-sm"
                                 >
                                     Push to Protocol
                                 </Button>
                             )}
                         </div>
                         <Button 
-                            className="bg-foreground text-background hover:bg-foreground/90 rounded-2xl h-12 px-8 font-black text-[11px] uppercase tracking-widest gap-3 shadow-xl group transition-all"
+                            className="bg-foreground text-background hover:bg-foreground/90 rounded-lg h-12 px-8 font-black text-[11px] uppercase tracking-widest gap-3 shadow-xl group transition-all"
                         >
                             Ask OS Supervisor
                             <Zap className="h-4 w-4 group-hover:scale-110" />

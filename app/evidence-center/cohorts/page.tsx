@@ -100,7 +100,7 @@ function CohortCard({ cohort }: { cohort: Cohort }) {
     const { icon: StatusIcon, color, bg, label } = statusConfig[cohort.status]
 
     return (
-        <div className="group relative rounded-xl border border-border bg-card p-5 hover:shadow-lg hover:border-primary/30 transition-all cursor-pointer">
+        <div className="group relative rounded-lg border border-border bg-card p-5 hover:shadow-lg hover:border-primary/30 transition-all cursor-pointer">
             {/* Status Badge */}
             <div className={cn("absolute top-4 right-4 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider", bg, color)}>
                 <StatusIcon className="h-3 w-3" />
@@ -227,7 +227,7 @@ export default function CohortLibraryPage() {
                 </div>
 
                 {filteredCohorts.length === 0 && (
-                    <div className="p-12 text-center text-muted-foreground rounded-xl border border-dashed border-border">
+                    <div className="p-12 text-center text-muted-foreground rounded-lg border border-dashed border-border">
                         No cohorts found matching your criteria.
                     </div>
                 )}

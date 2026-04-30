@@ -126,13 +126,13 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                         initial={{ opacity: 0, scale: 0.9, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="relative w-full max-w-4xl bg-card border border-border shadow-2xl rounded-[3rem] overflow-hidden flex flex-col max-h-[90vh]"
+                        className="relative w-full max-w-4xl bg-card border border-border shadow-2xl rounded-lg overflow-hidden flex flex-col max-h-[90vh]"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between p-8 border-b border-border/40">
                             <div className="flex items-center gap-4">
                                 {step !== 'objective' && (
-                                    <Button variant="ghost" size="icon" onClick={handleBack} className="rounded-xl hover:bg-muted">
+                                    <Button variant="ghost" size="icon" onClick={handleBack} className="rounded-lg hover:bg-muted">
                                         <ArrowLeft className="w-5 h-5" />
                                     </Button>
                                 )}
@@ -149,7 +149,7 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                                     </p>
                                 </div>
                             </div>
-                            <Button variant="ghost" size="icon" onClick={onClose} className="rounded-2xl hover:bg-muted">
+                            <Button variant="ghost" size="icon" onClick={onClose} className="rounded-lg hover:bg-muted">
                                 <X className="w-5 h-5" />
                             </Button>
                         </div>
@@ -170,13 +170,13 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                                                 key={obj.id}
                                                 onClick={() => handleSelectObjective(obj.id)}
                                                 className={cn(
-                                                    "group relative flex flex-col items-start p-6 rounded-[2rem] border transition-all text-left overflow-hidden",
+                                                    "group relative flex flex-col items-start p-6 rounded-lg border transition-all text-left overflow-hidden",
                                                     "bg-muted/5 border-border hover:bg-muted/20",
                                                     obj.id === 'general' ? "hover:border-emerald-500/30" : "hover:border-primary/30"
                                                 )}
                                             >
                                                 <div className={cn(
-                                                    "w-12 h-12 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform",
+                                                    "w-12 h-12 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform",
                                                     `bg-${obj.color}-500/10 text-${obj.color}-500 border border-${obj.color}-500/20`,
                                                     obj.color === 'primary' && "bg-primary/10 text-primary border-primary/20"
                                                 )}>
@@ -209,7 +209,7 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                                         {isGenerating ? (
                                             <div className="space-y-4 py-12">
                                                 {[1, 2, 3].map(i => (
-                                                    <div key={i} className="h-20 rounded-3xl bg-muted/20 animate-pulse" />
+                                                    <div key={i} className="h-20 rounded-lg bg-muted/20 animate-pulse" />
                                                 ))}
                                             </div>
                                         ) : (
@@ -221,9 +221,9 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                                                             setSelectedGap(gap.text);
                                                             setStep('refinement');
                                                         }}
-                                                        className="w-full flex items-center gap-6 p-6 rounded-[2rem] border border-border bg-muted/5 hover:border-primary/30 hover:bg-primary/[0.02] transition-all text-left group"
+                                                        className="w-full flex items-center gap-6 p-6 rounded-lg border border-border bg-muted/5 hover:border-primary/30 hover:bg-primary/[0.02] transition-all text-left group"
                                                     >
-                                                        <div className="w-10 h-10 rounded-xl bg-background border border-border/40 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
+                                                        <div className="w-10 h-10 rounded-lg bg-background border border-border/40 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
                                                             <Target className="w-5 h-5 text-primary/40 group-hover:text-primary transition-colors" />
                                                         </div>
                                                         <div className="flex-1 space-y-1">
@@ -246,9 +246,9 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                                         exit={{ opacity: 0, x: -20 }}
                                         className="space-y-8"
                                     >
-                                        <div className="p-8 rounded-[2.5rem] bg-primary/[0.03] border border-primary/10 space-y-6">
+                                        <div className="p-8 rounded-lg bg-primary/[0.03] border border-primary/10 space-y-6">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                                                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                                                     <BrainCircuit className="w-6 h-6" />
                                                 </div>
                                                 <h3 className="text-lg font-black text-primary">Refined Research Question</h3>
@@ -257,21 +257,21 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                                             <div className="space-y-4">
                                                 <div className="space-y-2">
                                                     <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 ml-2">Objective Context</label>
-                                                    <div className="p-4 rounded-2xl bg-background border border-border text-sm font-medium italic">
+                                                    <div className="p-4 rounded-lg bg-background border border-border text-sm font-medium italic">
                                                         "{selectedGap}"
                                                     </div>
                                                 </div>
 
                                                 <div className="space-y-2">
                                                     <label className="text-[10px] font-black uppercase tracking-widest text-primary ml-2">Proposed Hypothesis</label>
-                                                    <div className="p-6 rounded-[2rem] bg-background border-2 border-primary/20 text-md font-bold text-slate-800 dark:text-slate-100 shadow-xl shadow-primary/5">
+                                                    <div className="p-6 rounded-lg bg-background border-2 border-primary/20 text-md font-bold text-slate-800 dark:text-slate-100 shadow-xl shadow-primary/5">
                                                         "The target therapy demonstrates non-inferior clinical outcomes while reducing resource utilization in the selected patient subgroup compared to current standard of care."
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center gap-4 p-6 rounded-[2rem] border border-amber-500/20 bg-amber-500/5">
+                                        <div className="flex items-center gap-4 p-6 rounded-lg border border-amber-500/20 bg-amber-500/5">
                                             <Sparkles className="w-6 h-6 text-amber-500 shrink-0" />
                                             <p className="text-[11px] text-amber-700 dark:text-amber-400 font-medium leading-relaxed">
                                                 This hypothesis is aligned with current <strong>Regulatory</strong> requirements and is powered by available real-world oncology datasets.
@@ -285,10 +285,10 @@ export function DesignWizard({ isOpen, onClose, onSelectTrack }: DesignWizardPro
                         {/* Footer */}
                         {step === 'refinement' && (
                             <div className="p-8 border-t border-border/40 bg-muted/20 flex justify-end gap-4">
-                                <Button variant="ghost" onClick={handleBack} className="rounded-xl h-12 px-8 text-[11px] font-black uppercase tracking-widest">Back</Button>
+                                <Button variant="ghost" onClick={handleBack} className="rounded-lg h-12 px-8 text-[11px] font-black uppercase tracking-widest">Back</Button>
                                 <Button 
                                     onClick={handleLaunchMission}
-                                    className="rounded-xl h-12 px-10 bg-primary text-white text-[11px] font-black uppercase tracking-widest shadow-xl shadow-primary/30 gap-2"
+                                    className="rounded-lg h-12 px-10 bg-primary text-white text-[11px] font-black uppercase tracking-widest shadow-xl shadow-primary/30 gap-2"
                                 >
                                     Launch Study Canvas <ArrowRight className="w-4 h-4" />
                                 </Button>

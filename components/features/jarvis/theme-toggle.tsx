@@ -17,7 +17,7 @@ export function ThemeToggle() {
     if (!mounted) return null
 
     return (
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md">
             {[
                 { id: "light", icon: Sun, label: "Light" },
                 { id: "dark", icon: Moon, label: "Dark" },

@@ -146,7 +146,7 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className={cn(
-                "group p-8 rounded-[2.5rem] border transition-all duration-500 flex flex-col relative overflow-hidden bg-card/60 glass backdrop-blur-md shadow-lg",
+                "group p-8 rounded-lg border transition-all duration-500 flex flex-col relative overflow-hidden bg-card/60 glass backdrop-blur-md shadow-lg",
                 isOnline
                     ? "border-border hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/5 bg-card/80"
                     : "border-border/50 opacity-40 grayscale blur-[1px] bg-muted/20"
@@ -164,7 +164,7 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
             <div className="flex items-center justify-between mb-8 relative z-10">
                 <div className="flex items-center gap-5">
                     <div className={cn(
-                        "h-14 w-14 rounded-2xl flex items-center justify-center text-white shadow-2xl transition-transform group-hover:scale-110 duration-500",
+                        "h-14 w-14 rounded-lg flex items-center justify-center text-white shadow-2xl transition-transform group-hover:scale-110 duration-500",
                         agent.color === "emerald" ? "bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/20" :
                             agent.color === "amber" ? "bg-gradient-to-br from-amber-500 to-orange-600 shadow-amber-500/20" :
                                 agent.color === "indigo" ? "bg-gradient-to-br from-indigo-500 to-blue-600 shadow-indigo-500/20" :
@@ -180,7 +180,7 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
                     </div>
                 </div>
                 <div className={cn(
-                    "px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-[0.2em] border flex items-center gap-2 shadow-inner transition-all",
+                    "px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-[0.2em] border flex items-center gap-2 shadow-inner transition-all",
                     isOnline
                         ? "bg-success/10 text-success border-success/20"
                         : "bg-muted text-muted-foreground border-border"
@@ -238,7 +238,7 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
             <div className="mt-auto flex gap-4 relative z-10">
                 <Button
                     variant="ghost"
-                    className="flex-1 h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest bg-muted/50 border border-border/50 text-foreground hover:bg-muted transition-all hover:scale-[1.02] active:scale-[0.98]"
+                    className="flex-1 h-12 rounded-lg text-[10px] font-black uppercase tracking-widest bg-muted/50 border border-border/50 text-foreground hover:bg-muted transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                     <Activity className="h-4 w-4 mr-2 text-primary" />
                     Telemetry
@@ -246,7 +246,7 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
                 {isOnline ? (
                     <Button
                         onClick={onToggle}
-                        className="flex-1 h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest bg-rose-500 hover:bg-rose-600 text-white shadow-xl shadow-rose-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all gap-2"
+                        className="flex-1 h-12 rounded-lg text-[10px] font-black uppercase tracking-widest bg-rose-500 hover:bg-rose-600 text-white shadow-xl shadow-rose-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all gap-2"
                     >
                         <ShieldAlert className="h-4 w-4" />
                         Kill Switch
@@ -254,7 +254,7 @@ function FleetAgentCard({ agent, onToggle }: { agent: FleetAgent, onToggle: () =
                 ) : (
                     <Button
                         onClick={onToggle}
-                        className="flex-1 h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all gap-2"
+                        className="flex-1 h-12 rounded-lg text-[10px] font-black uppercase tracking-widest bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all gap-2"
                     >
                         <Play className="h-4 w-4" />
                         Initialize

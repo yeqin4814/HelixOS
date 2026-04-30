@@ -204,28 +204,31 @@ export default function EvidenceCenterPage() {
     if (!launchMode) {
         return (
             <div className="h-full w-full p-8">
-                <AnimatePresence mode="wait">
-                    {isIEPSynthesisOpen ? (
+                <motion.div
+                    key="landing"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="h-full w-full"
+                >
+                    <EvidenceHubLandingV3 
+                        onInitiateStudy={() => setIsDesignWizardOpen(true)}
+                        onResumeStudy={handleResumeStudy}
+                        onOpenIEPSynthesis={() => setIsIEPSynthesisOpen(true)}
+                    />
+                </motion.div>
+
+                <Dialog open={isIEPSynthesisOpen} onOpenChange={setIsIEPSynthesisOpen}>
+                    <DialogContent className="max-w-7xl w-[95vw] h-[90vh] p-0 overflow-hidden border-border/40 glass-quartz">
+                        <DialogTitle className="sr-only">IEP Synthesis View</DialogTitle>
+                        <DialogDescription className="sr-only">
+                            Detailed analysis of evidence gaps and strategic research proposals.
+                        </DialogDescription>
                         <IEPSynthesisView 
-                            key="synthesis" 
                             onBack={() => setIsIEPSynthesisOpen(false)} 
                         />
-                    ) : (
-                        <motion.div
-                            key="landing"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="h-full w-full"
-                        >
-                            <EvidenceHubLandingV3 
-                                onInitiateStudy={() => setIsDesignWizardOpen(true)}
-                                onResumeStudy={handleResumeStudy}
-                                onOpenIEPSynthesis={() => setIsIEPSynthesisOpen(true)}
-                            />
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                    </DialogContent>
+                </Dialog>
                 
                 <DesignWizard 
                     isOpen={isDesignWizardOpen} 

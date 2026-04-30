@@ -64,7 +64,7 @@ export default function PolicyDetailPage() {
 
             {/* Compliance Alert Banner */}
             {policy.rules?.some(r => r.syncStatus !== "Synced") && (
-                <div className="mx-8 mt-6 p-4 rounded-xl border border-destructive/30 bg-destructive/10 flex items-center justify-between gap-4 animate-in zoom-in-95 duration-500">
+                <div className="mx-8 mt-6 p-4 rounded-lg border border-destructive/30 bg-destructive/10 flex items-center justify-between gap-4 animate-in zoom-in-95 duration-500">
                     <div className="flex items-center gap-3">
                         <div className="h-10 w-10 rounded-full bg-destructive/20 flex items-center justify-center text-destructive">
                             <ShieldAlert className="h-6 w-6" />
@@ -98,21 +98,21 @@ export default function PolicyDetailPage() {
 
                     {/* Quick Stats */}
                     <div className="grid grid-cols-3 gap-4">
-                        <div className="p-4 rounded-xl border border-border bg-card/50">
+                        <div className="p-4 rounded-lg border border-border bg-card/50">
                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Version</p>
                             <div className="flex items-center gap-2">
                                 <History className="h-4 w-4 text-primary" />
                                 <p className="text-sm font-bold">{policy.version}</p>
                             </div>
                         </div>
-                        <div className="p-4 rounded-xl border border-border bg-card/50">
+                        <div className="p-4 rounded-lg border border-border bg-card/50">
                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Owner</p>
                             <div className="flex items-center gap-2">
                                 <User className="h-4 w-4 text-primary" />
                                 <p className="text-sm font-bold truncate">{policy.owner}</p>
                             </div>
                         </div>
-                        <div className="p-4 rounded-xl border border-border bg-card/50">
+                        <div className="p-4 rounded-lg border border-border bg-card/50">
                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Last Reviewed</p>
                             <div className="flex items-center gap-2">
                                 <Calendar className="h-4 w-4 text-primary" />
@@ -122,7 +122,7 @@ export default function PolicyDetailPage() {
                     </div>
 
                     {/* Policy Content */}
-                    <div className="p-8 rounded-2xl border border-border bg-card/30 backdrop-blur-sm shadow-inner prose prose-invert max-w-none">
+                    <div className="p-8 rounded-lg border border-border bg-card/30 backdrop-blur-sm shadow-inner prose prose-invert max-w-none">
                         <div className="text-sm leading-relaxed text-muted-foreground space-y-4 whitespace-pre-wrap">
                             {policy.content.split('\n\n').map((para, i) => (
                                 <p key={i}>{para}</p>
@@ -143,7 +143,7 @@ export default function PolicyDetailPage() {
 
                             <div className="grid grid-cols-1 gap-4">
                                 {policy.rules.map((rule, idx) => (
-                                    <div key={idx} className="group relative rounded-xl border border-border bg-slate-950 overflow-hidden">
+                                    <div key={idx} className="group relative rounded-lg border border-border bg-slate-950 overflow-hidden">
                                         <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/30">
                                             <div className="flex items-center gap-2">
                                                 <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{rule.platform}</span>
@@ -177,7 +177,7 @@ export default function PolicyDetailPage() {
                 {/* Right Column: Lifecycle & Workflow */}
                 <div className="space-y-6">
                     {/* Lifecycle Timeline */}
-                    <div className="p-6 rounded-2xl border border-border bg-card shadow-sm">
+                    <div className="p-6 rounded-lg border border-border bg-card shadow-sm">
                         <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-6 border-b border-border/50 pb-2">Lifecycle Timeline</h3>
 
                         <div className="relative space-y-6 before:absolute before:inset-0 before:ml-4 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/50 before:via-border before:to-transparent">
@@ -202,7 +202,7 @@ export default function PolicyDetailPage() {
                     </div>
 
                     {/* Workflow Actions */}
-                    <div className="p-6 rounded-2xl border border-border bg-card shadow-sm ring-1 ring-primary/5">
+                    <div className="p-6 rounded-lg border border-border bg-card shadow-sm ring-1 ring-primary/5">
                         <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4 border-b border-border/50 pb-2">Governance Workflow</h3>
 
                         <div className="space-y-4">
@@ -228,7 +228,7 @@ export default function PolicyDetailPage() {
                     </div>
 
                     {/* Approvers List */}
-                    <div className="p-6 rounded-2xl border border-border bg-card">
+                    <div className="p-6 rounded-lg border border-border bg-card">
                         <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4 border-b border-border/50 pb-2">Sign-off Authority</h3>
                         <div className="grid grid-cols-1 gap-2">
                             {policy.approvers.map((approver) => (
@@ -241,7 +241,7 @@ export default function PolicyDetailPage() {
                     </div>
 
                     {/* Codification Action */}
-                    <div className="p-6 rounded-2xl bg-slate-900 border border-primary/20 text-primary-foreground shadow-2xl shadow-primary/5">
+                    <div className="p-6 rounded-lg bg-slate-900 border border-primary/20 text-primary-foreground shadow-2xl shadow-primary/5">
                         <div className="flex items-center gap-2 mb-3">
                             <Code2 className="h-4 w-4 text-primary" />
                             <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary">Technical Sync</h3>

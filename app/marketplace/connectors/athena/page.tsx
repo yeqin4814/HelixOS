@@ -54,8 +54,8 @@ const STEPS = [
 
 function InfoCard({ icon: Icon, title, description }: { icon: any, title: string, description: string }) {
     return (
-        <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/50 flex items-start gap-3 mt-4">
-            <div className="h-10 w-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-teal-600 shadow-sm">
+        <div className="p-5 rounded-lg bg-slate-50 border border-slate-200/50 flex items-start gap-3 mt-4">
+            <div className="h-10 w-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-teal-600 shadow-sm">
                 <Icon className="h-5 w-5" />
             </div>
             <div>
@@ -86,7 +86,7 @@ function ConfigurationStep({ creds, setCreds }: { creds: Credentials, setCreds: 
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            className="rounded-3xl bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8 lg:p-12 overflow-hidden relative"
+            className="rounded-lg bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8 lg:p-12 overflow-hidden relative"
         >
             <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
                 <Activity className="h-40 w-40 text-teal-600" />
@@ -108,7 +108,7 @@ function ConfigurationStep({ creds, setCreds }: { creds: Credentials, setCreds: 
                                 placeholder="https://athena.clinivisa.com"
                                 value={creds.baseUrl}
                                 onChange={(e) => setCreds({ baseUrl: e.target.value })}
-                                className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-200 bg-white text-base font-medium focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 transition-all outline-none shadow-sm"
+                                className="w-full h-14 pl-12 pr-4 rounded-lg border border-slate-200 bg-white text-base font-medium focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 transition-all outline-none shadow-sm"
                             />
                         </div>
                     </div>
@@ -130,7 +130,7 @@ function ConnectionStep({ testing, testResult, creds, onRetry }: { testing: bool
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            className="rounded-3xl bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8 lg:p-12"
+            className="rounded-lg bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl p-8 lg:p-12"
         >
             <h2 className="text-xl font-bold text-slate-900 mb-1">Health Check</h2>
             <p className="text-sm text-slate-500 mb-8">Validating Athena service availability…</p>
@@ -160,7 +160,7 @@ function ConnectionStep({ testing, testResult, creds, onRetry }: { testing: bool
                         </div>
 
                         {testResult.success && (
-                            <div className="w-full grid grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                            <div className="w-full grid grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-lg overflow-hidden shadow-sm">
                                 <div className="bg-slate-50 p-4">
                                     <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">Version</p>
                                     <p className="text-sm font-bold text-slate-700">{testResult.version}</p>
@@ -175,7 +175,7 @@ function ConnectionStep({ testing, testResult, creds, onRetry }: { testing: bool
                         )}
 
                         {!testResult.success && (
-                            <Button variant="outline" size="sm" onClick={onRetry} className="gap-2 font-bold px-6 py-5 rounded-xl border-slate-200">
+                            <Button variant="outline" size="sm" onClick={onRetry} className="gap-2 font-bold px-6 py-5 rounded-lg border-slate-200">
                                 <RefreshCw className="h-4 w-4" /> Try Again
                             </Button>
                         )}
@@ -206,7 +206,7 @@ function ExplorerStep({ searchQuery, setSearchQuery, searching, onSearch, result
             className="grid grid-cols-1 lg:grid-cols-12 gap-6"
         >
             <div className="lg:col-span-8 flex flex-col gap-4">
-                <div className="rounded-3xl bg-white border border-slate-200 shadow-sm p-6">
+                <div className="rounded-lg bg-white border border-slate-200 shadow-sm p-6">
                     <div className="relative mb-6">
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
                         <input
@@ -215,12 +215,12 @@ function ExplorerStep({ searchQuery, setSearchQuery, searching, onSearch, result
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && onSearch()}
-                            className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-slate-50 text-base font-medium focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all outline-none"
+                            className="w-full h-14 pl-12 pr-4 rounded-lg border border-slate-100 bg-slate-50 text-base font-medium focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all outline-none"
                         />
                         <Button
                             onClick={onSearch}
                             disabled={searching || !searchQuery.trim()}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl h-10 px-4 font-bold"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg h-10 px-4 font-bold"
                         >
                             {searching ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronRight className="h-4 w-4" />}
                         </Button>
@@ -232,7 +232,7 @@ function ExplorerStep({ searchQuery, setSearchQuery, searching, onSearch, result
                                 key={concept.id}
                                 onClick={() => onSelect(concept)}
                                 className={cn(
-                                    "p-4 rounded-2xl border transition-all cursor-pointer group",
+                                    "p-4 rounded-lg border transition-all cursor-pointer group",
                                     selectedConcept?.id === concept.id
                                         ? "bg-teal-50 border-teal-200 shadow-sm"
                                         : "bg-white border-slate-100 hover:border-slate-300 hover:shadow-md"
@@ -270,11 +270,11 @@ function ExplorerStep({ searchQuery, setSearchQuery, searching, onSearch, result
             </div>
 
             <div className="lg:col-span-4 flex flex-col gap-4">
-                <div className="rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sticky top-6">
+                <div className="rounded-lg bg-white border border-slate-200 shadow-sm p-6 sticky top-6">
                     {selectedConcept ? (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                             <div className="flex items-center gap-2 mb-6">
-                                <div className="p-2 rounded-xl bg-teal-50 text-teal-600">
+                                <div className="p-2 rounded-lg bg-teal-50 text-teal-600">
                                     <Info className="h-5 w-5" />
                                 </div>
                                 <h3 className="font-black uppercase tracking-widest text-xs text-slate-800">Concept Details</h3>
@@ -305,7 +305,7 @@ function ExplorerStep({ searchQuery, setSearchQuery, searching, onSearch, result
                                     </p>
                                 </div>
 
-                                <Button variant="outline" className="w-full h-11 rounded-xl border-slate-200 group text-xs font-bold gap-2" asChild>
+                                <Button variant="outline" className="w-full h-11 rounded-lg border-slate-200 group text-xs font-bold gap-2" asChild>
                                     <a href={`https://athena.ohdsi.org/search-terms/terms/${selectedConcept.id}`} target="_blank" rel="noreferrer">
                                         View on OHDSI Athena <ExternalLink className="h-3 w-3 opacity-50 group-hover:opacity-100 transition-opacity" />
                                     </a>
@@ -395,7 +395,7 @@ export default function AthenaConnectorPage() {
                     <ArrowLeft className="h-3.5 w-3.5" /> Back to Marketplace
                 </Link>
                 <div className="flex items-center gap-4 text-left">
-                    <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-teal-200">
+                    <div className="h-14 w-14 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-teal-200">
                         <Activity className="h-7 w-7 text-white" />
                     </div>
                     <div>
@@ -418,7 +418,7 @@ export default function AthenaConnectorPage() {
                                     onClick={() => i <= step && setStep(i as WizardStep)}
                                     disabled={i > step}
                                     className={cn(
-                                        "flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black tracking-widest transition-all uppercase",
+                                        "flex items-center gap-2 px-5 py-2.5 rounded-lg text-[10px] font-black tracking-widest transition-all uppercase",
                                         isActive
                                             ? "bg-slate-900 text-white shadow-xl shadow-slate-200"
                                             : isDone
@@ -457,12 +457,12 @@ export default function AthenaConnectorPage() {
                 </AnimatePresence>
 
                 {/* Navigation Bar */}
-                <div className="flex items-center justify-between mt-12 max-w-5xl mx-auto bg-white/50 backdrop-blur p-4 rounded-3xl border border-slate-200/50 shadow-sm">
+                <div className="flex items-center justify-between mt-12 max-w-5xl mx-auto bg-white/50 backdrop-blur p-4 rounded-lg border border-slate-200/50 shadow-sm">
                     <Button
                         variant="ghost"
                         onClick={() => setStep((step - 1) as WizardStep)}
                         disabled={step === 0}
-                        className="gap-2 font-bold px-6 py-5 rounded-2xl"
+                        className="gap-2 font-bold px-6 py-5 rounded-lg"
                     >
                         <ArrowLeft className="h-4 w-4" /> Previous Step
                     </Button>
@@ -470,7 +470,7 @@ export default function AthenaConnectorPage() {
                         <Button
                             onClick={() => setStep((step + 1) as WizardStep)}
                             disabled={!canProceed}
-                            className="gap-2 bg-slate-900 hover:bg-black text-white font-bold px-8 py-5 rounded-2xl shadow-xl shadow-slate-200"
+                            className="gap-2 bg-slate-900 hover:bg-black text-white font-bold px-8 py-5 rounded-lg shadow-xl shadow-slate-200"
                         >
                             {step === 0 ? "Initialize" : "Explore"} <ArrowRight className="h-4 w-4" />
                         </Button>

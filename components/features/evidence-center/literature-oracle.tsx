@@ -85,7 +85,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                     <input 
                         type="text" 
                         placeholder={pico.intervention ? `Search context for ${pico.intervention}...` : "Examine clinical landscape..."}
-                        className="w-full bg-background border border-border rounded-xl px-4 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all shadow-inner"
+                        className="w-full bg-background border border-border rounded-lg px-4 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all shadow-inner"
                     />
                     <Button 
                         onClick={handleResearch}
@@ -108,7 +108,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                         <motion.div 
                             initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-3"
+                            className="p-4 rounded-lg border border-primary/20 bg-primary/5 space-y-3"
                         >
                             <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-black text-primary uppercase tracking-widest">{currentPhaseLabel}</span>
@@ -156,7 +156,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                 className="space-y-6"
                             >
                                 {/* Synthesis Section */}
-                                <div className="p-5 rounded-2xl bg-primary/5 border border-primary/20 relative overflow-hidden group shadow-sm transition-colors">
+                                <div className="p-5 rounded-lg bg-primary/5 border border-primary/20 relative overflow-hidden group shadow-sm transition-colors">
                                     <div className="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 transition-opacity">
                                         <Sparkles className="h-3.5 w-3.5 text-primary" />
                                     </div>
@@ -176,7 +176,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                     </div>
                                     <div className="grid gap-2">
                                         {knowledgeGaps.map((gap, i) => (
-                                            <div key={i} className="flex items-start gap-2 p-3.5 rounded-xl bg-warning/5 border border-warning/20 text-[10px] font-black text-warning leading-snug uppercase tracking-tight italic">
+                                            <div key={i} className="flex items-start gap-2 p-3.5 rounded-lg bg-warning/5 border border-warning/20 text-[10px] font-black text-warning leading-snug uppercase tracking-tight italic">
                                                 <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0 text-warning" />
                                                 {gap}
                                             </div>
@@ -195,7 +195,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                             <Button 
                                                 key={i} 
                                                 variant="ghost" 
-                                                className="justify-start gap-3 p-3.5 h-auto text-[10px] font-black text-success bg-success/5 hover:bg-success/10 border border-success/20 rounded-xl group text-left leading-snug uppercase tracking-tight"
+                                                className="justify-start gap-3 p-3.5 h-auto text-[10px] font-black text-success bg-success/5 hover:bg-success/10 border border-success/20 rounded-lg group text-left leading-snug uppercase tracking-tight"
                                             >
                                                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform text-success" />
                                                 {dir}
@@ -220,7 +220,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                             initial={{ opacity: 0, x: -10 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: i * 0.1 }}
-                                            className="p-4 rounded-2xl bg-card border border-slate-200 dark:border-border hover:border-indigo-500/30 transition-all group shadow-sm hover:shadow-md"
+                                            className="p-4 rounded-lg bg-card border border-slate-200 dark:border-border hover:border-indigo-500/30 transition-all group shadow-sm hover:shadow-md"
                                         >
                                             <div className="flex items-start justify-between gap-3 mb-2">
                                                 <div className="flex items-center gap-2">
@@ -243,7 +243,7 @@ export function LiteratureOracle({ pico, onApplyToPico, className }: LiteratureO
                                                 <Button 
                                                     variant="ghost" 
                                                     size="sm" 
-                                                    className="w-full mt-4 h-9 text-[10px] font-black text-primary bg-primary/5 hover:bg-primary/10 rounded-xl justify-start gap-2 uppercase tracking-widest transition-all"
+                                                    className="w-full mt-4 h-9 text-[10px] font-black text-primary bg-primary/5 hover:bg-primary/10 rounded-lg justify-start gap-2 uppercase tracking-widest transition-all"
                                                     onClick={() => onApplyToPico?.(b)}
                                                 >
                                                     Adopt Recommendation

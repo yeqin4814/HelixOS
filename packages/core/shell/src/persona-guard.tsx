@@ -148,14 +148,14 @@ export function PersonaGuard({ children, requiredRole = "admin", blockOperations
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                     <Link
                         href={config.homeHref}
-                        className="flex items-center gap-2 px-8 py-3 rounded-2xl bg-primary text-primary-foreground font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-105 transition-all active:scale-95"
+                        className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-105 transition-all active:scale-95"
                     >
                         <HomeIcon className="h-4 w-4" />
                         {config.homeLabel}
                     </Link>
                     <Link
                         href={config.secondaryHref}
-                        className="flex items-center gap-2 px-8 py-3 rounded-2xl border border-border bg-background text-foreground font-bold text-xs uppercase tracking-widest hover:bg-accent transition-all active:scale-95"
+                        className="flex items-center gap-2 px-8 py-3 rounded-lg border border-border bg-background text-foreground font-bold text-xs uppercase tracking-widest hover:bg-accent transition-all active:scale-95"
                     >
                         <Home className="h-4 w-4" />
                         {config.secondaryLabel}

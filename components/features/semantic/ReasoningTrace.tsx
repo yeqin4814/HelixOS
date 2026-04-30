@@ -44,7 +44,7 @@ export const ReasoningTrace: React.FC<ReasoningTraceProps> = ({ toolCalls, agent
                             initial={{ opacity: 0, x: -10, y: 5 }}
                             animate={{ opacity: 1, x: 0, y: 0 }}
                             transition={{ delay: idx * 0.15, duration: 0.3 }}
-                            className="relative z-10 bg-muted/20 border border-border/50 rounded-xl p-2.5 flex items-center justify-between gap-3 hover:bg-muted/40 transition-colors group"
+                            className="relative z-10 bg-muted/20 border border-border/50 rounded-lg p-2.5 flex items-center justify-between gap-3 hover:bg-muted/40 transition-colors group"
                         >
                             <div className="flex items-center gap-3 overflow-hidden">
                                 <div className="p-1.5 rounded-lg bg-background shadow-xs border border-border/60 shrink-0 group-hover:scale-110 transition-transform">

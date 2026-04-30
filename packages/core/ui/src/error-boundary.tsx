@@ -36,7 +36,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return this.props.fallback || (
         <div className={cn(
-          "flex flex-col items-center justify-center p-8 rounded-3xl border border-destructive/20 bg-destructive/5 text-center space-y-4",
+          "flex flex-col items-center justify-center p-8 rounded-lg border border-destructive/20 bg-destructive/5 text-center space-y-4",
           this.props.className
         )}>
           <div className="p-3 rounded-full bg-destructive/10">

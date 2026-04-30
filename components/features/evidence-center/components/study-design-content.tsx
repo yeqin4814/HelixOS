@@ -72,7 +72,7 @@ export function StudyDesignContent({
                 </p>
             </section>
 
-            <div className="p-8 rounded-3xl bg-card border border-[#E2E8F0] shadow-sm space-y-6">
+            <div className="p-8 rounded-lg bg-card border border-[#E2E8F0] shadow-sm space-y-6">
                 <div className="grid grid-cols-1 gap-6">
                     <div className="space-y-2">
                         <label
@@ -102,16 +102,16 @@ export function StudyDesignContent({
                             value={studyDescription}
                             onChange={(e) => setStudyDescription(e.target.value)}
                             placeholder="Describe the research objective and scientific rationale..."
-                            className="w-full min-h-[100px] p-4 rounded-xl text-sm bg-muted/30/50 border border-border focus:bg-background focus:ring-2 focus:ring-[#8B5CF6]/20 focus:border-[#8B5CF6] transition-all outline-none"
+                            className="w-full min-h-[100px] p-4 rounded-lg text-sm bg-muted/30/50 border border-border focus:bg-background focus:ring-2 focus:ring-[#8B5CF6]/20 focus:border-[#8B5CF6] transition-all outline-none"
                         />
                     </div>
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-6">
-                <div className="col-span-2 p-6 rounded-2xl border-2 border-[#E2E8F0] bg-card group hover:border-[#8B5CF6]/50 transition-all cursor-pointer shadow-sm hover:shadow-md">
+                <div className="col-span-2 p-6 rounded-lg border-2 border-[#E2E8F0] bg-card group hover:border-[#8B5CF6]/50 transition-all cursor-pointer shadow-sm hover:shadow-md">
                     <div className="flex items-start justify-between mb-4">
-                        <div className="h-12 w-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center text-[#8B5CF6]">
+                        <div className="h-12 w-12 rounded-lg bg-[#F5F3FF] flex items-center justify-center text-[#8B5CF6]">
                             <LayoutDashboard className="h-6 w-6" />
                         </div>
                         <span className="text-[10px] font-bold bg-[#F5F3FF] text-[#8B5CF6] px-2 py-1 rounded-full uppercase tracking-tighter">Regulatory Grade</span>
@@ -120,7 +120,7 @@ export function StudyDesignContent({
                     <p className="text-sm text-muted-foreground">Specify Eligibility, Treatment Assignment, and Outcomes using the RWE framework.</p>
                 </div>
 
-                <div className="p-6 rounded-2xl border border-[#E2E8F0] bg-card space-y-4 shadow-sm">
+                <div className="p-6 rounded-lg border border-[#E2E8F0] bg-card space-y-4 shadow-sm">
                     <div className="flex items-center justify-between">
                         <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#64748B]">Eligibility Criteria</h4>
                         <span className="h-5 w-5 rounded-full bg-[#EFF6FF] flex items-center justify-center text-[10px] font-bold text-[#3B82F6]">3</span>
@@ -136,7 +136,7 @@ export function StudyDesignContent({
                     <Button variant="ghost" className="w-full text-[#8B5CF6] text-xs font-bold hover:bg-[#F5F3FF] border border-dashed border-[#DDD6FE] mt-2"> + Add Inclusion Criterion</Button>
                 </div>
 
-                <div className="p-6 rounded-2xl border border-[#E2E8F0] bg-card space-y-4 shadow-sm">
+                <div className="p-6 rounded-lg border border-[#E2E8F0] bg-card space-y-4 shadow-sm">
                     <div className="flex items-center justify-between">
                         <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#64748B]">Exclusion Criteria</h4>
                         <span className="h-5 w-5 rounded-full bg-[#FEF2F2] flex items-center justify-center text-[10px] font-bold text-[#EF4444]">3</span>
@@ -153,9 +153,9 @@ export function StudyDesignContent({
                 </div>
             </div>
 
-            <div className="p-8 rounded-2xl bg-gradient-to-br from-[#8B5CF6]/10 to-indigo-50 border border-[#8B5CF6]/20 flex gap-6 shadow-sm relative overflow-hidden group">
+            <div className="p-8 rounded-lg bg-gradient-to-br from-[#8B5CF6]/10 to-indigo-50 border border-[#8B5CF6]/20 flex gap-6 shadow-sm relative overflow-hidden group">
                 <div className="absolute right-0 top-0 h-32 w-32 bg-card/20 rounded-full -mr-16 -mt-16 blur-3xl" />
-                <div className="h-12 w-12 min-w-[48px] rounded-xl bg-[#8B5CF6] flex items-center justify-center text-white shadow-lg shadow-purple-200">
+                <div className="h-12 w-12 min-w-[48px] rounded-lg bg-[#8B5CF6] flex items-center justify-center text-white shadow-lg shadow-purple-200">
                     <Sparkles className="h-6 w-6" />
                 </div>
                 <div className="space-y-2 relative z-10">

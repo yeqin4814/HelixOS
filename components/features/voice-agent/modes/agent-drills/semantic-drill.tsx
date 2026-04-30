@@ -14,7 +14,7 @@ export function SemanticDrill({ data }: { data?: any }) {
       
       {/* Memory Tier Health */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/10 flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-cyan-500/5 border border-cyan-500/10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-cyan-600/60">Episodic Buffer</span>
             <Zap className="h-3.5 w-3.5 text-cyan-500" />
@@ -33,7 +33,7 @@ export function SemanticDrill({ data }: { data?: any }) {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/10 flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-purple-500/5 border border-purple-500/10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-purple-600/60">Semantic Core</span>
             <BrainCircuit className="h-3.5 w-3.5 text-purple-500" />
@@ -54,7 +54,7 @@ export function SemanticDrill({ data }: { data?: any }) {
       </div>
 
       {/* Cognitive Feed */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col">
+      <div className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
         <div className="px-5 py-3 bg-muted/30 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <Layers className="h-3.5 w-3.5 text-muted-foreground/60" />
@@ -98,11 +98,11 @@ export function SemanticDrill({ data }: { data?: any }) {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-card border border-border text-[10px] font-black uppercase tracking-widest hover:bg-muted transition-all">
+        <button className="flex items-center justify-center gap-2 py-3 rounded-lg bg-card border border-border text-[10px] font-black uppercase tracking-widest hover:bg-muted transition-all">
           <History className="h-3.5 w-3.5" />
           Full Index
         </button>
-        <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-cyan-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-cyan-600/20 hover:shadow-cyan-600/40 transition-all">
+        <button className="flex items-center justify-center gap-2 py-3 rounded-lg bg-cyan-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-cyan-600/20 hover:shadow-cyan-600/40 transition-all">
           <Save className="h-3.5 w-3.5" />
           Sync Core
         </button>

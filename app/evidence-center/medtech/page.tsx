@@ -38,7 +38,7 @@ export default function MedTechEvidencePage() {
                         </div>
 
                         <Link href="/evidence-center/studies/new">
-                            <Button className="h-10 rounded-xl bg-primary text-white hover:bg-primary/90 gap-2 border-primary/20 shadow-[0_0_20px_rgba(var(--primary),0.3)]">
+                            <Button className="h-10 rounded-lg bg-primary text-white hover:bg-primary/90 gap-2 border-primary/20 shadow-[0_0_20px_rgba(var(--primary),0.3)]">
                                 <Plus className="h-4 w-4" />
                                 <span className="text-[10px] font-black uppercase tracking-widest">New RWD Study</span>
                             </Button>

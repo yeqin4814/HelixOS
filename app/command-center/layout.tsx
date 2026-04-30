@@ -108,7 +108,7 @@ export default function CommandCenterLayout({
                         <Button
                             data-testid="kpi-concierge-trigger"
                             onClick={() => setIsConciergeOpen(true)}
-                            className="gap-2 shrink-0 bg-purple-600 hover:bg-purple-700 text-white rounded-xl shadow-lg shadow-purple-600/20 text-xs font-bold uppercase tracking-wider"
+                            className="gap-2 shrink-0 bg-purple-600 hover:bg-purple-700 text-white rounded-lg shadow-lg shadow-purple-600/20 text-xs font-bold uppercase tracking-wider"
                         >
                             <Sparkles className="h-4 w-4" />
                             KPI Agent

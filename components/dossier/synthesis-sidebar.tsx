@@ -18,7 +18,7 @@ export function SynthesisSidebar() {
   return (
     <div className="w-[400px] flex flex-col gap-6 animate-in fade-in slide-in-from-right-4 duration-700">
       {/* Forest Analysis Plot */}
-      <div className="bg-card/60 backdrop-blur-xl border border-border/60 rounded-[2.5rem] p-8 space-y-8 shadow-xl relative overflow-hidden">
+      <div className="bg-card/60 backdrop-blur-xl border border-border/60 rounded-lg p-8 space-y-8 shadow-xl relative overflow-hidden">
          <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
             <Layers className="w-24 h-24 text-blue-500/40 dark:text-blue-400 rotate-12" />
          </div>
@@ -75,7 +75,7 @@ export function SynthesisSidebar() {
             </div>
          </div>
 
-         <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-5 flex gap-4 backdrop-blur-md">
+         <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-5 flex gap-4 backdrop-blur-md">
             <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
             <p className="text-[11px] font-mono text-muted-foreground dark:text-blue-100/60 leading-relaxed font-medium">
               Meta-analysis suggests high consistency. **GRADE Certainty: Moderate.** Minimal heterogeneity identified ($I^2 = 12\%$).
@@ -84,7 +84,7 @@ export function SynthesisSidebar() {
       </div>
 
       {/* Bias Assessment */}
-      <div className="bg-card/60 backdrop-blur-xl border border-border/60 rounded-[2rem] p-6 space-y-4 shadow-lg">
+      <div className="bg-card/60 backdrop-blur-xl border border-border/60 rounded-lg p-6 space-y-4 shadow-lg">
          <h4 className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
             <Microscope className="w-4 h-4 text-violet-600 dark:text-violet-400" /> GRADE Quality Audit
          </h4>
@@ -95,7 +95,7 @@ export function SynthesisSidebar() {
               { label: 'Indirectness', score: 'Moderate', color: 'amber' },
               { label: 'Imprecision', score: 'Low', color: 'emerald' }
             ].map((item) => (
-              <div key={item.label} className="flex items-center justify-between p-3 bg-muted/30 border border-border/60 rounded-xl">
+              <div key={item.label} className="flex items-center justify-between p-3 bg-muted/30 border border-border/60 rounded-lg">
                  <span className="text-[10px] font-mono text-muted-foreground/80 font-bold">{item.label}</span>
                  <span className={cn(
                    "text-[9px] font-mono uppercase tracking-widest font-black",
@@ -107,10 +107,10 @@ export function SynthesisSidebar() {
       </div>
 
       {/* Decision Gateway */}
-      <div className="mt-auto bg-blue-600/10 border border-blue-500/20 rounded-[2.5rem] p-8 flex flex-col gap-6 shadow-2xl relative overflow-hidden group">
+      <div className="mt-auto bg-blue-600/10 border border-blue-500/20 rounded-lg p-8 flex flex-col gap-6 shadow-2xl relative overflow-hidden group">
          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
          <div className="flex items-center gap-3 relative z-10">
-           <div className="w-8 h-8 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+           <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <TrendingUp className="w-4 h-4" />
            </div>
            <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] text-blue-700 dark:text-blue-400 font-black">Decision Gateway</h4>
@@ -118,7 +118,7 @@ export function SynthesisSidebar() {
          <p className="text-xs font-mono leading-relaxed text-muted-foreground dark:text-white/60 relative z-10 italic font-medium">
             Statistical power exceeds threshold (0.94). Findings demonstrate clinical significance for the target population.
          </p>
-         <button className="w-full py-4 bg-blue-600 text-white rounded-2xl text-[10px] font-mono font-black uppercase tracking-[0.3em] hover:bg-blue-500 transition-all shadow-xl shadow-blue-500/20 active:scale-95 relative z-10 flex items-center justify-center gap-2 group/btn">
+         <button className="w-full py-4 bg-blue-600 text-white rounded-lg text-[10px] font-mono font-black uppercase tracking-[0.3em] hover:bg-blue-500 transition-all shadow-xl shadow-blue-500/20 active:scale-95 relative z-10 flex items-center justify-center gap-2 group/btn">
             GENERATE DRAFT DOSSIER <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
          </button>
       </div>

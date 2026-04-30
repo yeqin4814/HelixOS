@@ -10,7 +10,7 @@ interface LogicTerminalProps {
 
 export function LogicTerminal({ query, setQuery }: LogicTerminalProps) {
     return (
-        <div className="rounded-[2.5rem] border border-border bg-card/40 backdrop-blur-md shadow-premium overflow-hidden flex flex-col group focus-within:border-primary/30 transition-all">
+        <div className="rounded-lg border border-border bg-card/40 backdrop-blur-md shadow-premium overflow-hidden flex flex-col group focus-within:border-primary/30 transition-all">
             <div className="flex items-center justify-between px-8 py-5 border-b border-border bg-muted/20">
                 <div className="flex items-center gap-3">
                     <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">

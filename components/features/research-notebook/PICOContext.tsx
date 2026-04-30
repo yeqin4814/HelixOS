@@ -75,7 +75,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
                 <Database className="w-5 h-5" />
             </div>
             <div>
@@ -87,7 +87,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
         <Button 
             onClick={onSearch}
             disabled={isSearching || Object.values(data).every(cat => cat.length === 0)}
-            className="h-10 px-8 rounded-2xl bg-indigo-500 hover:bg-indigo-600 shadow-lg shadow-indigo-500/20 text-white font-bold uppercase tracking-widest text-xs gap-3 group transition-all duration-300 disabled:opacity-30"
+            className="h-10 px-8 rounded-lg bg-indigo-500 hover:bg-indigo-600 shadow-lg shadow-indigo-500/20 text-white font-bold uppercase tracking-widest text-xs gap-3 group transition-all duration-300 disabled:opacity-30"
         >
             {isSearching ? (
                 <>Launching Agent <Zap className="w-4 h-4 animate-pulse fill-white" /></>
@@ -102,7 +102,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
           <div key={cat.key} className="space-y-4">
              <div 
                 className={cn(
-                    "group relative overflow-hidden rounded-2xl border transition-all duration-300 backdrop-blur-3xl p-6 min-h-[160px] cursor-pointer",
+                    "group relative overflow-hidden rounded-lg border transition-all duration-300 backdrop-blur-3xl p-6 min-h-[160px] cursor-pointer",
                     activeCategory === cat.key ? "bg-slate-800/80 border-indigo-500 shadow-2xl ring-1 ring-indigo-500/50" : "bg-slate-900/40 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/60"
                 )}
                 onClick={() => handleCategoryClick(cat.key)}
@@ -124,7 +124,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
                                 e.stopPropagation()
                                 onRemove(cat.key, item)
                             }}
-                            className="group/chip flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-800/80 border border-slate-700/50 rounded-xl text-xs text-slate-300 hover:border-indigo-500/50 hover:text-white transition-all shadow-lg backdrop-blur-md"
+                            className="group/chip flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-800/80 border border-slate-700/50 rounded-lg text-xs text-slate-300 hover:border-indigo-500/50 hover:text-white transition-all shadow-lg backdrop-blur-md"
                         >
                             {item}
                             <X className="w-3 h-3 text-slate-500 group-hover/chip:text-rose-400 group-hover/chip:rotate-90 transition-transform" />
@@ -136,7 +136,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
                 </div>
                 
                 <div className={cn(
-                    "flex flex-col items-center justify-center p-2 rounded-xl mt-2 transition-all duration-300",
+                    "flex flex-col items-center justify-center p-2 rounded-lg mt-2 transition-all duration-300",
                     activeCategory === cat.key ? "opacity-100" : "opacity-30 group-hover:opacity-100"
                 )}>
                     <Plus className={cn("w-4 h-4", cat.color.split(' ')[0])} />
@@ -159,7 +159,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
                             if (!inputValue) setActiveCategory(null)
                         }}
                         onKeyDown={(e) => handleKeyDown(e, cat.key)}
-                        className="relative h-11 bg-slate-900 border-slate-700 text-indigo-400 placeholder:text-slate-700 font-bold focus:border-indigo-500/50 focus:ring-0 rounded-2xl shadow-2xl"
+                        className="relative h-11 bg-slate-900 border-slate-700 text-indigo-400 placeholder:text-slate-700 font-bold focus:border-indigo-500/50 focus:ring-0 rounded-lg shadow-2xl"
                     />
                     <div className="mt-2 px-2 flex items-center gap-2">
                          <Sparkles className="w-3 h-3 text-indigo-500" />

@@ -103,7 +103,7 @@ export function JarvisChat() {
                                 </span>
                             </div>
                             <div className={cn(
-                                "p-4 rounded-2xl text-[13px] leading-relaxed shadow-sm",
+                                "p-4 rounded-lg text-[13px] leading-relaxed shadow-sm",
                                 msg.role === "user"
                                     ? "bg-primary text-white rounded-tr-none"
                                     : "bg-slate-800/80 text-slate-100 rounded-tl-none border border-slate-700/50"
@@ -124,7 +124,7 @@ export function JarvisChat() {
 
             {/* Chat Input */}
             <div className="p-6 bg-slate-900/40 border-t border-slate-800/50">
-                <div className="relative flex items-center gap-2 bg-slate-950/50 border border-slate-800/50 rounded-2xl px-4 py-2 focus-within:border-primary/50 transition-all shadow-inner">
+                <div className="relative flex items-center gap-2 bg-slate-950/50 border border-slate-800/50 rounded-lg px-4 py-2 focus-within:border-primary/50 transition-all shadow-inner">
                     <textarea
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
@@ -140,7 +140,7 @@ export function JarvisChat() {
                     <button
                         onClick={handleSend}
                         disabled={!input.trim()}
-                        className="h-10 w-10 bg-primary text-white rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-all disabled:opacity-30 disabled:grayscale"
+                        className="h-10 w-10 bg-primary text-white rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-all disabled:opacity-30 disabled:grayscale"
                     >
                         <Send className="h-4 w-4" />
                     </button>

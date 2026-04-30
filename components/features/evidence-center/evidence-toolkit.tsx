@@ -59,7 +59,7 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                         <div className="p-6 border-b border-border bg-muted/20">
                             <div className="flex items-center justify-between mb-6">
                                 <div className="flex items-center gap-3">
-                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shadow-inner">
+                                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shadow-inner">
                                         <BookOpen className="h-5 w-5" />
                                     </div>
                                     <div>
@@ -84,7 +84,7 @@ export function EvidenceToolkit({ isOpen, onClose, onSelect, defaultTab = "templ
                         </div>
 
                         {/* Navigation Tabs - Ensuring labels fit in the container */}
-                        <div className="flex border-b border-border bg-muted/10 p-1 mx-4 my-4 rounded-xl gap-1 overflow-x-auto no-scrollbar">
+                        <div className="flex border-b border-border bg-muted/10 p-1 mx-4 my-4 rounded-lg gap-1 overflow-x-auto no-scrollbar">
                             <ToolkitTabButton 
                                 active={activeTab === "templates"} 
                                 onClick={() => setActiveTab("templates")}
@@ -206,14 +206,14 @@ function ToolkitTabButton({ active, onClick, icon: Icon, label }: { active: bool
 
 function ToolkitItemCard({ title, meta, icon: Icon }: { title: string, meta: string, icon: any }) {
     return (
-        <div className="group p-4 rounded-xl border border-border bg-background hover:bg-muted/30 hover:shadow-md transition-all cursor-pointer relative overflow-hidden hover:scale-[1.01] active:translate-y-0.5 shadow-sm">
+        <div className="group p-4 rounded-lg border border-border bg-background hover:bg-muted/30 hover:shadow-md transition-all cursor-pointer relative overflow-hidden hover:scale-[1.01] active:translate-y-0.5 shadow-sm">
             <div className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity">
                 <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg">
                     <Plus className="h-3.5 w-3.5 text-primary" />
                 </Button>
             </div>
             <div className="flex items-center gap-4">
-                <div className="h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors border border-border/50">
+                <div className="h-10 w-10 rounded-lg bg-muted/50 flex items-center justify-center text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors border border-border/50">
                     <Icon className="h-5 w-5" />
                 </div>
                 <div>

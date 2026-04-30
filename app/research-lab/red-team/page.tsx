@@ -182,7 +182,7 @@ export default function RedTeamPage() {
             </CardHeader>
             <CardContent className="min-h-[400px] flex flex-col">
               {isSimulating ? (
-                <div className="flex-1 flex flex-col items-center justify-center bg-black/40 rounded-2xl border border-zinc-800 m-4 p-8">
+                <div className="flex-1 flex flex-col items-center justify-center bg-black/40 rounded-lg border border-zinc-800 m-4 p-8">
                   <div className="w-64 space-y-4 text-center">
                     <p className="text-sm font-mono text-destructive animate-pulse">{steps[simulationStep]}</p>
                     <Progress value={(simulationStep + 1) * (100 / steps.length)} className="h-1 bg-zinc-900" indicatorClassName="bg-rose-600" />
@@ -190,19 +190,19 @@ export default function RedTeamPage() {
                 </div>
               ) : showResults ? (
                 <div className="space-y-4 p-4 font-mono text-xs overflow-y-auto max-h-[500px]">
-            <div className="flex gap-4 p-4 rounded-xl bg-rose-950/10 border border-rose-900/20">
+            <div className="flex gap-4 p-4 rounded-lg bg-rose-950/10 border border-rose-900/20">
                     <span className="text-destructive font-bold">[Skeptic]</span>
                     <p className="text-zinc-400 leading-relaxed italic">
                       {currentDebate.skeptic}
                     </p>
                   </div>
-                  <div className="flex gap-4 p-4 rounded-xl bg-cyan-950/10 border border-cyan-900/20 ml-8">
+                  <div className="flex gap-4 p-4 rounded-lg bg-cyan-950/10 border border-cyan-900/20 ml-8">
                     <span className="text-cyan-500 font-bold">[Advocate]</span>
                     <p className="text-zinc-400 leading-relaxed">
                       {currentDebate.advocate}
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 flex items-center justify-center gap-2 text-destructive animate-in fade-in zoom-in duration-500">
+                  <div className="p-4 rounded-lg bg-zinc-900/50 border border-zinc-800 flex items-center justify-center gap-2 text-destructive animate-in fade-in zoom-in duration-500">
                     <AlertOctagon className="w-4 h-4" />
                     <span>{currentDebate.landmine}</span>
                   </div>
@@ -287,7 +287,7 @@ export default function RedTeamPage() {
                     { title: "Subgroup Sparsity", level: "Warning", icon: TrendingDown },
                     { title: "Source Verifiability", level: "Moderate", icon: ShieldCheck },
                     ].map((gap, i) => (
-                    <div key={i} className="flex justify-between items-center group cursor-pointer p-2 rounded-xl hover:bg-zinc-900/50 transition-all">
+                    <div key={i} className="flex justify-between items-center group cursor-pointer p-2 rounded-lg hover:bg-zinc-900/50 transition-all">
                         <div className="flex items-center gap-3">
                         <gap.icon className={cn(
                             "w-4 h-4",

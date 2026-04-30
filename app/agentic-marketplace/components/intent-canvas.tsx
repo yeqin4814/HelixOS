@@ -43,10 +43,10 @@ export function IntentCanvas({ onIntentDeclared }: IntentCanvasProps) {
                 {/* Intent Input Area */}
                 <div className="relative group">
                     <div className={cn(
-                        "absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary/10 rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200",
+                        "absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary/10 rounded-lg blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200",
                         isFocused && "opacity-100 brightness-110"
                     )} />
-                    <div className="relative flex flex-col gap-4 rounded-3xl bg-background/80 glass border border-border p-4 shadow-2xl focus-within:border-primary/50 transition-all">
+                    <div className="relative flex flex-col gap-4 rounded-lg bg-background/80 glass border border-border p-4 shadow-2xl focus-within:border-primary/50 transition-all">
                         <div className="flex items-center gap-4 px-4 py-2">
                             <Target className="h-6 w-6 text-primary" />
                             <textarea
@@ -68,7 +68,7 @@ export function IntentCanvas({ onIntentDeclared }: IntentCanvasProps) {
                             <button
                                 onClick={() => intent && onIntentDeclared(intent)}
                                 disabled={!intent}
-                                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20 hover:scale-110 active:scale-95 transition-all disabled:opacity-50 disabled:grayscale"
+                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white shadow-lg shadow-primary/20 hover:scale-110 active:scale-95 transition-all disabled:opacity-50 disabled:grayscale"
                             >
                                 <Send className="h-4 w-4" />
                             </button>
@@ -90,7 +90,7 @@ export function IntentCanvas({ onIntentDeclared }: IntentCanvasProps) {
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.5 + (i * 0.1) }}
                                 onClick={() => setIntent(suggestion)}
-                                className="px-4 py-2 rounded-xl bg-white/50 glass border border-border text-[11px] font-bold text-muted-foreground hover:bg-primary/5 hover:border-primary/30 hover:text-primary transition-all text-left max-w-xs"
+                                className="px-4 py-2 rounded-lg bg-white/50 glass border border-border text-[11px] font-bold text-muted-foreground hover:bg-primary/5 hover:border-primary/30 hover:text-primary transition-all text-left max-w-xs"
                             >
                                 {suggestion}
                             </motion.button>

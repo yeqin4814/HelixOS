@@ -66,7 +66,7 @@ export function DiscoveryGrid({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="h-[500px] w-full bg-card/50 border border-border rounded-[3rem] overflow-hidden shadow-premium backdrop-blur-sm"
+                className="h-[500px] w-full bg-card/50 border border-border rounded-lg overflow-hidden shadow-premium backdrop-blur-sm"
             >
                 <KnowledgeGraph data={results} />
             </motion.div>

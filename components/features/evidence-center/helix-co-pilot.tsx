@@ -90,7 +90,7 @@ export function HelixCoPilot({
 
     return (
         <div className={cn(
-            "flex flex-col rounded-[2.5rem] border border-border bg-background/80 dark:bg-card/60 backdrop-blur-3xl shadow-2xl transition-all duration-500 overflow-hidden",
+            "flex flex-col rounded-lg border border-border bg-background/80 dark:bg-card/60 backdrop-blur-3xl shadow-2xl transition-all duration-500 overflow-hidden",
             isMinimized ? "h-[80px]" : "h-full min-h-[600px]",
             className
         )}>
@@ -103,7 +103,7 @@ export function HelixCoPilot({
             )}>
                 <div className="flex items-center gap-4">
                     <div className={cn(
-                        "h-10 w-10 rounded-xl flex items-center justify-center border shadow-xl transition-all duration-500",
+                        "h-10 w-10 rounded-lg flex items-center justify-center border shadow-xl transition-all duration-500",
                         activeMode.color === "indigo" ? "bg-primary/20 border-primary/30" : 
                         activeMode.color === "emerald" ? "bg-emerald-500/20 border-emerald-500/30" : 
                         activeMode.color === "amber" ? "bg-amber-500/20 border-amber-500/30" : "bg-muted border-border"
@@ -131,7 +131,7 @@ export function HelixCoPilot({
                         variant="ghost" 
                         size="icon" 
                         onClick={() => setIsMinimized(!isMinimized)}
-                        className="h-8 w-8 text-muted-foreground/60 hover:text-foreground hover:bg-muted rounded-xl transition-all"
+                        className="h-8 w-8 text-muted-foreground/60 hover:text-foreground hover:bg-muted rounded-lg transition-all"
                     >
                         {isMinimized ? <Maximize2 className="h-4 w-4" /> : <Minimize2 className="h-4 w-4" />}
                     </Button>
@@ -139,7 +139,7 @@ export function HelixCoPilot({
                         variant="ghost" 
                         size="icon" 
                         onClick={onToggleVisibility}
-                        className="h-8 w-8 text-muted-foreground/60 hover:text-rose-500 hover:bg-rose-500/10 rounded-xl transition-all"
+                        className="h-8 w-8 text-muted-foreground/60 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
                     >
                         <X className="h-4 w-4" />
                     </Button>
@@ -176,7 +176,7 @@ export function HelixCoPilot({
                              <Button 
                                 onClick={onOpenIntelligence}
                                 variant="ghost" 
-                                className="h-8 px-3 rounded-xl bg-primary/5 hover:bg-primary/10 text-primary border border-primary/20 text-[8px] font-black uppercase tracking-widest gap-2"
+                                className="h-8 px-3 rounded-lg bg-primary/5 hover:bg-primary/10 text-primary border border-primary/20 text-[8px] font-black uppercase tracking-widest gap-2"
                              >
                                 <BrainCircuit className="h-3 w-3" />
                                 Consult Second Brain
@@ -194,7 +194,7 @@ function ModelArchitectContent({ pico }: { pico: any }) {
     return (
         <div className="flex flex-col h-full overflow-y-auto">
             <div className="p-6 space-y-6">
-                <div className="p-4 rounded-xl bg-warning/5 border border-warning/10 space-y-3 shadow-inner">
+                <div className="p-4 rounded-lg bg-warning/5 border border-warning/10 space-y-3 shadow-inner">
                     <div className="flex items-center gap-2">
                         <Zap className="h-3.5 w-3.5 text-warning animate-pulse" />
                         <h4 className="text-[10px] font-bold text-warning uppercase tracking-widest">Logic Suggestions</h4>
@@ -229,7 +229,7 @@ function ModelArchitectContent({ pico }: { pico: any }) {
                 </div>
 
                 <div className="pt-4">
-                    <Button className="w-full bg-warning hover:bg-warning/90 text-white dark:text-slate-950 font-black text-[10px] uppercase tracking-widest h-10 rounded-xl gap-2 shadow-lg dark:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all active:scale-95 border-none">
+                    <Button className="w-full bg-warning hover:bg-warning/90 text-white dark:text-slate-950 font-black text-[10px] uppercase tracking-widest h-10 rounded-lg gap-2 shadow-lg dark:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all active:scale-95 border-none">
                         <ArrowUpRight className="h-3.5 w-3.5" />
                         Generate Execution Script
                     </Button>

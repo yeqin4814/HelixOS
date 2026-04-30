@@ -110,7 +110,7 @@ export function HelixOmnibox() {
                 )}
 
                 {!isLoading && result && (
-                    <div className="m-3 p-4 rounded-2xl glass-heavy border border-white/10 shadow-xl overflow-hidden">
+                    <div className="m-3 p-4 rounded-lg glass-heavy border border-white/10 shadow-xl overflow-hidden">
                         <div className="flex items-center gap-2 mb-3">
                             <div className="h-6 w-6 rounded-lg bg-primary/10 flex items-center justify-center">
                                 <Sparkles className="h-3.5 w-3.5 text-primary" />
@@ -123,7 +123,7 @@ export function HelixOmnibox() {
                         <p className="text-sm font-medium leading-relaxed mb-4 text-foreground/90">{result.text}</p>
 
                         {result.state?.results?.semanticActions && (
-                            <div className="rounded-xl bg-black/20 p-3 border border-white/5">
+                            <div className="rounded-lg bg-black/20 p-3 border border-white/5">
                                 <ReasoningTrace toolCalls={result.state.results.semanticActions} />
                             </div>
                         )}

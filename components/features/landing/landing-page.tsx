@@ -133,13 +133,13 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Card 1: Intelligence Layer */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                 <Target className="h-40 w-40 -mr-12 -mt-12" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                                <div className="h-14 w-14 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                                     <Target className="h-7 w-7 text-primary" />
                                 </div>
                                 <div className="space-y-3">
@@ -158,13 +158,13 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Card 2: Partnership Hub */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                 <Box className="h-40 w-40 -mr-12 -mt-12" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                                <div className="h-14 w-14 rounded-lg bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                                     <Box className="h-7 w-7 text-blue-500" />
                                 </div>
                                 <div className="space-y-3">
@@ -183,13 +183,13 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Card 3: Evidence Center */}
                         <motion.div 
                             whileHover={{ y: -8 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-card/40 p-10 hover:bg-card/60 transition-all border-border/50 dark:border-white/5 h-full"
                         >
                             <div className="absolute top-0 right-0 p-10 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                 <FlaskConical className="h-40 w-40 -mr-12 -mt-12" />
                             </div>
                             <div className="space-y-6 relative z-10">
-                                <div className="h-14 w-14 rounded-2xl bg-success/10 flex items-center justify-center border border-success/20">
+                                <div className="h-14 w-14 rounded-lg bg-success/10 flex items-center justify-center border border-success/20">
                                     <FlaskConical className="h-7 w-7 text-success" />
                                 </div>
                                 <div className="space-y-3">
@@ -218,10 +218,10 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Modular Foundations Card */}
                         <motion.div 
                             whileHover={{ y: -5 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-border/50 dark:border-white/5"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-border/50 dark:border-white/5"
                         >
                             <div className="space-y-6">
-                                <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
+                                <div className="h-14 w-14 rounded-lg bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
                                     <Box className="h-7 w-7 text-orange-500" />
                                 </div>
                                 <div className="space-y-3">
@@ -236,10 +236,10 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Extensibility Card */}
                         <motion.div 
                             whileHover={{ y: -5 }}
-                            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-border/50 dark:border-white/5"
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-accent/10 p-10 hover:bg-accent/20 transition-all border-border/50 dark:border-white/5"
                         >
                             <div className="space-y-6">
-                                <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                                <div className="h-14 w-14 rounded-lg bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                                     <Puzzle className="h-7 w-7 text-blue-500" />
                                 </div>
                                 <div className="space-y-3">
@@ -254,7 +254,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                         {/* Feature Pillar: Life Sciences (Full Width) */}
                         <motion.div 
                             whileHover={{ y: -5 }}
-                            className="md:col-span-2 group relative overflow-hidden rounded-[2.5rem] border bg-gradient-to-br from-primary/10 to-transparent p-12 hover:from-primary/20 transition-all border-primary/20"
+                            className="md:col-span-2 group relative overflow-hidden rounded-lg border bg-gradient-to-br from-primary/10 to-transparent p-12 hover:from-primary/20 transition-all border-primary/20"
                         >
                             <div className="absolute top-0 right-0 p-12 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
                                 <FlaskConical className="h-64 w-64 -mr-20 -mt-20" />
@@ -275,19 +275,19 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                     </div>
                                 </div>
                                 <div className="md:col-span-2 grid grid-cols-2 gap-4">
-                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                    <div className="rounded-lg bg-background/40 backdrop-blur-sm p-6 border border-white/5">
                                         <div className="text-2xl font-bold text-primary italic">"Day One"</div>
                                         <div className="text-sm text-muted-foreground">Context-rich results</div>
                                     </div>
-                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                    <div className="rounded-lg bg-background/40 backdrop-blur-sm p-6 border border-white/5">
                                         <div className="text-2xl font-bold text-primary">GxP</div>
                                         <div className="text-sm text-muted-foreground">Compliance ready</div>
                                     </div>
-                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                    <div className="rounded-lg bg-background/40 backdrop-blur-sm p-6 border border-white/5">
                                         <div className="text-2xl font-bold text-primary">QMS</div>
                                         <div className="text-sm text-muted-foreground">Quality integrated</div>
                                     </div>
-                                    <div className="rounded-3xl bg-background/40 backdrop-blur-sm p-6 border border-white/5">
+                                    <div className="rounded-lg bg-background/40 backdrop-blur-sm p-6 border border-white/5">
                                         <div className="text-2xl font-bold text-primary">RWE</div>
                                         <div className="text-sm text-muted-foreground">Evidence generation</div>
                                     </div>
@@ -342,7 +342,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-md overflow-hidden bg-card border border-border dark:border-zinc-900 rounded-[2.5rem] shadow-2xl p-10"
+                            className="relative w-full max-w-md overflow-hidden bg-card border border-border dark:border-zinc-900 rounded-lg shadow-2xl p-10"
                         >
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-20" />
 
@@ -366,7 +366,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                     animate={{ opacity: 1, y: 0 }}
                                     className="py-10 text-center space-y-4"
                                 >
-                                    <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center mx-auto mb-4">
                                         <Check className="w-8 h-8 text-primary" />
                                     </div>
                                     <h3 className="text-xl font-semibold text-zinc-100">Request Received</h3>
@@ -384,7 +384,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                                 value={requestName}
                                                 onChange={(e) => setRequestName(e.target.value)}
                                                 placeholder="e.g. Jean Dupont"
-                                                className="w-full bg-muted border border-border rounded-2xl px-6 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
+                                                className="w-full bg-muted border border-border rounded-lg px-6 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
                                             />
                                         </div>
                                         <div className="space-y-2">
@@ -395,7 +395,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                                 value={requestEmail}
                                                 onChange={(e) => setRequestEmail(e.target.value)}
                                                 placeholder="e.g. name@company.com"
-                                                className="w-full bg-muted border border-border rounded-2xl px-6 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
+                                                className="w-full bg-muted border border-border rounded-lg px-6 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
                                             />
                                             <p className="text-[10px] text-muted-foreground ml-1">Professional emails only. Systems using public domains are filtered.</p>
                                         </div>
@@ -414,7 +414,7 @@ export function LandingPage({ onUnlock }: { onUnlock: () => void }) {
                                     <button
                                         type="submit"
                                         disabled={isPending}
-                                        className="w-full bg-primary text-white font-bold py-5 rounded-2xl hover:bg-primary/90 transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                        className="w-full bg-primary text-white font-bold py-5 rounded-lg hover:bg-primary/90 transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                     >
                                         {isPending ? (
                                             <>

@@ -6,9 +6,9 @@ import { type HealthScorecard, HEALTH_SCORECARDS } from "@/lib/data/observabilit
 
 export function HealthScorecard() {
     return (
-        <div className="rounded-[32px] border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
+        <div className="rounded-lg border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
             <div className="flex items-center gap-4 p-8 border-b border-border/40 bg-muted/20">
-                <div className="h-12 w-12 rounded-2xl bg-fuchsia-500/10 flex items-center justify-center border border-fuchsia-500/20 shadow-[0_0_15px_rgba(217,70,239,0.1)]">
+                <div className="h-12 w-12 rounded-lg bg-fuchsia-500/10 flex items-center justify-center border border-fuchsia-500/20 shadow-[0_0_15px_rgba(217,70,239,0.1)]">
                     <HeartPulse className="h-6 w-6 text-fuchsia-500 animate-pulse" />
                 </div>
                 <div>
@@ -28,7 +28,7 @@ export function HealthScorecard() {
 
 function ScorecardRow({ scorecard }: { scorecard: HealthScorecard }) {
     return (
-        <div className="flex flex-col gap-3 p-4 rounded-xl border border-border/30 bg-card/40 hover:bg-muted/30 transition-all group scale-100 hover:scale-[1.02]">
+        <div className="flex flex-col gap-3 p-4 rounded-lg border border-border/30 bg-card/40 hover:bg-muted/30 transition-all group scale-100 hover:scale-[1.02]">
             <div className="flex items-center justify-between">
                 <h4 className="text-sm font-bold text-foreground tracking-tight group-hover:text-fuchsia-500 transition-colors uppercase">{scorecard.pipelineName}</h4>
                 <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-muted/50 border border-border/30">

@@ -86,7 +86,7 @@ export function LineageDAG({ nodes }: LineageDAGProps) {
 
     return (
         <div className="flex flex-col gap-4">
-            <div className="rounded-2xl border border-border/50 bg-card/70 backdrop-blur-xl overflow-hidden shadow-premium transition-all duration-500">
+            <div className="rounded-lg border border-border/50 bg-card/70 backdrop-blur-xl overflow-hidden shadow-premium transition-all duration-500">
                 <div className="flex items-center justify-between p-4 border-b border-border">
                     <div className="flex items-center gap-3">
                         <div className="h-8 w-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
@@ -171,11 +171,11 @@ export function LineageDAG({ nodes }: LineageDAGProps) {
             {/* Dynamic Impact Summary Panel */}
             {simulationMode && (
                 <div className={cn(
-                    "rounded-2xl border border-red-500/30 bg-red-500/5 backdrop-blur-md overflow-hidden transition-all duration-500 p-6 shadow-premium",
+                    "rounded-lg border border-red-500/30 bg-red-500/5 backdrop-blur-md overflow-hidden transition-all duration-500 p-6 shadow-premium",
                     activeScenario ? "opacity-100 translate-y-0" : "opacity-50 blur-[2px] pointer-events-none"
                 )}>
                     <div className="flex items-start gap-6">
-                        <div className="h-12 w-12 rounded-2xl bg-red-500/10 flex items-center justify-center flex-shrink-0 border border-red-500/20">
+                        <div className="h-12 w-12 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0 border border-red-500/20">
                             <ShieldAlert className="h-6 w-6 text-red-600 dark:text-red-500" />
                         </div>
                         <div className="flex-1">
@@ -186,25 +186,25 @@ export function LineageDAG({ nodes }: LineageDAGProps) {
 
                             {activeScenario && (
                                 <div className="grid grid-cols-4 gap-4 mt-6">
-                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-xl p-3 text-center transition-all hover:border-red-500/40">
+                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-lg p-3 text-center transition-all hover:border-red-500/40">
                                         <div className="text-xl font-black text-red-600 dark:text-red-400 font-mono">{activeScenario.impactMetrics.financialRisk}</div>
                                         <div className="text-[9px] text-muted-foreground/60 uppercase mt-1 font-bold tracking-widest">Financial Risk</div>
                                     </div>
-                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-xl p-3 text-center transition-all hover:border-amber-500/40">
+                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-lg p-3 text-center transition-all hover:border-amber-500/40">
                                         <div className="text-xl font-black text-amber-600 dark:text-amber-400 flex items-center justify-center gap-2">
                                             {activeScenario.impactMetrics.modelsOffline}
                                             <Zap className="h-4 w-4" />
                                         </div>
                                         <div className="text-[9px] text-muted-foreground/60 uppercase mt-1 font-bold tracking-widest">Models Broken</div>
                                     </div>
-                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-xl p-3 text-center transition-all hover:border-blue-500/40">
+                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-lg p-3 text-center transition-all hover:border-blue-500/40">
                                         <div className="text-xl font-black text-blue-600 dark:text-blue-400 flex items-center justify-center gap-2">
                                             {activeScenario.impactMetrics.policiesViolated}
                                             <Activity className="h-4 w-4" />
                                         </div>
                                         <div className="text-[9px] text-muted-foreground/60 uppercase mt-1 font-bold tracking-widest">Policies Breached</div>
                                     </div>
-                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-xl p-3 text-center transition-all hover:border-foreground/40">
+                                    <div className="bg-background/40 backdrop-blur-sm border border-border/50 rounded-lg p-3 text-center transition-all hover:border-foreground/40">
                                         <div className="text-xl font-black text-foreground flex items-center justify-center gap-2">
                                             {activeScenario.impactMetrics.downtimeEst}
                                             <Clock className="h-4 w-4 text-muted-foreground/40" />

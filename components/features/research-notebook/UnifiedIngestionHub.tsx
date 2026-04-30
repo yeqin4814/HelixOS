@@ -172,7 +172,7 @@ export function UnifiedIngestionHub({
             key={type}
             onClick={() => setActiveType(type)}
             className={cn(
-              "px-6 py-2 rounded-2xl text-[11px] font-bold uppercase tracking-wider transition-all duration-500 font-fira border",
+              "px-6 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-500 font-fira border",
               activeType === type 
                 ? "bg-primary/10 border-primary/20 text-primary shadow-[0_0_15px_rgba(59,130,246,0.15)] scale-105" 
                 : "bg-muted/10 border-transparent text-muted-foreground/40 hover:bg-muted/30"
@@ -193,7 +193,7 @@ export function UnifiedIngestionHub({
         {/* Glow Effect */}
         <div className="absolute -inset-1 bg-gradient-to-r from-primary/10 via-indigo-500/10 to-discovery/10 blur-2xl opacity-0 group-focus-within/hub:opacity-100 transition-opacity duration-1000 pointer-events-none" />
         
-        <div className="relative glass-premium rounded-[3rem] p-4 border-border/40 shadow-2xl backdrop-blur-3xl overflow-hidden">
+        <div className="relative glass-premium rounded-lg p-4 border-border/40 shadow-2xl backdrop-blur-3xl overflow-hidden">
           <AnimatePresence mode="wait">
             {activeType === 'discover' && (
               <motion.div
@@ -219,7 +219,7 @@ export function UnifiedIngestionHub({
                       type="button"
                       onClick={() => setShowFilters(!showFilters)}
                       className={cn(
-                        "p-3 rounded-2xl transition-all duration-500",
+                        "p-3 rounded-lg transition-all duration-500",
                         showFilters ? "bg-primary/10 text-primary" : "text-muted-foreground/20 hover:bg-muted"
                       )}
                       title="Toggle Search Filters"
@@ -230,7 +230,7 @@ export function UnifiedIngestionHub({
                     <Button 
                       type="submit" 
                       disabled={isSearching || !query}
-                      className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-bold uppercase tracking-wider text-xs hover:shadow-primary/30 transition-all active:scale-95"
+                      className="px-8 h-14 rounded-lg bg-primary text-white font-bold uppercase tracking-wider text-xs hover:shadow-primary/30 transition-all active:scale-95"
                       aria-label="Execute discovery search"
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}
@@ -240,7 +240,7 @@ export function UnifiedIngestionHub({
                     <button 
                       type="button"
                       onClick={() => onOpenScout?.()}
-                      className="group p-3 rounded-2xl bg-foreground text-background hover:scale-105 active:scale-95 transition-all shadow-premium"
+                      className="group p-3 rounded-lg bg-foreground text-background hover:scale-105 active:scale-95 transition-all shadow-premium"
                       aria-label="Configure autonomous discovery mission"
                       title="Autonomous Discovery Agent"
                     >
@@ -274,7 +274,7 @@ export function UnifiedIngestionHub({
                     <Button 
                       type="submit" 
                       disabled={isProcessing || !url || !notebookId}
-                      className="px-8 h-14 rounded-[1.5rem] bg-success text-white font-black uppercase tracking-widest text-xs hover:bg-emerald-600 transition-all active:scale-95"
+                      className="px-8 h-14 rounded-lg bg-success text-white font-black uppercase tracking-widest text-xs hover:bg-emerald-600 transition-all active:scale-95"
                     >
                       {isProcessing ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Plus className="w-4 h-4 mr-2" />}
                       Ingest
@@ -291,7 +291,7 @@ export function UnifiedIngestionHub({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 className={cn(
-                  "flex items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-[2rem] transition-all cursor-pointer group/upload",
+                  "flex items-center justify-center p-8 border-2 border-dashed border-border/40 rounded-lg transition-all cursor-pointer group/upload",
                   notebookId ? "hover:border-success/30 hover:bg-success/5" : "opacity-50 cursor-not-allowed"
                 )}
                 onClick={() => notebookId && fileInputRef.current?.click()}
@@ -305,7 +305,7 @@ export function UnifiedIngestionHub({
                   />
                   <div className="flex flex-col items-center gap-3">
                     <div className={cn(
-                      "w-12 h-12 rounded-2xl bg-muted flex items-center justify-center transition-colors",
+                      "w-12 h-12 rounded-lg bg-muted flex items-center justify-center transition-colors",
                       notebookId && "group-hover/upload:bg-success/10"
                     )}>
                       <FileUp className={cn(
@@ -343,7 +343,7 @@ export function UnifiedIngestionHub({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="What are the latest RCTs on diabetes management in adults?"
-                      className="flex-1 bg-transparent border border-border/20 rounded-2xl focus-visible:ring-2 focus-visible:ring-primary text-base font-medium placeholder:text-muted-foreground/30 p-4 min-h-[120px] resize-none focus-visible:border-primary transition-colors"
+                      className="flex-1 bg-transparent border border-border/20 rounded-lg focus-visible:ring-2 focus-visible:ring-primary text-base font-medium placeholder:text-muted-foreground/30 p-4 min-h-[120px] resize-none focus-visible:border-primary transition-colors"
                     />
                   </div>
 
@@ -371,7 +371,7 @@ export function UnifiedIngestionHub({
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="bg-muted/20 border border-border/20 rounded-2xl p-4 space-y-3"
+                      className="bg-muted/20 border border-border/20 rounded-lg p-4 space-y-3"
                     >
                       <div>
                         <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mb-3">
@@ -391,7 +391,7 @@ export function UnifiedIngestionHub({
                     <Button 
                       type="submit" 
                       disabled={isPerformingSearch || !searchQuery.trim()}
-                      className="px-8 h-12 rounded-[1.5rem] bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
+                      className="px-8 h-12 rounded-lg bg-primary text-white font-black uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95"
                     >
                       {isPerformingSearch ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Search className="w-4 h-4 mr-2" />}
                       {isPerformingSearch ? 'Searching…' : 'Search across sources'}
@@ -402,7 +402,7 @@ export function UnifiedIngestionHub({
                 {/* Search Results Summary */}
                 {searchResults && (
                   <div className="mt-6 space-y-4">
-                    <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4">
+                    <div className="bg-primary/5 border border-primary/10 rounded-lg p-4">
                       <p className="text-xs font-black uppercase tracking-widest text-foreground/60">
                         Results: <span className="text-primary">PubMed: {searchResults.pubmed.length}</span> | <span className="text-primary">ClinicalTrials: {searchResults.clinicalTrials.length}</span> | <span className="text-primary">Cochrane: {searchResults.cochrane.length}</span>
                       </p>

@@ -72,7 +72,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-4xl h-[85vh] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+                        className="relative w-full max-w-4xl h-[85vh] bg-background border border-border rounded-lg shadow-2xl overflow-hidden flex flex-col"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/20 z-10">
@@ -131,10 +131,10 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                             {/* Intent Input Area */}
                                             <div className="relative group w-full mt-4">
                                                 <div className={cn(
-                                                    "absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-purple-500/10 rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200",
+                                                    "absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-purple-500/10 rounded-lg blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200",
                                                     isFocused && "opacity-100 brightness-110"
                                                 )} />
-                                                <div className="relative flex flex-col gap-4 rounded-3xl bg-background/80 glass border border-border p-4 shadow-2xl focus-within:border-purple-500/50 transition-all text-left">
+                                                <div className="relative flex flex-col gap-4 rounded-lg bg-background/80 glass border border-border p-4 shadow-2xl focus-within:border-purple-500/50 transition-all text-left">
                                                     <div className="flex items-center gap-4 px-4 py-2">
                                                         <Activity className="h-6 w-6 text-purple-600 flex-shrink-0" />
                                                         <textarea
@@ -150,7 +150,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                         <button
                                                             onClick={() => intent && submitIntent(intent)}
                                                             disabled={!intent}
-                                                            className="flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-600/20 hover:scale-110 active:scale-95 transition-all disabled:opacity-50 disabled:grayscale"
+                                                            className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600 text-white shadow-lg shadow-purple-600/20 hover:scale-110 active:scale-95 transition-all disabled:opacity-50 disabled:grayscale"
                                                         >
                                                             <Send className="h-4 w-4" />
                                                         </button>
@@ -173,7 +173,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                         animate={{ opacity: 1, scale: 1 }}
                                                         transition={{ delay: 0.2 + (i * 0.1) }}
                                                         onClick={() => setIntent(suggestion)}
-                                                        className="px-4 py-2 rounded-xl bg-muted/30 border border-border text-[11px] font-bold text-muted-foreground hover:bg-purple-500/5 hover:border-purple-500/30 hover:text-purple-600 transition-all text-left max-w-xs"
+                                                        className="px-4 py-2 rounded-lg bg-muted/30 border border-border text-[11px] font-bold text-muted-foreground hover:bg-purple-500/5 hover:border-purple-500/30 hover:text-purple-600 transition-all text-left max-w-xs"
                                                     >
                                                         {suggestion}
                                                     </motion.button>
@@ -194,7 +194,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                         <div className="relative flex items-center justify-center h-24 w-24">
                                             <div className="absolute inset-0 rounded-full border border-purple-500/20 animate-ping opacity-50" />
                                             <div className="absolute inset-2 rounded-full border border-purple-500/40 animate-spin-slow" />
-                                            <div className="h-12 w-12 bg-purple-500 rounded-xl flex items-center justify-center shadow-[0_0_30px_rgba(147,51,234,0.4)] animate-pulse">
+                                            <div className="h-12 w-12 bg-purple-500 rounded-lg flex items-center justify-center shadow-[0_0_30px_rgba(147,51,234,0.4)] animate-pulse">
                                                 <BarChart3 className="h-6 w-6 text-white" />
                                             </div>
                                         </div>
@@ -219,16 +219,16 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                         className="w-full flex-1 flex flex-col max-w-4xl mx-auto"
                                     >
                                         <div className="flex flex-col gap-6 w-full">
-                                            <div className="p-6 rounded-2xl bg-muted/20 border border-border flex flex-col gap-4">
+                                            <div className="p-6 rounded-lg bg-muted/20 border border-border flex flex-col gap-4">
                                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Your Inquiry</h3>
                                                 <p className="text-[14px] font-semibold text-foreground leading-relaxed italic">
                                                     "{intent}"
                                                 </p>
                                             </div>
 
-                                            <div className="flex-1 rounded-2xl bg-card border border-border p-6 shadow-sm flex flex-col gap-6">
+                                            <div className="flex-1 rounded-lg bg-card border border-border p-6 shadow-sm flex flex-col gap-6">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="h-10 w-10 bg-purple-500/10 rounded-xl flex items-center justify-center border border-purple-500/20">
+                                                    <div className="h-10 w-10 bg-purple-500/10 rounded-lg flex items-center justify-center border border-purple-500/20">
                                                         <Sparkles className="h-5 w-5 text-purple-600" />
                                                     </div>
                                                     <div>
@@ -245,7 +245,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
 
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                     {result?.metrics.map((metric: any, i: number) => (
-                                                        <div key={i} className="p-4 rounded-xl bg-background border border-border flex flex-col gap-2 relative overflow-hidden group">
+                                                        <div key={i} className="p-4 rounded-lg bg-background border border-border flex flex-col gap-2 relative overflow-hidden group">
                                                             <div className="absolute right-0 top-0 h-16 w-16 bg-gradient-to-bl from-purple-500/5 to-transparent rounded-bl-full pointer-events-none" />
                                                             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{metric.label}</span>
                                                             <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                                     ))}
                                                 </div>
 
-                                                <div className="p-5 rounded-xl bg-muted/40 border border-border mt-2">
+                                                <div className="p-5 rounded-lg bg-muted/40 border border-border mt-2">
                                                     <div className="flex items-start gap-4">
                                                         <LineChart className="h-5 w-5 text-purple-500 flex-shrink-0 mt-1" />
                                                         <div className="space-y-2">

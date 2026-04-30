@@ -115,7 +115,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     variant="ghost" 
                                     size="icon" 
                                     onClick={() => setActiveWorkflowElement(null)}
-                                    className="h-14 w-14 p-0 rounded-3xl hover:bg-muted border border-border shadow-2xl transition-all hover:scale-105 active:scale-95"
+                                    className="h-14 w-14 p-0 rounded-lg hover:bg-muted border border-border shadow-2xl transition-all hover:scale-105 active:scale-95"
                                 >
                                     <ArrowLeft className="h-6 w-6 text-muted-foreground" />
                                 </Button>
@@ -128,7 +128,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                             <Button 
                                 onClick={() => onLogicTerminalOpen?.(activeWorkflowElement)}
                                 variant="outline" 
-                                className="h-14 px-8 rounded-3xl font-black text-[10px] uppercase tracking-[0.2em] gap-4 border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 hover:text-primary shadow-[0_0_20px_rgba(4,96,169,0.05)] transition-all"
+                                className="h-14 px-8 rounded-lg font-black text-[10px] uppercase tracking-[0.2em] gap-4 border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 hover:text-primary shadow-[0_0_20px_rgba(4,96,169,0.05)] transition-all"
                             >
                                 <Binary className="h-5 w-5" />
                                 Logic Library
@@ -136,7 +136,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                         </div>
 
                         <div className="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-8 min-h-0">
-                             <div className="rounded-[3rem] border border-border bg-card/40 shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col relative group backdrop-blur-md">
+                             <div className="rounded-lg border border-border bg-card/40 shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col relative group backdrop-blur-md">
                                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
                                 <div className="flex-1 overflow-y-auto">
                                     <PopulationStudyWorkflow
@@ -164,7 +164,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                 visible={sidebarVisible}
                                 onToggleVisibility={() => setSidebarVisible(false)}
                                 onOpenIntelligence={() => setIsIntelligenceBridgeOpen(true)}
-                                className="h-full rounded-[3rem]"
+                                className="h-full rounded-lg"
                             />
                         </div>
                     </motion.div>
@@ -191,7 +191,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                 <div className="flex gap-3">
                                     {studyGrade && (
                                         <Badge variant="outline" className={cn(
-                                            "h-12 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] gap-3 border shadow-sm",
+                                            "h-12 px-6 rounded-lg font-black text-[10px] uppercase tracking-[0.2em] gap-3 border shadow-sm",
                                             studyGrade === 'regulatory' ? "border-primary/20 bg-primary/5 text-primary" : "border-emerald-500/20 bg-emerald-500/5 text-emerald-500"
                                         )}>
                                             {studyGrade === 'regulatory' ? <ShieldCheck className="w-4 h-4" /> : <FlaskConical className="w-4 h-4" />}
@@ -200,7 +200,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     )}
                                     {studyGrade === 'regulatory' && (
                                         <Badge variant="outline" className={cn(
-                                            "h-12 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] gap-3 border shadow-sm",
+                                            "h-12 px-6 rounded-lg font-black text-[10px] uppercase tracking-[0.2em] gap-3 border shadow-sm",
                                             feasibilityStatus === 'passed' ? "border-success/20 bg-success/5 text-success" : "border-amber-500/20 bg-amber-500/5 text-amber-500"
                                         )}>
                                             {feasibilityStatus === 'passed' ? <CheckCircle2 className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
@@ -242,7 +242,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                             <motion.div 
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="p-6 rounded-[2rem] bg-primary/5 border border-primary/10 flex items-center gap-8 shadow-sm"
+                                className="p-6 rounded-lg bg-primary/5 border border-primary/10 flex items-center gap-8 shadow-sm"
                             >
                                 <div className="flex-1 space-y-1">
                                     <div className="flex items-center gap-2">
@@ -308,10 +308,10 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                 </div>
 
                                 {/* 3. Sticky Action Command HUD */}
-                                <div className="rounded-[2.5rem] bg-gradient-to-r from-primary/10 via-muted to-transparent border border-border p-6 flex items-center justify-between backdrop-blur-3xl shadow-xl dark:shadow-2xl overflow-hidden relative group">
+                                <div className="rounded-lg bg-gradient-to-r from-primary/10 via-muted to-transparent border border-border p-6 flex items-center justify-between backdrop-blur-3xl shadow-xl dark:shadow-2xl overflow-hidden relative group">
                                     <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
                                     <div className="flex gap-6 items-center">
-                                        <div className="h-12 w-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20 shadow-inner">
+                                        <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center border border-primary/20 shadow-inner">
                                             <Sparkles className="h-6 w-6 text-primary" />
                                         </div>
                                         <div>
@@ -323,7 +323,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                         <Button 
                                             onClick={studyGrade === 'regulatory' && (feasibilityStatus as any) === 'pending' ? onRunFeasibility : onTranslate}
                                             isLoading={(feasibilityStatus as any) === 'pending'}
-                                            className="h-12 px-6 rounded-xl bg-primary text-primary-foreground font-black uppercase tracking-widest text-[10px] hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
+                                            className="h-12 px-6 rounded-lg bg-primary text-primary-foreground font-black uppercase tracking-widest text-[10px] hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
                                         >
                                             <Sparkles className="h-4 w-4" />
                                             {(studyGrade === 'regulatory' && (feasibilityStatus as any) === 'pending') ? 'Checking Feasibility...' : 'Emulate Trial'}
@@ -331,7 +331,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                         <Button 
                                             onClick={() => setShowCertificate(true)}
                                             variant="outline"
-                                            className="h-12 px-6 rounded-xl border-border bg-card text-muted-foreground font-black uppercase tracking-widest text-[10px] hover:bg-muted hover:text-foreground transition-all disabled:opacity-30 shadow-sm"
+                                            className="h-12 px-6 rounded-lg border-border bg-card text-muted-foreground font-black uppercase tracking-widest text-[10px] hover:bg-muted hover:text-foreground transition-all disabled:opacity-30 shadow-sm"
                                             disabled={study?.stage === 'intake'}
                                         >
                                             Certificate
@@ -349,7 +349,7 @@ export function StudyCanvas(props: StudyCanvasProps) {
                                     visible={sidebarVisible}
                                     onToggleVisibility={() => setSidebarVisible(!sidebarVisible)}
                                     onOpenIntelligence={() => setIsIntelligenceBridgeOpen(true)}
-                                    className="flex-1 rounded-[3rem] border-border bg-card backdrop-blur-3xl shadow-xl dark:shadow-2xl"
+                                    className="flex-1 rounded-lg border-border bg-card backdrop-blur-3xl shadow-xl dark:shadow-2xl"
                                 />
                             </div>
                         </div>

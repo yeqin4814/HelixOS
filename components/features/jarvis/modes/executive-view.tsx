@@ -116,7 +116,7 @@ export function ExecutiveRightSidebar() {
                 </section>
 
                 {/* Scenario Analysis */}
-                <section className="p-6 rounded-3xl bg-amber-500/[0.03] border border-amber-500/10 shadow-[0_0_50px_rgba(245,158,11,0.05)] animate-in slide-in-from-bottom duration-700">
+                <section className="p-6 rounded-lg bg-amber-500/[0.03] border border-amber-500/10 shadow-[0_0_50px_rgba(245,158,11,0.05)] animate-in slide-in-from-bottom duration-700">
                     <div className="flex items-center gap-2 mb-4">
                         <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
                         <h4 className="text-[12px] font-black text-white uppercase tracking-wider">Scenario Alpha-9</h4>
@@ -125,7 +125,7 @@ export function ExecutiveRightSidebar() {
                         If rival releases Oncology drug X ahead of schedule, market share drops by <span className="text-rose-500 font-bold">4.2%</span>. 
                         <span className="text-amber-500 ml-1 font-medium">JARVIS recommends: Strategic M&A acceleration in EU market.</span>
                     </p>
-                    <button className="w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-amber-400 transition-all hover:scale-[1.02] active:scale-95 shadow-xl shadow-amber-500/20">
+                    <button className="w-full py-3.5 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-amber-400 transition-all hover:scale-[1.02] active:scale-95 shadow-xl shadow-amber-500/20">
                         Launch Counter-Sim
                     </button>
                 </section>
@@ -225,7 +225,7 @@ function MarketTicker({ symbol, price, change, isUp, label }: { symbol: string, 
 function RiskMetric({ label, score, status }: { label: string, score: number, status: string }) {
     const isDangerous = score > 50
     return (
-        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+        <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
             <div className="text-[8px] font-black uppercase tracking-widest text-slate-500 mb-1">{label}</div>
             <div className="flex items-end justify-between">
                 <div className={cn("text-lg font-black", isDangerous ? "text-rose-500" : "text-emerald-500")}>{score}</div>
@@ -256,7 +256,7 @@ function IntelItem({ title, desc, time, type }: { title: string, desc: string, t
 
 function AgentSimulationCard({ name, target, strategy, confidence, status }: { name: string, target: string, strategy: string, confidence: number, status: string }) {
     return (
-        <div className="group border border-white/5 hover:border-amber-500/30 bg-white/[0.02] hover:bg-amber-500/[0.03] p-4 rounded-2xl transition-all">
+        <div className="group border border-white/5 hover:border-amber-500/30 bg-white/[0.02] hover:bg-amber-500/[0.03] p-4 rounded-lg transition-all">
             <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                     <Target className="h-3 w-3 text-amber-500" />

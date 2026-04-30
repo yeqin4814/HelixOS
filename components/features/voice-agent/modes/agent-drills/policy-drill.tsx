@@ -6,9 +6,9 @@ import { Shield, Lock, EyeOff, CheckCircle2, AlertTriangle } from "lucide-react"
 export function PolicyDrill({ data }: { data?: any }) {
   return (
     <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
-      <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-900 text-white shadow-xl shadow-slate-900/20">
+      <div className="flex items-center justify-between p-4 rounded-lg bg-slate-900 text-white shadow-xl shadow-slate-900/20">
         <div className="flex items-center gap-4">
-          <div className="h-10 w-10 rounded-xl bg-blue-500 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-lg bg-blue-500 flex items-center justify-center">
             <Shield className="h-5 w-5 text-white" />
           </div>
           <div>
@@ -29,7 +29,7 @@ export function PolicyDrill({ data }: { data?: any }) {
           { icon: CheckCircle2, label: "CDISC Compliance", value: "v1.7 Verified", status: "Passing", color: "text-success" },
           { icon: AlertTriangle, label: "HIPAA Boundary", value: "Standard", status: "Monitoring", color: "text-warning" },
         ].map((policy, i) => (
-          <div key={i} className="p-4 rounded-2xl bg-card border border-border flex items-center gap-4 hover:shadow-md transition-all">
+          <div key={i} className="p-4 rounded-lg bg-card border border-border flex items-center gap-4 hover:shadow-md transition-all">
             <div className={cn("h-8 w-8 rounded-lg bg-muted flex items-center justify-center", policy.color)}>
               <policy.icon className="h-4 w-4" />
             </div>
@@ -44,12 +44,12 @@ export function PolicyDrill({ data }: { data?: any }) {
         ))}
       </div>
 
-      <div className="bg-red-500/5 border border-red-500/10 rounded-2xl p-5">
+      <div className="bg-red-500/5 border border-red-500/10 rounded-lg p-5">
         <div className="flex items-center gap-2 mb-3">
           <AlertTriangle className="h-4 w-4 text-red-500" />
           <h4 className="text-[10px] font-black uppercase tracking-widest text-red-500">Security Exception Log</h4>
         </div>
-        <div className="p-3 rounded-xl bg-red-500/5 text-[11px] font-medium text-red-700/80 leading-relaxed">
+        <div className="p-3 rounded-lg bg-red-500/5 text-[11px] font-medium text-red-700/80 leading-relaxed">
           No active security exceptions found in the last 24 hours. Policy Sentinel has successfully intercepted 3 unauthorized export attempts.
         </div>
       </div>

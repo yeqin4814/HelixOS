@@ -238,7 +238,7 @@ export default function VariableLibraryPage() {
                 </div>
 
                 {/* Table */}
-                <div className="rounded-xl border border-border bg-card overflow-hidden">
+                <div className="rounded-lg border border-border bg-card overflow-hidden">
                     {/* Table Header */}
                     <div className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-b border-border bg-muted/50 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                         <div className="col-span-4">Variable</div>

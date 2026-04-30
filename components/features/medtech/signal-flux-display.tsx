@@ -73,7 +73,7 @@ export function SignalFluxDisplay() {
             <div className="flex items-center justify-between z-10">
                 <div className="flex items-center gap-6">
                     <div className={cn(
-                        "h-16 w-16 rounded-3xl bg-success/10 text-emerald-400 flex items-center justify-center border border-success/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700",
+                        "h-16 w-16 rounded-lg bg-success/10 text-emerald-400 flex items-center justify-center border border-success/20 shadow-lg shadow-emerald-500/5 rotate-3 group-hover:rotate-12 transition-transform duration-700",
                         isSimulating && "animate-pulse"
                     )}>
                         <Activity className="h-8 w-8" />
@@ -115,7 +115,7 @@ export function SignalFluxDisplay() {
                             size="sm" 
                             onClick={() => setIsStreaming(!isStreaming)}
                             className={cn(
-                                "h-8 px-3 rounded-xl border transition-all text-[9px] font-black uppercase tracking-widest",
+                                "h-8 px-3 rounded-lg border transition-all text-[9px] font-black uppercase tracking-widest",
                                 isStreaming ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-400 hover:bg-indigo-500/20" : "bg-slate-800 border-border/40 text-muted-foreground"
                             )}
                         >
@@ -123,7 +123,7 @@ export function SignalFluxDisplay() {
                             {isStreaming ? "Streaming" : "Paused"}
                         </Button>
                         <div className="h-8 w-px bg-border/20 mx-1" />
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl bg-white/5 text-muted-foreground border border-border/20">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg bg-white/5 text-muted-foreground border border-border/20">
                             <Maximize2 className="h-3 w-3" />
                         </Button>
                     </div>
@@ -189,7 +189,7 @@ export function SignalFluxDisplay() {
                     </div>
                 </div>
 
-                <div className="flex items-center bg-indigo-500/10 border border-indigo-500/20 rounded-xl px-4 py-2 gap-3">
+                <div className="flex items-center bg-indigo-500/10 border border-indigo-500/20 rounded-lg px-4 py-2 gap-3">
                     <ShieldCheck className="h-4 w-4 text-indigo-400" />
                     <span className="text-[10px] font-black text-indigo-400 uppercase tracking-widest leading-none">Signal Secure Enclave Encryption: AES-256</span>
                 </div>

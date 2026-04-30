@@ -60,7 +60,7 @@ export function CDOCommandFAB() {
                             exit={{ opacity: 0, scale: 0.5, y: 10 }}
                             transition={{ delay: 0.1 }}
                             onClick={() => openTheater("voice")}
-                            className="h-10 w-10 rounded-xl bg-slate-900/80 dark:bg-white/5 border border-white/10 shadow-xl flex items-center justify-center text-slate-400 hover:text-teal-400 hover:bg-slate-800 dark:hover:bg-white/10 transition-all backdrop-blur-xl"
+                            className="h-10 w-10 rounded-lg bg-slate-900/80 dark:bg-white/5 border border-white/10 shadow-xl flex items-center justify-center text-slate-400 hover:text-teal-400 hover:bg-slate-800 dark:hover:bg-white/10 transition-all backdrop-blur-xl"
                             aria-label="Voice command"
                         >
                             <Mic className="h-4 w-4" />
@@ -71,7 +71,7 @@ export function CDOCommandFAB() {
                             exit={{ opacity: 0, scale: 0.5, y: 10 }}
                             transition={{ delay: 0.05 }}
                             onClick={() => openTheater("agent-drill")}
-                            className="h-10 w-10 rounded-xl bg-slate-900/80 dark:bg-white/5 border border-white/10 shadow-xl flex items-center justify-center text-slate-400 hover:text-teal-400 hover:bg-slate-800 dark:hover:bg-white/10 transition-all backdrop-blur-xl"
+                            className="h-10 w-10 rounded-lg bg-slate-900/80 dark:bg-white/5 border border-white/10 shadow-xl flex items-center justify-center text-slate-400 hover:text-teal-400 hover:bg-slate-800 dark:hover:bg-white/10 transition-all backdrop-blur-xl"
                             aria-label="Agent roster"
                         >
                             <BrainCircuit className="h-4 w-4" />
@@ -87,7 +87,7 @@ export function CDOCommandFAB() {
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 10 }}
-                        className="absolute bottom-16 right-0 px-3 py-2 rounded-xl bg-slate-900/90 dark:bg-white/10 border border-white/10 shadow-xl text-xs font-medium text-white dark:text-slate-200 whitespace-nowrap backdrop-blur-xl"
+                        className="absolute bottom-16 right-0 px-3 py-2 rounded-lg bg-slate-900/90 dark:bg-white/10 border border-white/10 shadow-xl text-xs font-medium text-white dark:text-slate-200 whitespace-nowrap backdrop-blur-xl"
                     >
                         <div className="flex items-center gap-2">
                             <span>Open CDO Theater</span>

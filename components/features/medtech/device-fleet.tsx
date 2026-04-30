@@ -64,7 +64,7 @@ export function DeviceFleet() {
                             key={device.id} 
                             onClick={() => setActiveDeviceId(device.id)}
                             className={cn(
-                                "bg-white/5 border rounded-xl p-4 hover:bg-white/10 transition-all group cursor-pointer relative",
+                                "bg-white/5 border rounded-lg p-4 hover:bg-white/10 transition-all group cursor-pointer relative",
                                 activeDeviceId === device.id ? "border-primary/60 ring-1 ring-primary/20 shadow-[0_0_20px_rgba(var(--primary),0.1)]" : "border-border/20"
                             )}
                         >

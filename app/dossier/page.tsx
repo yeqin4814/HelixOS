@@ -64,7 +64,7 @@ export default function DossierDashboard() {
         icon={ScrollText}
         tabs={tabs}
       >
-        <button className="flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground rounded-xl font-bold text-xs hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all active:scale-95 group">
+        <button className="flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-bold text-xs hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all active:scale-95 group">
            <Plus className="w-3.5 h-3.5 group-hover:rotate-90 transition-transform" /> NEW DOSSIER
         </button>
       </PageHeader>
@@ -73,8 +73,8 @@ export default function DossierDashboard() {
       <div className="grid grid-cols-12 gap-6">
         {/* Tier 1: Surveillance Card */}
          <Link href="/dossier/surveillance" className="col-span-12 md:col-span-4 group">
-           <div className="h-full glass-quartz rounded-3xl p-8 flex flex-col gap-6 hover:bg-card dark:hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 shadow-sm dark:shadow-none">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform">
+           <div className="h-full glass-quartz rounded-lg p-8 flex flex-col gap-6 hover:bg-card dark:hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 shadow-sm dark:shadow-none">
+              <div className="w-12 h-12 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform">
                  <LayoutGrid className="w-6 h-6" />
               </div>
               <div>
@@ -89,8 +89,8 @@ export default function DossierDashboard() {
 
         {/* Tier 2: Synthesis Card */}
          <Link href="/dossier/synthesis" className="col-span-12 md:col-span-4 group">
-           <div className="h-full glass-quartz rounded-3xl p-8 flex flex-col gap-6 hover:bg-card dark:hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 shadow-sm dark:shadow-none">
-              <div className="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+           <div className="h-full glass-quartz rounded-lg p-8 flex flex-col gap-6 hover:bg-card dark:hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 shadow-sm dark:shadow-none">
+              <div className="w-12 h-12 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
                  <Microscope className="w-6 h-6" />
               </div>
               <div>
@@ -105,8 +105,8 @@ export default function DossierDashboard() {
 
         {/* Tier 3: Authoring Card */}
          <Link href="/dossier/authoring" className="col-span-12 md:col-span-4 group">
-           <div className="h-full glass-quartz rounded-3xl p-8 flex flex-col gap-6 hover:bg-card dark:hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 shadow-sm dark:shadow-none">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">
+           <div className="h-full glass-quartz rounded-lg p-8 flex flex-col gap-6 hover:bg-card dark:hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 shadow-sm dark:shadow-none">
+              <div className="w-12 h-12 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">
                  <PenTool className="w-6 h-6" />
               </div>
               <div>
@@ -120,7 +120,7 @@ export default function DossierDashboard() {
          </Link>
 
         {/* Active Workstreams List */}
-            <div className="col-span-12 bg-card/50 dark:bg-white/[0.02] backdrop-blur-md border border-border/50 dark:border-white/[0.08] rounded-3xl overflow-hidden shadow-xl dark:shadow-2xl">
+            <div className="col-span-12 bg-card/50 dark:bg-white/[0.02] backdrop-blur-md border border-border/50 dark:border-white/[0.08] rounded-lg overflow-hidden shadow-xl dark:shadow-2xl">
                <div className="px-8 py-5 border-b border-border/30 dark:border-white/[0.05] bg-muted/20 dark:bg-white/[0.01] flex items-center justify-between">
                   <h3 className="font-heading font-bold text-[10px] uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-3">
                      <Activity className="w-4 h-4 text-blue-600 dark:text-blue-400" /> Active Clinical Workstreams

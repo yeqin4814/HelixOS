@@ -63,14 +63,14 @@ export function SafetyDashboard() {
                 icon={ShieldCheck}
             >
                 <div className="flex flex-wrap items-center gap-4">
-                    <div className="rounded-2xl glass-premium p-3 border-white/50 dark:border-white/10 shadow-sm min-w-[140px] transition-all hover:scale-105 cursor-default">
+                    <div className="rounded-lg glass-premium p-3 border-white/50 dark:border-white/10 shadow-sm min-w-[140px] transition-all hover:scale-105 cursor-default">
                         <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.2em] px-1 mb-1">Enforcement</p>
                         <div className="flex items-center gap-2 px-1">
                             <span className="text-sm font-black text-success uppercase tracking-widest">Active</span>
                             <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
                         </div>
                     </div>
-                    <div className="rounded-2xl glass-premium p-3 border-white/50 dark:border-white/10 shadow-sm min-w-[140px] transition-all hover:scale-105 cursor-default">
+                    <div className="rounded-lg glass-premium p-3 border-white/50 dark:border-white/10 shadow-sm min-w-[140px] transition-all hover:scale-105 cursor-default">
                         <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.2em] px-1 mb-1">Sensitivity</p>
                         <span className="text-sm font-black px-1 text-primary uppercase tracking-widest">Ultra</span>
                     </div>
@@ -100,7 +100,7 @@ export function SafetyDashboard() {
                                     initial={{ opacity: 0, scale: 0.98, y: 10 }}
                                     animate={{ opacity: 1, scale: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: i * 0.05, ease: [0.23, 1, 0.32, 1] }}
-                                    className="group relative flex items-center gap-6 p-6 rounded-[2rem] glass-premium border-white/40 dark:border-white/10 hover:shadow-premium hover:-translate-y-1 transition-all duration-500 cursor-pointer overflow-hidden"
+                                    className="group relative flex items-center gap-6 p-6 rounded-lg glass-premium border-white/40 dark:border-white/10 hover:shadow-premium hover:-translate-y-1 transition-all duration-500 cursor-pointer overflow-hidden"
                                 >
                                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -173,9 +173,9 @@ export function SafetyDashboard() {
                             { name: "HIPAA PII Redaction", status: "Active", alerts: 0, icon: ShieldCheck },
                             { name: "Clinical Integrity Audit", status: "Warning", alerts: 2, icon: ShieldAlert },
                         ].map((policy, i) => (
-                            <div key={i} className="p-6 rounded-[2rem] glass-premium border-white/40 dark:border-white/10 shadow-sm hover:shadow-premium hover:-translate-y-1 transition-all duration-500 group/policy cursor-pointer">
+                            <div key={i} className="p-6 rounded-lg glass-premium border-white/40 dark:border-white/10 shadow-sm hover:shadow-premium hover:-translate-y-1 transition-all duration-500 group/policy cursor-pointer">
                                 <div className="flex items-center justify-between mb-3">
-                                    <div className="bg-muted p-2 rounded-xl">
+                                    <div className="bg-muted p-2 rounded-lg">
                                         <policy.icon className={`h-4 w-4 ${policy.alerts > 0 ? 'text-yellow-500' : 'text-primary'}`} />
                                     </div>
                                     <div className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest ${policy.status === 'Warning' ? 'bg-yellow-100 text-yellow-800' : 'bg-emerald-100 text-emerald-800'
@@ -191,13 +191,13 @@ export function SafetyDashboard() {
                         ))}
                     </div>
 
-                    <div className="p-6 rounded-2xl border border-primary/20 bg-primary/5 flex flex-col items-center text-center">
+                    <div className="p-6 rounded-lg border border-primary/20 bg-primary/5 flex flex-col items-center text-center">
                         <Activity className="h-8 w-8 text-primary mb-3" />
                         <h4 className="text-sm font-bold mb-1">Audit Log Health</h4>
                         <p className="text-[11px] text-muted-foreground mb-4">
                             Logs are immutable and synced to the Helix Genesis chain for verified compliance.
                         </p>
-                        <button className="w-full h-10 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all">
+                        <button className="w-full h-10 rounded-lg bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all">
                             Verify Logs
                         </button>
                     </div>

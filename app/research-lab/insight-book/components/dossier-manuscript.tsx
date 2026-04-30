@@ -15,7 +15,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
     if (!activeProgram) return null
 
     return (
-        <Card className="bg-card/50 border-border backdrop-blur-3xl overflow-hidden min-h-[900px] shadow-2xl rounded-[2rem] text-left">
+        <Card className="bg-card/50 border-border backdrop-blur-3xl overflow-hidden min-h-[900px] shadow-2xl rounded-lg text-left">
             <div className="p-12 space-y-12">
                 {/* Title Section */}
                 <div className="space-y-6 text-center pb-12 border-b border-border/40 relative">
@@ -51,7 +51,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                                 Candidate <span className="text-foreground font-bold border-b-2 border-primary/20 group-hover:border-primary transition-colors uppercase tracking-wider cursor-default">{activeProgram.candidateName}</span> was optimized using decentralized quantum geometry solvers. 
                                 Preliminary binding assays indicate a potent affinity profile.
                             </p>
-                            <div className="p-6 rounded-[1.5rem] bg-accent/30 border border-border space-y-4 hover:bg-accent/50 transition-colors shadow-sm">
+                            <div className="p-6 rounded-lg bg-accent/30 border border-border space-y-4 hover:bg-accent/50 transition-colors shadow-sm">
                                 <div className="flex justify-between text-[10px] text-muted-foreground uppercase font-bold tracking-widest leading-none">
                                     <span>Binding Affinity</span>
                                     <span className="text-success">Target Score</span>
@@ -65,7 +65,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                                 </div>
                             </div>
                         </div>
-                        <div className="aspect-square rounded-[1.5rem] bg-accent/20 border border-border flex items-center justify-center relative group overflow-hidden shadow-sm">
+                        <div className="aspect-square rounded-lg bg-accent/20 border border-border flex items-center justify-center relative group overflow-hidden shadow-sm">
                             <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                             <FlaskConical className="w-16 h-16 text-muted-foreground group-hover:text-primary transition-all duration-700 group-hover:rotate-6 group-hover:scale-110" />
                             <div className="absolute inset-x-0 bottom-0 p-4 bg-background/80 backdrop-blur-md border-t border-border text-[9px] text-muted-foreground font-mono uppercase tracking-widest text-center font-bold">
@@ -81,7 +81,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                         <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">2</div>
                         Genomic Differentiation & Target Alignment
                     </div>
-                    <div className="p-8 rounded-[2rem] bg-accent/20 border border-border space-y-8 backdrop-blur-sm relative overflow-hidden group hover:bg-accent/30 transition-colors shadow-sm">
+                    <div className="p-8 rounded-lg bg-accent/20 border border-border space-y-8 backdrop-blur-sm relative overflow-hidden group hover:bg-accent/30 transition-colors shadow-sm">
                         {activeProgram.targetProfile ? (
                             <>
                                 <div className="flex justify-between relative z-10">
@@ -126,17 +126,17 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                         Safety Oracle & Regulatory Prediction
                     </div>
                     <div className="grid grid-cols-3 gap-6">
-                        <div className="p-6 rounded-[1.5rem] bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div className="p-6 rounded-lg bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
                             <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">Liver Tox (AI)</p>
                             <div className="text-2xl font-bold text-foreground uppercase tracking-tight">Low</div>
                             <Progress value={20} className="h-1 bg-accent" indicatorClassName="bg-success" />
                         </div>
-                        <div className="p-6 rounded-[1.5rem] bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div className="p-6 rounded-lg bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
                             <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">Cardiac (hERG)</p>
                             <div className="text-2xl font-bold text-foreground uppercase tracking-tight">Medium</div>
                             <Progress value={45} className="h-1 bg-accent" indicatorClassName="bg-warning" />
                         </div>
-                        <div className="p-6 rounded-[1.5rem] bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div className="p-6 rounded-lg bg-accent/20 border border-border space-y-4 shadow-sm hover:-translate-y-0.5 transition-transform">
                             <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">ADME Predicted</p>
                             <div className="flex items-center justify-between">
                                 <div className="text-2xl font-bold text-foreground uppercase tracking-tight">Optimized</div>
@@ -153,9 +153,9 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                         <div className="w-8 h-8 rounded-lg bg-destructive/10 flex items-center justify-center border border-destructive/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">4</div>
                         Red Team Defense
                     </div>
-                    <div className="p-8 rounded-[2rem] border border-destructive/10 bg-destructive/5 space-y-6 hover:bg-destructive/10 transition-colors shadow-sm">
+                    <div className="p-8 rounded-lg border border-destructive/10 bg-destructive/5 space-y-6 hover:bg-destructive/10 transition-colors shadow-sm">
                         <div className="flex items-start gap-6">
-                            <div className="w-12 h-12 rounded-xl bg-destructive flex items-center justify-center shrink-0">
+                            <div className="w-12 h-12 rounded-lg bg-destructive flex items-center justify-center shrink-0">
                                 <MessageSquare className="w-6 h-6 text-destructive-foreground" />
                             </div>
                             <div className="space-y-4">
@@ -174,7 +174,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                         <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/20 text-lg shadow-sm group-hover/section:scale-105 transition-transform">5</div>
                         Market Foresight
                     </div>
-                    <div className="p-8 rounded-[2.5rem] border border-warning/10 bg-warning/5 space-y-10 hover:bg-warning/10 transition-colors shadow-sm relative overflow-hidden group/market">
+                    <div className="p-8 rounded-lg border border-warning/10 bg-warning/5 space-y-10 hover:bg-warning/10 transition-colors shadow-sm relative overflow-hidden group/market">
                         <div className="absolute top-0 right-0 p-8 opacity-5 scale-150 rotate-12 group-hover/market:scale-110 transition-transform duration-1000">
                              <TrendingUp className="w-48 h-48 text-warning" />
                         </div>
@@ -185,7 +185,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                                     <div className="w-1 h-1 rounded-full bg-warning" />
                                     Competitive Stance
                                 </p>
-                                <div className="p-8 rounded-[1.5rem] bg-warning/10 border border-warning/10 flex flex-col justify-center h-40">
+                                <div className="p-8 rounded-lg bg-warning/10 border border-warning/10 flex flex-col justify-center h-40">
                                     <div className="text-5xl font-bold text-foreground uppercase leading-none">Leader</div>
                                     <p className="text-[10px] text-muted-foreground font-bold mt-2 uppercase tracking-widest leading-none">Global Tier 1 Index</p>
                                 </div>
@@ -195,7 +195,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                                     Market Opportunity
                                     <div className="w-1 h-1 rounded-full bg-warning" />
                                 </p>
-                                <div className="p-8 rounded-[1.5rem] bg-accent/30 border border-border flex flex-col justify-center h-40">
+                                <div className="p-8 rounded-lg bg-accent/30 border border-border flex flex-col justify-center h-40">
                                     <div className="text-4xl font-bold text-foreground uppercase leading-none">$4.2B <span className="text-xs text-muted-foreground ml-2 font-mono">TAM</span></div>
                                     <div className="flex items-center gap-4 mt-6">
                                         <div className="h-1 flex-1 bg-accent rounded-full overflow-hidden">
@@ -206,7 +206,7 @@ export function DossierManuscript({ activeProgram, lastGenerated }: DossierManus
                                 </div>
                             </div>
                         </div>
-                        <div className="bg-background/80 p-8 rounded-[1.5rem] border border-border backdrop-blur-xl relative z-10 shadow-sm">
+                        <div className="bg-background/80 p-8 rounded-lg border border-border backdrop-blur-xl relative z-10 shadow-sm">
                             <div className="flex items-center gap-4 mb-4">
                                 <TrendingUp className="w-5 h-5 text-warning group-hover:rotate-12 transition-transform" />
                                 <span className="text-[11px] font-bold text-foreground uppercase tracking-widest">Launch Orchestration Guidance</span>

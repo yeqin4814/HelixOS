@@ -61,7 +61,7 @@ function AgenticLogItem({ type, message }: { type: 'strategy' | 'alert' | 'insig
     };
 
     return (
-        <div className="flex items-start gap-3 p-3 bg-muted/20 rounded-xl border border-border/30">
+        <div className="flex items-start gap-3 p-3 bg-muted/20 rounded-lg border border-border/30">
             <div className={cn("px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-tighter mt-0.5 border", styles[type])}>
                 {type}
             </div>

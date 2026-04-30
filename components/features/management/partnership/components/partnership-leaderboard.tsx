@@ -43,7 +43,7 @@ export function PartnershipLeaderboard({
                         layoutId={vendor.id}
                         onClick={() => onSelect(vendor)}
                         className={cn(
-                            "p-6 rounded-xl border transition-all duration-300 cursor-pointer group outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            "p-6 rounded-lg border transition-all duration-300 cursor-pointer group outline-none focus-visible:ring-2 focus-visible:ring-primary",
                             selectedVendor.id === vendor.id 
                                 ? 'border-primary/50 bg-primary/5 shadow-lg shadow-primary/5 ring-1 ring-primary/20' 
                                 : 'border-border bg-card glass hover:border-primary/30 hover:shadow-md'
@@ -53,7 +53,7 @@ export function PartnershipLeaderboard({
                     >
                         <div className="flex items-start justify-between mb-4">
                             <div className="flex items-center gap-4">
-                                <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center border border-border shrink-0">
+                                <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center border border-border shrink-0">
                                     <Network className={cn("h-6 w-6", vendor.classification === 'Strategic Partner' ? "text-success" : "text-muted-foreground")} />
                                 </div>
                                 <div>
@@ -88,7 +88,7 @@ export function PartnershipLeaderboard({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-4 gap-4 p-3 bg-muted/30 rounded-xl border border-border/50">
+                        <div className="grid grid-cols-4 gap-4 p-3 bg-muted/30 rounded-lg border border-border/50">
                             <div>
                                 <div className="text-[9px] text-muted-foreground font-bold tracking-widest uppercase mb-1">Value Gen.</div>
                                 <div className="text-xs font-semibold">{vendor.valueGenerated}</div>

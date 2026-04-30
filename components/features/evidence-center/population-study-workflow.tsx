@@ -517,7 +517,7 @@ export function PopulationStudyWorkflow({
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2 p-1 rounded-xl bg-muted/50 border border-border w-fit" data-testid={`${element}-workflow-steps`}>
+                <div className="flex items-center gap-2 p-1 rounded-lg bg-muted/50 border border-border w-fit" data-testid={`${element}-workflow-steps`}>
                     {ELEMENT_STEPS[element].map((step, index) => {
                         const isCompleted = index < activeIndex;
                         const isActive = index === activeIndex;
@@ -555,7 +555,7 @@ export function PopulationStudyWorkflow({
                                         data-testid={`${element}-template-${template.id}`}
                                         onClick={() => updateDraft(prev => ({ ...prev, templateId: template.id }))}
                                         className={cn(
-                                            "text-left rounded-xl border p-5 transition-all group relative overflow-hidden",
+                                            "text-left rounded-lg border p-5 transition-all group relative overflow-hidden",
                                             selected ? "border-primary bg-primary/5 shadow-sm" : "border-border bg-card hover:border-primary/40 hover:bg-muted/50"
                                         )}
                                     >
@@ -650,7 +650,7 @@ export function PopulationStudyWorkflow({
                                     <Bot className="h-4 w-4 text-primary" />
                                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary/80">Virtual Feasibility Insight</h4>
                                 </div>
-                                <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-3">
+                                <div className="p-6 rounded-lg bg-primary/5 border border-primary/10 space-y-3">
                                     <p className="text-xs font-semibold text-foreground">Estimated Analytic Power</p>
                                     <p className="text-xs text-muted-foreground leading-relaxed italic">
                                         "Based on current criteria, your analytic cohort is estimated at <span className="text-primary font-bold">18,450</span> patients. 
@@ -659,7 +659,7 @@ export function PopulationStudyWorkflow({
                                 </div>
                              </div>
                              
-                             <div className="bg-muted/10 rounded-2xl p-6 border border-border/50">
+                             <div className="bg-muted/10 rounded-lg p-6 border border-border/50">
                                 <AttritionVisualizer report={MOCK_ATTRITION_REPORT} />
                              </div>
                         </div>
@@ -693,10 +693,10 @@ export function PopulationStudyWorkflow({
                 )}
 
                 {/* Agentic Suggestion Loop Panel */}
-                <section className="rounded-xl border border-border bg-muted/30 p-8 space-y-6 shadow-sm relative overflow-hidden group" data-testid={`${element}-agentic-panel`}>
+                <section className="rounded-lg border border-border bg-muted/30 p-8 space-y-6 shadow-sm relative overflow-hidden group" data-testid={`${element}-agentic-panel`}>
                     <div className="flex items-center justify-between gap-4 relative z-10">
                         <div className="flex items-center gap-4">
-                            <div className="h-12 w-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/10 transition-transform group-hover:scale-105">
+                            <div className="h-12 w-12 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/10 transition-transform group-hover:scale-105">
                                 <Bot className="h-6 w-6" />
                             </div>
                             <div>
@@ -763,7 +763,7 @@ export function PopulationStudyWorkflow({
                     {agentSuggestions.length > 0 && (
                         <div className="grid grid-cols-1 gap-4 relative z-10 pt-4">
                             {agentSuggestions.map((suggestion, index) => (
-                                <div key={suggestion.id} className="rounded-xl border border-border bg-card p-6 shadow-sm hover:border-primary/20 transition-all group/sugg" data-testid={`${element}-agentic-suggestion-${index}`}>
+                                <div key={suggestion.id} className="rounded-lg border border-border bg-card p-6 shadow-sm hover:border-primary/20 transition-all group/sugg" data-testid={`${element}-agentic-suggestion-${index}`}>
                                     <div className="flex items-start justify-between gap-6">
                                         <div className="flex-1 space-y-2">
                                             <div className="flex items-center gap-2">

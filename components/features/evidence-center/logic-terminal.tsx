@@ -72,7 +72,7 @@ export function LogicTerminal({
             {/* 1. Header: Logic Hub */}
             <div className="flex-none h-20 border-b border-border flex items-center justify-between px-8 bg-card/80 backdrop-blur-3xl z-[30] shadow-premium transition-colors">
                 <div className="flex items-center gap-5">
-                    <div className="h-12 w-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-lg relative group transition-all hover:bg-primary/20">
+                    <div className="h-12 w-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shadow-lg relative group transition-all hover:bg-primary/20">
                         <Terminal className="h-6 w-6 text-primary group-hover:scale-110 transition-transform" />
                         <div className="absolute -top-1 -right-1 h-3 w-3 bg-emerald-500 rounded-full border-2 border-background shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
                     </div>
@@ -90,7 +90,7 @@ export function LogicTerminal({
                 </div>
 
                 <div className="flex items-center gap-4">
-                    <div className="hidden md:flex items-center gap-2.5 px-4 py-2 bg-emerald-500/5 border border-emerald-500/20 rounded-xl shadow-inner">
+                    <div className="hidden md:flex items-center gap-2.5 px-4 py-2 bg-emerald-500/5 border border-emerald-500/20 rounded-lg shadow-inner">
                         <div className="relative">
                             <div className="w-2 h-2 rounded-full bg-emerald-500" />
                             <div className="absolute inset-0 w-2 h-2 rounded-full bg-emerald-500 animate-ping opacity-60" />
@@ -101,7 +101,7 @@ export function LogicTerminal({
                         variant="ghost"
                         size="sm"
                         onClick={onCancel}
-                        className="text-slate-400 dark:text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-[10px] font-black uppercase tracking-widest h-10 px-5 rounded-xl transition-all border border-transparent hover:border-rose-500/20"
+                        className="text-slate-400 dark:text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-[10px] font-black uppercase tracking-widest h-10 px-5 rounded-lg transition-all border border-transparent hover:border-rose-500/20"
                     >
                         Terminal Abort
                     </Button>
@@ -125,7 +125,7 @@ export function LogicTerminal({
                                         key={d.id}
                                         onClick={() => setActiveDiscrepancy(d.id)}
                                         className={cn(
-                                            "p-4 rounded-2xl border transition-all cursor-pointer group relative overflow-hidden",
+                                            "p-4 rounded-lg border transition-all cursor-pointer group relative overflow-hidden",
                                             activeDiscrepancy === d.id
                                                 ? "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/40 shadow-sm"
                                                 : "bg-card border-slate-200 dark:border-border hover:border-primary/30"
@@ -150,7 +150,7 @@ export function LogicTerminal({
                                                     className="overflow-hidden"
                                                 >
                                                     <div className="mt-3 pt-3 border-t border-slate-200 dark:border-border space-y-3">
-                                                        <div className="p-3 bg-slate-100 dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-border font-mono text-[10px] text-amber-700 dark:text-amber-400 leading-relaxed italic">
+                                                        <div className="p-3 bg-slate-100 dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-border font-mono text-[10px] text-amber-700 dark:text-amber-400 leading-relaxed italic">
                                                             <div className="text-[8px] uppercase tracking-widest text-slate-400 dark:text-muted-foreground/60 mb-2 font-sans font-black">Proposed Patch</div>
                                                             {d.suggestion}
                                                         </div>
@@ -160,7 +160,7 @@ export function LogicTerminal({
                                                                 e.stopPropagation()
                                                                 alert("Tuning logic gates: " + d.suggestion)
                                                             }}
-                                                            className="w-full bg-amber-500 hover:bg-amber-600 text-white font-black text-[9px] uppercase tracking-[0.2em] h-9 rounded-xl shadow-lg transition-all active:scale-95"
+                                                            className="w-full bg-amber-500 hover:bg-amber-600 text-white font-black text-[9px] uppercase tracking-[0.2em] h-9 rounded-lg shadow-lg transition-all active:scale-95"
                                                         >
                                                             Inject Remediation
                                                         </Button>
@@ -172,8 +172,8 @@ export function LogicTerminal({
                                 ))}
                             </div>
                         ) : (
-                            <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-500/5 border border-emerald-100 dark:border-emerald-500/20 text-center space-y-4 shadow-sm">
-                                <div className="h-12 w-12 bg-emerald-100 dark:bg-emerald-500/10 rounded-2xl mx-auto flex items-center justify-center border border-emerald-200 dark:border-emerald-500/20">
+                            <div className="p-6 rounded-lg bg-emerald-50 dark:bg-emerald-500/5 border border-emerald-100 dark:border-emerald-500/20 text-center space-y-4 shadow-sm">
+                                <div className="h-12 w-12 bg-emerald-100 dark:bg-emerald-500/10 rounded-lg mx-auto flex items-center justify-center border border-emerald-200 dark:border-emerald-500/20">
                                     <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
                                 </div>
                                 <div>
@@ -185,7 +185,7 @@ export function LogicTerminal({
                     </div>
 
                     <div className="mt-auto pt-6 border-t border-slate-200 dark:border-border space-y-4">
-                        <div className="p-4 rounded-2xl bg-card border border-slate-200 dark:border-border space-y-3 shadow-sm">
+                        <div className="p-4 rounded-lg bg-card border border-slate-200 dark:border-border space-y-3 shadow-sm">
                             <h4 className="text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-muted-foreground">Protocol Engine</h4>
                             <div className="space-y-2">
                                 <GovernanceLink label="Primary Hash" value="0x8f2...ae4" status="locked" />
@@ -206,7 +206,7 @@ export function LogicTerminal({
                                 isPrimaryLocked && "bg-emerald-500/[0.02]"
                             )}>
                                 <div className="flex items-center gap-4">
-                                    <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center transition-all shadow-lg border", isPrimaryLocked ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-success" : "bg-primary/10 border-primary/20 text-primary")}>
+                                    <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center transition-all shadow-lg border", isPrimaryLocked ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-success" : "bg-primary/10 border-primary/20 text-primary")}>
                                         <FileCode className="h-5 w-5" />
                                     </div>
                                     <div>
@@ -219,7 +219,7 @@ export function LogicTerminal({
                                     variant="ghost"
                                     onClick={() => setIsPrimaryLocked(!isPrimaryLocked)}
                                     className={cn(
-                                        "h-9 px-5 text-[9px] font-black uppercase tracking-widest rounded-xl transition-all border shadow-sm",
+                                        "h-9 px-5 text-[9px] font-black uppercase tracking-widest rounded-lg transition-all border shadow-sm",
                                         isPrimaryLocked
                                             ? "bg-emerald-500/10 dark:bg-success/10 border-emerald-500/30 dark:border-success/30 text-emerald-600 dark:text-success shadow-emerald-500/10"
                                             : "bg-slate-50 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-400 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20"
@@ -257,7 +257,7 @@ export function LogicTerminal({
                                 isValidationLocked && "bg-emerald-500/[0.02]"
                             )}>
                                 <div className="flex items-center gap-4">
-                                    <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center transition-all shadow-lg border", isValidationLocked ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-success" : "bg-indigo-500/10 border-indigo-500/20 text-indigo-600 dark:text-indigo-400")}>
+                                    <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center transition-all shadow-lg border", isValidationLocked ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-success" : "bg-indigo-500/10 border-indigo-500/20 text-indigo-600 dark:text-indigo-400")}>
                                         <Code2 className="h-5 w-5" />
                                     </div>
                                     <div>
@@ -270,7 +270,7 @@ export function LogicTerminal({
                                     variant="ghost"
                                     onClick={() => setIsValidationLocked(!isValidationLocked)}
                                     className={cn(
-                                        "h-9 px-5 text-[9px] font-black uppercase tracking-widest rounded-xl transition-all border shadow-sm",
+                                        "h-9 px-5 text-[9px] font-black uppercase tracking-widest rounded-lg transition-all border shadow-sm",
                                         isValidationLocked
                                             ? "bg-emerald-500/10 dark:bg-success/10 border-emerald-500/30 dark:border-success/30 text-emerald-600 dark:text-success shadow-emerald-500/10"
                                             : "bg-white/5 border-slate-200 dark:border-white/10 text-slate-400 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20"
@@ -326,7 +326,7 @@ export function LogicTerminal({
                         onClick={handleExecute}
                         disabled={!canExecute || isExecuting}
                         className={cn(
-                            "h-16 px-10 rounded-2xl font-black text-[11px] uppercase tracking-[0.3em] transition-all relative group overflow-hidden shadow-2xl active:scale-95",
+                            "h-16 px-10 rounded-lg font-black text-[11px] uppercase tracking-[0.3em] transition-all relative group overflow-hidden shadow-2xl active:scale-95",
                             canExecute
                                 ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-[1.02] shadow-primary/20"
                                 : "bg-slate-100 dark:bg-white/5 text-slate-300 dark:text-white/20 border border-slate-200 dark:border-white/5 cursor-not-allowed"

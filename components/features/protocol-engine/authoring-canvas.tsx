@@ -156,9 +156,9 @@ export default function AuthoringCanvas() {
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
                 <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
                 
-                <div className="h-32 w-32 rounded-[3rem] bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center shadow-2xl relative group overflow-hidden">
+                <div className="h-32 w-32 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center shadow-2xl relative group overflow-hidden">
                     <div className="absolute inset-0 bg-primary/10 animate-pulse opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className="h-20 w-20 rounded-[2rem] bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <div className="h-20 w-20 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                         <FlaskConical className="h-10 w-10 text-primary z-10" />
                     </div>
                     <Sparkles className="h-5 w-5 text-primary absolute top-6 right-6 opacity-40 animate-bounce" />
@@ -175,7 +175,7 @@ export default function AuthoringCanvas() {
                     <Button 
                         size="lg" 
                         onClick={createNewProtocol} 
-                        className="bg-primary hover:bg-primary/90 text-white rounded-2xl px-12 h-16 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[12px] group"
+                        className="bg-primary hover:bg-primary/90 text-white rounded-lg px-12 h-16 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[12px] group"
                     >
                         <Plus className="h-5 w-5 mr-3 group-hover:rotate-90 transition-transform" />
                         Create Master Protocol
@@ -184,7 +184,7 @@ export default function AuthoringCanvas() {
                         size="lg" 
                         variant="outline"
                         onClick={() => setIsImportDialogOpen(true)} 
-                        className="border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary rounded-2xl px-12 h-16 shadow-premium font-black uppercase tracking-[0.2em] text-[12px] group"
+                        className="border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary rounded-lg px-12 h-16 shadow-premium font-black uppercase tracking-[0.2em] text-[12px] group"
                     >
                         <Sparkles className="h-5 w-5 mr-3 group-hover:scale-110 transition-transform" />
                         Synthesize from Notebook
@@ -234,14 +234,14 @@ export default function AuthoringCanvas() {
                         <section className="space-y-8">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-2xl font-black flex items-center gap-4 text-slate-800 dark:text-white uppercase tracking-tight">
-                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10">
+                                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/10">
                                         <Filter className="h-6 w-6 text-primary" />
                                     </div>
                                     {activeProtocol.studyType === 'observational' ? 'PECO' : 'PICO'} HUB
                                 </h3>
 
                                 {activeProtocol.qualityScore > 0 && (
-                                    <div className="flex items-center gap-8 bg-white dark:bg-white/5 p-3 px-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm backdrop-blur-md">
+                                    <div className="flex items-center gap-8 bg-white dark:bg-white/5 p-3 px-6 rounded-lg border border-slate-200 dark:border-white/10 shadow-sm backdrop-blur-md">
                                         <div className="flex flex-col items-end">
                                             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Quality Index</span>
                                             <span className={cn(
@@ -261,9 +261,9 @@ export default function AuthoringCanvas() {
 
                             <PicoEditor />
                             
-                            <div className="p-6 rounded-3xl bg-primary/[0.03] border border-primary/20 flex items-center justify-between group cursor-pointer hover:bg-primary/[0.06] transition-all shadow-sm backdrop-blur-sm">
+                            <div className="p-6 rounded-lg bg-primary/[0.03] border border-primary/20 flex items-center justify-between group cursor-pointer hover:bg-primary/[0.06] transition-all shadow-sm backdrop-blur-sm">
                                 <div className="flex items-center gap-5">
-                                    <div className="h-12 w-12 rounded-2xl bg-white dark:bg-primary/20 text-primary flex items-center justify-center border border-primary/20 shadow-sm">
+                                    <div className="h-12 w-12 rounded-lg bg-white dark:bg-primary/20 text-primary flex items-center justify-center border border-primary/20 shadow-sm">
                                         <LinkIcon className="h-6 w-6" />
                                     </div>
                                     <div>
@@ -279,18 +279,18 @@ export default function AuthoringCanvas() {
 
                         <section className="space-y-8">
                             <h3 className="text-2xl font-black flex items-center gap-4 text-slate-800 dark:text-white uppercase tracking-tight">
-                                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/10">
+                                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/10">
                                     <Lock className="h-6 w-6 text-primary" />
                                 </div>
                                 Methodological Lock
                             </h3>
                             
                             {activeProtocol.status === 'locked' ? (
-                                <div className="p-12 rounded-[2.5rem] bg-success/5 border border-success/20 flex flex-col items-center text-center gap-8 shadow-premium backdrop-blur-xl relative overflow-hidden">
+                                <div className="p-12 rounded-lg bg-success/5 border border-success/20 flex flex-col items-center text-center gap-8 shadow-premium backdrop-blur-xl relative overflow-hidden">
                                     <div className="absolute top-0 right-0 p-8 opacity-10">
                                         <ShieldCheck className="h-32 w-32 text-success" />
                                     </div>
-                                    <div className="h-20 w-20 rounded-3xl bg-success/10 text-success flex items-center justify-center border border-success/20 shadow-lg group">
+                                    <div className="h-20 w-20 rounded-lg bg-success/10 text-success flex items-center justify-center border border-success/20 shadow-lg group">
                                         <CheckCircle2 className="h-10 w-10 animate-pulse" />
                                     </div>
                                     <div className="max-w-lg">
@@ -299,13 +299,13 @@ export default function AuthoringCanvas() {
                                             The parameters have been cross-checked against the Helix Bio-Graph. Methodological risks have been mitigated by the Sovereign Auditor.
                                         </p>
                                     </div>
-                                    <Button variant="outline" className="border-success/20 text-success hover:bg-success/5 rounded-2xl font-black uppercase text-[10px] tracking-widest h-10 px-6">
+                                    <Button variant="outline" className="border-success/20 text-success hover:bg-success/5 rounded-lg font-black uppercase text-[10px] tracking-widest h-10 px-6">
                                         View Security Hash
                                     </Button>
                                 </div>
                             ) : (
-                                <div className="p-12 rounded-[2.5rem] bg-white/40 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 border-dashed flex flex-col items-center text-center gap-8 backdrop-blur-sm">
-                                    <div className="h-16 w-16 rounded-3xl bg-slate-100 dark:bg-white/5 flex items-center justify-center border border-slate-200 dark:border-white/10">
+                                <div className="p-12 rounded-lg bg-white/40 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 border-dashed flex flex-col items-center text-center gap-8 backdrop-blur-sm">
+                                    <div className="h-16 w-16 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center border border-slate-200 dark:border-white/10">
                                         <ShieldCheck className="h-8 w-8 text-slate-300" />
                                     </div>
                                     <div className="max-w-xs">
@@ -313,7 +313,7 @@ export default function AuthoringCanvas() {
                                         <p className="text-xs text-slate-500 mt-2 font-medium">Verify PICO consistency against institutional standards to enable execution pings.</p>
                                     </div>
                                     <Button 
-                                        className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl gap-3 shadow-xl shadow-primary/20 font-black uppercase tracking-widest text-[11px]"
+                                        className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-lg gap-3 shadow-xl shadow-primary/20 font-black uppercase tracking-widest text-[11px]"
                                         onClick={() => setStatus('locked')}
                                     >
                                         <Search className="h-5 w-5" />

@@ -84,7 +84,7 @@ function DiscoveryCard({ discovery, onEndorse, onDismiss }: {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ scale: 1.01 }}
-      className="glass group relative rounded-2xl overflow-hidden p-6 transition-all duration-300 hover:border-cta/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(34,197,94,0.05)] shadow-sm dark:shadow-none"
+      className="glass group relative rounded-lg overflow-hidden p-6 transition-all duration-300 hover:border-cta/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(34,197,94,0.05)] shadow-sm dark:shadow-none"
     >
       {/* Status Bar */}
       <div className="flex items-center justify-between mb-4">
@@ -211,7 +211,7 @@ export default function SurveillancePage() {
            <button 
              onClick={poll}
              disabled={isPolling}
-             className="px-6 py-2.5 bg-blue-500 text-white rounded-xl text-xs font-mono font-bold hover:bg-blue-600 transition-all flex items-center gap-2 disabled:opacity-50 active:scale-95 shadow-lg shadow-blue-500/20 group"
+             className="px-6 py-2.5 bg-blue-500 text-white rounded-lg text-xs font-mono font-bold hover:bg-blue-600 transition-all flex items-center gap-2 disabled:opacity-50 active:scale-95 shadow-lg shadow-blue-500/20 group"
            >
              {isPolling ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" />}
              {isPolling ? 'SCOUTING...' : 'POLL LIVE FEEDS'}
@@ -249,7 +249,7 @@ export default function SurveillancePage() {
                 <motion.div 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-32 text-center space-y-6 bg-muted/10 rounded-[3rem] border border-dashed border-border"
+                  className="py-32 text-center space-y-6 bg-muted/10 rounded-lg border border-dashed border-border"
                 >
                   <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto">
                     <FileText className="w-8 h-8 text-muted-foreground" />

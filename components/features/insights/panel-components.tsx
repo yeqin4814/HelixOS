@@ -89,7 +89,7 @@ export function ParameterEditor({ stencil, parameters, onParameterChange }: Para
                 Strategic Configuration
             </div>
 
-            <div className="space-y-4 p-5 rounded-xl bg-muted/30 border border-border">
+            <div className="space-y-4 p-5 rounded-lg bg-muted/30 border border-border">
                 {stencil.parameters.map((param: Stencil['parameters'][number]) => (
                     <div key={param.id} className="space-y-2 transition-all">
                         <Label htmlFor={param.id} className="text-[10px] font-bold text-foreground uppercase tracking-tight ml-1 flex items-center justify-between">

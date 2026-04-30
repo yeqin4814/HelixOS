@@ -27,7 +27,7 @@ const FindingNode = ({ data, selected }: { data: any, selected: boolean }) => {
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       className={cn(
-        "px-4 py-3 rounded-2xl border-2 bg-card shadow-premium w-64 transition-all duration-300",
+        "px-4 py-3 rounded-lg border-2 bg-card shadow-premium w-64 transition-all duration-300",
         selected ? "border-primary ring-2 ring-primary/20 scale-105" : "border-border hover:border-primary/40"
       )}
     >
@@ -124,7 +124,7 @@ export function ResearchGraphView() {
   if (graphNodes.length === 0) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center space-y-6">
-        <div className="p-8 bg-muted/40 rounded-[3rem] border border-border/50 shadow-inner">
+        <div className="p-8 bg-muted/40 rounded-lg border border-border/50 shadow-inner">
           <MessageSquareOff className="w-12 h-12 text-muted-foreground/20" />
         </div>
         <div className="text-center space-y-2">
@@ -146,15 +146,15 @@ export function ResearchGraphView() {
         className="bg-transparent"
       >
         <Background gap={24} size={1} color="rgba(0,0,0,0.05)" />
-        <Controls className="!bg-background !border-border !shadow-premium !rounded-xl overflow-hidden" />
+        <Controls className="!bg-background !border-border !shadow-premium !rounded-lg overflow-hidden" />
         <MiniMap 
-          className="!bg-background/80 !border-border !shadow-premium !rounded-2xl"
+          className="!bg-background/80 !border-border !shadow-premium !rounded-lg"
           maskColor="rgba(0,0,0,0.05)"
           nodeColor="#0460A9"
         />
         
         <Panel position="top-right">
-          <div className="bg-background/80 backdrop-blur-md border border-border/50 p-4 rounded-2xl shadow-premium space-y-3">
+          <div className="bg-background/80 backdrop-blur-md border border-border/50 p-4 rounded-lg shadow-premium space-y-3">
             <h5 className="text-[9px] font-black uppercase tracking-widest text-primary mb-2">Synthesis Legend</h5>
             <div className="grid grid-cols-1 gap-2">
               {Object.entries(ROLE_STYLES).map(([role, config]) => (

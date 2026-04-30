@@ -7,13 +7,13 @@ import { AIModel } from "../../model-card"
 export function ModelDetailData({ model }: { model: AIModel }) {
     return (
         <div className="space-y-6">
-            <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
+            <div className="bg-card border border-border rounded-lg p-6 shadow-sm space-y-6">
                 <h3 className="font-heading font-black text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                     <Database className="h-4 w-4 text-warning" /> Referenced Data Assets
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
                     {model.datasets?.map((ds, i) => (
-                        <div key={i} className="flex items-center justify-between p-4 rounded-xl bg-warning/[0.03] border border-warning/10 hover:bg-warning/[0.05] transition-colors cursor-pointer group">
+                        <div key={i} className="flex items-center justify-between p-4 rounded-lg bg-warning/[0.03] border border-warning/10 hover:bg-warning/[0.05] transition-colors cursor-pointer group">
                             <div className="flex items-center gap-3">
                                 <div className="h-8 w-8 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600 border border-amber-200 shadow-sm">
                                     <Database className="h-4 w-4" />
@@ -26,7 +26,7 @@ export function ModelDetailData({ model }: { model: AIModel }) {
                 </div>
             </div>
 
-            <div className="bg-muted/30 border border-border rounded-2xl p-6 space-y-4">
+            <div className="bg-muted/30 border border-border rounded-lg p-6 space-y-4">
                 <h3 className="font-heading font-black text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                     <FileText className="h-4 w-4" /> Training Metadata
                 </h3>

@@ -43,10 +43,10 @@ export function SubmissionChecklist({ onManage }: SubmissionChecklistProps) {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="p-8 rounded-[32px] border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 flex items-center justify-between group hover:border-purple-500/30 transition-all hover:-translate-y-1 shadow-sm"
+                        className="p-8 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 flex items-center justify-between group hover:border-purple-500/30 transition-all hover:-translate-y-1 shadow-sm"
                     >
                         <div className="flex items-center gap-8">
-                            <div className={`p-4 rounded-2xl ${item.status === "Complete" ? "bg-emerald-500/10 text-success" : item.status === "Drafting" ? "bg-purple-500/10 text-purple-500 animate-pulse" : "bg-slate-100 dark:bg-white/5 text-slate-400"}`}>
+                            <div className={`p-4 rounded-lg ${item.status === "Complete" ? "bg-emerald-500/10 text-success" : item.status === "Drafting" ? "bg-purple-500/10 text-purple-500 animate-pulse" : "bg-slate-100 dark:bg-white/5 text-slate-400"}`}>
                                 {item.status === "Complete" ? <Check className="w-6 h-6" /> : <Sparkles className="w-6 h-6" />}
                             </div>
                             <div className="space-y-2 text-left">
@@ -61,7 +61,7 @@ export function SubmissionChecklist({ onManage }: SubmissionChecklistProps) {
                             </div>
                             <button 
                                 onClick={() => onManage(item)}
-                                className="px-6 py-2 rounded-xl bg-slate-200 dark:bg-white/10 text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-400 hover:bg-purple-500 hover:text-white transition-all active:scale-95 shadow-sm"
+                                className="px-6 py-2 rounded-lg bg-slate-200 dark:bg-white/10 text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-400 hover:bg-purple-500 hover:text-white transition-all active:scale-95 shadow-sm"
                             >
                                 Manage
                             </button>

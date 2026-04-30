@@ -83,12 +83,12 @@ export default function DataRoomPage() {
             <input 
               type="text" 
               placeholder="Search assets by UID, drug, or hash..." 
-              className="w-80 bg-muted/40 dark:bg-black/40 border border-border/50 dark:border-white/10 rounded-xl py-2 pl-10 pr-4 text-xs font-mono focus:outline-none focus:border-blue-500/50 transition-all"
+              className="w-80 bg-muted/40 dark:bg-black/40 border border-border/50 dark:border-white/10 rounded-lg py-2 pl-10 pr-4 text-xs font-mono focus:outline-none focus:border-blue-500/50 transition-all"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <button className="p-2.5 bg-muted/50 dark:bg-secondary/20 border border-border/50 dark:border-white/10 rounded-xl hover:bg-muted dark:hover:bg-white/5 transition-colors">
+          <button className="p-2.5 bg-muted/50 dark:bg-secondary/20 border border-border/50 dark:border-white/10 rounded-lg hover:bg-muted dark:hover:bg-white/5 transition-colors">
             <Filter className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
@@ -100,7 +100,7 @@ export default function DataRoomPage() {
           "transition-all duration-500",
           selectedAsset ? "col-span-12 lg:col-span-7" : "col-span-12"
         )}>
-          <div className="bg-card/40 dark:bg-white/[0.03] backdrop-blur-xl border border-border/50 dark:border-white/[0.08] rounded-[2rem] overflow-hidden shadow-xl dark:shadow-2xl">
+          <div className="bg-card/40 dark:bg-white/[0.03] backdrop-blur-xl border border-border/50 dark:border-white/[0.08] rounded-lg overflow-hidden shadow-xl dark:shadow-2xl">
             <div className="px-8 py-5 bg-muted/20 dark:bg-white/[0.02] border-b border-border/50 dark:border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
@@ -129,7 +129,7 @@ export default function DataRoomPage() {
                   )}
                   <div className="flex items-center gap-6">
                     <div className={cn(
-                      "w-11 h-11 rounded-xl flex items-center justify-center border transition-all duration-500",
+                      "w-11 h-11 rounded-lg flex items-center justify-center border transition-all duration-500",
                       asset.type === 'Table' 
                         ? "bg-blue-500/10 border-blue-500/20 text-blue-400 group-hover:bg-blue-500/20" 
                         : "bg-violet-500/10 border-violet-500/20 text-violet-400 group-hover:bg-violet-500/20"
@@ -186,7 +186,7 @@ export default function DataRoomPage() {
               className="col-span-12 lg:col-span-5 space-y-6"
             >
               {/* Main Preview */}
-              <div className="bg-card/40 dark:bg-secondary/20 border border-border/50 dark:border-white/10 rounded-[2rem] p-8 space-y-6 shadow-xl dark:shadow-none">
+              <div className="bg-card/40 dark:bg-secondary/20 border border-border/50 dark:border-white/10 rounded-lg p-8 space-y-6 shadow-xl dark:shadow-none">
                 <div className="flex items-start justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 mb-2">
@@ -201,7 +201,7 @@ export default function DataRoomPage() {
                   </div>
                 </div>
 
-                <div className="aspect-video bg-slate-900 dark:bg-black/40 border border-border dark:border-white/5 rounded-2xl flex items-center justify-center relative overflow-hidden group">
+                <div className="aspect-video bg-slate-900 dark:bg-black/40 border border-border dark:border-white/5 rounded-lg flex items-center justify-center relative overflow-hidden group">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
                     <button className="text-xs font-mono bg-white text-black px-4 py-2 rounded-lg flex items-center gap-2 hover:scale-105 transition-all">
                       <ExternalLink className="w-3 h-3" /> VIEW FULL SOURCE
@@ -235,20 +235,20 @@ export default function DataRoomPage() {
 
                 {/* Metadata Grid */}
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
+                  <div className="p-4 bg-white/[0.02] border border-white/5 rounded-lg">
                     <div className="text-[10px] font-mono text-text-muted mb-1">VERSION</div>
                     <div className="text-sm font-mono flex items-center gap-2">
                       {selectedAsset.version} <History className="w-3 h-3 text-white/40" />
                     </div>
                   </div>
-                  <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
+                  <div className="p-4 bg-white/[0.02] border border-white/5 rounded-lg">
                     <div className="text-[10px] font-mono text-text-muted mb-1">CERTAINTY</div>
                     <div className="text-sm font-mono text-green-400">{(selectedAsset.confidence * 100).toFixed(0)}%</div>
                   </div>
                 </div>
 
                 {/* Cryptographic Footprint */}
-                <div className="p-6 bg-blue-500/5 border border-blue-500/20 rounded-2xl space-y-4">
+                <div className="p-6 bg-blue-500/5 border border-blue-500/20 rounded-lg space-y-4">
                   <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
                     <Fingerprint className="w-4 h-4" />
                     <span className="text-[10px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">Helix Blockchain Receipt</span>
@@ -256,20 +256,20 @@ export default function DataRoomPage() {
                   <div className="text-[10px] font-mono text-muted-foreground/60 dark:text-white/40 break-all leading-relaxed">
                     {selectedAsset.hash}::signed_by_agent_0x3e2a::attested_by_physician_0xf1c9
                   </div>
-                  <button className="w-full py-2 bg-blue-500/10 dark:bg-blue-500/20 hover:bg-blue-500/20 dark:hover:bg-blue-500/30 text-blue-600 dark:text-blue-400 text-[10px] font-mono uppercase tracking-[0.2em] rounded-xl transition-all">
+                  <button className="w-full py-2 bg-blue-500/10 dark:bg-blue-500/20 hover:bg-blue-500/20 dark:hover:bg-blue-500/30 text-blue-600 dark:text-blue-400 text-[10px] font-mono uppercase tracking-[0.2em] rounded-lg transition-all">
                     Verify Immutable History
                   </button>
                 </div>
               </div>
 
               {/* Related Citations */}
-              <div className="bg-card/40 dark:bg-secondary/10 border border-border/50 dark:border-white/5 rounded-[2rem] p-8 shadow-lg dark:shadow-none">
+              <div className="bg-card/40 dark:bg-secondary/10 border border-border/50 dark:border-white/5 rounded-lg p-8 shadow-lg dark:shadow-none">
                  <h4 className="text-sm font-mono uppercase tracking-[0.2em] text-muted-foreground mb-6 flex items-center gap-2">
                     <FileText className="w-4 h-4" /> Connected Evidence
                  </h4>
                  <div className="space-y-4">
                     {[1, 2].map(i => (
-                      <div key={i} className="flex items-center justify-between p-3 bg-muted/20 dark:bg-white/[0.02] rounded-xl border border-border/50 dark:border-white/5 hover:border-blue-500/30 transition-colors cursor-pointer group">
+                      <div key={i} className="flex items-center justify-between p-3 bg-muted/20 dark:bg-white/[0.02] rounded-lg border border-border/50 dark:border-white/5 hover:border-blue-500/30 transition-colors cursor-pointer group">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 bg-muted dark:bg-white/5 rounded-lg flex items-center justify-center text-[10px] font-bold">P{i}</div>
                           <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">Study-00{i}_Final_Report.pdf</span>

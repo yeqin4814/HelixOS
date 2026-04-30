@@ -44,7 +44,7 @@ export function SavedSearches({ source, onSelectSearch }: SavedSearchesProps) {
 
   if (loading) {
     return (
-      <div className="p-6 border border-border/50 rounded-2xl bg-muted/5">
+      <div className="p-6 border border-border/50 rounded-lg bg-muted/5">
         <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-4 font-fira">Saved Repositories</h3>
         <div className="text-muted-foreground/40 text-[11px] font-medium italic">Syncing archival data...</div>
       </div>
@@ -52,7 +52,7 @@ export function SavedSearches({ source, onSelectSearch }: SavedSearchesProps) {
   }
 
   return (
-    <div className="p-6 border border-border/60 rounded-2xl bg-card shadow-sm">
+    <div className="p-6 border border-border/60 rounded-lg bg-card shadow-sm">
       <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-4 font-fira">Saved Repositories</h3>
       {error && <div className="text-destructive text-[11px] font-bold mb-3 p-2 bg-destructive/10 rounded-lg">{error}</div>}
       {searches.length === 0 ? (
@@ -62,7 +62,7 @@ export function SavedSearches({ source, onSelectSearch }: SavedSearchesProps) {
           {searches.map((search) => (
             <li
               key={search.id}
-              className="flex items-center justify-between p-3 bg-muted/20 border border-border/40 rounded-xl hover:bg-primary/5 hover:border-primary/20 transition-all group"
+              className="flex items-center justify-between p-3 bg-muted/20 border border-border/40 rounded-lg hover:bg-primary/5 hover:border-primary/20 transition-all group"
             >
               <button
                 onClick={() => onSelectSearch(search)}

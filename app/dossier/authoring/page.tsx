@@ -63,10 +63,10 @@ export default function AuthoringStudio() {
         tabs={tabs}
       >
         <div className="flex gap-2">
-            <button className="px-6 py-2.5 bg-muted rounded-xl border border-border text-xs font-mono font-bold hover:bg-muted/80 transition-all active:scale-95 flex items-center gap-2 group">
+            <button className="px-6 py-2.5 bg-muted rounded-lg border border-border text-xs font-mono font-bold hover:bg-muted/80 transition-all active:scale-95 flex items-center gap-2 group">
               <FileText className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" /> SAVE DRAFT
             </button>
-            <button className="px-6 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-mono font-bold hover:bg-blue-700 shadow-xl shadow-blue-500/20 transition-all active:scale-95 flex items-center gap-2 group">
+            <button className="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-xs font-mono font-bold hover:bg-blue-700 shadow-xl shadow-blue-500/20 transition-all active:scale-95 flex items-center gap-2 group">
               <ShieldCheck className="w-3.5 h-3.5 text-white/80 group-hover:text-white transition-transform group-hover:rotate-12" /> SIGN & LOCK
             </button>
         </div>
@@ -75,7 +75,7 @@ export default function AuthoringStudio() {
       <div className="flex gap-8 flex-1 overflow-hidden">
         {/* Left: Document Explorer */}
         <div className="w-64 hidden 2xl:flex flex-col gap-6">
-           <div className="glass rounded-[2rem] p-6 flex flex-col gap-6 shadow-md">
+           <div className="glass rounded-lg p-6 flex flex-col gap-6 shadow-md">
               <div className="flex items-center gap-2">
                  <Layout className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                  <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground font-black">Document Structure</h4>
@@ -83,7 +83,7 @@ export default function AuthoringStudio() {
               <div className="space-y-2">
                  {['Summary', 'Trial Design', 'Efficacy', 'Safety', 'Conclusion'].map((item, i) => (
                    <div key={item} className={cn(
-                     "text-xs font-mono py-3 px-4 rounded-xl flex items-center justify-between group cursor-pointer transition-all",
+                     "text-xs font-mono py-3 px-4 rounded-lg flex items-center justify-between group cursor-pointer transition-all",
                      item === 'Efficacy' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground/80 hover:text-foreground hover:bg-muted font-bold"
                    )}>
                      <span>{item}</span>
@@ -93,7 +93,7 @@ export default function AuthoringStudio() {
               </div>
            </div>
            
-           <div className="mt-auto bg-primary/10 border border-primary/20 rounded-[2rem] p-6 space-y-4">
+           <div className="mt-auto bg-primary/10 border border-primary/20 rounded-lg p-6 space-y-4">
               <div className="flex items-center gap-2 text-primary">
                  <Database className="w-4 h-4" />
                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-black">Librarian Sync</span>
@@ -105,7 +105,7 @@ export default function AuthoringStudio() {
         </div>
 
         {/* Center: The Scribe Editor */}
-        <div className="glass flex-1 flex flex-col rounded-[3rem] overflow-hidden shadow-2xl relative">
+        <div className="glass flex-1 flex flex-col rounded-lg overflow-hidden shadow-2xl relative">
            {/* Editor Toolbar */}
            <div className="px-10 py-6 border-b border-border/50 flex items-center justify-between bg-background/20 backdrop-blur-md sticky top-0 z-10">
               <div className="flex items-center gap-6">
@@ -119,10 +119,10 @@ export default function AuthoringStudio() {
                  </div>
               </div>
               <div className="flex items-center gap-4">
-                 <button className="p-2.5 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-xl transition-all"><History className="w-5 h-5" /></button>
-                 <button className="p-2.5 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-xl transition-all"><Share2 className="w-5 h-5" /></button>
+                 <button className="p-2.5 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-all"><History className="w-5 h-5" /></button>
+                 <button className="p-2.5 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-all"><Share2 className="w-5 h-5" /></button>
                  <div className="w-px h-6 bg-border/50 mx-2" />
-                 <button className="flex items-center gap-2 px-6 py-2 bg-foreground text-background dark:bg-white dark:text-black rounded-xl text-xs font-mono font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">
+                 <button className="flex items-center gap-2 px-6 py-2 bg-foreground text-background dark:bg-white dark:text-black rounded-lg text-xs font-mono font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">
                     <Lock className="w-3.5 h-3.5" /> SUBMISSION LOCK
                  </button>
               </div>
@@ -158,7 +158,7 @@ export default function AuthoringStudio() {
 
               {/* End state indicator */}
               <div className="py-24 flex flex-col items-start justify-start gap-6 border-t border-dashed border-border/50 mt-12 opacity-40">
-                 <div className="w-12 h-12 rounded-2xl bg-muted/50 flex items-center justify-center">
+                 <div className="w-12 h-12 rounded-lg bg-muted/50 flex items-center justify-center">
                     <PenTool className="w-6 h-6 text-muted-foreground" />
                  </div>
                  <p className="text-xs font-mono text-muted-foreground italic max-w-xs text-center leading-relaxed">
@@ -180,7 +180,7 @@ export default function AuthoringStudio() {
                  className="h-full flex flex-col gap-6"
                >
                  {/* Source Provenance Card */}
-                 <div className="bg-card/90 border border-border/60 rounded-[2.5rem] p-8 flex flex-col gap-8 shadow-2xl backdrop-blur-xl">
+                 <div className="bg-card/90 border border-border/60 rounded-lg p-8 flex flex-col gap-8 shadow-2xl backdrop-blur-xl">
                     <div className="flex items-center justify-between">
                        <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 flex items-center gap-2 font-black">
                           <CheckCircle2 className="w-4 h-4" /> Source Verified
@@ -189,12 +189,12 @@ export default function AuthoringStudio() {
                     </div>
 
                     <div className="space-y-6">
-                       <p className="text-xs font-mono text-muted-foreground italic leading-relaxed bg-muted/30 p-4 rounded-2xl border border-border/50">
+                       <p className="text-xs font-mono text-muted-foreground italic leading-relaxed bg-muted/30 p-4 rounded-lg border border-border/50">
                          "Extraction from Data Room Asset: {selectedCitation.source}. Verification hash matched at 09:42:11 UTC."
                        </p>
                        
                        {/* Mock Pixel-Perfect Table Crop */}
-                       <div className="aspect-[4/3] bg-black border border-white/10 rounded-2xl relative overflow-hidden group shadow-2xl">
+                       <div className="aspect-[4/3] bg-black border border-white/10 rounded-lg relative overflow-hidden group shadow-2xl">
                           <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent z-10" />
                           <div className="p-6 space-y-3 relative z-20">
                              <div className="h-5 w-2/3 bg-white/10 rounded-lg" />
@@ -215,16 +215,16 @@ export default function AuthoringStudio() {
                     </div>
 
                     <div className="flex flex-col gap-3 pt-6 border-t border-border/50">
-                       <button className="w-full py-3.5 bg-muted/50 hover:bg-muted border border-border/50 rounded-2xl text-[10px] font-mono font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 active:scale-95 group">
+                       <button className="w-full py-3.5 bg-muted/50 hover:bg-muted border border-border/50 rounded-lg text-[10px] font-mono font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 active:scale-95 group">
                           View Original PDF <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
                        </button>
-                       <button className="w-full py-3.5 bg-red-500/5 hover:bg-red-500/10 border border-red-500/10 rounded-2xl text-[10px] font-mono font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 text-red-400 active:scale-95 group">
+                       <button className="w-full py-3.5 bg-red-500/5 hover:bg-red-500/10 border border-red-500/10 rounded-lg text-[10px] font-mono font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 text-red-400 active:scale-95 group">
                           Flag Discrepancy <AlertCircle className="w-4 h-4 group-hover:animate-shake" />
                        </button>
                     </div>
                  </div>
 
-                 <div className="bg-primary/5 border border-primary/10 rounded-[2rem] p-6 space-y-4">
+                 <div className="bg-primary/5 border border-primary/10 rounded-lg p-6 space-y-4">
                     <div className="flex items-center gap-2 text-primary">
                        <BrainCircuit className="w-4 h-4" />
                        <h5 className="text-[10px] font-mono font-bold uppercase tracking-[0.2em]">Agent Reasoning</h5>

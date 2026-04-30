@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils"
 
 export function QualityRemediationFeed() {
     return (
-        <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl p-5 shadow-sm h-full flex flex-col">
+        <div className="rounded-lg border border-border bg-card/70 backdrop-blur-xl p-5 shadow-sm h-full flex flex-col">
             <div className="mb-5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                    <div className="h-9 w-9 rounded-xl bg-warning/10 flex items-center justify-center text-amber-600 dark:text-amber-400 border border-warning/20">
+                    <div className="h-9 w-9 rounded-lg bg-warning/10 flex items-center justify-center text-amber-600 dark:text-amber-400 border border-warning/20">
                         <Sparkles className="h-5 w-5" />
                     </div>
                     <div>
@@ -32,7 +32,7 @@ export function QualityRemediationFeed() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="group relative flex flex-col gap-2 p-4 rounded-xl border border-border bg-background/50 hover:bg-muted/30 hover:border-primary/30 transition-all cursor-default shadow-sm"
+                        className="group relative flex flex-col gap-2 p-4 rounded-lg border border-border bg-background/50 hover:bg-muted/30 hover:border-primary/30 transition-all cursor-default shadow-sm"
                     >
                         <div className="flex items-start justify-between">
                             <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export function QualityRemediationFeed() {
                 ))}
             </div>
 
-            <button className="w-full mt-4 py-3 rounded-xl border border-dashed border-border text-muted-foreground/60 text-xs font-bold hover:border-primary/40 hover:text-foreground hover:bg-muted/30 transition-all flex items-center justify-center gap-2">
+            <button className="w-full mt-4 py-3 rounded-lg border border-dashed border-border text-muted-foreground/60 text-xs font-bold hover:border-primary/40 hover:text-foreground hover:bg-muted/30 transition-all flex items-center justify-center gap-2">
                 Scan for Anomaly Gaps <Zap className="h-3.5 w-3.5" />
             </button>
         </div>

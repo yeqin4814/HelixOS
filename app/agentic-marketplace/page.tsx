@@ -93,13 +93,13 @@ export default function AgenticMarketplacePage() {
             <InlineStatus feedback={feedback.feedback} />
             {/* Top Navigation Mode Bar */}
             <div className="flex items-center justify-center">
-                <div className="flex items-center gap-1 p-1 bg-muted/30 border border-border/50 rounded-2xl glass">
+                <div className="flex items-center gap-1 p-1 bg-muted/30 border border-border/50 rounded-lg glass">
                     <Button 
                         variant="ghost" 
                         size="sm"
                         onClick={() => setMode("discovery")}
                         className={cn(
-                            "rounded-xl h-9 px-6 text-[10px] font-bold uppercase tracking-widest transition-all",
+                            "rounded-lg h-9 px-6 text-[10px] font-bold uppercase tracking-widest transition-all",
                             mode === "discovery" ? "bg-background shadow-sm text-primary" : "text-muted-foreground"
                         )}
                     >
@@ -111,7 +111,7 @@ export default function AgenticMarketplacePage() {
                         size="sm"
                         onClick={() => setMode("management")}
                         className={cn(
-                            "rounded-xl h-9 px-6 text-[10px] font-bold uppercase tracking-widest transition-all",
+                            "rounded-lg h-9 px-6 text-[10px] font-bold uppercase tracking-widest transition-all",
                             mode === "management" ? "bg-background shadow-sm text-primary" : "text-muted-foreground"
                         )}
                     >
@@ -178,7 +178,7 @@ export default function AgenticMarketplacePage() {
                                     <motion.div 
                                         initial={{ opacity: 0 }} 
                                         animate={{ opacity: 1 }}
-                                        className="p-6 rounded-[32px] bg-primary/5 border border-primary/20 text-xs font-semibold text-foreground/80 leading-relaxed italic shadow-inner"
+                                        className="p-6 rounded-lg bg-primary/5 border border-primary/20 text-xs font-semibold text-foreground/80 leading-relaxed italic shadow-inner"
                                     >
                                         <div className="flex items-start gap-4">
                                             <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -193,11 +193,11 @@ export default function AgenticMarketplacePage() {
                                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-24">
                                     {isSearching ? (
                                         Array.from({ length: 3 }).map((_, i) => (
-                                            <div key={i} className="h-[400px] rounded-[32px] bg-muted/20 animate-pulse border border-border/50 flex flex-col p-6 gap-4">
-                                                <div className="h-12 w-12 rounded-2xl bg-muted/40" />
-                                                <div className="h-8 w-3/4 rounded-xl bg-muted/40" />
-                                                <div className="h-16 w-full rounded-xl bg-muted/40" />
-                                                <div className="mt-auto h-12 w-full rounded-2xl bg-muted/40" />
+                                            <div key={i} className="h-[400px] rounded-lg bg-muted/20 animate-pulse border border-border/50 flex flex-col p-6 gap-4">
+                                                <div className="h-12 w-12 rounded-lg bg-muted/40" />
+                                                <div className="h-8 w-3/4 rounded-lg bg-muted/40" />
+                                                <div className="h-16 w-full rounded-lg bg-muted/40" />
+                                                <div className="mt-auto h-12 w-full rounded-lg bg-muted/40" />
                                             </div>
                                         ))
                                     ) : matchedAssets.length > 0 ? (
@@ -207,7 +207,7 @@ export default function AgenticMarketplacePage() {
                                                 initial={{ opacity: 0, y: 20 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 transition={{ delay: i * 0.1 }}
-                                                className="group relative flex flex-col rounded-[32px] bg-background/50 glass border border-border p-6 hover:border-primary/50 transition-all overflow-hidden h-[400px]"
+                                                className="group relative flex flex-col rounded-lg bg-background/50 glass border border-border p-6 hover:border-primary/50 transition-all overflow-hidden h-[400px]"
                                             >
                                                 <div className="absolute top-0 right-0 p-6">
                                                     {asset.qualityScore > 0.95 && (
@@ -219,7 +219,7 @@ export default function AgenticMarketplacePage() {
 
                                                 <div className="flex flex-col h-full gap-4">
                                                     <div className="flex items-center gap-4">
-                                                        <div className="h-12 w-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:scale-110 transition-transform">
+                                                        <div className="h-12 w-12 rounded-lg bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:scale-110 transition-transform">
                                                             <Library className="h-6 w-6" />
                                                         </div>
                                                         <div className="flex-1 truncate">
@@ -233,11 +233,11 @@ export default function AgenticMarketplacePage() {
                                                     </p>
 
                                                     <div className="grid grid-cols-2 gap-3 mt-auto">
-                                                        <div className="px-4 py-3 rounded-2xl bg-muted/30 border border-border flex flex-col gap-1 text-center group-hover:bg-primary/5 transition-colors">
+                                                        <div className="px-4 py-3 rounded-lg bg-muted/30 border border-border flex flex-col gap-1 text-center group-hover:bg-primary/5 transition-colors">
                                                             <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Type</span>
                                                             <span className="text-xs font-black text-primary">{asset.type}</span>
                                                         </div>
-                                                        <div className="px-4 py-3 rounded-2xl bg-muted/30 border border-border flex flex-col gap-1 text-center group-hover:bg-amber-500/5 transition-colors">
+                                                        <div className="px-4 py-3 rounded-lg bg-muted/30 border border-border flex flex-col gap-1 text-center group-hover:bg-amber-500/5 transition-colors">
                                                             <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Trust</span>
                                                             <span className={cn(
                                                                 "text-xs font-black",
@@ -266,7 +266,7 @@ export default function AgenticMarketplacePage() {
                                             </motion.div>
                                         ))
                                     ) : (
-                                        <div className="col-span-full h-64 flex flex-col items-center justify-center gap-4 text-muted-foreground p-12 border-2 border-dashed border-border rounded-[40px]">
+                                        <div className="col-span-full h-64 flex flex-col items-center justify-center gap-4 text-muted-foreground p-12 border-2 border-dashed border-border rounded-lg">
                                             <Info className="h-12 w-12 opacity-20" />
                                             <p className="font-bold text-sm text-center max-w-xs">No assets found yet. Describe your research objective or data needs above.</p>
                                             <Button variant="ghost" onClick={() => setHasDeclaredIntent(false)} className="text-[10px] font-bold uppercase">Back to Intent Canvas</Button>
@@ -293,7 +293,7 @@ export default function AgenticMarketplacePage() {
                             >
                                 <Button 
                                     variant="outline" 
-                                    className="bg-background/50 border-border hover:bg-muted font-bold text-xs shadow-sm h-11 rounded-xl"
+                                    className="bg-background/50 border-border hover:bg-muted font-bold text-xs shadow-sm h-11 rounded-lg"
                                 >
                                     <Library className="mr-2 h-4 w-4" />
                                     Asset Catalog
@@ -313,7 +313,7 @@ export default function AgenticMarketplacePage() {
                         initial={{ opacity: 0, y: 50 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 50 }}
-                        className="fixed bottom-8 left-1/2 -translate-x-1/2 px-8 py-4 rounded-[32px] bg-background/80 glass border border-border shadow-[0_20px_50px_rgba(0,0,0,0.3)] flex items-center gap-10 z-[60]"
+                        className="fixed bottom-8 left-1/2 -translate-x-1/2 px-8 py-4 rounded-lg bg-background/80 glass border border-border shadow-[0_20px_50px_rgba(0,0,0,0.3)] flex items-center gap-10 z-[60]"
                     >
                         <AgentStatus name="Shopper" status={isSearching ? "Active" : "Idle"} icon={Sparkles} active={isSearching} />
                         <div className="h-6 w-[1px] bg-border/50" />
@@ -334,7 +334,7 @@ export default function AgenticMarketplacePage() {
                             <PreviewPlayground
                                 assetName={selectedAsset || ""}
                                 onBack={() => setIsPreviewOpen(false)}
-                                className="bg-background rounded-[40px] border-border border-2 flex-grow"
+                                className="bg-background rounded-lg border-border border-2 flex-grow"
                             />
                         </div>
                     </div>
@@ -380,7 +380,7 @@ function AgentStatus({ name, status, icon: Icon, active = false }: { name: strin
     return (
         <div className="flex items-center gap-3">
             <div className={cn(
-                "h-10 w-10 rounded-2xl flex items-center justify-center transition-all duration-500",
+                "h-10 w-10 rounded-lg flex items-center justify-center transition-all duration-500",
                 active ? "bg-primary text-white shadow-[0_0_20px_rgba(var(--primary-rgb),0.5)] scale-110" : "bg-muted text-muted-foreground"
             )}>
                 <Icon className={cn("h-5 w-5", active && "animate-pulse")} />

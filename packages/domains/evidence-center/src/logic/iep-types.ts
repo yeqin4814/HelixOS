@@ -33,6 +33,7 @@ export interface EvidencePillar {
     name: string;
     description: string;
     gaps: EvidenceGap[];
+    coverage?: number;
 }
 
 export interface AgentInsight {

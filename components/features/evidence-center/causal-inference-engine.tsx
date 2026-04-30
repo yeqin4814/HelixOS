@@ -23,12 +23,12 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
     const hr = result?.effectSize || 0.72;
     
     return (
-        <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium relative overflow-hidden group transition-all duration-500">
+        <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium relative overflow-hidden group transition-all duration-500">
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
             
             <div className="flex justify-between items-start mb-8 relative z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                    <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
                         <BarChart3 className="h-5 w-5 text-emerald-500" />
                     </div>
                     <div>
@@ -80,7 +80,7 @@ function ForestPlot({ result }: { result: CausalAnalysisResult | null }) {
                 </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-6 py-8 px-8 rounded-[2rem] bg-muted/20 border border-border relative overflow-hidden">
+            <div className="grid grid-cols-4 gap-6 py-8 px-8 rounded-lg bg-muted/20 border border-border relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
                 <div className="text-center space-y-2">
                     <div className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">Hazard Ratio</div>
@@ -119,7 +119,7 @@ function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null 
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium relative overflow-hidden group">
+            <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                     <Binary className="h-16 w-16 text-emerald-500" />
                 </div>
@@ -136,7 +136,7 @@ function AnalysisQualityStats({ result }: { result: CausalAnalysisResult | null 
                 <p className="text-[11px] text-muted-foreground/60 leading-relaxed mt-6 font-bold uppercase tracking-tight">Post-PSM/IPTW weights indicate excellent covariate overlap. Common support &gt;90%.</p>
             </div>
             
-            <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium relative overflow-hidden group">
+            <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                     <Users className="h-16 w-16 text-primary" />
                 </div>
@@ -173,10 +173,10 @@ function SubgroupAnalysis() {
     ];
 
     return (
-        <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-8">
+        <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-8">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                         <Filter className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -249,11 +249,11 @@ function CausalAssuranceRegistry() {
     ];
 
     return (
-        <div className="p-10 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-8 relative overflow-hidden group">
+        <div className="p-10 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-8 relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.03] to-transparent pointer-events-none" />
             <div className="relative z-10 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
+                    <div className="h-10 w-10 rounded-lg bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
                         <LockIcon className="h-5 w-5 text-indigo-500" />
                     </div>
                     <div>
@@ -266,10 +266,10 @@ function CausalAssuranceRegistry() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
                 {assurances.map((assurance, index) => (
-                    <div key={index} className="p-6 rounded-[2rem] bg-white/50 dark:bg-black/20 border border-border/50 hover:bg-white dark:hover:bg-black/40 transition-all group/card">
+                    <div key={index} className="p-6 rounded-lg bg-white/50 dark:bg-black/20 border border-border/50 hover:bg-white dark:hover:bg-black/40 transition-all group/card">
                         <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 bg-indigo-500/10 rounded-xl">
+                                <div className="p-2 bg-indigo-500/10 rounded-lg">
                                     <assurance.icon className="h-4 w-4 text-indigo-500" />
                                 </div>
                                 <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{assurance.label}</span>
@@ -301,14 +301,14 @@ function CausalAssuranceRegistry() {
  */
 function SensitivityAnalysis() {
     return (
-        <div className="p-10 rounded-[2.5rem] bg-indigo-600 text-white shadow-xl relative overflow-hidden group">
+        <div className="p-10 rounded-lg bg-indigo-600 text-white shadow-xl relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-12 opacity-10 rotate-12 group-hover:rotate-0 transition-transform duration-700 pointer-events-none">
                 <Activity className="h-32 w-32" />
             </div>
             
             <div className="relative z-10 space-y-8">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-white/20 rounded-2xl backdrop-blur-md border border-white/20">
+                    <div className="p-3 bg-white/20 rounded-lg backdrop-blur-md border border-white/20">
                         <BarChart3 className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -342,7 +342,7 @@ function SensitivityAnalysis() {
                     </p>
                 </div>
 
-                <Button variant="ghost" className="w-full h-14 rounded-2xl border border-white/30 hover:bg-white/10 text-white text-[10px] font-black uppercase tracking-[0.2em] gap-3">
+                <Button variant="ghost" className="w-full h-14 rounded-lg border border-white/30 hover:bg-white/10 text-white text-[10px] font-black uppercase tracking-[0.2em] gap-3">
                     <Settings2 className="h-4 w-4" />
                     Simulate Bias Scenarios
                 </Button>
@@ -371,7 +371,7 @@ export function CausalInferenceEngine({
             {/* Header Suite - Standardized */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
                         <Binary className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -386,14 +386,14 @@ export function CausalInferenceEngine({
                             <Button
                                 variant="outline"
                                 onClick={() => setView("setup")}
-                                className="text-[10px] font-black uppercase tracking-widest px-6 h-10 rounded-xl gap-2 border-slate-200"
+                                className="text-[10px] font-black uppercase tracking-widest px-6 h-10 rounded-lg gap-2 border-slate-200"
                             >
                                 <Settings2 className="h-4 w-4" />
                                 Reconfigure
                             </Button>
                             <Button
                                 variant="outline"
-                                className="text-[10px] font-black uppercase tracking-widest px-6 h-10 rounded-xl gap-2 border-primary/20 bg-primary/5 text-primary"
+                                className="text-[10px] font-black uppercase tracking-widest px-6 h-10 rounded-lg gap-2 border-primary/20 bg-primary/5 text-primary"
                                 onClick={() => onGenerateReport?.(result)}
                             >
                                 <FileText className="h-4 w-4" />
@@ -405,7 +405,7 @@ export function CausalInferenceEngine({
                         onClick={() => view === "setup" ? setView("simulation") : runAnalysis()}
                         disabled={isRunning}
                         size="sm"
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow-lg shadow-emerald-600/20 active:scale-95 h-10 px-8 text-[10px] uppercase tracking-widest"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg shadow-lg shadow-emerald-600/20 active:scale-95 h-10 px-8 text-[10px] uppercase tracking-widest"
                     >
                         {isRunning ? <Sparkles className="h-4 w-4 mr-2 animate-pulse" /> : <Activity className="h-4 w-4 mr-2" />}
                         {isRunning ? "Executing..." : view === "setup" ? "Review Simulation" : "Model Update"}
@@ -449,7 +449,7 @@ export function CausalInferenceEngine({
 
                         <div className="space-y-8">
                             {/* Covariate Balance Sidebar */}
-                            <div className="p-8 rounded-[2.5rem] border border-border bg-card/40 backdrop-blur-md shadow-premium space-y-8">
+                            <div className="p-8 rounded-lg border border-border bg-card/40 backdrop-blur-md shadow-premium space-y-8">
                                 <div className="flex items-center justify-between">
                                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Covariate Balance</h3>
                                     <Badge className="bg-emerald-500/10 text-emerald-600 border-none text-[9px] font-black uppercase tracking-widest">Optimal</Badge>
@@ -480,12 +480,12 @@ export function CausalInferenceEngine({
                             </div>
 
                             {/* EASL Interpretation Card */}
-                            <div className="p-8 rounded-[2.5rem] border border-amber-500/20 bg-amber-500/5 backdrop-blur-sm space-y-8 relative overflow-hidden group shadow-premium-subtle transition-all">
+                            <div className="p-8 rounded-lg border border-amber-500/20 bg-amber-500/5 backdrop-blur-sm space-y-8 relative overflow-hidden group shadow-premium-subtle transition-all">
                                 <div className="absolute -right-8 -top-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                                     <Sparkles className="h-32 w-32 text-amber-500" />
                                 </div>
                                 <div className="flex items-center gap-4 relative z-10">
-                                    <div className="h-10 w-10 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
+                                    <div className="h-10 w-10 rounded-lg bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                                         <Sparkles className="h-5 w-5 text-amber-500" />
                                     </div>
                                     <h3 className="text-xs font-black text-amber-600 uppercase tracking-[0.2em]">AI Interpretation</h3>
@@ -496,7 +496,7 @@ export function CausalInferenceEngine({
                                 <div className="pt-4 relative z-10">
                                     <Button
                                         onClick={() => onGenerateReport?.(result)}
-                                        className="w-full bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest rounded-2xl py-6 h-auto group transition-all shadow-xl shadow-primary/20"
+                                        className="w-full bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest rounded-lg py-6 h-auto group transition-all shadow-xl shadow-primary/20"
                                     >
                                         Draft CSR Summary
                                         <ArrowRight className="h-4 w-4 ml-3 group-hover:translate-x-1 transition-transform" />

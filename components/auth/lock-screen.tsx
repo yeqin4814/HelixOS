@@ -33,12 +33,12 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
 
     return (
         <div className="w-full max-w-md animate-in fade-in zoom-in-95 duration-500">
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-border/50 bg-card/50 p-10 shadow-2xl backdrop-blur-xl dark:border-white/5">
+            <div className="relative overflow-hidden rounded-lg border border-border/50 bg-card/50 p-10 shadow-2xl backdrop-blur-xl dark:border-white/5">
                 {/* Subtle top glow */}
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-30" />
                 
                 <div className="flex flex-col items-center text-center space-y-8">
-                    <div className="h-20 w-20 rounded-[2rem] bg-primary/10 flex items-center justify-center ring-8 ring-primary/5 border border-primary/20">
+                    <div className="h-20 w-20 rounded-lg bg-primary/10 flex items-center justify-center ring-8 ring-primary/5 border border-primary/20">
                         <Shield className="h-10 w-10 text-primary" />
                     </div>
 
@@ -60,7 +60,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                                         setError(false)
                                     }}
                                     className={cn(
-                                        "pl-12 h-14 bg-muted/30 border-border/50 rounded-2xl transition-all text-lg focus:bg-muted/50",
+                                        "pl-12 h-14 bg-muted/30 border-border/50 rounded-lg transition-all text-lg focus:bg-muted/50",
                                         error && "border-destructive focus-visible:ring-destructive/30"
                                     )}
                                     autoFocus
@@ -75,7 +75,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
 
                         <Button
                             type="submit"
-                            className="w-full h-14 text-lg font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/20"
+                            className="w-full h-14 text-lg font-bold rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/20"
                             disabled={isLoading || !password}
                         >
                             {isLoading ? (

@@ -6,7 +6,7 @@ import { AIModel } from "../../model-card"
 
 export function ModelDetailOwnership({ model }: { model: AIModel }) {
     return (
-        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
+        <div className="bg-card border border-border rounded-lg p-6 shadow-sm space-y-6">
             <h3 className="font-heading font-black text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                 <Users className="h-4 w-4 text-primary" /> Model Ownership
             </h3>

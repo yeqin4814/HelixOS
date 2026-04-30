@@ -91,11 +91,11 @@ export function CohortLibrary() {
                     <p className="text-sm text-muted-foreground font-medium italic mt-1">Reusable patient populations for RWE protocol design.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <Button variant="outline" size="sm" className="h-9 px-4 rounded-xl border-border bg-background hover:bg-muted/50 transition-all shadow-sm">
+                    <Button variant="outline" size="sm" className="h-9 px-4 rounded-lg border-border bg-background hover:bg-muted/50 transition-all shadow-sm">
                         <Filter className="h-4 w-4 mr-2" />
                         Filters
                     </Button>
-                    <Button size="sm" className="h-9 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+                    <Button size="sm" className="h-9 px-4 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
                         <Plus className="h-4 w-4 mr-2" />
                         Create Cohort
                     </Button>
@@ -107,7 +107,7 @@ export function CohortLibrary() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input 
                     placeholder="Search cohorts by name, description, or source..." 
-                    className="pl-11 h-12 bg-white/50 backdrop-blur-sm border-border/50 rounded-2xl focus-visible:ring-primary/20 shadow-inner"
+                    className="pl-11 h-12 bg-white/50 backdrop-blur-sm border-border/50 rounded-lg focus-visible:ring-primary/20 shadow-inner"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -138,7 +138,7 @@ function CohortCard({ cohort, onClick }: { cohort: Cohort, onClick: () => void }
     return (
         <div 
             onClick={onClick}
-            className="group relative bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer overflow-hidden shadow-sm"
+            className="group relative bg-card/60 backdrop-blur-sm border border-border/50 rounded-lg p-6 hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer overflow-hidden shadow-sm"
         >
             {/* Status Badge */}
             <div className="flex items-center justify-between mb-4">

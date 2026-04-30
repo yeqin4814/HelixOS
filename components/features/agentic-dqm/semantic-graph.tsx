@@ -149,7 +149,7 @@ export function SemanticGraph() {
 
     if (loading) {
         return (
-            <div className="w-full h-[700px] flex items-center justify-center bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-300 dark:border-slate-800">
+            <div className="w-full h-[700px] flex items-center justify-center bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-300 dark:border-slate-800">
                 <div className="flex flex-col items-center gap-4">
                     <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
                     <p className="text-slate-500 font-medium">Synchronizing Semantic Substrate...</p>
@@ -159,7 +159,7 @@ export function SemanticGraph() {
     }
 
     return (
-        <div ref={containerRef} className="relative w-full h-[700px] bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-300 dark:border-slate-800 overflow-hidden shadow-inner">
+        <div ref={containerRef} className="relative w-full h-[700px] bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-300 dark:border-slate-800 overflow-hidden shadow-inner">
             <div className="absolute top-4 left-4 z-10 bg-white/90 dark:bg-slate-900/90 p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
                 <h3 className="text-sm font-semibold mb-2">EASL Graph Legend</h3>
                 <div className="space-y-1 text-xs">
@@ -246,7 +246,7 @@ export function SemanticGraph() {
                 <motion.div
                     initial={{ x: 300, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    className="absolute top-4 right-4 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl rounded-xl p-4 z-20"
+                    className="absolute top-4 right-4 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl rounded-lg p-4 z-20"
                 >
                     <div className="flex justify-between items-start mb-2">
                         <div className={`text-xs font-bold px-2 py-0.5 rounded ${getNodeColor(selectedNode.type)}`}>

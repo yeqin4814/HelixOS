@@ -111,7 +111,7 @@ describe('AgentPanel', () => {
       expect(userMessage).toBeInTheDocument()
       expect(userMessage.closest('[data-testid^="message-"]')).toHaveClass('bg-primary')
       expect(userMessage.closest('[data-testid^="message-"]')).toHaveClass('text-primary-foreground')
-      expect(userMessage.closest('[data-testid^="message-"]')).toHaveClass('rounded-2xl')
+      expect(userMessage.closest('[data-testid^="message-"]')).toHaveClass('rounded-lg')
     })
 
     it('should render assistant message with correct styling', () => {

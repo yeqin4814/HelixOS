@@ -8,7 +8,7 @@ export function QualityDrill({ data }: { data?: any }) {
   return (
     <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-1">
+        <div className="p-4 rounded-lg bg-success/5 border border-success/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Trust Index</span>
           <span className="text-2xl font-black text-emerald-600">98.2%</span>
           <div className="flex items-center gap-1 text-[10px] text-success font-bold">
@@ -16,7 +16,7 @@ export function QualityDrill({ data }: { data?: any }) {
             +0.4% from yesterday
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-warning/5 border border-warning/10 flex flex-col gap-1">
+        <div className="p-4 rounded-lg bg-warning/5 border border-warning/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-600/60">Model Drift</span>
           <span className="text-2xl font-black text-amber-600">Low</span>
           <div className="flex items-center gap-1 text-[10px] text-warning font-bold">
@@ -24,7 +24,7 @@ export function QualityDrill({ data }: { data?: any }) {
             Stable via Watchman
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10 flex flex-col gap-1">
+        <div className="p-4 rounded-lg bg-blue-500/5 border border-blue-500/10 flex flex-col gap-1">
           <span className="text-[10px] font-black uppercase tracking-widest text-blue-600/60">Data Freshness</span>
           <span className="text-2xl font-black text-blue-600">4.2m</span>
           <div className="flex items-center gap-1 text-[10px] text-blue-500 font-bold">
@@ -34,7 +34,7 @@ export function QualityDrill({ data }: { data?: any }) {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
         <div className="px-5 py-3 bg-muted/30 border-b border-border flex items-center justify-between">
           <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Active Remediation Feed</span>
           <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
@@ -61,7 +61,7 @@ export function QualityDrill({ data }: { data?: any }) {
         </div>
       </div>
 
-      <button className="w-full py-3 rounded-xl bg-teal-500 text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-teal-500/30 hover:shadow-teal-500/50 transition-all active:scale-[0.98]">
+      <button className="w-full py-3 rounded-lg bg-teal-500 text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-teal-500/30 hover:shadow-teal-500/50 transition-all active:scale-[0.98]">
         Download Full Quality Audit
       </button>
     </div>

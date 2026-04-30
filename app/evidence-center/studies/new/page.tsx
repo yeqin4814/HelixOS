@@ -245,7 +245,7 @@ export default function NewStudyPage() {
                                 <div
                                     key={step.id}
                                     className={cn(
-                                        "relative flex items-start gap-4 p-4 rounded-xl transition-all mb-2",
+                                        "relative flex items-start gap-4 p-4 rounded-lg transition-all mb-2",
                                         isCurrent ? "bg-primary/10 ring-1 ring-primary/20" : "hover:bg-muted/50"
                                     )}
                                 >
@@ -272,7 +272,7 @@ export default function NewStudyPage() {
                         })}
                     </div>
 
-                    <div className="mt-12 p-4 rounded-xl bg-muted/50 border border-border">
+                    <div className="mt-12 p-4 rounded-lg bg-muted/50 border border-border">
                         <div className="flex items-center gap-2 mb-2">
                             <Lock className="h-4 w-4 text-muted-foreground" />
                             <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Protocol Status</h4>
@@ -298,7 +298,7 @@ export default function NewStudyPage() {
                                                 key={grade}
                                                 onClick={() => setStudyGrade(grade)}
                                                 className={cn(
-                                                    "p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col gap-3 group relative overflow-hidden",
+                                                    "p-6 rounded-lg border-2 transition-all cursor-pointer flex flex-col gap-3 group relative overflow-hidden",
                                                     studyGrade === grade 
                                                         ? "border-primary bg-primary/5 shadow-lg shadow-primary/10" 
                                                         : "border-border bg-card hover:border-primary/40"
@@ -408,7 +408,7 @@ export default function NewStudyPage() {
                         {currentStep === 5 && <ReportingLayerContent />}
                         {currentStep > 5 && (
                             <div className="flex flex-col items-center justify-center h-[50vh] text-center space-y-4">
-                                <div className="h-16 w-16 rounded-2xl bg-card border border-border flex items-center justify-center shadow-sm">
+                                <div className="h-16 w-16 rounded-lg bg-card border border-border flex items-center justify-center shadow-sm">
                                     <Sparkles className="h-8 w-8 text-muted-foreground/40" />
                                 </div>
                                 <div>

@@ -26,7 +26,7 @@ export function ExecutiveBriefing({ signal, onClose, onVerifyRigor }: ExecutiveB
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         data-testid="executive-briefing-modal"
-                        className="relative w-full max-w-5xl h-[85vh] bg-[#0f171c]/90 border border-white/10 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+                        className="relative w-full max-w-5xl h-[85vh] bg-[#0f171c]/90 border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col"
                     >
                         {/* Header: Signal Profile */}
                         <div className="p-8 border-b border-white/5 flex justify-between items-start bg-gradient-to-r from-blue-500/5 to-transparent">
@@ -66,7 +66,7 @@ export function ExecutiveBriefing({ signal, onClose, onVerifyRigor }: ExecutiveB
                                 <section className="space-y-6">
                                     <div className="grid grid-cols-2 gap-4">
                                         {signal.metrics.map((metric, i) => (
-                                            <div key={i} className="p-6 rounded-2xl bg-white/5 border border-white/5 space-y-2">
+                                            <div key={i} className="p-6 rounded-lg bg-white/5 border border-white/5 space-y-2">
                                                 <span className="text-xs text-slate-500 uppercase font-medium">{metric.label}</span>
                                                 <div className="flex items-end justify-between">
                                                     <span className="text-3xl font-mono text-white">{metric.value}</span>
@@ -84,7 +84,7 @@ export function ExecutiveBriefing({ signal, onClose, onVerifyRigor }: ExecutiveB
 
                                 {/* PICO Context */}
                                 {signal.pico && (
-                                    <section className="p-6 rounded-2xl bg-blue-500/5 border border-blue-500/10 space-y-4">
+                                    <section className="p-6 rounded-lg bg-blue-500/5 border border-blue-500/10 space-y-4">
                                         <div className="flex items-center gap-2 text-blue-400/70">
                                             <Activity className="w-4 h-4" />
                                             <h3 className="text-[10px] uppercase tracking-widest font-bold">PICO Boundary Context</h3>
@@ -103,7 +103,7 @@ export function ExecutiveBriefing({ signal, onClose, onVerifyRigor }: ExecutiveB
 
                             {/* Right: Confidence & Actions */}
                             <div className="space-y-8 h-fit lg:sticky lg:top-0">
-                                <div className="p-8 rounded-3xl bg-white/5 border border-white/10 space-y-6">
+                                <div className="p-8 rounded-lg bg-white/5 border border-white/10 space-y-6">
                                     <div className="space-y-4 text-center">
                                         <div className="inline-flex items-center justify-center p-4 rounded-full bg-blue-500/20 border border-blue-500/30">
                                             <div className="text-3xl font-black text-blue-400">
@@ -120,12 +120,12 @@ export function ExecutiveBriefing({ signal, onClose, onVerifyRigor }: ExecutiveB
                                         <button 
                                             onClick={() => onVerifyRigor(signal)}
                                             data-testid="verify-rigor-button"
-                                            className="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-500/20"
+                                            className="w-full py-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-500/20"
                                         >
                                             <ShieldCheck className="w-5 h-5" />
                                             Verify Rigor in Evidence Center
                                         </button>
-                                        <button className="w-full py-4 rounded-xl border border-white/10 hover:bg-white/5 text-slate-300 font-bold flex items-center justify-center gap-2 transition-all">
+                                        <button className="w-full py-4 rounded-lg border border-white/10 hover:bg-white/5 text-slate-300 font-bold flex items-center justify-center gap-2 transition-all">
                                             <Send className="w-4 h-4" />
                                             Export Briefing (PPTX)
                                         </button>

@@ -56,12 +56,12 @@ export function TrustedAIDashboard({ models }: TrustedAIDashboardProps) {
             <div className="space-y-6">
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                     {[...Array(4)].map((_, i) => (
-                        <Skeleton key={i} className="h-32 w-full rounded-xl" />
+                        <Skeleton key={i} className="h-32 w-full rounded-lg" />
                     ))}
                 </div>
                 <div className="grid gap-6 lg:grid-cols-3">
-                    <Skeleton className="lg:col-span-2 h-[400px] w-full rounded-xl" />
-                    <Skeleton className="h-[400px] w-full rounded-xl" />
+                    <Skeleton className="lg:col-span-2 h-[400px] w-full rounded-lg" />
+                    <Skeleton className="h-[400px] w-full rounded-lg" />
                 </div>
             </div>
         )

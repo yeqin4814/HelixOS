@@ -48,7 +48,7 @@ export function WikiSurface({
                       size="icon" 
                       onClick={() => onAgentAction(agent.id)}
                       disabled={isThinking}
-                      className={`h-9 w-9 rounded-xl hover:bg-muted/50 ${agent.color} transition-all active:scale-95`}
+                      className={`h-9 w-9 rounded-lg hover:bg-muted/50 ${agent.color} transition-all active:scale-95`}
                     >
                       <agent.icon className="w-4.5 h-4.5" />
                     </Button>
@@ -65,7 +65,7 @@ export function WikiSurface({
              <Button
                 onClick={onAddSection}
                 variant="outline"
-                className="h-10 px-6 rounded-xl border-primary/20 text-primary font-black uppercase tracking-widest text-[11px] hover:bg-primary/5 transition-all"
+                className="h-10 px-6 rounded-lg border-primary/20 text-primary font-black uppercase tracking-widest text-[11px] hover:bg-primary/5 transition-all"
               >
                 <Plus className="w-3.5 h-3.5 mr-2" />
                 New Section
@@ -97,7 +97,7 @@ export function WikiSurface({
             <div className="py-24 flex flex-col items-center justify-center text-center space-y-8">
               <div className="relative group">
                 <div className="absolute inset-0 bg-primary/20 blur-[60px] rounded-full animate-pulse group-hover:bg-primary/30 transition-all" />
-                <div className="relative w-24 h-24 bg-card border border-border/60 rounded-3xl flex items-center justify-center shadow-xl">
+                <div className="relative w-24 h-24 bg-card border border-border/60 rounded-lg flex items-center justify-center shadow-xl">
                   <BrainCircuit className="w-10 h-10 text-primary/40 group-hover:scale-110 transition-transform duration-500" />
                 </div>
               </div>
@@ -109,7 +109,7 @@ export function WikiSurface({
               </div>
               
               {isThinking && (
-                <div className="flex items-center gap-3 px-6 py-3 rounded-2xl bg-primary/5 border border-primary/10">
+                <div className="flex items-center gap-3 px-6 py-3 rounded-lg bg-primary/5 border border-primary/10">
                   <Loader2 className="w-4 h-4 text-primary animate-spin" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-primary font-fira">Agent Fleet Mobilizing...</span>
                 </div>

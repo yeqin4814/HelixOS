@@ -13,7 +13,7 @@ export function AccessDrill({ data }: { data?: any }) {
       
       {/* Access Health Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/10 flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-rose-500/5 border border-rose-500/10 flex flex-col gap-3">
             <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black uppercase tracking-widest text-rose-600/60">Privileged Entitlements</span>
                 <ShieldAlert className="h-4 w-4 text-rose-500" />
@@ -29,7 +29,7 @@ export function AccessDrill({ data }: { data?: any }) {
             </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-success/5 border border-success/10 flex flex-col gap-3">
             <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Auto-Provisioning</span>
                 <Fingerprint className="h-4 w-4 text-success" />
@@ -47,7 +47,7 @@ export function AccessDrill({ data }: { data?: any }) {
       </div>
 
       {/* Access Requests & Violations */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col">
+      <div className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
         <div className="px-5 py-3 bg-muted/30 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <Lock className="h-3.5 w-3.5 text-muted-foreground/60" />
@@ -87,11 +87,11 @@ export function AccessDrill({ data }: { data?: any }) {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-card border border-border text-[10px] font-black uppercase tracking-widest hover:bg-muted transition-all">
+        <button className="flex items-center justify-center gap-2 py-3 rounded-lg bg-card border border-border text-[10px] font-black uppercase tracking-widest hover:bg-muted transition-all">
           <FileText className="h-3.5 w-3.5" />
           Access Log
         </button>
-        <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-rose-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-rose-600/20 hover:shadow-rose-600/40 transition-all">
+        <button className="flex items-center justify-center gap-2 py-3 rounded-lg bg-rose-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-rose-600/20 hover:shadow-rose-600/40 transition-all">
           <UserMinus className="h-3.5 w-3.5" />
           Revoke All Stale
         </button>

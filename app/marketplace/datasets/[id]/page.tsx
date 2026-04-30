@@ -106,7 +106,7 @@ export default function DatasetDetailPage() {
             />
 
             {/* Title Block */}
-            <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+            <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
                 <div className="flex justify-between items-start">
                     <div className="flex gap-4">
                         <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
@@ -158,7 +158,7 @@ export default function DatasetDetailPage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                         {/* Col 1: General Info & Vendor Enrichment */}
-                        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                        <div className="bg-card border border-border rounded-lg p-6 shadow-sm space-y-4">
                             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                                 <FileText className="h-4 w-4" /> Data Profile
                             </h3>
@@ -217,7 +217,7 @@ export default function DatasetDetailPage() {
                         </div>
 
                         {/* Col 2: Schema / Technical Info */}
-                        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                        <div className="bg-card border border-border rounded-lg p-6 shadow-sm space-y-4">
                             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                                 <Database className="h-4 w-4" /> Schema Preview
                             </h3>
@@ -238,7 +238,7 @@ export default function DatasetDetailPage() {
                         </div>
 
                         {/* Col 3: Stakeholders */}
-                        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+                        <div className="bg-card border border-border rounded-lg p-6 shadow-sm space-y-4">
                             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                                 <Users className="h-4 w-4" /> Stakeholders
                             </h3>

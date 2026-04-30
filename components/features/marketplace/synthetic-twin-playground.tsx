@@ -57,7 +57,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
 
     if (isApproved) {
         return (
-            <div className="flex flex-col items-center justify-center p-12 text-center bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-200 dark:border-emerald-900 rounded-xl">
+            <div className="flex flex-col items-center justify-center p-12 text-center bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-200 dark:border-emerald-900 rounded-lg">
                 <CheckCircle2 className="h-12 w-12 text-success mb-4" />
                 <h3 className="text-xl font-bold text-foreground">Full Access Granted</h3>
                 <p className="text-muted-foreground mt-2 max-w-md">
@@ -70,7 +70,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
 
     if (status === "idle") {
         return (
-            <div className="flex flex-col items-center justify-center p-12 text-center bg-card border border-border rounded-xl shadow-sm">
+            <div className="flex flex-col items-center justify-center p-12 text-center bg-card border border-border rounded-lg shadow-sm">
                 <div className="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
                     <Sparkles className="h-8 w-8 text-primary" />
                 </div>
@@ -107,7 +107,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
 
     if (status === "generating") {
         return (
-            <div className="flex flex-col items-center justify-center p-20 text-center bg-card border border-border rounded-xl shadow-sm">
+            <div className="flex flex-col items-center justify-center p-20 text-center bg-card border border-border rounded-lg shadow-sm">
                 <Loader2 className="h-12 w-12 text-primary animate-spin mb-6" />
                 <h3 className="text-xl font-bold tracking-tight mb-2">Synthesizing Dataset…</h3>
                 <p className="text-sm text-muted-foreground max-w-sm mb-6 h-5 font-medium">{statusText}</p>
@@ -128,7 +128,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
         <div className="flex flex-col gap-6">
             {/* Header / Scores */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                <div className="bg-card border border-border rounded-lg p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Overall Fidelity</h4>
                         <div className="flex items-end gap-2">
@@ -139,7 +139,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                     <Progress value={MOCK_SYNTHETIC_DATA.fidelityScore} className="h-1.5 mt-4" />
                 </div>
 
-                <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                <div className="bg-card border border-border rounded-lg p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Privacy Safety</h4>
                         <div className="flex items-end gap-2">
@@ -150,7 +150,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                     <Progress value={MOCK_SYNTHETIC_DATA.privacyScore} className="h-1.5 mt-4" />
                 </div>
 
-                <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex flex-col justify-center items-center text-center gap-3">
+                <div className="bg-card border border-border rounded-lg p-6 shadow-sm flex flex-col justify-center items-center text-center gap-3">
                     <Badge variant="outline" className="border-blue-500/20 text-blue-600 bg-blue-50/50 gap-1 px-3 py-1 font-bold text-[10px] uppercase tracking-wider">
                         <Sparkles className="h-3 w-3" />
                         Safe Preview Active
@@ -169,7 +169,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                 </TabsList>
 
                 <TabsContent value="data">
-                    <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+                    <div className="rounded-lg border border-border bg-card shadow-sm overflow-hidden">
                         <Table>
                             <TableHeader>
                                 <TableRow>
@@ -202,7 +202,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                 <TabsContent value="fidelity">
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {MOCK_SYNTHETIC_DATA.metrics.map((metric) => (
-                            <div key={metric.column} className="bg-card border border-border rounded-xl p-6 shadow-sm">
+                            <div key={metric.column} className="bg-card border border-border rounded-lg p-6 shadow-sm">
                                 <h4 className="font-mono text-sm font-semibold mb-2">{metric.column}</h4>
                                 <div className="flex items-center justify-between mb-4">
                                     <span className="text-xs text-muted-foreground">Fidelity Score</span>
@@ -229,7 +229,7 @@ export function SyntheticTwinPlayground({ datasetId, isApproved }: { datasetId: 
                 </TabsContent>
 
                 <TabsContent value="scratchpad">
-                    <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col md:flex-row h-[400px]">
+                    <div className="rounded-lg border border-border bg-card shadow-sm overflow-hidden flex flex-col md:flex-row h-[400px]">
                         <div className="flex-1 bg-zinc-950 text-amber-400 font-mono text-sm p-4 relative overflow-auto">
                             <div className="absolute top-4 right-4 flex gap-2">
                                 <Button size="sm" className="h-7 text-xs bg-emerald-600 hover:bg-emerald-700 gap-1 text-white">

@@ -12,10 +12,10 @@ interface RegistryStatusProps {
 
 export function RegistryStatus({ isProtocolLocked, onLockProtocol }: RegistryStatusProps) {
     return (
-        <div className="rounded-[2.5rem] border border-border bg-card/40 backdrop-blur-md shadow-premium p-8 space-y-6 relative overflow-hidden flex-1">
+        <div className="rounded-lg border border-border bg-card/40 backdrop-blur-md shadow-premium p-8 space-y-6 relative overflow-hidden flex-1">
             <div className="absolute inset-x-0 bottom-0 h-1.5 bg-primary/20" />
             <div className="flex items-center gap-4">
-                <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
                     <ShieldCheck className="h-5 w-5 text-emerald-500" />
                 </div>
                 <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">Registry Status</h3>
@@ -23,7 +23,7 @@ export function RegistryStatus({ isProtocolLocked, onLockProtocol }: RegistrySta
             
             <div className="space-y-5">
                 <div className="flex items-center gap-4">
-                    <div className="h-8 w-8 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                    <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
                         <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                     </div>
                     <div>
@@ -32,7 +32,7 @@ export function RegistryStatus({ isProtocolLocked, onLockProtocol }: RegistrySta
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <div className="h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                         <RefreshCw className="h-4 w-4 text-primary animate-spin-slow" />
                     </div>
                     <div>
@@ -46,7 +46,7 @@ export function RegistryStatus({ isProtocolLocked, onLockProtocol }: RegistrySta
                 onClick={onLockProtocol}
                 disabled={isProtocolLocked}
                 className={cn(
-                    "w-full rounded-2xl py-6 h-auto text-[10px] font-black uppercase tracking-widest gap-3 mt-auto transition-all",
+                    "w-full rounded-lg py-6 h-auto text-[10px] font-black uppercase tracking-widest gap-3 mt-auto transition-all",
                     isProtocolLocked ? "bg-emerald-600 text-white" : "bg-primary text-white shadow-xl shadow-primary/20"
                 )}
             >

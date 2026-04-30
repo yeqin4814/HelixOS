@@ -7,7 +7,7 @@ export function KPIDrill({ data }: { data?: any }) {
   return (
     <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-5 rounded-2xl bg-card border border-border flex flex-col gap-4">
+        <div className="p-5 rounded-lg bg-card border border-border flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Processing Velocity</span>
             <div className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
@@ -28,7 +28,7 @@ export function KPIDrill({ data }: { data?: any }) {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-card border border-border flex flex-col gap-4">
+        <div className="p-5 rounded-lg bg-card border border-border flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Batch Success Rate</span>
             <div className="h-2 w-2 rounded-full bg-success" />
@@ -49,8 +49,8 @@ export function KPIDrill({ data }: { data?: any }) {
         </div>
       </div>
 
-      <div className="bg-teal-500/5 border border-teal-500/10 rounded-2xl p-5 flex items-center gap-4">
-        <div className="h-12 w-12 rounded-xl bg-teal-500 flex items-center justify-center shrink-0 shadow-lg shadow-teal-500/20">
+      <div className="bg-teal-500/5 border border-teal-500/10 rounded-lg p-5 flex items-center gap-4">
+        <div className="h-12 w-12 rounded-lg bg-teal-500 flex items-center justify-center shrink-0 shadow-lg shadow-teal-500/20">
           <Zap className="h-6 w-6 text-white" />
         </div>
         <div className="flex-1">
@@ -59,7 +59,7 @@ export function KPIDrill({ data }: { data?: any }) {
             The KPI agent has identified a 22ms latency reduction by re-routing the Heartbeat Aggregator through the local spillway.
           </p>
         </div>
-        <button className="px-4 py-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[10px] font-black uppercase tracking-widest text-teal-600 hover:bg-teal-500 hover:text-white transition-all">
+        <button className="px-4 py-2 rounded-lg bg-teal-500/10 border border-teal-500/20 text-[10px] font-black uppercase tracking-widest text-teal-600 hover:bg-teal-500 hover:text-white transition-all">
           Apply
         </button>
       </div>

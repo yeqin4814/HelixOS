@@ -62,7 +62,7 @@ export function LineageGrid() {
     )
 
     return (
-        <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden flex flex-col h-full">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden flex flex-col h-full">
             {/* Toolbar */}
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <div className="flex items-center gap-4">
@@ -73,12 +73,12 @@ export function LineageGrid() {
                             placeholder="Search lineage events…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-72 transition-all shadow-sm"
+                            className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-72 transition-all shadow-sm"
                         />
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <button className="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-2">
+                    <button className="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-2">
                         <Users className="h-4 w-4 text-warning" /> Pending Review
                     </button>
                 </div>
@@ -157,7 +157,7 @@ export function LineageGrid() {
                                             className="overflow-hidden bg-slate-50/50 border-t border-slate-100"
                                         >
                                             <div className="px-6 py-6 pl-[25%] pr-12">
-                                                <div className="p-5 bg-white border border-slate-200 rounded-xl shadow-sm relative overflow-hidden">
+                                                <div className="p-5 bg-white border border-slate-200 rounded-lg shadow-sm relative overflow-hidden">
                                                     <div className="absolute top-0 right-0 p-4 opacity-5">
                                                         <Network className="h-32 w-32" />
                                                     </div>
@@ -172,7 +172,7 @@ export function LineageGrid() {
                                                         </p>
 
                                                         {event.requiresHumanOverride && (
-                                                            <div className="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col gap-3">
+                                                            <div className="mt-4 p-4 rounded-lg bg-amber-50 border border-amber-200 flex flex-col gap-3">
                                                                 <div className="flex items-start gap-4">
                                                                     <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
                                                                     <div>

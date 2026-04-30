@@ -45,19 +45,19 @@ export function StructuralInput({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Enter SMILES (e.g., CC(=O)N...)"
-              className="bg-black border-zinc-800 text-zinc-300 font-mono text-xs focus-visible:ring-cyan-500 h-12 rounded-xl"
+              className="bg-black border-zinc-800 text-zinc-300 font-mono text-xs focus-visible:ring-cyan-500 h-12 rounded-lg"
             />
             <button 
               onClick={onAnalyze} 
               disabled={isAnalyzing}
-              className="bg-zinc-100 text-zinc-950 hover:bg-white px-4 rounded-xl transition-all disabled:opacity-50"
+              className="bg-zinc-100 text-zinc-950 hover:bg-white px-4 rounded-lg transition-all disabled:opacity-50"
             >
               <Search className={cn("w-4 h-4", isAnalyzing && "animate-spin")} />
             </button>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/50 flex flex-col items-center justify-center min-h-[220px] gap-4 shadow-inner">
+        <div className="p-4 rounded-lg border border-dashed border-zinc-800 bg-zinc-950/50 flex flex-col items-center justify-center min-h-[220px] gap-4 shadow-inner">
           {showResults ? (
             <div className="text-center space-y-4">
               <div className="w-32 h-32 bg-zinc-900 rounded-full flex items-center justify-center border border-zinc-800 shadow-xl overflow-hidden group">

@@ -78,7 +78,7 @@ export default function IssuesPage() {
                     </div>
                 </div>
 
-                <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
+                <div className="rounded-lg border border-border bg-card overflow-hidden shadow-sm">
                     <table className="w-full text-sm text-slate-300">
                         <thead className="bg-muted/50 border-b">
                             <tr>
@@ -128,7 +128,7 @@ export default function IssuesPage() {
                 </div>
 
                 {activeSev1 && (
-                    <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-6 shadow-lg shadow-destructive/5 animate-in fade-in slide-in-from-right-4 duration-700">
+                    <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-6 shadow-lg shadow-destructive/5 animate-in fade-in slide-in-from-right-4 duration-700">
                         <div className="flex items-start gap-4">
                             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg shadow-destructive/20 shrink-0">
                                 <AlertCircle className="h-6 w-6" />

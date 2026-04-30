@@ -43,7 +43,7 @@ export default function SignalWatchtowerPage() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-white/10 text-left">
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-rose-500/10 text-destructive shadow-sm">
+                        <div className="p-3 rounded-lg bg-rose-500/10 text-destructive shadow-sm">
                             <Activity className="w-8 h-8" />
                         </div>
                         <div className="space-y-1">
@@ -55,7 +55,7 @@ export default function SignalWatchtowerPage() {
                 <div className="flex items-center gap-3">
                     <button 
                         onClick={() => feedback.setLoading("Signal History: Fetching previous safety alerts...")}
-                        className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest transition-all hover:bg-slate-200 dark:hover:bg-white/10 text-slate-900 dark:text-white"
+                        className="flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest transition-all hover:bg-slate-200 dark:hover:bg-white/10 text-slate-900 dark:text-white"
                     >
                         <History className="w-4 h-4" />
                         History
@@ -64,7 +64,7 @@ export default function SignalWatchtowerPage() {
                         onClick={handleExecuteSweep}
                         disabled={isSweeping}
                         className={cn(
-                            "flex items-center gap-3 px-8 py-3 rounded-3xl font-black text-xs uppercase tracking-widest shadow-xl transition-all ring-4 ring-rose-500/10 active:scale-95",
+                            "flex items-center gap-3 px-8 py-3 rounded-lg font-black text-xs uppercase tracking-widest shadow-xl transition-all ring-4 ring-rose-500/10 active:scale-95",
                             isSweeping ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-rose-500 text-white shadow-rose-500/20 hover:scale-[1.03] hover:bg-rose-600"
                         )}
                     >
@@ -98,11 +98,11 @@ export default function SignalWatchtowerPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="group p-6 rounded-[32px] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 transition-all hover:border-rose-500/30 hover:shadow-2xl hover:shadow-rose-500/5 cursor-pointer text-left"
+                                className="group p-6 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 transition-all hover:border-rose-500/30 hover:shadow-2xl hover:shadow-rose-500/5 cursor-pointer text-left"
                             >
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                                     <div className="flex items-center gap-6">
-                                        <div className={`p-4 rounded-2xl ${signal.status === "Medium" ? "bg-orange-500/10 text-orange-500" : "bg-slate-100 dark:bg-white/5 text-slate-400"}`}>
+                                        <div className={`p-4 rounded-lg ${signal.status === "Medium" ? "bg-orange-500/10 text-orange-500" : "bg-slate-100 dark:bg-white/5 text-slate-400"}`}>
                                             <AlertCircle className="w-6 h-6" />
                                         </div>
                                         <div className="space-y-1">
@@ -115,7 +115,7 @@ export default function SignalWatchtowerPage() {
                                     </div>
                                     <div className="flex items-center gap-6 self-end md:self-center">
                                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">{signal.time}</span>
-                                        <button className="p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 group-hover:text-destructive group-hover:border-rose-500/30 transition-all">
+                                        <button className="p-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-400 group-hover:text-destructive group-hover:border-rose-500/30 transition-all">
                                             <ArrowUpRight className="w-5 h-5" />
                                         </button>
                                     </div>
@@ -164,7 +164,7 @@ export default function SignalWatchtowerPage() {
                         <div className="relative z-10 space-y-4">
                             <h3 className="text-xl font-black uppercase tracking-tighter leading-none italic">Need Expert <span className="text-white/40 not-italic font-medium">Review?</span></h3>
                             <p className="text-xs text-white/80 font-medium italic leading-relaxed">Escalate suspicious clusters to the Chief Medical Office with one click.</p>
-                            <button className="w-full py-4 rounded-[32px] bg-white text-destructive font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] active:scale-95 transition-all shadow-xl shadow-rose-900/20">
+                            <button className="w-full py-4 rounded-lg bg-white text-destructive font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] active:scale-95 transition-all shadow-xl shadow-rose-900/20">
                                 ESCALATE SIGNAL
                             </button>
                         </div>
@@ -177,7 +177,7 @@ export default function SignalWatchtowerPage() {
                             <p className="text-[10px] text-white/60 font-medium leading-relaxed italic uppercase tracking-widest">Cross-referencing global telemetry with active program objectives.</p>
                             
                             <div className="pt-4 space-y-6">
-                               <div className="p-4 rounded-3xl bg-white/5 border border-white/10 space-y-3">
+                               <div className="p-4 rounded-lg bg-white/5 border border-white/10 space-y-3">
                                   <div className="flex items-center justify-between">
                                      <span className="text-[9px] font-black text-white uppercase tracking-widest leading-none">Program Context</span>
                                      <Badge variant="outline" className="bg-emerald-500/10 text-success border-emerald-500/50 text-[8px] px-1.5 h-4">IN SYNC</Badge>
@@ -192,7 +192,7 @@ export default function SignalWatchtowerPage() {
 
                                <div className="space-y-3">
                                   <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-white/40">Agent Recommendation</h4>
-                                  <div className="flex gap-4 p-4 rounded-3xl bg-rose-500/10 border border-rose-500/20">
+                                  <div className="flex gap-4 p-4 rounded-lg bg-rose-500/10 border border-rose-500/20">
                                      <Sparkles className="w-5 h-5 text-destructive shrink-0" />
                                      <div className="space-y-1">
                                         <p className="text-[11px] font-black text-white italic uppercase tracking-tighter">Proactive Mitigation</p>
@@ -205,7 +205,7 @@ export default function SignalWatchtowerPage() {
 
                                <button 
                                   onClick={() => feedback.setLoading("Intelligence Deep-Dive: Generating cross-indication toxicity correlation report...")}
-                                  className="w-full py-4 rounded-[32px] bg-white text-slate-900 font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] active:scale-95 transition-all"
+                                  className="w-full py-4 rounded-lg bg-white text-slate-900 font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] active:scale-95 transition-all"
                                >
                                   CORRELATE MOA DRIFT
                                </button>

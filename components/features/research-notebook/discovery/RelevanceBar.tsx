@@ -39,7 +39,7 @@ export function RelevanceBar({ finding }: RelevanceBarProps) {
                   {Math.round(finding.relevance * 100)}% Helix REL
                 </span>
               </TooltipTrigger>
-              <TooltipContent className="p-3 bg-card border-border shadow-premium rounded-xl w-60">
+              <TooltipContent className="p-3 bg-card border-border shadow-premium rounded-lg w-60">
                 <div className="space-y-2">
                   <p className="text-[10px] font-black uppercase text-primary mb-1">Scout Weighting Engine</p>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2">

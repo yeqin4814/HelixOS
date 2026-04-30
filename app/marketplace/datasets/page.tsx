@@ -110,7 +110,7 @@ export default function DatasetsPage() {
             >
                 <div className="flex items-center gap-4">
                     {!(isAdmin || isCDO) && (
-                        <div className="flex items-center gap-2 bg-muted/30 p-1.5 rounded-xl border border-border glass-premium">
+                        <div className="flex items-center gap-2 bg-muted/30 p-1.5 rounded-lg border border-border glass-premium">
                             <Button
                                 variant={!showMyAccessOnly ? "secondary" : "ghost"}
                                 size="sm"
@@ -175,7 +175,7 @@ export default function DatasetsPage() {
                         <Search className="absolute left-4 top-3.5 h-4 w-4 text-muted-foreground group-focus-within:text-discovery transition-colors duration-300" />
                         <Input
                             placeholder="Search within datasets (e.g. CDISC, OMOP)…"
-                            className="pl-12 h-11 bg-muted/20 border-border/50 rounded-xl focus:ring-discovery/20 focus:border-discovery transition-all duration-300 glass"
+                            className="pl-12 h-11 bg-muted/20 border-border/50 rounded-lg focus:ring-discovery/20 focus:border-discovery transition-all duration-300 glass"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
@@ -187,7 +187,7 @@ export default function DatasetsPage() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="col-span-full flex flex-col items-center justify-center p-20 text-muted-foreground bg-muted/5 rounded-[2rem] border border-dashed border-border/50 glass-premium"
+                                className="col-span-full flex flex-col items-center justify-center p-20 text-muted-foreground bg-muted/5 rounded-lg border border-dashed border-border/50 glass-premium"
                             >
                                 <Loader2 className="h-10 w-10 animate-spin text-discovery mb-4 opacity-50" />
                                 <p className="text-sm font-medium tracking-tight">Syncing with OpenMetadata Catalog...</p>
@@ -221,7 +221,7 @@ export default function DatasetsPage() {
                         <motion.div 
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="flex flex-col items-center justify-center p-24 text-muted-foreground bg-muted/5 rounded-[2rem] border border-dashed border-border/50"
+                            className="flex flex-col items-center justify-center p-24 text-muted-foreground bg-muted/5 rounded-lg border border-dashed border-border/50"
                         >
                             <Lock className="h-12 w-12 mb-4 opacity-10" />
                             <p className="text-sm font-medium text-muted-foreground/60">No datasets found matching your filters.</p>

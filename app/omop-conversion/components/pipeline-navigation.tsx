@@ -38,7 +38,7 @@ export function PipelineNavigation({ activeTab, setActiveTab }: PipelineNavigati
                             transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
                         />
                     )}
-                    <div className={`h-11 w-11 rounded-xl flex items-center justify-center transition-all duration-300 relative ${
+                    <div className={`h-11 w-11 rounded-lg flex items-center justify-center transition-all duration-300 relative ${
                         activeTab === id 
                             ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40' 
                             : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 shadow-sm'

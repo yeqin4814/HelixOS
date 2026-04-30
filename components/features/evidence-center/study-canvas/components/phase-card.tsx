@@ -24,7 +24,7 @@ export function PhaseCard({
             title={lockedReason}
             className={cn(
                 "flex-1 min-w-[160px] relative group overflow-hidden transition-all duration-500",
-                "rounded-[2rem] p-6 border-b-4", 
+                "rounded-lg p-6 border-b-4", 
                 active 
                     ? "bg-[#00F2FF]/10 border-[#00F2FF]/60 text-white shadow-[0_0_30px_rgba(0,242,255,0.1)] scale-[1.02] -translate-y-1" 
                     : locked 
@@ -38,7 +38,7 @@ export function PhaseCard({
             {/* Phase Selection Indicators */}
             <div className="flex flex-col items-center gap-3">
                 <div className={cn(
-                    "h-10 w-10 rounded-2xl flex items-center justify-center transition-all duration-700",
+                    "h-10 w-10 rounded-lg flex items-center justify-center transition-all duration-700",
                     active ? "bg-[#00F2FF] text-[#0A0B10] shadow-[0_0_20px_rgba(0,242,255,0.6)]" : "bg-white/5"
                 )}>
                    {active ? <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }}><Check className="h-5 w-5 stroke-[3]" /></motion.div> : locked ? <Lock className="h-4 w-4" /> : <div className="h-1 w-4 bg-white/20 rounded-full" />}

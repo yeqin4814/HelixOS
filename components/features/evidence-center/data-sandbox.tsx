@@ -82,7 +82,7 @@ export function DataSandbox({
             {/* 1. Header Suite - Standardized */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
                         <Database className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -94,7 +94,7 @@ export function DataSandbox({
                 <div className="flex gap-3">
                     <Button
                         size="sm"
-                        className="h-10 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl shadow-md font-bold px-6 text-[10px] uppercase tracking-widest"
+                        className="h-10 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg shadow-md font-bold px-6 text-[10px] uppercase tracking-widest"
                         onClick={handleDesignEmulation}
                         disabled={isExecuting}
                     >
@@ -104,18 +104,18 @@ export function DataSandbox({
                     <Button
                         size="sm"
                         variant="outline"
-                        className="h-10 border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 rounded-xl shadow-sm font-bold px-6 text-[10px] uppercase tracking-widest"
+                        className="h-10 border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 rounded-lg shadow-sm font-bold px-6 text-[10px] uppercase tracking-widest"
                         onClick={handleExecute}
                         disabled={isExecuting}
                     >
                         {isExecuting ? <RefreshCw className="h-3.5 w-3.5 mr-2 animate-spin" /> : <Play className="h-3.5 w-3.5 mr-2" />}
                         Execute Workspace
                     </Button>
-                    <Button variant="outline" size="sm" onClick={onReconcile} className="h-10 border-border rounded-xl shadow-sm hover:bg-muted font-bold px-5 text-[10px] uppercase tracking-widest">
+                    <Button variant="outline" size="sm" onClick={onReconcile} className="h-10 border-border rounded-lg shadow-sm hover:bg-muted font-bold px-5 text-[10px] uppercase tracking-widest">
                         <RefreshCw className="h-3.5 w-3.5 mr-2" />
                         Sync
                     </Button>
-                    <Button variant="outline" size="sm" className="h-10 shadow-sm border-border hover:bg-muted rounded-xl px-5 text-[10px] uppercase tracking-widest">
+                    <Button variant="outline" size="sm" className="h-10 shadow-sm border-border hover:bg-muted rounded-lg px-5 text-[10px] uppercase tracking-widest">
                         <Download className="h-3.5 w-3.5 mr-2 opacity-60" />
                         Export
                     </Button>
@@ -131,9 +131,9 @@ export function DataSandbox({
                             <motion.div 
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="w-full h-full bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center p-12 text-center pointer-events-auto rounded-[2.5rem]"
+                                className="w-full h-full bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center p-12 text-center pointer-events-auto rounded-lg"
                             >
-                                <div className="w-20 h-20 rounded-[2rem] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 mb-8">
+                                <div className="w-20 h-20 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 mb-8">
                                     <Activity className="w-10 h-10 animate-pulse" />
                                 </div>
                                 <h3 className="text-2xl font-black text-foreground mb-3 uppercase tracking-tighter">Promotion Required</h3>
@@ -143,7 +143,7 @@ export function DataSandbox({
                                 <Button 
                                     onClick={onRunFeasibility}
                                     disabled={feasibilityStatus === 'pending'}
-                                    className="h-14 px-10 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-black uppercase tracking-widest gap-3 shadow-xl shadow-amber-500/20"
+                                    className="h-14 px-10 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-black uppercase tracking-widest gap-3 shadow-xl shadow-amber-500/20"
                                 >
                                     {feasibilityStatus === 'pending' ? <RefreshCw className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
                                     {feasibilityStatus === 'pending' ? 'Verifying Feasibility...' : 'Execute Feasibility Gate'}
@@ -153,9 +153,9 @@ export function DataSandbox({
                             <motion.div 
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="w-full h-full bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center p-12 text-center pointer-events-auto rounded-[2.5rem]"
+                                className="w-full h-full bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center p-12 text-center pointer-events-auto rounded-lg"
                             >
-                                <div className="w-20 h-20 rounded-[2rem] bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-8">
+                                <div className="w-20 h-20 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-8">
                                     <Lock className="w-10 h-10" />
                                 </div>
                                 <h3 className="text-2xl font-black text-foreground mb-3 uppercase tracking-tighter">Protocol Lock Required</h3>
@@ -164,7 +164,7 @@ export function DataSandbox({
                                 </p>
                                 <Button 
                                     onClick={onLockProtocol}
-                                    className="h-14 px-12 rounded-2xl bg-primary text-white text-[11px] font-black uppercase tracking-widest gap-3 shadow-xl shadow-primary/30"
+                                    className="h-14 px-12 rounded-lg bg-primary text-white text-[11px] font-black uppercase tracking-widest gap-3 shadow-xl shadow-primary/30"
                                 >
                                     <Lock className="h-4 w-4" />
                                     Lock Protocol & Unblind Data

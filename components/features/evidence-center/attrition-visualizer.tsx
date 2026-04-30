@@ -75,11 +75,11 @@ export const AttritionVisualizer = memo(function AttritionVisualizer({
                  </div>
 
                  {/* 4. Final Output */}
-                 <div className="rounded-3xl border border-success/30 bg-success/5 p-6 shadow-premium relative overflow-hidden group">
+                 <div className="rounded-lg border border-success/30 bg-success/5 p-6 shadow-premium relative overflow-hidden group">
                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex items-center justify-between relative z-10">
                         <div className="flex items-center gap-4">
-                             <div className="h-12 w-12 rounded-2xl bg-success text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                             <div className="h-12 w-12 rounded-lg bg-success text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
                                 <Users className="h-6 w-6" />
                              </div>
                              <div>
@@ -122,7 +122,7 @@ function StepItem({
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             className={cn(
-                "rounded-2xl border p-4 transition-all relative z-10",
+                "rounded-lg border p-4 transition-all relative z-10",
                 isFirst ? "bg-muted/40 border-border/50" : 
                 isExclusion ? "bg-orange-500/[0.02] border-orange-500/10" : "bg-success/[0.02] border-success/10"
             )}

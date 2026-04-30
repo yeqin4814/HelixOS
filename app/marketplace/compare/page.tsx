@@ -50,7 +50,7 @@ export default function DataComparisonPage() {
     if (!isDataValid) {
         return (
             <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-8">
-                <div className="max-w-md w-full p-8 bg-background border border-destructive/20 rounded-xl shadow-2xl text-center space-y-4">
+                <div className="max-w-md w-full p-8 bg-background border border-destructive/20 rounded-lg shadow-2xl text-center space-y-4">
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-destructive/10 text-destructive mb-2">
                         <Sparkles className="h-6 w-6" />
                     </div>

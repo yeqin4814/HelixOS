@@ -18,7 +18,7 @@ export function TrustIndexHeatmap() {
     }
 
     return (
-        <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl p-6 shadow-sm h-full flex flex-col">
+        <div className="rounded-lg border border-border bg-card/70 backdrop-blur-xl p-6 shadow-sm h-full flex flex-col">
             <div className="mb-6 flex items-center justify-between">
                 <div>
                     <h3 className="font-heading font-bold text-foreground">Trust Index Heatmap</h3>
@@ -52,7 +52,7 @@ export function TrustIndexHeatmap() {
                                     animate={{ scale: 1, opacity: 1 }}
                                     whileHover={{ scale: 1.05, translateY: -2 }}
                                     className={cn(
-                                        "flex flex-col items-center justify-center p-3 rounded-xl border transition-all cursor-pointer shadow-sm",
+                                        "flex flex-col items-center justify-center p-3 rounded-lg border transition-all cursor-pointer shadow-sm",
                                         getScoreColor(data?.score || 0)
                                     )}
                                 >

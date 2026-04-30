@@ -65,7 +65,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                     <div className="px-6 w-full relative z-20">
                         <div className="flex items-center justify-between py-3">
                             <div className="flex items-center gap-6">
-                                <nav className="flex items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 backdrop-blur-sm">
+                                <nav className="flex items-center gap-1 bg-muted/30 p-1 rounded-lg border border-border/40 backdrop-blur-sm">
                                     {navItems.map((item) => {
                                         // "Portfolio" is active when on the landing page (no ?launch)
                                         const isPortfolio = item.href === "/evidence-center"
@@ -78,7 +78,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                                                 key={item.href}
                                                 href={item.href}
                                                 className={cn(
-                                                    "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm transition-all text-[10px] uppercase tracking-[0.15em]",
+                                                    "flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm transition-all text-[10px] uppercase tracking-[0.15em]",
                                                     isActive
                                                         ? "bg-white dark:bg-slate-900 text-foreground shadow-sm font-black border border-border/50"
                                                         : "text-muted-foreground hover:text-foreground hover:bg-white/50 font-bold"
@@ -118,7 +118,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                                         onClick={() => handleToolkitOpen("activity")}
                                         variant="ghost"
                                         className={cn(
-                                            "h-10 w-10 rounded-2xl border border-border p-0 transition-all flex items-center justify-center group relative",
+                                            "h-10 w-10 rounded-lg border border-border p-0 transition-all flex items-center justify-center group relative",
                                             activities.length > 0 ? "bg-indigo-500/10 text-indigo-600 border-indigo-200" : "bg-muted/50 text-muted-foreground"
                                         )}
                                     >
@@ -134,7 +134,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                                         onClick={() => handleToolkitOpen("templates")}
                                         variant="ghost"
                                         className={cn(
-                                            "h-10 rounded-2xl border border-border px-6 transition-all flex items-center gap-2 group",
+                                            "h-10 rounded-lg border border-border px-6 transition-all flex items-center gap-2 group",
                                             isToolkitOpen && toolkitDefaultTab !== "activity"
                                                 ? "bg-primary text-primary-foreground shadow-premium border-primary" 
                                                 : "bg-muted/50 hover:bg-white text-muted-foreground hover:text-foreground hover:shadow-premium"

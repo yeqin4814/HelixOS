@@ -7,10 +7,10 @@ import { type MetricEvent, METRIC_EVENTS } from "@/lib/data/observability-data"
 
 export function MetricStream() {
     return (
-        <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
+        <div className="rounded-lg border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
             <div className="flex items-center justify-between p-6 border-b border-border/40 bg-muted/20">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                         <ActivitySquare className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -42,7 +42,7 @@ function MetricCard({ event }: { event: MetricEvent }) {
 
     return (
         <div className={cn(
-            "group flex flex-col p-5 rounded-2xl border transition-all duration-300 hover:scale-[1.01] cursor-pointer",
+            "group flex flex-col p-5 rounded-lg border transition-all duration-300 hover:scale-[1.01] cursor-pointer",
             isCritical ? "border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10 shadow-[0_0_20px_rgba(244,63,94,0.05)]" :
                 isWarning ? "border-warning/30 bg-warning/5 hover:bg-warning/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]" :
                     "border-border/40 bg-card hover:bg-muted/30 shadow-sm"
@@ -67,19 +67,19 @@ function MetricCard({ event }: { event: MetricEvent }) {
             </div>
 
             <div className="grid grid-cols-3 gap-3 mb-5">
-                <div className="bg-muted/30 rounded-xl p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm">
+                <div className="bg-muted/30 rounded-lg p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm">
                     <p className="text-[9px] text-muted-foreground uppercase tracking-widest font-black mb-1.5 opacity-60">Metric</p>
                     <p className={cn("text-xl font-black font-mono tracking-tighter", isCritical ? "text-rose-500" : isWarning ? "text-warning" : "text-foreground")}>
                         {event.actualValue}
                     </p>
                 </div>
-                <div className="bg-muted/30 rounded-xl p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm">
+                <div className="bg-muted/30 rounded-lg p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm">
                     <p className="text-[9px] text-muted-foreground uppercase tracking-widest font-black mb-1.5 opacity-60">Limit</p>
                     <p className="text-sm font-black font-mono text-muted-foreground/80">
                         {event.thresholdValue}
                     </p>
                 </div>
-                <div className="bg-muted/30 rounded-xl p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm overflow-hidden">
+                <div className="bg-muted/30 rounded-lg p-3 border border-border/30 flex flex-col justify-center items-center backdrop-blur-sm overflow-hidden">
                     <p className="text-[9px] text-muted-foreground uppercase tracking-widest font-black mb-1.5 opacity-60">Origin</p>
                     <p className="text-[10px] font-black text-foreground truncate w-full px-1 text-center uppercase tracking-wider">
                         {event.pipeline}

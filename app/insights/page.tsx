@@ -121,15 +121,15 @@ export default function InsightsPage() {
     if (validationError) {
         return (
             <div className="flex items-center justify-center h-full bg-background/50 backdrop-blur-md">
-                <div className="p-10 bg-card border border-destructive/30 rounded-3xl shadow-2xl text-center max-w-sm">
-                    <div className="h-16 w-16 bg-destructive/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <div className="p-10 bg-card border border-destructive/30 rounded-lg shadow-2xl text-center max-w-sm">
+                    <div className="h-16 w-16 bg-destructive/10 rounded-lg flex items-center justify-center mx-auto mb-6">
                         <Scale className="h-8 w-8 text-destructive" />
                     </div>
                     <h2 className="text-xl font-black text-foreground mb-3 uppercase tracking-tight">System Integrity Fault</h2>
                     <p className="text-muted-foreground text-sm mb-8 leading-relaxed">{validationError}</p>
                     <Button
                         onClick={() => window.location.reload()}
-                        className="w-full h-12 rounded-xl font-black uppercase tracking-widest transition-all"
+                        className="w-full h-12 rounded-lg font-black uppercase tracking-widest transition-all"
                     >
                         Re-validate Metadata
                     </Button>

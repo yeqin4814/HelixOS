@@ -95,7 +95,7 @@ export default function ProfilingReportPage() {
                         <Database className="h-5 w-5 text-indigo-500" />
                         Column Analysis
                     </h3>
-                    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 dark:border-slate-800 shadow-sm overflow-hidden">
                         <table className="w-full text-sm text-left">
                             <thead className="bg-slate-50 dark:bg-slate-800/50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-700 dark:border-slate-800 text-slate-500 dark:text-slate-400 dark:text-slate-500 uppercase text-xs font-semibold">
                                 <tr>
@@ -146,7 +146,7 @@ export default function ProfilingReportPage() {
                         <Search className="h-5 w-5 text-indigo-500" />
                         Sample Data (First 5 Rows)
                     </h3>
-                    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 dark:border-slate-800 shadow-sm overflow-hidden">
                         <ScrollArea className="w-full whitespace-nowrap">
                             <table className="w-full text-sm text-left">
                                 <thead className="bg-slate-50 dark:bg-slate-800/50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-700 dark:border-slate-800 text-slate-500 dark:text-slate-400 dark:text-slate-500 uppercase text-xs font-semibold">

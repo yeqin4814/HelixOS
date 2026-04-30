@@ -108,7 +108,7 @@ export function TriageGrid({ onSelectIncident, selectedId }: TriageGridProps) {
                             animate={{ opacity: 1, y: 0 }}
                             onClick={() => onSelectIncident(incident)}
                             className={cn(
-                                "grid grid-cols-12 gap-4 px-4 py-3 items-center rounded-xl cursor-pointer transition-all duration-200 border border-transparent",
+                                "grid grid-cols-12 gap-4 px-4 py-3 items-center rounded-lg cursor-pointer transition-all duration-200 border border-transparent",
                                 isSelected
                                     ? "bg-primary/5 border-primary/20 shadow-sm"
                                     : "hover:bg-slate-50 hover:border-slate-200"

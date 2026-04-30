@@ -38,7 +38,7 @@ export function StencilCard({ stencil, onClick, isSelected }: StencilCardProps) 
     return (
         <Card
             className={cn(
-                "group relative overflow-hidden transition-all duration-300 hover:shadow-sm cursor-pointer border-border bg-card rounded-xl",
+                "group relative overflow-hidden transition-all duration-300 hover:shadow-sm cursor-pointer border-border bg-card rounded-lg",
                 isSelected && "border-primary ring-1 ring-primary/20 bg-primary/5 shadow-md scale-[1.01]"
             )}
             onClick={onClick}

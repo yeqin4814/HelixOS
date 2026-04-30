@@ -15,7 +15,7 @@ export function ThemeToggle() {
     return (
         <button
             onClick={toggleTheme}
-            className="group relative flex h-9 w-9 items-center justify-center rounded-xl bg-card border border-border shadow-sm transition-all hover:border-primary/50 hover:bg-muted/50 focus-ring overflow-hidden"
+            className="group relative flex h-9 w-9 items-center justify-center rounded-lg bg-card border border-border shadow-sm transition-all hover:border-primary/50 hover:bg-muted/50 focus-ring overflow-hidden"
             aria-label="Toggle Theme"
         >
             <AnimatePresence mode="wait" initial={false}>

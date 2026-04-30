@@ -86,7 +86,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
                       name="mission-brief"
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
-                      className="w-full h-48 bg-muted/30 border-2 border-border/40 rounded-[2rem] p-6 text-sm focus:ring-2 ring-primary/20 outline-none resize-none transition-all duration-300 group-hover:border-primary/20"
+                      className="w-full h-48 bg-muted/30 border-2 border-border/40 rounded-lg p-6 text-sm focus:ring-2 ring-primary/20 outline-none resize-none transition-all duration-300 group-hover:border-primary/20"
                       placeholder="Describe your research goal (e.g. Find latest clinical evidence for GLP-1 impact on CKD patients with heart failure)…"
                       spellCheck={true}
                       autoComplete="off"
@@ -102,10 +102,10 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
                 <div 
                   role="button"
                   tabIndex={0}
-                  className="p-8 border-2 border-dashed border-border/40 rounded-[2.5rem] bg-muted/5 flex flex-col items-center justify-center gap-4 group hover:bg-muted/10 hover:border-primary/30 transition-all cursor-pointer focus-visible:ring-2 ring-primary/20 outline-none"
+                  className="p-8 border-2 border-dashed border-border/40 rounded-lg bg-muted/5 flex flex-col items-center justify-center gap-4 group hover:bg-muted/10 hover:border-primary/30 transition-all cursor-pointer focus-visible:ring-2 ring-primary/20 outline-none"
                   aria-label="Upload training data CSV or JSON"
                 >
-                   <div className="p-4 rounded-2xl bg-background border border-border group-hover:scale-110 transition-transform">
+                   <div className="p-4 rounded-lg bg-background border border-border group-hover:scale-110 transition-transform">
                      <Upload className="w-6 h-6 text-primary" aria-hidden="true" />
                    </div>
                    <div className="text-center">
@@ -119,7 +119,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
             <Button 
                 onClick={handleLaunch}
                 disabled={isLaunching}
-                className="group w-full h-16 rounded-[2rem] bg-primary text-white font-black uppercase tracking-[0.3em] text-[11px] shadow-2xl shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all overflow-hidden relative"
+                className="group w-full h-16 rounded-lg bg-primary text-white font-black uppercase tracking-[0.3em] text-[11px] shadow-2xl shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all overflow-hidden relative"
                 aria-live="polite"
             >
               <div className="flex items-center justify-center gap-3 relative z-10">

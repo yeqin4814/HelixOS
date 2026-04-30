@@ -42,7 +42,7 @@ export function WorkbenchHeader({
             <div className="flex items-center gap-8">
                 <button 
                     onClick={onBack}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted/40 hover:bg-muted/60 text-muted-foreground hover:text-foreground transition-all group border border-border/30 shadow-sm active:scale-95"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted/40 hover:bg-muted/60 text-muted-foreground hover:text-foreground transition-all group border border-border/30 shadow-sm active:scale-95"
                 >
                     <ChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                     <span className="text-[10px] font-black uppercase tracking-[0.2em]">Exit Workbench</span>
@@ -50,7 +50,7 @@ export function WorkbenchHeader({
 
                 <div className="h-6 w-px bg-border" />
 
-                <nav className="flex items-center gap-2 p-1.5 bg-muted/30 rounded-2xl border border-border/50">
+                <nav className="flex items-center gap-2 p-1.5 bg-muted/30 rounded-lg border border-border/50">
                     {tabs.map((tab) => {
                         const Icon = tab.icon as any;
                         const isActive = activeTab === tab.id;
@@ -60,7 +60,7 @@ export function WorkbenchHeader({
                                 key={tab.id}
                                 onClick={() => onTabChange(tab.id)}
                                 className={cn(
-                                    "relative px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2.5",
+                                    "relative px-5 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2.5",
                                     isActive 
                                         ? "text-primary bg-background shadow-sm border border-primary/10" 
                                         : "text-muted-foreground hover:text-foreground hover:bg-background/20"
@@ -82,7 +82,7 @@ export function WorkbenchHeader({
             </div>
 
             <div className="flex items-center gap-6">
-                <div className="flex items-center gap-3 px-5 py-2 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 shadow-inner group">
+                <div className="flex items-center gap-3 px-5 py-2 rounded-lg bg-emerald-500/5 border border-emerald-500/10 shadow-inner group">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <div className="flex flex-col">
                         <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest leading-none">
@@ -94,7 +94,7 @@ export function WorkbenchHeader({
                 
                 <div className="h-6 w-px bg-border" />
                 
-                <button className="h-10 w-10 rounded-xl bg-primary shadow-lg shadow-primary/20 flex items-center justify-center border border-white/20 hover:scale-105 active:scale-95 transition-all group">
+                <button className="h-10 w-10 rounded-lg bg-primary shadow-lg shadow-primary/20 flex items-center justify-center border border-white/20 hover:scale-105 active:scale-95 transition-all group">
                     <Zap className="w-4 h-4 text-white fill-white transition-transform group-hover:rotate-12" />
                 </button>
             </div>

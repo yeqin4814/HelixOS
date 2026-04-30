@@ -235,7 +235,7 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
         return (
             <div className="flex flex-col items-center justify-center py-12 gap-8 text-center pointer-events-auto w-full">
                 <div className="flex flex-col items-center gap-4">
-                    <div className="h-16 w-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
+                    <div className="h-16 w-16 rounded-lg bg-destructive/10 flex items-center justify-center">
                         <MicOff className="h-8 w-8 text-destructive" />
                     </div>
                     <div>
@@ -297,7 +297,7 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                 <motion.div
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="px-4 py-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-xs font-bold text-teal-600 dark:text-teal-400 text-center"
+                    className="px-4 py-2 rounded-lg bg-teal-500/10 border border-teal-500/20 text-xs font-bold text-teal-600 dark:text-teal-400 text-center"
                 >
                     {isSpeaking ? "🔊 JARVIS is speaking..." : statusMessage}
                 </motion.div>
@@ -339,7 +339,7 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                         <motion.div
                             initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="p-4 rounded-2xl bg-card border border-border shadow-sm overflow-hidden"
+                            className="p-4 rounded-lg bg-card border border-border shadow-sm overflow-hidden"
                         >
                             {editMode ? (
                                 <textarea
@@ -398,7 +398,7 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                             <button
                                 onClick={() => handleSubmit()}
                                 disabled={!editedText.trim() || isDirectiveLoading}
-                                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest text-white bg-teal-500 hover:bg-teal-600 shadow-lg shadow-teal-500/20 transition-all disabled:opacity-50 min-w-[120px] justify-center"
+                                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest text-white bg-teal-500 hover:bg-teal-600 shadow-lg shadow-teal-500/20 transition-all disabled:opacity-50 min-w-[120px] justify-center"
                             >
                                 {isDirectiveLoading ? (
                                     <>
@@ -450,7 +450,7 @@ export function VoiceMode({ autoStart = false }: { autoStart?: boolean }) {
                                     setEditedText(s)
                                     submitDirective(s)
                                 }}
-                                className="px-3 py-1.5 rounded-xl bg-muted/30 border border-border text-[11px] font-bold text-muted-foreground hover:bg-teal-500/5 hover:border-teal-500/30 hover:text-foreground transition-all text-left max-w-[220px]"
+                                className="px-3 py-1.5 rounded-lg bg-muted/30 border border-border text-[11px] font-bold text-muted-foreground hover:bg-teal-500/5 hover:border-teal-500/30 hover:text-foreground transition-all text-left max-w-[220px]"
                             >
                                 &ldquo;{s}&rdquo;
                             </motion.button>

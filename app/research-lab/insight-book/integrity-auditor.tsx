@@ -82,7 +82,7 @@ export function IntegrityAuditor({ isSyncing }: { isSyncing: boolean }) {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, scale: 0.9 }}
-                      className="p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-indigo-500/30 transition-all group/item"
+                      className="p-4 rounded-lg bg-black/40 border border-white/5 hover:border-indigo-500/30 transition-all group/item"
                    >
                       <div className="flex justify-between items-start mb-2">
                          <div className="space-y-1">

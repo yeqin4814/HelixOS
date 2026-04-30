@@ -40,7 +40,7 @@ export default function LineageAuditPage() {
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-6">
-                    <Link href="/lineage" className="p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
+                    <Link href="/lineage" className="p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 rounded-lg transition-colors">
                         <ArrowLeft className="h-5 w-5 text-slate-600 dark:text-slate-400 dark:text-slate-500" />
                     </Link>
                     <div>
@@ -52,18 +52,18 @@ export default function LineageAuditPage() {
                     </div>
                 </div>
                 <div className="flex gap-3">
-                    <Button variant="outline" className="rounded-xl font-bold h-11 px-6 gap-2">
+                    <Button variant="outline" className="rounded-lg font-bold h-11 px-6 gap-2">
                         <Download className="h-4 w-4" />
                         Export Findings
                     </Button>
-                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-xl font-bold h-11 px-6 shadow-lg shadow-indigo-200">
+                    <Button className="bg-indigo-600 hover:bg-indigo-700 rounded-lg font-bold h-11 px-6 shadow-lg shadow-indigo-200">
                         Initiate Global Re-Scan
                     </Button>
                 </div>
             </div>
 
             {/* Progress / Status Block */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 mb-8 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-8 mb-8 shadow-sm">
                 <div className="flex flex-col md:flex-row gap-8 items-center">
                     <div className="relative h-32 w-32 shrink-0">
                         <svg className="h-full w-full" viewBox="0 0 36 36">
@@ -91,7 +91,7 @@ export default function LineageAuditPage() {
                     <div className="flex-1 space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="flex items-center gap-4">
-                                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl text-emerald-600 dark:text-emerald-400">
+                                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg text-emerald-600 dark:text-emerald-400">
                                     <CheckCircle2 className="h-5 w-5" />
                                 </div>
                                 <div>
@@ -100,7 +100,7 @@ export default function LineageAuditPage() {
                                 </div>
                             </div>
                             <div className="flex items-center gap-4">
-                                <div className="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl text-amber-600 dark:text-amber-400">
+                                <div className="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg text-amber-600 dark:text-amber-400">
                                     <AlertCircle className="h-5 w-5" />
                                 </div>
                                 <div>
@@ -109,7 +109,7 @@ export default function LineageAuditPage() {
                                 </div>
                             </div>
                             <div className="flex items-center gap-4">
-                                <div className="p-3 bg-rose-50 dark:bg-rose-950/30 rounded-xl text-rose-600 dark:text-rose-400">
+                                <div className="p-3 bg-rose-50 dark:bg-rose-950/30 rounded-lg text-rose-600 dark:text-rose-400">
                                     <Activity className="h-5 w-5" />
                                 </div>
                                 <div>
@@ -130,7 +130,7 @@ export default function LineageAuditPage() {
             </div>
 
             {/* Findings Table */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
                 <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
                     <h3 className="text-sm font-black text-slate-900 dark:text-slate-100 uppercase tracking-widest">Audit Findings</h3>
                     <div className="flex items-center gap-2">

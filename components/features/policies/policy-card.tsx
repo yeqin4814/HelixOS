@@ -36,7 +36,7 @@ export function PolicyCard({ policy, index }: PolicyCardProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : index * 0.05 }}
-            className="group relative flex flex-col h-full bg-card border border-border rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary/5 transition-all hover:border-primary/30"
+            className="group relative flex flex-col h-full bg-card border border-border rounded-lg overflow-hidden hover:shadow-2xl hover:shadow-primary/5 transition-all hover:border-primary/30"
         >
             {/* Header / Accent */}
             <div className="h-1.5 w-full bg-muted group-hover:bg-primary/20 transition-colors">

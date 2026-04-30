@@ -105,10 +105,10 @@ export function RadiantPromptInput({
         }
       `}} />
 
-      <div className="radiant-input-wrapper relative rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl group transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+      <div className="radiant-input-wrapper relative rounded-lg bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl group transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
         
         {/* Animated Gradient Border */}
-        <div className="radiant-input-border rounded-2xl" />
+        <div className="radiant-input-border rounded-lg" />
         
         {/* Inner Content */}
         <div className={cn(

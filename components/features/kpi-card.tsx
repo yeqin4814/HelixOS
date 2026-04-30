@@ -21,7 +21,7 @@ export function KPICard({ title, value, trend, trendUp, icon, className, index =
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: index * 0.1, ease: [0.23, 1, 0.32, 1] }}
             className={cn(
-                "group relative rounded-3xl glass-premium p-6 transition-all duration-500 hover:scale-[1.02] hover:shadow-premium border-white/40 dark:border-white/10 overflow-hidden cursor-pointer",
+                "group relative rounded-lg glass-premium p-6 transition-all duration-500 hover:scale-[1.02] hover:shadow-premium border-white/40 dark:border-white/10 overflow-hidden cursor-pointer",
                 className
             )}
         >
@@ -32,7 +32,7 @@ export function KPICard({ title, value, trend, trendUp, icon, className, index =
                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 group-hover:text-primary transition-colors">
                     {title}
                 </h3>
-                <div className="p-2.5 rounded-xl bg-primary/5 text-primary ring-1 ring-primary/10 transition-all group-hover:bg-primary group-hover:text-white group-hover:glow-primary">
+                <div className="p-2.5 rounded-lg bg-primary/5 text-primary ring-1 ring-primary/10 transition-all group-hover:bg-primary group-hover:text-white group-hover:glow-primary">
                     {icon}
                 </div>
             </div>

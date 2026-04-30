@@ -8,7 +8,7 @@ export function AccessProvisioning() {
         <div className="h-full flex flex-col pt-4">
             <div className="mb-6 px-4">
                 <h2 className="text-xl font-black font-heading tracking-tight flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-warning/10 border border-warning/20 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
+                    <div className="p-2 rounded-lg bg-warning/10 border border-warning/20 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
                         <Key className="h-6 w-6 text-warning" />
                     </div>
                     <span className="uppercase tracking-wider">Access Provisioning</span>
@@ -46,7 +46,7 @@ function AccessRequestCard({ user, role, asset, reason, duration, riskLevel }: a
 
     return (
         <div className={cn(
-            "flex flex-col rounded-2xl border backdrop-blur-md shadow-premium transition-all duration-300 p-6 group",
+            "flex flex-col rounded-lg border backdrop-blur-md shadow-premium transition-all duration-300 p-6 group",
             isHighRisk 
                 ? 'bg-warning/5 border-warning/20 hover:bg-warning/10' 
                 : 'bg-card/40 border-border/50 hover:border-primary/30 hover:bg-card/60'
@@ -63,7 +63,7 @@ function AccessRequestCard({ user, role, asset, reason, duration, riskLevel }: a
                 )}
             </div>
 
-            <div className="mb-6 bg-background/20 rounded-xl p-4 border border-border/30">
+            <div className="mb-6 bg-background/20 rounded-lg p-4 border border-border/30">
                 <div className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest mb-2">Requested Asset</div>
                 <div className="flex items-center gap-2 text-sm font-bold text-foreground/90 uppercase tracking-tight">
                     <ShieldCheck className={cn("h-4 w-4", isHighRisk ? 'text-warning' : 'text-primary/40')} />
@@ -82,11 +82,11 @@ function AccessRequestCard({ user, role, asset, reason, duration, riskLevel }: a
             </div>
 
             <div className="grid grid-cols-2 gap-4 mt-auto">
-                <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 bg-muted/40 hover:bg-rose-500/10 hover:text-rose-500 border border-border/50 transition-all hover:scale-[1.02]">
+                <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 bg-muted/40 hover:bg-rose-500/10 hover:text-rose-500 border border-border/50 transition-all hover:scale-[1.02]">
                     <X className="h-3.5 w-3.5" />
                     Deny
                 </button>
-                <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-white bg-primary hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:scale-[1.02]">
+                <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-[10px] font-black uppercase tracking-widest text-white bg-primary hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:scale-[1.02]">
                     <Check className="h-3.5 w-3.5" />
                     Approve
                 </button>

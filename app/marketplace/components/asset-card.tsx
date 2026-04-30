@@ -49,7 +49,7 @@ const QualityDimension = ({ label, score }: { label: string; score: number }) =>
 const PharmaScorecard = ({ quality }: { quality: AssetCardProps['asset']['pharmaQuality'] }) => {
     if (!quality) return null
     return (
-        <div className="mt-4 p-3 rounded-xl bg-muted/20 border border-border/50 flex flex-col gap-3">
+        <div className="mt-4 p-3 rounded-lg bg-muted/20 border border-border/50 flex flex-col gap-3">
             <div className="flex items-center gap-2 mb-1">
                 <ShieldCheck className="h-3 w-3 text-primary" />
                 <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Pharma Quality Excellence (GxP)</span>
@@ -71,7 +71,7 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="group relative flex flex-col rounded-2xl p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
+            className="group relative flex flex-col rounded-lg p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
         >
             <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
                 <Target className="h-24 w-24" />
@@ -79,7 +79,7 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
 
             <div className="flex items-start justify-between mb-6 relative z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
+                    <div className="h-10 w-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
                         <Search className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>

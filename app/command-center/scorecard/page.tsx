@@ -62,7 +62,7 @@ export default function ScorecardPage() {
                     </div>
 
                     <TabsContent value="all" className="mt-0 space-y-4">
-                        <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
+                        <div className="rounded-lg border border-border bg-card p-8 shadow-sm">
                             <div className="grid gap-8 md:grid-cols-3">
                                 <div className="flex flex-col gap-2">
                                     <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Total Value Delivered</span>
@@ -105,7 +105,7 @@ export default function ScorecardPage() {
                     <TabsContent value="domains" className="mt-0">
                         <div className="grid gap-4 md:grid-cols-3">
                             {ROI_DATA.map((domain) => (
-                                <div key={domain.label} tabIndex={0} className="group rounded-xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 transition-colors focus-ring">
+                                <div key={domain.label} tabIndex={0} className="group rounded-lg border border-border bg-card p-6 shadow-sm hover:border-primary/50 transition-colors focus-ring">
                                     <div className="flex items-center justify-between mb-4">
                                         <h3 className="font-bold text-lg">{domain.label}</h3>
                                         <Badge variant="outline" className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors">

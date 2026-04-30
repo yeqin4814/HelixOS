@@ -94,7 +94,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
       <form onSubmit={handleSubmit} className="relative group">
           <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
           
-          <div className="relative flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-900/50 border border-border rounded-xl shadow-sm group-focus-within:border-primary/40 transition-all">
+          <div className="relative flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-900/50 border border-border rounded-lg shadow-sm group-focus-within:border-primary/40 transition-all">
               <div className="pl-4">
                   <Search className="w-5 h-5 text-muted-foreground/30 group-focus-within:text-primary transition-colors" />
               </div>
@@ -133,7 +133,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
                               <ChevronDown className="w-3 h-3 opacity-30" />
                           </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-72 bg-card/90 backdrop-blur-md rounded-2xl p-1.5 border-border/50">
+                      <DropdownMenuContent align="end" className="w-72 bg-card/90 backdrop-blur-md rounded-lg p-1.5 border-border/50">
                           <div className="px-3 py-2">
                               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-primary/60 mb-2">Discovery Strategy</p>
                               <div className="space-y-1">
@@ -142,7 +142,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
                                         key={strategy.id}
                                         onClick={() => setActiveStrategy(strategy.id)}
                                         className={cn(
-                                            "flex items-center gap-3 p-3 rounded-xl transition-all cursor-pointer",
+                                            "flex items-center gap-3 p-3 rounded-lg transition-all cursor-pointer",
                                             activeStrategy === strategy.id ? "bg-primary/10" : "hover:bg-muted"
                                         )}
                                       >
@@ -185,7 +185,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
                 animate={{ height: "auto", opacity: 1, marginTop: 16 }}
                 exit={{ height: 0, opacity: 0, marginTop: 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="overflow-hidden bg-muted/20 border border-border/40 rounded-[1.5rem] backdrop-blur-md shadow-inner"
+                className="overflow-hidden bg-muted/20 border border-border/40 rounded-lg backdrop-blur-md shadow-inner"
               >
                   <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-6">
                       <div className="space-y-3">

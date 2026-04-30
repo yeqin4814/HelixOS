@@ -35,7 +35,7 @@ function LogicNode({ id, title, icon: Icon, description, status, onClick, active
             layoutId={`node-${id}`}
             onClick={onClick}
             className={cn(
-                "relative group flex flex-col p-5 bg-white border rounded-2xl transition-all text-left w-64 shadow-sm",
+                "relative group flex flex-col p-5 bg-white border rounded-lg transition-all text-left w-64 shadow-sm",
                 active 
                     ? "border-primary ring-4 ring-primary/5 shadow-lg" 
                     : "border-slate-200 hover:border-slate-300 hover:shadow-md"
@@ -43,7 +43,7 @@ function LogicNode({ id, title, icon: Icon, description, status, onClick, active
         >
             <div className="flex items-center justify-between mb-4">
                 <div className={cn(
-                    "p-2 rounded-xl transition-colors",
+                    "p-2 rounded-lg transition-colors",
                     active ? "bg-primary/10 text-primary" : "bg-slate-50 text-slate-400 group-hover:text-slate-600"
                 )}>
                     <Icon className="w-5 h-5" />

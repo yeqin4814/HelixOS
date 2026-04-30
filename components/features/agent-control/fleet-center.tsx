@@ -87,7 +87,7 @@ export function FleetCenter() {
             </div>
 
             {/* Live Neural Feed */}
-            <div className="border border-border rounded-2xl bg-black/90 text-white p-6 overflow-hidden shadow-2xl relative">
+            <div className="border border-border rounded-lg bg-black/90 text-white p-6 overflow-hidden shadow-2xl relative">
                 <div className="absolute top-0 right-0 p-4">
                     <div className="flex items-center gap-2">
                         <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
@@ -149,13 +149,13 @@ function FleetAgentCard({ agent }: { agent: AgentFleetMetadata }) {
 
     return (
         <div className={cn(
-            "bg-card border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/30 group flex flex-col h-full",
+            "bg-card border border-border rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/30 group flex flex-col h-full",
             agent.status === 'warning' && "border-warning/50 shadow-[0_0_15px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/20 animate-pulse-subtle"
         )}>
             {/* Card Header */}
             <div className="p-5 border-b border-border bg-muted/10 relative overflow-hidden">
                 <div className="flex items-start justify-between relative z-10">
-                    <div className="h-14 w-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-inner">
+                    <div className="h-14 w-14 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-inner">
                         <Bot className="h-8 w-8" />
                     </div>
                     <div className="flex flex-col items-end gap-2">
@@ -205,7 +205,7 @@ function FleetAgentCard({ agent }: { agent: AgentFleetMetadata }) {
 
                 <div className="space-y-2">
                     {agent.subAgents?.slice(0, expanded ? undefined : 3).map((sub, idx) => (
-                        <div key={idx} className="flex items-center gap-3 bg-muted/40 p-2.5 rounded-xl border border-border hover:bg-muted/60 transition-colors cursor-help group/sub">
+                        <div key={idx} className="flex items-center gap-3 bg-muted/40 p-2.5 rounded-lg border border-border hover:bg-muted/60 transition-colors cursor-help group/sub">
                             <div className="h-2 w-2 rounded-full bg-primary/60 shadow-[0_0_8px_rgba(59,130,246,0.3)] group-hover/sub:bg-primary transition-all" />
                             <div className="flex-1">
                                 <div className="text-[10px] font-black tracking-tight uppercase text-foreground/80">{sub.name}</div>

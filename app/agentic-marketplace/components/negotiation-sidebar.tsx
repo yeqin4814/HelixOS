@@ -34,7 +34,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
     }
 
     return (
-        <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden font-medium", className)}>
+        <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-lg border border-border overflow-hidden font-medium", className)}>
             {/* Header */}
             <div className="p-4 border-b border-border bg-background/50">
                 <div className="flex items-center justify-between mb-2">
@@ -46,7 +46,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                         ← Back
                     </Button>
                 </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 w-fit">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 w-fit">
                     <Activity className={cn("h-3 w-3 text-primary", !isComplete && "animate-pulse")} />
                     <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">
                         {isComplete ? "Clearing Status: Verified" : "Clearing Status: In-Progress"}
@@ -61,7 +61,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                     {[1, 2, 3].map((s) => (
                         <div key={s} className="flex flex-col items-center gap-2">
                             <div className={cn(
-                                "h-10 w-10 rounded-2xl flex items-center justify-center font-black transition-all",
+                                "h-10 w-10 rounded-lg flex items-center justify-center font-black transition-all",
                                 step >= s ? "bg-primary text-white shadow-lg shadow-primary/20" : "bg-muted text-muted-foreground/40",
                                 step === s && !isComplete && s !== 3 && "animate-pulse"
                             )}>
@@ -83,7 +83,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.2 + (i * 0.1) }}
-                            className="p-4 rounded-2xl bg-muted/50 border border-border flex flex-col gap-2 relative overflow-hidden"
+                            className="p-4 rounded-lg bg-muted/50 border border-border flex flex-col gap-2 relative overflow-hidden"
                         >
                             {isComplete && req.status !== "met" && (
                                 <motion.div
@@ -110,7 +110,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                 </div>
 
                 {/* Broker Insights */}
-                <div className="p-4 rounded-2xl bg-primary/5 border border-primary/20 space-y-2">
+                <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 space-y-2">
                     <div className="flex items-center gap-2">
                         <Gavel className="h-4 w-4 text-primary" />
                         <span className="text-[10px] font-black uppercase tracking-widest text-primary">Broker Recommendation</span>
@@ -139,7 +139,7 @@ export function NegotiationSidebar({ assetName, onBack, className }: Negotiation
                     onClick={handleAccept}
                     disabled={isGenerating || isComplete}
                     className={cn(
-                        "w-full font-bold h-12 rounded-2xl shadow-xl transition-all duration-500",
+                        "w-full font-bold h-12 rounded-lg shadow-xl transition-all duration-500",
                         isComplete
                             ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20"
                             : "bg-primary hover:bg-primary/80 text-white shadow-primary/20"

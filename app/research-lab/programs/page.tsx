@@ -166,11 +166,11 @@ export default function ProgramsPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                   <div className="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/50">
+                   <div className="p-3 rounded-lg bg-zinc-900/50 border border-zinc-800/50">
                       <div className="text-[10px] text-zinc-600 uppercase mb-1">Affinity</div>
                       <div className="text-lg font-mono text-zinc-100">{program.bindingAffinity ? `${program.bindingAffinity} kcal/mol` : "---"}</div>
                    </div>
-                   <div className="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/50">
+                   <div className="p-3 rounded-lg bg-zinc-900/50 border border-zinc-800/50">
                       <div className="text-[10px] text-zinc-600 uppercase mb-1">Safety Score</div>
                       <div className={cn(
                         "text-lg font-mono",

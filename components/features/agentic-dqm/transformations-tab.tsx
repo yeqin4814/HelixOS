@@ -72,7 +72,7 @@ export const TransformationsTab = ({
                                 Agentic Scriveners drafting high-fidelity SQL projections against the Data Lakehouse Gold layer.
                             </p>
                             
-                            <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
                                 <span className={`text-[10px] font-bold uppercase tracking-widest px-2 ${!isScalingMode ? 'text-indigo-600' : 'text-slate-400'}`}>Standard Mode</span>
                                 <button 
                                     onClick={() => setIsScalingMode?.(!isScalingMode)}
@@ -110,10 +110,10 @@ export const TransformationsTab = ({
                     </div>
 
                     {!goldTransforms ? (
-                        <div className="p-16 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[2.5rem] flex flex-col items-center justify-center text-center space-y-8 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm shadow-inner relative group overflow-hidden">
+                        <div className="p-16 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex flex-col items-center justify-center text-center space-y-8 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm shadow-inner relative group overflow-hidden">
                             <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 to-emerald-50/50 dark:from-indigo-950/20 dark:to-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" aria-hidden="true" />
                             
-                            <div className="h-24 w-24 rounded-3xl bg-white dark:bg-slate-900 shadow-2xl shadow-indigo-200 dark:shadow-none border border-indigo-100 dark:border-indigo-800 flex items-center justify-center relative z-10 transition-transform duration-500 group-hover:scale-110">
+                            <div className="h-24 w-24 rounded-lg bg-white dark:bg-slate-900 shadow-2xl shadow-indigo-200 dark:shadow-none border border-indigo-100 dark:border-indigo-800 flex items-center justify-center relative z-10 transition-transform duration-500 group-hover:scale-110">
                                 <BrainCircuit className="h-12 w-12 text-indigo-600 dark:text-indigo-400 animate-pulse" aria-hidden="true" />
                             </div>
                             <div className="relative z-10 space-y-2">
@@ -122,7 +122,7 @@ export const TransformationsTab = ({
                             </div>
                             <Button 
                                 size="lg" 
-                                className="relative z-10 px-10 h-14 rounded-2xl font-bold text-base shadow-xl shadow-indigo-500/20 bg-indigo-600 hover:bg-indigo-700 text-white transition-all duration-300 hover:scale-105"
+                                className="relative z-10 px-10 h-14 rounded-lg font-bold text-base shadow-xl shadow-indigo-500/20 bg-indigo-600 hover:bg-indigo-700 text-white transition-all duration-300 hover:scale-105"
                                 onClick={handleGenerate}
                                 disabled={isGeneratingGold}
                                 aria-label={isMultiSource ? "Start Logic Generation (Cross-Source)" : "Start Logic Generation"}
@@ -163,7 +163,7 @@ export const TransformationsTab = ({
 
                                 <Button
                                     size="lg"
-                                    className={`px-20 h-20 rounded-3xl font-black text-base uppercase tracking-widest transition-all duration-500 shadow-2xl relative group overflow-hidden ${executionResults ? 'bg-success text-white shadow-emerald-200 dark:shadow-none' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-emerald-50 shadow-slate-200 dark:shadow-none'}`}
+                                    className={`px-20 h-20 rounded-lg font-black text-base uppercase tracking-widest transition-all duration-500 shadow-2xl relative group overflow-hidden ${executionResults ? 'bg-success text-white shadow-emerald-200 dark:shadow-none' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-black dark:hover:bg-emerald-50 shadow-slate-200 dark:shadow-none'}`}
                                     onClick={handleExecute}
                                     disabled={isExecutingGold || !!executionResults}
                                     aria-label={isMultiSource ? "Commit Multi-Source ETL" : "Commit to Gold Lakehouse"}
@@ -193,12 +193,12 @@ export const TransformationsTab = ({
                             </div>
 
                             {executionResults && (
-                                <div className="p-8 bg-success dark:bg-emerald-600 rounded-[2.5rem] shadow-2xl shadow-emerald-200 dark:shadow-none animate-in zoom-in-95 duration-500 relative overflow-hidden">
+                                <div className="p-8 bg-success dark:bg-emerald-600 rounded-lg shadow-2xl shadow-emerald-200 dark:shadow-none animate-in zoom-in-95 duration-500 relative overflow-hidden">
                                      <div className="absolute top-0 right-0 p-8 opacity-10" aria-hidden="true">
                                         <CheckCircle2 className="h-32 w-32 text-white" />
                                     </div>
                                     <div className="flex items-center gap-8 relative z-10 text-white">
-                                        <div className="h-16 w-16 rounded-3xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-lg">
+                                        <div className="h-16 w-16 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center shadow-lg">
                                             <Check className="h-8 w-8 text-white" aria-hidden="true" />
                                         </div>
                                         <div className="flex-1">
@@ -237,7 +237,7 @@ export const TransformationsTab = ({
 const TransformationCard = ({ t, idx }: { t: any, idx: number }) => {
     const { sheenProps, sheenStyle } = useMouseSheen();
     return (
-        <Card {...sheenProps} className="group relative border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300">
+        <Card {...sheenProps} className="group relative border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-lg overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300">
             <div style={sheenStyle} aria-hidden="true" />
             <div className="flex min-h-[160px]">
                 <div className="w-14 bg-slate-50/50 dark:bg-slate-800/50 border-r border-slate-200/40 dark:border-slate-800/40 flex items-center justify-center">
@@ -254,7 +254,7 @@ const TransformationCard = ({ t, idx }: { t: any, idx: number }) => {
                             <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-500">Synthetic UUIDv4</div>
                         </div>
                     </div>
-                    <div className="bg-slate-950 dark:bg-black rounded-2xl p-6 text-[11px] font-mono whitespace-pre text-emerald-400/90 border border-slate-800 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] max-h-48 overflow-y-auto custom-scrollbar leading-relaxed">
+                    <div className="bg-slate-950 dark:bg-black rounded-lg p-6 text-[11px] font-mono whitespace-pre text-emerald-400/90 border border-slate-800 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] max-h-48 overflow-y-auto custom-scrollbar leading-relaxed">
                         <div className="flex gap-4">
                             <div className="flex flex-col text-slate-700 select-none border-r border-slate-800/50 pr-4 italic" aria-hidden="true">
                                 {t.sql_logic.split('\n').map((_:any, i:number) => (
@@ -283,10 +283,10 @@ interface StatusHeaderCardProps {
 const StatusHeaderCard = ({ icon, label, value, subValue }: StatusHeaderCardProps) => {
     const { sheenProps, sheenStyle } = useMouseSheen();
     return (
-        <Card {...sheenProps} className="p-4 bg-slate-50/50 dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 rounded-3xl relative overflow-hidden group/card shadow-sm hover:shadow-md transition-all duration-300">
+        <Card {...sheenProps} className="p-4 bg-slate-50/50 dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 rounded-lg relative overflow-hidden group/card shadow-sm hover:shadow-md transition-all duration-300">
             <div style={sheenStyle} aria-hidden="true" />
             <div className="flex items-center gap-3 relative z-10">
-                <div className="h-10 w-10 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm group-hover/card:scale-110 transition-transform">
+                <div className="h-10 w-10 rounded-lg bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm group-hover/card:scale-110 transition-transform">
                     {icon}
                 </div>
                 <div>
@@ -301,7 +301,7 @@ const StatusHeaderCard = ({ icon, label, value, subValue }: StatusHeaderCardProp
 
 const TransformationTerminal = ({ jobStatus, jobId }: { jobStatus: any, jobId: string | null | undefined }) => {
     return (
-        <div className="w-full max-w-2xl bg-black rounded-2xl border border-slate-800 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
+        <div className="w-full max-w-2xl bg-black rounded-lg border border-slate-800 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
             <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <div className="flex gap-1.5">

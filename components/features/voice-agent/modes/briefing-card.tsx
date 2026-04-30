@@ -60,7 +60,7 @@ export function BriefingCardComponent({ card, index }: { card: JarvisCard; index
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
             className={cn(
-                "group relative p-6 rounded-3xl bg-white dark:bg-card border shadow-[0_4px_20px_rgb(0,0,0,0.02)] transition-all hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] dark:hover:shadow-none",
+                "group relative p-6 rounded-lg bg-white dark:bg-card border shadow-[0_4px_20px_rgb(0,0,0,0.02)] transition-all hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] dark:hover:shadow-none",
                 card.priority === "critical" ? "border-red-500/20 dark:border-red-300/30 hover:border-red-500/40" : "border-slate-200/60 dark:border-border hover:border-slate-300 dark:hover:border-border"
             )}
         >
@@ -116,13 +116,13 @@ export function BriefingCardComponent({ card, index }: { card: JarvisCard; index
                         if (Array.isArray(value)) {
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             return value.map((v: any, i: number) => (
-                                <span key={`${key}-${i}`} className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-muted/40 border border-slate-200/60 dark:border-border/50 text-[10px] font-bold text-slate-800 dark:text-foreground">
+                                <span key={`${key}-${i}`} className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-muted/40 border border-slate-200/60 dark:border-border/50 text-[10px] font-bold text-slate-800 dark:text-foreground">
                                     {v}
                                 </span>
                             ))
                         }
                         return (
-                            <span key={key} className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-muted/40 border border-slate-200/60 dark:border-border/50 text-[10px] font-bold text-slate-800 dark:text-foreground">
+                            <span key={key} className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-muted/40 border border-slate-200/60 dark:border-border/50 text-[10px] font-bold text-slate-800 dark:text-foreground">
                                 <span className="text-slate-400 dark:text-muted-foreground/60 mr-1">{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
                                 {String(value)}
                             </span>
@@ -133,7 +133,7 @@ export function BriefingCardComponent({ card, index }: { card: JarvisCard; index
 
             {/* Reasoning trace if available */}
             {card.reasoning && (
-                <div className="mb-5 p-3 rounded-2xl bg-slate-50/50 dark:bg-white/5 border border-dashed border-slate-200/60 dark:border-border/50 text-[10px] text-slate-500 dark:text-muted-foreground/70 italic leading-relaxed">
+                <div className="mb-5 p-3 rounded-lg bg-slate-50/50 dark:bg-white/5 border border-dashed border-slate-200/60 dark:border-border/50 text-[10px] text-slate-500 dark:text-muted-foreground/70 italic leading-relaxed">
                     {card.reasoning}
                 </div>
             )}
@@ -148,7 +148,7 @@ export function BriefingCardComponent({ card, index }: { card: JarvisCard; index
                     <button 
                         onClick={() => drillIntoAgent(card.agentId, card.data)}
                         className={cn(
-                            "flex items-center gap-1.5 px-4 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all",
+                            "flex items-center gap-1.5 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
                             card.priority === "critical"
                                 ? "bg-red-500 text-white shadow-[0_4px_12px_rgba(239,68,68,0.25)] hover:bg-red-600 hover:shadow-[0_8px_20px_rgba(239,68,68,0.35)]"
                                 : "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 hover:bg-teal-500/20"

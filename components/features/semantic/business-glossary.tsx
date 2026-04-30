@@ -92,7 +92,7 @@ export function BusinessGlossary() {
                             placeholder="Search terms, abbreviations, definitions..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full h-10 pl-10 pr-4 rounded-xl border border-border/50 bg-background/80 backdrop-blur-sm text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                            className="w-full h-10 pl-10 pr-4 rounded-lg border border-border/50 bg-background/80 backdrop-blur-sm text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
                         />
                     </div>
                     <div className="flex gap-1.5">
@@ -141,7 +141,7 @@ export function BusinessGlossary() {
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.2, delay: i * 0.03 }}
                                 onClick={() => setSelectedTerm(term)}
-                                className="group cursor-pointer bg-background/80 backdrop-blur-sm border border-border/50 rounded-xl p-5 hover:shadow-lg hover:border-primary/30 transition-all"
+                                className="group cursor-pointer bg-background/80 backdrop-blur-sm border border-border/50 rounded-lg p-5 hover:shadow-lg hover:border-primary/30 transition-all"
                             >
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex items-center gap-2.5">

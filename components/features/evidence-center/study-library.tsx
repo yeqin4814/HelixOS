@@ -41,11 +41,11 @@ export function StudyLibrary() {
                     </p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <Button variant="outline" size="lg" className="rounded-2xl border-2 font-bold px-6">
+                    <Button variant="outline" size="lg" className="rounded-lg border-2 font-bold px-6">
                         <Filter className="h-4 w-4 mr-2" />
                         Refine
                     </Button>
-                    <Button size="lg" className="rounded-2xl font-bold px-6 shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90">
+                    <Button size="lg" className="rounded-lg font-bold px-6 shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90">
                         <Plus className="h-5 w-5 mr-2" />
                         New Study
                     </Button>
@@ -53,22 +53,22 @@ export function StudyLibrary() {
             </div>
 
             {/* Search & Sort */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 bg-card/50 backdrop-blur-md p-4 rounded-3xl border border-border shadow-sm">
+            <div className="flex flex-col sm:flex-row items-center gap-4 bg-card/50 backdrop-blur-md p-4 rounded-lg border border-border shadow-sm">
                 <div className="relative flex-1 w-full">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground/50" />
                     <Input 
                         placeholder="Search protocols, populations, or objectives..."
-                        className="pl-12 h-14 bg-transparent border-none text-lg font-medium focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/30 rounded-2xl"
+                        className="pl-12 h-14 bg-transparent border-none text-lg font-medium focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/30 rounded-lg"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
                 </div>
                 <div className="h-10 w-[1px] bg-border hidden sm:block" />
-                <div className="flex items-center gap-1 bg-muted/30 p-1.5 rounded-2xl">
-                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl bg-card shadow-sm">
+                <div className="flex items-center gap-1 bg-muted/30 p-1.5 rounded-lg">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-lg bg-card shadow-sm">
                         <LayoutGrid className="h-5 w-5" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl text-muted-foreground/40 hover:text-foreground">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-lg text-muted-foreground/40 hover:text-foreground">
                         <List className="h-5 w-5" />
                     </Button>
                 </div>
@@ -87,7 +87,7 @@ export function StudyLibrary() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.1 }}
                         key={stat.label} 
-                        className="p-4 rounded-3xl bg-card/30 border border-border backdrop-blur-sm"
+                        className="p-4 rounded-lg bg-card/30 border border-border backdrop-blur-sm"
                     >
                         <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{stat.label}</p>
                         <p className={`text-2xl font-black tracking-tighter mt-1 ${stat.color}`}>{stat.value}</p>
@@ -113,7 +113,7 @@ export function StudyLibrary() {
                         />
                     ))
                 ) : (
-                    <div className="h-60 rounded-[3rem] border border-dashed border-border flex flex-col items-center justify-center text-center p-8 bg-muted/10">
+                    <div className="h-60 rounded-lg border border-dashed border-border flex flex-col items-center justify-center text-center p-8 bg-muted/10">
                         <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-4">
                             <Plus className="h-8 w-8 text-muted-foreground/30" />
                         </div>

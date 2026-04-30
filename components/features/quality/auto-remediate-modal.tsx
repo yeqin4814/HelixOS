@@ -50,7 +50,7 @@ WHERE standard_deviation IS NULL;
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="bg-card w-full max-w-2xl rounded-2xl border border-border shadow-2xl overflow-hidden flex flex-col"
+                className="bg-card w-full max-w-2xl rounded-lg border border-border shadow-2xl overflow-hidden flex flex-col"
             >
                 <div className="p-4 border-b border-border flex items-center justify-between bg-muted/30">
                     <div className="flex items-center gap-2 text-primary">

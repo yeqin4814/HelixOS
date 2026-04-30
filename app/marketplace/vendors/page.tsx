@@ -148,7 +148,7 @@ export default function VendorsPage() {
                         <Search className="absolute left-3.5 top-3 h-4 w-4 text-muted-foreground group-focus-within:text-discovery transition-colors duration-300" />
                         <Input 
                             placeholder="Search vendors…" 
-                            className="pl-11 h-10 bg-muted/20 border-border/50 rounded-xl focus:ring-discovery/20 focus:border-discovery transition-all duration-300 glass" 
+                            className="pl-11 h-10 bg-muted/20 border-border/50 rounded-lg focus:ring-discovery/20 focus:border-discovery transition-all duration-300 glass" 
                         />
                     </div>
                 </div>
@@ -173,9 +173,9 @@ export default function VendorsPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="rounded-[2rem] border border-dashed border-border/50 bg-muted/5 p-12 flex flex-col items-center justify-center text-center gap-6 mb-24 glass"
+                className="rounded-lg border border-dashed border-border/50 bg-muted/5 p-12 flex flex-col items-center justify-center text-center gap-6 mb-24 glass"
             >
-                <div className="h-16 w-16 rounded-2xl bg-muted/50 border border-border/50 flex items-center justify-center text-discovery">
+                <div className="h-16 w-16 rounded-lg bg-muted/50 border border-border/50 flex items-center justify-center text-discovery">
                     <Building2 className="h-8 w-8 opacity-50" />
                 </div>
                 <div className="space-y-2">
@@ -186,7 +186,7 @@ export default function VendorsPage() {
                 </div>
                 <Button 
                     variant="secondary" 
-                    className="h-11 px-8 rounded-xl font-bold uppercase tracking-[0.15em] text-[10px] text-data hover:bg-discovery hover:text-white transition-all duration-300"
+                    className="h-11 px-8 rounded-lg font-bold uppercase tracking-[0.15em] text-[10px] text-data hover:bg-discovery hover:text-white transition-all duration-300"
                     onClick={() => feedback.setLoading("Navigating to Legal/Procurement concierge…")}
                 >
                     Request New Vendor

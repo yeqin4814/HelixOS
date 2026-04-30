@@ -52,7 +52,7 @@ export function StudyHeader({
                             Import Protocol
                         </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-64 bg-white border-slate-200 shadow-xl rounded-xl p-2" align="end">
+                    <DropdownMenuContent className="w-64 bg-white border-slate-200 shadow-xl rounded-lg p-2" align="end">
                         <DropdownMenuLabel className="text-[10px] uppercase font-bold tracking-widest text-slate-400 px-3 py-2">Source Selection</DropdownMenuLabel>
                         <DropdownMenuSeparator className="bg-slate-100 mx-1" />
                         {protocols.length === 0 ? (

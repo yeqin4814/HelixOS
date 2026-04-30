@@ -67,13 +67,13 @@ export function AgentApprovalGate({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                        className="relative w-full max-w-lg mx-4 rounded-2xl border border-border bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+                        className="relative w-full max-w-lg mx-4 rounded-lg border border-border bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between p-5 border-b border-border">
                             <div className="flex items-center gap-3">
-                                <div className={cn("p-2 rounded-xl", riskStyle.bg, riskStyle.border, "border")}>
+                                <div className={cn("p-2 rounded-lg", riskStyle.bg, riskStyle.border, "border")}>
                                     <Shield className={cn("h-5 w-5", riskStyle.icon)} />
                                 </div>
                                 <div>

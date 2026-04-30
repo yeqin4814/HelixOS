@@ -41,7 +41,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.05 }}
-            className="group relative flex flex-col rounded-[32px] border border-border/50 dark:border-white/5 p-0 transition-all hover:shadow-premium hover:-translate-y-2 overflow-hidden bg-card dark:bg-white/[0.02] backdrop-blur-sm"
+            className="group relative flex flex-col rounded-lg border border-border/50 dark:border-white/5 p-0 transition-all hover:shadow-premium hover:-translate-y-2 overflow-hidden bg-card dark:bg-white/[0.02] backdrop-blur-sm"
             data-testid={`product-card-${product.id}`}
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none duration-500" />
@@ -52,7 +52,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
                 <div className="flex items-start justify-between mb-6">
                     <div className="flex items-center gap-5">
                         <div className={cn(
-                            "h-14 w-14 flex items-center justify-center rounded-2xl bg-gradient-to-br border shadow-premium transition-transform duration-500 group-hover:scale-110",
+                            "h-14 w-14 flex items-center justify-center rounded-lg bg-gradient-to-br border shadow-premium transition-transform duration-500 group-hover:scale-110",
                             getTierColor(product.tier)
                         )}>
                             <Package className="h-7 w-7" />
@@ -82,7 +82,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
                 <div className="flex items-center gap-3 mb-8">
                     <div className="flex -space-x-3">
                         {["SF", "AZ", "GCP"].map((s, i) => (
-                            <div key={i} className="h-8 w-8 rounded-xl bg-muted/80 flex items-center justify-center text-[10px] font-bold text-foreground border border-border/50 dark:border-white/10 shadow-premium transition-transform hover:scale-110 hover:z-10 translate-x-0">
+                            <div key={i} className="h-8 w-8 rounded-lg bg-muted/80 flex items-center justify-center text-[10px] font-bold text-foreground border border-border/50 dark:border-white/10 shadow-premium transition-transform hover:scale-110 hover:z-10 translate-x-0">
                                 {s}
                             </div>
                         ))}
@@ -95,7 +95,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
                 {/* Tags / Use Cases */}
                 <div className="flex flex-wrap gap-2">
                     {product.useCases.slice(0, 3).map((tag, i) => (
-                        <span key={i} className="px-3 py-1.5 rounded-xl bg-muted/50 text-muted-foreground/60 text-[9px] font-bold uppercase tracking-widest border border-border/50 dark:border-white/5 hover:border-primary/30 hover:text-primary transition-all cursor-default">
+                        <span key={i} className="px-3 py-1.5 rounded-lg bg-muted/50 text-muted-foreground/60 text-[9px] font-bold uppercase tracking-widest border border-border/50 dark:border-white/5 hover:border-primary/30 hover:text-primary transition-all cursor-default">
                             {tag}
                         </span>
                     ))}
@@ -124,7 +124,7 @@ export function ProductCard({ product, onRequestAccess, showAccessActions = fals
                         <Button
                             variant="ghost"
                             size="sm"
-                            className="h-10 px-6 rounded-xl font-bold uppercase tracking-widest text-[10px] text-primary hover:text-white hover:bg-primary shadow-premium transition-all active:scale-95 group/btn"
+                            className="h-10 px-6 rounded-lg font-bold uppercase tracking-widest text-[10px] text-primary hover:text-white hover:bg-primary shadow-premium transition-all active:scale-95 group/btn"
                             onClick={(e) => {
                                 e.stopPropagation()
                                 onRequestAccess?.(product)

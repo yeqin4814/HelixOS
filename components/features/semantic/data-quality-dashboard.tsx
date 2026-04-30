@@ -131,7 +131,7 @@ export function DataQualityDashboard() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.1 }}
-                        className="bg-background/80 backdrop-blur-sm border border-border/50 rounded-xl p-5"
+                        className="bg-background/80 backdrop-blur-sm border border-border/50 rounded-lg p-5"
                     >
                         <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">{stat.label}</p>
                         <p className={`text-3xl font-bold ${stat.color}`}>
@@ -156,7 +156,7 @@ export function DataQualityDashboard() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4 + i * 0.05 }}
                             onClick={() => setSelectedEntity(isSelected ? null : entity)}
-                            className={`cursor-pointer bg-background/80 backdrop-blur-sm border rounded-xl p-5 transition-all ${isSelected
+                            className={`cursor-pointer bg-background/80 backdrop-blur-sm border rounded-lg p-5 transition-all ${isSelected
                                 ? "border-primary/50 shadow-lg shadow-primary/5 ring-2 ring-primary/10"
                                 : "border-border/50 hover:border-border hover:shadow-md"
                                 }`}
@@ -195,7 +195,7 @@ export function DataQualityDashboard() {
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
                         className="overflow-hidden"
                     >
-                        <div className="bg-background/80 backdrop-blur-sm border border-border/50 rounded-xl overflow-hidden">
+                        <div className="bg-background/80 backdrop-blur-sm border border-border/50 rounded-lg overflow-hidden">
                             <div className="p-4 border-b border-border/50 flex items-center justify-between">
                                 <h3 className="text-sm font-bold">
                                     Quality Rules — <span className="text-primary">{selectedEntity.name}</span>

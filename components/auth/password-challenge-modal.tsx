@@ -53,7 +53,7 @@ export function PasswordChallengeModal({
             onClick={onClose}
         >
             <div
-                className="relative w-full max-w-md rounded-xl border border-border bg-background shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300"
+                className="relative w-full max-w-md rounded-lg border border-border bg-background shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300"
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}

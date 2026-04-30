@@ -63,7 +63,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ y: -4 }}
       className={cn(
-        "group relative flex flex-col h-full rounded-[2rem] border overflow-hidden transition-all duration-500",
+        "group relative flex flex-col h-full rounded-lg border overflow-hidden transition-all duration-500",
         isFoundry 
           ? "bg-gradient-to-br from-primary/5 via-primary/[0.02] to-transparent border-primary/20 shadow-lg shadow-primary/5 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/40" 
           : "bg-card border-border/60 hover:border-primary/30 hover:shadow-premium"
@@ -77,7 +77,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
       <div className="relative p-6 pb-4">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
               <FlaskConical className="w-4 h-4 text-primary" />
             </div>
             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/60 font-fira">Clinical Trial</span>
@@ -102,24 +102,24 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
         {/* Status & Phase Badges */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
           <span className={cn(
-            "px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-[0.2em] border transition-all duration-500",
+            "px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-[0.2em] border transition-all duration-500",
             statusStyle.bg,
             statusStyle.text,
             statusStyle.glow
           )}>
             {result.status}
           </span>
-          <span className="px-3 py-1 bg-muted/40 rounded-xl border border-border/40 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <span className="px-3 py-1 bg-muted/40 rounded-lg border border-border/40 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
             {result.phase || "Not Applicable"}
           </span>
-          <span className="px-3 py-1 bg-indigo-500/5 rounded-xl border border-indigo-500/10 text-[9px] font-black uppercase tracking-[0.2em] text-indigo-600/60 dark:text-indigo-400/60">
+          <span className="px-3 py-1 bg-indigo-500/5 rounded-lg border border-indigo-500/10 text-[9px] font-black uppercase tracking-[0.2em] text-indigo-600/60 dark:text-indigo-400/60">
             {result.studyType}
           </span>
         </div>
 
         {/* Key Metrics Grid */}
         <div className="grid grid-cols-2 gap-3 mb-6">
-          <div className="p-3 rounded-2xl bg-muted/20 border border-border/40 flex items-center gap-3">
+          <div className="p-3 rounded-lg bg-muted/20 border border-border/40 flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-background border border-border/40 flex items-center justify-center">
               <Calendar className="w-3.5 h-3.5 text-muted-foreground/40" />
             </div>
@@ -128,7 +128,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
               <p className="text-[11px] font-black text-foreground">{result.startDate || "N/A"}</p>
             </div>
           </div>
-          <div className="p-3 rounded-2xl bg-muted/20 border border-border/40 flex items-center gap-3">
+          <div className="p-3 rounded-lg bg-muted/20 border border-border/40 flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-background border border-border/40 flex items-center justify-center">
               <Users className="w-3.5 h-3.5 text-muted-foreground/40" />
             </div>
@@ -176,7 +176,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
             href={result.url} 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="flex-1 flex items-center justify-center gap-2 h-10 rounded-xl bg-muted/40 hover:bg-muted transition-colors text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 group/link"
+            className="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-muted/40 hover:bg-muted transition-colors text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 group/link"
           >
             ClinicalTrials.gov
             <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -185,7 +185,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
           <button 
             onClick={() => setShowDropdown(!showDropdown)}
             className={cn(
-              "w-10 h-10 rounded-xl flex items-center justify-center border transition-all",
+              "w-10 h-10 rounded-lg flex items-center justify-center border transition-all",
               showDropdown ? "bg-primary/10 border-primary/20 text-primary" : "bg-background border-border/60 text-muted-foreground/40 hover:border-primary/30"
             )}
           >
@@ -201,7 +201,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
               exit={{ opacity: 0, height: 0 }}
               className="mb-4 overflow-hidden"
             >
-              <div className="p-1 rounded-2xl bg-muted/30 border border-border/40">
+              <div className="p-1 rounded-lg bg-muted/30 border border-border/40">
                 <AddToNotebookDropdown
                   documentId={result.nctId}
                   source="clinical-trials"
@@ -215,7 +215,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
         {isFoundry ? (
           <button
             onClick={() => onPromote?.(result.nctId)}
-            className="w-full py-3.5 bg-gradient-to-r from-primary to-indigo-600 text-white rounded-2xl hover:shadow-[0_0_30px_-5px_rgba(var(--primary-rgb),0.5)] text-[11px] font-black uppercase tracking-[0.2em] hover:scale-[1.02] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-3 relative overflow-hidden"
+            className="w-full py-3.5 bg-gradient-to-r from-primary to-indigo-600 text-white rounded-lg hover:shadow-[0_0_30px_-5px_rgba(var(--primary-rgb),0.5)] text-[11px] font-black uppercase tracking-[0.2em] hover:scale-[1.02] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-3 relative overflow-hidden"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 hover:opacity-100 transition-opacity" />
             <Zap className="w-4 h-4 fill-white" />
@@ -224,7 +224,7 @@ export function ClinicalTrialsCard({ result, onAddToNotebook, vault = 'personal'
         ) : (
           <button
             onClick={() => setShowDropdown(true)}
-            className="w-full py-3.5 bg-foreground text-background rounded-2xl hover:bg-foreground/90 text-[11px] font-black uppercase tracking-[0.2em] shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-foreground text-background rounded-lg hover:bg-foreground/90 text-[11px] font-black uppercase tracking-[0.2em] shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all font-fira flex items-center justify-center gap-2"
           >
             <Plus className="w-4 h-4" />
             Add to Notebook

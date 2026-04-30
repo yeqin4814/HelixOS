@@ -77,7 +77,7 @@ export function SidebarScout({
         <div className={cn("p-6 flex items-center justify-between", !isOpen && "flex-col gap-6 p-4")}>
           {isOpen ? (
             <div className="flex items-center gap-3">
-               <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+               <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
                   <Radar className="w-5 h-5 text-white animate-pulse-slow" />
                </div>
                <div>
@@ -86,7 +86,7 @@ export function SidebarScout({
                </div>
             </div>
           ) : (
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors">
               <Radar className="w-5 h-5 text-primary" />
             </div>
           )}
@@ -126,7 +126,7 @@ export function SidebarScout({
                     key={notebook.id}
                     onClick={() => onSelectNotebook(notebook.id)}
                     className={cn(
-                      "w-full flex items-center gap-3 p-2.5 rounded-xl transition-all border border-transparent group",
+                      "w-full flex items-center gap-3 p-2.5 rounded-lg transition-all border border-transparent group",
                       activeNotebookId === notebook.id 
                         ? "bg-primary/5 border-primary/20 text-primary" 
                         : "hover:bg-muted/30 text-muted-foreground/60 hover:text-foreground"
@@ -150,7 +150,7 @@ export function SidebarScout({
                 ))}
                 
                 {notebooks.length === 0 && isOpen && (
-                  <div className="p-8 text-center border border-dashed border-border/40 rounded-[2rem] bg-muted/5 mt-4">
+                  <div className="p-8 text-center border border-dashed border-border/40 rounded-lg bg-muted/5 mt-4">
                     <FolderOpen className="w-6 h-6 text-muted-foreground/20 mx-auto mb-2" />
                     <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">No notebooks active</p>
                   </div>
@@ -174,7 +174,7 @@ export function SidebarScout({
                   msg.role === 'user' ? "flex-row-reverse" : "flex-row"
                 )}>
                   <div className={cn(
-                    "w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm",
+                    "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm",
                     msg.role === 'agent' ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
                   )}>
                     {msg.role === 'agent' ? <BrainCircuit className="w-4 h-4" /> : <Settings2 className="w-4 h-4" />}
@@ -194,7 +194,7 @@ export function SidebarScout({
 
               {isThinking && (
                 <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                     <Loader2 className="w-4 h-4 animate-spin" />
                   </div>
                   {(isOpen || inlineMode) && (
@@ -221,7 +221,7 @@ export function SidebarScout({
               name="agent_chat"
               aria-label="Agent Chat"
               placeholder="Ask Helix Research Notebook…"
-              className="w-full bg-muted/40 border border-border/80 rounded-2xl h-14 pl-6 pr-14 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all placeholder:text-muted-foreground/30"
+              className="w-full bg-muted/40 border border-border/80 rounded-lg h-14 pl-6 pr-14 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all placeholder:text-muted-foreground/30"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.currentTarget.value.trim()) {
                   onSendMessage(e.currentTarget.value);
@@ -232,7 +232,7 @@ export function SidebarScout({
             <Button 
               size="icon" 
               variant="ghost"
-              className="absolute right-2 top-2 h-10 w-10 text-primary opacity-40 hover:opacity-100 hover:bg-primary/10 transition-all rounded-xl"
+              className="absolute right-2 top-2 h-10 w-10 text-primary opacity-40 hover:opacity-100 hover:bg-primary/10 transition-all rounded-lg"
               onClick={(e) => {
                 const input = e.currentTarget.previousElementSibling as HTMLInputElement;
                 if (input.value.trim()) {

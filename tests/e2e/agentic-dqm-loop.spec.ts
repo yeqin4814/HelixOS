@@ -51,7 +51,7 @@ test('Agentic DQM: Chat Assessment & Sentinel Trigger', async ({ page }) => {
     // Wait for Broker Response (look for a new message bubble)
     // The initial message is present, user sends one, so we expect at least 3 messages total
     await expect(async () => {
-        const messageCount = await page.locator('div[class*="rounded-2xl"]').count();
+        const messageCount = await page.locator('div[class*="rounded-lg"]').count();
         expect(messageCount).toBeGreaterThanOrEqual(3);
     }).toPass({ timeout: 30000 });
 

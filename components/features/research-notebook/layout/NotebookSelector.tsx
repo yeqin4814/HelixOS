@@ -41,7 +41,7 @@ export function NotebookSelector({
         <Button 
           variant="ghost" 
           className={cn(
-            "h-10 px-4 rounded-xl flex items-center gap-2 transition-all border border-transparent shadow-sm",
+            "h-10 px-4 rounded-lg flex items-center gap-2 transition-all border border-transparent shadow-sm",
             activeNotebook ? "bg-primary/5 border-primary/30 hover:bg-primary/10" : "bg-muted/40 hover:bg-muted/60"
           )}
         >
@@ -61,7 +61,7 @@ export function NotebookSelector({
         </Button>
       </DropdownMenuTrigger>
       
-      <DropdownMenuContent align="end" className="w-[280px] rounded-xl p-2 border border-border shadow-xl bg-white dark:bg-slate-900">
+      <DropdownMenuContent align="end" className="w-[280px] rounded-lg p-2 border border-border shadow-xl bg-white dark:bg-slate-900">
         <DropdownMenuLabel className="px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 font-fira">
           PROJECT REPOSITORY
         </DropdownMenuLabel>
@@ -76,7 +76,7 @@ export function NotebookSelector({
                   key={nb.id}
                   onClick={() => setActiveNotebookId(nb.id)}
                   className={cn(
-                    "rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all",
+                    "rounded-lg px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all",
                     activeNotebookId === nb.id 
                       ? "bg-primary text-white hover:bg-primary/90" 
                       : "hover:bg-muted text-muted-foreground"
@@ -102,7 +102,7 @@ export function NotebookSelector({
                   e.preventDefault()
                   onNewNotebook()
                 }}
-                className="rounded-xl px-3 py-2.5 flex items-center gap-3 cursor-pointer bg-primary/10 text-primary hover:bg-primary/20 transition-all font-black uppercase tracking-widest text-[10px] font-fira"
+                className="rounded-lg px-3 py-2.5 flex items-center gap-3 cursor-pointer bg-primary/10 text-primary hover:bg-primary/20 transition-all font-black uppercase tracking-widest text-[10px] font-fira"
               >
                 <Plus className="w-3.5 h-3.5" />
                 CREATE NEW REPOSITORY
@@ -122,7 +122,7 @@ export function NotebookSelector({
                   e.preventDefault()
                   onNewNotebook()
                 }}
-                className="w-full rounded-2xl h-11 bg-primary text-white hover:bg-primary/90 transition-all font-black uppercase tracking-widest text-[10px] gap-3 font-fira"
+                className="w-full rounded-lg h-11 bg-primary text-white hover:bg-primary/90 transition-all font-black uppercase tracking-widest text-[10px] gap-3 font-fira"
               >
                 <Plus className="w-4 h-4" />
                 Initialize Repository

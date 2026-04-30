@@ -16,7 +16,7 @@ const LOG_MESSAGES = [
 
 export function NeuralLogFeed() {
     return (
-        <div className="md:col-span-2 lg:col-span-3 border border-slate-900 bg-[#0F1117] text-white rounded-3xl p-6 shadow-2xl relative overflow-hidden h-72 group">
+        <div className="md:col-span-2 lg:col-span-3 border border-slate-900 bg-[#0F1117] text-white rounded-lg p-6 shadow-2xl relative overflow-hidden h-72 group">
             <div className="absolute top-0 right-0 p-4">
                 <div className="flex items-center gap-2">
                     <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
@@ -27,7 +27,7 @@ export function NeuralLogFeed() {
             </div>
 
             <div className="flex items-center gap-4 mb-6">
-                <div className="h-10 w-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <div className="h-10 w-10 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
                     <Terminal className="h-5 w-5" />
                 </div>
                 <div>

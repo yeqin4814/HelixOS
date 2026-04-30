@@ -103,14 +103,14 @@ function AgentRosterCard({ agent, index }: { agent: PlatformAgent; index: number
             transition={{ delay: 0.1 + index * 0.05 }}
             onClick={() => drillIntoAgent(agent.id)}
             className={cn(
-                "group p-5 rounded-2xl bg-card border border-border text-left transition-all",
+                "group p-5 rounded-lg bg-card border border-border text-left transition-all",
                 "hover:shadow-lg hover:border-border",
                 `hover:shadow-${agent.color}-500/5`
             )}
         >
             <div className="flex items-start gap-4">
                 <div className={cn(
-                    "h-11 w-11 rounded-xl flex items-center justify-center shrink-0 shadow-lg transition-transform group-hover:scale-105",
+                    "h-11 w-11 rounded-lg flex items-center justify-center shrink-0 shadow-lg transition-transform group-hover:scale-105",
                     `bg-${agent.color}-500 shadow-${agent.color}-500/30`
                 )}>
                     <Icon className="h-5 w-5 text-white" />
@@ -176,7 +176,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
                         <ArrowLeft className="h-4 w-4" />
                     </button>
                     <div className={cn(
-                        "h-11 w-11 rounded-xl flex items-center justify-center shadow-lg",
+                        "h-11 w-11 rounded-lg flex items-center justify-center shadow-lg",
                         `bg-${agent.color}-500 shadow-${agent.color}-500/30`
                     )}>
                         <Icon className="h-5 w-5 text-white" />
@@ -250,7 +250,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
                             initial={{ opacity: 0, x: -10 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.06 }}
-                            className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:bg-muted/20 transition-colors"
+                            className="flex items-center gap-4 p-4 rounded-lg bg-card border border-border hover:bg-muted/20 transition-colors"
                         >
                             <div className="flex items-center gap-2 w-28 shrink-0">
                                 <div className={cn("h-2 w-2 rounded-full", status.color, sub.status === "active" && "animate-pulse")} />
@@ -276,7 +276,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
                         <button
                             key={i}
                             className={cn(
-                                "p-3 rounded-xl bg-muted/20 border border-border/50 text-xs font-medium text-muted-foreground text-left",
+                                "p-3 rounded-lg bg-muted/20 border border-border/50 text-xs font-medium text-muted-foreground text-left",
                                 `hover:bg-${agent.color}-500/5 hover:border-${agent.color}-500/20 hover:text-foreground`,
                                 "transition-all"
                             )}

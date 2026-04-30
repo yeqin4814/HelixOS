@@ -18,7 +18,7 @@ const monthlyCosts = [
 export function DataEconomicsDashboard({ datasetId, isApproved }: { datasetId: string, isApproved: boolean }) {
     if (!isApproved) {
         return (
-            <div className="flex flex-col items-center justify-center p-12 text-center border border-border rounded-xl bg-muted/20">
+            <div className="flex flex-col items-center justify-center p-12 text-center border border-border rounded-lg bg-muted/20">
                 <DollarSign className="h-10 w-10 text-muted-foreground mb-4 opacity-20" />
                 <h3 className="font-semibold text-lg text-foreground mb-2">Economics Analytics Locked</h3>
                 <p className="text-sm text-muted-foreground max-w-md">
@@ -132,7 +132,7 @@ export function DataEconomicsDashboard({ datasetId, isApproved }: { datasetId: s
                 </Card>
             </div>
 
-            <div className="bg-muted/30 border border-border p-4 rounded-xl text-sm italic text-muted-foreground flex gap-3">
+            <div className="bg-muted/30 border border-border p-4 rounded-lg text-sm italic text-muted-foreground flex gap-3">
                 <DatabaseZap className="h-5 w-5 text-primary flex-shrink-0" />
                 <p>
                     <span className="font-semibold text-foreground">FinOps Agent Insight:</span> The compute costs for this asset spiked in March. This correlates directly to the new Immunology sub-cohort onboarding. The asset license is highly utilized and renewal is strongly recommended.

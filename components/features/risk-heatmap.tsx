@@ -53,7 +53,7 @@ export function RiskHeatmap() {
     }
 
     return (
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm h-full flex flex-col relative transition-all duration-500 hover:shadow-xl">
+        <div className="rounded-lg border border-border bg-card p-6 shadow-sm h-full flex flex-col relative transition-all duration-500 hover:shadow-xl">
             <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <h3 className="font-heading font-semibold text-card-foreground">Global Risk Heatmap</h3>

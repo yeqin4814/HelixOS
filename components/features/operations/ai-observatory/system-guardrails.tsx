@@ -59,7 +59,7 @@ function GuardrailCard({ name, description, status, blockedCount, risk }: Guardr
     const isWarning = status === "Warning"
 
     return (
-        <div className={`p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden group hover:scale-[1.02] ${
+        <div className={`p-6 rounded-lg border transition-all duration-300 relative overflow-hidden group hover:scale-[1.02] ${
             isWarning 
                 ? 'border-warning/30 bg-warning/5 shadow-[0_0_20px_rgba(245,158,11,0.05)]' 
                 : 'border-border/50 bg-card/40 shadow-premium'

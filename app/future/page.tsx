@@ -41,7 +41,7 @@ export default function Vision2028CommandCenter() {
                 {/* Header Section */}
                 <header className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
                     <div className="flex items-center gap-4">
-                        <div className="h-12 w-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+                        <div className="h-12 w-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center relative overflow-hidden group">
                             <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-fuchsia-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                             <BrainCircuit className="h-6 w-6 text-indigo-400" />
                         </div>
@@ -68,7 +68,7 @@ export default function Vision2028CommandCenter() {
                             <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">Global Operations Sync</div>
                         </div>
                         <Link href="/">
-                            <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                            <button className="h-10 w-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
                                 <Rocket className="h-4 w-4 text-slate-400" />
                             </button>
                         </Link>
@@ -155,7 +155,7 @@ export default function Vision2028CommandCenter() {
                 </div>
 
                 {/* Bottom Bar: Platform Health */}
-                <footer className="mt-6 h-12 border border-white/5 rounded-2xl bg-white/5 backdrop-blur-xl flex items-center justify-between px-6 shrink-0">
+                <footer className="mt-6 h-12 border border-white/5 rounded-lg bg-white/5 backdrop-blur-xl flex items-center justify-between px-6 shrink-0">
                     <div className="flex items-center gap-3">
                         <ShieldCheck className="h-4 w-4 text-emerald-400" />
                         <span className="text-xs font-bold text-slate-300">Continuous Governance Active. 0 compliance deviations in the last 72 hours.</span>
@@ -211,7 +211,7 @@ function PillarCard({ title, subtitle, icon: Icon, color, metrics, children }: a
     }
 
     return (
-        <div className="relative rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl overflow-hidden flex flex-col p-6 group">
+        <div className="relative rounded-lg border border-white/5 bg-white/[0.02] backdrop-blur-3xl overflow-hidden flex flex-col p-6 group">
             <div className={cn("absolute inset-x-0 top-0 h-32 bg-gradient-to-b opacity-20", colorMap[color])} />
 
             <header className="relative z-10 flex items-start justify-between mb-8">
@@ -219,14 +219,14 @@ function PillarCard({ title, subtitle, icon: Icon, color, metrics, children }: a
                     <h2 className="text-xl font-black tracking-tight text-white mb-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/50 transition-all">{title}</h2>
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{subtitle}</p>
                 </div>
-                <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center border bg-black/40 shadow-inner", colorMap[color])}>
+                <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center border bg-black/40 shadow-inner", colorMap[color])}>
                     <Icon className="h-5 w-5" />
                 </div>
             </header>
 
             <div className="grid grid-cols-2 gap-4 mb-8">
                 {metrics.map((m: any, i: number) => (
-                    <div key={i} className="p-4 rounded-2xl bg-black/40 border border-white/5">
+                    <div key={i} className="p-4 rounded-lg bg-black/40 border border-white/5">
                         <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{m.label}</div>
                         <div className="text-lg font-black text-white">{m.value}</div>
                     </div>
@@ -243,7 +243,7 @@ function PillarCard({ title, subtitle, icon: Icon, color, metrics, children }: a
 
 function SwarmStatus({ name, status, detail, requiresHuman }: any) {
     return (
-        <div className="p-3 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-colors cursor-crosshair">
+        <div className="p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-colors cursor-crosshair">
             <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                     <Fingerprint className="h-3 w-3 text-slate-400" />

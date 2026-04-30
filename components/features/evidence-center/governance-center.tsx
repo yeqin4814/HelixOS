@@ -55,7 +55,7 @@ export function GovernanceCenter({
       {/* Action Toolbar Header */}
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
             <ShieldCheck className="h-5 w-5 text-primary" />
           </div>
           <div>
@@ -67,13 +67,13 @@ export function GovernanceCenter({
         <div className="flex items-center gap-3">
           <Button 
             variant="outline"
-            className="h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2 bg-white dark:bg-slate-950 border-slate-200 dark:border-white/10 hover:bg-slate-50 transition-all rounded-xl"
+            className="h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2 bg-white dark:bg-slate-950 border-slate-200 dark:border-white/10 hover:bg-slate-50 transition-all rounded-lg"
           >
             <History className="h-4 w-4" />
             Audit Ledger
           </Button>
           <Button 
-            className="h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2 shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90 text-white rounded-xl active:scale-95 transition-all"
+            className="h-10 px-6 text-[10px] font-black uppercase tracking-widest gap-2 shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90 text-white rounded-lg active:scale-95 transition-all"
           >
             <Plus className="h-4 w-4" />
             Initiate Study
@@ -102,7 +102,7 @@ export function GovernanceCenter({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="group relative bg-card/40 backdrop-blur-md border border-border rounded-[2.5rem] p-8 transition-all duration-500 hover:border-primary/40 hover:shadow-premium flex items-center gap-8 overflow-hidden"
+              className="group relative bg-card/40 backdrop-blur-md border border-border rounded-lg p-8 transition-all duration-500 hover:border-primary/40 hover:shadow-premium flex items-center gap-8 overflow-hidden"
             >
               <div className="absolute top-0 left-0 h-full w-1.5 bg-primary/20 group-hover:bg-primary transition-all duration-500" />
               <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -131,7 +131,7 @@ export function GovernanceCenter({
                 </div>
 
                 <div className="flex items-center gap-8">
-                  <div className="flex items-center gap-2 px-4 py-2 bg-muted/30 border border-border rounded-xl">
+                  <div className="flex items-center gap-2 px-4 py-2 bg-muted/30 border border-border rounded-lg">
                     <Database className="h-3.5 w-3.5 text-slate-400" />
                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{study.id}</span>
                   </div>
@@ -153,7 +153,7 @@ export function GovernanceCenter({
               <div className="flex flex-col gap-3 relative z-10">
                 <Button 
                   variant="outline" 
-                  className="h-14 w-14 rounded-2xl bg-white dark:bg-slate-950 border-slate-200 dark:border-white/10 hover:bg-primary hover:border-primary p-0 transition-all group/btn shadow-premium-subtle hover:shadow-premium"
+                  className="h-14 w-14 rounded-lg bg-white dark:bg-slate-950 border-slate-200 dark:border-white/10 hover:bg-primary hover:border-primary p-0 transition-all group/btn shadow-premium-subtle hover:shadow-premium"
                 >
                   <ChevronRight className="h-6 w-6 text-slate-900 dark:text-white group-hover/btn:text-white group-hover/btn:translate-x-1 transition-all" />
                 </Button>

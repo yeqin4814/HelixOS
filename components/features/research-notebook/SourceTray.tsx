@@ -156,7 +156,7 @@ export function TheShelf({
 
           {sources.length === 0 && isExpanded && (
              <div className="py-12 px-6 text-center space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-dashed border-slate-200 mx-auto flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-slate-50 border border-dashed border-slate-200 mx-auto flex items-center justify-center">
                    <Target className="w-5 h-5 text-slate-300" />
                 </div>
                 <div className="space-y-1">

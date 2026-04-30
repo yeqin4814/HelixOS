@@ -5,12 +5,12 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import dynamic from 'next/dynamic'
 
 const SelectionAssistant = dynamic(() => import('@/components/features/agentic-dqm/selection-assistant').then(mod => mod.SelectionAssistant), {
-    loading: () => <div className="h-full w-full bg-background/50 animate-pulse rounded-xl" />,
+    loading: () => <div className="h-full w-full bg-background/50 animate-pulse rounded-lg" />,
     ssr: false
 })
 
 const ConfidenceScorecard = dynamic(() => import('@/components/features/agentic-dqm/confidence-scorecard').then(mod => mod.ConfidenceScorecard), {
-    loading: () => <div className="h-64 w-full bg-background/50 animate-pulse rounded-xl" />
+    loading: () => <div className="h-64 w-full bg-background/50 animate-pulse rounded-lg" />
 })
 
 import { AssessmentResult, toScore, toDatasetId } from "@/packages/core/agents/src/agentic-dqm/types";
@@ -103,7 +103,7 @@ function FitAssessmentContent() {
         <div className="w-full space-y-4 min-h-[calc(100vh-180px)] flex flex-col pt-2 animate-in fade-in duration-700">
             <InlineStatus feedback={feedback} />
             {/* Header Content Bar - The "Command Ribbon" */}
-            <div className="bg-background/50 backdrop-blur-sm border border-border rounded-2xl p-2 md:p-3 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-none">
+            <div className="bg-background/50 backdrop-blur-sm border border-border rounded-lg p-2 md:p-3 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-none">
                 <div className="flex flex-wrap items-center gap-4 w-full lg:w-auto">
                     <div className="hidden md:flex items-center gap-2 px-3 border-r border-border">
                         <Target className="h-4 w-4 text-blue-600 dark:text-blue-400" />
@@ -187,14 +187,14 @@ function FitAssessmentContent() {
                 <div className="lg:col-span-4 flex flex-col h-full">
                     <SelectionAssistant
                         onAssessmentUpdate={setAssessment}
-                        className="flex-1 border-border bg-background/50 rounded-xl overflow-hidden shadow-none"
+                        className="flex-1 border-border bg-background/50 rounded-lg overflow-hidden shadow-none"
                     />
                 </div>
 
                 {/* 2. RIGHT COLUMN - INTELLIGENCE DASHBOARD (8/12) */}
                 <div className="lg:col-span-8 flex flex-col gap-4">
                     {/* Results Scorecard */}
-                    <div className="bg-background/50 rounded-xl border border-border p-4 md:p-5 flex-1 relative overflow-hidden shadow-none">
+                    <div className="bg-background/50 rounded-lg border border-border p-4 md:p-5 flex-1 relative overflow-hidden shadow-none">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-violet-500 to-blue-500 opacity-50" />
 
                         <div className="mb-6 pb-6 border-b border-border flex justify-between items-start">
@@ -251,7 +251,7 @@ function FitAssessmentContent() {
 export default function FitAssessmentPage() {
     return (
         <Suspense fallback={
-            <div className="w-full h-[calc(100vh-120px)] flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl">
+            <div className="w-full h-[calc(100vh-120px)] flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 p-6 rounded-lg">
                 <div className="flex flex-col items-center gap-4">
                     <Loader2 className="h-12 w-12 text-blue-500 animate-spin opacity-20" />
                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Loading Assessment Context…</span>

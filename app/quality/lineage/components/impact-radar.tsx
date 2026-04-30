@@ -11,7 +11,7 @@ interface ImpactRadarProps {
 
 export function ImpactRadar({ scenarios }: ImpactRadarProps) {
     return (
-        <div className="rounded-2xl border border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden shadow-premium">
+        <div className="rounded-lg border border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden shadow-premium">
             <div className="flex items-center justify-between p-4 border-b border-border bg-muted/30">
                 <div className="flex items-center gap-3">
                     <div className="h-8 w-8 rounded-lg bg-red-500/10 flex items-center justify-center border border-red-500/20">
@@ -38,7 +38,7 @@ export function ImpactRadar({ scenarios }: ImpactRadarProps) {
                                     "{scenario.summary}"
                                 </p>
                             </div>
-                            <div className="flex items-center gap-8 shrink-0 bg-muted/40 p-4 px-6 rounded-2xl border border-border/50 shadow-sm backdrop-blur-md">
+                            <div className="flex items-center gap-8 shrink-0 bg-muted/40 p-4 px-6 rounded-lg border border-border/50 shadow-sm backdrop-blur-md">
                                 <MetricCell value={scenario.impactMetrics.financialRisk} label="Capital at Risk" highlight={true} />
                                 <MetricCell value={scenario.impactMetrics.modelsOffline.toString()} label="Models Offline" />
                                 <MetricCell value={scenario.impactMetrics.policiesViolated.toString()} label="Policies Violated" />

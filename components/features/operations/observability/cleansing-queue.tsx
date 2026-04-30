@@ -7,10 +7,10 @@ import { type CleansingTask, CLEANSING_TASKS } from "@/lib/data/observability-da
 
 export function CleansingQueue() {
     return (
-        <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
+        <div className="rounded-lg border border-border/50 bg-card/40 backdrop-blur-xl overflow-hidden shadow-premium flex flex-col h-full">
             <div className="flex items-center justify-between p-6 border-b border-border/40 bg-muted/20">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-success/10 flex items-center justify-center border border-success/20">
+                    <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center border border-success/20">
                         <ListFilter className="h-5 w-5 text-success" />
                     </div>
                     <div>

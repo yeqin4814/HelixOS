@@ -117,22 +117,22 @@ export function ModelRegistry() {
                         placeholder="Search models or providers…"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 rounded-xl border border-border bg-card text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full pl-10 pr-4 py-2 rounded-lg border border-border bg-card text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                 </div>
                 <div className="flex items-center gap-3">
                     {isBusinessUser && (
                         <button
                             onClick={() => setIsConciergeOpen(true)}
-                            className="h-10 px-4 rounded-xl border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest hover:bg-primary/10 transition-all flex items-center gap-2"
+                            className="h-10 px-4 rounded-lg border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest hover:bg-primary/10 transition-all flex items-center gap-2"
                         >
                             <Sparkles className="h-4 w-4" /> Concierge Support
                         </button>
                     )}
-                    <button className="h-10 px-4 rounded-xl border border-success/20 bg-success/5 text-emerald-600 text-[10px] font-bold uppercase tracking-widest hover:bg-success/10 transition-all flex items-center gap-2 font-black">
+                    <button className="h-10 px-4 rounded-lg border border-success/20 bg-success/5 text-emerald-600 text-[10px] font-bold uppercase tracking-widest hover:bg-success/10 transition-all flex items-center gap-2 font-black">
                         <Plus className="h-4 w-4" /> Register Model
                     </button>
-                    <button className="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2">
+                    <button className="h-10 px-4 rounded-lg bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2">
                         <Activity className="h-4 w-4" /> Run Benchmark
                     </button>
                 </div>
@@ -140,7 +140,7 @@ export function ModelRegistry() {
 
             {/* Agentic Objective Selector (Business User Only) */}
             {isBusinessUser && (
-                <div className="p-6 rounded-[2rem] border border-primary/20 bg-primary/5 shadow-inner">
+                <div className="p-6 rounded-lg border border-primary/20 bg-primary/5 shadow-inner">
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
                             <Target className="h-4 w-4 text-primary" />
@@ -153,7 +153,7 @@ export function ModelRegistry() {
                             <button
                                 key={obj}
                                 onClick={() => setSelectedObjective(selectedObjective === obj ? null : obj)}
-                                className={`px-4 py-2 rounded-xl text-[10px] font-bold tracking-widest transition-all border ${selectedObjective === obj
+                                className={`px-4 py-2 rounded-lg text-[10px] font-bold tracking-widest transition-all border ${selectedObjective === obj
                                     ? 'bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20'
                                     : 'bg-background border-border text-muted-foreground hover:border-primary/50 hover:text-primary'
                                     }`}
@@ -187,14 +187,14 @@ export function ModelRegistry() {
                                 key={model.id}
                                 layoutId={model.id}
                                 onClick={() => setSelectedModel(model)}
-                                className={`p-4 rounded-2xl border transition-all cursor-pointer group ${selectedModel.id === model.id
+                                className={`p-4 rounded-lg border transition-all cursor-pointer group ${selectedModel.id === model.id
                                     ? 'border-primary bg-primary/5 shadow-md'
                                     : 'border-border bg-card hover:border-border/80 hover:bg-muted/30'
                                     }`}
                             >
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-4">
-                                        <div className={`h-10 w-10 rounded-xl flex items-center justify-center border ${idx === 0 ? 'bg-yellow-500/10 border-yellow-500/20 text-yellow-600' : 'bg-muted border-border text-muted-foreground'
+                                        <div className={`h-10 w-10 rounded-lg flex items-center justify-center border ${idx === 0 ? 'bg-yellow-500/10 border-yellow-500/20 text-yellow-600' : 'bg-muted border-border text-muted-foreground'
                                             }`}>
                                             <BrainCircuit className="h-5 w-5" />
                                         </div>
@@ -213,7 +213,7 @@ export function ModelRegistry() {
                     </div>
 
                     {/* Quick Stats Panel */}
-                    <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-6">
+                    <div className="p-6 rounded-lg border border-border bg-card shadow-sm space-y-6">
                         <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Orchestration Pulse</h4>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-1">
@@ -230,7 +230,7 @@ export function ModelRegistry() {
 
                 {/* Right: Model Detailed Analysis */}
                 <div className="col-span-12 lg:col-span-7 space-y-6">
-                    <div className="p-8 rounded-[2rem] border border-border bg-card shadow-xl relative overflow-hidden">
+                    <div className="p-8 rounded-lg border border-border bg-card shadow-xl relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-8 opacity-5">
                             <Cpu className="h-48 w-48" />
                         </div>
@@ -251,21 +251,21 @@ export function ModelRegistry() {
                             </div>
 
                             <div className="grid grid-cols-3 gap-6 mb-8">
-                                <div className="p-4 rounded-2xl bg-muted/50 border border-border">
+                                <div className="p-4 rounded-lg bg-muted/50 border border-border">
                                     <div className="flex items-center gap-2 mb-2 text-muted-foreground">
                                         <Clock className="h-4 w-4" />
                                         <span className="text-[10px] font-bold uppercase">Latency</span>
                                     </div>
                                     <p className="text-xl font-bold">{selectedModel.latencyAvg}ms</p>
                                 </div>
-                                <div className="p-4 rounded-2xl bg-muted/50 border border-border">
+                                <div className="p-4 rounded-lg bg-muted/50 border border-border">
                                     <div className="flex items-center gap-2 mb-2 text-muted-foreground">
                                         <DollarSign className="h-4 w-4" />
                                         <span className="text-[10px] font-bold uppercase">Cost / 1k</span>
                                     </div>
                                     <p className="text-xl font-bold">${selectedModel.costPer1k}</p>
                                 </div>
-                                <div className="p-4 rounded-2xl bg-muted/50 border border-border">
+                                <div className="p-4 rounded-lg bg-muted/50 border border-border">
                                     <div className="flex items-center gap-2 mb-2 text-muted-foreground">
                                         <Zap className="h-4 w-4" />
                                         <span className="text-[10px] font-bold uppercase">Throughput</span>
@@ -292,7 +292,7 @@ export function ModelRegistry() {
                     </div>
 
                     {/* Autonomous Routing Preview */}
-                    <div className="p-6 rounded-3xl bg-slate-900 text-slate-100 shadow-2xl relative overflow-hidden">
+                    <div className="p-6 rounded-lg bg-slate-900 text-slate-100 shadow-2xl relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-8 opacity-10">
                             <Activity className="h-24 w-24" />
                         </div>
@@ -310,7 +310,7 @@ export function ModelRegistry() {
 
                     {/* Guardrails & Compliance Section (New) */}
                     <div className="grid grid-cols-2 gap-6">
-                        <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+                        <div className="p-6 rounded-lg border border-border bg-card shadow-sm space-y-4">
                             <div className="flex items-center justify-between">
                                 <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Guardrails & Safety</h4>
                                 <ShieldCheck className="h-4 w-4 text-success" />
@@ -333,7 +333,7 @@ export function ModelRegistry() {
                             </div>
                         </div>
 
-                        <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+                        <div className="p-6 rounded-lg border border-border bg-card shadow-sm space-y-4">
                             <div className="flex items-center justify-between">
                                 <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Compliance Stack</h4>
                                 <Lock className="h-4 w-4 text-primary" />

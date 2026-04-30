@@ -27,7 +27,7 @@ export default function LineagePage() {
                 size="compact"
             >
                 <div className="flex gap-4">
-                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-3 px-4 flex items-center gap-4 group shadow-sm">
                         <div className="p-2 bg-violet-500/10 rounded-lg text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform border border-violet-500/20">
                             <Share2 className="h-4 w-4" />
                         </div>
@@ -36,7 +36,7 @@ export default function LineagePage() {
                             <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Nodes</div>
                         </div>
                     </div>
-                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-3 px-4 flex items-center gap-4 group shadow-sm">
                         <div className="p-2 bg-emerald-500/10 rounded-lg text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform border border-emerald-500/20">
                             <Activity className="h-4 w-4" />
                         </div>

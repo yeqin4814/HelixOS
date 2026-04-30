@@ -64,7 +64,7 @@ export default function LineagePage() {
                             }}
                         />
                         <div className="mt-4 px-2 space-y-3">
-                            <div className="flex items-center justify-between px-2.5 py-2 bg-muted/50 rounded-xl border border-border">
+                            <div className="flex items-center justify-between px-2.5 py-2 bg-muted/50 rounded-lg border border-border">
                                 <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Context</span>
                                 <span data-testid="focused-id-display" className="text-[10px] font-black text-indigo-600 px-2 py-0.5 bg-indigo-50/50 rounded-md border border-indigo-100 tabular-nums">
                                     {focusedAssetId || 'Global View'}
@@ -76,7 +76,7 @@ export default function LineagePage() {
                                 data-testid="clear-focus-btn"
                                 disabled={!focusedAssetId}
                                 className={cn(
-                                    "w-full text-[9px] font-black uppercase tracking-widest h-8 flex items-center justify-center rounded-xl transition-all gap-2 focus-visible:ring-2 focus-visible:ring-indigo-500 outline-none shadow-sm",
+                                    "w-full text-[9px] font-black uppercase tracking-widest h-8 flex items-center justify-center rounded-lg transition-all gap-2 focus-visible:ring-2 focus-visible:ring-indigo-500 outline-none shadow-sm",
                                     focusedAssetId
                                         ? "bg-card border border-border text-muted-foreground hover:bg-muted hover:border-border"
                                         : "bg-muted/50 text-muted-foreground/40 border-transparent cursor-not-allowed opacity-50"
@@ -102,7 +102,7 @@ export default function LineagePage() {
                                     setIsPanelVisible(true)
                                 }}
                                 className={cn(
-                                    "w-full text-left p-4 rounded-2xl transition-all duration-300 border relative group overflow-hidden",
+                                    "w-full text-left p-4 rounded-lg transition-all duration-300 border relative group overflow-hidden",
                                     mode === m.id
                                         ? "bg-primary text-primary-foreground shadow-premium scale-[1.02] border-white/20"
                                         : "bg-transparent border-transparent hover:bg-primary/5 text-muted-foreground hover:text-foreground"
@@ -130,7 +130,7 @@ export default function LineagePage() {
                         <div className="space-y-2 px-1">
                             <button
                                 type="button"
-                                className="w-full flex flex-col gap-1.5 p-3 rounded-2xl bg-card border border-border hover:border-indigo-200 hover:bg-indigo-50/10 transition-all text-left group"
+                                className="w-full flex flex-col gap-1.5 p-3 rounded-lg bg-card border border-border hover:border-indigo-200 hover:bg-indigo-50/10 transition-all text-left group"
                                 onClick={() => handleIncidentClick("1")}
                             >
                                 <div className="flex items-center justify-between w-full">
@@ -144,7 +144,7 @@ export default function LineagePage() {
                             </button>
 
                             <Link href="/lineage/impact-report/4" className="block">
-                                <div className="w-full flex flex-col gap-1.5 p-3 rounded-2xl bg-card border border-border hover:border-amber-200 hover:bg-amber-50/10 transition-all text-left group">
+                                <div className="w-full flex flex-col gap-1.5 p-3 rounded-lg bg-card border border-border hover:border-amber-200 hover:bg-amber-50/10 transition-all text-left group">
                                     <div className="flex items-center justify-between w-full">
                                         <div className="flex items-center gap-2">
                                             <div className="h-2 w-2 rounded-full bg-amber-500" />
@@ -160,7 +160,7 @@ export default function LineagePage() {
                 </div>
 
                 <div className="p-4 border-t border-border bg-muted/30">
-                    <div className="bg-card p-3 rounded-xl border border-border">
+                    <div className="bg-card p-3 rounded-lg border border-border">
                         <div className="flex items-center gap-2 mb-2">
                             <Info className="h-3.5 w-3.5 text-muted-foreground" />
                             <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Node Status</span>
@@ -196,7 +196,7 @@ export default function LineagePage() {
                         <Separator orientation="vertical" className="h-4 hidden sm:block opacity-20" />
                         <div className="flex flex-wrap items-center gap-6">
                             <div className="flex items-center gap-3 transition-transform hover:scale-105 cursor-default">
-                                <div className="p-1.5 rounded-xl bg-primary/5 text-primary shadow-sm border border-primary/10">
+                                <div className="p-1.5 rounded-lg bg-primary/5 text-primary shadow-sm border border-primary/10">
                                     <Activity className="h-3.5 w-3.5" />
                                 </div>
                                 <div className="flex flex-col">
@@ -206,7 +206,7 @@ export default function LineagePage() {
                             </div>
 
                             <div className="flex items-center gap-3 transition-transform hover:scale-105 cursor-default">
-                                <div className="p-1.5 rounded-xl bg-emerald-500/5 text-success shadow-sm border border-emerald-500/10">
+                                <div className="p-1.5 rounded-lg bg-emerald-500/5 text-success shadow-sm border border-emerald-500/10">
                                     <ShieldCheck className="h-3.5 w-3.5" />
                                 </div>
                                 <div className="flex flex-col">
@@ -225,14 +225,14 @@ export default function LineagePage() {
                         <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 px-4 rounded-xl text-xs font-bold text-muted-foreground"
+                            className="h-9 px-4 rounded-lg text-xs font-bold text-muted-foreground"
                             onClick={handleExport}
                         >
                             Export DAG
                         </Button>
                         <InlineStatus feedback={feedback.feedback} />
                         <Link href="/lineage/audit">
-                            <Button size="sm" className="h-9 px-4 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 shadow-md">
+                            <Button size="sm" className="h-9 px-4 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 shadow-md">
                                 Run Global Audit
                             </Button>
                         </Link>
@@ -240,7 +240,7 @@ export default function LineagePage() {
                             <Button
                                 size="sm"
                                 variant="outline"
-                                className="h-9 px-4 rounded-xl text-xs font-bold border-indigo-200 text-indigo-600 hover:bg-indigo-50 animate-in fade-in zoom-in duration-300"
+                                className="h-9 px-4 rounded-lg text-xs font-bold border-indigo-200 text-indigo-600 hover:bg-indigo-50 animate-in fade-in zoom-in duration-300"
                                 onClick={() => setIsPanelVisible(true)}
                             >
                                 <Eye className="h-3.5 w-3.5 mr-2" />
@@ -268,17 +268,17 @@ export default function LineagePage() {
                             Automated agent has traced the failure to <span className="text-foreground font-bold">Patient_EMR_Source</span>. Drift began 4:12 PM.
                         </p>
                         <div className="space-y-2 mb-5">
-                            <div className="p-3 bg-muted/50 rounded-xl border border-border flex items-center justify-between">
+                            <div className="p-3 bg-muted/50 rounded-lg border border-border flex items-center justify-between">
                                 <span className="text-[11px] font-bold text-muted-foreground">Confidence Score</span>
                                 <span className="text-xs font-black text-indigo-600">92%</span>
                             </div>
-                            <div className="p-3 bg-muted/50 rounded-xl border border-border flex items-center justify-between">
+                            <div className="p-3 bg-muted/50 rounded-lg border border-border flex items-center justify-between">
                                 <span className="text-[11px] font-bold text-muted-foreground">Affected Downstream</span>
                                 <span className="text-xs font-black text-rose-600">4 Assets</span>
                             </div>
                         </div>
                         <Button
-                            className="w-full bg-indigo-600 hover:bg-indigo-700 h-10 rounded-xl font-bold text-sm"
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 h-10 rounded-lg font-bold text-sm"
                             onClick={() => feedback.setSuccess("Fix Initiated: Transformation v2.1 deployment sequence started.")}
                         >
                             Initiate Automated Fix
@@ -299,17 +299,17 @@ export default function LineagePage() {
                             Simulating migration of <span className="text-foreground font-bold">Oncology_Gold_Standard</span> to v3.0.0.
                         </p>
                         <div className="grid grid-cols-2 gap-3 mb-5">
-                            <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col">
+                            <div className="p-3 bg-amber-50/50 rounded-lg border border-amber-100 flex flex-col">
                                 <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tighter">Broken Links</span>
                                 <span className="text-lg font-black text-amber-900">14</span>
                             </div>
-                            <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col">
+                            <div className="p-3 bg-amber-50/50 rounded-lg border border-amber-100 flex flex-col">
                                 <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tighter">Risky Nodes</span>
                                 <span className="text-lg font-black text-amber-900">8</span>
                             </div>
                         </div>
                         <Link href="/lineage/impact-report/2">
-                            <Button className="w-full bg-amber-600 hover:bg-amber-700 h-10 rounded-xl font-bold text-sm">Download Impact Report</Button>
+                            <Button className="w-full bg-amber-600 hover:bg-amber-700 h-10 rounded-lg font-bold text-sm">Download Impact Report</Button>
                         </Link>
                     </LineageContextPanel>
 
@@ -324,7 +324,7 @@ export default function LineagePage() {
                             <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Pending</span>
                         </div>
                         <div className="space-y-3 mb-5">
-                            <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                            <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-100">
                                 <div className="text-[10px] font-bold text-emerald-700 uppercase mb-1">Proposed Change</div>
                                 <div className="text-xs font-medium text-muted-foreground">Merge inferred link between <span className="font-bold">Claims</span> & <span className="font-bold">Sales_Master</span>?</div>
                             </div>
@@ -332,13 +332,13 @@ export default function LineagePage() {
                         <div className="flex gap-2">
                             <Button
                                 variant="outline"
-                                className="flex-1 border-emerald-200 text-emerald-700 hover:bg-emerald-50 h-10 rounded-xl font-bold"
+                                className="flex-1 border-emerald-200 text-emerald-700 hover:bg-emerald-50 h-10 rounded-lg font-bold"
                                 onClick={() => feedback.setLoading("Check Rejected: AI inference marked as inaccurate. Retraining...")}
                             >
                                 Reject
                             </Button>
                             <Button
-                                className="flex-1 bg-emerald-600 hover:bg-emerald-700 h-10 rounded-xl font-bold"
+                                className="flex-1 bg-emerald-600 hover:bg-emerald-700 h-10 rounded-lg font-bold"
                                 onClick={() => feedback.setSuccess("Link Verified: Metadata relationship committed to 21 CFR Store.")}
                             >
                                 Verify Link

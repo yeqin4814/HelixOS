@@ -155,7 +155,7 @@ function HelixCommandHUDInner() {
                         <PersonaSwitcher />
                         <div className="flex gap-2">
                             {[Bell, Settings].map((Icon, i) => (
-                                <button key={i} className="h-10 w-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-teal-500/40 text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-all">
+                                <button key={i} className="h-10 w-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-teal-500/40 text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-all">
                                     <Icon className="h-4 w-4" />
                                 </button>
                             ))}
@@ -191,7 +191,7 @@ function HelixCommandHUDInner() {
             </aside>
 
             {/* Floating Navigation Dock */}
-            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 rounded-2xl bg-white/60 dark:bg-slate-900/40 backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 transition-all">
+            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 rounded-lg bg-white/60 dark:bg-slate-900/40 backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 transition-all">
                 <PersonaGuard requiredRole="any">
                     <div className="flex items-center gap-2">
                         {NAV_ITEMS.map((item, i) => (
@@ -199,7 +199,7 @@ function HelixCommandHUDInner() {
                                 key={i}
                                 onClick={() => setActiveTab(item.id as CDOTab)}
                                 className={cn(
-                                    "flex items-center gap-3 px-5 py-2.5 rounded-xl transition-all group outline-none",
+                                    "flex items-center gap-3 px-5 py-2.5 rounded-lg transition-all group outline-none",
                                     activeTab === item.id
                                         ? "bg-teal-600 dark:bg-teal-500 text-white dark:text-slate-950 shadow-[0_0_20px_rgba(45,212,191,0.3)]"
                                         : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5"

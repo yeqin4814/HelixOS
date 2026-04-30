@@ -16,11 +16,11 @@ export function PartnershipAdvisoryPanel({
 }: PartnershipAdvisoryPanelProps) {
     return (
         <div className="col-span-4 space-y-4">
-            <div className="p-2 rounded-3xl border border-border bg-card shadow-sm group hover:border-primary/20 transition-colors">
+            <div className="p-2 rounded-lg border border-border bg-card shadow-sm group hover:border-primary/20 transition-colors">
                 <PartnershipRadar data={selectedVendor.radar} vendorName={selectedVendor.name} />
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 text-slate-100 shadow-xl relative overflow-hidden group">
+            <div className="p-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-100 shadow-xl relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                     <MessageSquare className="h-32 w-32 rotate-12" />
                 </div>
@@ -53,7 +53,7 @@ export function PartnershipAdvisoryPanel({
                                 <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Outreach & Engagement</span>
                                 <button
                                     onClick={() => onAIAction("OUTREACH", "Consolidate Outreach", selectedVendor.id, selectedVendor.name)}
-                                    className="w-full h-8 rounded-xl bg-success/10 text-emerald-400 border border-success/20 hover:bg-success/20 transition-all text-[10px] font-bold uppercase tracking-widest px-3 flex items-center justify-between"
+                                    className="w-full h-8 rounded-lg bg-success/10 text-emerald-400 border border-success/20 hover:bg-success/20 transition-all text-[10px] font-bold uppercase tracking-widest px-3 flex items-center justify-between"
                                 >
                                     <span>Consolidate Outreach</span>
                                     <ArrowUpRight className="h-3 w-3" />

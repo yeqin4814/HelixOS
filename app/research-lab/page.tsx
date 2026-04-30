@@ -193,8 +193,8 @@ export default function ResearchLabPage() {
                                     }}
                                 >
                                     <Link href={module.href} className="group block h-full">
-                                        <div className={`p-8 rounded-[2.5rem] glass-premium border-white/50 dark:border-white/10 transition-all duration-500 hover:scale-[1.03] hover:shadow-premium flex flex-col items-start gap-8 h-full relative overflow-hidden group-active:scale-95`}>
-                                            <div className="p-5 rounded-2xl bg-background shadow-premium group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 border border-border/50">
+                                        <div className={`p-8 rounded-lg glass-premium border-white/50 dark:border-white/10 transition-all duration-500 hover:scale-[1.03] hover:shadow-premium flex flex-col items-start gap-8 h-full relative overflow-hidden group-active:scale-95`}>
+                                            <div className="p-5 rounded-lg bg-background shadow-premium group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 border border-border/50">
                                                 <module.icon className={`w-8 h-8 ${module.color}`} />
                                             </div>
                                             
@@ -223,7 +223,7 @@ export default function ResearchLabPage() {
             </div>
 
             {/* Global Stats Footer */}
-            <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-[2.5rem] p-12 text-white overflow-hidden relative border border-white/5">
+            <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-lg p-12 text-white overflow-hidden relative border border-white/5">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 blur-[100px] rounded-full" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full" />
                 

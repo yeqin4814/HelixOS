@@ -13,7 +13,7 @@ export function RegistrySearchBox({ onSelect }: { onSelect: (model: any) => void
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" />
             <Input
                 placeholder="Search enterprise models…"
-                className="pl-9 h-10 rounded-xl border-border/50 focus:border-primary/50 bg-background/50"
+                className="pl-9 h-10 rounded-lg border-border/50 focus:border-primary/50 bg-background/50"
                 value={tempQuery}
                 onChange={(e) => setTempQuery(e.target.value)}
             />

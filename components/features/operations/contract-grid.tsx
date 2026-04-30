@@ -73,7 +73,7 @@ export function ContractGrid() {
     )
 
     return (
-        <div className="bg-card/50 backdrop-blur-md border border-border shadow-sm rounded-2xl overflow-hidden flex flex-col h-full">
+        <div className="bg-card/50 backdrop-blur-md border border-border shadow-sm rounded-lg overflow-hidden flex flex-col h-full">
             {/* Toolbar */}
             <div className="p-4 border-b border-border flex items-center justify-between bg-muted/30">
                 <div className="flex items-center gap-4">
@@ -84,12 +84,12 @@ export function ContractGrid() {
                             placeholder="Search contracts…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-72 transition-all shadow-sm"
+                            className="pl-9 pr-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-72 transition-all shadow-sm"
                         />
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <button className="px-4 py-2 bg-card border border-border text-foreground text-sm font-semibold rounded-xl shadow-sm hover:bg-muted transition-colors flex items-center gap-2">
+                    <button className="px-4 py-2 bg-card border border-border text-foreground text-sm font-semibold rounded-lg shadow-sm hover:bg-muted transition-colors flex items-center gap-2">
                         <AlertTriangle className="h-4 w-4 text-rose-500" /> Show Breached
                     </button>
                 </div>
@@ -158,7 +158,7 @@ export function ContractGrid() {
                                             className="overflow-hidden bg-muted/20 border-t border-border/50"
                                         >
                                             <div className="px-6 py-6 pl-[30%]">
-                                                <div className="p-5 bg-card border border-border rounded-xl shadow-premium">
+                                                <div className="p-5 bg-card border border-border rounded-lg shadow-premium">
                                                     <h4 className="text-sm font-bold text-foreground mb-2">Contract Terms & SLAs</h4>
                                                     <p className="text-sm text-muted-foreground mb-4">{contract.description}</p>
 

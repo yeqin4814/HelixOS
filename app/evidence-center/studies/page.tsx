@@ -451,7 +451,7 @@ export default function StudiesPage() {
                 </div>
 
                 {/* Table */}
-                <div className="rounded-xl border border-border bg-card overflow-hidden">
+                <div className="rounded-lg border border-border bg-card overflow-hidden">
                     <Table>
                         <TableHeader className="bg-muted/50">
                             <TableRow>

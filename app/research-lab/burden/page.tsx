@@ -37,7 +37,7 @@ export default function BurdenMapPage() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-white/10 text-left">
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-teal-500/10 text-teal-500 shadow-sm transition-transform hover:scale-110">
+                        <div className="p-3 rounded-lg bg-teal-500/10 text-teal-500 shadow-sm transition-transform hover:scale-110">
                             <Network className="w-8 h-8" />
                         </div>
                         <div className="space-y-1">
@@ -47,14 +47,14 @@ export default function BurdenMapPage() {
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
-                    <button className="flex items-center gap-2 px-6 py-3 rounded-2xl border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-teal-500 transition-all">
+                    <button className="flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-200 dark:border-white/10 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-teal-500 transition-all">
                         <Map className="w-4 h-4" /> Global View
                     </button>
                     <button 
                         onClick={handleOptimizationSweep}
                         disabled={isOptimizing}
                         className={cn(
-                            "flex items-center gap-3 px-8 py-3 rounded-3xl font-black text-xs uppercase tracking-widest shadow-xl transition-all ring-4 ring-teal-500/10 active:scale-95",
+                            "flex items-center gap-3 px-8 py-3 rounded-lg font-black text-xs uppercase tracking-widest shadow-xl transition-all ring-4 ring-teal-500/10 active:scale-95",
                             isOptimizing ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-teal-600 text-white shadow-teal-500/20 hover:scale-[1.03] hover:bg-teal-700"
                         )}
                     >
@@ -82,7 +82,7 @@ export default function BurdenMapPage() {
                                     <motion.div 
                                         key={stat.name} 
                                         layout
-                                        className="px-8 py-6 rounded-[32px] bg-white dark:bg-black/40 border border-slate-200 dark:border-white/10 flex flex-col items-center gap-1 shadow-sm backdrop-blur-md"
+                                        className="px-8 py-6 rounded-lg bg-white dark:bg-black/40 border border-slate-200 dark:border-white/10 flex flex-col items-center gap-1 shadow-sm backdrop-blur-md"
                                     >
                                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{stat.name}</span>
                                         <AnimatePresence mode="wait">
@@ -114,7 +114,7 @@ export default function BurdenMapPage() {
                                 { site: "Mount Sinai Hospital", action: "Scale Enrollment", burden: "24%", change: "+12%" },
                                 { site: "SF Medical Center", action: "Switch to Remote", burden: "82%", change: "Pilot" },
                              ].map((choice) => (
-                                <div key={choice.site} className="p-8 rounded-[40px] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between group hover:border-teal-500/30 transition-all hover:-translate-y-1">
+                                <div key={choice.site} className="p-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm flex items-center justify-between group hover:border-teal-500/30 transition-all hover:-translate-y-1">
                                     <div className="space-y-2 text-left">
                                         <h4 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight leading-none">{choice.site}</h4>
                                         <div className="text-[10px] font-black text-teal-500 uppercase tracking-widest leading-none">{choice.action}</div>
@@ -152,7 +152,7 @@ export default function BurdenMapPage() {
                                         />
                                     </div>
                                 </div>
-                                <button className="w-full py-5 rounded-[32px] bg-white text-teal-900 font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-black/40 hover:scale-[1.05] active:scale-95 transition-all">
+                                <button className="w-full py-5 rounded-lg bg-white text-teal-900 font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-black/40 hover:scale-[1.05] active:scale-95 transition-all">
                                     OPTIMIZE PROTOCOL
                                 </button>
                             </div>
@@ -182,7 +182,7 @@ export default function BurdenMapPage() {
                               </div>
                            </div>
 
-                           <div className="p-5 rounded-3xl bg-teal-500/5 border border-teal-500/20 space-y-3">
+                           <div className="p-5 rounded-lg bg-teal-500/5 border border-teal-500/20 space-y-3">
                               <div className="flex items-center gap-3">
                                  <Sparkles className="w-4 h-4 text-teal-500 shrink-0" />
                                  <span className="text-[11px] font-black text-teal-600 dark:text-teal-400 italic uppercase">Access Recommendation</span>
@@ -200,7 +200,7 @@ export default function BurdenMapPage() {
                                      feedback.setSuccess("Audit Complete: Protocol adjusted for 94% diversity reach.")
                                  }, 2000)
                               }}
-                              className="w-full py-4 rounded-[32px] bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] active:scale-95 transition-all shadow-xl shadow-black/10 flex items-center justify-center gap-2"
+                              className="w-full py-4 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.05] active:scale-95 transition-all shadow-xl shadow-black/10 flex items-center justify-center gap-2"
                            >
                               {isInclusionScanning ? <Loader2 className="w-4 h-4 animate-spin text-teal-500" /> : <Gauge className="w-4 h-4 text-teal-500" />}
                               RECALIBRATE ACCESS

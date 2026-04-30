@@ -46,7 +46,7 @@ export function IncidentPanel({ incident, onClose }: IncidentPanelProps) {
                 </div>
 
                 {/* Metric Context Card */}
-                <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">AI Diagnostic Context</div>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
@@ -75,7 +75,7 @@ export function IncidentPanel({ incident, onClose }: IncidentPanelProps) {
                                     router.push(`/lineage?focus=${incident.lineageNodeId}`);
                                     onClose();
                                 }}
-                                className="w-full flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl hover:border-primary hover:shadow-sm transition-all group"
+                                className="w-full flex items-center justify-between p-3 bg-white border border-slate-200 rounded-lg hover:border-primary hover:shadow-sm transition-all group"
                             >
                                 <div className="flex items-center gap-3">
                                     <div className="p-1.5 bg-blue-50 text-blue-600 rounded-lg">
@@ -90,7 +90,7 @@ export function IncidentPanel({ incident, onClose }: IncidentPanelProps) {
                             </button>
                         )}
 
-                        <button className="w-full flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl hover:border-primary hover:shadow-sm transition-all group">
+                        <button className="w-full flex items-center justify-between p-3 bg-white border border-slate-200 rounded-lg hover:border-primary hover:shadow-sm transition-all group">
                             <div className="flex items-center gap-3">
                                 <div className="p-1.5 bg-indigo-50 text-indigo-600 rounded-lg">
                                     <MessageSquare className="h-4 w-4" />
@@ -108,10 +108,10 @@ export function IncidentPanel({ incident, onClose }: IncidentPanelProps) {
 
             {/* Sticky Footer Actions */}
             <div className="p-4 border-t border-slate-200 bg-white flex gap-2">
-                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-success text-white rounded-xl font-bold text-sm shadow-sm hover:bg-emerald-600 transition-colors">
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-success text-white rounded-lg font-bold text-sm shadow-sm hover:bg-emerald-600 transition-colors">
                     <Check className="h-4 w-4" /> Resolve
                 </button>
-                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-100 text-slate-600 rounded-xl font-bold text-sm shadow-sm hover:bg-slate-200 transition-colors">
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-100 text-slate-600 rounded-lg font-bold text-sm shadow-sm hover:bg-slate-200 transition-colors">
                     <AlertTriangle className="h-4 w-4" /> False Positive
                 </button>
             </div>

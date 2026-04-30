@@ -16,7 +16,7 @@ export const UseCaseCard = memo(function UseCaseCard({ useCase, onClick }: UseCa
     return (
         <div
             onClick={onClick}
-            className="group relative rounded-3xl border border-border/50 bg-card p-6 shadow-sm transition-all hover:shadow-premium hover:border-primary/40 flex flex-col h-full cursor-pointer overflow-hidden dark:bg-white/[0.02] backdrop-blur-sm"
+            className="group relative rounded-lg border border-border/50 bg-card p-6 shadow-sm transition-all hover:shadow-premium hover:border-primary/40 flex flex-col h-full cursor-pointer overflow-hidden dark:bg-white/[0.02] backdrop-blur-sm"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             
@@ -24,7 +24,7 @@ export const UseCaseCard = memo(function UseCaseCard({ useCase, onClick }: UseCa
             <div className="relative z-10 flex items-start justify-between mb-5">
                 <div className="flex items-center gap-3">
                     <div className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-xl bg-muted border border-border/50 transition-colors group-hover:bg-primary/10 group-hover:border-primary/20",
+                        "flex h-10 w-10 items-center justify-center rounded-lg bg-muted border border-border/50 transition-colors group-hover:bg-primary/10 group-hover:border-primary/20",
                         meta?.color
                     )}>
                         <Icon className="h-5 w-5" />

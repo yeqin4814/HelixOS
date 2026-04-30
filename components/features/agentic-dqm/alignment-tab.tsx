@@ -280,7 +280,7 @@ export const AlignmentTab = ({
                                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
-                                className="mb-12 p-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg relative overflow-hidden group"
+                                className="mb-12 p-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-lg relative overflow-hidden group"
                             >
                                 <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none group-hover:scale-110 transition-transform duration-1000">
                                     <CloudUpload className="h-32 w-32 text-indigo-600" />
@@ -290,7 +290,7 @@ export const AlignmentTab = ({
                                 <div className="relative z-10">
                                     <div className="flex justify-between items-center mb-8">
                                         <div className="flex items-center gap-5">
-                                            <div className="h-14 w-14 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center border border-indigo-100 dark:border-indigo-800/50 shadow-sm">
+                                            <div className="h-14 w-14 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center border border-indigo-100 dark:border-indigo-800/50 shadow-sm">
                                                 <Upload className="h-7 w-7 text-indigo-600 dark:text-indigo-400 animate-bounce" />
                                             </div>
                                             <div className="space-y-0.5">
@@ -329,7 +329,7 @@ export const AlignmentTab = ({
                                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
-                                className="mb-12 p-10 bg-slate-900 dark:bg-indigo-600 rounded-xl shadow-lg relative overflow-hidden group"
+                                className="mb-12 p-10 bg-slate-900 dark:bg-indigo-600 rounded-lg shadow-lg relative overflow-hidden group"
                             >
                                 <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-1000">
                                     <Bot className="h-32 w-32 text-white" />
@@ -339,7 +339,7 @@ export const AlignmentTab = ({
                                 <div className="relative z-10 text-white">
                                     <div className="flex justify-between items-center mb-8">
                                         <div className="flex items-center gap-5">
-                                            <div className="h-14 w-14 rounded-2xl bg-white/10 backdrop-blur-xl flex items-center justify-center border border-white/20 shadow-xl">
+                                            <div className="h-14 w-14 rounded-lg bg-white/10 backdrop-blur-xl flex items-center justify-center border border-white/20 shadow-xl">
                                                 <Bot className="h-7 w-7 text-white animate-bounce-subtle" />
                                             </div>
                                             <div className="space-y-0.5">
@@ -362,11 +362,11 @@ export const AlignmentTab = ({
                                         </motion.div>
                                     </div>
                                     <div className="mt-8 flex flex-wrap gap-4">
-                                        <div className="bg-white/5 backdrop-blur-md px-5 py-2.5 rounded-2xl flex items-center gap-3 border border-white/10 hover:bg-white/10 transition-colors">
+                                        <div className="bg-white/5 backdrop-blur-md px-5 py-2.5 rounded-lg flex items-center gap-3 border border-white/10 hover:bg-white/10 transition-colors">
                                             <Activity className="h-4 w-4 text-indigo-300" />
                                             <span className="text-sm font-bold uppercase tracking-wider">Lex Terminology Check</span>
                                         </div>
-                                        <div className="bg-white/5 backdrop-blur-md px-5 py-2.5 rounded-2xl flex items-center gap-3 border border-white/10 hover:bg-white/10 transition-colors">
+                                        <div className="bg-white/5 backdrop-blur-md px-5 py-2.5 rounded-lg flex items-center gap-3 border border-white/10 hover:bg-white/10 transition-colors">
                                             <ShieldAlert className="h-4 w-4 text-emerald-300" />
                                             <span className="text-sm font-bold uppercase tracking-wider">Provost Logic Audit</span>
                                         </div>
@@ -408,13 +408,13 @@ export const AlignmentTab = ({
                         <motion.div 
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-white dark:bg-slate-900/50 p-10 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/20 dark:shadow-none relative overflow-hidden group backdrop-blur-sm"
+                            className="bg-white dark:bg-slate-900/50 p-10 rounded-lg border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/20 dark:shadow-none relative overflow-hidden group backdrop-blur-sm"
                         >
                             <div className="relative z-10 space-y-8">
                                 {dataSourceMode === 'pipeline' && (
                                     <div className="flex gap-6 items-stretch">
                                         <div className="w-[35%] group/stage relative">
-                                            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-[32px] blur opacity-0 group-hover/stage:opacity-100 transition duration-1000 group-hover/stage:duration-200"></div>
+                                            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-lg blur opacity-0 group-hover/stage:opacity-100 transition duration-1000 group-hover/stage:duration-200"></div>
                                             <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[28px] shadow-sm hover:shadow-md transition-all space-y-3">
                                                 <div className="flex items-center gap-2 mb-1">
                                                     <div className="h-6 w-6 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center">
@@ -429,7 +429,7 @@ export const AlignmentTab = ({
                                             </div>
                                         </div>
                                         <div className="flex-1 group/asset relative">
-                                            <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-[32px] blur opacity-0 group-hover/asset:opacity-100 transition duration-1000 group-hover/asset:duration-200"></div>
+                                            <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-lg blur opacity-0 group-hover/asset:opacity-100 transition duration-1000 group-hover/asset:duration-200"></div>
                                             <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[28px] shadow-sm hover:shadow-md transition-all space-y-3">
                                                 <div className="flex items-center gap-2 mb-1">
                                                     <div className="h-6 w-6 rounded-lg bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center">
@@ -468,7 +468,7 @@ export const AlignmentTab = ({
                                         <div className="absolute top-0 right-0 p-4 opacity-5">
                                             <Sparkles className="h-24 w-24 text-indigo-600" />
                                         </div>
-                                        <div className="h-14 w-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 relative z-10">
+                                        <div className="h-14 w-14 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 relative z-10">
                                             <Bot className="h-7 w-7" />
                                         </div>
                                         <div className="flex-1 relative z-10">
@@ -493,7 +493,7 @@ export const AlignmentTab = ({
                                     </div>
                                     
                                     {detectedTables.length === 0 ? (
-                                        <div className="p-6 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-center">
+                                        <div className="p-6 rounded-lg border-2 border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-center">
                                             <Database className="h-5 w-5 text-slate-300 dark:text-slate-600 mx-auto mb-2 opacity-50" aria-hidden="true" />
                                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Awaiting Stage Initialization</p>
                                         </div>
@@ -515,7 +515,7 @@ export const AlignmentTab = ({
                                             {/* Add New Source Button */}
                                             <div 
                                                 onClick={() => fileInputRef.current?.click()}
-                                                className="group cursor-pointer rounded-[24px] p-4 transition-all border-2 border-dashed border-slate-200 dark:border-slate-800 bg-transparent flex flex-col items-center justify-center hover:border-indigo-400/50 hover:bg-slate-50 dark:hover:bg-slate-900/50 min-h-[88px]"
+                                                className="group cursor-pointer rounded-lg p-4 transition-all border-2 border-dashed border-slate-200 dark:border-slate-800 bg-transparent flex flex-col items-center justify-center hover:border-indigo-400/50 hover:bg-slate-50 dark:hover:bg-slate-900/50 min-h-[88px]"
                                             >
                                                 <Upload className="h-5 w-5 text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 transition-colors mb-2" aria-hidden="true" />
                                                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-indigo-600 transition-colors">Add Additional Source</span>
@@ -531,7 +531,7 @@ export const AlignmentTab = ({
                                                 onClick={handleRunProfiling}
                                                 disabled={isProfiling}
                                                 aria-label="Run Profiler"
-                                                className="flex-1 h-14 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-bold uppercase tracking-widest text-[10px]"
+                                                className="flex-1 h-14 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-bold uppercase tracking-widest text-[10px]"
                                             >
                                                 {isProfiling ? <Activity className="h-4 w-4 mr-2 animate-spin" /> : <Activity className="h-4 w-4 mr-2 text-indigo-500" />}
                                                 Run Profiler
@@ -541,7 +541,7 @@ export const AlignmentTab = ({
                                                 onClick={onRunValidation}
                                                 disabled={isValidating}
                                                 aria-label="Run Pre-flight Validation"
-                                                className="flex-1 h-14 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-bold uppercase tracking-widest text-[10px]"
+                                                className="flex-1 h-14 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-bold uppercase tracking-widest text-[10px]"
                                             >
                                                 {isValidating ? <Activity className="h-4 w-4 mr-2 animate-spin" /> : <ShieldCheck className="h-4 w-4 mr-2 text-success" />}
                                                 Run Pre-flight
@@ -552,7 +552,7 @@ export const AlignmentTab = ({
                                             onClick={hasInitialized ? handleRunAutomap : handleInitialize}
                                             disabled={isInitializing || isBatchRunning}
                                             aria-label={hasInitialized ? "Run Automap" : "Initialize Sequential Pipeline"}
-                                            className="w-full h-16 bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 rounded-xl font-black uppercase tracking-[0.2em] text-[11px] shadow-2xl shadow-indigo-100 dark:shadow-none transition-all group"
+                                            className="w-full h-16 bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 rounded-lg font-black uppercase tracking-[0.2em] text-[11px] shadow-2xl shadow-indigo-100 dark:shadow-none transition-all group"
                                         >
                                             <div className="flex items-center justify-center gap-3">
                                                 <span>
@@ -586,13 +586,13 @@ export const AlignmentTab = ({
                                     animate={{ opacity: 1, y: 0 }}
                                     className="grid grid-cols-2 gap-8 mt-10"
                                 >
-                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
+                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
                                         <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
                                             <TableIcon className="h-3 w-3 text-indigo-500" aria-hidden="true" /> Total Records
                                         </div>
                                         <div className="text-4xl font-bold font-mono text-slate-900 dark:text-white tracking-tighter tabular-nums leading-none">{stats.rowCount.toLocaleString()}</div>
                                     </div>
-                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
+                                    <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm group/stat hover:border-indigo-500/30 transition-colors">
                                         <div className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-4 flex items-center gap-2">
                                             <Zap className="h-3 w-3 text-warning" aria-hidden="true" /> Detected Domains
                                         </div>
@@ -650,7 +650,7 @@ export const AlignmentTab = ({
                                                 transition={{ delay: i * 0.05, type: "spring", damping: 20, stiffness: 100 }}
                                             >
                                                 <Card className={cn(
-                                                    "group relative border-[2.5px] shadow-none transition-all duration-500 rounded-2xl overflow-hidden hover:shadow-[0_20px_50px_rgba(79,70,229,0.1)]",
+                                                    "group relative border-[2.5px] shadow-none transition-all duration-500 rounded-lg overflow-hidden hover:shadow-[0_20px_50px_rgba(79,70,229,0.1)]",
                                                     isMapped 
                                                         ? "bg-white/80 dark:bg-slate-900/40 border-indigo-500/30" 
                                                         : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-indigo-400/30"
@@ -658,7 +658,7 @@ export const AlignmentTab = ({
                                                     <CardContent className="p-6 flex items-center justify-between relative z-10">
                                                         <div className="flex items-center gap-6">
                                                             <div className={cn(
-                                                                "h-12 w-12 rounded-2xl flex items-center justify-center font-mono text-xs font-bold transition-all shadow-sm",
+                                                                "h-12 w-12 rounded-lg flex items-center justify-center font-mono text-xs font-bold transition-all shadow-sm",
                                                                 isMapped 
                                                                     ? "bg-indigo-600 text-white" 
                                                                     : "bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 border border-slate-100 dark:border-slate-800"
@@ -741,7 +741,7 @@ export const AlignmentTab = ({
                                 <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">OMOP Transformation & Semantic Alignment Engine</p>
                             </div>
                         </div>
-                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-[20px] border border-slate-200 dark:border-slate-800 shadow-sm relative z-30">
+                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm relative z-30">
                             <Button 
                                 size="sm" 
                                 variant={viewMode === 'schema' ? "default" : "ghost"}
@@ -779,9 +779,9 @@ export const AlignmentTab = ({
                                 animate={{ opacity: 1, y: 0 }}
                                 className="space-y-8"
                             >
-                                <div className="flex justify-between items-center bg-white/50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 p-5 rounded-2xl shadow-sm backdrop-blur-xl">
+                                <div className="flex justify-between items-center bg-white/50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 p-5 rounded-lg shadow-sm backdrop-blur-xl">
                                     <div className="flex items-center gap-5">
-                                        <div className="h-12 w-12 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-none">
+                                        <div className="h-12 w-12 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-none">
                                             <ShieldAlert className="h-6 w-6 text-white" aria-hidden="true" />
                                         </div>
                                         <div>
@@ -790,13 +790,13 @@ export const AlignmentTab = ({
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-3">
-                                        <div className="flex items-center gap-2 mr-4 h-11 bg-white/40 dark:bg-slate-900 px-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                                        <div className="flex items-center gap-2 mr-4 h-11 bg-white/40 dark:bg-slate-900 px-3 rounded-lg border border-slate-200/50 dark:border-slate-800">
                                             <Button 
                                                 variant="ghost" 
                                                 size="sm" 
                                                 aria-label="Ask Scouter"
                                                 className={cn(
-                                                    "h-7 px-3 rounded-xl text-[9px] font-black uppercase tracking-widest gap-1.5 transition-all",
+                                                    "h-7 px-3 rounded-lg text-[9px] font-black uppercase tracking-widest gap-1.5 transition-all",
                                                     isResearching ? "bg-indigo-50 text-indigo-600" : "hover:bg-slate-100 text-slate-400 hover:text-indigo-600"
                                                 )}
                                                 onClick={handleRunResearch}
@@ -810,7 +810,7 @@ export const AlignmentTab = ({
                                                 size="sm" 
                                                 aria-label="Brainstorm Strategies"
                                                 className={cn(
-                                                    "h-7 px-3 rounded-xl text-[9px] font-black uppercase tracking-widest gap-1.5 transition-all",
+                                                    "h-7 px-3 rounded-lg text-[9px] font-black uppercase tracking-widest gap-1.5 transition-all",
                                                     isBrainstorming ? "bg-amber-50 text-amber-600" : "hover:bg-slate-100 text-slate-400 hover:text-amber-600"
                                                 )}
                                                 onClick={() => handleRunBrainstorm(addMessage)}
@@ -827,7 +827,7 @@ export const AlignmentTab = ({
                                                         <Button 
                                                             variant="outline"
                                                             aria-label="Profile Analysis"
-                                                            className="h-12 w-12 p-0 rounded-2xl border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
+                                                            className="h-12 w-12 p-0 rounded-lg border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
                                                             onClick={() => feedback.setSuccess("Schema profile and diagnostic data export generated.")}
                                                         >
                                                             <BarChart4 className="h-5 w-5" aria-hidden="true" />
@@ -840,7 +840,7 @@ export const AlignmentTab = ({
                                                         <Button 
                                                             variant="outline"
                                                             aria-label="ETL Design Report"
-                                                            className="h-12 w-12 p-0 rounded-2xl border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
+                                                            className="h-12 w-12 p-0 rounded-lg border-slate-200 dark:border-slate-800 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
                                                             onClick={() => feedback.setSuccess("Mapping specification export (Alignment Manifest) has been initiated.")}
                                                         >
                                                             <FileText className="h-5 w-5" aria-hidden="true" />
@@ -860,7 +860,7 @@ export const AlignmentTab = ({
                                                 }
                                             }}
                                             disabled={isProphesying || isProfiling}
-                                            className="h-12 px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-100 dark:shadow-none transition-all font-bold uppercase tracking-widest text-[10px] ml-4"
+                                            className="h-12 px-8 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-100 dark:shadow-none transition-all font-bold uppercase tracking-widest text-[10px] ml-4"
                                         >
                                             {isProphesying || isProfiling ? (
                                                 <>
@@ -878,7 +878,7 @@ export const AlignmentTab = ({
                                 </div>
 
                                 <div className="flex gap-4 min-h-[750px]">
-                                    <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xl shadow-indigo-500/5 items-stretch h-full">
+                                    <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg overflow-hidden shadow-xl shadow-indigo-500/5 items-stretch h-full">
                                         <SchemaVisualMapper 
                                             availableTables={detectedTables}
                                             selectedTable={stagingTable}
@@ -930,9 +930,9 @@ export const AlignmentTab = ({
                                 animate={{ opacity: 1, y: 0 }}
                                 className="space-y-12"
                             >
-                                <div className="flex justify-between items-center bg-emerald-50/50 dark:bg-emerald-950/10 p-8 rounded-[40px] border border-emerald-100/50 dark:border-emerald-900/20">
+                                <div className="flex justify-between items-center bg-emerald-50/50 dark:bg-emerald-950/10 p-8 rounded-lg border border-emerald-100/50 dark:border-emerald-900/20">
                                     <div className="flex items-center gap-6">
-                                        <div className="h-14 w-14 rounded-2xl bg-emerald-600 flex items-center justify-center shadow-xl shadow-emerald-200 dark:shadow-none">
+                                        <div className="h-14 w-14 rounded-lg bg-emerald-600 flex items-center justify-center shadow-xl shadow-emerald-200 dark:shadow-none">
                                             <BrainCircuit className="h-7 w-7 text-white" />
                                         </div>
                                         <div>
@@ -946,7 +946,7 @@ export const AlignmentTab = ({
                                                 <TooltipTrigger asChild>
                                                     <Button 
                                                         variant="outline"
-                                                        className="h-12 px-6 rounded-2xl border-emerald-200/50 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest gap-2 bg-white dark:bg-slate-900"
+                                                        className="h-12 px-6 rounded-lg border-emerald-200/50 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest gap-2 bg-white dark:bg-slate-900"
                                                         onClick={() => feedback.setSuccess("Source-to-Athena mapping evidence log generated.")}
                                                     >
                                                         <ShieldCheck className="h-4 w-4" /> Export Report
@@ -956,7 +956,7 @@ export const AlignmentTab = ({
                                             </Tooltip>
                                         </TooltipProvider>
 
-                                        <Button className="h-12 px-8 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-100 dark:shadow-none transition-all font-bold uppercase tracking-widest text-[10px]">
+                                        <Button className="h-12 px-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-100 dark:shadow-none transition-all font-bold uppercase tracking-widest text-[10px]">
                                             Certify Auto-Alignments
                                         </Button>
                                     </div>
@@ -967,7 +967,7 @@ export const AlignmentTab = ({
                                         <div className="flex items-center gap-4">
                                             <div className="h-1.5 w-1.5 rounded-full bg-warning shadow-[0_0_10px_rgba(245,158,11,0.5)] animate-pulse" />
                                             <h2 className="text-xl font-bold font-heading tracking-tight text-slate-900 dark:text-white uppercase">Mapping Suggestions & Exceptions</h2>
-                                            <Badge variant="outline" className="ml-2 text-[10px] font-black uppercase bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800 rounded-xl px-4 py-1 text-amber-600">6 Critical</Badge>
+                                            <Badge variant="outline" className="ml-2 text-[10px] font-black uppercase bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800 rounded-lg px-4 py-1 text-amber-600">6 Critical</Badge>
                                         </div>
                                         <div className="flex gap-2">
                                             <Badge className="bg-slate-100 dark:bg-slate-800 text-slate-500 border-none text-[9px] font-black uppercase px-3 py-1">Source: Synthea EHR</Badge>
@@ -1008,7 +1008,7 @@ export const AlignmentTab = ({
                                                     <CardContent className="p-8 pt-2">
                                                         <div className="mt-6 space-y-6">
                                                             {m.is_manual && m.original_suggestion && (
-                                                                <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 relative opacity-40 grayscale hover:grayscale-0 transition-all">
+                                                                <div className="p-6 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 relative opacity-40 grayscale hover:grayscale-0 transition-all">
                                                                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center justify-between">
                                                                         <span>Original Prediction</span>
                                                                         <span className="font-mono bg-slate-200 dark:bg-slate-900 px-3 py-1 rounded-lg text-slate-500">CUI: {m.original_suggestion.athena_id}</span>
@@ -1022,7 +1022,7 @@ export const AlignmentTab = ({
                                                             )}
 
                                                             <div className={cn(
-                                                                "p-8 rounded-[40px] relative transition-all duration-300 group/item border-2",
+                                                                "p-8 rounded-lg relative transition-all duration-300 group/item border-2",
                                                                 m.is_manual 
                                                                     ? "bg-indigo-600 dark:bg-indigo-500 border-indigo-400/30 text-white shadow-2xl shadow-indigo-500/40" 
                                                                     : "bg-slate-50 dark:bg-slate-950 border-slate-100 dark:border-slate-800 hover:border-indigo-500/30"
@@ -1039,7 +1039,7 @@ export const AlignmentTab = ({
                                                                         <div className="font-black text-3xl tracking-tighter uppercase mb-3 leading-none flex items-center gap-4">
                                                                             {m.matched_concept_name}
                                                                             {m.from_reinforcement && (
-                                                                                <div className="h-10 w-10 rounded-2xl bg-white/10 flex items-center justify-center">
+                                                                                <div className="h-10 w-10 rounded-lg bg-white/10 flex items-center justify-center">
                                                                                     <Sparkles className="h-5 w-5 text-indigo-200 animate-pulse" />
                                                                                 </div>
                                                                             )}
@@ -1104,13 +1104,13 @@ export const AlignmentTab = ({
                                                                 <motion.div 
                                                                     initial={{ opacity: 0, height: 0 }}
                                                                     animate={{ opacity: 1, height: 'auto' }}
-                                                                    className="mt-6 flex items-center justify-between text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-success/5 p-5 rounded-3xl border border-success/10 overflow-hidden"
+                                                                    className="mt-6 flex items-center justify-between text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-success/5 p-5 rounded-lg border border-success/10 overflow-hidden"
                                                                 >
                                                                     <div className="flex items-center gap-3">
                                                                         <ShieldCheck className="h-5 w-5" />
                                                                         <span className="tracking-[0.2em] uppercase">Helix OS Clinical Certification</span>
                                                                     </div>
-                                                                    <div className="font-mono tracking-wider px-4 py-1.5 bg-white dark:bg-slate-900 rounded-xl shadow-inner border border-emerald-100/50 dark:border-emerald-900/20">UUID: {id.slice(0, 8).toUpperCase()}</div>
+                                                                    <div className="font-mono tracking-wider px-4 py-1.5 bg-white dark:bg-slate-900 rounded-lg shadow-inner border border-emerald-100/50 dark:border-emerald-900/20">UUID: {id.slice(0, 8).toUpperCase()}</div>
                                                                 </motion.div>
                                                             )}
                                                         </AnimatePresence>
@@ -1182,7 +1182,7 @@ const SourceTypeCard = ({ active, onClick, icon, title, description }: SourceTyp
             <div style={sheenStyle} />
             <div className="flex flex-col gap-3 relative z-10">
                 <div className={cn(
-                    "h-12 w-12 rounded-2xl flex items-center justify-center transition-transform group-hover/card:scale-110 duration-300", 
+                    "h-12 w-12 rounded-lg flex items-center justify-center transition-transform group-hover/card:scale-110 duration-300", 
                     active ? "bg-indigo-600 text-white" : "bg-slate-50 dark:bg-slate-950 text-slate-400 group-hover/card:text-indigo-500"
                 )}>
                     {icon}
@@ -1222,7 +1222,7 @@ const DetectedContextCard = ({ title, active, onClick }: DetectedContextCardProp
             }}
             {...sheenProps}
             className={cn(
-                "group cursor-pointer rounded-[24px] p-4 transition-all border-2 flex items-center justify-between relative overflow-hidden",
+                "group cursor-pointer rounded-lg p-4 transition-all border-2 flex items-center justify-between relative overflow-hidden",
                 active 
                     ? "bg-white dark:bg-slate-900 border-indigo-600 shadow-xl shadow-indigo-100 dark:shadow-indigo-900/20" 
                     : "bg-slate-50 dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-indigo-400/50 hover:bg-white dark:hover:bg-slate-900"

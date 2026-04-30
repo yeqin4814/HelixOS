@@ -18,7 +18,7 @@ export function AgentSwarmOverlay() {
                     <div
                         key={i}
                         className={cn(
-                            "h-10 w-10 rounded-2xl flex items-center justify-center border transition-all duration-300 hover:z-50 hover:scale-110 cursor-pointer shadow-lg",
+                            "h-10 w-10 rounded-lg flex items-center justify-center border transition-all duration-300 hover:z-50 hover:scale-110 cursor-pointer shadow-lg",
                             agent.bg,
                             agent.border,
                             agent.color

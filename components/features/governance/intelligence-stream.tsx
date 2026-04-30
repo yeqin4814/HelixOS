@@ -109,7 +109,7 @@ function StreamView({ onSelect, onBack }: { onSelect: (ev: GovernanceEvent) => v
                         onClick={() => onSelect(event)}
                         whileHover={{ scale: 1.02 }}
                         className={cn(
-                            "p-6 rounded-3xl border transition-all cursor-pointer relative overflow-hidden group",
+                            "p-6 rounded-lg border transition-all cursor-pointer relative overflow-hidden group",
                             event.severity === 'HIGH'
                                 ? "bg-red-500/5 border-red-500/20 dark:border-red-500/40 shadow-[0_0_30px_rgba(239,68,68,0.05)]"
                                 : "bg-card border-border/40"
@@ -117,7 +117,7 @@ function StreamView({ onSelect, onBack }: { onSelect: (ev: GovernanceEvent) => v
                     >
                         <div className="flex justify-between items-start mb-4">
                             <div className={cn(
-                                "p-3 rounded-2xl border",
+                                "p-3 rounded-lg border",
                                 event.type === 'POLICY' ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-500" : "bg-success/10 border-success/20 text-success"
                             )}>
                                 {event.type === 'POLICY' ? <Lock className="h-5 w-5" /> : <Database className="h-5 w-5" />}
@@ -177,7 +177,7 @@ function ResolutionDrilldown({ event, onBack, onCommit }: { event: GovernanceEve
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
                     <div className="flex items-center gap-4 mb-8">
-                        <div className="h-14 w-14 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 shadow-xl">
+                        <div className="h-14 w-14 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 shadow-xl">
                             <Zap className="h-8 w-8" />
                         </div>
                         <div>
@@ -187,7 +187,7 @@ function ResolutionDrilldown({ event, onBack, onCommit }: { event: GovernanceEve
                     </div>
 
                     <div className="space-y-6">
-                        <div className="p-6 rounded-3xl bg-accent/5 border border-border/40">
+                        <div className="p-6 rounded-lg bg-accent/5 border border-border/40">
                             <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-3 flex items-center gap-2">
                                 <AlertCircle className="h-3 w-3" /> Agent Assessment
                             </h4>
@@ -197,11 +197,11 @@ function ResolutionDrilldown({ event, onBack, onCommit }: { event: GovernanceEve
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-2xl bg-accent/5 border border-border/40">
+                            <div className="p-4 rounded-lg bg-accent/5 border border-border/40">
                                 <span className="text-[9px] font-black text-muted-foreground uppercase block mb-1">Impact Radius</span>
                                 <div className="text-xl font-black text-red-500 italic uppercase">Critical</div>
                             </div>
-                            <div className="p-4 rounded-2xl bg-accent/5 border border-border/40">
+                            <div className="p-4 rounded-lg bg-accent/5 border border-border/40">
                                 <span className="text-[9px] font-black text-muted-foreground uppercase block mb-1">EASL Logic</span>
                                 <div className="text-xl font-black text-foreground italic uppercase flex items-center gap-2">
                                     HDO-Policy <Lock className="h-3 w-3" />
@@ -211,7 +211,7 @@ function ResolutionDrilldown({ event, onBack, onCommit }: { event: GovernanceEve
                     </div>
                 </div>
 
-                <div className="space-y-8 bg-accent/5 rounded-[32px] p-8 border border-border/40">
+                <div className="space-y-8 bg-accent/5 rounded-lg p-8 border border-border/40">
                     <div className="flex items-center justify-between mb-4">
                         <h4 className="text-xs font-black text-foreground uppercase tracking-widest flex items-center gap-2">
                             <Sliders className="h-4 w-4 text-indigo-500" /> Resolution Tuning
@@ -253,13 +253,13 @@ function ResolutionDrilldown({ event, onBack, onCommit }: { event: GovernanceEve
                         <div className="pt-6 grid grid-cols-2 gap-4">
                             <button
                                 onClick={onBack}
-                                className="h-14 rounded-2xl border border-border bg-card font-black text-[10px] uppercase tracking-widest hover:bg-accent transition-colors"
+                                className="h-14 rounded-lg border border-border bg-card font-black text-[10px] uppercase tracking-widest hover:bg-accent transition-colors"
                             >
                                 Ignore Risk
                             </button>
                             <button
                                 onClick={onCommit}
-                                className="h-14 rounded-2xl bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95 transition-all"
+                                className="h-14 rounded-lg bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95 transition-all"
                             >
                                 Commit Tuning
                             </button>

@@ -33,7 +33,7 @@ function RiskItem({ title, description, status, label, delay = 0 }: RiskItemProp
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay }}
             className={cn(
-                "p-4 rounded-xl border backdrop-blur-xl group transition-all duration-500 hover:scale-[1.02]",
+                "p-4 rounded-lg border backdrop-blur-xl group transition-all duration-500 hover:scale-[1.02]",
                 colors[status]
             )}
         >
@@ -90,7 +90,7 @@ export function RiskRadar() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="w-full mt-2 py-3 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-xl flex items-center justify-center gap-3 group hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all duration-700"
+                className="w-full mt-2 py-3 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-lg flex items-center justify-center gap-3 group hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all duration-700"
             >
                 <Zap className="h-3.5 w-3.5 text-rose-600 dark:text-rose-500" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600 dark:text-rose-500">

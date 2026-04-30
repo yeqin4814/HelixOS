@@ -33,7 +33,7 @@ export function ComplianceReport({ report, modelName }: ComplianceReportProps) {
             {/* Header / Score */}
             <div className="flex items-start justify-between">
                 <div className="flex gap-4">
-                    <div className="bg-muted p-3 rounded-xl border border-border mt-1">
+                    <div className="bg-muted p-3 rounded-lg border border-border mt-1">
                         {getStatusIcon()}
                     </div>
                     <div>
@@ -62,7 +62,7 @@ export function ComplianceReport({ report, modelName }: ComplianceReportProps) {
             <Progress value={report.score} className="h-2" />
 
             {/* Agent Reasoning */}
-            <div className="bg-primary/[0.03] border border-primary/10 rounded-xl p-4">
+            <div className="bg-primary/[0.03] border border-primary/10 rounded-lg p-4">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2 mb-2">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Agent Reasoning (Model Auditor)

@@ -32,7 +32,7 @@ export function EvidenceChat({
         <div className="w-80 border-l border-border bg-card flex flex-col shadow-sm h-full overflow-hidden">
             <div className="p-4 border-b border-border bg-card">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center">
                         <Sparkles className="h-5 w-5 text-white" />
                     </div>
                     <div>
@@ -46,7 +46,7 @@ export function EvidenceChat({
                 {history.map((msg, i) => (
                     <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                         <div className={
-                            `max-w-[90%] rounded-2xl px-4 py-3 text-sm shadow-sm ${msg.role === "user"
+                            `max-w-[90%] rounded-lg px-4 py-3 text-sm shadow-sm ${msg.role === "user"
                                 ? "bg-indigo-600 text-white rounded-tr-sm"
                                 : "bg-card border border-border rounded-tl-sm text-muted-foreground"
                             }`
@@ -65,7 +65,7 @@ export function EvidenceChat({
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleKeyDown}
                         placeholder="Ask Research Co-Pilot…"
-                        className="w-full h-11 pl-4 pr-12 rounded-xl border border-border bg-muted/30 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        className="w-full h-11 pl-4 pr-12 rounded-lg border border-border bg-muted/30 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                     />
                     <Button
                         size="icon"

@@ -57,7 +57,7 @@ export function ReviewTab({
             </div>
           </div>
           {findings.length > 0 && (
-            <Badge variant="outline" className="rounded-xl py-1.5 px-4 font-mono text-[10px] tracking-widest border-primary/20 text-primary bg-primary/5">
+            <Badge variant="outline" className="rounded-lg py-1.5 px-4 font-mono text-[10px] tracking-widest border-primary/20 text-primary bg-primary/5">
               {findings.length} Evidence Nodes
             </Badge>
           )}
@@ -65,7 +65,7 @@ export function ReviewTab({
 
         <div className="flex items-center gap-3">
           {/* View toggle */}
-          <div className="flex items-center bg-muted/60 p-1 rounded-xl border border-border/50">
+          <div className="flex items-center bg-muted/60 p-1 rounded-lg border border-border/50">
             <Button
               variant="ghost"
               size="sm"
@@ -94,7 +94,7 @@ export function ReviewTab({
           <Button
             onClick={onNavigateToSynthesize}
             disabled={findings.length === 0}
-            className="rounded-xl h-10 px-6 bg-primary text-white text-[11px] font-bold uppercase tracking-[0.12em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
+            className="rounded-lg h-10 px-6 bg-primary text-white text-[11px] font-bold uppercase tracking-[0.12em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
           >
             <BrainCircuit className="w-4 h-4 mr-2" /> Synthesize
             <ArrowRight className="w-3.5 h-3.5 ml-2" />
@@ -113,10 +113,10 @@ export function ReviewTab({
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="h-[600px] w-full bg-slate-50 dark:bg-slate-900/50 border border-border rounded-xl overflow-hidden shadow-sm relative"
+                  className="h-[600px] w-full bg-slate-50 dark:bg-slate-900/50 border border-border rounded-lg overflow-hidden shadow-sm relative"
                 >
                   {/* Graph overlay label */}
-                  <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-white dark:bg-slate-800 px-4 py-2 rounded-2xl border border-border text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm font-fira">
+                  <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg border border-border text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm font-fira">
                     <Network className="w-3 h-3" /> Knowledge Topology
                   </div>
                   <div className="w-full h-full">
@@ -140,7 +140,7 @@ export function ReviewTab({
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: idx * 0.03 }}
-                      className="group bg-card border border-border/60 rounded-2xl p-6 hover:border-primary/40 hover:bg-muted/5 transition-all cursor-pointer relative overflow-hidden shadow-sm hover:shadow-premium active:scale-[0.99]"
+                      className="group bg-card border border-border/60 rounded-lg p-6 hover:border-primary/40 hover:bg-muted/5 transition-all cursor-pointer relative overflow-hidden shadow-sm hover:shadow-premium active:scale-[0.99]"
                       onClick={() => selectFinding(f)}
                     >
                       {f.relevance > 0.9 && (
@@ -148,7 +148,7 @@ export function ReviewTab({
                       )}
 
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                           <FlaskConical className="w-4 h-4 text-primary" />
                         </div>
                         <div className="space-y-0.5">
@@ -188,10 +188,10 @@ export function ReviewTab({
             </AnimatePresence>
           ) : (
             /* Empty state */
-            <div className="flex flex-col items-center justify-center py-32 border-2 border-dashed border-border/50 rounded-xl bg-muted/5 space-y-8">
+            <div className="flex flex-col items-center justify-center py-32 border-2 border-dashed border-border/50 rounded-lg bg-muted/5 space-y-8">
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/20 blur-[60px] rounded-full animate-pulse" />
-                <div className="relative p-10 bg-background rounded-xl border border-border shadow-xl">
+                <div className="relative p-10 bg-background rounded-lg border border-border shadow-xl">
                   <Layers className="w-12 h-12 text-muted-foreground/20" />
                 </div>
               </div>
@@ -204,7 +204,7 @@ export function ReviewTab({
               <Button
                 onClick={onNavigateToDiscover}
                 variant="outline"
-                className="rounded-2xl px-8 h-12 border-primary/20 text-primary font-black uppercase tracking-widest text-[11px] hover:bg-primary/5 transition-all"
+                className="rounded-lg px-8 h-12 border-primary/20 text-primary font-black uppercase tracking-widest text-[11px] hover:bg-primary/5 transition-all"
               >
                 <Search className="w-4 h-4 mr-2" /> Start Discovering
               </Button>

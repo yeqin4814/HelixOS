@@ -50,11 +50,11 @@ export default function ProtocolSidebar() {
               }}
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
             />
-            <Button size="icon" variant="ghost" className="h-9 w-9 rounded-xl hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all" aria-label="Upload Protocol">
+            <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all" aria-label="Upload Protocol">
               <Upload className="h-4 w-4" />
             </Button>
           </div>
-          <Button size="icon" variant="ghost" className="h-9 w-9 rounded-xl hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all" onClick={createNewProtocol} aria-label="New Protocol">
+          <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all" onClick={createNewProtocol} aria-label="New Protocol">
             <Plus className="h-4 w-4" />
           </Button>
         </div>
@@ -72,7 +72,7 @@ export default function ProtocolSidebar() {
                 key={protocol.id}
                 onClick={() => setActiveProtocol(protocol)}
                 className={cn(
-                  "w-full flex flex-col gap-2 p-4 rounded-2xl text-left transition-all group relative overflow-hidden",
+                  "w-full flex flex-col gap-2 p-4 rounded-lg text-left transition-all group relative overflow-hidden",
                   activeProtocol?.id === protocol.id
                     ? "bg-primary text-white shadow-premium shadow-primary/20 ring-1 ring-white/20"
                     : "hover:bg-white/[0.03] text-slate-400 dark:text-slate-500 border border-transparent"
@@ -96,7 +96,7 @@ export default function ProtocolSidebar() {
                 </div>
                 
                 {activeProtocol?.id === protocol.id && protocol.tasks && protocol.tasks.length > 0 && (
-                  <div className="mt-3 space-y-2 p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 relative z-10">
+                  <div className="mt-3 space-y-2 p-3 rounded-lg bg-white/10 backdrop-blur-md border border-white/10 relative z-10">
                     <div className="text-[9px] font-black text-white/50 uppercase tracking-[0.2em] flex items-center gap-2">
                       <BrainCircuit className="h-3 w-3 text-white" />
                       Refinement Tasks
@@ -123,7 +123,7 @@ export default function ProtocolSidebar() {
       </ScrollArea>
 
       <div className="p-6 border-t border-white/5 bg-white/[0.01]">
-        <div className="p-4 rounded-[1.5rem] bg-white/[0.03] border border-white/5 space-y-4 shadow-inner">
+        <div className="p-4 rounded-lg bg-white/[0.03] border border-white/5 space-y-4 shadow-inner">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[9px] font-black text-muted-foreground/60 uppercase tracking-[0.2em]">
               <LayoutDashboard className="h-3 w-3" />
@@ -133,7 +133,7 @@ export default function ProtocolSidebar() {
           <Button 
             variant="outline" 
             size="sm" 
-            className="w-full justify-start gap-2 h-10 text-[11px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/10 rounded-xl"
+            className="w-full justify-start gap-2 h-10 text-[11px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/10 rounded-lg"
             onClick={handleLaunchToNexus}
             disabled={!activeProtocol}
           >

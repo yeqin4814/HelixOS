@@ -33,7 +33,7 @@ const EvidenceNode = ({ data }: NodeProps) => {
 
   return (
     <div className={cn(
-      "glass px-5 py-4 rounded-2xl border min-w-[220px] transition-all duration-500 group/node shadow-md dark:shadow-none",
+      "glass px-5 py-4 rounded-lg border min-w-[220px] transition-all duration-500 group/node shadow-md dark:shadow-none",
       certaintyColors[data.certainty] || 'border-border'
     )}>
       <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-foreground/20 border-none !-bottom-1" />
@@ -61,7 +61,7 @@ const EvidenceNode = ({ data }: NodeProps) => {
 
 const OutcomeNode = ({ data }: NodeProps) => {
   return (
-    <div className="glass px-8 py-6 rounded-[2rem] min-w-[280px] shadow-xl dark:shadow-2xl relative overflow-hidden group/outcome">
+    <div className="glass px-8 py-6 rounded-lg min-w-[280px] shadow-xl dark:shadow-2xl relative overflow-hidden group/outcome">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.05] to-transparent opacity-50" />
       <Handle type="target" position={Position.Top} className="w-2 h-2 bg-blue-500/40 border-none !-top-1" />
       <div className="flex flex-col gap-4 relative z-10">
@@ -153,10 +153,10 @@ export default function SynthesisPage() {
         tabs={tabs}
       >
         <div className="flex gap-2">
-           <button className="px-6 py-2.5 bg-muted/50 rounded-xl border border-border text-xs font-mono font-bold hover:bg-muted transition-all active:scale-95 flex items-center gap-2 group">
+           <button className="px-6 py-2.5 bg-muted/50 rounded-lg border border-border text-xs font-mono font-bold hover:bg-muted transition-all active:scale-95 flex items-center gap-2 group">
              <Layers className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" /> RECALCULATE FOREST
            </button>
-           <button className="px-6 py-2.5 bg-emerald-600 dark:bg-emerald-500 text-white rounded-xl text-xs font-mono font-bold hover:bg-emerald-700 dark:hover:bg-emerald-600 shadow-xl shadow-emerald-500/20 transition-all active:scale-95">
+           <button className="px-6 py-2.5 bg-emerald-600 dark:bg-emerald-500 text-white rounded-lg text-xs font-mono font-bold hover:bg-emerald-700 dark:hover:bg-emerald-600 shadow-xl shadow-emerald-500/20 transition-all active:scale-95">
              EXPORT ANALYSIS
            </button>
         </div>
@@ -164,7 +164,7 @@ export default function SynthesisPage() {
 
       <div className="flex-1 flex gap-8 pb-6 overflow-hidden">
       {/* Evidence Appraisal Canvas */}
-      <div className="flex-1 rounded-[3rem] border border-border/50 bg-muted/10 overflow-hidden relative group shadow-2xl">
+      <div className="flex-1 rounded-lg border border-border/50 bg-muted/10 overflow-hidden relative group shadow-2xl">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -174,9 +174,9 @@ export default function SynthesisPage() {
           className="bg-dot-pattern"
         >
           <Background color="currentColor" className="text-muted-foreground/10" gap={24} size={1} />
-          <Controls className="!bg-card/80 !backdrop-blur-xl !border-border !fill-foreground !rounded-xl !overflow-hidden !m-4 shadow-xl" />
+          <Controls className="!bg-card/80 !backdrop-blur-xl !border-border !fill-foreground !rounded-lg !overflow-hidden !m-4 shadow-xl" />
           
-          <Panel position="top-left" className="bg-card/60 backdrop-blur-xl p-6 rounded-[2rem] border border-border m-6 flex flex-col gap-3 shadow-2xl">
+          <Panel position="top-left" className="bg-card/60 backdrop-blur-xl p-6 rounded-lg border border-border m-6 flex flex-col gap-3 shadow-2xl">
             <div className="flex items-center gap-2 text-emerald-500">
                <Microscope className="w-4 h-4" />
                <h2 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em]">
@@ -188,7 +188,7 @@ export default function SynthesisPage() {
             </p>
           </Panel>
 
-          <Panel position="bottom-center" className="bg-emerald-500/10 backdrop-blur-xl px-8 py-3 rounded-2xl border border-emerald-500/20 m-8 flex items-center gap-6 shadow-2xl">
+          <Panel position="bottom-center" className="bg-emerald-500/10 backdrop-blur-xl px-8 py-3 rounded-lg border border-emerald-500/20 m-8 flex items-center gap-6 shadow-2xl">
              <div className="flex items-center gap-3">
                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Mesh Update Active</span>

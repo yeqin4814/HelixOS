@@ -43,7 +43,7 @@ export function RegulatoryFeed({
                                 { label: "ICH Compliance", score: "100% Valid", status: "Pass" },
                                 { label: "Evidence Integrity", score: "Verification Pending", status: "Warning" }
                             ].map((check, i) => (
-                                <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-black/40 border border-slate-100 dark:border-white/5">
+                                <div key={i} className="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-black/40 border border-slate-100 dark:border-white/5">
                                     <div className="space-y-0.5">
                                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">{check.label}</p>
                                         <p className="text-xs font-black text-slate-800 dark:text-white italic">{check.score}</p>
@@ -58,7 +58,7 @@ export function RegulatoryFeed({
 
                         <button 
                             onClick={onRunScan}
-                            className="w-full py-5 rounded-[32px] bg-purple-600 text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-purple-500/20 hover:scale-[1.05] active:scale-95 transition-all flex items-center justify-center gap-3"
+                            className="w-full py-5 rounded-lg bg-purple-600 text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-purple-500/20 hover:scale-[1.05] active:scale-95 transition-all flex items-center justify-center gap-3"
                         >
                             {isAutopilotActive ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Sparkles className="w-4 h-4 text-white" />}
                             LAUNCH INTEGRITY SCAN
@@ -78,7 +78,7 @@ export function RegulatoryFeed({
                         onClick={onRefreshRules}
                         disabled={isRefreshing}
                         className={cn(
-                            "w-full py-5 rounded-[32px] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-black/40 transition-all active:scale-95 flex items-center justify-center gap-3",
+                            "w-full py-5 rounded-lg font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-black/40 transition-all active:scale-95 flex items-center justify-center gap-3",
                             isRefreshing ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-white text-purple-900 hover:scale-[1.05]"
                         )}
                     >

@@ -35,8 +35,8 @@ export default function TriageHubPage() {
                 >
                 {/* Rollup Metrics */}
                 <div className="flex gap-4">
-                    <div className="glass rounded-[2rem] p-4 px-6 flex items-center gap-5 shadow-premium border-rose-500/10 dark:border-rose-400/10 transition-all hover:bg-rose-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-500">
-                        <div className="p-3 bg-rose-500/10 dark:bg-rose-400/10 rounded-2xl text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform duration-500">
+                    <div className="glass rounded-lg p-4 px-6 flex items-center gap-5 shadow-premium border-rose-500/10 dark:border-rose-400/10 transition-all hover:bg-rose-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-500">
+                        <div className="p-3 bg-rose-500/10 dark:bg-rose-400/10 rounded-lg text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform duration-500">
                             <ShieldAlert className="h-6 w-6" />
                         </div>
                         <div>
@@ -44,8 +44,8 @@ export default function TriageHubPage() {
                             <div className="text-[9px] font-black uppercase tracking-[0.2em] text-rose-600/60 mt-2 font-fira">Sev1 Open</div>
                         </div>
                     </div>
-                    <div className="glass rounded-[2rem] p-4 px-6 flex items-center gap-5 shadow-premium border-amber-500/10 dark:border-amber-400/10 transition-all hover:bg-amber-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-700">
-                        <div className="p-3 bg-amber-500/10 dark:bg-amber-400/10 rounded-2xl text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-500">
+                    <div className="glass rounded-lg p-4 px-6 flex items-center gap-5 shadow-premium border-amber-500/10 dark:border-amber-400/10 transition-all hover:bg-amber-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-700">
+                        <div className="p-3 bg-amber-500/10 dark:bg-amber-400/10 rounded-lg text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-500">
                             <Clock className="h-6 w-6" />
                         </div>
                         <div>
@@ -53,8 +53,8 @@ export default function TriageHubPage() {
                             <div className="text-[9px] font-black uppercase tracking-[0.2em] text-amber-600/60 mt-2 font-fira">SLA At Risk</div>
                         </div>
                     </div>
-                    <div className="glass rounded-[2rem] p-4 px-6 flex items-center gap-5 shadow-premium border-emerald-500/10 dark:border-emerald-400/10 transition-all hover:bg-emerald-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-1000">
-                        <div className="p-3 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-2xl text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-500">
+                    <div className="glass rounded-lg p-4 px-6 flex items-center gap-5 shadow-premium border-emerald-500/10 dark:border-emerald-400/10 transition-all hover:bg-emerald-500/5 group cursor-pointer animate-in fade-in slide-in-from-left duration-1000">
+                        <div className="p-3 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-lg text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-500">
                             <CheckCircle2 className="h-6 w-6" />
                         </div>
                         <div>
@@ -66,7 +66,7 @@ export default function TriageHubPage() {
                 </PageHeader>
 
                 {/* Tab Navigation */}
-                <div className="flex items-center gap-1.5 bg-muted/20 p-1.5 rounded-2xl border border-border/30 w-fit mb-6 ml-6">
+                <div className="flex items-center gap-1.5 bg-muted/20 p-1.5 rounded-lg border border-border/30 w-fit mb-6 ml-6">
                     {(["incidents", "exceptions", "playbooks", "semantic-context", "semantic-models", "semantic-memory"] as const).map((tab) => {
                         const isActive = activeTab === tab
                         const label = tab === "incidents" ? "Active Incidents" : 
@@ -87,7 +87,7 @@ export default function TriageHubPage() {
                                 aria-selected={isActive}
                                 onClick={() => setActiveTab(tab)}
                                 className={cn(
-                                    "relative px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-fira group overflow-hidden",
+                                    "relative px-5 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-fira group overflow-hidden",
                                     isActive 
                                         ? "text-primary dark:text-white" 
                                         : "text-muted-foreground/60 hover:text-muted-foreground"
@@ -96,7 +96,7 @@ export default function TriageHubPage() {
                                 {isActive && (
                                     <motion.div
                                         layoutId="activeTriageTab"
-                                        className="absolute inset-0 bg-background dark:bg-primary shadow-premium rounded-xl z-0"
+                                        className="absolute inset-0 bg-background dark:bg-primary shadow-premium rounded-lg z-0"
                                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                     />
                                 )}
@@ -112,7 +112,7 @@ export default function TriageHubPage() {
                 </div>
 
                 {/* Main Workspace (Grid + Split Pane) */}
-                <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm rounded-2xl overflow-hidden flex relative">
+                <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm rounded-lg overflow-hidden flex relative">
                     {activeTab === "incidents" && (
                         <>
                             <div className="flex-1 overflow-hidden p-6 relative">

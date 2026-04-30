@@ -76,7 +76,7 @@ export function AgentImpactGrid() {
     return (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {AGENT_IMPACTS.map((impact) => (
-                <div key={impact.id} className={`rounded-xl border ${impact.borderColor} bg-card p-6 shadow-sm hover:shadow-md transition-all group`}>
+                <div key={impact.id} className={`rounded-lg border ${impact.borderColor} bg-card p-6 shadow-sm hover:shadow-md transition-all group`}>
                     <div className="flex items-start justify-between mb-4">
                         <div className={`p-2 rounded-lg ${impact.bg}`}>
                             <impact.icon className={`h-5 w-5 ${impact.color}`} />

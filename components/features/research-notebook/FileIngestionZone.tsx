@@ -113,7 +113,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
         onDrop={onDrop}
         onClick={() => fileInputRef.current?.click()}
         className={cn(
-          "relative group cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all duration-300 overflow-hidden",
+          "relative group cursor-pointer border-2 border-dashed rounded-lg p-8 transition-all duration-300 overflow-hidden",
           isDragging ? "border-success/50 bg-success/5" : "border-border bg-slate-50 dark:bg-slate-900/50 hover:border-success/30 hover:bg-success/3 shadow-sm",
           isProcessing && "pointer-events-none opacity-80"
         )}
@@ -128,7 +128,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
 
         <div className="flex flex-col items-center justify-center text-center space-y-4">
           <div className={cn(
-            "w-16 h-16 rounded-3xl flex items-center justify-center transition-all duration-500",
+            "w-16 h-16 rounded-lg flex items-center justify-center transition-all duration-500",
             isProcessing ? "bg-success/10 scale-90" : "bg-muted group-hover:bg-success/10 group-hover:scale-110 group-hover:rotate-3 shadow-lg"
           )}>
             {isProcessing ? (

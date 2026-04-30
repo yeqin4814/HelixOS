@@ -42,7 +42,7 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
                         <Skeleton className="h-10 w-32 rounded-lg" />
                     </div>
                 </div>
-                <div className="bg-card glass border border-border rounded-xl p-8 space-y-4">
+                <div className="bg-card glass border border-border rounded-lg p-8 space-y-4">
                     <Skeleton className="h-8 w-1/2" />
                     <Skeleton className="h-4 w-3/4" />
                 </div>
@@ -85,7 +85,7 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
                 <InlineStatus feedback={feedback.feedback} />
             </div>
 
-            <div className="bg-card glass border border-border rounded-xl p-8 shadow-sm">
+            <div className="bg-card glass border border-border rounded-lg p-8 shadow-sm">
                 <div className="flex justify-between items-start">
                     <div className="space-y-2">
                         <div className="flex items-center gap-3">
@@ -105,7 +105,7 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-card glass border border-border rounded-xl p-6 shadow-sm space-y-4">
+                <div className="bg-card glass border border-border rounded-lg p-6 shadow-sm space-y-4">
                     <h3 className="font-heading font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">Source & Context</h3>
                     <Separator className="opacity-40" />
                     <div className="space-y-4 text-sm">
@@ -127,7 +127,7 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
                     </div>
                 </div>
 
-                <div className="bg-card glass border border-border rounded-xl p-6 shadow-sm space-y-4">
+                <div className="bg-card glass border border-border rounded-lg p-6 shadow-sm space-y-4">
                     <h3 className="font-heading font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">Licensing Details</h3>
                     <Separator className="opacity-40" />
                     <div className="space-y-4 text-sm">
@@ -148,14 +148,14 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
                     </div>
                 </div>
 
-                <div className="bg-card glass border border-border rounded-xl p-6 shadow-sm space-y-4">
+                <div className="bg-card glass border border-border rounded-lg p-6 shadow-sm space-y-4">
                     <h3 className="font-heading font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">Custodians</h3>
                     <Separator className="opacity-40" />
                     <div className="space-y-4 text-sm">
                         <div>
                             <span className="text-muted-foreground block text-[10px] font-bold uppercase tracking-widest mb-1.5">Data Owner</span>
                             <div className="flex items-center gap-2.5 mt-1">
-                                <div className="h-8 w-8 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center text-xs font-black">
+                                <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center text-xs font-black">
                                     {asset.stakeholders.owner.substring(0, 2).toUpperCase()}
                                 </div>
                                 <span className="font-bold text-foreground">{asset.stakeholders.owner}</span>
@@ -172,9 +172,9 @@ export function AssetDetailClient({ id }: AssetDetailClientProps) {
             </div>
             
             {asset.columns && asset.columns.length > 0 && (
-                <div className="bg-card glass border border-border rounded-xl p-8 shadow-sm">
+                <div className="bg-card glass border border-border rounded-lg p-8 shadow-sm">
                     <h3 className="font-heading font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 mb-6">Technical Schema ({asset.columns.length} columns)</h3>
-                    <div className="overflow-hidden rounded-xl border border-border/50">
+                    <div className="overflow-hidden rounded-lg border border-border/50">
                         <table className="w-full text-sm text-left">
                             <thead className="bg-muted/50 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                                 <tr>

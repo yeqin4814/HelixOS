@@ -47,7 +47,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
           </div>
           <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Agentic Insight Node</h2>
         </div>
-        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl hover:bg-white/5 text-muted-foreground" onClick={onClose}>
+        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-lg hover:bg-white/5 text-muted-foreground" onClick={onClose}>
           <X className="h-4 w-4" />
         </Button>
       </div>
@@ -57,7 +57,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
         <button 
           onClick={() => setView('insights')}
           className={cn(
-            "flex-1 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all",
+            "flex-1 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg transition-all",
             view === 'insights' ? "bg-primary text-white shadow-premium" : "text-muted-foreground hover:text-white"
           )}
         >
@@ -66,7 +66,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
         <button 
           onClick={() => setView('nexus-log')}
           className={cn(
-            "flex-1 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all flex items-center justify-center gap-2",
+            "flex-1 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] rounded-lg transition-all flex items-center justify-center gap-2",
             view === 'nexus-log' ? "bg-white/[0.05] text-success shadow-inner" : "text-muted-foreground hover:text-white"
           )}
         >
@@ -119,7 +119,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
 
                     {/* Insight Card */}
                     <div className="space-y-6">
-                      <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/5 relative overflow-hidden group/card shadow-lg">
+                      <div className="p-6 rounded-lg bg-white/[0.03] border border-white/5 relative overflow-hidden group/card shadow-lg">
                         <div className="absolute top-0 left-0 w-1 h-full bg-primary/30 group-hover/card:bg-primary transition-colors" />
                         <div className="flex gap-4">
                           <MessageSquare className="h-5 w-5 text-primary shrink-0 mt-1" />
@@ -132,7 +132,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                       {currentSuggestion?.suggestedText && (
                         <div className="space-y-3">
                           <div className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.2em] pl-1">Suggested Transformation</div>
-                          <div className="rounded-2xl bg-success/5 border border-success/10 p-6 text-sm font-black text-white leading-relaxed uppercase tracking-tight shadow-inner">
+                          <div className="rounded-lg bg-success/5 border border-success/10 p-6 text-sm font-black text-white leading-relaxed uppercase tracking-tight shadow-inner">
                             {currentSuggestion?.suggestedText}
                           </div>
                         </div>
@@ -142,7 +142,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                     {/* Actions */}
                     <div className="flex flex-col gap-3 pt-4">
                       <Button 
-                        className="w-full bg-primary hover:bg-primary/90 text-white rounded-2xl h-14 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[11px] gap-3"
+                        className="w-full bg-primary hover:bg-primary/90 text-white rounded-lg h-14 shadow-premium shadow-primary/20 font-black uppercase tracking-[0.2em] text-[11px] gap-3"
                         onClick={() => {
                             onAccept(currentSuggestion)
                             if (currentIndex < suggestions.length - 1) setCurrentIndex(v => v + 1)
@@ -153,7 +153,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full rounded-2xl h-14 font-black uppercase tracking-[0.2em] text-[11px] gap-3 border-white/10 text-muted-foreground hover:bg-white/5"
+                        className="w-full rounded-lg h-14 font-black uppercase tracking-[0.2em] text-[11px] gap-3 border-white/10 text-muted-foreground hover:bg-white/5"
                         onClick={() => {
                             onReject(currentSuggestion)
                             if (currentIndex < suggestions.length - 1) setCurrentIndex(v => v + 1)
@@ -166,7 +166,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                   </motion.div>
                 ) : (
                   <div className="flex flex-col items-center justify-center py-20 text-center gap-6">
-                    <div className="h-20 w-20 rounded-3xl bg-white/[0.03] border border-white/5 flex items-center justify-center shadow-inner">
+                    <div className="h-20 w-20 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center shadow-inner">
                       <Check className="h-10 w-10 text-muted-foreground/20" />
                     </div>
                     <p className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.2em] leading-relaxed max-w-[200px]">
@@ -192,7 +192,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                 <div className="space-y-3">
                   {auditLogs.length > 0 ? auditLogs.map((log, i) => (
                     <div key={i} className={cn(
-                      "p-4 rounded-xl border flex flex-col gap-2 transition-all hover:translate-x-1 duration-300 shadow-md",
+                      "p-4 rounded-lg border flex flex-col gap-2 transition-all hover:translate-x-1 duration-300 shadow-md",
                       log.type === 'allow' ? "bg-success/5 border-success/10 text-success" :
                       log.type === 'deny' ? "bg-rose-500/5 border-rose-500/10 text-rose-500" :
                       log.type === 'error' ? "bg-warning/5 border-warning/10 text-warning" :
@@ -229,7 +229,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                 size="sm" 
                 disabled={currentIndex === 0}
                 onClick={() => setCurrentIndex(v => v - 1)}
-                 className="text-[10px] font-black uppercase tracking-[0.2rem] h-10 hover:bg-white/5 px-6 rounded-xl"
+                 className="text-[10px] font-black uppercase tracking-[0.2rem] h-10 hover:bg-white/5 px-6 rounded-lg"
             >
                 Previous
             </Button>
@@ -238,7 +238,7 @@ export default function AgentHarness({ suggestions = [], onAccept, onReject, onC
                 size="sm" 
                 disabled={currentIndex === suggestions.length - 1}
                 onClick={() => setCurrentIndex(v => v + 1)}
-                className="text-[10px] font-black uppercase tracking-[0.2rem] h-10 hover:bg-white/5 px-6 rounded-xl"
+                className="text-[10px] font-black uppercase tracking-[0.2rem] h-10 hover:bg-white/5 px-6 rounded-lg"
             >
                 Next
             </Button>

@@ -31,7 +31,7 @@ export default function ContractsPage() {
                 size="compact"
             >
                 <div className="flex gap-4">
-                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-3 px-4 flex items-center gap-4 group shadow-sm">
                         <div className="p-2 bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform border border-indigo-500/20">
                             <Activity className="h-4 w-4" />
                         </div>
@@ -40,7 +40,7 @@ export default function ContractsPage() {
                             <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Active</div>
                         </div>
                     </div>
-                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-3 px-4 flex items-center gap-4 group shadow-sm">
                         <div className="p-2 bg-rose-500/10 rounded-lg text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform border border-rose-500/20">
                             <ShieldAlert className="h-4 w-4" />
                         </div>
@@ -49,7 +49,7 @@ export default function ContractsPage() {
                             <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 mt-1">Breaches</div>
                         </div>
                     </div>
-                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-xl p-3 px-4 flex items-center gap-4 group shadow-sm">
+                    <div className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-3 px-4 flex items-center gap-4 group shadow-sm">
                         <div className="p-2 bg-amber-500/10 rounded-lg text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform border border-amber-500/20">
                             <Trash2 className="h-4 w-4" />
                         </div>
@@ -126,7 +126,7 @@ export default function ContractsPage() {
             </div>
 
             {/* Main Workspace (Views) */}
-            <div className="flex-1 overflow-hidden bg-card/70 backdrop-blur-xl border border-border/50 shadow-premium rounded-2xl relative">
+            <div className="flex-1 overflow-hidden bg-card/70 backdrop-blur-xl border border-border/50 shadow-premium rounded-lg relative">
                 {activeTab === "contracts" && <ContractGrid />}
                 {activeTab === "rtbf" && <RightToBeForgottenQueue />}
                 {activeTab === "access" && <AccessProvisioning />}

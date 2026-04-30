@@ -50,7 +50,7 @@ export function Header() {
 
     return (
         <header className={cn(
-            "fixed top-0 right-0 z-[40] flex h-16 items-center transition-all duration-300 ease-in-out px-6 gap-6",
+            "fixed top-0 right-0 z-[80] flex h-16 items-center transition-all duration-700 ease-in-out px-6 gap-6",
             "bg-white dark:bg-[#0B0E14]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800",
             isMobile ? "left-0" : (isCollapsed ? "left-20" : "left-64")
         )}>

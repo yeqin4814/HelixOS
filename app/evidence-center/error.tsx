@@ -34,7 +34,7 @@ export default function Error({
           The Evidence Center encountered a critical exception. This may be due to a synchronization failure or an unavailable analytic engine.
         </p>
         
-        <div className="p-4 bg-slate-900/50 rounded-xl border border-border/50 text-left overflow-hidden">
+        <div className="p-4 bg-slate-900/50 rounded-lg border border-border/50 text-left overflow-hidden">
           <p className="text-[10px] font-black uppercase text-muted-foreground/60 tracking-widest mb-2">Technical Summary</p>
           <p className="text-[11px] font-mono text-destructive/80 break-words">
             {error.message || "INTERNAL_ENGINE_ERROR"}

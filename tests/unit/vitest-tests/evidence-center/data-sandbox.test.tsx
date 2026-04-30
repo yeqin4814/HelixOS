@@ -16,7 +16,7 @@ describe('DataSandbox UI Modernization', () => {
     
     // Check for premium container classes
     const mainContainer = container.firstChild as HTMLElement;
-    expect(mainContainer.className).toContain('rounded-[2.5rem]');
+    expect(mainContainer.className).toContain('rounded-lg');
     expect(mainContainer.className).toContain('shadow-premium');
     expect(mainContainer.className).toContain('bg-slate-50');
     
@@ -38,7 +38,7 @@ describe('DataSandbox UI Modernization', () => {
     render(<DataSandbox {...({} as any)} />);
     const button = screen.getAllByRole('button', { name: /Invoke Engine/i })[0];
     expect(button.className).toContain('bg-indigo-600');
-    expect(button.className).toContain('rounded-[2rem]');
+    expect(button.className).toContain('rounded-lg');
     expect(button.className).toContain('shadow-2xl');
     expect(button.className).toContain('font-black');
   });

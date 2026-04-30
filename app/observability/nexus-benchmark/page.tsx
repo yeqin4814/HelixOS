@@ -97,7 +97,7 @@ export default function NexusBenchmarkPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1 min-h-0 overflow-hidden">
                 {/* Latency Timeline */}
                 <div className="col-span-2 flex flex-col gap-6 overflow-hidden">
-                    <section className="bg-card/40 border border-border/50 rounded-3xl p-8 backdrop-blur-xl flex flex-col gap-6 flex-1 min-h-0">
+                    <section className="bg-card/40 border border-border/50 rounded-lg p-8 backdrop-blur-xl flex flex-col gap-6 flex-1 min-h-0">
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
                                 <h3 className="text-xl font-black tracking-tight text-foreground flex items-center gap-2">
@@ -111,7 +111,7 @@ export default function NexusBenchmarkPage() {
                                     size="sm" 
                                     variant="outline" 
                                     className={cn(
-                                        "rounded-xl h-9 px-4 gap-2 text-[10px] uppercase font-bold transition-all",
+                                        "rounded-lg h-9 px-4 gap-2 text-[10px] uppercase font-bold transition-all",
                                         isMock ? "bg-amber-500/10 text-amber-600 border-amber-500/30 shadow-sm" : "bg-background/50 border-border/50"
                                     )} 
                                     onClick={() => {
@@ -122,13 +122,13 @@ export default function NexusBenchmarkPage() {
                                     <BrainCircuit className={cn("h-3.5 w-3.5", isMock && "animate-pulse")} />
                                     {isMock ? "Mock Mode" : "Real Mode"}
                                 </Button>
-                                <Button size="sm" variant="outline" className="rounded-xl h-9 px-4 gap-2 text-[10px] uppercase font-bold border-border/50" onClick={clearHistory}>
+                                <Button size="sm" variant="outline" className="rounded-lg h-9 px-4 gap-2 text-[10px] uppercase font-bold border-border/50" onClick={clearHistory}>
                                     <RefreshCcw className="h-3.5 w-3.5" />
                                     Reset
                                 </Button>
                                 <Button 
                                     size="sm" 
-                                    className="rounded-xl h-9 px-6 gap-2 bg-indigo-600 hover:bg-indigo-700 text-[10px] uppercase font-bold shadow-lg shadow-indigo-500/20" 
+                                    className="rounded-lg h-9 px-6 gap-2 bg-indigo-600 hover:bg-indigo-700 text-[10px] uppercase font-bold shadow-lg shadow-indigo-500/20" 
                                     onClick={() => handleRunBenchmark(false)}
                                     disabled={isRunning}
                                 >
@@ -137,7 +137,7 @@ export default function NexusBenchmarkPage() {
                                 </Button>
                                 <Button 
                                     size="sm" 
-                                    className="rounded-xl h-9 px-6 gap-2 bg-rose-600 hover:bg-rose-700 text-[10px] uppercase font-bold shadow-lg shadow-rose-500/20" 
+                                    className="rounded-lg h-9 px-6 gap-2 bg-rose-600 hover:bg-rose-700 text-[10px] uppercase font-bold shadow-lg shadow-rose-500/20" 
                                     onClick={() => handleRunBenchmark(true)}
                                     disabled={isRunning}
                                 >
@@ -165,11 +165,11 @@ export default function NexusBenchmarkPage() {
                                             key={m.timestamp + i}
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            className="p-5 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between group hover:border-indigo-500/30 transition-all hover:bg-background/80"
+                                            className="p-5 rounded-lg bg-background/50 border border-border/50 flex items-center justify-between group hover:border-indigo-500/30 transition-all hover:bg-background/80"
                                         >
                                             <div className="flex items-center gap-4">
                                                 <div className={cn(
-                                                    "h-10 w-10 rounded-xl flex items-center justify-center",
+                                                    "h-10 w-10 rounded-lg flex items-center justify-center",
                                                     m.isSuccessful ? "bg-emerald-500/10 text-success" : "bg-rose-500/10 text-destructive"
                                                 )}>
                                                     {m.isSuccessful ? <CheckCircle2 className="h-5 w-5" /> : <AlertCircle className="h-5 w-5" />}
@@ -254,7 +254,7 @@ export default function NexusBenchmarkPage() {
                         <motion.div 
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center gap-3 text-rose-600 text-[10px] font-black uppercase tracking-widest mt-auto mb-2"
+                            className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center gap-3 text-rose-600 text-[10px] font-black uppercase tracking-widest mt-auto mb-2"
                         >
                             <AlertCircle className="h-4 w-4" />
                             {lastError}
@@ -275,9 +275,9 @@ function HUDCard({ title, value, icon: Icon, color, sub, children }: { title: st
         violet: "text-violet-500 bg-violet-500/10 border-violet-500/20",
     }
     return (
-        <div className="bg-card/40 border border-border/50 rounded-3xl p-6 backdrop-blur-xl shadow-sm hover:translate-x-1 transition-all">
+        <div className="bg-card/40 border border-border/50 rounded-lg p-6 backdrop-blur-xl shadow-sm hover:translate-x-1 transition-all">
             <div className="flex items-center justify-between mb-4">
-                <div className={cn("p-2 rounded-xl border shadow-premium-sm", colors[color])}>
+                <div className={cn("p-2 rounded-lg border shadow-premium-sm", colors[color])}>
                     <Icon className="h-4 w-4" />
                 </div>
                 <div className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-widest">{title}</div>

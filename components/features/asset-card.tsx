@@ -24,7 +24,7 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
 
     return (
         <div className={cn(
-            "group relative rounded-[2rem] border border-border/50 bg-card p-7 shadow-sm transition-all duration-500 hover:shadow-premium hover:-translate-y-1.5 hover:border-discovery/30 flex flex-col h-full overflow-hidden dark:bg-white/[0.02] backdrop-blur-xl min-h-[320px]",
+            "group relative rounded-lg border border-border/50 bg-card p-7 shadow-sm transition-all duration-500 hover:shadow-premium hover:-translate-y-1.5 hover:border-discovery/30 flex flex-col h-full overflow-hidden dark:bg-white/[0.02] backdrop-blur-xl min-h-[320px]",
             className
         )}>
             {/* Ambient Background Glow */}
@@ -32,7 +32,7 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
             
             <div className="flex items-start justify-between relative z-10 mb-8">
                 <div className="flex items-center gap-5">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-muted/50 border border-border/50 text-discovery shadow-sm group-hover:bg-discovery/10 group-hover:border-discovery/20 transition-all duration-700">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-muted/50 border border-border/50 text-discovery shadow-sm group-hover:bg-discovery/10 group-hover:border-discovery/20 transition-all duration-700">
                         <Database className="h-6 w-6" />
                     </div>
                     <div className="space-y-1.5">
@@ -49,7 +49,7 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
                         SCORE: {asset.trustScore || 95}
                     </Badge>
                     <span className={cn(
-                        "text-[9px] font-bold uppercase tracking-[0.2em] rounded-xl px-2.5 py-1.5 border shadow-sm text-data",
+                        "text-[9px] font-bold uppercase tracking-[0.2em] rounded-lg px-2.5 py-1.5 border shadow-sm text-data",
                         (asset.tier || "Gold") === "Gold" ? "bg-warning/10 text-amber-600 border-warning/20" : 
                         (asset.tier || "Gold") === "Silver" ? "bg-slate-500/10 text-slate-600 border-slate-500/20" :
                         "bg-orange-500/10 text-orange-600 border-orange-500/20"
@@ -64,7 +64,7 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
                     <div
                         key={i}
                         className={cn(
-                            "flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-[9px] font-bold uppercase tracking-[0.15em] border transition-all duration-300 hover:bg-muted/50 cursor-default text-data",
+                            "flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-[0.15em] border transition-all duration-300 hover:bg-muted/50 cursor-default text-data",
                             isRegulatoryStandard(std)
                                 ? "bg-discovery text-white border-discovery/20 shadow-lg shadow-discovery/15"
                                 : "bg-discovery/5 text-discovery dark:text-discovery border-discovery/10"
@@ -75,7 +75,7 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
                     </div>
                 ))}
                 {(!asset.standards || asset.standards.length === 0) && (
-                     <div className="px-3.5 py-1.5 rounded-xl text-[9px] font-bold uppercase tracking-[0.15em] border border-border/40 text-muted-foreground/30 italic">
+                     <div className="px-3.5 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-[0.15em] border border-border/40 text-muted-foreground/30 italic">
                         Helix Standard
                     </div>
                 )}
@@ -87,11 +87,11 @@ export const AssetCard = memo(function AssetCard({ asset, className }: AssetCard
 
             <div className="pt-6 border-t border-border/30 dark:border-white/5 flex items-center justify-between gap-4 text-[11px] relative z-10">
                 <div className="flex items-center gap-5 overflow-hidden">
-                    <div className="flex items-center gap-2.5 bg-success/5 px-3 py-1.5 rounded-xl border border-success/10" title="Security Policy Check">
+                    <div className="flex items-center gap-2.5 bg-success/5 px-3 py-1.5 rounded-lg border border-success/10" title="Security Policy Check">
                         <ShieldCheck className="h-4 w-4 text-success" />
                         <span className="font-bold uppercase tracking-widest text-[9px] text-emerald-600 text-data">Secure</span>
                     </div>
-                    <div className="flex items-center gap-2.5 bg-muted/40 px-3 py-1.5 rounded-xl border border-border/50" title="Data Freshness">
+                    <div className="flex items-center gap-2.5 bg-muted/40 px-3 py-1.5 rounded-lg border border-border/50" title="Data Freshness">
                         <Clock className="h-4 w-4 text-muted-foreground/60" />
                         <span className="font-bold uppercase tracking-widest text-[9px] text-muted-foreground/60 text-data">{asset.freshness || "Daily"}</span>
                     </div>

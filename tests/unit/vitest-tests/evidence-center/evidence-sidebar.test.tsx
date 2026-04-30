@@ -58,7 +58,7 @@ describe('EvidenceSidebar UI Modernization', () => {
   it('renders the Live Population panel with modern elevation', () => {
     const { getByTestId } = render(<EvidenceSidebar {...mockProps} />);
     const panel = getByTestId('live-population-panel');
-    expect(panel.className).toContain('rounded-[2.5rem]');
+    expect(panel.className).toContain('rounded-lg');
     expect(panel.className).toContain('shadow-inner');
   });
 });

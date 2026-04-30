@@ -111,14 +111,14 @@ export default function HomePage() {
                     icon={Home}
                 >
                     <div className="flex items-center gap-3">
-                        <div className="glass px-4 py-2 rounded-xl flex items-center gap-3 border border-border/50">
+                        <div className="glass px-4 py-2 rounded-lg flex items-center gap-3 border border-border/50">
                             <Clock className="h-4 w-4 text-[#006A9E]" />
                             <div className="flex flex-col">
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60 leading-none">Local Time</span>
                                 <span className="text-xs font-black tabular-nums">{currentTime?.toLocaleTimeString()}</span>
                             </div>
                         </div>
-                        <Button className="rounded-xl shadow-lg shadow-primary/10 bg-[#006A9E] hover:bg-[#005a86] font-bold px-6">
+                        <Button className="rounded-lg shadow-lg shadow-primary/10 bg-[#006A9E] hover:bg-[#005a86] font-bold px-6">
                             Start New Request
                         </Button>
                     </div>
@@ -135,7 +135,7 @@ export default function HomePage() {
                                 { label: "Pending ACLs", value: "3", icon: ShieldCheck, color: "text-success bg-emerald-500/10" },
                                 { label: "ROI Saved", value: "$4.2M", icon: BarChart3, color: "text-indigo-500 bg-indigo-500/10" },
                             ].map((stat, i) => (
-                                <motion.div key={i} variants={item} className="p-4 rounded-xl glass border border-border/50 hover:shadow-xl hover:shadow-primary/5 transition-all">
+                                <motion.div key={i} variants={item} className="p-4 rounded-lg glass border border-border/50 hover:shadow-xl hover:shadow-primary/5 transition-all">
                                     <div className={cn("h-8 w-8 rounded-lg flex items-center justify-center mb-3 border border-border/50 shadow-sm", stat.color)}>
                                         <stat.icon className="h-4 w-4" />
                                     </div>
@@ -175,7 +175,7 @@ export default function HomePage() {
                     {/* Right Column: Information Pane */}
                     <div className="space-y-6">
                         {/* Governance Feed */}
-                        <motion.section variants={item} className="glass rounded-3xl p-6 border border-border/50 flex flex-col h-full bg-white dark:bg-slate-950/20">
+                        <motion.section variants={item} className="glass rounded-lg p-6 border border-border/50 flex flex-col h-full bg-white dark:bg-slate-950/20">
                             <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2 mb-6">
                                 <ShieldCheck className="h-3 w-3" />
                                 Compliance Status
@@ -195,7 +195,7 @@ export default function HomePage() {
                                         <span>Project Audits</span>
                                         <span className="text-success">Safe</span>
                                     </div>
-                                    <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 flex items-center gap-3">
+                                    <div className="p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/10 flex items-center gap-3">
                                         <div className="h-8 w-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
                                             <ShieldCheck className="h-4 w-4" />
                                         </div>

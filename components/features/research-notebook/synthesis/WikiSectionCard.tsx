@@ -31,12 +31,12 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group relative bg-card/40 backdrop-blur-sm border border-border/40 rounded-3xl p-10 hover:border-primary/30 transition-all duration-500 shadow-premium hover:shadow-premium-xl"
+      className="group relative bg-card/40 backdrop-blur-sm border border-border/40 rounded-lg p-10 hover:border-primary/30 transition-all duration-500 shadow-premium hover:shadow-premium-xl"
     >
       {/* Header with metadata */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
-          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 text-primary">
+          <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 text-primary">
              {section.agentId ? <Sparkles className="w-4 h-4" /> : <FileText className="w-4 h-4" />}
           </div>
           <div>
@@ -125,7 +125,7 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mb-8 p-6 rounded-2xl bg-primary/5 border border-primary/10 overflow-hidden"
+            className="mb-8 p-6 rounded-lg bg-primary/5 border border-primary/10 overflow-hidden"
           >
             <div className="flex items-center gap-2 mb-3">
                <Sparkles className="w-3.5 h-3.5 text-primary" />
@@ -139,7 +139,7 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
       </AnimatePresence>
 
       {/* Content */}
-      <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-fira prose-headings:font-black prose-headings:tracking-tighter prose-headings:text-foreground/90 prose-p:leading-relaxed prose-p:text-foreground/80 prose-p:font-medium prose-strong:text-foreground/95 prose-li:text-foreground/80 prose-code:text-primary prose-code:bg-primary/5 prose-code:px-2 prose-code:py-0.5 prose-code:rounded-lg prose-pre:bg-muted/20 prose-pre:border prose-pre:border-border/20 prose-pre:rounded-2xl">
+      <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-fira prose-headings:font-black prose-headings:tracking-tighter prose-headings:text-foreground/90 prose-p:leading-relaxed prose-p:text-foreground/80 prose-p:font-medium prose-strong:text-foreground/95 prose-li:text-foreground/80 prose-code:text-primary prose-code:bg-primary/5 prose-code:px-2 prose-code:py-0.5 prose-code:rounded-lg prose-pre:bg-muted/20 prose-pre:border prose-pre:border-border/20 prose-pre:rounded-lg">
         <ReactMarkdown
           components={{
             code({ node, inline, className, children, ...props }: any) {
@@ -164,7 +164,7 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
       </div>
       
       {section.uncertaintyNotes && (
-        <div className="mt-6 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
+        <div className="mt-6 p-4 rounded-lg bg-amber-500/5 border border-amber-500/10">
           <div className="flex items-center gap-2 mb-2">
             <Clock className="w-3.5 h-3.5 text-amber-500/60" />
             <span className="text-[9px] font-black uppercase tracking-widest text-amber-500/60 font-fira">Uncertainty & Gaps</span>
@@ -179,7 +179,7 @@ export function WikiSectionCard({ section, onEdit, onDelete }: WikiSectionCardPr
       {section.sourceIds && section.sourceIds.length > 0 && (
         <div className="mt-10 pt-8 border-t border-border/40 flex flex-wrap gap-2.5">
           {section.sourceIds.map(sid => (
-            <div key={sid} className="px-4 py-1.5 rounded-xl bg-muted/20 border border-border/20 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:border-primary/30 hover:text-primary hover:bg-primary/5 cursor-pointer transition-all duration-300">
+            <div key={sid} className="px-4 py-1.5 rounded-lg bg-muted/20 border border-border/20 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:border-primary/30 hover:text-primary hover:bg-primary/5 cursor-pointer transition-all duration-300">
               EXPLORE_NODE_{sid.substring(0, 4)}
             </div>
           ))}

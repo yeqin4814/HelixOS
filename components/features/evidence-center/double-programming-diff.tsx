@@ -90,7 +90,7 @@ export function DoubleProgrammingDiff({
             </div>
 
             {/* Rationale Logic */}
-            <div className="p-6 rounded-xl bg-card border border-border flex items-start gap-6 shadow-sm group transition-all">
+            <div className="p-6 rounded-lg bg-card border border-border flex items-start gap-6 shadow-sm group transition-all">
                 <div className="h-12 w-12 shrink-0 rounded-lg bg-primary/5 border border-primary/10 flex items-center justify-center text-primary">
                     <CheckCircle2 className="h-6 w-6" />
                 </div>

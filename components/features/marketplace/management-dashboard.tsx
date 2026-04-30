@@ -40,16 +40,16 @@ const stats = [
  */
 function ProductSilhouette({ onLaunch }: { onLaunch: () => void }) {
     return (
-        <div className="relative w-full p-12 flex flex-col items-center justify-center border-2 border-dashed border-border/40 rounded-[40px] bg-muted/5 min-h-[400px] overflow-hidden group">
+        <div className="relative w-full p-12 flex flex-col items-center justify-center border-2 border-dashed border-border/40 rounded-lg bg-muted/5 min-h-[400px] overflow-hidden group">
             {/* Background Ghosts for Depth */}
             <div className="absolute inset-x-8 top-8 space-y-4 pointer-events-none opacity-[0.03] select-none scale-95 blur-[1px]">
                 {[1, 2].map(i => (
-                    <div key={i} className="h-20 w-full rounded-[24px] bg-foreground" />
+                    <div key={i} className="h-20 w-full rounded-lg bg-foreground" />
                 ))}
             </div>
             
             <div className="relative z-10 flex flex-col items-center text-center max-w-sm">
-                <div className="h-24 w-24 rounded-[32px] bg-primary/5 border border-primary/10 flex items-center justify-center text-primary/20 mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 shadow-inner">
+                <div className="h-24 w-24 rounded-lg bg-primary/5 border border-primary/10 flex items-center justify-center text-primary/20 mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 shadow-inner">
                     <Database className="h-12 w-12 animate-pulse-subtle" />
                 </div>
                 <h3 className="text-2xl font-heading font-black text-foreground/40 tracking-tight mb-2 uppercase italic">Registry Prima</h3>
@@ -60,7 +60,7 @@ function ProductSilhouette({ onLaunch }: { onLaunch: () => void }) {
                     <Button 
                         variant="outline" 
                         onClick={onLaunch} 
-                        className="bg-background border-border/50 text-foreground font-black uppercase text-[10px] tracking-[0.2em] px-8 h-12 rounded-2xl hover:bg-muted transition-all active:scale-95 shadow-sm"
+                        className="bg-background border-border/50 text-foreground font-black uppercase text-[10px] tracking-[0.2em] px-8 h-12 rounded-lg hover:bg-muted transition-all active:scale-95 shadow-sm"
                     >
                         Launch Builder Agent
                     </Button>
@@ -68,7 +68,7 @@ function ProductSilhouette({ onLaunch }: { onLaunch: () => void }) {
             </div>
 
             {/* Aesthetic Scanning Beam */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[40px]">
+            <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-lg">
                 <div className="absolute top-0 left-0 w-[400px] h-full bg-gradient-to-r from-transparent via-primary/5 to-transparent -skew-x-[30deg] animate-beam opacity-50" />
             </div>
         </div>
@@ -105,7 +105,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
             {/* Header / Stats Overlay */}
             <div className="flex flex-col xl:flex-row items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-5">
-                    <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/20 border border-primary-foreground/20">
+                    <div className="h-14 w-14 rounded-lg bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/20 border border-primary-foreground/20">
                         <LayoutDashboard className="h-7 w-7" />
                     </div>
                     <div>
@@ -117,7 +117,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="h-10 px-4 rounded-xl border-border/50 bg-background/50 font-bold text-xs">
+                    <Badge variant="outline" className="h-10 px-4 rounded-lg border-border/50 bg-background/50 font-bold text-xs">
                         <Activity className="h-3 w-3 mr-2 text-success animate-pulse" />
                         Live Monitoring Active
                     </Badge>
@@ -137,7 +137,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                                 <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                                     {stat.label}
                                 </CardTitle>
-                                <div className={cn("p-2 rounded-xl transition-transform group-hover:scale-110", stat.bg, stat.color)}>
+                                <div className={cn("p-2 rounded-lg transition-transform group-hover:scale-110", stat.bg, stat.color)}>
                                     <stat.icon className="h-4 w-4" />
                                 </div>
                             </CardHeader>
@@ -152,7 +152,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Main Discovery / Product List */}
-                <Card className="lg:col-span-2 border-border/50 bg-background/50 glass shadow-xl overflow-hidden rounded-[32px]">
+                <Card className="lg:col-span-2 border-border/50 bg-background/50 glass shadow-xl overflow-hidden rounded-lg">
                     <CardHeader className="p-8 pb-4">
                         <div className="flex items-center justify-between mb-6">
                             <div>
@@ -161,7 +161,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                             </div>
                             <Button 
                                 onClick={onLaunchBuilder}
-                                className="bg-primary text-white font-bold h-11 px-6 rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 transition-transform"
+                                className="bg-primary text-white font-bold h-11 px-6 rounded-lg shadow-lg shadow-primary/20 hover:scale-105 transition-transform"
                             >
                                 <Plus className="mr-2 h-4 w-4" />
                                 Create Product
@@ -172,7 +172,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             <Input 
                                 placeholder="Search with natural language (e.g. 'Show me clinical products with high quality scores')"
-                                className="pl-12 h-14 bg-muted/30 border-border group-focus-within:border-primary/50 rounded-2xl font-medium text-sm transition-all shadow-inner"
+                                className="pl-12 h-14 bg-muted/30 border-border group-focus-within:border-primary/50 rounded-lg font-medium text-sm transition-all shadow-inner"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
@@ -233,7 +233,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                                                     {product.tier} Tier
                                                 </span>
                                             </div>
-                                            <div className="h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                            <div className="h-10 w-10 rounded-lg bg-muted/50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
                                                 <ArrowUpRight className="h-5 w-5 opacity-40 group-hover:opacity-100" />
                                             </div>
                                         </div>
@@ -248,10 +248,10 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
 
                 {/* Sidebar: Agent Actions / Governance */}
                 <div className="space-y-6">
-                    <Card className="border-border/50 bg-background/50 glass shadow-sm rounded-[32px] overflow-hidden">
+                    <Card className="border-border/50 bg-background/50 glass shadow-sm rounded-lg overflow-hidden">
                         <CardHeader className="p-6">
                             <div className="flex items-center gap-3">
-                                <div className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+                                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
                                     <ShieldCheck className="h-5 w-5" />
                                 </div>
                                 <div>
@@ -261,7 +261,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                             </div>
                         </CardHeader>
                         <CardContent className="p-6 pt-0 space-y-4">
-                            <div className="p-4 rounded-2xl bg-muted/30 border border-border/40 space-y-3 shadow-inner">
+                            <div className="p-4 rounded-lg bg-muted/30 border border-border/40 space-y-3 shadow-inner">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Recent Action</span>
                                     <span className="text-[9px] font-medium text-muted-foreground">Live Tracking</span>
@@ -280,7 +280,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                                     { user: "Dr. Aris", product: "Oncology EHR", status: "Pending" },
                                     { user: "Sarah K.", product: "Claims Hub", status: "Escalated" }
                                 ].map((req, i) => (
-                                    <div key={i} className="flex items-center justify-between text-xs p-2 rounded-xl hover:bg-muted/30 transition-colors cursor-pointer border border-transparent hover:border-border">
+                                    <div key={i} className="flex items-center justify-between text-xs p-2 rounded-lg hover:bg-muted/30 transition-colors cursor-pointer border border-transparent hover:border-border">
                                         <div className="flex items-center gap-2 truncate">
                                             <div className="h-2 w-2 rounded-full bg-warning animate-pulse shrink-0" />
                                             <span className="font-bold truncate">{req.user}</span>
@@ -293,7 +293,7 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                         </CardContent>
                     </Card>
 
-                    <Card className="border-border/50 bg-primary/5 glass shadow-xl rounded-[32px] overflow-hidden border-primary/20 group/command relative">
+                    <Card className="border-border/50 bg-primary/5 glass shadow-xl rounded-lg overflow-hidden border-primary/20 group/command relative">
                         {/* Subtle scan-line and glow for active agent persona */}
                         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover/command:opacity-100 transition-opacity" />
                         
@@ -304,12 +304,12 @@ export function ManagementDashboard({ onLaunchBuilder }: { onLaunchBuilder: () =
                                 </div>
                                 <h5 className="font-bold text-primary text-[10px] uppercase tracking-[0.2em] italic">Management Command</h5>
                             </div>
-                            <div className="p-4 rounded-2xl bg-background/40 border border-primary/5 shadow-inner backdrop-blur-md">
+                            <div className="p-4 rounded-lg bg-background/40 border border-primary/5 shadow-inner backdrop-blur-md">
                                 <p className="text-xs font-medium text-foreground/70 italic leading-relaxed">
                                     &quot;Audit all <span className="text-indigo-500 font-black uppercase">Platinum</span> clinical assets for HIPAA certification status.&quot;
                                 </p>
                             </div>
-                            <Button className="w-full bg-primary text-white font-black h-12 rounded-2xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all border border-white/10 uppercase text-[10px] tracking-widest">
+                            <Button className="w-full bg-primary text-white font-black h-12 rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all border border-white/10 uppercase text-[10px] tracking-widest">
                                 Run Agentic Sequence
                             </Button>
                         </CardContent>

@@ -23,7 +23,7 @@ export function ScenarioContent({ onBack }: { onBack: () => void }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {scenarios.map((scenario) => (
-                    <div key={scenario.id} className="group relative bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-6 transition-all hover:border-[#006A9E] hover:shadow-lg">
+                    <div key={scenario.id} className="group relative bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-6 transition-all hover:border-[#006A9E] hover:shadow-lg">
                         <div className="flex items-start justify-between mb-4">
                             <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded uppercase tracking-wider">
                                 {scenario.id}

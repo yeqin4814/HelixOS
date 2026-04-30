@@ -15,9 +15,9 @@ export function PartnershipSummaryCards({ vendors, pipelineCount, atRiskCount }:
 
     return (
         <div className="grid grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm group hover:border-primary/50 transition-all hover:shadow-md">
+            <div className="p-6 rounded-lg border border-border bg-card glass shadow-sm group hover:border-primary/50 transition-all hover:shadow-md">
                 <div className="flex items-center gap-3 mb-4">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-transform">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:scale-110 transition-transform">
                         <Users className="h-5 w-5 text-primary" />
                     </div>
                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Active Catalog</h4>
@@ -28,9 +28,9 @@ export function PartnershipSummaryCards({ vendors, pipelineCount, atRiskCount }:
                 </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm group hover:border-orange-500/50 transition-all hover:shadow-md">
+            <div className="p-6 rounded-lg border border-border bg-card glass shadow-sm group hover:border-orange-500/50 transition-all hover:shadow-md">
                 <div className="flex items-center gap-3 mb-4">
-                    <div className="h-10 w-10 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20 group-hover:scale-110 transition-transform">
+                    <div className="h-10 w-10 rounded-lg bg-orange-500/10 flex items-center justify-center border border-orange-500/20 group-hover:scale-110 transition-transform">
                         <Target className="h-5 w-5 text-orange-500" />
                     </div>
                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Assets Under License</h4>
@@ -41,9 +41,9 @@ export function PartnershipSummaryCards({ vendors, pipelineCount, atRiskCount }:
                 </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm group hover:border-blue-500/50 transition-all hover:shadow-md">
+            <div className="p-6 rounded-lg border border-border bg-card glass shadow-sm group hover:border-blue-500/50 transition-all hover:shadow-md">
                 <div className="flex items-center gap-3 mb-4">
-                    <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 group-hover:scale-110 transition-transform">
+                    <div className="h-10 w-10 rounded-lg bg-blue-500/10 flex items-center justify-center border border-blue-500/20 group-hover:scale-110 transition-transform">
                         <KanbanSquare className="h-5 w-5 text-blue-500" />
                     </div>
                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Active Pipeline</h4>
@@ -54,9 +54,9 @@ export function PartnershipSummaryCards({ vendors, pipelineCount, atRiskCount }:
                 </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-border bg-card glass shadow-sm ring-1 ring-red-500/10 group hover:ring-red-500/30 transition-all">
+            <div className="p-6 rounded-lg border border-border bg-card glass shadow-sm ring-1 ring-red-500/10 group hover:ring-red-500/30 transition-all">
                 <div className="flex items-center gap-3 mb-4">
-                    <div className="h-10 w-10 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20 group-hover:scale-110 transition-transform flex-shrink-0">
+                    <div className="h-10 w-10 rounded-lg bg-red-500/10 flex items-center justify-center border border-red-500/20 group-hover:scale-110 transition-transform flex-shrink-0">
                         <ShieldAlert className="h-5 w-5 text-red-500" />
                     </div>
                     <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">At-Risk Contracts</h4>

@@ -21,7 +21,7 @@ function MetricWidget({ title, value, subValue, icon, color, progress, delay = 0
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay }}
-            className="group flex flex-col p-5 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-slate-700/80 hover:bg-slate-900/60 transition-all duration-300 relative overflow-hidden"
+            className="group flex flex-col p-5 rounded-lg bg-slate-900/40 border border-slate-800/50 hover:border-slate-700/80 hover:bg-slate-900/60 transition-all duration-300 relative overflow-hidden"
         >
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export function JarvisMetrics() {
             </div>
 
             <div className="mt-auto pt-10">
-                <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 flex flex-col gap-2">
+                <div className="p-4 rounded-lg bg-primary/5 border border-primary/10 flex flex-col gap-2">
                     <span className="text-[9px] font-black uppercase tracking-widest text-primary">System Uptime</span>
                     <div className="text-xl font-mono font-bold text-slate-300">02:54:12</div>
                     <div className="flex items-center gap-1">

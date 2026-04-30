@@ -96,13 +96,13 @@ export default function ObservabilityPage() {
                 <div className="flex items-center gap-4">
                     {/* Perspective Switcher */}
                     <div className="flex justify-center mb-4">
-                        <nav className="inline-flex p-1.5 rounded-[1.5rem] glass-premium border-white/50 dark:border-white/10 shadow-premium">
+                        <nav className="inline-flex p-1.5 rounded-lg glass-premium border-white/50 dark:border-white/10 shadow-premium">
                             {perspectives.map((p) => (
                                 <button
                                     key={p.id}
                                     onClick={() => setViewMode(p.id as ViewMode)}
                                     className={cn(
-                                        "relative px-8 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500 overflow-hidden",
+                                        "relative px-8 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500 overflow-hidden",
                                         viewMode === p.id 
                                             ? "text-primary shadow-premium scale-[1.02] -translate-y-0.5" 
                                             : "text-muted-foreground/60 hover:text-foreground hover:scale-105"
@@ -125,13 +125,13 @@ export default function ObservabilityPage() {
                     </div>
 
                     <Link href="/observability/nexus-benchmark">
-                        <Button variant="outline" size="sm" className="h-10 px-4 gap-2 rounded-xl group border-violet-500/20 text-violet-500 hover:bg-violet-500/10 transition-all">
+                        <Button variant="outline" size="sm" className="h-10 px-4 gap-2 rounded-lg group border-violet-500/20 text-violet-500 hover:bg-violet-500/10 transition-all">
                             <Gauge className="h-4 w-4 transition-transform group-hover:scale-110" />
                             <span className="text-[10px] font-black uppercase tracking-widest">Benchmark</span>
                         </Button>
                     </Link>
 
-                    <Button variant="outline" size="sm" className="h-10 px-4 gap-2 rounded-xl group" onClick={handleRefresh}>
+                    <Button variant="outline" size="sm" className="h-10 px-4 gap-2 rounded-lg group" onClick={handleRefresh}>
                         <RefreshCcw className="h-4 w-4 group-active:rotate-180 transition-transform duration-500" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Sync</span>
                     </Button>
@@ -253,7 +253,7 @@ export default function ObservabilityPage() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.4, ease: "circOut" }}
-                                className="h-[600px] rounded-[2.5rem] glass-premium p-1.5 border-white/50 dark:border-white/10 shadow-premium overflow-hidden transition-all duration-700"
+                                className="h-[600px] rounded-lg glass-premium p-1.5 border-white/50 dark:border-white/10 shadow-premium overflow-hidden transition-all duration-700"
                             >
                                 <div className="h-full overflow-hidden bg-card/20 rounded-[2.25rem] flex flex-col border border-white/20 dark:border-white/5">
                                     <div className="flex-1 overflow-hidden flex flex-col">
@@ -282,7 +282,7 @@ function MiniMetric({ icon: Icon, value, label, color }: { icon: React.Component
         rose: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20 shadow-rose-500/5",
     }
     return (
-        <div className={cn("flex items-center gap-4 px-5 py-2.5 rounded-2xl border backdrop-blur-md transition-all hover:scale-105 shadow-sm group", colorMap[color])}>
+        <div className={cn("flex items-center gap-4 px-5 py-2.5 rounded-lg border backdrop-blur-md transition-all hover:scale-105 shadow-sm group", colorMap[color])}>
             <Icon className="h-4 w-4 opacity-70 group-hover:scale-110 transition-transform" />
             <div className="flex flex-col leading-none">
                 <span className="text-base font-black tabular-nums tracking-tighter">{value}</span>

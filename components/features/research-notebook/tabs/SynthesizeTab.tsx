@@ -74,7 +74,7 @@ export function SynthesizeTab({
         {/* Header */}
         <div className="border-b border-border bg-slate-50 dark:bg-slate-900 px-8 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
               <BrainCircuit className="w-5 h-5 text-primary" />
             </div>
             <div>
@@ -86,7 +86,7 @@ export function SynthesizeTab({
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="flex bg-muted/30 p-1 rounded-xl border border-border/40 mr-4">
+            <div className="flex bg-muted/30 p-1 rounded-lg border border-border/40 mr-4">
               <button
                 onClick={() => setViewMode('wiki')}
                 className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
@@ -107,7 +107,7 @@ export function SynthesizeTab({
             <Button
               onClick={handleSynthesize}
               disabled={!activeNotebookId || isThinking || evidenceCount === 0}
-              className="rounded-xl h-10 px-8 bg-primary text-white text-[11px] font-black uppercase tracking-[0.15em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
+              className="rounded-lg h-10 px-8 bg-primary text-white text-[11px] font-black uppercase tracking-[0.15em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all font-fira"
             >
               {isThinking ? (
                 <>
@@ -134,14 +134,14 @@ export function SynthesizeTab({
               isThinking={isThinking}
             />
           ) : (
-            <div className="flex-1 mt-6 rounded-[2.5rem] border border-border/40 overflow-hidden relative group">
+            <div className="flex-1 mt-6 rounded-lg border border-border/40 overflow-hidden relative group">
                 <KnowledgeGraph 
                    data={activeNotebook?.findings || []} 
                    edges={activeNotebook?.graphData?.links || []}
                    className="w-full h-full"
                 />
                 <div className="absolute bottom-6 left-6 flex items-center gap-3">
-                   <div className="bg-white dark:bg-slate-800 border border-border rounded-2xl p-4 shadow-xl">
+                   <div className="bg-white dark:bg-slate-800 border border-border rounded-lg p-4 shadow-xl">
                       <p className="text-[10px] font-black uppercase tracking-widest text-primary mb-2">Network Expansion</p>
                       <Button size="sm" className="h-8 text-[9px] font-black uppercase tracking-widest gap-2 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white transition-all">
                         <Network className="w-3 h-3" /> Infer Latent Links
@@ -175,7 +175,7 @@ export function SynthesizeTab({
         </div>
       </div>
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="sm:max-w-[600px] bg-background border-border/60 shadow-2xl rounded-3xl">
+        <DialogContent className="sm:max-w-[600px] bg-background border-border/60 shadow-2xl rounded-lg">
           <DialogHeader>
             <DialogTitle className="text-2xl font-black tracking-tight font-fira">New Synthesis Section</DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground/60 font-medium">
@@ -189,24 +189,24 @@ export function SynthesizeTab({
                 placeholder="e.g. Mechanism of Action Summary" 
                 value={newSectionTitle}
                 onChange={(e) => setNewSectionTitle(e.target.value)}
-                className="h-12 rounded-xl border-border/60 bg-muted/20 focus:ring-primary/20 transition-all font-fira font-black"
+                className="h-12 rounded-lg border-border/60 bg-muted/20 focus:ring-primary/20 transition-all font-fira font-black"
               />
             </div>
             <div className="space-y-3">
               <label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/60 font-fira ml-1">Observations & Content (Markdown)</label>
               <Textarea 
                 placeholder="Synthesize your findings here..." 
-                className="min-h-[250px] rounded-xl border-border/60 bg-muted/20 focus:ring-primary/20 transition-all resize-none font-medium leading-relaxed"
+                className="min-h-[250px] rounded-lg border-border/60 bg-muted/20 focus:ring-primary/20 transition-all resize-none font-medium leading-relaxed"
                 value={newSectionContent}
                 onChange={(e) => setNewSectionContent(e.target.value)}
               />
             </div>
           </div>
           <DialogFooter className="gap-2">
-            <Button variant="ghost" onClick={() => setIsAddDialogOpen(false)} className="rounded-xl px-6 h-11 text-[11px] font-black uppercase tracking-widest font-fira hover:bg-muted/50">Cancel</Button>
+            <Button variant="ghost" onClick={() => setIsAddDialogOpen(false)} className="rounded-lg px-6 h-11 text-[11px] font-black uppercase tracking-widest font-fira hover:bg-muted/50">Cancel</Button>
             <Button 
                onClick={onSaveNewSection}
-               className="rounded-xl px-10 h-11 bg-primary hover:bg-primary/90 text-white shadow-lg text-[11px] font-black uppercase tracking-[0.15em] font-fira"
+               className="rounded-lg px-10 h-11 bg-primary hover:bg-primary/90 text-white shadow-lg text-[11px] font-black uppercase tracking-[0.15em] font-fira"
                disabled={!newSectionTitle || !newSectionContent}
             >
               Publish Section

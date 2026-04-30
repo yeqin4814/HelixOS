@@ -23,11 +23,11 @@ interface ProvenanceProps {
 
 export function ProvenanceView({ assetId, assetName, origin, lastAudit, integrityScore, chain }: ProvenanceProps) {
     return (
-        <div className="space-y-6 p-6 rounded-3xl border border-border bg-card shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <div className="space-y-6 p-6 rounded-lg border border-border bg-card shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-1000">
             {/* Header Info */}
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                         <Database className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -47,7 +47,7 @@ export function ProvenanceView({ assetId, assetName, origin, lastAudit, integrit
             <div className="h-px bg-border/50" />
 
             {/* Origin Card */}
-            <div className="p-4 rounded-2xl bg-muted/30 border border-border flex items-center justify-between">
+            <div className="p-4 rounded-lg bg-muted/30 border border-border flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg bg-background shadow-sm border border-border">
                         <Search className="h-4 w-4 text-muted-foreground" />
@@ -80,7 +80,7 @@ export function ProvenanceView({ assetId, assetName, origin, lastAudit, integrit
                         >
                             <div className="absolute -left-[23px] top-1.5 h-2 w-2 rounded-full bg-primary ring-4 ring-background shadow-sm" />
 
-                            <div className="group p-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all cursor-default">
+                            <div className="group p-4 rounded-lg border border-border bg-background hover:border-primary/50 transition-all cursor-default">
                                 <div className="flex items-center justify-between mb-1">
                                     <span className="text-[11px] font-bold uppercase tracking-tight">{step.step}</span>
                                     <span className="text-[9px] font-mono text-muted-foreground bg-muted px-1.5 py-0.5 rounded group-hover:text-primary transition-colors">{step.hash.slice(0, 12)}...</span>
@@ -98,7 +98,7 @@ export function ProvenanceView({ assetId, assetName, origin, lastAudit, integrit
 
             {/* Contract Binding */}
             <div className="pt-2">
-                <div className="p-4 rounded-2xl border border-primary/20 bg-primary/5 flex items-center justify-between">
+                <div className="p-4 rounded-lg border border-primary/20 bg-primary/5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="p-2 rounded-lg bg-primary/10">
                             <Lock className="h-4 w-4 text-primary" />

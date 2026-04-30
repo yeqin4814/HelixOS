@@ -36,9 +36,9 @@ export function SynthesisCommands({ onSynthesize }: SynthesisCommandsProps) {
             key={dim.id}
             variant="outline"
             onClick={() => onSynthesize(dim.id)}
-            className="bg-card/50 border-border hover:border-primary/30 hover:bg-card text-[10px] font-bold uppercase tracking-widest h-auto py-5 px-4 flex flex-col gap-3 group transition-all rounded-[2rem] relative overflow-hidden shadow-sm"
+            className="bg-card/50 border-border hover:border-primary/30 hover:bg-card text-[10px] font-bold uppercase tracking-widest h-auto py-5 px-4 flex flex-col gap-3 group transition-all rounded-lg relative overflow-hidden shadow-sm"
           >
-            <div className={cn("p-2.5 rounded-2xl bg-background border border-border group-hover:scale-110 transition-transform", dim.color)}>
+            <div className={cn("p-2.5 rounded-lg bg-background border border-border group-hover:scale-110 transition-transform", dim.color)}>
               {dim.icon}
             </div>
             <span className="text-foreground">{dim.label}</span>

@@ -33,7 +33,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                 <div className="flex items-center justify-between mb-4 relative z-10">
                     <div className="flex items-center gap-3">
                         <div className="relative">
-                            <div className="h-10 w-10 rounded-2xl bg-indigo-600/20 flex items-center justify-center border border-indigo-500/30">
+                            <div className="h-10 w-10 rounded-lg bg-indigo-600/20 flex items-center justify-center border border-indigo-500/30">
                                 <Bot className="h-5 w-5 text-indigo-400" />
                             </div>
                             <motion.div 
@@ -79,7 +79,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
                                     <span className="text-[9px] text-muted-foreground font-mono">• {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                 </div>
                             )}
-                            <div className={`relative px-4 py-3.5 text-xs transition-all duration-300 group shadow-sm ${!isAgent ? 'bg-primary text-primary-foreground rounded-xl rounded-tr-none' : 'bg-card border border-border rounded-xl rounded-tl-none text-foreground'}`}>
+                            <div className={`relative px-4 py-3.5 text-xs transition-all duration-300 group shadow-sm ${!isAgent ? 'bg-primary text-primary-foreground rounded-lg rounded-tr-none' : 'bg-card border border-border rounded-lg rounded-tl-none text-foreground'}`}>
                                 <p className="leading-relaxed font-medium">{m.content}</p>
                                 {m.suggestion && (
                                     <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/50">
@@ -101,7 +101,7 @@ export const AgentBoard = ({ messages, onApplySuggestion }: AgentBoardProps) => 
 
             <div className="p-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border-t border-slate-200/40 dark:border-slate-800/40 relative z-20">
                 <div className="relative group/input">
-                    <div className="relative flex items-center bg-muted/30 rounded-xl p-1 border border-border group-focus-within/input:border-primary/30 transition-all">
+                    <div className="relative flex items-center bg-muted/30 rounded-lg p-1 border border-border group-focus-within/input:border-primary/30 transition-all">
                         <input
                             className="flex-1 text-xs bg-transparent border-none py-2 px-3 focus:ring-0 placeholder:text-muted-foreground/40 font-medium text-foreground"
                             placeholder="Message the roundtable..."

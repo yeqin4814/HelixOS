@@ -11,7 +11,7 @@ export function ObjectiveSelector({ selectedObjective, onObjectiveChange }: Obje
     const objectives = ['SCIENTIFIC', 'CLINICAL', 'REGULATORY', 'PRIVACY', 'ECONOMY'];
 
     return (
-        <div className="p-6 rounded-[2rem] border border-primary/20 bg-primary/5 shadow-inner mb-8">
+        <div className="p-6 rounded-lg border border-primary/20 bg-primary/5 shadow-inner mb-8">
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                     <Target className="h-4 w-4 text-primary" />
@@ -24,7 +24,7 @@ export function ObjectiveSelector({ selectedObjective, onObjectiveChange }: Obje
                     <button
                         key={obj}
                         onClick={() => onObjectiveChange(selectedObjective === obj ? null : obj)}
-                        className={`px-4 py-2 rounded-xl text-[10px] font-bold tracking-widest transition-all border ${selectedObjective === obj
+                        className={`px-4 py-2 rounded-lg text-[10px] font-bold tracking-widest transition-all border ${selectedObjective === obj
                             ? 'bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20'
                             : 'bg-background border-border text-muted-foreground hover:border-primary/50 hover:text-primary'
                             }`}

@@ -60,7 +60,7 @@ export function EcosystemHealth() {
                 </h2>
 
                 <DialogTrigger asChild>
-                    <div className="cursor-pointer hover:ring-2 hover:ring-teal-500/50 p-6 rounded-3xl bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 flex flex-col gap-6 backdrop-blur-2xl relative overflow-hidden group transition-all duration-700 shadow-[0_8px_30px_rgb(0,0,0,0.02)] dark:shadow-none">
+                    <div className="cursor-pointer hover:ring-2 hover:ring-teal-500/50 p-6 rounded-lg bg-white/70 dark:bg-slate-950/40 border border-slate-200/60 dark:border-slate-800/50 flex flex-col gap-6 backdrop-blur-2xl relative overflow-hidden group transition-all duration-700 shadow-[0_8px_30px_rgb(0,0,0,0.02)] dark:shadow-none">
                         {/* Decorative Grid */}
                         <div className="absolute top-0 right-0 p-2 opacity-[0.03] dark:opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
                             <Activity className="h-16 w-16 text-teal-600 dark:text-teal-400" />
@@ -101,7 +101,7 @@ export function EcosystemHealth() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8 }}
-                        className="p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-500/5 border border-indigo-100 dark:border-indigo-500/20 flex items-start gap-4 group cursor-pointer hover:bg-indigo-100/50 dark:hover:bg-indigo-500/10 hover:ring-2 hover:ring-indigo-500/40 transition-all duration-700 shadow-sm"
+                        className="p-5 rounded-lg bg-indigo-50/50 dark:bg-indigo-500/5 border border-indigo-100 dark:border-indigo-500/20 flex items-start gap-4 group cursor-pointer hover:bg-indigo-100/50 dark:hover:bg-indigo-500/10 hover:ring-2 hover:ring-indigo-500/40 transition-all duration-700 shadow-sm"
                     >
                         <div className="h-8 w-8 rounded-lg bg-white dark:bg-indigo-500/10 flex items-center justify-center border border-indigo-200 dark:border-indigo-500/20 shadow-sm">
                             <Zap className="h-4 w-4 text-indigo-600 dark:text-indigo-500" />
@@ -139,7 +139,7 @@ export function EcosystemHealth() {
                             { name: "EU-West (Genomic)", status: "Operational", ping: "24ms", load: "62%" },
                             { name: "APAC-South", status: "Degraded", ping: "142ms", load: "94%" },
                         ].map((node, idx) => (
-                            <div key={idx} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+                            <div key={idx} className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
                                 <div className="text-xs font-bold text-slate-500 mb-2">{node.name}</div>
                                 <div className="flex items-center justify-between mb-1">
                                     <span className="text-sm font-black dark:text-white">{node.load} Load</span>
@@ -155,7 +155,7 @@ export function EcosystemHealth() {
                     </div>
 
                     {/* Alert Drilldown */}
-                    <div className="p-5 rounded-xl border border-indigo-200 dark:border-indigo-500/20 bg-indigo-50/50 dark:bg-indigo-500/5">
+                    <div className="p-5 rounded-lg border border-indigo-200 dark:border-indigo-500/20 bg-indigo-50/50 dark:bg-indigo-500/5">
                         <h4 className="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Active Incident: APAC Ingestion Lag</h4>
                         <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
                             The APAC-South node is experiencing a 15% increase in ingestion latency due to a new batch of genomics data from the Tokyo sequencing center.

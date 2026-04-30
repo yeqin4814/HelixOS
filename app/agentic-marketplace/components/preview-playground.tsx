@@ -59,7 +59,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation, class
     }
 
     return (
-        <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-[24px] border border-border overflow-hidden", className)}>
+        <div className={cn("flex-1 flex flex-col min-h-0 bg-background/30 rounded-lg border border-border overflow-hidden", className)}>
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border bg-background/50 backdrop-blur-xl">
                 <div className="flex flex-col">
@@ -124,7 +124,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation, class
                                 initial={{ opacity: 0, x: msg.role === "user" ? 10 : -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 className={cn(
-                                    "max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed",
+                                    "max-w-[85%] p-4 rounded-lg text-sm leading-relaxed",
                                     msg.role === "user"
                                         ? "ml-auto bg-primary text-white font-bold"
                                         : "bg-muted/50 text-foreground border border-border"
@@ -137,7 +137,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation, class
 
                     {/* Input */}
                     <div className="p-4 bg-background border-t border-border">
-                        <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-muted border border-border focus-within:border-primary/50 transition-all">
+                        <div className="flex items-center gap-3 px-4 py-2 rounded-lg bg-muted border border-border focus-within:border-primary/50 transition-all">
                             <MessageSquareCode className="h-5 w-5 text-muted-foreground/40" />
                             <input
                                 value={inputValue}
@@ -161,7 +161,7 @@ export function PreviewPlayground({ assetName, onBack, onStartNegotiation, class
             <div className="p-4 border-t border-border bg-background/50">
                 <Button
                     onClick={onStartNegotiation}
-                    className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-10 rounded-xl shadow-lg shadow-emerald-600/10 text-xs"
+                    className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-10 rounded-lg shadow-lg shadow-emerald-600/10 text-xs"
                 >
                     I'd like to proceed — Start DUA process
                     <ArrowRight className="ml-2 h-3.5 w-3.5" />

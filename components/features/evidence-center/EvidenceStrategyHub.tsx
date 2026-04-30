@@ -50,7 +50,7 @@ export function EvidenceStrategyHub({
             {/* Action Toolbar Landing */}
             <div className="flex items-center justify-between pb-6 border-b border-border">
                 <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium-subtle">
+                    <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-premium-subtle">
                         {viewMode === 'portfolio' ? <Layers className="h-6 w-6 text-primary" /> : <Target className="h-6 w-6 text-primary" />}
                     </div>
                     <div>
@@ -65,11 +65,11 @@ export function EvidenceStrategyHub({
                 </div>
 
                 <div className="flex items-center gap-4">
-                    <div className="flex bg-muted/30 p-1.5 rounded-2xl border border-border">
+                    <div className="flex bg-muted/30 p-1.5 rounded-lg border border-border">
                         <button 
                             onClick={() => setViewMode('portfolio')}
                             className={cn(
-                                "px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
+                                "px-6 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
                                 viewMode === 'portfolio' ? "bg-white dark:bg-slate-900 shadow-sm border border-border text-primary" : "text-slate-400 hover:text-foreground"
                             )}
                         >
@@ -78,7 +78,7 @@ export function EvidenceStrategyHub({
                         <button 
                             onClick={() => setViewMode('strategy')}
                             className={cn(
-                                "px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
+                                "px-6 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
                                 viewMode === 'strategy' ? "bg-white dark:bg-slate-900 shadow-sm border border-border text-primary" : "text-slate-400 hover:text-foreground"
                             )}
                         >
@@ -89,7 +89,7 @@ export function EvidenceStrategyHub({
                     <Button
                         variant="outline"
                         onClick={() => setIsImportModalOpen(true)}
-                        className="rounded-xl h-12 px-6 border-border bg-white dark:bg-slate-950 text-[10px] font-black uppercase tracking-widest gap-2 active:scale-95 transition-all shadow-sm"
+                        className="rounded-lg h-12 px-6 border-border bg-white dark:bg-slate-950 text-[10px] font-black uppercase tracking-widest gap-2 active:scale-95 transition-all shadow-sm"
                     >
                         <CloudDownload className="w-4 h-4 text-primary" />
                         Sync IEP
@@ -97,7 +97,7 @@ export function EvidenceStrategyHub({
                     
                     <Button 
                         onClick={onStartStudy}
-                        className="rounded-xl h-12 px-8 bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 gap-2 active:scale-95 transition-all"
+                        className="rounded-lg h-12 px-8 bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 gap-2 active:scale-95 transition-all"
                     >
                         <Plus className="w-4 h-4" />
                         New Study
@@ -111,8 +111,8 @@ export function EvidenceStrategyHub({
                 </div>
             ) : (
                 !iep ? (
-                    <div className="h-[500px] rounded-[3rem] border-2 border-dashed border-border/60 bg-white/40 backdrop-blur-sm flex flex-col items-center justify-center text-center p-12 group hover:border-primary/20 transition-all shadow-premium-subtle">
-                        <div className="w-24 h-24 rounded-[2rem] bg-primary/5 flex items-center justify-center border border-primary/10 mb-8 group-hover:scale-110 transition-all duration-500 shadow-inner">
+                    <div className="h-[500px] rounded-lg border-2 border-dashed border-border/60 bg-white/40 backdrop-blur-sm flex flex-col items-center justify-center text-center p-12 group hover:border-primary/20 transition-all shadow-premium-subtle">
+                        <div className="w-24 h-24 rounded-lg bg-primary/5 flex items-center justify-center border border-primary/10 mb-8 group-hover:scale-110 transition-all duration-500 shadow-inner">
                             <Library className="w-10 h-10 text-primary/30" />
                         </div>
                         <h3 className="text-2xl font-black text-foreground mb-3 uppercase tracking-tighter">No Active Strategy Map</h3>
@@ -121,7 +121,7 @@ export function EvidenceStrategyHub({
                         </p>
                         <Button
                             onClick={() => setIsImportModalOpen(true)}
-                            className="rounded-2xl h-14 px-12 bg-primary text-white text-[11px] font-black uppercase tracking-widest shadow-2xl shadow-primary/30 active:scale-95 transition-all"
+                            className="rounded-lg h-14 px-12 bg-primary text-white text-[11px] font-black uppercase tracking-widest shadow-2xl shadow-primary/30 active:scale-95 transition-all"
                         >
                             <Sparkles className="w-4 h-4 mr-3" />
                             Sync Integrated Evidence Plan
@@ -131,9 +131,9 @@ export function EvidenceStrategyHub({
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                         {/* Strategy Gaps UI */}
                         <div className="lg:col-span-4 space-y-8">
-                            <div className="p-8 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-8">
+                            <div className="p-8 rounded-lg bg-card/40 backdrop-blur-md border border-border shadow-premium space-y-8">
                                 <div className="flex items-center gap-3 px-2">
-                                    <div className="h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
                                         <Layers className="h-4 w-4 text-primary" />
                                     </div>
                                     <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-900">Evidence Pillars</h3>
@@ -145,7 +145,7 @@ export function EvidenceStrategyHub({
                                             key={pillar.id}
                                             onClick={() => setActivePillarId(pillar.id)}
                                             className={cn(
-                                                "w-full flex flex-col items-start p-5 rounded-2xl border transition-all text-left group",
+                                                "w-full flex flex-col items-start p-5 rounded-lg border transition-all text-left group",
                                                 activePillarId === pillar.id
                                                     ? "bg-white dark:bg-slate-900 border-primary/20 shadow-md"
                                                     : "bg-transparent border-transparent hover:bg-white/50"
@@ -219,7 +219,7 @@ export function EvidenceStrategyHub({
 
 function StrategicGapCard({ gap, onInitiate }: { gap: EvidenceGap, onInitiate?: () => void }) {
     return (
-        <div className="p-10 rounded-[2.5rem] bg-card/40 backdrop-blur-md border border-border hover:border-primary/40 transition-all duration-500 group relative overflow-hidden shadow-premium-subtle hover:shadow-premium">
+        <div className="p-10 rounded-lg bg-card/40 backdrop-blur-md border border-border hover:border-primary/40 transition-all duration-500 group relative overflow-hidden shadow-premium-subtle hover:shadow-premium">
             <div className="absolute top-0 right-0 p-12 opacity-[0.02] group-hover:opacity-[0.06] transition-all duration-700 pointer-events-none">
                 <Target className="w-40 h-40 rotate-12 group-hover:rotate-0" />
             </div>
@@ -247,8 +247,8 @@ function StrategicGapCard({ gap, onInitiate }: { gap: EvidenceGap, onInitiate?: 
                 </div>
                 <div className="grid grid-cols-1 gap-4">
                     {gap.questions.map(q => (
-                        <div key={q.id} className="flex items-start gap-6 p-6 rounded-3xl bg-white/40 dark:bg-slate-900/40 border border-border/50 hover:bg-white dark:hover:bg-slate-900 transition-all shadow-sm group/q">
-                            <div className="w-10 h-10 rounded-xl bg-background border border-border/60 flex items-center justify-center shrink-0 shadow-inner">
+                        <div key={q.id} className="flex items-start gap-6 p-6 rounded-lg bg-white/40 dark:bg-slate-900/40 border border-border/50 hover:bg-white dark:hover:bg-slate-900 transition-all shadow-sm group/q">
+                            <div className="w-10 h-10 rounded-lg bg-background border border-border/60 flex items-center justify-center shrink-0 shadow-inner">
                                 <span className="text-[11px] font-black text-primary">{q.id}</span>
                             </div>
                             <div className="flex-1 space-y-4">
@@ -276,7 +276,7 @@ function StrategicGapCard({ gap, onInitiate }: { gap: EvidenceGap, onInitiate?: 
                                 size="sm" 
                                 variant="ghost" 
                                 onClick={onInitiate}
-                                className="h-10 text-[10px] font-black uppercase tracking-widest gap-3 text-primary hover:bg-primary/5 rounded-xl group/btn px-6 border border-transparent hover:border-primary/10"
+                                className="h-10 text-[10px] font-black uppercase tracking-widest gap-3 text-primary hover:bg-primary/5 rounded-lg group/btn px-6 border border-transparent hover:border-primary/10"
                             >
                                 Start Study <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                             </Button>

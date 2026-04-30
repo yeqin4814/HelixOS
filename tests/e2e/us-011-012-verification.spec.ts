@@ -30,13 +30,13 @@ test('US-011 & US-012: Scorecard Decomposition & Assistant Hardening', async ({ 
     await expect(suggestedAction).toBeVisible();
 
     // Get current message count
-    const initialMessages = await page.locator('.rounded-2xl').count();
+    const initialMessages = await page.locator('.rounded-lg').count();
 
     await suggestedAction.click();
 
     // Wait for agent to respond (look for a NEW message bubble)
     await expect(async () => {
-        const currentMessages = await page.locator('.rounded-2xl').count();
+        const currentMessages = await page.locator('.rounded-lg').count();
         expect(currentMessages).toBeGreaterThan(initialMessages);
     }).toPass({ timeout: 30000 });
 

@@ -46,7 +46,7 @@ export function TeamDrill({ data }: { data?: any }) {
     <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
       
       {isError && (
-        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col gap-2">
+        <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 flex flex-col gap-2">
           <div className="flex items-center gap-2 text-rose-600">
             <AlertTriangle className="h-4 w-4" />
             <span className="text-[11px] font-black uppercase tracking-widest">Orchestration Critical Failure</span>
@@ -59,7 +59,7 @@ export function TeamDrill({ data }: { data?: any }) {
 
       {/* Orchestration Health */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-2xl bg-indigo-500/5 border border-indigo-500/10 flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-indigo-500/5 border border-indigo-500/10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-indigo-600/60">Execution Queue</span>
             <Workflow className="h-3.5 w-3.5 text-indigo-500" />
@@ -70,7 +70,7 @@ export function TeamDrill({ data }: { data?: any }) {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-success/5 border border-success/10 flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-success/5 border border-success/10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600/60">Success Rate</span>
             <GitMerge className="h-3.5 w-3.5 text-success" />
@@ -83,7 +83,7 @@ export function TeamDrill({ data }: { data?: any }) {
       </div>
 
       {/* Active Workflows */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col shadow-sm">
+      <div className="bg-card border border-border rounded-lg overflow-hidden flex flex-col shadow-sm">
         <div className="px-5 py-3 bg-muted/30 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <Users className="h-3.5 w-3.5 text-muted-foreground/60" />
@@ -147,7 +147,7 @@ export function TeamDrill({ data }: { data?: any }) {
         <button 
           onClick={handlePlanNewDirective}
           disabled={isDirectiveLoading}
-          className="flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-wait"
+          className="flex items-center justify-center gap-2 py-3 rounded-lg bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-wait"
         >
           {isDirectiveLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PlayCircle className="h-3.5 w-3.5" />}
           Plan New Complex Directive
@@ -156,7 +156,7 @@ export function TeamDrill({ data }: { data?: any }) {
         <button 
           onClick={handleSimulateFailure}
           disabled={isDirectiveLoading}
-          className="flex items-center justify-center gap-2 py-3 rounded-xl bg-muted/20 border border-border/50 text-muted-foreground text-[10px] font-black uppercase tracking-widest hover:bg-rose-500/5 hover:text-rose-600 hover:border-rose-500/20 transition-all active:scale-[0.98] disabled:opacity-50"
+          className="flex items-center justify-center gap-2 py-3 rounded-lg bg-muted/20 border border-border/50 text-muted-foreground text-[10px] font-black uppercase tracking-widest hover:bg-rose-500/5 hover:text-rose-600 hover:border-rose-500/20 transition-all active:scale-[0.98] disabled:opacity-50"
         >
           Test Stability: Simulate Potential Breakdown
         </button>

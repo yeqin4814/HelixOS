@@ -29,10 +29,10 @@ export function MoleculeViewport({
         <Badge className="bg-zinc-900/80 backdrop-blur-md border-zinc-800 text-zinc-400 text-[10px] font-mono px-3 py-1">Active View: Ball & Stick</Badge>
       </div>
       <div className="absolute top-6 right-6 z-10 flex gap-3">
-        <Button size="icon" variant="ghost" className="h-10 w-10 text-zinc-600 hover:text-white bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-xl">
+        <Button size="icon" variant="ghost" className="h-10 w-10 text-zinc-600 hover:text-white bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-lg">
           <Box className="w-5 h-5" />
         </Button>
-        <Button size="icon" variant="ghost" className="h-10 w-10 text-zinc-600 hover:text-white bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-xl">
+        <Button size="icon" variant="ghost" className="h-10 w-10 text-zinc-600 hover:text-white bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-lg">
           <Layers className="w-5 h-5" />
         </Button>
       </div>
@@ -89,7 +89,7 @@ export function MoleculeViewport({
           </div>
         </div>
         <div className="flex gap-3">
-          <Button size="sm" className="bg-blue-600 hover:bg-blue-500 font-black text-[10px] px-6 h-10 rounded-xl uppercase tracking-widest">Save Lead Candidate</Button>
+          <Button size="sm" className="bg-blue-600 hover:bg-blue-500 font-black text-[10px] px-6 h-10 rounded-lg uppercase tracking-widest">Save Lead Candidate</Button>
           <Button size="sm" variant="ghost" className="text-zinc-600 hover:text-white font-black text-[10px] uppercase tracking-widest">Export SDF</Button>
         </div>
       </div>

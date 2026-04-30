@@ -52,7 +52,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                         key={toast.id}
                         role={toast.type === "error" ? "alert" : "status"}
                         className={cn(
-                            "pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-2xl animate-in slide-in-from-right-full duration-300",
+                            "pointer-events-auto flex items-start gap-3 p-4 rounded-lg border shadow-2xl animate-in slide-in-from-right-full duration-300",
                             toast.type === "success" && "bg-emerald-50 border-emerald-200 text-emerald-900",
                             toast.type === "error" && "bg-destructive/5 border-destructive/20 text-destructive",
                             toast.type === "info" && "bg-blue-50 border-blue-200 text-blue-900"

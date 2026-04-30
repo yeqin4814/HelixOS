@@ -91,11 +91,11 @@ export function DataProductBuilder({ onBack }: { onBack: () => void }) {
     }
 
     return (
-        <div className="flex flex-col h-full bg-background/50 glass border-2 border-border/60 rounded-[32px] overflow-hidden shadow-2xl relative animate-in zoom-in-95 duration-500">
+        <div className="flex flex-col h-full bg-background/50 glass border-2 border-border/60 rounded-lg overflow-hidden shadow-2xl relative animate-in zoom-in-95 duration-500">
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-border/50 bg-background/80 glass backdrop-blur-xl z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-2xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/30">
+                    <div className="h-12 w-12 rounded-lg bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/30">
                         <Bot className="h-6 w-6" />
                     </div>
                     <div>
@@ -125,14 +125,14 @@ export function DataProductBuilder({ onBack }: { onBack: () => void }) {
                             )}
                         >
                             <div className={cn(
-                                "h-10 w-10 rounded-xl flex items-center justify-center border shrink-0",
+                                "h-10 w-10 rounded-lg flex items-center justify-center border shrink-0",
                                 msg.role === 'user' ? "bg-muted border-border" : "bg-primary/10 border-primary/20 text-primary"
                             )}>
                                 {msg.role === 'user' ? <User className="h-5 w-5" /> : <Bot className="h-5 w-5" />}
                             </div>
                             
                             <div className={cn(
-                                "max-w-[80%] rounded-2xl p-4 text-sm font-medium leading-relaxed shadow-sm",
+                                "max-w-[80%] rounded-lg p-4 text-sm font-medium leading-relaxed shadow-sm",
                                 msg.role === 'user' 
                                     ? "bg-primary text-white" 
                                     : msg.type === 'status' 
@@ -141,7 +141,7 @@ export function DataProductBuilder({ onBack }: { onBack: () => void }) {
                             )}>
                                 {msg.content}
                                 {msg.type === 'result' && (
-                                    <div className="mt-4 p-4 rounded-xl bg-primary/5 border border-primary/20 space-y-3">
+                                    <div className="mt-4 p-4 rounded-lg bg-primary/5 border border-primary/20 space-y-3">
                                         <div className="flex items-center gap-2">
                                             <Database className="h-4 w-4 text-primary" />
                                             <span className="font-bold text-primary">Generated Product Shell</span>
@@ -157,10 +157,10 @@ export function DataProductBuilder({ onBack }: { onBack: () => void }) {
                     ))}
                     {isThinking && (
                         <div className="flex gap-4">
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
+                            <div className="h-10 w-10 rounded-lg bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
                                 <Bot className="h-5 w-5" />
                             </div>
-                            <div className="bg-muted/30 border border-border rounded-2xl p-4 flex items-center gap-3">
+                            <div className="bg-muted/30 border border-border rounded-lg p-4 flex items-center gap-3">
                                 <Loader2 className="h-4 w-4 animate-spin text-primary" />
                                 <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Agentic Reasoning...</span>
                             </div>
@@ -174,7 +174,7 @@ export function DataProductBuilder({ onBack }: { onBack: () => void }) {
                 <div className="max-w-3xl mx-auto flex gap-3">
                     <Input 
                         placeholder="Describe the product you want to synthesize..."
-                        className="h-14 bg-muted/30 border-border rounded-2xl font-medium focus-visible:ring-primary/20"
+                        className="h-14 bg-muted/30 border-border rounded-lg font-medium focus-visible:ring-primary/20"
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSend()}
@@ -182,7 +182,7 @@ export function DataProductBuilder({ onBack }: { onBack: () => void }) {
                     <Button 
                         onClick={handleSend}
                         disabled={isThinking || !inputValue.trim()}
-                        className="h-14 w-14 rounded-2xl bg-primary text-white shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all p-0"
+                        className="h-14 w-14 rounded-lg bg-primary text-white shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all p-0"
                     >
                         <Send className="h-6 w-6" />
                     </Button>

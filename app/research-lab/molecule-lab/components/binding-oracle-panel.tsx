@@ -26,12 +26,12 @@ export function BindingOraclePanel({ showResults, selectedMolecule, simulationRe
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-8">
-          <div className="p-6 rounded-2xl bg-black border border-zinc-800 space-y-4 shadow-inner">
+          <div className="p-6 rounded-lg bg-black border border-zinc-800 space-y-4 shadow-inner">
             <div className="flex justify-between items-center">
               <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Mapping Target</span>
               <span className="text-xs font-black text-white italic">PD-L1 (6VCN)</span>
             </div>
-            <div className="flex justify-between items-center bg-zinc-950/50 p-3 rounded-xl border border-zinc-900">
+            <div className="flex justify-between items-center bg-zinc-950/50 p-3 rounded-lg border border-zinc-900">
               <span className="text-[10px] text-zinc-600 uppercase font-black tracking-widest leading-none">Affinity Delta</span>
               <span className="text-lg font-mono font-black text-success italic tracking-tighter">
                 {showResults ? `${simulationResult?.affinity || MOLECULE_TEMPLATES[selectedMolecule]?.affinity || "..."} kcal/mol` : "--"}
@@ -55,7 +55,7 @@ export function BindingOraclePanel({ showResults, selectedMolecule, simulationRe
                 { name: "SO-1282", sim: 0.88, aff: -7.6 },
                 { name: "SO-1190", sim: 0.82, aff: -7.2 },
               ].map((comp, i) => (
-                <div key={i} className="flex justify-between items-center p-3 rounded-xl border border-zinc-900/50 hover:border-zinc-800 transition-colors group cursor-pointer bg-black/20">
+                <div key={i} className="flex justify-between items-center p-3 rounded-lg border border-zinc-900/50 hover:border-zinc-800 transition-colors group cursor-pointer bg-black/20">
                   <div className="space-y-1">
                     <div className="text-[11px] text-zinc-400 font-mono font-bold group-hover:text-white transition-colors uppercase">{comp.name}</div>
                     <div className="text-[9px] text-zinc-700 uppercase font-black tracking-tighter italic">Sim: {comp.sim}</div>
@@ -68,7 +68,7 @@ export function BindingOraclePanel({ showResults, selectedMolecule, simulationRe
 
           {showResults && (
             <Link href="/research-lab/biomarkers" className="block w-full">
-              <Button className="w-full bg-cyan-600/10 border border-cyan-500/50 text-cyan-400 hover:bg-cyan-600/20 gap-3 font-black text-[10px] uppercase tracking-widest h-14 rounded-2xl shadow-lg shadow-cyan-900/10">
+              <Button className="w-full bg-cyan-600/10 border border-cyan-500/50 text-cyan-400 hover:bg-cyan-600/20 gap-3 font-black text-[10px] uppercase tracking-widest h-14 rounded-lg shadow-lg shadow-cyan-900/10">
                 <Dna className="w-4 h-4" />
                 Biomarker Sentinel
                 <ArrowRight className="w-4 h-4 ml-auto" />
@@ -94,7 +94,7 @@ export function BindingOraclePanel({ showResults, selectedMolecule, simulationRe
         </CardContent>
       </Card>
       
-      <Button variant="ghost" className="w-full h-12 border border-zinc-900 rounded-xl text-zinc-700 hover:text-zinc-500 flex items-center justify-between px-6 group transition-all">
+      <Button variant="ghost" className="w-full h-12 border border-zinc-900 rounded-lg text-zinc-700 hover:text-zinc-500 flex items-center justify-between px-6 group transition-all">
         <div className="flex items-center gap-3">
           <History className="w-4 h-4" />
           <span className="text-[10px] font-black uppercase tracking-widest">Simulation History</span>

@@ -79,10 +79,10 @@ export function TraceList() {
                             type="search"
                             aria-label="Search telemetry traces"
                             placeholder="Search telemetry..."
-                            className="w-full bg-background/50 border border-border rounded-xl pl-9 pr-4 py-2.5 text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/50 transition-all font-mono"
+                            className="w-full bg-background/50 border border-border rounded-lg pl-9 pr-4 py-2.5 text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/50 transition-all font-mono"
                         />
                     </div>
-                    <select className="bg-background/50 border border-border rounded-xl px-3 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground focus:outline-none hover:border-primary/50 transition-colors">
+                    <select className="bg-background/50 border border-border rounded-lg px-3 py-2.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground focus:outline-none hover:border-primary/50 transition-colors">
                         <option>1H</option>
                         <option>6H</option>
                         <option>24H</option>
@@ -170,10 +170,10 @@ export function TraceList() {
                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Root Analysis Terminal • Protocol V.2026.04</p>
                             </div>
                             <div className="flex gap-3">
-                                <Button variant="outline" size="sm" className="bg-card border-border rounded-xl font-black text-[9px] uppercase tracking-widest h-10 px-4 gap-2">
+                                <Button variant="outline" size="sm" className="bg-card border-border rounded-lg font-black text-[9px] uppercase tracking-widest h-10 px-4 gap-2">
                                     <Copy className="h-3.5 w-3.5" /> Copy ID
                                 </Button>
-                                <Button variant="outline" size="sm" className="bg-card border-border rounded-xl font-black text-[9px] uppercase tracking-widest h-10 px-4 gap-2">
+                                <Button variant="outline" size="sm" className="bg-card border-border rounded-lg font-black text-[9px] uppercase tracking-widest h-10 px-4 gap-2">
                                     <ExternalLink className="h-3.5 w-3.5" /> Inspect
                                 </Button>
                             </div>
@@ -193,7 +193,7 @@ export function TraceList() {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: idx * 0.1 }}
-                                        className="bg-card/60 glass border border-border/50 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-all hover:bg-card/80"
+                                        className="bg-card/60 glass border border-border/50 rounded-lg p-5 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-all hover:bg-card/80"
                                     >
                                         <div className="flex items-center gap-6">
                                             <div className={cn(
@@ -233,7 +233,7 @@ export function TraceList() {
                                 Deterministic Payload
                                 <div className="h-[1px] flex-1 bg-primary/10" />
                             </h4>
-                            <div className="bg-[#020617] rounded-[2rem] p-8 border border-white/5 shadow-2xl overflow-hidden font-mono text-xs relative">
+                            <div className="bg-[#020617] rounded-lg p-8 border border-white/5 shadow-2xl overflow-hidden font-mono text-xs relative">
                                 <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
                                 <div className="flex items-center justify-between mb-6">
                                     <div className="flex gap-1.5">
@@ -271,7 +271,7 @@ export function TraceList() {
                     <div className="h-full flex flex-col items-center justify-center text-center p-20">
                         <div className="relative mb-8">
                             <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
-                            <div className="relative p-10 bg-card glass border border-border shadow-2xl rounded-[2.5rem] flex items-center justify-center">
+                            <div className="relative p-10 bg-card glass border border-border shadow-2xl rounded-lg flex items-center justify-center">
                                 <ActivitySquare className="h-16 w-16 text-primary/40" />
                             </div>
                         </div>
