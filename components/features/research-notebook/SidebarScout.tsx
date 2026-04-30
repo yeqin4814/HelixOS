@@ -68,7 +68,7 @@ export function SidebarScout({
       initial={false}
       animate={{ width: isOpen ? (inlineMode ? "100%" : 320) : (inlineMode ? "100%" : 80) }}
       className={cn(
-        "flex flex-col h-full bg-card/40 backdrop-blur-xl border-r border-border/50 transition-all duration-300 relative z-20 overflow-hidden",
+        "flex flex-col h-full bg-slate-50 dark:bg-slate-900 border-r border-border transition-all duration-300 relative z-20 overflow-hidden",
         !isOpen && !inlineMode && "items-center"
       )}
     >
@@ -220,7 +220,7 @@ export function SidebarScout({
               type="text"
               name="agent_chat"
               aria-label="Agent Chat"
-              placeholder="Ask Helix Research Scout…"
+              placeholder="Ask Helix Research Notebook…"
               className="w-full bg-muted/40 border border-border/80 rounded-2xl h-14 pl-6 pr-14 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all placeholder:text-muted-foreground/30"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.currentTarget.value.trim()) {

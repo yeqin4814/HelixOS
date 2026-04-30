@@ -43,7 +43,7 @@ export function ReviewTab({
   return (
     <div className="flex flex-col">
       {/* Header Bar */}
-      <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-4 flex items-center justify-between shrink-0">
+      <div className="border-b border-border bg-slate-50 dark:bg-slate-900 px-8 py-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-6">
           <div className="space-y-0.5">
             <h2 className="text-lg font-bold tracking-tight font-fira">
@@ -113,10 +113,10 @@ export function ReviewTab({
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="h-[600px] w-full bg-card/50 border border-border/80 rounded-xl overflow-hidden shadow-premium backdrop-blur-sm relative"
+                  className="h-[600px] w-full bg-slate-50 dark:bg-slate-900/50 border border-border rounded-xl overflow-hidden shadow-sm relative"
                 >
                   {/* Graph overlay label */}
-                  <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-background/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-border/50 text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm font-fira">
+                  <div className="absolute top-6 left-6 z-10 flex items-center gap-3 bg-white dark:bg-slate-800 px-4 py-2 rounded-2xl border border-border text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm font-fira">
                     <Network className="w-3 h-3" /> Knowledge Topology
                   </div>
                   <div className="w-full h-full">

@@ -16,7 +16,7 @@ export function DiscoveryLoadingState() {
         </div>
         <div className="text-center space-y-1.5">
           <p className="font-black uppercase tracking-[0.2em] text-primary text-xs font-fira">
-            Scouting Global Literature
+            Searching Global Literature
           </p>
           <p className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest font-fira">
             Connecting Knowledge Graphs and Clinical Registries...

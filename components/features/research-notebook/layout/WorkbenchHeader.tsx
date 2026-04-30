@@ -111,7 +111,7 @@ export function WorkbenchHeader({
                   <ChevronDown className="w-3 h-3 opacity-50" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-64 rounded-2xl p-2 bg-background border-border backdrop-blur-xl shadow-premium">
+              <DropdownMenuContent className="w-64 rounded-xl p-2 bg-white dark:bg-slate-900 border border-border shadow-xl">
                 <p className="px-3 py-2 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Notebooks</p>
                 {notebooks.map(c => (
                   <DropdownMenuItem 

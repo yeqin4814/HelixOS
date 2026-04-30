@@ -94,7 +94,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
       <form onSubmit={handleSubmit} className="relative group">
           <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
           
-          <div className="relative flex items-center gap-3 p-2 bg-card/50 border border-border/80 rounded-[2rem] shadow-premium backdrop-blur-xl group-focus-within:border-primary/40 transition-all">
+          <div className="relative flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-900/50 border border-border rounded-xl shadow-sm group-focus-within:border-primary/40 transition-all">
               <div className="pl-4">
                   <Search className="w-5 h-5 text-muted-foreground/30 group-focus-within:text-primary transition-colors" />
               </div>
@@ -172,7 +172,7 @@ export function ResearchScouter({ onSearch, isSearching }: ResearchScouterProps)
                     className="h-10 px-6 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center gap-2 font-black text-[10px] uppercase tracking-widest"
                   >
                       {isSearching ? <Sparkles className="w-3 h-3 animate-spin" /> : <ArrowRight className="w-3.5 h-3.5" />}
-                      {isSearching ? "Scouting..." : "Scout"}
+                      {isSearching ? "Searching..." : "Search"}
                   </Button>
               </div>
           </div>

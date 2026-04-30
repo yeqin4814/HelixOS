@@ -72,7 +72,7 @@ export function SynthesizeTab({
       {/* Left: Synthesis Results (60%) */}
       <div className="flex-[3] border-r border-border flex flex-col">
         {/* Header */}
-        <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-4 flex items-center justify-between shrink-0">
+        <div className="border-b border-border bg-slate-50 dark:bg-slate-900 px-8 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
               <BrainCircuit className="w-5 h-5 text-primary" />
@@ -141,7 +141,7 @@ export function SynthesizeTab({
                    className="w-full h-full"
                 />
                 <div className="absolute bottom-6 left-6 flex items-center gap-3">
-                   <div className="bg-background/80 backdrop-blur-md border border-border/40 rounded-2xl p-4 shadow-xl">
+                   <div className="bg-white dark:bg-slate-800 border border-border rounded-2xl p-4 shadow-xl">
                       <p className="text-[10px] font-black uppercase tracking-widest text-primary mb-2">Network Expansion</p>
                       <Button size="sm" className="h-8 text-[9px] font-black uppercase tracking-widest gap-2 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white transition-all">
                         <Network className="w-3 h-3" /> Infer Latent Links
@@ -154,7 +154,7 @@ export function SynthesizeTab({
       </div>
 
       {/* Right: Intelligence Chat (40%) */}
-      <div className="flex-[2] flex flex-col bg-card/50">
+      <div className="flex-[2] flex flex-col bg-slate-50 dark:bg-slate-900/30">
         <div className="p-6 border-b border-border bg-background/50 flex items-center gap-3 shrink-0">
           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
             <BrainCircuit className="w-4 h-4 text-primary" />

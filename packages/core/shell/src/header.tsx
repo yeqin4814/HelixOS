@@ -2,15 +2,40 @@
 
 import { useState, useCallback } from "react"
 import { Search, Bell, Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { useMemo } from "react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
 import { ThemeToggle } from "./theme-toggle"
 import { PersonaSwitcher } from "./persona-switcher"
 import { RadiantPromptInput } from "@/components/atomic/radiant-prompt-input"
+import { NAVIGATION_ITEMS } from "./sidebar-config"
 
 export function Header() {
+    const pathname = usePathname()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
     const [searchQuery, setSearchQuery] = useState("")
+
+    const currentSection = useMemo(() => {
+        // Explicit mapping for Discovery section
+        const discoverPaths = [
+            "/marketplace",
+            "/agentic-marketplace",
+            "/research-notebook",
+            "/notebook",
+            "/ai-model-registry",
+            "/ai/registry",
+            "/home",
+            "/command-center",
+            "/landing"
+        ]
+
+        const isDiscover = discoverPaths.some(path => 
+            pathname === path || pathname.startsWith(path + "/")
+        )
+
+        return isDiscover ? "Discover" : "Workspace"
+    }, [pathname])
 
     const handleSearch = (value: string) => {
         setSearchQuery(value)
@@ -42,7 +67,7 @@ export function Header() {
                 <div className="hidden sm:flex items-center gap-2 text-sm font-medium text-slate-500">
                     <span className="hover:text-slate-900 cursor-pointer">Helix</span>
                     <span className="opacity-40">/</span>
-                    <span className="text-slate-900 dark:text-slate-200">Workspace</span>
+                    <span className="text-slate-900 dark:text-slate-200">{currentSection}</span>
                 </div>
             </div>
 

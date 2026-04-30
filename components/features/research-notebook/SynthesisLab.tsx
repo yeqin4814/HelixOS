@@ -45,7 +45,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
   return (
     <div className="flex flex-col h-full space-y-6">
       {/* Knowledge Graph Weighting View */}
-      <Card className="bg-card/40 border-border/50 backdrop-blur-xl overflow-hidden rounded-[2.5rem] group shadow-premium relative">
+      <Card className="bg-slate-50 dark:bg-slate-900 border-border rounded-xl group shadow-sm relative">
         <CardHeader className="p-6 pb-2">
           <div className="flex items-center justify-between">
             <div className="space-y-1">
@@ -95,7 +95,7 @@ export function SynthesisLab({ activeNotebook, isThinking, onSynthesize, onInges
       </Card>
 
       {/* Synthesis Lab */}
-      <Card className="flex-1 bg-card/30 border-border/50 backdrop-blur-xl rounded-3xl overflow-hidden flex flex-col shadow-2xl">
+      <Card className="flex-1 bg-white dark:bg-slate-900 border-border rounded-xl overflow-hidden flex flex-col shadow-sm">
         <CardHeader className="p-6">
           <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-primary flex items-center gap-2">
             <Zap className="w-3.5 h-3.5" /> Dimension Synthesis Lab

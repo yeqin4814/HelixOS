@@ -43,7 +43,7 @@ export function NewNotebookDialog({ open, onOpenChange, onCreate }: NewNotebookD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-border/80 bg-background/95 backdrop-blur-xl rounded-[3rem] p-10 overflow-hidden shadow-2xl">
+      <DialogContent className="sm:max-w-[500px] border-border bg-white dark:bg-slate-900 rounded-2xl p-10 overflow-hidden shadow-2xl">
         <DialogHeader className="space-y-6 pb-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-[1.5rem] bg-primary/10 flex items-center justify-center border border-primary/20">

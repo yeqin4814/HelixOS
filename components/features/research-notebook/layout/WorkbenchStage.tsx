@@ -179,7 +179,7 @@ export function WorkbenchStage({
                           onClick={toggleSources}
                           className="rounded-2xl px-10 h-12 border-primary/20 text-primary font-black uppercase tracking-widest text-[10px] shadow-sm hover:bg-primary/5"
                         >
-                           Start Discovery Scouts
+                           Start Discovery Agents
                         </Button>
                     </div>
                   )}

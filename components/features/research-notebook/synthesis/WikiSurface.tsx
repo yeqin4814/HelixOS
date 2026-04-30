@@ -30,7 +30,7 @@ export function WikiSurface({
     <TooltipProvider>
       <div className="flex flex-col gap-10 pb-40">
         {/* Floating Intelligence Palette — fixed top relative to container */}
-        <div className="sticky top-0 z-20 py-6 border-b border-border/60 bg-background/60 backdrop-blur-xl -mx-8 px-8 flex items-center justify-between">
+        <div className="sticky top-0 z-20 py-6 border-b border-border/60 bg-slate-50 dark:bg-slate-900 -mx-8 px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <h2 className="text-xl font-black tracking-tight font-fira text-foreground">Synthesis Workspace</h2>
             <div className="flex items-center gap-2 border-l border-border pl-6 h-6">

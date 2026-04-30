@@ -80,7 +80,7 @@ export function AddToNotebookDropdown({
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-card border border-border/60 rounded-xl shadow-premium z-50 overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-white dark:bg-slate-900 border border-border rounded-xl shadow-xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="p-1.5 space-y-1">
             {isLoading ? (
               <div className="px-3 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center font-fira">

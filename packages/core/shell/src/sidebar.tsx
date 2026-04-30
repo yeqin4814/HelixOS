@@ -13,7 +13,9 @@ import {
     ChevronDown,
     Lock,
     Settings,
-    Circle
+    Circle,
+    PanelLeft,
+    PanelLeftClose
 } from "lucide-react"
 import { useAuth } from "@helix/auth"
 import { useSidebar } from "./sidebar-context"
@@ -102,12 +104,6 @@ export function Sidebar() {
         )
     }
 
-    const personaAccent = useMemo(() => {
-        if (isOperationsLead) return "bg-primary/40 shadow-[0_0_20px_var(--primary)]"
-        if (isBusinessUser) return "bg-teal-500/40 shadow-[0_0_20px_rgba(20,184,166,0.6)]"
-        if (isAdmin) return "bg-indigo-500/40 shadow-[0_0_20px_rgba(99,102,241,0.6)]"
-        return "bg-primary/40"
-    }, [isOperationsLead, isBusinessUser, isAdmin])
 
     return (
         <aside
@@ -118,23 +114,42 @@ export function Sidebar() {
                 isMobile && isCollapsed && "-translate-x-full"
             )}
         >
-            {/* Minimal Brand Header */}
+            {/* Minimal Brand Header - Consolidated Top Row */}
             <div className={cn(
-                "h-16 flex items-center px-6 transition-all duration-300 border-b",
-                isCollapsed && "px-0 justify-center"
+                "flex items-center transition-all duration-300 border-b border-black/10 dark:border-white/5",
+                isCollapsed ? "flex-col pt-2 pb-6" : "h-16 px-0"
             )}>
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary p-2 overflow-hidden transition-all duration-500 hover:scale-105">
-                    <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain brightness-0 invert" />
+                {/* Toggle Button */}
+                <button
+                    onClick={toggleSidebar}
+                    className={cn(
+                        "h-12 w-12 flex items-center justify-center transition-all duration-300 z-50",
+                        "hover:bg-slate-200 dark:hover:bg-slate-800/50 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+                    )}
+                    aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                >
+                    {isCollapsed ? <PanelLeft className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
+                </button>
+
+                {/* Logo & Brand Info */}
+                <div className={cn(
+                    "flex items-center gap-3 transition-all duration-300",
+                    isCollapsed ? "flex-col mt-2" : "flex-row ml-1"
+                )}>
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center p-1 overflow-hidden transition-all duration-500 hover:scale-110">
+                        <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
+                    </div>
+                    {!isCollapsed && (
+                        <motion.div
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            className="flex flex-col"
+                        >
+                            <span className="font-heading font-black tracking-tighter text-xl leading-none text-foreground uppercase">Helix OS</span>
+                            <span className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground mt-1.5 whitespace-nowrap">Agentic Dataverse</span>
+                        </motion.div>
+                    )}
                 </div>
-                {!isCollapsed && (
-                    <motion.div
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="ml-3 flex flex-col"
-                    >
-                        <span className="font-heading font-bold tracking-tight text-lg leading-none text-slate-900 dark:text-white">HELIX OS</span>
-                    </motion.div>
-                )}
             </div>
 
             {/* 2. Scrollable Navigation */}
@@ -185,15 +200,19 @@ export function Sidebar() {
                                                     className={cn(
                                                         "w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-300 outline-none group",
                                                         isActive ? "bg-primary/5 text-primary" : "text-muted-foreground hover:bg-primary/5 hover:text-primary",
-                                                        isCollapsed && "justify-center"
+                                                        isCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
                                                     )}
                                                 >
-                                                    <Icon className={cn("w-5 h-5 shrink-0 transition-transform duration-300", !isActive && "group-hover:scale-110")} />
-                                                    {!isCollapsed && (
+                                                    <Icon className={cn("w-5 h-5 shrink-0 transition-all duration-300", isActive ? "text-primary" : "opacity-70 group-hover:opacity-100", !isActive && "group-hover:scale-110")} />
+                                                    {!isCollapsed ? (
                                                         <>
                                                             <span className="text-sm font-bold tracking-tight flex-1 text-left">{item.name}</span>
                                                             <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", isExpanded && "rotate-180")} />
                                                         </>
+                                                    ) : (
+                                                        <span className="text-[10px] font-medium opacity-70 group-hover:opacity-100 transition-opacity text-center leading-tight">
+                                                            {item.name}
+                                                        </span>
                                                     )}
                                                 </button>
                                             ) : (
@@ -349,18 +368,6 @@ export function Sidebar() {
                 )}
             </div>
 
-            {/* Collapse Toggle */}
-            <button
-                onClick={toggleSidebar}
-                aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                className={cn(
-                    "absolute -right-3 top-24 flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-300 z-[60] shadow-2xl",
-                    "bg-white dark:bg-slate-800 border-black/5 dark:border-white/10 text-slate-400 hover:text-primary hover:scale-110",
-                    isCollapsed && "-right-3"
-                )}
-            >
-                {isCollapsed ? <ChevronRight className="h-3 w-3" aria-hidden="true" /> : <ChevronLeft className="h-3 w-3" aria-hidden="true" />}
-            </button>
         </aside>
     )
 }

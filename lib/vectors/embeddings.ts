@@ -11,9 +11,11 @@ export class EmbeddingBroker {
      * Generate a single embedding for a string
      */
     static async generate(text: string): Promise<number[]> {
+        const model = getEmbeddingModel();
+        
         try {
             const { embedding } = await embed({
-                model: getEmbeddingModel(),
+                model,
                 value: text,
             });
             return embedding;
@@ -22,6 +24,8 @@ export class EmbeddingBroker {
             
             // Enhanced Error Reporting for Service Outages
             console.error('[EMBEDDING ERROR] Failed to generate embedding.');
+            console.error(`  Target Model: ${(model as any).modelId || 'unknown'}`);
+            
             if (error.name === 'AI_RetryError') {
                 console.error('  Cause: Provider service is unreachable or returned a malformed response after retries.');
                 console.error('  Check: LLM_PROVIDER and OLLAMA_BASE_URL in .env.local');

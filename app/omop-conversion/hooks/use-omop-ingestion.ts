@@ -170,8 +170,9 @@ export const useOmopIngestion = () => {
             setPropheticMappings(suggestions);
         } catch (err) {
             const message = getErrorMessage(err);
-            console.error("Oracle Prophesy failed", message);
-            setError(`Oracle Prophesy Failed: ${message}`);
+            console.warn("[Prophetic Mapping] Auxiliary service unavailable:", message);
+            // We don't call setError here because Prophesy is an assistive feature,
+            // not a requirement for the data staging flow.
         } finally {
             setIsProphesying(false);
         }

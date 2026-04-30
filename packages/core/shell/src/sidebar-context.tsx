@@ -1,6 +1,7 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect } from "react"
+import React, { createContext, useContext, useState, useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 
 interface SidebarContextType {
     isCollapsed: boolean
@@ -14,6 +15,8 @@ const SidebarContext = createContext<SidebarContextType | undefined>(undefined)
 export function SidebarProvider({ children }: { children: React.ReactNode }) {
     const [isCollapsed, setIsCollapsed] = useState(false)
     const [isMobile, setIsMobile] = useState(false)
+    const pathname = usePathname()
+    const isFirstMount = useRef(true)
 
     useEffect(() => {
         const checkDevice = () => {
@@ -23,22 +26,33 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 
             setIsMobile(mobile)
 
-            // Auto-collapse on smaller screens (Mobile & Tablet)
-            // Use a small delay to ensure hydration is complete if needed, 
-            // but here we just want to enforce the state.
+            // Auto-collapse on smaller screens (always enforced)
             if (mobile || tablet) {
                 setIsCollapsed(true)
-            } else if (width >= 1280) {
+            } else if (width >= 1280 && isFirstMount.current) {
+                // Only force-open on desktop during the initial load/login
                 setIsCollapsed(false)
             }
         }
 
-        // Run immediately on mount
         checkDevice()
 
         window.addEventListener("resize", checkDevice)
         return () => window.removeEventListener("resize", checkDevice)
     }, [])
+
+    // Auto-collapse behavior on navigation
+    useEffect(() => {
+        if (isFirstMount.current) {
+            isFirstMount.current = false
+            return
+        }
+
+        // When user navigates to another page, auto-collapse if it's currently open
+        if (!isCollapsed) {
+            setIsCollapsed(true)
+        }
+    }, [pathname])
 
     const toggleSidebar = () => setIsCollapsed(prev => !prev)
 

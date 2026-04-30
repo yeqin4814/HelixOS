@@ -27,7 +27,7 @@ export function DiscoveryEmptyState() {
           <Search className="w-8 h-8 text-primary/30 group-hover/empty:text-primary/60 transition-colors duration-500" />
         </div>
         <div className="text-center space-y-2">
-          <h3 className="font-black uppercase tracking-[0.2em] text-foreground/80 text-xs">Waiting for Scout Mission</h3>
+          <h3 className="font-black uppercase tracking-[0.2em] text-foreground/80 text-xs">Waiting for Discovery</h3>
           <p className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest max-w-[240px] leading-relaxed">
             Initiate a high-fidelity search to populate your research notebook with global evidence.
           </p>

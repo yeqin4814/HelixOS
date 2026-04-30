@@ -22,8 +22,8 @@ import { InlineStatus } from "@/components/atomic/inline-status"
 interface ResearchSidebarProps {
   isOpen: boolean
   toggle: () => void
-  mode: 'scout' | 'upload'
-  setMode: (mode: 'scout' | 'upload') => void
+  mode: 'discover' | 'upload'
+  setMode: (mode: 'discover' | 'upload') => void
   activeNotebook: ResearchNotebook | undefined
   handleSearch: (query: string) => void
   isSearching: boolean
@@ -71,7 +71,7 @@ export function ResearchSidebar({
               </div>
               <div>
                 <h3 className="text-xs font-black uppercase tracking-widest text-foreground">Evidence Search</h3>
-                <p className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground/60">Global Discovery Scout</p>
+                <p className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground/60">Global Discovery Agent</p>
               </div>
             </div>
             <Button variant="ghost" size="icon" onClick={toggle} className="h-8 w-8 rounded-lg hover:bg-muted/50 transition-colors">
@@ -82,10 +82,10 @@ export function ResearchSidebar({
           <div className="p-6 border-b border-border bg-background/40 backdrop-blur-sm">
             <Tabs value={mode} onValueChange={(v) => setMode(v as any)} className="w-full">
               <TabsList className="grid w-full grid-cols-2 h-9 bg-muted/50 p-1 rounded-xl mb-6">
-                <TabsTrigger value="scout" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-primary/10 data-[state=active]:text-primary">Global Scout</TabsTrigger>
+                <TabsTrigger value="discover" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-primary/10 data-[state=active]:text-primary">Global Discover</TabsTrigger>
                 <TabsTrigger value="upload" className="text-[11px] font-black uppercase tracking-widest rounded-lg transition-all data-[state=active]:bg-success/10 data-[state=active]:text-success">Local Files</TabsTrigger>
               </TabsList>
-              <TabsContent value="scout" className="mt-0 focus-visible:ring-0">
+              <TabsContent value="discover" className="mt-0 focus-visible:ring-0">
                 <ResearchScouter 
                   onSearch={handleSearch}
                   isSearching={isSearching}

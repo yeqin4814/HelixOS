@@ -114,7 +114,7 @@ export function FileIngestionZone({ notebookId, onComplete }: FileIngestionZoneP
         onClick={() => fileInputRef.current?.click()}
         className={cn(
           "relative group cursor-pointer border-2 border-dashed rounded-[2rem] p-8 transition-all duration-300 overflow-hidden",
-          isDragging ? "border-success/50 bg-success/5" : "border-border/60 hover:border-success/30 hover:bg-success/3 shadow-premium backdrop-blur-xl",
+          isDragging ? "border-success/50 bg-success/5" : "border-border bg-slate-50 dark:bg-slate-900/50 hover:border-success/30 hover:bg-success/3 shadow-sm",
           isProcessing && "pointer-events-none opacity-80"
         )}
       >

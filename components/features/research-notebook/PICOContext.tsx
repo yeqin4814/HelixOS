@@ -80,7 +80,7 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
             </div>
             <div>
                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-white">Discovery Mission</h2>
-                 <p className="text-[10px] text-slate-500 font-semibold tracking-widest uppercase">PICO GUIDED SCOUTING</p>
+                 <p className="text-[10px] text-slate-500 font-semibold tracking-widest uppercase">PICO GUIDED DISCOVERY</p>
             </div>
         </div>
         
@@ -90,9 +90,9 @@ export function PICOContext({ data, onAdd, onRemove, onSearch, isSearching }: PI
             className="h-10 px-8 rounded-2xl bg-indigo-500 hover:bg-indigo-600 shadow-lg shadow-indigo-500/20 text-white font-bold uppercase tracking-widest text-xs gap-3 group transition-all duration-300 disabled:opacity-30"
         >
             {isSearching ? (
-                <>Launching Scout <Zap className="w-4 h-4 animate-pulse fill-white" /></>
+                <>Launching Agent <Zap className="w-4 h-4 animate-pulse fill-white" /></>
             ) : (
-                <>Deploy Scout <Search className="w-4 h-4 group-hover:scale-110 transition-transform" /></>
+                <>Deploy Agent <Search className="w-4 h-4 group-hover:scale-110 transition-transform" /></>
             )}
         </Button>
       </div>

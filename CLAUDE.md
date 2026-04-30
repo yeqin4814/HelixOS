@@ -2,12 +2,7 @@
 Use the /browse skill from gstack for all web browsing.
 Never use mcp__claude-in-chrome__* tools.
 
-Available skills: /gstack, /office-hours, /plan-ceo-review, /plan-eng-review, /plan-design-review,
-/design-consultation, /design-shotgun, /design-html, /review, /ship, /land-and-deploy,
-/canary, /benchmark, /browse, /open-gstack-browser, /qa, /qa-only, /design-review,
-/setup-browser-cookies, /setup-deploy, /retro, /investigate, /document-release, /codex,
-/cso, /autoplan, /pair-agent, /careful, /freeze, /guard, /unfreeze, /gstack-upgrade, /learn,
-/tdd, /diagnose, /improve-codebase-architecture, /zoom-out, /to-issues, /to-prd, /caveman, /grill-me.
+Available skills: /gstack, /plan-ceo-review, /plan-eng-review, /review, /ship, /browse, /retro, /tdd, /diagnose, /improve-codebase-architecture, /zoom-out, /to-issues, /to-prd, /caveman, /grill-me, /neat-freak.
 
 ## Skill routing
 
@@ -16,17 +11,10 @@ tool as your FIRST action. Do NOT answer directly, do NOT use other tools first.
 The skill has specialized workflows that produce better results than ad-hoc answers.
 
 Key routing rules:
-- Product ideas, "is this worth building", brainstorming → invoke office-hours
-- Bugs, errors, "why is this broken", 500 errors → invoke investigate
 - Ship, deploy, push, create PR → invoke ship
-- QA, test the site, find bugs → invoke qa
 - Code review, check my diff → invoke review
-- Update docs after shipping → invoke document-release
 - Weekly retro → invoke retro
-- Design system, brand → invoke design-consultation
-- Visual audit, design polish → invoke design-review
 - Architecture review → invoke plan-eng-review
-- Save progress, checkpoint, resume → invoke checkpoint
 - Test-driven development, TDD → invoke tdd
 - Deep diagnostic, root cause, error analysis → invoke diagnose
 - Codebase architecture, refactor plan, design patterns → invoke improve-codebase-architecture
@@ -35,6 +23,7 @@ Key routing rules:
 - Create PRD, product spec → invoke to-prd
 - Simple robust implementation, caveman style → invoke caveman
 - Pressure-test design, critique, grilling → invoke grill-me
+- Sync docs, tidy up → invoke neat-freak
 
 ## Pinchtab Protocol
 - ALWAYS use `pinchtab` for all browser testing and visual verification.

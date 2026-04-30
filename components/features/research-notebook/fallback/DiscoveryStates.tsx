@@ -43,7 +43,7 @@ export function EmptyState() {
         </div>
         <div className="h-8 w-px bg-border/40" />
         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 leading-none">
-          Agentic Mesh Standby
+          Discovery Agent Standby
         </span>
       </div>
     </motion.div>
@@ -73,7 +73,7 @@ export function LoadingState() {
         </h3>
         <div className="flex flex-col items-center gap-2">
           <p className="text-muted-foreground/60 text-[11px] font-black uppercase tracking-widest">
-            Scanning Medical Registries & Agentic Web Scouting
+            Scanning Medical Registries & Agentic Research
           </p>
           <div className="w-48 h-1 bg-muted rounded-full overflow-hidden">
             <motion.div 
@@ -100,7 +100,7 @@ export function ErrorState({ error, onRetry }: { error: string; onRetry: () => v
     <motion.div 
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="rounded-[2.5rem] border border-destructive/20 bg-destructive/5 backdrop-blur-xl p-12 text-center flex flex-col items-center gap-6"
+      className="rounded-2xl border border-destructive/20 bg-destructive/5 p-12 text-center flex flex-col items-center gap-6"
     >
       <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center">
         <ShieldAlert className="w-8 h-8 text-destructive" />
@@ -108,7 +108,7 @@ export function ErrorState({ error, onRetry }: { error: string; onRetry: () => v
       
       <div className="space-y-2">
         <h3 className="text-xl font-black uppercase tracking-widest text-destructive/80 font-fira">
-          Mesh Connection Failed
+          Connection Failed
         </h3>
         <p className="text-destructive/60 max-w-sm text-sm font-medium">
           {error}
@@ -172,7 +172,7 @@ export function PartialResultsWarning({ failedSources }: { failedSources: string
           Source Degradation Detected
         </p>
         <p className="text-sm text-muted-foreground/80 mt-1.5 font-medium leading-relaxed">
-          The agentic mesh completed with partial results. <span className="text-foreground font-bold">{sourceNames.join(', ')}</span> temporarily unreachable. Results shown for remaining active nodes.
+          The discovery agent completed with partial results. <span className="text-foreground font-bold">{sourceNames.join(', ')}</span> temporarily unreachable. Results shown for remaining active nodes.
         </p>
       </div>
     </motion.div>

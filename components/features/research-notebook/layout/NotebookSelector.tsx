@@ -61,7 +61,7 @@ export function NotebookSelector({
         </Button>
       </DropdownMenuTrigger>
       
-      <DropdownMenuContent align="end" className="w-[280px] rounded-2xl p-2 border-border/80 shadow-premium backdrop-blur-xl bg-background/95">
+      <DropdownMenuContent align="end" className="w-[280px] rounded-xl p-2 border border-border shadow-xl bg-white dark:bg-slate-900">
         <DropdownMenuLabel className="px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 font-fira">
           PROJECT REPOSITORY
         </DropdownMenuLabel>

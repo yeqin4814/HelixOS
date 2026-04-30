@@ -57,6 +57,7 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
         }
     }
 
+    activeBaseUrl = activeBaseUrl.replace(/\/+$/, ""); // Remove trailing slashes
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
     const clinivisa = createOpenAI({
@@ -230,6 +231,7 @@ export const getEmbeddingModel = () => {
 
     // Default to Clinivisa/Ollama OpenAI-compatible embeddings
     let activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim());
+    activeBaseUrl = activeBaseUrl.replace(/\/+$/, ""); // Remove trailing slashes
     if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
     const clinivisa = createOpenAI({

@@ -65,7 +65,7 @@ export default function NotebookSidebar({
           {!isCollapsed && (
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 rounded bg-primary/20" />
-              <span className="text-sm font-semibold">Workspaces</span>
+              <span className="text-sm font-semibold">Notebooks</span>
             </div>
           )}
 
@@ -215,7 +215,7 @@ export default function NotebookSidebar({
           }`}
           data-testid="sidebar-footer"
         >
-          {notebooks.length} {notebooks.length === 1 ? 'workspace' : 'workspaces'}
+          {notebooks.length} {notebooks.length === 1 ? 'notebook' : 'notebooks'}
         </div>
 
         {/* Right-click context menu (absolute positioned) */}

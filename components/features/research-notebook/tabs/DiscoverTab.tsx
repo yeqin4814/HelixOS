@@ -27,7 +27,7 @@ interface DiscoverTabProps {
   onNewNotebook?: () => void
 }
 
-export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
+export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   const router = useRouter()
   const feedback = useFeedback()
   
@@ -89,7 +89,7 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
         )
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Scout mission failed. Please try again.'
+      const errorMessage = err instanceof Error ? err.message : 'Discovery failed. Please try again.'
       setError(errorMessage)
       setSearchResults(null)
       feedback.setError(errorMessage)
@@ -107,7 +107,7 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
 
       const result = await addResultToNotebook(documentId, source, targetNotebookId)
       if (result.success) {
-        feedback.setSuccess(`Staged to shelf`)
+        feedback.setSuccess(`Added to tray`)
         router.refresh()
       } else {
         feedback.setError(result.error || 'Failed to stage source')
@@ -170,7 +170,7 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
                 )}
               >
                 <Search className="w-3.5 h-3.5" />
-                ACTIVE SCOUT
+                DISCOVER
               </button>
               <button
                 onClick={() => toggleMode('foundry')}
@@ -182,7 +182,7 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
                 )}
               >
                 <Zap className="w-3.5 h-3.5" />
-                FOUNDRY MESH
+                AGENT FOUNDRY
                 {foundryResults && foundryResults.totalResults > 0 && (
                   <span className="bg-white/20 px-1.5 py-0.5 rounded text-[10px] ml-1">
                     {foundryResults.totalResults}
@@ -198,7 +198,7 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                   </span>
-                  Mesh Polling Active
+                  Agent Activity Active
                 </span>
                 <Button 
                   variant="ghost" 
@@ -241,10 +241,10 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
                 
                 <div className="space-y-2">
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Workspace Inactive
+                    No Notebook Active
                   </h3>
                   <p className="text-slate-500 max-w-sm text-sm leading-relaxed">
-                    Initialize a workspace to orchestrate your scout agents and stage evidence to the shelf.
+                    Create a notebook to start discovering insights and staging evidence to the tray.
                   </p>
                 </div>
 
@@ -253,7 +253,7 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
                   className="px-6 h-10 rounded-lg bg-blue-600 text-white font-bold text-xs uppercase tracking-wider hover:bg-blue-700 transition-all"
                 >
                   <Plus className="w-4 h-4 mr-2" />
-                  Initialize Workspace
+                  New Notebook
                 </Button>
               </div>
             )}
@@ -281,9 +281,9 @@ export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
                       <Zap className="w-6 h-6 text-slate-300" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">Mesh Empty</h4>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">No Findings Yet</h4>
                       <p className="text-slate-500 max-w-sm mx-auto text-sm">
-                        The scout agents are scanning clinical registries. New evidence will appear here as it's discovered.
+                        Our discovery agents are scanning clinical registries. New evidence will appear here as it's discovered.
                       </p>
                     </div>
                   </div>

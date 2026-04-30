@@ -17,7 +17,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
     }
     
     if (!notebookId) {
-      toast.error("Notebook context required for scouting missions.")
+      toast.error("Notebook context required for discovery missions.")
       return
     }
     
@@ -31,7 +31,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
         source: 'Agent Probe',
         findings: `Synthesized findings based on brief: ${brief}`
       })
-      toast.success("Scouting mission launched! Results routing to Foundry.")
+      toast.success("Discovery mission launched! Results routing to Foundry.")
       setIsLaunching(false)
       onClose()
     }, 2000)
@@ -57,7 +57,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
             <div className="flex items-center justify-between mb-16">
                <div className="space-y-1">
                  <h2 id="scout-panel-title" className="text-2xl font-black uppercase tracking-tighter flex items-center gap-2 italic">
-                   <Sparkles className="w-6 h-6 text-primary animate-pulse" aria-hidden="true" /> Research Scouts
+                   <Sparkles className="w-6 h-6 text-primary animate-pulse" aria-hidden="true" /> Discovery Agents
                  </h2>
                  <p className="text-[10px] font-black uppercase text-primary tracking-[0.2em] opacity-80">Autonomous Intelligence Probes</p>
                </div>
@@ -66,7 +66,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
                 size="icon" 
                 onClick={onClose} 
                 className="rounded-full hover:bg-muted/80"
-                aria-label="Close Research Scouts panel"
+                aria-label="Close Discovery Agents panel"
                >
                  <X className="w-5 h-5" />
                </Button>
@@ -123,7 +123,7 @@ export function ScoutSidepanel({ isOpen, onClose, notebookId }: { isOpen: boolea
                 aria-live="polite"
             >
               <div className="flex items-center justify-center gap-3 relative z-10">
-                {isLaunching ? "Deploying Probes…" : "Launch Scouting Mission"} 
+                {isLaunching ? "Deploying Probes…" : "Launch Discovery Mission"} 
                 <Rocket 
                   className={`w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 ${isLaunching ? "animate-bounce" : ""}`} 
                   aria-hidden="true"

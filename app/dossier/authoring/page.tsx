@@ -52,7 +52,7 @@ export default function AuthoringStudio() {
   const [selectedCitation, setSelectedCitation] = useState<any>(null);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-6rem)] overflow-hidden pt-4 px-8 space-y-6 animate-in fade-in duration-700">
+    <div className="flex flex-col h-[calc(100vh-6rem)] overflow-hidden pt-4 space-y-6 animate-in fade-in duration-700">
       <PageHeader
         title="Authoring"
         secondaryTitle="Studio"
@@ -129,15 +129,15 @@ export default function AuthoringStudio() {
            </div>
 
            {/* Drafting Area */}
-           <div className="flex-1 overflow-y-auto px-16 py-12 space-y-16 scroll-smooth custom-scrollbar">
+           <div className="flex-1 overflow-y-auto px-4 py-12 space-y-16 scroll-smooth custom-scrollbar">
               {DRAFT_SECTIONS.map((section) => (
-                <div key={section.id} className="max-w-3xl mx-auto space-y-6">
+                <div key={section.id} className="w-full space-y-6">
                   <div className="flex items-center gap-4 text-muted-foreground/40">
                      <span className="text-[10px] font-mono tracking-widest uppercase">Section {section.id.split('_')[1]}</span>
                      <div className="h-px flex-1 bg-border/20" />
                   </div>
-                  <h3 className="font-h1 text-2xl text-foreground tracking-tight">{section.title}</h3>
-                  <div className="font-body-md text-lg leading-loose text-foreground/80 tracking-wide selection:bg-primary/20">
+                  <h3 className="font-heading font-bold text-2xl text-foreground tracking-tight">{section.title}</h3>
+                  <div className="font-medium text-lg leading-loose text-foreground/80 tracking-wide selection:bg-primary/20">
                      {section.content.map((chunk, i) => (
                        <span 
                          key={i}
@@ -157,7 +157,7 @@ export default function AuthoringStudio() {
               ))}
 
               {/* End state indicator */}
-              <div className="py-24 flex flex-col items-center justify-center gap-6 border-t border-dashed border-border/50 mt-12 opacity-40">
+              <div className="py-24 flex flex-col items-start justify-start gap-6 border-t border-dashed border-border/50 mt-12 opacity-40">
                  <div className="w-12 h-12 rounded-2xl bg-muted/50 flex items-center justify-center">
                     <PenTool className="w-6 h-6 text-muted-foreground" />
                  </div>

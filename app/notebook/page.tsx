@@ -8,21 +8,46 @@ import { NewNotebookDialog } from '@/components/features/research-notebook/NewNo
 import { useFeedback } from '@/lib/hooks/use-feedback';
 import { InlineStatus } from '@/components/atomic/inline-status';
 import { ResearchLayoutProvider, useResearchLayout } from '@/components/features/research-notebook/context/ResearchLayoutContext';
+import { useAuth } from "@helix/auth";
+import { useRouter } from 'next/navigation';
 
 // Import tabs
-import { ScoutMode } from '@/components/features/research-notebook/tabs/ScoutMode';
+import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
 import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
 import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
 
 function ResearchNotebookContent() {
+  const { isScientist, isLoading: isAuthLoading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isAuthLoading && !isScientist) {
+      router.replace('/home');
+    }
+  }, [isScientist, isAuthLoading, router]);
+
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
   const [notebooks, setNotebooks] = useState<ResearchNotebook[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isNewNotebookDialogOpen, setIsNewNotebookDialogOpen] = useState(false);
   const [messages, setMessages] = useState<any[]>([]);
-  
+
   const { state, isHydrated, setActiveTab } = useResearchLayout();
   const feedback = useFeedback();
+
+  // Early return for authorization
+  if (isAuthLoading || !isScientist) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+          <p className="text-sm text-muted-foreground font-medium animate-pulse">
+            Verifying Research Scientist Credentials...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const fetchNotebooks = useCallback(async () => {
     // Only set loading if not already loading to avoid redundant sync state update in effect
@@ -162,7 +187,7 @@ function ResearchNotebookContent() {
 
     switch (activeTab) {
       case 'discover':
-        return <ScoutMode notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
+        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
       case 'review':
         return (
           <ReviewTab
@@ -192,7 +217,7 @@ function ResearchNotebookContent() {
           />
         );
       default:
-        return <ScoutMode notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
+        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
     }
   }, [activeTab, activeNotebookId, isHydrated, isLoading, activeNotebook, notebooks, workbenchView, isThinking, setActiveTab, handleSendMessage, handleSynthesize, handleDeleteWikiSection, handleUpdateWikiSection]);
 

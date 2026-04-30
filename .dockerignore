@@ -21,3 +21,11 @@ scratch
 artifacts
 .venv
 __pycache__
+data/
+helix.db
+auth.db
+auth.db-journal
+helix.db-journal
+.agent
+.env.local
+.env.development.local

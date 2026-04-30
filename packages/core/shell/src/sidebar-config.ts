@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp, Library, Notebook } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp, Library, Notebook, Workflow } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -63,7 +63,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     { 
         name: "Protocols", 
         href: "/protocol-engine", 
-        icon: BrainCircuit, 
+        icon: Workflow, 
         visibleTo: ["scientist"], 
         section: "Workspace",
         sortOrder: {
@@ -194,7 +194,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         name: "Lab", 
         href: "/research-lab", 
         icon: Microscope, 
-        visibleTo: ["scientist"], 
+        visibleTo: [], 
         section: "Workspace",
         sortOrder: {
             scientist: 3
@@ -247,14 +247,13 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         ]
     },
     {
-        name: "Scout Mode",
+        name: "Notebook",
         href: "/research-notebook",
-        icon: Target,
-        visibleTo: ["scientist", "admin"],
+        icon: Library,
+        visibleTo: ["scientist"],
         section: "Discover",
         sortOrder: {
-            scientist: 1,
-            admin: 1
+            scientist: 1
         }
     },
 

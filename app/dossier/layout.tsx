@@ -9,7 +9,7 @@ export default function DossierLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-background text-foreground font-body-md selection:bg-blue-500/30 selection:text-white transition-colors duration-500">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-blue-500/30 selection:text-white transition-colors duration-500">
       {/* Background Atmosphere */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 dark:bg-blue-500/5 blur-[120px] rounded-full animate-pulse-slow" />
@@ -21,7 +21,7 @@ export default function DossierLayout({
       {/* <DossierNav /> */}
 
       {/* Main Content Area */}
-      <main className="relative z-10 pt-4 pb-12 px-6 max-w-[1400px] mx-auto">
+      <main className="relative z-10 pt-4 pb-12 px-8 w-full font-sans">
         <PersonaGuard requiredRole="scientist">
           {children}
         </PersonaGuard>

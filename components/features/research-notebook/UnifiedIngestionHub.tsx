@@ -44,7 +44,7 @@ interface UnifiedIngestionHubProps {
   onOpenScout?: () => void
 }
 
-type IngestionType = 'scout' | 'upload' | 'url' | 'search'
+type IngestionType = 'discover' | 'upload' | 'url' | 'search'
 
 export function UnifiedIngestionHub({ 
   notebookId, 
@@ -53,7 +53,7 @@ export function UnifiedIngestionHub({
   onIngestionComplete,
   onOpenScout
 }: UnifiedIngestionHubProps) {
-  const [activeType, setActiveType] = useState<IngestionType>('scout')
+  const [activeType, setActiveType] = useState<IngestionType>('discover')
   const [query, setQuery] = useState("")
   const [url, setUrl] = useState("")
   const [isProcessing, setIsProcessing] = useState(false)
@@ -68,7 +68,7 @@ export function UnifiedIngestionHub({
   const fileInputRef = useRef<HTMLInputElement>(null)
   const feedback = useFeedback()
 
-  // Scout Filters (from ResearchScouter)
+  // Discovery Filters (from ResearchScouter)
   const [activeStrategy, setActiveStrategy] = useState("helix-weighted")
   const [evidenceLevel, setEvidenceLevel] = useState("all")
   const [population, setPopulation] = useState("human")
@@ -167,7 +167,7 @@ export function UnifiedIngestionHub({
       <InlineStatus feedback={feedback.feedback} />
       {/* Mode Selectors */}
       <div className="flex items-center justify-center gap-2">
-        {(['scout', 'upload', 'url', 'search'] as const).map((type) => (
+        {(['discover', 'upload', 'url', 'search'] as const).map((type) => (
           <button
             key={type}
             onClick={() => setActiveType(type)}
@@ -179,7 +179,7 @@ export function UnifiedIngestionHub({
             )}
           >
             <span className="flex items-center gap-2">
-              {type === 'scout' && <Globe className="w-3.5 h-3.5" />}
+              {type === 'discover' && <Globe className="w-3.5 h-3.5" />}
               {type === 'upload' && <Upload className="w-3.5 h-3.5" />}
               {type === 'url' && <LinkIcon className="w-3.5 h-3.5" />}
               {type === 'search' && <Search className="w-3.5 h-3.5" />}
@@ -195,9 +195,9 @@ export function UnifiedIngestionHub({
         
         <div className="relative glass-premium rounded-[3rem] p-4 border-border/40 shadow-2xl backdrop-blur-3xl overflow-hidden">
           <AnimatePresence mode="wait">
-            {activeType === 'scout' && (
+            {activeType === 'discover' && (
               <motion.div
-                key="scout"
+                key="discover"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
@@ -212,7 +212,7 @@ export function UnifiedIngestionHub({
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search clinical registries, pathways, or research nodes…"
                     className="flex-1 bg-transparent border-none focus-visible:ring-0 text-lg font-bold placeholder:text-muted-foreground/20 h-16 transition-all font-fira"
-                    data-testid="scout-search-input"
+                    data-testid="discover-search-input"
                   />
                   <div className="flex items-center gap-3 pr-4">
                     <button
@@ -231,18 +231,18 @@ export function UnifiedIngestionHub({
                       type="submit" 
                       disabled={isSearching || !query}
                       className="px-8 h-14 rounded-[1.5rem] bg-primary text-white font-bold uppercase tracking-wider text-xs hover:shadow-primary/30 transition-all active:scale-95"
-                      aria-label="Execute standard scout search"
+                      aria-label="Execute discovery search"
                     >
                       {isSearching ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ArrowRight className="w-4 h-4 mr-2" />}
-                      Scout
+                      Discover
                     </Button>
                     <Separator orientation="vertical" className="h-10 bg-border/20 mx-2" />
                     <button 
                       type="button"
                       onClick={() => onOpenScout?.()}
                       className="group p-3 rounded-2xl bg-foreground text-background hover:scale-105 active:scale-95 transition-all shadow-premium"
-                      aria-label="Configure autonomous scouting mission"
-                      title="Autonomous Scout Mode"
+                      aria-label="Configure autonomous discovery mission"
+                      title="Autonomous Discovery Agent"
                     >
                       <Sparkles className="w-5 h-5 text-primary group-hover:animate-pulse" aria-hidden="true" />
                     </button>
@@ -487,7 +487,7 @@ export function UnifiedIngestionHub({
 
         {/* Filters Panel */}
         <AnimatePresence>
-          {showFilters && activeType === 'scout' && (
+          {showFilters && activeType === 'discover' && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -507,7 +507,7 @@ export function UnifiedIngestionHub({
         </AnimatePresence>
       </div>
 
-      {!notebookId && activeType !== 'scout' && (
+      {!notebookId && activeType !== 'discover' && (
         <p className="text-center text-[10px] font-bold text-warning/80 animate-pulse font-fira uppercase tracking-widest">
            Warning: Select a workspace to persist ingested evidence
         </p>
