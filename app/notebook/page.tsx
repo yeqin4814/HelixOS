@@ -10,7 +10,7 @@ import { InlineStatus } from '@/components/atomic/inline-status';
 import { ResearchLayoutProvider, useResearchLayout } from '@/components/features/research-notebook/context/ResearchLayoutContext';
 
 // Import tabs
-import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
+import { ScoutMode } from '@/components/features/research-notebook/tabs/ScoutMode';
 import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
 import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
 
@@ -162,7 +162,7 @@ function ResearchNotebookContent() {
 
     switch (activeTab) {
       case 'discover':
-        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
+        return <ScoutMode notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
       case 'review':
         return (
           <ReviewTab
@@ -192,7 +192,7 @@ function ResearchNotebookContent() {
           />
         );
       default:
-        return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
+        return <ScoutMode notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
     }
   }, [activeTab, activeNotebookId, isHydrated, isLoading, activeNotebook, notebooks, workbenchView, isThinking, setActiveTab, handleSendMessage, handleSynthesize, handleDeleteWikiSection, handleUpdateWikiSection]);
 

@@ -241,19 +241,20 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
                 items: [
                     { name: "Regulatory Red Team", icon: ShieldAlert, href: "/research-lab/red-team" },
                     { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
-                    { name: "Signal Watchtower", href: "/research-lab/signals", icon: ActivitySquare },
+                    { name: "Signal Watchtower", icon: ActivitySquare, href: "/research-lab/signals" },
                 ]
             },
         ]
     },
     {
-        name: "Notebook",
+        name: "Scout Mode",
         href: "/research-notebook",
-        icon: Library,
-        visibleTo: ["scientist"],
+        icon: Target,
+        visibleTo: ["scientist", "admin"],
         section: "Discover",
         sortOrder: {
-            scientist: 1
+            scientist: 1,
+            admin: 1
         }
     },
 

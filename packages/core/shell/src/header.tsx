@@ -25,40 +25,49 @@ export function Header() {
 
     return (
         <header className={cn(
-            "fixed top-0 right-0 z-[9000] flex h-20 items-center transition-all duration-500 ease-in-out px-8 gap-8",
-            "bg-background/40 backdrop-blur-3xl border-b border-black/5 dark:border-white/5",
+            "fixed top-0 right-0 z-[40] flex h-16 items-center transition-all duration-300 ease-in-out px-6 gap-6",
+            "bg-white dark:bg-[#0B0E14]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800",
             isMobile ? "left-0" : (isCollapsed ? "left-20" : "left-64")
         )}>
-            {/* Left Section - Quick Spacing or Logo Area */}
-            <div className="flex items-center gap-8 flex-1">
+            {/* Left Section - Context/Breadcrumbs */}
+            <div className="flex items-center gap-4 flex-1">
                 {isMobile && (
                     <button
                         onClick={toggleSidebar}
-                        className="flex h-10 w-10 items-center justify-center rounded-2xl hover:bg-accent transition-all"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                     >
                         {isCollapsed ? <Menu className="h-5 w-5" /> : <X className="h-5 w-5" />}
                     </button>
                 )}
+                <div className="hidden sm:flex items-center gap-2 text-sm font-medium text-slate-500">
+                    <span className="hover:text-slate-900 cursor-pointer">Helix</span>
+                    <span className="opacity-40">/</span>
+                    <span className="text-slate-900 dark:text-slate-200">Workspace</span>
+                </div>
+            </div>
+
+            {/* Middle Section - Unified Search (Cmd+K) */}
+            <div className="flex-1 max-w-xl hidden md:block">
+                <div 
+                    onClick={() => handleSearch("")}
+                    className="group flex items-center gap-3 px-4 py-2 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:border-blue-500/50 transition-all"
+                >
+                    <Search className="w-4 h-4 text-slate-400 group-hover:text-blue-500 transition-colors" />
+                    <span className="text-sm text-slate-400 flex-1">Search or ask anything...</span>
+                    <kbd className="hidden lg:flex h-5 items-center gap-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-1.5 font-mono text-[10px] font-medium text-slate-500 opacity-100">
+                        <span className="text-xs">⌘</span>K
+                    </kbd>
+                </div>
             </div>
 
             {/* Right Section - Account/System */}
             <div className="flex items-center gap-3 shrink-0">
-                {/* Premium Radiant Search relocated to right */}
-                <div className="hidden md:block w-64 lg:w-80 translate-y-0.5">
-                    <RadiantPromptInput 
-                        value={searchQuery}
-                        onChange={setSearchQuery}
-                        onSubmit={handleSearch}
-                        placeholder="Ask Helix Anything..."
-                    />
-                </div>
-
-                <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
+                <div className="flex items-center gap-2 px-2 py-1 rounded-lg border bg-slate-50/50 dark:bg-slate-800/30">
                     <ThemeToggle />
-                    <div className="w-[1px] h-4 bg-muted-foreground/20" />
-                    <button className="p-1.5 text-muted-foreground hover:text-foreground hover:scale-110 transition-all relative">
+                    <div className="w-[1px] h-4 bg-slate-200 dark:bg-slate-700 mx-1" />
+                    <button className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-all relative">
                         <Bell className="h-4.5 w-4.5" />
-                        <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 border-2 border-background" />
+                        <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-blue-600" />
                     </button>
                 </div>
 

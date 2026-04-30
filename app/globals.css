@@ -64,67 +64,64 @@
 }
 
 :root {
-  --radius: 1.25rem;
-  --background: #F1F5F9; /* Slate 100 - Better separation from pure white cards */
-  --foreground: #020617; /* Slate 950 */
+  --radius: 0.75rem; /* Industrial sharp edges */
+  --background: #FFFFFF;
+  --foreground: #0F172A; /* Slate 900 */
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #1E293B;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #0460a9;
-  /* Helix Blue */
+  --popover-foreground: #1E293B;
+  --primary: #006BB4; /* Industrial Blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #E2E8F0; /* Slate 200 */
-  --secondary-foreground: #1E293B; /* Slate 800 */
-  --muted: #E2E8F0;
-  --muted-foreground: #334155; /* Slate 700 - Significantly better contrast than Slate 600 */
-  --accent: #CBD5E1; /* Slate 300 */
-  --accent-foreground: #0460a9;
+  --secondary: #F1F5F9; /* Slate 100 */
+  --secondary-foreground: #1E293B;
+  --muted: #F8FAFC; /* Slate 50 */
+  --muted-foreground: #64748B; /* Slate 500 */
+  --accent: #F1F5F9;
+  --accent-foreground: #006BB4;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #CBD5E1; /* Slate 300 - Clearer separation of components */
-  --input: #CBD5E1;
-  --ring: #0460a9;
-  --success: #10B981; /* Emerald 500 */
+  --border: #E2E8F0; /* Slate 200 */
+  --input: #E2E8F0;
+  --ring: #006BB4;
+  --success: #00BFB3; /* Elastic Mint */
   --success-foreground: #FFFFFF;
-  --warning: #F59E0B; /* Amber 500 */
+  --warning: #F59E0B;
   --warning-foreground: #FFFFFF;
 
-  --hub-bg: #E2E8F0;
+  --hub-bg: #F8FAFC;
   --hub-card: #FFFFFF;
-  --hub-border: rgba(15, 23, 42, 0.12);
+  --hub-border: #E2E8F0;
 }
 
 .dark {
-  --background: #020617;
+  --background: #0B0E14; /* Deep Slate */
   --foreground: #F8FAFC;
-  --card: #0F172A;
+  --card: #151921;
   --card-foreground: #F8FAFC;
-  --popover: #0F172A;
+  --popover: #151921;
   --popover-foreground: #F8FAFC;
-  --primary: #0e7ce2;
-  /* Brighter Helix Blue for Dark Mode */
-  --primary-foreground: #020617;
+  --primary: #0077CC;
+  --primary-foreground: #FFFFFF;
   --secondary: #1E293B;
   --secondary-foreground: #CBD5E1;
   --muted: #1E293B;
   --muted-foreground: #94A3B8;
-  --accent: #0460a9;
-  --accent-foreground: #FFFFFF;
+  --accent: #1E293B;
+  --accent-foreground: #0077CC;
   --destructive: #991B1B;
   --destructive-foreground: #F8FAFC;
-  --success: #059669;
-  --success-foreground: #F8FAFC;
+  --success: #00BFB3;
+  --success-foreground: #FFFFFF;
   --warning: #D97706;
   --warning-foreground: #F8FAFC;
-  --border: #1E293B;
-  --input: #0F172A;
-  --ring: #0e7ce2;
-  --discovery: #0ea5e9; /* Brighter for dark mode */
+  --border: #2D3748;
+  --input: #2D3748;
+  --ring: #0077CC;
 
-  --hub-bg: #020617;
-  --hub-card: #0F172A;
-  --hub-border: rgba(255, 255, 255, 0.08);
+  --hub-bg: #0B0E14;
+  --hub-card: #151921;
+  --hub-border: #2D3748;
 }
 
 @layer base {

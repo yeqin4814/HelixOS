@@ -27,7 +27,7 @@ interface DiscoverTabProps {
   onNewNotebook?: () => void
 }
 
-export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
+export function ScoutMode({ notebookId, onNewNotebook }: DiscoverTabProps) {
   const router = useRouter()
   const feedback = useFeedback()
   
@@ -85,11 +85,11 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
       
       if (results.failedSources && results.failedSources.length > 0) {
         feedback.setError(
-          `Search completed with partial results. ${results.failedSources.join(', ')} temporarily unavailable.`
+          `Scout mission completed with partial results. ${results.failedSources.join(', ')} temporarily unavailable.`
         )
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Search failed. Please try again.'
+      const errorMessage = err instanceof Error ? err.message : 'Scout mission failed. Please try again.'
       setError(errorMessage)
       setSearchResults(null)
       feedback.setError(errorMessage)
@@ -101,16 +101,16 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   const handleAddToNotebook = useCallback(
     async (documentId: string, source: string, targetNotebookId?: string) => {
       if (!targetNotebookId) {
-        feedback.setError('Please select a notebook first')
+        feedback.setError('Please select a workspace first')
         return
       }
 
       const result = await addResultToNotebook(documentId, source, targetNotebookId)
       if (result.success) {
-        feedback.setSuccess(`Added to notebook`)
+        feedback.setSuccess(`Staged to shelf`)
         router.refresh()
       } else {
-        feedback.setError(result.error || 'Failed to add to notebook')
+        feedback.setError(result.error || 'Failed to stage source')
       }
     },
     [router, feedback, addResultToNotebook]
@@ -120,7 +120,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
     async (documentId: string, source: string) => {
       const result = await promoteFinding(documentId)
       if (result.success) {
-        feedback.setSuccess('Added to Personal Vault')
+        feedback.setSuccess('Added to Library')
         router.refresh()
       } else {
         feedback.setError(result.error || 'Failed to promote finding')
@@ -138,51 +138,53 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
 
   return (
     <ErrorBoundary>
-      <div className="flex-1 flex flex-col h-full bg-background">
+      <div className="flex-1 flex flex-col h-full bg-white dark:bg-[#0B0E14]">
         <InlineStatus feedback={feedback.feedback} />
-        {/* Unified Hub — prominent and versatile */}
-        <div className="border-b border-border bg-background/60 backdrop-blur-xl px-8 py-10">
-          <UnifiedIngestionHub 
-            notebookId={notebookId}
-            onSearch={handleSearch}
-            isSearching={isLoading}
-            onIngestionComplete={() => {
-              // Refresh foundry results if they exist
-              if (discoveryMode === 'foundry') fetchFoundryResults()
-            }}
-            onOpenScout={() => setIsScoutPanelOpen(true)}
-          />
+        
+        {/* Unified Hub — modernized search header */}
+        <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-[#0B0E14]/30 px-8 py-10">
+          <div className="max-w-5xl mx-auto">
+            <UnifiedIngestionHub 
+              notebookId={notebookId}
+              onSearch={handleSearch}
+              isSearching={isLoading}
+              onIngestionComplete={() => {
+                if (discoveryMode === 'foundry') fetchFoundryResults()
+              }}
+              onOpenScout={() => setIsScoutPanelOpen(true)}
+            />
+          </div>
         </div>
 
         {/* Mode Toggle Bar */}
-        <div className="px-8 pt-6 border-b border-border/40 bg-background/40">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <div className="flex gap-2 bg-muted/30 p-1 rounded-xl border border-border/40">
+        <div className="px-8 h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0E14] flex items-center">
+          <div className="max-w-7xl w-full mx-auto flex items-center justify-between">
+            <div className="flex gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg">
               <button
                 onClick={() => toggleMode('search')}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all",
+                  "flex items-center gap-2 px-4 py-1.5 rounded-md text-xs font-bold transition-all",
                   discoveryMode === 'search' 
-                    ? "bg-background text-primary shadow-sm" 
-                    : "text-muted-foreground hover:bg-background/40"
+                    ? "bg-white dark:bg-slate-800 text-blue-600 shadow-sm border border-slate-200 dark:border-slate-700" 
+                    : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
                 )}
               >
                 <Search className="w-3.5 h-3.5" />
-                ACTIVE DISCOVERY
+                ACTIVE SCOUT
               </button>
               <button
                 onClick={() => toggleMode('foundry')}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all",
+                  "flex items-center gap-2 px-4 py-1.5 rounded-md text-xs font-bold transition-all",
                   discoveryMode === 'foundry' 
-                    ? "bg-primary text-white shadow-[0_0_15px_-3px_rgba(var(--primary-rgb),0.4)]" 
-                    : "text-muted-foreground hover:bg-background/40"
+                    ? "bg-blue-600 text-white shadow-sm" 
+                    : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
                 )}
               >
                 <Zap className="w-3.5 h-3.5" />
-                AGENT FOUNDRY
+                FOUNDRY MESH
                 {foundryResults && foundryResults.totalResults > 0 && (
-                  <span className="bg-white/20 px-1.5 py-0.5 rounded-md text-[10px] ml-1">
+                  <span className="bg-white/20 px-1.5 py-0.5 rounded text-[10px] ml-1">
                     {foundryResults.totalResults}
                   </span>
                 )}
@@ -190,22 +192,22 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
             </div>
             
             {discoveryMode === 'foundry' && (
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1.5 text-[10px] font-bold text-primary/60 uppercase tracking-widest">
+              <div className="flex items-center gap-4">
+                <span className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                   </span>
-                  Foundry Mesh Polling Active
+                  Mesh Polling Active
                 </span>
                 <Button 
-                  variant="outline" 
+                  variant="ghost" 
                   size="sm" 
                   onClick={fetchFoundryResults}
-                  className="h-8 text-[10px] uppercase tracking-tighter"
+                  className="h-8 text-[10px] font-bold text-slate-400 hover:text-blue-600 uppercase tracking-wider"
                   disabled={isLoading}
                 >
-                  Force Refresh
+                  Refresh
                 </Button>
               </div>
             )}
@@ -230,62 +232,33 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
               <EmptyState />
             )}
 
-            {/* Notebook required state */}
+            {/* Workspace required state */}
             {!notebookId && !error && !isLoading && !searchResults && (
-              <div className="relative group overflow-hidden rounded-3xl border border-white/20 bg-white/5 backdrop-blur-2xl p-12 text-center flex flex-col items-center gap-6 transition-all duration-700 hover:shadow-[0_0_50px_-12px_rgba(var(--primary-rgb),0.3)]">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                
-                <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center relative z-10 group-hover:scale-110 group-hover:rotate-3 transition-all duration-700 ease-out">
-                  <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  <FileStack className="w-10 h-10 text-primary relative z-10" />
+              <div className="max-w-xl mx-auto mt-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-12 text-center flex flex-col items-center gap-6">
+                <div className="w-16 h-16 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
+                  <FileStack className="w-8 h-8 text-slate-300" />
                 </div>
                 
-                <div className="space-y-3 relative z-10">
-                  <h3 className="text-2xl font-bold uppercase tracking-[0.15em] text-primary/80 font-fira">
+                <div className="space-y-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                     Workspace Inactive
                   </h3>
-                  <p className="text-muted-foreground/60 max-w-sm text-sm leading-relaxed">
-                    Initialize a Blackwell-optimized notebook to orchestrate your discovery agents and persist ingested evidence.
+                  <p className="text-slate-500 max-w-sm text-sm leading-relaxed">
+                    Initialize a workspace to orchestrate your scout agents and stage evidence to the shelf.
                   </p>
                 </div>
 
                 <Button 
                   onClick={() => onNewNotebook?.()}
-                  className="relative z-10 px-8 h-12 rounded-2xl bg-primary text-white font-bold uppercase tracking-widest text-xs hover:shadow-primary/30 transition-all active:scale-95 group"
-                  data-testid="empty-state-create-notebook"
+                  className="px-6 h-10 rounded-lg bg-blue-600 text-white font-bold text-xs uppercase tracking-wider hover:bg-blue-700 transition-all"
                 >
-                  <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform duration-500" />
+                  <Plus className="w-4 h-4 mr-2" />
                   Initialize Workspace
                 </Button>
-
-                <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/30 to-transparent my-2" />
-                
-                <div className="flex gap-4 items-center relative z-10">
-                  <div className="flex -space-x-2">
-                    {[1, 2, 3].map(i => (
-                      <div key={i} className="w-8 h-8 rounded-full bg-primary/10 border-2 border-background flex items-center justify-center">
-                        <div className="w-1 h-1 rounded-full bg-primary/40 animate-pulse" style={{ animationDelay: `${i * 200}ms` }} />
-                      </div>
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/40 leading-none">
-                    Discovery Mesh Ready
-                  </span>
-                </div>
               </div>
             )}
 
-            {/* Show empty state when no results (after search) */}
-            {!isLoading && !error && searchResults && searchResults.totalResults === 0 && (
-              <NoResultsState query={lastSearch?.query || ''} />
-            )}
-
-            {/* Show partial results warning if some sources failed */}
-            {!isLoading && !error && searchResults && searchResults.failedSources && searchResults.failedSources.length > 0 && (
-              <PartialResultsWarning failedSources={searchResults.failedSources} />
-            )}
-
-            {/* Results grid */}
+            {/* Results Grid */}
             {!isLoading && !error && (
               discoveryMode === 'search' ? (
                 searchResults && searchResults.totalResults > 0 ? (
@@ -303,14 +276,14 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
                     onPromote={handlePromote}
                   />
                 ) : (
-                  <div className="py-20 text-center space-y-6">
-                    <div className="w-16 h-16 rounded-3xl bg-primary/5 flex items-center justify-center mx-auto border border-primary/10">
-                      <Zap className="w-8 h-8 text-primary/40" />
+                  <div className="py-20 text-center space-y-4">
+                    <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-slate-900 flex items-center justify-center mx-auto border border-slate-200 dark:border-slate-800">
+                      <Zap className="w-6 h-6 text-slate-300" />
                     </div>
-                    <div className="space-y-2">
-                      <h4 className="text-xl font-bold text-foreground/80 uppercase tracking-widest">Foundry Empty</h4>
-                      <p className="text-muted-foreground max-w-sm mx-auto text-sm">
-                        The agentic mesh is currently scanning clinical registries based on your mission brief. New evidence will appear here automatically.
+                    <div className="space-y-1">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">Mesh Empty</h4>
+                      <p className="text-slate-500 max-w-sm mx-auto text-sm">
+                        The scout agents are scanning clinical registries. New evidence will appear here as it's discovered.
                       </p>
                     </div>
                   </div>

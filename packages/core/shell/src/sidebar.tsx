@@ -112,30 +112,27 @@ export function Sidebar() {
     return (
         <aside
             className={cn(
-                "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-500 ease-in-out",
-                "bg-slate-100/90 dark:bg-card/40 backdrop-blur-3xl overflow-hidden shadow-premiumRounded",
+                "fixed inset-y-0 left-0 z-50 flex flex-col border-r transition-all duration-300 ease-in-out",
+                "bg-slate-50 dark:bg-[#0B0E14] overflow-hidden",
                 isCollapsed ? "w-20" : "w-64",
                 isMobile && isCollapsed && "-translate-x-full"
             )}
         >
-            {/* Persona Accent Glow */}
-            <div className={cn("absolute top-0 left-0 right-0 h-[3px] opacity-60 z-50 transition-all duration-700", personaAccent)} />
-            {/* 0. Brand Logo Header */}
+            {/* Minimal Brand Header */}
             <div className={cn(
-                "pt-10 pb-6 px-6 flex items-center gap-3 transition-all duration-300 border-b border-black/10 dark:border-white/5",
-                isCollapsed && "px-0 justify-center pb-8 pt-10"
+                "h-16 flex items-center px-6 transition-all duration-300 border-b",
+                isCollapsed && "px-0 justify-center"
             )}>
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/60 dark:bg-white/5 backdrop-blur-md shadow-sm border border-black/10 dark:border-white/10 p-1 overflow-hidden transition-all duration-500 hover:scale-110">
-                    <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary p-2 overflow-hidden transition-all duration-500 hover:scale-105">
+                    <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain brightness-0 invert" />
                 </div>
                 {!isCollapsed && (
                     <motion.div
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        className="flex flex-col"
+                        className="ml-3 flex flex-col"
                     >
-                        <span className="font-heading font-black tracking-tighter text-xl leading-none text-foreground">HELIX OS</span>
-                        <span className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground mt-1.5 whitespace-nowrap">Agentic Dataverse</span>
+                        <span className="font-heading font-bold tracking-tight text-lg leading-none text-slate-900 dark:text-white">HELIX OS</span>
                     </motion.div>
                 )}
             </div>
@@ -148,16 +145,10 @@ export function Sidebar() {
                     return (
                         <div key={sectionName} className="space-y-2">
                             {!isCollapsed && (
-                                <div className="flex items-center justify-between px-3 mb-3">
-                                    <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">
+                                <div className="flex items-center justify-between px-3 mb-2">
+                                    <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                                         {sectionName}
                                     </h3>
-                                    {sectionName === "Admin" && (
-                                        <span className="text-[9px] text-muted-foreground/60 font-bold flex items-center gap-1 uppercase tracking-widest">
-                                            <Lock className="w-2.5 h-2.5" />
-                                            Restricted
-                                        </span>
-                                    )}
                                 </div>
                             )}
 
@@ -209,32 +200,28 @@ export function Sidebar() {
                                                 <Link
                                                     href={item.href}
                                                     className={cn(
-                                                        "group relative flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-300 outline-none",
+                                                        "group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 outline-none",
                                                         isActive
-                                                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-[1.01] ring-1 ring-primary/30"
-                                                            : "text-muted-foreground hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10",
-                                                        isCollapsed && "justify-center px-2"
+                                                            ? "bg-blue-600/10 text-blue-700 dark:text-blue-400"
+                                                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50",
+                                                        isCollapsed && "flex-col justify-center gap-1 px-1 py-3 h-auto"
                                                     )}
                                                 >
                                                     {/* Active Indicator Bar */}
                                                     {isActive && (
                                                         <motion.div
                                                             layoutId="active-nav-bar"
-                                                            className="absolute left-0 w-1 h-5 bg-primary rounded-r-full"
-                                                            style={{ 
-                                                                backgroundColor: "currentColor",
-                                                                opacity: 0.8
-                                                            }}
+                                                            className="absolute left-0 w-1 h-6 bg-blue-600 rounded-r-full"
                                                         />
                                                     )}
                                                     
-                                                    <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-transform duration-500", !isActive && "group-hover:scale-110 group-hover:rotate-3")} />
-                                                    {!isCollapsed && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
-                                                    {isActive && !isCollapsed && (
-                                                        <motion.div
-                                                            layoutId="active-pill"
-                                                            className="absolute right-3 h-1.5 w-1.5 rounded-full bg-primary-foreground/80 shadow-sm"
-                                                        />
+                                                    <Icon aria-hidden="true" className={cn("h-5 w-5 shrink-0 transition-all duration-300", isActive ? "text-blue-600" : "opacity-70 group-hover:opacity-100")} />
+                                                    {!isCollapsed ? (
+                                                        <span className="text-sm font-medium tracking-tight">{item.name}</span>
+                                                    ) : (
+                                                        <span className="text-[10px] font-medium opacity-70 group-hover:opacity-100 transition-opacity text-center leading-tight">
+                                                            {item.name}
+                                                        </span>
                                                     )}
                                                 </Link>
                                             )}
@@ -336,22 +323,22 @@ export function Sidebar() {
                         <Link
                             href="/settings"
                             className={cn(
-                                "flex items-center gap-3 px-6 py-3 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 rounded-xl mx-2",
+                                "flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 transition-all duration-200 rounded-lg mx-2",
                                 isCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
                             )}
                         >
-                            <Settings className="w-5 h-5 shrink-0" />
-                            {!isCollapsed && <span className="font-bold text-sm">Settings</span>}
+                            <Settings className="w-5 h-5 shrink-0 opacity-70" />
+                            {!isCollapsed && <span className="font-medium text-sm">Settings</span>}
                         </Link>
                         <button 
                             onClick={logout}
                             className={cn(
-                                "flex items-center gap-3 px-6 py-4 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/5 transition-all duration-300 rounded-xl mx-2 w-[calc(100%-1rem)]",
+                                "flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-all duration-200 rounded-lg mx-2 w-[calc(100%-1rem)]",
                                 isCollapsed && "justify-center px-0 mx-0 rounded-none bg-transparent"
                             )}
                         >
-                            <LogOut className="w-5 h-5 shrink-0" />
-                            {!isCollapsed && <span className="font-bold text-sm">Log Out</span>}
+                            <LogOut className="w-5 h-5 shrink-0 opacity-70" />
+                            {!isCollapsed && <span className="font-medium text-sm">Log Out</span>}
                         </button>
                     </div>
                 {!isCollapsed && (

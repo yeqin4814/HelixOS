@@ -30,7 +30,7 @@ interface SourceTrayProps {
   onToggleSourceVisibility: (id: string, visible: boolean) => void
 }
 
-export function SourceTray({ 
+export function TheShelf({ 
   activeNotebook, 
   onRemoveSource,
   onToggleSourceVisibility 
@@ -47,7 +47,7 @@ export function SourceTray({
 
   return (
     <div className={cn(
-      "h-full border-r border-border bg-card/30 backdrop-blur-3xl transition-all duration-700 ease-in-out relative flex flex-col",
+      "h-full border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0E14] transition-all duration-300 ease-in-out relative flex flex-col",
       isExpanded ? "w-80" : "w-16"
     )}>
       {/* Toggle Handle */}
@@ -55,36 +55,36 @@ export function SourceTray({
         variant="ghost"
         size="icon"
         onClick={() => setIsExpanded(!isExpanded)}
-        className="absolute -right-4 top-1/2 -translate-y-1/2 z-50 w-8 h-8 rounded-full border border-border bg-background shadow-xl hover:bg-muted"
+        className="absolute -right-3 top-24 z-50 w-6 h-6 rounded-full border border-slate-200 bg-white shadow-sm hover:bg-slate-50"
       >
-        <ChevronRight className={cn("w-4 h-4 transition-transform duration-500", isExpanded && "rotate-180")} />
+        <ChevronRight className={cn("w-3 h-3 transition-transform duration-300", isExpanded && "rotate-180")} />
       </Button>
 
       {/* Header */}
       <div className={cn(
-        "p-6 border-b border-border flex items-center justify-between shrink-0",
+        "h-16 px-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0",
         !isExpanded && "px-0 justify-center"
       )}>
         {isExpanded ? (
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
-              <FileStack className="w-4 h-4 text-primary" />
+            <div className="w-8 h-8 rounded-lg bg-blue-600/10 flex items-center justify-center border border-blue-600/20">
+              <FileStack className="w-4 h-4 text-blue-600" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-foreground font-fira">Source Tray</h3>
-              <p className="text-[9px] font-black uppercase tracking-[0.1em] text-muted-foreground/50 font-fira">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">The Shelf</h3>
+              <p className="text-[10px] font-medium text-slate-500">
                 {findingsCount + notesCount} Active Inputs
               </p>
             </div>
           </div>
         ) : (
-          <FileStack className="w-5 h-5 text-muted-foreground/40" />
+          <FileStack className="w-5 h-5 text-slate-400" />
         )}
       </div>
 
       {/* Source List */}
       <ScrollArea className="flex-1">
-        <div className={cn("p-4 space-y-3", !isExpanded && "p-2 items-center")}>
+        <div className={cn("p-4 space-y-2", !isExpanded && "p-2 items-center")}>
           <AnimatePresence mode="popLayout">
             {sources.map((source) => {
               const isFinding = source.internal_type === 'finding'
@@ -96,20 +96,20 @@ export function SourceTray({
                 <motion.div
                   key={id}
                   layout
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
                   className={cn(
-                    "group relative rounded-2xl border border-border/40 transition-all duration-500",
-                    isExpanded ? "p-4 hover:border-primary/30 hover:bg-primary/5" : "w-12 h-12 p-0 flex items-center justify-center border-none"
+                    "group relative rounded-lg border border-slate-200 dark:border-slate-800 transition-all duration-200",
+                    isExpanded ? "p-3 hover:border-blue-500/50 hover:shadow-sm" : "w-12 h-12 p-0 flex items-center justify-center border-none"
                   )}
                 >
                   {isExpanded ? (
                     <>
                       <div className="flex items-start gap-3">
                         <div className={cn(
-                          "w-8 h-8 rounded-lg flex items-center justify-center border shrink-0 transition-transform duration-500 group-hover:scale-110",
-                          isFinding ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-500" : "bg-success/10 border-success/20 text-success"
+                          "w-8 h-8 rounded-lg flex items-center justify-center border shrink-0 transition-all duration-200",
+                          isFinding ? "bg-slate-100 border-slate-200 text-slate-600" : "bg-emerald-50 border-emerald-100 text-emerald-600"
                         )}>
                           {isFinding ? (
                             (source as FindingCard).type === 'clinical_trial' ? <FlaskConical className="w-4 h-4" /> : <Globe className="w-4 h-4" />
@@ -118,16 +118,16 @@ export function SourceTray({
                           )}
                         </div>
                         <div className="flex-1 min-w-0 pr-6">
-                          <h4 className="text-[11px] font-black tracking-tight leading-snug line-clamp-2 transition-colors group-hover:text-primary font-fira">
+                          <h4 className="text-xs font-medium tracking-tight leading-snug line-clamp-2 text-slate-900 dark:text-slate-100 group-hover:text-blue-600 transition-colors">
                             {title}
                           </h4>
                           <div className="flex items-center gap-2 mt-1.5">
-                             <Badge variant="outline" className="text-[8px] font-black px-1.5 py-0 rounded-md uppercase tracking-[0.15em] border-muted-foreground/20 text-muted-foreground/50 font-fira">
-                                {typeLabel}
-                             </Badge>
+                             <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                                {typeLabel.replace('_', ' ')}
+                             </span>
                              {isFinding && (source as FindingCard).year && (
-                               <span className="text-[9px] font-bold text-muted-foreground/30 font-fira">
-                                 {(source as FindingCard).year}
+                               <span className="text-[10px] font-medium text-slate-400">
+                                 • {(source as FindingCard).year}
                                </span>
                              )}
                           </div>
@@ -136,15 +136,15 @@ export function SourceTray({
                       
                       <button 
                         onClick={() => onRemoveSource(id, source.internal_type)}
-                        className="absolute top-2 right-2 p-1.5 rounded-lg text-muted-foreground/20 hover:text-destructive hover:bg-destructive/10 transition-all opacity-0 group-hover:opacity-100"
+                        className="absolute top-2 right-2 p-1 rounded-md text-slate-300 hover:text-rose-500 hover:bg-rose-50 transition-all opacity-0 group-hover:opacity-100"
                       >
-                         <X className="w-3.5 h-3.5" />
+                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </>
                   ) : (
                     <div className={cn(
-                      "w-10 h-10 rounded-xl flex items-center justify-center border shadow-sm",
-                      isFinding ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-500" : "bg-success/10 border-success/20 text-success"
+                      "w-10 h-10 rounded-lg flex items-center justify-center border",
+                      isFinding ? "bg-slate-100 border-slate-200 text-slate-500" : "bg-emerald-50 border-emerald-100 text-emerald-500"
                     )}>
                       {isFinding ? <Globe className="w-4 h-4" /> : <FileText className="w-4 h-4" />}
                     </div>
@@ -156,12 +156,12 @@ export function SourceTray({
 
           {sources.length === 0 && isExpanded && (
              <div className="py-12 px-6 text-center space-y-4">
-                <div className="w-16 h-16 rounded-3xl bg-muted/30 border border-dashed border-border mx-auto flex items-center justify-center">
-                   <Target className="w-6 h-6 text-muted-foreground/20" />
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-dashed border-slate-200 mx-auto flex items-center justify-center">
+                   <Target className="w-5 h-5 text-slate-300" />
                 </div>
                 <div className="space-y-1">
-                   <p className="text-[11px] font-black uppercase tracking-widest text-muted-foreground/40 font-fira">Empty Tray</p>
-                   <p className="text-[9px] font-bold uppercase tracking-tight text-muted-foreground/30">Select sources from discovery</p>
+                   <p className="text-xs font-bold text-slate-900">Empty Shelf</p>
+                   <p className="text-[11px] text-slate-500 leading-relaxed">Stage sources here to use them in synthesis and reasoning.</p>
                 </div>
              </div>
           )}
@@ -170,22 +170,22 @@ export function SourceTray({
 
       {/* Synthesis Metadata (Active if expanded) */}
       {isExpanded && (
-        <div className="p-6 border-t border-border bg-background/40 backdrop-blur-3xl shrink-0">
-           <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 font-fira">Ingestion Fidelity</span>
-              <span className="text-[10px] font-black text-primary font-fira">98%</span>
+        <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+           <div className="flex items-center justify-between mb-3">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Ingestion Fidelity</span>
+              <span className="text-[10px] font-bold text-blue-600">98%</span>
            </div>
-           <div className="w-full bg-muted/40 rounded-full h-1 relative overflow-hidden">
+           <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1 relative overflow-hidden">
               <motion.div 
                 initial={{ width: 0 }}
                 animate={{ width: "98%" }}
-                className="absolute top-0 left-0 bottom-0 bg-primary shadow-[0_0_8px_rgba(59,130,246,0.5)]"
+                className="absolute top-0 left-0 bottom-0 bg-blue-600"
                 transition={{ duration: 1.5, ease: "circOut" }}
               />
            </div>
            
-           <p className="mt-4 text-[9px] font-bold uppercase tracking-tight text-muted-foreground/30 flex items-center gap-1.5 font-fira">
-             <BrainCircuit className="w-3 h-3" /> All sources are grounded in EASL.
+           <p className="mt-4 text-[10px] font-medium text-slate-500 flex items-center gap-2">
+             <BrainCircuit className="w-3.5 h-3.5 text-blue-500" /> All sources are grounded in EASL.
            </p>
         </div>
       )}
