@@ -13,6 +13,7 @@ pending_todos: 0
 history:
   - "2026-04-26: Phase 1 (Territory Hardening) Complete. 18 E2E tests passing."
   - "2026-04-26: Phase 2 (Ingestion Pipeline) Complete. PDF/Word extraction implemented."
+  - "2026-05-02: Phase 4 context gathered. Decisions captured in 04-CONTEXT.md."
 ---
 
 # Current Context
