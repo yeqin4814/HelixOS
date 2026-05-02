@@ -6,6 +6,49 @@ import { FOUNDATIONAL_CONTEXT_NODES, FOUNDATIONAL_GLOSSARY } from "./seed-data";
 let isInitialized = false;
 const tableCache = new Set<string>();
 
+async function ensureWikiSectionV2Schema(db: IDatabase) {
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS schema_version (
+            id INTEGER PRIMARY KEY DEFAULT 1,
+            version INTEGER NOT NULL DEFAULT 1,
+            updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+        )
+    `);
+    await db.execute("INSERT OR IGNORE INTO schema_version (id, version) VALUES (1, 1)");
+
+    const addColumns = [
+        "ALTER TABLE research_wiki_sections ADD COLUMN verification_status TEXT DEFAULT 'PENDING'",
+        "ALTER TABLE research_wiki_sections ADD COLUMN verification_history TEXT DEFAULT '[]'",
+        "ALTER TABLE research_wiki_sections ADD COLUMN created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+    ];
+
+    for (const sql of addColumns) {
+        try {
+            await db.execute(sql);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            if (!message.includes('duplicate column name')) {
+                throw error;
+            }
+        }
+    }
+
+    await db.execute("UPDATE research_wiki_sections SET created_at = updated_at WHERE created_at IS NULL");
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS wiki_embeddings (
+            id TEXT PRIMARY KEY,
+            notebook_id TEXT NOT NULL,
+            section_id TEXT NOT NULL,
+            embedding TEXT NOT NULL,
+            model TEXT NOT NULL DEFAULT 'text-embedding-3-small',
+            created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE,
+            FOREIGN KEY (section_id) REFERENCES research_wiki_sections(id) ON DELETE CASCADE
+        )
+    `);
+    await db.execute("UPDATE schema_version SET version = 2, updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = 1");
+}
+
 /**
  * Ensures all HelixOS tables exist and are up to date.
  * Optimized for production: 
@@ -18,6 +61,7 @@ export async function ensureFullSchema(db: IDatabase) {
     try {
         // Quick check for the main table to avoid heavy bootstrap
         if (tableCache.has('research_notebooks')) {
+            await ensureWikiSectionV2Schema(db);
             isInitialized = true;
             return;
         }
@@ -37,6 +81,7 @@ export async function ensureFullSchema(db: IDatabase) {
         const check = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='research_notebooks'");
         if (check.length > 0) {
             console.log(`[DB] Schema already present (verified in ${Date.now() - start}ms)`);
+            await ensureWikiSectionV2Schema(db);
             isInitialized = true;
             return;
         }
@@ -93,8 +138,26 @@ export async function ensureFullSchema(db: IDatabase) {
                 confidence_score REAL DEFAULT 1.0,
                 uncertainty_notes TEXT,
                 reasoning TEXT,
+                verification_status TEXT DEFAULT 'PENDING',
+                verification_history TEXT DEFAULT '[]',
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE
+            )`,
+            `CREATE TABLE IF NOT EXISTS wiki_embeddings (
+                id TEXT PRIMARY KEY,
+                notebook_id TEXT NOT NULL,
+                section_id TEXT NOT NULL,
+                embedding TEXT NOT NULL,
+                model TEXT NOT NULL DEFAULT 'text-embedding-3-small',
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (notebook_id) REFERENCES research_notebooks(id) ON DELETE CASCADE,
+                FOREIGN KEY (section_id) REFERENCES research_wiki_sections(id) ON DELETE CASCADE
+            )`,
+            `CREATE TABLE IF NOT EXISTS schema_version (
+                id INTEGER PRIMARY KEY DEFAULT 1,
+                version INTEGER NOT NULL DEFAULT 1,
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
             )`,
             `CREATE TABLE IF NOT EXISTS research_kg_edges (
                 id TEXT PRIMARY KEY,
@@ -503,6 +566,9 @@ export async function ensureFullSchema(db: IDatabase) {
         } catch (seedError) {
             console.warn("[DB] Foundational seeding failed (continuing anyway):", seedError);
         }
+
+        await db.execute("INSERT OR IGNORE INTO schema_version (id, version) VALUES (1, 1)");
+        await ensureWikiSectionV2Schema(db);
 
     } catch (e) {
         console.error("[DB] Critical failure in schema initialization:", e);

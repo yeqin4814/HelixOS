@@ -30,6 +30,16 @@ export interface ResearchAnalytics {
     }
 }
 
+export type VerificationStatus = 'PENDING' | 'VERIFIED' | 'DISPUTED' | 'OVERRIDE'
+
+export interface VerificationHistoryEntry {
+    timestamp: string
+    decision: string
+    reasoning: string
+}
+
+export type NonEmptyArray<T> = [T, ...T[]]
+
 export interface FindingCard {
     id: string
     type: 'publication' | 'clinical_trial' | 'patent' | 'grant' | 'dataset'
@@ -52,13 +62,16 @@ export interface WikiSection {
     id: string
     title: string
     content: string
-    sourceIds: string[]
+    sourceIds: NonEmptyArray<string>
     agentId?: string
     updatedAt: Date
     sectionType?: 'SUMMARY' | 'PROFILE' | 'SOP' | 'INSIGHT'
     confidenceScore?: number
     uncertaintyNotes?: string
     reasoning?: string
+    verificationStatus?: VerificationStatus
+    verificationHistory?: VerificationHistoryEntry[]
+    createdAt?: Date
     notebookId?: string
     metadata?: {
         confidence: number
@@ -66,6 +79,17 @@ export interface WikiSection {
         sourcesCount: number
     }
     linkedSectionIds?: string[]
+}
+
+export function isValidWikiSection(section: Partial<WikiSection>): section is WikiSection {
+    return !!(
+        section.id &&
+        section.title &&
+        section.content &&
+        Array.isArray(section.sourceIds) &&
+        section.sourceIds.length > 0 &&
+        section.updatedAt
+    )
 }
 
 export interface GraphNode {

@@ -6,7 +6,8 @@ import {
     NativeResearchNote, 
     WikiSection,
     GraphEdge,
-    NativeNoteSourceType
+    NativeNoteSourceType,
+    VerificationStatus
 } from "@helix/core-domain";
 import { ensureResearchSchema } from "../bootstrap";
 import { v4 as uuidv4 } from "uuid";
@@ -60,6 +61,9 @@ type WikiSectionRow = {
     confidence_score: number | null;
     uncertainty_notes: string | null;
     reasoning: string | null;
+    verification_status: string | null;
+    verification_history: string | null;
+    created_at: string | null;
     updated_at: string;
 };
 
@@ -284,12 +288,15 @@ export class SqlNotebookRepository implements INotebookRepository {
     async updateWikiSection(notebookId: string, section: Partial<WikiSection> & { id?: string }): Promise<WikiSection> {
         await this.ensureSchema();
         const id = section.id || `wiki_${uuidv4().substring(0, 8)}`;
+        const sourceIds = Array.isArray(section.sourceIds) ? section.sourceIds : [];
+        const verificationHistory = Array.isArray(section.verificationHistory) ? section.verificationHistory : [];
         await this.db.execute(
             `INSERT INTO research_wiki_sections (
                 id, notebook_id, title, content, source_ids, agent_id,
-                synthesis_type, confidence_score, uncertainty_notes, reasoning
+                synthesis_type, confidence_score, uncertainty_notes, reasoning,
+                verification_status, verification_history, created_at
             )
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT(id) DO UPDATE SET
              title = excluded.title,
              content = excluded.content,
@@ -299,22 +306,38 @@ export class SqlNotebookRepository implements INotebookRepository {
              confidence_score = excluded.confidence_score,
              uncertainty_notes = excluded.uncertainty_notes,
              reasoning = excluded.reasoning,
+             verification_status = excluded.verification_status,
+             verification_history = excluded.verification_history,
+             created_at = excluded.created_at,
              updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
             [
                 id,
                 notebookId,
                 section.title || "Untitled Section",
                 section.content || "",
-                JSON.stringify(section.sourceIds || []),
+                JSON.stringify(sourceIds),
                 section.agentId || null,
                 section.sectionType || 'SUMMARY',
                 section.confidenceScore || 1.0,
                 section.uncertaintyNotes || null,
-                section.reasoning || null
+                section.reasoning || null,
+                section.verificationStatus || 'PENDING',
+                JSON.stringify(verificationHistory),
+                section.createdAt?.toISOString() || new Date().toISOString()
             ]
         );
         await this.touchNotebook(notebookId);
-        return { ...section, id, title: section.title || "Untitled Section", content: section.content || "", sourceIds: section.sourceIds || [], updatedAt: new Date() };
+        return {
+            ...section,
+            id,
+            title: section.title || "Untitled Section",
+            content: section.content || "",
+            sourceIds: sourceIds as WikiSection["sourceIds"],
+            verificationStatus: section.verificationStatus || 'PENDING',
+            verificationHistory,
+            createdAt: section.createdAt || new Date(),
+            updatedAt: new Date()
+        };
     }
 
     async deleteWikiSection(notebookId: string, sectionId: string): Promise<void> {
@@ -382,12 +405,15 @@ export class SqlNotebookRepository implements INotebookRepository {
             id: row.id,
             title: row.title,
             content: row.content,
-            sourceIds: row.source_ids ? JSON.parse(row.source_ids) : [],
+            sourceIds: (row.source_ids ? JSON.parse(row.source_ids) : []) as WikiSection["sourceIds"],
             agentId: row.agent_id || undefined,
             sectionType: row.synthesis_type as any,
             confidenceScore: row.confidence_score || undefined,
             uncertaintyNotes: row.uncertainty_notes || undefined,
             reasoning: row.reasoning || undefined,
+            verificationStatus: row.verification_status as VerificationStatus | undefined,
+            verificationHistory: row.verification_history ? JSON.parse(row.verification_history) : [],
+            createdAt: row.created_at ? new Date(row.created_at) : new Date(),
             updatedAt: new Date(row.updated_at)
         };
     }
