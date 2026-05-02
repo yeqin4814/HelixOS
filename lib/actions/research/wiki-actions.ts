@@ -176,7 +176,7 @@ export async function discoverLatentRelationships(notebookId: string) {
     return { success: true, connections: newConnections };
 }
 
-export async function evaluateLatentRelation(s1: WikiSection, s2: WikiSection): Promise<boolean> {
+export function evaluateLatentRelation(s1: WikiSection, s2: WikiSection): boolean {
     const entities1 = new Set(s1.content.match(/\*\*([^*]+)\*\*/g) || []);
     const entities2 = new Set(s2.content.match(/\*\*([^*]+)\*\*/g) || []);
     
