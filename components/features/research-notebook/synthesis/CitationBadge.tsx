@@ -20,6 +20,7 @@ export function CitationBadge({ id, onOpen, className }: CitationBadgeProps) {
       )}
     >
       <button
+        data-testid="citation-badge"
         type="button"
         onClick={() => onOpen?.(id)}
         aria-label={`Open citation ${id}`}

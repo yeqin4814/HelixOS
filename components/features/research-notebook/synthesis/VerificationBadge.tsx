@@ -36,6 +36,7 @@ const labels: Record<VerificationBadgeProps["status"], string> = {
 export function VerificationBadge({ status, reasoning, className }: VerificationBadgeProps) {
   return (
     <div
+      data-testid="verification-badge"
       className={cn("group relative inline-flex", className)}
       title={reasoning || labels[status]}
     >

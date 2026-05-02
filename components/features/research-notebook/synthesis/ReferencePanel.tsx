@@ -13,6 +13,7 @@ export function ReferencePanel() {
     <AnimatePresence>
       {isOpen ? (
         <motion.div
+          data-testid="reference-panel"
           initial={{ x: "100%", opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: "100%", opacity: 0 }}
@@ -57,6 +58,7 @@ export function ReferencePanel() {
             <div className="divide-y divide-border/20">
               {findings.map((finding) => (
                 <motion.div
+                  data-testid="reference-panel-finding"
                   key={finding.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}

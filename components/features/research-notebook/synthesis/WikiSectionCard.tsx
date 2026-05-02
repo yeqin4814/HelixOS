@@ -171,6 +171,7 @@ export function WikiSectionCard({ section, findings = [], onEdit, onDelete }: Wi
 
   return (
     <motion.div
+      data-testid="wiki-section-card"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -183,7 +184,7 @@ export function WikiSectionCard({ section, findings = [], onEdit, onDelete }: Wi
           </div>
           <div>
             <div className="flex items-center gap-3">
-              <h3 className="font-fira text-2xl font-black tracking-tighter text-foreground">
+              <h3 data-testid="wiki-section-title" className="font-fira text-2xl font-black tracking-tighter text-foreground">
                 {section.title}
               </h3>
               {section.agentId ? (
