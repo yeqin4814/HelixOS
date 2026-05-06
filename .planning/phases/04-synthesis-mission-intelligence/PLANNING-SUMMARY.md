@@ -2,7 +2,7 @@
 
 ## Summary
 
-**13 PLAN.md files created** | **TDD Mode Enabled** | **5-Wave Execution**
+**17 PLAN.md files created** | **TDD Mode Enabled** | **5-Wave Execution + Elicit Delta Addendum**
 
 All plans are ready for execution in `/Users/qin.ye/Documents/Projects/Helix/HelixOS/.planning/phases/04-synthesis-mission-intelligence/`
 
@@ -55,6 +55,15 @@ React components and user interactions.
 | **04-12** | execute | WikiSurface layout integration | Plans 04-10, 04-11 |
 
 ---
+
+### 🟣 Elicit Delta Addendum
+
+| Plan | Type | Objective | Dependency |
+|------|------|-----------|-----------|
+| **04-14** | tdd | Screening decision engine + methods snapshot + rerun detection | 04-01 |
+| **04-15** | tdd | Screening persistence + rerun server actions | 04-01, 04-14 |
+| **04-16** | execute | Screening tab + exact quote UI + methods/rerun controls | 04-10, 04-11, 04-12, 04-15 |
+| **04-17** | execute | Integration + E2E validation for the screening workflow | 04-14, 04-15, 04-16 |
 
 ### 🟠 Wave 5: Integration & E2E Testing
 Full system verification.

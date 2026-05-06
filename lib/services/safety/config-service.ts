@@ -23,6 +23,11 @@ export interface SafetyConfigOverview {
 }
 
 export class SafetyConfigService {
+  /**
+   * LIMITATION: cadence is stored in-memory only — not persisted to DB.
+   * Server restart or multi-instance deployment will reset all cadences to "manual".
+   * Track in: TODO.md — "Persist detection rule cadence to safety_detection_rules table"
+   */
   private readonly cadenceByRuleId = new Map<string, string>();
 
   constructor(private readonly repo: SafetyRepository = createSafetyRepository(db)) {}

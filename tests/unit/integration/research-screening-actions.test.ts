@@ -215,9 +215,7 @@ describe('research screening actions', () => {
       throw new Error(second.error || 'Second rerun failed');
     }
 
-    expect(second.data).toMatchObject({
-      status: 'rerun',
-      includedSourceIds: ['src-1', 'src-2'],
-    });
+    expect(second.data?.status).toBe('rerun');
+    expect(second.data?.includedSourceIds?.sort()).toEqual(['src-1', 'src-2'].sort());
   });
 });

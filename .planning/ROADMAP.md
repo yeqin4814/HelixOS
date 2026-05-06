@@ -8,7 +8,7 @@ Goal: Stabilize "Territories" and implement PDF/Word ingestion.
 | **1** | [Territory Hardening (SOLID Refactor)](./milestones/v1.1-phases/1-territory-hardening-solid-refactor) | ✅ Complete |
 | **2** | [Ingestion Pipeline (Phase I: PDF/Word Extraction)](./phases/2-ingestion-pipeline-extraction) | ✅ Complete |
 | **3** | [Native Persistence Upgrade (Territory Mobility)](./phases/3-native-persistence-upgrade) | 🔵 In Progress |
-| **4** | [Synthesis Mission Intelligence (Validation)](./phases/4-synthesis-mission-intelligence) | ⚪️ Pending |
+| **4** | [Synthesis Mission Intelligence (Validation)](./phases/4-synthesis-mission-intelligence) | 🔵 In Progress |
 
 ## Milestone 2: Enterprise Discovery & Scalable Scouts
 Goal: Parallel scouting and data governance.
