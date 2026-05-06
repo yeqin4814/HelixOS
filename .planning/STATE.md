@@ -4,9 +4,9 @@ project_name: "Research Notebook Expansion & Hardening"
 status: "Active"
 current_milestone: "Milestone 1: Evidence Synthesis Hub"
 current_phase: 4
-current_plan: 1
-total_plans: 1
-completed_plans: 1
+current_plan: 16
+total_plans: 17
+completed_plans: 15
 completion_percentage: 75
 active_blockers: 0
 pending_todos: 0
@@ -14,6 +14,8 @@ history:
   - "2026-04-26: Phase 1 (Territory Hardening) Complete. 18 E2E tests passing."
   - "2026-04-26: Phase 2 (Ingestion Pipeline) Complete. PDF/Word extraction implemented."
   - "2026-05-02: Phase 4 context gathered. Decisions captured in 04-CONTEXT.md."
+  - "2026-05-06: Added Elicit-inspired Phase 4 delta plans 04-14 through 04-17 for screening, methods metadata, and rerun workflow."
+  - "2026-05-06: Completed 04-14 TDD slice for screening decisions, methods snapshots, and rerun detection."
 ---
 
 # Current Context
@@ -45,7 +47,7 @@ Executing **Phase 4: Synthesis Mission Intelligence (Validation)**.
 - None
 
 ## Next Step
-Implement Phase 4: Synthesis Mission Intelligence (Validation).
-1. Enhance `synthesis-agent-actions` with confidence scoring.
-2. Implement semantic overlap detection to prevent redundant sections.
-3. Final UAT across all tabs (Scout, Upload, Wiki, Network).
+Execute Phase 4 including the Elicit-inspired delta plans.
+1. Finish the original validation stack (04-01 through 04-13).
+2. Execute 04-14 and 04-15 in TDD mode for screening logic and persistence.
+3. Execute 04-16 and 04-17 for UI integration and end-to-end verification.

@@ -10,6 +10,7 @@ import {
     VerificationStatus
 } from "@helix/core-domain";
 import { ensureResearchSchema } from "../bootstrap";
+import { buildMethodsSnapshot, MethodsSnapshot, ScreeningDecisionValue } from "@/lib/actions/research/screening-decision";
 import { v4 as uuidv4 } from "uuid";
 
 // --- Database Row Types ---
@@ -74,6 +75,32 @@ type EdgeRow = {
     to_id: string;
     role: string;
     confidence: number;
+};
+
+type ScreeningDecisionRow = {
+    id: string;
+    notebook_id: string;
+    source_id: string;
+    source_type: string;
+    decision: string;
+    relevance_score: number;
+    supporting_quote: string | null;
+    explanation: string;
+    created_at: string;
+    updated_at: string;
+};
+
+type ScreeningMethodsRow = {
+    notebook_id: string;
+    query: string;
+    generated_at: string;
+    included_count: number;
+    excluded_count: number;
+    needs_review_count: number;
+    included_source_ids: string;
+    narrative_summary: string;
+    last_rerun_at: string | null;
+    last_rerun_source_ids: string;
 };
 
 export class SqlNotebookRepository implements INotebookRepository {
@@ -346,6 +373,94 @@ export class SqlNotebookRepository implements INotebookRepository {
         await this.touchNotebook(notebookId);
     }
 
+    // --- Screening Management ---
+
+    async saveScreeningDecision(input: {
+        notebookId: string;
+        sourceId: string;
+        sourceType: string;
+        decision: ScreeningDecisionValue;
+        relevanceScore: number;
+        supportingQuote?: string;
+        explanation: string;
+        query?: string;
+    }) {
+        await this.ensureSchema();
+        const id = `scr_${uuidv4().substring(0, 8)}`;
+        await this.db.execute(
+            `INSERT INTO research_screening_decisions (
+                id, notebook_id, source_id, source_type, decision, relevance_score, supporting_quote, explanation
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(notebook_id, source_id) DO UPDATE SET
+                source_type = excluded.source_type,
+                decision = excluded.decision,
+                relevance_score = excluded.relevance_score,
+                supporting_quote = excluded.supporting_quote,
+                explanation = excluded.explanation,
+                updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
+            [
+                id,
+                input.notebookId,
+                input.sourceId,
+                input.sourceType,
+                input.decision,
+                input.relevanceScore,
+                input.supportingQuote || null,
+                input.explanation,
+            ]
+        );
+
+        const methods = await this.rebuildScreeningMethods(input.notebookId, input.query);
+        await this.touchNotebook(input.notebookId);
+
+        const rows = await this.db.query(
+            "SELECT * FROM research_screening_decisions WHERE notebook_id = ? AND source_id = ? LIMIT 1",
+            [input.notebookId, input.sourceId]
+        ) as ScreeningDecisionRow[];
+
+        return {
+            decision: this.mapScreeningDecision(rows[0]),
+            methodsSnapshot: methods,
+        };
+    }
+
+    async listScreeningState(notebookId: string) {
+        await this.ensureSchema();
+        const decisions = await this.db.query(
+            "SELECT * FROM research_screening_decisions WHERE notebook_id = ? ORDER BY updated_at DESC, created_at DESC",
+            [notebookId]
+        ) as ScreeningDecisionRow[];
+
+        let methods = await this.fetchMethodsSnapshot(notebookId);
+        if (!methods) {
+            methods = await this.rebuildScreeningMethods(notebookId);
+        }
+
+        return {
+            decisions: decisions.map((row) => this.mapScreeningDecision(row)),
+            methodsSnapshot: methods,
+        };
+    }
+
+    async markScreeningRerun(notebookId: string, includedSourceIds: string[], query = 'Research notebook screening'): Promise<MethodsSnapshot & { lastRerunAt?: string; lastRerunSourceIds?: string[] }> {
+        await this.ensureSchema();
+        const methods = await this.rebuildScreeningMethods(notebookId, query);
+        const rerunAt = new Date().toISOString();
+        await this.db.execute(
+            `UPDATE research_screening_methods
+             SET last_rerun_at = ?,
+                 last_rerun_source_ids = ?
+             WHERE notebook_id = ?`,
+            [rerunAt, JSON.stringify(includedSourceIds), notebookId]
+        );
+
+        return {
+            ...methods,
+            lastRerunAt: rerunAt,
+            lastRerunSourceIds: includedSourceIds,
+        };
+    }
+
     // --- Graph Management ---
 
     async createKnowledgeEdge(notebookId: string, edge: Partial<GraphEdge>): Promise<void> {
@@ -365,6 +480,97 @@ export class SqlNotebookRepository implements INotebookRepository {
             "UPDATE research_notebooks SET updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?", 
             [notebookId]
         );
+    }
+
+    private async rebuildScreeningMethods(notebookId: string, query = 'Research notebook screening'): Promise<MethodsSnapshot & { lastRerunAt?: string; lastRerunSourceIds?: string[] }> {
+        const decisionRows = await this.db.query(
+            "SELECT * FROM research_screening_decisions WHERE notebook_id = ? ORDER BY updated_at DESC, created_at DESC",
+            [notebookId]
+        ) as ScreeningDecisionRow[];
+        const existingMethods = await this.fetchMethodsRow(notebookId);
+        const snapshot = buildMethodsSnapshot({
+            query: existingMethods?.query || query,
+            generatedAt: new Date().toISOString(),
+            sources: decisionRows.map((row) => ({
+                id: row.source_id,
+                sourceType: row.source_type,
+                decision: row.decision as ScreeningDecisionValue,
+            })),
+        });
+
+        await this.db.execute(
+            `INSERT INTO research_screening_methods (
+                notebook_id, query, generated_at, included_count, excluded_count, needs_review_count, included_source_ids, narrative_summary, last_rerun_at, last_rerun_source_ids
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(notebook_id) DO UPDATE SET
+                query = excluded.query,
+                generated_at = excluded.generated_at,
+                included_count = excluded.included_count,
+                excluded_count = excluded.excluded_count,
+                needs_review_count = excluded.needs_review_count,
+                included_source_ids = excluded.included_source_ids,
+                narrative_summary = excluded.narrative_summary`,
+            [
+                notebookId,
+                snapshot.query,
+                snapshot.generatedAt,
+                snapshot.includedCount,
+                snapshot.excludedCount,
+                snapshot.needsReviewCount,
+                JSON.stringify(snapshot.includedSourceIds),
+                snapshot.narrativeSummary,
+                existingMethods?.last_rerun_at || null,
+                existingMethods?.last_rerun_source_ids || '[]',
+            ]
+        );
+
+        return {
+            ...snapshot,
+            lastRerunAt: existingMethods?.last_rerun_at || undefined,
+            lastRerunSourceIds: existingMethods?.last_rerun_source_ids ? JSON.parse(existingMethods.last_rerun_source_ids) : [],
+        };
+    }
+
+    private async fetchMethodsRow(notebookId: string): Promise<ScreeningMethodsRow | null> {
+        const rows = await this.db.query(
+            "SELECT * FROM research_screening_methods WHERE notebook_id = ? LIMIT 1",
+            [notebookId]
+        ) as ScreeningMethodsRow[];
+        return rows[0] || null;
+    }
+
+    private async fetchMethodsSnapshot(notebookId: string): Promise<(MethodsSnapshot & { lastRerunAt?: string; lastRerunSourceIds?: string[] }) | null> {
+        const row = await this.fetchMethodsRow(notebookId);
+        return row ? this.mapMethodsSnapshot(row) : null;
+    }
+
+    private mapScreeningDecision(row: ScreeningDecisionRow) {
+        return {
+            id: row.id,
+            notebookId: row.notebook_id,
+            sourceId: row.source_id,
+            sourceType: row.source_type,
+            decision: row.decision as ScreeningDecisionValue,
+            relevanceScore: row.relevance_score,
+            supportingQuote: row.supporting_quote || undefined,
+            explanation: row.explanation,
+            createdAt: row.created_at,
+            updatedAt: row.updated_at,
+        };
+    }
+
+    private mapMethodsSnapshot(row: ScreeningMethodsRow): MethodsSnapshot & { lastRerunAt?: string; lastRerunSourceIds?: string[] } {
+        return {
+            query: row.query,
+            generatedAt: row.generated_at,
+            includedCount: row.included_count,
+            excludedCount: row.excluded_count,
+            needsReviewCount: row.needs_review_count,
+            includedSourceIds: row.included_source_ids ? JSON.parse(row.included_source_ids) : [],
+            narrativeSummary: row.narrative_summary,
+            lastRerunAt: row.last_rerun_at || undefined,
+            lastRerunSourceIds: row.last_rerun_source_ids ? JSON.parse(row.last_rerun_source_ids) : [],
+        };
     }
 
     private mapNote(row: NativeNoteRow): NativeResearchNote {

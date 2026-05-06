@@ -7,6 +7,7 @@ import {
     WikiSection,
     GraphEdge
 } from "@helix/core-domain";
+import { MethodsSnapshot, ScreeningDecisionValue } from "@/lib/actions/research/screening-decision";
 
 /**
  * Notebook Service
@@ -79,6 +80,29 @@ export class NotebookService {
 
     async deleteWikiSection(notebookId: string, sectionId: string): Promise<void> {
         return this.repo.deleteWikiSection(notebookId, sectionId);
+    }
+
+    // --- Screening Management ---
+
+    async saveScreeningDecision(input: {
+        notebookId: string;
+        sourceId: string;
+        sourceType: string;
+        decision: ScreeningDecisionValue;
+        relevanceScore: number;
+        supportingQuote?: string;
+        explanation: string;
+        query?: string;
+    }) {
+        return this.repo.saveScreeningDecision(input);
+    }
+
+    async listScreeningState(notebookId: string) {
+        return this.repo.listScreeningState(notebookId);
+    }
+
+    async markScreeningRerun(notebookId: string, includedSourceIds: string[], query = 'Research notebook screening'): Promise<MethodsSnapshot> {
+        return this.repo.markScreeningRerun(notebookId, includedSourceIds, query);
     }
 
     // --- Graph Management ---
