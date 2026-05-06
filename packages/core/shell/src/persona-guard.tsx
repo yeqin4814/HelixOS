@@ -73,6 +73,14 @@ const PERSONA_CONFIG: Record<UserRole, PersonaConfig> = {
         secondaryHref: "/home",
         secondaryLabel: "Go to My Home",
     },
+    pv_admin: {
+        label: "PV Scientist",
+        homeHref: "/safety",
+        homeLabel: "Return to Safety Workspace",
+        homeIcon: ShieldAlert,
+        secondaryHref: "/home",
+        secondaryLabel: "Go to My Home",
+    },
 }
 
 /**

@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react"
 import { authClient } from "@/lib/auth-client"
 
-export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user"
+export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | "pv_admin"
 
 interface AuthContextType {
     role: UserRole
@@ -13,6 +13,7 @@ interface AuthContextType {
     isCDO: boolean
     isScientist: boolean
     isMedTechUser: boolean
+    isPVScientist: boolean
     setRole: (role: UserRole) => Promise<void>
     isLoading: boolean
     user: typeof authClient.$Infer.Session.user | null
@@ -41,6 +42,7 @@ export function resolveUserRole(
     if (userRole === "cdo" || userRole === "chief_data_officer") return "cdo"
     if (userRole === "scientist" || userRole === "scientific") return "scientist"
     if (userRole === "medtech" || userRole === "medtech_user") return "medtech_user"
+    if (userRole === "pv_admin" || userRole === "pv_reviewer" || userRole === "pv_read_only") return "pv_admin"
 
     // Fallback logic for demo/errors
     // Default to 'admin' (Management) as requested.
@@ -62,6 +64,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
     const isBusinessUser = currentRole === "business_user"
     const isScientist = currentRole === "scientist"
     const isMedTechUser = currentRole === "medtech_user"
+    const isPVScientist = currentRole === "pv_admin"
 
     const setRole = async (targetRole: UserRole) => {
         updateDemoRole(targetRole)
@@ -72,6 +75,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             else if (targetRole === "cdo") email = "cdo@helix.os"
             else if (targetRole === "scientist") email = "scientist@helix.os"
             else if (targetRole === "medtech_user") email = "medtech@helix.os"
+            else if (targetRole === "pv_admin") email = "pvadmin@helix.os"
 
             await authClient.signIn.email({
                 email,
@@ -98,6 +102,7 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
             isCDO,
             isScientist,
             isMedTechUser,
+            isPVScientist,
             setRole,
             isLoading: (!isHydrated) || (isPending && !isError && !demoRole),
             user: effectiveUser as AuthContextType["user"],

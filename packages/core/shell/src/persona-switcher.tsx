@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils"
 import { useAuth } from "@helix/auth"
 
 export function PersonaSwitcher({ className }: { className?: string }) {
-    const { isAdmin, isOperationsLead, isCDO, isScientist, isMedTechUser, setRole, user, logout, isLoading } = useAuth()
+    const { isAdmin, isOperationsLead, isCDO, isScientist, isMedTechUser, isPVScientist, setRole, user, logout, isLoading } = useAuth()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    const executeRoleSwitch = useCallback(async (role: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user") => {
+    const executeRoleSwitch = useCallback(async (role: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | "pv_admin") => {
         await setRole(role)
         const pathMap = {
             admin: "/command-center",
@@ -17,18 +17,19 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             cdo: "/cdo",
             business_user: "/home",
             scientist: "/marketplace",
-            medtech_user: "/insights"
+            medtech_user: "/insights",
+            pv_admin: "/safety"
         }
         window.location.href = pathMap[role]
     }, [setRole])
 
-    const toggleRole = useCallback((newRole: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user") => {
+    const toggleRole = useCallback((newRole: "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | "pv_admin") => {
         setIsMenuOpen(false)
-        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : isCDO ? "cdo" : isScientist ? "scientist" : isMedTechUser ? "medtech_user" : "business_user"
+        const currentRole = isAdmin ? "admin" : isOperationsLead ? "operations_lead" : isCDO ? "cdo" : isScientist ? "scientist" : isMedTechUser ? "medtech_user" : isPVScientist ? "pv_admin" : "business_user"
         if (currentRole === newRole) return
 
         executeRoleSwitch(newRole)
-    }, [isAdmin, isOperationsLead, isCDO, isScientist, isMedTechUser, executeRoleSwitch])
+    }, [isAdmin, isOperationsLead, isCDO, isScientist, isMedTechUser, isPVScientist, executeRoleSwitch])
 
     return (
         <div className={cn("relative", className)}>
@@ -42,7 +43,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
             >
                 <div className="hidden sm:flex flex-col items-end leading-none">
                     <span className="text-xs font-bold text-slate-900 dark:text-foreground">
-                        {isLoading ? "…" : (isAdmin ? "Management" : isOperationsLead ? "Operations" : isCDO ? "CDO" : isScientist ? "Scientist" : isMedTechUser ? "MedTech" : "Business")}
+                        {isLoading ? "…" : (isAdmin ? "Management" : isOperationsLead ? "Operations" : isCDO ? "CDO" : isScientist ? "Scientist" : isMedTechUser ? "MedTech" : isPVScientist ? "PV Scientist" : "Business")}
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-muted-foreground opacity-70">
                         {user?.email?.split('@')[0] || "Guest"}
@@ -50,7 +51,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                 </div>
                 <div className={cn(
                     "flex h-8 w-8 items-center justify-center rounded-lg ring-2 ring-background transition-all shadow-sm",
-                    isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-warning text-white" : isCDO ? "bg-teal-500 text-white" : isScientist ? "bg-indigo-600 text-white" : isMedTechUser ? "bg-violet-600 text-white" : "bg-success text-white"
+                    isAdmin ? "bg-primary text-primary-foreground" : isOperationsLead ? "bg-warning text-white" : isCDO ? "bg-teal-500 text-white" : isScientist ? "bg-indigo-600 text-white" : isMedTechUser ? "bg-violet-600 text-white" : isPVScientist ? "bg-emerald-600 text-white" : "bg-success text-white"
                 )}>
                     {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <User className="h-4 w-4" />}
                 </div>
@@ -132,7 +133,19 @@ export function PersonaSwitcher({ className }: { className?: string }) {
                             {isMedTechUser && <Check className="h-4 w-4 text-violet-500" />}
                         </button>
 
-                        <div className="h-px bg-slate-200 dark:bg-white/10 my-1.5 mx-1" />
+
+                        <button
+                            role="menuitem"
+                            data-testid="role-option-pv-scientist"
+                            onClick={() => toggleRole("pv_admin")}
+                            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-foreground"
+                        >
+                            <FlaskConical className="h-4 w-4 text-emerald-500" />
+                            <span className="flex-1 text-left font-medium">PV Scientist</span>
+                            {isPVScientist && <Check className="h-4 w-4 text-emerald-500" />}
+                        </button>
+
+                                                <div className="h-px bg-slate-200 dark:bg-white/10 my-1.5 mx-1" />
                         <button
                             onClick={() => {
                                 logout()
