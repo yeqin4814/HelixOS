@@ -21,6 +21,9 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
 - **Scientist (Research Mode)**: 
   - Goal: Generate regulatory-grade evidence, optimize trial protocols, and conduct rapid exploratory research via agentic hypothesis labs.
   - UI: **Deep Purple / Indigo** palette with high-precision scientific visualizations and a bifurcated "Study Path" for speed vs. rigor.
+- **PV Scientist (Safety Mode)**:
+  - Goal: Detect, review, and triage post-market safety signals with evidence-linked AI assistance and full auditability.
+  - UI: **Oxide Red / Graphite** palette with queue-first review surfaces, evidence provenance panels, and persistent workflow controls.
 
 ## 3. Core Functional Modules
 
@@ -500,6 +503,19 @@ Operationalizing the retrieval layer to handle volatile agentic workloads.
 
 ---
 
+### I. Safety Workspace (Pharmacovigilance Signal Detection)
+*Operated by the **Safety Agent** for PV scientists and medical safety reviewers.*
+
+- **Objective**: Provide a narrow, auditable human-in-the-loop workspace for post-market signal detection, literature review, triage, and reviewer-ready exports.
+- **Core Capabilities**:
+  - **Versioned Safety Ingestion**: Scheduled and on-demand FAERS imports with version tracking, operator-visible failures, and optional read-only pilot imports.
+  - **Signal Detection Queue**: Configurable disproportionality thresholds, duplicate prevention, reviewer assignment, and queue-based triage workflows.
+  - **Evidence-Linked AI Summaries**: Literature extraction and draft summaries where every machine-generated claim is traceable to source records or citations.
+  - **Controlled Review Workflow**: Named-user transitions across `candidate`, `in_review`, `monitor`, `confirmed`, and `closed` states with immutable audit history.
+  - **Reviewer Exports**: PDF or DOCX summaries that package metrics, citations, rationale, source versions, and timestamps for downstream governance.
+
+---
+
 ## 4. Operational Effectiveness & Automation
 - **Automated Data Cleansing**: Rule-based correction of common errors (e.g., address standardization).
 - **Self-Healing Pipelines**: Automated scripts to restart failed jobs or reprocessing queues.
@@ -885,3 +901,305 @@ For regulatory studies, the Flow promotes the user to the Workbench after the Fe
 - **FR 9.1 PICO-to-Draft Pipeline**: Automatically convert Protocol Engine outcomes (PICO definitions) into structured eCTD document drafts.
 - **FR 9.2 Submission Readiness Audit**: Automated checklist pass over the evidence package to ensure all required tables, figures, and listings (TFLs) are present.
 - **FR 9.3 Agency-Specific "Talk-Track"**: LLM-driven adaptation of clinical summaries to match the specific "tone" and preference of different regulatory bodies (FDA vs. EMA vs. PMDA).
+
+---
+
+# Module 9: Safety - MVP Pharmacovigilance Signal Detection Workspace
+
+## 1. Module Summary
+
+Safety is a human-in-the-loop pharmacovigilance application for post-market safety teams. The MVP helps PV scientists ingest selected safety data sources, identify candidate drug-event signals, review supporting literature, triage signals through a controlled workflow, and export reviewer-ready summaries with full traceability.
+
+The MVP is intentionally narrow. It focuses on post-market signal detection and review, not end-to-end safety operations.
+
+## 2. Problem Statement
+
+Current pharmacovigilance workflows are slow, fragmented, and review-heavy:
+
+- Signal detection often lags meaningful exposure by weeks or months because source systems are reviewed on separate cadences.
+- Analysts spend large amounts of time compiling tables, literature summaries, and evidence packets instead of interpreting risk.
+- Safety evidence is split across spontaneous reporting systems, literature, and internal tracking tools.
+- Review teams need auditable AI assistance, but cannot delegate decision authority to the model.
+
+The product opportunity is to reduce time-to-triage for post-market signals while preserving expert review, auditability, and regulatory defensibility.
+
+## 3. Product Goals
+
+### Goals
+
+- Reduce time from data refresh to candidate signal review.
+- Centralize signal evidence from FAERS, literature, and one optional internal source in a single reviewer workflow.
+- Produce AI-assisted signal summaries that are fully traceable to source evidence.
+- Enforce human review before any signal is closed, confirmed, or escalated.
+- Provide a deployment path suitable for regulated enterprise customers.
+
+### Non-Goals for v1
+
+- Full PSUR, PBRER, DSUR, or regulatory submission authoring.
+- Pre-market or clinical trial safety workflows.
+- System-of-record ownership for ICSRs or case processing.
+- Autonomous causality assessment or autonomous regulatory action drafting.
+- Social media surveillance.
+- Federated EHR or claims analytics.
+- Broad multi-source integrations beyond the explicitly approved v1 sources.
+
+## 4. MVP Scope
+
+### In Scope for v1
+
+- FAERS ingestion and versioned refresh tracking, including selection of fit-for-purpose data from the agentic data marketplace into a governed sandbox.
+- PubMed and PubMed Central literature monitoring for configured products and events.
+- Candidate signal generation using configurable disproportionality thresholds.
+- A signal review workspace with evidence, notes, assignments, and workflow state.
+- AI-assisted literature extraction and signal summary drafting.
+- Role-based access, audit trail, and export of reviewer-ready summaries.
+- Optional read-only import from one internal customer-provided dataset if available during pilot.
+
+### Out of Scope for v1
+
+- VigiBase, EudraVigilance, Sentinel, DARWIN EU, or OMOP federated analytics.
+- Risk management plan authoring, REMS workflows, or submission package generation.
+- Real-time streaming ingestion.
+- Multi-tenant marketplace or regulator-specific workflows.
+- Electronic signatures intended to replace validated enterprise signing systems.
+
+### Future Phases
+
+- Additional post-market sources such as VigiBase and EudraVigilance.
+- Internal safety system integrations such as Veeva Vault or Oracle Argus.
+- Expanded reporting support for periodic aggregate reports.
+- Advanced observational analytics and cohort-based validation.
+
+## 5. Product Assumptions
+
+- Target customers are pharma pharmacovigilance teams managing post-market safety review.
+- Customers accept AI-generated drafts only when every output is linked to source evidence and remains subject to human review.
+- Initial pilots can start with public or already licensed data sources without blocking on net-new regulatory agreements.
+- Customers already have standard operating procedures for signal review and escalation.
+- The MVP can coexist with existing safety systems rather than replacing them.
+
+## 6. Users and Jobs To Be Done
+
+### Primary Users
+
+- PV Scientist / Signal Manager
+- Medical Safety Reviewer
+
+### Secondary Users
+
+- PV Operations Lead
+- Regulatory Affairs Reviewer
+- IT / Data Integration Lead
+
+### Core Jobs To Be Done
+
+- Detect candidate signals from refreshed safety data without manually assembling first-pass tables.
+- Review evidence for a drug-event pair in one place.
+- Understand what the AI summarized and exactly which source records support it.
+- Route a signal to review, confirmation, monitoring, or closure with an auditable decision trail.
+- Export a reviewer-ready summary for downstream reporting or governance workflows.
+
+## 7. Core User Workflows
+
+### Workflow 1: Configure Monitoring
+
+1. An admin or PV lead configures the product, monitored products, monitored events, refresh cadence, and alert thresholds.
+2. The system validates data source connectivity and stores the configuration with version history.
+3. The system schedules refresh jobs and exposes job status to authorized users.
+
+### Workflow 2: Generate Candidate Signals
+
+1. A scheduled or manual refresh ingests new FAERS data.
+2. The system computes disproportionality metrics for configured drug-event combinations.
+3. The system creates candidate signals when thresholds are met and links them to the specific data refresh version.
+4. The system notifies assigned reviewers that new candidate signals are ready.
+
+### Workflow 3: Review Signal Evidence
+
+1. A reviewer opens a signal record.
+2. The workspace shows source counts, metric trends, literature matches, prior notes, and AI-generated summaries.
+3. The reviewer inspects evidence and either requests more review, confirms the signal for escalation, places it in monitor state, or closes it.
+4. The system records the decision, rationale, and timestamp in the audit trail.
+
+### Workflow 4: Review Literature Support
+
+1. The system monitors literature on configured product and event terms.
+2. New publications are extracted into structured evidence with citation metadata.
+3. Reviewers inspect extracted findings, accept or reject relevance, and attach relevant articles to a signal record.
+
+### Workflow 5: Export Reviewer Summary
+
+1. A reviewer selects an approved signal record.
+2. The system generates an export containing key metrics, literature citations, reviewer notes, and current status.
+3. The reviewer downloads the export for downstream reporting or internal review.
+
+## 8. Functional Requirements
+
+### 8.1 Data Ingestion
+
+- FR-01: The system shall ingest FAERS data on a scheduled and on-demand basis.
+- FR-02: The system shall version each completed import and preserve the source period, import timestamp, and import status.
+- FR-03: The system shall reject incomplete or invalid imports with a visible error status and operator-readable reason.
+- FR-04: The system shall support PubMed and PubMed Central monitoring for configured product and event queries.
+- FR-05: The system shall support one optional read-only internal data import format defined during pilot onboarding.
+
+### 8.2 Candidate Signal Generation
+
+- FR-06: The system shall compute configurable disproportionality metrics for configured drug-event combinations.
+- FR-07: The system shall allow authorized users to define threshold rules used to create candidate signals.
+- FR-08: The system shall create a new signal record only when a threshold rule is satisfied and link that record to the source data version.
+- FR-09: The system shall prevent duplicate open signal records for the same configured product and event pair unless a user explicitly reopens or creates a new review cycle.
+
+### 8.3 Signal Review Workspace
+
+- FR-10: The system shall provide a signal record page containing status, assignee, disproportionality metrics, linked literature, reviewer notes, and audit history.
+- FR-11: The system shall support the workflow states `candidate`, `in_review`, `monitor`, `confirmed`, and `closed`.
+- FR-12: The system shall require a named user and rationale when a signal moves to `monitor`, `confirmed`, or `closed`.
+- FR-13: The system shall allow reviewers to assign or reassign signal records.
+- FR-14: The system shall preserve all notes and state transitions as immutable audit events.
+
+### 8.4 AI-Assisted Evidence Summaries
+
+- FR-15: The system shall generate AI-assisted literature extractions with structured fields including citation, study type, population, outcome, and conclusion when source text is available.
+- FR-16: The system shall generate a draft signal summary that clearly distinguishes machine-generated text from reviewer-authored text.
+- FR-17: The system shall show the source citations and evidence references used to produce each AI-generated summary.
+- FR-18: The system shall not allow AI-generated content to finalize a signal state transition without explicit human action.
+
+### 8.5 Search, Alerts, and Exports
+
+- FR-19: The system shall provide filtering and search by product, event term, status, assignee, and source period.
+- FR-20: The system shall notify assigned reviewers when new candidate signals are created or when a monitored signal materially changes according to configured rules.
+- FR-21: The system shall export a reviewer-ready summary in PDF or DOCX format.
+- FR-22: The export shall include source version, key metrics, selected literature citations, signal status, reviewer rationale, and export timestamp.
+
+### 8.6 Administration and Access Control
+
+- FR-23: The system shall support role-based access control for at least `admin`, `reviewer`, and `read_only` roles.
+- FR-24: The system shall provide configuration screens for monitored products, event terms, thresholds, refresh cadence, and access control.
+- FR-25: The system shall record configuration changes in an audit log.
+
+## 9. Non-Functional and Compliance Requirements
+
+- NFR-01: Every AI-generated output must be traceable to the underlying source records or citations used to create it.
+- NFR-02: The system must preserve a complete audit trail for imports, configuration changes, workflow transitions, exports, and reviewer edits.
+- NFR-03: The system must enforce authenticated access and role-based authorization.
+- NFR-04: The system must support deployment patterns appropriate for enterprise security review, including cloud-hosted or customer-managed environments.
+- NFR-05: The system must support data retention and deletion policies configurable per customer policy.
+- NFR-06: The system must clearly identify AI-generated content in the user interface and exported artifacts.
+- NFR-07: The system must provide operational logs sufficient to investigate failed imports, failed extractions, and missing citations.
+- NFR-08: The system should make newly completed imports available for review within a pilot-agreed service window.
+- NFR-09: The product must be designed so validation for 21 CFR Part 11, GVP expectations, and applicable privacy controls can be documented as an implementation workstream.
+
+## 10. v1 Data Sources
+
+| Source | Type | v1 Status | Notes |
+| --- | --- | --- | --- |
+| FAERS | Spontaneous safety reports | Required | Primary candidate signal source |
+| PubMed / PMC | Literature | Required | Used for monitoring and evidence linking |
+| Internal customer dataset | Internal safety context | Optional | Read-only import defined during pilot |
+
+Deferred data sources: VigiBase, EudraVigilance, OMOP-based EHR or claims data, ClinicalTrials.gov, and social media sources.
+
+## 11. UX Requirements
+
+- UX-01: The primary signal workspace must show evidence, workflow state, and reviewer actions on a single screen without forcing users to navigate across multiple tools for first-pass review.
+- UX-02: Users must be able to distinguish machine-generated content from source evidence and reviewer notes at a glance.
+- UX-03: Audit history must be visible from the signal record.
+- UX-04: Status, assignee, and next action must remain visible during review.
+- UX-05: Search and filtering must support the daily queue-review workflow used by PV teams.
+
+## 12. Success Metrics and Launch Criteria
+
+### Pilot Success Metrics
+
+- Time from completed import to candidate signal queue reduced by at least 50% versus current pilot workflow.
+- Reviewer preparation time per signal reduced by at least 30% versus baseline.
+- At least 95% of AI-generated summaries include usable source citations.
+- 100% of state transitions and exports are captured in the audit trail.
+
+### Launch Gates
+
+- FAERS import jobs complete reliably across repeated test runs.
+- Literature monitoring returns structured evidence linked to citations.
+- Reviewers can complete the full workflow from candidate to closed or confirmed.
+- Export artifacts contain the required evidence and audit metadata.
+- Security, auditability, and deployment approach are accepted for pilot use by the initial customer.
+
+## 13. Roadmap
+
+### Phase 0: Pilot Readiness
+
+- Finalize pilot customer, monitored products, event configuration, and approved data sources.
+- Define optional internal import format.
+- Confirm deployment and security review path.
+
+### Phase 1: MVP Build
+
+- FAERS ingestion and versioning.
+- Candidate signal generation with configurable thresholds.
+- Signal review workspace and workflow states.
+- Literature monitoring and structured extraction.
+- Audit trail and reviewer exports.
+
+### Phase 2: Workflow Hardening
+
+- Improved notifications, queue management, and review productivity features.
+- Enterprise identity integration and tighter access controls.
+- Additional export formats and report-ready evidence blocks.
+
+### Phase 3: Expansion
+
+- Additional post-market data sources.
+- Internal safety system integrations.
+- Broader reporting support and advanced analytics.
+
+## 14. Risks and Mitigations
+
+| Risk | Likelihood | Impact | Mitigation |
+| --- | --- | --- | --- |
+| AI summary includes unsupported claims | Medium | High | Require citations, show source evidence, and keep human approval mandatory |
+| FAERS-only MVP misses customer-required sources | High | High | Validate source expectations during pilot selection and phase additional integrations deliberately |
+| Literature extraction quality is inconsistent | Medium | Medium | Keep reviewer acceptance step and track extraction precision during pilot |
+| Customers expect system-of-record behavior | Medium | High | State system boundary clearly and position product as a review workspace, not case master |
+| Compliance expectations are interpreted as already validated | Medium | High | Treat compliance as explicit product requirements plus validation workstreams, not as a finished claim |
+
+## 15. Dependencies
+
+- Access to FAERS ingestion source and agreed refresh process.
+- Access to PubMed and PMC retrieval endpoints.
+- Initial monitored product and event taxonomy.
+- Pilot customer agreement on reviewer roles, workflow states, and export format.
+- Security and deployment review for the pilot environment.
+- Optional internal dataset definition if customer-specific import is included.
+
+## 16. Competitive Landscape and Product Positioning
+
+Recent competitor research suggests the market is already crowded with broad pharmacovigilance suites, but there is still room for a sharper product position.
+
+### Observed Market Pattern
+
+- Veeva Safety positions around global adverse event management, case processing, submissions, and unified safety operations.
+- Veeva Safety Signal positions around multi-source signal detection, configurable workflows, alerts, and traceability from signal to source.
+- ArisGlobal positions around agentic AI across the PV lifecycle, with emphasis on accelerated time-to-insight, human-in-the-loop decision support, auditability, and rapid deployment.
+
+### Positioning Implications for Safety
+
+- Safety should not position itself as a full safety system-of-record replacement in v1.
+- Safety should differentiate as an AI-native signal review workspace layered on top of existing PV operations.
+- The first product narrative should focus on reviewer productivity, evidence synthesis, and transparent decision support rather than end-to-end safety operations.
+- Integration-readiness matters because incumbent suites already emphasize unified workflows and enterprise oversight.
+
+### Product Differentiation Principles
+
+- Faster time-to-insight for signal reviewers, especially between refresh completion and first-pass triage.
+- Clear separation between AI assistance and human decision authority.
+- Evidence-linked summaries with visible citations and source provenance.
+- Deployment and adoption path that does not require replacing incumbent Argus, Veeva, or ArisGlobal installations.
+- Strong reviewer UX for queue management, evidence inspection, and exportable summaries.
+
+### Competitor-Informed Expansion Areas
+
+- Add a clearer pilot buyer narrative: PV leadership seeking faster signal review without replacing existing systems.
+- Treat coexistence with incumbent safety platforms as a product requirement, not just a future integration idea.
+- Prioritize configurable workflows, queueing, and reviewer assignment because these are baseline expectations in the category.
+- Keep auditability, traceability, and inspection readiness framed as explicit requirements and validation workstreams.

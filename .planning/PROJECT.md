@@ -44,3 +44,8 @@ Goal: Enhance autonomous discovery and governance for multi-user research ecosys
 2. **Regulatory Traceability:** All synthesized findings must contain a valid citation to the source file or scout result.
 3. **Enterprise Ingestion:** Successfully ingest 50+ page PDFs with high-fidelity text/table extraction.
 4. **Resilience:** The system maintains 100% data integrity across page refreshes and session restarts via native persistence.
+
+
+## Planned Expansion: Safety Workspace
+
+After the Research Notebook hardening track, Helix OS will add a Safety planning track for the MVP Pharmacovigilance Signal Detection Workspace. This expansion reuses the evidence and audit substrate from the notebook and Evidence Center work while introducing a PV-specific bounded context for imports, candidate signals, reviewer workflows, and audit-ready exports.

@@ -37,3 +37,32 @@ Build an enterprise-grade evidence synthesis hub with high-fidelity document ing
 - Ingest a 100-page clinical study report PDF in <30s.
 - Synthesize findings across 10 sources with 100% trace-to-source citation accuracy.
 - Zero data loss on session restart (Verified via native SQLite persistence).
+
+
+## 🚀 Milestone 3: Safety Workspace MVP
+
+### R-3.1: Safety Foundation & Data Contracts
+- **REQ-3.1.1:** Introduce Safety domain entities and repository contracts for imports, source versions, candidate signals, transitions, literature links, and export artifacts. (⚪️ Pending)
+- **REQ-3.1.2:** Create persistence schema and repository support for the Safety bounded context in the shared core DB package. (⚪️ Pending)
+- **REQ-3.1.3:** Extend the auth and shared API role model to support `pv_admin`, `pv_reviewer`, and `pv_read_only`. (⚪️ Pending)
+- **REQ-3.1.4:** Provide role-gated API scaffolding for safety imports, config, signals, signal detail, transitions, and audit retrieval. (⚪️ Pending)
+- **REQ-3.1.5:** Emit immutable Safety audit events for imports, assignments, transitions, and future exports. (⚪️ Pending)
+- **REQ-3.1.6:** Deliver a queue-first Safety route shell wired to seeded or empty-state data contracts. (⚪️ Pending)
+
+### R-3.2: Candidate Signal Queue & Review Workflow
+- **REQ-3.2.1:** Ingest FAERS data on scheduled and on-demand runs with versioned import tracking. (⚪️ Pending)
+- **REQ-3.2.2:** Compute configurable disproportionality metrics and create candidate signals linked to source versions. (⚪️ Pending)
+- **REQ-3.2.3:** Prevent duplicate open signals for the same configured product and event pair unless a new review cycle is explicitly created. (⚪️ Pending)
+- **REQ-3.2.4:** Support reviewer assignment, queue filtering, and controlled transitions across `candidate`, `in_review`, `monitor`, `confirmed`, and `closed`. (⚪️ Pending)
+
+### R-3.3: Literature Monitoring & AI Traceability
+- **REQ-3.3.1:** Monitor PubMed and PMC for configured product and event queries. (⚪️ Pending)
+- **REQ-3.3.2:** Persist structured literature evidence records linked to candidate signals. (⚪️ Pending)
+- **REQ-3.3.3:** Generate AI-assisted summary drafts that clearly separate machine-authored and reviewer-authored text. (⚪️ Pending)
+- **REQ-3.3.4:** Ensure every AI-generated summary claim resolves to source citations or evidence references. (⚪️ Pending)
+
+### R-3.4: Exports, Administration & Pilot Hardening
+- **REQ-3.4.1:** Generate reviewer-ready PDF and DOCX exports containing source version, metrics, citations, state, rationale, and export timestamp. (⚪️ Pending)
+- **REQ-3.4.2:** Provide configuration screens for monitored products, events, thresholds, cadence, and access control. (⚪️ Pending)
+- **REQ-3.4.3:** Preserve complete audit trail coverage for imports, transitions, reviewer edits, configuration changes, and exports. (⚪️ Pending)
+- **REQ-3.4.4:** Provide operational diagnostics for failed imports, failed extractions, and missing citations. (⚪️ Pending)

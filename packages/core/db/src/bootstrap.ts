@@ -508,7 +508,121 @@ export async function ensureFullSchema(db: IDatabase) {
                 file_size INTEGER,
                 created_at TEXT NOT NULL,
                 FOREIGN KEY (protocol_id) REFERENCES protocols(id)
-            )`
+            )`,
+            // ========== SAFETY PHARMACOVIGILANCE TABLES ==========
+            `CREATE TABLE IF NOT EXISTS safety_imports (
+                id TEXT PRIMARY KEY,
+                source_type TEXT NOT NULL,
+                imported_by_user TEXT NOT NULL,
+                imported_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                completed_at TEXT,
+                total_records INTEGER DEFAULT 0,
+                successful_records INTEGER DEFAULT 0,
+                failed_records INTEGER DEFAULT 0,
+                error_summary TEXT
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_source_versions (
+                id TEXT PRIMARY KEY,
+                import_id TEXT NOT NULL,
+                source_type TEXT NOT NULL,
+                source_version TEXT NOT NULL,
+                record_count INTEGER DEFAULT 0,
+                imported_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                completed_at TEXT NOT NULL,
+                FOREIGN KEY (import_id) REFERENCES safety_imports(id) ON DELETE CASCADE
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_monitored_products (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                active_ingredient TEXT,
+                indication TEXT,
+                status TEXT DEFAULT 'active',
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_monitored_events (
+                id TEXT PRIMARY KEY,
+                meddra_code TEXT,
+                meddra_preferred_term TEXT NOT NULL,
+                status TEXT DEFAULT 'active',
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_detection_rules (
+                id TEXT PRIMARY KEY,
+                product_id TEXT NOT NULL,
+                event_id TEXT NOT NULL,
+                minimum_faers_count INTEGER DEFAULT 1,
+                minimum_literature_count INTEGER DEFAULT 0,
+                confidence_threshold REAL DEFAULT 0.5,
+                active BOOLEAN DEFAULT 1,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (product_id) REFERENCES safety_monitored_products(id),
+                FOREIGN KEY (event_id) REFERENCES safety_monitored_events(id)
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_candidate_signals (
+                id TEXT PRIMARY KEY,
+                source_version_id TEXT NOT NULL,
+                product_id TEXT NOT NULL,
+                event_id TEXT NOT NULL,
+                state TEXT NOT NULL DEFAULT 'candidate',
+                confidence REAL DEFAULT 0.0,
+                faers_count INTEGER DEFAULT 0,
+                literature_count INTEGER DEFAULT 0,
+                notes TEXT,
+                assigned_to_user TEXT,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (source_version_id) REFERENCES safety_source_versions(id),
+                FOREIGN KEY (product_id) REFERENCES safety_monitored_products(id),
+                FOREIGN KEY (event_id) REFERENCES safety_monitored_events(id)
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_signal_transitions (
+                id TEXT PRIMARY KEY,
+                signal_id TEXT NOT NULL,
+                from_state TEXT NOT NULL,
+                to_state TEXT NOT NULL,
+                actor TEXT NOT NULL,
+                actor_role TEXT NOT NULL,
+                rationale TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (signal_id) REFERENCES safety_candidate_signals(id) ON DELETE CASCADE
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_literature_links (
+                id TEXT PRIMARY KEY,
+                signal_id TEXT NOT NULL,
+                pmc_id TEXT,
+                pubmed_id TEXT,
+                title TEXT NOT NULL,
+                authors TEXT,
+                publication_date TEXT,
+                relevance_score REAL,
+                status TEXT DEFAULT 'pending',
+                reviewed_by TEXT,
+                reviewed_at TEXT,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (signal_id) REFERENCES safety_candidate_signals(id) ON DELETE CASCADE
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_audit_events (
+                id TEXT PRIMARY KEY,
+                event_type TEXT NOT NULL,
+                signal_id TEXT,
+                actor TEXT NOT NULL,
+                actor_role TEXT NOT NULL,
+                change_json TEXT NOT NULL,
+                timestamp TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                FOREIGN KEY (signal_id) REFERENCES safety_candidate_signals(id) ON DELETE CASCADE
+            )`,
+            `CREATE TABLE IF NOT EXISTS safety_export_artifacts (
+                id TEXT PRIMARY KEY,
+                signal_ids_json TEXT NOT NULL,
+                export_format TEXT NOT NULL,
+                exported_by TEXT NOT NULL,
+                exported_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                file_name TEXT NOT NULL,
+                storage_path TEXT NOT NULL
+            )`,
         ];
 
         console.log(`[DB] Executing batch creation of ${tables.length} tables...`);

@@ -11,3 +11,6 @@ export * from "./research/entities";
 export * from "./research/repository";
 export * from "./symphony/semantic-types";
 export * from "./omop";
+// Safety bounded context exports
+export * from "./safety/entities";
+export * from "./safety/repository";

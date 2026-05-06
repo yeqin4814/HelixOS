@@ -16,3 +16,4 @@ export * from './repositories/sql-audit-repository';
 export * from './repositories/sql-marketplace-repository';
 export * from './repositories/sql-notebook-repository';
 export * from './repositories/sql-omop-repository';
+export * from './repositories/sql-safety-repository';
