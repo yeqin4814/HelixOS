@@ -1,0 +1,196 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type {
+  SafetyAuditEvent,
+  SafetyCandidateSignal,
+  SafetyDetectionRule,
+  SafetyImport,
+  SafetyMonitoredEvent,
+  SafetyMonitoredProduct,
+  SafetyRepository,
+  SafetySignalTransition,
+  SafetySourceVersion,
+} from '@helix/core-domain';
+
+vi.mock('@/lib/api/route-security', () => ({
+  requireAuthenticated: vi.fn(),
+  requireRole: vi.fn(),
+  validateJson: vi.fn((schema: { safeParse: (payload: unknown) => { success: boolean; data?: unknown } }, payload: unknown) => {
+    const parsed = schema.safeParse(payload);
+    return parsed.success
+      ? { data: parsed.data }
+      : { response: new Response(JSON.stringify({ error: 'Invalid request payload' }), { status: 400 }) };
+  }),
+}));
+
+import { requireAuthenticated, requireRole } from '@/lib/api/route-security';
+import { SafetyImportService } from '@/lib/services/safety/import-service';
+import { SafetyConfigService } from '@/lib/services/safety/config-service';
+import { SafetyAuditService } from '@/lib/services/safety/audit-service';
+import { GET as getSignalsRoute } from '@/app/api/safety/signals/route';
+import { POST as postTransitionRoute } from '@/app/api/safety/signals/[signalId]/transition/route';
+import { GET as getAuditRoute } from '@/app/api/safety/audit/route';
+import { safetyImportService } from '@/lib/services/safety/import-service';
+import { safetyAuditService } from '@/lib/services/safety/audit-service';
+
+class InMemorySafetyRepository implements SafetyRepository {
+  imports: SafetyImport[] = [];
+  sourceVersions: SafetySourceVersion[] = [];
+  products: SafetyMonitoredProduct[] = [];
+  events: SafetyMonitoredEvent[] = [];
+  rules: Array<SafetyDetectionRule & { cadence?: string }> = [];
+  signals: SafetyCandidateSignal[] = [];
+  transitions: SafetySignalTransition[] = [];
+  auditEvents: SafetyAuditEvent[] = [];
+
+  async createImport(importData: Omit<SafetyImport, 'id' | 'importedAt'>): Promise<SafetyImport> {
+    const value = { id: `imp-${this.imports.length + 1}`, importedAt: new Date(), ...importData };
+    this.imports.push(value);
+    return value;
+  }
+  async getImport(importId: string) { return this.imports.find((entry) => entry.id === importId) ?? null; }
+  async listImports() { return this.imports; }
+  async createSourceVersion(data: Omit<SafetySourceVersion, 'id'>) {
+    const value = { id: `sv-${this.sourceVersions.length + 1}`, ...data };
+    this.sourceVersions.push(value);
+    return value;
+  }
+  async getSourceVersion(versionId: string) { return this.sourceVersions.find((entry) => entry.id === versionId) ?? null; }
+  async getSourceVersionsByImport(importId: string) { return this.sourceVersions.filter((entry) => entry.importId === importId); }
+  async createMonitoredProduct(data: Omit<SafetyMonitoredProduct, 'id' | 'createdAt' | 'updatedAt'>) {
+    const now = new Date();
+    const value = { id: `prod-${this.products.length + 1}`, createdAt: now, updatedAt: now, ...data };
+    this.products.push(value);
+    return value;
+  }
+  async listMonitoredProducts() { return this.products; }
+  async createMonitoredEvent(data: Omit<SafetyMonitoredEvent, 'id' | 'createdAt' | 'updatedAt'>) {
+    const now = new Date();
+    const value = { id: `evt-${this.events.length + 1}`, createdAt: now, updatedAt: now, ...data };
+    this.events.push(value);
+    return value;
+  }
+  async listMonitoredEvents() { return this.events; }
+  async createDetectionRule(data: Omit<SafetyDetectionRule, 'id' | 'createdAt' | 'updatedAt'>) {
+    const now = new Date();
+    const value = { id: `rule-${this.rules.length + 1}`, createdAt: now, updatedAt: now, ...data } as SafetyDetectionRule & { cadence?: string };
+    this.rules.push(value);
+    return value;
+  }
+  async listDetectionRules(productId?: string) { return productId ? this.rules.filter((entry) => entry.productId === productId) : this.rules; }
+  async createCandidateSignal(data: Omit<SafetyCandidateSignal, 'id' | 'createdAt' | 'updatedAt'>) {
+    const now = new Date();
+    const value = { id: `sig-${this.signals.length + 1}`, createdAt: now, updatedAt: now, ...data };
+    this.signals.push(value);
+    return value;
+  }
+  async getCandidateSignal(signalId: string) { return this.signals.find((entry) => entry.id === signalId) ?? null; }
+  async listCandidateSignals(filters?: { state?: 'candidate' | 'active' | 'closed'; productId?: string; sourceVersionId?: string }) {
+    return this.signals.filter((entry) => (!filters?.state || entry.state === filters.state) && (!filters?.productId || entry.productId === filters.productId) && (!filters?.sourceVersionId || entry.sourceVersionId === filters.sourceVersionId));
+  }
+  async updateCandidateSignal(signalId: string, updates: Partial<SafetyCandidateSignal>) {
+    const current = this.signals.find((entry) => entry.id === signalId);
+    if (!current) throw new Error('Signal not found');
+    Object.assign(current, updates, { updatedAt: new Date() });
+    return current;
+  }
+  async recordTransition(data: Omit<SafetySignalTransition, 'id' | 'createdAt'>) {
+    const value = { id: `txn-${this.transitions.length + 1}`, createdAt: new Date(), ...data };
+    this.transitions.push(value);
+    return value;
+  }
+  async getTransitionsForSignal(signalId: string) { return this.transitions.filter((entry) => entry.signalId === signalId); }
+  async createLiteratureLink(): Promise<any> { throw new Error('not implemented'); }
+  async listLinksForSignal(): Promise<any[]> { return []; }
+  async updateLiteratureLink(): Promise<any> { throw new Error('not implemented'); }
+  async recordAuditEvent(data: Omit<SafetyAuditEvent, 'id'>) {
+    const value = { id: `audit-${this.auditEvents.length + 1}`, ...data };
+    this.auditEvents.push(value);
+    return value;
+  }
+  async getAuditEventsForSignal(signalId: string) { return this.auditEvents.filter((entry) => entry.signalId === signalId); }
+  async createExportArtifact(): Promise<any> { throw new Error('not implemented'); }
+  async getExportArtifact(): Promise<any> { return null; }
+  async listExportArtifacts(): Promise<any[]> { return []; }
+}
+
+describe('Safety Wave 2 services', () => {
+  let repo: InMemorySafetyRepository;
+
+  beforeEach(() => {
+    repo = new InMemorySafetyRepository();
+  });
+
+  it('import-service returns versioned import manifests and readable failure states', async () => {
+    const service = new SafetyImportService(repo);
+    await service.createImportManifest({
+      sourceType: 'FAERS',
+      sourceVersion: '2026-Q2',
+      importedByUser: 'operator-1',
+      totalRecords: 120,
+      successfulRecords: 90,
+      failedRecords: 30,
+      errorSummary: '30 rows failed schema validation',
+      completedAt: new Date('2026-05-05T10:00:00.000Z'),
+    });
+    const manifests = await service.listImportManifests();
+    expect(manifests).toHaveLength(1);
+    expect(manifests[0].sourceVersion).toBe('2026-Q2');
+    expect(manifests[0].status).toBe('failed');
+    expect(manifests[0].statusLabel).toContain('schema validation');
+  });
+
+  it('config-service persists monitored products, events, thresholds, and cadence definitions', async () => {
+    const service = new SafetyConfigService(repo as any);
+    const product = await service.createMonitoredProduct({ name: 'Lenalidomide', activeIngredient: 'lenalidomide', indication: 'Multiple myeloma', status: 'active' });
+    const event = await service.createMonitoredEvent({ meddraCode: '10000001', meddraPreferredTerm: 'Neutropenia', status: 'active' });
+    await service.createDetectionRule({ productId: product.id, eventId: event.id, minimumFaeersCount: 5, minimumLiteratureCount: 2, confidenceThreshold: 0.7, active: true, cadence: 'weekly' });
+    const overview = await service.getConfigOverview();
+    expect(overview.products).toHaveLength(1);
+    expect(overview.events).toHaveLength(1);
+    expect(overview.rules[0].cadence).toBe('weekly');
+  });
+
+  it('audit-service emits typed Safety events for import and transition actions', async () => {
+    const service = new SafetyAuditService(repo);
+    const importEvent = await service.recordImportAction({ actor: 'operator-1', actorRole: 'pv_admin', importId: 'imp-1', sourceVersionId: 'sv-1', sourceType: 'FAERS', sourceVersion: '2026-Q2' });
+    const transitionEvent = await service.recordTransitionAction({ actor: 'reviewer-1', actorRole: 'pv_reviewer', signalId: 'sig-1', fromState: 'candidate', toState: 'active', rationale: 'Escalated after cluster review' });
+    expect(importEvent.eventType).toBe('config_change');
+    expect((importEvent.change as Record<string, unknown>).sourceVersionId).toBe('sv-1');
+    expect(transitionEvent.eventType).toBe('signal_transition');
+    expect((transitionEvent.change as Record<string, unknown>).toState).toBe('active');
+  });
+});
+
+describe('Safety Wave 2 routes', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('transition route requires actor and rationale for protected state changes', async () => {
+    vi.mocked(requireRole).mockResolvedValueOnce({ user: { id: 'reviewer-1', email: 'pv@example.com', role: 'pv_reviewer' } } as any);
+    const response = await postTransitionRoute(
+      new Request('http://localhost/api/safety/signals/sig-1/transition', { method: 'POST', body: JSON.stringify({ toState: 'active' }), headers: { 'content-type': 'application/json' } }),
+      { params: Promise.resolve({ signalId: 'sig-1' }) } as any,
+    );
+    expect(response.status).toBe(400);
+  });
+
+  it('audit route returns dedicated Safety event history', async () => {
+    vi.mocked(requireRole).mockResolvedValueOnce({ user: { id: 'reviewer-1', email: 'pv@example.com', role: 'pv_reviewer' } } as any);
+    vi.spyOn(safetyAuditService, 'listSignalEvents').mockResolvedValueOnce([{ id: 'audit-1', eventType: 'signal_transition', signalId: 'sig-1', actor: 'reviewer-1', actorRole: 'pv_reviewer', change: { fromState: 'candidate', toState: 'active' }, timestamp: new Date('2026-05-05T12:00:00.000Z') }]);
+    const response = await getAuditRoute(new Request('http://localhost/api/safety/audit?signalId=sig-1'));
+    const payload = await response.json();
+    expect(response.status).toBe(200);
+    expect(payload.events).toHaveLength(1);
+    expect(payload.logs).toBeUndefined();
+  });
+
+  it('signals route returns provenance-aware signal list', async () => {
+    vi.mocked(requireAuthenticated).mockResolvedValueOnce({ user: { id: 'reader-1', email: 'pv@example.com', role: 'pv_read_only' } } as any);
+    vi.spyOn(safetyImportService, 'listSignals').mockResolvedValueOnce([{ id: 'sig-1', sourceVersionId: 'sv-1', productId: 'prod-1', eventId: 'evt-1', state: 'candidate', confidence: 0.82, faeers_count: 12, literature_count: 3, createdAt: new Date('2026-05-05T12:00:00.000Z'), updatedAt: new Date('2026-05-05T12:00:00.000Z') }]);
+    const response = await getSignalsRoute(new Request('http://localhost/api/safety/signals?state=candidate'));
+    const payload = await response.json();
+    expect(response.status).toBe(200);
+    expect(payload.signals[0].sourceVersionId).toBe('sv-1');
+  });
+});
