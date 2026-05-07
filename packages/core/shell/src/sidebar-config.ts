@@ -14,20 +14,6 @@ import type { NavigationItem } from "./sidebar-logic"
  */
 export const NAVIGATION_ITEMS: NavigationItem[] = [
     // --- Discover Section ---
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Home", 
         href: "/home", 
@@ -39,40 +25,12 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             medtech_user: 0
         }
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Dashboard", 
         href: "/command-center", 
         icon: LayoutDashboard, 
         visibleTo: ["admin"], 
         section: "Discover" 
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "Market", 
@@ -85,50 +43,8 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 0
         },
         items: [
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Datasets", href: "/marketplace/datasets", icon: Database },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Products", href: "/marketplace/products", icon: Box },
-        ]
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
+            { name: "Datasets", href: "/marketplace/datasets", icon: Database },
+            { name: "Products", href: "/marketplace/products", icon: Box },
         ]
     },
     { 
@@ -144,20 +60,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     },
 
     // --- Workspace Section ---
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Protocols", 
         href: "/protocol-engine", 
@@ -168,65 +70,9 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 0
         },
         items: [
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Canvas", href: "/protocol-engine", icon: BrainCircuit },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Discovery", href: "/protocol-engine/discovery", icon: Search },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "History", href: "/protocol-engine/history", icon: History },
-        ]
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
+            { name: "Canvas", href: "/protocol-engine", icon: BrainCircuit },
+            { name: "Discovery", href: "/protocol-engine/discovery", icon: Search },
+            { name: "History", href: "/protocol-engine/history", icon: History },
         ]
     },
     { 
@@ -239,65 +85,9 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 1
         },
         items: [
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Studies", href: "/evidence-center/studies", icon: Layers },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Cohorts", href: "/evidence-center/cohorts", icon: Layers },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Variables", href: "/evidence-center/variables", icon: Layers },
-        ]
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
+            { name: "Studies", href: "/evidence-center/studies", icon: Layers },
+            { name: "Cohorts", href: "/evidence-center/cohorts", icon: Layers },
+            { name: "Variables", href: "/evidence-center/variables", icon: Layers },
         ]
     },
     { 
@@ -310,65 +100,9 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 1.5
         },
         items: [
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Surveillance", href: "/dossier/surveillance", icon: ActivitySquare },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Synthesis", href: "/dossier/synthesis", icon: FlaskConical },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Authoring", href: "/dossier/authoring", icon: FileText },
-        ]
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
+            { name: "Surveillance", href: "/dossier/surveillance", icon: ActivitySquare },
+            { name: "Synthesis", href: "/dossier/synthesis", icon: FlaskConical },
+            { name: "Authoring", href: "/dossier/authoring", icon: FileText },
         ]
     },
     { 
@@ -378,40 +112,12 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         visibleTo: ["business_user"], 
         section: "Workspace",
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Policy", 
         href: "/policies", 
         icon: ShieldCheck, 
         visibleTo: ["admin"], 
         section: "Workspace" 
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "Quality", 
@@ -420,40 +126,12 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         hiddenFrom: ["business_user", "scientist"], 
         section: "Workspace" 
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Partnership", 
         href: "/management/partnerships", 
         icon: Handshake, 
         visibleTo: ["admin"], 
         section: "Workspace" 
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "Observability", 
@@ -468,40 +146,12 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             operations_lead: 2
         }
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "EASL", 
         href: "/easl-center", 
         icon: Layers, 
         visibleTo: ["admin"], 
         section: "Workspace" 
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "Triage", 
@@ -516,20 +166,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             operations_lead: 1
         }
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Contracts", 
         href: "/contracts", 
@@ -537,40 +173,12 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         visibleTo: ["operations_lead"], 
         section: "Workspace" 
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Lineage", 
         href: "/lineage", 
         icon: Network, 
         visibleTo: ["operations_lead"], 
         section: "Workspace" 
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "OMOP", 
@@ -582,20 +190,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 2
         }
     },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Lab", 
         href: "/research-lab", 
@@ -606,288 +200,50 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             scientist: 3
         },
         items: [
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { 
+            { 
                 name: "R&D Hub", 
                 href: "/research-lab/programs", 
                 icon: Microscope,
                 items: [
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Programs", href: "/research-lab/programs", icon: Activity },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Molecule Lab", icon: FlaskConical, href: "/research-lab/molecule-lab" },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Biomarker Explorer", icon: Dna, href: "/research-lab/biomarkers" },
+                    { name: "Programs", href: "/research-lab/programs", icon: Activity },
+                    { name: "Molecule Lab", icon: FlaskConical, href: "/research-lab/molecule-lab" },
+                    { name: "Biomarker Explorer", icon: Dna, href: "/research-lab/biomarkers" },
                 ]
             },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { 
+            { 
                 name: "Execution Engine", 
                 href: "/research-lab/simulator", 
                 icon: Cpu,
                 items: [
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Cohort Simulator", href: "/research-lab/simulator", icon: Binary },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "eCTD Workspace", href: "/research-lab/submission", icon: FileText },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
+                    { name: "Cohort Simulator", href: "/research-lab/simulator", icon: Binary },
+                    { name: "eCTD Workspace", href: "/research-lab/submission", icon: FileText },
+                    { name: "Safety Oracle", href: "/research-lab/oracle", icon: ShieldAlert },
                 ]
             },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { 
+            { 
                 name: "Insight Book", 
                 icon: BookOpen, 
                 href: "/research-lab/insight-book" 
             },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { 
+            { 
                 name: "Market Dynamics", 
                 href: "/research-lab/campaigns", 
                 icon: TrendingUp,
                 items: [
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Competitive Hub", icon: TrendingUp, href: "/research-lab/campaigns" },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Sector Pulse", icon: Activity, href: "/research-lab/signals" },
+                    { name: "Competitive Hub", icon: TrendingUp, href: "/research-lab/campaigns" },
+                    { name: "Sector Pulse", icon: Activity, href: "/research-lab/signals" },
                 ]
             },
-            {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { 
+            { 
                 name: "Strategic Intel", 
                 icon: Target,
                 href: "/research-lab/red-team",
                 items: [
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Regulatory Red Team", icon: ShieldAlert, href: "/research-lab/red-team" },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
-                    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
-    { name: "Signal Watchtower", icon: ActivitySquare, href: "/research-lab/signals" },
+                    { name: "Regulatory Red Team", icon: ShieldAlert, href: "/research-lab/red-team" },
+                    { name: "Burden Map", icon: Network, href: "/research-lab/burden" },
+                    { name: "Signal Watchtower", icon: ActivitySquare, href: "/research-lab/signals" },
                 ]
             },
-        ]
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
         ]
     },
     {
@@ -901,6 +257,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         }
     },
 
+        // --- PV Safety Section ---
     {
         name: "Safety",
         href: "/safety",
@@ -915,21 +272,8 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
             { name: "Import", href: "/safety/import", icon: ShieldAlert },
         ]
     },
+
     // --- MedTech Section ---
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "RWD Lab", 
         href: "/evidence-center/medtech", 
@@ -939,20 +283,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         sortOrder: {
             medtech_user: 0
         }
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "Evidence", 
@@ -966,20 +296,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     },
 
     // --- Admin Section ---
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
-    },
     { 
         name: "Team", 
         href: "/admin/team", 
@@ -987,20 +303,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         visibleTo: ["admin", "operations_lead"], 
         section: "Admin",
         isRestricted: true 
-    },
-    {
-        name: "Safety",
-        href: "/safety",
-        icon: ShieldAlert,
-        visibleTo: ["pv_admin"],
-        section: "Workspace",
-        sortOrder: {
-            pv_admin: 0
-        },
-        items: [
-            { name: "Signal Queue", href: "/safety", icon: ShieldAlert },
-            { name: "Import", href: "/safety/import", icon: ShieldAlert },
-        ]
     },
     { 
         name: "Billing & Plans", 
