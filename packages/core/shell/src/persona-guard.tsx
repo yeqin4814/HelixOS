@@ -112,7 +112,7 @@ const AUTHORIZATION_MAP: Record<NonNullable<PersonaGuardProps["requiredRole"]>, 
     cdo: ["cdo"],
     scientist: ["scientist"],
     medtech_user: ["medtech_user"],
-    any: ["admin", "business_user", "operations_lead", "cdo", "scientist", "medtech_user"],
+    any: ["admin", "business_user", "operations_lead", "cdo", "scientist", "medtech_user", "pv_admin"],
 }
 
 export function PersonaGuard({ children, requiredRole = "admin", blockOperationsLead = false }: PersonaGuardProps) {
