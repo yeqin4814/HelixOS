@@ -63,7 +63,7 @@ export class SafetyImportService {
       completedAt: input.completedAt,
     });
 
-    return this.toManifest(importRecord, sourceVersion);
+    return this.toManifest(importRecord, sourceVersion)!
   }
 
   async listImportManifests(): Promise<SafetyImportManifest[]> {

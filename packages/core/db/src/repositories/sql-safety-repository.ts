@@ -28,6 +28,21 @@ import type {
  * Factory function to create a SQL-backed Safety repository
  */
 export function createSafetyRepository(db: IDatabase): SafetyRepository {
+  const rowToLink = (row: any): SafetyLiteratureLink => ({
+    id: row.id,
+    signalId: row.signal_id,
+    pmcId: row.pmc_id,
+    pubmedId: row.pubmed_id,
+    title: row.title,
+    authors: row.authors,
+    publicationDate: row.publication_date ? new Date(row.publication_date) : undefined,
+    relevanceScore: row.relevance_score,
+    status: row.status,
+    reviewedBy: row.reviewed_by,
+    reviewedAt: row.reviewed_at ? new Date(row.reviewed_at) : undefined,
+    createdAt: new Date(row.created_at),
+  });
+
   return {
     // ========== Import Operations ==========
     async createImport(importData): Promise<SafetyImport> {
@@ -367,16 +382,18 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
     // ========== Transition Operations (Append-Only) ==========
     async recordTransition(data): Promise<SafetySignalTransition> {
       const id = uuidv4();
+      const createdAt = new Date();
       
       await db.execute(
         `INSERT INTO safety_signal_transitions (id, signal_id, from_state, to_state, actor, actor_role, rationale, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        [id, data.signalId, data.fromState, data.toState, data.actor, data.actorRole, data.rationale, data.createdAt]
+        [id, data.signalId, data.fromState, data.toState, data.actor, data.actorRole, data.rationale, createdAt.toISOString()]
       );
       
       return {
         id,
         ...data,
+        createdAt,
       };
     },
 
@@ -461,7 +478,7 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
       if (setClause.length === 0) {
         const link = await db.query('SELECT * FROM safety_literature_links WHERE id = ?', [linkId]);
         if (link.length === 0) throw new Error(`Link ${linkId} not found`);
-        return this._rowToLink(link[0] as any);
+        return rowToLink(link[0] as any);
       }
       
       params.push(linkId);
@@ -472,7 +489,7 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
       
       const updated = await db.query('SELECT * FROM safety_literature_links WHERE id = ?', [linkId]);
       if (updated.length === 0) throw new Error(`Link ${linkId} not found after update`);
-      return this._rowToLink(updated[0] as any);
+      return rowToLink(updated[0] as any);
     },
 
     // ========== Audit Event Operations (Append-Only) ==========
@@ -568,22 +585,5 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
       }));
     },
 
-    // Helper method
-    _rowToLink(row: any): SafetyLiteratureLink {
-      return {
-        id: row.id,
-        signalId: row.signal_id,
-        pmcId: row.pmc_id,
-        pubmedId: row.pubmed_id,
-        title: row.title,
-        authors: row.authors,
-        publicationDate: row.publication_date ? new Date(row.publication_date) : undefined,
-        relevanceScore: row.relevance_score,
-        status: row.status,
-        reviewedBy: row.reviewed_by,
-        reviewedAt: row.reviewed_at ? new Date(row.reviewed_at) : undefined,
-        createdAt: new Date(row.created_at),
-      };
-    },
   };
 }

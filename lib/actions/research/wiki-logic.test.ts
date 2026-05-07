@@ -33,7 +33,7 @@ describe('Research Wiki Logic Units', () => {
   })
 
   describe('evaluateLatentRelation', () => {
-    it('should return true if they share 2+ bolded entities', () => {
+    it('should return true if they share 2+ bolded entities', async () => {
       const s1 = { 
         id: 's1',
         title: 'Section A', 
@@ -48,19 +48,19 @@ describe('Research Wiki Logic Units', () => {
         sourceIds: [],
         updatedAt: new Date()
       }
-      expect(evaluateLatentRelation(s1 as any, s2 as any)).toBe(true)
+      expect(await evaluateLatentRelation(s1 as any, s2 as any)).toBe(true)
     })
 
-    it('should return true if one section mentions the other\'s title', () => {
+    it('should return true if one section mentions the other\'s title', async () => {
       const s1 = { id: 's1', title: 'BRCA1 Mutations', content: 'Discussion on genetic markers.', sourceIds: [], updatedAt: new Date() }
       const s2 = { id: 's2', title: 'Cancer Risk', content: 'Relates to BRCA1 Mutations research.', sourceIds: [], updatedAt: new Date() }
-      expect(evaluateLatentRelation(s1 as any, s2 as any)).toBe(true)
+      expect(await evaluateLatentRelation(s1 as any, s2 as any)).toBe(true)
     })
 
-    it('should return false if there is no detectable semantic overlap', () => {
+    it('should return false if there is no detectable semantic overlap', async () => {
       const s1 = { id: 's1', title: 'Cardiology', content: 'Heart health data.', sourceIds: [], updatedAt: new Date() }
       const s2 = { id: 's2', title: 'Botany', content: 'Plant biology study.', sourceIds: [], updatedAt: new Date() }
-      expect(evaluateLatentRelation(s1 as any, s2 as any)).toBe(false)
+      expect(await evaluateLatentRelation(s1 as any, s2 as any)).toBe(false)
     })
   })
 })
