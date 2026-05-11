@@ -42,12 +42,34 @@ export interface AiCitation {
   label: string
 }
 
+export interface SafetyAiSummaryDraft {
+  text: string
+  citations: AiCitation[]
+}
+
+export interface SafetyLiteratureReviewItem {
+  id: string
+  title: string
+  pubmedId?: string
+  pmcId?: string
+  relevanceScore?: number
+  status: "pending" | "accepted" | "rejected"
+}
+
+export interface SafetyExportArtifactDisplay {
+  format: "PDF" | "DOCX"
+  fileName: string
+  exportedAt: string
+}
+
 export interface SafetySignalDisplay {
   id: string
   product: string
   event: string
   state: SafetySignalDisplayState
   assignee: string
+  updatedFromImport?: boolean
+  lastExportArtifact?: SafetyExportArtifactDisplay
   sourceVersion: string
   sourcePeriod: string
   priority: "critical" | "high" | "medium"
@@ -58,6 +80,7 @@ export interface SafetySignalDisplay {
   summary: string
   rationale?: string
   evidence: SafetyEvidenceItem[]
+  literatureLinks?: SafetyLiteratureReviewItem[]
   timeline: SafetyAuditEntry[]
   /** Elicit-inspired: detection rule breakdown */
   ruleBreakdown?: {
@@ -67,9 +90,25 @@ export interface SafetySignalDisplay {
     threshold: string
   }
   /** Elicit-inspired: AI-generated assessment stub */
-  aiAssessment?: {
-    text: string
-    citations: AiCitation[]
+  aiAssessment?: SafetyAiSummaryDraft
+  faersAnalysis?: {
+    drug: string
+    totalReports: number
+    dateFrom?: string
+    dateTo?: string
+    seriousOnly?: boolean
+    signals: Array<{
+      reaction: string
+      count: number
+      prr: number
+      ror: number
+      rorLower95: number
+      rorUpper95: number
+      ic025: number
+      fdrPValue?: number
+      isSignal: boolean
+      isStrongSignal: boolean
+    }>
   }
 }
 
@@ -110,10 +149,7 @@ export function filterSignals(
 }
 
 /** Generate the AI assessment stub for a signal */
-export function buildAiAssessmentStub(signal: SafetySignalDisplay): {
-  text: string
-  citations: AiCitation[]
-} {
+export function buildAiAssessmentStub(signal: SafetySignalDisplay): SafetyAiSummaryDraft {
   const citations: AiCitation[] = [
     {
       id: "c1",

@@ -22,14 +22,19 @@ export interface SafetyConfigOverview {
   rules: Array<SafetyDetectionRule & { cadence: string }>;
 }
 
-export class SafetyConfigService {
-  /**
-   * LIMITATION: cadence is stored in-memory only — not persisted to DB.
-   * Server restart or multi-instance deployment will reset all cadences to "manual".
-   * Track in: TODO.md — "Persist detection rule cadence to safety_detection_rules table"
-   */
-  private readonly cadenceByRuleId = new Map<string, string>();
+export interface SafetyDiagnosticsItem {
+  signalId?: string;
+  importId?: string;
+  reason: string;
+}
 
+export interface SafetyOperationalDiagnostics {
+  failedImports: SafetyDiagnosticsItem[];
+  extractionFailures: SafetyDiagnosticsItem[];
+  citationGaps: SafetyDiagnosticsItem[];
+}
+
+export class SafetyConfigService {
   constructor(private readonly repo: SafetyRepository = createSafetyRepository(db)) {}
 
   async createMonitoredProduct(input: Omit<SafetyMonitoredProduct, 'id' | 'createdAt' | 'updatedAt'>) {
@@ -41,10 +46,8 @@ export class SafetyConfigService {
   }
 
   async createDetectionRule(input: CreateDetectionRuleInput) {
-    const { cadence, ...ruleInput } = input;
-    const rule = await this.repo.createDetectionRule(ruleInput);
-    this.cadenceByRuleId.set(rule.id, cadence);
-    return { ...rule, cadence };
+    const rule = await this.repo.createDetectionRule(input as SafetyDetectionRule & { cadence: string });
+    return { ...rule, cadence: input.cadence };
   }
 
   async getConfigOverview(): Promise<SafetyConfigOverview> {
@@ -59,9 +62,51 @@ export class SafetyConfigService {
       events,
       rules: rules.map((rule) => ({
         ...rule,
-        cadence: this.cadenceByRuleId.get(rule.id) ?? 'manual',
+        cadence: (rule as SafetyDetectionRule & { cadence?: string }).cadence ?? 'manual',
       })),
     };
+  }
+
+  async getOperationalDiagnostics(): Promise<SafetyOperationalDiagnostics> {
+    const [imports, signals] = await Promise.all([
+      this.repo.listImports(),
+      this.repo.listCandidateSignals(),
+    ])
+
+    const failedImports = imports
+      .filter((entry) => entry.failedRecords > 0 || entry.errorSummary)
+      .map((entry) => ({
+        importId: entry.id,
+        reason: entry.errorSummary ?? `${entry.failedRecords} records failed during import.`,
+      }))
+
+    const extractionFailures: SafetyDiagnosticsItem[] = []
+    const citationGaps: SafetyDiagnosticsItem[] = []
+
+    for (const signal of signals) {
+      const links = await this.repo.listLinksForSignal(signal.id)
+      const activeLinks = links.filter((entry) => entry.status !== 'rejected')
+
+      if (signal.literature_count > 0 && links.length === 0) {
+        extractionFailures.push({
+          signalId: signal.id,
+          reason: 'Expected linked literature records but none were found.',
+        })
+      }
+
+      if (signal.literature_count > activeLinks.length && activeLinks.length > 0) {
+        citationGaps.push({
+          signalId: signal.id,
+          reason: 'Literature count exceeds persisted citation coverage.',
+        })
+      }
+    }
+
+    return {
+      failedImports,
+      extractionFailures,
+      citationGaps,
+    }
   }
 }
 

@@ -4,7 +4,7 @@ import { requireAuthenticated } from '@/lib/api/route-security';
 import { safetyImportService } from '@/lib/services/safety/import-service';
 
 const querySchema = z.object({
-  state: z.enum(['candidate', 'active', 'closed']).optional(),
+  state: z.enum(['candidate', 'in_review', 'monitor', 'confirmed', 'closed']).optional(),
   productId: z.string().optional(),
   sourceVersionId: z.string().optional(),
 });
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Invalid query parameters' }, { status: 400 });
     }
 
-    const signals = await safetyImportService.listSignals(parsed.data);
+    const signals = await safetyImportService.listSignalsWithContext(parsed.data);
     return NextResponse.json({ signals });
   } catch (error) {
     console.error('Failed to list Safety signals:', error);

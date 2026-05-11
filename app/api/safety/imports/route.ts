@@ -5,13 +5,21 @@ import { safetyImportService } from '@/lib/services/safety/import-service';
 import { safetyAuditService } from '@/lib/services/safety/audit-service';
 
 const importSchema = z.object({
-  sourceType: z.enum(['FAERS', 'LITERATURE', 'CLINICAL_TRIAL', 'POST_MARKET']),
+  trigger: z.enum(['scheduled', 'manual']),
   sourceVersion: z.string().min(1),
-  totalRecords: z.number().int().nonnegative(),
-  successfulRecords: z.number().int().nonnegative(),
-  failedRecords: z.number().int().nonnegative(),
-  errorSummary: z.string().optional(),
   completedAt: z.string().datetime(),
+  importWindow: z.object({
+    start: z.string().datetime(),
+    end: z.string().datetime(),
+  }),
+  rows: z.array(
+    z.object({
+      productId: z.string().min(1),
+      eventId: z.string().min(1),
+      faersCount: z.number().int().nonnegative(),
+      confidence: z.number().min(0).max(1),
+    }),
+  ),
 });
 
 export async function GET(request: Request) {
@@ -35,24 +43,41 @@ export async function POST(request: Request) {
     const payload = validateJson(importSchema, await request.json());
     if ('response' in payload) return payload.response;
 
-    const manifest = await safetyImportService.createImportManifest({
-      ...payload.data,
+    const result = await safetyImportService.executeFaersImport({
+      trigger: payload.data.trigger,
+      sourceVersion: payload.data.sourceVersion,
       importedByUser: authResult.user.id,
       completedAt: new Date(payload.data.completedAt),
+      importWindow: {
+        start: new Date(payload.data.importWindow.start),
+        end: new Date(payload.data.importWindow.end),
+      },
+      rows: payload.data.rows,
     });
 
     const auditEvent = await safetyAuditService.recordImportAction({
       actor: authResult.user.id,
       actorRole: authResult.user.role as 'pv_admin',
-      importId: manifest.importId,
-      sourceVersionId: manifest.sourceVersionId,
-      sourceType: manifest.sourceType,
-      sourceVersion: manifest.sourceVersion,
+      importId: result.import.importId,
+      sourceVersionId: result.import.sourceVersionId,
+      sourceType: result.import.sourceType,
+      sourceVersion: result.import.sourceVersion,
     });
 
-    return NextResponse.json({ import: manifest, auditEvent }, { status: 201 });
+    return NextResponse.json(
+      {
+        import: result.import,
+        summary: result.summary,
+        auditEvent,
+      },
+      { status: 201 },
+    );
   } catch (error) {
-    console.error('Failed to create Safety import manifest:', error);
-    return NextResponse.json({ error: 'Failed to create import manifest' }, { status: 500 });
+    if (error instanceof Error && /recently imported/i.test(error.message)) {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
+
+    console.error('Failed to execute Safety import:', error);
+    return NextResponse.json({ error: 'Failed to execute import' }, { status: 500 });
   }
 }

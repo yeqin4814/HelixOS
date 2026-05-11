@@ -5,7 +5,7 @@ import { safetyImportService } from '@/lib/services/safety/import-service';
 import { safetyAuditService } from '@/lib/services/safety/audit-service';
 
 const transitionSchema = z.object({
-  toState: z.enum(['candidate', 'active', 'closed']),
+  toState: z.enum(['candidate', 'in_review', 'monitor', 'confirmed', 'closed']),
   rationale: z.string().trim().min(1),
 });
 
@@ -39,7 +39,7 @@ export async function POST(request: Request, context: { params: Promise<{ signal
   } catch (error) {
     console.error('Failed to transition Safety signal:', error);
     const message = error instanceof Error ? error.message : 'Failed to transition signal';
-    const status = message.includes('not found') ? 404 : 500;
+    const status = message.includes('not found') ? 404 : message.includes('Assignment is required') ? 400 : 500;
     return NextResponse.json({ error: message }, { status });
   }
 }

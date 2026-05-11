@@ -24,6 +24,41 @@ export interface RecordTransitionActionInput {
   rationale: string;
 }
 
+export interface RecordAssignmentActionInput {
+  actor: string;
+  actorRole: PVRole;
+  signalId: string;
+  previousAssignee?: string | null;
+  assignedToUser?: string | null;
+  rationale?: string;
+}
+
+export interface RecordExportActionInput {
+  actor: string;
+  actorRole: PVRole;
+  signalId: string;
+  artifactId: string;
+  exportFormat: 'PDF' | 'DOCX' | 'CSV';
+  fileName: string;
+}
+
+export interface RecordConfigChangeActionInput {
+  actor: string;
+  actorRole: PVRole;
+  changeType: string;
+  targetId: string;
+  detail?: string;
+}
+
+export interface RecordLiteratureReviewActionInput {
+  actor: string;
+  actorRole: PVRole;
+  signalId: string;
+  literatureId: string;
+  decision: 'accepted' | 'rejected';
+  rationale?: string;
+}
+
 export class SafetyAuditService {
   constructor(private readonly repo: SafetyRepository = createSafetyRepository(db)) {}
 
@@ -56,6 +91,66 @@ export class SafetyAuditService {
       },
       timestamp: new Date(),
     });
+  }
+
+  async recordAssignmentAction(input: RecordAssignmentActionInput) {
+    return this.repo.recordAuditEvent({
+      eventType: 'signal_assignment',
+      signalId: input.signalId,
+      actor: input.actor,
+      actorRole: input.actorRole,
+      change: {
+        previousAssignee: input.previousAssignee ?? null,
+        assignedToUser: input.assignedToUser ?? null,
+        rationale: input.rationale,
+      },
+      timestamp: new Date(),
+    });
+  }
+
+  async recordExportAction(input: RecordExportActionInput) {
+    return this.repo.recordAuditEvent({
+      eventType: 'export_generated',
+      signalId: input.signalId,
+      actor: input.actor,
+      actorRole: input.actorRole,
+      change: {
+        artifactId: input.artifactId,
+        exportFormat: input.exportFormat,
+        fileName: input.fileName,
+        signalId: input.signalId,
+      },
+      timestamp: new Date(),
+    });
+  }
+
+  async recordConfigChangeAction(input: RecordConfigChangeActionInput) {
+    return this.repo.recordAuditEvent({
+      eventType: 'config_change',
+      actor: input.actor,
+      actorRole: input.actorRole,
+      change: {
+        changeType: input.changeType,
+        targetId: input.targetId,
+        detail: input.detail,
+      },
+      timestamp: new Date(),
+    })
+  }
+
+  async recordLiteratureReviewAction(input: RecordLiteratureReviewActionInput) {
+    return this.repo.recordAuditEvent({
+      eventType: 'literature_review',
+      signalId: input.signalId,
+      actor: input.actor,
+      actorRole: input.actorRole,
+      change: {
+        literatureId: input.literatureId,
+        decision: input.decision,
+        rationale: input.rationale,
+      },
+      timestamp: new Date(),
+    })
   }
 
   async listSignalEvents(signalId: string) {
