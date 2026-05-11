@@ -34,6 +34,23 @@ Response status values: `healthy`, `degraded`, `unhealthy`.
 - **degraded**: database ok but another subsystem failed.
 - **healthy**: all checked subsystems ok or unconfigured.
 
+### SLO check
+
+```
+GET /api/health?slo=true
+```
+
+Runs the deep subsystem checks and adds a `slo` summary to the response so operators can see whether the current release baseline is within the configured latency budget.
+
+Example response fields:
+
+- `slo.status`: `healthy`, `breached`, or `unavailable`
+- `slo.targetLatencyMs`: active latency budget for this check (default `2000`)
+- `slo.worstLatencyMs`: slowest subsystem latency observed in the current sample
+- `slo.failingChecks`: subsystem names currently above the latency budget
+
+Use this for release-readiness checks and on-call triage when the platform is degraded but not fully unhealthy.
+
 ## Common Issues
 
 ### App won't start — "Environment validation failed"
@@ -96,6 +113,7 @@ pm2 restart helix-os   # or systemctl restart helix-os
 |---|---|---|
 | `GET /api/health` | 30s | status != `healthy` for 2 consecutive checks |
 | `GET /api/health?deep=true` | 5m | status == `unhealthy` |
+| `GET /api/health?slo=true` | 5m | `slo.status != healthy` |
 | Container memory | 1m | > 80% of limit |
 | Response latency (p95) | 1m | > 2s |
 
@@ -107,6 +125,87 @@ Watch for:
 - `Environment validation failed` — missing env vars
 - `DatabaseError` — connection issues
 - High latency in health check responses
+- Repeated `slo.failingChecks` entries for the same subsystem
+
+## CopilotKit Runtime
+
+The app exposes an authenticated CopilotKit runtime at `POST /api/copilotkit` and a discovery endpoint at `GET /api/copilotkit/info`.
+
+### Runtime environment variables
+
+Set these only for agents you actually want the runtime to route to:
+
+- `SIGNAL_FEED_AGENT_URL`
+- `SAFETY_AGENT_URL`
+- `JARVIS_AGENT_URL`
+- `PROTOCOL_ENGINE_AGENT_URL`
+
+If none are set and `NODE_ENV !== production`, the runtime exposes a local fallback agent so the frontend can exercise CopilotKit plumbing without a live backend.
+
+### CopilotKit smoke check
+
+1. Authenticate in the app.
+2. `GET /api/copilotkit/info` and confirm the runtime returns agent metadata instead of an auth failure.
+3. If agent URLs are configured, confirm the expected agent IDs appear.
+4. If no agent URLs are configured in local development, confirm the fallback `default` or `safety-agent` entry appears.
+
+### Common issues
+
+- `401` or `403` from `/api/copilotkit` or `/api/copilotkit/info`: session auth is missing or invalid.
+- Runtime returns only fallback agents: the expected `*_AGENT_URL` variables are not set.
+- Frontend agent panel loads but never streams: verify the configured backend emits AG-UI-compatible SSE events.
+
+## Safety Smoke Checks
+
+Use these checks after Safety workspace changes or before pilot demos.
+
+### Route smoke check
+
+1. Open `/safety` as a PV-capable persona.
+2. Confirm the default tab is `Review & Validate`.
+3. Select a signal, switch to `Discovery`, then `Reports`, and confirm the locked context bar retains the active signal until `Release signal` is used.
+
+### API smoke checks
+
+- `GET /api/safety/signals` returns the current signal queue for an authenticated user.
+- `GET /api/safety/config` returns monitored products, events, and rules.
+- `GET /api/safety/diagnostics` returns operator-readable diagnostics for `pv_admin` and `pv_reviewer` personas.
+
+### Regression command
+
+```bash
+npm run test -- tests/safety --run
+```
+
+Expected result: all Safety tests pass. Current milestone baseline is `61/61`.
+
+## Research Notebook Smoke Checks
+
+Use these checks after notebook discovery, screening, or synthesis changes.
+
+### Route smoke check
+
+1. Open `/notebook` as a scientist persona.
+2. Confirm the notebook shell loads and the `Discover`, `Review`, and `Synthesize` tabs are available.
+3. Confirm the active notebook is auto-selected when notebooks exist.
+
+### Discovery smoke check
+
+1. Run a search from `Discover`.
+2. Confirm results can aggregate from PubMed, ClinicalTrials.gov, Cochrane, and Semantic Scholar.
+3. Confirm the query returns notebook-ready findings instead of a route error.
+
+### Review screening smoke check
+
+1. Switch to `Review` with an active notebook.
+2. Confirm the screening surface renders above the evidence grid or graph view.
+3. Change one screening decision and confirm the count footer updates.
+
+### Regression command
+
+```bash
+npx vitest run tests/research-notebook-verification.test.ts tests/unit/components/research-notebook/review-tab-screening.test.tsx tests/unit/components/research-notebook/screening-surface-persistence.test.tsx tests/unit/integration/research-screening-flow.test.ts
+```
 
 ## Backup
 

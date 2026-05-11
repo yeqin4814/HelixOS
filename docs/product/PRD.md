@@ -16,14 +16,14 @@ Helix OS treats **Governance as a Strategic Business Discipline**, transforming 
   - Goal: Discover and request access to data assets using the standard marketplace or the advanced Brokerage Ecosystem.
   - UI: **Novartis Blue (#006A9E)** branded sidebar for a distinct "Product Lab" feel.
 - **Business Analyst (Insights Mode)**:
-  - Goal: Self-service analytics via parameterized stencils.
-  - UI: **Emerald / Slate** palette for a "Decision Board" workspace.
+  - Goal: Self-service analytics via parameterized stencils, live signal feeds, and zone-specific decision workspaces.
+  - UI: **Emerald / Slate** palette for a "Decision Board" workspace with business, clinical, and memo-oriented investigation shells.
 - **Scientist (Research Mode)**: 
   - Goal: Generate regulatory-grade evidence, optimize trial protocols, and conduct rapid exploratory research via agentic hypothesis labs.
   - UI: **Deep Purple / Indigo** palette with high-precision scientific visualizations and a bifurcated "Study Path" for speed vs. rigor.
 - **PV Scientist (Safety Mode)**:
   - Goal: Detect, review, and triage post-market safety signals with evidence-linked AI assistance and full auditability.
-  - UI: **Oxide Red / Graphite** palette with queue-first review surfaces, evidence provenance panels, and persistent workflow controls.
+  - UI: **Oxide Red / Graphite** palette with a living-case workflow: launchpad-first Discovery, notebook-like Review, dossier-oriented Report, evidence provenance panels, and stage-specific workflow controls.
 
 ## 3. Core Functional Modules
 
@@ -389,6 +389,11 @@ A curated marketplace of questions organized into **Four Functional Zones**:
 2. **Medical Affairs Zone**: Patient Journey Mapper (Sankey diagrams of therapy lines and drop-offs).
 3. **Market Access / Payer Zone**: Value Dossier Generator (ICER proxies and resource utilization).
 4. **Commercial Insights Zone**: Switch-Source Analyzer (Inflow/outflow of patients from competitors).
+
+Current implementation emphasis:
+- **Clinical Workspace**: lifecycle-oriented shell for planning, startup, enrollment, interim, and reporting decisions.
+- **Business Workspace**: workflow rail for triage, watchlists, comparison sets, and weekly brief composition.
+- **Insight Action Workbench**: evidence drill-in plus memo drafting with direct Evidence Center handoff.
 
 #### 3. Agentic Architecture (The Insights Team)
 Operated by the **Insights Agent** (Orchestrator) and specialized sub-agents:
@@ -806,11 +811,9 @@ For regulatory studies, the Flow promotes the user to the Workbench after the Fe
 - **Discover Tab** (Hardened Ingestion):
   - **FR 0.1 Conversational Search**: Natural language queries powered by **Mastra-orchestrated** scout missions.
   - **FR 0.2 Intent Parsing**: Agentic extraction of PICO elements and study design constraints.
-  - **FR 0.3 Multi-Source Integration**: 100% verified integration with PubMed, ClinicalTrials.gov, and Cochrane Library.
+  - **FR 0.3 Multi-Source Integration**: Verified integration with PubMed, ClinicalTrials.gov, Cochrane Library, and Semantic Scholar.
   - **FR 0.4 Perceived Performance**: High-fidelity skeleton screens and zero-layout-shift discovery grids.
-- **Synthesize Tab** (Evidence Integration):
-  - **FR 0.12 Synthesis Agent**: Right-side conversational AI assistant for clinical synthesis.
-  - **FR 0.13 Regulatory Evidence Summary**: Auto-generate summaries aligned to eCTD Module 2.5 templates.
+- **Collection & Ingestion**:
   - **FR 0.5 Flexible URL Ingestion**: Support any URL (DOI, PubMed links, ClinicalTrials URLs, institutional pages, arbitrary web pages) with metadata extraction
   - **FR 0.6 Source-Specific Card Formatting**: 
     - PubMed cards: Title, Authors, Year, PMID, Abstract preview, Evidence level badge
@@ -820,25 +823,26 @@ For regulatory studies, the Flow promotes the user to the Workbench after the Fe
   - **FR 0.7 Deduplication**: Automatic detection of duplicate PMIDs, NCT#s, DOIs to prevent redundant collection
   - **FR 0.8 Add-to-Notebook**: One-click collection of findings into selected notebook with dropdown notebook selection, automatic deduplication check
 - **Review Tab** (Evidence Evaluation):
-  - **FR 0.9 Native Note Taking**: Create structured notes on collected findings with markdown support, PICO element tagging, evidence level assessment
-  - **FR 0.10 Evidence Annotation**: Highlight key passages, link to source citations, flag contradictions or gaps
-  - **FR 0.11 Knowledge Graph Linking**: Automatically identify and link related findings across the notebook (e.g., same drug, condition, or study design)
+  - **FR 0.9 Screening Surface**: Persisted screening decisions hydrate into the review workspace and can be manually overridden with server-side persistence.
+  - **FR 0.10 Native Note Taking**: Create structured notes on collected findings with markdown support, PICO element tagging, evidence level assessment
+  - **FR 0.11 Evidence Annotation**: Highlight key passages, link to source citations, flag contradictions or gaps
+  - **FR 0.12 Knowledge Graph Linking**: Automatically identify and link related findings across the notebook (e.g., same drug, condition, or study design)
 - **Synthesize Tab** (Evidence Integration):
-  - **FR 0.12 Synthesis Agent**: Right-side conversational AI assistant (powered by Evidence Agent sub-agents) for hypothesis generation, study design optimization, and evidence gap identification
-  - **FR 0.13 Regulatory Evidence Summary**: Auto-generate executive summaries of collected evidence aligned to eCTD Module 2.5 (Clinical Overview) templates
-  - **FR 0.14 Contradiction Detection**: Automated scanning for conflicting results across collected evidence with flagging for resolution
-  - **FR 0.15 PICO Matrix**: Tabular view of all findings mapped against Population/Intervention/Comparison/Outcome criteria
+  - **FR 0.13 Synthesis Agent**: Right-side conversational AI assistant (powered by Evidence Agent sub-agents) for hypothesis generation, study design optimization, and evidence gap identification
+  - **FR 0.14 Regulatory Evidence Summary**: Auto-generate executive summaries of collected evidence aligned to eCTD Module 2.5 (Clinical Overview) templates
+  - **FR 0.15 Contradiction Detection**: Automated scanning for conflicting results across collected evidence with flagging for resolution
+  - **FR 0.16 PICO Matrix**: Tabular view of all findings mapped against Population/Intervention/Comparison/Outcome criteria
 - **Notebook Persistence & Sharing**:
-  - **FR 0.16 Multi-Notebook Support**: Create and manage multiple research notebooks for different studies, indications, or research questions
-  - **FR 0.17 Collaboration**: Share notebooks with team members with role-based access (Viewer, Editor, Curator)
-  - **FR 0.18 Version History**: Track changes to notebook content with rollback capability
-  - **FR 0.19 Search History**: Maintain user's search history per notebook for quick re-execution of past queries
+  - **FR 0.17 Multi-Notebook Support**: Create and manage multiple research notebooks for different studies, indications, or research questions
+  - **FR 0.18 Collaboration**: Share notebooks with team members with role-based access (Viewer, Editor, Curator)
+  - **FR 0.19 Version History**: Track changes to notebook content with rollback capability
+  - **FR 0.20 Search History**: Maintain user's search history per notebook for quick re-execution of past queries
 
 **Technology**:
 - **Search Orchestration**: `ResearchDiscoverAgent` server action leveraging `gemma4:31b` for intent parsing
-- **Multi-Source APIs**: PubMed (NLM), ClinicalTrials.gov (AACT), Cochrane (scrape/API)
+- **Multi-Source APIs**: PubMed (NLM), ClinicalTrials.gov (AACT), Cochrane (scrape/API), Semantic Scholar Graph API
 - **Document Processing**: Hybrid extraction (smart layout detection) + optional Claude-based PICO parsing
-- **Storage**: SQLite tables for ingestion sources, segments, native notes, with full-text search index
+- **Storage**: SQLite tables for ingestion sources, segments, native notes, screening decisions, with full-text search index
 - **UI**: React components with Obsidian-inspired layout, Framer Motion animations, TailwindCSS styling
 
 **Success Metrics**:
@@ -910,6 +914,8 @@ For regulatory studies, the Flow promotes the user to the Workbench after the Fe
 
 Safety is a human-in-the-loop pharmacovigilance application for post-market safety teams. The MVP helps PV scientists ingest selected safety data sources, identify candidate drug-event signals, review supporting literature, triage signals through a controlled workflow, and export reviewer-ready summaries with full traceability.
 
+The primary interaction model is a Living Case Workflow inspired by Elicit's signed-in research flow. Each signal investigation behaves like a durable case that progresses from Discovery to Review to Report, with progressive disclosure and cognitive zoning so users see only the controls that matter for the current stage.
+
 The MVP is intentionally narrow. It focuses on post-market signal detection and review, not end-to-end safety operations.
 
 ## 2. Problem Statement
@@ -932,6 +938,7 @@ The product opportunity is to reduce time-to-triage for post-market signals whil
 - Produce AI-assisted signal summaries that are fully traceable to source evidence.
 - Enforce human review before any signal is closed, confirmed, or escalated.
 - Provide a deployment path suitable for regulated enterprise customers.
+- Reduce cognitive switching by keeping start, synthesis, and report assembly inside one living case instead of scattering work across unrelated dashboards.
 
 ### Non-Goals for v1
 
@@ -994,10 +1001,21 @@ The product opportunity is to reduce time-to-triage for post-market signals whil
 ### Core Jobs To Be Done
 
 - Detect candidate signals from refreshed safety data without manually assembling first-pass tables.
+- Start a new safety investigation or resume an in-progress one without rebuilding context.
 - Review evidence for a drug-event pair in one place.
 - Understand what the AI summarized and exactly which source records support it.
 - Route a signal to review, confirmation, monitoring, or closure with an auditable decision trail.
 - Export a reviewer-ready summary for downstream reporting or governance workflows.
+
+## 6.1 Interaction Model: Living Case Workflow
+
+Safety investigations shall be organized as living cases with three explicit stages:
+
+- Discovery: a compact launchpad for starting or resuming work, choosing the workflow, and opening recent cases.
+- Review: a synthesis-first evidence workspace where AI summaries, citations, source inspection, screening, extraction, and reviewer decisions coexist.
+- Report: a structured dossier or notebook surface where the current case is converted into a reviewer-ready narrative with traceable evidence.
+
+Each stage must use cognitive zoning. Discovery should privilege initiation and recovery. Review should privilege interpretation and evidence inspection. Report should privilege narrative assembly, provenance, and sharing. Information and controls should become more detailed only when the user advances the case or opens contextual panels.
 
 ## 7. Core User Workflows
 
@@ -1014,24 +1032,24 @@ The product opportunity is to reduce time-to-triage for post-market signals whil
 3. The system creates candidate signals when thresholds are met and links them to the specific data refresh version.
 4. The system notifies assigned reviewers that new candidate signals are ready.
 
-### Workflow 3: Review Signal Evidence
+### Workflow 3: Launch or Resume a Living Case
 
-1. A reviewer opens a signal record.
-2. The workspace shows source counts, metric trends, literature matches, prior notes, and AI-generated summaries.
-3. The reviewer inspects evidence and either requests more review, confirms the signal for escalation, places it in monitor state, or closes it.
-4. The system records the decision, rationale, and timestamp in the audit trail.
+1. A reviewer lands on Discovery after sign-in and sees a compact launchpad organized around workflows, tools, and recent cases.
+2. The reviewer either starts a new investigation from a lightweight composer or reopens an existing living case from recents.
+3. The system preserves the case identity, active signal context, and last meaningful stage so work can resume without rebuilding orientation.
 
-### Workflow 4: Review Literature Support
+### Workflow 4: Review Signal Evidence
 
-1. The system monitors literature on configured product and event terms.
-2. New publications are extracted into structured evidence with citation metadata.
-3. Reviewers inspect extracted findings, accept or reject relevance, and attach relevant articles to a signal record.
+1. The reviewer enters the Review stage of a living case.
+2. The workspace leads with synthesis and decision support while keeping citations, source panels, literature screening, extraction, and prior notes adjacent to the active synthesis block.
+3. The reviewer inspects evidence, accepts or rejects literature support, requests more review, confirms the signal for escalation, places it in monitor state, or closes it.
+4. The system records every decision, rationale, and supporting evidence reference in the audit trail.
 
-### Workflow 5: Export Reviewer Summary
+### Workflow 5: Assemble the Reviewer Report
 
-1. A reviewer selects an approved signal record.
-2. The system generates an export containing key metrics, literature citations, reviewer notes, and current status.
-3. The reviewer downloads the export for downstream reporting or internal review.
+1. The reviewer advances the living case into the Report stage once enough evidence has been reviewed.
+2. The system renders a structured report surface with visible upstream evidence workflow steps, a narrative spine, citations, and current reviewer rationale.
+3. The reviewer edits or approves the narrative, verifies provenance, and exports or shares the case for downstream review.
 
 ## 8. Functional Requirements
 
@@ -1050,33 +1068,34 @@ The product opportunity is to reduce time-to-triage for post-market signals whil
 - FR-08: The system shall create a new signal record only when a threshold rule is satisfied and link that record to the source data version.
 - FR-09: The system shall prevent duplicate open signal records for the same configured product and event pair unless a user explicitly reopens or creates a new review cycle.
 
-### 8.3 Signal Review Workspace
+### 8.3 Living Case Workspace
 
-- FR-10: The system shall provide a signal record page containing status, assignee, disproportionality metrics, linked literature, reviewer notes, and audit history.
-- FR-11: The system shall support the workflow states `candidate`, `in_review`, `monitor`, `confirmed`, and `closed`.
-- FR-12: The system shall require a named user and rationale when a signal moves to `monitor`, `confirmed`, or `closed`.
-- FR-13: The system shall allow reviewers to assign or reassign signal records.
-- FR-14: The system shall preserve all notes and state transitions as immutable audit events.
+- FR-10: The system shall provide a stage-based Safety workspace organized as a Living Case Workflow with `Discovery`, `Review`, and `Report` modes.
+- FR-11: The system shall default to the Discovery stage for net-new sessions and shall reopen an existing case at its last meaningful stage when accessed from recents, alerts, or deep links.
+- FR-12: The system shall support the workflow states `candidate`, `in_review`, `monitor`, `confirmed`, and `closed` within the living case lifecycle.
+- FR-13: The system shall require a named user and rationale when a signal moves to `monitor`, `confirmed`, or `closed`.
+- FR-14: The system shall allow reviewers to assign or reassign signal records and preserve the active case identity, signal context, and stage transitions as immutable audit events.
+- FR-15: The system shall use progressive disclosure so Discovery emphasizes start and resume actions, Review emphasizes synthesis and evidence inspection, and Report emphasizes narrative assembly, provenance, sharing, and export.
 
 ### 8.4 AI-Assisted Evidence Summaries
 
-- FR-15: The system shall generate AI-assisted literature extractions with structured fields including citation, study type, population, outcome, and conclusion when source text is available.
-- FR-16: The system shall generate a draft signal summary that clearly distinguishes machine-generated text from reviewer-authored text.
-- FR-17: The system shall show the source citations and evidence references used to produce each AI-generated summary.
-- FR-18: The system shall not allow AI-generated content to finalize a signal state transition without explicit human action.
+- FR-16: The system shall generate AI-assisted literature extractions with structured fields including citation, study type, population, outcome, and conclusion when source text is available.
+- FR-17: The system shall generate a draft signal summary that clearly distinguishes machine-generated text from reviewer-authored text and keeps the agent in suggest-only mode.
+- FR-18: The system shall show the source citations and evidence references used to produce each AI-generated summary and reporting narrative.
+- FR-19: The system shall not allow AI-generated content to finalize a signal state transition without explicit human action.
 
 ### 8.5 Search, Alerts, and Exports
 
-- FR-19: The system shall provide filtering and search by product, event term, status, assignee, and source period.
-- FR-20: The system shall notify assigned reviewers when new candidate signals are created or when a monitored signal materially changes according to configured rules.
-- FR-21: The system shall export a reviewer-ready summary in PDF or DOCX format.
-- FR-22: The export shall include source version, key metrics, selected literature citations, signal status, reviewer rationale, and export timestamp.
+- FR-20: The system shall provide filtering and search by product, event term, status, assignee, source period, and living case stage.
+- FR-21: The system shall notify assigned reviewers when new candidate signals are created or when a monitored signal materially changes according to configured rules.
+- FR-22: The system shall export a reviewer-ready summary in PDF or DOCX format.
+- FR-23: The export shall include source version, key metrics, selected literature citations, signal status, reviewer rationale, and export timestamp.
 
 ### 8.6 Administration and Access Control
 
-- FR-23: The system shall support role-based access control for at least `admin`, `reviewer`, and `read_only` roles.
-- FR-24: The system shall provide configuration screens for monitored products, event terms, thresholds, refresh cadence, and access control.
-- FR-25: The system shall record configuration changes in an audit log.
+- FR-24: The system shall support role-based access control for at least `pv_admin`, `pv_reviewer`, and `pv_read_only` roles.
+- FR-25: The system shall provide configuration screens for monitored products, event terms, thresholds, refresh cadence, and access control.
+- FR-26: The system shall record configuration changes in an audit log and keep AI-originated events separate from the reviewer timeline.
 
 ## 9. Non-Functional and Compliance Requirements
 
@@ -1102,11 +1121,16 @@ Deferred data sources: VigiBase, EudraVigilance, OMOP-based EHR or claims data, 
 
 ## 11. UX Requirements
 
-- UX-01: The primary signal workspace must show evidence, workflow state, and reviewer actions on a single screen without forcing users to navigate across multiple tools for first-pass review.
-- UX-02: Users must be able to distinguish machine-generated content from source evidence and reviewer notes at a glance.
-- UX-03: Audit history must be visible from the signal record.
-- UX-04: Status, assignee, and next action must remain visible during review.
-- UX-05: Search and filtering must support the daily queue-review workflow used by PV teams.
+- UX-01: The primary signal workspace must implement a Living Case Workflow with distinct `Discovery`, `Review`, and `Report` stages rather than a flat dashboard or unrelated tool surfaces.
+- UX-02: Discovery must behave like a launchpad for starting and resuming work, using a lightweight composer, clear workflow choices, and recent cases as first-class entry points.
+- UX-03: Review must be synthesis-first, with citations, evidence drawers, literature screening, extraction, and reviewer notes adjacent to the active synthesis block.
+- UX-04: Report must behave like a structured dossier or notebook, with visible upstream evidence workflow steps, stable section navigation, and localized share or export actions.
+- UX-05: The interface must use progressive disclosure and cognitive zoning so each stage emphasizes the decisions relevant to that stage and defers secondary controls until the user requests them.
+- UX-06: Users must be able to distinguish machine-generated content from source evidence and reviewer notes at a glance.
+- UX-07: A persistent case context layer must keep the active signal, workflow state, and current case summary visible as users move between stages.
+- UX-08: Status, assignee, and next action must remain visible during review and report preparation.
+- UX-09: Search and filtering must support the daily queue-review workflow while preserving the user's place in the current living case.
+- UX-10: Human audit history must remain readable while AI activity is visible only in a separate admin-facing audit surface.
 
 ## 12. Success Metrics and Launch Criteria
 
