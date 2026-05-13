@@ -8,6 +8,7 @@ import {
   type SafetyAiSummaryDraft,
   buildAiAssessmentStub,
 } from "../types"
+import { parseSafetyAgentState } from "./agent-state"
 import { type SafetyWorkspaceTab } from "../layout/use-safety-workspace-state"
 
 export interface SafetyAgentSuggestion {
@@ -68,8 +69,9 @@ export function useSafetyAgent(activeTab: SafetyWorkspaceTab, activeSignal?: Saf
 
   // Derive ambient insight from agent reasoning or signal context
   const ambientInsight = (() => {
-    if (agent.state?.insight) {
-      return agent.state.insight as string
+    const agentState = parseSafetyAgentState(agent.state)
+    if (agentState.insight) {
+      return agentState.insight
     }
     if (!activeSignal) {
       return `No signal selected for ${activeTab} analysis`

@@ -1,4 +1,5 @@
 import { type AiCitation } from "../types"
+import { type SafetyAgentState } from "../agent/agent-state"
 import {
   type SafetyAgentCaseEvent,
 } from "../agent/SafetyAgentPanel"
@@ -277,44 +278,16 @@ export function inferChatCitationSourceType(label: string): AiCitation["sourceTy
 
 export function hydrateAmbientCaseEntry(
   entry: AmbientCaseEntry,
-  agentState: Record<string, unknown> | null,
+  agentState: SafetyAgentState,
 ): AmbientCaseEntry {
-  if (!agentState) {
-    return entry
-  }
-
-  const liveQuery =
-    typeof agentState.query === "string" && agentState.query.trim().length > 0
-      ? agentState.query.trim()
-      : entry.query
-  const liveInsight =
-    typeof agentState.insight === "string" && agentState.insight.trim().length > 0
-      ? agentState.insight.trim()
-      : entry.text
-  const liveFilters = Array.isArray(agentState.filters)
-    ? agentState.filters.filter((value): value is string => typeof value === "string" && value.trim().length > 0)
-    : entry.filters
-  const liveStepCounts = Array.isArray(agentState.stepCounts)
-    ? agentState.stepCounts.filter(
-        (value): value is { label: string; value: string } =>
-          Boolean(value) &&
-          typeof value === "object" &&
-          typeof (value as { label?: unknown }).label === "string" &&
-          typeof (value as { value?: unknown }).value === "string",
-      )
-    : entry.stepCounts
+  const liveQuery = agentState.query ?? entry.query
+  const liveInsight = agentState.insight ?? entry.text
+  const liveFilters = agentState.filters
+  const liveStepCounts = agentState.stepCounts
   const liveProcessSteps = [
-    ...(Array.isArray(agentState.completedSteps)
-      ? agentState.completedSteps
-          .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
-          .map((value) => formatWorkflowStepLabel(value))
-      : []),
-    ...(typeof agentState.workflowStep === "string" && agentState.workflowStep.trim().length > 0
-      ? [formatWorkflowStepLabel(agentState.workflowStep)]
-      : []),
-    ...(typeof agentState.stepDetail === "string" && agentState.stepDetail.trim().length > 0
-      ? [agentState.stepDetail.trim()]
-      : []),
+    ...agentState.completedSteps.map((value) => formatWorkflowStepLabel(value)),
+    ...(agentState.workflowStep ? [formatWorkflowStepLabel(agentState.workflowStep)] : []),
+    ...(agentState.stepDetail ? [agentState.stepDetail] : []),
   ]
 
   return {

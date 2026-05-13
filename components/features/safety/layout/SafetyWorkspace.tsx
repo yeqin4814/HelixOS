@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { CopilotKit, useAgent } from "@copilotkit/react-core/v2"
 
 import { SafetyCommandBar } from "../agent/SafetyCommandBar"
+import { parseSafetyAgentState } from "../agent/agent-state"
 import { useSafetyWorkspaceState } from "./use-safety-workspace-state"
 import { SafetyWorkflowSidebar } from "./SafetyWorkflowSidebar"
 import { NextStepCard } from "./NextStepCard"
@@ -33,7 +34,7 @@ export function SafetyWorkspace() {
 
 function SafetyWorkspaceInner() {
   const { agent } = useAgent({ agentId: "safety-agent" })
-  const agentState = agent.state as Record<string, unknown> | null
+  const agentState = parseSafetyAgentState(agent.state)
   const { isPVScientist, user, role } = useOptionalAuth()
   const isPVAdmin = role === "pv_admin"
   const { signals, setSignals, refreshSignals } = useSafetySignals()

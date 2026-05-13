@@ -35,6 +35,7 @@ import {
 } from "@copilotkit/react-core/v2"
 
 import { type AiCitation, type SafetySignalDisplay } from "../types"
+import { parseSafetyAgentState } from "./agent-state"
 import {
   type SafetyAgentSuggestion,
   useSafetyAgent,
@@ -530,31 +531,33 @@ export function SafetyAgentPanel({
   const { quickActions } = useSafetyAgent(activeTab, activeSignal)
 
   const { agent } = useAgent({ agentId: "safety-agent" })
-  const agentState = agent.state as Record<string, unknown> | null
+  const agentState = parseSafetyAgentState(agent.state)
   const analysisQuery =
-    (agentState?.query as string | undefined) ??
+    agentState.query ??
     (activeSignal
       ? `product:"${activeSignal.product}" AND event:"${activeSignal.event}" AND source_period:"${activeSignal.sourcePeriod}"`
       : undefined)
   const appliedFilters =
-    (agentState?.filters as string[] | undefined) ??
-    (activeSignal
+    agentState.filters.length > 0
+      ? agentState.filters
+      : activeSignal
       ? [
           `State: ${activeSignal.state.replace("_", " ")}`,
           `Assignee: ${activeSignal.assignee}`,
           `Source: ${activeSignal.sourceVersion}`,
         ]
-      : [])
+      : []
   const analysisStepCounts =
-    (agentState?.stepCounts as Array<{ label: string; value: string }> | undefined) ??
-    (activeSignal
+    agentState.stepCounts.length > 0
+      ? agentState.stepCounts
+      : activeSignal
       ? [
           { label: "Search hits", value: String(activeSignal.literatureCount) },
           { label: "Screened items", value: String((activeSignal.literatureLinks ?? []).length) },
           { label: "Evidence blocks", value: String(activeSignal.evidence.length) },
           { label: "Citations", value: String(activeSignal.aiAssessment?.citations.length ?? 0) },
         ]
-      : [])
+      : []
 
   // HITL: Backend calls "screen_literature" → renders inline Elicit-style card
   useHumanInTheLoop({

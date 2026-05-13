@@ -9,6 +9,7 @@ import {
 } from "@/lib/safety/display-adapters"
 
 import { type SafetyAgentCaseEvent } from "../agent/SafetyAgentPanel"
+import { type SafetyAgentState } from "../agent/agent-state"
 import { type SafetyVisibleChatMessage } from "../agent/SafetyCommandBar"
 import {
   type AmbientCaseEntry,
@@ -33,7 +34,7 @@ interface QueuedSafetyCommand {
 type ReviewerUser = { id?: string } | null
 
 interface UseAmbientCaseTimelineArgs {
-  agentState: Record<string, unknown> | null
+  agentState: SafetyAgentState
   selectedSignal: SafetySignalDisplay | undefined
   setActiveTab: (tab: "discovery" | "review" | "reports", signalIdOverride?: string | null) => void
   setRightPanelMode: (mode: "detail" | "agent") => void
