@@ -1,9 +1,18 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useContext, useState } from "react"
+
+import { ToastContext } from "@/components/atomic/toast"
 
 import { type SafetyScanReviewItem, type SafetySignalDisplay } from "../types"
 import { type SafetyWorkspaceTab } from "../layout/use-safety-workspace-state"
+
+type ToastInput = { type: "success" | "error" | "info"; title: string; description?: string }
+
+function useOptionalToast(): (toast: ToastInput) => void {
+  const ctx = useContext(ToastContext)
+  return ctx?.showToast ?? (() => {})
+}
 
 interface UseSafetyScanReviewArgs {
   signals: SafetySignalDisplay[]
@@ -19,6 +28,7 @@ export function useSafetyScanReview({
   setRightPanelMode,
 }: UseSafetyScanReviewArgs) {
   const [scanReviewItems, setScanReviewItems] = useState<SafetyScanReviewItem[]>([])
+  const showToast = useOptionalToast()
 
   const stageScanReviewItem = useCallback(
     async (item: SafetyScanReviewItem) => {
@@ -27,19 +37,32 @@ export function useSafetyScanReview({
         (signal) => signal.product === item.product && signal.event === item.event,
       )
 
+      let stagedCount = 0
       setScanReviewItems((currentItems) => {
         const nextItems = currentItems.filter((currentItem) => currentItem.id !== item.id)
-        if (matchingSignal) {
-          return nextItems
-        }
-
-        return [item, ...nextItems]
+        const finalItems = matchingSignal ? nextItems : [item, ...nextItems]
+        stagedCount = finalItems.length
+        return finalItems
       })
 
-      setActiveTab("review", matchingSignal?.id ?? null)
-      setRightPanelMode("detail")
+      if (matchingSignal) {
+        showToast({
+          type: "success",
+          title: `${item.product} / ${item.event} added to Review`,
+          description: "Open the Review workflow to triage the matched signal.",
+        })
+      } else {
+        showToast({
+          type: "info",
+          title: `${item.product} / ${item.event} staged for Review`,
+          description:
+            stagedCount === 1
+              ? "1 item staged. Open the Review workflow when ready to triage."
+              : `${stagedCount} items staged. Open the Review workflow when ready to triage.`,
+        })
+      }
     },
-    [refreshSignals, setActiveTab, setRightPanelMode, signals],
+    [refreshSignals, showToast, signals],
   )
 
   const dismissScanReviewItem = useCallback((itemId: string) => {

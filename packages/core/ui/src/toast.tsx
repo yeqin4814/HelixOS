@@ -19,6 +19,8 @@ interface ToastContextType {
 
 const ToastContext = React.createContext<ToastContextType | undefined>(undefined)
 
+export { ToastContext }
+
 export function useToast() {
     const context = React.useContext(ToastContext)
     if (!context) {

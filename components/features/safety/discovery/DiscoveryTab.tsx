@@ -962,7 +962,14 @@ export function DiscoveryTab({
                   <WatchlistScanPanel
                     products={monitoredProducts}
                     onScanComplete={onScanComplete ?? (() => undefined)}
-                    onStageReviewItem={onStageReviewItem}
+                    onStageReviewItem={
+                      onStageReviewItem
+                        ? async (item) => {
+                            await onStageReviewItem(item)
+                            setSelectedLauncher("review")
+                          }
+                        : undefined
+                    }
                   />
                 </section>
               ) : null}
