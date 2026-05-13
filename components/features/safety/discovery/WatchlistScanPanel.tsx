@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { type SafetyScanReviewItem } from "../types"
 
 interface MonitoredProduct {
   id: string
@@ -76,6 +77,7 @@ interface ScanSummary {
 interface WatchlistScanPanelProps {
   products: MonitoredProduct[]
   onScanComplete: () => void
+  onStageReviewItem?: (item: SafetyScanReviewItem) => void | Promise<void>
 }
 
 const SCHEDULE_STORAGE_KEY = "safety-scan-schedule"
@@ -111,7 +113,7 @@ function nextScanLabel(schedule: ScanSchedule, lastScan?: string): string {
   return next.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
 }
 
-export function WatchlistScanPanel({ products, onScanComplete }: WatchlistScanPanelProps) {
+export function WatchlistScanPanel({ products, onScanComplete, onStageReviewItem }: WatchlistScanPanelProps) {
   const activeProducts = products.filter((p) => p.status === "active")
   const dates = defaultDateRange()
   const [startDate, setStartDate] = useState(dates.start)
@@ -297,9 +299,11 @@ export function WatchlistScanPanel({ products, onScanComplete }: WatchlistScanPa
   }
 
   const isRunning = overallState === "running"
+  const hasProgressPanel = (overallState === "running" || overallState === "done" || overallState === "error") && progress.length > 0
 
   return (
-    <div className="rounded-[20px] border border-border/60 bg-card/95 p-4 shadow-[0_12px_32px_-28px_rgba(15,23,42,0.18)] dark:bg-card/90">
+    <>
+      <div className="rounded-[20px] border border-border/60 bg-card/95 p-4 shadow-[0_12px_32px_-28px_rgba(15,23,42,0.18)] dark:bg-card/90">
       <div className="flex items-start justify-between gap-3 border-b border-border/50 pb-3">
         <div>
           <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">
@@ -413,18 +417,41 @@ export function WatchlistScanPanel({ products, onScanComplete }: WatchlistScanPa
             </button>
           )}
 
-          {(overallState === "running" || overallState === "done" || overallState === "error") && progress.length > 0 && (
-            <div className="mt-4 space-y-2">
+        </>
+      )}
+      </div>
+
+      {hasProgressPanel ? (
+        <div
+          role="region"
+          aria-label="Scan progress"
+          className="xl:col-span-2 rounded-[20px] border border-border/60 bg-card/95 p-4 shadow-[0_12px_32px_-28px_rgba(15,23,42,0.18)] dark:bg-card/90"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/50 pb-3">
+            <div>
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">
                 Scan progress
               </p>
-              {progress.map((entry) => (
-                <DrugProgressRow key={entry.productId} entry={entry} />
-              ))}
+              <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+                Review live FAERS and PubMed returns in one wide intake surface, then push the items that matter into Review & Validate.
+              </p>
             </div>
-          )}
+            {summary ? (
+              <div className="flex flex-wrap gap-2">
+                {sources.faers ? <StatPill label="FAERS events" value={summary.totalFaersMatched} color="rose" /> : null}
+                {sources.pubmed ? <StatPill label="PubMed hits" value={summary.totalPubMedMatched} color="sky" /> : null}
+                <StatPill label="Candidates imported" value={summary.totalCandidatesImported} color="emerald" />
+              </div>
+            ) : null}
+          </div>
 
-          {overallState === "done" && summary && (
+          <div className="mt-4 space-y-3">
+            {progress.map((entry) => (
+              <DrugProgressRow key={entry.productId} entry={entry} onStageReviewItem={onStageReviewItem} />
+            ))}
+          </div>
+
+          {overallState === "done" && summary ? (
             <div className="mt-4 rounded-[16px] border border-emerald-200/70 bg-emerald-50/70 p-4 dark:border-emerald-400/20 dark:bg-emerald-950/30">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -432,23 +459,17 @@ export function WatchlistScanPanel({ products, onScanComplete }: WatchlistScanPa
                   <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
                     Scan complete · {summary.totalDrugsScanned} drug{summary.totalDrugsScanned !== 1 ? "s" : ""} scanned
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-3">
-                    {sources.faers && (
-                      <StatPill label="FAERS events" value={summary.totalFaersMatched} color="rose" />
-                    )}
-                    {sources.pubmed && (
-                      <StatPill label="PubMed hits" value={summary.totalPubMedMatched} color="sky" />
-                    )}
-                    <StatPill label="Candidates imported" value={summary.totalCandidatesImported} color="emerald" />
-                  </div>
-                  {summary.totalCandidatesImported > 0 && (
+                  <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
+                    Use the row-level actions above to add FAERS or PubMed findings into the review intake, or open the matching imported candidate when one already exists.
+                  </p>
+                  {summary.totalCandidatesImported > 0 ? (
                     <div className="mt-3 flex items-center gap-1.5 rounded-[12px] border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-400/20 dark:bg-amber-500/10">
                       <Sparkles className="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-400" />
                       <p className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-800 dark:text-amber-200">
                         Agent-weighted by confidence · Candidates routed to Review & Validate
                       </p>
                     </div>
-                  )}
+                  ) : null}
                 </div>
               </div>
               <button
@@ -459,20 +480,20 @@ export function WatchlistScanPanel({ products, onScanComplete }: WatchlistScanPa
                 Run another scan
               </button>
             </div>
-          )}
+          ) : null}
 
-          {overallState === "error" && (
+          {overallState === "error" ? (
             <div className="mt-4 flex items-start gap-3 rounded-[16px] border border-rose-200 bg-rose-50/70 p-4 dark:border-rose-400/20 dark:bg-rose-950/30">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
               <div>
                 <p className="text-sm font-semibold text-rose-800 dark:text-rose-300">
                   Scan completed with errors
                 </p>
-                {summary && (
+                {summary ? (
                   <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
-                    {summary.totalCandidatesImported} candidate{summary.totalCandidatesImported !== 1 ? "s" : ""} imported before errors. Check progress rows above for details.
+                    {summary.totalCandidatesImported} candidate{summary.totalCandidatesImported !== 1 ? "s" : ""} imported before errors. Check the full-width progress rows above for details.
                   </p>
-                )}
+                ) : null}
                 <button
                   type="button"
                   onClick={reset}
@@ -482,10 +503,10 @@ export function WatchlistScanPanel({ products, onScanComplete }: WatchlistScanPa
                 </button>
               </div>
             </div>
-          )}
-        </>
-      )}
-    </div>
+          ) : null}
+        </div>
+      ) : null}
+    </>
   )
 }
 
@@ -527,7 +548,13 @@ function SourceToggle({
   )
 }
 
-function DrugProgressRow({ entry }: { entry: DrugScanProgress }) {
+function DrugProgressRow({
+  entry,
+  onStageReviewItem,
+}: {
+  entry: DrugScanProgress
+  onStageReviewItem?: (item: SafetyScanReviewItem) => void | Promise<void>
+}) {
   const stateLabel: Record<DrugScanState, string> = {
     pending: "Queued",
     scanning_faers: "Scanning FAERS…",
@@ -547,6 +574,52 @@ function DrugProgressRow({ entry }: { entry: DrugScanProgress }) {
   }
 
   const isActive = entry.state === "scanning_faers" || entry.state === "scanning_pubmed" || entry.state === "importing"
+
+  const stageFaersItem = (row: FaersScanRow) => {
+    if (!onStageReviewItem) {
+      return
+    }
+
+    void onStageReviewItem({
+      id: `faers-${entry.productId}-${row.eventId}`,
+      productId: entry.productId,
+      product: entry.productName,
+      eventId: row.eventId,
+      event: row.eventName ?? row.eventId,
+      sourceType: "faers",
+      sourceLabel: "FAERS live scan",
+      summary: `${row.faersCount} FAERS reports matched ${entry.productName} with ${row.eventName ?? row.eventId}. Route this signal into reviewer triage while the import context is still fresh.`,
+      confidence: row.confidence,
+      faersCount: row.faersCount,
+      followUpSteps: [
+        "Open the matching candidate in Review & Validate if import created one.",
+        "If no candidate exists yet, keep this intake row visible until the reviewer confirms whether it should become a managed case.",
+      ],
+      createdAt: new Date().toISOString(),
+    })
+  }
+
+  const stagePubMedItem = (result: PubMedResult) => {
+    if (!onStageReviewItem) {
+      return
+    }
+
+    void onStageReviewItem({
+      id: `pubmed-${entry.productId}-${result.eventId}`,
+      productId: entry.productId,
+      product: entry.productName,
+      eventId: result.eventId,
+      event: result.eventName,
+      sourceType: "pubmed",
+      sourceLabel: "PubMed literature scan",
+      summary: result.summary,
+      confidence: result.confidence,
+      pubmedCount: result.pubmedCount,
+      sampleLinks: result.sampleLinks,
+      followUpSteps: result.followUpSteps,
+      createdAt: new Date().toISOString(),
+    })
+  }
 
   return (
     <div className="rounded-[14px] border border-border/60 bg-background/70 px-4 py-2.5">
@@ -594,9 +667,22 @@ function DrugProgressRow({ entry }: { entry: DrugScanProgress }) {
         <div className="mt-2 space-y-2 rounded-[12px] border border-rose-200/70 bg-rose-50/60 px-3 py-3 dark:border-rose-400/15 dark:bg-rose-500/10">
           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">FAERS matches</p>
           {entry.faersRows.slice(0, 3).map((row) => (
-            <div key={row.eventId} className="flex items-center justify-between gap-3 text-xs text-rose-900 dark:text-rose-100">
-              <span>{row.eventName ?? row.eventId}</span>
-              <span>{row.faersCount} reports · {Math.round(row.confidence * 100)}%</span>
+            <div key={row.eventId} className="rounded-[10px] border border-rose-200/70 bg-white/70 px-3 py-2 dark:border-rose-400/15 dark:bg-white/[0.04]">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-rose-900 dark:text-rose-100">
+                <span className="font-semibold">{row.eventName ?? row.eventId}</span>
+                <span>{row.faersCount} reports · {Math.round(row.confidence * 100)}%</span>
+              </div>
+              {onStageReviewItem ? (
+                <div className="mt-2 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => stageFaersItem(row)}
+                    className="rounded-full border border-rose-300 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-rose-800 transition hover:bg-rose-100 dark:border-rose-400/20 dark:bg-white/[0.04] dark:text-rose-100 dark:hover:bg-white/[0.08]"
+                  >
+                    Add to review table
+                  </button>
+                </div>
+              ) : null}
             </div>
           ))}
         </div>
@@ -633,6 +719,17 @@ function DrugProgressRow({ entry }: { entry: DrugScanProgress }) {
                   {result.followUpSteps.map((step) => (
                     <p key={step} className="text-xs leading-5 text-sky-900 dark:text-sky-100">{step}</p>
                   ))}
+                </div>
+              ) : null}
+              {onStageReviewItem ? (
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => stagePubMedItem(result)}
+                    className="rounded-full border border-sky-300 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-sky-800 transition hover:bg-sky-100 dark:border-sky-400/20 dark:bg-white/[0.04] dark:text-sky-100 dark:hover:bg-white/[0.08]"
+                  >
+                    Add to review table
+                  </button>
                 </div>
               ) : null}
             </div>

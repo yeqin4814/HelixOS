@@ -143,9 +143,9 @@ export function AgentWorkflowStepper({
               </span>
 
               {/* Live count badge from agent state */}
-              {isCurrent && agentState?.[`${step.id}Count`] && (
+              {isCurrent && Boolean(agentState?.[`${step.id}Count`]) && (
                 <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[9px] font-black text-amber-400">
-                  {String(agentState[`${step.id}Count`])}
+                  {String(agentState?.[`${step.id}Count`])}
                 </span>
               )}
             </div>
@@ -168,7 +168,7 @@ export function AgentWorkflowStepper({
         <div className="ml-4 flex shrink-0 items-center gap-2 rounded-full border border-amber-500/15 bg-amber-500/8 px-3 py-1">
           <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-amber-400" />
           <span className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">
-            {String(agentState.stepDetail)}
+            {String(agentState?.stepDetail)}
           </span>
         </div>
       )}

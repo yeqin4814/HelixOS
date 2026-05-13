@@ -1,6 +1,6 @@
 "use client"
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter, useSearchParams, type ReadonlyURLSearchParams } from "next/navigation"
 import { useEffect, useMemo, useState } from "react"
 
 export type SafetyWorkspaceTab = "discovery" | "review" | "reports"
@@ -25,15 +25,21 @@ export function normalizeSafetyWorkspaceTab(value: string | null | undefined): S
 }
 
 export function useSafetyWorkspaceState(initialSignalId?: string) {
-  const { searchParams, router, pathname } = useOptionalNavigation()
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
   const deepLinkedSignalId = readSignalIdFromSearchParams(searchParams)
-  const [activeSignalId, setActiveSignalIdState] = useState<string | undefined>(() => deepLinkedSignalId ?? readStoredActiveSignalId() ?? initialSignalId)
-  const [rightPanelMode, setRightPanelMode] = useState<SafetyWorkspaceRightPanelMode>("detail")
-
-  const activeTab = useMemo(
+  const urlTab = useMemo(
     () => normalizeSafetyWorkspaceTab(searchParams.get("tab")),
     [searchParams],
   )
+  const [activeSignalId, setActiveSignalIdState] = useState<string | undefined>(() => deepLinkedSignalId ?? readStoredActiveSignalId() ?? initialSignalId)
+  const [activeTab, setActiveTabState] = useState<SafetyWorkspaceTab>(urlTab)
+  const [rightPanelMode, setRightPanelMode] = useState<SafetyWorkspaceRightPanelMode>("detail")
+
+  useEffect(() => {
+    setActiveTabState(urlTab)
+  }, [urlTab])
 
   useEffect(() => {
     writeStoredSafetyWorkspaceTab(activeTab)
@@ -56,19 +62,31 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
       return
     }
 
-    setActiveSignalIdState(deepLinkedSignalId)
-    setRightPanelMode("detail")
+    const frame = window.requestAnimationFrame(() => {
+      setActiveSignalIdState(deepLinkedSignalId)
+      setRightPanelMode("detail")
+    })
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+    }
   }, [deepLinkedSignalId])
 
-  const setActiveTab = (nextTab: SafetyWorkspaceTab) => {
+  const setActiveTab = (nextTab: SafetyWorkspaceTab, signalIdOverride?: string | null) => {
+    const nextSignalId = signalIdOverride === undefined ? activeSignalId : signalIdOverride ?? undefined
+
+    setActiveTabState(nextTab)
+    if (signalIdOverride !== undefined) {
+      setActiveSignalIdState(nextSignalId)
+    }
     writeStoredSafetyWorkspaceTab(nextTab)
-    if (activeSignalId && nextTab !== "discovery") {
-      writeStoredCaseStage(activeSignalId, nextTab)
+    if (nextSignalId && nextTab !== "discovery") {
+      writeStoredCaseStage(nextSignalId, nextTab)
     }
     const params = new URLSearchParams(searchParams.toString())
     params.set("tab", nextTab)
-    if (activeSignalId) {
-      params.set("signalId", activeSignalId)
+    if (nextSignalId) {
+      params.set("signalId", nextSignalId)
     } else {
       params.delete("signalId")
     }
@@ -90,6 +108,7 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
       return
     }
 
+    setActiveTabState(nextTab)
     writeStoredSafetyWorkspaceTab(nextTab)
     writeStoredCaseStage(signalId, nextTab)
     const params = new URLSearchParams(searchParams.toString())
@@ -220,21 +239,5 @@ function writeStoredCaseStage(signalId: string, tab: SafetyWorkspaceTab) {
     window.sessionStorage.setItem(CASE_STAGE_STORAGE_KEY, JSON.stringify(parsed))
   } catch {
     return
-  }
-}
-
-function useOptionalNavigation() {
-  try {
-    return {
-      searchParams: useSearchParams(),
-      router: useRouter(),
-      pathname: usePathname(),
-    }
-  } catch {
-    return {
-      searchParams: new URLSearchParams(),
-      router: { replace: () => undefined },
-      pathname: "/safety",
-    }
   }
 }

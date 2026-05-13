@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { useAgent } from "@copilotkit/react-core/v2"
 
 import {
@@ -55,7 +55,7 @@ export function useSafetyAgent(activeTab: SafetyWorkspaceTab, activeSignal?: Saf
   const quickActions = QUICK_ACTIONS[activeTab]
   
   // Derive ambient status from agent state
-  const ambientStatus = useMemo(() => {
+  const ambientStatus = (() => {
     if (agent.isRunning) {
       return `Agent analyzing ${activeTab} signals...`
     }
@@ -64,10 +64,10 @@ export function useSafetyAgent(activeTab: SafetyWorkspaceTab, activeSignal?: Saf
       return `Ready to analyze: ${activeSignal.product} / ${activeSignal.event}`
     }
     return `Agent idle — awaiting ${activeTab} action`
-  }, [agent.isRunning, activeTab, activeSignal])
+  })()
 
   // Derive ambient insight from agent reasoning or signal context
-  const ambientInsight = useMemo(() => {
+  const ambientInsight = (() => {
     if (agent.state?.insight) {
       return agent.state.insight as string
     }
@@ -75,7 +75,7 @@ export function useSafetyAgent(activeTab: SafetyWorkspaceTab, activeSignal?: Saf
       return `No signal selected for ${activeTab} analysis`
     }
     return `${activeSignal.product} / ${activeSignal.event}: ${activeSignal.summary}`
-  }, [agent.state?.insight, activeSignal, activeTab])
+  })()
 
   const createSuggestion = (action: QuickAction): SafetyAgentSuggestion => {
     const draft = activeSignal ? activeSignal.aiAssessment ?? buildAiAssessmentStub(activeSignal) : undefined
@@ -107,7 +107,7 @@ export function useSafetyAgent(activeTab: SafetyWorkspaceTab, activeSignal?: Saf
 
     // Emit prompt to agent through tool interface
     // This triggers a tool call in the agent backend
-    void agent.emit({
+    void (agent as { emit?: (event: unknown) => void }).emit?.({
       type: "tool_call",
       toolName: "safety_freeform_analysis",
       args: {

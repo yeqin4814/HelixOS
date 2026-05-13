@@ -260,7 +260,9 @@ export function DrugWatchlistPanel({ products, isPVAdmin, onProductAdded }: Drug
           <div className="mt-3 flex items-center gap-2">
             <button
               type="button"
-              onClick={handleAddDrug}
+              onClick={() => {
+                void handleAddDrug()
+              }}
               disabled={addState === "adding" || !drugName.trim()}
               className="flex items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary-foreground transition enabled:hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >

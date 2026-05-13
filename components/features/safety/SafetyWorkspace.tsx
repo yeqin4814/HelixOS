@@ -13,7 +13,7 @@ import { SafetyTabWorkspace } from "./layout/SafetyTabWorkspace"
  */
 export function SafetyWorkspace() {
   return (
-    <CopilotKit runtimeUrl="/api/copilotkit">
+    <CopilotKit runtimeUrl="/api/copilotkit" enableInspector={false}>
       <SafetyTabWorkspace />
     </CopilotKit>
   )

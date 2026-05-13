@@ -2,10 +2,20 @@
 
 import { BookMarked, CheckCircle2, HelpCircle, XCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { type SafetySignalDisplay, type SafetyEvidenceItem } from "../types"
+import {
+  type SafetyBranchArtifactDisplay,
+  type SafetySignalDisplay,
+  type SafetyEvidenceItem,
+} from "../types"
 
 interface SignalEvidencePanelProps {
   signal: SafetySignalDisplay
+  onReuseBranchArtifact?: (artifact: SafetyBranchArtifactDisplay) => void
+  onUpdateBranchArtifactDecision?: (
+    artifact: SafetyBranchArtifactDisplay,
+    reviewerDecision: "accepted" | "rejected" | "needs_review",
+  ) => void
+  onOpenReportArtifact?: () => void
 }
 
 const kindTone: Record<SafetyEvidenceItem["kind"], string> = {
@@ -20,13 +30,108 @@ const confidenceTone: Record<SafetyEvidenceItem["confidence"], string> = {
   low: "text-slate-500 dark:text-stone-400",
 }
 
-export function SignalEvidencePanel({ signal }: SignalEvidencePanelProps) {
+export function SignalEvidencePanel({
+  signal,
+  onReuseBranchArtifact,
+  onUpdateBranchArtifactDecision,
+  onOpenReportArtifact,
+}: SignalEvidencePanelProps) {
   return (
     <div className="rounded-[28px] border border-slate-200 bg-white/92 p-5 shadow-premium backdrop-blur-xl dark:border-white/10 dark:bg-stone-950/72 dark:shadow-[0_28px_90px_-50px_rgba(0,0,0,0.9)]">
       <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.28em] text-slate-400 dark:text-stone-500">
         <BookMarked className="h-3.5 w-3.5" />
         Evidence &amp; Provenance
       </div>
+
+      {(signal.branchArtifacts?.length ?? 0) > 0 ? (
+        <div className="mt-4 rounded-[22px] border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-400/20 dark:bg-sky-500/10">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-sky-800 dark:text-sky-200">
+            Saved workflow artifacts
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-stone-300">
+            Reuse saved comparison and citation artifacts as inputs for the next agent pass instead of rebuilding them from scratch.
+          </p>
+          <div className="mt-4 space-y-3">
+            {signal.branchArtifacts?.map((artifact) => (
+              <div
+                key={artifact.id}
+                className="rounded-[18px] border border-sky-200 bg-white/85 p-4 dark:border-sky-400/20 dark:bg-white/[0.04]"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-stone-500">
+                      {artifact.label}
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-stone-100">
+                      {artifact.title}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-stone-300">
+                      {artifact.summary}
+                    </p>
+                    {artifact.provenance ? (
+                      <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-stone-500">
+                        {artifact.provenance}
+                      </p>
+                    ) : null}
+                  </div>
+                  <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-200">
+                    {artifact.generatedAt}
+                  </span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {artifact.rows.slice(0, 2).map((row) => (
+                    <span
+                      key={`${artifact.id}-${row.label}`}
+                      className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-300"
+                    >
+                      {row.label}: {row.value}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-center gap-2">
+                  <RelevanceButton
+                    label="Relevant"
+                    icon={CheckCircle2}
+                    active={artifact.reviewerDecision === "accepted"}
+                    activeClass="border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                    onClick={() => onUpdateBranchArtifactDecision?.(artifact, "accepted")}
+                  />
+                  <RelevanceButton
+                    label="Not Relevant"
+                    icon={XCircle}
+                    active={artifact.reviewerDecision === "rejected"}
+                    activeClass="border-rose-500/40 bg-rose-500/10 text-rose-300"
+                    onClick={() => onUpdateBranchArtifactDecision?.(artifact, "rejected")}
+                  />
+                  <RelevanceButton
+                    label="Needs Review"
+                    icon={HelpCircle}
+                    active={artifact.reviewerDecision === "needs_review" || !artifact.reviewerDecision}
+                    activeClass="border-amber-500/40 bg-amber-500/10 text-amber-300"
+                    onClick={() => onUpdateBranchArtifactDecision?.(artifact, "needs_review")}
+                  />
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onReuseBranchArtifact?.(artifact)}
+                    className="rounded-full border border-sky-300 bg-sky-50 px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-sky-800 transition hover:bg-sky-100 dark:border-sky-400/25 dark:bg-sky-500/10 dark:text-sky-100 dark:hover:bg-sky-500/16"
+                  >
+                    Reuse in agent workflow
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenReportArtifact?.()}
+                    className="rounded-full border border-slate-200 bg-white px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-200 dark:hover:bg-white/[0.08]"
+                  >
+                    Open report artifact
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="mt-4 space-y-3">
         {signal.evidence.length === 0 ? (
@@ -115,15 +220,18 @@ function RelevanceButton({
   icon: Icon,
   active,
   activeClass,
+  onClick,
 }: {
   label: string
   icon: typeof CheckCircle2
   active: boolean
   activeClass: string
+  onClick?: () => void
 }) {
   return (
     <button
       type="button"
+      onClick={onClick}
       className={cn(
         "flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.18em] transition-all",
         active

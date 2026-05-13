@@ -47,6 +47,20 @@ export interface SafetyAiSummaryDraft {
   citations: AiCitation[]
 }
 
+export interface SafetyBranchArtifactDisplay {
+  id: string
+  label: string
+  title: string
+  summary: string
+  provenance?: string
+  reviewerDecision?: "accepted" | "rejected" | "needs_review"
+  rows: Array<{
+    label: string
+    value: string
+  }>
+  generatedAt: string
+}
+
 export interface SafetyLiteratureReviewItem {
   id: string
   title: string
@@ -54,6 +68,31 @@ export interface SafetyLiteratureReviewItem {
   pmcId?: string
   relevanceScore?: number
   status: "pending" | "accepted" | "rejected"
+}
+
+export interface SafetyScanResultLink {
+  pubmedId?: string
+  title: string
+  journal?: string
+  publicationDate?: string
+  url: string
+}
+
+export interface SafetyScanReviewItem {
+  id: string
+  productId: string
+  product: string
+  eventId: string
+  event: string
+  sourceType: "faers" | "pubmed"
+  sourceLabel: string
+  summary: string
+  confidence: number
+  faersCount?: number
+  pubmedCount?: number
+  sampleLinks?: SafetyScanResultLink[]
+  followUpSteps: string[]
+  createdAt: string
 }
 
 export interface SafetyExportArtifactDisplay {
@@ -82,6 +121,7 @@ export interface SafetySignalDisplay {
   evidence: SafetyEvidenceItem[]
   literatureLinks?: SafetyLiteratureReviewItem[]
   timeline: SafetyAuditEntry[]
+  branchArtifacts?: SafetyBranchArtifactDisplay[]
   /** Elicit-inspired: detection rule breakdown */
   ruleBreakdown?: {
     ruleName: string

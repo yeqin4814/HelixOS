@@ -5,7 +5,7 @@ import { ArrowUp, ChevronDown, Plus, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { classifyDiscoveryCommand, type DiscoveryCommandResult } from "@/lib/services/safety/discovery-command-service"
 
-import { type SafetySignalDisplay } from "../types"
+import { type SafetyScanReviewItem, type SafetySignalDisplay } from "../types"
 import { DrugWatchlistPanel } from "./DrugWatchlistPanel"
 import { WatchlistScanPanel } from "./WatchlistScanPanel"
 
@@ -22,6 +22,7 @@ interface DiscoveryTabProps {
   onSelectSignal: (signalId: string) => void
   onOpenSignalCase?: (signalId: string, fallbackZone?: "review" | "reports") => void
   onOpenZone?: (zone: "discovery" | "review" | "reports") => void
+  onSubmitDiscoveryQuery?: (query: string) => void
   isPVAdmin?: boolean
   monitoredProducts?: MonitoredProduct[]
   canvasMode?: boolean
@@ -29,6 +30,7 @@ interface DiscoveryTabProps {
   onScanComplete?: () => void
   /** Called after a product is added to refresh config */
   onProductAdded?: () => void
+  onStageReviewItem?: (item: SafetyScanReviewItem) => void | Promise<void>
 }
 
 interface DiscoveryIntentPreview {
@@ -52,11 +54,13 @@ export function DiscoveryTab({
   onSelectSignal,
   onOpenSignalCase,
   onOpenZone,
+  onSubmitDiscoveryQuery,
   isPVAdmin = false,
   monitoredProducts = [],
   canvasMode = false,
   onScanComplete,
   onProductAdded,
+  onStageReviewItem,
 }: DiscoveryTabProps) {
   const activeWatchlistCount = monitoredProducts.filter((product) => product.status === "active").length
   const [recentDiscoverySearches, setRecentDiscoverySearches] = useState<RecentDiscoverySearch[]>(() => loadRecentDiscoverySearches())
@@ -132,7 +136,7 @@ export function DiscoveryTab({
           {
             key: "extract-data" as const,
             title: "Extract data",
-            metric: `${signals.length} candidate${signals.length === 1 ? "" : "s"}`,
+            metric: "0 candidates",
           },
         ]
       : []),
@@ -279,6 +283,10 @@ export function DiscoveryTab({
       const nextQuery = draftPrompt.trim() || activeGhostPrompt
       const nextRecentSearches = rememberDiscoverySearch(recentDiscoverySearches, nextQuery)
       setRecentDiscoverySearches(nextRecentSearches)
+      if (onSubmitDiscoveryQuery) {
+        onSubmitDiscoveryQuery(nextQuery)
+        return
+      }
       void executeDiscoveryCommandWithFilters(nextQuery)
       return
     }
@@ -377,13 +385,25 @@ export function DiscoveryTab({
   }
 
   useEffect(() => {
-    setGhostPromptIndex(0)
-    setGhostPromptLength(0)
-    setGhostPromptPhase("typing")
+    const frame = window.requestAnimationFrame(() => {
+      setGhostPromptIndex(0)
+      setGhostPromptLength(0)
+      setGhostPromptPhase("typing")
+    })
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+    }
   }, [discoveryGhostPrompts])
 
   useEffect(() => {
-    setShowSecondaryIntentActions(false)
+    const frame = window.requestAnimationFrame(() => {
+      setShowSecondaryIntentActions(false)
+    })
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+    }
   }, [draftPrompt, primaryIntentAction?.title, selectedLauncher])
 
   useEffect(() => {
@@ -428,27 +448,34 @@ export function DiscoveryTab({
   }, [activeGhostPrompt, discoveryGhostPrompts, draftPrompt, ghostPromptLength, ghostPromptPhase, selectedLauncher])
 
   useEffect(() => {
-    if (selectedLauncher !== "discovery") {
+    const resetIntentState = () => {
       setIntentPreview(null)
+      setIntentError(null)
       setIntentState("idle")
-      return
+    }
+
+    if (selectedLauncher !== "discovery") {
+      const frame = window.requestAnimationFrame(resetIntentState)
+      return () => {
+        window.cancelAnimationFrame(frame)
+      }
     }
 
     let cancelled = false
     const query = draftPrompt.trim()
 
     if (query.length === 0) {
-      setIntentPreview(null)
-      setIntentError(null)
-      setIntentState("idle")
-      return
+      const frame = window.requestAnimationFrame(resetIntentState)
+      return () => {
+        window.cancelAnimationFrame(frame)
+      }
     }
 
     if (classifyDiscoveryCommand(query).kind === "drug-research") {
-      setIntentPreview(null)
-      setIntentError(null)
-      setIntentState("idle")
-      return
+      const frame = window.requestAnimationFrame(resetIntentState)
+      return () => {
+        window.cancelAnimationFrame(frame)
+      }
     }
 
     const timeoutId = window.setTimeout(() => {
@@ -515,6 +542,7 @@ export function DiscoveryTab({
                     key={card.key}
                     type="button"
                     onClick={() => handleLauncherSelect(card.key)}
+                    aria-label={card.title}
                     className={cn(
                       "flex w-full items-center justify-between rounded-[14px] px-3 py-2.5 text-left transition",
                       selectedLauncher === card.key
@@ -524,6 +552,9 @@ export function DiscoveryTab({
                   >
                     <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
                       {card.title}
+                    </span>
+                    <span aria-hidden="true" className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">
+                      {card.metric}
                     </span>
                   </button>
                 ))}
@@ -538,6 +569,7 @@ export function DiscoveryTab({
                       key={tool.key}
                       type="button"
                       onClick={() => handleLauncherSelect(tool.key)}
+                      aria-label={tool.title}
                       className={cn(
                         "flex w-full items-center justify-between rounded-[14px] px-3 py-2.5 text-left transition",
                         selectedLauncher === tool.key
@@ -546,6 +578,9 @@ export function DiscoveryTab({
                       )}
                     >
                       <span className="flex items-center gap-2 text-sm font-semibold text-foreground">{tool.title}</span>
+                      <span aria-hidden="true" className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">
+                        {tool.metric}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -577,6 +612,27 @@ export function DiscoveryTab({
             </section>
 
             <section className="space-y-4">
+              {selectedLauncher === "discovery" && resumeCards.length > 0 ? (
+                <section className="rounded-[22px] border border-border/60 bg-card/95 p-4 shadow-[0_20px_60px_-56px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:bg-card/90">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Resume latest case</p>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                        Reopen the most recent safety case from Discovery before starting a brand-new query.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <SignalSuggestionCard
+                      signal={resumeCards[0]}
+                      label={launcherLabelForSignal(resumeCards[0])}
+                      description={resumeDescriptionForSignal(resumeCards[0])}
+                      onOpen={() => handleOpenSignalWorkflow(resumeCards[0])}
+                    />
+                  </div>
+                </section>
+              ) : null}
+
               <section className="p-0">
                 <div className="rounded-[22px] border border-border/60 bg-background p-4 shadow-sm">
                   <div className="relative min-h-[118px]">
@@ -830,21 +886,6 @@ export function DiscoveryTab({
                 </div>
               </section>
 
-              {showOperationalPanels ? (
-                <section className="grid gap-4 xl:grid-cols-2">
-                  <DrugWatchlistPanel
-                    products={monitoredProducts}
-                    isPVAdmin={isPVAdmin}
-                    onProductAdded={onProductAdded ?? (() => undefined)}
-                  />
-
-                  <WatchlistScanPanel
-                    products={monitoredProducts}
-                    onScanComplete={onScanComplete ?? (() => undefined)}
-                  />
-                </section>
-              ) : null}
-
               {!hideDiscoveryRecommendationCards && (showSearchHistory || resumeCards.length > 0 || suggestedCards.length > 0) ? (
                 <section className="grid gap-4 xl:grid-cols-2">
                   {showSearchHistory ? (
@@ -907,6 +948,22 @@ export function DiscoveryTab({
                       </div>
                     </section>
                   ) : null}
+                </section>
+              ) : null}
+
+              {showOperationalPanels ? (
+                <section className="grid gap-4 xl:grid-cols-2">
+                  <DrugWatchlistPanel
+                    products={monitoredProducts}
+                    isPVAdmin={isPVAdmin}
+                    onProductAdded={onProductAdded ?? (() => undefined)}
+                  />
+
+                  <WatchlistScanPanel
+                    products={monitoredProducts}
+                    onScanComplete={onScanComplete ?? (() => undefined)}
+                    onStageReviewItem={onStageReviewItem}
+                  />
                 </section>
               ) : null}
             </section>

@@ -309,7 +309,7 @@ export function SignalDetailPanel({
             <button
               key={action.label}
               type="button"
-              onClick={() => (action.toState ? handleProtectedActionClick(action) : undefined)}
+              onClick={() => ("toState" in action ? handleProtectedActionClick(action) : undefined)}
               className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-200 dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
             >
               {action.label}
@@ -410,7 +410,7 @@ function RuleMetric({
   )
 }
 
-function getAvailableActions(state: SafetySignalDisplay["state"]) {
+function getAvailableActions(state: SafetySignalDisplay["state"]): Array<{ label: string } | ProtectedAction> {
   switch (state) {
     case "candidate":
       return [{ label: "Assign reviewer" }, { label: "Move to in review" }, { label: "Dismiss (No Action)" }]
