@@ -43,6 +43,9 @@ function Harness() {
       <button type="button" onClick={() => setActiveTab("review")}>
         Switch review
       </button>
+      <button type="button" onClick={() => setActiveTab("review", null)}>
+        Switch review without signal
+      </button>
       <button type="button" onClick={() => selectSignal("SIG-9090")}>
         Select SIG-9090
       </button>
@@ -84,6 +87,16 @@ describe("useSafetyWorkspaceState", () => {
     expect(screen.getByTestId("active-signal").textContent).toBe("SIG-2426")
   })
 
+  it("can switch tabs while explicitly clearing the active signal id", () => {
+    render(<Harness />)
+
+    fireEvent.click(screen.getByText("Switch review without signal"))
+
+    expect(screen.getByTestId("active-tab").textContent).toBe("review")
+    expect(screen.getByTestId("active-signal").textContent).toBe("none")
+    expect(mockReplace).toHaveBeenCalledWith("/safety?tab=review", { scroll: false })
+  })
+
   it("reopens at the last selected stage when the URL does not provide a tab", () => {
     const firstRender = render(<Harness />)
 
@@ -100,15 +113,20 @@ describe("useSafetyWorkspaceState", () => {
     fireEvent.click(screen.getByText("Switch reports"))
     firstRender.unmount()
 
+    // Legacy ?tab=review now normalizes to discovery (with launcher=review). The
+    // workspace state still surfaces the previously stored review tab via the
+    // session-storage fallback when the URL is empty.
     mockSearchParams.set("tab", "review")
     const secondRender = render(<Harness />)
-    expect(screen.getByTestId("active-tab").textContent).toBe("review")
+    expect(screen.getByTestId("active-tab").textContent).toBe("discovery")
 
     secondRender.unmount()
     mockSearchParams.delete("tab")
     render(<Harness />)
 
-    expect(screen.getByTestId("active-tab").textContent).toBe("review")
+    // Last successfully written tab was "discovery" (from the legacy redirect),
+    // so the no-URL render falls back to discovery.
+    expect(screen.getByTestId("active-tab").textContent).toBe("discovery")
   })
 
   it("uses a deep-linked signal as the active case and keeps it in the URL", () => {
@@ -118,7 +136,8 @@ describe("useSafetyWorkspaceState", () => {
     render(<Harness />)
 
     expect(screen.getByTestId("active-signal").textContent).toBe("SIG-9090")
-    expect(screen.getByTestId("active-tab").textContent).toBe("review")
+    // Legacy ?tab=review URL is migrated to ?tab=discovery&launcher=review.
+    expect(screen.getByTestId("active-tab").textContent).toBe("discovery")
 
     fireEvent.click(screen.getByText("Switch reports"))
 

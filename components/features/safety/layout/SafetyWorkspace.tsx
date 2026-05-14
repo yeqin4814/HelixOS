@@ -79,8 +79,12 @@ function SafetyWorkspaceInner() {
     setRightPanelMode,
   })
 
+  // Effective tab for view-based logic: collapse "discovery + launcher=review" to "review".
+  const isReviewView = activeTab === "review" || (activeTab === "discovery" && discoveryLauncher === "review")
+  const viewTab: SafetyWorkspaceTab = isReviewView ? "review" : activeTab
+
   const selectedSignal = useSafetySignalSelection({
-    activeTab,
+    activeTab: viewTab,
     activeSignalId,
     signals,
     filteredSignals,
@@ -119,13 +123,11 @@ function SafetyWorkspaceInner() {
   })
 
   const activeWatchlistCount = monitoredProducts.filter((product) => product.status === "active").length
-  const isReviewView = activeTab === "review" || (activeTab === "discovery" && discoveryLauncher === "review")
   const isStandaloneDiscovery = activeTab === "discovery" && discoveryLauncher !== "review"
   const isCanvasTab = isReviewView || activeTab === "reports"
   const showAgentCaseSurface = isReviewView && rightPanelMode === "agent" && !selectedSignal && Boolean(activeCasePrompt)
   const showAuxRail = !isStandaloneDiscovery && (!isCanvasTab || Boolean(activeSignalId))
-  // Effective tab for hero / aux-rail / next-step rendering: collapse "discovery + launcher=review" to "review".
-  const viewTab: SafetyWorkspaceTab = isReviewView ? "review" : activeTab
+  // viewTab is derived earlier (above useSafetySignalSelection call).
 
   const workflowGuide = buildWorkflowGuide({
     activeTab,

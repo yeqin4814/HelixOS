@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname, useRouter, useSearchParams, type ReadonlyURLSearchParams } from "next/navigation"
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { type DiscoveryLauncherKey } from "../discovery/DiscoveryTab"
 
@@ -39,9 +39,11 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
   const router = useRouter()
   const pathname = usePathname()
   const deepLinkedSignalId = readSignalIdFromSearchParams(searchParams)
-  const urlTab = useMemo(
-    () => normalizeSafetyWorkspaceTab(searchParams.get("tab")),
-    [searchParams],
+  const rawUrlTab = searchParams.get("tab")
+  const isLegacyReviewUrl = rawUrlTab === "review"
+  const urlTab = useMemo<SafetyWorkspaceTab>(
+    () => (isLegacyReviewUrl ? "discovery" : normalizeSafetyWorkspaceTab(rawUrlTab)),
+    [isLegacyReviewUrl, rawUrlTab],
   )
   const urlLauncher = useMemo<DiscoveryLauncherKey | undefined>(
     () => {
@@ -49,9 +51,11 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
       if (raw && VALID_LAUNCHERS.includes(raw as DiscoveryLauncherKey)) {
         return raw as DiscoveryLauncherKey
       }
+      // Legacy ?tab=review → force review launcher.
+      if (isLegacyReviewUrl) return "review"
       return undefined
     },
-    [searchParams],
+    [isLegacyReviewUrl, searchParams],
   )
   const [activeSignalId, setActiveSignalIdState] = useState<string | undefined>(() => deepLinkedSignalId ?? readStoredActiveSignalId() ?? initialSignalId)
   const [activeTab, setActiveTabState] = useState<SafetyWorkspaceTab>(urlTab)
@@ -67,6 +71,17 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
       setDiscoveryLauncherState(urlLauncher)
     }
   }, [urlLauncher])
+
+  // Migrate legacy ?tab=review URLs to ?tab=discovery&launcher=review (one-shot).
+  const legacyRedirectFiredRef = useRef(false)
+  useEffect(() => {
+    if (!isLegacyReviewUrl || legacyRedirectFiredRef.current) return
+    legacyRedirectFiredRef.current = true
+    const params = new URLSearchParams(searchParams.toString())
+    params.set("tab", "discovery")
+    params.set("launcher", "review")
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+  }, [isLegacyReviewUrl, pathname, router, searchParams])
 
   useEffect(() => {
     writeStoredSafetyWorkspaceTab(activeTab)
