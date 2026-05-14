@@ -1,6 +1,6 @@
 "use client"
 
-import { DiscoveryTab } from "../discovery/DiscoveryTab"
+import { DiscoveryTab, type DiscoveryLauncherKey } from "../discovery/DiscoveryTab"
 import { ReviewValidateTab } from "../review/ReviewValidateTab"
 import { ReportsTab } from "../reports/ReportsTab"
 import {
@@ -53,6 +53,8 @@ interface SafetyMainPanelProps {
     prompt: string
     artifact: SafetyBranchArtifactDisplay
   }) => Promise<void>
+  discoveryLauncher: DiscoveryLauncherKey
+  setDiscoveryLauncher: (key: DiscoveryLauncherKey) => void
 }
 
 export function SafetyMainPanel(props: SafetyMainPanelProps) {
@@ -92,6 +94,8 @@ export function SafetyMainPanel(props: SafetyMainPanelProps) {
     generateAiDraft,
     generateExport,
     launchAndPersistFollowUpBranch,
+    discoveryLauncher,
+    setDiscoveryLauncher,
   } = props
 
   return (
@@ -109,6 +113,8 @@ export function SafetyMainPanel(props: SafetyMainPanelProps) {
           canvasMode={true}
           onScanComplete={refreshSignals}
           onStageReviewItem={stageScanReviewItem}
+          selectedLauncher={discoveryLauncher}
+          onLauncherChange={setDiscoveryLauncher}
           onProductAdded={() => {
             fetch("/api/safety/config", { credentials: "include" })
               .then((res) => (res.ok ? res.json() : null))

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { ArrowUp, ChevronDown, Plus, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { classifyDiscoveryCommand, type DiscoveryCommandResult } from "@/lib/services/safety/discovery-command-service"
@@ -31,6 +31,10 @@ interface DiscoveryTabProps {
   /** Called after a product is added to refresh config */
   onProductAdded?: () => void
   onStageReviewItem?: (item: SafetyScanReviewItem) => void | Promise<void>
+  /** Externally controlled launcher selection (URL-driven). When provided, overrides internal state. */
+  selectedLauncher?: DiscoveryLauncherKey
+  /** Notified when the user (or stage flow) changes launcher selection. */
+  onLauncherChange?: (key: DiscoveryLauncherKey) => void
 }
 
 interface DiscoveryIntentPreview {
@@ -61,10 +65,20 @@ export function DiscoveryTab({
   onScanComplete,
   onProductAdded,
   onStageReviewItem,
+  selectedLauncher: controlledLauncher,
+  onLauncherChange,
 }: DiscoveryTabProps) {
   const activeWatchlistCount = monitoredProducts.filter((product) => product.status === "active").length
   const [recentDiscoverySearches, setRecentDiscoverySearches] = useState<RecentDiscoverySearch[]>(() => loadRecentDiscoverySearches())
-  const [selectedLauncher, setSelectedLauncher] = useState<DiscoveryLauncherKey>("discovery")
+  const [internalLauncher, setInternalLauncher] = useState<DiscoveryLauncherKey>(controlledLauncher ?? "discovery")
+  const selectedLauncher = controlledLauncher ?? internalLauncher
+  const setSelectedLauncher = useCallback(
+    (next: DiscoveryLauncherKey) => {
+      setInternalLauncher(next)
+      onLauncherChange?.(next)
+    },
+    [onLauncherChange],
+  )
   const [draftPrompt, setDraftPrompt] = useState("")
   const [extendedThinking, setExtendedThinking] = useState(false)
   const [intentState, setIntentState] = useState<"idle" | "loading" | "ready" | "error">("idle")
@@ -1107,6 +1121,8 @@ type DiscoveryLauncherKey =
   | "find-papers"
   | "chat-with-papers"
   | "extract-data"
+
+export type { DiscoveryLauncherKey }
 
 interface DiscoveryLauncherCard {
   key: DiscoveryLauncherKey

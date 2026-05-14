@@ -41,7 +41,7 @@ function SafetyWorkspaceInner() {
   const [filters, setFilters] = useSafetyWorkspaceFilters()
   const { configSnapshot, monitoredProducts, setMonitoredProducts, diagnosticsSnapshot } = useSafetyBootstrapData()
   const workspaceState = useSafetyWorkspaceState(signals[0]?.id)
-  const { activeTab, setActiveTab, activeSignalId, selectSignal, openSignalCase, rightPanelMode, setRightPanelMode } = workspaceState
+  const { activeTab, setActiveTab, activeSignalId, selectSignal, openSignalCase, rightPanelMode, setRightPanelMode, discoveryLauncher, setDiscoveryLauncher } = workspaceState
 
   const {
     literatureLoadingId,
@@ -236,6 +236,8 @@ function SafetyWorkspaceInner() {
               generateAiDraft={generateAiDraft}
               generateExport={generateExport}
               launchAndPersistFollowUpBranch={launchAndPersistFollowUpBranch}
+              discoveryLauncher={discoveryLauncher}
+              setDiscoveryLauncher={setDiscoveryLauncher}
             />
           </main>
 

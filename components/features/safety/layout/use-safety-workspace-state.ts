@@ -1,12 +1,22 @@
 "use client"
 
 import { usePathname, useRouter, useSearchParams, type ReadonlyURLSearchParams } from "next/navigation"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+
+import { type DiscoveryLauncherKey } from "../discovery/DiscoveryTab"
 
 export type SafetyWorkspaceTab = "discovery" | "review" | "reports"
 export type SafetyWorkspaceRightPanelMode = "detail" | "agent"
 
 const VALID_TABS: SafetyWorkspaceTab[] = ["discovery", "review", "reports"]
+const VALID_LAUNCHERS: DiscoveryLauncherKey[] = [
+  "discovery",
+  "review",
+  "report",
+  "find-papers",
+  "chat-with-papers",
+  "extract-data",
+]
 const LAST_TAB_STORAGE_KEY = "safety-workspace-last-tab"
 const LAST_SIGNAL_STORAGE_KEY = "safety-workspace-last-signal"
 const CASE_STAGE_STORAGE_KEY = "safety-workspace-case-stage-map"
@@ -33,13 +43,30 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
     () => normalizeSafetyWorkspaceTab(searchParams.get("tab")),
     [searchParams],
   )
+  const urlLauncher = useMemo<DiscoveryLauncherKey | undefined>(
+    () => {
+      const raw = searchParams.get("launcher")
+      if (raw && VALID_LAUNCHERS.includes(raw as DiscoveryLauncherKey)) {
+        return raw as DiscoveryLauncherKey
+      }
+      return undefined
+    },
+    [searchParams],
+  )
   const [activeSignalId, setActiveSignalIdState] = useState<string | undefined>(() => deepLinkedSignalId ?? readStoredActiveSignalId() ?? initialSignalId)
   const [activeTab, setActiveTabState] = useState<SafetyWorkspaceTab>(urlTab)
+  const [discoveryLauncher, setDiscoveryLauncherState] = useState<DiscoveryLauncherKey>(urlLauncher ?? "discovery")
   const [rightPanelMode, setRightPanelMode] = useState<SafetyWorkspaceRightPanelMode>("detail")
 
   useEffect(() => {
     setActiveTabState(urlTab)
   }, [urlTab])
+
+  useEffect(() => {
+    if (urlLauncher) {
+      setDiscoveryLauncherState(urlLauncher)
+    }
+  }, [urlLauncher])
 
   useEffect(() => {
     writeStoredSafetyWorkspaceTab(activeTab)
@@ -128,6 +155,42 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
     setActiveSignalIdState(signalId)
   }
 
+  const setDiscoveryLauncher = useCallback(
+    (next: DiscoveryLauncherKey) => {
+      setDiscoveryLauncherState(next)
+      const params = new URLSearchParams(searchParams.toString())
+      if (next === "discovery") {
+        params.delete("launcher")
+      } else {
+        params.set("launcher", next)
+      }
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+    },
+    [pathname, router, searchParams],
+  )
+
+  const openReview = useCallback(
+    (signalId?: string) => {
+      const nextSignalId = signalId ?? activeSignalId
+      setActiveTabState("discovery")
+      setDiscoveryLauncherState("review")
+      if (signalId !== undefined) {
+        setActiveSignalIdState(nextSignalId)
+      }
+      writeStoredSafetyWorkspaceTab("discovery")
+      const params = new URLSearchParams(searchParams.toString())
+      params.set("tab", "discovery")
+      params.set("launcher", "review")
+      if (nextSignalId) {
+        params.set("signalId", nextSignalId)
+      } else {
+        params.delete("signalId")
+      }
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+    },
+    [activeSignalId, pathname, router, searchParams],
+  )
+
   return {
     activeTab,
     setActiveTab,
@@ -138,6 +201,9 @@ export function useSafetyWorkspaceState(initialSignalId?: string) {
     releaseSignal,
     rightPanelMode,
     setRightPanelMode,
+    discoveryLauncher,
+    setDiscoveryLauncher,
+    openReview,
   }
 }
 
