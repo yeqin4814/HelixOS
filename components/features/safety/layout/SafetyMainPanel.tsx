@@ -115,6 +115,38 @@ export function SafetyMainPanel(props: SafetyMainPanelProps) {
           onStageReviewItem={stageScanReviewItem}
           selectedLauncher={discoveryLauncher}
           onLauncherChange={setDiscoveryLauncher}
+          reviewSlot={
+            <ReviewValidateTab
+              signals={filteredSignals}
+              selectedId={selectedSignal?.id}
+              products={products}
+              events={events}
+              assignees={assignees}
+              sourcePeriods={sourcePeriods}
+              pipelineCounts={pipelineCounts}
+              scanReviewItems={scanReviewItems}
+              importSummary={importSummary}
+              filters={filters}
+              onSelect={selectSignal}
+              onAssignToMe={assignSignalToCurrentReviewer}
+              onUnassign={unassignSignal}
+              onMoveToInReview={moveSignalToInReview}
+              onRefreshLiterature={refreshLiterature}
+              onGenerateAiDraft={generateAiDraft}
+              onOpenReports={() => setActiveTab("reports")}
+              onOpenScanReviewItem={openScanReviewItem}
+              onDismissScanReviewItem={dismissScanReviewItem}
+              literatureLoading={selectedSignal ? literatureLoadingId === selectedSignal.id : false}
+              onStateChange={(state) => setFilters((current) => ({ ...current, state }))}
+              onProductChange={(product) => setFilters((current) => ({ ...current, product }))}
+              onEventChange={(event) => setFilters((current) => ({ ...current, event }))}
+              onAssigneeChange={(assignee) => setFilters((current) => ({ ...current, assignee }))}
+              onSourcePeriodChange={(sourcePeriod) => setFilters((current) => ({ ...current, sourcePeriod }))}
+              onUpdatedFromImportChange={(updatedFromImportOnly) =>
+                setFilters((current) => ({ ...current, updatedFromImportOnly }))
+              }
+            />
+          }
           onProductAdded={() => {
             fetch("/api/safety/config", { credentials: "include" })
               .then((res) => (res.ok ? res.json() : null))

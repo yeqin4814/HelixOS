@@ -35,6 +35,8 @@ interface DiscoveryTabProps {
   selectedLauncher?: DiscoveryLauncherKey
   /** Notified when the user (or stage flow) changes launcher selection. */
   onLauncherChange?: (key: DiscoveryLauncherKey) => void
+  /** Slot rendered when launcher is 'review' (e.g. ReviewValidateTab content). */
+  reviewSlot?: React.ReactNode
 }
 
 interface DiscoveryIntentPreview {
@@ -67,6 +69,7 @@ export function DiscoveryTab({
   onStageReviewItem,
   selectedLauncher: controlledLauncher,
   onLauncherChange,
+  reviewSlot,
 }: DiscoveryTabProps) {
   const activeWatchlistCount = monitoredProducts.filter((product) => product.status === "active").length
   const [recentDiscoverySearches, setRecentDiscoverySearches] = useState<RecentDiscoverySearch[]>(() => loadRecentDiscoverySearches())
@@ -985,6 +988,12 @@ export function DiscoveryTab({
                         : undefined
                     }
                   />
+                </section>
+              ) : null}
+
+              {selectedLauncher === "review" && reviewSlot ? (
+                <section className="space-y-4">
+                  {reviewSlot}
                 </section>
               ) : null}
             </section>
