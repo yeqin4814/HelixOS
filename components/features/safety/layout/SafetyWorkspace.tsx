@@ -41,7 +41,7 @@ function SafetyWorkspaceInner() {
   const [filters, setFilters] = useSafetyWorkspaceFilters()
   const { configSnapshot, monitoredProducts, setMonitoredProducts, diagnosticsSnapshot } = useSafetyBootstrapData()
   const workspaceState = useSafetyWorkspaceState(signals[0]?.id)
-  const { activeTab, setActiveTab, activeSignalId, selectSignal, openSignalCase, rightPanelMode, setRightPanelMode, discoveryLauncher, setDiscoveryLauncher } = workspaceState
+  const { activeTab, setActiveTab, activeSignalId, selectSignal, openSignalCase, rightPanelMode, setRightPanelMode, discoveryLauncher, setDiscoveryLauncher, openReview } = workspaceState
 
   const {
     literatureLoadingId,
@@ -75,7 +75,7 @@ function SafetyWorkspaceInner() {
   const { scanReviewItems, stageScanReviewItem, dismissScanReviewItem, openScanReviewItem } = useSafetyScanReview({
     signals,
     refreshSignals,
-    setActiveTab,
+    openReview,
     setRightPanelMode,
   })
 
@@ -112,17 +112,20 @@ function SafetyWorkspaceInner() {
   } = useAmbientCaseTimeline({
     agentState,
     selectedSignal,
-    setActiveTab,
+    openReview,
     setRightPanelMode,
     updateSignal,
     user,
   })
 
   const activeWatchlistCount = monitoredProducts.filter((product) => product.status === "active").length
-  const isStandaloneDiscovery = activeTab === "discovery"
-  const isCanvasTab = activeTab === "review" || activeTab === "reports"
-  const showAgentCaseSurface = activeTab === "review" && rightPanelMode === "agent" && !selectedSignal && Boolean(activeCasePrompt)
+  const isReviewView = activeTab === "review" || (activeTab === "discovery" && discoveryLauncher === "review")
+  const isStandaloneDiscovery = activeTab === "discovery" && discoveryLauncher !== "review"
+  const isCanvasTab = isReviewView || activeTab === "reports"
+  const showAgentCaseSurface = isReviewView && rightPanelMode === "agent" && !selectedSignal && Boolean(activeCasePrompt)
   const showAuxRail = !isStandaloneDiscovery && (!isCanvasTab || Boolean(activeSignalId))
+  // Effective tab for hero / aux-rail / next-step rendering: collapse "discovery + launcher=review" to "review".
+  const viewTab: SafetyWorkspaceTab = isReviewView ? "review" : activeTab
 
   const workflowGuide = buildWorkflowGuide({
     activeTab,
@@ -132,6 +135,7 @@ function SafetyWorkspaceInner() {
     selectedSignal,
     scrollToMainPanel: scrollToSafetyMainPanel,
     setActiveTab,
+    openReview,
     setRightPanelMode,
     assignSignalToCurrentReviewer,
     moveSignalToInReview,
@@ -152,7 +156,7 @@ function SafetyWorkspaceInner() {
         {isStandaloneDiscovery ? null : (
           <SafetyHeaderBar
             variant={isCanvasTab ? "canvas" : "page"}
-            activeTab={activeTab}
+            activeTab={viewTab}
             setActiveTab={setActiveTab}
             activeWatchlistCount={activeWatchlistCount}
             openCount={openCount}
@@ -238,6 +242,7 @@ function SafetyWorkspaceInner() {
               launchAndPersistFollowUpBranch={launchAndPersistFollowUpBranch}
               discoveryLauncher={discoveryLauncher}
               setDiscoveryLauncher={setDiscoveryLauncher}
+              openReview={openReview}
             />
           </main>
 

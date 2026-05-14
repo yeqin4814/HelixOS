@@ -36,7 +36,7 @@ type ReviewerUser = { id?: string } | null
 interface UseAmbientCaseTimelineArgs {
   agentState: SafetyAgentState
   selectedSignal: SafetySignalDisplay | undefined
-  setActiveTab: (tab: "discovery" | "review" | "reports", signalIdOverride?: string | null) => void
+  openReview: (signalId?: string) => void
   setRightPanelMode: (mode: "detail" | "agent") => void
   updateSignal: (signalId: string, updater: (signal: SafetySignalDisplay) => SafetySignalDisplay) => void
   user: ReviewerUser
@@ -61,7 +61,7 @@ function scrollToCommandBar() {
 export function useAmbientCaseTimeline({
   agentState,
   selectedSignal,
-  setActiveTab,
+  openReview,
   setRightPanelMode,
   updateSignal,
   user,
@@ -137,7 +137,7 @@ export function useAmbientCaseTimeline({
         label: "Discovery research",
         prompt: query,
       })
-      setActiveTab("review")
+      openReview()
 
       if (typeof window !== "undefined") {
         window.requestAnimationFrame(() => {
@@ -145,7 +145,7 @@ export function useAmbientCaseTimeline({
         })
       }
     },
-    [setActiveTab, setRightPanelMode],
+    [openReview, setRightPanelMode],
   )
 
   const launchAmbientCaseFollowUp = useCallback(

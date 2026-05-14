@@ -13,6 +13,7 @@ export interface WorkflowGuideInput {
   selectedSignal: SafetySignalDisplay | undefined
   scrollToMainPanel: () => void
   setActiveTab: (tab: SafetyWorkspaceTab) => void
+  openReview: (signalId?: string) => void
   setRightPanelMode: (mode: SafetyWorkspaceRightPanelMode) => void
   assignSignalToCurrentReviewer: (signalId: string) => void | Promise<void>
   moveSignalToInReview: (signalId: string) => void | Promise<void>
@@ -29,6 +30,7 @@ export function buildWorkflowGuide(input: WorkflowGuideInput): NextStepGuide {
     selectedSignal,
     scrollToMainPanel,
     setActiveTab,
+    openReview,
     setRightPanelMode,
     assignSignalToCurrentReviewer,
     moveSignalToInReview,
@@ -46,7 +48,7 @@ export function buildWorkflowGuide(input: WorkflowGuideInput): NextStepGuide {
         primaryLabel: "Open watchlist workspace",
         onPrimary: scrollToMainPanel,
         secondaryLabel: "Review queue",
-        onSecondary: () => setActiveTab("review"),
+        onSecondary: () => openReview(),
         steps: [
           "Add a drug and active ingredient.",
           "Confirm it is marked active in the watch list.",
@@ -64,7 +66,7 @@ export function buildWorkflowGuide(input: WorkflowGuideInput): NextStepGuide {
         primaryLabel: "Launch scan controls",
         onPrimary: scrollToMainPanel,
         secondaryLabel: "Open review queue",
-        onSecondary: () => setActiveTab("review"),
+        onSecondary: () => openReview(),
         steps: [
           "Keep FAERS and PubMed enabled unless you are narrowing scope.",
           "Set the date window based on the surveillance period.",
@@ -80,7 +82,7 @@ export function buildWorkflowGuide(input: WorkflowGuideInput): NextStepGuide {
         detail:
           "Discovery has surfaced candidates. The next useful action is to triage the highest-confidence items in the review queue rather than stay in browse mode.",
         primaryLabel: "Open Review & Validate",
-        onPrimary: () => setActiveTab("review"),
+        onPrimary: () => openReview(),
         secondaryLabel: "Inspect detected signals",
         onSecondary: scrollToMainPanel,
         steps: [
@@ -187,7 +189,7 @@ export function buildWorkflowGuide(input: WorkflowGuideInput): NextStepGuide {
       primaryLabel: "Generate PDF summary",
       onPrimary: () => generateExport(selectedSignal.id, "PDF"),
       secondaryLabel: "Return to review",
-      onSecondary: () => setActiveTab("review"),
+      onSecondary: () => openReview(),
       steps: [
         "Confirm the review state and rationale are current.",
         "Generate an export artifact.",
@@ -202,7 +204,7 @@ export function buildWorkflowGuide(input: WorkflowGuideInput): NextStepGuide {
     detail:
       "Reports work best when they are anchored on a reviewed signal. Select a candidate from Review & Validate first, then return here for export.",
     primaryLabel: "Open review queue",
-    onPrimary: () => setActiveTab("review"),
+    onPrimary: () => openReview(),
     steps: [
       "Choose the signal that needs reporting.",
       "Verify evidence and reviewer rationale.",

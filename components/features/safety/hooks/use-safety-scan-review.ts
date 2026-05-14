@@ -5,7 +5,6 @@ import { useCallback, useContext, useState } from "react"
 import { ToastContext } from "@/components/atomic/toast"
 
 import { type SafetyScanReviewItem, type SafetySignalDisplay } from "../types"
-import { type SafetyWorkspaceTab } from "../layout/use-safety-workspace-state"
 
 type ToastInput = { type: "success" | "error" | "info"; title: string; description?: string }
 
@@ -17,14 +16,14 @@ function useOptionalToast(): (toast: ToastInput) => void {
 interface UseSafetyScanReviewArgs {
   signals: SafetySignalDisplay[]
   refreshSignals: () => Promise<SafetySignalDisplay[]>
-  setActiveTab: (tab: SafetyWorkspaceTab, signalIdOverride?: string | null) => void
+  openReview: (signalId?: string) => void
   setRightPanelMode: (mode: "detail" | "agent") => void
 }
 
 export function useSafetyScanReview({
   signals,
   refreshSignals,
-  setActiveTab,
+  openReview,
   setRightPanelMode,
 }: UseSafetyScanReviewArgs) {
   const [scanReviewItems, setScanReviewItems] = useState<SafetyScanReviewItem[]>([])
@@ -75,7 +74,7 @@ export function useSafetyScanReview({
         (signal) => signal.product === item.product && signal.event === item.event,
       )
 
-      setActiveTab("review", matchingSignal?.id ?? null)
+      openReview(matchingSignal?.id)
       setRightPanelMode("detail")
 
       if (matchingSignal) {
@@ -84,7 +83,7 @@ export function useSafetyScanReview({
         )
       }
     },
-    [setActiveTab, setRightPanelMode, signals],
+    [openReview, setRightPanelMode, signals],
   )
 
   return {

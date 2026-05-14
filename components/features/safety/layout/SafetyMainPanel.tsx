@@ -55,6 +55,7 @@ interface SafetyMainPanelProps {
   }) => Promise<void>
   discoveryLauncher: DiscoveryLauncherKey
   setDiscoveryLauncher: (key: DiscoveryLauncherKey) => void
+  openReview: (signalId?: string) => void
 }
 
 export function SafetyMainPanel(props: SafetyMainPanelProps) {
@@ -96,6 +97,7 @@ export function SafetyMainPanel(props: SafetyMainPanelProps) {
     launchAndPersistFollowUpBranch,
     discoveryLauncher,
     setDiscoveryLauncher,
+    openReview,
   } = props
 
   return (
@@ -196,7 +198,7 @@ export function SafetyMainPanel(props: SafetyMainPanelProps) {
           onGenerateAiDraft={generateAiDraft}
           onGenerateExport={generateExport}
           onLaunchFollowUp={launchAndPersistFollowUpBranch}
-          onOpenReview={() => setActiveTab("review")}
+          onOpenReview={() => openReview()}
           draftLoading={selectedSignal ? draftLoadingId === selectedSignal.id : false}
           exportLoading={selectedSignalExportLoading}
         />
