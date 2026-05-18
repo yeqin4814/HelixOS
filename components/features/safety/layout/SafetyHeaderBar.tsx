@@ -38,7 +38,6 @@ export function SafetyHeaderBar({
         openCount={openCount}
         candidateCount={candidateCount}
         reportReadyCount={reportReadyCount}
-        onOpenCommandBar={onOpenCommandBar}
       />
     )
   }

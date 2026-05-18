@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     hasError: false
   }
 
-  public static getDerivedStateFromError(_: Error): ErrorBoundaryState {
+  public static getDerivedStateFromError(): ErrorBoundaryState {
     return { hasError: true }
   }
 
@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <div className="space-y-2">
             <h3 className="text-lg font-semibold text-foreground">Something went wrong</h3>
             <p className="text-sm text-muted-foreground max-w-[250px]">
-              A module error occurred. This doesn't affect the rest of the application.
+              A module error occurred. This doesn&apos;t affect the rest of the application.
             </p>
           </div>
           <Button 

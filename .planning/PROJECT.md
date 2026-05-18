@@ -46,6 +46,24 @@ Goal: Enhance autonomous discovery and governance for multi-user research ecosys
 4. **Resilience:** The system maintains 100% data integrity across page refreshes and session restarts via native persistence.
 
 
-## Planned Expansion: Safety Workspace
+## Milestone 3: Safety Signal Workspace MVP ✅ COMPLETE
+Goal: Launch a production-ready pharmacovigilance signal detection workspace by reusing Helix evidence, audit, and governance substrate.
 
-After the Research Notebook hardening track, Helix OS will add a Safety planning track for the MVP Pharmacovigilance Signal Detection Workspace. This expansion reuses the evidence and audit substrate from the notebook and Evidence Center work while introducing a PV-specific bounded context for imports, candidate signals, reviewer workflows, and audit-ready exports.
+**Status:** ✅ **COMPLETE** (2026-05-08)
+
+- **Phase 8:** Safety Foundation & Data Contracts ✅
+- **Phase 9:** Candidate Signal Queue & Review Workflow ✅
+- **Phase 10:** Literature Monitoring & AI Traceability ✅
+- **Phase 11:** Exports, Administration & Pilot Hardening ✅
+- **Phase 12:** Safety Agent & Tab-Based Workflow UI ✅
+
+**Delivered:** FAERS-driven candidate queue, literature monitoring, citation-backed AI drafting, exports with audit trails, 3-tab workspace with Safety Agent. All tests passing (61/61).
+
+**Reference:** See `.planning/milestones/M3-AUDIT-REPORT.md` and `.planning/milestones/M3-TO-M2-HANDOFF.md` for audit findings and handoff guidance.
+
+---
+
+## Milestone 4: Insight Center Expansion (Business & Clinical Development)
+**Status:** Planned (reserved for after M2 phases 5–7)
+
+Goal: Expand Insight Center from static cards into connected workflow environments with watchlists, evidence drill-in, comparison sets, decision memos, and the Clinical Development lifecycle model.

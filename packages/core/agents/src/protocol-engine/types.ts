@@ -58,7 +58,7 @@ export const ProtocolAnnotation = Annotation.Root({
 
 export type ProtocolState = typeof ProtocolAnnotation.State;
 
-export interface ProtocolNodeResponse extends Partial<ProtocolState> {}
+export type ProtocolNodeResponse = Partial<ProtocolState>
 
 /**
  * Interface for Protocol Agents to adhere to DIP

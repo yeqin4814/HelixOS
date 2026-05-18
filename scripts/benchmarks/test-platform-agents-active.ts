@@ -1,7 +1,6 @@
 import { platformAgents, registerTeamAgent, registerEvidenceAgent } from '../lib/agents/platform-agents';
 import { teamOrchestrator } from '../lib/agents/team-orchestrator';
 import { evidencePlatformOrchestrator } from '../lib/agents/evidence-orchestrator';
-import { logger } from '../lib/agents/voltagent-config';
 
 // Ensure agents are registered
 registerTeamAgent(teamOrchestrator);

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 // Mock in-memory evidence studies
-let studies: any[] = [
+const studies: any[] = [
     {
         id: "study_diabetes_rwe",
         title: "T2D Outcomes Study (Syntheia)",

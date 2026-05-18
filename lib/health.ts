@@ -12,10 +12,25 @@ export interface HealthResult {
   version: string;
   uptime: number;
   checks: Record<string, HealthCheck>;
+  slo?: HealthSloSummary;
+}
+
+export interface HealthSloSummary {
+  status: "healthy" | "breached" | "unavailable";
+  targetLatencyMs: number;
+  worstLatencyMs: number;
+  failingChecks: string[];
+}
+
+export interface HealthOptions {
+  deep?: boolean;
+  slo?: boolean;
+  sloTargetLatencyMs?: number;
 }
 
 let cachedDeep: { result: HealthResult; at: number } | null = null;
 const CACHE_TTL = 30_000;
+const DEFAULT_SLO_TARGET_LATENCY_MS = 2000;
 
 /** @internal test-only */
 export function _resetCache() {
@@ -68,29 +83,90 @@ function deriveStatus(checks: Record<string, HealthCheck>): HealthResult["status
   return failed ? "degraded" : "healthy";
 }
 
-export async function checkHealth(deep = false): Promise<HealthResult> {
-  if (deep && cachedDeep && Date.now() - cachedDeep.at < CACHE_TTL) {
-    return cachedDeep.result;
+function normalizeOptions(options?: boolean | HealthOptions): Required<HealthOptions> {
+  if (typeof options === "boolean") {
+    return {
+      deep: options,
+      slo: false,
+      sloTargetLatencyMs: DEFAULT_SLO_TARGET_LATENCY_MS,
+    };
+  }
+
+  return {
+    deep: options?.deep ?? false,
+    slo: options?.slo ?? false,
+    sloTargetLatencyMs:
+      options?.sloTargetLatencyMs ?? DEFAULT_SLO_TARGET_LATENCY_MS,
+  };
+}
+
+function withSloSummary(
+  result: HealthResult,
+  targetLatencyMs: number
+): HealthResult {
+  const latencyEntries = Object.entries(result.checks).filter(
+    ([, check]) => typeof check.latencyMs === "number"
+  );
+
+  if (latencyEntries.length === 0) {
+    return {
+      ...result,
+      slo: {
+        status: "unavailable",
+        targetLatencyMs,
+        worstLatencyMs: 0,
+        failingChecks: [],
+      },
+    };
+  }
+
+  const failingChecks = latencyEntries
+    .filter(([, check]) => (check.latencyMs ?? 0) > targetLatencyMs)
+    .map(([name]) => name);
+  const worstLatencyMs = Math.max(
+    ...latencyEntries.map(([, check]) => check.latencyMs ?? 0)
+  );
+
+  return {
+    ...result,
+    slo: {
+      status: failingChecks.length === 0 ? "healthy" : "breached",
+      targetLatencyMs,
+      worstLatencyMs,
+      failingChecks,
+    },
+  };
+}
+
+export async function checkHealth(options?: boolean | HealthOptions): Promise<HealthResult> {
+  const normalized = normalizeOptions(options);
+
+  if (normalized.deep && cachedDeep && Date.now() - cachedDeep.at < CACHE_TTL) {
+    return normalized.slo
+      ? withSloSummary(cachedDeep.result, normalized.sloTargetLatencyMs)
+      : cachedDeep.result;
   }
 
   const checks: Record<string, HealthCheck> = {};
   checks.database = await checkDatabase();
 
-  if (deep) {
+  if (normalized.deep) {
     checks.llm = checkLLM();
     checks.pubmed = await checkPubMed();
   }
 
-  const result: HealthResult = {
+  const baseResult: HealthResult = {
     status: deriveStatus(checks),
     version: packageJson.version,
     uptime: Math.round(process.uptime()),
     checks,
   };
 
-  if (deep) {
-    cachedDeep = { result, at: Date.now() };
+  if (normalized.deep) {
+    cachedDeep = { result: baseResult, at: Date.now() };
   }
 
-  return result;
+  return normalized.slo
+    ? withSloSummary(baseResult, normalized.sloTargetLatencyMs)
+    : baseResult;
 }

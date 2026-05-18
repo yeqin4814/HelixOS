@@ -35,7 +35,6 @@ export const evaluateAccessIntentTool = tool({
     }),
     execute: async (args: any) => {
         const { generateText } = await import('ai');
-        const { reasoningModel } = await import('../voltagent-config');
 
         const prompt = `
             Evaluate the following data access request for policy compliance:
@@ -64,7 +63,7 @@ export const evaluateAccessIntentTool = tool({
                 system: "You are the Helix OS Policy Auditor."
             });
             return JSON.parse(text);
-        } catch (e) {
+        } catch {
             return { status: "ESCALATED", reasoning: ["Policy engine fallback due to execution failure."], riskScore: 100 };
         }
     },

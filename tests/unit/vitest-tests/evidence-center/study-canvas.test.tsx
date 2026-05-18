@@ -1,5 +1,5 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { StudyCanvas } from '@/components/features/evidence-center/study-canvas';
 import React from 'react';
 import { cleanup } from '@testing-library/react';

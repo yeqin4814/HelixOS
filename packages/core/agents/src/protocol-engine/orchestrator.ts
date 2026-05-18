@@ -10,7 +10,6 @@ import {
 
 import { 
   ProtocolAnnotation, 
-  type ProtocolState,
   type ProtocolAgent,
   type ProtocolTool
 } from "./types";

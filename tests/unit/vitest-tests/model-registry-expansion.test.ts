@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { getModel, fastModel, reasoningModel, defaultModel } from "@/packages/core/agents/src/voltagent-config";
 import { fetchAIModels } from "@/lib/services/marketplace/model-service";
 

@@ -51,7 +51,7 @@ async function callMcpTool(name: string, args: any) {
                 }
                 if (json.error) throw new Error(json.error.message);
                 return text;
-            } catch (e) {
+            } catch {
                 throw new Error(`Failed to parse MCP response: ${text.substring(0, 100)}...`);
             }
         }
@@ -197,7 +197,6 @@ export const collectFindings = tool({
         };
 
         const objectiveMatch = args.text.match(markers.objective);
-        const dataMatch = args.text.match(markers.data);
         
         const nodes: any[] = [];
         const relations: any[] = [];

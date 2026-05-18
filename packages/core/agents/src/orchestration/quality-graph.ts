@@ -1,5 +1,5 @@
 import { StateGraph, END, START, MemorySaver, Annotation } from "@langchain/langgraph";
-import { BaseMessage, HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
+import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { z } from 'zod';
 import { getLangChainModel, logger } from '../voltagent-config';
 import { auditService } from '../semantic/audit-service';

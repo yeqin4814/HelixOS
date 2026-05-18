@@ -1,5 +1,3 @@
-import { Readable } from 'stream';
-
 /**
  * Helix OS - Clinical Model Latency Benchmark (v3)
  * Measures TTFT, TPS, and Total Latency via Streaming
@@ -14,7 +12,6 @@ async function benchmarkModel(modelId: string, prompt: string = "Say OK.") {
     const startTime = Date.now();
     let ttft: number | null = null;
     let totalTokens = 0;
-    let fullResponse = "";
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60000); // 60s timeout
@@ -71,11 +68,10 @@ async function benchmarkModel(modelId: string, prompt: string = "Say OK.") {
                     }
 
                     if (content) {
-                        fullResponse += content;
                         totalTokens++;
                         process.stdout.write(".");
                     }
-                } catch (e) {
+                } catch {
                     // console.warn("Failed to parse chunk:", trimmed);
                 }
             }

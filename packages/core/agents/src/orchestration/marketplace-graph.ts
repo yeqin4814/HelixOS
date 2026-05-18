@@ -1,5 +1,5 @@
 import { StateGraph, END, START, MemorySaver, Annotation } from "@langchain/langgraph";
-import { BaseMessage, HumanMessage, AIMessage, SystemMessage, ToolMessage } from "@langchain/core/messages";
+import { HumanMessage, AIMessage, SystemMessage, ToolMessage } from "@langchain/core/messages";
 import { getLangChainModel, logger } from '../voltagent-config';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';

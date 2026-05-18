@@ -1,7 +1,7 @@
 import { generateText } from 'ai';
 import { tool } from '@voltagent/core';
 import { z } from 'zod';
-import { defaultModel, fastModel, reasoningModel, logger } from '../voltagent-config';
+import { reasoningModel, logger } from '../voltagent-config';
 
 // =============================================================================
 // Study Design Tools
@@ -61,7 +61,7 @@ export const tteFrameworkTool = {
             logger.error(`TTE Generation failed: ${error}`);
             // Graceful fallback to a structured but generic response
             return {
-                studyName: `Emulated Trial: \${args.concept.slice(0, 30)}...`,
+                studyName: `Emulated Trial: ${args.concept.slice(0, 30)}...`,
                 population: "General patient population matching concept",
                 intervention: "Proposed intervention",
                 comparator: "Standard of Care",
@@ -82,10 +82,10 @@ export const gapAnalysisTool = tool({
     }),
     execute: async (params: any) => {
         const { studyObjective, targetPopulation } = params;
-        logger.info(`Analyzing gaps for: \${studyObjective}`);
+        logger.info(`Analyzing gaps for: ${studyObjective}`);
         const { text: result } = await generateText({
             model: reasoningModel,
-            prompt: `Analyze evidence gaps for a study with objective: "\${studyObjective}" in population: "\${targetPopulation}".
+            prompt: `Analyze evidence gaps for a study with objective: "${studyObjective}" in population: "${targetPopulation}".
             Identify 3 specific gaps (e.g. missing biomarkers, regional representation, comorbidity data).
             Return as a JSON array of objects with fields: title, severity (High|Med|Low), domain, impact.`
         });
@@ -94,8 +94,8 @@ export const gapAnalysisTool = tool({
         try {
             const cleanResult = result.trim().replace(/^```json\n|```$/g, '');
             gaps = JSON.parse(cleanResult);
-        } catch (e) {
-            console.error("Gap analysis failed to parse JSON", e);
+        } catch (error) {
+            console.error("Gap analysis failed to parse JSON", error);
         }
 
         return { gaps };
@@ -106,11 +106,11 @@ export const scenarioTool = {
     description: 'Generates 5 distinct protocol scenarios for the Multi-Path Scenario selection',
     parameters: TTEFrameworkSchema,
     execute: async (args: z.infer<typeof TTEFrameworkSchema>) => {
-        logger.info(`Generating protocol scenario options for: \${args.studyName}`);
+        logger.info(`Generating protocol scenario options for: ${args.studyName}`);
         
         const prompt = `
             Based on this TTE Framework:
-            \${JSON.stringify(args, null, 2)}
+            ${JSON.stringify(args, null, 2)}
             
             Generate 5 distinct protocol scenarios that explore different trade-offs (e.g. strict vs. broad inclusion, different follow-up windows, biomarker-stratified).
             
@@ -135,7 +135,7 @@ export const scenarioTool = {
             
             return JSON.parse(jsonText);
         } catch (error) {
-            logger.error(`Scenario Generation failed: \${error}`);
+            logger.error(`Scenario Generation failed: ${error}`);
             return [
                 { id: "v1", name: "Strict Protocol", description: "Narrow inclusion to maximize internal validity.", highlight: "Highest Bias Protection" },
                 { id: "v2", name: "Pragmatic Protocol", description: "Broad inclusion to maximize external validity.", highlight: "Maximum Feasibility" },

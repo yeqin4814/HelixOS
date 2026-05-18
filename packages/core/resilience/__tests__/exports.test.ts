@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readdirSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 describe('@helix/resilience package', () => {
   const pkgDir = join(__dirname, '..');
   it('has package.json with correct name', () => {
-    const pkg = JSON.parse(require('fs').readFileSync(join(pkgDir, 'package.json'), 'utf-8'));
+    const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf-8'));
     expect(pkg.name).toBe('@helix/resilience');
   });
   it('has src directory with files', () => {

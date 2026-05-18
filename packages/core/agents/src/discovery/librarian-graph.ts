@@ -1,7 +1,7 @@
 import { StateGraph, END, Annotation, MemorySaver } from "@langchain/langgraph";
 import { BaseMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import * as semanticTools from '../semantic/tools';
-import { logger, fastModel, defaultModel, reasoningModel } from '../voltagent-config';
+import { logger, fastModel, reasoningModel } from '../voltagent-config';
 import { generateText } from 'ai';
 import * as medicalMcp from '../tools/medical-mcp';
 import * as librarianTools from '../tools/librarian-tools';
@@ -149,7 +149,7 @@ const whoStatsNode = async (state: typeof LibrarianState.State) => {
             health_stats: [result],
             messages: [new AIMessage({ content: "WHO global health statistics integrated." })]
         };
-    } catch (error) {
+    } catch {
         return { messages: [new AIMessage({ content: "WHO stats retrieval failed." })] };
     }
 };

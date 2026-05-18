@@ -1,7 +1,7 @@
 "use server"
 
 import { generateText } from 'ai'
-import { fastModel, logger } from '../voltagent-config'
+import { fastModel } from '../voltagent-config'
 import { FindingCard } from '@/types/research'
 import { KnowledgeRelationship, SemanticRole } from '@/types/research-kg'
 
@@ -80,7 +80,7 @@ async function analyzePair(a: FindingCard, b: FindingCard): Promise<KnowledgeRel
       contextSnippet: data.context,
       confidence: data.confidence
     }
-  } catch (e) {
+  } catch {
     return null
   }
 }

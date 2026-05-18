@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { getMeshTerms, clearMeshCache } from '@/lib/actions/research/mesh-autocomplete';
-import { MeshTerm } from '@/types/research';
 
 // Mock the fetch function globally
 global.fetch = vi.fn();

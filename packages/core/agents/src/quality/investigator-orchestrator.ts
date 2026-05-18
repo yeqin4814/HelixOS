@@ -57,7 +57,7 @@ class InvestigatorOrchestrator {
             this.state.confidence = data.confidence || 70;
             this.state.recommendation = data.recommendation;
             this.state.summary = data.summary || "Investigation concluded.";
-        } catch (e) {
+        } catch {
             this.state.summary = "Investigation failed but Subject remains under surveillance.";
         }
 

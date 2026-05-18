@@ -1,6 +1,5 @@
 import { tool } from 'ai';
 import { z } from 'zod';
-import * as data from './data';
 
 /**
  * EASL Standards Hardening — Specialized Tools
@@ -31,7 +30,7 @@ const ComplianceGuardrailSchema = z.object({
 export const validateCDISCMapping = tool({
     description: 'Validates if a proposed mapping conforms to CDISC (SDTM or ADaM) standards.',
     inputSchema: CDISCMappingSchema,
-    execute: async ({ sourceField, standard, proposedVariable, domain }: any) => {
+    execute: async ({ standard, proposedVariable }: any) => {
         // Logic synthesis check: In a real system, this would query a standard specification DB.
         const isValid = proposedVariable.startsWith('USUBJID') ||
             proposedVariable.length <= 8 && standard === 'SDTM' ||
@@ -52,7 +51,7 @@ export const validateCDISCMapping = tool({
 export const getOMOPConceptMapping = tool({
     description: 'Suggests the standard OMOP Concept IDs for a given business term or source value.',
     inputSchema: OMOPConceptSchema,
-    execute: async ({ term, vocabularyId }: any) => {
+    execute: async ({ term }: any) => {
         // Mocking the OHDSI Athena lookup
         const mappings: Record<string, any> = {
             'Diabetes': { conceptId: 201826, conceptName: 'Diabetes mellitus', domainId: 'Condition', vocabularyId: 'SNOMED' },

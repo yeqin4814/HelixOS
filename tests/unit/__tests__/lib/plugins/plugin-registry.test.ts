@@ -3,8 +3,6 @@ import { PluginRegistry } from '@/lib/plugins/registry'
 import {
   PluginManifest,
   PluginType,
-  PluginStatus,
-  PluginHooks,
 } from '@/lib/plugins/types'
 import {
   PluginValidationError,

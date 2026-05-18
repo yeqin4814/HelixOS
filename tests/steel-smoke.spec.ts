@@ -1,5 +1,5 @@
 import { test, expect, chromium } from '@playwright/test';
-import { getSteelBrowser, createSteelSession } from '../lib/steel';
+import { createSteelSession } from '../lib/steel';
 
 test.describe('Steel Browser Remote Integration', () => {
     test('should connect and navigate to a clinical site', async () => {

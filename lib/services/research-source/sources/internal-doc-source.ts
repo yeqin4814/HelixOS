@@ -105,6 +105,7 @@ export class InternalDocSource implements IResearchSource {
   }
 
   async enrichFinding(finding: FindingCard): Promise<Partial<FindingCard>> {
+    void finding
     // No additional enrichment needed for internal docs
     return {}
   }

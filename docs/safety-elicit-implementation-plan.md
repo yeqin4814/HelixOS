@@ -212,6 +212,24 @@ Recommended narrow run order:
 ## Current Progress
 
 - The Elicit workflow report exists in [docs/elicit-end-to-end-workflow-report.md](/Users/qin.ye/Documents/Projects/Helix/HelixOS/docs/elicit-end-to-end-workflow-report.md).
+- The 2026-05-12 live signed-in browser addendum in [docs/safety-elicit-ux-refactor-brief.md](/Users/qin.ye/Documents/Projects/Helix/HelixOS/docs/safety-elicit-ux-refactor-brief.md) confirms that a new query now lands in a fully hydrated synthesis-first `/agent/...` workspace with inline citations, `Ran analysis` breadcrumbs, follow-up chips, and a bottom continuation input.
+- Discovery now also uses a watchlist-driven multi-source scan intake where progress expands full-width beneath the watchlist and returned PubMed or FAERS findings can be staged directly into the modern `Review & Validate` workspace.
 - The Safety PRD now defines the Living Case Workflow in [docs/product/PRD.md](/Users/qin.ye/Documents/Projects/Helix/HelixOS/docs/product/PRD.md).
 - Discovery has already been reshaped into the launchpad model and its focused UI test passes.
 - The next implementation work should concentrate on shared case continuity, then Review, then Report.
+
+## Implementation Note From Latest Browser Research
+
+The latest live Elicit session sharpens the Discovery and case-transition gold standard:
+
+- Home is still launchpad-first, but it is quieter than earlier summaries implied. The composer plus suggested prompts do most of the work.
+- Submit should transition directly from Discovery into a case surface that already contains synthesis, citations, and visible machine-process breadcrumbs.
+- Follow-up narrowing should happen inside the same case surface through chips and a continuation input, not by bouncing the user back to Discovery.
+- Review and Report should be treated as deeper case stages, but the first post-submit state should already feel like a working evidence artifact rather than a placeholder route.
+
+This means Slice 1A and Slice 2 should bias toward:
+
+- immediate post-submit case hydration
+- stacked analysis blocks with adjacent evidence
+- explicit next-step chips
+- persistent continuation input within the active case

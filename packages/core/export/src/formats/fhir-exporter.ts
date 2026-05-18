@@ -1,5 +1,3 @@
-import type { ExportOptions } from '../types'
-
 function toFHIRResource(item: Record<string, unknown>) {
   return {
     resourceType: 'ResearchStudy',
@@ -10,8 +8,7 @@ function toFHIRResource(item: Record<string, unknown>) {
 }
 
 export async function* fhirExport(
-  data: Record<string, unknown>[],
-  _options?: ExportOptions
+  data: Record<string, unknown>[]
 ): AsyncGenerator<string> {
   const bundle = {
     resourceType: 'Bundle',

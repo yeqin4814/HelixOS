@@ -1,4 +1,4 @@
-import { EvidenceStudy, StudyStatus } from "./entities";
+import { EvidenceStudy } from "./entities";
 
 /**
  * Study Repository Port

@@ -1,6 +1,4 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import React from 'react';
 
 /**
  * PHASE 1: Test Suite for Error Handling & Edge Cases (Task 9)
@@ -20,7 +18,7 @@ describe('Input Validation', () => {
       const module = await import('@/lib/actions/research/validation');
       validateSearchQuery = module.validateSearchQuery;
       validateNotebookName = module.validateNotebookName;
-    } catch (e) {
+    } catch {
       // Module doesn't exist yet - that's expected in RED phase
       console.log('Validation module not found yet (expected in RED phase)');
     }
@@ -129,7 +127,7 @@ describe('Error Handling Utilities', () => {
       const module = await import('@/lib/actions/research/error-handler');
       DiscoveryError = module.DiscoveryError;
       handleApiError = module.handleApiError;
-    } catch (e) {
+    } catch {
       console.log('Error handler module not found yet (expected in RED phase)');
     }
   });
@@ -224,8 +222,7 @@ describe('Server Actions Error Handling', () => {
   });
 
   it('should handle partial search failures in orchestrateDiscoverySearch', async () => {
-    const module = await import('@/lib/actions/research/discover-agent-actions');
-    const { orchestrateDiscoverySearch } = module;
+    await import('@/lib/actions/research/discover-agent-actions');
 
     // Mock parseIntentWithAgent
     vi.mock('@/lib/actions/research/discover-agent-actions', async () => {
@@ -248,7 +245,7 @@ describe('Server Actions Error Handling', () => {
       // The implementation should catch errors from individual sources
       // and return results from successful sources with partial failure indicator
       expect(true).toBe(true); // Placeholder for now
-    } catch (e) {
+    } catch {
       // Should not throw - should handle gracefully
       expect(true).toBe(false);
     }
@@ -320,7 +317,7 @@ describe('Rate Limiting', () => {
       if (clearAllRateLimits) {
         clearAllRateLimits();
       }
-    } catch (e) {
+    } catch {
       console.log('Rate limiter module not found yet (expected in RED phase)');
     }
   });

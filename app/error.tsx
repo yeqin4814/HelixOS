@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
@@ -9,7 +11,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <button onClick={reset} className="px-4 py-2 bg-primary text-primary-foreground rounded-md">
           Try Again
         </button>
-        <a href="/" className="px-4 py-2 border rounded-md">Go Home</a>
+        <Link href="/" className="px-4 py-2 border rounded-md">Go Home</Link>
       </div>
     </div>
   )

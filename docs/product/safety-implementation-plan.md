@@ -2,9 +2,7 @@
 
 ## 1. Scope and Execution Note
 
-The attached `gsd-execute-phase` workflow cannot execute this request directly because the current repo's GSD state only contains the Research Notebook phase set under `.planning/phases/04-synthesis-mission-intelligence`, and the provided arguments do not resolve to an existing executable phase.
-
-This document is the correct fallback artifact: a concrete implementation plan for the new Safety PRD based on actual Helix OS frontend and backend surfaces already present in the codebase.
+This document began as the pre-implementation fallback plan for Safety. The milestone is now shipped. Treat this file as an implementation-history artifact that explains which Helix OS primitives were reused and how the delivered Safety workspace maps back to the earlier plan.
 
 ## 2. Recommendation Summary
 
@@ -30,7 +28,7 @@ The strongest frontend reuse candidate is the existing notebook workspace:
 - [components/features/research-notebook/layout/ResearchWorkspace.tsx](../../components/features/research-notebook/layout/ResearchWorkspace.tsx) already gives Helix a left-navigation, center-workspace, right-assistant layout that matches the Safety PRD's single-screen evidence review requirement.
 - [components/features/research-notebook/context/ResearchLayoutContext.tsx](../../components/features/research-notebook/context/ResearchLayoutContext.tsx) already persists column widths, active tab, and operator layout preferences.
 
-Use this as the base shell for a Safety workspace with tabs such as `Queue`, `Signal`, `Literature`, and `Audit` instead of building a net-new workspace paradigm.
+That substrate ultimately shipped as a dedicated Safety shell with `Discovery`, `Review & Validate`, and `Reports`, plus a shared context bar and a toggled Safety Agent panel instead of notebook-style terminology.
 
 #### Evidence-linked review and citation UX
 
@@ -131,9 +129,9 @@ The PRD explicitly calls out selecting fit-for-purpose data from the agentic dat
 
 The implementation consequence is that Safety needs a customer-approved data import contract, not a custom one-off uploader living outside the marketplace/governance path.
 
-## 4. Gaps That Must Be Built New
+## 4. Capabilities Built New For Safety
 
-The repo has reusable substrate, but the following Safety-specific capabilities are not present and should be treated as new workstreams:
+The repo had reusable substrate, but these Safety-specific capabilities were still implemented as new workstreams during Milestone 3:
 
 ### 4.1 Domain Model Gap
 
@@ -183,40 +181,49 @@ There is no verified FAERS ingestion pipeline in the current codebase. The MVP n
 
 ### Frontend
 
-Create a dedicated route:
+Delivered route:
 
 - `app/safety/page.tsx`
 
-Recommended feature folders:
+Delivered feature folders:
 
+- `components/features/safety/layout/`
 - `components/features/safety/queue/`
-- `components/features/safety/signal-workspace/`
-- `components/features/safety/literature/`
-- `components/features/safety/admin/`
+- `components/features/safety/signal/`
+- `components/features/safety/evidence/`
 - `components/features/safety/audit/`
+- `components/features/safety/agent/`
+- `components/features/safety/discovery/`
+- `components/features/safety/review/`
+- `components/features/safety/reports/`
 
 ### Backend
 
-Recommended service boundaries:
+Delivered service boundaries:
 
 - `lib/services/safety/import-service.ts`
 - `lib/services/safety/signal-detection-service.ts`
-- `lib/services/safety/signal-workspace-service.ts`
-- `lib/services/safety/literature-monitor-service.ts`
+- `lib/services/safety/literature-service.ts`
+- `lib/services/safety/ai-summary-service.ts`
 - `lib/services/safety/export-service.ts`
 - `lib/services/safety/audit-service.ts`
+- `lib/services/safety/config-service.ts`
 
-Recommended server action / route boundaries:
+Delivered route boundaries:
 
 - `app/api/safety/imports/route.ts`
 - `app/api/safety/signals/route.ts`
 - `app/api/safety/signals/[signalId]/route.ts`
 - `app/api/safety/signals/[signalId]/transition/route.ts`
-- `app/api/safety/literature/route.ts`
-- `app/api/safety/exports/route.ts`
+- `app/api/safety/signals/[signalId]/literature/route.ts`
+- `app/api/safety/signals/[signalId]/literature/[literatureId]/route.ts`
+- `app/api/safety/signals/[signalId]/summary-draft/route.ts`
+- `app/api/safety/signals/[signalId]/export/route.ts`
 - `app/api/safety/config/route.ts`
+- `app/api/safety/audit/route.ts`
+- `app/api/safety/diagnostics/route.ts`
 
-## 6. Delivery Plan
+## 6. Delivered Milestone Sequence
 
 ## Phase 0: Architecture Alignment and Domain Carving
 
@@ -225,9 +232,9 @@ Objective: establish the Safety bounded context and reuse contracts before UI bu
 ### Deliverables
 
 - Safety domain model and schema proposal
-- decision on route placement (`/safety` vs nested Evidence Center path)
-- decision on role strategy (extend current roles vs explicit PV roles)
-- decision on whether signal workspaces are backed by notebook tables, parallel tables, or a hybrid model
+- route placement at `/safety`
+- explicit PV role strategy (`pv_admin`, `pv_reviewer`, `pv_read_only`)
+- dedicated Safety persistence rather than overloading notebook tables
 
 ### Key Decisions
 
@@ -278,10 +285,10 @@ Objective: deliver the daily-review workflow.
 ### Build
 
 - signal queue page with filters, counts, assignments, and backlog views
-- split-pane signal detail workspace
-- evidence panel with source counts, literature links, AI draft, reviewer notes, and audit history
+- queue-first detail workspace with evidence, literature triage, AI draft generation, reviewer notes, and audit history
 - transition controls for `candidate`, `in_review`, `monitor`, `confirmed`, `closed`
 - rationale capture on controlled transitions
+- Phase 12 tab shell with `Discovery`, `Review & Validate`, `Reports`, and a persistent signal context bar
 
 ### Reuse
 
@@ -295,7 +302,7 @@ Objective: make the module pilot-ready for regulated review.
 
 ### Build
 
-- admin screens for monitored products, events, thresholds, cadence, and access control
+- config endpoints and pilot-readiness surfaces for monitored products, events, thresholds, and cadence
 - reviewer-ready PDF/DOCX export service
 - import/job failure diagnostics
 - audit completeness checks for transition and export events
@@ -355,12 +362,12 @@ Safety needs domain-grade workflow history. The generic semantic audit trail is 
 
 The PRD requires controlled transitions, auditable reviewer action, and read-only review. That becomes harder to retrofit if the UI and APIs launch under a broad `scientist` role.
 
-## 9. Recommended Next Artifact
+## 9. Current Follow-On Focus
 
-The next useful deliverable is not code. It is a phaseable engineering plan that breaks this document into implementation slices with file targets, schema changes, and verification steps.
+The implementation plan has been executed. The next useful work is post-milestone cleanup and the selection of the next Safety expansion slice.
 
 Recommended follow-on artifacts:
 
-1. `docs/product/safety-technical-design.md` for schema, service, and API contracts.
-2. `.planning/phases/` entries if you want to bring Safety into the GSD execution system.
-3. a first vertical slice plan for `FAERS import -> candidate signal queue -> audit trail`.
+1. Milestone audit and docs cleanup under `.planning/` and product docs.
+2. A next-slice plan for notifications, queue productivity, or downstream system integration.
+3. Future-phase UX validation notes for the Phase 12 Safety Agent shell.

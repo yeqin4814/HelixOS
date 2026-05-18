@@ -1,7 +1,7 @@
 "use server"
 
 import { FindingCard } from "@/types/research"
-import { KnowledgeRelationship, ResearchGraph } from "@/types/research-kg"
+import { KnowledgeRelationship } from "@/types/research-kg"
 import { generateText } from "ai"
 import { fastModel } from "@/packages/core/agents/src/voltagent-config"
 

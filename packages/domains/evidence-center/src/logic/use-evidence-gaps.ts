@@ -16,7 +16,7 @@ const MOCK_GAPS: Gap[] = [
 export function useEvidenceGaps() {
     const [isRemediating, setIsRemediating] = React.useState(false);
     const [remediated, setRemediated] = React.useState(false);
-    const [gaps, setGaps] = React.useState<Gap[]>(MOCK_GAPS);
+    const [gaps] = React.useState<Gap[]>(MOCK_GAPS);
 
     const remediate = async () => {
         setIsRemediating(true);

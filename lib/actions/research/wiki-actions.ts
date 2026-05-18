@@ -1,10 +1,14 @@
 "use server"
 
 import { notebookService } from "@/lib/services/research/notebook-service"
-import { FindingCard, WikiSection, GraphEdge } from "@helix/core-domain"
+import { FindingCard, WikiSection, GraphEdge, type NonEmptyArray } from "@helix/core-domain"
 import { runWikiAgentMission } from "@/packages/core/agents/src/research/wiki-agents"
 import { revalidatePath } from "next/cache"
 import { v4 as uuidv4 } from "uuid"
+
+function toNonEmptyArray<T>(values: T[]): NonEmptyArray<T> | undefined {
+  return values.length > 0 ? [values[0], ...values.slice(1)] : undefined
+}
 
 /**
  * Stage 1: The Librarian analyzes the new evidence against the existing Wiki.
@@ -52,10 +56,14 @@ export async function compoundEvidenceToWiki(
       console.log(`[WIKI] Updating existing section: ${missionResult.targetId}`)
       
       const existing = existingSections.find(s => s.id === missionResult.targetId);
-      const mergedSources = Array.from(new Set([
+      const mergedSources = toNonEmptyArray(Array.from(new Set([
         ...(existing?.sourceIds || []),
         ...newFindings.map(f => f.id)
-      ]));
+      ])));
+
+      if (!mergedSources) {
+        return { success: false, error: "Cannot update a wiki section without grounded source IDs" }
+      }
 
       await notebookService.updateWikiSection(notebookId, {
         id: missionResult.targetId,
@@ -73,11 +81,16 @@ export async function compoundEvidenceToWiki(
 
     } else {
       const id = `wiki_${uuidv4().substring(0, 8)}`
+      const sourceIds = toNonEmptyArray(newFindings.map(f => f.id))
+      if (!sourceIds) {
+        return { success: false, error: "Cannot create a wiki section without grounded source IDs" }
+      }
+
       await notebookService.updateWikiSection(notebookId, {
         id,
         title: missionResult.title,
         content: resolvedContent,
-        sourceIds: newFindings.map(f => f.id),
+        sourceIds,
         agentId: missionResult.agentId || 'Librarian',
         sectionType: (missionResult.sectionType || 'SUMMARY') as any,
         confidenceScore: missionResult.confidenceScore || 1.0,

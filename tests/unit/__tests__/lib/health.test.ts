@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import type { HealthResult } from "@/lib/health";
 
 // Mock db module
 vi.mock("@/lib/db", () => ({
@@ -66,6 +65,36 @@ describe("checkHealth", () => {
     expect(result.checks).toHaveProperty("database");
     expect(result.checks).toHaveProperty("llm");
     expect(result.checks).toHaveProperty("pubmed");
+  });
+
+  it("includes SLO summary when requested", async () => {
+    const result = await checkHealth({ deep: true, slo: true });
+
+    expect(result.slo).toMatchObject({
+      status: "healthy",
+      targetLatencyMs: 2000,
+      failingChecks: [],
+    });
+    expect(result.slo?.worstLatencyMs).toBeTypeOf("number");
+  });
+
+  it("reports breached SLO when a subsystem latency exceeds the target", async () => {
+    fetchSpy.mockImplementation(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      return { ok: true };
+    });
+
+    const result = await checkHealth({
+      deep: true,
+      slo: true,
+      sloTargetLatencyMs: 1,
+    });
+
+    expect(result.slo).toMatchObject({
+      status: "breached",
+      targetLatencyMs: 1,
+    });
+    expect(result.slo?.failingChecks).toContain("pubmed");
   });
 
   it("includes version from package.json", async () => {

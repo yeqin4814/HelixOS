@@ -5,9 +5,6 @@ import {
 } from "@/lib/resilience/degraded-mode"
 import { CircuitBreaker } from "@/lib/resilience/circuit-breaker"
 import type {
-  ServiceStatus,
-  ServiceHealth,
-  DegradedModeConfig,
 } from "@/lib/resilience/types"
 
 // ---------------------------------------------------------------------------

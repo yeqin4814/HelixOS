@@ -1,6 +1,6 @@
 "use client"
 
-import React, { createContext, useContext, useEffect, useState } from "react"
+import React, { createContext, useContext } from "react"
 import { authClient } from "@/lib/auth-client"
 
 export type UserRole = "admin" | "business_user" | "operations_lead" | "cdo" | "scientist" | "medtech_user" | "pv_admin"
@@ -33,6 +33,7 @@ export function resolveUserRole(
     demoRole: UserRole | null,
     isError: boolean = false
 ): UserRole {
+    void isError
     if (demoRole) return demoRole
 
     const userRole = (session?.user?.role || "").toLowerCase()
@@ -52,7 +53,7 @@ export function resolveUserRole(
 function AuthFacade({ children }: { children: React.ReactNode }) {
     const { data: session, isPending, error } = authClient.useSession()
     const { demoRole, isHydrated, updateDemoRole } = useDemoRole()
-    const { isLocked, unlock } = useSessionLock()
+    useSessionLock()
 
     const isError = !!error
     const effectiveUser = session?.user || (isError ? { role: "admin", email: "demo@helix.os" } : null)

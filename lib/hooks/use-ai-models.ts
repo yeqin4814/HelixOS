@@ -1,5 +1,4 @@
 import { useState, useMemo, useEffect } from "react"
-import { AIModel } from "@/lib/domain/entities/ai-model"
 import { MOCK_MODELS } from "@/lib/data/mock-models"
 
 export function useAIModels() {
@@ -8,7 +7,7 @@ export function useAIModels() {
     const [statusFilter, setStatusFilter] = useState<string | null>(null)
     const [standardsFilter, setStandardsFilter] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState(true)
-    const [error, setError] = useState<Error | null>(null)
+    const [error] = useState<Error | null>(null)
 
     useEffect(() => {
         // Simulate initial fetch

@@ -1,4 +1,4 @@
-import { chromium, Browser, BrowserContext } from 'playwright';
+import { chromium, Browser } from 'playwright';
 import axios from 'axios';
 
 const STEEL_API_KEY = process.env.STEEL_API_KEY || 'ye85512-helix-steel';
@@ -42,7 +42,7 @@ export async function getSteelBrowser(): Promise<Browser> {
       
       console.log(`[Steel] Discovered dynamic CDP URL: ${finalCdpUrl}`);
     }
-  } catch (e) {
+  } catch {
     console.warn(`[Steel] Discovery probe failed, falling back to static URL: ${finalCdpUrl}`);
   }
 

@@ -39,7 +39,7 @@ export const extractTables = tool({
         source: z.string().describe('The source identifier or snippet content'),
         context: z.string().optional().describe('Optional context about the study or trial')
     }),
-    execute: async ({ source, context }) => {
+    execute: async ({ source }) => {
         logger.info(`[Librarian Tool] Extracting tables from ${source}`);
         
         // Mock extraction logic

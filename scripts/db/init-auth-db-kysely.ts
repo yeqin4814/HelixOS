@@ -4,8 +4,6 @@ async function main() {
     console.log("Initializing auth.db schema via Kysely...");
 
     // @ts-ignore
-    const tables = auth.db.tables;
-
     // auth.db is a Kysely instance
     // We can't easily use createTable for all at once if we don't know the exact Kysely internals here,
     // but better-auth normally provides a way to get the schema.
@@ -16,7 +14,7 @@ async function main() {
         const migrations = await auth.db.getMigrations();
         console.log("Found migrations:", Object.keys(migrations));
         // This is getting complex. 
-    } catch (e) {
+    } catch {
         // Fallback
     }
 

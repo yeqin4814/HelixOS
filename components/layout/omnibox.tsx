@@ -145,7 +145,7 @@ export function HelixOmnibox() {
                             <Search className="h-5 w-5 text-muted-foreground" />
                         </div>
                         <p className="text-sm font-bold text-foreground">No matches found</p>
-                        <p className="text-xs text-muted-foreground max-w-[200px]">Try searching for 'oncology datasets', 'new study', or 'deployment status'</p>
+                        <p className="text-xs text-muted-foreground max-w-[200px]">Try searching for &apos;oncology datasets&apos;, &apos;new study&apos;, or &apos;deployment status&apos;</p>
                     </div>
                 </CommandEmpty>
 

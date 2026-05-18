@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 
 const mockReplace = vi.fn()
 const mockSearchParams = new URLSearchParams('tab=review')
@@ -48,6 +48,7 @@ vi.mock('@copilotkit/runtime-client-gql', () => ({
 }))
 
 import { SafetyWorkspace } from '@/components/features/safety/layout/SafetyWorkspace'
+import { ReviewValidateTab } from '@/components/features/safety/review/ReviewValidateTab'
 
 async function waitForWorkspaceEffects() {
   await waitFor(() => {
@@ -153,7 +154,7 @@ describe('Safety queue review UI', () => {
           const body = JSON.parse(String(init.body ?? '{}')) as {
             assignedToUser?: string | null
           }
-          signal.assignedToUser = body.assignedToUser ?? null
+          ;(signal as { assignedToUser: string | null }).assignedToUser = body.assignedToUser ?? null
 
           return {
             ok: true,
@@ -175,6 +176,37 @@ describe('Safety queue review UI', () => {
               signal,
               transition: { id: 'tr-1', fromState: 'candidate', toState: body.toState ?? 'in_review' },
               auditEvent: { id: 'audit-2' },
+            }),
+          }
+        }
+
+        if (url.endsWith('/api/safety/signals/sig-2426/summary-draft') && init?.method === 'POST') {
+          return {
+            ok: true,
+            json: async () => ({
+              reviewerRationale: 'Drafted from the active review workspace.',
+              draft: {
+                text: 'Citation-backed safety narrative draft.',
+                citations: [{ id: 'c-1', sourceType: 'literature', label: 'PMID 1001' }],
+              },
+            }),
+          }
+        }
+
+        if (url.endsWith('/api/safety/signals/sig-2426/literature') && init?.method === 'POST') {
+          return {
+            ok: true,
+            json: async () => ({
+              links: [
+                {
+                  id: 'lit-helix-1',
+                  title: 'Signal-scoped evidence refresh result',
+                  pubmedId: '1001',
+                  pmcId: 'PMC1001',
+                  relevanceScore: 4.7,
+                  status: 'pending',
+                },
+              ],
             }),
           }
         }
@@ -387,20 +419,111 @@ describe('Safety queue review UI', () => {
     fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
 
     await waitFor(() => {
-      expect(screen.getAllByText(/reviewer-detail/i).length).toBeGreaterThan(0)
+      expect(
+        vi.mocked(fetch).mock.calls.some(
+          ([input, init]) => String(input).endsWith('/api/safety/signals/sig-2426') && (!init?.method || init.method === 'GET'),
+        ),
+      ).toBe(true)
     })
   })
 
   it('shows recent detections in the review zone instead of Discovery', async () => {
     render(<SafetyWorkspace />)
 
-    await screen.findByRole('heading', { name: /signals awaiting first-pass review/i })
+    await waitForWorkspaceEffects()
 
     expect(screen.getByRole('heading', { name: /review evidence in one durable case workspace\./i })).toBeTruthy()
     expect(screen.getByText(/evidence workspace shell/i)).toBeTruthy()
     expect(screen.getByText(/recent detections/i)).toBeTruthy()
     expect(screen.getAllByText(/cortegra/i).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/fresh candidate awaiting reviewer action/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/older candidate retained for cross-period review\./i).length).toBeGreaterThan(0)
+  })
+
+  it('shows an active case workflow scaffold inside the review zone once a signal is selected', async () => {
+    render(<SafetyWorkspace />)
+
+    fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
+
+    await waitFor(() => {
+      expect(screen.getByText(/active case workflow/i)).toBeTruthy()
+      expect(screen.getByText(/^ownership$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/^evidence readiness$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/^narrative readiness$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/needs action/i)).toBeTruthy()
+    })
+  })
+
+  it('shows review readiness status for the active case and updates after draft generation', async () => {
+    render(<SafetyWorkspace />)
+
+    fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
+    fireEvent.click(screen.getByRole('button', { name: /assign sig-2426 to me/i }))
+    fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
+
+    await waitFor(() => {
+      expect(screen.getByText(/review readiness/i)).toBeTruthy()
+      expect(screen.getByText(/blocking next move/i)).toBeTruthy()
+      expect(screen.getByText(/^current state$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/^in review$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/^reviewer rationale$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getAllByText(/^missing$/i, { selector: 'p' }).length).toBeGreaterThan(0)
+      expect(screen.getByText(/^transition readiness$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/rationale required/i)).toBeTruthy()
+      expect(screen.getByText(/^latest action$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/moved to in review/i)).toBeTruthy()
+    })
+
+    const handoffPanel = await screen.findByRole('region', { name: /narrative handoff/i })
+    fireEvent.click(within(handoffPanel).getByRole('button', { name: /^generate ai draft$/i }))
+
+    await waitFor(() => {
+      const readinessPanel = screen.getByRole('region', { name: /review readiness/i })
+      expect(screen.getAllByText(/^present$/i, { selector: 'p' }).length).toBeGreaterThan(0)
+      expect(screen.getByText(/ai draft generated/i)).toBeTruthy()
+      expect(within(readinessPanel).getByText(/^rationale excerpt$/i, { selector: 'p' })).toBeTruthy()
+      expect(within(readinessPanel).getByText(/drafted from the active review workspace\./i)).toBeTruthy()
+      expect(screen.getByText(/ready for protected transitions/i)).toBeTruthy()
+    })
+  })
+
+  it('can trigger AI draft generation from the review-zone handoff once a case is in review', async () => {
+    render(<SafetyWorkspace />)
+
+    fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
+    fireEvent.click(screen.getByRole('button', { name: /assign sig-2426 to me/i }))
+    fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
+
+    const handoffPanel = await screen.findByRole('region', { name: /narrative handoff/i })
+    const draftButton = within(handoffPanel).getByRole('button', { name: /^generate ai draft$/i })
+    fireEvent.click(draftButton)
+
+    await waitFor(() => {
+      expect(
+        vi.mocked(fetch).mock.calls.some(
+          ([input, init]) => String(input).endsWith('/api/safety/signals/sig-2426/summary-draft') && init?.method === 'POST',
+        ),
+      ).toBe(true)
+    })
+  })
+
+  it('can refresh literature from the review-zone handoff once a case is in review', async () => {
+    render(<SafetyWorkspace />)
+
+    fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
+    fireEvent.click(screen.getByRole('button', { name: /assign sig-2426 to me/i }))
+    fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
+
+    const handoffPanel = await screen.findByRole('region', { name: /narrative handoff/i })
+    const refreshButton = within(handoffPanel).getByRole('button', { name: /^refresh literature$/i })
+    fireEvent.click(refreshButton)
+
+    await waitFor(() => {
+      expect(
+        vi.mocked(fetch).mock.calls.some(
+          ([input, init]) => String(input).endsWith('/api/safety/signals/sig-2426/literature') && init?.method === 'POST',
+        ),
+      ).toBe(true)
+    })
   })
 
   it('shows the full ranked FAERS table with signal strength in the detail rail for the selected signal', async () => {
@@ -416,6 +539,68 @@ describe('Safety queue review UI', () => {
       expect(screen.getAllByText(/strong signal/i).length).toBeGreaterThan(0)
       expect(screen.getByText(/fdr 0.002/i)).toBeTruthy()
     })
+  })
+
+  it('shows staged scan intake findings in the review workspace and supports open and clear actions', () => {
+    const onOpenScanReviewItem = vi.fn()
+    const onDismissScanReviewItem = vi.fn()
+
+    render(
+      <ReviewValidateTab
+        signals={[]}
+        selectedId={undefined}
+        products={[]}
+        events={[]}
+        assignees={[]}
+        sourcePeriods={[]}
+        pipelineCounts={[]}
+        scanReviewItems={[
+          {
+            id: 'scan-pubmed-1',
+            productId: 'prod-1',
+            product: 'Cortegra',
+            eventId: 'evt-1',
+            event: 'Hepatotoxicity',
+            sourceType: 'pubmed',
+            sourceLabel: 'PubMed literature scan',
+            summary: 'Recent literature links Cortegra exposure to hepatotoxicity in case reports and retrospective cohorts.',
+            confidence: 0.84,
+            pubmedCount: 14,
+            sampleLinks: [],
+            followUpSteps: ['Refresh literature for the imported signal in Review to persist reviewer-traceable evidence.'],
+            createdAt: '2026-05-12T00:00:00.000Z',
+          },
+        ]}
+        importSummary={null}
+        filters={{ updatedFromImportOnly: false }}
+        onSelect={vi.fn()}
+        onAssignToMe={vi.fn()}
+        onUnassign={vi.fn()}
+        onMoveToInReview={vi.fn()}
+        onRefreshLiterature={vi.fn()}
+        onGenerateAiDraft={vi.fn()}
+        onOpenReports={vi.fn()}
+        onOpenScanReviewItem={onOpenScanReviewItem}
+        onDismissScanReviewItem={onDismissScanReviewItem}
+        literatureLoading={false}
+        onStateChange={vi.fn()}
+        onProductChange={vi.fn()}
+        onEventChange={vi.fn()}
+        onAssigneeChange={vi.fn()}
+        onSourcePeriodChange={vi.fn()}
+        onUpdatedFromImportChange={vi.fn()}
+      />,
+    )
+
+    const intakeRegion = screen.getByRole('region', { name: /scan intake/i })
+    expect(within(intakeRegion).getByText(/returned pubmed and faers findings waiting for triage/i)).toBeTruthy()
+    expect(within(intakeRegion).getByText(/cortegra \/ hepatotoxicity/i)).toBeTruthy()
+
+    fireEvent.click(within(intakeRegion).getByRole('button', { name: /keep in review table/i }))
+    expect(onOpenScanReviewItem).toHaveBeenCalledWith(expect.objectContaining({ id: 'scan-pubmed-1' }))
+
+    fireEvent.click(within(intakeRegion).getByRole('button', { name: /clear/i }))
+    expect(onDismissScanReviewItem).toHaveBeenCalledWith('scan-pubmed-1')
   })
 
   it('requires reviewer rationale before moving an in-review case into monitoring', async () => {
@@ -479,7 +664,7 @@ describe('Safety queue review UI', () => {
       })
     })
 
-    expect(screen.getByText(/^confirmed$/i, { selector: 'p' })).toBeTruthy()
+    expect(screen.getAllByText(/^confirmed$/i, { selector: 'p' }).length).toBeGreaterThan(0)
     expect(screen.getByText(/escalate this case because the evidence threshold is now met across faers and literature\./i)).toBeTruthy()
     expect(screen.getAllByText(/pv-reviewer-1/i).length).toBeGreaterThan(0)
   })
@@ -517,7 +702,7 @@ describe('Safety queue review UI', () => {
       })
     })
 
-    expect(screen.getByText(/^closed$/i, { selector: 'p' })).toBeTruthy()
+    expect(screen.getAllByText(/^closed$/i, { selector: 'p' }).length).toBeGreaterThan(0)
     expect(screen.getByText(/close this monitored case because the latest review cycle did not sustain a confirmable signal\./i)).toBeTruthy()
   })
 

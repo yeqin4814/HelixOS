@@ -1,9 +1,7 @@
 import { StateGraph, END, START, MemorySaver, Annotation } from "@langchain/langgraph";
-import { BaseMessage, HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
+import { HumanMessage, AIMessage, SystemMessage } from "@langchain/core/messages";
 import { z } from 'zod';
 import { getLangChainModel, logger } from '../voltagent-config';
-import { sentinelAgent, enforcerAgent, codifierAgent } from '../policy/sub-agents';
-import { policySearchTool } from '../policy/tools';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';
 import { invokeStructuredModel } from './inference-utils';
@@ -54,10 +52,7 @@ async function routeNode(state: PolicyGraphType) {
 
 async function executeNode(state: PolicyGraphType) {
     logger.info(`[POLICY-GRAPH] Executing for intent: ${state.intent}`);
-    
-    const lastMessage = state.messages.find(m => m instanceof HumanMessage);
-    const requestText = String(lastMessage?.content || "");
-    
+
     const results: Record<string, any> = {};
 
     switch (state.intent) {

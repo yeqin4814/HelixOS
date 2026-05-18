@@ -16,6 +16,7 @@ export function useDiscovery() {
   const [fullContent, setFullContent] = useState<string | null>(null)
   const [lastQuery, setLastQuery] = useState<string>("")
   const feedback = useFeedback()
+  const { setError, setLoading, setSuccess } = feedback
 
   const handleSearch = useCallback(async (query: string, strategyId?: string) => {
     setIsSearching(true)
@@ -26,29 +27,29 @@ export function useDiscovery() {
       if (response.success && response.findings) {
         setResults(response.findings)
         setActiveStrategy(strategy)
-        feedback.setSuccess(`Scout mission complete. Discovered ${response.findings.length} findings.`)
+        setSuccess(`Scout mission complete. Discovered ${response.findings.length} findings.`)
       }
-    } catch (error) {
-      feedback.setError("Scout mission failed. Could not retrieve evidence.")
+    } catch {
+      setError("Scout mission failed. Could not retrieve evidence.")
     } finally {
       setIsSearching(false)
     }
-  }, [activeStrategy])
+  }, [activeStrategy, setError, setSuccess])
 
   const handleCrystallize = useCallback(async (notebookId: string) => {
     if (!lastQuery || results.length === 0) return
     
     const promise = crystallizeMissionAction(notebookId, lastQuery, results)
     
-    feedback.setLoading('Crystallizing mission into permanent record...')
+    setLoading('Crystallizing mission into permanent record...')
     
     try {
       await promise
-      feedback.setSuccess('Mission distilled. Added permanent digest to notebook.')
+      setSuccess('Mission distilled. Added permanent digest to notebook.')
     } catch {
-      feedback.setError('Failed to crystallize mission.')
+      setError('Failed to crystallize mission.')
     }
-  }, [lastQuery, results])
+  }, [lastQuery, results, setError, setLoading, setSuccess])
 
   const toggleSelection = useCallback((id: string) => {
     setSelectedIds(prev => 

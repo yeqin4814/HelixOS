@@ -11,11 +11,15 @@ export function RadiantPromptInput({ placeholder = "Ask anything...", value: pro
         if (!isControlled) {
             setInternalValue(e.target.value);
         }
-        propOnChange === null || propOnChange === void 0 ? void 0 : propOnChange(e.target.value);
+      if (propOnChange) {
+        propOnChange(e.target.value);
+      }
     };
     const handleSubmit = () => {
         if (value && !disabled) {
-            onSubmit === null || onSubmit === void 0 ? void 0 : onSubmit(value);
+        if (onSubmit) {
+          onSubmit(value);
+        }
             if (!isControlled)
                 setInternalValue("");
         }

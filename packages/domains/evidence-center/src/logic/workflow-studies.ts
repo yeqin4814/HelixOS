@@ -1,4 +1,4 @@
-import { EvidenceStudy, EvidenceStudyOrigin, EvidenceStudyStage, EvidenceStudyStageStatus, StudyStatus, StakeholderType } from "./types"
+import { EvidenceStudy, EvidenceStudyOrigin, StakeholderType } from "./types"
 
 export type WorkflowElement = "population" | "intervention" | "comparator" | "outcome"
 

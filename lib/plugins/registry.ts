@@ -2,7 +2,6 @@ import {
   PluginManifest,
   PluginEntry,
   PluginType,
-  PluginStatus,
   PLUGIN_TYPES,
 } from './types'
 import {

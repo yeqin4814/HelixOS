@@ -49,7 +49,6 @@ describe('TraceList UX', () => {
   test('main container does not use overflow-hidden that clips content', () => {
     const { container } = render(<TraceList />)
     // The root flex container and the left panel should not have overflow-hidden
-    const root = container.firstElementChild as HTMLElement
     // overflow-hidden on the root is acceptable if it's a layout container,
     // but the left panel column should use overflow-auto instead
     const leftPanel = container.querySelector('[class*="border-r"]')

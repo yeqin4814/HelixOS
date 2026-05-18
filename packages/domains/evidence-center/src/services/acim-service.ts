@@ -34,12 +34,15 @@ export class ACIMService {
         // Sync to immutable audit log via repository
         await this.auditRepo.log({
             id: auditId,
-            requestorId: agentId,
             action: 'GENERATE_CLINICAL_NARRATIVE',
-            decisions: [`content_length: ${content.length}`],
-            timing: 0,
-            auditTrail: signature,
-            timestamp
+            actor: agentId,
+            resourceId: signature,
+            resourceType: 'clinical_narrative',
+            timestamp,
+            changes: {
+                contentLength: content.length,
+            },
+            status: 'Success',
         });
 
         console.log(`[ACIM SERVICE] Narrative signed and audited. Signature: ${signature}`);

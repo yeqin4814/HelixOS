@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-async function openSynthesisSurface(page: Parameters<typeof test>[0]['page']) {
+async function openSynthesisSurface(page: Page) {
   await page.goto('/research-notebook')
   await page.waitForLoadState('networkidle')
 

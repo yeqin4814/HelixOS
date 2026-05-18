@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
 import { SqlStudyRepository } from "@helix/core-db";
-import { EvidenceStudy, StudyStatus, EvidenceStudyArtifact, SyncWorkflowWithEvidenceUseCase } from "@helix/core-domain";
+import { EvidenceStudy, SyncWorkflowWithEvidenceUseCase } from "@helix/core-domain";
 import { WorkflowStudyDraftInput, SavedWorkflowStudy, WorkflowElement, convertSavedWorkflowToEvidenceStudy } from "./workflow-studies";
 import { StakeholderType } from "./types";
 import { checkLockStatus, checkVersion, incrementVersion } from "./optimistic-lock";
@@ -45,7 +45,7 @@ export async function getWorkflowStudyByIdFromDB(id: string): Promise<SavedWorkf
             version: row.version as string,
             digitalSignature: row.digital_signature as string,
         };
-    } catch (e) {
+    } catch {
         return null;
     }
 }
@@ -194,7 +194,7 @@ export async function getEvidenceStudiesFromDB(): Promise<EvidenceStudy[]> {
             return oldStudies.map(convertSavedWorkflowToEvidenceStudy);
         }
         return list;
-    } catch (e) {
+    } catch {
         // Table might not exist yet
         return [];
     }
@@ -203,7 +203,7 @@ export async function getEvidenceStudiesFromDB(): Promise<EvidenceStudy[]> {
 export async function getEvidenceStudyByIdFromDB(id: string): Promise<EvidenceStudy | null> {
     try {
         return await studyRepo.getStudyById(id);
-    } catch (e) {
+    } catch {
         return null;
     }
 }

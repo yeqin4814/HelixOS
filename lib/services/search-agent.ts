@@ -4,9 +4,6 @@
  * Orchestrates proactive discovery and auto-tagging of under-governed assets.
  */
 
-import { snowflakeAdapter } from '@/lib/adapters/snowflake';
-import { collibraAdapter } from '@/lib/adapters/collibra';
-
 export interface DiscoveryGap {
     id: string;
     name: string;
@@ -27,6 +24,8 @@ export const searchAgentService = {
      * Identify assets in source systems (Snowflake) missing in the catalog (Collibra)
      */
     identifyGovernanceGaps: async (snowflakeCreds: unknown, collibraCreds: unknown): Promise<DiscoveryGap[]> => {
+        void snowflakeCreds;
+        void collibraCreds;
         // In a real system, we'd iterate over Snowflake tables
         // For the purpose of the Helix OS MVP, we simulate this reconciliation
 

@@ -2,9 +2,8 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, AlertCircle, Loader2, Zap, FileStack, ShieldAlert } from 'lucide-react';
+import { Search, Loader2, Zap, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/atomic/button';
-import { cn } from '@/lib/utils';
 
 /**
  * EmptyState Component

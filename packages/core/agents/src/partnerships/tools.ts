@@ -97,7 +97,7 @@ export const generateOutreachTemplateTool = tool({
                 draft: result.text,
                 status: "GENERATED"
             };
-        } catch (e) {
+        } catch {
             return {
                 draft: "Subject: Urgent: Data Partnership Performance Review\n\nDear Team,\n\nWe need to urgently discuss recent SLA issues and capability gaps identified in our recent audit. Please let us know your availability for a remediation workshop next week.\n\nRegards,\nData Partnerships Team",
                 status: "FALLBACK_GENERATED"

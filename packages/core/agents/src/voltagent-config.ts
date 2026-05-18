@@ -10,12 +10,6 @@ import { resolveLocalUrl } from './blackwell-optimize';
 
 export type ProviderId = 'google' | 'openai' | 'ollama' | 'mock';
 
-interface ModelConfig {
-    fast: any;
-    default: any;
-    reasoning: any;
-}
-
 const DEFAULT_OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; // Production Blackwell Gateway
 const DEFAULT_OLLAMA_TURBO_URL = 'https://ollama.clinivisa.com/turbo/v1'; // TurboQuant Sidecar
 const DEFAULT_OLLAMA_MODEL = 'gemma-4:latest';
@@ -107,7 +101,7 @@ const resolveProviderId = (): ProviderId => {
 export const provider = resolveProviderId();
 export const fallbackProvider = resolveFallbackProviderId();
 
-import { getLangfuse, flushLangfuse, isLangfuseConfigured, getLangChainHandler } from './observability/langfuse-bridge';
+import { getLangfuse, getLangChainHandler } from './observability/langfuse-bridge';
 
 /**
  * Initialize the selected provider with tier support and optional instrumentation.

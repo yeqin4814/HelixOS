@@ -11,6 +11,12 @@ interface SessionLockContextType {
 
 const SessionLockContext = createContext<SessionLockContextType | undefined>(undefined)
 
+export function shouldBypassSessionLock(pathname: string, env = process.env.NODE_ENV) {
+    const isExcluded = pathname === '/access_request'
+    const isDirectWorkspaceRoute = Boolean(pathname && pathname !== '/' && pathname !== '/landing' && !isExcluded)
+    return env === 'development' && isDirectWorkspaceRoute
+}
+
 export function SessionLockProvider({ children }: { children: ReactNode }) {
     const [isLocked, setIsLocked] = useState(process.env.NEXT_PUBLIC_DEMO_MODE !== "true")
     const [mounted, setMounted] = useState(false)
@@ -33,12 +39,13 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
 
     const pathname = typeof window !== 'undefined' ? window.location.pathname : ''
     const isExcluded = pathname === '/access_request'
+    const shouldBypassLock = shouldBypassSessionLock(pathname)
 
     if (!mounted) return null
 
     return (
         <SessionLockContext.Provider value={{ isLocked, unlock }}>
-            {isLocked && !isExcluded ? (
+            {isLocked && !isExcluded && !shouldBypassLock ? (
                 <LandingPage onUnlock={unlock} />
             ) : (
                 children

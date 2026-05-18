@@ -38,7 +38,7 @@ async function benchmarkModel(modelId: string, iterations = 3) {
             const data: any = await response.json();
             lastResponse = data.choices?.[0]?.message?.content?.trim() || 'No Response';
             process.stdout.write(`${duration}ms `);
-        } catch (e: any) {
+        } catch {
             status = 'Unreachable';
             break;
         }

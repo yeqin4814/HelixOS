@@ -8,8 +8,12 @@ import {
   fetchWikiEmbedding,
   storeWikiEmbedding,
 } from '@/lib/vectors/wiki-embeddings-store';
-import type { FindingCard, WikiSection } from '@helix/core-domain';
+import type { FindingCard, WikiSection, NonEmptyArray } from '@helix/core-domain';
 import { isValidWikiSection } from '@helix/core-domain';
+
+function toNonEmptyArray<T>(values: T[]): NonEmptyArray<T> | undefined {
+  return values.length > 0 ? [values[0], ...values.slice(1)] : undefined;
+}
 
 function buildValidationCandidate(section: Partial<WikiSection>): Partial<WikiSection> {
   return {
@@ -17,7 +21,10 @@ function buildValidationCandidate(section: Partial<WikiSection>): Partial<WikiSe
     id: section.id || 'pending-validation',
     title: section.title || 'Untitled Section',
     content: section.content || '',
-    sourceIds: Array.isArray(section.sourceIds) ? section.sourceIds : [],
+    sourceIds:
+      Array.isArray(section.sourceIds) && section.sourceIds.length > 0
+        ? toNonEmptyArray(section.sourceIds)
+        : undefined,
     updatedAt: section.updatedAt || new Date(),
   };
 }
@@ -91,7 +98,7 @@ export async function getWikiSectionWithContext(
   const notebooks = await notebookService.listNotebooks();
 
   for (const notebook of notebooks) {
-    const section = notebook.wikiSections.find((entry) => entry.id === sectionId);
+    const section = (notebook.wikiSections ?? []).find((entry) => entry.id === sectionId);
     if (!section) {
       continue;
     }

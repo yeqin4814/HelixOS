@@ -16,6 +16,7 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
   const [graphData, setGraphData] = useState<GraphData | null>(null)
   const [isLoadingGraph, setIsLoadingGraph] = useState(false)
   const feedback = useFeedback()
+  const { setError, setLoading, setSuccess } = feedback
 
   const handleModeToggle = useCallback(async () => {
     const nextMode = viewMode === 'WIKI' ? 'GRAPH' : 'WIKI'
@@ -28,25 +29,25 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
         if (result && result.nodes && result.links) {
           setGraphData(result as GraphData)
         } else {
-          feedback.setError("Failed to load map data")
+          setError("Failed to load map data")
         }
       } catch (err) {
         console.error("[NOTEBOOK-VIEW] Fetch Graph Error:", err)
-        feedback.setError("Graph Engine Offline")
+        setError("Graph Engine Offline")
       } finally {
         setIsLoadingGraph(false)
       }
     }
-  }, [viewMode, activeNotebook])
+  }, [viewMode, activeNotebook, setError])
 
   const handleLatentDiscovery = useCallback(async () => {
     if (!activeNotebook || isThinking) return
     
-    feedback.setLoading("Graph-Mason: Scouting latent relationships...")
+    setLoading("Graph-Mason: Scouting latent relationships...")
     try {
       const res = await discoverLatentRelationships(activeNotebook.id)
       if (res.success && res.connections > 0) {
-        feedback.setSuccess(`Discovered ${res.connections} hidden semantic links!`)
+        setSuccess(`Discovered ${res.connections} hidden semantic links!`)
         // Refresh graph if in graph mode
         if (viewMode === 'GRAPH') {
           const gRes = await loadNotebookGraph()
@@ -55,13 +56,13 @@ export function useNotebookView({ activeNotebook, isThinking }: UseNotebookViewP
           }
         }
       } else {
-        feedback.setSuccess("No new latent links discovered in this cycle.")
+        setSuccess("No new latent links discovered in this cycle.")
       }
     } catch (err) {
       console.error("[NOTEBOOK-VIEW] Latent Discovery Error:", err)
-      feedback.setError("Latent discovery failed")
+      setError("Latent discovery failed")
     }
-  }, [activeNotebook, isThinking, viewMode])
+  }, [activeNotebook, isThinking, viewMode, setError, setLoading, setSuccess])
 
   return {
     viewMode,

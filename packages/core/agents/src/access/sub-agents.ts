@@ -2,8 +2,7 @@
  * Access Agent — Sub-Agents (Orchestrators)
  */
 
-import { z } from 'zod';
-import { defaultModel, fastModel, reasoningModel, logger } from '../voltagent-config';
+import { fastModel, reasoningModel } from '../voltagent-config';
 import { accessRequestTool, evaluateAccessIntentTool } from './tools';
 import { createSemanticSubAgent } from '../semantic-agent-base';
 

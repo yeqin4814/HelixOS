@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ClinicalTrialResult } from "@/types/research"
 import { AddToNotebookDropdown } from "../AddToNotebookDropdown"
 import { cn } from "@/lib/utils"
-import { ExternalLink, Zap, FlaskConical, Calendar, Users, MapPin, ChevronDown, Plus } from "lucide-react"
+import { ExternalLink, Zap, FlaskConical, Calendar, Users, ChevronDown, Plus } from "lucide-react"
 
 interface ClinicalTrialsCardProps {
   result: ClinicalTrialResult

@@ -59,7 +59,7 @@ class AuditorOrchestrator {
         try {
             const response = await invokeModelPrompt(fastModel, prompt);
             this.state.summary = response || "Audit complete.";
-        } catch (e) {
+        } catch {
             this.state.summary = "Data audit finished with score " + this.state.score + "%.";
         }
 

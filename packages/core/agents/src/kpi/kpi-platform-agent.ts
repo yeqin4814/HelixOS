@@ -4,9 +4,8 @@
  * Tracks governance metrics, generates reports, and provides insights.
  */
 
-import { Agent, tool } from '@voltagent/core';
+import { tool } from '@voltagent/core';
 import { z } from 'zod';
-import { defaultModel } from '../voltagent-config';
 
 export const metricsQueryTool = tool({
     name: 'query_metrics',

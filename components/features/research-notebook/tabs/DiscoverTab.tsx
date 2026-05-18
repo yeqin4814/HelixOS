@@ -1,25 +1,22 @@
 "use client"
 
-import { useState, useCallback, useEffect } from "react"
+import { useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { UnifiedIngestionHub } from "../UnifiedIngestionHub"
 import { SourceSpecificDiscoveryGrid } from "../SourceSpecificDiscoveryGrid"
 import { useFoundry, useDiscovery } from "@/lib/hooks/research/use-foundry"
 import { orchestrateDiscoverySearch } from "@/lib/actions/research/discover-agent-actions"
-import { DiscoverySearchResults, FindingCard } from "@/types/research"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
-import { FileStack, Plus, Zap, Search, Database } from "lucide-react"
+import { FileStack, Plus, Zap, Search } from "lucide-react"
 import { ErrorBoundary } from "../ErrorBoundary"
 import { Button } from "@/components/atomic/button"
 import { ScoutSidepanel } from "../ScoutSidepanel"
 import { 
   EmptyState, 
   LoadingState, 
-  ErrorState, 
-  NoResultsState, 
-  PartialResultsWarning 
+  ErrorState
 } from "../fallback/DiscoveryStates"
 
 interface DiscoverTabProps {
@@ -35,8 +32,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
     foundryResults, 
     isLoading: isFoundryLoading, 
     fetchFoundryResults, 
-    promoteFinding,
-    isPending: isPromoting
+    promoteFinding
   } = useFoundry(notebookId)
 
   const {
@@ -45,7 +41,6 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
     isLoading: isSearching,
     setIsLoading,
     addResultToNotebook,
-    isPending: isAdding
   } = useDiscovery()
 
   const [discoveryMode, setDiscoveryMode] = useState<'search' | 'foundry'>('search')
@@ -100,6 +95,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
 
   const handleAddToNotebook = useCallback(
     async (documentId: string, source: string, targetNotebookId?: string) => {
+      void source
       if (!targetNotebookId) {
         feedback.setError('Please select a workspace first')
         return
@@ -117,7 +113,7 @@ export function DiscoverTab({ notebookId, onNewNotebook }: DiscoverTabProps) {
   )
 
   const handlePromote = useCallback(
-    async (documentId: string, source: string) => {
+    async (documentId: string) => {
       const result = await promoteFinding(documentId)
       if (result.success) {
         feedback.setSuccess('Added to Library')

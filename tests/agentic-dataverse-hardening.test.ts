@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { OmopConverterAdapter } from '../lib/adapters/omopConverter';
-import { db } from '../lib/db';
 
 const scenarios = [
     { 

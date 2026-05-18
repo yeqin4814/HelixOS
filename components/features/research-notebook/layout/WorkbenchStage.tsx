@@ -9,10 +9,6 @@ import {
   Layers, 
   Workflow 
 } from "lucide-react"
-import { SynthesisLab } from "../SynthesisLab"
-import { KnowledgeGraph } from "../KnowledgeGraph"
-import { EvidenceMetadata } from "../EvidenceMetadata"
-import { PICOContext } from "../PICOContext"
 import { Badge } from "@/components/atomic/badge"
 import { Button } from "@/components/atomic/button"
 import { ScrollArea } from "@/components/atomic/scroll-area"

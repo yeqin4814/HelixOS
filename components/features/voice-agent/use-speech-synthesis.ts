@@ -69,7 +69,7 @@ export function useSpeechSynthesis({
     onError
 }: UseSpeechSynthesisOptions = {}) {
     const [isSpeaking, setIsSpeaking] = useState(false)
-    const [isSupported, setIsSupported] = useState(false)
+    const [isSupported] = useState(() => typeof window !== "undefined" && Boolean(window.speechSynthesis))
     const synthRef = useRef<SpeechSynthesis | null>(null)
     const selectedVoiceRef = useRef<SpeechSynthesisVoice | null>(null)
     const lastSpokenRef = useRef<string>("")
@@ -77,7 +77,6 @@ export function useSpeechSynthesis({
 
     useEffect(() => {
         if (typeof window !== "undefined" && window.speechSynthesis) {
-            setIsSupported(true)
             synthRef.current = window.speechSynthesis
 
             const updateVoices = () => {
@@ -110,80 +109,85 @@ export function useSpeechSynthesis({
     }, [])
 
     const speak = useCallback((text: string) => {
-        if (!synthRef.current || !text) return
+        const trySpeak = (remainingRetries: number) => {
+            if (!synthRef.current || !text) return
 
-        // Debounce: prevent speaking the exact same text within 2 seconds
-        const now = Date.now()
-        if (text === lastSpokenRef.current && now - lastSpokenTimeRef.current < 2000) {
-            console.log("[JARVIS] Debounced duplicate speech:", text.substring(0, 40))
-            return
-        }
-
-        // Wait for voices if not ready yet (max 3 retries)
-        const voices = synthRef.current.getVoices()
-        if (voices.length === 0) {
-            console.warn("[JARVIS] Voices not loaded, waiting...")
-            // Use local variable for recursion to avoid temporal dead zone
-            const retrySpeak = speak
-            setTimeout(() => {
-                if (synthRef.current && synthRef.current.getVoices().length > 0) {
-                    retrySpeak(text)
-                }
-            }, 300)
-            return
-        }
-
-        // Stop any current speaking cleanly
-        stop()
-
-        // Set isSpeaking immediately to block early mic restart in VoiceMode.
-        // Even though the actual utterance starts after 50ms, we are now "in the process" of speaking.
-        setIsSpeaking(true)
-
-        // Small delay after stop() to avoid audio glitch/stutter
-        setTimeout(() => {
-            if (!synthRef.current) {
-                setIsSpeaking(false)
+            // Debounce: prevent speaking the exact same text within 2 seconds
+            const now = Date.now()
+            if (text === lastSpokenRef.current && now - lastSpokenTimeRef.current < 2000) {
+                console.log("[JARVIS] Debounced duplicate speech:", text.substring(0, 40))
                 return
             }
 
-            const utterance = new SpeechSynthesisUtterance(text)
+            // Wait for voices if not ready yet (max 3 retries)
+            const voices = synthRef.current.getVoices()
+            if (voices.length === 0) {
+                if (remainingRetries <= 0) {
+                    console.warn("[JARVIS] Voices not loaded, giving up")
+                    return
+                }
 
-            // Use cached best voice, or re-find
-            if (!selectedVoiceRef.current) {
-                selectedVoiceRef.current = findBestVoice(synthRef.current.getVoices())
-            }
-            if (selectedVoiceRef.current) {
-                utterance.voice = selectedVoiceRef.current
-            }
-
-            utterance.pitch = pitch
-            utterance.rate = rate
-            utterance.volume = volume
-
-            utterance.onstart = () => {
-                setIsSpeaking(true)
-                onStart?.()
+                console.warn("[JARVIS] Voices not loaded, waiting...")
+                setTimeout(() => {
+                    trySpeak(remainingRetries - 1)
+                }, 300)
+                return
             }
 
-            utterance.onend = () => {
-                setIsSpeaking(false)
-                onEnd?.()
-            }
+            // Stop any current speaking cleanly
+            stop()
 
-            utterance.onerror = (event) => {
-                // "interrupted" or "canceled" are expected when we call stop()
-                if (event.error === 'interrupted' || event.error === 'canceled') return
-                console.error("[JARVIS] Speech error:", event.error)
-                setIsSpeaking(false)
-                onError?.(event)
-            }
+            // Set isSpeaking immediately to block early mic restart in VoiceMode.
+            // Even though the actual utterance starts after 50ms, we are now "in the process" of speaking.
+            setIsSpeaking(true)
 
-            lastSpokenRef.current = text
-            lastSpokenTimeRef.current = Date.now()
+            // Small delay after stop() to avoid audio glitch/stutter
+            setTimeout(() => {
+                if (!synthRef.current) {
+                    setIsSpeaking(false)
+                    return
+                }
 
-            synthRef.current!.speak(utterance)
-        }, 50)
+                const utterance = new SpeechSynthesisUtterance(text)
+
+                // Use cached best voice, or re-find
+                if (!selectedVoiceRef.current) {
+                    selectedVoiceRef.current = findBestVoice(synthRef.current.getVoices())
+                }
+                if (selectedVoiceRef.current) {
+                    utterance.voice = selectedVoiceRef.current
+                }
+
+                utterance.pitch = pitch
+                utterance.rate = rate
+                utterance.volume = volume
+
+                utterance.onstart = () => {
+                    setIsSpeaking(true)
+                    onStart?.()
+                }
+
+                utterance.onend = () => {
+                    setIsSpeaking(false)
+                    onEnd?.()
+                }
+
+                utterance.onerror = (event) => {
+                    // "interrupted" or "canceled" are expected when we call stop()
+                    if (event.error === 'interrupted' || event.error === 'canceled') return
+                    console.error("[JARVIS] Speech error:", event.error)
+                    setIsSpeaking(false)
+                    onError?.(event)
+                }
+
+                lastSpokenRef.current = text
+                lastSpokenTimeRef.current = Date.now()
+
+                synthRef.current.speak(utterance)
+            }, 50)
+        }
+
+        trySpeak(3)
     }, [pitch, rate, volume, onStart, onEnd, onError, stop])
 
     return {

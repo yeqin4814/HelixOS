@@ -1,11 +1,11 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { 
   generateMarkdownSummary, 
   generatePlaintextSummary,
   formatCitationAPA,
   formatCitationHarvard
 } from '@/lib/services/export-service'
-import { CochraneResult, EvidenceSummary } from '@/types/research'
+import { CochraneResult } from '@/types/research'
 
 describe('ExportService', () => {
   let mockCochraneResult: CochraneResult

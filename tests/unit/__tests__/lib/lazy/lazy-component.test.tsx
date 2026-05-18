@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi } from 'vitest'
-import React, { Suspense } from 'react'
+import { describe, it, expect } from 'vitest'
+import React from 'react'
 import { render, screen, act } from '@testing-library/react'
 import {
   createLazyComponent,

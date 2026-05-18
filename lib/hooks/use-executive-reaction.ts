@@ -7,7 +7,6 @@ export type ExecutiveSentiment = "neutral" | "interested" | "stressed" | "agree"
 export function useExecutiveReaction(isActive: boolean = false) {
     const [sentiment, setSentiment] = useState<ExecutiveSentiment>("neutral")
     const [confidence, setConfidence] = useState(0)
-    const videoRef = useRef<HTMLVideoElement | null>(null)
     const streamRef = useRef<MediaStream | null>(null)
 
     useEffect(() => {

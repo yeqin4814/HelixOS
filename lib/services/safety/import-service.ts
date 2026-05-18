@@ -7,6 +7,11 @@ import type {
   SafetySourceVersion,
   SafetySourceType,
 } from '@helix/core-domain';
+import {
+  buildSafetySignalNotesEnvelope,
+  type PersistedSignalAssessment,
+  type PersistedSignalBranchArtifact,
+} from '@/lib/safety/signal-notes';
 
 export interface CreateImportManifestInput {
   sourceType: SafetySourceType;
@@ -243,6 +248,34 @@ export class SafetyImportService {
 
     return this.repo.updateCandidateSignal(input.signalId, {
       assignedToUser: input.assignedToUser ?? null,
+    });
+  }
+
+  async acceptAssessment(signalId: string, assessment: PersistedSignalAssessment) {
+    const signal = await this.repo.getCandidateSignal(signalId);
+    if (!signal) {
+      throw new Error(`Signal ${signalId} not found`);
+    }
+
+    return this.repo.updateCandidateSignal(signalId, {
+      notes: buildSafetySignalNotesEnvelope({
+        existingNotes: signal.notes,
+        acceptedAssessment: assessment,
+      }),
+    });
+  }
+
+  async saveBranchArtifact(signalId: string, artifact: PersistedSignalBranchArtifact) {
+    const signal = await this.repo.getCandidateSignal(signalId);
+    if (!signal) {
+      throw new Error(`Signal ${signalId} not found`);
+    }
+
+    return this.repo.updateCandidateSignal(signalId, {
+      notes: buildSafetySignalNotesEnvelope({
+        existingNotes: signal.notes,
+        branchArtifact: artifact,
+      }),
     });
   }
 

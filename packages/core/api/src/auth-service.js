@@ -13,7 +13,7 @@ export class AuthService {
                 role: session.user.role || "business_user",
             };
         }
-        catch (_a) {
+        catch {
             return null;
         }
     }

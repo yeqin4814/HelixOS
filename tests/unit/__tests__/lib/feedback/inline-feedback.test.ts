@@ -6,7 +6,6 @@ import {
   feedbackError,
   isFeedbackActive,
   AUTO_DISMISS_MS,
-  type FeedbackState,
 } from '@/lib/feedback/inline-feedback'
 
 describe('inline-feedback', () => {

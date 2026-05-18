@@ -3,11 +3,13 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { ResearchWorkspace } from '@/components/features/research-notebook/layout/ResearchWorkspace';
 import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
+import { listScreeningState } from '@/lib/actions/research/screening-actions';
 import { ResearchNotebook, WikiSection } from '@helix/core-domain';
 import { NewNotebookDialog } from '@/components/features/research-notebook/NewNotebookDialog';
 import { useFeedback } from '@/lib/hooks/use-feedback';
 import { InlineStatus } from '@/components/atomic/inline-status';
 import { ResearchLayoutProvider, useResearchLayout } from '@/components/features/research-notebook/context/ResearchLayoutContext';
+import { normalizeScreeningDecisionForStore, useScreeningStore } from '@/lib/stores/screening-store';
 import { useAuth } from "@helix/auth";
 import { useRouter } from 'next/navigation';
 
@@ -19,6 +21,7 @@ import { SynthesizeTab } from '@/components/features/research-notebook/tabs/Synt
 function ResearchNotebookContent() {
   const { isScientist, isLoading: isAuthLoading } = useAuth();
   const router = useRouter();
+  const shouldBlockWorkspace = isAuthLoading || !isScientist;
 
   useEffect(() => {
     if (!isAuthLoading && !isScientist) {
@@ -33,23 +36,14 @@ function ResearchNotebookContent() {
   const [messages, setMessages] = useState<any[]>([]);
 
   const { state, isHydrated, setActiveTab } = useResearchLayout();
+  const setScreeningState = useScreeningStore((store) => store.setScreeningState);
   const feedback = useFeedback();
 
-  // Early return for authorization
-  if (isAuthLoading || !isScientist) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-          <p className="text-sm text-muted-foreground font-medium animate-pulse">
-            Verifying Research Scientist Credentials...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   const fetchNotebooks = useCallback(async () => {
+    if (shouldBlockWorkspace) {
+      return;
+    }
+
     // Only set loading if not already loading to avoid redundant sync state update in effect
     setIsLoading(prev => (prev ? prev : true));
     try {
@@ -62,7 +56,7 @@ function ResearchNotebookContent() {
     } finally {
       setIsLoading(false);
     }
-  }, []); // No dependencies on state that changes inside
+  }, [shouldBlockWorkspace]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -81,6 +75,40 @@ function ResearchNotebookContent() {
       return () => clearTimeout(timer);
     }
   }, [notebooks, activeNotebookId]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    if (!activeNotebookId) {
+      setScreeningState([]);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    listScreeningState(activeNotebookId)
+      .then((result) => {
+        if (cancelled) {
+          return;
+        }
+
+        if (!result.success || !result.data) {
+          setScreeningState([]);
+          return;
+        }
+
+        setScreeningState((result.data.decisions ?? []).map(normalizeScreeningDecisionForStore));
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setScreeningState([]);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeNotebookId, setScreeningState]);
 
   const [workbenchView, setWorkbenchView] = useState<'grid' | 'graph'>('grid');
   
@@ -220,6 +248,19 @@ function ResearchNotebookContent() {
         return <DiscoverTab notebookId={nbId} onNewNotebook={() => setIsNewNotebookDialogOpen(true)} />;
     }
   }, [activeTab, activeNotebookId, isHydrated, isLoading, activeNotebook, notebooks, workbenchView, isThinking, setActiveTab, handleSendMessage, handleSynthesize, handleDeleteWikiSection, handleUpdateWikiSection]);
+
+  if (shouldBlockWorkspace) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+          <p className="text-sm text-muted-foreground font-medium animate-pulse">
+            Verifying Research Scientist Credentials...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (!isHydrated) {
     return null;

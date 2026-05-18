@@ -105,7 +105,7 @@ class PartnershipOrchestrator {
                 system: "Synthesize all partnership data into an executive summary."
             });
             this.state.finalResponse = text || "Partnership evaluation complete.";
-        } catch (e) {
+        } catch {
             this.state.finalResponse = "Partnership processing failed to synthesize.";
         }
     }

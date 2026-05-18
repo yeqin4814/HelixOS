@@ -12,12 +12,12 @@ import { useFeedback } from "@/lib/hooks/use-feedback"
 export function useResearchGraphActions() {
   const researchData = useResearchData()
   const feedback = useFeedback()
+  const { setSuccess } = feedback
   const {
     nodes,
     edges, // Expose edges for synthesis
     addNode,
     addEdge,
-    isExtracting,
     setExtracting
   } = useResearchGraph()
 
@@ -37,7 +37,7 @@ export function useResearchGraphActions() {
         .then(newRels => {
           newRels.forEach(rel => addEdge(rel))
           if (newRels.length > 0) {
-            feedback.setSuccess(`Knowledge Graph: Discovered ${newRels.length} new semantic connections.`)
+            setSuccess(`Knowledge Graph: Discovered ${newRels.length} new semantic connections.`)
           }
         })
         .catch(err => console.error("KG Extraction failed:", err))
@@ -45,7 +45,7 @@ export function useResearchGraphActions() {
     }
     
     return success
-  }, [researchData, nodes, addNode, addEdge, setExtracting])
+  }, [researchData, nodes, addNode, addEdge, setExtracting, setSuccess])
 
   return {
     ...researchData,

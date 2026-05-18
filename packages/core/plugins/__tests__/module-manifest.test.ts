@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { ModuleManifest, NavigationEntry, RouteEntry } from '../src/module-manifest';
+import type { ModuleManifest } from '../src/module-manifest';
 import { validateManifest } from '../src/module-manifest';
 
 describe('ModuleManifest', () => {

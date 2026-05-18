@@ -12,7 +12,7 @@ export const policySearchTool = tool({
         type: z.enum(['data', 'access', 'retention', 'security']).optional(),
         status: z.enum(['draft', 'active', 'deprecated']).optional(),
     }),
-    execute: async (args: any) => {
+    execute: async () => {
         return {
             results: [
                 { id: 'POL-001', name: 'PII Data Classification', type: 'data', status: 'active' },

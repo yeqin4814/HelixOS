@@ -16,7 +16,6 @@ async function benchmarkAgent(name: string, orchestrator: any, query: string) {
     console.log(`Query: "${query}"`);
 
     const start = Date.now();
-    let firstTokenTime = 0;
 
     try {
         // We use the provide stream or call pattern based on orchestrator spec

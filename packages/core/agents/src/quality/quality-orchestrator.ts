@@ -43,6 +43,7 @@ class QualityOrchestrator extends GraphOrchestrator<QualityGraphType, any> {
     }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
+        void ctx;
         logger.error(`[${this.agentName}] Failed: ${error}`);
         return { 
             text: `${this.agentName} encountered an error during graph execution.`, 

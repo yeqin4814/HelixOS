@@ -7,7 +7,7 @@ const mockAll = vi.fn().mockReturnValue([]);
 const mockPrepare = vi.fn().mockReturnValue({ run: mockRun, all: mockAll });
 const mockPragma = vi.fn();
 // transaction: wraps fn so calling the result invokes fn
-const mockTransaction = vi.fn((fn: Function) => fn);
+const mockTransaction = vi.fn((fn: (...args: unknown[]) => unknown) => fn);
 
 const MockDatabase = vi.fn(function (this: any) {
   this.prepare = mockPrepare;

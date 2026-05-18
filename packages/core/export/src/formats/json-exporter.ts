@@ -1,8 +1,5 @@
-import type { ExportOptions } from '../types'
-
 export async function* jsonExport(
-  data: Record<string, unknown>[],
-  _options?: ExportOptions
+  data: Record<string, unknown>[]
 ): AsyncGenerator<string> {
   yield '['
   for (let i = 0; i < data.length; i++) {

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-05-11",
+  "sourceOfTruth": "Structured task state for active Helix engineering slices. Do not reorder items; update status and notes.",
+  "tasks": [
+    {
+      "id": "13-01",
+      "title": "Governance runtime hardening",
+      "status": "planned",
+      "phase": "13-governance-runtime-agents",
+      "plan": ".planning/phases/13-governance-runtime-agents/13-01-PLAN.md",
+      "summary": "Turn mocked governance personas into runtime-backed specialists and monitors while preserving the four-lane fleet model.",
+      "next": "Implement typed runtime metadata and fleet readiness contracts first."
+    },
+    {
+      "id": "14-01",
+      "title": "Harness engineering consolidation",
+      "status": "in_progress",
+      "phase": "14-harness-engineering",
+      "plan": ".planning/phases/14-harness-engineering/14-01-PLAN.md",
+      "summary": "Consolidate skill routing, planning/build/QA/deploy protocols, and default harness tooling for next-stage Helix development.",
+      "next": "Investigate and fix the baseline typecheck failure now surfaced by npm run verify:baseline, then continue wiring remaining harness details into docs/harness/."
+    },
+    {
+      "id": "BUG-2026-05-11-typecheck-evidence-finding-test",
+      "title": "Baseline typecheck failure in evidence-finding multi-tenant test",
+      "status": "planned",
+      "phase": "14-harness-engineering",
+      "plan": ".planning/phases/14-harness-engineering/14-01-PLAN.md",
+      "summary": "npm run verify:baseline fails in tests/unit/lib/domain/models/evidence-finding.multi-tenant.test.ts due to invalid escaped string syntax around lines 186 and 195.",
+      "next": "Repair the malformed string literals and rerun npm run verify:baseline."
+    }
+  ]
+}

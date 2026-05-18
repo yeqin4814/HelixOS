@@ -1,8 +1,11 @@
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
-import { generateText, tool, ModelMessage as CoreMessage } from "ai"
-import { z } from "zod"
-import { provider, defaultModel } from "./voltagent-config"
-import { auditService } from "./semantic/audit-service"
+
+import { tool } from 'ai';
+import { z } from 'zod';
+import { auditService } from './semantic/audit-service';
+
+type CoreMessage = {
+    content: unknown;
+};
 
 // Agent State
 export type QualityAgentState = {
@@ -70,7 +73,7 @@ export const qualityTools = {
             ruleName: z.string().describe("The name or ID of the rule to run"),
             assetId: z.string().optional().describe("Target asset ID")
         }),
-        execute: async ({ ruleName }) => {
+        execute: async ({ ruleName }: { ruleName: string; assetId?: string }) => {
             // Log the action
             await auditService.logAction({
                 requestorId: 'quality-agent',

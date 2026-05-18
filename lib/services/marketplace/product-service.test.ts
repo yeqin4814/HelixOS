@@ -21,7 +21,7 @@ describe('Marketplace Product Service', () => {
       ]
     }
 
-    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue({
+    vi.spyOn(global, 'fetch').mockResolvedValue({
       ok: true,
       json: () => Promise.resolve(mockOMData)
     } as Response)

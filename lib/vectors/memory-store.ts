@@ -52,6 +52,7 @@ export class MemoryVectorStore implements IVectorStore {
     }
 
     async clear(namespace?: string): Promise<void> {
+        void namespace;
         this.storage.clear();
     }
 }

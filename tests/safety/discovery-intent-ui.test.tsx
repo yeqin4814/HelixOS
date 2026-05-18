@@ -14,8 +14,9 @@ vi.mock('@/components/features/safety/discovery/WatchlistScanPanel', () => ({
 }))
 
 import { DiscoveryTab } from '@/components/features/safety/discovery/DiscoveryTab'
+import { type SafetySignalDisplay } from '@/components/features/safety/types'
 
-const signal = {
+const signal: SafetySignalDisplay = {
   id: 'SIG-2426',
   product: 'Dupixent',
   event: 'Conjunctivitis',
@@ -31,7 +32,7 @@ const signal = {
   summary: 'Fresh candidate awaiting review.',
   evidence: [],
   timeline: [],
-} as const
+}
 
 describe('Discovery intent composer UI', () => {
   beforeEach(() => {
@@ -188,6 +189,33 @@ describe('Discovery intent composer UI', () => {
 
     expect(screen.getAllByText(/queried faers/i).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/queried literature/i).length).toBeGreaterThan(0)
+  })
+
+  it('routes Discovery submit into a caller-provided case launcher when available', async () => {
+    const onSubmitDiscoveryQuery = vi.fn()
+
+    render(
+      <DiscoveryTab
+        signals={[signal]}
+        onSelectSignal={vi.fn()}
+        onSubmitDiscoveryQuery={onSubmitDiscoveryQuery}
+        isPVAdmin={true}
+        monitoredProducts={[{ id: 'prod-1', name: 'Dupixent', activeIngredient: 'dupilumab', status: 'active' }]}
+      />,
+    )
+
+    const composer = screen.getByLabelText(/research query/i)
+    fireEvent.change(composer, { target: { value: 'Compare Dupixent for emerging signals' } })
+
+    expect(await screen.findByText(/ready to run comparative review for dupixent/i)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByLabelText(/submit/i))
+
+    expect(onSubmitDiscoveryQuery).toHaveBeenCalledWith('Compare Dupixent for emerging signals')
+    expect(screen.queryByText(/signals agent: comparative review/i)).not.toBeInTheDocument()
+
+    const fetchCalls = vi.mocked(fetch).mock.calls.map(([input]) => String(input))
+    expect(fetchCalls.filter((url) => url.includes('/api/safety/discovery-command'))).toHaveLength(0)
   })
 
   it('keeps plain drug-name queries in direct scan mode until the user runs the search', async () => {

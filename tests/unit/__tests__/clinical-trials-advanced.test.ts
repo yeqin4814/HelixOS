@@ -9,7 +9,7 @@ import {
 import { searchClinicalTrials } from '@/lib/actions/research/sources/clinical-trials-search'
 import { db } from '@/lib/db'
 import crypto from 'crypto'
-import { TrialFilters, SavedSearch } from '@/types/research'
+import { TrialFilters } from '@/types/research'
 
 // Mock the database module
 vi.mock('@/lib/db', () => ({
@@ -31,7 +31,6 @@ describe('ClinicalTrials Advanced Filters and Saved Searches', () => {
   describe('saveSearch', () => {
     it('should save a search with filters to database', async () => {
       const mockDb = db as any
-      const searchId = crypto.randomUUID()
       
       const filters: TrialFilters = {
         phases: ['Phase 1', 'Phase 2'],
@@ -168,8 +167,6 @@ describe('ClinicalTrials Advanced Filters and Saved Searches', () => {
 
   describe('searchClinicalTrials with advanced filters', () => {
     it('should accept and use advanced filter object', async () => {
-      const mockDb = db as any
-      
       // Mock fetch for the API call
       global.fetch = vi.fn().mockResolvedValueOnce({
         ok: true,

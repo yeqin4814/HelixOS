@@ -629,6 +629,12 @@ export function DiscoveryTab({
             </section>
 
             <section className="space-y-4">
+              {selectedLauncher === "review" && reviewSlot ? (
+                <section className="space-y-4">
+                  {reviewSlot}
+                </section>
+              ) : null}
+
               {selectedLauncher === "discovery" && resumeCards.length > 0 ? (
                 <section className="rounded-[22px] border border-border/60 bg-card/95 p-4 shadow-[0_20px_60px_-56px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:bg-card/90">
                   <div className="flex items-start justify-between gap-3">
@@ -650,6 +656,7 @@ export function DiscoveryTab({
                 </section>
               ) : null}
 
+              {selectedLauncher !== "review" ? (
               <section className="p-0">
                 <div className="rounded-[22px] border border-border/60 bg-background p-4 shadow-sm">
                   <div className="relative min-h-[118px]">
@@ -902,8 +909,9 @@ export function DiscoveryTab({
                   ) : null}
                 </div>
               </section>
+              ) : null}
 
-              {!hideDiscoveryRecommendationCards && (showSearchHistory || resumeCards.length > 0 || suggestedCards.length > 0) ? (
+              {!hideDiscoveryRecommendationCards && selectedLauncher !== "review" && (showSearchHistory || resumeCards.length > 0 || suggestedCards.length > 0) ? (
                 <section className="grid gap-4 xl:grid-cols-2">
                   {showSearchHistory ? (
                     <section className="rounded-[24px] border border-border/60 bg-card/95 p-4 shadow-[0_20px_60px_-56px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:bg-card/90">
@@ -991,11 +999,7 @@ export function DiscoveryTab({
                 </section>
               ) : null}
 
-              {selectedLauncher === "review" && reviewSlot ? (
-                <section className="space-y-4">
-                  {reviewSlot}
-                </section>
-              ) : null}
+              {selectedLauncher === "review" && reviewSlot ? null : null}
             </section>
           </section>
 

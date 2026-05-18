@@ -4,8 +4,7 @@ import {
     GroundedMappingResult, 
     ETLResult, 
     ColumnProfile,
-    MappingDecision,
-    OMOPConversionState
+    MappingDecision
 } from './entities';
 
 export interface IOmopRepository {

@@ -22,7 +22,8 @@ export function useAgentQuery<TResult>(
     onError?: (error: Error) => void;
   } = {}
 ) {
-  const [data, setData] = useState<TResult | undefined>(options.initialData);
+  const { initialData, enabled = true, method = 'GET', body, onSuccess, onError } = options;
+  const [data, setData] = useState<TResult | undefined>(initialData);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
@@ -32,9 +33,9 @@ export function useAgentQuery<TResult>(
 
     try {
       const response = await fetch(endpoint, {
-        method: options.method || 'GET',
+        method,
         headers: { 'Content-Type': 'application/json' },
-        body: (overrideBody || options.body) ? JSON.stringify(overrideBody || options.body) : undefined,
+        body: (overrideBody || body) ? JSON.stringify(overrideBody || body) : undefined,
       });
 
       if (!response.ok) {
@@ -43,20 +44,20 @@ export function useAgentQuery<TResult>(
 
       const result = await response.json();
       setData(result);
-      options.onSuccess?.(result);
+      onSuccess?.(result);
     } catch (err: any) {
       setError(err);
-      options.onError?.(err);
+      onError?.(err);
     } finally {
       setIsLoading(false);
     }
-  }, [endpoint, options.method, options.body]);
+  }, [endpoint, method, body, onSuccess, onError]);
 
   useEffect(() => {
-    if (options.enabled !== false) {
+    if (enabled) {
       fetchData();
     }
-  }, [fetchData, options.enabled]);
+  }, [fetchData, enabled]);
 
   return { data, isLoading, error, refetch: fetchData };
 }

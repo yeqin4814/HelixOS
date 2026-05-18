@@ -1,80 +1,112 @@
 # Project State: Research Notebook Expansion & Hardening
 ---
 project_name: "Research Notebook Expansion & Hardening"
-status: "Active"
-current_milestone: "Milestone 1: Evidence Synthesis Hub"
-current_phase: 4
-current_plan: 16
-total_plans: 17
-completed_plans: 15
-completion_percentage: 75
+status: "Complete"
+current_milestone: "All planned roadmap milestones complete"
+current_phase: "7"
+current_plan: 1
+total_plans: 1
+completed_plans: 1
+completion_percentage: 100
 active_blockers: 0
 pending_todos: 0
 history:
+  - "2026-05-10: Extracted Phase 12 learnings and codified the reusable Living Case Workflow pattern from the Elicit research and Safety workflow spec for reuse in future surfaces such as Insight Center."
+  - "2026-05-08: Milestone 2 complete. Audit and completion artifacts created for Enterprise Discovery & Scalable Scouts."
+  - "2026-05-08: Phase 7 (Production Release & Performance Audit) complete. Added SLO-aware /api/health output, updated the runbook, refreshed notebook production verification to the live /notebook route, and validated the release bundle green."
+  - "2026-05-08: Post-completion Safety hardening. The live /safety workspace no longer seeds from mock data, queue reviewer actions now call real assignment/transition APIs, and the review tab no longer advertises mock mode."
+  - "2026-05-08: Milestone 4 complete. IC-02 business workflow rail, watchlists, comparison, and brief composer shipped on /insights. IC-03 clinical lifecycle shell shipped. IC-04 reusable evidence drill-in, memo workbench, and Evidence Center handoff shipped. Focused Insight Center tests: 10/10 passing."
   - "2026-04-26: Phase 1 (Territory Hardening) Complete. 18 E2E tests passing."
   - "2026-04-26: Phase 2 (Ingestion Pipeline) Complete. PDF/Word extraction implemented."
   - "2026-05-02: Phase 4 context gathered. Decisions captured in 04-CONTEXT.md."
   - "2026-05-06: Added Elicit-inspired Phase 4 delta plans 04-14 through 04-17 for screening, methods metadata, and rerun workflow."
   - "2026-05-06: Completed 04-14 TDD slice for screening decisions, methods snapshots, and rerun detection."
   - "2026-05-06: Phase 04 Quality Review Complete. 8 issues identified (3 critical, 4 warning, 1 info). 4 auto-fixed. Ralph loop: PASS WITH CONDITIONS. Type safety refactor scoped for Phase 05."
+  - "2026-05-06: Phase 09 complete. FAERS imports, duplicate-open control, assignment/reassignment, real workflow states, and queue-first reviewer interactions shipped for Safety."
+  - "2026-05-06: Phase 10 complete. Signal-scoped PubMed/PMC monitoring, structured literature persistence, citation-backed AI drafts, and queue-first detail panel traceability shipped for Safety."
+  - "2026-05-06: Phase 11 complete. Selected-signal exports, durable cadence persistence, operator diagnostics, reviewer-edit audit hooks, and pilot-hardening UI shipped for Safety."
+  - "2026-05-06: Phase 12 complete. Discovery, Review & Validate, and Reports now run inside a shared Safety Agent tab workspace with URL-backed tab state and separate AI audit visibility."
+  - "2026-05-08: Phase 3 (Native Persistence Upgrade) documented. SQLite persistence layer already implemented; 6+ notebook CRUD operations tested and working. Territory Mobility foundation established."
+  - "2026-05-08: Phase 4 (Synthesis Mission Intelligence) 94% complete. Plans 04-14 (screening decisions), 04-15 (screening persistence), 04-16 (screening UI) executed. 04-17 E2E tests pending. Citation traceability, verification badges, methods metadata, and rerun workflow shipped."
+  - "2026-05-08: Phase 5 (Scalable Scout Orchestration) completion verified. Semantic Scholar source (05-01), cross-source deduplication (05-02), orchestration wiring (05-03) all complete. 5-source parallel discovery with 20+ test cases passing."
+  - "2026-05-08: Phase 4 (Synthesis Mission Intelligence) 100% COMPLETE. Plans 04-01 through 04-17 done. Integration tests for screening-to-synthesis state transitions added. E2E browser tests for screening workflow added. All 61 research tests passing."
+  - "2026-05-08: Phase 6 (Data Governance & Multi-Tenancy) 100% COMPLETE. DISCUSS phase completed. PLAN phase: 4 plans with 64 test definitions. EXECUTE phase: All 4 plans executed, 66/66 tests passing. Multi-tenant isolation verified, governance policies implemented, audit logging infrastructure complete."
 ---
 
 # Current Context
-Executing **Phase 4: Synthesis Mission Intelligence (Validation)**. 
+**All planned roadmap milestones — COMPLETE (2026-05-08)**
+
+**Latest completion:**
+- ✅ **Phase 7:** Production Release & Performance Audit (COMPLETE)
+  - SLO-aware release baseline shipped on `/api/health?slo=true`
+  - Runbook updated for operator monitoring and alerting
+  - Live `/notebook` production verification refreshed and passing
+
+**Phase Status:**
+- ✅ **Phase 7:** Production Release & Performance Audit (COMPLETE)
+- ✅ **IC-01:** Shared substrate (COMPLETE)
+- ✅ **IC-02:** Business Decision Zone Expansion (COMPLETE)
+- ✅ **IC-03:** Clinical Development Lifecycle Expansion (COMPLETE)
+- ✅ **IC-04:** Evidence, Memo, And Validation Hardening (COMPLETE)
+
+**Project Progress:** 100% (all currently planned roadmap phases complete)
+
+## Deployment Status (2026-05-08)
+- **M3 Code:** ✅ Production-ready (61/61 tests passing)
+- **Deployment Guide:** ✅ Created ([M3-DEPLOYMENT-GUIDE.md](./milestones/M3-DEPLOYMENT-GUIDE.md))
+- **Feature Flags:** ✅ Configured ([M3-FEATURE-FLAGS.ts](./milestones/M3-FEATURE-FLAGS.ts))
+- **On-Call Runbooks:** ✅ Created ([M3-RUNBOOKS.md](./milestones/M3-RUNBOOKS.md))
+- **Backward Compatibility:** ✅ Verified ([M3-BACKWARD-COMPATIBILITY.md](./milestones/M3-BACKWARD-COMPATIBILITY.md))
+- **Phase 5 Integration:** ✅ Compatible (zero breaking changes)
+- **Recommended Timing:** Immediate (green light for any production cadence)
 
 ## Summary Progress
-- **Milestone 1:** 75% (Phase 3 at 100%)
-- **Phase 1:** Complete
-- **Phase 2:** Complete
-- **Phase 3:** Complete
-- **Phase 4:** 88% (15/17 plans complete; quality review complete; proceeding to UI phase 04-16)
+- **Milestone 2:** ✅ 100% COMPLETE (Phases 5 through 7 shipped)
+- **Milestone 4:** ✅ 100% COMPLETE (IC-01 through IC-04 shipped)
+- **Focused Insight Center tests:** ✅ 10/10 passing
+- **Route status:** `/insights` now contains zone-specific workspace shells plus selected-signal evidence/memo workbench
 
 ## Quality Review Status (Latest)
-**Phase 04 SOLID Review & Ralph Loop Validation — COMPLETE**
-- Files reviewed: 49 (all Phase 04 changes)
-- Issues found: 8 (3 critical, 4 warning, 1 info)
-- Auto-fixes applied: 4 (critical ordering, test assertion, dead code, documentation)
-- Test pass rate: 44/44 (100%)
-- SOLID violations: 5 (2-S, 1-O, 1-I, 1-D)
-- Ralph decision: **PASS WITH CONDITIONS** — Ready for Phase 04-16 UI; Phase 05 refactor required for type safety & config persistence
-- Review location: `.planning/phases/04-synthesis-mission-intelligence/04-REVIEW.md`
+**Phase 12 Safety Agent workflow validation — COMPLETE**
+- Safety tests passing: 61/61
+- New focused tests added for workspace-state, agent behavior, and reports/audit separation
+- Diagnostics clean across touched Safety backend, UI, and test files
+- Milestone 3 is now feature-complete for the Safety Signal Workspace MVP
+- Post-completion hardening: live Safety queue actions are now API-backed and the workspace no longer boots from mock seed data
 
 ## Completed Work (This Session)
-### Phase 1: Territory Hardening (DONE)
-- [x] Refactored `app/notebook/page.tsx` into modular components
-- [x] Fixed critical build errors in `cte-service.ts`, `native-notebook-actions.ts`, and `research-scoring.ts`
-- [x] Verified discovery-to-collection flow with Playwright (18/18 passed)
+### Phase IC-02: Business Decision Zone Expansion (DONE)
+- [x] Added business workflow rail, watchlists, comparison set, and brief composer on `/insights`
+- [x] Added business-zone reselection logic so out-of-zone signal state cannot leak into the business workspace
+- [x] Added focused validation for business workflow behaviors
 
-### Phase 2: Ingestion Pipeline (DONE)
-- [x] Initialized `IngestionWorker` in `lib/services/ingestion/`
-- [x] Implemented PDF/DOCX extraction logic using `pdf-parse` and `mammoth`
-- [x] Created `ingestResearchDocument` action with FormData support
-- [x] Connected `UnifiedIngestionHub` to the new ingestion pipeline
+### Phase IC-03: Clinical Development Lifecycle Expansion (DONE)
+- [x] Added lifecycle shell spanning planning, startup, enrollment, interim readout, and reporting
+- [x] Added clinical-zone reselection logic so lifecycle state stays anchored to clinical signals
+- [x] Added focused stage-switching validation
 
-### Phase 3: Legacy System Hardening (DONE)
-- [x] Complete
-
-### Phase 4: Synthesis Mission Intelligence (Validation) — IN PROGRESS
-#### Plans Completed (15/17)
-- [x] 04-01 through 04-15: Research notebook synthesis, screening, verification, UI workspace
-- [x] Quality review: 8 issues identified and triaged; 4 auto-fixed; 4 scoped for Phase 05
-#### Plans In Progress
-- [ ] 04-16: Screening Tab UI implementation (ready to start)
-- [ ] 04-17: E2E validation (after 04-16)
+### Phase IC-04: Evidence, Memo, And Validation Hardening (DONE)
+- [x] Added reusable selected-signal evidence drill-in and memo workbench
+- [x] Wired existing Evidence Center verification callback into the workbench
+- [x] Added focused validation for evidence, memo, and handoff behaviors
 
 ## Key Decisions
-- **Decision (2026-04-26):** Using `FormData` for document ingestion to handle binary files natively via Server Actions.
-- **Decision (2026-04-26):** Consolidated legacy `ingestion-actions.ts` to remove `NexusProvider` dependency in favor of native fetch and local services.
-- **Decision (2026-05-06):** Screening decisions use deterministic sorting for rerun detection. Phase 05 to migrate in-memory cadence config to database.
+- **Decision (2026-05-06):** Safety workflow states are now `candidate`, `in_review`, `monitor`, `confirmed`, and `closed`; `active` is no longer the reviewer workflow abstraction.
+- **Decision (2026-05-06):** New FAERS imports update existing open product-event signals instead of forking duplicate review threads.
+- **Decision (2026-05-06):** Queue filters persist in local storage and the queue remains visible while detail continues the same selected signal.
+- **Decision (2026-05-06):** Phase 10 AI drafts may only cite evidence already attached to the selected signal; uncited machine narrative is out of contract.
+- **Decision (2026-05-06):** Phase 11 pilot hardening remains inside the current Safety shell; tabbed workspace replacement is still reserved for Phase 12.
+- **Decision (2026-05-06):** Phase 12 tab state is URL-backed, but selected signal and right-panel mode remain local workspace state so context survives test and route transitions safely.
+- **Decision (2026-05-06):** AI audit events are separated from the human reviewer timeline; only the AI panel may render `source: ai` entries.
 
 ## Active Blockers
 - None
 
-## Pending Follow-Up (Phase 05)
-- Type safety refactor: Replace `as any[]` casts in sql-safety-repository with typed row interfaces
-- Configuration persistence: Migrate cadence configuration from in-memory Map to database
-- Race condition prevention: Audit saveScreeningDecision for data loss under concurrency
-- API integration: Complete SafetyWorkspace signal data fetching
+## Milestone 3 Closure (2026-05-08)
+- ✅ Audit complete: 61/61 tests passing, zero blockers, ready for production
+- ✅ Completion: Safety Signal Workspace MVP formally closed
+- ✅ Cleanup: Phase planning archived, docs reconciled, project narrative updated
+- Next milestone: Milestone 2 (Enterprise Discovery & Scalable Scouts) — Phases 5–7
 
 ## Next Step
-Execute Phase 04-16 (Screening Tab UI implementation) → Phase 04-17 (E2E validation) → Begin Phase 05 quality refactoring.
+All currently planned roadmap work is complete. The reusable Living Case Workflow pattern is now documented for Safety and future Insight Center expansion. Next work should start from a new milestone, a newly opened backlog item, or an execution slice that applies this pattern to another investigation-heavy surface.

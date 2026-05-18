@@ -4,21 +4,17 @@ spawn ssh -o StrictHostKeyChecking=no qin@100.102.193.58
 expect "password: "
 send "ye85512\r"
 expect "$ "
-# Backup the config
-send "cp /home/qin/.cloudflared/config.yml /home/qin/.cloudflared/config.yml.bak\r"
+# Local config.yml edits are legacy-only. Keep the running tunnel in env-driven
+# token mode and surface the remaining ingress config for audit purposes.
+send "TOKEN=\$(awk -F= '/^CLOUDFLARE_TUNNEL_TOKEN=/{print \$2}' /home/qin/aeis-deploy/.env | tail -n 1); if [ -z \"\$TOKEN\" ]; then echo 'Missing CLOUDFLARE_TUNNEL_TOKEN in /home/qin/aeis-deploy/.env'; exit 1; fi; cp /home/qin/docker-compose.yml /home/qin/docker-compose.yml.bak; perl -0pi -e 's#    container_name: cloudflared-clinivisa\n    network_mode: host\n    restart: always\n    user: \"1000:1000\"\n(?:    volumes:\n      - /home/qin/.cloudflared:/home/qin/.cloudflared\n)?(?:    environment:\n      - TUNNEL_TOKEN=\$\{CLOUDFLARE_TUNNEL_TOKEN\}\n)?    command: .*?\n    depends_on:#    container_name: cloudflared-clinivisa\n    network_mode: host\n    restart: always\n    user: \"1000:1000\"\n    environment:\n      - TUNNEL_TOKEN=\$\{CLOUDFLARE_TUNNEL_TOKEN\}\n    command: tunnel --no-autoupdate run\n    depends_on:#s' /home/qin/docker-compose.yml; if [ -f /home/qin/.env ]; then grep -v '^CLOUDFLARE_TUNNEL_TOKEN=' /home/qin/.env > /home/qin/.env.tmp || true; mv /home/qin/.env.tmp /home/qin/.env; fi; printf 'CLOUDFLARE_TUNNEL_TOKEN=%s\\n' \"\$TOKEN\" >> /home/qin/.env\r"
 expect "$ "
-# Update the service mapping for ollama.clinivisa.com from 11434 to 4040 (LiteLLM)
-# We use a pattern match to find the line following the hostname
-send "sed -i '/hostname: ollama.clinivisa.com/{n;s/localhost:11434/localhost:4040/}' /home/qin/.cloudflared/config.yml\r"
+send "cd /home/qin && export CLOUDFLARE_TUNNEL_TOKEN=\"\$TOKEN\" && docker compose -f docker-compose.yml up -d cloudflared\r"
 expect "$ "
-# Also update the catch-all wildcard if it exists to point to the proxy
-send "sed -i '/hostname: \"*.clinivisa.com\"/{n;s/localhost:11434/localhost:4040/}' /home/qin/.cloudflared/config.yml\r"
+send "docker inspect cloudflared-clinivisa --format '{{json .Config.Cmd}}'\r"
 expect "$ "
-# Verify the change
-send "cat /home/qin/.cloudflared/config.yml\r"
+send "docker inspect cloudflared-clinivisa --format '{{json .Config.Env}}' | grep CLOUDFLARE_TUNNEL_TOKEN\r"
 expect "$ "
-# Restart cloudflared to pick up changes
-send "docker restart cloudflared-clinivisa\r"
+send "grep -n 'helixos.clinivisa.com\|localhost:8085' /home/qin/.cloudflared/config.yml || true\r"
 expect "$ "
 send "exit\r"
 expect eof

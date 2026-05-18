@@ -133,12 +133,8 @@ export function SafetyMainPanel(props: SafetyMainPanelProps) {
               onAssignToMe={assignSignalToCurrentReviewer}
               onUnassign={unassignSignal}
               onMoveToInReview={moveSignalToInReview}
-              onRefreshLiterature={refreshLiterature}
-              onGenerateAiDraft={generateAiDraft}
-              onOpenReports={() => setActiveTab("reports")}
               onOpenScanReviewItem={openScanReviewItem}
               onDismissScanReviewItem={dismissScanReviewItem}
-              literatureLoading={selectedSignal ? literatureLoadingId === selectedSignal.id : false}
               onStateChange={(state) => setFilters((current) => ({ ...current, state }))}
               onProductChange={(product) => setFilters((current) => ({ ...current, product }))}
               onEventChange={(event) => setFilters((current) => ({ ...current, event }))}

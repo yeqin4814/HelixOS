@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { ProtocolOrchestrator } from '@/packages/core/agents/src/protocol-engine/orchestrator';
 import dotenv from 'dotenv';
 import path from 'path';

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { HumanMessage, AIMessage } from '@langchain/core/messages';
+import { AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel - Move BEFORE importing to avoid initialization issues
 vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) => {

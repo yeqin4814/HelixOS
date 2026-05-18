@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { QualityStateAnnotation, runQualityGraph } from "@/packages/core/agents/src/orchestration/quality-graph";
-import { HumanMessage, AIMessage } from '@langchain/core/messages';
+import { AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel to avoid external API calls
 vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) => {

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache"
 
 // Mock in-memory protocol engine storage
-let protocols: any[] = [];
+const protocols: any[] = [];
 
 export async function createProtocol(data: any) {
     const protocol = {

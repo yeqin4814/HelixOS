@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { EvidenceStudy, EvidenceStudyStage, EvidenceStudyStageStatus } from "@helix/evidence-center";
+import { EvidenceStudy, EvidenceStudyStage } from "@helix/evidence-center";
 
 export function useEvidenceStudy(initialId?: string) {
     const [study, setStudy] = useState<EvidenceStudy | null>(null)
@@ -34,7 +34,7 @@ export function useEvidenceStudy(initialId?: string) {
             const data = await res.json()
             setStudy(data.study)
             return data.study
-        } catch (err) {
+        } catch {
             setError("Failed to create study")
         } finally {
             setIsLoading(false)
@@ -51,7 +51,7 @@ export function useEvidenceStudy(initialId?: string) {
             })
             const data = await res.json()
             setStudy(data.study)
-        } catch (err) {
+        } catch {
             setError("Failed to update study")
         }
     }
@@ -71,7 +71,7 @@ export function useEvidenceStudy(initialId?: string) {
             }
             setStudy(data.study)
             return { success: true }
-        } catch (err) {
+        } catch {
             setError("Gate transition failed")
             return { success: false, error: "Network error" }
         }

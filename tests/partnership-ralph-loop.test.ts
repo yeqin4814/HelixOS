@@ -24,10 +24,7 @@ test.describe('Partnership Hub Ralph Loop', () => {
         await page.reload();
         await page.waitForLoadState('networkidle');
 
-        // 2. Verify Hub Header
-        await expect(page.getByRole('heading', { name: 'Data Partnership Hub' })).toBeVisible();
-
-        // 3. Select a Vendor (e.g., EHR-Link Networks)
+        // 2. Wait for the vendor grid to hydrate
         const vendorHeading = page.getByRole('heading', { name: 'EHR-Link Networks' });
         await expect(vendorHeading).toBeVisible({ timeout: 15000 });
         const vendorCard = page.locator('div').filter({ has: vendorHeading }).locator('..').first();

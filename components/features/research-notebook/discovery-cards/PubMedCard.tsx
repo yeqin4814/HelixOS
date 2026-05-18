@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { PubMedResult } from "@/types/research"
 import { AddToNotebookDropdown } from "../AddToNotebookDropdown"
 import { cn } from "@/lib/utils"
-import { Zap, BookOpen, ExternalLink, GraduationCap, ChevronDown, Check, Plus } from "lucide-react"
+import { Zap, BookOpen, ExternalLink, GraduationCap, ChevronDown, Plus } from "lucide-react"
 
 interface PubMedCardProps {
   result: PubMedResult

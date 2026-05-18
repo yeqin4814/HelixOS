@@ -1,5 +1,20 @@
 # Safety Module Discovery Tab Design
 
+Status: Historical design brief. The shipped Discovery experience now uses a launchpad-first living-case workflow plus a watchlist-driven multi-source scan surface. Treat this file as background rationale only.
+
+Current sources of truth:
+
+- `docs/product/safety-living-case-workflow-spec.md`
+- `docs/safety-elicit-implementation-plan.md`
+- `docs/product/safety-elicit-design-patterns.md`
+
+Notable shipped differences from this early brief:
+
+- Discovery no longer behaves like a dense three-zone surveillance dashboard by default.
+- Watchlist and scan controls live in the Discovery operational area, but scan progress and returned results expand into a full-width intake surface beneath them.
+- Returned PubMed and FAERS results can be staged into `Review & Validate` through the `Scan intake` workflow instead of only selecting a legacy candidate row.
+- Review routing now clears stale signal context when a staged scan item does not map to an existing candidate.
+
 ## Intent
 
 The new Discovery tab should stop feeling like a staged dashboard and instead behave like a continuous surveillance workspace for PV scientists.

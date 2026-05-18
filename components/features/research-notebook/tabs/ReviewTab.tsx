@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils"
 import { FindingCard, ResearchNotebook } from "@/types/research"
 import { DiscoveryGrid } from "../DiscoveryGrid"
 import { KnowledgeGraph } from "../KnowledgeGraph"
+import ScreeningSurface from "../screening/ScreeningSurface"
 
 interface ReviewTabProps {
   activeNotebook: ResearchNotebook | undefined
@@ -105,6 +106,12 @@ export function ReviewTab({
       {/* Content */}
       <div className="px-8 py-8">
         <div className="max-w-6xl mx-auto">
+          {activeNotebook?.id ? (
+            <div className="mb-8 rounded-lg border border-border/60 bg-card/70 shadow-sm">
+              <ScreeningSurface notebookId={activeNotebook.id} />
+            </div>
+          ) : null}
+
           {activeNotebook && findings.length > 0 ? (
             <AnimatePresence mode="wait">
               {workbenchView === 'graph' ? (

@@ -61,7 +61,7 @@ describe('TransactionError', () => {
         const { mockDB } = createMockTxDB()
         const rollbackError = new Error('rollback failed')
         let callCount = 0
-        ;(mockDB.execute as any).mockImplementation(async (sql: string) => {
+        ;(mockDB.execute as any).mockImplementation(async () => {
             callCount++
             if (callCount === 1) return { changes: 0 } // BEGIN
             if (callCount === 2) return { changes: 0 } // ROLLBACK - but we want it to fail

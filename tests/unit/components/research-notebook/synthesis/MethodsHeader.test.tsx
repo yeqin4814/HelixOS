@@ -2,12 +2,12 @@
 'use client'
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import MethodsHeader from '@/components/features/research-notebook/synthesis/MethodsHeader'
 
 // Mock server actions
 vi.mock('@/lib/actions/research/screening-actions', () => ({
-  rerunSynthesisFromScreening: vi.fn(async (notebookId, screeningState) => ({
+  rerunSynthesisFromScreening: vi.fn(async () => ({
     success: true,
     data: {
       synthesisId: 'syn-new',

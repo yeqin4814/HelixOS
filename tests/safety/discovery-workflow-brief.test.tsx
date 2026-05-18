@@ -3,7 +3,7 @@
 import React from "react"
 import "@testing-library/jest-dom/vitest"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { fireEvent, render, screen, within } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 
 vi.mock("@/components/features/safety/discovery/DrugWatchlistPanel", () => ({
   DrugWatchlistPanel: () => <div data-testid="drug-watchlist-panel">Watchlist panel</div>,
@@ -14,8 +14,9 @@ vi.mock("@/components/features/safety/discovery/WatchlistScanPanel", () => ({
 }))
 
 import { DiscoveryTab } from "@/components/features/safety/discovery/DiscoveryTab"
+import { type SafetySignalDisplay } from "@/components/features/safety/types"
 
-const signal = {
+const signal: SafetySignalDisplay = {
   id: "SIG-2426",
   product: "Cortegra",
   event: "Hepatotoxicity",
@@ -31,7 +32,7 @@ const signal = {
   summary: "Fresh candidate awaiting review.",
   evidence: [],
   timeline: [],
-} as const
+}
 
 describe("DiscoveryTab workflow brief", () => {
   beforeEach(() => {
@@ -76,8 +77,80 @@ describe("DiscoveryTab workflow brief", () => {
     )
 
     expect(screen.getByRole("button", { name: /^discovery$/i })).toBeInTheDocument()
+    expect(screen.getByText(/1 active drug/i)).toBeInTheDocument()
     expect(screen.getByTestId("drug-watchlist-panel")).toBeInTheDocument()
     expect(screen.getByTestId("watchlist-scan-panel")).toBeInTheDocument()
+  })
+
+  it("shows support metrics inside the workflow and tool launcher", () => {
+    render(
+      <DiscoveryTab
+        signals={[signal]}
+        onSelectSignal={vi.fn()}
+        isPVAdmin={true}
+        monitoredProducts={[
+          {
+            id: "prod-1",
+            name: "Cortegra",
+            activeIngredient: "cortegra",
+            status: "active",
+          },
+        ]}
+      />,
+    )
+
+    expect(screen.getByText(/1 active drug/i)).toBeInTheDocument()
+    expect(screen.getByText(/1 candidate/i)).toBeInTheDocument()
+    expect(screen.getByText(/queue live/i)).toBeInTheDocument()
+    expect(screen.getByText(/1 evidence pulse/i)).toBeInTheDocument()
+    expect(screen.getByText(/1 monitored/i)).toBeInTheDocument()
+  })
+
+  it("surfaces jump back in ahead of operational panels when recent work exists", () => {
+    render(
+      <DiscoveryTab
+        signals={[signal]}
+        onSelectSignal={vi.fn()}
+        isPVAdmin={true}
+        monitoredProducts={[
+          {
+            id: "prod-1",
+            name: "Cortegra",
+            activeIngredient: "cortegra",
+            status: "active",
+          },
+        ]}
+      />,
+    )
+
+    const jumpBackInHeading = screen.getByText(/jump back in/i)
+    const watchlistPanel = screen.getByTestId("drug-watchlist-panel")
+
+    expect(jumpBackInHeading.compareDocumentPosition(watchlistPanel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it("shows a resume latest case card above the composer when recent work exists", () => {
+    render(
+      <DiscoveryTab
+        signals={[signal]}
+        onSelectSignal={vi.fn()}
+        isPVAdmin={true}
+        monitoredProducts={[
+          {
+            id: "prod-1",
+            name: "Cortegra",
+            activeIngredient: "cortegra",
+            status: "active",
+          },
+        ]}
+      />,
+    )
+
+    const resumeHeading = screen.getByText(/resume latest case/i)
+    const researchQuery = screen.getByLabelText(/research query/i)
+
+    expect(screen.getAllByRole("button", { name: /cortegra - hepatotoxicity/i }).length).toBeGreaterThan(0)
+    expect(resumeHeading.compareDocumentPosition(researchQuery) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it("shows recent discovery searches as jump-back-in content when the watchlist is empty", () => {
@@ -110,9 +183,9 @@ describe("DiscoveryTab workflow brief", () => {
   it("makes jump back in reopen the last active workflow stage", () => {
     const onSelectSignal = vi.fn()
     const onOpenSignalCase = vi.fn()
-    const inReviewSignal = {
+    const inReviewSignal: SafetySignalDisplay = {
       ...signal,
-      state: "in_review" as const,
+      state: "in_review",
     }
 
     render(
@@ -133,7 +206,7 @@ describe("DiscoveryTab workflow brief", () => {
     )
 
     expect(screen.getByText(/jump back in/i)).toBeInTheDocument()
-    expect(screen.getByText(/resume the active validation workflow/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/resume the active validation workflow/i).length).toBeGreaterThan(0)
 
     const recentCard = screen.getAllByRole("button").find((button) => button.textContent?.includes("Resume the active validation workflow."))
     expect(recentCard).toBeDefined()

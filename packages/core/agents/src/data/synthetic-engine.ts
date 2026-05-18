@@ -1,6 +1,6 @@
 import { Agent, tool } from '@voltagent/core';
 import { z } from 'zod';
-import { defaultModel, reasoningModel, logger } from '../voltagent-config';
+import { reasoningModel, logger } from '../voltagent-config';
 
 // =============================================================================
 // Data Layer Tools

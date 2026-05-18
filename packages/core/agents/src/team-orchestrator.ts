@@ -34,7 +34,7 @@ export class TeamOrchestrator extends AbstractOrchestrator<any> {
      */
     public async executeComplexDirective(directive: string, options: { interview?: boolean } = {}): Promise<any> {
         if (options.interview) {
-            const { runInterviewLoop } = await import('./semantic/sub-agents');
+            await import('./semantic/sub-agents');
         }
 
         const result = await this.execute(directive);

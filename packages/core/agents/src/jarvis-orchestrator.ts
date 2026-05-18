@@ -25,6 +25,7 @@ export class JarvisOrchestrator extends GraphOrchestrator<JarvisGraphType, Jarvi
   }
 
   protected mapStateToResult(state: JarvisGraphType, ctx: AgentRunContext): JarvisResponse {
+    void ctx;
     if (state.finalResponse) {
       return state.finalResponse;
     }
@@ -38,6 +39,7 @@ export class JarvisOrchestrator extends GraphOrchestrator<JarvisGraphType, Jarvi
   }
 
   protected handleError(error: any, ctx: AgentRunContext): JarvisResponse {
+    void ctx;
     logger.error(`[JARVIS] Graph execution failed: ${error}`);
     return {
       cards: [{

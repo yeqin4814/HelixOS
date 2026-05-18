@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import {
     DomainSchemaRegistry,
     DomainSchema,
-    ColumnDefinition,
 } from "@/lib/db/domain-schema";
 import {
     validateSchema,

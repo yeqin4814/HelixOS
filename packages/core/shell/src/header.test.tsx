@@ -1,5 +1,5 @@
 
-import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react'
+import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { Header } from './header'
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { useAuth } from '@helix/auth'

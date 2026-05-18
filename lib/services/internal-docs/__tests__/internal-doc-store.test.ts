@@ -4,13 +4,12 @@ import { InternalDocStore } from '../internal-doc-store'
 import { InternalDoc } from '../types'
 
 describe('InternalDocStore', () => {
-  let db: Database.Database
   let store: InternalDocStore
   let testDoc: InternalDoc
 
   beforeEach(() => {
     // Use in-memory database for testing
-    db = new Database(':memory:')
+    new Database(':memory:')
     store = new InternalDocStore(':memory:')
 
     testDoc = {

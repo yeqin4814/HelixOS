@@ -63,7 +63,7 @@ async function runPerformanceAudit() {
     console.log('\n🔥 BURST TEST: Spawning 4 Parallel Sub-Agents...');
     const stressStart = Date.now();
     try {
-        const results = await Promise.all([
+        await Promise.all([
             accessPlatformOrchestrator.generateText('Access audit qin', 'burst-1'),
             generateQualityResponse('Quality scan hematology', 'burst-2'),
             marketplacePlatformOrchestrator.generateText('Marketplace pricing info'),
@@ -72,7 +72,7 @@ async function runPerformanceAudit() {
         const stressDuration = (Date.now() - stressStart) / 1000;
         console.log(`✨ BURST SUCCESS: Handled 4 agents in ${stressDuration.toFixed(2)}s`);
         console.log(`📈 AVERAGE LATENCY: ${(stressDuration / 4).toFixed(2)}s per sub-agent.`);
-    } catch (error) {
+    } catch {
         console.error('❌ BURST FAILURE: Engine Overload or DNS Block.');
     }
 

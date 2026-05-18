@@ -68,7 +68,7 @@ describe("deprecationHeaders", () => {
 
 describe("createVersionedHandler", () => {
   it("wraps a handler with version metadata", async () => {
-    const handler = async (req: NextRequest) =>
+    const handler = async () =>
       NextResponse.json({ message: "hello" });
 
     const versioned = createVersionedHandler(1, handler);
@@ -78,7 +78,7 @@ describe("createVersionedHandler", () => {
   });
 
   it("wrapped handler adds X-API-Version header automatically", async () => {
-    const handler = async (req: NextRequest) =>
+    const handler = async () =>
       NextResponse.json({ data: "test" });
 
     const versioned = createVersionedHandler(1, handler);
@@ -89,7 +89,7 @@ describe("createVersionedHandler", () => {
   });
 
   it("preserves original handler response data", async () => {
-    const handler = async (req: NextRequest) =>
+    const handler = async () =>
       NextResponse.json({ items: [1, 2, 3] }, { status: 200 });
 
     const versioned = createVersionedHandler(1, handler);
@@ -131,7 +131,7 @@ describe("VersionedHandler type", () => {
   it("has version and handler properties", () => {
     const vh: VersionedHandler = {
       version: 1,
-      handler: async (req: NextRequest) => NextResponse.json({}),
+      handler: async () => NextResponse.json({}),
     };
     expect(vh.version).toBe(1);
     expect(typeof vh.handler).toBe("function");

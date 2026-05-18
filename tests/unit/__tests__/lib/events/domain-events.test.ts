@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { DomainEventBus } from '../../../lib/events/event-bus'
 import { InMemoryEventStore } from '../../../lib/events/event-store'
 import { EventValidationError } from '../../../lib/events/errors'
-import type { DomainEvent, EventHandler } from '../../../lib/events/types'
+import type { DomainEvent } from '../../../lib/events/types'
 
 describe('DomainEventBus', () => {
     let store: InMemoryEventStore

@@ -5,6 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ScreeningSurface from './ScreeningSurface'
 import { useScreeningStore } from '@/lib/stores/screening-store'
+import { saveScreeningDecision } from '@/lib/actions/research/screening-actions'
 
 // Mock the store
 vi.mock('@/lib/stores/screening-store', () => ({
@@ -24,6 +25,8 @@ describe('ScreeningSurface', () => {
     screeningState: [
       {
         sourceId: 'src-1',
+        sourceType: 'pubmed',
+        relevanceScore: 4.5,
         decision: 'included',
         aiReason: 'Directly addresses PICO question',
         supportingQuote: 'This study examines the effect of intervention X on outcome Y',
@@ -32,6 +35,8 @@ describe('ScreeningSurface', () => {
       },
       {
         sourceId: 'src-2',
+        sourceType: 'pmc',
+        relevanceScore: 1.8,
         decision: 'excluded',
         aiReason: 'Different population',
         supportingQuote: 'This study was conducted in dogs, not humans',
@@ -40,6 +45,8 @@ describe('ScreeningSurface', () => {
       },
       {
         sourceId: 'src-3',
+        sourceType: 'pubmed',
+        relevanceScore: 3.0,
         decision: 'review',
         aiReason: 'Unclear if meets inclusion criteria',
         supportingQuote: 'The population includes both eligible and ineligible participants',
@@ -146,6 +153,25 @@ describe('ScreeningSurface', () => {
     })
   })
 
+  it('persists reviewer overrides with the server screening payload shape', async () => {
+    const user = userEvent.setup()
+    render(<ScreeningSurface notebookId="nb-1" />)
+
+    await user.click(screen.getAllByRole('button', { name: 'Exclude' })[0])
+
+    await waitFor(() => {
+      expect(saveScreeningDecision).toHaveBeenCalledWith({
+        notebookId: 'nb-1',
+        sourceId: 'src-1',
+        sourceType: 'pubmed',
+        decision: 'exclude',
+        relevanceScore: 4.5,
+        supportingQuote: 'This study examines the effect of intervention X on outcome Y',
+        explanation: 'Directly addresses PICO question',
+      })
+    })
+  })
+
   it('test_screening_card_shows_manual_override_indicator', () => {
     const storeWithOverride = {
       ...mockStore,
@@ -180,7 +206,7 @@ describe('ScreeningSurface', () => {
 
   it('test_screening_surface_preserves_scroll_position', async () => {
     const user = userEvent.setup()
-    const { rerender } = render(<ScreeningSurface notebookId="nb-1" />)
+    render(<ScreeningSurface notebookId="nb-1" />)
     
     const surfaceElement = screen.getByTestId('screening-surface-list')
     

@@ -4,7 +4,6 @@ import {
     applySQLiteConfig,
     getSQLiteStatus,
     DEFAULT_SQLITE_CONFIG,
-    type SQLiteConfig,
 } from '@/lib/db/sqlite-config'
 
 function createMockConfigDB() {

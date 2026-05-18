@@ -2,7 +2,7 @@
 
 import { notebookService } from "@/lib/services/research/notebook-service";
 import { getModel, instrumentedGenerateText } from "@/packages/core/agents/src/voltagent-config";
-import { FindingCard, WikiSection, GraphEdge } from "@helix/core-domain";
+import { FindingCard, WikiSection, GraphEdge, type NonEmptyArray } from "@helix/core-domain";
 import { revalidatePath } from "next/cache";
 
 interface SynthesisSection {
@@ -13,6 +13,10 @@ interface SynthesisSection {
   confidenceScore: number;
   uncertaintyNotes?: string;
   reasoning?: string;
+}
+
+function toNonEmptyArray<T>(values: T[]): NonEmptyArray<T> | undefined {
+  return values.length > 0 ? [values[0], ...values.slice(1)] : undefined;
 }
 
 /**
@@ -87,10 +91,15 @@ Be precise. Cite the specific ID of every finding used in a section.`;
 
     // 5. Persist sections
     for (const section of sections) {
+      const sourceIds = toNonEmptyArray(section.sourceIds);
+      if (!sourceIds) {
+        continue;
+      }
+
       await notebookService.updateWikiSection(notebookId, {
         title: section.title,
         content: section.content,
-        sourceIds: section.sourceIds,
+        sourceIds,
         sectionType: section.sectionType as any,
         confidenceScore: section.confidenceScore / 100, // Normalize to 0-1 if repository expects it
         uncertaintyNotes: section.uncertaintyNotes,

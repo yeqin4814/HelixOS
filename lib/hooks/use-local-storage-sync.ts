@@ -25,7 +25,7 @@ export function useLocalStorageSync<T>(key: string, state: T, setState: React.Di
             }
         }
         setIsHydrated(true)
-    }, [key]) // setState is stable
+    }, [key, setState])
 
     // Persist to localStorage
     useEffect(() => {

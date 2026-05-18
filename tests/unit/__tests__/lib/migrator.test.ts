@@ -31,7 +31,7 @@ class InMemoryDB implements IDatabase {
         return { changes: 0 }
     }
 
-    async query(sql: string, args: unknown[] = []): Promise<Row[]> {
+    async query(sql: string): Promise<Row[]> {
         this.executedSQL.push(sql)
 
         if (sql.includes('SELECT') && sql.includes('_migrations')) {

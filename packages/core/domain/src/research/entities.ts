@@ -46,6 +46,7 @@ export interface FindingCard {
     title: string
     authors?: string
     source: string
+    sources?: string[] // multi-source attribution (e.g., ['PubMed', 'Cochrane'] for deduplicated results)
     year?: number
     relevance: number
     findings: string

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { RegistryGraphState, runRegistryGraph } from "@/packages/core/agents/src/orchestration/registry-graph";
-import { HumanMessage, AIMessage } from '@langchain/core/messages';
+import { AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel
 vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {

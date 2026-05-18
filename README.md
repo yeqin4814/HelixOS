@@ -114,7 +114,7 @@ helix-os/
 ### Completed
 - ✅ Dossier Suite (Zen-Science implementation)
 - ✅ Research Notebook (discover, review-screening, and synthesize flows stabilized)
-- ✅ Safety Signal Workspace MVP (Phases 8-12 complete, 61/61 Safety tests passing)
+- ✅ Safety Signal Workspace MVP (Phases 8-12 complete, 148/148 Safety tests passing)
 - ✅ Insight Center decision workspaces (business queue, clinical lifecycle, memo workbench)
 - ✅ CopilotKit runtime foundation (`/api/copilotkit`) with authenticated agent routing
 - ✅ Basic authentication & RBAC

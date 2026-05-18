@@ -4,9 +4,8 @@
  * Enables asset discovery, semantic search, and cross-catalog federation.
  */
 
-import { Agent, tool } from '@voltagent/core';
+import { tool } from '@voltagent/core';
 import { z } from 'zod';
-import { defaultModel } from '../voltagent-config';
 
 export const assetSearchTool = tool({
     name: 'search_assets',

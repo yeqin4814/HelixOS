@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { FindingCard, ResearchNotebook, Message } from "@/types/research"
+import { FindingCard, ResearchNotebook } from "@/types/research"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { 
   listNativeNotebooks, 
@@ -16,6 +16,7 @@ export function useResearchData() {
   const [isLoading, setIsLoading] = useState(false)
   const [results, setResults] = useState<FindingCard[]>([])
   const feedback = useFeedback()
+  const { setError, setSuccess } = feedback
   const loadNotebooks = useCallback(async () => {
     try {
       setIsLoading(true)
@@ -38,11 +39,11 @@ export function useResearchData() {
       }
     } catch (err: any) {
       console.error("[RESEARCH] Load notebooks failed:", err)
-      feedback.setError("Failed to load notebooks")
+      setError("Failed to load notebooks")
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [setError])
 
   useEffect(() => {
     loadNotebooks()
@@ -66,7 +67,7 @@ export function useResearchData() {
       }
     } catch (err: any) {
       console.error("[RESEARCH] Scout mission failed:", err)
-      feedback.setError("Discovery scout mission failed")
+      setError("Discovery scout mission failed")
     } finally {
       setIsSearching(false)
     }
@@ -77,14 +78,14 @@ export function useResearchData() {
         const result = await addNativeFindingToNotebook(notebookId, f)
         
         if (result.success) {
-          feedback.setSuccess(`Evidence integrated into notebook`)
+           setSuccess(`Evidence integrated into notebook`)
           await loadNotebooks()
           return true
         }
         return false
      } catch (err: any) {
         console.error("[RESEARCH] Integration failed:", err)
-        feedback.setError("Integration failed")
+          setError("Integration failed")
         return false
      }
   }
@@ -95,17 +96,16 @@ export function useResearchData() {
        
        if (result.success) {
          await loadNotebooks()
-         // @ts-ignore
          const newId = result.data?.id
          if (newId) setActiveNotebookId(newId)
-         feedback.setSuccess(`New notebook initialized: ${name}`)
+         setSuccess(`New notebook initialized: ${name}`)
        } else {
          throw new Error(result.error)
        }
      } catch (err: unknown) {
        const error = err instanceof Error ? err : new Error(String(err));
        console.error("[RESEARCH] Initialization failed:", error)
-       feedback.setError("Initialization failed")
+       setError("Initialization failed")
      }
   }
 

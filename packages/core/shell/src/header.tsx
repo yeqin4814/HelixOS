@@ -1,20 +1,16 @@
 "use client"
 
-import { useState, useCallback } from "react"
+import { useMemo } from "react"
 import { Search, Bell, Menu, X } from "lucide-react"
 import { usePathname } from "next/navigation"
-import { useMemo } from "react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
 import { ThemeToggle } from "./theme-toggle"
 import { PersonaSwitcher } from "./persona-switcher"
-import { RadiantPromptInput } from "@/components/atomic/radiant-prompt-input"
-import { NAVIGATION_ITEMS } from "./sidebar-config"
 
 export function Header() {
     const pathname = usePathname()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
-    const [searchQuery, setSearchQuery] = useState("")
 
     const currentSection = useMemo(() => {
         // Explicit mapping for Discovery section
@@ -37,8 +33,7 @@ export function Header() {
         return isDiscover ? "Discover" : "Workspace"
     }, [pathname])
 
-    const handleSearch = (value: string) => {
-        setSearchQuery(value)
+    const handleSearch = () => {
         // Trigger Cmd+K event to open ResearchCommandPalette
         const event = new KeyboardEvent('keydown', {
             key: 'k',
@@ -74,7 +69,7 @@ export function Header() {
             {/* Middle Section - Unified Search (Cmd+K) */}
             <div className="flex-1 max-w-xl hidden md:block">
                 <div 
-                    onClick={() => handleSearch("")}
+                    onClick={handleSearch}
                     className="group flex items-center gap-3 px-4 py-2 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:border-blue-500/50 transition-all"
                 >
                     <Search className="w-4 h-4 text-slate-400 group-hover:text-blue-500 transition-colors" />

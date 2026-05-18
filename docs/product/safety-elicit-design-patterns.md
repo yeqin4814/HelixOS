@@ -171,7 +171,39 @@ Clicking each stage filters the queue to that state. This replaces a generic tab
    - Reviewer annotations timestamped
 ```
 
-### 2.7 Transparency & Shareability → Audit-Ready Workspace
+### 2.7 Threaded Research Transcript → Living Case Workspace
+
+| Elicit | Safety Module |
+|---|---|
+| A question opens a persistent workspace rather than a disposable chat turn | Discovery submit routes directly into a persistent Safety working case in Review |
+| Follow-up questions continue inside the same research surface | Follow-up branches stay attached to the active case instead of resetting the workspace |
+| The visible history shows how the answer evolved | The transcript distinguishes root analyses from threaded replies |
+| Tooling and evidence extraction appear near the reasoning they support | Tool outputs, evidence extraction, and HITL checkpoints attach under the latest assistant branch when lineage exists |
+| The researcher can keep working from the same center column | The continuation input remains available at the bottom of the case workspace |
+
+**Design change**: The `SafetyWorkspace` transcript should behave like a **living case graph**, not a flat sequence of cards.
+
+- The initial Discovery handoff becomes the root analysis for the case.
+- Follow-up chips create replies to the active analysis instead of unrelated sibling blocks.
+- Visible user and assistant chat turns are persisted into the transcript when they appear in Copilot chat state.
+- Assistant replies can carry structured provenance blocks that are parsed into citation-visible source objects.
+- Tool outputs and HITL checkpoints should render as replies beneath the assistant turn they belong to when parent lineage is available.
+- Transcript summary copy and badges should distinguish root analyses from nested replies.
+
+Example transcript structure:
+
+```text
+Analysis 1   Initial synthesis
+   Reply 1    Reviewer follow-up
+   Reply 2    Agent response
+      Reply 3  Assessment ready
+      Reply 4  Evidence extracted
+   Reply 5    Narrow evidence branch
+```
+
+This is the Safety analogue to Elicit's persistent research workspace: the user should feel that the case is being deepened in place, not re-run from scratch on every continuation.
+
+### 2.8 Transparency & Shareability → Audit-Ready Workspace
 
 | Elicit | Safety Module |
 |---|---|

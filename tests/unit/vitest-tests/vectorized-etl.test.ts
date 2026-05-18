@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { TransformationEngine, IdService } from "@/lib/etl/declarative-engine";
 import { db } from "@/lib/db";
-import { ETLManifest } from "@/lib/etl/manifest-schema";
 
 describe('Vectorized ETL Engine', () => {
     let idService: IdService;

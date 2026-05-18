@@ -125,7 +125,8 @@ export async function runPostSynthesisVerification(
 }> {
   try {
     const notebook = await notebookService.getNotebook(notebookId);
-    const section = notebook?.wikiSections.find((entry) => entry.id === wikiSectionId);
+    const wikiSections = notebook?.wikiSections ?? [];
+    const section = wikiSections.find((entry) => entry.id === wikiSectionId);
 
     if (!notebook || !section) {
       return { success: false, error: 'Section not found' };
@@ -139,7 +140,7 @@ export async function runPostSynthesisVerification(
       return { success: false, error: 'Embedding generation failed' };
     }
 
-    const otherSections = notebook.wikiSections.filter((entry) => entry.id !== wikiSectionId);
+    const otherSections = wikiSections.filter((entry) => entry.id !== wikiSectionId);
     const existingEmbeddings = await ensureNotebookEmbeddings(notebookId, otherSections, wikiSectionId);
 
     if (existingEmbeddings.length === 0) {

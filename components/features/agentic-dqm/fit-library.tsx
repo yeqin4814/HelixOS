@@ -42,7 +42,7 @@ export function FitLibrary() {
         return MOCK_DATASETS
             .map(ds => ({
                 ...ds,
-                // @ts-ignore - fitScores is added to mock data
+                // @ts-expect-error - fitScores is added to mock data
                 currentFitScore: ds.fitScores?.[selectedUseCaseId] || (ds.rowCount % 40) + 10
             }))
             .sort((a, b) => b.currentFitScore - a.currentFitScore);

@@ -1,8 +1,12 @@
-import { FindingCard, WikiSection } from "@helix/core-domain";
+import { FindingCard, WikiSection, type NonEmptyArray } from "@helix/core-domain";
 import { runWikiAgentMission, AgentModuleId } from "@/packages/core/agents/src/research/wiki-agents";
 import { notebookService } from "@/lib/services/research/notebook-service";
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 import { formatStudyBrief, compileWikiSection } from "@/lib/agents/tools/wiki-compiler";
+
+function toNonEmptyArray<T>(values: T[]): NonEmptyArray<T> | undefined {
+    return values.length > 0 ? [values[0], ...values.slice(1)] : undefined;
+}
 
 /**
  * SynthesisEngine orchestrates the multi-agent "Synthesis Roundtable".
@@ -45,12 +49,16 @@ export class SynthesisEngine {
                 if (result.status === 'fulfilled' && result.value) {
                     const missionResult = result.value;
                     const sectionId = `wiki_${Math.random().toString(36).substring(7)}`;
+                    const sourceIds = toNonEmptyArray(findings.map(f => f.id));
+                    if (!sourceIds) {
+                        continue;
+                    }
                     
                     await notebookService.updateWikiSection(notebookId, {
                         id: sectionId,
                         title: missionResult.title,
                         content: missionResult.content,
-                        sourceIds: findings.map(f => f.id),
+                        sourceIds,
                         agentId: missionResult.agentId,
                         sectionType: (missionResult.sectionType || 'SUMMARY') as any,
                         confidenceScore: 0.95
@@ -69,16 +77,19 @@ export class SynthesisEngine {
                     });
                     
                     if (compilationResult.success) {
-                        await notebookService.updateWikiSection(notebookId, {
-                            id: `wiki_exec_${Date.now()}`,
-                            title: "Executive Research Synthesis",
-                            content: compilationResult.data.content || compilationResult.data,
-                            sourceIds: findings.map(f => f.id),
-                            agentId: 'Wiki_Compiler',
-                            sectionType: 'SUMMARY',
-                            confidenceScore: 0.98
-                        });
-                        sectionsGenerated++;
+                        const sourceIds = toNonEmptyArray(findings.map(f => f.id));
+                        if (sourceIds) {
+                            await notebookService.updateWikiSection(notebookId, {
+                                id: `wiki_exec_${Date.now()}`,
+                                title: "Executive Research Synthesis",
+                                content: compilationResult.data.content || compilationResult.data,
+                                sourceIds,
+                                agentId: 'Wiki_Compiler',
+                                sectionType: 'SUMMARY',
+                                confidenceScore: 0.98
+                            });
+                            sectionsGenerated++;
+                        }
                     }
                 } catch (e) {
                     logger.warn(`[SYNTHESIS] Executive compilation skipped: ${e}`);

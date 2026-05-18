@@ -22,7 +22,7 @@ export class LoopArbiter {
                     properties: { role: (TEAM_PERSONAS as any)[persona] }
                 });
             }
-        } catch (error) {
+        } catch {
             console.warn('[AGENT WARNING] Unified Brain MCP offline. Team initialized in Local Echo mode.');
         }
     }
@@ -41,7 +41,7 @@ export class LoopArbiter {
                 type: 'Mission',
                 properties: { description, sessionId, status: 'active', startedAt: new Date().toISOString() }
             });
-        } catch (error) {
+        } catch {
             console.warn(`[AGENT WARNING] Failed to seed mission ${missionId} to Brain. Continuing locally.`);
         }
         
@@ -86,7 +86,7 @@ export class LoopArbiter {
                     relation: 'implements'
                 });
             }
-        } catch (error) {
+        } catch {
             console.warn(`[AGENT WARNING] Memory persistence failed for turn ${turnId}.`);
         }
     }
@@ -97,7 +97,7 @@ export class LoopArbiter {
                 startNodeId: missionId,
                 depth: 2
             });
-        } catch (error) {
+        } catch {
             return { error: 'Brain offline', missionId };
         }
     }

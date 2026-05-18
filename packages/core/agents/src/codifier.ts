@@ -8,7 +8,7 @@ export async function codifyPolicy(policyText: string) {
             prompt: `Translate the following data governance policy into a technical rule (SQL where clause or Zod schema): "${policyText}". Return a JSON object with "type" (sql|zod), "rule", and "description".`,
         })
         return JSON.parse(text)
-    } catch (error) {
+    } catch {
         // Fallback for demo if no API key
         return {
             type: "zod",

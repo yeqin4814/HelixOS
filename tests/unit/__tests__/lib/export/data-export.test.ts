@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { ExportService } from '@/lib/export/service'
 import { ExportError, UnsupportedFormatError } from '@/lib/export/errors'
-import type { ExportFormat, ExportOptions, Exporter } from '@/lib/export/types'
+import type { ExportFormat, Exporter } from '@/lib/export/types'
 
 const sampleData = [
   {

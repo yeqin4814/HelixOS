@@ -13,7 +13,7 @@
  *   - Trigger governance gates (approval_required)
  */
 
-import { GuardrailRule, AgentTrace, ToolCall } from './types';
+import { GuardrailRule } from './types';
 import { TraceContext, createTraceContext } from './observability/trace-context';
 
 // =============================================================================
@@ -169,7 +169,7 @@ export const reasoningTraceMiddleware: AgentMiddleware = {
 // Built-in Middleware: Input Guardrails
 // =============================================================================
 
-const DEFAULT_GUARDRAILS: GuardrailRule[] = [
+export const DEFAULT_GUARDRAILS: GuardrailRule[] = [
     {
         id: 'gr-pii-shield',
         name: 'PII Shield',

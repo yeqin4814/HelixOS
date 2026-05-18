@@ -162,8 +162,9 @@ Use these checks after Safety workspace changes or before pilot demos.
 ### Route smoke check
 
 1. Open `/safety` as a PV-capable persona.
-2. Confirm the default tab is `Review & Validate`.
-3. Select a signal, switch to `Discovery`, then `Reports`, and confirm the locked context bar retains the active signal until `Release signal` is used.
+2. Confirm the default tab is `Discovery` unless the URL or stored case state deep-links into another stage.
+3. Run a watchlist scan and confirm `Add to review table` opens the modern `Review & Validate` workspace with the staged `Scan intake` surface instead of reviving an older selected case.
+4. Select a signal, switch to `Discovery`, then `Reports`, and confirm the locked context bar retains the active signal until `Release signal` is used.
 
 ### API smoke checks
 
@@ -177,7 +178,7 @@ Use these checks after Safety workspace changes or before pilot demos.
 npm run test -- tests/safety --run
 ```
 
-Expected result: all Safety tests pass. Current milestone baseline is `61/61`.
+Expected result: all Safety tests pass. Current baseline is `148/148`.
 
 ## Research Notebook Smoke Checks
 

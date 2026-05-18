@@ -1,9 +1,9 @@
 // lib/agents/research/wiki-agents.ts
 "use server"
 
-import { FindingCard, WikiSection } from "@/types/research"
+import { WikiSection } from "@/types/research"
 import { generateText } from "ai"
-import { fastModel, powerfulModel } from "@/packages/core/agents/src/voltagent-config"
+import { powerfulModel } from "@/packages/core/agents/src/voltagent-config"
 
 export type AgentModuleId = 'Pathway_Architect' | 'Trial_Forecaster' | 'Trend_Scouter' | 'Gap_Explorer'
 

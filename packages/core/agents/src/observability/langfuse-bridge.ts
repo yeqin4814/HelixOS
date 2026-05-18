@@ -52,12 +52,13 @@ export const getLangfuse = (): Langfuse => {
   // This allows trace().span().generation().update().end() without errors
   const createMock = (): any => {
     const mock: any = new Proxy(() => {}, {
-      get: (target, prop) => {
+      get: (...args) => {
+        const prop = args[1];
         if (prop === 'then') return undefined; // Avoid identifying as a promise
         if (prop === '__isMock') return true;
         return createMock();
       },
-      apply: (target, thisArg, argumentsList) => {
+      apply: () => {
         mockCallCount++;
         return createMock();
       }

@@ -236,7 +236,7 @@ describe('MeshTermSelector Component', () => {
       />
     );
 
-    let andButton = screen.getByText('AND');
+    const andButton = screen.getByText('AND');
     expect(andButton).toHaveClass('bg-blue-600', 'text-white');
 
     rerender(

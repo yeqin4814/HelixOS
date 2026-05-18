@@ -4,8 +4,7 @@
  */
 
 import { athenaAdapter, AthenaCredentials } from '../adapters/athena';
-import { getVectorStore, VectorDocument } from './index';
-import { EmbeddingBroker } from './embeddings';
+import { getVectorStore } from './index';
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 export class ArboristBroker {

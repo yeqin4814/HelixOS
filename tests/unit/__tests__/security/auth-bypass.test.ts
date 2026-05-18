@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 
 // Mock next/server
 vi.mock("next/server", () => ({
@@ -10,12 +10,14 @@ vi.mock("next/server", () => ({
     },
 }));
 
-// Mock auth-service so we control getSession
-vi.mock("@/lib/api/auth-service", () => ({
-    authService: {
-        getSession: vi.fn(),
+const getSessionMock = vi.fn();
+
+vi.mock("@/lib/auth", () => ({
+    auth: {
+        api: {
+            getSession: getSessionMock,
+        },
     },
-    AuthService: vi.fn(),
 }));
 
 describe("DEV_BYPASS constant", () => {
@@ -30,11 +32,9 @@ describe("DEV_BYPASS constant", () => {
         process.env.NODE_ENV = "production";
         delete process.env.VERCEL;
         vi.resetModules();
+        getSessionMock.mockResolvedValue(null);
 
         const mod = await import("@/lib/api/route-security");
-        // In production with no session, requireAuthenticated should return 401 (not dev user)
-        const { authService } = await import("@/lib/api/auth-service");
-        vi.mocked(authService.getSession).mockResolvedValue(null);
 
         const result = await mod.requireAuthenticated(new Request("http://localhost"));
         expect("response" in result).toBe(true);
@@ -47,10 +47,9 @@ describe("DEV_BYPASS constant", () => {
         process.env.NODE_ENV = "production";
         process.env.VERCEL = "1";
         vi.resetModules();
+        getSessionMock.mockResolvedValue(null);
 
         const mod = await import("@/lib/api/route-security");
-        const { authService } = await import("@/lib/api/auth-service");
-        vi.mocked(authService.getSession).mockResolvedValue(null);
 
         const result = await mod.requireAuthenticated(new Request("http://localhost"));
         expect("response" in result).toBe(true);
@@ -62,15 +61,14 @@ describe("DEV_BYPASS constant", () => {
     it("is true only in development", async () => {
         process.env.NODE_ENV = "development";
         vi.resetModules();
+        getSessionMock.mockResolvedValue(null);
 
         const mod = await import("@/lib/api/route-security");
-        const { authService } = await import("@/lib/api/auth-service");
-        vi.mocked(authService.getSession).mockResolvedValue(null);
 
         const result = await mod.requireAuthenticated(new Request("http://localhost"));
         expect("user" in result).toBe(true);
         if ("user" in result) {
-            expect(result.user.id).toBe("dev-user");
+            expect(result.user.id).toBe("demo-user");
         }
     });
 });
@@ -87,10 +85,9 @@ describe("requireAuthenticated", () => {
         process.env.NODE_ENV = "production";
         delete process.env.VERCEL;
         vi.resetModules();
+        getSessionMock.mockResolvedValue(null);
 
         const mod = await import("@/lib/api/route-security");
-        const { authService } = await import("@/lib/api/auth-service");
-        vi.mocked(authService.getSession).mockResolvedValue(null);
 
         const result = await mod.requireAuthenticated(new Request("http://localhost"));
         expect("response" in result).toBe(true);
@@ -103,17 +100,16 @@ describe("requireAuthenticated", () => {
     it("returns dev user in development without session", async () => {
         process.env.NODE_ENV = "development";
         vi.resetModules();
+        getSessionMock.mockResolvedValue(null);
 
         const mod = await import("@/lib/api/route-security");
-        const { authService } = await import("@/lib/api/auth-service");
-        vi.mocked(authService.getSession).mockResolvedValue(null);
 
         const result = await mod.requireAuthenticated(new Request("http://localhost"));
         expect("user" in result).toBe(true);
         if ("user" in result) {
-            expect(result.user.id).toBe("dev-user");
-            expect(result.user.email).toBe("dev@local");
-            expect(result.user.role).toBe("admin");
+            expect(result.user.id).toBe("demo-user");
+            expect(result.user.email).toBe("demo@helix.os");
+            expect(result.user.role).toBe("pv_admin");
         }
     });
 
@@ -122,9 +118,8 @@ describe("requireAuthenticated", () => {
         vi.resetModules();
 
         const mod = await import("@/lib/api/route-security");
-        const { authService } = await import("@/lib/api/auth-service");
         const realUser = { id: "real-123", email: "real@example.com", role: "business_user" as const };
-        vi.mocked(authService.getSession).mockResolvedValue(realUser);
+        getSessionMock.mockResolvedValue({ user: realUser });
 
         const result = await mod.requireAuthenticated(new Request("http://localhost"));
         expect("user" in result).toBe(true);
@@ -148,15 +143,27 @@ describe("requireRole", () => {
         vi.resetModules();
 
         const mod = await import("@/lib/api/route-security");
-        const { authService } = await import("@/lib/api/auth-service");
         const viewer = { id: "user-1", email: "viewer@example.com", role: "business_user" as const };
-        vi.mocked(authService.getSession).mockResolvedValue(viewer);
+        getSessionMock.mockResolvedValue({ user: viewer });
 
         const result = await mod.requireRole(new Request("http://localhost"), ["admin"]);
         expect("response" in result).toBe(true);
         if ("response" in result) {
             expect((result.response as any).status).toBe(403);
             expect((result.response as any).body.error).toBe("Forbidden");
+        }
+    });
+
+    it("allows Safety routes in development via the bypass role", async () => {
+        process.env.NODE_ENV = "development";
+        vi.resetModules();
+
+        const mod = await import("@/lib/api/route-security");
+
+        const result = await mod.requireRole(new Request("http://localhost"), ["pv_admin"]);
+        expect("user" in result).toBe(true);
+        if ("user" in result) {
+            expect(result.user.role).toBe("pv_admin");
         }
     });
 });

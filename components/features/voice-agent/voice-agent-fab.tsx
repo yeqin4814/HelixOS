@@ -21,12 +21,14 @@ export function CDOCommandFAB() {
     const pathname = usePathname()
     const [isHovered, setIsHovered] = useState(false)
     const [showHint, setShowHint] = useState(false)
-
-    // Hide FAB on CDO page (Orb is the entry point)
-    if (pathname === "/cdo") return null;
+    const isCdoRoute = pathname === "/cdo"
 
     // ⌘J keyboard shortcut
     useEffect(() => {
+        if (isCdoRoute) {
+            return
+        }
+
         const handler = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key === "j") {
                 e.preventDefault()
@@ -35,18 +37,24 @@ export function CDOCommandFAB() {
         }
         window.addEventListener("keydown", handler)
         return () => window.removeEventListener("keydown", handler)
-    }, [isOpen, openTheater, closeTheater])
+    }, [closeTheater, isCdoRoute, isOpen, openTheater])
 
     // Show hint on mount
     useEffect(() => {
+        if (isCdoRoute) {
+            return
+        }
+
         const show = setTimeout(() => setShowHint(true), 2000)
         const hide = setTimeout(() => setShowHint(false), 8000)
         return () => { clearTimeout(show); clearTimeout(hide) }
-    }, [])
+    }, [isCdoRoute])
 
     const handleClick = useCallback(() => {
         isOpen ? closeTheater() : openTheater("briefing")
     }, [isOpen, openTheater, closeTheater])
+
+    if (isCdoRoute) return null;
 
     return (
         <div className="fixed bottom-8 right-8 z-[9500] flex flex-col items-end gap-3">

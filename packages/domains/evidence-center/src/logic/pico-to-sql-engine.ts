@@ -102,7 +102,7 @@ export async function validateSqlIntegrity(sql: string): Promise<{ isValid: bool
 
         const jsonText = text.trim().replace(/^```json\n|```$/g, '');
         return JSON.parse(jsonText);
-    } catch (error) {
+    } catch {
         return { isValid: false, issues: ["Failed to validate query integrity."] };
     }
 }

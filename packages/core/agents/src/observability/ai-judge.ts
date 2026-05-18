@@ -1,4 +1,3 @@
-import { generateText } from "ai";
 import { powerfulModel } from "../voltagent-config";
 
 /**

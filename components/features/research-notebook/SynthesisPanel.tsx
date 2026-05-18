@@ -221,7 +221,20 @@ export function SynthesisPanel({
           Sources: {synthesis.sourceCounts.pubmed} PubMed,{' '}
           {synthesis.sourceCounts.clinicalTrials} Trials,{' '}
           {synthesis.sourceCounts.cochrane} Cochrane
+          {synthesis.sourceCounts.semanticScholar && synthesis.sourceCounts.semanticScholar > 0
+            ? `, ${synthesis.sourceCounts.semanticScholar} Semantic Scholar`
+            : ''}
         </p>
+        {results.duplicatesRemoved && results.duplicatesRemoved > 0 && (
+          <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+            ({results.duplicatesRemoved} duplicate{results.duplicatesRemoved > 1 ? 's' : ''} removed)
+          </p>
+        )}
+        {results.failedSources && results.failedSources.length > 0 && (
+          <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+            ⚠ {results.failedSources.join(', ')} unavailable
+          </p>
+        )}
       </div>
 
       {error && (

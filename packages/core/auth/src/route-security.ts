@@ -20,7 +20,7 @@ export async function requireAuthenticated(
     // if auth secrets are missing in production demo environments.
     if (DEV_BYPASS || process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
         return {
-            user: { id: "demo-user", email: "demo@helix.os", role: "admin" },
+            user: { id: "demo-user", email: "demo@helix.os", role: "pv_admin" },
         };
     }
 

@@ -43,6 +43,7 @@ export async function storeWikiEmbedding(
   content: string,
   type: 'FINDING' | 'WIKI_SECTION',
 ): Promise<{ success: boolean; embedding?: number[]; error?: string }> {
+  void type;
   try {
     const notebookId = await resolveNotebookId(wikiSectionId);
     if (!notebookId) {

@@ -5,7 +5,6 @@ import {
   ChevronDown, 
   FolderOpen,
   Notebook as NotebookIcon,
-  Search,
   Check
 } from "lucide-react"
 import {

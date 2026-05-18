@@ -32,7 +32,7 @@ export function useFoundry(notebookId?: string) {
             await fetchFoundryResults()
           }
           resolve(result)
-        } catch (err) {
+        } catch {
           resolve({ success: false, error: 'Promotion failed' })
         }
       })
@@ -63,7 +63,7 @@ export function useDiscovery() {
             targetNotebookId
           )
           resolve(result)
-        } catch (err) {
+        } catch {
           resolve({ success: false, error: 'Addition failed' })
         }
       })

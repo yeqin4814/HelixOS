@@ -100,6 +100,18 @@ const signal: SafetySignalDisplay = {
       { id: "lit-1", sourceType: "literature", label: "PMID 4521001" },
     ],
   },
+  branchArtifacts: [
+    {
+      id: "SIG-2426-compare-related-signals",
+      label: "Compare related signals",
+      title: "Adjacent signal comparison",
+      summary: "Previously saved comparison artifact.",
+      rows: [
+        { label: "Current signal", value: "Cortegra / Interstitial Lung Disease" },
+      ],
+      generatedAt: "2026-05-11",
+    },
+  ],
 }
 
 vi.stubGlobal(
@@ -125,6 +137,10 @@ describe("Safety reports and audit separation", () => {
     expect(screen.getByText(/regulatory draft/i)).toBeTruthy()
     expect(screen.getByText(/PMID 4521001/i)).toBeTruthy()
     expect(screen.getByText(/reviewer confirmed the literature trend/i)).toBeTruthy()
+    expect(screen.getByText(/workflow lineage/i)).toBeTruthy()
+    expect(screen.getByText(/continue from this artifact/i)).toBeTruthy()
+    expect(screen.getByText(/structured branch artifact/i)).toBeTruthy()
+    expect(screen.getByText(/previously saved comparison artifact/i)).toBeTruthy()
   })
 
   it("requires an explicit dossier depth choice before export actions become active", () => {
@@ -143,6 +159,37 @@ describe("Safety reports and audit separation", () => {
 
     fireEvent.click(pdfButton)
     expect(onGenerateExport).toHaveBeenCalledWith(signal.id, "PDF")
+  })
+
+  it("supports artifact-local continuation actions for refreshing the draft and reopening review", () => {
+    const onGenerateAiDraft = vi.fn()
+    const onOpenReview = vi.fn()
+    const onLaunchFollowUp = vi.fn()
+
+    render(
+      <ReportsTab
+        signal={signal}
+        canViewAiAudit={true}
+        onGenerateAiDraft={onGenerateAiDraft}
+        onLaunchFollowUp={onLaunchFollowUp}
+        onOpenReview={onOpenReview}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole("button", { name: /refresh draft/i }))
+    fireEvent.click(screen.getByRole("button", { name: /return to review/i }))
+    fireEvent.click(screen.getByRole("button", { name: /compare related signals/i }))
+
+    expect(onGenerateAiDraft).toHaveBeenCalledWith(signal.id)
+    expect(onOpenReview).toHaveBeenCalled()
+    expect(onLaunchFollowUp).toHaveBeenCalledWith(
+      expect.objectContaining({
+        label: "Compare related signals",
+      }),
+    )
+    expect(screen.getByText(/structured branch artifact/i)).toBeTruthy()
+    expect(screen.getByText(/adjacent signal comparison/i)).toBeTruthy()
+    expect(screen.getByText(/current signal/i)).toBeTruthy()
   })
 
   it("keeps human audit entries out of the AI audit panel and AI entries out of the human timeline", async () => {

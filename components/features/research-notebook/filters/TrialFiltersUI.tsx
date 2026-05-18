@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { TrialFilters } from '@/types/research'
 
 interface TrialFiltersUIProps {

@@ -2,7 +2,7 @@ import { Agent, tool } from '@voltagent/core';
 import { generateText } from 'ai';
 
 import { z } from 'zod';
-import { defaultModel, reasoningModel, logger } from '../voltagent-config';
+import { reasoningModel, logger } from '../voltagent-config';
 
 // =============================================================================
 // Causal Inference Tools

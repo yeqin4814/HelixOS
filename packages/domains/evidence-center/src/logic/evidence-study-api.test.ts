@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { GET, POST } from "@/app/api/evidence/studies/route";
-import { GET as GET_BY_ID, PATCH as PATCH_BY_ID } from "@/app/api/evidence/studies/[id]/route";
+import { GET as GET_BY_ID } from "@/app/api/evidence/studies/[id]/route";
 import { POST as POST_GATE } from "@/app/api/evidence/studies/[id]/gate/route";
 // Special case: we don't import the pushback route yet because we did not export handles if they use cookies/headers.
 // But as exported functions, we can.

@@ -103,7 +103,7 @@ export async function withDegradedFallback<T>(
     const result = await primaryFn()
     manager.recordSuccess(serviceName)
     return result
-  } catch (err) {
+  } catch {
     manager.recordFailure(serviceName)
     return fallbackFn()
   }

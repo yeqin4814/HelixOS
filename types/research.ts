@@ -150,14 +150,28 @@ export interface CochraneResult {
   evidenceSummary?: EvidenceSummary
 }
 
+export interface SemanticScholarResult {
+  paperId: string
+  title: string
+  abstract: string
+  year?: number
+  authors: string // joined author names for FindingCard compatibility
+  citationCount?: number
+  doi?: string
+  url?: string
+  source?: string // e.g., "Semantic Scholar"
+}
+
 export interface DiscoverySearchResults {
   results: CoreFindingCard[]
   pubmed: PubMedResult[]
   clinicalTrials: ClinicalTrialResult[]
   cochrane: CochraneResult[]
+  semanticScholar?: SemanticScholarResult[]
   totalResults: number
   searchTime: number // milliseconds
   failedSources?: string[] // List of sources that failed (e.g., ['pubmed', 'clinical-trials'])
+  duplicatesRemoved?: number // Number of duplicates removed by cross-source deduplication
 }
 
 export interface Notebook {
@@ -229,6 +243,7 @@ export interface SynthesisSummary {
     pubmed: number
     clinicalTrials: number
     cochrane: number
+    semanticScholar?: number
   }
   generatedAt: Date
   updatedAt?: Date

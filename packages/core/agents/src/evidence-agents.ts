@@ -1,6 +1,3 @@
-import { generateText } from 'ai';
-import { tool } from '@voltagent/core';
-import { z } from 'zod';
 import { defaultModel, fastModel, reasoningModel, logger } from './voltagent-config';
 import { createSemanticSubAgent } from './semantic-agent-base';
 import * as semanticTools from './semantic/tools';

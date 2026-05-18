@@ -4,10 +4,12 @@ import { SearchParams, DiscoverySearchResults, SupportedLanguage, FindingCard, M
 import { searchPubMed } from './sources/pubmed-search'
 import { searchClinicalTrials } from './sources/clinical-trials-search'
 import { searchCochrane } from './sources/cochrane-search'
+import { searchSemanticScholar } from './sources/semantic-scholar-search'
 import { validateSearchQuery } from './validation'
 import { DiscoveryError, handleApiError } from './error-handler'
 import { translateQuery } from '@/lib/i18n/language-service'
 import { executeDeepScoutMission } from './deep-search-actions'
+import { deduplicateCrossSource } from './utils/cross-source-deduplication'
 import { logger } from "@/packages/core/agents/src/voltagent-config";
 
 // Timeout for API calls (30 seconds)
@@ -316,6 +318,7 @@ export async function orchestrateDiscoverySearch(
       withTimeout(searchPubMed(params), API_TIMEOUT_MS, 'PubMed search'),
       withTimeout(searchClinicalTrials(params), API_TIMEOUT_MS, 'ClinicalTrials search'),
       withTimeout(searchCochrane(params), API_TIMEOUT_MS, 'Cochrane search'),
+      withTimeout(searchSemanticScholar(params), API_TIMEOUT_MS, 'Semantic Scholar search'),
       useDeepSearch 
         ? withTimeout(executeDeepScoutMission(searchQuery), API_TIMEOUT_MS * 2, 'Deep Scout mission')
         : Promise.resolve({ status: 'fulfilled', value: { success: true, findings: [] } })
@@ -327,7 +330,8 @@ export async function orchestrateDiscoverySearch(
     const pubmed = (results[0] as any).status === 'fulfilled' ? (results[0] as any).value.data : []
     const clinicalTrials = (results[1] as any).status === 'fulfilled' ? (results[1] as any).value.data : []
     const cochrane = (results[2] as any).status === 'fulfilled' ? (results[2] as any).value.data : []
-    const deepFindings = (results[3] as any).status === 'fulfilled' ? (results[3] as any).value.findings || [] : []
+    const semanticScholar = (results[3] as any).status === 'fulfilled' ? (results[3] as any).value.data : []
+    const deepFindings = (results[4] as any).status === 'fulfilled' ? (results[4] as any).value.findings || [] : []
     
     const failedSources: string[] = []
     if (results[0].status === 'rejected') {
@@ -348,13 +352,19 @@ export async function orchestrateDiscoverySearch(
     } else if ((results[2] as any).value.errors.length > 0) {
       failedSources.push('cochrane')
     }
-    if (useDeepSearch && (results[3] as any).status === 'rejected') {
+    if (results[3].status === 'rejected') {
+      failedSources.push('semantic-scholar')
+      console.error('Semantic Scholar search failed:', (results[3] as any).reason)
+    } else if ((results[3] as any).value.errors.length > 0) {
+      failedSources.push('semantic-scholar')
+    }
+    if (useDeepSearch && (results[4] as any).status === 'rejected') {
       failedSources.push('web-scout')
-      console.error('Deep Scout mission failed:', (results[3] as any).reason)
+      console.error('Deep Scout mission failed:', (results[4] as any).reason)
     }
     
     // 6. Check if all sources failed
-    if (failedSources.length === (useDeepSearch ? 4 : 3)) {
+    if (failedSources.length === (useDeepSearch ? 5 : 4)) {
       throw new Error('All search sources failed. Please try again.')
     }
     
@@ -395,18 +405,25 @@ export async function orchestrateDiscoverySearch(
         entities: [],
         url: c.url
       })),
+      ...semanticScholar.map((s: any) => ({
+        id: s.paperId,
+        type: 'publication' as const,
+        title: s.title,
+        authors: s.authors,
+        source: 'Semantic Scholar',
+        year: s.year,
+        relevance: 1,
+        findings: String(s.abstract || '').substring(0, 300) + '...',
+        entities: [],
+        url: s.url
+      })),
       ...deepFindings
     ]
 
-    // Deduplicate by ID
-    const seenIds = new Set<string>()
-    const combinedResults: FindingCard[] = []
-    for (const res of rawResults) {
-        if (!seenIds.has(res.id)) {
-            seenIds.add(res.id)
-            combinedResults.push(res)
-        }
-    }
+    // Apply cross-source deduplication
+    const dedupResult = deduplicateCrossSource(rawResults)
+    const combinedResults = dedupResult.unique
+    const duplicatesRemoved = dedupResult.duplicatesRemoved
     
     // 8. Return combined results with failure information
     return {
@@ -414,9 +431,11 @@ export async function orchestrateDiscoverySearch(
       pubmed,
       clinicalTrials,
       cochrane,
+      semanticScholar,
       totalResults: combinedResults.length,
       searchTime,
       failedSources: failedSources.length > 0 ? failedSources : undefined,
+      duplicatesRemoved: duplicatesRemoved > 0 ? duplicatesRemoved : undefined,
     }
   } catch (error) {
     // Log error for debugging

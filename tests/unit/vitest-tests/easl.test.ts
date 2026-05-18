@@ -8,7 +8,7 @@ vi.mock('ai', async (importOriginal) => {
     const actual = await importOriginal() as any;
     return {
         ...actual,
-        generateText: vi.fn(async ({ prompt, system }: any) => {
+        generateText: vi.fn(async ({ system }: any) => {
             if (system?.includes('Planner')) {
                 return {
                     text: JSON.stringify({

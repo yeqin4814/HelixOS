@@ -1,4 +1,4 @@
-import { generateText, type LanguageModel } from 'ai';
+import { generateText } from 'ai';
 import { getOntologyContextByDomain } from '@/lib/semantic-registry';
 import { logger } from './voltagent-config';
 

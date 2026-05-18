@@ -1,10 +1,14 @@
 import { IDatabase } from "./types";
-import { v4 as uuidv4 } from "uuid";
 import { FOUNDATIONAL_CONTEXT_NODES, FOUNDATIONAL_GLOSSARY } from "./seed-data";
 
 
 let isInitialized = false;
 const tableCache = new Set<string>();
+const BOOTSTRAP_MARKER_TABLES = ["research_notebooks", "safety_candidate_signals"] as const;
+
+function hasBootstrapMarkerTables() {
+    return BOOTSTRAP_MARKER_TABLES.every((tableName) => tableCache.has(tableName));
+}
 
 async function ensureWikiSectionV2Schema(db: IDatabase) {
     await db.execute(`
@@ -59,17 +63,21 @@ export async function ensureFullSchema(db: IDatabase) {
     if (isInitialized) return;
 
     try {
-        // Quick check for the main table to avoid heavy bootstrap
-        if (tableCache.has('research_notebooks')) {
+        // Fast path only when both legacy research and safety bootstrap markers exist.
+        if (hasBootstrapMarkerTables()) {
             await ensureWikiSectionV2Schema(db);
             isInitialized = true;
             return;
         }
 
-        const existingTables = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'research_%'") as { name: string }[];
+        const existingTables = await db.query(
+            `SELECT name FROM sqlite_master
+             WHERE type='table' AND name IN ('research_notebooks', 'safety_candidate_signals')`
+        ) as { name: string }[];
         existingTables.forEach(t => tableCache.add(t.name));
 
-        if (tableCache.has('research_notebooks')) {
+        if (hasBootstrapMarkerTables()) {
+            await ensureWikiSectionV2Schema(db);
             isInitialized = true;
             return;
         }
@@ -78,8 +86,13 @@ export async function ensureFullSchema(db: IDatabase) {
         const start = Date.now();
 
         // Check if we are already initialized in the DB itself
-        const check = await db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='research_notebooks'");
-        if (check.length > 0) {
+        const check = await db.query(
+            `SELECT name FROM sqlite_master
+             WHERE type='table' AND name IN ('research_notebooks', 'safety_candidate_signals')`
+        ) as { name: string }[];
+        check.forEach(t => tableCache.add(t.name));
+
+        if (hasBootstrapMarkerTables()) {
             console.log(`[DB] Schema already present (verified in ${Date.now() - start}ms)`);
             await ensureWikiSectionV2Schema(db);
             isInitialized = true;
@@ -556,6 +569,8 @@ export async function ensureFullSchema(db: IDatabase) {
                 record_count INTEGER DEFAULT 0,
                 imported_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 completed_at TEXT NOT NULL,
+                import_window_start TEXT,
+                import_window_end TEXT,
                 FOREIGN KEY (import_id) REFERENCES safety_imports(id) ON DELETE CASCADE
             )`,
             `CREATE TABLE IF NOT EXISTS safety_monitored_products (
@@ -582,6 +597,7 @@ export async function ensureFullSchema(db: IDatabase) {
                 minimum_faers_count INTEGER DEFAULT 1,
                 minimum_literature_count INTEGER DEFAULT 0,
                 confidence_threshold REAL DEFAULT 0.5,
+                cadence TEXT DEFAULT 'manual',
                 active BOOLEAN DEFAULT 1,
                 created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
                 updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
@@ -681,6 +697,36 @@ export async function ensureFullSchema(db: IDatabase) {
         } catch (migrationError) {
             console.warn("[DB] Migration check failed (continuing anyway):", migrationError);
         }
+
+        try {
+            const detectionRuleColumns = await db.query("PRAGMA table_info(safety_detection_rules)");
+            const hasCadenceColumn = (detectionRuleColumns as any[]).some((column) => column.name === 'cadence');
+            if (!hasCadenceColumn) {
+                console.log('[DB] Adding cadence column to safety_detection_rules...');
+                await db.execute("ALTER TABLE safety_detection_rules ADD COLUMN cadence TEXT DEFAULT 'manual'");
+            }
+        } catch (migrationError) {
+            console.warn('[DB] Detection rule cadence migration failed (continuing anyway):', migrationError);
+        }
+
+        try {
+            const sourceVersionColumns = await db.query("PRAGMA table_info(safety_source_versions)");
+            const hasImportWindowStart = (sourceVersionColumns as any[]).some((column) => column.name === 'import_window_start');
+            const hasImportWindowEnd = (sourceVersionColumns as any[]).some((column) => column.name === 'import_window_end');
+
+            if (!hasImportWindowStart) {
+                console.log('[DB] Adding import_window_start column to safety_source_versions...');
+                await db.execute('ALTER TABLE safety_source_versions ADD COLUMN import_window_start TEXT');
+            }
+
+            if (!hasImportWindowEnd) {
+                console.log('[DB] Adding import_window_end column to safety_source_versions...');
+                await db.execute('ALTER TABLE safety_source_versions ADD COLUMN import_window_end TEXT');
+            }
+        } catch (migrationError) {
+            console.warn('[DB] Safety source version import window migration failed (continuing anyway):', migrationError);
+        }
+
         isInitialized = true;
         console.log(`[DB] Full initialization complete in ${Date.now() - start}ms`);
 

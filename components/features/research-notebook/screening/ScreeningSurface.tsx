@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useMemo } from 'react'
 import { useScreeningStore } from '@/lib/stores/screening-store'
 import { saveScreeningDecision } from '@/lib/actions/research/screening-actions'
 import ScreeningCard from './ScreeningCard'
@@ -9,13 +9,30 @@ interface ScreeningSurfaceProps {
   notebookId: string
 }
 
+function toServerDecision(decision: 'included' | 'excluded' | 'review') {
+  switch (decision) {
+    case 'included':
+      return 'include'
+    case 'excluded':
+      return 'exclude'
+    case 'review':
+      return 'needs_review'
+  }
+}
+
 const ScreeningSurface: React.FC<ScreeningSurfaceProps> = ({ notebookId }) => {
-  const screeningState = useScreeningStore((state) => state.screeningState) || []
+  const storedScreeningState = useScreeningStore((state) => state.screeningState)
+  const screeningState = useMemo(() => storedScreeningState || [], [storedScreeningState])
   const updateDecision = useScreeningStore((state) => state.updateDecision)
   const [isLoading, setIsLoading] = useState(false)
 
   const handleDecisionChange = useCallback(
     async (sourceId: string, newDecision: 'included' | 'excluded' | 'review', notes?: string) => {
+      const currentDecision = screeningState.find((decision) => decision.sourceId === sourceId)
+      if (!currentDecision) {
+        return
+      }
+
       setIsLoading(true)
       try {
         // Update local store
@@ -30,14 +47,17 @@ const ScreeningSurface: React.FC<ScreeningSurfaceProps> = ({ notebookId }) => {
         await saveScreeningDecision({
           notebookId,
           sourceId,
-          decision: newDecision,
-          screenerNotes: notes,
+          sourceType: currentDecision.sourceType || 'unknown',
+          decision: toServerDecision(newDecision),
+          relevanceScore: currentDecision.relevanceScore ?? 0,
+          supportingQuote: currentDecision.supportingQuote || undefined,
+          explanation: currentDecision.aiReason || 'Manual screening update',
         })
       } finally {
         setIsLoading(false)
       }
     },
-    [notebookId, updateDecision]
+    [notebookId, screeningState, updateDecision]
   )
 
   if (!screeningState || screeningState.length === 0) {

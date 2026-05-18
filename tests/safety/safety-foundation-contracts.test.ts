@@ -1,16 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import type {
-  SafetyImport,
   SafetySourceVersion,
-  SafetyMonitoredProduct,
-  SafetyMonitoredEvent,
-  SafetyDetectionRule,
   SafetyCandidateSignal,
   SafetySignalTransition,
-  SafetyLiteratureLink,
   SafetyAuditEvent,
-  SafetyExportArtifact,
-  SafetyRepository,
 } from '@helix/core-domain';
 
 describe('Safety Foundation Contracts - Task 1', () => {
@@ -31,7 +24,7 @@ describe('Safety Foundation Contracts - Task 1', () => {
       };
 
       expect(signal.sourceVersionId).toBeDefined();
-      expect(signal.state).toMatch(/^(candidate|active|closed)$/);
+      expect(signal.state).toMatch(/^(candidate|in_review|monitor|confirmed|closed)$/);
     });
   });
 
@@ -42,7 +35,7 @@ describe('Safety Foundation Contracts - Task 1', () => {
         id: 'trans-1',
         signalId: 'sig-1',
         fromState: 'candidate',
-        toState: 'active',
+        toState: 'in_review',
         actor: 'user-123',
         actorRole: 'pv_reviewer',
         rationale: 'High confidence FAERS signal detected',
@@ -59,13 +52,13 @@ describe('Safety Foundation Contracts - Task 1', () => {
     it('transitions follow valid state machine paths', () => {
       // GREEN: state machine is well-defined
       const validTransitions = {
-        candidate: ['active', 'closed'],
-        active: ['closed'],
+        candidate: ['in_review', 'closed'],
+        in_review: ['monitor', 'confirmed', 'closed'],
         closed: [],
       };
 
-      expect(validTransitions['candidate']).toContain('active');
-      expect(validTransitions['active']).not.toContain('candidate');
+      expect(validTransitions['candidate']).toContain('in_review');
+      expect(validTransitions['in_review']).not.toContain('candidate');
     });
   });
 
@@ -78,7 +71,7 @@ describe('Safety Foundation Contracts - Task 1', () => {
         signalId: 'sig-1',
         actor: 'user-123',
         actorRole: 'pv_reviewer',
-        change: { fromState: 'candidate', toState: 'active' },
+        change: { fromState: 'candidate', toState: 'in_review' },
         timestamp: new Date(),
       };
 

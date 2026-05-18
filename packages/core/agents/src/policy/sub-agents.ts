@@ -6,7 +6,7 @@
 
 import { z } from 'zod';
 import { defaultModel, fastModel, logger } from '../voltagent-config';
-import { policySearchTool, policyComplianceTool } from './tools';
+import { policyComplianceTool } from './tools';
 import { createSemanticSubAgent } from '../semantic-agent-base';
 
 // =============================================================================
@@ -60,7 +60,7 @@ class SentinelOrchestrator {
         try {
             const response = await (fastModel as any).call({ prompt });
             this.state.summary = typeof response === 'string' ? response : response?.text || "Compliance check completed.";
-        } catch (e) {
+        } catch {
             this.state.summary = "Governance check complete.";
         }
     }
@@ -120,7 +120,7 @@ class EnforcerOrchestrator {
 export const enforcerAgent = {
     name: 'The Enforcer',
     purpose: 'Automated policy enforcement and remediation',
-    generateText: async (message: string) => {
+    generateText: async () => {
         // Simple extraction for message
         const orchestrator = new EnforcerOrchestrator('POL-AUTO', 'SYNC', ['DEFAULT_STORAGE']);
         const state = await orchestrator.execute();

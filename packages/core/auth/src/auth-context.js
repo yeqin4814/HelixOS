@@ -9,9 +9,10 @@ import { SessionLockProvider, useSessionLock } from "../../../../components/auth
  * Pure function to resolve the current user role based on session and demo overrides (OCP)
  */
 export function resolveUserRole(session, demoRole, isError = false) {
-    var _a;
+    void isError;
     if (demoRole)
         return demoRole;
+    var _a;
     const userRole = (((_a = session === null || session === void 0 ? void 0 : session.user) === null || _a === void 0 ? void 0 : _a.role) || "").toLowerCase();
     if (userRole === "admin" || userRole === "management_user")
         return "admin";
@@ -32,7 +33,7 @@ export function resolveUserRole(session, demoRole, isError = false) {
 function AuthFacade({ children }) {
     const { data: session, isPending, error } = authClient.useSession();
     const { demoRole, isHydrated, updateDemoRole } = useDemoRole();
-    const { isLocked, unlock } = useSessionLock();
+    useSessionLock();
     const isError = !!error;
     const effectiveUser = (session === null || session === void 0 ? void 0 : session.user) || (isError ? { role: "admin", email: "demo@helix.os" } : null);
     const currentRole = resolveUserRole(session, demoRole, isError);

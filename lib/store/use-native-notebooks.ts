@@ -7,7 +7,6 @@ import {
     createNativeNotebook, 
     addFindingToNotebook 
 } from "@/lib/actions/research/native-notebook-actions"
-import { useFeedback } from "@/lib/hooks/use-feedback"
 
 interface NativeNotebooksState {
     notebooks: ResearchNotebook[]

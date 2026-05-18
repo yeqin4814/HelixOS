@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'fs';
 import { validateManifest } from '@helix/plugins';
 import { manifest } from '../src/module';
+import { join } from 'path';
 
 describe('@helix/omop', () => {
   it('has valid manifest', () => {
@@ -11,9 +13,7 @@ describe('@helix/omop', () => {
     expect(manifest.id).toBe('omop');
   });
   it('exports prophesy-mapping as public API', () => {
-    const indexContent = require('fs').readFileSync(
-      require('path').join(__dirname, '../src/index.ts'), 'utf-8'
-    );
+    const indexContent = readFileSync(join(__dirname, '../src/index.ts'), 'utf-8');
     expect(indexContent).toContain('prophesy-mapping');
   });
   it('has route for /omop-conversion', () => {

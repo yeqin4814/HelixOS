@@ -106,9 +106,29 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
       const id = uuidv4();
       
       await db.execute(
-        `INSERT INTO safety_source_versions (id, import_id, source_type, source_version, record_count, imported_at, completed_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [id, data.importId, data.sourceType, data.sourceVersion, data.recordCount, data.importedAt, data.completedAt]
+        `INSERT INTO safety_source_versions (
+          id,
+          import_id,
+          source_type,
+          source_version,
+          record_count,
+          imported_at,
+          completed_at,
+          import_window_start,
+          import_window_end
+        )
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          id,
+          data.importId,
+          data.sourceType,
+          data.sourceVersion,
+          data.recordCount,
+          data.importedAt,
+          data.completedAt,
+          data.importWindowStart ?? null,
+          data.importWindowEnd ?? null,
+        ]
       );
       
       return {
@@ -134,6 +154,8 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
         recordCount: row.record_count,
         importedAt: new Date(row.imported_at),
         completedAt: new Date(row.completed_at),
+        importWindowStart: row.import_window_start ? new Date(row.import_window_start) : undefined,
+        importWindowEnd: row.import_window_end ? new Date(row.import_window_end) : undefined,
       };
     },
 
@@ -151,6 +173,8 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
         recordCount: row.record_count,
         importedAt: new Date(row.imported_at),
         completedAt: new Date(row.completed_at),
+        importWindowStart: row.import_window_start ? new Date(row.import_window_start) : undefined,
+        importWindowEnd: row.import_window_end ? new Date(row.import_window_end) : undefined,
       }));
     },
 
@@ -193,16 +217,18 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
     async createMonitoredEvent(data): Promise<SafetyMonitoredEvent> {
       const id = uuidv4();
       const now = new Date().toISOString();
+      const meddraCode = data.meddraCode ?? null;
       
       await db.execute(
         `INSERT INTO safety_monitored_events (id, meddra_code, meddra_preferred_term, status, created_at, updated_at)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        [id, data.meddraCode, data.meddraPreferredTerm, data.status, now, now]
+        [id, meddraCode, data.meddraPreferredTerm, data.status, now, now]
       );
       
       return {
         id,
         ...data,
+        meddraCode: data.meddraCode,
         createdAt: new Date(now),
         updatedAt: new Date(now),
       };
@@ -348,6 +374,10 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
       const setClause: string[] = [];
       const params: any[] = [];
       
+      if (updates.sourceVersionId !== undefined) {
+        setClause.push('source_version_id = ?');
+        params.push(updates.sourceVersionId);
+      }
       if (updates.state !== undefined) {
         setClause.push('state = ?');
         params.push(updates.state);
@@ -356,13 +386,21 @@ export function createSafetyRepository(db: IDatabase): SafetyRepository {
         setClause.push('confidence = ?');
         params.push(updates.confidence);
       }
+      if (updates.faeers_count !== undefined) {
+        setClause.push('faers_count = ?');
+        params.push(updates.faeers_count);
+      }
+      if (updates.literature_count !== undefined) {
+        setClause.push('literature_count = ?');
+        params.push(updates.literature_count);
+      }
       if (updates.notes !== undefined) {
         setClause.push('notes = ?');
         params.push(updates.notes);
       }
-      if (updates.assignedToUser !== undefined) {
+      if (Object.prototype.hasOwnProperty.call(updates, 'assignedToUser')) {
         setClause.push('assigned_to_user = ?');
-        params.push(updates.assignedToUser);
+        params.push(updates.assignedToUser ?? null);
       }
       
       setClause.push('updated_at = ?');

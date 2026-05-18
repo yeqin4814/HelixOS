@@ -145,7 +145,6 @@ export const useProtocolStore = create<ProtocolStore>()(
 
           set({ protocols: mappedProtocols, isLoading: false });
         } catch (error) {
-          const message = error instanceof Error ? error.message : "Unknown error";
           set({ error: classifyStoreError(error, 'fetch'), isLoading: false });
         }
       },
@@ -396,7 +395,6 @@ export const useProtocolStore = create<ProtocolStore>()(
             throw new Error(result.error || 'Orchestration failed');
           }
         } catch (error) {
-          const message = error instanceof Error ? error.message : "Unknown error";
           set({ 
             error: classifyStoreError(error, 'orchestration'), 
             isLoading: false 

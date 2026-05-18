@@ -8,7 +8,7 @@ import { studyDesignAgent } from "@/packages/core/agents/src/evidence-agents";
  * based on the provided research decision tree.
  */
 export async function decisionTreeNode(state: ProtocolState): Promise<ProtocolNodeResponse> {
-  const { draft, studyType, methodology } = state;
+  const { draft } = state;
 
   if (!draft) return { status: 'planning' };
 

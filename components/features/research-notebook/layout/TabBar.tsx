@@ -19,11 +19,13 @@ const TabBar = ({ activeTab, onTabChange }: TabBarProps) => {
   return (
     <div
       data-testid="tab-bar"
+      role="tablist"
       className="flex h-12 items-center px-6 bg-background/60 backdrop-blur-sm border-b border-border/50"
     >
       {tabs.map((tab) => (
         <div key={tab.id} className="relative">
           <button
+            role="tab"
             onClick={() => onTabChange(tab.id)}
             className={`text-sm font-semibold px-4 py-2 cursor-pointer transition-colors focus:outline-none focus:ring-2 ${
               activeTab === tab.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'

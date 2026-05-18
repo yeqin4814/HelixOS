@@ -2,7 +2,7 @@
 
 import React from "react"
 import { useAuth, type UserRole } from "@helix/auth"
-import { ShieldAlert, Home, LayoutDashboard, Activity, Zap, Microscope, Store } from "lucide-react"
+import { ShieldAlert, Home, LayoutDashboard, Activity, Zap, Store } from "lucide-react"
 import Link from "next/link"
 
 interface PersonaGuardProps {

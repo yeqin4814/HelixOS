@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { addFindingToNotebook, promoteFoundryFinding, listNativeNotebooks } from '@/lib/actions/research/native-notebook-actions';
+import { addFindingToNotebook, promoteFoundryFinding } from '@/lib/actions/research/native-notebook-actions';
 import { getFoundryResults } from '@/lib/actions/research/notebook-actions';
 import { db } from '@/lib/db';
 

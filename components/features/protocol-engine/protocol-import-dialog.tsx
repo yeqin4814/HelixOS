@@ -76,7 +76,7 @@ export function ProtocolImportDialog({ open, onOpenChange }: ProtocolImportDialo
                     irbReviewLevel: 'expedited' as const
                 }
                 
-                // @ts-ignore - simplified for now
+                // @ts-expect-error - simplified for now
                 setActiveProtocol(newProtocol)
                 onOpenChange(false)
                 addAuditLog({ message: `Successfully ingested synthesis from "${selectedNotebook?.name}". Commencing planning node.`, type: 'allow' })

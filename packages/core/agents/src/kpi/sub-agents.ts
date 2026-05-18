@@ -2,8 +2,7 @@
  * KPI Agent — Sub-Agents (Orchestrators)
  */
 
-import { z } from 'zod';
-import { defaultModel, fastModel, logger } from '../voltagent-config';
+import { defaultModel, fastModel } from '../voltagent-config';
 import { createSemanticSubAgent } from '../semantic-agent-base';
 
 // =============================================================================

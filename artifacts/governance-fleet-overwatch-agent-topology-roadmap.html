@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helix Platform Agent Topology Roadmap View</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: rgba(15, 23, 42, 0.86);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --roadmap: #f97316;
+      --dataops: #22d3ee;
+      --governance: #fb7185;
+      --analytics: #34d399;
+      --orchestration: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      background:
+        radial-gradient(circle at top, rgba(249, 115, 22, 0.12) 0%, rgba(2, 6, 23, 0) 22%),
+        linear-gradient(180deg, #0b1220 0%, #020617 62%);
+    }
+    .frame { max-width: 1680px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 18px; align-items: flex-start; }
+    .eyebrow { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; margin-bottom: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--roadmap); box-shadow: 0 0 18px rgba(249, 115, 22, 0.42); }
+    h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; }
+    .subtitle { margin: 10px 0 0; max-width: 920px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .meta { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; line-height: 1.7; text-align: right; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .lane { background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 18px; padding: 18px; min-height: 760px; }
+    .lane-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; margin-bottom: 14px; }
+    .chip { border-radius: 14px; padding: 14px 14px 12px; margin-bottom: 12px; background: rgba(2, 6, 23, 0.34); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .chip.runtime { border-left: 3px solid currentColor; }
+    .chip.roadmap { border-left: 3px solid var(--roadmap); }
+    .chip h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .chip p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .legend { display: flex; gap: 18px; margin: 16px 0 18px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+    .legend .runtime::before { background: #34d399; }
+    .legend .roadmap::before { background: #f97316; }
+    .footer { margin-top: 14px; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.16em; text-align: center; }
+    @media (max-width: 1200px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .header { flex-direction: column; }
+      .meta { text-align: left; }
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="header">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Roadmap-Focused Category View</div>
+        <h1>Helix Agent Topology By Category</h1>
+        <p class="subtitle">This roadmap-oriented view groups current runtime agents and future additions under the four-category model. It is designed for planning conversations where the open question is category completeness rather than exact runtime topology.</p>
+      </div>
+      <div class="meta">
+        Category model: DataOps / Governance / Analytics / Orchestration<br />
+        Orange chips: roadmap additions<br />
+        Accent-colored chips: current runtime agents
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="runtime">Runtime-backed</span>
+      <span class="roadmap">Roadmap / planned</span>
+    </div>
+
+    <div class="grid">
+      <section class="lane">
+        <div class="lane-title" style="color: var(--dataops);">DataOps</div>
+        <div class="chip runtime" style="color: var(--dataops);">
+          <h3>Quality Agent</h3>
+          <p>Operational quality, anomaly detection, validation, pipeline health.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--dataops);">
+          <h3>Search Agent</h3>
+          <p>Discovery, search, federation, and data finding across catalogs.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Pipeline Agent</h3>
+          <p>Pipeline automation, ETL self-healing, ingestion repair, dependency-aware reruns.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Infra Agent</h3>
+          <p>Database administration, infrastructure tuning, spend optimization, workload balancing.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Standard Agent</h3>
+          <p>Schema normalization, semantic mapping, standards conformance, contract validation.</p>
+        </div>
+      </section>
+
+      <section class="lane">
+        <div class="lane-title" style="color: var(--governance);">Governance</div>
+        <div class="chip runtime" style="color: var(--governance);">
+          <h3>Policy Agent</h3>
+          <p>Lifecycle, compliance monitoring, and enforcement.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--governance);">
+          <h3>Access Agent</h3>
+          <p>Identity, authorization, and access governance across assets.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--governance);">
+          <h3>KPI Agent</h3>
+          <p>Governance metrics, trend monitoring, and control-plane alerts.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Privacy Sentinel</h3>
+          <p>Policy plus Access specialized privacy-watch persona.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Commercial Spend Guard</h3>
+          <p>Composite monitor over Policy and KPI.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>HIPAA PII Redaction</h3>
+          <p>Composite enforcement and remediation monitor over Policy and Access.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Protocol Governance Shell</h3>
+          <p>Governance workspace composed over Policy, Evidence, and Orchestrator.</p>
+        </div>
+      </section>
+
+      <section class="lane">
+        <div class="lane-title" style="color: var(--analytics);">Analytics</div>
+        <div class="chip runtime" style="color: var(--analytics);">
+          <h3>Insights Agent</h3>
+          <p>Analytical concierge and simulations for strategic decision support.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--analytics);">
+          <h3>Evidence Agent</h3>
+          <p>RWE, causal inference, clinical design, and regulatory reporting.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--analytics);">
+          <h3>Marketplace Agent</h3>
+          <p>Procurement support and fit-for-purpose scoring.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--analytics);">
+          <h3>Registry Agent</h3>
+          <p>Model search, comparison, and benchmarking.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Clinical Integrity Audit</h3>
+          <p>Evidence plus Quality integrity watchdog persona.</p>
+        </div>
+      </section>
+
+      <section class="lane">
+        <div class="lane-title" style="color: var(--orchestration);">Orchestration</div>
+        <div class="chip runtime" style="color: var(--orchestration);">
+          <h3>Semantic Agent</h3>
+          <p>Shared semantic substrate, memory, ontology, retrieval, routing context.</p>
+        </div>
+        <div class="chip runtime" style="color: var(--orchestration);">
+          <h3>Orchestrator Agent</h3>
+          <p>Current runtime id `team-agent`; owns decomposition, execution routing, and synthesis.</p>
+        </div>
+        <div class="chip roadmap">
+          <h3>Quality Shepherd</h3>
+          <p>A remediation specialist surfaced in Governance UI but operationally tied to Quality flows.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">Standalone HTML roadmap artifact • four-category planning view • includes DataOps expansion and orchestration lane</div>
+  </div>
+</body>
+</html>

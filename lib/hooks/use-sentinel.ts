@@ -34,7 +34,7 @@ export function useSentinel() {
                 // Auto-hide after 5s
                 setTimeout(() => setScanResult(null), 5000);
             }
-        } catch (error) {
+        } catch {
             setScanResult({
                 status: 'error',
                 message: "Sentinel agent unavailable."

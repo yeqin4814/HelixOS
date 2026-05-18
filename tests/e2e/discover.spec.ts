@@ -74,8 +74,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('results display structure is present', async () => {
     // Check that result containers exist in the DOM (even if empty)
-    const resultArea = page.locator('div').filter({ has: page.locator('text=/search|discover/i') });
-    
     // Just verify the page is still functional
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });
@@ -85,8 +83,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('add to notebook buttons are present in DOM', async () => {
     // Look for any button with "add" text
-    const addButtons = page.locator('button').filter({ hasText: /add/i });
-    
     // Buttons might not be visible until search results load
     // But the page should still be functional
     await expect(page).toHaveURL(/.*\/research-notebook/);
@@ -97,8 +93,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('pubmed card components can be in the page', async () => {
     // Look for evidence badges or journal names that indicate PubMed cards
-    const evidenceBadges = page.locator('span').filter({ hasText: /RCT|meta-analysis|systematic review/i });
-    
     // These might not be visible until results load, but verify page is working
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });
@@ -108,8 +102,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('clinical trials card components can be in the page', async () => {
     // Look for status indicators that would be in clinical trial cards
-    const statusBadges = page.locator('span').filter({ hasText: /Recruiting|Completed|Not yet recruiting/i });
-    
     // Verify page is working
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });
@@ -119,8 +111,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('cochrane review card components can be in the page', async () => {
     // Look for terms that might be in Cochrane cards
-    const cochraneElements = page.locator('text=/Systematic Review|Cochrane/i');
-    
     // Verify page is working
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });
@@ -158,8 +148,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('error handling UI components are structured properly', async () => {
     // Look for potential error states
-    const errorElements = page.locator('text=/error|failed|retry/i');
-    
     // Verify page structure is sound
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });
@@ -169,8 +157,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('loading state indicators can display', async () => {
     // Look for loading spinners or indicators
-    const loadingIndicators = page.locator('text=/loading|searching/i');
-    
     // Page should be functional
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });
@@ -220,8 +206,6 @@ test.describe('Research Notebook Discover Tab E2E', () => {
   // ============================================================================
   test('dropdown menu components can render', async () => {
     // Look for dropdown indicators
-    const chevrons = page.locator('svg[class*="ChevronDown"]');
-    
     // Dropdowns might not be visible until clicked, but structure should exist
     await expect(page).toHaveURL(/.*\/research-notebook/);
   });

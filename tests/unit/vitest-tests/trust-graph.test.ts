@@ -1,6 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
 import { TrustGraphState, runTrustGraph } from "@/packages/core/agents/src/orchestration/trust-graph";
-import { HumanMessage, AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel
 vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {

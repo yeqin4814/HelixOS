@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Figtree, Fira_Sans, Fira_Code } from "next/font/google";
+import localFont from "next/font/local";
 import { SidebarProvider } from "@/components/layout/sidebar-context";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { ToastProvider } from "@/components/atomic/toast";
@@ -10,30 +10,110 @@ import { MarketplaceProvider } from "@/components/features/marketplace/marketpla
 import { BackgroundWarmer } from "@/components/features/operations/background-warmer";
 import "./globals.css";
 
-const inter = Inter({
+const inter = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-inter",
-  subsets: ["latin"],
+  display: "swap",
 });
 
-const outfit = Outfit({
+const outfit = localFont({
+  src: "../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-outfit",
-  subsets: ["latin"],
+  display: "swap",
 });
 
-const figtree = Figtree({
+const figtree = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+      weight: "300 900",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-italic.woff2",
+      weight: "300 900",
+      style: "italic",
+    },
+  ],
   variable: "--font-figtree",
-  subsets: ["latin"],
+  display: "swap",
 });
 
-const firaSans = Fira_Sans({
+const firaSans = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/fira-sans/files/fira-sans-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/fira-sans/files/fira-sans-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/fira-sans/files/fira-sans-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-fira-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const firaCode = Fira_Code({
+const firaCode = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/fira-code/files/fira-code-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/fira-code/files/fira-code-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/fira-code/files/fira-code-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/fira-code/files/fira-code-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-fira-code",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 

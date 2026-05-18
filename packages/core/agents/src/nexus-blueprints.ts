@@ -1,6 +1,5 @@
 import { nexus, AgentBlueprint } from './nexus-provider';
 import { evidenceLibrarian } from './evidence-agents';
-import { evidencePlatformOrchestrator } from './evidence-orchestrator';
 import { accessPlatformOrchestrator } from './access/access-orchestrator';
 import { generateQualityResponse } from './quality-agent';
 import { kpiPlatformOrchestrator } from './kpi/kpi-orchestrator';
@@ -73,7 +72,7 @@ export const REPORTING_BLUEPRINT: AgentBlueprint = {
     },
     agent_config: {
         name: 'Reporting Agent',
-        generateText: async (p: string) => {
+        generateText: async () => {
             const res = await generateCSRDraftLegacy('STUDY-001', 'Target Study', {});
             return { text: res.abstract, data: res };
         }
@@ -244,7 +243,7 @@ export const TRUST_BLUEPRINT: AgentBlueprint = {
     },
     agent_config: {
         name: 'Trust Broker',
-        generateText: async (p: string) => {
+        generateText: async () => {
             const res = await generateTrustReport([]);
             return { text: res.summary, data: res };
         }

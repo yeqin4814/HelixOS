@@ -12,7 +12,7 @@
 /**
  * Workflow state machine for Safety signals
  */
-export type SafetySignalState = 'candidate' | 'active' | 'closed';
+export type SafetySignalState = 'candidate' | 'in_review' | 'monitor' | 'confirmed' | 'closed';
 
 /**
  * Source type for Safety imports
@@ -51,6 +51,8 @@ export interface SafetySourceVersion {
   recordCount: number;
   importedAt: Date;
   completedAt: Date;
+  importWindowStart?: Date;
+  importWindowEnd?: Date;
 }
 
 /**
@@ -107,7 +109,7 @@ export interface SafetyCandidateSignal {
   faeers_count: number;
   literature_count: number;
   notes?: string;
-  assignedToUser?: string;
+  assignedToUser?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -151,7 +153,7 @@ export interface SafetyLiteratureLink {
  */
 export interface SafetyAuditEvent {
   id: string;
-  eventType: 'signal_transition' | 'literature_review' | 'export_generated' | 'config_change';
+  eventType: 'signal_transition' | 'signal_assignment' | 'literature_review' | 'export_generated' | 'config_change';
   signalId?: string;
   actor: string;
   actorRole: PVRole;

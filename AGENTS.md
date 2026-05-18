@@ -1,34 +1,31 @@
-## gstack
-Use the /browse skill from gstack for all web browsing.
-Never use mcp__claude-in-chrome__* tools.
+## Helix Harness
 
-Available skills: /gstack, /plan-ceo-review, /plan-eng-review, /review, /ship, /browse, /retro, /tdd, /diagnose, /improve-codebase-architecture, /zoom-out, /to-issues, /to-prd, /caveman, /grill-me, /neat-freak.
+Use `/browse` for direct browser interaction.
+Never use `mcp__claude-in-chrome__*` tools.
 
-## Skill routing
+Top-level instructions stay short. Canonical workflow docs live in [docs/harness/README.md](./docs/harness/README.md).
 
-When the user's request matches an available skill, ALWAYS invoke it using the Skill
-tool as your FIRST action. Do NOT answer directly, do NOT use other tools first.
-The skill has specialized workflows that produce better results than ad-hoc answers.
+## Core routed skills
 
-Key routing rules:
-- Ship, deploy, push, create PR → invoke ship
-- Code review, check my diff → invoke review
-- Weekly retro → invoke retro
-- Architecture review → invoke plan-eng-review
-- Test-driven development, TDD → invoke tdd
-- Deep diagnostic, root cause, error analysis → invoke diagnose
-- Codebase architecture, refactor plan, design patterns → invoke improve-codebase-architecture
-- High-level overview, system analysis, zoom out → invoke zoom-out
-- Create issues, export tasks → invoke to-issues
-- Create PRD, product spec → invoke to-prd
-- Simple robust implementation, caveman style → invoke caveman
-- Pressure-test design, critique, grilling → invoke grill-me
-- Sync docs, tidy up → invoke neat-freak
+- Planning and architecture: `/plan-eng-review`, `/plan-ceo-review`, `/to-prd`, `/to-issues`
+- Build and debugging: `/tdd`, `/investigate`, `/review`, `/verify-before-complete`, `/health`
+- Browser and QA: `/browse`, `/qa`, `/qa-only`
+- Shipping and deploy: `/ship`, `/setup-deploy`, `/land-and-deploy`, `/canary`, `/document-release`
+- Docs and cleanup: `/write-docs`, `/neat-freak`, `/context-save`, `/context-restore`
 
-## Environment Setup
+See [docs/harness/SKILL_CATALOG.md](./docs/harness/SKILL_CATALOG.md) for the full tiering model.
+
+## Session rule
+
+Before starting new work, follow [docs/harness/SESSION_PROTOCOL.md](./docs/harness/SESSION_PROTOCOL.md).
+
+## Build, QA, and deploy
+
+- Build protocol: [docs/harness/BUILD_PROTOCOL.md](./docs/harness/BUILD_PROTOCOL.md)
+- QA protocol: [docs/harness/QA_PROTOCOL.md](./docs/harness/QA_PROTOCOL.md)
+- Deployment entrypoint: [docs/harness/DEPLOYMENT_ENTRYPOINT.md](./docs/harness/DEPLOYMENT_ENTRYPOINT.md)
+
+## Environment setup
+
 - Copy `.env.example` to `.env.local`
-## Manual Remote Deployment
-- Follow the high-fidelity steps in [DEPLOYMENT_PROTOCOL.md](file:///Users/nan/Documents/Projects/unified-cdo-os/docs/DEPLOYMENT_PROTOCOL.md)
-- Ensure background builds are monitored via `docker_build.log`
-- Use the "Trailing Dot" sync rule to avoid nested directories
-- Perform "Grep Audit" after deployment to verify content changes
+

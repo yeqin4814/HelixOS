@@ -1,24 +1,19 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useMemo } from "react"
 import {
-    LayoutDashboard,
-    ChevronLeft,
-    ChevronRight,
     LogOut,
-    UserCircle,
     ChevronDown,
     Lock,
     Settings,
-    Circle,
 } from "lucide-react"
 import { useAuth } from "@helix/auth"
 import { useSidebar } from "./sidebar-context"
 import { cn } from "@/lib/utils"
-import { useTheme } from "next-themes"
 
 import { NAVIGATION_ITEMS } from "./sidebar-config"
 import { filterNavigation, NavigationItem } from "./sidebar-logic"
@@ -27,8 +22,8 @@ import pkg from "../../../../package.json"
 export function Sidebar() {
     const pathname = usePathname()
     const router = useRouter()
-    const { isAdmin, isOperationsLead, isBusinessUser, isCDO, isScientist, isMedTechUser, isPVScientist, logout, user } = useAuth()
-    const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
+    const { isAdmin, isOperationsLead, isBusinessUser, isScientist, isMedTechUser, isPVScientist, logout } = useAuth()
+    const { isCollapsed, isMobile } = useSidebar()
     const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({})
 
     const [showOperations, setShowOperations] = useState(false)
@@ -128,8 +123,8 @@ export function Sidebar() {
                     "flex items-center gap-3 transition-all duration-500",
                     effectivelyCollapsed ? "flex-col mt-2" : "flex-row ml-1"
                 )}>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center p-1 overflow-hidden transition-all duration-500 hover:scale-110">
-                        <img src="/zs-logo.svg" alt="ZS" className="h-full w-full object-contain" />
+                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center p-1 overflow-hidden transition-all duration-500 hover:scale-110">
+                        <Image src="/zs-logo.svg" alt="ZS" fill sizes="48px" className="object-contain" />
                     </div>
                     {!effectivelyCollapsed && (
                         <motion.div

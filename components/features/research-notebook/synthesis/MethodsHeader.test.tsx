@@ -1,22 +1,26 @@
 'use client'
 
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import MethodsHeader from './MethodsHeader'
 
 // Mock server actions
 vi.mock('@/lib/actions/research/screening-actions', () => ({
-  rerunSynthesisFromScreening: vi.fn(async (notebookId, screeningState) => ({
-    success: true,
-    data: {
-      synthesisId: 'syn-new',
-      changes: {
-        added: ['src-4'],
-        removed: ['src-2'],
+  rerunSynthesisFromScreening: vi.fn(async (notebookId, screeningState) => {
+    void notebookId
+    void screeningState
+    return {
+      success: true,
+      data: {
+        synthesisId: 'syn-new',
+        changes: {
+          added: ['src-4'],
+          removed: ['src-2'],
+        },
       },
-    },
-  })),
+    }
+  }),
 }))
 
 describe('MethodsHeader', () => {
@@ -139,7 +143,7 @@ describe('MethodsHeader', () => {
     const user = userEvent.setup()
     const onRerunComplete = vi.fn()
 
-    const { rerender } = render(
+    render(
       <MethodsHeader
         notebookId="nb-1"
         methodsSnapshot={mockMethodsSnapshot}
@@ -236,7 +240,7 @@ describe('MethodsHeader', () => {
   })
 
   it('test_methods_header_handles_no_snapshot', () => {
-    const { container } = render(
+    render(
       <MethodsHeader
         notebookId="nb-1"
         methodsSnapshot={null}

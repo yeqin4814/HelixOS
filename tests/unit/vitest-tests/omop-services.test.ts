@@ -1,10 +1,9 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { IngestionService } from "@/lib/etl/IngestionService";
 import { QualityChecker } from "@/lib/etl/QualityChecker";
 import { ProvisioningService } from "@/lib/etl/ProvisioningService";
 import { ClinicalMapper } from "@/lib/etl/ClinicalMapper";
 import { db } from "@/lib/db";
-import fs from "fs";
 
 // Mock the db to avoid real file system / network calls during unit tests
 vi.mock("@/lib/db", () => ({
@@ -45,8 +44,6 @@ vi.mock("fs", async () => {
 describe("OMOP Hardened Services", () => {
     
     describe("IngestionService", () => {
-        const ingestion = new IngestionService();
-
         it("should sanitize table names and columns during upload", async () => {
             const ingestion = new IngestionService();
             const spy = vi.spyOn(db, "execute");

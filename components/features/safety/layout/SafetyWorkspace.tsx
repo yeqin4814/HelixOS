@@ -155,9 +155,9 @@ function SafetyWorkspaceInner() {
       </a>
 
       <div className="flex w-full flex-col gap-6 px-4 pb-28 pt-6 md:px-6 xl:px-8">
-        {isStandaloneDiscovery ? null : (
+        {isStandaloneDiscovery || isCanvasTab ? null : (
           <SafetyHeaderBar
-            variant={isCanvasTab ? "canvas" : "page"}
+            variant="page"
             activeTab={viewTab}
             setActiveTab={setActiveTab}
             activeWatchlistCount={activeWatchlistCount}

@@ -1,14 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readdirSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 describe('@helix/shell package', () => {
   const pkgDir = join(__dirname, '..');
 
   it('has package.json with correct name', () => {
-    const pkg = JSON.parse(
-      require('fs').readFileSync(join(pkgDir, 'package.json'), 'utf-8')
-    );
+    const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf-8'));
     expect(pkg.name).toBe('@helix/shell');
   });
 
@@ -24,10 +22,7 @@ describe('@helix/shell package', () => {
   });
 
   it('includes sidebar-config', () => {
-    const indexContent = require('fs').readFileSync(
-      join(pkgDir, 'src', 'index.ts'),
-      'utf-8'
-    );
+    const indexContent = readFileSync(join(pkgDir, 'src', 'index.ts'), 'utf-8');
     expect(indexContent).toContain('sidebar-config');
   });
 });

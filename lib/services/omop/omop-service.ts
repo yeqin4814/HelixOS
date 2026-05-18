@@ -5,7 +5,6 @@ import {
     MappingSuggestion, 
     GroundedMappingResult, 
     ETLResult,
-    MappingDecision,
     ColumnProfile
 } from "@helix/core-domain";
 import { db } from "@/lib/db";

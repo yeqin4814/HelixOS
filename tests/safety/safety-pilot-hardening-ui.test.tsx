@@ -4,6 +4,49 @@ import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 
+const mockReplace = vi.fn()
+const mockSearchParams = new URLSearchParams('tab=review')
+
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => mockSearchParams,
+  useRouter: () => ({ replace: mockReplace }),
+  usePathname: () => '/safety',
+}))
+
+vi.mock('@copilotkit/react-core/v2', () => ({
+  CopilotKit: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  useAgent: () => ({
+    agent: {
+      isRunning: false,
+      state: null,
+    },
+  }),
+  useHumanInTheLoop: () => null,
+  useFrontendTool: () => null,
+  useRenderTool: () => null,
+}))
+
+vi.mock('@copilotkit/react-core', () => ({
+  useCopilotChat: () => ({
+    appendMessage: vi.fn(async () => undefined),
+  }),
+}))
+
+vi.mock('@copilotkit/runtime-client-gql', () => ({
+  TextMessage: class TextMessage {
+    role: string
+    content: string
+
+    constructor({ role, content }: { role: string; content: string }) {
+      this.role = role
+      this.content = content
+    }
+  },
+  MessageRole: {
+    User: 'user',
+  },
+}))
+
 import { SafetyWorkspace } from '@/components/features/safety/layout/SafetyWorkspace'
 
 vi.mock('framer-motion', () => ({
@@ -15,6 +58,8 @@ vi.mock('framer-motion', () => ({
 
 describe('Safety pilot hardening UI', () => {
   beforeEach(() => {
+    mockReplace.mockReset()
+    mockSearchParams.set('tab', 'review')
     window.localStorage.clear()
     vi.restoreAllMocks()
 

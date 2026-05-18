@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { execSync } from 'child_process';
+import Database from 'better-sqlite3';
 
 /**
  * Ralph Loop Test
@@ -14,9 +14,25 @@ test.describe('Ralph Loop End-to-End', () => {
 
     test.beforeEach(() => {
         try {
-            console.log("[SETUP] Cleaning up access_requests table (Turso-aware)...");
-            // Explicitly load .env.local for the shell command to ensure it targets the same DB as the dev server
-            execSync('export $(grep -v "^#" .env.local | xargs) && npx tsx scripts/db/init-db.ts');
+            console.log("[SETUP] Cleaning up access_requests table (local sqlite)...");
+            const db = new Database('helix.db');
+            db.exec(`
+                CREATE TABLE IF NOT EXISTS access_requests (
+                    id TEXT PRIMARY KEY,
+                    asset_id TEXT NOT NULL,
+                    asset_name TEXT NOT NULL,
+                    requester TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    justification TEXT,
+                    reasoning TEXT NOT NULL,
+                    timestamp TEXT NOT NULL,
+                    issue_id TEXT,
+                    risk_score INTEGER,
+                    approved_duration TEXT
+                );
+                DELETE FROM access_requests;
+            `);
+            db.close();
         } catch (e) {
             console.warn("[SETUP] Failed to clean up DB:", e);
         }
@@ -145,7 +161,7 @@ test.describe('Ralph Loop End-to-End', () => {
                 await expect(requestRow.first()).toBeVisible({ timeout: 10000 });
                 found = true;
                 break;
-            } catch (e) {
+            } catch {
                 if (i === 4) {
                     await page.screenshot({ path: `tests/failure-cc-requests-${Date.now()}.png` });
                 }

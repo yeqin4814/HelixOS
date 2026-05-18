@@ -67,13 +67,12 @@ export default function AgentPanel({
   isCollapsed,
   onCollapse,
   mode = 'Research Assistant',
-  onModeChange,
   messages = [],
   onSendMessage,
 }: AgentPanelProps) {
   const [input, setInput] = useState('')
   const [showClearDialog, setShowClearDialog] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const isLoading = false
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const messagesContainerRef = useRef<HTMLDivElement>(null)
 

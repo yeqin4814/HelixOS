@@ -70,7 +70,7 @@ export const useAlignmentWorkspace = ({
                 ? `Triple-Lock Check Complete: Found ${exceptions.length} mapping exceptions requiring triage.`
                 : "Triple-Lock Check Complete: All segments verified. High-fidelity alignment confirmed.");
 
-        } catch (e) {
+        } catch {
             feedback.setError("Validation failed: Triple-Lock engine encountered an internal error.");
         } finally {
             setIsProfiling(false);

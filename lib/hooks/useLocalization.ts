@@ -1,20 +1,9 @@
 'use client'
 
-import { useCallback, useContext, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { SupportedLanguage } from '@/types/research'
 
-// Store for translations
-const translations: Record<SupportedLanguage, Record<string, Record<string, string>>> = {
-  en: {},
-  es: {},
-  fr: {},
-  de: {},
-  zh: {},
-  ja: {},
-}
-
 // Language context for managing global language state
-let currentLanguage: SupportedLanguage = 'en'
 const listeners = new Set<(lang: SupportedLanguage) => void>()
 
 function notifyLanguageChange(lang: SupportedLanguage) {
@@ -42,7 +31,6 @@ export function useLanguage() {
 
   const updateLanguage = useCallback((lang: SupportedLanguage) => {
     setLanguage(lang)
-    currentLanguage = lang
     localStorage.setItem('ui-language', lang)
     notifyLanguageChange(lang)
   }, [])

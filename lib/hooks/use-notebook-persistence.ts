@@ -23,6 +23,7 @@ export function useNotebookPersistence() {
   const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null)
   const [isSyncing, setIsSyncing] = useState(false)
   const feedback = useFeedback()
+  const { setError, setSuccess } = feedback
 
   const loadNotebooks = useCallback(async () => {
     try {
@@ -48,11 +49,11 @@ export function useNotebookPersistence() {
       }
     } catch (err: any) {
       console.error("[DEPOSITORY] Load notebooks failed:", err)
-      feedback.setError("Failed to load notebooks")
+      setError("Failed to load notebooks")
     } finally {
       setIsSyncing(false)
     }
-  }, [])
+  }, [setError])
 
   useEffect(() => {
     loadNotebooks()
@@ -67,17 +68,17 @@ export function useNotebookPersistence() {
       console.log("[SECOND-BRAIN] Persistence: Server Result:", result);
       
       if (result.success) {
-        feedback.setSuccess(`Integrated into Second Brain`)
+        setSuccess(`Integrated into Second Brain`)
         console.log("[SECOND-BRAIN] Persistence: Refreshing list...");
         await loadNotebooks()
         return true
       }
       console.error("[SECOND-BRAIN] Persistence: Failure in Server Action:", result.error);
-      feedback.setError(result.error || "Integration failed")
+      setError(result.error || "Integration failed")
       return false
     } catch (err: any) {
       console.error("[SECOND-BRAIN] Persistence: Critical error:", err)
-      feedback.setError("Second Brain integration failed")
+      setError("Second Brain integration failed")
       return false
     }
   }
@@ -92,14 +93,14 @@ export function useNotebookPersistence() {
         const newId = result.data?.id
         if (newId) {
           setActiveNotebookId(newId)
-          feedback.setSuccess(`Notebook initialized: ${name}`)
+          setSuccess(`Notebook initialized: ${name}`)
         }
       } else {
         throw new Error(result.error)
       }
     } catch (err: any) {
       console.error("[DEPOSITORY] Initialization failed:", err)
-      feedback.setError("Initialization failed")
+      setError("Initialization failed")
     } finally {
       setIsSyncing(false)
     }
@@ -169,15 +170,15 @@ export function useNotebookPersistence() {
     try {
       const result = await createNativeNote(notebookId, content)
       if (result.success) {
-        feedback.setSuccess(`Note integrated into notebook`)
+        setSuccess(`Note integrated into notebook`)
         await loadNotebooks()
         return true
       }
-      feedback.setError(result.error || "Note integration failed")
+      setError(result.error || "Note integration failed")
       return false
     } catch (err: any) {
       console.error("[DEPOSITORY] Note integration failed:", err)
-      feedback.setError("Note integration failed")
+      setError("Note integration failed")
       return false
     }
   }

@@ -3,7 +3,6 @@ import {
   translateQuery,
   clearTranslationCache,
 } from '@/lib/i18n/language-service';
-import { type SupportedLanguage } from '@/types/research';
 
 // Mock fetch for LLM translation
 global.fetch = vi.fn();

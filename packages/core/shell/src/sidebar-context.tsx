@@ -50,9 +50,13 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 
         // When user navigates to another page, auto-collapse if it's currently open
         if (!isCollapsed) {
-            setIsCollapsed(true)
+            const frame = window.requestAnimationFrame(() => {
+                setIsCollapsed(true)
+            })
+
+            return () => window.cancelAnimationFrame(frame)
         }
-    }, [pathname])
+    }, [isCollapsed, pathname])
 
     const toggleSidebar = () => setIsCollapsed(prev => !prev)
 

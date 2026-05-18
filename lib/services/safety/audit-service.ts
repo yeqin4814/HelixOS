@@ -59,6 +59,20 @@ export interface RecordLiteratureReviewActionInput {
   rationale?: string;
 }
 
+export interface RecordAssessmentAcceptanceActionInput {
+  actor: string;
+  actorRole: PVRole;
+  signalId: string;
+  assessmentText: string;
+}
+
+export interface RecordBranchArtifactActionInput {
+  actor: string;
+  actorRole: PVRole;
+  signalId: string;
+  artifactLabel: string;
+}
+
 export class SafetyAuditService {
   constructor(private readonly repo: SafetyRepository = createSafetyRepository(db)) {}
 
@@ -148,6 +162,34 @@ export class SafetyAuditService {
         literatureId: input.literatureId,
         decision: input.decision,
         rationale: input.rationale,
+      },
+      timestamp: new Date(),
+    })
+  }
+
+  async recordAssessmentAcceptanceAction(input: RecordAssessmentAcceptanceActionInput) {
+    return this.repo.recordAuditEvent({
+      eventType: 'config_change',
+      signalId: input.signalId,
+      actor: input.actor,
+      actorRole: input.actorRole,
+      change: {
+        changeType: 'assessment_acceptance',
+        assessmentText: input.assessmentText,
+      },
+      timestamp: new Date(),
+    })
+  }
+
+  async recordBranchArtifactAction(input: RecordBranchArtifactActionInput) {
+    return this.repo.recordAuditEvent({
+      eventType: 'config_change',
+      signalId: input.signalId,
+      actor: input.actor,
+      actorRole: input.actorRole,
+      change: {
+        changeType: 'branch_artifact_saved',
+        artifactLabel: input.artifactLabel,
       },
       timestamp: new Date(),
     })

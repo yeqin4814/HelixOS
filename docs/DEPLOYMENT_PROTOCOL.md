@@ -70,6 +70,22 @@ Do not assume a build is successful just because the command was sent. Monitor t
 cat docker_build.log | grep -E "ERROR|failed|Compiled successfully"
 ```
 
+### 3.3 Cloudflare Tunnel Invariant
+For Blackwell-hosted public routes such as `helixos.clinivisa.com`, `cloudflared-clinivisa` must run in env-driven token mode via `TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}`.
+
+Do not redeploy the tunnel with `credentials-file` auth from `/home/qin/.cloudflared/*.json` or by mutating `/home/qin/.cloudflared/config.yml` as the source of truth. That legacy path drifted to a stale tunnel secret and produced public `530` responses even while the Helix origin at `http://localhost:8085` remained healthy.
+
+Use these checks after any Blackwell deploy:
+```bash
+docker inspect cloudflared-clinivisa --format '{{json .Config.Cmd}}'
+curl -I http://localhost:8085
+curl -I https://helixos.clinivisa.com
+```
+
+If the tunnel command is not token-backed, repair the live compose file before investigating the app container. Treat local `config.yml` edits as audit-only unless the tunnel has been explicitly moved back to config-managed mode.
+
+On Blackwell, keep the canonical token in `/home/qin/aeis-deploy/.env` and sync `/home/qin/.env` before running `docker compose` from `/home/qin`. Do not commit or hard-code the raw tunnel token in compose YAML.
+
 ---
 
 ## 4. Verification Protocol (Post-Deployment)

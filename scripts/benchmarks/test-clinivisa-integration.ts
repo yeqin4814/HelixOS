@@ -30,7 +30,6 @@ async function testClinivisa() {
             return;
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const data: any = await response.json();
         console.log('Success! Response from Clinivisa:');
         console.log('---------------------------------------------------');

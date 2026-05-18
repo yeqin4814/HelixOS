@@ -236,6 +236,184 @@ describe('Safety Wave 2 routes', () => {
     expect(payload.auditEvent.eventType).toBe('signal_assignment');
   });
 
+  it('signal detail route persists accepted agent assessments in signal notes', async () => {
+    vi.mocked(requireRole).mockResolvedValueOnce({ user: { id: 'reviewer-1', email: 'pv@example.com', role: 'pv_reviewer' } } as any);
+    vi.spyOn(safetyImportService, 'getSignalDetail').mockResolvedValueOnce({
+      signal: {
+        id: 'sig-1',
+        sourceVersionId: 'sv-1',
+        productId: 'prod-1',
+        eventId: 'evt-1',
+        state: 'candidate',
+        confidence: 0.82,
+        faeers_count: 12,
+        literature_count: 3,
+        notes: 'Imported detection summary',
+        assignedToUser: 'reviewer-1',
+        createdAt: new Date('2026-05-05T12:00:00.000Z'),
+        updatedAt: new Date('2026-05-06T12:00:00.000Z'),
+      },
+      transitions: [],
+    });
+    vi.spyOn(safetyImportService as any, 'acceptAssessment').mockResolvedValueOnce({
+      id: 'sig-1',
+      sourceVersionId: 'sv-1',
+      productId: 'prod-1',
+      eventId: 'evt-1',
+      state: 'candidate',
+      confidence: 0.82,
+      faeers_count: 12,
+      literature_count: 3,
+      notes: JSON.stringify({
+        schema: 'helix-safety-signal-notes/v1',
+        summary: 'Imported detection summary',
+        acceptedAssessment: {
+          text: 'Accepted assessment narrative',
+          citations: [{ id: 'c1', sourceType: 'import_batch', label: 'FAERS-2026-Q2-v3' }],
+        },
+      }),
+      assignedToUser: 'reviewer-1',
+      createdAt: new Date('2026-05-05T12:00:00.000Z'),
+      updatedAt: new Date('2026-05-06T12:00:00.000Z'),
+    });
+    vi.spyOn(safetyAuditService as any, 'recordAssessmentAcceptanceAction').mockResolvedValueOnce({
+      id: 'audit-assessment-1',
+      eventType: 'config_change',
+      signalId: 'sig-1',
+      actor: 'reviewer-1',
+      actorRole: 'pv_reviewer',
+      change: { changeType: 'assessment_acceptance' },
+      timestamp: new Date('2026-05-06T12:00:00.000Z'),
+    });
+
+    const response = await patchSignalRoute(
+      new Request('http://localhost/api/safety/signals/sig-1', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          acceptedAssessment: {
+            text: 'Accepted assessment narrative',
+            citations: [{ id: 'c1', sourceType: 'import_batch', label: 'FAERS-2026-Q2-v3' }],
+          },
+        }),
+        headers: { 'content-type': 'application/json' },
+      }),
+      { params: Promise.resolve({ signalId: 'sig-1' }) } as any,
+    );
+
+    const payload = await response.json();
+    expect(response.status).toBe(200);
+    expect(payload.signal.notes).toContain('Accepted assessment narrative');
+    expect(payload.auditEvent.eventType).toBe('config_change');
+  });
+
+  it('signal detail route rejects mixed mutation payloads', async () => {
+    vi.mocked(requireRole).mockResolvedValueOnce({ user: { id: 'reviewer-1', email: 'pv@example.com', role: 'pv_reviewer' } } as any);
+
+    const response = await patchSignalRoute(
+      new Request('http://localhost/api/safety/signals/sig-1', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          assignedToUser: 'reviewer-2',
+          acceptedAssessment: {
+            text: 'Accepted assessment narrative',
+            citations: [{ id: 'c1', sourceType: 'import_batch', label: 'FAERS-2026-Q2-v3' }],
+          },
+        }),
+        headers: { 'content-type': 'application/json' },
+      }),
+      { params: Promise.resolve({ signalId: 'sig-1' }) } as any,
+    );
+
+    const payload = await response.json();
+    expect(response.status).toBe(400);
+    expect(payload.error).toBe('Invalid request payload');
+  });
+
+  it('signal detail route persists branch artifacts in signal notes', async () => {
+    vi.mocked(requireRole).mockResolvedValueOnce({ user: { id: 'reviewer-1', email: 'pv@example.com', role: 'pv_reviewer' } } as any);
+    vi.spyOn(safetyImportService, 'getSignalDetail').mockResolvedValueOnce({
+      signal: {
+        id: 'sig-1',
+        sourceVersionId: 'sv-1',
+        productId: 'prod-1',
+        eventId: 'evt-1',
+        state: 'candidate',
+        confidence: 0.82,
+        faeers_count: 12,
+        literature_count: 3,
+        notes: 'Imported detection summary',
+        assignedToUser: 'reviewer-1',
+        createdAt: new Date('2026-05-05T12:00:00.000Z'),
+        updatedAt: new Date('2026-05-06T12:00:00.000Z'),
+      },
+      transitions: [],
+    });
+    vi.spyOn(safetyImportService as any, 'saveBranchArtifact').mockResolvedValueOnce({
+      id: 'sig-1',
+      sourceVersionId: 'sv-1',
+      productId: 'prod-1',
+      eventId: 'evt-1',
+      state: 'candidate',
+      confidence: 0.82,
+      faeers_count: 12,
+      literature_count: 3,
+      notes: JSON.stringify({
+        schema: 'helix-safety-signal-notes/v1',
+        summary: 'Imported detection summary',
+        branchArtifacts: [
+          {
+            id: 'sig-1-compare-related-signals',
+            label: 'Compare related signals',
+            title: 'Adjacent signal comparison',
+            summary: 'Structured comparison artifact',
+            provenance: 'FAERS-2026-Q2-v3 · report branch',
+            reviewerDecision: 'accepted',
+            rows: [{ label: 'Current signal', value: 'Cortegra / ILD' }],
+            generatedAt: '2026-05-11',
+          },
+        ],
+      }),
+      assignedToUser: 'reviewer-1',
+      createdAt: new Date('2026-05-05T12:00:00.000Z'),
+      updatedAt: new Date('2026-05-06T12:00:00.000Z'),
+    });
+    vi.spyOn(safetyAuditService as any, 'recordBranchArtifactAction').mockResolvedValueOnce({
+      id: 'audit-branch-1',
+      eventType: 'config_change',
+      signalId: 'sig-1',
+      actor: 'reviewer-1',
+      actorRole: 'pv_reviewer',
+      change: { changeType: 'branch_artifact_saved' },
+      timestamp: new Date('2026-05-06T12:00:00.000Z'),
+    });
+
+    const response = await patchSignalRoute(
+      new Request('http://localhost/api/safety/signals/sig-1', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          branchArtifact: {
+            id: 'sig-1-compare-related-signals',
+            label: 'Compare related signals',
+            title: 'Adjacent signal comparison',
+            summary: 'Structured comparison artifact',
+            provenance: 'FAERS-2026-Q2-v3 · report branch',
+            reviewerDecision: 'accepted',
+            rows: [{ label: 'Current signal', value: 'Cortegra / ILD' }],
+            generatedAt: '2026-05-11',
+          },
+        }),
+        headers: { 'content-type': 'application/json' },
+      }),
+      { params: Promise.resolve({ signalId: 'sig-1' }) } as any,
+    );
+
+    const payload = await response.json();
+    expect(response.status).toBe(200);
+    expect(payload.signal.notes).toContain('Adjacent signal comparison');
+    expect(payload.signal.notes).toContain('accepted');
+    expect(payload.auditEvent.eventType).toBe('config_change');
+  });
+
   it('audit route returns dedicated Safety event history', async () => {
     vi.mocked(requireRole).mockResolvedValueOnce({ user: { id: 'reviewer-1', email: 'pv@example.com', role: 'pv_reviewer' } } as any);
     vi.spyOn(safetyAuditService, 'listSignalEvents').mockResolvedValueOnce([{ id: 'audit-1', eventType: 'signal_transition', signalId: 'sig-1', actor: 'reviewer-1', actorRole: 'pv_reviewer', change: { fromState: 'candidate', toState: 'in_review' }, timestamp: new Date('2026-05-05T12:00:00.000Z') }]);

@@ -58,6 +58,7 @@ export class MarketplaceService {
     }
 
     async getDataQualityReport(id: string): Promise<DataQualityReport> {
+        void id;
         // High-fidelity stub - In production, this pulls from DQ sensors
         return {
             score: 0.96,

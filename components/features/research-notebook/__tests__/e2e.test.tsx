@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import React from 'react'
 import { useLayoutState } from '../hooks/useLayoutState'
-import { loadLayoutState, saveLayoutState, STORAGE_KEYS, DEFAULT_LAYOUT } from '../utils/layoutStorage'
+import { loadLayoutState, saveLayoutState, DEFAULT_LAYOUT } from '../utils/layoutStorage'
 import { ResearchWorkspace } from '../layout/ResearchWorkspace'
 
 vi.mock('../hooks/useLayoutState')
 vi.mock('../utils/layoutStorage')
 
 vi.mock('../layout/NotebookSidebar', () => ({
-  default: ({ notebooks, activeId, onSelect, onCollapse, isCollapsed }: any) => (
+  default: ({ notebooks, onSelect, onCollapse, isCollapsed }: any) => (
     <div data-testid="notebook-sidebar">
       <button data-testid="sidebar-collapse-btn" onClick={() => onCollapse(!isCollapsed)}>
         Toggle Collapse
@@ -294,7 +294,7 @@ describe('ResearchWorkspace E2E', () => {
     })
 
     it('should maintain collapsed state across re-renders', () => {
-      let mockUpdateCollapseState = vi.fn()
+      const mockUpdateCollapseState = vi.fn()
       ;(useLayoutState as any).mockReturnValue({
         ...createMockLayoutState(),
         state: {

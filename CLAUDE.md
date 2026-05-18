@@ -1,53 +1,30 @@
-## gstack
-Use the /browse skill from gstack for all web browsing.
-Never use mcp__claude-in-chrome__* tools.
+## Helix Harness
 
-Available skills: /gstack, /plan-ceo-review, /plan-eng-review, /review, /ship, /browse, /retro, /tdd, /diagnose, /improve-codebase-architecture, /zoom-out, /to-issues, /to-prd, /caveman, /grill-me, /neat-freak.
+Use `/browse` for direct browser interaction.
+Use `/qa` or `/qa-only` for browser-based verification workflows.
+Never use `mcp__claude-in-chrome__*` tools.
 
-## Skill routing
+Canonical harness docs live in [docs/harness/README.md](./docs/harness/README.md).
 
-When the user's request matches an available skill, ALWAYS invoke it using the Skill
-tool as your FIRST action. Do NOT answer directly, do NOT use other tools first.
-The skill has specialized workflows that produce better results than ad-hoc answers.
+## Core routed skills
 
-Key routing rules:
-- Ship, deploy, push, create PR → invoke ship
-- Code review, check my diff → invoke review
-- Weekly retro → invoke retro
-- Architecture review → invoke plan-eng-review
-- Test-driven development, TDD → invoke tdd
-- Deep diagnostic, root cause, error analysis → invoke diagnose
-- Codebase architecture, refactor plan, design patterns → invoke improve-codebase-architecture
-- High-level overview, system analysis, zoom out → invoke zoom-out
-- Create issues, export tasks → invoke to-issues
-- Create PRD, product spec → invoke to-prd
-- Simple robust implementation, caveman style → invoke caveman
-- Pressure-test design, critique, grilling → invoke grill-me
-- Sync docs, tidy up → invoke neat-freak
+- Planning and architecture: `/plan-eng-review`, `/plan-ceo-review`, `/to-prd`, `/to-issues`
+- Build and debugging: `/tdd`, `/investigate`, `/review`, `/verify-before-complete`, `/health`
+- Browser and QA: `/browse`, `/qa`, `/qa-only`
+- Shipping and deploy: `/ship`, `/setup-deploy`, `/land-and-deploy`, `/canary`, `/document-release`
+- Docs and cleanup: `/write-docs`, `/neat-freak`, `/context-save`, `/context-restore`
 
-## Pinchtab Protocol
-- ALWAYS use `pinchtab` for all browser testing and visual verification.
-- Ensure the dev server is running before invoking pinchtab.
-- Usage: `npx -y pinchtab@0.10.0 <command>`
-- Standard commands:
-  - `nav <url>`: Navigate to a URL
-  - `ss -o <path>`: Take a screenshot
-  - `text`: Extract text from page
-  - `click <selector/text/coord>`: Click an element
-  - `wait <condition>`: Wait for state
-  - `snap -i -c`: Capture interactive element positions
+See [docs/harness/SKILL_CATALOG.md](./docs/harness/SKILL_CATALOG.md) for tiering and non-default skills.
 
-## Build & Test Commands
-- Install dependencies: `npm install --legacy-peer-deps`
-- Development server: `npm run dev`
-- Production build: `npm run build`
-- Run unit tests: `npm run test`
-- Run E2E tests: `npx playwright test`
-- Linting: `npm run lint`
-- Sync database: `npm run db:sync`
-- Deploy Blackwell: `ssh qin@100.102.193.58 "cd ~/helix-os-prod && docker compose -f docker-compose.blackwell.yml up -d --build"`
+## Workflow entrypoints
 
-## Environment Setup
+- Session protocol: [docs/harness/SESSION_PROTOCOL.md](./docs/harness/SESSION_PROTOCOL.md)
+- Build protocol: [docs/harness/BUILD_PROTOCOL.md](./docs/harness/BUILD_PROTOCOL.md)
+- QA protocol: [docs/harness/QA_PROTOCOL.md](./docs/harness/QA_PROTOCOL.md)
+- Deployment entrypoint: [docs/harness/DEPLOYMENT_ENTRYPOINT.md](./docs/harness/DEPLOYMENT_ENTRYPOINT.md)
+
+## Environment setup
+
 - Copy `.env.example` to `.env.local`
 - Ensure Node.js v20+ and npm v10+ are used.
 

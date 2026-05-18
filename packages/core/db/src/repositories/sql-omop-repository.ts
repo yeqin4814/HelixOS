@@ -1,5 +1,5 @@
 import { IOmopRepository, StagingStats, ColumnProfile, MappingDecision } from "@helix/core-domain";
-import { ExecuteResult, IDatabase } from "../types";
+import { IDatabase } from "../types";
 import { sanitizeStagingTableName } from "@/lib/etl/types";
 
 export class SqlOmopRepository implements IOmopRepository {

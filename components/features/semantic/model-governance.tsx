@@ -201,8 +201,8 @@ export function ModelGovernance() {
                                             <h5 className="text-xs font-black uppercase tracking-widest text-emerald-900 shadow-none">Semantic Lineage Impact</h5>
                                         </div>
                                         <p className="text-sm font-medium text-slate-600 leading-relaxed">
-                                            This metric logic impacts downstream **Oncology Cohort** and **Clinical Insights** dashboards.
-                                            Agents will automatically use this rule for any 'Drop Rate' or 'Retention %' requests.
+                                            This metric logic impacts downstream Oncology Cohort and Clinical Insights dashboards.
+                                            Agents will automatically use this rule for any &apos;Drop Rate&apos; or &apos;Retention %&apos; requests.
                                         </p>
                                     </section>
                                 </div>

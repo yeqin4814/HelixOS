@@ -1,5 +1,3 @@
-import type { ExportOptions } from '../types'
-
 function makeCiteKey(item: Record<string, unknown>): string {
   const authors = item.authors as string[] | undefined
   const surname = authors?.[0]?.split(',')[0]?.trim() ?? 'unknown'
@@ -7,8 +5,7 @@ function makeCiteKey(item: Record<string, unknown>): string {
 }
 
 export async function* bibtexExport(
-  data: Record<string, unknown>[],
-  _options?: ExportOptions
+  data: Record<string, unknown>[]
 ): AsyncGenerator<string> {
   for (const item of data) {
     const key = makeCiteKey(item)

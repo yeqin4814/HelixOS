@@ -32,6 +32,8 @@ const _jsonObj: JsonValue = { nested: { deep: [1, 2] } };
 const _jObj: JsonObject = { key: "val" };
 const _jArr: JsonArray = [1, 2, 3];
 
+void [_safeRec, _safeRecBad, _unknownRec, _jsonStr, _jsonNum, _jsonBool, _jsonNull, _jsonArr, _jsonObj, _jObj, _jArr];
+
 // ---------- Runtime tests ----------
 
 describe("type guards", () => {
@@ -55,6 +57,7 @@ describe("type guards", () => {
         // If this compiles, the type guard works
         const _keys: string[] = Object.keys(val);
         const _v: unknown = val["foo"];
+        expect(_keys).toContain("foo");
         expect(_v).toBe("bar");
       }
     });

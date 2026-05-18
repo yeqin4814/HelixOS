@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useCallback, useEffect } from "react"
+import { useState, useRef, useCallback } from "react"
 import { AIModel } from "@/lib/domain/entities/ai-model"
 import { verifyModelComplianceAction, ComplianceAuditResult } from "@/lib/actions/model-actions"
 import { useFeedback } from "@/lib/hooks/use-feedback"
@@ -23,6 +23,7 @@ export function useAIRegistryPageState() {
 
     // --- Feedback ---
     const feedback = useFeedback()
+    const { setSuccess, setError } = feedback
 
     // --- Compliance verification ---
     const [verifyingId, setVerifyingId] = useState<string | null>(null)
@@ -68,21 +69,21 @@ export function useAIRegistryPageState() {
             const result = await verifyModelComplianceAction(model)
             setAuditResult(result)
             setIsAuditOpen(true)
-            feedback.setSuccess(`Compliance Audit Complete: Successfully audited ${model.name}.`)
+            setSuccess(`Compliance Audit Complete: Successfully audited ${model.name}.`)
         } catch (error) {
             console.error("Verification failed:", error)
-            feedback.setError(`Audit Failed: Could not complete compliance audit for ${model.name}. Please try again.`)
+            setError(`Audit Failed: Could not complete compliance audit for ${model.name}. Please try again.`)
         } finally {
             setIsVerifying(false)
             setVerifyingId(null)
         }
-    }, [feedback])
+    }, [setError, setSuccess])
 
     // --- Concierge result handler ---
     const handleConciergeResult = useCallback((foundModels: AIModel[]) => {
         setHighlightedModelIds(foundModels.map(m => m.id))
-        feedback.setSuccess(`Concierge Strategy Applied: Found ${foundModels.length} models matching your R&D objective.`)
-    }, [feedback])
+        setSuccess(`Concierge Strategy Applied: Found ${foundModels.length} models matching your R&D objective.`)
+    }, [setSuccess])
 
     return {
         // View mode

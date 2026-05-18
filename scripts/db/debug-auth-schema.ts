@@ -16,7 +16,7 @@ async function main() {
             // @ts-ignore
             console.log("Fields:", Object.keys(table.fields));
         }
-    } catch (e) {
+    } catch {
         console.log("Could not access internal tables directly.");
     }
 }

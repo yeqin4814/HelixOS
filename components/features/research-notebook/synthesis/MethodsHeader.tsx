@@ -34,7 +34,7 @@ const MethodsHeader: React.FC<MethodsHeaderProps> = ({
   const handleRerun = async () => {
     setIsRerunning(true)
     try {
-      const result = await rerunSynthesisFromScreening(notebookId, methodsSnapshot)
+      const result = await rerunSynthesisFromScreening({ notebookId })
       onRerunComplete(result)
       setShowConfirmation(false)
     } finally {

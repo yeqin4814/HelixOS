@@ -147,7 +147,7 @@ export async function searchNotebookAction(notebookId: string, query: string, di
             }
         }
         
-        let finalExternal = externalFindings as EvidenceItem[];
+        const finalExternal = externalFindings as EvidenceItem[];
 
         if (discovery && finalExternal.length === 0) {
             finalExternal.push({

@@ -45,7 +45,7 @@ async function benchmarkModel(modelName: string, prompt: string, label: string =
                             fullText += content;
                             totalTokens++;
                         }
-                    } catch (e) {
+                    } catch {
                         // Handle partial chunks or non-json lines
                     }
                 }

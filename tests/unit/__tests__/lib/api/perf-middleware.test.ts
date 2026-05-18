@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { NextRequest, NextResponse } from "next/server";
 import {
   PerfCollector,
@@ -125,7 +125,7 @@ describe("perf-middleware", () => {
   // ---------- withPerfTracking ----------
   it("withPerfTracking records timing on success", async () => {
     const testCollector = new PerfCollector();
-    const handler = async (req: NextRequest) => NextResponse.json({ ok: true }, { status: 200 });
+    const handler = async () => NextResponse.json({ ok: true }, { status: 200 });
     const wrapped = withPerfTracking(handler, testCollector);
 
     const req = new NextRequest("http://localhost/api/test", { method: "GET" });
@@ -142,7 +142,7 @@ describe("perf-middleware", () => {
 
   it("withPerfTracking records timing on error", async () => {
     const testCollector = new PerfCollector();
-    const handler = async (_req: NextRequest) => {
+    const handler = async () => {
       throw new Error("boom");
     };
     const wrapped = withPerfTracking(handler, testCollector);

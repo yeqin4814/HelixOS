@@ -281,7 +281,7 @@ function AgentDetailPanel({ agent }: { agent: PlatformAgent }) {
                                 "transition-all"
                             )}
                         >
-                            "{q}"
+                            &ldquo;{q}&rdquo;
                         </button>
                     ))}
                 </div>

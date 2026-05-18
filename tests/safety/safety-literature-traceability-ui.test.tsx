@@ -2,7 +2,16 @@
 
 import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+
+const mockReplace = vi.fn()
+const mockSearchParams = new URLSearchParams('tab=review')
+
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => mockSearchParams,
+  useRouter: () => ({ replace: mockReplace }),
+  usePathname: () => '/safety',
+}))
 
 vi.mock('@copilotkit/react-core/v2', () => ({
   CopilotKit: ({ children }: { children: React.ReactNode }) => <>{children}</>,
@@ -49,6 +58,8 @@ vi.mock('framer-motion', () => ({
 
 describe('Safety literature traceability UI', () => {
   beforeEach(() => {
+    mockReplace.mockReset()
+    mockSearchParams.set('tab', 'review')
     window.localStorage.clear()
     vi.restoreAllMocks()
 
@@ -144,22 +155,26 @@ describe('Safety literature traceability UI', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
 
-    fireEvent.click(screen.getByRole('button', { name: /refresh literature/i }))
+    const signalDetailSection = screen.getByText(/signal detail/i).closest('section')
+    expect(signalDetailSection).toBeTruthy()
+    const signalDetail = within(signalDetailSection as HTMLElement)
+
+    fireEvent.click(signalDetail.getByRole('button', { name: /refresh literature/i }))
     await waitFor(() => {
       expect(screen.getAllByText(/Cortegra liver injury case review/i).length).toBeGreaterThan(0)
       expect(screen.getByText(/PMID 40123456/i)).toBeTruthy()
     })
 
-    fireEvent.click(screen.getByRole('button', { name: /accept literature cortegra liver injury case review/i }))
+    fireEvent.click(signalDetail.getByRole('button', { name: /accept literature cortegra liver injury case review/i }))
     await waitFor(() => {
       expect(screen.getByText(/^accepted$/i)).toBeTruthy()
     })
 
-    fireEvent.click(screen.getByRole('button', { name: /generate ai draft/i }))
+    fireEvent.click(signalDetail.getByRole('button', { name: /generate ai draft/i }))
     await waitFor(() => {
       expect(screen.getByText(/Evidence trace/i)).toBeTruthy()
       expect(screen.getByText(/FAERS reporting signal remains under review/i)).toBeTruthy()
-      expect(screen.getByText(/Reviewer requests pulmonology consult before escalation./i)).toBeTruthy()
+      expect(screen.getAllByText(/Reviewer requests pulmonology consult before escalation./i).length).toBeGreaterThan(0)
       expect(screen.getAllByText(/Cortegra liver injury case review/i).length).toBeGreaterThan(0)
     })
   })

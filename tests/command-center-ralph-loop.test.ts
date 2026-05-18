@@ -24,8 +24,8 @@ test.describe('Command Center Ralph Loop', () => {
         await page.reload();
         await page.waitForLoadState('networkidle');
 
-        // 2. Verify Command Center Header
-        await expect(page.getByRole('heading', { name: 'Command Center' })).toBeVisible();
+        // 2. Verify current page header
+        await expect(page.getByRole('heading', { name: 'Governance' })).toBeVisible();
 
         // 3. Open KPI Concierge
         const kpiButton = page.getByTestId('kpi-concierge-trigger');
@@ -47,7 +47,7 @@ test.describe('Command Center Ralph Loop', () => {
         await expect(page.getByText('Compiling Narrative...')).toBeVisible({ timeout: 5000 });
         
         // 7. Verify Results display
-        await expect(page.getByText('KPI Analysis Complete')).toBeVisible({ timeout: 5000 });
+        await expect(page.getByRole('heading', { name: 'KPI Analysis Complete' })).toBeVisible({ timeout: 5000 });
         await expect(page.getByText('Dimensional Breakdown')).toBeVisible();
 
         console.log("[TEST] KPI Concierge Ralph Loop verified successfully.");

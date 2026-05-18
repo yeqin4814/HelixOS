@@ -1,4 +1,3 @@
-import { vi } from "vitest";
 import type { SessionUser, AppRole } from "@/lib/api/types";
 
 /**

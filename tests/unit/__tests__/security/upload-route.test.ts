@@ -119,7 +119,7 @@ describe("POST /api/protocol/upload — security", () => {
 
     const { POST } = await import("@/app/api/protocol/upload/route");
     // Use a distinctive filename
-    const res = await POST(makeRequest(makeFile("DISTINCTIVE_NAME.pdf")) as any);
+    await POST(makeRequest(makeFile("DISTINCTIVE_NAME.pdf")) as any);
 
     // The temp path written should NOT contain user filename
     if (mockWriteFileSync.mock.calls.length > 0) {
@@ -134,7 +134,7 @@ describe("POST /api/protocol/upload — security", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("no remote")));
 
     const { POST } = await import("@/app/api/protocol/upload/route");
-    const res = await POST(makeRequest(makeFile("test.pdf")) as any);
+    await POST(makeRequest(makeFile("test.pdf")) as any);
 
     // If execSync were called, it would throw from our mock
     // Also verify spawn was called instead

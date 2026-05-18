@@ -6,7 +6,7 @@ import { CochraneResult } from "@/types/research"
 import { AddToNotebookDropdown } from "../AddToNotebookDropdown"
 import { CochraneEvidenceSummary } from "./CochraneEvidenceSummary"
 import { cn } from "@/lib/utils"
-import { ExternalLink, ChevronDown, ChevronUp, Zap, Library, GraduationCap, Plus, Sparkles } from "lucide-react"
+import { ExternalLink, ChevronDown, Zap, Library, GraduationCap, Plus, Sparkles } from "lucide-react"
 
 interface CochraneCardProps {
   result: CochraneResult

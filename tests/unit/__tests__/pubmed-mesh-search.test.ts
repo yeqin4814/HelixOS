@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { searchPubMed } from '@/lib/actions/research/sources/pubmed-search';
-import { SearchParams, PubMedResult } from '@/types/research';
+import { SearchParams } from '@/types/research';
 
 // Mock the fetch function globally
 global.fetch = vi.fn();

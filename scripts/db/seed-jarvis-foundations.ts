@@ -12,7 +12,6 @@ import {
     saveEntityDefinition,
     saveFieldDefinition,
     commitMemoryFragment,
-    saveClassificationTag
 } from "../../packages/core/agents/src/semantic/data";
 
 async function seedJarvisFoundations() {

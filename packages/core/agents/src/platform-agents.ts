@@ -5,8 +5,6 @@
  * It uses a registration pattern to break circular dependencies with orchestrators.
  */
 
-import { Agent } from '@voltagent/core';
-
 // Domain agent imports (Static - these don't have circular dependencies back to the registry)
 import { qualityPlatformOrchestrator } from './quality/quality-orchestrator';
 import { policyPlatformOrchestrator } from './policy/policy-orchestrator';

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { StakeholderType, STAKEHOLDER_CONFIGS } from "@helix/evidence-center";
 
 export function useEvidenceFocus() {
@@ -29,18 +29,5 @@ export function useEvidenceFocus() {
         isFocusModalOpen,
         setIsFocusModalOpen,
         handleStakeholderSelect
-    }
-}
-
-function getInitialGreeting(mode: StakeholderType): string {
-    switch (mode) {
-        case 'regulator':
-            return "Calibrated for Regulatory Evidence Mode. How can I help with your study today?"
-        case 'payer':
-            return "Calibrated for Payer Evidence Mode. How can I help with your study today?"
-        case 'hcp':
-            return "Calibrated for Medical Evidence Mode. How can I help with your study today?"
-        default:
-            return "General focus is active. I can help you frame study options across regulatory, payer, and HCP perspectives. Where do you want to start?"
     }
 }
