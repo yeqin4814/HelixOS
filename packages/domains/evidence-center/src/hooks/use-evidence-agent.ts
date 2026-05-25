@@ -6,7 +6,7 @@ export function useEvidenceAgent() {
     {
       id: '1',
       role: 'agent',
-      content: "I am your Evidence Agent. I can help you tap into your Scientific Second Brain to refine your study design, bridge evidence gaps, or generate research reports. What are we working on today?",
+      content: "I am your Evidence Agent. I can help you tap into your Scientific Second Brain to refine study design, bridge evidence gaps, synthesize medical intelligence from field insights, or generate research reports. What are we working on today?",
       timestamp: new Date()
     }
   ]);

@@ -88,6 +88,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                         <Button
                                             variant="outline"
                                             role="combobox"
+                                            aria-label="Select therapeutic area"
                                             aria-expanded={taOpen}
                                             className="w-full justify-between bg-white dark:bg-slate-950 border-border dark:border-border/40 text-[11px] font-bold uppercase tracking-wider h-11 rounded-lg shadow-sm px-4"
                                         >
@@ -130,6 +131,7 @@ export function IEPImportModal({ isOpen, onClose, onImport }: IEPImportModalProp
                                         <Button
                                             variant="outline"
                                             role="combobox"
+                                            aria-label="Select product asset"
                                             aria-expanded={productOpen}
                                             className="w-full justify-between bg-white dark:bg-slate-950 border-border dark:border-border/40 text-[11px] font-bold uppercase tracking-wider h-11 rounded-lg shadow-sm px-4"
                                         >

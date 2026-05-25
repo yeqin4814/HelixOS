@@ -19,7 +19,10 @@ import { StudyCanvas } from "@/components/features/evidence-center/study-canvas"
 import { DataSandbox } from "@/components/features/evidence-center/data-sandbox"
 import { EvidenceHubLandingV3 } from "@/components/features/evidence-center/EvidenceHubLandingV3"
 import { DesignWizard } from "@/components/features/evidence-center/DesignWizard"
+import { EvidenceAgentModal } from "@/components/features/evidence-center/EvidenceAgentModal"
 import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynthesisView"
+import { MedicalIntelligenceModal } from "@/components/features/evidence-center/MedicalIntelligenceModal"
+import { StudyTemplatesModal } from "@/components/features/evidence-center/StudyTemplatesModal"
 import { WorkbenchHeader } from "@/components/features/evidence-center/WorkbenchHeader"
 import { WORKBENCH_TABS } from "@/components/features/evidence-center/constants"
 
@@ -44,7 +47,14 @@ export default function EvidenceCenterPage() {
  
     const searchParams = useSearchParams()
     const launchMode = searchParams.get('launch') === 'true'
+    const [isEvidenceAgentOpen, setIsEvidenceAgentOpen] = useState(false)
     const [isIEPSynthesisOpen, setIsIEPSynthesisOpen] = useState(false)
+    const [isMedicalIntelligenceOpen, setIsMedicalIntelligenceOpen] = useState(false)
+    const [isStudyTemplatesOpen, setIsStudyTemplatesOpen] = useState(false)
+    const [medicalIntelligenceContext, setMedicalIntelligenceContext] = useState<{ therapeuticArea: string; product: string }>({
+        therapeuticArea: 'Oncology',
+        product: 'Daratumumab'
+    })
     const initialTab = (searchParams.get('tab') as TabId) || "canvas"
     const [activeTab, setActiveTab] = useState<TabId>(initialTab)
     const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
@@ -203,7 +213,7 @@ export default function EvidenceCenterPage() {
     // ─── Landing Page (elevated, no sidebar) ───────────────────────────
     if (!launchMode) {
         return (
-            <div className="h-full w-full p-8">
+            <div className="h-full w-full px-4 pb-5 pt-0 md:px-5">
                 <motion.div
                     key="landing"
                     initial={{ opacity: 0 }}
@@ -214,9 +224,20 @@ export default function EvidenceCenterPage() {
                     <EvidenceHubLandingV3 
                         onInitiateStudy={() => setIsDesignWizardOpen(true)}
                         onResumeStudy={handleResumeStudy}
+                        onOpenEvidenceAgent={() => setIsEvidenceAgentOpen(true)}
                         onOpenIEPSynthesis={() => setIsIEPSynthesisOpen(true)}
+                        onOpenMedicalIntelligence={(context) => {
+                            setMedicalIntelligenceContext(context)
+                            setIsMedicalIntelligenceOpen(true)
+                        }}
+                        onOpenStudyTemplates={() => setIsStudyTemplatesOpen(true)}
                     />
                 </motion.div>
+
+                <EvidenceAgentModal
+                    isOpen={isEvidenceAgentOpen}
+                    onClose={() => setIsEvidenceAgentOpen(false)}
+                />
 
                 <Dialog open={isIEPSynthesisOpen} onOpenChange={setIsIEPSynthesisOpen}>
                     <DialogContent className="max-w-7xl w-[95vw] h-[90vh] p-0 overflow-hidden border-border/40 glass-quartz">
@@ -229,6 +250,18 @@ export default function EvidenceCenterPage() {
                         />
                     </DialogContent>
                 </Dialog>
+
+                <MedicalIntelligenceModal
+                    isOpen={isMedicalIntelligenceOpen}
+                    onClose={() => setIsMedicalIntelligenceOpen(false)}
+                    therapeuticArea={medicalIntelligenceContext.therapeuticArea}
+                    product={medicalIntelligenceContext.product}
+                />
+
+                <StudyTemplatesModal
+                    isOpen={isStudyTemplatesOpen}
+                    onClose={() => setIsStudyTemplatesOpen(false)}
+                />
                 
                 <DesignWizard 
                     isOpen={isDesignWizardOpen} 
