@@ -31,7 +31,7 @@ import { Input } from "@/components/atomic/input"
 import { Badge } from "@/components/atomic/badge"
 import { ScrollArea } from "@/components/atomic/scroll-area"
 import { cn } from "@/lib/utils"
-import { useEvidenceAgent } from "@/hooks/use-evidence-agent"
+import { useEvidenceAgent } from "@/lib/hooks/use-evidence-agent"
 import { AgentMessage as Message } from "@/lib/agents/evidence-agent"
 
 interface EvidenceAgentModalProps {
@@ -179,6 +179,7 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
                 {[
                   { label: "Scientific Findings", icon: FileSearch, color: "text-indigo-500 dark:text-indigo-400", bg: "bg-indigo-500/10" },
                   { label: "Identify Gaps", icon: Lightbulb, color: "text-amber-600 dark:text-amber-500", bg: "bg-amber-500/10" },
+                  { label: "Medical Intelligence", icon: BrainCircuit, color: "text-sky-600 dark:text-sky-400", bg: "bg-sky-500/10" },
                   { label: "Iterate Questions", icon: MessageSquare, color: "text-rose-500 dark:text-rose-400", bg: "bg-rose-500/10" },
                   { label: "Generate Report", icon: FileText, color: "text-emerald-600 dark:text-emerald-500", bg: "bg-emerald-500/10" }
                 ].map((action, i) => (

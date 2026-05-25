@@ -1,205 +1,164 @@
 "use client"
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-    Plus, 
-    ShieldCheck, 
-    History,
-    Search,
-    Target
-} from "lucide-react";
-import { Button } from "@/components/atomic/button";
-import { Badge } from "@/components/atomic/badge";
-import { cn } from "@/lib/utils";
-import { TA_OPTIONS, PRODUCT_OPTIONS } from "@/lib/data/evidence-strategy-mock";
-import { useEvidencePortfolio } from "./hooks/use-evidence-portfolio";
-import { IntelligenceConsole } from "./components/IntelligenceConsole";
-
-// Sub-components
-import { MinimalStudyRow } from "./components/landing/MinimalStudyRow";
-import { GapRow } from "./components/landing/GapRow";
+import { Activity, FileText, Search, Sparkles } from "lucide-react"
+import { Button } from "@/components/atomic/button"
+import { Badge } from "@/components/atomic/badge"
+import { useEvidencePortfolio } from "./hooks/use-evidence-portfolio"
 
 interface EvidenceHubLandingV3Props {
-    onInitiateStudy: () => void;
-    onResumeStudy: (studyId: string) => void;
-    onOpenIEPSynthesis: () => void;
+    onInitiateStudy: () => void
+    onResumeStudy: (studyId: string) => void
+    onOpenEvidenceAgent: () => void
+    onOpenIEPSynthesis: () => void
+    onOpenMedicalIntelligence: (context: { therapeuticArea: string; product: string }) => void
+    onOpenStudyTemplates: () => void
 }
 
-export function EvidenceHubLandingV3({ 
-    onInitiateStudy, 
-    onResumeStudy, 
-    onOpenIEPSynthesis 
-}: EvidenceHubLandingV3Props) {
+const RECENT_ACTION_LABELS = ["Resume", "Open", "Continue draft"]
+const RECENT_META_LABELS = ["Agent workspace", "Review notebook", "Draft synthesis"]
+
+export function EvidenceHubLandingV3(props: EvidenceHubLandingV3Props) {
     const {
-        selectedTA,
-        setSelectedTA,
-        selectedProduct,
-        setSelectedProduct,
-        filteredStudies,
-        currentStrategy
-    } = useEvidencePortfolio();
+        onInitiateStudy,
+        onResumeStudy,
+        onOpenEvidenceAgent,
+        onOpenIEPSynthesis,
+        onOpenMedicalIntelligence,
+        onOpenStudyTemplates,
+    } = props
+    const { filteredStudies, selectedTA, selectedProduct } = useEvidencePortfolio()
+
+    const recentStudies = filteredStudies.slice(0, 3)
+    const tools = [
+        {
+            key: "find-papers",
+            label: "Find papers",
+            description: "Search literature and send the result set straight into the study canvas.",
+            icon: Search,
+            onClick: onInitiateStudy,
+        },
+        {
+            key: "medical-intelligence",
+            label: "Medical Intelligence",
+            description: "Turn field observations, KOL feedback, and signal drift into evidence-ready insights.",
+            icon: Activity,
+            onClick: () => onOpenMedicalIntelligence({ therapeuticArea: selectedTA, product: selectedProduct }),
+        },
+        {
+            key: "study-templates",
+            label: "Study Templates",
+            description: "Open reusable IEP-style briefs, protocol starters, and synthesis templates for the current team workflow.",
+            icon: FileText,
+            onClick: onOpenStudyTemplates,
+        },
+        {
+            key: "iep-synthesis",
+            label: "IEP synthesis",
+            description: `Draft the evidence narrative and synthesis memo linked to ${selectedProduct}.`,
+            icon: FileText,
+            onClick: onOpenIEPSynthesis,
+        },
+    ]
 
     return (
-        <div className="max-w-full h-full flex flex-col bg-transparent overflow-hidden relative">
-            
-            {/* Contextual Toolbar */}
-            <header className="h-20 border-b border-border/30 bg-background/40 backdrop-blur-md flex items-center justify-between px-12 shrink-0 z-40 transition-all">
-                <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-3 px-5 py-2.5 glass-quartz rounded-lg border border-border/30 shadow-premium-subtle">
-                        <div className="flex flex-col">
-                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] leading-none mb-1">Focus Domain</span>
-                            <div className="flex items-center gap-3">
-                                <select 
-                                    value={selectedTA}
-                                    onChange={(e) => setSelectedTA(e.target.value)}
-                                    className="bg-transparent text-xs font-black text-foreground focus:outline-none cursor-pointer hover:text-primary transition-colors uppercase tracking-widest"
-                                >
-                                    {TA_OPTIONS.map(ta => <option key={ta} value={ta}>{ta}</option>)}
-                                </select>
-                                <span className="text-slate-300">/</span>
-                                <select 
-                                    value={selectedProduct}
-                                    onChange={(e) => setSelectedProduct(e.target.value)}
-                                    className="bg-transparent text-xs font-black text-primary focus:outline-none cursor-pointer hover:opacity-80 transition-colors uppercase tracking-widest"
-                                >
-                                    {PRODUCT_OPTIONS.map(p => <option key={p} value={p}>{p}</option>)}
-                                </select>
-                            </div>
+        <div className="w-full rounded-[28px] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(248,250,252,0.92))] shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#0b1220] dark:shadow-[0_24px_60px_rgba(2,6,23,0.5)]">
+            <div className="grid gap-4 p-4 xl:grid-cols-[minmax(0,1.15fr)_300px]">
+                <section className="grid gap-4">
+                    <div className="grid gap-3 rounded-[22px] border border-slate-200/80 bg-white/90 p-4 shadow-[0_12px_28px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none">
+                        <div className="font-sans text-[22px] font-medium tracking-[-0.05em] text-slate-950">
+                            What would you like to study today?
+                        </div>
+
+                        <div className="min-h-[84px] rounded-2xl border border-slate-200 bg-white px-4 py-3 font-sans text-sm leading-6 text-slate-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300">
+                            Compare Baxtrostat against spironolactone for resistant hypertension and isolate endpoint-level contradictions.
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button
+                                type="button"
+                                onClick={onOpenEvidenceAgent}
+                                className="h-10 rounded-full border border-blue-200 bg-blue-50 px-4 font-sans text-[10px] font-black uppercase tracking-[0.16em] text-blue-700 shadow-none hover:bg-blue-100 dark:border-blue-400/30 dark:bg-blue-500/10 dark:text-blue-300"
+                            >
+                                <Sparkles className="mr-2 h-3.5 w-3.5" aria-hidden="true" />
+                                Evidence Agent
+                            </Button>
+                            <Badge className="rounded-full border border-slate-200 bg-white px-3 py-2 font-sans text-[10px] font-black uppercase tracking-[0.14em] text-slate-500 shadow-none hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300">
+                                Extended thinking
+                            </Badge>
+                            <Badge className="rounded-full border border-slate-200 bg-white px-3 py-2 font-sans text-[10px] font-black uppercase tracking-[0.14em] text-slate-500 shadow-none hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300">
+                                Attach
+                            </Badge>
+                            <span className="flex-1" />
+                            <Button
+                                onClick={onInitiateStudy}
+                                className="h-10 rounded-full bg-blue-600 px-5 font-sans text-[10px] font-black uppercase tracking-[0.16em] text-white shadow-[0_10px_25px_-5px_rgba(37,99,235,0.24)] hover:bg-blue-700"
+                            >
+                                Launch
+                            </Button>
                         </div>
                     </div>
 
-                    <div className="h-8 w-px bg-border/60" />
-                    
-                    <div className="group relative flex items-center gap-3 px-6 py-2.5 rounded-lg bg-emerald-500/5 border border-emerald-500/10 cursor-help transition-all hover:bg-emerald-500/10">
-                        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-[10px] font-black text-emerald-700 uppercase tracking-[0.2em]">Strategy Aligned</span>
-                        
-                        <div className="absolute top-full left-0 mt-3 w-64 p-5 bg-card border border-border/30 rounded-lg shadow-2xl opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-30 scale-95 group-hover:scale-100 origin-top-left">
-                            <p className="text-[11px] text-muted-foreground leading-relaxed font-bold uppercase tracking-tight">
-                                <span className="font-black text-emerald-600">Status: Optimal.</span> Current studies address 85% of critical IEP gaps for Oncology.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                    <div className="relative mr-4">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-                        <input 
-                            type="text" 
-                            placeholder="Search Portfolio..." 
-                            className="h-12 w-64 pl-12 pr-6 rounded-lg bg-background/50 border border-border/30 focus:outline-none focus:ring-2 focus:ring-primary/20 text-xs font-bold transition-all"
-                        />
-                    </div>
-                    <Button 
-                        onClick={onInitiateStudy}
-                        className="bg-primary text-white rounded-lg px-8 h-12 flex items-center gap-3 text-[10px] font-black uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
-                    >
-                        <Plus className="w-4 h-4" />
-                        Initiate Study
-                    </Button>
-                </div>
-            </header>
-
-            {/* Main Split Layout */}
-            <div className="flex-1 flex overflow-hidden">
-                
-                {/* Left: Active Portfolio */}
-                <main className="flex-[8] overflow-y-auto p-12 no-scrollbar space-y-10">
-                    <div className="flex items-center justify-between pb-6 border-b border-border">
-                        <div className="flex items-center gap-4">
-                            <div className="h-10 w-10 rounded-lg bg-muted/30 flex items-center justify-center border border-border/20">
-                                <History className="w-5 h-5 text-muted-foreground" />
-                            </div>
-                            <div>
-                                <h2 className="text-sm font-black text-foreground uppercase tracking-[0.2em]">Active Portfolio</h2>
-                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Managed Evidence Streams</p>
-                            </div>
-                        </div>
-                        <Badge className="bg-muted/50 text-muted-foreground border-border/30 text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">
-                            {filteredStudies.length} Studies
-                        </Badge>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4">
-                        {filteredStudies.map((study) => (
-                            <MinimalStudyRow 
-                                key={study.id} 
-                                study={study} 
-                                onClick={() => onResumeStudy(study.id)}
-                            />
-                        ))}
-                    </div>
-                </main>
-
-                {/* Right: Strategy Intelligence Sidebar */}
-                <aside className="flex-[4] border-l border-border/30 bg-background/20 backdrop-blur-sm p-12 overflow-y-auto space-y-12 no-scrollbar">
-                    
-                    {/* IEP Synthesis Card */}
-                    <div className="glass-quartz border border-border/30 rounded-lg p-10 shadow-premium space-y-10 group">
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-xs font-black text-foreground uppercase tracking-[0.2em]">IEP Synthesis</h3>
-                            <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                                <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                            </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-8">
-                            <div className="relative w-28 h-28 group-hover:scale-105 transition-transform duration-500">
-                                <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
-                                    <circle cx="18" cy="18" r="16" fill="none" className="stroke-muted/10" strokeWidth="4" />
-                                    <circle cx="18" cy="18" r="16" fill="none" className="stroke-emerald-500" strokeWidth="4" strokeDasharray="68, 100" strokeLinecap="round" />
-                                </svg>
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <span className="text-2xl font-black text-foreground">68%</span>
-                                </div>
-                            </div>
-                            <div className="space-y-2">
-                                <p className="text-xs font-black text-foreground uppercase tracking-widest">Alignment Score</p>
-                                <p className="text-[10px] text-muted-foreground leading-relaxed font-bold uppercase tracking-tight opacity-80">
-                                    Current studies address Objective 2.1 (Overall Survival) with high fidelity.
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <Button 
-                            variant="outline" 
-                            size="lg" 
-                            className="w-full text-[10px] font-black uppercase tracking-widest px-12 h-14 rounded-lg border-border/30 bg-background/20 hover:bg-muted/50 hover:border-primary/20 transition-all active:scale-95 shadow-sm"
-                            onClick={onOpenIEPSynthesis}
+                    <div className="grid gap-3">
+                        <div className="font-sans text-[10px] font-black uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Tools</div>
+                        <ul
+                            aria-label="Evidence Center tools"
+                            className="grid gap-2 rounded-[22px] border border-slate-200/80 bg-white/80 p-2 shadow-[0_12px_28px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
                         >
-                            View Full Synthesis
-                        </Button>
-                    </div>
+                            {tools.map((tool) => {
+                                const Icon = tool.icon
 
-                    {/* Evidence Gaps Feed */}
-                    <div className="space-y-8">
-                        <div className="flex items-center justify-between px-4">
-                            <div className="flex items-center gap-3">
-                                <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                                <h3 className="text-xs font-black text-foreground uppercase tracking-[0.2em]">Evidence Gaps</h3>
+                                return (
+                                    <li key={tool.key}>
+                                        <button
+                                            type="button"
+                                            onClick={tool.onClick}
+                                            className="flex w-full items-start gap-3 rounded-[18px] border border-transparent px-3 py-3 text-left transition hover:border-blue-200 hover:bg-slate-50 dark:hover:border-blue-400/30 dark:hover:bg-white/[0.04]"
+                                        >
+                                            <div className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
+                                                <Icon className="h-4 w-4" />
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <p className="font-sans text-[14px] font-bold tracking-[-0.02em] text-slate-950 dark:text-slate-100">{tool.label}</p>
+                                                <div className="mt-1 font-sans text-xs leading-5 text-slate-500 dark:text-slate-400">{tool.description}</div>
+                                            </div>
+                                            <div className="pt-1 font-sans text-[10px] font-black uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">Open</div>
+                                        </button>
+                                    </li>
+                                )
+                            })}
+                        </ul>
+                    </div>
+                </section>
+
+                <aside className="grid content-start gap-2 rounded-[22px] border border-slate-200/80 bg-white/80 p-3 shadow-[0_12px_28px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
+                    <div className="font-sans text-[10px] font-black uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Recents</div>
+
+                    <div className="grid gap-3">
+                        {recentStudies.length ? (
+                            recentStudies.map((study, index) => (
+                                <button
+                                    key={study.id}
+                                    type="button"
+                                    onClick={() => onResumeStudy(study.id)}
+                                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 text-left shadow-[0_12px_28px_rgba(15,23,42,0.05)] transition hover:border-blue-200 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-blue-400/30 dark:hover:bg-white/[0.04]"
+                                >
+                                    <div className="min-w-0">
+                                        <div className="truncate font-sans text-[13px] font-bold tracking-[-0.01em] text-slate-950 dark:text-slate-100">{study.title}</div>
+                                        <div className="mt-1 font-sans text-[11px] font-semibold text-slate-400 dark:text-slate-500">{RECENT_META_LABELS[index] ?? "Agent workspace"}</div>
+                                    </div>
+                                    <div className="font-sans text-[10px] font-black uppercase tracking-[0.12em] text-blue-600 dark:text-blue-300">
+                                        {RECENT_ACTION_LABELS[index] ?? "Resume"}
+                                    </div>
+                                </button>
+                            ))
+                        ) : (
+                            <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 font-sans text-sm leading-6 text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400">
+                                No recent evidence threads yet. Start a launcher session and the latest work will appear here.
                             </div>
-                            <Target className="w-4 h-4 text-primary opacity-40" />
-                        </div>
-                        
-                        <div className="space-y-4">
-                            {currentStrategy?.pillars?.flatMap(p => p.gaps || [])?.slice(0, 5).map((gap) => (
-                                <GapRow 
-                                    key={gap.id}
-                                    title={gap.title || "Untitled Gap"} 
-                                    stakeholder={gap.stakeholderFocus?.[0] || "General"} 
-                                    priority={gap.severity || "Low"} 
-                                />
-                            ))}
-                        </div>
+                        )}
                     </div>
                 </aside>
             </div>
-
-            {/* Bottom Intelligence Console */}
-            <IntelligenceConsole />
-
         </div>
-    );
+    )
 }

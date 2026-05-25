@@ -14,36 +14,6 @@ vi.mock("@helix/evidence-center", () => ({
     })
 }));
 
-// Mock Radix Select components as they can be tricky in JSDOM
-vi.mock("@/components/atomic/select", () => ({
-    Select: ({ children, onValueChange }: any) => (
-        <div data-testid="mock-select">
-            {React.Children.map(children, child => 
-                React.isValidElement(child) ? React.cloneElement(child as any, { onValueChange }) : child
-            )}
-        </div>
-    ),
-    SelectTrigger: ({ children }: any) => <button>{children}</button>,
-    SelectGroup: ({ children, onValueChange }: any) => (
-        <div data-testid="select-group">
-            {React.Children.map(children, child => 
-                React.isValidElement(child) ? React.cloneElement(child as any, { onSelect: onValueChange }) : child
-            )}
-        </div>
-    ),
-    SelectValue: ({ placeholder }: any) => <span>{placeholder}</span>,
-    SelectContent: ({ children, onValueChange }: any) => (
-        <div data-testid="select-content">
-            {React.Children.map(children, child => 
-                React.isValidElement(child) ? React.cloneElement(child as any, { onValueChange }) : child
-            )}
-        </div>
-    ),
-    SelectItem: ({ children, value, onSelect }: any) => (
-        <div data-testid={`select-item-${value}`} onClick={() => onSelect?.(value)}>{children}</div>
-    ),
-}));
-
 // Mock Dialog components
 vi.mock("@/components/atomic/dialog", () => ({
     Dialog: ({ children, open }: any) => open ? <div>{children}</div> : null,
@@ -88,13 +58,11 @@ describe("IEPImportModal", () => {
         const fetchButton = screen.getByText("Fetch Latest IEP");
         expect((fetchButton.closest('button') as HTMLButtonElement).disabled).toBe(true);
 
-        // Click TA item
-        const taItem = screen.getByTestId("select-item-Oncology");
-        fireEvent.click(taItem);
+        fireEvent.click(screen.getByRole("combobox", { name: /select therapeutic area/i }));
+        fireEvent.click(screen.getByRole("button", { name: /^oncology$/i }));
 
-        // Click Product item
-        const productItem = screen.getByTestId("select-item-Jemperli");
-        fireEvent.click(productItem);
+        fireEvent.click(screen.getByRole("combobox", { name: /select product asset/i }));
+        fireEvent.click(screen.getByRole("button", { name: /^jemperli$/i }));
 
         // Now it should be enabled
         await waitFor(() => {

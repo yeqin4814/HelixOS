@@ -1,5 +1,3 @@
-import { listNativeNotebooks } from "@/lib/actions/research/native-notebook-actions";
-
 export interface AgentMessage {
   id: string;
   role: 'agent' | 'user';
@@ -53,13 +51,7 @@ Would you like to promote any of these to your Study Canvas?`;
   }
 
   async loadContext() {
-    try {
-      const res = await listNativeNotebooks();
-      return res.success ? res.data : [];
-    } catch (error) {
-      console.error("Failed to load agent context", error);
-      return [];
-    }
+    return [];
   }
 }
 
