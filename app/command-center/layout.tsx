@@ -20,7 +20,6 @@ import {
 
 import { PersonaGuard } from "@/components/layout/persona-guard"
 import { useMarketplace } from "@/components/features/marketplace/marketplace-context"
-import { PageHeader } from "@/components/atomic/page-header"
 import { Button } from "@/components/atomic/button"
 import { AgenticKPIConciergeModal } from "@/components/features/command-center/agentic-kpi-concierge"
 
@@ -57,17 +56,6 @@ export default function CommandCenterLayout({
         <PersonaGuard requiredRole="admin">
             <div className="flex flex-col w-full">
                 <div className="px-6 pt-4 w-full relative z-20">
-                    <PageHeader
-                        title="Governance"
-                        description="Executive orchestration of data product health, risk distribution, and generated business value across the enterprise."
-                        badge="Enterprise Pulse"
-                        badgeVariant="default"
-                        icon={LayoutDashboard}
-                        className="mb-1"
-                    />
-                </div>
-
-                <div className="px-6 w-full relative z-20">
                     <div className="flex items-center justify-between border-b border-border transition-all">
                         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
                             {navItems.map((item) => {
@@ -116,7 +104,7 @@ export default function CommandCenterLayout({
                     </div>
                 </div>
 
-                <div className="px-6 py-1 w-full animate-in fade-in duration-500 pb-20">
+                <div className="px-6 pt-4 w-full animate-in fade-in duration-500 pb-20">
                     {children}
                 </div>
             </div>
