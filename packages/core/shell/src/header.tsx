@@ -1,37 +1,17 @@
 "use client"
 
-import { useMemo } from "react"
 import { Search, Bell, Menu, X } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
 import { ThemeToggle } from "./theme-toggle"
 import { PersonaSwitcher } from "./persona-switcher"
+import { resolveRouteChrome } from "./route-chrome"
 
 export function Header() {
     const pathname = usePathname()
     const { isCollapsed, toggleSidebar, isMobile } = useSidebar()
-
-    const currentSection = useMemo(() => {
-        // Explicit mapping for Discovery section
-        const discoverPaths = [
-            "/marketplace",
-            "/agentic-marketplace",
-            "/research-notebook",
-            "/notebook",
-            "/ai-model-registry",
-            "/ai/registry",
-            "/home",
-            "/command-center",
-            "/landing"
-        ]
-
-        const isDiscover = discoverPaths.some(path => 
-            pathname === path || pathname.startsWith(path + "/")
-        )
-
-        return isDiscover ? "Discover" : "Workspace"
-    }, [pathname])
+    const { currentSection, currentModule } = resolveRouteChrome(pathname)
 
     const handleSearch = () => {
         // Trigger Cmd+K event to open ResearchCommandPalette
@@ -63,6 +43,12 @@ export function Header() {
                     <span className="hover:text-slate-900 cursor-pointer">Helix</span>
                     <span className="opacity-40">/</span>
                     <span className="text-slate-900 dark:text-slate-200">{currentSection}</span>
+                    {currentModule && (
+                        <>
+                            <span className="opacity-40">/</span>
+                            <span className="text-slate-900 dark:text-slate-200">{currentModule}</span>
+                        </>
+                    )}
                 </div>
             </div>
 
