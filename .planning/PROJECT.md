@@ -64,6 +64,31 @@ Goal: Launch a production-ready pharmacovigilance signal detection workspace by 
 ---
 
 ## Milestone 4: Insight Center Expansion (Business & Clinical Development)
-**Status:** Planned (reserved for after M2 phases 5–7)
+**Status:** ✅ Complete
 
 Goal: Expand Insight Center from static cards into connected workflow environments with watchlists, evidence drill-in, comparison sets, decision memos, and the Clinical Development lifecycle model.
+
+## Milestone 5: Cohort Library Agentic Workflow Expansion
+**Status:** In Discovery
+
+Goal: Evolve Evidence Center Cohort Library from static definitions into an agentic cohort design system that converts protocol uploads plus code lists into transparent, executable, and feasibility-checked cohort specifications.
+
+- **Phase 15: Intake + Semantic Grounding**
+  - Normalize uploaded protocol artifacts into structured study intents, eligibility criteria, and temporal anchors.
+  - Ingest code lists (CSV, JSON, tokenized text) and map values to standard vocabularies via OMOP/Athena services.
+  - Produce a provenance ledger for every extracted criterion and mapping decision.
+
+- **Phase 16: Agentic Cohort Builder + Explainability**
+  - Introduce a cohort builder orchestration path that composes inclusion/exclusion rules from protocol + vocabulary signals.
+  - Emit stepwise rationale artifacts (why each rule exists, where it came from, and confidence).
+  - Add reviewer checkpoints for rule approval before execution against production-like data.
+
+- **Phase 17: Feasibility & Iteration Loop**
+  - Run pre-execution feasibility checks (population sufficiency, attrition, data availability).
+  - Version cohort drafts with diff views and pushback-ready change summaries.
+  - Support fast iterative cycles while preserving auditability and lock/amend governance constraints.
+
+- **Phase 18: Governance, Validation, and Rollout**
+  - Enforce traceability gates before cohort promotion to downstream evidence workflows.
+  - Add scenario-based tests for transparency, reproducibility, and handoff integrity.
+  - Launch with operator diagnostics and reviewer-visible quality signals.

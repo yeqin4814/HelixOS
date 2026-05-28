@@ -47,7 +47,20 @@ Status: ✅ **COMPLETE** (2026-05-08)
 - **Milestone 2:** ✅ 100% (Phases 5, 6, and 7 complete)
 - **Milestone 3:** ✅ 100% (COMPLETE - 2026-05-08)
 - **Milestone 4:** ✅ 100% (IC-01 through IC-04 complete)
-- **Total Completion:** 100%
+- **Milestone 5:** 🟡 0% (Discovery kickoff)
+- **Total Completion:** 80% (4 of 5 active milestones complete)
+
+---
+
+## Milestone 5: Cohort Library Agentic Workflow Expansion
+Goal: Turn Evidence Center Cohort Library into a protocol-to-cohort decision system with transparent agentic generation, feasibility checks, and governed iteration.
+
+| Phase | Description | Status |
+|-------|-------------|--------|
+| **15** | Intake + semantic grounding (protocol and code-list normalization) | 🟡 Planned |
+| **16** | Agentic cohort builder + explainability artifacts | 🟡 Planned |
+| **17** | Feasibility pre-checks + versioned iteration loop | 🟡 Planned |
+| **18** | Governance hardening, validation, and rollout | 🟡 Planned |
 
 
 ### Phase 7: Production Release & Performance Audit

@@ -66,3 +66,30 @@ Build an enterprise-grade evidence synthesis hub with high-fidelity document ing
 - **REQ-3.4.2:** Provide configuration screens for monitored products, events, thresholds, cadence, and access control. (✅ Complete)
 - **REQ-3.4.3:** Preserve complete audit trail coverage for imports, transitions, reviewer edits, configuration changes, and exports. (✅ Complete)
 - **REQ-3.4.4:** Provide operational diagnostics for failed imports, failed extractions, and missing citations. (✅ Complete)
+
+## 🚀 Milestone 5: Cohort Library Agentic Workflow Expansion
+
+### R-5.1: Protocol + Code List Intake
+- **REQ-5.1.1:** Accept protocol uploads and extract cohort-relevant concepts (population, index events, outcomes, washout, lookback, exclusions) into a normalized cohort-intent schema.
+- **REQ-5.1.2:** Accept structured and semi-structured code lists, validate schema, and preserve original artifacts with immutable references.
+- **REQ-5.1.3:** Ground candidate codes to standard vocabularies and retain mapping confidence plus fallback rationale when direct mappings are unavailable.
+
+### R-5.2: Agentic Cohort Construction
+- **REQ-5.2.1:** Generate executable cohort rule drafts from protocol and code-list inputs using deterministic control flow for classification and dispatch.
+- **REQ-5.2.2:** Produce transparent rationale for each generated rule, including source snippets, mapping lineage, and applied assumptions.
+- **REQ-5.2.3:** Support reviewer-in-the-loop approvals for inclusion, exclusion, and temporal logic before cohort lock.
+
+### R-5.3: Feasibility Pre-Checks
+- **REQ-5.3.1:** Run preflight checks for denominator size, expected attrition, and key field availability before expensive execution.
+- **REQ-5.3.2:** Return structured feasibility diagnostics with pass/warn/fail outcomes and remediation suggestions.
+- **REQ-5.3.3:** Persist feasibility snapshots with traceable ties to cohort draft versions.
+
+### R-5.4: Iteration, Governance, and Traceability
+- **REQ-5.4.1:** Version cohort drafts and expose semantic diffs between iterations.
+- **REQ-5.4.2:** Enforce lock/amend controls so post-lock modifications require explicit amendment workflows.
+- **REQ-5.4.3:** Guarantee end-to-end provenance from uploaded inputs through final executable cohort artifacts.
+
+### R-5.5: Experience and Operational Readiness
+- **REQ-5.5.1:** Provide a guided Evidence Center workflow for upload → extract → map → build → feasibility → publish.
+- **REQ-5.5.2:** Surface uncertainty, confidence, and unresolved mappings directly in the cohort authoring UI.
+- **REQ-5.5.3:** Add diagnostics for extraction failures, mapping dead-ends, and feasibility timeouts with operator-facing remediation hooks.

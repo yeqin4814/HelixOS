@@ -1,16 +1,17 @@
 # Project State: Research Notebook Expansion & Hardening
 ---
 project_name: "Research Notebook Expansion & Hardening"
-status: "Complete"
-current_milestone: "All planned roadmap milestones complete"
-current_phase: "7"
+status: "Active"
+current_milestone: "Milestone 5: Cohort Library Agentic Workflow Expansion"
+current_phase: "15"
 current_plan: 1
 total_plans: 1
 completed_plans: 1
-completion_percentage: 100
+completion_percentage: 80
 active_blockers: 0
 pending_todos: 0
 history:
+  - "2026-05-28: Milestone 5 initiated for Cohort Library expansion. New scope targets protocol+code-list intake, transparent agentic cohort construction, feasibility pre-checks, and governed iteration loops inside Evidence Center."
   - "2026-05-10: Extracted Phase 12 learnings and codified the reusable Living Case Workflow pattern from the Elicit research and Safety workflow spec for reuse in future surfaces such as Insight Center."
   - "2026-05-08: Milestone 2 complete. Audit and completion artifacts created for Enterprise Discovery & Scalable Scouts."
   - "2026-05-08: Phase 7 (Production Release & Performance Audit) complete. Added SLO-aware /api/health output, updated the runbook, refreshed notebook production verification to the live /notebook route, and validated the release bundle green."
@@ -34,22 +35,25 @@ history:
 ---
 
 # Current Context
-**All planned roadmap milestones — COMPLETE (2026-05-08)**
+**Milestone 5 kickoff active (2026-05-28)**
 
-**Latest completion:**
-- ✅ **Phase 7:** Production Release & Performance Audit (COMPLETE)
-  - SLO-aware release baseline shipped on `/api/health?slo=true`
-  - Runbook updated for operator monitoring and alerting
-  - Live `/notebook` production verification refreshed and passing
+**Current execution target:**
+- 🟡 **Phase 15:** Intake + semantic grounding for Cohort Library (protocol upload + code-list mapping foundation)
+  - Normalize protocol extraction output into cohort-intent schema
+  - Ground code lists into OMOP-standard concepts with confidence and provenance
+  - Prepare deterministic control-plane hooks for downstream cohort generation
 
 **Phase Status:**
-- ✅ **Phase 7:** Production Release & Performance Audit (COMPLETE)
+- 🟡 **15:** Intake + semantic grounding (PLANNED)
+- 🟡 **16:** Agentic cohort builder + explainability (PLANNED)
+- 🟡 **17:** Feasibility + iteration loop (PLANNED)
+- 🟡 **18:** Governance hardening + rollout (PLANNED)
 - ✅ **IC-01:** Shared substrate (COMPLETE)
 - ✅ **IC-02:** Business Decision Zone Expansion (COMPLETE)
 - ✅ **IC-03:** Clinical Development Lifecycle Expansion (COMPLETE)
 - ✅ **IC-04:** Evidence, Memo, And Validation Hardening (COMPLETE)
 
-**Project Progress:** 100% (all currently planned roadmap phases complete)
+**Project Progress:** 80% (new milestone opened)
 
 ## Deployment Status (2026-05-08)
 - **M3 Code:** ✅ Production-ready (61/61 tests passing)
@@ -109,4 +113,4 @@ history:
 - Next milestone: Milestone 2 (Enterprise Discovery & Scalable Scouts) — Phases 5–7
 
 ## Next Step
-All currently planned roadmap work is complete. The reusable Living Case Workflow pattern is now documented for Safety and future Insight Center expansion. Next work should start from a new milestone, a newly opened backlog item, or an execution slice that applies this pattern to another investigation-heavy surface.
+Drive Phase 15 from discovery to executable plans: codify cohort-intent schema, define deterministic mapping pipeline contracts, and produce first implementation slices for upload-to-cohort transparency and feasibility prechecks.
