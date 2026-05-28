@@ -62,6 +62,15 @@ Goal: Turn Evidence Center Cohort Library into a protocol-to-cohort decision sys
 | **17** | Feasibility pre-checks + versioned iteration loop | 🟡 Planned |
 | **18** | Governance hardening, validation, and rollout | 🟡 Planned |
 
+### Phase 15: Cohort Library Intake + Semantic Grounding
+Goal: Normalize protocol and code-list inputs into traceable cohort-intent and mapping artifacts that downstream cohort generation can trust.
+
+| Plan | Description | Wave | Status |
+|------|-------------|------|--------|
+| [15-01](./phases/15-cohort-library-intake-semantic-grounding/15-01-PLAN.md) | Cohort intent contract and persistence from protocol extraction | 1 | 🟡 Proposed |
+| [15-02](./phases/15-cohort-library-intake-semantic-grounding/15-02-PLAN.md) | Code-list ingestion and OMOP/Athena semantic grounding | 1 | 🟡 Proposed |
+| [15-03](./phases/15-cohort-library-intake-semantic-grounding/15-03-PLAN.md) | API and Cohort Library workflow shell integration | 2 | 🟡 Proposed |
+
 
 ### Phase 7: Production Release & Performance Audit
 **Status:** Complete

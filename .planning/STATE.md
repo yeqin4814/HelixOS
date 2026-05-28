@@ -5,12 +5,13 @@ status: "Active"
 current_milestone: "Milestone 5: Cohort Library Agentic Workflow Expansion"
 current_phase: "15"
 current_plan: 1
-total_plans: 1
-completed_plans: 1
+total_plans: 3
+completed_plans: 0
 completion_percentage: 80
 active_blockers: 0
 pending_todos: 0
 history:
+  - "2026-05-28: Added Phase 15 execution plan set (15-01, 15-02, 15-03) for cohort-intent contracts, code-list grounding, and Cohort Library workflow-shell integration."
   - "2026-05-28: Milestone 5 initiated for Cohort Library expansion. New scope targets protocol+code-list intake, transparent agentic cohort construction, feasibility pre-checks, and governed iteration loops inside Evidence Center."
   - "2026-05-10: Extracted Phase 12 learnings and codified the reusable Living Case Workflow pattern from the Elicit research and Safety workflow spec for reuse in future surfaces such as Insight Center."
   - "2026-05-08: Milestone 2 complete. Audit and completion artifacts created for Enterprise Discovery & Scalable Scouts."
