@@ -133,6 +133,64 @@ export const MOCK_IEPS: IntegratedEvidencePlan[] = [
                 ]
             }
         ]
+    },
+    {
+        id: "IEP-YEZ-2026",
+        therapeuticArea: "Virology",
+        product: "Yeztugo (lenacapavir)",
+        version: "v1.0",
+        status: "Approved",
+        approvedAt: "2026-05-20",
+        pillars: [
+            {
+                id: "PIL-YEZ-001",
+                name: "Long-acting Prevention Execution",
+                description: "Translate efficacy confidence into durable prevention impact through high-persistence delivery pathways.",
+                gaps: [
+                    {
+                        id: "GAP-YEZ-001",
+                        title: "Persistence and Re-engagement",
+                        description: "Limited evidence on persistence durability, missed-dose recovery, and re-engagement outcomes in routine care.",
+                        category: "Clinical Outcome",
+                        severity: "High",
+                        stakeholderFocus: ["hcp", "payer"],
+                        questions: [
+                            {
+                                id: "RQ-YEZ-1.1",
+                                text: "What are 12-month persistence and re-engagement rates for Yeztugo across clinic and community delivery models?",
+                                stakeholders: ["HCP", "Payer"],
+                                priority: "High",
+                                status: "Open"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "PIL-YEZ-002",
+                name: "Resistance & Surveillance Readiness",
+                description: "Operationalize early-warning monitoring and actionability for breakthrough and resistance signals.",
+                gaps: [
+                    {
+                        id: "GAP-YEZ-002",
+                        title: "Sentinel Signal Framework",
+                        description: "Need harmonized surveillance trigger thresholds and response protocols for emergent resistance indicators.",
+                        category: "Safety",
+                        severity: "Med",
+                        stakeholderFocus: ["regulator", "hcp"],
+                        questions: [
+                            {
+                                id: "RQ-YEZ-2.1",
+                                text: "Which sentinel thresholds should trigger confirmatory sequencing and protocol-level response actions?",
+                                stakeholders: ["Regulator", "HCP"],
+                                priority: "Med",
+                                status: "In Progress"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
     }
 ];
 
@@ -150,6 +208,7 @@ export function useIEPIntegration() {
         availableTAs: [
             "Oncology", 
             "Respiratory, Immunology & Inflammation", 
+            "Virology",
             "Vaccines", 
             "HIV (ViiV)", 
             "Infectious Diseases"
@@ -158,6 +217,7 @@ export function useIEPIntegration() {
             "Jemperli", 
             "Zejula", 
             "Trelegy", 
+            "Yeztugo (lenacapavir)",
             "Nucala", 
             "Shingrix", 
             "Arexvy", 

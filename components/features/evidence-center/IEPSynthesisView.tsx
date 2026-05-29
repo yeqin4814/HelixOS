@@ -77,7 +77,7 @@ export function IEPSynthesisView({ onBack, strategy: initialStrategy = MOCK_STRA
                             <Download className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100" />
                             Export Strategy PDF
                         </button>
-                        <button className="w-full text-left px-3 py-1.5 text-[11px] text-slate-500 hover:text-slate-900 flex items-center gap-2 group">
+                        <button className="w-full text-left px-3 py-1.5 text-[11px] text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-2 group">
                             <Share2 className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100" />
                             Share with Stakeholders
                         </button>
@@ -163,7 +163,7 @@ export function IEPSynthesisView({ onBack, strategy: initialStrategy = MOCK_STRA
                                     <div className="space-y-8">
                                         {pillar?.gaps?.map((gap: any) => (
                                             <div key={gap.id} className="group space-y-6">
-                                                <div className="flex items-start justify-between border-t border-slate-100 pt-8">
+                                                <div className="flex items-start justify-between border-t border-slate-100 dark:border-white/10 pt-8">
                                                     <div className="space-y-3 max-w-2xl">
                                                         <div className="flex items-center gap-3">
                                                             <div className={cn(
@@ -185,7 +185,7 @@ export function IEPSynthesisView({ onBack, strategy: initialStrategy = MOCK_STRA
                                                 {/* Gap Details (Nested List) */}
                                                 <div className="pl-6 space-y-6">
                                                     <div className="space-y-3">
-                                                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
+                                                        <p className="text-[9px] font-bold text-slate-400 dark:text-slate-300 uppercase tracking-[0.2em] flex items-center gap-2">
                                                             <Target className="w-3 h-3" /> Core Research Questions
                                                         </p>
                                                         <ul className="space-y-3">
@@ -208,7 +208,7 @@ export function IEPSynthesisView({ onBack, strategy: initialStrategy = MOCK_STRA
                                                             {gap?.proposals?.map((p: any) => (
                                                                 <button 
                                                                     key={p.id}
-                                                                    className="text-left p-4 rounded-lg bg-slate-50 border border-slate-100 hover:border-primary/20 hover:bg-white hover:shadow-md transition-all"
+                                                                    className="text-left p-4 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/10 hover:border-primary/20 hover:bg-white dark:hover:bg-white/[0.06] hover:shadow-md transition-all"
                                                                 >
                                                                     <div className="flex items-center justify-between mb-2">
                                                                         <span className="text-[8px] font-bold text-primary uppercase">{p.type}</span>

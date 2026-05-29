@@ -142,5 +142,27 @@ export const MOCK_STUDIES: EvidenceStudy[] = [
         therapeuticArea: "Rare Diseases",
         product: "Eculizumab",
         type: 'Payer'
+    },
+    {
+        id: "STUDY-013",
+        title: "Yeztugo PrEP Persistence in Priority Populations",
+        description: "Evaluate persistence and visit cadence for long-acting lenacapavir prevention in real-world delivery settings.",
+        status: 'Active',
+        progress: 37,
+        lastModified: "3h ago",
+        therapeuticArea: "Virology",
+        product: "Yeztugo (lenacapavir)",
+        type: 'Regulatory'
+    },
+    {
+        id: "STUDY-014",
+        title: "Lenacapavir Resistance Signal Early Warning",
+        description: "Surveillance framework for emergent resistance markers and breakthrough-risk patterns in prevention cohorts.",
+        status: 'Draft',
+        progress: 22,
+        lastModified: "7h ago",
+        therapeuticArea: "Virology",
+        product: "Yeztugo (lenacapavir)",
+        type: 'Exploratory'
     }
 ];

@@ -1,12 +1,17 @@
 import { useState, useCallback } from "react";
 import { evidenceAgent, AgentMessage } from "@/lib/agents/evidence-agent";
 
-export function useEvidenceAgent() {
+interface EvidenceAgentContext {
+  therapeuticArea: string;
+  product: string;
+}
+
+export function useEvidenceAgent(context: EvidenceAgentContext) {
   const [messages, setMessages] = useState<AgentMessage[]>([
     {
       id: '1',
       role: 'agent',
-      content: "I am your Evidence Agent. I can help you tap into your Scientific Second Brain to refine your study design, bridge evidence gaps, or generate research reports. What are we working on today?",
+      content: `I am your Evidence Agent. I can help you surface scientific findings, identify evidence gaps, and synthesize medical intelligence for ${context.product}. What should we investigate first?`,
       timestamp: new Date()
     }
   ]);
@@ -27,7 +32,7 @@ export function useEvidenceAgent() {
 
     // Simulate thinking delay for better UX
     setTimeout(async () => {
-      const response = await evidenceAgent.getResponse(text);
+      const response = await evidenceAgent.getResponse(text, context);
       const agentMsg: AgentMessage = {
         id: (Date.now() + 1).toString(),
         role: 'agent',
@@ -38,7 +43,7 @@ export function useEvidenceAgent() {
       setMessages(prev => [...prev, agentMsg]);
       setIsThinking(false);
     }, 1500);
-  }, []);
+  }, [context]);
 
   return {
     messages,

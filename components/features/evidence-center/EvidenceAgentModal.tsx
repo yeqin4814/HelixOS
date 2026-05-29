@@ -37,10 +37,12 @@ import { AgentMessage as Message } from "@/lib/agents/evidence-agent"
 interface EvidenceAgentModalProps {
   isOpen: boolean
   onClose: () => void
+  therapeuticArea: string
+  product: string
 }
 
-export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps) {
-  const { messages, isThinking, sendMessage } = useEvidenceAgent();
+export function EvidenceAgentModal({ isOpen, onClose, therapeuticArea, product }: EvidenceAgentModalProps) {
+  const { messages, isThinking, sendMessage } = useEvidenceAgent({ therapeuticArea, product });
   const [input, setInput] = useState("")
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -185,7 +187,7 @@ export function EvidenceAgentModal({ isOpen, onClose }: EvidenceAgentModalProps)
                 ].map((action, i) => (
                   <button
                     key={i}
-                    onClick={() => handleSendMessage(action.label)}
+                    onClick={() => handleSendMessage(`${action.label} for ${product} in ${therapeuticArea}`)}
                     className="w-full p-4 rounded-lg bg-card border border-border hover:border-primary/20 hover:bg-muted/50 transition-all flex items-center gap-4 group text-left"
                   >
                     <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-all group-hover:scale-110", action.bg, action.color)}>
