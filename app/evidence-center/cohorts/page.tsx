@@ -29,6 +29,7 @@ import { mapBuilderFieldToDomain } from "@/lib/evidence-center/cohort-builder"
 import { CohortIntentAdapter } from "@/lib/evidence-center/cohort-intent-adapter"
 import { cn } from "@/lib/utils"
 import { useActivityStore } from "@/lib/stores/activity-store"
+import { PipelineStatusBadge, type PipelineStatus } from "@/components/atomic/pipeline-status-badge"
 
 interface Cohort {
   id: string
@@ -40,6 +41,10 @@ interface Cohort {
   usageCount: number
   lastUsed: string
   tags: string[]
+  // NOTE: stubbed — wires to prefect_run_id + materialization_status
+  // on CohortDefinitionRecord in Option B Phase 1.
+  materializationStatus: PipelineStatus
+  prefectRunId?: string
 }
 
 interface ProtocolUploadResult {
@@ -114,6 +119,11 @@ interface CodeAgentSupportResponse {
     mode?: string
     unresolvedTerms?: string[]
   }
+  warning?: {
+    code?: string
+    message?: string
+    unresolvedTerms?: string[]
+  } | null
   error?: string
 }
 
@@ -193,6 +203,8 @@ const mockCohorts: Cohort[] = [
     usageCount: 47,
     lastUsed: "2 hours ago",
     tags: ["T2D", "Adult", "Treatment-naive"],
+    materializationStatus: "materialized",
+    prefectRunId: "stub-flow-t2d-001",
   },
   {
     id: "COH-CVD-002",
@@ -204,6 +216,8 @@ const mockCohorts: Cohort[] = [
     usageCount: 32,
     lastUsed: "1 day ago",
     tags: ["CV Risk", "Secondary Prevention"],
+    materializationStatus: "running",
+    prefectRunId: "stub-flow-cvd-002",
   },
   {
     id: "COH-RA-003",
@@ -215,6 +229,8 @@ const mockCohorts: Cohort[] = [
     usageCount: 18,
     lastUsed: "3 days ago",
     tags: ["RA", "Biologic-naive", "DMARD"],
+    materializationStatus: "stale",
+    prefectRunId: "stub-flow-ra-003",
   },
   {
     id: "COH-ONC-004",
@@ -226,6 +242,7 @@ const mockCohorts: Cohort[] = [
     usageCount: 5,
     lastUsed: "1 week ago",
     tags: ["NSCLC", "1L", "Advanced"],
+    materializationStatus: "queued",
   },
   {
     id: "COH-GLP1-005",
@@ -237,6 +254,8 @@ const mockCohorts: Cohort[] = [
     usageCount: 29,
     lastUsed: "5 hours ago",
     tags: ["GLP-1", "Obesity", "T2D"],
+    materializationStatus: "failed",
+    prefectRunId: "stub-flow-glp1-005",
   },
 ]
 
@@ -265,6 +284,7 @@ function CohortCard({ cohort }: { cohort: Cohort }) {
             <Library className="h-4 w-4 text-primary" />
           </div>
           <span className="text-xs text-muted-foreground font-mono">{cohort.id}</span>
+          <PipelineStatusBadge status={cohort.materializationStatus} className="ml-1" />
         </div>
         <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">{cohort.name}</h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{cohort.description}</p>
@@ -322,10 +342,12 @@ export default function CohortLibraryPage() {
   const [codeListCount, setCodeListCount] = useState<number | null>(null)
   const [codeAgentRequestId, setCodeAgentRequestId] = useState<string | null>(null)
   const [codeAgentMappings, setCodeAgentMappings] = useState<CodeAgentSupportResponse["mappings"]>([])
+  const [codeAgentWarning, setCodeAgentWarning] = useState<string | null>(null)
   const [mappingDecisions, setMappingDecisions] = useState<Record<string, MappingDecision>>({})
   const [terminologyServer, setTerminologyServer] = useState<string | null>(null)
   const [persistedCohorts, setPersistedCohorts] = useState<Cohort[]>([])
   const [finalizingIntent, setFinalizingIntent] = useState(false)
+  const [cleaningStaleIntakes, setCleaningStaleIntakes] = useState(false)
 
   // New cohort creation workflow state
   const [newCohortOpen, setNewCohortOpen] = useState(false)
@@ -420,6 +442,8 @@ export default function CohortLibraryPage() {
       usageCount: 0,
       lastUsed: new Date(artifact.updatedAt).toLocaleString(),
       tags: Array.from(tagSet).slice(0, 4),
+      // NOTE: stubbed — finalize fires the flow; Phase 1 will surface the real status.
+      materializationStatus: "queued",
     }
   }
 
@@ -441,6 +465,8 @@ export default function CohortLibraryPage() {
       usageCount: 0,
       lastUsed: new Date(definition.updatedAt).toLocaleString(),
       tags: definition.tags?.length ? definition.tags : ["manual-builder", `${definition.criteriaCount} criteria`],
+      // NOTE: stubbed — Phase 1 reads materialization_status from CohortDefinitionRecord.
+      materializationStatus: "idle",
     }
   }
 
@@ -461,7 +487,14 @@ export default function CohortLibraryPage() {
       if (intentsResponse.ok) {
         const payload = (await intentsResponse.json()) as { data?: CohortIntentArtifact[] }
         const artifacts = Array.isArray(payload?.data) ? payload.data : []
-        mapped.push(...artifacts.map(mapArtifactToCohort))
+        const finalizedArtifacts = artifacts.filter(
+          (artifact: CohortIntentArtifact & { status?: string; verificationState?: string }) => {
+            const status = (artifact.status || "").toLowerCase()
+            const verificationState = (artifact.verificationState || "").toLowerCase()
+            return status === "saved" || verificationState === "saved"
+          }
+        )
+        mapped.push(...finalizedArtifacts.map(mapArtifactToCohort))
       }
 
       if (definitionsResponse.ok) {
@@ -591,6 +624,7 @@ export default function CohortLibraryPage() {
     setCodeListCount(null)
     setCodeAgentRequestId(null)
     setCodeAgentMappings([])
+    setCodeAgentWarning(null)
     setMappingDecisions({})
     setTerminologyServer(null)
     setUploadedFileName(file.name)
@@ -742,14 +776,19 @@ export default function CohortLibraryPage() {
 
       setCodeAgentRequestId(payload.supportRequest?.id || null)
       setCodeAgentMappings(payload.mappings || [])
+      setCodeAgentWarning(payload.warning?.message || null)
       setMappingDecisions({})
       setTerminologyServer(payload.terminologyServer || null)
       setIntakeStage("final_review")
       await refreshPersistedCohorts()
+      const candidateCount = (payload.mappings || []).reduce((total, entry) => total + (entry.candidates?.length || 0), 0)
       addActivity({
-        title: "Code Agent Support Completed",
-        description: `Generated terminology candidates for ${payload.mappings?.length ?? 0} criteria via Athena. Review and save.`,
-        type: "info",
+        title: candidateCount > 0 ? "Code Agent Support Completed" : "Code Agent Support Returned No Matches",
+        description:
+          candidateCount > 0
+            ? `Generated terminology candidates for ${payload.mappings?.length ?? 0} criteria via Athena. Review and save.`
+            : payload.warning?.message || "No terminology candidates were returned. Refine criteria text or upload a codelist.",
+        type: candidateCount > 0 ? "info" : "warning",
       })
     } catch (error: any) {
       const message = error?.message || "Unable to run code agent support"
@@ -824,12 +863,27 @@ export default function CohortLibraryPage() {
         })
         .filter((entry): entry is { term: string; decision: MappingDecision } => Boolean(entry))
 
+      // Send the user-edited criteria so the saved cohort reflects edits made in the
+      // Confirm Criteria step. Without this the server falls back to the extractor's
+      // original output and the user's edits are silently discarded.
+      const editedCriteria = [
+        ...editedInclusion
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0)
+          .map((label) => ({ label, class: "inclusion" as const })),
+        ...editedExclusion
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0)
+          .map((label) => ({ label, class: "exclusion" as const })),
+      ]
+
       const response = await fetch("/api/evidence-center/cohorts/finalize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           protocolId: protocolResult.id,
           mappingReviews,
+          ...(editedCriteria.length > 0 ? { editedCriteria } : {}),
         }),
       })
 
@@ -856,6 +910,15 @@ export default function CohortLibraryPage() {
           title: "Cohort Stored",
           description: "Cohort definition is now available in the Cohort Library.",
           type: "success",
+        })
+        // NOTE: stubbed — Option B Phase 1 will enqueue a Prefect
+        // materialization flow here and poll status via
+        // /api/evidence-center/cohorts/materialize/[runId].
+        addActivity({
+          title: "Materializing in Background",
+          description:
+            "Cohort is being materialized against the CDM. Track progress in the Pipelines tab.",
+          type: "info",
         })
       }
     } catch (error: any) {
@@ -957,6 +1020,45 @@ export default function CohortLibraryPage() {
     }
   }
 
+  async function handleCleanupStaleIntakes() {
+    if (cleaningStaleIntakes) return
+
+    setCleaningStaleIntakes(true)
+    try {
+      const response = await fetch("/api/evidence-center/cohorts/intents/cleanup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ olderThanDays: 7, dryRun: false }),
+      })
+
+      const payload = await response.json().catch(() => ({} as any))
+      if (!response.ok || payload?.success !== true) {
+        throw new Error(payload?.error || "Unable to clean stale protocol intakes.")
+      }
+
+      const deletedCount = Number(payload?.data?.deletedCount || 0)
+      await refreshPersistedCohorts()
+      addActivity({
+        title: deletedCount > 0 ? "Stale Intakes Cleaned" : "No Stale Intakes",
+        description:
+          deletedCount > 0
+            ? `Removed ${deletedCount} stale unsaved intake artifact${deletedCount === 1 ? "" : "s"}.`
+            : "No stale unsaved intake artifacts found.",
+        type: deletedCount > 0 ? "success" : "info",
+      })
+    } catch (error: any) {
+      const message = error?.message || "Unable to clean stale protocol intakes."
+      setUploadError(message)
+      addActivity({
+        title: "Cleanup Failed",
+        description: message,
+        type: "error",
+      })
+    } finally {
+      setCleaningStaleIntakes(false)
+    }
+  }
+
   return (
     <div className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
       <div className="w-full space-y-6">
@@ -998,10 +1100,19 @@ export default function CohortLibraryPage() {
                 // File picker first — the workflow modal opens after a file is chosen.
                 fileInputRef.current?.click()
               }}
-              disabled={uploading || extracting}
+              disabled={uploading || extracting || cleaningStaleIntakes}
             >
               {uploading || extracting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
               Upload Protocol
+            </Button>
+            <Button
+              variant="outline"
+              className="gap-2"
+              onClick={handleCleanupStaleIntakes}
+              disabled={cleaningStaleIntakes || uploading || extracting}
+            >
+              {cleaningStaleIntakes ? <Loader2 className="h-4 w-4 animate-spin" /> : <AlertTriangle className="h-4 w-4" />}
+              Cleanup Stale Intakes
             </Button>
             <Button
               className="gap-2"
@@ -1588,6 +1699,11 @@ export default function CohortLibraryPage() {
                             <div className="rounded border border-border/60 bg-background p-2 text-[11px] text-muted-foreground">
                               Review each mapping candidate and approve or reject before saving.
                             </div>
+                            {codeAgentWarning && (
+                              <div className="rounded border border-amber-300/60 bg-amber-50 p-2 text-[11px] text-amber-800">
+                                {codeAgentWarning}
+                              </div>
+                            )}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[200px] overflow-y-auto">
                               {codeAgentMappings?.map((entry, index) => {
                                 const decisionKey = `${entry.term}::${index}`
