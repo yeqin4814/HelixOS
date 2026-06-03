@@ -23,10 +23,8 @@ import { EvidenceAgentModal } from "@/components/features/evidence-center/Eviden
 import { IEPSynthesisView } from "@/components/features/evidence-center/IEPSynthesisView"
 import { MedicalIntelligenceModal } from "@/components/features/evidence-center/MedicalIntelligenceModal"
 import { StudyTemplatesModal } from "@/components/features/evidence-center/StudyTemplatesModal"
-import { EvidenceDiscoveryModal } from "@/components/features/evidence-center/EvidenceDiscoveryModal"
 import { WorkbenchHeader } from "@/components/features/evidence-center/WorkbenchHeader"
 import { WORKBENCH_TABS } from "@/components/features/evidence-center/constants"
-import { useEvidencePortfolio } from "@/components/features/evidence-center/hooks/use-evidence-portfolio"
 
 // Refactored Hooks & Libs
 import { useEvidenceFocus, useEvidenceAnalytics, calculateTTest } from "@helix/evidence-center"
@@ -46,12 +44,10 @@ export default function EvidenceCenterPage() {
     } = useEvidenceFocus()
 
     const activeAnalytics = useEvidenceAnalytics()
-    const { selectedTA, selectedProduct, currentStrategy } = useEvidencePortfolio()
  
     const searchParams = useSearchParams()
     const launchMode = searchParams.get('launch') === 'true'
     const [isEvidenceAgentOpen, setIsEvidenceAgentOpen] = useState(false)
-    const [isDiscoveryAgentOpen, setIsDiscoveryAgentOpen] = useState(false)
     const [isIEPSynthesisOpen, setIsIEPSynthesisOpen] = useState(false)
     const [isMedicalIntelligenceOpen, setIsMedicalIntelligenceOpen] = useState(false)
     const [isStudyTemplatesOpen, setIsStudyTemplatesOpen] = useState(false)
@@ -227,7 +223,6 @@ export default function EvidenceCenterPage() {
                 >
                     <EvidenceHubLandingV3 
                         onInitiateStudy={() => setIsDesignWizardOpen(true)}
-                        onOpenDiscoveryAgent={() => setIsDiscoveryAgentOpen(true)}
                         onResumeStudy={handleResumeStudy}
                         onOpenEvidenceAgent={() => setIsEvidenceAgentOpen(true)}
                         onOpenIEPSynthesis={() => setIsIEPSynthesisOpen(true)}
@@ -242,15 +237,6 @@ export default function EvidenceCenterPage() {
                 <EvidenceAgentModal
                     isOpen={isEvidenceAgentOpen}
                     onClose={() => setIsEvidenceAgentOpen(false)}
-                    therapeuticArea={selectedTA}
-                    product={selectedProduct}
-                />
-
-                <EvidenceDiscoveryModal
-                    isOpen={isDiscoveryAgentOpen}
-                    onClose={() => setIsDiscoveryAgentOpen(false)}
-                    therapeuticArea={medicalIntelligenceContext.therapeuticArea}
-                    product={medicalIntelligenceContext.product}
                 />
 
                 <Dialog open={isIEPSynthesisOpen} onOpenChange={setIsIEPSynthesisOpen}>
@@ -260,7 +246,6 @@ export default function EvidenceCenterPage() {
                             Detailed analysis of evidence gaps and strategic research proposals.
                         </DialogDescription>
                         <IEPSynthesisView 
-                            strategy={currentStrategy}
                             onBack={() => setIsIEPSynthesisOpen(false)} 
                         />
                     </DialogContent>
@@ -302,7 +287,7 @@ export default function EvidenceCenterPage() {
                 </DialogContent>
             </Dialog>
 
-            <div className="flex-1 flex flex-col h-full bg-slate-50/30 dark:bg-slate-950/60">
+            <div className="flex-1 flex flex-col h-full bg-slate-50/30">
                 <WorkbenchHeader 
                     activeTab={activeTab}
                     onTabChange={setActiveTab}

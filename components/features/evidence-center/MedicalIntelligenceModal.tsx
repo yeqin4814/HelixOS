@@ -146,63 +146,6 @@ const PROFILE_BY_PRODUCT: Record<string, MedicalIntelligenceProfile> = {
       },
     ],
   },
-  "Yeztugo (lenacapavir)": {
-    headline: "Long-acting HIV prevention signals are shifting from efficacy confidence to implementation precision.",
-    summary: "Field teams report strong confidence in lenacapavir prevention potential, while execution questions are clustering around persistence, follow-up cadence, and equity-sensitive delivery pathways.",
-    region: "US + LATAM sentinel markets",
-    metrics: [
-      { label: "Signals captured", value: "18" },
-      { label: "Regions aligned", value: "4" },
-      { label: "Narrative shift", value: "Implementation-focused" },
-      { label: "Action readiness", value: "High" },
-    ],
-    signals: [
-      {
-        title: "Patient dynamics",
-        description: "Retention and re-engagement pathways are becoming the primary determinant of real-world preventive impact.",
-        tags: ["MSL", "Persistence"],
-      },
-      {
-        title: "Treatment barriers",
-        description: "Operational barriers center on visit cadence, follow-up logistics, and prevention access in underserved settings.",
-        tags: ["HCP", "Access"],
-      },
-      {
-        title: "Scientific narrative",
-        description: "KOLs are emphasizing implementation evidence, including resistance-monitoring strategy and breakthrough-event response.",
-        tags: ["KOL", "Resistance"],
-      },
-    ],
-    actions: [
-      {
-        title: "Prioritize persistence IEP synthesis",
-        description: "Create an IEP memo focused on persistence endpoints, missed-dose pathways, and re-engagement protocols.",
-        tags: ["IEP", "Persistence"],
-      },
-      {
-        title: "Launch resistance surveillance brief",
-        description: "Define sentinel monitoring triggers and decision thresholds for lenacapavir breakthrough and resistance signals.",
-        tags: ["Medical Intelligence", "Surveillance"],
-      },
-      {
-        title: "Frame equity implementation study",
-        description: "Design evidence prompts comparing clinic, community, and mobile delivery pathways for prevention uptake.",
-        tags: ["Evidence", "Equity"],
-      },
-    ],
-    traces: [
-      {
-        source: "MSL prevention forum",
-        quote: "The science is compelling; now teams want proof that follow-up and retention can be sustained in routine care.",
-        tags: ["MSL", "High confidence"],
-      },
-      {
-        source: "KOL implementation advisory",
-        quote: "The next evidence differentiator is operational execution, including how quickly resistance signals are identified and acted on.",
-        tags: ["KOL", "Implementation"],
-      },
-    ],
-  },
 }
 
 export function MedicalIntelligenceModal({
@@ -217,7 +160,9 @@ export function MedicalIntelligenceModal({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-6xl w-[94vw] max-h-[90vh] overflow-y-auto p-0 border-border/40 glass-quartz">
         <DialogTitle className="sr-only">Medical Intelligence</DialogTitle>
-        <DialogDescription className="sr-only">Medical intelligence details.</DialogDescription>
+        <DialogDescription className="sr-only">
+          Field-based medical insight synthesis for evidence planning, RWE design, and launch messaging.
+        </DialogDescription>
 
         <div className="grid min-h-full grid-cols-1 xl:grid-cols-[320px_minmax(0,1fr)]">
           <aside className="border-b xl:border-b-0 xl:border-r border-border/30 bg-background/60 p-8 space-y-6">
@@ -225,7 +170,12 @@ export function MedicalIntelligenceModal({
               <BrainCircuit className="w-6 h-6 text-primary" />
             </div>
 
-            <h2 className="text-2xl font-black text-foreground uppercase tracking-tight">Medical Intelligence</h2>
+            <div className="space-y-3">
+              <h2 className="text-2xl font-black text-foreground uppercase tracking-tight">Medical Intelligence</h2>
+              <p className="text-[11px] text-muted-foreground leading-relaxed font-bold uppercase tracking-tight opacity-80">
+                Converts MSL, KOL, and HCP observations into evidence signals, RWE hypotheses, and launch-ready guidance.
+              </p>
+            </div>
 
             <div className="rounded-lg border border-border/30 bg-card/60 p-5 space-y-4 shadow-premium-subtle">
               <div>
@@ -346,13 +296,18 @@ export function MedicalIntelligenceModal({
               </div>
             </section>
 
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex items-center justify-between gap-4 flex-wrap pt-2">
+              <p className="text-[11px] text-muted-foreground leading-relaxed font-bold uppercase tracking-tight opacity-80">
+                Designed to convert unstructured field notes into evidence planning, RWE design, and launch action.
+              </p>
+              <div className="flex items-center gap-3">
                 <Button variant="outline" className="text-[10px] font-black uppercase tracking-widest" onClick={onClose}>
                   Close
                 </Button>
                 <Button className="text-[10px] font-black uppercase tracking-widest bg-primary text-white">
                   Create intelligence brief
                 </Button>
+              </div>
             </div>
           </div>
         </div>
