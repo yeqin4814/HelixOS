@@ -5,7 +5,8 @@ import { CopilotKit, useAgent } from "@copilotkit/react-core/v2"
 
 import { SafetyCommandBar } from "../agent/SafetyCommandBar"
 import { parseSafetyAgentState } from "../agent/agent-state"
-import { type SafetyWorkspaceTab, useSafetyWorkspaceState } from "./use-safety-workspace-state"
+import { useSafetyWorkspaceState } from "./use-safety-workspace-state"
+import { type SafetyWorkspaceTab } from "./use-safety-workspace-state"
 import { SafetyWorkflowSidebar } from "./SafetyWorkflowSidebar"
 import { NextStepCard } from "./NextStepCard"
 import { SafetyHeaderBar } from "./SafetyHeaderBar"
@@ -24,6 +25,18 @@ import { useAmbientCaseTimeline } from "../hooks/use-ambient-case-timeline"
 import { useSafetyDerivedSelectors } from "../hooks/use-safety-derived-selectors"
 import { useSafetyScanReview } from "../hooks/use-safety-scan-review"
 
+const DEFAULT_CONFIG_SNAPSHOT = {
+  productCount: 0,
+  eventCount: 0,
+  cadenceSummary: "manual cadence",
+}
+
+const DEFAULT_DIAGNOSTICS_SNAPSHOT = {
+  failedImports: [],
+  extractionFailures: [],
+  citationGaps: [],
+}
+
 export function SafetyWorkspace() {
   return (
     <CopilotKit runtimeUrl="/api/copilotkit" enableInspector={false}>
@@ -40,6 +53,8 @@ function SafetyWorkspaceInner() {
   const { signals, setSignals, refreshSignals } = useSafetySignals()
   const [filters, setFilters] = useSafetyWorkspaceFilters()
   const { configSnapshot, monitoredProducts, setMonitoredProducts, diagnosticsSnapshot } = useSafetyBootstrapData()
+  const effectiveConfigSnapshot = configSnapshot ?? DEFAULT_CONFIG_SNAPSHOT
+  const effectiveDiagnosticsSnapshot = diagnosticsSnapshot ?? DEFAULT_DIAGNOSTICS_SNAPSHOT
   const workspaceState = useSafetyWorkspaceState(signals[0]?.id)
   const { activeTab, setActiveTab, activeSignalId, selectSignal, openSignalCase, rightPanelMode, setRightPanelMode, discoveryLauncher, setDiscoveryLauncher, openReview } = workspaceState
 
@@ -254,8 +269,8 @@ function SafetyWorkspaceInner() {
               rightPanelMode={rightPanelMode}
               selectedSignal={selectedSignal}
               isPVScientist={isPVScientist}
-              configSnapshot={configSnapshot}
-              diagnosticsSnapshot={diagnosticsSnapshot}
+              configSnapshot={effectiveConfigSnapshot}
+              diagnosticsSnapshot={effectiveDiagnosticsSnapshot}
               literatureLoadingId={literatureLoadingId}
               draftLoadingId={draftLoadingId}
               selectedSignalExportLoading={selectedSignalExportLoading}
