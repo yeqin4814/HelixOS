@@ -1,10 +1,13 @@
 'use server';
 
 import { DiscoverySearchResults, SynthesisSummary } from '@/types/research';
+import { getModel, instrumentedGenerateText } from '@/packages/core/agents/src/voltagent-config';
 
 /**
- * Synthesizes multiple discovery search results into coherent literature summary
- * using gemma4:31b AI model via Ollama
+ * Synthesizes multiple discovery search results into a coherent literature summary.
+ * Routes through the AI SDK → voltagent-config → llama-server on Blackwell
+ * (Qwen 35B MTP) when BLACKWELL_NATIVE_ENABLED=true; otherwise the configured provider.
+ * Previously called https://ollama.clinivisa.com/v1/chat/completions with gemma4:31b directly.
  */
 export async function synthesizeResults(
   results: DiscoverySearchResults,
@@ -28,17 +31,8 @@ ${trialsTop.map((r) => `- ${r.title} (${r.status}, Phase ${r.phase})`).join('\n'
 ${cochraneTop.map((r) => `- ${r.title} (${r.publicationYear})`).join('\n')}
     `;
 
-    // Call gemma4:31b to synthesize
-    const response = await fetch('https://ollama.clinivisa.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'gemma4:31b',
-        messages: [
-          {
-            role: 'system',
-            content: `You are a research synthesis expert. Analyze the following literature search results and provide a structured synthesis focusing on: ${synthesisFocus}. 
-            
+    const systemPrompt = `You are a research synthesis expert. Analyze the following literature search results and provide a structured synthesis focusing on: ${synthesisFocus}.
+
 Return ONLY valid JSON with: {
   "title": "Concise synthesis title",
   "summary": "1-2 sentence summary",
@@ -47,23 +41,25 @@ Return ONLY valid JSON with: {
   "knowledgeGaps": ["gap1", "gap2"],
   "futureResearch": ["direction1", "direction2"],
   "recommendations": ["rec1", "rec2"]
-}`,
-          },
-          {
-            role: 'user',
-            content: context,
-          },
-        ],
-      }),
+}`;
+
+    const llmResult = await instrumentedGenerateText({
+      model: getModel('reasoning'),
+      taskName: 'literature-synthesis',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: context },
+      ],
+      temperature: 0.2,
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`Synthesis API failed: ${response.status} - ${errorText}`);
+    // Extract JSON object from model output (tolerate prose preamble or code fences).
+    const text: string = llmResult.text ?? '';
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new Error('Synthesis response did not contain a JSON object');
     }
-
-    const data = await response.json();
-    const synthesis = JSON.parse(data.choices[0].message.content);
+    const synthesis = JSON.parse(jsonMatch[0]);
 
     return {
       ...synthesis,

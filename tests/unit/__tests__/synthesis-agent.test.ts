@@ -10,8 +10,21 @@ import type {
   SynthesisSummary,
 } from '@/types/research';
 
-// Mock the fetch function globally
-global.fetch = vi.fn();
+// Mock the AI SDK abstraction used by synthesizeResults (post-Ollama migration).
+vi.mock('@/packages/core/agents/src/voltagent-config', () => ({
+  getModel: vi.fn(() => ({ modelId: 'qwen-test' })),
+  instrumentedGenerateText: vi.fn(),
+  logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
+}));
+
+import { instrumentedGenerateText } from '@/packages/core/agents/src/voltagent-config';
+
+const mockedGenerate = vi.mocked(instrumentedGenerateText);
+
+/** Set the next mocked LLM response to the given JSON-serializable payload. */
+function mockLlmJson(payload: unknown) {
+  mockedGenerate.mockResolvedValueOnce({ text: JSON.stringify(payload) } as any);
+}
 
 describe('synthesizeResults Agent', () => {
   beforeEach(() => {
@@ -111,53 +124,40 @@ describe('synthesizeResults Agent', () => {
   };
 
   it('should generate a valid synthesis summary', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                title: 'Treatment A: Comprehensive Evidence Summary',
-                summary:
-                  'Treatment A demonstrates strong efficacy and safety for Type 2 Diabetes management across RCTs, observational studies, and systematic reviews.',
-                keyThemes: [
-                  'Improved glycemic control',
-                  'Favorable safety profile',
-                  'Real-world effectiveness',
-                  'Cost considerations emerging',
-                ],
-                evidenceQuality: {
-                  overall: 'High',
-                  byTheme: {
-                    'Improved glycemic control': 'High',
-                    'Favorable safety profile': 'Moderate',
-                    'Real-world effectiveness': 'Moderate',
-                  },
-                },
-                knowledgeGaps: [
-                  'Long-term effects beyond 5 years',
-                  'Comparative effectiveness vs. other treatments',
-                  'Impact on specific populations',
-                ],
-                futureResearch: [
-                  'Head-to-head comparison with emerging competitors',
-                  'Cost-effectiveness analysis',
-                  'Long-term cardiovascular outcomes',
-                ],
-                recommendations: [
-                  'Consider as first-line agent for appropriate patients',
-                  'Monitor for emerging safety signals',
-                  'Further evaluate cost-benefit ratio',
-                ],
-              }),
-            },
-          },
-        ],
-      }),
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockLlmJson({
+      title: 'Treatment A: Comprehensive Evidence Summary',
+      summary:
+        'Treatment A demonstrates strong efficacy and safety for Type 2 Diabetes management across RCTs, observational studies, and systematic reviews.',
+      keyThemes: [
+        'Improved glycemic control',
+        'Favorable safety profile',
+        'Real-world effectiveness',
+        'Cost considerations emerging',
+      ],
+      evidenceQuality: {
+        overall: 'High',
+        byTheme: {
+          'Improved glycemic control': 'High',
+          'Favorable safety profile': 'Moderate',
+          'Real-world effectiveness': 'Moderate',
+        },
+      },
+      knowledgeGaps: [
+        'Long-term effects beyond 5 years',
+        'Comparative effectiveness vs. other treatments',
+        'Impact on specific populations',
+      ],
+      futureResearch: [
+        'Head-to-head comparison with emerging competitors',
+        'Cost-effectiveness analysis',
+        'Long-term cardiovascular outcomes',
+      ],
+      recommendations: [
+        'Consider as first-line agent for appropriate patients',
+        'Monitor for emerging safety signals',
+        'Further evaluate cost-benefit ratio',
+      ],
+    });
 
     const result = await synthesizeResults(mockSearchResults, 'Effectiveness');
 
@@ -184,44 +184,29 @@ describe('synthesizeResults Agent', () => {
   });
 
   it('should respect synthesis focus parameter', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                title: 'Safety Profile Analysis',
-                summary: 'Treatment A has a favorable safety profile with minimal adverse events.',
-                keyThemes: [
-                  'Adverse event rates',
-                  'Drug interactions',
-                  'Special populations safety',
-                ],
-                evidenceQuality: {
-                  overall: 'High',
-                  byTheme: {},
-                },
-                knowledgeGaps: ['Long-term safety data'],
-                futureResearch: ['Extended follow-up studies'],
-                recommendations: ['Monitor for specific adverse events'],
-              }),
-            },
-          },
-        ],
-      }),
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockLlmJson({
+      title: 'Safety Profile Analysis',
+      summary: 'Treatment A has a favorable safety profile with minimal adverse events.',
+      keyThemes: [
+        'Adverse event rates',
+        'Drug interactions',
+        'Special populations safety',
+      ],
+      evidenceQuality: {
+        overall: 'High',
+        byTheme: {},
+      },
+      knowledgeGaps: ['Long-term safety data'],
+      futureResearch: ['Extended follow-up studies'],
+      recommendations: ['Monitor for specific adverse events'],
+    });
 
     const result = await synthesizeResults(mockSearchResults, 'Safety');
 
     expect(result.focus).toBe('Safety');
-    // Verify the API was called with the correct focus
-    const callBody = JSON.parse(
-      (global.fetch as any).mock.calls[0][1].body
-    );
-    expect(callBody.messages[0].content).toContain('Safety');
+    // Verify the LLM was called with the correct focus in the system prompt
+    const callArgs = mockedGenerate.mock.calls[0][0] as any;
+    expect(callArgs.messages[0].content).toContain('Safety');
   });
 
   it('should handle large result sets by truncating appropriately', async () => {
@@ -264,49 +249,32 @@ describe('synthesizeResults Agent', () => {
       searchTime: 2000,
     };
 
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                title: 'Large Dataset Synthesis',
-                summary: 'Summary of large dataset.',
-                keyThemes: ['Theme 1', 'Theme 2', 'Theme 3'],
-                evidenceQuality: {
-                  overall: 'High',
-                  byTheme: {},
-                },
-                knowledgeGaps: ['Gap 1'],
-                futureResearch: ['Direction 1'],
-                recommendations: ['Recommendation 1'],
-              }),
-            },
-          },
-        ],
-      }),
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockLlmJson({
+      title: 'Large Dataset Synthesis',
+      summary: 'Summary of large dataset.',
+      keyThemes: ['Theme 1', 'Theme 2', 'Theme 3'],
+      evidenceQuality: {
+        overall: 'High',
+        byTheme: {},
+      },
+      knowledgeGaps: ['Gap 1'],
+      futureResearch: ['Direction 1'],
+      recommendations: ['Recommendation 1'],
+    });
 
     const result = await synthesizeResults(largeResults, 'General');
 
     expect(result).toBeDefined();
     // Verify only top 10 of each source were used
-    const callBody = JSON.parse(
-      (global.fetch as any).mock.calls[0][1].body
-    );
-    const userContent = callBody.messages[1].content;
+    const callArgs = mockedGenerate.mock.calls[0][0] as any;
+    const userContent = callArgs.messages[1].content;
     expect(userContent).toContain('(50 total)'); // Total count in context
     expect(userContent).toContain('(30 total)');
     expect(userContent).toContain('(20 total)');
   });
 
   it('should handle API errors gracefully', async () => {
-    (global.fetch as any).mockRejectedValueOnce(
-      new Error('API connection failed')
-    );
+    mockedGenerate.mockRejectedValueOnce(new Error('API connection failed'));
 
     await expect(
       synthesizeResults(mockSearchResults, 'General')
@@ -314,31 +282,18 @@ describe('synthesizeResults Agent', () => {
   });
 
   it('should default focus to "General" when not specified', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                title: 'General Overview',
-                summary: 'General synthesis',
-                keyThemes: ['Theme 1', 'Theme 2'],
-                evidenceQuality: {
-                  overall: 'Moderate',
-                  byTheme: {},
-                },
-                knowledgeGaps: ['Gap 1'],
-                futureResearch: ['Direction 1'],
-                recommendations: ['Recommendation 1'],
-              }),
-            },
-          },
-        ],
-      }),
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockLlmJson({
+      title: 'General Overview',
+      summary: 'General synthesis',
+      keyThemes: ['Theme 1', 'Theme 2'],
+      evidenceQuality: {
+        overall: 'Moderate',
+        byTheme: {},
+      },
+      knowledgeGaps: ['Gap 1'],
+      futureResearch: ['Direction 1'],
+      recommendations: ['Recommendation 1'],
+    });
 
     const result = await synthesizeResults(mockSearchResults);
 
@@ -346,31 +301,18 @@ describe('synthesizeResults Agent', () => {
   });
 
   it('should validate synthesis response structure', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                title: 'Valid Synthesis',
-                summary: 'Valid summary',
-                keyThemes: ['Theme 1', 'Theme 2', 'Theme 3'],
-                evidenceQuality: {
-                  overall: 'High',
-                  byTheme: {},
-                },
-                knowledgeGaps: ['Gap 1'],
-                futureResearch: ['Direction 1'],
-                recommendations: ['Recommendation 1'],
-              }),
-            },
-          },
-        ],
-      }),
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockLlmJson({
+      title: 'Valid Synthesis',
+      summary: 'Valid summary',
+      keyThemes: ['Theme 1', 'Theme 2', 'Theme 3'],
+      evidenceQuality: {
+        overall: 'High',
+        byTheme: {},
+      },
+      knowledgeGaps: ['Gap 1'],
+      futureResearch: ['Direction 1'],
+      recommendations: ['Recommendation 1'],
+    });
 
     const result = await synthesizeResults(mockSearchResults, 'Effectiveness');
 
@@ -472,7 +414,7 @@ describe('Agent Chat Follow-up Questions', () => {
     vi.clearAllMocks();
   });
 
-  it('should answer follow-up questions about synthesis', async () => {
+  it('should answer follow-up questions about synthesis via the server action', async () => {
     const mockSynthesis: SynthesisSummary = {
       title: 'Test Synthesis',
       summary: 'Test summary',
@@ -493,48 +435,26 @@ describe('Agent Chat Follow-up Questions', () => {
       generatedAt: new Date(),
     };
 
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content:
-                'Based on the synthesis, the key evidence supporting effectiveness comes from the high-quality RCTs...',
-            },
-          },
-        ],
-      }),
-    };
+    mockedGenerate.mockResolvedValueOnce({
+      text: 'Based on the synthesis, the key evidence supporting effectiveness comes from the high-quality RCTs...',
+    } as any);
 
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
-
-    // This would be called from AgentChat component
-    const response = await fetch(
-      'https://ollama.clinivisa.com/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'gemma4:31b',
-          messages: [
-            {
-              role: 'system',
-              content: `You are a research expert. Answer questions about this synthesis: ${JSON.stringify(
-                mockSynthesis
-              )}`,
-            },
-            {
-              role: 'user',
-              content: 'What is the key evidence for effectiveness?',
-            },
-          ],
-        }),
-      }
+    // Dynamic import keeps the module load after the vi.mock above is registered.
+    const { sendSynthesisChatMessage } = await import(
+      '@/lib/actions/research/chat-agent-actions'
     );
 
-    const data = await response.json();
-    expect(data.choices[0].message.content).toBeTruthy();
-    expect(data.choices[0].message.content).toContain('RCTs');
+    const result = await sendSynthesisChatMessage(
+      mockSynthesis,
+      [],
+      'What is the key evidence for effectiveness?'
+    );
+
+    expect(result.success).toBe(true);
+    expect(result.data).toContain('RCTs');
+
+    const callArgs = mockedGenerate.mock.calls[0][0] as any;
+    expect(callArgs.taskName).toBe('synthesis-chat');
+    expect(callArgs.messages[0].content).toContain('Test Synthesis');
   });
 });

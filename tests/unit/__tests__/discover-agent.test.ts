@@ -7,7 +7,19 @@ import { SearchParams, PubMedResult, ClinicalTrialResult, CochraneResult } from 
 import { deduplicateByDOI, deduplicateByTitle, calculateTitleSimilarity, normalizeTitle } from '@/lib/actions/research/utils/deduplication';
 import { calculateRelevanceScore, rankResults } from '@/lib/actions/research/utils/ranking';
 
-// Mock the fetch function globally
+// Mock the AI SDK abstraction used by parseIntentWithAgent (post-Ollama migration).
+// The downstream HTTP searches (PubMed/Trials/Cochrane) still go through global.fetch below.
+vi.mock('@/packages/core/agents/src/voltagent-config', () => ({
+  getModel: vi.fn(() => ({ modelId: 'qwen-test' })),
+  instrumentedGenerateText: vi.fn(),
+  logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
+}));
+
+import { instrumentedGenerateText } from '@/packages/core/agents/src/voltagent-config';
+
+const mockedGenerate = vi.mocked(instrumentedGenerateText);
+
+// Mock the fetch function globally (still used by PubMed/Trials/Cochrane HTTP clients)
 global.fetch = vi.fn();
 
 describe('parseIntentWithAgent', () => {
@@ -20,26 +32,15 @@ describe('parseIntentWithAgent', () => {
   });
 
   it('should parse a natural language query into SearchParams', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                searchTerms: ['diabetes management', 'RCT'],
-                evidenceLevel: 'RCT',
-                population: 'adults',
-                timeHorizon: 'last 5 years',
-                studyDesign: 'randomized controlled trial'
-              })
-            }
-          }
-        ]
-      })
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockedGenerate.mockResolvedValueOnce({
+      text: JSON.stringify({
+        searchTerms: ['diabetes management', 'RCT'],
+        evidenceLevel: 'RCT',
+        population: 'adults',
+        timeHorizon: 'last 5 years',
+        studyDesign: 'randomized controlled trial',
+      }),
+    } as any);
 
     const result = await parseIntentWithAgent('What are the latest RCTs on diabetes management in adults?');
 
@@ -51,20 +52,14 @@ describe('parseIntentWithAgent', () => {
     expect(result.timeHorizon).toBe('last 5 years');
     expect(result.studyDesign).toBe('randomized controlled trial');
 
-    // Verify fetch was called with correct parameters
-    expect(global.fetch).toHaveBeenCalledWith(
-      'https://ollama.clinivisa.com/v1/chat/completions',
-      expect.objectContaining({
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: expect.stringContaining('gemma4:31b')
-      })
-    );
+    // Verify the AI SDK abstraction was called with the parser task name.
+    const callArgs = mockedGenerate.mock.calls[0][0] as any;
+    expect(callArgs.taskName).toBe('discover-intent-parse');
+    expect(callArgs.messages[1].content).toContain('diabetes management');
   });
 
-  it('should handle Ollama API errors with fallback to keyword extraction', async () => {
-    // Mock a network error
-    (global.fetch as any).mockRejectedValueOnce(new Error('Network timeout'));
+  it('should handle LLM errors with fallback to keyword extraction', async () => {
+    mockedGenerate.mockRejectedValueOnce(new Error('Network timeout'));
 
     const result = await parseIntentWithAgent('What are the latest RCTs on diabetes management?');
 
@@ -79,20 +74,7 @@ describe('parseIntentWithAgent', () => {
   });
 
   it('should handle JSON parsing errors with fallback', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: 'Invalid JSON response'
-            }
-          }
-        ]
-      })
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockedGenerate.mockResolvedValueOnce({ text: 'Invalid JSON response' } as any);
 
     const result = await parseIntentWithAgent('What are the latest RCTs on diabetes?');
 
@@ -102,15 +84,8 @@ describe('parseIntentWithAgent', () => {
     expect(result.population).toBe('any');
   });
 
-  it('should extract keywords as fallback when API response is empty', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: []
-      })
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+  it('should extract keywords as fallback when LLM response is empty', async () => {
+    mockedGenerate.mockResolvedValueOnce({ text: '' } as any);
 
     const result = await parseIntentWithAgent('diabetes management RCT');
 
@@ -121,26 +96,15 @@ describe('parseIntentWithAgent', () => {
   });
 
   it('should validate SearchParams interface structure', async () => {
-    const mockResponse = {
-      ok: true,
-      json: vi.fn().mockResolvedValueOnce({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                searchTerms: ['cancer therapy'],
-                evidenceLevel: 'meta-analysis',
-                population: 'elderly',
-                timeHorizon: 'last 1 year',
-                studyDesign: 'observational'
-              })
-            }
-          }
-        ]
-      })
-    };
-
-    (global.fetch as any).mockResolvedValueOnce(mockResponse);
+    mockedGenerate.mockResolvedValueOnce({
+      text: JSON.stringify({
+        searchTerms: ['cancer therapy'],
+        evidenceLevel: 'meta-analysis',
+        population: 'elderly',
+        timeHorizon: 'last 1 year',
+        studyDesign: 'observational',
+      }),
+    } as any);
 
     const result = await parseIntentWithAgent('meta-analysis on cancer therapy for elderly');
 

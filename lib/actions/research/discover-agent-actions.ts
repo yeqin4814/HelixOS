@@ -10,7 +10,7 @@ import { DiscoveryError, handleApiError } from './error-handler'
 import { translateQuery } from '@/lib/i18n/language-service'
 import { executeDeepScoutMission } from './deep-search-actions'
 import { deduplicateCrossSource } from './utils/cross-source-deduplication'
-import { logger } from "@/packages/core/agents/src/voltagent-config";
+import { logger, getModel, instrumentedGenerateText } from "@/packages/core/agents/src/voltagent-config";
 
 // Timeout for API calls (30 seconds)
 const API_TIMEOUT_MS = 30000
@@ -31,9 +31,10 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
 }
 
 /**
- * Parses natural language queries into structured SearchParams using Ollama's gemma4:31b model.
- * This function acts as the ResearchDiscoverAgent's intent parser, extracting medical research
- * search parameters from user queries.
+ * Parses natural language queries into structured SearchParams using the configured LLM
+ * (Qwen 35B on llama-server in Blackwell production). This function acts as the
+ * ResearchDiscoverAgent's intent parser, extracting medical research search parameters
+ * from user queries.
  * 
  * @param query - Natural language search query from the user
  * @returns Promise<SearchParams> - Structured search parameters with extracted intent
@@ -51,28 +52,30 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
  */
 export async function parseIntentWithAgent(query: string): Promise<SearchParams> {
   try {
-    // Call Ollama endpoint with gemma4:31b model with timeout protection
+    // Call llama-server (via voltagent-config) for parsing with timeout protection.
     const response = await withTimeout(
-      callOllamaForParsing(query),
+      callLlmForParsing(query),
       API_TIMEOUT_MS,
-      'Ollama parsing'
+      'LLM parsing'
     )
-    
+
     // Parse the response into SearchParams
-    const searchParams = parseOllamaResponse(response)
-    
+    const searchParams = parseLlmResponse(response)
+
     return searchParams
   } catch (error) {
     // Fallback to simple keyword extraction on error
-    console.warn('Ollama parsing failed, using keyword extraction fallback:', error)
+    console.warn('LLM parsing failed, using keyword extraction fallback:', error)
     return fallbackKeywordExtraction(query)
   }
 }
 
 /**
- * Calls the Ollama API endpoint to parse the query using gemma4:31b.
+ * Calls the configured LLM (Qwen 35B on llama-server in Blackwell prod) via the
+ * AI SDK to parse a natural-language research query into structured SearchParams.
+ * Previously called https://ollama.clinivisa.com/v1/chat/completions with gemma4:31b directly.
  */
-async function callOllamaForParsing(query: string): Promise<string> {
+async function callLlmForParsing(query: string): Promise<string> {
   const systemPrompt = `You are a medical research query parser. Your task is to extract search intent from natural language queries.
     
 You must respond ONLY with valid JSON (no markdown, no explanation). The JSON must have this exact structure:
@@ -88,60 +91,35 @@ Extract the most relevant values from the user query. If a field is not mentione
 Search terms should be 1-3 key medical/research concepts from the query.`
 
   try {
-    const response = await fetch('https://ollama.clinivisa.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: 'gemma-4:latest',
-        messages: [
-          {
-            role: 'system',
-            content: systemPrompt
-          },
-          {
-            role: 'user',
-            content: query
-          }
-        ],
-        temperature: 0.3,
-        max_tokens: 500,
-        stream: false
-      })
+    const result = await instrumentedGenerateText({
+      model: getModel('reasoning'),
+      taskName: 'discover-intent-parse',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: query },
+      ],
+      temperature: 0.3,
+      maxOutputTokens: 500,
     })
 
-    if (!response.ok) {
-      throw new Error(`Ollama API error: ${response.statusText}`)
+    const text: string = result?.text ?? ''
+    if (!text) {
+      throw new Error('Empty LLM response')
     }
-
-    interface OllamaResponse {
-      choices: {
-        message: {
-          content: string;
-        };
-      }[];
-    }
-    const data = await response.json() as OllamaResponse;
-    
-    if (!data.choices || !data.choices[0]) {
-      throw new Error('Invalid Ollama response structure')
-    }
-
-    return data.choices[0].message.content
+    return text
   } catch (error) {
-    throw handleApiError(error, 'ollama', 'parsing')
+    throw handleApiError(error, 'llm', 'parsing')
   }
 }
 
 /**
- * Parses the Ollama response and validates it against SearchParams interface.
+ * Parses the LLM response and validates it against SearchParams interface.
  */
-function parseOllamaResponse(content: string): SearchParams {
+function parseLlmResponse(content: string): SearchParams {
   try {
-    // Clean potential markdown or extra characters from the Ollama response using greedy brace match
+    // Clean potential markdown or extra characters using greedy brace match.
     const jsonMatch = content.match(/\{[\s\S]*\}/)
-    if (!jsonMatch) throw new Error("Could not find JSON object in Ollama response")
+    if (!jsonMatch) throw new Error("Could not find JSON object in LLM response")
     const parsed = JSON.parse(jsonMatch[0])
     
     // Validate required fields
@@ -173,7 +151,7 @@ function parseOllamaResponse(content: string): SearchParams {
       studyDesign: parsed.studyDesign
     }
   } catch (error) {
-    throw new Error(`Failed to parse Ollama response: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    throw new Error(`Failed to parse LLM response: ${error instanceof Error ? error.message : 'Unknown error'}`)
   }
 }
 

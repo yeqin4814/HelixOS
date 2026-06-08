@@ -7,6 +7,7 @@ import { Input } from "@/components/atomic/input"
 import { ScrollArea } from "@/components/atomic/scroll-area"
 import { cn } from "@/lib/utils"
 import { Message, SynthesisSummary, ChatMessage } from "@/types/research"
+import { sendSynthesisChatMessage } from "@/lib/actions/research/chat-agent-actions"
 
 interface AgentChatProps {
   messages?: Message[]
@@ -52,55 +53,27 @@ export function AgentChat({
         timestamp: new Date()
       }
       setSynthesisMessages(prev => [...prev, userMessage])
+      const submitted = input
       setInput("")
       setError(null)
 
       try {
-        const response = await fetch('https://ollama.clinivisa.com/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: 'gemma4:31b',
-            messages: [
-              {
-                role: 'system',
-                content: `You are a research expert assistant. You have access to the following synthesis:
+        // Server action routes via voltagent-config → llama-server (Qwen 35B) on Blackwell.
+        // Previously called https://ollama.clinivisa.com/v1/chat/completions directly from the
+        // browser, which exposed the model endpoint and pinned us to Ollama.
+        const result = await sendSynthesisChatMessage(
+          synthesis,
+          synthesisMessages,
+          submitted
+        )
 
-Title: ${synthesis.title}
-Summary: ${synthesis.summary}
-Key Themes: ${synthesis.keyThemes.join(', ')}
-Evidence Quality: ${synthesis.evidenceQuality.overall}
-Recommendations: ${synthesis.recommendations.join('; ')}
-Knowledge Gaps: ${synthesis.knowledgeGaps.join('; ')}
-Future Research: ${synthesis.futureResearch.join('; ')}
-
-Source Counts:
-- PubMed: ${synthesis.sourceCounts.pubmed}
-- Clinical Trials: ${synthesis.sourceCounts.clinicalTrials}
-- Cochrane: ${synthesis.sourceCounts.cochrane}
-
-Answer questions about this synthesis in a clear, evidence-based manner. Reference the synthesis data when relevant.`
-              },
-              ...synthesisMessages.map(msg => ({
-                role: msg.role,
-                content: msg.content
-              })),
-              {
-                role: 'user',
-                content: input
-              }
-            ]
-          })
-        })
-
-        if (!response.ok) {
-          throw new Error('Failed to get response from AI')
+        if (!result.success || !result.data) {
+          throw new Error(result.error || 'Failed to get response from AI')
         }
 
-        const data = await response.json()
         const assistantMessage: ChatMessage = {
           role: 'assistant',
-          content: data.choices[0].message.content,
+          content: result.data,
           timestamp: new Date()
         }
         setSynthesisMessages(prev => [...prev, assistantMessage])
