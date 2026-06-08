@@ -144,6 +144,18 @@ curl -s -o /dev/null -w "%{http_code}\n" https://helixos.clinivisa.com/api/agent
 
 This var is also referenced in `lib/env.ts`, `components/auth/session-lock-context.tsx`, and `evidence-center/cohorts/page.tsx`. A code change can be hot-reloaded with `docker compose up -d --no-build app` (env reads `process.env` at request time); a full client-side reflection of the var requires a rebuild.
 
+#### When to `--no-build` vs `--build`
+
+| Change scope | Sufficient command | Why |
+|---|---|---|
+| Compose env-var only (server reads `process.env` at request time) | `docker compose -f docker-compose.blackwell.yml up -d --no-build app` | Container recreate is enough; image layers are unchanged |
+| Any `app/`, `components/`, `lib/`, `packages/`, `next.config.*`, or other source code | `docker compose -f docker-compose.blackwell.yml up -d --build app` | Standalone Next build is baked into the image — source changes only take effect on rebuild |
+| Client-only consumers of an env var (anything `NEXT_PUBLIC_*` read in a `"use client"` component) | `up -d --build app` | The value is inlined into the client bundle at build time, not read at runtime |
+
+If in doubt, rebuild. The wasted ~3 min is cheaper than a stale-bundle hunt.
+
+**Known-good base image (2026-06-07):** `helix-os-prod-app` sha256 `449cc7df3e6f...` — Mission Control fleet hardening (`fleetStatus` + retry UI) shipped here. Previous good was `5225a1658c91...`.
+
 ---
 
 ## 4. Verification Protocol (Post-Deployment)
@@ -238,7 +250,8 @@ These commands NEVER touch running containers, named images, or volumes — pure
 ssh qin@<host> 'docker image prune -f'
 
 # Drop unused build cache layers (the biggest reclaimer — often >100 GB)
-ssh qin@<host> 'docker builder prune -f --keep-storage 5GB'
+# Note: `--keep-storage` was renamed to `--reserved-space` in newer Buildx; old flag still works but warns.
+ssh qin@<host> 'docker builder prune -f --reserved-space 5GB'
 ```
 
 ### 8.3 Stale Named Images
@@ -292,5 +305,5 @@ ssh qin@192.168.1.201 'cd /home/qin/helix-os-prod && nohup docker compose -f doc
 ssh qin@192.168.1.201 'curl -sI http://localhost:8085 && docker logs --tail 50 helix-os-prod-app-1'
 
 # 7. Cleanup (Section 8) — only after Step 6 is green
-ssh qin@192.168.1.201 'docker image prune -f && docker builder prune -f --keep-storage 5GB'
+ssh qin@192.168.1.201 'docker image prune -f && docker builder prune -f --reserved-space 5GB'
 ```
