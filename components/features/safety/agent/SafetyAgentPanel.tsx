@@ -682,7 +682,7 @@ export function SafetyAgentPanel({
     },
   })
 
-  const agentNextAction = agentState?.suggestedAction as string | undefined
+  const agentNextAction = agentState?.insight ?? agentState?.stepDetail ?? undefined
   const sourceClasses = Array.from(new Set([
     activeSignal?.sourceVersion ? "Import batch" : null,
     activeSignal?.disproportionalityLabel ? "Detection rule" : null,
@@ -714,7 +714,7 @@ export function SafetyAgentPanel({
               </p>
               <p className="text-sm font-semibold text-slate-900 dark:text-stone-100">
                 {agent.isRunning
-                  ? (agentState?.step as string | undefined) ?? "Reasoning…"
+                  ? agentState?.workflowStep ?? agentState?.stepDetail ?? "Reasoning…"
                   : activeSignal
                     ? `${activeSignal.product} / ${activeSignal.event}`
                     : "Ready"}

@@ -51,10 +51,12 @@ export default function ScorecardPage() {
 
             <Tabs defaultValue="all" className="space-y-6">
                 <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between">
-                        <h1 className="text-xl font-bold">Value Realization Tracker</h1>
-                        <p className="text-sm text-muted-foreground">Automated ROI signals and domain-specific impact.</p>
-                        <TabsList>
+                    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                        <div>
+                            <h1 className="text-xl font-bold">Value Realization Tracker</h1>
+                            <p className="text-sm text-muted-foreground">Automated ROI signals and domain-specific impact.</p>
+                        </div>
+                        <TabsList className="w-full justify-start overflow-x-auto sm:w-auto">
                             <TabsTrigger value="all">Enterprise View</TabsTrigger>
                             <TabsTrigger value="domains">By Domain</TabsTrigger>
                             <TabsTrigger value="initiatives">Initiatives Map</TabsTrigger>

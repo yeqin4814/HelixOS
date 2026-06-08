@@ -858,7 +858,7 @@ export function DiscoveryTab({
                     <button
                       type="button"
                       onClick={handleStart}
-                      disabled={selectedLauncher !== "discovery" && selectedLauncher !== "review" && selectedLauncher !== "report" && topSignals.length === 0 && recentSignals.length === 0}
+                      disabled={selectedLauncher !== "discovery" && selectedLauncher !== "report" && topSignals.length === 0 && recentSignals.length === 0}
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground transition enabled:hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
                       aria-label={startActionLabel === "Send" ? "Submit" : "Open tool"}
                     >

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Governance Command Center – Option A (Hybrid Deterministic + Generative)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header-bar {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-bar h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+        .session-id {
+            background: rgba(100, 116, 139, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+        .screen {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .screen h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+        }
+        .screen-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #e2e8f0;
+        }
+        .card-content {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+        .intent-button {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .intent-button:hover {
+            background: #2563eb;
+        }
+        .intent-button.secondary {
+            background: #475569;
+        }
+        .intent-button.secondary:hover {
+            background: #64748b;
+        }
+        .generated-text {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid #3b82f6;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: #bfdbfe;
+        }
+        .facts-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .fact {
+            background: rgba(100, 116, 139, 0.2);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid #475569;
+        }
+        .fact-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .fact-value {
+            font-size: 1rem;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        .option-row {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-row:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: #3b82f6;
+        }
+        .option-title {
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 0.5rem;
+        }
+        .option-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+        .option-meta-item {
+            display: flex;
+            align-items: center;
+        }
+        .option-meta-label {
+            color: #94a3b8;
+            margin-right: 0.5rem;
+        }
+        .option-meta-value {
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+        .slider-container {
+            margin: 1.5rem 0;
+        }
+        .slider-label {
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #e2e8f0;
+        }
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #334155;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+        }
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: none;
+        }
+        .slider-value {
+            display: inline-block;
+            margin-left: 1rem;
+            color: #cbd5e1;
+            background: rgba(100, 116, 139, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .cta {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .cta.primary {
+            background: #22c55e;
+            color: white;
+        }
+        .cta.primary:hover {
+            background: #16a34a;
+        }
+        .cta.secondary {
+            background: #64748b;
+            color: white;
+        }
+        .cta.secondary:hover {
+            background: #475569;
+        }
+        .preview-text {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid #22c55e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            color: #bbf7d0;
+            font-size: 0.95rem;
+        }
+        .acknowledgement {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 0.75rem 1rem;
+            background: rgba(100, 116, 139, 0.2);
+            border-radius: 6px;
+        }
+        .acknowledgement input {
+            margin-right: 1rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .acknowledgement label {
+            cursor: pointer;
+            flex: 1;
+        }
+        .audit-item {
+            background: rgba(100, 116, 139, 0.15);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 0.75rem 0;
+            border-left: 3px solid #3b82f6;
+            font-size: 0.875rem;
+        }
+        .audit-label {
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        .audit-value {
+            color: #e2e8f0;
+            margin-top: 0.25rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+        .status-success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+        .status-info {
+            background: rgba(59, 130, 246, 0.2);
+            color: #bfdbfe;
+        }
+        .stage-timeline {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+        .stage-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #334155;
+            border: 2px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            color: #cbd5e1;
+        }
+        .stage-dot.active {
+            background: #3b82f6;
+            border-color: #2563eb;
+            color: white;
+        }
+        .stage-dot.completed {
+            background: #22c55e;
+            border-color: #16a34a;
+            color: white;
+        }
+        .divider {
+            border-top: 1px solid #334155;
+            margin: 2rem 0;
+        }
+        .footnote {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-bar">
+            <h1>⚖️ Governance Command Center</h1>
+            <div class="session-id">Session: GVC-20260606-001</div>
+        </div>
+
+        <!-- Stage Timeline -->
+        <div class="stage-timeline">
+            <div class="stage-dot completed">S0</div>
+            <div class="stage-dot completed">S1</div>
+            <div class="stage-dot completed">S2</div>
+            <div class="stage-dot active">S3</div>
+            <div class="stage-dot">S4</div>
+            <div class="stage-dot">S5</div>
+        </div>
+
+        <!-- ===== SCREEN 0: INTENT INTAKE ===== -->
+        <div class="screen">
+            <h2>S0 – Intent Intake</h2>
+            <div class="screen-label">Frame the governance decision.</div>
+            <div class="card">
+                <div class="card-title">What decision are you trying to make?</div>
+                <div style="margin: 1.5rem 0;">
+                    <button class="intent-button">Escalate policy risk</button>
+                    <button class="intent-button">Approve exception with guardrails</button>
+                    <button class="intent-button">Roll back previously executed action</button>
+                </div>
+                <div style="margin: 1.5rem 0;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1;">Or describe your intent:</label>
+                    <input type="text" placeholder="Enter your governance objective..." style="width: 100%; padding: 0.75rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0;">
+                </div>
+                <div style="margin: 1.5rem 0;">
+                    <label style="display: block; margin-bottom: 0.75rem; color: #cbd5e1; font-weight: 500;">Risk domain:</label>
+                    <select style="width: 100%; padding: 0.75rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0;">
+                        <option>Privacy</option>
+                        <option>Quality</option>
+                        <option>Access</option>
+                        <option>Clinical integrity</option>
+                    </select>
+                </div>
+            </div>
+            <div class="cta-group">
+                <button class="cta primary">Continue →</button>
+            </div>
+        </div>
+
+        <!-- ===== SCREEN 1: SITUATION BRIEF ===== -->
+        <div class="screen">
+            <h2>S1 – Situation Brief (Generated)</h2>
+            <div class="screen-label">Understand the current governance state.</div>
+            <div class="card">
+                <div class="generated-text">
+                    "A cross-region PII overlap was detected in oncology claims exports yesterday during automated validation runs. Three therapeutic areas are affected: oncology, rare disease, and cardiac research programs. The schema mismatch suggests a transformation pipeline missed updated field mappings after the Q2 CDM upgrade on June 1st."
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">Deterministic Facts</div>
+                <div class="facts-strip">
+                    <div class="fact">
+                        <div class="fact-label">Affected Assets</div>
+                        <div class="fact-value">12 data exports</div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label">Impact Radius</div>
+                        <div class="fact-value">High</div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label">Policy Families</div>
+                        <div class="fact-value">HIPAA-12, INTL-4</div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label">Confidence</div>
+                        <div class="fact-value">82%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="cta-group">
+                <button class="cta secondary">Refine intent</button>
+                <button class="cta primary">Evaluate options →</button>
+            </div>
+        </div>
+
+        <!-- ===== SCREEN 2: OPTION SET ===== -->
+        <div class="screen">
+            <h2>S2 – Option Set (Generated Under Constraints)</h2>
+            <div class="screen-label">Choose constrained options with tradeoffs.</div>
+            
+            <div class="option-row">
+                <div class="option-title">Option A: Quarantine + redact now</div>
+                <div class="card-content">Immediate isolation of affected exports, full PII redaction applied in-place, rollback of recent transformation mappings.</div>
+                <div class="option-meta">
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Risk:</span>
+                        <span class="option-meta-value">⚠️ Low</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Remediation:</span>
+                        <span class="option-meta-value">2h</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Effort:</span>
+                        <span class="option-meta-value">Medium</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Policy Basis:</span>
+                        <span class="option-meta-value">HIPAA-12</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="option-row">
+                <div class="option-title">Option B: Temporary exception with review window</div>
+                <div class="card-content">Flag exports as under-review, disable downstream consumption, initiate formal policy waiver, require multi-stakeholder approval before re-enable.</div>
+                <div class="option-meta">
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Risk:</span>
+                        <span class="option-meta-value">⚠️ Medium</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Remediation:</span>
+                        <span class="option-meta-value">20m</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Effort:</span>
+                        <span class="option-meta-value">Low</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Policy Basis:</span>
+                        <span class="option-meta-value">INTL-4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="option-row">
+                <div class="option-title">Option C: Partial rollback with audit trail</div>
+                <div class="card-content">Revert to pre-Q2 CDM transformation pipeline, regenerate affected exports, validate against historical baseline.</div>
+                <div class="option-meta">
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Risk:</span>
+                        <span class="option-meta-value">⚠️ Low</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Remediation:</span>
+                        <span class="option-meta-value">6h</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Effort:</span>
+                        <span class="option-meta-value">High</span>
+                    </div>
+                    <div class="option-meta-item">
+                        <span class="option-meta-label">Policy Basis:</span>
+                        <span class="option-meta-value">HIPAA-12</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <button class="cta secondary">Regenerate options</button>
+                <button class="cta primary">Select Option A →</button>
+            </div>
+        </div>
+
+        <!-- ===== SCREEN 3: RESOLUTION TUNING ===== -->
+        <div class="screen">
+            <h2>S3 – Resolution Tuning (Deterministic Controls)</h2>
+            <div class="screen-label">Tune bounded parameters before execution.</div>
+            
+            <div class="card">
+                <div class="card-title">Selected Option</div>
+                <div class="card-content">
+                    <strong>Option A: Quarantine + redact now</strong><br>
+                    Immediate isolation of affected exports, full PII redaction applied in-place, rollback of recent transformation mappings.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Approved Deterministic Controls</div>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        Anonymization Strength
+                        <span class="slider-value">72 / 100</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="72" class="slider">
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        Temporal Quarantine Duration
+                        <span class="slider-value">18h</span>
+                    </div>
+                    <input type="range" min="1" max="72" value="18" class="slider">
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        Required Reviewer Threshold
+                        <span class="slider-value">2</span>
+                    </div>
+                    <input type="range" min="1" max="5" value="2" class="slider">
+                </div>
+            </div>
+
+            <div class="preview-text">
+                📊 <strong>Live Preview:</strong> With current settings, expected policy breach probability drops from 0.31 to 0.07 (77% risk reduction).
+            </div>
+
+            <div class="cta-group">
+                <button class="cta secondary">← Back to options</button>
+                <button class="cta primary">Preview execution plan →</button>
+            </div>
+        </div>
+
+        <!-- ===== SCREEN 4: APPROVAL GATE ===== -->
+        <div class="screen">
+            <h2>S4 – Approval Gate (Human-in-the-Loop)</h2>
+            <div class="screen-label">Explicit confirmation required before execution.</div>
+            
+            <div class="card">
+                <div class="card-title">Execution Plan Summary</div>
+                <div class="card-content">
+                    <strong>Action:</strong> Quarantine + redact oncology claims exports<br>
+                    <strong>Scope:</strong> 12 affected exports (assets: ONCOL-RCT-001, RARE-001, CARD-002)<br>
+                    <strong>Duration:</strong> 18 hours quarantine, then re-enable with anonymization strength 72<br>
+                    <strong>Reviewers required:</strong> 2 approval votes
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Generated Rationale Memo (Preview)</div>
+                <div class="generated-text">
+                    <strong>Decision:</strong> Quarantine + redact immediately to prevent policy breach.<br><br>
+                    <strong>Why selected:</strong> Balances risk containment with operational recovery time. Lower total effort cost than rollback, but faster remediation than exception path.<br><br>
+                    <strong>Rejected alternatives:</strong> Exception path introduces unsustainable multi-stakeholder bottleneck; rollback introduces 6h latency affecting three therapeutic programs.<br><br>
+                    <strong>Rollback plan:</strong> If redaction causes data loss beyond 5%, revert to Option C within 1h.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Required Acknowledgements</div>
+                <div class="acknowledgement">
+                    <input type="checkbox" id="ack1">
+                    <label for="ack1">I understand downstream impact on oncology and rare disease research programs for 18 hours.</label>
+                </div>
+                <div class="acknowledgement">
+                    <input type="checkbox" id="ack2">
+                    <label for="ack2">I confirm policy references (HIPAA-12, INTL-4) reviewed and requirements met.</label>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <button class="cta secondary">← Edit controls</button>
+                <button class="cta primary">Execute decision ✓</button>
+            </div>
+        </div>
+
+        <!-- ===== SCREEN 5: OUTCOME + AUDIT SUMMARY ===== -->
+        <div class="screen">
+            <h2>S5 – Outcome + Audit Summary</h2>
+            <div class="screen-label">Close loop with traceable record.</div>
+            
+            <div class="card">
+                <div class="status-badge status-success">✓ Execution Completed</div>
+                <div class="card-content">
+                    All 12 affected exports have been quarantined and anonymized. Redaction strength applied: 72/100. 18-hour temporary block in effect until 2:14 PM UTC on June 7, 2026.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Generated Post-Decision Summary</div>
+                <div class="generated-text">
+                    This decision resolved a critical PII overlap in oncology exports post-CDM upgrade. Quarantine + redact strategy eliminated policy breach risk while preserving research continuity. The 18-hour window allows transformation mapping correction and full validation before export re-enablement. Three stakeholder teams notified; expected remediation completion by 06-07 14:00 UTC.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Deterministic Audit Record</div>
+                <div class="audit-item">
+                    <div class="audit-label">Decision ID</div>
+                    <div class="audit-value">GOV-DEC-20260606-0847</div>
+                </div>
+                <div class="audit-item">
+                    <div class="audit-label">Actor</div>
+                    <div class="audit-value">jane.researcher@company.com</div>
+                </div>
+                <div class="audit-item">
+                    <div class="audit-label">Timestamp</div>
+                    <div class="audit-value">2026-06-06T20:47:33Z</div>
+                </div>
+                <div class="audit-item">
+                    <div class="audit-label">Policy References</div>
+                    <div class="audit-value">HIPAA-12 (Data minimization), INTL-4 (Cross-border PII)</div>
+                </div>
+                <div class="audit-item">
+                    <div class="audit-label">Selected Option</div>
+                    <div class="audit-value">Option A (Quarantine + redact)</div>
+                </div>
+                <div class="audit-item">
+                    <div class="audit-label">Control Values</div>
+                    <div class="audit-value">anonymization=72, quarantine_duration=18h, reviewers_required=2</div>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <button class="cta secondary">📋 Open audit trail</button>
+                <button class="cta secondary">📄 Export memo</button>
+                <button class="cta primary">+ Start new decision</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Summary Section -->
+        <div style="background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 2rem;">
+            <h2 style="margin-bottom: 1rem;">Design Notes</h2>
+            <div style="color: #cbd5e1; line-height: 1.8;">
+                <p><strong>Option A Architecture:</strong> Deterministic state machine + bounded generative contracts.</p>
+                <p style="margin-top: 1rem;">✓ S0-S5 forms a linear, auditable decision flow with explicit approval gates at S4.</p>
+                <p style="margin-top: 1rem;">✓ Generative content (S1 brief, S2 options, S4 rationale memo) is produced under strict contracts—never auto-executed.</p>
+                <p style="margin-top: 1rem;">✓ All deterministic controls are widget-based (sliders, dropdowns) not LLM-generated.</p>
+                <p style="margin-top: 1rem;">✓ Every decision produces an immutable audit record (S5 + governance events) with policy references.</p>
+                <p style="margin-top: 1rem;">✓ Confidence band and uncertainty notices ensure users know when generation quality drops.</p>
+                <div class="footnote" style="margin-top: 2rem;">
+                    Mock built 2026-06-06 | UI-SPEC: docs/specs/2026-06-06-governance-command-center-hybrid-generative-ui-design.md
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

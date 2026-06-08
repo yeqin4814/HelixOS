@@ -237,6 +237,8 @@ export default function EvidenceCenterPage() {
                 <EvidenceAgentModal
                     isOpen={isEvidenceAgentOpen}
                     onClose={() => setIsEvidenceAgentOpen(false)}
+                    therapeuticArea={medicalIntelligenceContext.therapeuticArea}
+                    product={medicalIntelligenceContext.product}
                 />
 
                 <Dialog open={isIEPSynthesisOpen} onOpenChange={setIsIEPSynthesisOpen}>

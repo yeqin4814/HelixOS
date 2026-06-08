@@ -5,7 +5,7 @@ import { CopilotKit, useAgent } from "@copilotkit/react-core/v2"
 
 import { SafetyCommandBar } from "../agent/SafetyCommandBar"
 import { parseSafetyAgentState } from "../agent/agent-state"
-import { useSafetyWorkspaceState } from "./use-safety-workspace-state"
+import { type SafetyWorkspaceTab, useSafetyWorkspaceState } from "./use-safety-workspace-state"
 import { SafetyWorkflowSidebar } from "./SafetyWorkflowSidebar"
 import { NextStepCard } from "./NextStepCard"
 import { SafetyHeaderBar } from "./SafetyHeaderBar"
@@ -85,7 +85,7 @@ function SafetyWorkspaceInner() {
 
   const selectedSignal = useSafetySignalSelection({
     activeTab: viewTab,
-    activeSignalId,
+    activeSignalId: activeSignalId ?? null,
     signals,
     filteredSignals,
     scanReviewItemsCount: scanReviewItems.length,
