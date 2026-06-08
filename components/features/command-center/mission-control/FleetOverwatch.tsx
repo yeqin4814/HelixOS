@@ -1,14 +1,17 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Bot, ShieldCheck, Activity, Terminal, Zap } from "lucide-react"
+import { Bot, ShieldCheck, Activity, Terminal, Zap, AlertTriangle, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface FleetOverwatchProps {
     fleet: any[]
+    fleetStatus?: "idle" | "loading" | "ready" | "error"
+    fleetError?: string | null
+    onRetry?: () => void
 }
 
-export function FleetOverwatch({ fleet }: FleetOverwatchProps) {
+export function FleetOverwatch({ fleet, fleetStatus = "ready", fleetError = null, onRetry }: FleetOverwatchProps) {
     return (
         <div className="flex-1 flex flex-col gap-6 overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4">
@@ -25,11 +28,53 @@ export function FleetOverwatch({ fleet }: FleetOverwatchProps) {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-y-auto no-scrollbar pb-10">
-                {fleet.map((agent) => (
-                    <FleetAgentCard key={agent.id} agent={agent} />
-                ))}
-            </div>
+            {fleetStatus === "loading" && (
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 gap-3 py-16">
+                    <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-blue-400" />
+                    <p className="text-[11px] font-black uppercase tracking-widest">Polling /api/agents…</p>
+                </div>
+            )}
+
+            {fleetStatus === "error" && (
+                <div className="flex-1 flex flex-col items-center justify-center gap-3 py-16 text-center">
+                    <AlertTriangle className="h-8 w-8 text-amber-500" />
+                    <p className="text-sm font-black text-slate-900 dark:text-slate-100 uppercase tracking-widest">
+                        Fleet API unreachable
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-mono max-w-md break-words">
+                        {fleetError || "GET /api/agents failed. Check container logs and auth config (NEXT_PUBLIC_DEMO_MODE, NODE_ENV)."}
+                    </p>
+                    {onRetry && (
+                        <button
+                            type="button"
+                            onClick={onRetry}
+                            className="mt-2 px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest hover:opacity-80 transition-opacity"
+                        >
+                            Retry
+                        </button>
+                    )}
+                </div>
+            )}
+
+            {fleetStatus === "ready" && fleet.length === 0 && (
+                <div className="flex-1 flex flex-col items-center justify-center gap-3 py-16 text-center">
+                    <Bot className="h-8 w-8 text-slate-400 dark:text-slate-600" />
+                    <p className="text-sm font-black text-slate-900 dark:text-slate-100 uppercase tracking-widest">
+                        Fleet is empty
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md">
+                        /api/agents returned no agents. This usually means the agent registry has not been seeded for this environment.
+                    </p>
+                </div>
+            )}
+
+            {fleet.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-y-auto no-scrollbar pb-10">
+                    {fleet.map((agent) => (
+                        <FleetAgentCard key={agent.id} agent={agent} />
+                    ))}
+                </div>
+            )}
         </div>
     )
 }

@@ -39,17 +39,52 @@ rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' 
 scp -r components/features/evidence-center/. qin@<host>:~/helix-os-prod/components/features/evidence-center/
 ```
 
-### 2.2 Comprehensive Directory Sync
+### 2.2 The "Nested File" Rule (use `-R`, or just `scp` it)
+When syncing **individual files inside subdirectories**, rsync without `-R` **flattens the path** and drops the file at the destination root, leaving the real target stale. Always use `-R` so the source's relative path is preserved verbatim.
+
+```bash
+# WRONG — lands at /home/qin/helix-os-prod/route.ts, leaving info/route.ts stale
+rsync -av app/api/copilotkit/info/route.ts qin@<host>:/home/qin/helix-os-prod/
+
+# RIGHT — preserves app/api/copilotkit/info/route.ts on the remote
+rsync -avR --no-perms --no-owner --no-group app/api/copilotkit/info/route.ts qin@<host>:/home/qin/helix-os-prod/
+```
+
+**`-R` gotcha for single top-level files.** `rsync -R <abs-path> dst:/dir/` reconstructs the *entire* absolute path on the remote (e.g. `/home/qin/helix-os-prod/Users/qin.ye/Documents/...`) instead of overwriting `dst:/dir/<file>`. To avoid this, either:
+- Use a `./` pivot from inside the repo: `rsync -avR ./docker-compose.blackwell.yml dst:/home/qin/helix-os-prod/`
+- **Or just `scp` for single files** — simpler and impossible to mis-pivot:
+  ```bash
+  scp docker-compose.blackwell.yml qin@<host>:/home/qin/helix-os-prod/docker-compose.blackwell.yml
+  ```
+
+**Always verify silent rsync success with a remote grep before kicking off a build.** A silent rsync is not a successful rsync.
+```bash
+ssh qin@<host> 'grep -n "<unique-string-from-new-code>" /home/qin/helix-os-prod/<expected-path>'
+```
+
+### 2.3 Comprehensive Directory Sync
 Always sync all primary source directories if any core logic has changed:
 - `app/`
 - `components/`
 - `lib/`
+- `packages/` (workspace packages — easy to forget)
 - `public/` (if assets changed)
 - `tests/` (if tests are part of the build process)
 
 ---
 
 ## 3. Execution Protocol (Docker)
+
+### 3.0 Runtime Guards (Pre-build Sanity)
+The Blackwell build fails one route at a time during `Collecting page data` when any module instantiates an external client (DB, agent runtime, CopilotKit) at **module load**. Before kicking off any build, confirm these stay lazy. See [.claude/repo/build-runtime-guards.md](../.claude/repo/build-runtime-guards.md) for the full list.
+
+```bash
+# Must show getter, NOT top-level `new`
+grep -n "function getRawDb\|export const db" packages/core/db/src/factory.ts
+grep -n "function getRuntime\|export const runtime" app/api/copilotkit/runtime.ts
+```
+
+**Rule:** any new `app/api/**/route.ts` or `app/api/**/runtime.ts` that constructs an external client (`new <Client>(...)`, agent registry, vector store) **MUST** wrap the construction in a lazy getter. The TURSO_* / agent URL env vars are injected at `docker compose up` time, NOT at `npm run build` time inside the image.
 
 ### 3.1 Background Builds
 Always run remote Docker builds in the background with redirected output to a persistent log file.
@@ -64,10 +99,22 @@ nohup docker compose -f docker-compose.blackwell.yml up -d --build > docker_buil
 nohup docker compose -f docker-compose.prod.yml up -d --build > docker_build.log 2>&1 &
 ```
 
-### 3.2 Build Monitoring
-Do not assume a build is successful just because the command was sent. Monitor the log:
+### 3.2 Build Monitoring — Three Gates
+A Helix build passes through **three distinct gates**. Do not assume success at any earlier gate means success. Poll with a single comprehensive SSH check rather than chained small queries.
+
+| Gate | Marker in `docker_build.log` | Typical Failure Mode |
+|------|------------------------------|----------------------|
+| 1. Webpack compile | `✓ Compiled successfully in Ns` | Missing import, syntax error |
+| 2. TypeScript check | `Running TypeScript ...` → no `Type error:` | Stale file (often nested-rsync regression) |
+| 3. Page data collection | `Generating static pages` → no `Error occurred prerendering` | **Eager module-load throws (Gate 0 guard regressed)** |
+
+One-shot poll command:
 ```bash
-cat docker_build.log | grep -E "ERROR|failed|Compiled successfully"
+ssh qin@<host> 'cd /home/qin/helix-os-prod && \
+  echo "=== PROC ==="; ps -eo pid,etime,command | grep -E "docker compose|next build" | grep -v grep || echo NOPROC; \
+  echo "=== ERRORS ==="; grep -nE "Type error|Failed to compile|Error: |failed to" docker_build.log | tail -10; \
+  echo "=== TAIL ==="; tail -30 docker_build.log; \
+  echo "=== CONTAINER ==="; docker ps --filter name=helix-os-prod --format "{{.Names}} {{.Status}} (created {{.CreatedAt}})"'
 ```
 
 ### 3.3 Cloudflare Tunnel Invariant
@@ -85,6 +132,17 @@ curl -I https://helixos.clinivisa.com
 If the tunnel command is not token-backed, repair the live compose file before investigating the app container. Treat local `config.yml` edits as audit-only unless the tunnel has been explicitly moved back to config-managed mode.
 
 On Blackwell, keep the canonical token in `/home/qin/aeis-deploy/.env` and sync `/home/qin/.env` before running `docker compose` from `/home/qin`. Do not commit or hard-code the raw tunnel token in compose YAML.
+
+### 3.4 Public Demo Auth Bypass (Blackwell)
+`packages/core/auth/src/route-security.ts` enforces auth on every `/api/*` route unless **either** `NODE_ENV !== "production"` **or** `NEXT_PUBLIC_DEMO_MODE === "true"`. Blackwell ships with `NODE_ENV=production`, so it **must** also set `NEXT_PUBLIC_DEMO_MODE=true` in `docker-compose.blackwell.yml`. Without it every API call to `/api/agents`, `/api/marketplace`, etc. returns `401 Authentication required`, and any silent-failure UI (Fleet Overwatch, Mission Control, etc.) renders empty with no operator signal.
+
+```bash
+# Verification
+docker exec helix-os-prod-app-1 sh -c 'env | grep -E "DEMO_MODE|NODE_ENV"'
+curl -s -o /dev/null -w "%{http_code}\n" https://helixos.clinivisa.com/api/agents   # must be 200
+```
+
+This var is also referenced in `lib/env.ts`, `components/auth/session-lock-context.tsx`, and `evidence-center/cohorts/page.tsx`. A code change can be hot-reloaded with `docker compose up -d --no-build app` (env reads `process.env` at request time); a full client-side reflection of the var requires a rebuild.
 
 ---
 
@@ -161,3 +219,78 @@ If verification fails or "degraded" state is detected in `/api/health`:
 1. Check `docker_build.log` or Vercel function logs for the exact failure point.
 2. If the build failed, the previous container is likely still running. DO NOT restart it until the source files are fixed.
 3. If the new container is broken, revert source files and rebuild.
+
+---
+
+## 8. Post-Deploy Cleanup (Blackwell)
+
+Every `docker compose ... --build` leaves behind a dangling builder image (~400 MB) and grows the build cache. Without periodic cleanup the host accrues **tens of GBs** of dead layers per week. Run cleanup AFTER the new container is verified healthy.
+
+### 8.1 Disk Audit (Read-Only)
+```bash
+ssh qin@<host> 'docker system df && echo && docker images -f dangling=true --format "table {{.ID}}\t{{.CreatedSince}}\t{{.Size}}" | head -20'
+```
+
+### 8.2 Safe Cleanup (Dangling Images + Build Cache)
+These commands NEVER touch running containers, named images, or volumes — pure garbage collection. Safe to run unattended.
+```bash
+# Drop all dangling (<none>) images
+ssh qin@<host> 'docker image prune -f'
+
+# Drop unused build cache layers (the biggest reclaimer — often >100 GB)
+ssh qin@<host> 'docker builder prune -f --keep-storage 5GB'
+```
+
+### 8.3 Stale Named Images
+When the compose service name changes (e.g. `helix-os-prod-prod` → `helix-os-prod-app`), the old named image stays referenced. Delete it explicitly after confirming no container uses it.
+```bash
+ssh qin@<host> 'docker images | grep helix-os-prod'
+# If you see an image whose tag is no longer the current compose service, remove by ID:
+ssh qin@<host> 'docker rmi <image-id>'
+```
+
+### 8.4 Volume Cleanup (Manual Review Only)
+**DO NOT** run `docker volume prune` unattended on Blackwell. Other stacks (OHDSI, Athena, Prefect) share the daemon and their volumes ARE the data. Always list first and target by name:
+```bash
+ssh qin@<host> 'docker volume ls -f dangling=true'
+# Review each name individually before removing
+ssh qin@<host> 'docker volume rm <specific-volume-name>'
+```
+
+### 8.5 Build Log Rotation
+`docker_build.log` is overwritten on every build (good), but archive it before the next build if you need post-mortem evidence:
+```bash
+ssh qin@<host> 'cd /home/qin/helix-os-prod && cp docker_build.log docker_build_$(date +%Y%m%d_%H%M).log'
+```
+
+---
+
+## 9. Rapid-Deployment Checklist (Copy/Paste)
+
+For a routine code-only deploy on top of a known-good Blackwell base:
+
+```bash
+# 0. From the source worktree on local machine
+cd /Users/qin.ye/Documents/Projects/Helix/HelixOS.worktrees/<branch>
+
+# 1. Verify lazy-init guards still in place (Section 3.0)
+grep -n "function getRawDb" packages/core/db/src/factory.ts
+grep -n "function getRuntime" app/api/copilotkit/runtime.ts
+
+# 2. Full directory rsync with --delete (Section 2.1)
+rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' --exclude '.agent' --exclude 'artifacts' --exclude 'data/' ./ qin@192.168.1.201:/home/qin/helix-os-prod/
+
+# 3. Verify a known-new string landed on the remote (Section 2.2)
+ssh qin@192.168.1.201 'grep -n "<unique-string-from-your-change>" /home/qin/helix-os-prod/<expected-path>'
+
+# 4. Kick off background build (Section 3.1)
+ssh qin@192.168.1.201 'cd /home/qin/helix-os-prod && nohup docker compose -f docker-compose.blackwell.yml up -d --build > docker_build.log 2>&1 &'
+
+# 5. Poll three gates (Section 3.2) until you see "Container helix-os-prod-app-1  Started"
+
+# 6. Verify (Section 4) — curl https://helixos.clinivisa.com and grep tail of container logs
+ssh qin@192.168.1.201 'curl -sI http://localhost:8085 && docker logs --tail 50 helix-os-prod-app-1'
+
+# 7. Cleanup (Section 8) — only after Step 6 is green
+ssh qin@192.168.1.201 'docker image prune -f && docker builder prune -f --keep-storage 5GB'
+```

@@ -10,9 +10,13 @@ import { useState, useEffect, useCallback } from "react";
  * 
  * Satisfies F12 by removing "Fat Component" side-effects from the UI layer.
  */
+export type FleetStatus = "idle" | "loading" | "ready" | "error";
+
 export function useMissionControl() {
     const [currentTime, setCurrentTime] = useState("");
     const [fleet, setFleet] = useState<any[]>([]);
+    const [fleetStatus, setFleetStatus] = useState<FleetStatus>("idle");
+    const [fleetError, setFleetError] = useState<string | null>(null);
     const [isExecuting, setIsExecuting] = useState(false);
     const [executionLog, setExecutionLog] = useState<any[]>([
         {
@@ -33,14 +37,34 @@ export function useMissionControl() {
 
     // Fleet Observation
     const refreshFleet = useCallback(async () => {
+        setFleetStatus("loading");
+        setFleetError(null);
         try {
             const res = await fetch('/api/agents');
+            if (!res.ok) {
+                // Distinguish HTTP failures (e.g. 401 auth, 5xx server) from empty fleets.
+                let detail = `HTTP ${res.status}`;
+                try {
+                    const errBody = await res.json();
+                    if (errBody?.error) detail = `HTTP ${res.status}: ${errBody.error}`;
+                } catch { /* non-JSON body */ }
+                setFleet([]);
+                setFleetError(detail);
+                setFleetStatus("error");
+                console.error("Fleet fetch failed:", detail);
+                return;
+            }
             const data = await res.json();
             setFleet(data.agents?.map((a: any) => ({
                 ...a,
                 status: Math.random() > 0.1 ? 'active' : 'warning'
             })) || []);
+            setFleetStatus("ready");
         } catch (e) {
+            const msg = e instanceof Error ? e.message : String(e);
+            setFleet([]);
+            setFleetError(msg);
+            setFleetStatus("error");
             console.error("Fleet fetch error:", e);
         }
     }, []);
@@ -84,6 +108,8 @@ export function useMissionControl() {
     return {
         currentTime,
         fleet,
+        fleetStatus,
+        fleetError,
         isExecuting,
         executionLog,
         executeIntent,

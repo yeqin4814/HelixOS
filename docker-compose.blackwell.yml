@@ -18,6 +18,12 @@ services:
       - NODE_OPTIONS=--max-old-space-size=8192
       - DB_PATH=file:/app/data/helix.db
       - AUTH_DB_PATH=/app/data/auth.db
+      # Demo-mode bypass for public Blackwell deployment (helixos.clinivisa.com).
+      # Without this, NODE_ENV=production turns OFF the DEV_BYPASS in
+      # packages/core/auth/src/route-security.ts, every /api/* endpoint returns
+      # 401, and operator surfaces (Fleet Overwatch, etc.) render empty.
+      # The codebase wires this var explicitly as the supported demo path.
+      - NEXT_PUBLIC_DEMO_MODE=true
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O - http://localhost:8085/api/health || exit 1"]
       interval: 30s

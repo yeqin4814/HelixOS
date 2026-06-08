@@ -18,9 +18,12 @@ export function MissionControlPanel() {
     const { 
         currentTime, 
         fleet, 
+        fleetStatus,
+        fleetError,
         isExecuting, 
         executionLog, 
-        executeIntent 
+        executeIntent,
+        refreshFleet
     } = useMissionControl();
 
     useEffect(() => {
@@ -61,7 +64,7 @@ export function MissionControlPanel() {
                     </>
                 ) : (
                     <div className="flex-1 flex flex-col gap-6 h-full">
-                        <FleetOverwatch fleet={fleet} />
+                        <FleetOverwatch fleet={fleet} fleetStatus={fleetStatus} fleetError={fleetError} onRetry={refreshFleet} />
                         <NeuralLogFeed />
                     </div>
                 )}
