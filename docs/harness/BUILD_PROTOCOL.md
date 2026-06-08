@@ -25,6 +25,7 @@ These commands now exist in the repo:
 
 - `npm run init:dev`
 - `npm run build:type-check`
+- `npm run build:local:green`
 - `npm run verify:baseline`
 - `npm run verify:changed`
 
@@ -37,5 +38,7 @@ These commands now exist in the repo:
 ## Command intent
 
 - `npm run init:dev` prepares the local repo and installs dependencies if needed.
+- `npm run build:local:green` runs `next build` with local-safe env defaults for guarded routes.
+- Optional overrides: create `scripts/build-local-green.env` from `scripts/build-local-green.env.example`.
 - `npm run verify:baseline` runs repo-wide type checking and linting before new work.
 - `npm run verify:changed` runs repo-wide type checking plus changed-file linting for tighter edit loops.

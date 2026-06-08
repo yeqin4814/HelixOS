@@ -21,8 +21,8 @@ interface SafetyAuxRailProps {
   rightPanelMode: "detail" | "agent"
   selectedSignal: SafetySignalDisplay | undefined
   isPVScientist: boolean
-  configSnapshot: SafetyConfigSnapshot
-  diagnosticsSnapshot: SafetyDiagnosticsSnapshot
+  configSnapshot: SafetyConfigSnapshot | null
+  diagnosticsSnapshot: SafetyDiagnosticsSnapshot | null
   literatureLoadingId: string | null
   draftLoadingId: string | null
   selectedSignalExportLoading: "PDF" | "DOCX" | null

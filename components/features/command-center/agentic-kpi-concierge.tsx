@@ -72,7 +72,7 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-4xl h-[85vh] bg-background border border-border rounded-lg shadow-2xl overflow-hidden flex flex-col"
+                        className="relative w-full max-w-[min(1600px,calc(100vw-2rem))] h-[88vh] bg-background border border-border rounded-lg shadow-2xl overflow-hidden flex flex-col"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/20 z-10">
@@ -216,10 +216,11 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
                                         key="results-view"
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        className="w-full flex-1 flex flex-col max-w-4xl mx-auto"
+                                        className="w-full flex-1 flex flex-col max-w-none"
                                     >
                                         <div className="flex flex-col gap-6 w-full">
-                                            <div className="p-6 rounded-lg bg-muted/20 border border-border flex flex-col gap-4">
+                                            <div className="relative p-6 rounded-xl bg-gradient-to-br from-indigo-500/10 via-cyan-500/5 to-background border border-indigo-500/20 flex flex-col gap-4 overflow-hidden">
+                                                <div className="pointer-events-none absolute -top-14 -right-10 h-28 w-28 rounded-full bg-indigo-500/20 blur-2xl" />
                                                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Your Inquiry</h3>
                                                 <p className="text-[14px] font-semibold text-foreground leading-relaxed italic">
                                                     "{intent}"
@@ -245,14 +246,30 @@ export function AgenticKPIConciergeModal({ isOpen, onClose }: AgenticKPIConcierg
 
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                     {result?.metrics.map((metric: any, i: number) => (
-                                                        <div key={i} className="p-4 rounded-lg bg-background border border-border flex flex-col gap-2 relative overflow-hidden group">
-                                                            <div className="absolute right-0 top-0 h-16 w-16 bg-gradient-to-bl from-purple-500/5 to-transparent rounded-bl-full pointer-events-none" />
+                                                        <div
+                                                            key={i}
+                                                            className={cn(
+                                                                "p-4 rounded-lg border flex flex-col gap-2 relative overflow-hidden group",
+                                                                metric.trend === "up"
+                                                                    ? "bg-emerald-500/5 border-emerald-500/30"
+                                                                    : "bg-rose-500/5 border-rose-500/30"
+                                                            )}
+                                                        >
+                                                            <div className="absolute right-0 top-0 h-16 w-16 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-bl-full pointer-events-none" />
                                                             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{metric.label}</span>
                                                             <div className="flex items-center gap-2">
                                                                 <span className={cn(
                                                                     "text-2xl font-black tracking-tight",
-                                                                    metric.trend === "up" ? "text-success" : "text-destructive"
+                                                                    metric.trend === "up" ? "text-emerald-500" : "text-rose-500"
                                                                 )}>{metric.value}</span>
+                                                            </div>
+                                                            <div className="mt-1 h-1.5 rounded-full bg-black/5 overflow-hidden">
+                                                                <div
+                                                                    className={cn(
+                                                                        "h-full rounded-full",
+                                                                        metric.trend === "up" ? "bg-emerald-500 w-[72%]" : "bg-rose-500 w-[48%]"
+                                                                    )}
+                                                                />
                                                             </div>
                                                         </div>
                                                     ))}

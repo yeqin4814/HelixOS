@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helix OS Governance Command Center - Mission Control Shell</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --bg: #eff4fc;
+      --bg-2: #dfe9f8;
+      --surface: #ffffff;
+      --surface-soft: #f4f8ff;
+      --surface-strong: #f9fbff;
+      --line: rgba(41, 70, 120, 0.16);
+      --line-strong: rgba(41, 70, 120, 0.28);
+      --text: #14223d;
+      --muted: #5d7194;
+      --brand: #2f5be8;
+      --brand-2: #0ea5c6;
+      --ok: #22c55e;
+      --warn: #c78413;
+      --danger: #cf3f55;
+      --sans: 'Space Grotesk', sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 6% -8%, rgba(47, 91, 232, 0.18), transparent 34%),
+        radial-gradient(circle at 100% 2%, rgba(14, 165, 198, 0.16), transparent 35%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 45%, var(--bg-2) 100%);
+    }
+
+    body { padding: 14px; }
+
+    .app-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      min-height: calc(100vh - 28px);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px) saturate(145%);
+      box-shadow:
+        0 24px 58px rgba(20, 39, 74, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .global-rail {
+      border-right: 1px solid var(--line-strong);
+      background: linear-gradient(180deg, #edf3ff 0%, #e8f1ff 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      padding: 14px 10px;
+    }
+
+    .helix-mark {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto;
+      border-radius: 14px;
+      background: linear-gradient(140deg, #2f5be8 0%, #0ea5c6 58%, #f3f7ff 100%);
+      box-shadow: 0 8px 20px rgba(47, 91, 232, 0.26);
+    }
+
+    .module-nav {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .module {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 6px 4px;
+      transition: border-color 140ms ease, transform 140ms ease, color 140ms ease;
+    }
+
+    .module:hover {
+      transform: translateY(-1px);
+      border-color: rgba(47, 91, 232, 0.34);
+      color: #243a68;
+    }
+
+    .module.active {
+      color: #1f3563;
+      border-color: rgba(47, 91, 232, 0.46);
+      background: linear-gradient(140deg, rgba(47, 91, 232, 0.14), rgba(14, 165, 198, 0.14));
+      box-shadow: inset 0 0 0 1px rgba(47, 91, 232, 0.2);
+    }
+
+    .shell-main {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      min-width: 0;
+    }
+
+    .command-strip {
+      border-bottom: 1px solid var(--line-strong);
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #f6f9ff 0%, #f2f7ff 100%);
+    }
+
+    .shell-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5f7396;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .crumb-sep {
+      opacity: 0.45;
+    }
+
+    .crumb-active {
+      color: #1e3665;
+    }
+
+    .shell-search {
+      flex: 1;
+      max-width: 460px;
+      min-width: 200px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #6f82a6;
+      font-size: 13px;
+    }
+
+    .shell-search kbd {
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      border-radius: 6px;
+      padding: 2px 6px;
+      background: #f8fbff;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #61769c;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .shell-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .action-pill {
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      color: #60759b;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .headline {
+      min-width: 0;
+    }
+
+    .kicker {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .title {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .chip,
+    .btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      color: #183166;
+      border-color: rgba(47, 91, 232, 0.4);
+      background: linear-gradient(135deg, rgba(47, 91, 232, 0.16), rgba(14, 165, 198, 0.14));
+      box-shadow: inset 0 0 0 1px rgba(47, 91, 232, 0.18);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 9px rgba(34, 197, 94, 0.6);
+    }
+
+    .workspace-tabs {
+      border-bottom: 1px solid var(--line-strong);
+      padding: 8px 18px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      background: rgba(244, 248, 255, 0.9);
+    }
+
+    .workspace-tabs .chip {
+      padding-inline: 12px;
+      border-radius: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .tools-surface {
+      display: grid;
+      gap: 10px;
+    }
+
+    .workspace:not(.is-active) .main-column {
+      min-height: calc(100vh - 258px);
+    }
+
+    .workspace:not(.is-active) .tools-surface {
+      min-height: 100%;
+      align-content: center;
+      justify-items: center;
+      gap: 14px;
+    }
+
+    .workspace:not(.is-active) .agent-stage {
+      width: min(860px, 100%);
+      background: #ffffff;
+      border-color: rgba(148, 163, 184, 0.12);
+      box-shadow: 0 10px 24px rgba(31, 54, 99, 0.08);
+    }
+
+    .workspace:not(.is-active) .stage-row {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .workspace:not(.is-active) .stage-row .chip {
+      display: none;
+    }
+
+    .workspace:not(.is-active) .intent-grid {
+      grid-template-columns: 1fr;
+      border-radius: 18px;
+      padding: 10px;
+      gap: 8px;
+    }
+
+    .workspace:not(.is-active) textarea {
+      min-height: 74px;
+      font-size: 15px;
+    }
+
+    .workspace:not(.is-active) .btn.primary {
+      justify-self: center;
+      min-width: 240px;
+      justify-content: center;
+      padding-block: 9px;
+    }
+
+    .workspace:not(.is-active) .cluster {
+      justify-content: center;
+    }
+
+    .workspace:not(.is-active) .agent-stage > .cluster,
+    .workspace:not(.is-active) .agent-stage > .metric-row {
+      display: none;
+    }
+
+    .workspace:not(.is-active) .metric-row {
+      width: min(860px, 100%);
+    }
+
+    .tool-launch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .workspace:not(.is-active) .tool-launch-grid {
+      width: min(860px, 100%);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .workspace:not(.is-active) .tool-card {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 10px 12px;
+      box-shadow: none;
+      text-align: center;
+      gap: 3px;
+    }
+
+    .workspace:not(.is-active) .tool-card:hover {
+      border-color: rgba(47, 91, 232, 0.32);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(31, 54, 99, 0.08);
+    }
+
+    .workspace:not(.is-active) .tool-card.active {
+      border-color: rgba(47, 91, 232, 0.4);
+      background: linear-gradient(130deg, rgba(47, 91, 232, 0.09), rgba(14, 165, 198, 0.08));
+      box-shadow: 0 6px 16px rgba(31, 54, 99, 0.1);
+    }
+
+    .workspace:not(.is-active) .tool-meta {
+      display: none;
+    }
+
+    .subpage-reveal {
+      display: none;
+      padding: 12px;
+      gap: 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(47, 91, 232, 0.14);
+      background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+    }
+
+    .workspace.is-active .subpage-reveal {
+      display: grid;
+      animation: enter 220ms ease;
+    }
+
+    .subpage-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      color: #1f3563;
+      letter-spacing: -0.01em;
+    }
+
+    .subpage-copy {
+      margin: 0;
+      font-size: 13px;
+      color: #5d7194;
+      line-height: 1.4;
+    }
+
+    .workspace.is-active .tools-surface {
+      gap: 10px;
+    }
+
+    .workspace.is-active .agent-stage {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .workspace.is-active .stage-title {
+      font-size: 20px;
+    }
+
+    .tool-card {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+      box-shadow: 0 5px 12px rgba(31, 54, 99, 0.06);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(47, 91, 232, 0.36);
+      box-shadow: 0 6px 14px rgba(31, 54, 99, 0.08);
+    }
+
+    .tool-card.active {
+      border-color: rgba(47, 91, 232, 0.24);
+      background: linear-gradient(130deg, rgba(47, 91, 232, 0.11), rgba(14, 165, 198, 0.11));
+      box-shadow:
+        inset 0 0 0 1px rgba(47, 91, 232, 0.12),
+        0 8px 18px rgba(31, 54, 99, 0.1);
+    }
+
+    .tool-title {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+      color: #2b4274;
+      font-weight: 600;
+    }
+
+    .tool-meta {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .workspace {
+      padding: 14px 18px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .main-column {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      min-width: 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 8px 18px rgba(31, 54, 99, 0.06);
+    }
+
+    .agent-stage {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      background:
+        linear-gradient(120deg, rgba(47, 91, 232, 0.1), rgba(14, 165, 198, 0.08) 40%, #ffffff);
+      border-color: rgba(47, 91, 232, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 10px 26px rgba(31, 54, 99, 0.1);
+    }
+
+    .stage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stage-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+    }
+
+    .intent-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 12px;
+      background: rgba(244, 248, 255, 0.92);
+      padding: 9px;
+      align-items: end;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 62px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--sans);
+      resize: none;
+      outline: 0;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    textarea::placeholder { color: rgba(147, 161, 191, 0.75); }
+
+    .btn {
+      color: #233b6a;
+      background: rgba(255, 255, 255, 0.9);
+      transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(47, 91, 232, 0.38);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(47, 91, 232, 0.86), rgba(14, 165, 198, 0.78));
+      border-color: rgba(47, 91, 232, 0.72);
+      color: #f4f8ff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn.agent-launch {
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0 16px;
+    }
+
+    .btn.agent-launch:hover {
+      background: #dbeafe;
+      border-color: #bfdbfe;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      padding: 9px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f3f8ff 100%);
+      display: grid;
+      gap: 2px;
+    }
+
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .metric-value.ok { color: var(--ok); }
+    .metric-value.warn { color: var(--warn); }
+    .metric-value.danger { color: var(--danger); }
+    .metric-value.brand { color: #2d4c97; }
+
+    .workflow-grid {
+      display: none;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .workspace.is-active .workflow-grid {
+      display: grid;
+      animation: enter 250ms ease;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(31, 54, 99, 0.05);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #2b4274;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    .list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .list-item {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 7px 9px;
+      background: rgba(242, 247, 255, 0.9);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    details.detail {
+      border: 0;
+      border-radius: 10px;
+      padding: 2px 8px;
+      background: rgba(244, 248, 255, 0.66);
+    }
+
+    details.detail summary {
+      list-style: none;
+      padding: 8px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    details.detail summary::-webkit-details-marker { display: none; }
+
+    .detail-body {
+      display: grid;
+      gap: 6px;
+      padding: 0 0 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .side-column {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .index-card {
+      position: sticky;
+      top: 10px;
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .index-title {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .index-link {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 8px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .index-link strong {
+      font-size: 11px;
+      color: #284076;
+      font-family: var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1280px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .index-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .global-rail {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        align-items: center;
+      }
+
+      .module-nav {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .metric-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .intent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-launch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      body { padding: 8px; }
+
+      .command-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .shell-search {
+        width: 100%;
+        max-width: none;
+      }
+
+      .cluster {
+        justify-content: flex-start;
+      }
+
+      .span-8,
+      .span-4,
+      .span-6 {
+        grid-column: span 12;
+      }
+
+      .tool-launch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace:not(.is-active) .main-column {
+        min-height: auto;
+      }
+
+      .workspace:not(.is-active) .btn.primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="global-rail">
+      <div class="helix-mark"></div>
+      <nav class="module-nav">
+        <button class="module">Home</button>
+        <button class="module active">Command</button>
+        <button class="module">Evidence</button>
+        <button class="module">Safety</button>
+        <button class="module">Quality</button>
+        <button class="module">Govern</button>
+      </nav>
+      <button class="module">Jarvis</button>
+    </aside>
+
+    <div class="shell-main">
+      <header class="command-strip">
+        <div class="shell-breadcrumbs" aria-label="Breadcrumb">
+          <span>Helix</span>
+          <span class="crumb-sep">/</span>
+          <span>Discover</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-active">Governance</span>
+        </div>
+
+        <div class="shell-search" role="search">
+          <span>Search or ask anything...</span>
+          <kbd>Cmd+K</kbd>
+        </div>
+
+        <div class="shell-actions">
+          <span class="action-pill">Theme</span>
+          <span class="action-pill">Alerts</span>
+          <span class="action-pill">Persona</span>
+        </div>
+      </header>
+
+      <section class="workspace" id="workspace">
+        <div class="main-column">
+          <section class="tools-surface">
+            <article class="panel agent-stage">
+              <div class="stage-row">
+                <div>
+                  <h2 class="stage-title">Where should we begin today?</h2>
+                </div>
+                <div class="stage-actions">
+                  <button class="btn agent-launch" id="run-agent" type="button" aria-label="Launch Governance Agent">Governance Agent</button>
+                </div>
+              </div>
+
+              <label class="intent-grid" for="intent">
+                <textarea id="intent" spellcheck="false" placeholder="Ask for KPI synthesis, policy action, or issue triage from one launch box."></textarea>
+              </label>
+
+              <div class="cluster">
+                <button class="btn" type="button">Attach Open Issues</button>
+                <button class="btn" type="button">Load Last Approval Context</button>
+                <button class="btn" type="button">Use Current Filters</button>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric">
+                  <span class="metric-label">Signal Count</span>
+                  <span class="metric-value warn">07</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Policy Drift</span>
+                  <span class="metric-value danger">03</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">SLA Window</span>
+                  <span class="metric-value ok">14m</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Audit Ready</span>
+                  <span class="metric-value brand">92%</span>
+                </div>
+              </div>
+            </article>
+
+            <section class="tool-launch-grid" aria-label="Tool Launch Cards">
+              <button class="tool-card active" type="button" data-tool="overview">
+                <p class="tool-title">Overview</p>
+                <p class="tool-meta">Global health, drift, and risk posture</p>
+              </button>
+              <button class="tool-card" type="button" data-tool="mission-control">
+                <p class="tool-title">Mission Control</p>
+                <p class="tool-meta">Live orchestration and intervention lane</p>
+              </button>
+              <button class="tool-card" type="button" data-tool="requests">
+                <p class="tool-title">Requests</p>
+                <p class="tool-meta">Access and policy request execution queue</p>
+              </button>
+              <button class="tool-card" type="button" data-tool="issues">
+                <p class="tool-title">Issues</p>
+                <p class="tool-meta">Exception handling and reviewer escalation</p>
+              </button>
+              <button class="tool-card" type="button" data-tool="scorecard">
+                <p class="tool-title">Scorecard</p>
+                <p class="tool-meta">Compliance, SLA, and audit readiness score</p>
+              </button>
+            </section>
+
+            <section class="panel subpage-reveal" id="subpage-reveal" aria-live="polite">
+              <h3 class="subpage-title" id="subpage-title">Command Center / Overview</h3>
+              <p class="subpage-copy" id="subpage-copy">Global governance health, policy drift posture, and active risk distribution for current operational scope.</p>
+            </section>
+          </section>
+
+          <section class="workflow-grid">
+            <article class="card span-8">
+              <h3>Stage 02 / Determination</h3>
+              <div class="list">
+                <div class="list-item">Outcome: conditional allow</div>
+                <div class="list-item">Reason: reviewer-route mismatch DE + FR</div>
+                <div class="list-item">Risk score: 7.8 / 10</div>
+                <div class="list-item">Policy bundle: v3.5 selected</div>
+              </div>
+              <details class="detail">
+                <summary><span>Decision Trace</span><span>Open</span></summary>
+                <div class="detail-body">
+                  <div class="list-item">Source: KPI Agent + Access Agent + Route Monitor</div>
+                  <div class="list-item">Correlation confidence: 0.87</div>
+                  <div class="list-item">Guardrail check: human-review threshold exceeded</div>
+                </div>
+              </details>
+            </article>
+
+            <article class="card span-4">
+              <h3>Stage 03 / Provision</h3>
+              <div class="list">
+                <div class="list-item">Access artifact: scoped reviewer lane</div>
+                <div class="list-item">TTL: 45m</div>
+                <div class="list-item">Masking profile: PII strict</div>
+                <div class="list-item">Revocation trigger: policy drift > 1.0%</div>
+              </div>
+            </article>
+
+            <article class="card span-6">
+              <h3>Stage 04 / Action</h3>
+              <div class="cluster">
+                <button class="btn primary" type="button">Apply Policy Patch</button>
+                <button class="btn" type="button">Dry-Run Route</button>
+                <button class="btn" type="button">Escalate Human Review</button>
+              </div>
+              <div class="list">
+                <div class="list-item">policy_patch --scope emea_reviewer_route</div>
+                <div class="list-item">validate_policy_path --bundle v3.5 --dry-run</div>
+                <div class="list-item">review_queue.enqueue --reason threshold_exceeded</div>
+              </div>
+            </article>
+
+            <article class="card span-6">
+              <h3>Stage 05 / Proof</h3>
+              <details class="detail" open>
+                <summary><span>Proof Packet</span><span>Ready</span></summary>
+                <div class="detail-body">
+                  <div class="list-item">Lineage hash chain: verified</div>
+                  <div class="list-item">Policy signature: v3.4 -> v3.5</div>
+                  <div class="list-item">Control maps: HIPAA / GDPR / 21 CFR 11</div>
+                  <div class="list-item">Decision trace: human + agent linked</div>
+                </div>
+              </details>
+            </article>
+          </section>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const workspace = document.getElementById('workspace');
+    const runAgent = document.getElementById('run-agent');
+    const toolCards = Array.from(document.querySelectorAll('.tool-card'));
+    const subpageTitle = document.getElementById('subpage-title');
+    const subpageCopy = document.getElementById('subpage-copy');
+
+    const toolContent = {
+      overview: {
+        title: 'Command Center / Overview',
+        copy: 'Global governance health, policy drift posture, and active risk distribution for current operational scope.'
+      },
+      'mission-control': {
+        title: 'Command Center / Mission Control',
+        copy: 'Live intervention lane for agent orchestration, threshold breaches, and high-priority operational routing.'
+      },
+      requests: {
+        title: 'Command Center / Requests',
+        copy: 'Incoming access and policy requests with SLA state, reviewer assignment, and execution progress.'
+      },
+      issues: {
+        title: 'Command Center / Issues',
+        copy: 'Exception queue with escalation context, ownership status, and containment actions in-flight.'
+      },
+      scorecard: {
+        title: 'Command Center / Scorecard',
+        copy: 'Compliance, SLA adherence, and audit readiness metrics summarized for governance decision-making.'
+      }
+    };
+
+    const setActiveTool = (targetCard) => {
+      toolCards.forEach((card) => {
+        card.classList.toggle('active', card === targetCard);
+      });
+
+      const key = targetCard.dataset.tool;
+      const payload = toolContent[key] || toolContent.overview;
+      subpageTitle.textContent = payload.title;
+      subpageCopy.textContent = payload.copy;
+    };
+
+    toolCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        setActiveTool(card);
+        workspace.classList.add('is-active');
+      });
+    });
+
+    runAgent.addEventListener('click', () => {
+      const intent = document.getElementById('intent');
+      if (intent) {
+        intent.focus();
+      }
+    });
+  </script>
+</body>
+</html>

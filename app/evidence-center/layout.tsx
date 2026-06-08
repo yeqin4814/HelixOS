@@ -166,6 +166,8 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
                 <EvidenceAgentModal 
                     isOpen={isAgentModalOpen} 
                     onClose={() => setIsAgentModalOpen(false)} 
+                    therapeuticArea={selectedTA}
+                    product={selectedProduct}
                 />
 
                 <div className="flex-1 overflow-auto">
