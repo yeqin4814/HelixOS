@@ -178,7 +178,7 @@ export async function runPostSynthesisVerification(
 
     try {
       const llmResult = await instrumentedGenerateText({
-        model: getModel('default'),
+        model: getModel('fast'),
         taskName: 'wiki-section-verification',
         sessionId: notebookId,
         messages: [
