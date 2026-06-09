@@ -18,6 +18,14 @@ services:
       - NODE_OPTIONS=--max-old-space-size=8192
       - DB_PATH=file:/app/data/helix.db
       - AUTH_DB_PATH=/app/data/auth.db
+      # llama-server direct loopback (host networking — no DNS, no Cloudflare hop).
+      # Reasoning tier: Qwen 35B MTP on :11434 (llama-server.service)
+      # Fast tier: Gemma 4 E4B QAT Q4_K_XL on :11432 (llama-server-fast.service)
+      - LLM_PROVIDER=ollama
+      - OLLAMA_BASE_URL=http://localhost:11434/v1
+      - OLLAMA_FAST_URL=http://localhost:11432/v1
+      - OLLAMA_REASONING_MODEL=Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-MTP-I-Quality.gguf
+      - OLLAMA_FAST_MODEL=gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf
       # Demo-mode bypass for public Blackwell deployment (helixos.clinivisa.com).
       # Without this, NODE_ENV=production turns OFF the DEV_BYPASS in
       # packages/core/auth/src/route-security.ts, every /api/* endpoint returns

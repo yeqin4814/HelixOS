@@ -10,6 +10,7 @@ export function resolveLocalUrl(url: string): string {
     if (process.env.BLACKWELL_NATIVE_ENABLED !== 'true') return url;
 
     const mappings: Record<string, string> = {
+        'ollama-fast.clinivisa.com': 'localhost:11432', // Fast tier: Gemma 4 E4B QAT (must precede ollama.clinivisa.com)
         'ollama.clinivisa.com': 'localhost:11434',
         'medical.clinivisa.com': 'localhost:8080',
         'nexus.clinivisa.com': 'localhost:4044', // Assuming LiteLLM/Nexus proxy

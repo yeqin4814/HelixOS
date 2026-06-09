@@ -10,11 +10,16 @@ import { resolveLocalUrl } from './blackwell-optimize';
 
 export type ProviderId = 'google' | 'openai' | 'ollama' | 'mock';
 
-const DEFAULT_OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; // Production Blackwell Gateway
+const DEFAULT_OLLAMA_BASE_URL = 'https://ollama.clinivisa.com/v1'; // Production Blackwell Gateway (reasoning tier — Qwen 35B on :11434)
 const DEFAULT_OLLAMA_TURBO_URL = 'https://ollama.clinivisa.com/turbo/v1'; // TurboQuant Sidecar
-const DEFAULT_OLLAMA_MODEL = 'gemma-4:latest';
-const DEFAULT_OLLAMA_FAST_MODEL = 'gemma-4:latest';
-const DEFAULT_OLLAMA_REASONING_MODEL = 'unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M';
+// Fast tier defaults to the reasoning URL for prod safety (Qwen 35B serves all tiers if no dedicated route).
+// Set OLLAMA_FAST_URL=http://localhost:11432/v1 (or a dedicated route) to enable Gemma 4 E4B QAT fast-tier llama-server.
+const DEFAULT_OLLAMA_FAST_URL = 'https://ollama.clinivisa.com/v1';
+const DEFAULT_OLLAMA_MODEL = 'Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-MTP-I-Quality.gguf';
+// Fast model defaults to Qwen 35B too (since llama-server ignores `model` and serves whatever is loaded).
+// Override with OLLAMA_FAST_MODEL=gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf when routing to the fast server.
+const DEFAULT_OLLAMA_FAST_MODEL = 'Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-MTP-I-Quality.gguf';
+const DEFAULT_OLLAMA_REASONING_MODEL = 'Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-MTP-I-Quality.gguf';
 
 const toProviderId = (value?: string): ProviderId | undefined => {
     const normalized = (value || '').trim().toLowerCase();
@@ -43,6 +48,8 @@ const getOllamaProvider = (tier: 'fast' | 'reasoning' | 'default') => {
 
     if (tier === 'fast') {
         modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
+        // Route to fast-tier llama-server (Gemma 4 E4B on :11432)
+        activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_FAST_URL || DEFAULT_OLLAMA_FAST_URL).trim());
     } else if (tier === 'reasoning') {
         modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
         // Route to TurboQuant sidecar if enabled for reasoning
@@ -279,15 +286,18 @@ export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'defa
     // Default to OpenAI-compatible for Ollama/Clinivisa
     if (provider === 'ollama') {
         let activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_BASE_URL).trim());
-        if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
         let modelName = (process.env.OLLAMA_MODEL || DEFAULT_OLLAMA_MODEL).trim();
 
         if (tier === 'fast') {
             modelName = (process.env.OLLAMA_FAST_MODEL || DEFAULT_OLLAMA_FAST_MODEL).trim();
+            // Route to fast-tier llama-server (Gemma 4 E4B on :11432)
+            activeBaseUrl = resolveLocalUrl((process.env.OLLAMA_FAST_URL || DEFAULT_OLLAMA_FAST_URL).trim());
         } else if (tier === 'reasoning') {
             modelName = (process.env.OLLAMA_REASONING_MODEL || DEFAULT_OLLAMA_REASONING_MODEL).trim();
         }
+
+        if (!activeBaseUrl.endsWith('/v1')) activeBaseUrl = `${activeBaseUrl}/v1`;
 
         const handler = getLangChainHandler();
         const callbacks = handler ? [handler] : [];
