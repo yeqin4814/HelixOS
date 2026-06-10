@@ -146,8 +146,12 @@ export function buildAgents(): AgentsConfig {
   return ensureNonEmptyAgents(registry)
 }
 
-export const runtime = new CopilotRuntime({
-  agents: buildAgents(),
-})
+let _runtime: CopilotRuntime | null = null
+export function getRuntime(): CopilotRuntime {
+  if (!_runtime) {
+    _runtime = new CopilotRuntime({ agents: buildAgents() })
+  }
+  return _runtime
+}
 
 export const serviceAdapter = new ExperimentalEmptyAdapter()

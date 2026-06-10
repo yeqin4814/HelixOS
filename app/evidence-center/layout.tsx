@@ -42,6 +42,7 @@ export default function EvidenceCenterLayout({ children }: { children: React.Rea
 
     const navItems: NavItem[] = [
         { label: "Portfolio", href: "/evidence-center", icon: LayoutDashboard },
+        { label: "Foresight", href: "/evidence-center/foresight", icon: Sparkles },
         { label: "Cohort Library", href: "/evidence-center/cohorts", icon: Library },
         { label: "Variable Library", href: "/evidence-center/variables", icon: Binary },
     ]

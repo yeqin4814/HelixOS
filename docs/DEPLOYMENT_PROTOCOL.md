@@ -29,9 +29,17 @@ When deploying to remote hosts (e.g., Blackwell `100.102.193.58`), follow these 
 To sync the **contents** of a directory without creating a nested copy, always use the trailing dot (`.`) in the source path.
 
 **RECOMMENDED: rsync with --delete**
-To ensure stale files don't break the build (e.g. old shim redirects), always use `rsync` with the `--delete` flag. Exclude `data/` to avoid overwriting production data, but explicitly sync DB files if needed:
+To ensure stale files don't break the build (e.g. old shim redirects), always use `rsync` with the `--delete` flag. Exclude `data/` to avoid overwriting production data, and **always exclude `.env.production.local`** because it is remote-only (contains the Cloudflare tunnel token and is never committed locally — a sync without this exclude wipes it and blocks the build):
 ```bash
-rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' --exclude '.agent' --exclude 'artifacts' --exclude 'data/' ./ qin@<host>:~/helix-os-prod/
+rsync -avz --delete \
+  --exclude 'node_modules' --exclude '.git' --exclude '.next' --exclude '.agent' \
+  --exclude 'artifacts' --exclude 'data/' --exclude '.env.production.local' \
+  ./ qin@<host>:~/helix-os-prod/
+```
+
+**If you already wiped `.env.production.local`** (build fails with `env file ... not found`), recover from the running container before rebuilding:
+```bash
+ssh qin@<host> 'docker exec helix-os-prod-app-1 env | grep -E "^(NODE_ENV|PORT|NEXT_PUBLIC_DEMO_MODE|BLACKWELL_NATIVE_ENABLED|NODE_OPTIONS|DB_PATH|AUTH_DB_PATH|CLOUDFLARE_TUNNEL_TOKEN)=" | sort > /home/qin/helix-os-prod/.env.production.local && chmod 600 /home/qin/helix-os-prod/.env.production.local'
 ```
 
 **FALLBACK: scp (Does not remove stale files)**
@@ -290,8 +298,11 @@ cd /Users/qin.ye/Documents/Projects/Helix/HelixOS.worktrees/<branch>
 grep -n "function getRawDb" packages/core/db/src/factory.ts
 grep -n "function getRuntime" app/api/copilotkit/runtime.ts
 
-# 2. Full directory rsync with --delete (Section 2.1)
-rsync -avz --delete --exclude 'node_modules' --exclude '.git' --exclude '.next' --exclude '.agent' --exclude 'artifacts' --exclude 'data/' ./ qin@192.168.1.201:/home/qin/helix-os-prod/
+# 2. Full directory rsync with --delete (Section 2.1) — note .env.production.local exclude
+rsync -avz --delete \
+  --exclude 'node_modules' --exclude '.git' --exclude '.next' --exclude '.agent' \
+  --exclude 'artifacts' --exclude 'data/' --exclude '.env.production.local' \
+  ./ qin@192.168.1.201:/home/qin/helix-os-prod/
 
 # 3. Verify a known-new string landed on the remote (Section 2.2)
 ssh qin@192.168.1.201 'grep -n "<unique-string-from-your-change>" /home/qin/helix-os-prod/<expected-path>'

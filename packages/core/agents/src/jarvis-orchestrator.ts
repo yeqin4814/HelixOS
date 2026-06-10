@@ -24,8 +24,9 @@ export class JarvisOrchestrator extends GraphOrchestrator<JarvisGraphType, Jarvi
     } as any;
   }
 
-  protected mapStateToResult(state: JarvisGraphType, ctx: AgentRunContext): JarvisResponse {
+  protected mapStateToResult(state: JarvisGraphType, ctx: AgentRunContext, threadId: string): JarvisResponse {
     void ctx;
+    void threadId;
     if (state.finalResponse) {
       return state.finalResponse;
     }

@@ -19,6 +19,7 @@
     "lint": "eslint",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:orchestrator-parity": "vitest run tests/unit/vitest-tests/platform-orchestrator-graph-parity.test.ts tests/unit/vitest-tests/platform-orchestrator-wave1-tdd.test.ts tests/unit/vitest-tests/platform-orchestrator-wave2-tdd.test.ts tests/unit/vitest-tests/platform-orchestrator-wave3-tdd.test.ts",
     "init:dev": "bash scripts/init-dev.sh",
     "verify:baseline": "bash scripts/verify-baseline.sh",
     "verify:changed": "bash scripts/verify-changed.sh",

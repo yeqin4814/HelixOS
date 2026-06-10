@@ -1,160 +1,224 @@
-# Helix OS: Architectural Overview
+# Helix OS: Architecture Overview
 
-**Helix OS** is a unified, persona-driven "Operating System" designed for Chief Data Officers (CDOs) and their teams in pharmaceutical enterprises. It bridges the gap between fragmented data utilities and executive decision-making through a proactive **"Signal" Architecture**.
+Updated: June 2026
 
----
-
-## 1. Architectural Philosophy: The "Signal" Strategy
-
-Unlike traditional data platforms that focus on raw table accessibility, Helix OS prioritizes **High-Density Signal Production**. 
-- **Proactive Governance**: Governance is not a manual checkpoint but an automated background process.
-- **Verification Loops**: Every action (access, quality check, policy update) is part of a continuous loop of automated validation and human-AI collaboration.
-- **Associative Intelligence**: Moving from simple search to a high-fidelity discovery engine that mimics scientific reasoning via hybrid retrieval.
-- **Persona Centricity**: The interface adapts its density and aesthetics based on the user's mission (Ops vs. Discovery vs. Insights).
+Helix OS is a unified, persona-driven operating system for data, evidence, governance, and AI operations in regulated life sciences settings. The platform is designed as an enterprise multi-agent system with explicit orchestration, guardrails, and human approval surfaces.
 
 ---
 
-## 2. The 4-Layer Foundation
+## 1. Architectural Philosophy: Signal, Control, and Execution
 
-Helix OS is structured into four distinct layers that define how users interact with and govern data assets.
+Helix OS is built around a signal-first strategy: convert fragmented operational telemetry, policy state, and evidence activity into decision-ready outputs.
 
-### Layer 1: Human Interface (The "Single Pane of Glass")
-Persona-based dashboards providing a unified experience across all governance modules. 
-- **Ops Mode**: High-contrast, executive-level "Command Center".
-- **Discovery Mode**: Commercial/Blue branded "Data Marketplace".
-- **Insights Mode**: "Decision Board" workspace for analysts.
-
-### Layer 2: Agentic Intelligence (The "Brain")
-A hierarchical multi-agent ecosystem powered by **VoltAgent**. 
-- **Sandboxed Execution**: Agents operate in secure, isolated environments via **NVIDIA NeMo-Claw**.
-- **Orchestration**: Specialized sub-agents manage data health, access, and compliance autonomously.
-
-### Layer 3: Associative Intelligence Core (The "Context")
-The platform's knowledge substrate, evolved from a simple middleware into a multi-dimensional retrieval engine:
-- **Triple-Path Discovery**: Simultaneous querying of BM25 (Keyword), Vector (Semantic), and Knowledge Graph (Relationship) stores.
-- **Reciprocal Rank Fusion (RRF)**: A consensus algorithm that weights findings across retrieval streams.
-- **Policy-as-Code**: Executable governance rules integrated directly into agent reasoning.
-
-### Layer 4: Utility Integration (The "Grip")
-Bi-directional connectors and MCP (Model Context Protocol) servers:
-- **Medical MCP**: Authoritative medical sources (PubMed, ClinicalTrials.gov).
-- **Notebook MCP**: Project-specific research and study knowledge.
-- **Enterprise Warehouses**: Snowflake, Databricks, and Turso (Edge SQLite).
+Core principles:
+- Signal over raw table access: prioritize actionability and confidence, not data volume.
+- Governance by default: policy, access, and traceability are embedded in runtime paths.
+- Multi-agent execution with explicit orchestration: route, execute, synthesize, and verify across specialized agents.
+- Human-in-the-loop by design: high-risk decisions expose approval and override controls.
+- Persona-aware interaction: interfaces adapt density and interaction model by mission context.
 
 ---
 
-## 3. The Multi-Agent Ecosystem (Hybrid Reasoning)
+## 2. Foundation Model: Runtime Layers
 
-Helix OS utilizes a dual-engine architecture to balance ultra-fast UX with regulatory-grade deep reasoning.
+Helix OS currently operates as a layered runtime with clear separation of concerns.
 
-### 3.1 Orchestration Frameworks
-- **VoltAgent**: Primary real-time orchestrator for EASL and Platform Agents. Handles sub-agent planning and multi-tool execution.
-- **Mastra**: Deep Analysis engine for background asynchronous workflows.
-- **Nexus Provider**: The bridge to **NVIDIA Blackwell** compute nodes for high-scale agent execution and synthesis.
+### Layer 1: Experience and Interaction
+- Next.js App Router experience surfaces across management, evidence, quality, marketplace, insights, governance, and safety domains.
+- Persona-centric workspaces with specialized interaction density.
+- Generative UI surfaces for agent-guided workflows and approval interactions.
 
-### 3.2 Triple-Path Retrieval Pattern
-To ensure scientific rigor, the OS implements the **Triple-Path Retrieval** blueprint from LLM Wiki v2:
+### Layer 2: API and Application Services
+- Next.js server routes and server actions for domain services and integrations.
+- Better Auth based identity and authorization boundary.
+- Domain route families include agent, evidence, governance, marketplace, connectors, diagnostics, and protocol surfaces.
 
-```mermaid
-graph LR
-    Query[Scientific Query] --> Split[Stream Splitter]
-    Split --> BM25[BM25 Keyword Search]
-    Split --> Vector[Vector Semantic Search]
-    Split --> Graph[Knowledge Graph Traversal]
-    
-    BM25 --> RRF[Reciprocal Rank Fusion]
-    Vector --> RRF
-    Graph --> RRF
-    
-    RRF --> Weighted[Multi-Factor Weighted Scoring]
-    Weighted --> Result[High-Fidelity Finding]
-```
+### Layer 3: Orchestration and Multi-Agent Runtime
+- Platform agent registry exposes 11 platform agents through a single facade.
+- Orchestration patterns combine:
+  - LangGraph workflow graphs for stateful execution.
+  - AbstractOrchestrator lifecycle pipeline for middleware-driven execution.
+- Core execution concerns include routing, checkpointing, retries, synthesis, and guardrail middleware.
 
-### 3.3 Platform Agent Summary
+### Layer 4: Data and Semantic Substrate
+- Local and cloud SQLite/LibSQL runtime with Turso synchronization workflows.
+- OMOP-aligned model surfaces and enterprise schema alignment.
+- EASL semantic substrate provides cross-agent context and shared semantics.
 
-| Agent | Domain | Role | Key Output |
-| :--- | :--- | :--- | :--- |
-| **Policy Agent** | Governance | Enforcement | Deployed technical rules from natural language policies. |
-| **Quality Agent** | Observability | Trust | Real-time "Trust Scores" and automated anomaly remediation. |
-| **Access Agent** | Identity | Security | Just-in-Time (JIT) access and automated audit trails. |
-| **Search Agent** | Discovery | Findability | RRF-fused semantic ranking across federated catalogs. |
-| **KPI Agent** | Reporting | Value | Executive signals for ROI and operational health. |
-| **Semantic Agent** | Infrastructure | Lead | Unified cognitive substrate and Associative Knowledge Graph. |
-| **Evidence Agent**| Clinical | Rigor | Multi-factor weighted RWE study design (Recency, Authority, Impact). |
-
-### 3.4 Multi-Factor Relevance Scoring
-Findings are prioritized using a weighted oracle engine:
-- **Weighted Scoring**: Multi-factor breakdown (e.g., 35% Semantic, 30% Recency, 25% Authority, 10% Clinical Impact).
-- **Confidence Curves**: Automated decay of evidence relevance as new clinical data emerges (Supersession Detection).
+### Layer 5: External Systems and Tooling
+- External biomedical, enterprise, and warehouse integrations.
+- MCP and connector-driven tool invocation model.
+- Research and protocol workflows integrate external sources and internal governance signals.
 
 ---
 
-## 4. Persona Experience Modes
+## 3. Multi-Agent System: Current Architecture State
 
-| Mode | Target User | Aesthetic | Primary Objective |
-| :--- | :--- | :--- | :--- |
-| **Ops Mode** | CDO / Leadership | High-Contrast Dark | Risk heatmaps, KPI overviews, and issue triage. |
-| **Discovery Mode** | Business User | Helix Blue | Finding "Gold" standard datasets and requesting access. |
-| **Insights Mode** | Research Scientist| Emerald / Slate | Associative research, finding capture, and study design. |
+Helix OS currently exposes 11 platform agents:
+- quality-agent
+- policy-agent
+- access-agent
+- kpi-agent
+- search-agent
+- insights-agent
+- marketplace-agent
+- registry-agent
+- semantic-agent
+- evidence-agent
+- team-agent
 
----
+### 3.1 Orchestration Modes
 
-## 5. Module Ecosystem
+1. LangGraph workflow orchestration
+- Used for stateful multi-step execution graphs.
+- Common graph concerns: START/END transitions, route nodes, execute nodes, synthesize nodes, checkpointing.
+- Present across multiple orchestration graphs in core agent runtime.
 
-- **Executive Command Center**: Global risk and value oversight.
-- **Data Marketplace**: The "Storefront" for governed data products.
-- **Quality Center**: Automated observability and cleansing.
-- **Policy Center**: Centralized "Policy-as-Code" library.
-- **AI Registry**: Governance of models, lineage, and Blackwell-scale compute.
-- **Research Notebook**: Associative discovery and evidence capture for RWE.
+2. AbstractOrchestrator lifecycle orchestration
+- Middleware pipeline before and after execution.
+- Runtime hooks support guardrails, tracing, and controlled execution context.
 
----
+3. Agent registry facade
+- Centralized platform registry with lazy registration for selected orchestrators.
+- Uniform metadata and fleet retrieval for control-plane visibility.
 
-## 6. Core Tech Stack
-- **Framework**: Next.js 14+ (App Router).
-- **Styling**: Tailwind CSS v4 featuring the "Modern Data Command" design system.
-- **Intelligence**: Dual-framework (VoltAgent + Mastra) with NVIDIA NeMo-Claw sandboxing.
-- **GPU Infrastructure**: **NVIDIA Blackwell** for high-density inference and synthesis.
-- **Database**: Hybrid SQLite (WAL) and LibSQL (Turso) with vector extensions.
-- **Protocols**: MCP (Model Context Protocol) for tool-centric agent extensibility.
+### 3.2 Runtime Control Primitives
 
----
-
-## 7. API Ecosystem & Integration Pattern
-
-The platform exposes a secure, standardized API layer designed for machine-to-machine trust.
-
-### 7.1 Core API Routes
-- **`/api/agents`**: The primary gateway for agent interaction. Supports `GET` (fleet status) and `POST` (intent execution).
-- **`/api/marketplace`**: Handles discovery, fulfillment negotiations, and asset metadata retrieval.
-- **`/api/auth`**: Persona-managed identity lifecycle via **better-auth**.
-- **`/api/governance`**: Immutable audit logs and policy-as-code deployment triggers.
-
-### 7.2 Security Strategy
-- **Persona-Managed RBAC**: Logic-level enforcement of CDO vs. Analyst permissions.
-- **JWT-Based Sessions**: Secure, encrypted tokens stored in HTTP-only cookies.
-- **Circuit Breakers**: Automatic API throttling and failover if downstream warehouses (Snowflake/Turso) exhibit latency spikes.
+The current agent framework uses explicit control primitives:
+- Intent routing and task dispatch.
+- Stateful graph execution with checkpoint-aware progression.
+- Synthesis stage for structured outputs.
+- Guardrails and policy checks in middleware.
+- Human approval surface integration for high-impact actions.
 
 ---
 
-## 8. Physical Data Model
+## 4. Generative UI and Human Approval Surface
 
-### 8.1 Application Database (`helix.db` / Turso)
+Generative UI is part of the architecture, not just a front-end convenience.
 
-Managed via the `UnifiedDatabase` adapter, this stores operational signals and research associations.
+Current direction:
+- Agent state and workflow status are rendered into adaptive UI cards and guided interaction flows.
+- CopilotKit runtime and AG-UI compatible dependencies support agent-native interaction patterns.
+- Safety and workflow panels demonstrate agent-state-backed UI composition.
 
-```mermaid
-classDiagram
-    class Finding {
-        +String id (PK)
-        +String content
-        +Float relevance
-        +Float rrfScore
-        +JSON metadata
-        +DateTime timestamp
-        +String collection_id
-    }
-```
+Human-in-the-loop model:
+- Approval, override, and feedback actions are explicit interaction events.
+- Agent execution and UI confirmation loops are treated as one control path.
+- High-risk operations require visible control and confirmation surfaces.
 
-### 8.2 Authentication Database (`auth.db`)
-Managed via **better-auth** for persistent session and user management.
+---
+
+## 5. Persona and Module Topology
+
+Helix OS groups capability delivery by mission-oriented modules and personas.
+
+Representative module areas:
+- Executive and management command experiences.
+- Evidence and research workspaces.
+- Data quality and governance centers.
+- Marketplace and insight experiences.
+- Safety and protocol operation surfaces.
+
+Representative persona modes:
+- Leadership and management operations.
+- Data operations and triage.
+- Discovery and analytics users.
+- Scientific and evidence generation users.
+- Compliance and governance operators.
+
+---
+
+## 6. Core Technology Stack (Current)
+
+Application framework:
+- Node.js 20+ runtime with npm workspaces for monorepo package orchestration
+- Next.js 16.1.6 (App Router) for UI surfaces, route handlers, and server actions
+- React 19.2.3 for client and server component rendering
+- TypeScript 5.x across app, services, packages, and operational scripts
+
+AI and agent runtime:
+- LangGraph runtime via @langchain/langgraph
+- LangChain core/community integrations
+- Platform orchestrators and middleware in packages/core/agents
+
+Agent-native UI/runtime:
+- CopilotKit runtime and react-core integrations
+- AG-UI client dependency
+
+Security and identity:
+- better-auth
+
+Data and persistence:
+- better-sqlite3 for local operational SQLite access (default local path uses helix.db)
+- @libsql/client for LibSQL/Turso remote synchronization and cloud execution paths
+- DB operational scripts implemented in TypeScript (tsx/ts-node), including sync, seed, and bootstrap flows
+
+MCP server integration:
+- MCP client layer for agent-to-tool invocation with session-aware transport semantics
+- Nexus-hosted MCP endpoints in runtime flows, including Medical MCP and Open Notebook MCP
+- Wiki Compiler and PubMed-oriented MCP tooling in agent tool surfaces
+
+Enterprise data connectors:
+- Connector route family under app/api/connectors for enterprise system access
+- Current connector surfaces include Athena, Collibra, Databricks, Snowflake, and DQ workflows
+- Connector model is used to normalize external enterprise metadata and analytics signals into Helix runtime paths
+
+Observability and integration tooling:
+- Langfuse and langfuse-langchain
+- Enterprise and scientific connector surfaces via route and service layers
+
+---
+
+## 7. API and Integration Surfaces
+
+The API layer is organized by domain route families under app/api, including:
+- agents
+- auth
+- connectors
+- diagnostics
+- evidence and evidence-center
+- insights
+- marketplace
+- health
+- protocol and protocols
+- safety
+- copilotkit
+- nexus and omop
+
+Integration model:
+- Domain APIs orchestrate internal agents plus external systems.
+- Connector-first pattern for enterprise data and tooling.
+- Dedicated health and diagnostics routes support operational visibility.
+
+---
+
+## 8. Data, Semantic, and Governance Model
+
+Current state emphasizes strong coupling between data operations and governance controls.
+
+Data model characteristics:
+- SQLite/LibSQL operational store patterns with cloud synchronization.
+- OMOP-aligned schema footprints in project artifacts and migration paths.
+- Persistent study and evidence workflow state.
+
+Semantic model characteristics:
+- EASL domain types and EASL-oriented workspace surface.
+- Shared context and semantic continuity across agents.
+
+Governance characteristics:
+- Policy, access, and quality controls represented as active agent domains.
+- Runtime verification loops between orchestration, UI, and control outcomes.
+- Traceability and control posture are first-class architecture requirements.
+
+---
+
+## 9. Active Evolution Areas
+
+Areas under active refinement:
+- Full convergence of orchestration patterns around LangGraph state semantics.
+- Stronger typed readiness and fleet-health contract surfaces.
+- Expanded generative UI coverage across more domain workspaces.
+- Continued hardening of policy-aware, multi-agent execution for regulated workflows.
+
+This document is architecture-level guidance and should be read together with implementation-level artifacts such as platform agent registry, orchestration graphs, route families, and architecture review findings.

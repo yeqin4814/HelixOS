@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { getLangChainModel, logger } from '../voltagent-config';
 import { HelixBaseState } from './helix-state';
 import { auditService } from '../semantic/audit-service';
-// import { platformAgents } from '../platform-agents';
+import { platformAgents } from '../platform-agents';
 import crypto from 'crypto';
 
 /**
@@ -32,7 +32,7 @@ export type TeamGraphType = typeof TeamGraphState.State;
 async function decomposeNode(state: TeamGraphType) {
     logger.info(`[TEAM-GRAPH] Decomposing directive: ${state.directive}`);
 
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const structuredModel = model.withStructuredOutput(z.object({
@@ -64,8 +64,7 @@ async function executeNode(state: TeamGraphType) {
     const dependentTasks = state.plan.filter(s => s.dependsOn && s.dependsOn.length > 0);
 
     const execResults: Record<string, any> = {};
-    const { platformAgents } = require('../platform-agents');
-    
+
     // Parallel execution for independent tasks
     const independentResults = await Promise.all(independentTasks.map(async (step) => {
         const agent = platformAgents[`${step.agentId}-agent` as keyof typeof platformAgents];
@@ -105,7 +104,7 @@ async function executeNode(state: TeamGraphType) {
 }
 
 async function synthesizeNode(state: TeamGraphType) {
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const structuredModel = model.withStructuredOutput(z.object({

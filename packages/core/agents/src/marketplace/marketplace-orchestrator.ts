@@ -1,25 +1,48 @@
-import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
 import { logger } from '../voltagent-config';
+import { marketplaceGraph, type MarketplaceGraphType } from '../orchestration/marketplace-graph';
 
-class MarketplaceOrchestrator extends AbstractOrchestrator<any> {
+class MarketplaceOrchestrator extends GraphOrchestrator<MarketplaceGraphType, any> {
     protected readonly agentId = 'marketplace-agent';
     public readonly agentName = 'Marketplace Agent';
+
+    constructor() {
+        super(marketplaceGraph);
+    }
 
     public getSubAgents() {
         return [];
     }
 
     public readonly purpose = 'Strategic Concierge for data asset procurement and fit-for-purpose scoring';
-    public readonly version = '3.0.0-LANGGRAPH';
+    public readonly version = '3.1.0-GRAPH-HARDENED';
 
-    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+    protected mapContextToState(ctx: AgentRunContext): MarketplaceGraphType {
         return {
-            text: `${this.agentName} is pending migration to LangGraph.`,
-            state: {},
-            traces: ctx.traces,
+            messages: [],
+            requestId: ctx.runId || ctx.requestId,
+            request: ctx.request,
+            intent: 'unknown',
+            assets: [],
+            toolResults: [],
+            results: {},
+            auditTrail: [],
+            finalResponse: ''
+        } as any;
+    }
+
+    protected mapStateToResult(state: MarketplaceGraphType, ctx: AgentRunContext, threadId: string): any {
+        void ctx;
+        return {
+            text: state.finalResponse || 'Marketplace request complete.',
+            results: state.results,
+            toolResults: state.toolResults,
+            assets: state.assets,
+            intent: state.intent,
+            auditTrail: state.auditTrail,
             threadId,
+            state
         };
     }
 

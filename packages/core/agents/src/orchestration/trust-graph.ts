@@ -54,7 +54,7 @@ async function routeNode(state: TrustGraphType) {
 async function synthesizeNode(state: TrustGraphType) {
     logger.info(`[TRUST-GRAPH] Synthesizing trust score...`);
     
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const schema = z.object({

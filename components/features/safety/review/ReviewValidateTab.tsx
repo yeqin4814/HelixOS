@@ -36,6 +36,10 @@ interface ReviewValidateTabProps {
   onAssignToMe: (signalId: string) => void
   onUnassign: (signalId: string) => void
   onMoveToInReview: (signalId: string) => void
+  onRefreshLiterature?: (signalId: string) => void
+  onGenerateAiDraft?: (signalId: string) => void
+  onOpenReports?: () => void
+  literatureLoading?: boolean
   onOpenScanReviewItem: (item: SafetyScanReviewItem) => void
   onDismissScanReviewItem: (itemId: string) => void
   onStateChange: (state: SafetySignalDisplayState | undefined) => void

@@ -26,7 +26,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         }
     },
     { 
-        name: "Dashboard", 
+        name: "Governance", 
         href: "/command-center", 
         icon: LayoutDashboard, 
         visibleTo: ["admin"], 

@@ -3,6 +3,7 @@
 import React from "react"
 import { TrendingUp } from "lucide-react"
 import { Button } from "@/components/atomic/button"
+import Link from "next/link"
 
 export function HubHeader() {
     return (
@@ -22,6 +23,9 @@ export function HubHeader() {
             </div>
             
             <div className="flex items-center gap-4">
+                <Button asChild variant="outline" className="bg-fuchsia-900/40 border-fuchsia-500/30 text-fuchsia-200 hover:text-white hover:bg-fuchsia-800/40 font-bold uppercase tracking-widest text-[10px] px-6 h-12 rounded-lg">
+                    <Link href="/research-lab/campaigns/foresight-mock">Foresight Mockups</Link>
+                </Button>
                 <Button variant="outline" className="bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 font-bold uppercase tracking-widest text-[10px] px-6 h-12 rounded-lg">
                     Export Report
                 </Button>

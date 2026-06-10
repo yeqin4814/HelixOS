@@ -19,6 +19,10 @@ See [docs/harness/SKILL_CATALOG.md](./docs/harness/SKILL_CATALOG.md) for the ful
 
 Before starting new work, follow [docs/harness/SESSION_PROTOCOL.md](./docs/harness/SESSION_PROTOCOL.md).
 
+## Loop engineering — maker/checker split
+
+For any loop with a self-correction or quality-gate step, the checker must run in a fresh subagent invocation or skill — never as a later prompt in the same conversation as the maker. See [docs/loop-engineering.md](./docs/loop-engineering.md).
+
 ## Build, QA, and deploy
 
 - Build protocol: [docs/harness/BUILD_PROTOCOL.md](./docs/harness/BUILD_PROTOCOL.md)
@@ -28,4 +32,26 @@ Before starting new work, follow [docs/harness/SESSION_PROTOCOL.md](./docs/harne
 ## Environment setup
 
 - Copy `.env.example` to `.env.local`
+- Ensure Node.js v20+ and npm v10+ are used.
 
+## Project overview
+
+Helix OS is a Next.js CDO Operating System for pharmaceutical companies. Key routes:
+- `/command-center` — Intent launcher (textarea + module dropdown + governance-agent chip + stat pills); Overview / Mission Control / Requests / Issues / Scorecard are tool selections inside the launcher
+- `/marketplace` — Data asset discovery and access management
+- `/evidence-center` — Evidence portfolio, cohort library, study canvas
+- `/research-notebook` — Discovery, screening, synthesis
+- `/dossier` — Dossier authoring, data room, surveillance
+- `/quality` — Quality monitoring, fit assessment, lineage
+- `/safety` — Signal discovery, FAERS, PubMed monitoring
+- `/protocols` — Protocol authoring
+- `/insights` — Executive insights (business/clinical zones)
+- `/jarvis` — Conversational AI agent workspace
+- `/governance` — Policy management and governance
+- `/contracts` — Data contract management
+- `/lineage` — Data lineage visualization
+- `/observability` — Platform observability
+- `/ai-model-registry` — AI model catalog and benchmarking
+
+See [CLAUDE.md](./CLAUDE.md) for detailed architecture.
+See [`.planning/STATE.md`](./.planning/STATE.md) for current milestone and phase state.

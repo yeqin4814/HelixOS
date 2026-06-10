@@ -34,7 +34,7 @@ export abstract class GraphOrchestrator<TState, TResult> extends AbstractOrchest
       },
     });
 
-    return this.mapStateToResult(finalState, ctx);
+    return this.mapStateToResult(finalState, ctx, threadId);
   }
 
   /**
@@ -43,7 +43,9 @@ export abstract class GraphOrchestrator<TState, TResult> extends AbstractOrchest
   protected abstract mapContextToState(ctx: AgentRunContext): TState;
 
   /**
-   * Extract final result from terminal graph state
+   * Extract final result from terminal graph state.
+   * `threadId` is the LangGraph checkpoint thread id used for this invocation
+   * (not `ctx.requestId`/`ctx.runId`, which are per-request UUIDs).
    */
-  protected abstract mapStateToResult(state: TState, ctx: AgentRunContext): TResult;
+  protected abstract mapStateToResult(state: TState, ctx: AgentRunContext, threadId: string): TResult;
 }

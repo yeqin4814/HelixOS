@@ -7,12 +7,13 @@
  */
 
 import { z } from 'zod';
-import { AbstractOrchestrator } from './core/abstract-orchestrator';
+import { GraphOrchestrator } from './core/graph-orchestrator';
 import { 
     type AgentRunContext 
 } from './agent-middleware';
 import { logger } from './voltagent-config';
 import { registerEvidenceAgent } from './platform-agents';
+import { evidenceGraph, type EvidenceGraphType } from './orchestration/evidence-graph';
 
 export const EvidencePlatformStateSchema = z.object({
     requestId: z.string(),
@@ -29,9 +30,13 @@ export const EvidencePlatformStateSchema = z.object({
 
 export type EvidencePlatformState = z.infer<typeof EvidencePlatformStateSchema>;
 
-export class EvidenceOrchestrator extends AbstractOrchestrator<any> {
+export class EvidenceOrchestrator extends GraphOrchestrator<EvidenceGraphType, any> {
   protected readonly agentId = 'evidence-agent';
   public readonly agentName = 'Evidence Agent';
+
+  constructor() {
+    super(evidenceGraph);
+  }
 
   public getSubAgents() {
     return [
@@ -43,13 +48,30 @@ export class EvidenceOrchestrator extends AbstractOrchestrator<any> {
     ];
   }
 
-  protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-    logger.info(`[Evidence Orchestrator] Pending LangGraph migration — returning stub response`);
+  protected mapContextToState(ctx: AgentRunContext): EvidenceGraphType {
     return {
-        text: "Evidence Agent is pending migration to LangGraph.",
-        state: {},
-        traces: ctx.traces,
+        messages: [],
+        requestId: ctx.runId || ctx.requestId,
+        request: ctx.request,
+        intent: 'unknown',
+        results: {},
+        auditTrail: [],
+        finalResponse: '',
+        tokenUsage: 0
+    } as any;
+  }
+
+  protected mapStateToResult(state: EvidenceGraphType, ctx: AgentRunContext, threadId: string): any {
+    void ctx;
+    return {
+        text: state.finalResponse || 'Evidence orchestration complete.',
+        request: state.request,
+        intent: state.intent,
+        results: state.results,
+        auditTrail: state.auditTrail,
+        tokenUsage: state.tokenUsage,
         threadId,
+        state
     };
   }
 
@@ -73,7 +95,7 @@ const orchestrator = new EvidenceOrchestrator();
 export const evidencePlatformOrchestrator = {
     name: orchestrator.agentName,
     purpose: 'Orchestration of RWE studies, causal inference, and regulatory reporting',
-    version: '3.0.0-LANGGRAPH',
+  version: '3.1.0-GRAPH-HARDENED',
     getSubAgents: () => orchestrator.getSubAgents(),
     generateText: async (message: string, options: { threadId?: string } = {}) => {
         return orchestrator.execute(message, options.threadId);

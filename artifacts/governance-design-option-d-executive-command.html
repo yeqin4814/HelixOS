@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Governance Command Center — Option D: Executive Command</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #020617;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0;
+        }
+        
+        /* Split Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            min-height: 100vh;
+        }
+        
+        /* Left Side: Hero Section + Primary Data */
+        .left-panel {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.1), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .header-section {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-family: 'Fira Code', monospace;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Hero KPI */
+        .hero-kpi {
+            position: relative;
+            z-index: 1;
+            margin: 60px 0;
+        }
+        
+        .kpi-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .kpi-block {
+            border-left: 3px solid #22c55e;
+            padding-left: 24px;
+        }
+        
+        .kpi-block.warning {
+            border-left-color: #ef4444;
+        }
+        
+        .kpi-block.warning .kpi-num {
+            color: #ef4444;
+        }
+        
+        .kpi-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+        
+        .kpi-num {
+            font-size: 56px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: #22c55e;
+            margin-bottom: 8px;
+        }
+        
+        .kpi-note {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        
+        /* Status Indicator */
+        .status-section {
+            position: relative;
+            z-index: 1;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .status-label {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        
+        .status-bar {
+            flex: 1;
+            margin: 0 24px;
+            height: 4px;
+            background: rgba(148, 163, 184, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .status-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+        }
+        
+        .status-percent {
+            font-size: 12px;
+            font-family: 'Fira Code', monospace;
+            color: #22c55e;
+            min-width: 45px;
+            text-align: right;
+        }
+        
+        /* Right Sidebar */
+        .right-panel {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border-left: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 60px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .side-section h3 {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .alert {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 3px solid #ef4444;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .alert-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ef4444;
+            margin-bottom: 4px;
+        }
+        
+        .alert-desc {
+            font-size: 11px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        
+        .quick-action {
+            padding: 12px 16px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 6px;
+            color: #22c55e;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 200ms ease;
+            margin-bottom: 8px;
+        }
+        
+        .quick-action:hover {
+            background: rgba(34, 197, 94, 0.2);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.1);
+        }
+        
+        .quick-action.secondary {
+            background: rgba(148, 163, 184, 0.05);
+            border-color: rgba(148, 163, 184, 0.1);
+            color: #cbd5e1;
+        }
+        
+        .quick-action.secondary:hover {
+            background: rgba(148, 163, 184, 0.1);
+        }
+        
+        /* Mini Cards */
+        .mini-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .mini-label {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+        
+        .mini-value {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: #22c55e;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .right-panel {
+                border-left: none;
+                border-top: 1px solid rgba(148, 163, 184, 0.1);
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .side-section {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-grid">
+            <!-- Left: Primary Focus -->
+            <div class="left-panel">
+                <div class="header-section">
+                    <h1 class="title">Governance Command Center</h1>
+                    <p class="subtitle">Option D: Executive Command — Bold focus, strategic view, action-first</p>
+                </div>
+                
+                <div class="hero-kpi">
+                    <div class="kpi-group">
+                        <div class="kpi-block">
+                            <div class="kpi-label">Governance Score</div>
+                            <div class="kpi-num">8.7</div>
+                            <div class="kpi-note">↑ 0.3 vs last quarter</div>
+                        </div>
+                        <div class="kpi-block warning">
+                            <div class="kpi-label">Critical Gaps</div>
+                            <div class="kpi-num">3</div>
+                            <div class="kpi-note">Immediate attention required</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="status-section">
+                    <div class="status-row">
+                        <span class="status-label">Policy Compliance</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 94%"></div>
+                        </div>
+                        <span class="status-percent">94%</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">Access Control</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 89%"></div>
+                        </div>
+                        <span class="status-percent">89%</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">Audit Logging</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 92%"></div>
+                        </div>
+                        <span class="status-percent">92%</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">Encryption Standards</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 95%"></div>
+                        </div>
+                        <span class="status-percent">95%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: Actions & Alerts -->
+            <div class="right-panel">
+                <div class="side-section">
+                    <h3>🔴 Critical Alerts</h3>
+                    <div class="alert">
+                        <div class="alert-title">Access Gap #2087</div>
+                        <div class="alert-desc">AWS IAM role over-provisioned in prod environment</div>
+                    </div>
+                    <div class="alert">
+                        <div class="alert-title">Audit Trail Gap #2091</div>
+                        <div class="alert-desc">Missing events in API logs (3 days)</div>
+                    </div>
+                    <div class="alert">
+                        <div class="alert-title">Policy Expiration</div>
+                        <div class="alert-desc">Data retention policy expires 5/31/2026</div>
+                    </div>
+                </div>
+                
+                <div class="side-section">
+                    <h3>⚡ Actions</h3>
+                    <button class="quick-action">Remediate #2087</button>
+                    <button class="quick-action">Review Audit Logs</button>
+                    <button class="quick-action">Schedule Policy Review</button>
+                    <button class="quick-action secondary">View Full Queue</button>
+                </div>
+                
+                <div class="side-section">
+                    <h3>📊 Key Metrics</h3>
+                    <div class="mini-card">
+                        <div class="mini-label">Active Policies</div>
+                        <div class="mini-value">24</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-label">Violations (30d)</div>
+                        <div class="mini-value">8</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-label">Risk Score</div>
+                        <div class="mini-value">4.2/10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

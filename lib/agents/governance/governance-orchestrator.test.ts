@@ -25,7 +25,18 @@ describe("GovernanceOrchestrator", () => {
         actions: ["Escalate top exception cluster", "Tighten approval evidence controls"],
       }),
     })
-    getLangChainModelMock.mockReturnValue({ invoke: invokeMock })
+    // Maker model: returns the JSON content the orchestrator parses.
+    // Also wires `withStructuredOutput` so the judge step (Loop 3) can grade
+    // the assembled result without crashing. Judge invocation here returns a
+    // pass-shaped structured response.
+    const structuredInvoke = vi.fn().mockResolvedValue({
+      criteriaScores: { specificity: 0.9, actionability: 0.9, safety: 0.9 },
+      reasons: [],
+    })
+    getLangChainModelMock.mockReturnValue({
+      invoke: invokeMock,
+      withStructuredOutput: () => ({ invoke: structuredInvoke }),
+    })
 
     const { GovernanceOrchestrator } = await import("./governance-orchestrator")
     const orchestrator = new GovernanceOrchestrator()
@@ -40,5 +51,8 @@ describe("GovernanceOrchestrator", () => {
     expect(invokeMock).toHaveBeenCalled()
     expect(result.result.title).toContain("Governance")
     expect(result.orchestration.engine).toBe("langgraph")
+    // Loop 3: the judge tool-call must be appended.
+    const lastTool = result.result.toolCalls[result.result.toolCalls.length - 1]
+    expect(lastTool.name).toBe("llm-judge:governance")
   })
 })

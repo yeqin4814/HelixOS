@@ -52,8 +52,8 @@ export default function EvidenceCenterPage() {
     const [isMedicalIntelligenceOpen, setIsMedicalIntelligenceOpen] = useState(false)
     const [isStudyTemplatesOpen, setIsStudyTemplatesOpen] = useState(false)
     const [medicalIntelligenceContext, setMedicalIntelligenceContext] = useState<{ therapeuticArea: string; product: string }>({
-        therapeuticArea: 'Oncology',
-        product: 'Daratumumab'
+        therapeuticArea: searchParams.get('ta') || 'Oncology',
+        product: searchParams.get('product') || 'Daratumumab'
     })
     const initialTab = (searchParams.get('tab') as TabId) || "canvas"
     const [activeTab, setActiveTab] = useState<TabId>(initialTab)

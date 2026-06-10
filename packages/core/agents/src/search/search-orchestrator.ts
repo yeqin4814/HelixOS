@@ -1,25 +1,43 @@
-import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
 import { logger } from '../voltagent-config';
+import { HumanMessage } from '@langchain/core/messages';
+import { searchGraph, type SearchGraphType } from '../orchestration/search-graph';
 
-class SearchOrchestrator extends AbstractOrchestrator<any> {
+class SearchOrchestrator extends GraphOrchestrator<SearchGraphType, any> {
     protected readonly agentId = 'search-agent';
     public readonly agentName = 'Search Agent';
+
+    constructor() {
+        super(searchGraph);
+    }
 
     public getSubAgents() {
         return [];
     }
 
     public readonly purpose = 'Enables asset discovery, semantic search, and cross-catalog federation';
-    public readonly version = '3.0.0-LANGGRAPH';
+    public readonly version = '3.1.0-GRAPH-HARDENED';
 
-    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+    protected mapContextToState(ctx: AgentRunContext): SearchGraphType {
         return {
-            text: `${this.agentName} is pending migration to LangGraph.`,
-            state: {},
-            traces: ctx.traces,
+            messages: [new HumanMessage(ctx.request)],
+            requestId: ctx.runId || ctx.requestId,
+            intent: 'unknown',
+            results: {},
+            auditTrail: []
+        } as any;
+    }
+
+    protected mapStateToResult(state: SearchGraphType, ctx: AgentRunContext, threadId: string): any {
+        void ctx;
+        return {
+            text: state.finalResponse || 'Search request complete.',
+            results: state.results,
+            intent: state.intent,
+            auditTrail: state.auditTrail,
             threadId,
+            state
         };
     }
 

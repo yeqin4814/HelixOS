@@ -1,32 +1,64 @@
 import { calculatorAgent, forecasterAgent, alerterAgent } from './sub-agents';
-import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
 import { logger } from '../voltagent-config';
+import { HumanMessage } from '@langchain/core/messages';
+import { kpiGraph, type KPIGraphType } from '../orchestration/kpi-graph';
 
-class KPIOrchestrator extends AbstractOrchestrator<any> {
+class KPIOrchestrator extends GraphOrchestrator<KPIGraphType, any> {
     protected readonly agentId = 'kpi-agent';
     public readonly agentName = 'KPI Agent';
+
+    constructor() {
+        super(kpiGraph);
+    }
 
     public getSubAgents() {
         return [calculatorAgent, forecasterAgent, alerterAgent];
     }
 
     public readonly purpose = 'Tracks governance metrics, generates reports, and provides insights';
-    public readonly version = '3.0.0-LANGGRAPH';
+    public readonly version = '3.1.0-GRAPH-HARDENED';
 
-    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+    protected mapContextToState(ctx: AgentRunContext): KPIGraphType {
         return {
-            text: `${this.agentName} is pending migration to LangGraph.`,
-            state: {},
-            traces: ctx.traces,
+            messages: [new HumanMessage(ctx.request)],
+            requestId: ctx.runId || ctx.requestId,
+            intent: 'unknown',
+            results: {},
+            auditTrail: [],
+            telemetry: { startTime: Date.now() }
+        } as any;
+    }
+
+    protected mapStateToResult(state: KPIGraphType, ctx: AgentRunContext, threadId: string): any {
+        void ctx;
+        const latestMessage = state.messages && state.messages.length > 0
+            ? state.messages[state.messages.length - 1]
+            : undefined;
+        const synthesizedText = latestMessage
+            ? String((latestMessage as any).content || '')
+            : 'KPI analysis complete.';
+
+        return {
+            text: synthesizedText,
+            results: state.results,
+            intent: state.intent,
+            telemetry: state.telemetry,
+            auditTrail: state.auditTrail,
             threadId,
+            state
         };
     }
 
     protected handleError(error: any, ctx: AgentRunContext): any {
         logger.error(`[${this.agentName}] Failed: ${error}`);
-        return { text: `${this.agentName} encountered an error.`, error: error.message, traces: ctx.traces };
+        return {
+            text: `${this.agentName} encountered an error during graph execution.`,
+            error: error.message,
+            traces: ctx.traces,
+            status: 'fail'
+        };
     }
 }
 

@@ -84,7 +84,7 @@ async function dispatchNode(state: JarvisGraphType) {
 async function synthesizeNode(state: JarvisGraphType) {
     logger.info(`[JARVIS-GRAPH] Synthesizing final briefing...`);
 
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const structuredModel = model.withStructuredOutput(JarvisResponseSchema);

@@ -313,6 +313,11 @@ The deck will define and use a fixed 7-layer model to improve comparability and 
 Boundary rule:
 - Each capability appears once as system-of-record ownership in the model, even if operationally touched by multiple teams.
 
+Execution detail rule (mandatory in architecture visuals and narrative):
+- The Orchestration and Coordination Layer explicitly shows LangGraph runtime primitives (state graph, checkpointing, retry policy, branch merge, and rollback transitions) and their connection to agent routing policy.
+- The Experience and Persona Interaction Layer explicitly shows Generative UI primitives (intent-to-view composition, action-card rendering, human override controls, and session memory surfaces).
+- Topology views must include end-to-end flow: user intent -> generative UI surface -> LangGraph orchestration -> agent/tool execution -> governed response and HITL confirmation.
+
 ## 6. Composite Scorecard Design
 
 Score interpretation rule:
@@ -349,7 +354,7 @@ Risk exposure:
 The narrative will deeply evaluate three critical layers:
 
 1. Orchestration and Coordination Layer
-- Focus: reliability, policy-aware routing, failure handling, cross-agent dependency behavior.
+- Focus: reliability, policy-aware routing, failure handling, cross-agent dependency behavior, LangGraph state transition integrity.
 
 2. Human-in-the-Loop Operating Model Layer
 - Focus: approval topology, escalation paths, role/accountability design, controlled intervention loops.
@@ -386,6 +391,11 @@ Each deep-dive uses the same structure:
 - Expected directional outcome effect in 6-18 months
 - Full-spectrum data and control coverage check (all six domains above)
 
+Additional runtime topology requirement (all deep-dive slides 9-17):
+- Each slide explicitly indicates where LangGraph state ownership lives (node, edge, checkpoint, or recovery path).
+- Each slide explicitly indicates where Generative UI control points live (render source, interaction action, override trigger, or confirmation artifact).
+- At least one visible callout per slide shows the HITL handshake between orchestration and interface layers.
+
 ### 7.2 Slide-Level Coverage Matrix (Slides 9-17)
 
 The deck must include a visible traceability matrix to prove full-spectrum coverage across deep dives.
@@ -410,6 +420,7 @@ Legend:
 Execution rule:
 - No slide in 9-17 may be finalized unless at least one explicit marker (P/S/C) appears for all six domains.
 - At least one slide per deep-dive block (9-11, 12-14, 15-17) must mark every domain as Primary or Secondary.
+- No slide in 9-17 may be finalized unless LangGraph and Generative UI control annotations are visible and mapped to the layer being analyzed.
 
 ## 8. Roadmap Mechanics (6-18 Months)
 
@@ -472,6 +483,8 @@ The design is considered accepted when:
 - Three deep-dive layers are approved
 - Each deep-dive explicitly covers all six mandatory domains: data governance, data quality management, data access, data gap assessment, data operations, and enterprise data management
 - Slide-level traceability matrix for slides 9-17 is present and passes the full-spectrum marker rule
+- Topology and deep-dive visuals explicitly depict LangGraph runtime semantics (state graph, checkpoint, retries, recovery) inside the orchestration layer
+- Topology and deep-dive visuals explicitly depict Generative UI interaction semantics (intent rendering, action cards, HITL overrides, session memory echo) inside the experience layer
 - 6-18 month roadmap mechanics and wave logic are approved
 - Evidence anchoring level (balanced) is approved
 

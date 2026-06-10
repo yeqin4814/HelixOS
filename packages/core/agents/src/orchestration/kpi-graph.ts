@@ -77,7 +77,7 @@ async function dispatchKPITasks(state: KPIGraphType) {
 async function synthesis(state: KPIGraphType) {
     logger.info(`[KPIGraph] Synthesizing analytical report...`);
     
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const response = await model.invoke([

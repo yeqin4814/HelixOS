@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel - Move BEFORE importing to avoid initialization issues
-vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
+vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) => {
     const actual = await importOriginal<any>();
     return {
         ...actual,
@@ -35,11 +35,11 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
 import { TeamGraphState, runTeamGraph } from "@/packages/core/agents/src/orchestration/team-graph";
 
 
-vi.mock('../lib/agents/semantic/audit-service', () => ({
+vi.mock('@/packages/core/agents/src/semantic/audit-service', () => ({
     auditService: { logAction: vi.fn().mockResolvedValue({}) }
 }));
 
-vi.mock('../lib/agents/platform-agents', () => ({
+vi.mock('@/packages/core/agents/src/platform-agents', () => ({
     platformAgents: {
         'quality-agent': { generateText: vi.fn().mockResolvedValue('Quality OK') },
         'policy-agent': { generateText: vi.fn().mockResolvedValue('Policy OK') },

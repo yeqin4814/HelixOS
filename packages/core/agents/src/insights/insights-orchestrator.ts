@@ -1,25 +1,44 @@
-import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
 import { logger } from '../voltagent-config';
+import { HumanMessage } from '@langchain/core/messages';
+import { insightsGraph, type InsightsGraphType } from '../orchestration/insights-graph';
 
-class InsightsOrchestratorShim extends AbstractOrchestrator<any> {
+class InsightsOrchestratorShim extends GraphOrchestrator<InsightsGraphType, any> {
     protected readonly agentId = 'insights-agent';
     public readonly agentName = 'Insights Agent';
+
+    constructor() {
+        super(insightsGraph);
+    }
 
     public getSubAgents() {
         return [];
     }
 
     public readonly purpose = 'Strategic AI Concierge for analytical stencils and on-demand simulations';
-    public readonly version = '3.0.0-LANGGRAPH';
+    public readonly version = '3.1.0-GRAPH-HARDENED';
 
-    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-        logger.info(`[${this.agentName}] Pending LangGraph migration — returning stub response`);
+    protected mapContextToState(ctx: AgentRunContext): InsightsGraphType {
         return {
-            text: `${this.agentName} is pending migration to LangGraph.`,
-            state: {},
-            traces: ctx.traces,
+            messages: [new HumanMessage(ctx.request)],
+            requestId: ctx.runId || ctx.requestId,
+            intent: 'unknown',
+            results: {},
+            auditTrail: [],
+            finalResponse: ''
+        } as any;
+    }
+
+    protected mapStateToResult(state: InsightsGraphType, ctx: AgentRunContext, threadId: string): any {
+        void ctx;
+        return {
+            text: state.finalResponse || 'Insights request complete.',
+            results: state.results,
+            intent: state.intent,
+            auditTrail: state.auditTrail,
             threadId,
+            state
         };
     }
 

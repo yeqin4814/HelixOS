@@ -3,179 +3,392 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Helix Platform Agent Topology Roadmap View</title>
+  <title>Helix Fleet Overwatch Agent Topology Roadmap (16:9)</title>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #020617;
-      --panel: rgba(15, 23, 42, 0.86);
+      --panel: #0f172a;
       --text: #e2e8f0;
       --muted: #94a3b8;
-      --roadmap: #f97316;
+      --accent: #fb923c;
       --dataops: #22d3ee;
       --governance: #fb7185;
       --analytics: #34d399;
       --orchestration: #a78bfa;
+      --amber: #fbbf24;
     }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      padding: 24px;
-      color: var(--text);
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
       font-family: "JetBrains Mono", monospace;
+      color: var(--text);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    .slide {
+      position: relative;
+      width: min(100vw, calc(100dvh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      height: auto;
+      --u: calc(100% / 1920);
       background:
-        radial-gradient(circle at top, rgba(249, 115, 22, 0.12) 0%, rgba(2, 6, 23, 0) 22%),
-        linear-gradient(180deg, #0b1220 0%, #020617 62%);
+        radial-gradient(circle at 15% 0%, rgba(251, 146, 60, 0.18) 0%, rgba(2, 6, 23, 0) 30%),
+        radial-gradient(circle at 85% 0%, rgba(34, 211, 238, 0.12) 0%, rgba(2, 6, 23, 0) 28%),
+        #020617;
+      overflow: hidden;
     }
-    .frame { max-width: 1680px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 18px; align-items: flex-start; }
-    .eyebrow { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; margin-bottom: 10px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--roadmap); box-shadow: 0 0 18px rgba(249, 115, 22, 0.42); }
-    h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; }
-    .subtitle { margin: 10px 0 0; max-width: 920px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .meta { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; line-height: 1.7; text-align: right; }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .lane { background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 18px; padding: 18px; min-height: 760px; }
-    .lane-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; margin-bottom: 14px; }
-    .chip { border-radius: 14px; padding: 14px 14px 12px; margin-bottom: 12px; background: rgba(2, 6, 23, 0.34); border: 1px solid rgba(148, 163, 184, 0.14); }
-    .chip.runtime { border-left: 3px solid currentColor; }
-    .chip.roadmap { border-left: 3px solid var(--roadmap); }
-    .chip h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-    .chip p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
-    .legend { display: flex; gap: 18px; margin: 16px 0 18px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; }
-    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
-    .legend .runtime::before { background: #34d399; }
-    .legend .roadmap::before { background: #f97316; }
-    .footer { margin-top: 14px; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.16em; text-align: center; }
-    @media (max-width: 1200px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-      .header { flex-direction: column; }
-      .meta { text-align: left; }
+
+    .header {
+      position: absolute;
+      left: calc(28 * var(--u));
+      right: calc(28 * var(--u));
+      top: calc(20 * var(--u));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: calc(18 * var(--u));
     }
-    @media (max-width: 760px) {
-      .grid { grid-template-columns: 1fr; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      color: var(--muted);
+      font-size: calc(10 * var(--u));
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: calc(8 * var(--u));
+      font-weight: 700;
+    }
+
+    .dot {
+      width: calc(9 * var(--u));
+      height: calc(9 * var(--u));
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.55);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: calc(32 * var(--u));
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .sub {
+      margin: calc(8 * var(--u)) 0 0;
+      max-width: calc(1260 * var(--u));
+      font-size: calc(12 * var(--u));
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .meta {
+      text-align: right;
+      color: var(--muted);
+      font-size: calc(9 * var(--u));
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      line-height: 1.7;
+      white-space: nowrap;
+      margin-top: calc(4 * var(--u));
+    }
+
+    .summary {
+      position: absolute;
+      left: calc(24 * var(--u));
+      right: calc(24 * var(--u));
+      top: calc(116 * var(--u));
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: calc(10 * var(--u));
+      z-index: 2;
+    }
+
+    .pill {
+      min-height: calc(72 * var(--u));
+      border-radius: calc(10 * var(--u));
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .pill-label {
+      color: var(--muted);
+      font-size: calc(8 * var(--u));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: calc(6 * var(--u));
+    }
+
+    .pill-value {
+      font-size: calc(17 * var(--u));
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: calc(4 * var(--u));
+    }
+
+    .pill-note {
+      color: var(--muted);
+      font-size: calc(8 * var(--u));
+      line-height: 1.4;
+    }
+
+    .board {
+      position: absolute;
+      left: calc(24 * var(--u));
+      right: calc(24 * var(--u));
+      top: calc(206 * var(--u));
+      bottom: calc(26 * var(--u));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 20px 64px rgba(2, 6, 23, 0.6);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(8 * var(--u));
+      text-align: center;
+      font-size: calc(8 * var(--u));
+      color: var(--muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
-  <div class="frame">
+  <div class="slide">
     <div class="header">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Roadmap-Focused Category View</div>
-        <h1>Helix Agent Topology By Category</h1>
-        <p class="subtitle">This roadmap-oriented view groups current runtime agents and future additions under the four-category model. It is designed for planning conversations where the open question is category completeness rather than exact runtime topology.</p>
+        <div class="eyebrow"><span class="dot"></span> Helix Fleet Overwatch Roadmap</div>
+        <h1>Multi-Agent Topology Roadmap: Runtime Fabric To Scaled Enterprise Ops</h1>
+        <p class="sub">Updated 16:9 roadmap view grounded in Helix runtime reality. It maps current platform agents by primary lane (DataOps, Governance, Analytics, Orchestration), including LangGraph stateful orchestration and generative UI composition, then phases roadmap additions with explicit dependencies on Maestro control contracts and EASL typed readiness telemetry.</p>
       </div>
       <div class="meta">
-        Category model: DataOps / Governance / Analytics / Orchestration<br />
-        Orange chips: roadmap additions<br />
-        Accent-colored chips: current runtime agents
+        Canvas: 1920x1080 (16:9)<br />
+        Baseline: 11 platform agents / 50+ sub-agents<br />
+        Phases: Foundation, Scale, Institutionalize (+ orchestration hardening)
       </div>
     </div>
 
-    <div class="legend">
-      <span class="runtime">Runtime-backed</span>
-      <span class="roadmap">Roadmap / planned</span>
+    <div class="summary">
+      <div class="pill">
+        <div class="pill-label">Current Runtime Agents</div>
+        <div class="pill-value" style="color: var(--analytics);">11</div>
+        <div class="pill-note">Registry-backed baseline across four platform lanes.</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Roadmap Additions</div>
+        <div class="pill-value" style="color: var(--accent);">9</div>
+        <div class="pill-note">3 DataOps + 6 governance specialist monitor shells.</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">DataOps Closure</div>
+        <div class="pill-value" style="color: var(--dataops);">3</div>
+        <div class="pill-note">Pipeline, Infra, Standard target operational completeness.</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Governance Scale</div>
+        <div class="pill-value" style="color: var(--governance);">6</div>
+        <div class="pill-note">Policy-centric personas for privacy, spend, protocol, and quality.</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Delivery Sequence</div>
+        <div class="pill-value" style="color: var(--orchestration);">4</div>
+        <div class="pill-note">Foundation, Orchestration hardening, Scale, Institutionalize.</div>
+      </div>
     </div>
 
-    <div class="grid">
-      <section class="lane">
-        <div class="lane-title" style="color: var(--dataops);">DataOps</div>
-        <div class="chip runtime" style="color: var(--dataops);">
-          <h3>Quality Agent</h3>
-          <p>Operational quality, anomaly detection, validation, pipeline health.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--dataops);">
-          <h3>Search Agent</h3>
-          <p>Discovery, search, federation, and data finding across catalogs.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Pipeline Agent</h3>
-          <p>Pipeline automation, ETL self-healing, ingestion repair, dependency-aware reruns.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Infra Agent</h3>
-          <p>Database administration, infrastructure tuning, spend optimization, workload balancing.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Standard Agent</h3>
-          <p>Schema normalization, semantic mapping, standards conformance, contract validation.</p>
-        </div>
-      </section>
+    <div class="board">
+      <svg viewBox="0 0 1872 820" role="img" aria-label="Helix multi-agent roadmap topology with LangGraph and generative UI">
+        <defs>
+          <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.45"/>
+          </pattern>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fb923c" />
+          </marker>
+        </defs>
 
-      <section class="lane">
-        <div class="lane-title" style="color: var(--governance);">Governance</div>
-        <div class="chip runtime" style="color: var(--governance);">
-          <h3>Policy Agent</h3>
-          <p>Lifecycle, compliance monitoring, and enforcement.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--governance);">
-          <h3>Access Agent</h3>
-          <p>Identity, authorization, and access governance across assets.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--governance);">
-          <h3>KPI Agent</h3>
-          <p>Governance metrics, trend monitoring, and control-plane alerts.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Privacy Sentinel</h3>
-          <p>Policy plus Access specialized privacy-watch persona.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Commercial Spend Guard</h3>
-          <p>Composite monitor over Policy and KPI.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>HIPAA PII Redaction</h3>
-          <p>Composite enforcement and remediation monitor over Policy and Access.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Protocol Governance Shell</h3>
-          <p>Governance workspace composed over Policy, Evidence, and Orchestrator.</p>
-        </div>
-      </section>
+        <rect x="0" y="0" width="1872" height="820" fill="#020617"/>
+        <rect x="0" y="0" width="1872" height="820" fill="url(#grid)"/>
 
-      <section class="lane">
-        <div class="lane-title" style="color: var(--analytics);">Analytics</div>
-        <div class="chip runtime" style="color: var(--analytics);">
-          <h3>Insights Agent</h3>
-          <p>Analytical concierge and simulations for strategic decision support.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--analytics);">
-          <h3>Evidence Agent</h3>
-          <p>RWE, causal inference, clinical design, and regulatory reporting.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--analytics);">
-          <h3>Marketplace Agent</h3>
-          <p>Procurement support and fit-for-purpose scoring.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--analytics);">
-          <h3>Registry Agent</h3>
-          <p>Model search, comparison, and benchmarking.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Clinical Integrity Audit</h3>
-          <p>Evidence plus Quality integrity watchdog persona.</p>
-        </div>
-      </section>
+        <line x1="936" y1="95" x2="936" y2="165" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        <line x1="936" y1="240" x2="360" y2="292" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="936" y1="240" x2="690" y2="292" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="936" y1="240" x2="1016" y2="292" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="936" y1="240" x2="1498" y2="292" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="1463" y1="366" x2="1463" y2="398" stroke="#64748b" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="1687" y1="366" x2="1687" y2="398" stroke="#64748b" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="1463" y1="456" x2="1096" y2="456" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)"/>
 
-      <section class="lane">
-        <div class="lane-title" style="color: var(--orchestration);">Orchestration</div>
-        <div class="chip runtime" style="color: var(--orchestration);">
-          <h3>Semantic Agent</h3>
-          <p>Shared semantic substrate, memory, ontology, retrieval, routing context.</p>
-        </div>
-        <div class="chip runtime" style="color: var(--orchestration);">
-          <h3>Orchestrator Agent</h3>
-          <p>Current runtime id `team-agent`; owns decomposition, execution routing, and synthesis.</p>
-        </div>
-        <div class="chip roadmap">
-          <h3>Quality Shepherd</h3>
-          <p>A remediation specialist surfaced in Governance UI but operationally tied to Quality flows.</p>
-        </div>
-      </section>
+        <line x1="360" y1="500" x2="360" y2="594" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)"/>
+        <line x1="690" y1="500" x2="690" y2="594" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)"/>
+        <line x1="1016" y1="500" x2="1016" y2="594" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)"/>
+        <line x1="1498" y1="500" x2="1498" y2="594" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)"/>
+
+        <rect x="28" y="24" width="1816" height="500" rx="12" fill="transparent" stroke="#64748b" stroke-dasharray="8,4" stroke-width="1.2"/>
+        <text x="48" y="46" fill="#cbd5e1" font-size="10" font-weight="700">CURRENT RUNTIME TOPOLOGY (REGISTRY-BACKED)</text>
+
+        <rect x="28" y="556" width="1816" height="220" rx="12" fill="transparent" stroke="#fbbf24" stroke-dasharray="8,4" stroke-width="1.2"/>
+        <text x="48" y="578" fill="#fbbf24" font-size="10" font-weight="700">ROADMAP EXPANSION (PHASED DELIVERY)</text>
+
+        <rect x="826" y="58" width="220" height="38" rx="6" fill="#0f172a"/>
+        <rect x="826" y="58" width="220" height="38" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="936" y="73" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">MAESTRO ORCHESTRATOR</text>
+        <text x="936" y="87" fill="#94a3b8" font-size="7" text-anchor="middle">Router / Dispatcher / Synthesizer</text>
+
+        <rect x="840" y="165" width="192" height="74" rx="6" fill="#0f172a"/>
+        <rect x="840" y="165" width="192" height="74" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="936" y="186" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">EASL SEMANTIC SUBSTRATE</text>
+        <text x="936" y="202" fill="#94a3b8" font-size="7" text-anchor="middle">Ontology / memory / context</text>
+        <text x="936" y="216" fill="#94a3b8" font-size="7" text-anchor="middle">Typed readiness contract target</text>
+
+        <rect x="64" y="270" width="590" height="230" rx="10" fill="transparent" stroke="#22d3ee" stroke-width="1.2"/>
+        <text x="82" y="288" fill="#22d3ee" font-size="9" font-weight="700">DATAOPS</text>
+
+        <rect x="674" y="270" width="190" height="230" rx="10" fill="transparent" stroke="#fb7185" stroke-width="1.2"/>
+        <text x="692" y="288" fill="#fb7185" font-size="9" font-weight="700">GOVERNANCE</text>
+
+        <rect x="884" y="270" width="434" height="230" rx="10" fill="transparent" stroke="#34d399" stroke-width="1.2"/>
+        <text x="902" y="288" fill="#34d399" font-size="9" font-weight="700">ANALYTICS</text>
+
+        <rect x="1338" y="270" width="470" height="230" rx="10" fill="transparent" stroke="#a78bfa" stroke-width="1.2"/>
+        <text x="1356" y="288" fill="#a78bfa" font-size="9" font-weight="700">ORCHESTRATION</text>
+
+        <rect x="88" y="308" width="180" height="64" rx="6" fill="#0f172a"/>
+        <rect x="88" y="308" width="180" height="64" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.4"/>
+        <text x="178" y="332" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">quality-agent</text>
+        <text x="178" y="349" fill="#94a3b8" font-size="7" text-anchor="middle">Watchman / Auditor / Diagnostician</text>
+
+        <rect x="286" y="308" width="180" height="64" rx="6" fill="#0f172a"/>
+        <rect x="286" y="308" width="180" height="64" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.4"/>
+        <text x="376" y="332" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">search-agent</text>
+        <text x="376" y="349" fill="#94a3b8" font-size="7" text-anchor="middle">Indexer / Ranker / Federator</text>
+
+        <rect x="484" y="308" width="150" height="64" rx="6" fill="#0f172a"/>
+        <rect x="484" y="308" width="150" height="64" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.4"/>
+        <text x="559" y="332" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">dataops-gap</text>
+        <text x="559" y="349" fill="#fbbf24" font-size="7" text-anchor="middle">Pipeline / Infra / Standard</text>
+
+        <rect x="692" y="308" width="154" height="58" rx="6" fill="#0f172a"/>
+        <rect x="692" y="308" width="154" height="58" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.4"/>
+        <text x="769" y="331" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">policy / access / kpi</text>
+        <text x="769" y="347" fill="#94a3b8" font-size="7" text-anchor="middle">governance control plane</text>
+
+        <rect x="904" y="308" width="192" height="58" rx="6" fill="#0f172a"/>
+        <rect x="904" y="308" width="192" height="58" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.4"/>
+        <text x="1000" y="331" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">insights / marketplace</text>
+        <text x="1000" y="347" fill="#94a3b8" font-size="7" text-anchor="middle">decision and brokerage analytics</text>
+
+        <rect x="1114" y="308" width="184" height="58" rx="6" fill="#0f172a"/>
+        <rect x="1114" y="308" width="184" height="58" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.4"/>
+        <text x="1206" y="331" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">evidence / registry</text>
+        <text x="1206" y="347" fill="#94a3b8" font-size="7" text-anchor="middle">RWE + model benchmarking</text>
+
+        <rect x="1360" y="308" width="206" height="58" rx="6" fill="#0f172a"/>
+        <rect x="1360" y="308" width="206" height="58" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4"/>
+        <text x="1463" y="331" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">semantic-agent</text>
+        <text x="1463" y="347" fill="#94a3b8" font-size="7" text-anchor="middle">shared context and ontology substrate</text>
+
+        <rect x="1584" y="308" width="206" height="58" rx="6" fill="#0f172a"/>
+        <rect x="1584" y="308" width="206" height="58" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4"/>
+        <text x="1687" y="331" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">team-agent</text>
+        <text x="1687" y="347" fill="#94a3b8" font-size="7" text-anchor="middle">workflow decomposition and synthesis</text>
+
+        <rect x="1360" y="398" width="206" height="58" rx="6" fill="#0f172a"/>
+        <rect x="1360" y="398" width="206" height="58" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4"/>
+        <text x="1463" y="420" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">langgraph-runtime</text>
+        <text x="1463" y="436" fill="#94a3b8" font-size="7" text-anchor="middle">state graph / checkpoint / retry policy</text>
+
+        <rect x="1584" y="398" width="206" height="58" rx="6" fill="#0f172a"/>
+        <rect x="1584" y="398" width="206" height="58" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4"/>
+        <text x="1687" y="420" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">generative-ui-composer</text>
+        <text x="1687" y="436" fill="#94a3b8" font-size="7" text-anchor="middle">intent to adaptive UI and action cards</text>
+
+        <rect x="904" y="426" width="192" height="58" rx="6" fill="#0f172a"/>
+        <rect x="904" y="426" width="192" height="58" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.4"/>
+        <text x="1000" y="448" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">human-approval-surface</text>
+        <text x="1000" y="464" fill="#94a3b8" font-size="7" text-anchor="middle">HITL approvals / overrides / feedback</text>
+
+        <rect x="52" y="594" width="596" height="160" rx="10" fill="rgba(251, 146, 60, 0.14)" stroke="#fb923c" stroke-width="1.3"/>
+        <text x="72" y="616" fill="#fb923c" font-size="9" font-weight="700">PHASE 1: FOUNDATION</text>
+        <text x="72" y="637" fill="#e2e8f0" font-size="8">Build Pipeline/Infra/Standard runtime families + typed readiness telemetry baseline.</text>
+
+        <rect x="72" y="650" width="176" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="160" y="674" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">pipeline-agent</text>
+        <text x="160" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">self-healing ETL</text>
+
+        <rect x="262" y="650" width="176" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="350" y="674" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">infra-agent</text>
+        <text x="350" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">runtime optimization</text>
+
+        <rect x="452" y="650" width="176" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="540" y="674" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">standard-agent</text>
+        <text x="540" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">normalization + contracts</text>
+
+        <rect x="664" y="594" width="512" height="160" rx="10" fill="rgba(251, 146, 60, 0.14)" stroke="#fb923c" stroke-width="1.3"/>
+        <text x="684" y="616" fill="#fb923c" font-size="9" font-weight="700">PHASE 2: SCALE</text>
+        <text x="684" y="637" fill="#e2e8f0" font-size="8">Add governance specialist monitors after telemetry semantics stabilize.</text>
+
+        <rect x="684" y="650" width="154" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="761" y="674" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">privacy-sentinel</text>
+        <text x="761" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">policy + access</text>
+
+        <rect x="850" y="650" width="154" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="927" y="674" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">hipaa-redaction</text>
+        <text x="927" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">pii monitor shell</text>
+
+        <rect x="1016" y="650" width="154" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="1093" y="674" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">spend-guard</text>
+        <text x="1093" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">policy + kpi</text>
+
+        <rect x="1192" y="594" width="652" height="160" rx="10" fill="rgba(251, 146, 60, 0.14)" stroke="#fb923c" stroke-width="1.3"/>
+        <text x="1212" y="616" fill="#fb923c" font-size="9" font-weight="700">PHASE 3: INSTITUTIONALIZE</text>
+        <text x="1212" y="637" fill="#e2e8f0" font-size="8">Institutional cross-lane shells once typed readiness contracts and LangGraph execution guarantees are live.</text>
+
+        <rect x="1212" y="650" width="200" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="1312" y="674" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">clinical-integrity</text>
+        <text x="1312" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">evidence + quality audit shell</text>
+
+        <rect x="1426" y="650" width="200" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="1526" y="674" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">governance-shell</text>
+        <text x="1526" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">policy + evidence + orchestration</text>
+
+        <rect x="1640" y="650" width="184" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="1732" y="674" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">quality-shepherd</text>
+        <text x="1732" y="690" fill="#fed7aa" font-size="7" text-anchor="middle">ops remediation persona</text>
+      </svg>
     </div>
 
-    <div class="footer">Standalone HTML roadmap artifact • four-category planning view • includes DataOps expansion and orchestration lane</div>
+    <div class="foot">Helix multi-agent roadmap artifact • LangGraph + generative UI integrated • 16:9 responsive canvas</div>
   </div>
 </body>
 </html>

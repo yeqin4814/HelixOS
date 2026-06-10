@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion"
 import { PageHeader } from "@/components/atomic/page-header"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
-import { getAuditTrailAction, vetoAction, revertAction } from "@/lib/actions/governance-actions"
 
 interface AuditLog {
     id: string
@@ -21,33 +20,81 @@ export function SafetyDashboard() {
     const [logs, setLogs] = useState<AuditLog[]>([])
     const { feedback, setLoading, setSuccess, setError } = useFeedback()
 
+    const fetchAuditTrail = async () => {
+        const response = await fetch("/api/governance/audit", { cache: "no-store" })
+        const payload = await response.json().catch(() => null)
+        if (!response.ok || !payload?.success) {
+            throw new Error(payload?.message || "Failed to load audit trail")
+        }
+        return payload
+    }
+
+    const postGovernanceAction = async (path: string, body: Record<string, string>) => {
+        const response = await fetch(path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        })
+        const payload = await response.json().catch(() => null)
+        if (!response.ok || !payload?.success) {
+            throw new Error(payload?.message || "Governance action failed")
+        }
+        return payload
+    }
+
     useEffect(() => {
         const fetchLogs = async () => {
-            const res = await getAuditTrailAction()
-            if (res.success && res.recentActivity) {
-                setLogs(res.recentActivity)
+            setLoading("Loading audit trail")
+            try {
+                const res = await fetchAuditTrail()
+                if (res.success && res.recentActivity) {
+                    setLogs(res.recentActivity)
+                    setSuccess("Audit trail loaded")
+                } else if (!res.success) {
+                    setError(res.message || "Failed to load audit trail")
+                }
+            } catch (error) {
+                console.error("Failed to load audit trail:", error)
+                setError(error instanceof Error ? error.message : "Failed to load audit trail")
             }
         }
         fetchLogs()
-    }, [])
+    }, [setError, setLoading, setSuccess])
 
     const handleVeto = async (actionId: string) => {
-        const res = await vetoAction(actionId, "User veto from Safety Dashboard")
-        if (res.success) {
-            setLogs(prev => prev.map(log =>
-                log.id === actionId ? { ...log, status: "VETOED" } : log
-            ))
-            setSuccess(`Agentic action ${actionId} has been blocked.`)
+        try {
+            const res = await postGovernanceAction("/api/governance/veto", {
+                actionId,
+                reason: "User veto from Safety Dashboard",
+            })
+            if (res.success) {
+                setLogs(prev => prev.map(log =>
+                    log.id === actionId ? { ...log, status: "VETOED" } : log
+                ))
+                setSuccess(`Agentic action ${actionId} has been blocked.`)
+            } else {
+                setError(res.message || `Failed to veto action ${actionId}`)
+            }
+        } catch (error) {
+            console.error(`Failed to veto action ${actionId}:`, error)
+            setError(error instanceof Error ? error.message : `Failed to veto action ${actionId}`)
         }
     }
 
     const handleRevert = async (actionId: string) => {
-        const res = await revertAction(actionId)
-        if (res.success) {
-            setLogs(prev => prev.map(log =>
-                log.id === actionId ? { ...log, status: "REVERTED" } : log
-            ))
-            setSuccess(`Rollback triggered for action ${actionId}.`)
+        try {
+            const res = await postGovernanceAction("/api/governance/revert", { actionId })
+            if (res.success) {
+                setLogs(prev => prev.map(log =>
+                    log.id === actionId ? { ...log, status: "REVERTED" } : log
+                ))
+                setSuccess(`Rollback triggered for action ${actionId}.`)
+            } else {
+                setError(res.message || `Failed to revert action ${actionId}`)
+            }
+        } catch (error) {
+            console.error(`Failed to revert action ${actionId}:`, error)
+            setError(error instanceof Error ? error.message : `Failed to revert action ${actionId}`)
         }
     }
 

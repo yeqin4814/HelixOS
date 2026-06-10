@@ -102,7 +102,7 @@ export function EvidenceHubLandingV3(props: EvidenceHubLandingV3Props) {
                         <div className="font-sans text-[10px] font-black uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Tools</div>
                         <ul
                             aria-label="Evidence Center tools"
-                            className="grid gap-2 rounded-[22px] border border-slate-200/80 bg-white/80 p-2 shadow-[0_12px_28px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
+                            className="grid grid-cols-2 gap-2 rounded-[22px] border border-slate-200/80 bg-white/80 p-2 shadow-[0_12px_28px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
                         >
                             {tools.map((tool) => {
                                 const Icon = tool.icon

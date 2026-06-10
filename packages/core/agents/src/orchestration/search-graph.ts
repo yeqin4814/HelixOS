@@ -75,7 +75,7 @@ async function dispatchNode(state: SearchGraphType) {
 }
 
 async function synthesizeNode(state: SearchGraphType) {
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const response = await model.invoke([

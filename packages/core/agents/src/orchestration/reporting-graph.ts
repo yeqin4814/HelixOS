@@ -39,7 +39,7 @@ export type ReportingGraphType = typeof ReportingGraphState.State;
 async function draftNode(state: ReportingGraphType) {
     logger.info(`[REPORTING-GRAPH] Drafting CSR for ${state.studyId}`);
 
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const structuredModel = model.withStructuredOutput(z.object({

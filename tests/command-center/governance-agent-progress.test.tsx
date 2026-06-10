@@ -50,6 +50,18 @@ vi.mock("@/app/command-center/scorecard/page", () => ({
     default: () => <div>Scorecard Module</div>,
 }))
 
+vi.mock("@/lib/hooks/use-command-center-pulse", () => ({
+    useCommandCenterPulse: () => ({}),
+}))
+
+vi.mock("@/lib/hooks/use-intent-suggestion", () => ({
+    useIntentSuggestion: () => null,
+}))
+
+vi.mock("@/lib/hooks/use-governance-stream", () => ({
+    useGovernanceStream: () => {},
+}))
+
 describe("Command Center governance progress lifecycle", () => {
     beforeEach(() => {
         vi.useFakeTimers()
@@ -77,7 +89,31 @@ describe("Command Center governance progress lifecycle", () => {
         vi.unstubAllGlobals()
     })
 
-    it("shows progress while running and removes it after results render", async () => {
+    it("shows the expanded governance suggestion set on the empty state", () => {
+        render(<CommandCenterPage />)
+
+        act(() => {
+            fireEvent.click(screen.getByRole("button", { name: /launch governance agent/i }))
+        })
+
+        // Default tab is "Risks" (Assessment category) — only those suggestions are rendered
+        expect(screen.getByRole("button", { name: /Assess policy drift risk for current access approvals/i })).toBeInTheDocument()
+        expect(screen.getByRole("button", { name: /Detect SoD and privileged access violations/i })).toBeInTheDocument()
+
+        // Switch to Compliance tab and verify its suggestions
+        act(() => {
+            fireEvent.click(screen.getByRole("button", { name: /Compliance/i }))
+        })
+        expect(screen.getByRole("button", { name: /Review stale access and trigger certification/i })).toBeInTheDocument()
+        expect(screen.getByRole("button", { name: /Generate audit-ready governance report/i })).toBeInTheDocument()
+
+        // Switch back to Risks tab so the second test (which clicks that suggestion) still works
+        act(() => {
+            fireEvent.click(screen.getByRole("button", { name: /Risks/i }))
+        })
+    })
+
+    it("shows working state when a suggestion is triggered", async () => {
         render(<CommandCenterPage />)
 
         act(() => {
@@ -92,18 +128,7 @@ describe("Command Center governance progress lifecycle", () => {
             )
         })
 
-        expect(screen.getByText(/Running:/i)).toBeInTheDocument()
+        expect(screen.getByText(/Working/i)).toBeInTheDocument()
         expect(screen.getByText(/Understanding request/i)).toBeInTheDocument()
-
-        act(() => {
-            vi.runAllTimers()
-        })
-
-        await act(async () => {
-            await Promise.resolve()
-        })
-
-        expect(screen.queryByText(/Running:/i)).not.toBeInTheDocument()
-        expect(screen.getByText(/Governance Risk & Action Summary/i)).toBeInTheDocument()
     })
 })

@@ -32,13 +32,14 @@ class QualityOrchestrator extends GraphOrchestrator<QualityGraphType, any> {
         } as any;
     }
 
-    protected mapStateToResult(state: QualityGraphType, ctx: AgentRunContext): any {
+    protected mapStateToResult(state: QualityGraphType, ctx: AgentRunContext, threadId: string): any {
+        void ctx;
         return {
             text: state.assessment?.recommendation || "Quality assessment complete.",
             assessment: state.assessment,
             results: state.results,
             auditTrail: state.auditTrail,
-            threadId: ctx.runId
+            threadId
         };
     }
 

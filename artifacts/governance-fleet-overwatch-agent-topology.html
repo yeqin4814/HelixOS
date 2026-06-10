@@ -3,183 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Helix Platform Agent Topology</title>
+  <title>Helix Platform Agent Topology (16:9)</title>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #020617;
-      --panel: rgba(15, 23, 42, 0.84);
+      --panel: #0f172a;
       --text: #e2e8f0;
       --muted: #94a3b8;
+      --accent: #fb923c;
       --dataops: #22d3ee;
       --governance: #fb7185;
       --analytics: #34d399;
       --orchestration: #a78bfa;
-      --roadmap: #f97316;
-      --warning: #fbbf24;
     }
 
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
+      width: 100%;
+      height: 100%;
       margin: 0;
-      padding: 24px;
-      min-height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
       color: var(--text);
       font-family: "JetBrains Mono", monospace;
-      background:
-        radial-gradient(circle at top, rgba(34, 211, 238, 0.10) 0%, rgba(2, 6, 23, 0) 24%),
-        radial-gradient(circle at 82% 12%, rgba(249, 115, 22, 0.12) 0%, rgba(2, 6, 23, 0) 22%),
-        linear-gradient(180deg, #0b1220 0%, #020617 60%);
     }
 
-    .frame { max-width: 1880px; margin: 0 auto; }
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    .slide {
+      position: relative;
+      width: min(100vw, calc(100dvh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      height: auto;
+      --u: calc(100% / 1920);
+      background:
+        radial-gradient(circle at 14% 0%, rgba(251, 146, 60, 0.16) 0%, rgba(2, 6, 23, 0) 30%),
+        radial-gradient(circle at 84% 0%, rgba(34, 211, 238, 0.10) 0%, rgba(2, 6, 23, 0) 28%),
+        #020617;
+      overflow: hidden;
+    }
+
     .header {
+      position: absolute;
+      top: calc(20 * var(--u));
+      left: calc(28 * var(--u));
+      right: calc(28 * var(--u));
       display: flex;
       justify-content: space-between;
-      gap: 24px;
       align-items: flex-start;
-      margin-bottom: 18px;
+      gap: calc(24 * var(--u));
+      z-index: 2;
     }
+
     .eyebrow {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: calc(10 * var(--u));
+      margin-bottom: calc(8 * var(--u));
       color: var(--muted);
-      font-size: 10px;
+      font-size: calc(10 * var(--u));
       font-weight: 700;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 10px;
     }
-    .eyebrow-dot {
-      width: 10px;
-      height: 10px;
+
+    .dot {
+      width: calc(9 * var(--u));
+      height: calc(9 * var(--u));
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--dataops), var(--roadmap));
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.38);
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.55);
     }
+
     h1 {
       margin: 0;
-      font-size: 31px;
-      font-weight: 700;
+      font-size: calc(31 * var(--u));
       letter-spacing: -0.04em;
       text-transform: uppercase;
+      line-height: 1.15;
     }
-    .subtitle {
-      margin: 10px 0 0;
-      max-width: 1020px;
+
+    .sub {
+      margin: calc(8 * var(--u)) 0 0;
+      max-width: calc(1220 * var(--u));
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
+      font-size: calc(12 * var(--u));
+      line-height: 1.55;
     }
+
     .meta {
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.7;
       text-align: right;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
       white-space: nowrap;
+      color: var(--muted);
+      font-size: calc(9 * var(--u));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.7;
+      margin-top: calc(2 * var(--u));
     }
+
     .summary {
+      position: absolute;
+      left: calc(24 * var(--u));
+      right: calc(24 * var(--u));
+      top: calc(116 * var(--u));
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: calc(10 * var(--u));
+      z-index: 2;
     }
+
     .pill {
-      background: var(--panel);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 16px;
-      padding: 14px 16px;
-      min-height: 90px;
-      box-shadow: 0 18px 48px rgba(2, 6, 23, 0.28);
+      min-height: calc(72 * var(--u));
+      border-radius: calc(10 * var(--u));
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
+
     .pill-label {
       color: var(--muted);
-      font-size: 9px;
+      font-size: calc(8 * var(--u));
       font-weight: 700;
-      letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      letter-spacing: 0.14em;
+      margin-bottom: calc(6 * var(--u));
     }
+
     .pill-value {
-      font-size: 22px;
+      font-size: calc(17 * var(--u));
       font-weight: 700;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
+      margin-bottom: calc(4 * var(--u));
     }
+
     .pill-note {
-      margin-top: 6px;
       color: var(--muted);
-      font-size: 10px;
-      line-height: 1.45;
+      font-size: calc(8 * var(--u));
+      line-height: 1.4;
     }
-    .canvas {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 22px;
+
+    .board {
+      position: absolute;
+      left: calc(24 * var(--u));
+      right: calc(24 * var(--u));
+      top: calc(206 * var(--u));
+      bottom: calc(26 * var(--u));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: calc(14 * var(--u));
       overflow: hidden;
-      box-shadow: 0 24px 80px rgba(2, 6, 23, 0.52);
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 20px 64px rgba(2, 6, 23, 0.6);
     }
-    svg { display: block; width: 100%; height: auto; }
-    .notes {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .note {
-      background: var(--panel);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 16px;
-      padding: 16px 18px;
-      min-height: 170px;
-    }
-    .note h3 {
-      margin: 0 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .note p, .note ul {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.7;
-    }
-    .note ul { padding-left: 16px; }
-    .footer {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-    @media (max-width: 1400px) {
-      .summary { grid-template-columns: 1fr 1fr; }
-      .notes { grid-template-columns: 1fr; }
-      .header { flex-direction: column; }
-      .meta { text-align: left; white-space: normal; }
-    }
-    @media (max-width: 900px) {
-      .summary { grid-template-columns: 1fr; }
-    }
+
+    svg { display: block; width: 100%; height: 100%; }
   </style>
 </head>
 <body>
-  <div class="frame">
+  <div class="slide">
     <div class="header">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Fleet Overwatch Category Topology</div>
-        <h1>Helix Platform Agents: Current State Vs Roadmap</h1>
-        <p class="subtitle">This view reorganizes the Helix platform fleet into four primary categories: DataOps, Governance, Analytics, and Orchestration. The upper field shows registry-backed current-state agents. The lower roadmap band adds future Governance personas plus the missing DataOps agents needed for full coverage of pipeline automation, infrastructure optimization, and data standardization.</p>
+        <div class="eyebrow"><span class="dot"></span> Fleet Overwatch Category Topology</div>
+        <h1>Helix Multi-Agent Topology: Runtime Fabric Vs Roadmap</h1>
+        <p class="sub">16:9 topology view of the Helix multi-agent fabric organized by DataOps, Governance, Analytics, and Orchestration. Current-state runtime now includes LangGraph stateful orchestration and generative UI composition as first-class control-plane capabilities, while roadmap additions close DataOps gaps and introduce governance specialist monitors.</p>
       </div>
       <div class="meta">
-        Runtime source: packages/core/agents/src/platform-agents.ts<br />
-        Category model: DataOps / Governance / Analytics / Orchestration<br />
-        Roadmap overlay: governance UI personas + DataOps expansion
+        Runtime source: platform-agents registry<br />
+        Category model: 4 primary lanes + orchestration fabric<br />
+        Canvas: 1920x1080 (16:9)
       </div>
     </div>
 
@@ -187,197 +183,183 @@
       <div class="pill">
         <div class="pill-label">Current Runtime Agents</div>
         <div class="pill-value" style="color: var(--analytics);">11</div>
-        <div class="pill-note">Top-level platform agents currently exposed through the registry.</div>
+        <div class="pill-note">Registry-backed platform agents currently active.</div>
       </div>
       <div class="pill">
         <div class="pill-label">Roadmap Agents</div>
-        <div class="pill-value" style="color: var(--roadmap);">9</div>
-        <div class="pill-note">6 Governance personas plus 3 new DataOps roadmap agents.</div>
+        <div class="pill-value" style="color: var(--accent);">9</div>
+        <div class="pill-note">6 governance personas + 3 DataOps additions.</div>
       </div>
       <div class="pill">
         <div class="pill-label">DataOps Gap</div>
         <div class="pill-value" style="color: var(--dataops);">3</div>
-        <div class="pill-note">Pipeline, Infra, and Standard agents complete the DataOps lane.</div>
+        <div class="pill-note">Pipeline, Infra, Standard complete the lane.</div>
       </div>
       <div class="pill">
-        <div class="pill-label">Orchestration Shift</div>
-        <div class="pill-value" style="color: var(--orchestration);">2</div>
-        <div class="pill-note">Semantic and Team move into a dedicated orchestration lane.</div>
+        <div class="pill-label">Orchestration Core</div>
+        <div class="pill-value" style="color: var(--orchestration);">4</div>
+        <div class="pill-note">semantic-agent, team-agent, LangGraph runtime, and UI composer.</div>
       </div>
       <div class="pill">
-        <div class="pill-label">Operator Trust Risk</div>
+        <div class="pill-label">Trust Risk</div>
         <div class="pill-value" style="color: var(--governance);">High</div>
-        <div class="pill-note">Fleet telemetry is still synthesized in UI code and needs typed readiness semantics.</div>
+        <div class="pill-note">Typed readiness + human override telemetry still required end-to-end.</div>
       </div>
     </div>
 
-    <div class="canvas">
-      <svg viewBox="0 0 1900 1940" role="img" aria-label="Helix platform agent topology with four categories and roadmap overlays">
+    <div class="board">
+      <svg viewBox="0 0 1872 840" role="img" aria-label="Helix multi-agent topology with LangGraph orchestration and generative UI runtime">
         <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5" />
+          <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.45" />
           </pattern>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fb923c" />
+          </marker>
         </defs>
 
-        <rect x="0" y="0" width="1900" height="1940" fill="#020617" />
-        <rect x="0" y="0" width="1900" height="1940" fill="url(#grid)" />
+        <rect x="0" y="0" width="1872" height="840" fill="#020617" />
+        <rect x="0" y="0" width="1872" height="840" fill="url(#grid)" />
 
-        <rect x="52" y="54" width="1796" height="1298" rx="18" fill="transparent" stroke="#64748b" stroke-width="1.3" stroke-dasharray="10,6" />
-        <text x="82" y="86" fill="#cbd5e1" font-size="12" font-weight="700">CURRENT STATE: REGISTRY-BACKED FLEET</text>
+        <line x1="936" y1="80" x2="936" y2="150" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrowhead)" />
+        <line x1="936" y1="224" x2="324" y2="278" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)" />
+        <line x1="936" y1="224" x2="672" y2="278" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)" />
+        <line x1="936" y1="224" x2="1018" y2="278" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)" />
+        <line x1="936" y1="224" x2="1488" y2="278" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)" />
+        <line x1="1463" y1="358" x2="1463" y2="392" stroke="#64748b" stroke-width="1" marker-end="url(#arrowhead)" />
+        <line x1="1687" y1="358" x2="1687" y2="392" stroke="#64748b" stroke-width="1" marker-end="url(#arrowhead)" />
+        <line x1="1463" y1="450" x2="1096" y2="450" stroke="#334155" stroke-width="1" marker-end="url(#arrowhead)" />
 
-        <rect x="52" y="1396" width="1796" height="474" rx="18" fill="transparent" stroke="#f97316" stroke-width="1.3" stroke-dasharray="10,6" />
-        <text x="82" y="1428" fill="#f97316" font-size="12" font-weight="700">ROADMAP OVERLAY: GOVERNANCE PERSONAS + DATAOPS EXPANSION</text>
+        <line x1="324" y1="496" x2="324" y2="586" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)" />
+        <line x1="672" y1="496" x2="672" y2="586" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)" />
+        <line x1="1018" y1="496" x2="1018" y2="586" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)" />
+        <line x1="1488" y1="496" x2="1488" y2="586" stroke="#fb923c" stroke-dasharray="6,4" stroke-width="1.5" marker-end="url(#arrowhead-accent)" />
 
-        <rect x="790" y="92" width="320" height="132" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.8" />
-        <text x="950" y="126" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">FLEET OVERWATCH</text>
-        <text x="950" y="151" fill="#cbd5e1" font-size="11" text-anchor="middle">Registry-backed fleet index and future category control surface</text>
-        <text x="950" y="174" fill="#94a3b8" font-size="9" text-anchor="middle">Current UI still fabricates health, status, and latency.</text>
-        <text x="950" y="194" fill="#94a3b8" font-size="9" text-anchor="middle">Next step is typed readiness instead of synthetic telemetry.</text>
+        <rect x="28" y="24" width="1816" height="498" rx="12" fill="transparent" stroke="#64748b" stroke-dasharray="8,4" stroke-width="1.2" />
+        <text x="48" y="46" fill="#cbd5e1" font-size="10" font-weight="700">CURRENT STATE: REGISTRY-BACKED FLEET</text>
 
-        <rect x="90" y="324" width="360" height="936" rx="16" fill="rgba(34, 211, 238, 0.06)" stroke="#22d3ee" stroke-width="1.4" />
-        <text x="120" y="356" fill="#22d3ee" font-size="12" font-weight="700">DATAOPS</text>
+        <rect x="28" y="554" width="1816" height="258" rx="12" fill="transparent" stroke="#fbbf24" stroke-dasharray="8,4" stroke-width="1.2" />
+        <text x="48" y="576" fill="#fbbf24" font-size="10" font-weight="700">ROADMAP OVERLAY: GOVERNANCE PERSONAS + DATAOPS EXPANSION</text>
 
-        <rect x="520" y="324" width="300" height="936" rx="16" fill="rgba(251, 113, 133, 0.06)" stroke="#fb7185" stroke-width="1.4" />
-        <text x="548" y="356" fill="#fb7185" font-size="12" font-weight="700">GOVERNANCE</text>
+        <rect x="826" y="40" width="220" height="40" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5" />
+        <text x="936" y="56" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">FLEET OVERWATCH</text>
+        <text x="936" y="70" fill="#94a3b8" font-size="7" text-anchor="middle">Registry index and future typed readiness surface</text>
 
-        <rect x="870" y="324" width="300" height="936" rx="16" fill="rgba(52, 211, 153, 0.06)" stroke="#34d399" stroke-width="1.4" />
-        <text x="898" y="356" fill="#34d399" font-size="12" font-weight="700">ANALYTICS</text>
+        <rect x="838" y="150" width="196" height="74" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5" />
+        <text x="936" y="171" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">EASL SEMANTIC SUBSTRATE</text>
+        <text x="936" y="187" fill="#94a3b8" font-size="7" text-anchor="middle">Ontology / memory / context</text>
+        <text x="936" y="202" fill="#94a3b8" font-size="7" text-anchor="middle">Typed readiness contract target</text>
 
-        <rect x="1220" y="324" width="590" height="936" rx="16" fill="rgba(167, 139, 250, 0.06)" stroke="#a78bfa" stroke-width="1.4" />
-        <text x="1248" y="356" fill="#a78bfa" font-size="12" font-weight="700">ORCHESTRATION</text>
+        <rect x="60" y="258" width="580" height="240" rx="10" fill="transparent" stroke="#22d3ee" stroke-width="1.2" />
+        <text x="78" y="276" fill="#22d3ee" font-size="9" font-weight="700">DATAOPS</text>
 
-        <rect x="145" y="398" width="250" height="92" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
-        <text x="270" y="428" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">QUALITY AGENT</text>
-        <text x="270" y="451" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Operational quality, anomaly detection, pipeline health</text>
-        <text x="270" y="470" fill="#94a3b8" font-size="8" text-anchor="middle">Watchman / Auditor / Investigator / Diagnostician / Governor</text>
+        <rect x="658" y="258" width="208" height="240" rx="10" fill="transparent" stroke="#fb7185" stroke-width="1.2" />
+        <text x="676" y="276" fill="#fb7185" font-size="9" font-weight="700">GOVERNANCE</text>
 
-        <rect x="145" y="532" width="250" height="80" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
-        <text x="270" y="562" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">SEARCH AGENT</text>
-        <text x="270" y="585" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Discovery, semantic search, cross-catalog federation</text>
+        <rect x="884" y="258" width="434" height="240" rx="10" fill="transparent" stroke="#34d399" stroke-width="1.2" />
+        <text x="902" y="276" fill="#34d399" font-size="9" font-weight="700">ANALYTICS</text>
 
-        <rect x="575" y="398" width="190" height="80" rx="10" fill="#0f172a" stroke="#fb7185" stroke-width="1.5" />
-        <text x="670" y="428" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">POLICY AGENT</text>
-        <text x="670" y="451" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Lifecycle, compliance, enforcement</text>
+        <rect x="1336" y="258" width="474" height="240" rx="10" fill="transparent" stroke="#a78bfa" stroke-width="1.2" />
+        <text x="1354" y="276" fill="#a78bfa" font-size="9" font-weight="700">ORCHESTRATION</text>
 
-        <rect x="575" y="520" width="190" height="80" rx="10" fill="#0f172a" stroke="#fb7185" stroke-width="1.5" />
-        <text x="670" y="550" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">ACCESS AGENT</text>
-        <text x="670" y="573" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Identity and asset access control</text>
+        <rect x="84" y="298" width="182" height="60" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.4" />
+        <text x="175" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">quality-agent</text>
+        <text x="175" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">ops quality and anomaly detection</text>
 
-        <rect x="575" y="642" width="190" height="92" rx="10" fill="#0f172a" stroke="#fb7185" stroke-width="1.5" />
-        <text x="670" y="672" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">KPI AGENT</text>
-        <text x="670" y="695" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Governance metrics, forecasts, alerts</text>
-        <text x="670" y="714" fill="#94a3b8" font-size="8" text-anchor="middle">Calculator / Forecaster / Alerter</text>
+        <rect x="280" y="298" width="182" height="60" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.4" />
+        <text x="371" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">search-agent</text>
+        <text x="371" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">discovery and semantic federation</text>
 
-        <rect x="925" y="398" width="190" height="80" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
-        <text x="1020" y="428" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">INSIGHTS AGENT</text>
-        <text x="1020" y="451" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Analytical concierge and simulations</text>
+        <rect x="476" y="298" width="148" height="60" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.4" />
+        <text x="550" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">dataops-gap</text>
+        <text x="550" y="337" fill="#fbbf24" font-size="7" text-anchor="middle">pipeline / infra / standard</text>
 
-        <rect x="925" y="520" width="190" height="112" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
-        <text x="1020" y="550" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">EVIDENCE AGENT</text>
-        <text x="1020" y="573" fill="#cbd5e1" font-size="8.5" text-anchor="middle">RWE, causal inference, reporting</text>
-        <text x="1020" y="592" fill="#94a3b8" font-size="8" text-anchor="middle">Researcher / Scenario / Feasibility / Writer / Integrity</text>
+        <rect x="680" y="298" width="166" height="60" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.4" />
+        <text x="763" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">policy / access / kpi</text>
+        <text x="763" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">governance control agents</text>
 
-        <rect x="925" y="674" width="190" height="80" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
-        <text x="1020" y="704" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">MARKETPLACE AGENT</text>
-        <text x="1020" y="727" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Procurement and fit-for-purpose scoring</text>
+        <rect x="904" y="298" width="192" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.4" />
+        <text x="1000" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">insights / marketplace</text>
+        <text x="1000" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">decision and brokerage analytics</text>
 
-        <rect x="925" y="796" width="190" height="80" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
-        <text x="1020" y="826" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">REGISTRY AGENT</text>
-        <text x="1020" y="849" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Model registry search and benchmarking</text>
+        <rect x="1112" y="298" width="186" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.4" />
+        <text x="1205" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">evidence / registry</text>
+        <text x="1205" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">RWE and model benchmarking</text>
 
-        <rect x="1280" y="398" width="220" height="112" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" />
-        <text x="1390" y="428" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">SEMANTIC AGENT</text>
-        <text x="1390" y="451" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Shared semantic substrate, memory, routing</text>
-        <text x="1390" y="470" fill="#94a3b8" font-size="8" text-anchor="middle">Modeling / Context / Memory / Retrieval / Ontology</text>
+        <rect x="1360" y="298" width="206" height="60" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4" />
+        <text x="1463" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">semantic-agent</text>
+        <text x="1463" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">shared context and substrate</text>
 
-        <rect x="1530" y="398" width="220" height="112" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" />
-        <text x="1640" y="428" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">ORCHESTRATOR AGENT</text>
-        <text x="1640" y="451" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Current runtime id: team-agent</text>
-        <text x="1640" y="470" fill="#94a3b8" font-size="8" text-anchor="middle">Interviewer / Decomposer / Executor / Synthesizer</text>
+        <rect x="1584" y="298" width="206" height="60" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4" />
+        <text x="1687" y="321" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">team-agent</text>
+        <text x="1687" y="337" fill="#94a3b8" font-size="7" text-anchor="middle">workflow decomposition and synthesis</text>
 
-        <rect x="132" y="1108" width="800" height="110" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2" />
-        <text x="162" y="1138" fill="#fff" font-size="12" font-weight="700">Current-State Reading</text>
-        <text x="162" y="1167" fill="#cbd5e1" font-size="9">• DataOps is currently present through Quality and Search, but still missing explicit pipeline automation, infra optimization, and standardization agent families.</text>
-        <text x="162" y="1191" fill="#cbd5e1" font-size="9">• Semantic and Team fit better as cross-domain orchestration than as DataOps peers.</text>
+        <rect x="1360" y="392" width="206" height="58" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4" />
+        <text x="1463" y="414" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">langgraph-runtime</text>
+        <text x="1463" y="430" fill="#94a3b8" font-size="7" text-anchor="middle">state graph / checkpoint / retry policy</text>
 
-        <rect x="968" y="1108" width="800" height="110" rx="14" fill="#0f172a" stroke="#f97316" stroke-width="1.2" />
-        <text x="998" y="1138" fill="#fff" font-size="12" font-weight="700">Roadmap Reading</text>
-        <text x="998" y="1167" fill="#fed7aa" font-size="9">• Orange nodes are roadmap concepts and should not be shown as live fleet members until they have typed runtime metadata or monitor contracts.</text>
-        <text x="998" y="1191" fill="#fed7aa" font-size="9">• DataOps roadmap agents are structural additions. Governance roadmap agents are specialist personas or monitor facades.</text>
+        <rect x="1584" y="392" width="206" height="58" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.4" />
+        <text x="1687" y="414" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">generative-ui-composer</text>
+        <text x="1687" y="430" fill="#94a3b8" font-size="7" text-anchor="middle">intent to adaptive UI and action cards</text>
 
-        <rect x="86" y="1450" width="600" height="360" rx="16" fill="rgba(249, 115, 22, 0.06)" stroke="#f97316" stroke-width="1.4" />
-        <text x="116" y="1482" fill="#f97316" font-size="12" font-weight="700">DATAOPS ROADMAP EXPANSION</text>
+        <rect x="904" y="420" width="192" height="58" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.4" />
+        <text x="1000" y="442" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">human-approval-surface</text>
+        <text x="1000" y="458" fill="#94a3b8" font-size="7" text-anchor="middle">HITL approvals / overrides / feedback</text>
 
-        <rect x="138" y="1520" width="496" height="86" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="386" y="1550" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">PIPELINE AGENT</text>
-        <text x="386" y="1573" fill="#fdba74" font-size="8.5" text-anchor="middle">Pipeline automation, ingestion coordination, self-healing ETL, broken-job recovery</text>
-        <text x="386" y="1592" fill="#cbd5e1" font-size="8" text-anchor="middle">Closes the pipeline automation gap in DataOps</text>
+        <rect x="52" y="588" width="594" height="204" rx="10" fill="rgba(251, 146, 60, 0.14)" stroke="#fb923c" stroke-width="1.3" />
+        <text x="72" y="610" fill="#fb923c" font-size="9" font-weight="700">PHASE 1: FOUNDATION</text>
+        <text x="72" y="629" fill="#e2e8f0" font-size="8">Close DataOps structural gaps and establish typed readiness baseline telemetry.</text>
 
-        <rect x="138" y="1630" width="496" height="86" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="386" y="1660" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">INFRA AGENT</text>
-        <text x="386" y="1683" fill="#fdba74" font-size="8.5" text-anchor="middle">Database administration, performance tuning, workload balancing, spend optimization</text>
-        <text x="386" y="1702" fill="#cbd5e1" font-size="8" text-anchor="middle">Closes the infrastructure optimization gap in DataOps</text>
+        <rect x="72" y="646" width="176" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="160" y="670" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">pipeline-agent</text>
+        <text x="160" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">self-healing ETL</text>
 
-        <rect x="138" y="1740" width="496" height="86" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="386" y="1770" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">STANDARD AGENT</text>
-        <text x="386" y="1793" fill="#fdba74" font-size="8.5" text-anchor="middle">Schema normalization, semantic mapping, standards conformance, contract validation</text>
-        <text x="386" y="1812" fill="#cbd5e1" font-size="8" text-anchor="middle">Closes the data standardization gap in DataOps</text>
+        <rect x="262" y="646" width="176" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="350" y="670" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">infra-agent</text>
+        <text x="350" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">runtime optimization</text>
 
-        <rect x="726" y="1450" width="1088" height="360" rx="16" fill="rgba(249, 115, 22, 0.06)" stroke="#f97316" stroke-width="1.4" />
-        <text x="756" y="1482" fill="#f97316" font-size="12" font-weight="700">GOVERNANCE ROADMAP PERSONAS</text>
+        <rect x="452" y="646" width="176" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="540" y="670" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">standard-agent</text>
+        <text x="540" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">normalization + contracts</text>
 
-        <rect x="786" y="1520" width="448" height="92" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="1010" y="1550" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">PRIVACY SENTINEL</text>
-        <text x="1010" y="1573" fill="#fdba74" font-size="8.5" text-anchor="middle">Policy and Access specialized privacy-watch persona</text>
-        <text x="1010" y="1592" fill="#cbd5e1" font-size="8" text-anchor="middle">Likely Governance specialist, not top-level fleet root</text>
+        <rect x="664" y="588" width="512" height="204" rx="10" fill="rgba(251, 146, 60, 0.14)" stroke="#fb923c" stroke-width="1.3" />
+        <text x="684" y="610" fill="#fb923c" font-size="9" font-weight="700">PHASE 2: SCALE</text>
+        <text x="684" y="629" fill="#e2e8f0" font-size="8">Deploy governance specialist monitors once telemetry semantics stabilize.</text>
 
-        <rect x="1306" y="1520" width="448" height="92" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="1530" y="1550" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">QUALITY SHEPHERD</text>
-        <text x="1530" y="1573" fill="#fdba74" font-size="8.5" text-anchor="middle">Quality freshness and remediation specialist persona</text>
-        <text x="1530" y="1592" fill="#cbd5e1" font-size="8" text-anchor="middle">Operationally DataOps, surfaced through Governance UI</text>
+        <rect x="684" y="646" width="154" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="761" y="670" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">privacy-sentinel</text>
+        <text x="761" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">policy + access shell</text>
 
-        <rect x="786" y="1640" width="448" height="92" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="1010" y="1670" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">COMMERCIAL SPEND GUARD</text>
-        <text x="1010" y="1693" fill="#fdba74" font-size="8.5" text-anchor="middle">Composite Governance monitor over Policy and KPI</text>
-        <text x="1010" y="1712" fill="#cbd5e1" font-size="8" text-anchor="middle">Runtime monitor facade rather than conversational root agent</text>
+        <rect x="850" y="646" width="154" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="927" y="670" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">hipaa-redaction</text>
+        <text x="927" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">pii compliance shell</text>
 
-        <rect x="1306" y="1640" width="448" height="92" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="1530" y="1670" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">HIPAA PII REDACTION</text>
-        <text x="1530" y="1693" fill="#fdba74" font-size="8.5" text-anchor="middle">Composite monitor and remediation surface over Policy and Access</text>
-        <text x="1530" y="1712" fill="#cbd5e1" font-size="8" text-anchor="middle">Likely action-driven governance monitor, not top-level registry root</text>
+        <rect x="1016" y="646" width="154" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="1093" y="670" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">spend-guard</text>
+        <text x="1093" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">policy + KPI shell</text>
 
-        <rect x="786" y="1760" width="448" height="92" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="1010" y="1790" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">CLINICAL INTEGRITY AUDIT</text>
-        <text x="1010" y="1813" fill="#fdba74" font-size="8.5" text-anchor="middle">Evidence and Quality integrity watchdog persona</text>
-        <text x="1010" y="1832" fill="#cbd5e1" font-size="8" text-anchor="middle">Analytics-facing evidence quality specialist</text>
+        <rect x="1192" y="588" width="652" height="204" rx="10" fill="rgba(251, 146, 60, 0.14)" stroke="#fb923c" stroke-width="1.3" />
+        <text x="1212" y="610" fill="#fb923c" font-size="9" font-weight="700">PHASE 3: INSTITUTIONALIZE</text>
+        <text x="1212" y="629" fill="#e2e8f0" font-size="8">Institutional cross-lane shells after typed readiness contracts are productionized.</text>
 
-        <rect x="1306" y="1760" width="448" height="92" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
-        <text x="1530" y="1790" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">PROTOCOL GOVERNANCE SHELL</text>
-        <text x="1530" y="1813" fill="#fdba74" font-size="8.5" text-anchor="middle">Workspace composition over Policy, Evidence, and Orchestrator</text>
-        <text x="1530" y="1832" fill="#cbd5e1" font-size="8" text-anchor="middle">Product shell, not a new fleet root</text>
+        <rect x="1212" y="646" width="200" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="1312" y="670" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">clinical-integrity</text>
+        <text x="1312" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">evidence + quality audit shell</text>
+
+        <rect x="1426" y="646" width="200" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="1526" y="670" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">governance-shell</text>
+        <text x="1526" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">policy + evidence + orchestration</text>
+
+        <rect x="1640" y="646" width="184" height="64" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.2" />
+        <text x="1732" y="670" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">quality-shepherd</text>
+        <text x="1732" y="686" fill="#fed7aa" font-size="7" text-anchor="middle">ops remediation persona</text>
+
+        <text x="936" y="826" fill="#94a3b8" font-size="8" text-anchor="middle">Helix multi-agent topology artifact • LangGraph + generative UI integrated • 16:9 responsive canvas</text>
       </svg>
     </div>
-
-    <div class="notes">
-      <div class="note">
-        <h3>Category Shift</h3>
-        <p>Semantic and Team move out of DataOps and into Orchestration. This makes the taxonomy cleaner: DataOps is now about operational data engineering concerns, while Orchestration owns memory, routing, decomposition, and cross-domain coordination.</p>
-      </div>
-      <div class="note">
-        <h3>DataOps Completion</h3>
-        <ul>
-          <li>Pipeline Agent completes automation and self-healing.</li>
-          <li>Infra Agent completes operational performance and spend optimization.</li>
-          <li>Standard Agent completes normalization, mapping, and standards enforcement.</li>
-        </ul>
-      </div>
-      <div class="note">
-        <h3>Implementation Rule</h3>
-        <p>Orange boxes are roadmap targets. Do not expose them as live Fleet Overwatch members until they have typed runtime metadata, ownership, and monitor or agent contracts behind the UI.</p>
-      </div>
-    </div>
-
-    <div class="footer">Standalone HTML artifact • four-category platform topology • includes DataOps roadmap expansion and governance personas</div>
   </div>
 </body>
 </html>

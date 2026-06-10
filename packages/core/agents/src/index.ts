@@ -39,4 +39,5 @@ export * from './types';
 export * from './voltagent-client';
 export * from './voltagent-config';
 export * from './watchman';
+export * from './judge';
 

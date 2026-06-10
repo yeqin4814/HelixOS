@@ -48,7 +48,8 @@ Status: ✅ **COMPLETE** (2026-05-08)
 - **Milestone 3:** ✅ 100% (COMPLETE - 2026-05-08)
 - **Milestone 4:** ✅ 100% (IC-01 through IC-04 complete)
 - **Milestone 5:** 🟡 0% (Discovery kickoff)
-- **Total Completion:** 80% (4 of 5 active milestones complete)
+- **Milestone 7:** 🟡 0% (Foresight planning)
+- **Total Completion:** 67% (4 of 6 active milestones complete)
 
 ---
 
@@ -229,3 +230,30 @@ Delivered:
 - `components/features/insights/action-workbench.tsx` — reusable selected-signal evidence drill-in and memo drawer
 - `app/insights/page.tsx` — selected signal now drives a persistent workbench with Evidence Center handoff
 - `tests/insights-action-workbench.test.tsx` — focused evidence, memo, and handoff callback validation
+
+---
+
+## Milestone 7: Evidence Foresight (Progressive Disclosure + Generative UI)
+Goal: Deliver a concise, agent-guided foresight workspace in Evidence Center where complex decision support unfolds progressively through user-agent interaction.
+
+Execution note: M7 is now scaffold-locked to launcher-first layout unless explicit approval is given for structural UI changes.
+
+Execution checklist (must be satisfied before marking any M7 slice complete):
+- [ ] Scope lock confirmed: no new top-of-page chrome added to `/evidence-center/foresight` without explicit approval.
+- [ ] Behavior + scaffold guard tests added first (red) for the slice.
+- [ ] Structural edits applied in small atomic patches (no multi-region destructive patching).
+- [ ] Route liveness verified after each structural edit (`GET /evidence-center/foresight` returns `200`).
+- [ ] Focused unit tests pass for foresight scope.
+- [ ] Focused E2E user flow passes for foresight scope.
+- [ ] Type-check passes (`tsc --noEmit`).
+- [ ] No lingering watch-mode test sessions before final verification run.
+
+| Phase | Description | Status |
+|-------|-------------|--------|
+| **M7-1** | Launcher-first interaction behaviors and scaffold-protection gates | 🟡 Planned |
+| **M7-2** | Signal Dashboard and scenario branch generation flow | 🟡 Planned |
+| **M7-3** | Evidence memo drafting and counter-signal resolution | 🟡 Planned |
+| **M7-4** | Publish gate, prediction ledger, and calibration roundtable | 🟡 Planned |
+
+Plans:
+- [ ] [M7-FORESIGHT-PROGRESSIVE-DISCLOSURE-PLAN.md](./milestones/M7-FORESIGHT-PROGRESSIVE-DISCLOSURE-PLAN.md) — screen-level progressive disclosure contract, stage flow, and acceptance criteria

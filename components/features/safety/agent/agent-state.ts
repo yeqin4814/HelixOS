@@ -29,6 +29,10 @@ export interface SafetyAgentState {
   workflowStep: string | null
   /** Free-form detail line about the in-progress step. */
   stepDetail: string | null
+  /** Legacy field still consumed by parts of the UI. */
+  step: string | null
+  /** Optional next-action hint shown in the agent panel. */
+  suggestedAction: string | null
 }
 
 export const EMPTY_SAFETY_AGENT_STATE: SafetyAgentState = {
@@ -39,6 +43,8 @@ export const EMPTY_SAFETY_AGENT_STATE: SafetyAgentState = {
   completedSteps: [],
   workflowStep: null,
   stepDetail: null,
+  step: null,
+  suggestedAction: null,
 }
 
 function trimmedString(value: unknown): string | null {
@@ -79,5 +85,7 @@ export function parseSafetyAgentState(raw: unknown): SafetyAgentState {
     completedSteps: stringArray(source.completedSteps),
     workflowStep: trimmedString(source.workflowStep),
     stepDetail: trimmedString(source.stepDetail),
+    step: trimmedString(source.step) ?? trimmedString(source.workflowStep),
+    suggestedAction: trimmedString(source.suggestedAction),
   }
 }

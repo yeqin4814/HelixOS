@@ -263,7 +263,40 @@ import { ChatOpenAI } from "@langchain/openai";
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 
 /**
- * Returns a LangChain-compatible model instance
+ * Returns a LangChain-compatible model instance for the requested capability tier.
+ *
+ * **Tiering decision rule (Blackwell GB10 deployment, validated 2026-06):**
+ *
+ * - `'fast'` → Gemma 4 E4B QAT Q4_K_XL on `:11432`. Use **only** for prompts where
+ *   the expected JSON/text output is **< ~50 tokens** (single-field classifiers,
+ *   intent routing, boolean gates). Benchmark verdict: at ≥150 output tokens,
+ *   fast tier was **0.88× slower** than reasoning tier because Qwen 35B MTP's
+ *   speculative decoding outruns Gemma's parameter-count advantage. Below ~50
+ *   tokens, the model-load and decode overhead favors fast.
+ *
+ * - `'reasoning'` → Qwen 35B MTP on `:11434`. **Default choice for synthesis,
+ *   decomposition, structured-output graphs, and any `withStructuredOutput`
+ *   call with multi-field schemas.** Used by every Bucket A graph
+ *   (governance, access, trust, policy, kpi, search, reporting, jarvis, team).
+ *
+ * - `'default'` → Functionally identical to `'reasoning'` in prod (both resolve to
+ *   `OLLAMA_REASONING_MODEL`-ish env path historically). New code should prefer
+ *   explicit `'reasoning'` for intent clarity. `'default'` is retained for
+ *   backward compatibility only.
+ *
+ * **Exception:** `marketplace-graph` uses `'fast'` for its tool-routing node
+ *   even though the downstream synthesis is longer — the routing prompt itself
+ *   is a sub-30-token enum classifier and lives on the user-facing latency
+ *   critical path. Do not generalize this exception without re-benchmarking.
+ *
+ * **When in doubt: pick `'reasoning'`.** The cost difference is marginal on
+ * the local Blackwell deployment; the correctness difference (Zod schema
+ * compliance, multi-step reasoning) is not.
+ *
+ * @param tier - `'fast'` for < 50 token outputs, `'reasoning'` for everything
+ *   else, `'default'` deprecated (treat as `'reasoning'`).
+ * @see scripts/benchmarks/benchmark-governance-tier.ts for the benchmark that
+ *   established this rule.
  */
 export const getLangChainModel = (tier: 'fast' | 'reasoning' | 'default' = 'default') => {
     if (provider === 'openai') {

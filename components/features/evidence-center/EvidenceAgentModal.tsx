@@ -37,11 +37,16 @@ import { AgentMessage as Message } from "@/lib/agents/evidence-agent"
 interface EvidenceAgentModalProps {
   isOpen: boolean
   onClose: () => void
-  therapeuticArea: string
-  product: string
+  therapeuticArea?: string
+  product?: string
 }
 
-export function EvidenceAgentModal({ isOpen, onClose, therapeuticArea, product }: EvidenceAgentModalProps) {
+export function EvidenceAgentModal({
+  isOpen,
+  onClose,
+  therapeuticArea = "Oncology",
+  product = "Daratumumab",
+}: EvidenceAgentModalProps) {
   const { messages, isThinking, sendMessage } = useEvidenceAgent({ therapeuticArea, product });
   const [input, setInput] = useState("")
   const scrollRef = useRef<HTMLDivElement>(null)

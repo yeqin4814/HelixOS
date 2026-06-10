@@ -34,7 +34,7 @@ export default function CommandCenterError({
           className="flex items-center gap-2 px-6 py-2.5 border border-border rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-accent transition-all active:scale-95"
         >
           <LayoutDashboard className="h-3.5 w-3.5" />
-          Dashboard
+          Governance
         </Link>
       </div>
     </div>

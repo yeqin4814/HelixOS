@@ -1,48 +1,47 @@
-import { AbstractOrchestrator } from '../core/abstract-orchestrator';
+import { GraphOrchestrator } from '../core/graph-orchestrator';
 import { type AgentRunContext } from '../agent-middleware';
 import { semanticSubAgents } from './sub-agents';
 import { logger } from '../voltagent-config';
+import { semanticGraph, type SemanticGraphType } from '../orchestration/semantic-graph';
 
-class SemanticOrchestrator extends AbstractOrchestrator<any> {
+class SemanticOrchestrator extends GraphOrchestrator<SemanticGraphType, any> {
     protected readonly agentId = 'semantic-agent';
     public readonly agentName = 'Semantic Agent';
+
+    constructor() {
+        super(semanticGraph);
+    }
 
     public getSubAgents() {
         return semanticSubAgents;
     }
 
     public readonly purpose = 'Unified cognitive substrate and regulatory memory';
-    public readonly version = '3.0.0-LANGGRAPH';
+    public readonly version = '3.1.0-GRAPH-HARDENED';
 
-    protected async performWork(ctx: AgentRunContext, threadId: string): Promise<any> {
-        logger.info(`[${this.agentName}] Orchestrating semantic response for: ${ctx.request.substring(0, 50)}...`);
+    protected mapContextToState(ctx: AgentRunContext): SemanticGraphType {
+        return {
+            messages: [],
+            requestId: ctx.runId || ctx.requestId,
+            request: ctx.request,
+            plan: undefined,
+            results: {},
+            auditTrail: [],
+            finalResponse: ''
+        } as any;
+    }
 
-        // Classification Logic (Transition to LangGraph Router later)
-        const isQuestion = ctx.request.includes('?') || ctx.request.toLowerCase().includes('what') || ctx.request.toLowerCase().includes('how');
-        const isModeling = ctx.request.toLowerCase().includes('model') || ctx.request.toLowerCase().includes('schema') || ctx.request.toLowerCase().includes('standard');
-        
-        try {
-            let response;
-            if (isModeling) {
-                logger.info(`[${this.agentName}] Routing to Modeling Agent`);
-                response = await semanticSubAgents.find(a => a.name === 'The Modeling Agent')?.generateText(ctx.request);
-            } else if (isQuestion) {
-                logger.info(`[${this.agentName}] Routing to Interviewer Agent`);
-                response = await semanticSubAgents.find(a => a.name === 'The Interviewer Agent')?.generateText(ctx.request);
-            } else {
-                logger.info(`[${this.agentName}] Routing to Retrieval Agent`);
-                response = await semanticSubAgents.find(a => a.name === 'The Retrieval Agent')?.generateText(ctx.request);
-            }
-
-            return {
-                text: response?.text || "Semantic substrate processed the request.",
-                state: response?.state || {},
-                traces: [...(ctx.traces || []), { agent: this.agentName, action: 'Orchestrated', timestamp: Date.now() }],
-                threadId,
-            };
-        } catch (error: any) {
-            return this.handleError(error, ctx);
-        }
+    protected mapStateToResult(state: SemanticGraphType, ctx: AgentRunContext, threadId: string): any {
+        void ctx;
+        return {
+            text: state.finalResponse || 'Semantic request complete.',
+            request: state.request,
+            plan: state.plan,
+            results: state.results,
+            auditTrail: state.auditTrail,
+            threadId,
+            state
+        };
     }
 
     protected handleError(error: any, ctx: AgentRunContext): any {

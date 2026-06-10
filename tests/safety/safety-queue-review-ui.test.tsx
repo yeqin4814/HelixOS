@@ -342,7 +342,7 @@ describe('Safety queue review UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /assign sig-2426 to me/i }))
     fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
 
-    expect(screen.getByRole('heading', { name: /signals awaiting first-pass review/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /triage queue/i })).toBeTruthy()
     expect(screen.getByText(/signal detail/i)).toBeTruthy()
     expect(screen.getAllByText(/Cortegra/i).length).toBeGreaterThan(0)
 
@@ -432,9 +432,8 @@ describe('Safety queue review UI', () => {
 
     await waitForWorkspaceEffects()
 
-    expect(screen.getByRole('heading', { name: /review evidence in one durable case workspace\./i })).toBeTruthy()
-    expect(screen.getByText(/evidence workspace shell/i)).toBeTruthy()
-    expect(screen.getByText(/recent detections/i)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /triage queue/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /^review$/i })).toBeTruthy()
     expect(screen.getAllByText(/cortegra/i).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/older candidate retained for cross-period review\./i).length).toBeGreaterThan(0)
   })
@@ -445,11 +444,10 @@ describe('Safety queue review UI', () => {
     fireEvent.click(await screen.findByRole('button', { name: /select signal sig-2426/i }))
 
     await waitFor(() => {
-      expect(screen.getByText(/active case workflow/i)).toBeTruthy()
-      expect(screen.getByText(/^ownership$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getByText(/^evidence readiness$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getByText(/^narrative readiness$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getByText(/needs action/i)).toBeTruthy()
+      expect(screen.getByText(/ran analysis/i)).toBeTruthy()
+      expect(screen.getByText(/analysis trace/i)).toBeTruthy()
+      expect(screen.getByText(/agent actions/i)).toBeTruthy()
+      expect(screen.getByText(/review controls/i)).toBeTruthy()
     })
   })
 
@@ -461,28 +459,16 @@ describe('Safety queue review UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
 
     await waitFor(() => {
-      expect(screen.getByText(/review readiness/i)).toBeTruthy()
-      expect(screen.getByText(/blocking next move/i)).toBeTruthy()
-      expect(screen.getByText(/^current state$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getByText(/^in review$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getByText(/^reviewer rationale$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getAllByText(/^missing$/i, { selector: 'p' }).length).toBeGreaterThan(0)
-      expect(screen.getByText(/^transition readiness$/i, { selector: 'p' })).toBeTruthy()
-      expect(screen.getByText(/rationale required/i)).toBeTruthy()
-      expect(screen.getByText(/^latest action$/i, { selector: 'p' })).toBeTruthy()
+      expect(screen.getByText(/ai summary draft/i)).toBeTruthy()
+      expect(screen.getByText(/review controls/i)).toBeTruthy()
       expect(screen.getByText(/moved to in review/i)).toBeTruthy()
     })
 
-    const handoffPanel = await screen.findByRole('region', { name: /narrative handoff/i })
-    fireEvent.click(within(handoffPanel).getByRole('button', { name: /^generate ai draft$/i }))
+    fireEvent.click((await screen.findAllByRole('button', { name: /^generate ai draft$/i }))[0])
 
     await waitFor(() => {
-      const readinessPanel = screen.getByRole('region', { name: /review readiness/i })
-      expect(screen.getAllByText(/^present$/i, { selector: 'p' }).length).toBeGreaterThan(0)
-      expect(screen.getByText(/ai draft generated/i)).toBeTruthy()
-      expect(within(readinessPanel).getByText(/^rationale excerpt$/i, { selector: 'p' })).toBeTruthy()
-      expect(within(readinessPanel).getByText(/drafted from the active review workspace\./i)).toBeTruthy()
-      expect(screen.getByText(/ready for protected transitions/i)).toBeTruthy()
+      expect(screen.getByText(/citation-backed safety narrative draft\./i)).toBeTruthy()
+      expect(screen.getByText(/drafted from the active review workspace\./i)).toBeTruthy()
     })
   })
 
@@ -493,8 +479,7 @@ describe('Safety queue review UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /assign sig-2426 to me/i }))
     fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
 
-    const handoffPanel = await screen.findByRole('region', { name: /narrative handoff/i })
-    const draftButton = within(handoffPanel).getByRole('button', { name: /^generate ai draft$/i })
+    const draftButton = (await screen.findAllByRole('button', { name: /^generate ai draft$/i }))[0]
     fireEvent.click(draftButton)
 
     await waitFor(() => {
@@ -513,8 +498,7 @@ describe('Safety queue review UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /assign sig-2426 to me/i }))
     fireEvent.click(screen.getByRole('button', { name: /move sig-2426 to in review/i }))
 
-    const handoffPanel = await screen.findByRole('region', { name: /narrative handoff/i })
-    const refreshButton = within(handoffPanel).getByRole('button', { name: /^refresh literature$/i })
+    const refreshButton = (await screen.findAllByRole('button', { name: /^refresh literature$/i }))[0]
     fireEvent.click(refreshButton)
 
     await waitFor(() => {
@@ -709,7 +693,7 @@ describe('Safety queue review UI', () => {
   it('does not show a mock-data badge in the live review workspace', async () => {
     render(<SafetyWorkspace />)
 
-    await screen.findByRole('heading', { name: /signals awaiting first-pass review/i })
+    await screen.findByRole('heading', { name: /triage queue/i })
 
     expect(screen.queryByText(/dev preview .* mock data/i)).toBeNull()
   })

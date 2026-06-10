@@ -15,6 +15,7 @@ import { insightsPlatformOrchestrator } from './insights/insights-orchestrator';
 import { marketplacePlatformOrchestrator } from './marketplace/marketplace-orchestrator';
 import { registryPlatformOrchestrator } from './registry/registry-orchestrator';
 import { semanticPlatformOrchestrator } from './semantic/semantic-orchestrator';
+import { governancePlatformOrchestrator } from './governance/governance-orchestrator';
 
 // References for lazy-loaded agents
 let teamAgentInstance: any = null;
@@ -38,6 +39,7 @@ export function registerEvidenceAgent(instance: any) {
 
 // Agent Registry
 export const platformAgents: Record<string, any> = {
+    'governance-agent': governancePlatformOrchestrator,
     'quality-agent': qualityPlatformOrchestrator,
     'policy-agent': policyPlatformOrchestrator,
     'access-agent': accessPlatformOrchestrator,

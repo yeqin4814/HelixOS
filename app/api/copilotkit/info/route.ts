@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server"
 
 import { requireAuthenticated } from "@/lib/api/route-security"
-import { buildAgents, runtime } from "../runtime"
+import { buildAgents } from "../runtime"
 
 export async function GET(req: NextRequest): Promise<Response> {
   const authResult = await requireAuthenticated(req)

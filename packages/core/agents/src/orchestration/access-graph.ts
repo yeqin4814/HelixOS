@@ -53,7 +53,7 @@ async function routeNode(state: AccessGraphType) {
 async function fulfillNode(state: AccessGraphType) {
     logger.info(`[ACCESS-GRAPH] Synthesizing access assessment for ${state.intent}...`);
     
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const schema = z.object({

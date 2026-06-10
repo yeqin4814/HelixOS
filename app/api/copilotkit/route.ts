@@ -28,7 +28,7 @@ import {
 import { type NextRequest } from "next/server"
 
 import { requireAuthenticated } from "@/lib/api/route-security"
-import { runtime, serviceAdapter } from "./runtime"
+import { getRuntime, serviceAdapter } from "./runtime"
 
 // ---------------------------------------------------------------------------
 // Route handler
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest): Promise<Response> {
   if ("response" in authResult) return authResult.response
 
   const { handleRequest } = copilotRuntimeNextJSAppRouterEndpoint({
-    runtime,
+    runtime: getRuntime(),
     serviceAdapter,
     endpoint: "/api/copilotkit",
   })

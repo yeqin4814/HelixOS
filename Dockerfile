@@ -10,6 +10,8 @@ RUN npm install --legacy-peer-deps
 
 # Load environment variables for build-time requirements
 COPY .env.production.local .env.production.local
+# Pre-create data dir so eager SQLite/libsql opens during page data collection don't crash
+RUN mkdir -p /app/data
 RUN set -a && . ./.env.production.local && set +a && npm run build
 
 # --- Stage 3: runner ---

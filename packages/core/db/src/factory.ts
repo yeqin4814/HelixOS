@@ -31,12 +31,20 @@ export function createDatabase(): IDatabase {
 }
 
 let bootstrapPromise: Promise<void> | null = null;
+let rawDbInstance: IDatabase | null = null;
+
+function getRawDb(): IDatabase {
+    if (!rawDbInstance) {
+        rawDbInstance = createDatabase();
+    }
+    return rawDbInstance;
+}
 
 function ensureReady(): Promise<void> {
     if (typeof window !== "undefined") return Promise.resolve();
     if (!bootstrapPromise) {
         console.log("[DB] Initializing database substrate...");
-        bootstrapPromise = ensureFullSchema(rawDb).catch(err => {
+        bootstrapPromise = ensureFullSchema(getRawDb()).catch(err => {
             console.error("[DB] Critical failure during bootstrap:", err);
             bootstrapPromise = null; // Allow retry on next request
             throw err;
@@ -51,19 +59,18 @@ function ensureReady(): Promise<void> {
 const dbProxy: IDatabase = {
     async execute(sql, args) {
         await ensureReady();
-        return rawDb.execute(sql, args);
+        return getRawDb().execute(sql, args);
     },
     async query(sql, args) {
         await ensureReady();
-        return rawDb.query(sql, args);
+        return getRawDb().query(sql, args);
     },
     async batch(records) {
         await ensureReady();
-        return rawDb.batch(records);
+        return getRawDb().batch(records);
     }
 };
 
-const rawDb: IDatabase = createDatabase();
 export const db = dbProxy;
 
 export * from "./types";

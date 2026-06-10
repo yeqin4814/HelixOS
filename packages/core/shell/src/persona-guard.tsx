@@ -31,7 +31,7 @@ const PERSONA_CONFIG: Record<UserRole, PersonaConfig> = {
         homeLabel: "Return to My Home",
         homeIcon: Home,
         secondaryHref: "/",
-        secondaryLabel: "Go to Dashboard",
+        secondaryLabel: "Go to Governance",
     },
     operations_lead: {
         label: "Operations Lead",
@@ -47,7 +47,7 @@ const PERSONA_CONFIG: Record<UserRole, PersonaConfig> = {
         homeLabel: "Return to Command Center",
         homeIcon: LayoutDashboard,
         secondaryHref: "/",
-        secondaryLabel: "Go to Dashboard",
+        secondaryLabel: "Go to Governance",
     },
     cdo: {
         label: "Chief Data Officer",

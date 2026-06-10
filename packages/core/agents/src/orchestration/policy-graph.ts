@@ -71,7 +71,7 @@ async function executeNode(state: PolicyGraphType) {
 }
 
 async function synthesizeNode(state: PolicyGraphType) {
-    const model = getLangChainModel('default');
+    const model = getLangChainModel('reasoning');
     if (!model) throw new Error("LangChain model initialization failed");
 
     const response = await model.invoke([

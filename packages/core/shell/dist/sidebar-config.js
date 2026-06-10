@@ -24,7 +24,7 @@ export const NAVIGATION_ITEMS = [
         }
     },
     {
-        name: "Dashboard",
+        name: "Governance",
         href: "/command-center",
         icon: LayoutDashboard,
         visibleTo: ["admin"],

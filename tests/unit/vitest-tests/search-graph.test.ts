@@ -3,7 +3,7 @@ import { SearchGraphState, runSearchGraph } from "@/packages/core/agents/src/orc
 import { AIMessage } from '@langchain/core/messages';
 
 // Mock getLangChainModel
-vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
+vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) => {
     const actual = await importOriginal<any>();
     return {
         ...actual,
@@ -30,13 +30,13 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
 
 
 // Mock sub-agents
-vi.mock('../lib/agents/search/sub-agents', () => ({
+vi.mock('@/packages/core/agents/src/search/sub-agents', () => ({
     crawlerAgent: { generateText: vi.fn().mockResolvedValue({ state: { found: 10 } }) },
     indexerAgent: { generateText: vi.fn().mockResolvedValue({ state: { indexed: true } }) },
     semanticistAgent: { generateText: vi.fn().mockResolvedValue({ state: { related: [] } }) }
 }));
 
-vi.mock('../lib/agents/semantic/audit-service', () => ({
+vi.mock('@/packages/core/agents/src/semantic/audit-service', () => ({
     auditService: { logAction: vi.fn().mockResolvedValue({}) }
 }));
 

@@ -72,7 +72,7 @@ describe("EvidenceHubLandingV3", () => {
     expect(screen.queryByText(/strategy context is deferred/i)).toBeNull()
   })
 
-  it("uses a single dark-mode-aware launcher shell with secondary tools grouped as a simple list", () => {
+  it("uses a single dark-mode-aware launcher shell with a 2x2 tools panel", () => {
     const { container } = render(
       <EvidenceHubLandingV3
         onInitiateStudy={vi.fn()}
@@ -91,6 +91,7 @@ describe("EvidenceHubLandingV3", () => {
     const toolsList = screen.getByRole("list", { name: /evidence center tools/i })
     expect(toolsList).toBeTruthy()
     expect(toolsList.querySelectorAll("li")).toHaveLength(4)
+    expect(toolsList.className).toContain("grid-cols-2")
 
     expect(screen.queryByText(/^General$/)).toBeNull()
   })
