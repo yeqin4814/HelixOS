@@ -22,7 +22,6 @@ import {
   type ProtocolStreamEvent,
 } from "@/lib/agents/protocol/protocol-types"
 import { resolveProtocolDemoScenario } from "@/lib/agents/protocol/protocol-demo-scenarios"
-import { ProtocolOrchestrator } from "@/packages/core/agents/src/protocol-engine/orchestrator"
 
 /** Minimal contract for the wrapped graph — keeps this unit-testable (DIP). */
 export interface ProtocolGraph {
@@ -38,8 +37,24 @@ export interface ProtocolGraph {
   }>
 }
 
+/**
+ * Lazily resolves the real LangGraph orchestrator via dynamic import (mirrors
+ * the Quality orchestrator's isolation): LangGraph is never statically imported
+ * — so it can't leak into a client bundle — and is constructed only when the
+ * live path actually runs, never on the demo fast path.
+ */
+export type ProtocolGraphProvider = () => Promise<ProtocolGraph>
+
+const defaultGraphProvider: ProtocolGraphProvider = async () => {
+  const { ProtocolOrchestrator } = await import(
+    "@/packages/core/agents/src/protocol-engine/orchestrator"
+  )
+  return new ProtocolOrchestrator() as unknown as ProtocolGraph
+}
+
 export type ProtocolStreamOrchestratorDeps = {
-  graph?: ProtocolGraph
+  /** A graph instance (tests) or a lazy provider (production default). */
+  graph?: ProtocolGraph | ProtocolGraphProvider
   sleep?: (ms: number) => Promise<void>
 }
 
@@ -64,15 +79,49 @@ function picoToSummary(pico: unknown): string {
 }
 
 export class ProtocolStreamOrchestrator {
-  private readonly graph: ProtocolGraph
+  private readonly graphProvider: ProtocolGraphProvider
+  private graphInstance: ProtocolGraph | null = null
   private readonly sleep: (ms: number) => Promise<void>
 
   constructor(deps: ProtocolStreamOrchestratorDeps = {}) {
-    this.graph = deps.graph ?? (new ProtocolOrchestrator() as ProtocolGraph)
+    // An injected object becomes a resolved provider (tests); otherwise the
+    // default lazy dynamic-import provider is used (production).
+    if (typeof deps.graph === "function") {
+      this.graphProvider = deps.graph
+    } else if (deps.graph) {
+      const injected = deps.graph
+      this.graphProvider = async () => injected
+    } else {
+      this.graphProvider = defaultGraphProvider
+    }
     this.sleep = deps.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)))
   }
 
+  /** Memoized graph resolution — the provider runs at most once per instance. */
+  private async resolveGraph(): Promise<ProtocolGraph> {
+    if (!this.graphInstance) {
+      this.graphInstance = await this.graphProvider()
+    }
+    return this.graphInstance
+  }
+
   async processStream(
+    input: ProtocolProcessInput,
+    onEvent: (event: ProtocolStreamEvent) => void
+  ): Promise<void> {
+    // One error boundary for both paths (loop-engineering P5): any throw —
+    // demo pacing or live graph — surfaces a single structured `error` event.
+    try {
+      await this.runStream(input, onEvent)
+    } catch (error) {
+      onEvent({
+        type: "error",
+        message: error instanceof Error ? error.message : "Protocol orchestration failed",
+      })
+    }
+  }
+
+  private async runStream(
     input: ProtocolProcessInput,
     onEvent: (event: ProtocolStreamEvent) => void
   ): Promise<void> {
@@ -115,26 +164,22 @@ export class ProtocolStreamOrchestrator {
     }
 
     // Live path — delegate to the existing graph (one-shot), surface phases.
-    try {
-      emitPhase(onEvent, "planning")
-      const result = await this.graph.process({ draft: input.query, threadId: input.threadId })
-      emitPhase(onEvent, "complete")
-      const output: ProtocolProcessOutput = {
-        draft: result.draft_content ?? "",
-        picoSummary: picoToSummary(result.pico),
-        findings: result.audit_notes ?? [],
-        qualityScore: typeof result.qualityScore === "number" ? result.qualityScore : 0,
-        iterations: typeof result.iterations === "number" ? result.iterations : 1,
-        studyType: result.studyType,
-        methodology: result.methodology,
-        orchestration: { engine: "langgraph", modelTier: "reasoning" },
-      }
-      onEvent({ type: "complete", output })
-    } catch (error) {
-      onEvent({
-        type: "error",
-        message: error instanceof Error ? error.message : "Protocol orchestration failed",
-      })
+    // The graph is resolved lazily here, so it is never imported or constructed
+    // on the demo path above. A throw propagates to processStream's boundary.
+    emitPhase(onEvent, "planning")
+    const graph = await this.resolveGraph()
+    const result = await graph.process({ draft: input.query, threadId: input.threadId })
+    emitPhase(onEvent, "complete")
+    const output: ProtocolProcessOutput = {
+      draft: result.draft_content ?? "",
+      picoSummary: picoToSummary(result.pico),
+      findings: result.audit_notes ?? [],
+      qualityScore: typeof result.qualityScore === "number" ? result.qualityScore : 0,
+      iterations: typeof result.iterations === "number" ? result.iterations : 1,
+      studyType: result.studyType,
+      methodology: result.methodology,
+      orchestration: { engine: "langgraph", modelTier: "reasoning" },
     }
+    onEvent({ type: "complete", output })
   }
 }
