@@ -28,7 +28,8 @@
       "@helix/core-db": ["./packages/core/db/src"],
       "@helix/agents": ["./packages/core/agents/src"],
       "@helix/evidence-center": ["./packages/domains/evidence-center/src"],
-      "@helix/evidence-center/server": ["./packages/domains/evidence-center/src/server"]
+      "@helix/evidence-center/server": ["./packages/domains/evidence-center/src/server"],
+      "@helix/protocol": ["./packages/domains/protocol/src"]
     }
   },
   "include": [
