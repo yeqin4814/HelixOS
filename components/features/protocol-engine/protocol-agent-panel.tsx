@@ -3,6 +3,12 @@
 import * as React from "react"
 import { useProtocolStream, type ProtocolStreamRequest } from "@/lib/hooks/use-protocol-stream"
 import type { ProtocolProcessOutput } from "@/lib/agents/protocol/protocol-types"
+import {
+  applyManualTransition,
+  canTransition,
+  LIFECYCLE_LABELS,
+  type LifecycleState,
+} from "@helix/protocol"
 
 type Phase = { step: number; label: string }
 type ToolCall = { name: string; detail: string }
@@ -14,6 +20,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
   const [trace, setTrace] = React.useState("")
   const [tools, setTools] = React.useState<ToolCall[]>([])
   const [result, setResult] = React.useState<ProtocolProcessOutput | null>(null)
+  const [lifecycle, setLifecycle] = React.useState<LifecycleState | null>(null)
   const [error, setError] = React.useState<string | null>(null)
   const [running, setRunning] = React.useState(false)
 
@@ -23,6 +30,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
     onToolCall: (name, detail) => setTools((t) => [...t, { name, detail }]),
     onComplete: (output) => {
       setResult(output)
+      setLifecycle(output.lifecycle)
       setRunning(false)
     },
     onError: (message) => {
@@ -37,6 +45,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
     setTrace("")
     setTools([])
     setResult(null)
+    setLifecycle(null)
     setError(null)
     setRunning(true)
     setPending({ id: crypto.randomUUID(), query: q })
@@ -117,6 +126,34 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
               Quality {result.qualityScore} · {result.iterations} iteration(s) · {result.methodology ?? "—"}
             </span>
           </div>
+          {lifecycle && (
+            <div className="mb-3 flex items-center gap-2">
+              <span
+                className="rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-slate-300 text-slate-700 dark:text-slate-200 dark:ring-slate-600"
+                data-testid="lifecycle-pill"
+              >
+                {LIFECYCLE_LABELS[lifecycle]}
+              </span>
+              {canTransition(lifecycle, "approved") && (
+                <button
+                  type="button"
+                  className="rounded-md border border-emerald-300 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
+                  onClick={() => setLifecycle((s) => (s ? applyManualTransition(s, "approved") : s))}
+                >
+                  Approve
+                </button>
+              )}
+              {canTransition(lifecycle, "archived") && (
+                <button
+                  type="button"
+                  className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-500/40 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
+                  onClick={() => setLifecycle((s) => (s ? applyManualTransition(s, "archived") : s))}
+                >
+                  Archive
+                </button>
+              )}
+            </div>
+          )}
           <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">{result.picoSummary}</p>
           <pre className="mb-3 whitespace-pre-wrap text-sm text-slate-800 dark:text-slate-200">{result.draft}</pre>
           {result.findings.length > 0 && (
