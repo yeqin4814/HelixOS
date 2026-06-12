@@ -4,6 +4,8 @@
  * LangGraph loop; lifecycle banding (qualityScore → state) is Slice 2.
  */
 
+import type { LifecycleState } from "@helix/protocol"
+
 /** Phases surfaced to the UI as the authoring loop advances. */
 export type ProtocolPhase =
   | "intake"
@@ -48,6 +50,8 @@ export type ProtocolProcessOutput = {
   findings: string[]
   qualityScore: number
   iterations: number
+  /** Document lifecycle state, computed at the verdict boundary (S2). */
+  lifecycle: LifecycleState
   studyType?: string
   methodology?: string
   orchestration: { engine: "langgraph"; modelTier: "reasoning" }

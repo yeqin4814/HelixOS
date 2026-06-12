@@ -22,6 +22,7 @@ import {
   type ProtocolStreamEvent,
 } from "@/lib/agents/protocol/protocol-types"
 import { resolveProtocolDemoScenario } from "@/lib/agents/protocol/protocol-demo-scenarios"
+import { deriveInitialLifecycle, countCriticalFindings } from "@helix/protocol"
 
 /** Minimal contract for the wrapped graph — keeps this unit-testable (DIP). */
 export interface ProtocolGraph {
@@ -155,6 +156,10 @@ export class ProtocolStreamOrchestrator {
         findings: demo.findings,
         qualityScore: demo.qualityScore,
         iterations: demo.iterations,
+        lifecycle: deriveInitialLifecycle({
+          qualityScore: demo.qualityScore,
+          criticalFindingCount: countCriticalFindings(demo.findings),
+        }),
         studyType: demo.studyType,
         methodology: demo.methodology,
         orchestration: { engine: "langgraph", modelTier: "reasoning" },
@@ -170,12 +175,19 @@ export class ProtocolStreamOrchestrator {
     const graph = await this.resolveGraph()
     const result = await graph.process({ draft: input.query, threadId: input.threadId })
     emitPhase(onEvent, "complete")
+    const qualityScore =
+      typeof result.qualityScore === "number" ? result.qualityScore : 0
+    const findings = result.audit_notes ?? []
     const output: ProtocolProcessOutput = {
       draft: result.draft_content ?? "",
       picoSummary: picoToSummary(result.pico),
-      findings: result.audit_notes ?? [],
-      qualityScore: typeof result.qualityScore === "number" ? result.qualityScore : 0,
+      findings,
+      qualityScore,
       iterations: typeof result.iterations === "number" ? result.iterations : 1,
+      lifecycle: deriveInitialLifecycle({
+        qualityScore,
+        criticalFindingCount: countCriticalFindings(findings),
+      }),
       studyType: result.studyType,
       methodology: result.methodology,
       orchestration: { engine: "langgraph", modelTier: "reasoning" },
