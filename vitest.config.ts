@@ -15,6 +15,11 @@ export default defineConfig({
       { find: '@/hooks', replacement: path.resolve(__dirname, './lib/hooks') },
       { find: '@', replacement: path.resolve(__dirname, './') },
     ],
-    include: ['tests/**/*.{test,spec}.{ts,tsx}', 'lib/**/*.test.{ts,tsx}'],
+    include: [
+      'tests/**/*.{test,spec}.{ts,tsx}',
+      'lib/**/*.test.{ts,tsx}',
+      // @helix/protocol domain package colocates its lifecycle tests in src/.
+      'packages/domains/protocol/**/*.test.{ts,tsx}',
+    ],
   },
 })
