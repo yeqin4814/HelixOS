@@ -27,6 +27,7 @@ import {
     filterStrategyBoard,
     type StrategyNeed,
 } from "@/lib/domain/partnerships/data-strategy"
+import { strategyNeedKey } from "@/lib/domain/partnerships/data-strategy-bindings"
 import type { PortfolioToolId } from "@/lib/agents/data-council/portfolio-sub-agents"
 
 /**
@@ -514,7 +515,7 @@ const STRATEGY_ACTIONS = [
     "Generate strategy brief",
 ] as const
 
-const needKey = (n: StrategyNeed) => `${n.ta}:${n.useCase}`
+const needKey = (n: StrategyNeed) => strategyNeedKey(n.ta, n.useCase)
 
 function StrategyGauge({ label, value }: { label: string; value: string }) {
     return (
