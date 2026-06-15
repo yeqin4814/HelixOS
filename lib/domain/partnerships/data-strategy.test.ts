@@ -46,6 +46,29 @@ describe("buildDataStrategyBoard — demand-first fusion (no new scoring)", () =
     expect(onc.audit?.estimatedSavings).toBeGreaterThan(0)
   })
 
+  it("the cardiovascular OPTIMIZE need reuses the cross-functional IQVIA license (intercept)", () => {
+    const board = buildDataStrategyBoard({ licenses })
+    const cv = board.needs.find((n) => n.ta === "cardiovascular" && n.useCase === "rwe-safety")!
+    expect(cv.audit?.decision).toBe("intercept")
+    expect(cv.audit?.match?.license.vendorFqn).toBe("Vendor.IQVIA")
+    expect(cv.roi?.roiMultiple).toBeGreaterThan(1)
+  })
+
+  it("the immunology TEMPORAL need has no internal coverage (proceed) with a maturing ROI", () => {
+    const board = buildDataStrategyBoard({ licenses })
+    const im = board.needs.find((n) => n.ta === "immunology" && n.useCase === "hcp-segmentation")!
+    expect(im.audit?.decision).toBe("proceed")
+    expect(im.audit?.match).toBeNull()
+    expect(im.roi).not.toBeNull()
+  })
+
+  it("the rare-disease WATCHLIST need is intentionally unbound (no spend to attribute yet)", () => {
+    const board = buildDataStrategyBoard({ licenses })
+    const rare = board.needs.find((n) => n.ta === "rare-disease" && n.useCase === "natural-history")!
+    expect(rare.audit).toBeNull()
+    expect(rare.roi).toBeNull()
+  })
+
   it("derives KPIs from the need set", () => {
     const board = buildDataStrategyBoard({ licenses })
     expect(board.kpis.totalNeeds).toBe(board.needs.length)
