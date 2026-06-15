@@ -17,13 +17,17 @@ describe("buildDataStrategyBoard — demand-first fusion (no new scoring)", () =
   })
 
   it("carries each engine's output verbatim (drift guard)", () => {
-    const report = analyzeTaCoverage()
-    const board = buildDataStrategyBoard({ licenses })
+    const now = new Date()
+    const report = analyzeTaCoverage({ now })
+    const board = buildDataStrategyBoard({ licenses, now })
     for (const need of board.needs) {
       const gap = report.gaps.find((g) => g.ta === need.ta && g.useCase === need.useCase)!
       expect(need.uni).toBe(gap.uni)
       expect(need.ffpRaw).toBe(gap.ffpRaw)
       expect(need.band).toBe(gap.band)
+      expect(need.demandScore).toBe(gap.demandScore)
+      expect(need.availability).toBe(gap.availability)
+      expect(need.tier).toBe(gap.tier)
       const binding = STRATEGY_NEED_BINDINGS[strategyNeedKey(need.ta, need.useCase)]
       if (binding) {
         expect(need.audit).toEqual(auditDataRequest(binding.request, board.licenses))
@@ -37,7 +41,7 @@ describe("buildDataStrategyBoard — demand-first fusion (no new scoring)", () =
 
   it("the oncology need intercepts against the demo licenses (binding wired correctly)", () => {
     const board = buildDataStrategyBoard({ licenses })
-    const onc = board.needs.find((n) => n.ta === "oncology")!
+    const onc = board.needs.find((n) => n.ta === "oncology" && n.useCase === "synthetic-control-arm")!
     expect(onc.audit?.decision).toBe("intercept")
     expect(onc.audit?.estimatedSavings).toBeGreaterThan(0)
   })
